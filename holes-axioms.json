@@ -1604,7 +1604,6 @@
   ],
   "infra_83_XH_pieces": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3432,7 +3431,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T15:14:31Z",
+ "generated": "2026-12-02T15:25:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

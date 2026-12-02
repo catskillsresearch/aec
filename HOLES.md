@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T15:14:31Z  
-**`sorry` tokens in `AEC/`:** 45 · 10 open · 56 blocked · 828 done + 5 provisional · 0 retired · 899 nodes.
+**Updated:** 2026-12-02T15:25:38Z  
+**`sorry` tokens in `AEC/`:** 44 · 10 open · 55 blocked · 829 done + 5 provisional · 0 retired · 899 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_XH_pieces` | blocked | open |
-| `infra_83_XH_sort_sample_iso` | open | done |
+| `infra_83_XH_coord` | blocked | open |
+| `infra_83_XH_pieces` | open | done |
 
 ## Open now
 
@@ -34,7 +34,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_XH_pieces` | infra | Lemma 8.3: the X-sort pieces X'_k of the Y-pieces with strong natural inclusion into Y | `AEC/Section8/XSortPieces83.lean` |  |
+| `infra_83_XH_coord` | infra | Lemma 8.3: charts X'_k = F(H'_k) of the X-sort pieces with coordinates, skeleton = chart-X points, order and labels | `AEC/Section8/XSortPieces83.lean` |  |
 
 ## Paper results
 
@@ -369,19 +369,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -602,6 +589,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -663,8 +663,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `infra_83_XH_chart_functor` | infra | Lemma 8.3: the chart order embeddings of X' form a functor carrying coordinates to coordinates | `infra_83_XH_chart_natural` |
 | blocked | `infra_83_XH_chart_natural` | infra | Lemma 8.3: every X'-piece map is F of an order embedding of the X-charts | `infra_83_XH_coord` |
 | blocked | `infra_83_XH_colimit_data` | infra | Lemma 8.3: colimit data F_X'(I) = F(J'_I), natural in I, coordinates g_I : I embeds in J'_I, #J'_I <= |I^<omega| ls K | `infra_83_XH_F_pieces` |
-| blocked | `infra_83_XH_coord` | infra | Lemma 8.3: charts X'_k = F(H'_k) of the X-sort pieces with coordinates, skeleton = chart-X points, order and labels | `infra_83_XH_pieces` |
-| open | `infra_83_XH_pieces` | infra | Lemma 8.3: the X-sort pieces X'_k of the Y-pieces with strong natural inclusion into Y |  |
+| open | `infra_83_XH_coord` | infra | Lemma 8.3: charts X'_k = F(H'_k) of the X-sort pieces with coordinates, skeleton = chart-X points, order and labels |  |
+| done | `infra_83_XH_pieces` | infra | Lemma 8.3: the X-sort pieces X'_k of the Y-pieces with strong natural inclusion into Y |  |
 | blocked | `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation | `infra_83_pairMS3_joint` |
 | done | `infra_83_XH_sort_pieces` | infra | For the template colors, in each piece-k witness sample the Y-hull of the J/Z-coordinates meets the X-copy exactly in F of its own (nonempty) X-chart: the paper's X_H at piece level |  |
 | done | `infra_83_XH_sort_sample` | infra | Sample level: the Y-language hull of any family meets the X-copy exactly in F of its own X-chart (X_H = F(J_H) for X_H the X-sort of the whole hull) |  |
