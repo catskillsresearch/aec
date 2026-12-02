@@ -49,7 +49,38 @@ theorem infra_83_X_to_L_chart :
           P.E.skeleton (ι k p)) ∧
       ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (p : ↥(T.xcol.ch k).H),
         ι l (T.xcol.h e p) = T.lcol.h e (ι k p) := by
-  sorry
+  have hXL : ∀ k, XLLink0 P.E Pr.n (Hull83.witB T.hc k).M := fun k => by
+    obtain ⟨Z, Jy, -, -, -, -, e₀, gy, -, -, -, -, -, -, -, -, ⟨-, hXL⟩⟩ := (Hull83.witB T.hc k).mem.2
+    exact hXL
+  have hnat : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
+      T.η.app l (T.FX.map e x) = (yPieces83 P Pr T.hc T.hcoh T.hY).map e (T.η.app k x) :=
+    fun {k l} e x => congrFun (congrArg (⇑) (T.η.natural e)) x
+  have hch : ∀ k p, chartLM P.E Pr.n
+      (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k (T.xPt k p))) := fun k p =>
+    (chartLM_hull _ _ _ _).2 (by
+      rw [hullVal_yHull83]
+      exact (hXL k).1 _ (T.chartX_xPt k p))
+  have hq : ∀ k p, ∃ q : ↥(T.lcol.ch k).H, (T.lcol.ch k).ε
+      (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k (T.xPt k p))) = P.E.skeleton q :=
+    fun k p => ((T.lcol.facts k).2.1 _).1 (hch k p)
+  choose q hq using hq
+  have hmono : ∀ k, StrictMono (q k) := fun k p p' hpp =>
+    ((T.lcol.facts k).2.2.1 _ _ _ _ (hq k p) (hq k p')).1 ((chartLtLM_hull _ _ _ _ _).2 (by
+      rw [hullVal_yHull83, hullVal_yHull83]
+      exact (hXL k).2.1 _ _
+        (((T.xcol.facts k).2.2.1 (T.xPt k p) (T.xPt k p') p p' (T.xPt_eps k p)
+          (T.xPt_eps k p')).1 hpp)))
+  refine ⟨fun k => OrderEmbedding.ofStrictMono (q k) (hmono k), hq, ?_⟩
+  intro k l e p
+  apply P.E.skeleton.injective
+  show P.E.skeleton (q l (T.xcol.h e p)) = P.E.skeleton (T.lcol.h e (q k p))
+  rw [← hq l, ← P.E.skeleton_natural, ← hq k p]
+  have h1 := (T.lcol.hnat e (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k (T.xPt k p))))
+  rw [← h1]
+  show _ = (T.lcol.ch l).ε (Hull83.hullMapEmb (L := LS83.pairLangM3 P.E Pr.n) (Prod.map e id)
+    (Hull83.tpPieceB_tp T.hc T.hcoh e) (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k (T.xPt k p))))
+  rw [yHull83_map, ← hnat, T.xPt_map]
+
 
 
 /-- The `L`-piece element whose chart image is the skeleton point `p`. -/
