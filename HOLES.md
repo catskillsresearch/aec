@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:33:35Z  
-**`sorry` tokens in `AEC/`:** 41 · 13 open · 50 blocked · 850 done + 24 provisional · 0 retired · 937 nodes.
+**Updated:** 2026-12-02T22:35:07Z  
+**`sorry` tokens in `AEC/`:** 40 · 12 open · 50 blocked · 851 done + 24 provisional · 0 retired · 937 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -33,7 +33,6 @@ _None._
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_83_ret_Xsort` | infra | Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element | `AEC/Section8/Lemma83ListStages.lean` |  |
-| `infra_83_ret_code` | infra | Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0) | `AEC/Section8/Lemma83ListStages.lean` |  |
 | `infra_83_ret_hull_eq` | infra | Lemma 8.3, 3g.13b: ret(base(e a) 0, m_sigma(yHull x')) = m_tau(yHull w) for a Y-piece element w of tau = sigma + a | `AEC/Section8/Lemma83ListStages.lean` |  |
 
 ## Paper results
@@ -372,6 +371,19 @@ _None._
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -591,19 +603,6 @@ _None._
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence` |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -942,8 +941,8 @@ _None._
 | open | `infra_83_ret_Xsort` | infra | Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element |  |
 | done | `infra_83_ret_admission` | infra | Lemma 8.3 (P.scheme): admission records that ret evaluates the Cor 6.16 retractions of the sample's marked pair (the Y∩X-sort half is tracked as infra_83_YX_meet) |  |
 | done | `infra_83_ret_avoid` | infra | Lemma 8.3, 3g.14: fewer than #I finite supports leave #I free indices |  |
-| open | `infra_83_ret_code` | infra | Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0) |  |
-| blocked | `infra_83_ret_core` | infra | Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I] | `infra_83_ret_Xsort`, `infra_83_ret_code`, `infra_83_ret_hull_eq` |
+| done | `infra_83_ret_code` | infra | Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0) |  |
+| blocked | `infra_83_ret_core` | infra | Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I] | `infra_83_ret_Xsort`, `infra_83_ret_hull_eq` |
 | done | `infra_83_ret_good_card_mu` | infra | For infinite μ and finite A ⊆ J, exactly μ codes fix F(A) pointwise and send F(Y) into F(J). |  |
 | done | `infra_83_ret_good_in` | infra | For infinite T ⊆ J and finite A, at least #T codes lie in T, fix F(A) pointwise and send F(Y) into F(J) (code-cover half of #I ≤ #{good i}) |  |
 | open | `infra_83_ret_hull_eq` | infra | Lemma 8.3, 3g.13b: ret(base(e a) 0, m_sigma(yHull x')) = m_tau(yHull w) for a Y-piece element w of tau = sigma + a |  |

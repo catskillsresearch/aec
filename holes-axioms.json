@@ -2571,7 +2571,6 @@
   ],
   "infra_83_ret_code": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3676,7 +3675,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T22:33:35Z",
+ "generated": "2026-12-02T22:35:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

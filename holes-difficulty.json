@@ -1391,18 +1391,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_83_ret_code": {
-  "score": 22,
-  "tier": "T2",
-  "tierName": "easy",
-  "reason": "Choice of codes by chart_X (hθ not needed: base slot 0 is chart X by homogeneity/witB) and code_bij.surjInv; injectivity from base_inj, e.injective. Needs chart X of base (e a) 0 from sd.col_eq/hom and hθ (or via the Stage2 gen and chartXM_emb as in hull_range). About 60 lines.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_ret_hull_eq": {
   "score": 40,
   "tier": "T3",

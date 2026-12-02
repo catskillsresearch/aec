@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:33:35Z",
+ "updated": "2026-12-02T22:35:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 850,
+ "sorryCount": 40,
+ "doneCount": 851,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 50,
   "provisional": 24,
-  "done": 850,
+  "done": 851,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 12,
   "provisional": 14,
-  "done": 784,
+  "done": 785,
   "retired": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 4,
    "T4": 2,
    "T5": 2
@@ -17748,20 +17748,19 @@
    "label": "Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "chart_X gives the X-chart position of base(e a) 0, code_bij gives the index, base_inj and injectivity of g, skeleton, e give injectivity.",
+   "detail": "Proved: codes from chart_X of base (e a) 0 (singleton hull match, thetaM_zero, chartXM_emb), code_bij.surjInv; injective by base_inj.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17814,7 +17813,6 @@
    ],
    "blockers": [
     "infra_83_ret_Xsort",
-    "infra_83_ret_code",
     "infra_83_ret_hull_eq"
    ],
    "difficulty": {
@@ -31699,7 +31697,6 @@
  ],
  "frontier": [
   "infra_83_ret_Xsort",
-  "infra_83_ret_code",
   "infra_83_ret_hull_eq"
  ],
  "columnCount": 46

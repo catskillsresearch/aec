@@ -471,7 +471,39 @@ theorem infra_83_ret_code (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
     (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I) :
     ∃ iA : I → sd.R.index, Function.Injective iA ∧
       ∀ a, P.E.map sd.emb (sd.code (iA a)) = sd.g (sd.base (s2.e a) 0) := by
-  sorry
+  classical
+  have hX : ∀ a, ∃ j, P.E.skeleton (sd.emb j) = sd.g (sd.base (s2.e a) 0) := by
+    intro a
+    let s : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n} :=
+      ⟨{a}, Finset.singleton_nonempty a, by simp only [Finset.card_singleton, arity83]; omega⟩
+    have h1 := s2.gen s (0, 0)
+    have hv : sd.base (s2.e a) 0 = s2.m s (Quotient.mk _ (Term.var (0, 0))) := by
+      rw [h1]
+      unfold Hull83.bundleOf
+      have hm := Finset.orderEmbOfFin_mem s.1 (Nat.succ_pred_eq_of_pos
+        (Finset.card_pos.mpr s.2.1)).symm (0 : Fin (s.1.card.pred + 1))
+      have : s.1.orderEmbOfFin (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr s.2.1)).symm 0 = a := by
+        exact Finset.mem_singleton.1 hm
+      simp only [this]
+    rw [hv]
+    refine (sd.chart_X _).1 ?_
+    refine (chartXM_emb P Pr (s2.m s) _).2 ?_
+    refine (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) _) _).1 ?_
+    show chartXM P.E Pr.n ((Hull83.witB T.hc s.1.card.pred).v (0, 0))
+    exact (thetaM_zero _ _ _).1 (Hull83.witB_realize T.hc T.hθ _ 0 0)
+  choose j hj using hX
+  refine ⟨fun a => Function.surjInv sd.code_bij.2 (P.E.skeleton (j a)), fun a b hab => ?_, fun a => ?_⟩
+  · have h1 : P.E.skeleton (j a) = P.E.skeleton (j b) := by
+      have := congrArg sd.code hab
+      simpa [Function.surjInv_eq sd.code_bij.2] using this
+    have h2 : sd.g (sd.base (s2.e a) 0) = sd.g (sd.base (s2.e b) 0) := by
+      rw [← hj a, ← hj b]
+      exact congrArg (fun q => P.E.skeleton (sd.emb q)) (by
+        have := P.E.skeleton.injective h1
+        rw [this])
+    have h3 := sd.base_inj 0 (sd.g.injective h2)
+    exact (s2.e.injective h3)
+  · rw [Function.surjInv_eq sd.code_bij.2, P.E.skeleton_natural, hj]
 
 /-- **(3g.13b) The retraction image is a hull element of the enlarged support (open).** Paper: "their
 representing positions were included in the partial matching". For `a ∉ σ` (`|σ| ≤ n + 1`) the sample
