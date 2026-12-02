@@ -3715,7 +3715,9 @@ def Template83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexS
     (∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (dX k a)) = (Hull83.witB hc k).v (a, 0)) ∧
     ColimitData83 P FX dX ∧
     ColimitData83 P (yPieces83 P Pr hc hcoh hY)
-      (fun _ a => Quotient.mk _ (FirstOrder.Language.Term.var (a, (1 : Fin 2))))
+      (fun _ a => Quotient.mk _ (FirstOrder.Language.Term.var (a, (1 : Fin 2)))) ∧
+    (∀ (n : ℕ) (κ : Cardinal.{u}),
+      Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ)
 
 set_option maxHeartbeats 1600000 in
 /-- **Template bundle with small pieces (proved).** `infra_83_pair_template_clauses` plus finite
@@ -3732,7 +3734,7 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))),
       Template83 P Pr X Y incl mk := by
-  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, hηr, hE, hstr, hnat, hvals, hXb, hYb, -⟩ :=
+  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, hηr, hE, hstr, hnat, hvals, hXb, hYb, hc3⟩ :=
     infra_83_pairMS3_joint P Pr
   have hXb' := hXb
   have hYb' := hYb
@@ -3749,7 +3751,7 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
     fun I _ _ hI i => ⟨PUnit.unit, eY I hI (b I i)⟩, c, hc, hcoh, hYs, FX, ηXY, dX,
     fun I _ _ hI _ => eX I hI, fun I _ _ hI _ => eY I hI, fun I _ _ hI v x => (hincl I hI).2 x,
     ?_, fun k => (infra_83_subLangPieces_card _ _ hc hcoh _ hYs k).trans
-      (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb'⟩
+      (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb', hc3⟩
   intro I J _ _ _ _ f hI hJ
   obtain ⟨onX, onY, h1, h2, h3, h4, h5⟩ := infra_83_value_arrow (X I hI).mem (Y I hI).mem
     (EM83.FinPieces.limit_spec _ J).1 (EM83.FinPieces.limit_spec _ J).1 (ηXY.limMap I)

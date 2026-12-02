@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T17:13:46Z",
+ "updated": "2026-12-02T17:15:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
  "doneCount": 797,
@@ -50,7 +50,7 @@
    "T5": 2
   },
   "blocked": {
-   "T1": 6,
+   "T1": 7,
    "T2": 3,
    "T3": 15,
    "T4": 16,
@@ -21948,7 +21948,19 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 4
+   "column": 4,
+   "difficulty": {
+    "score": 12,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "Statement is the paper's form; proved by instantiating fid_615_arbitrary_strip (no own sorry), waiting on it.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 1,
+     "unfinishedBlockers": 1,
+     "sorryAxInAxioms": true
+    }
+   }
   },
   {
    "id": "proposition_6_3",

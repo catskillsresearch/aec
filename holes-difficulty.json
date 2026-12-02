@@ -838,5 +838,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": true
   }
+ },
+ "proposition_6_15": {
+  "score": 12,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Statement is the paper's form; proved by instantiating fid_615_arbitrary_strip (no own sorry), waiting on it.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
  }
 }
