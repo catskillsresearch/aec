@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.Lemma83Stage3X
+public import AEC.Section8.XSortPieces83
 
 @[expose] public section
 
