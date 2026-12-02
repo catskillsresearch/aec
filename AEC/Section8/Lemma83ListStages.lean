@@ -505,6 +505,27 @@ theorem infra_83_ret_code (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
     exact (s2.e.injective h3)
   · rw [Function.surjInv_eq sd.code_bij.2, P.E.skeleton_natural, hj]
 
+/-- **The full-language match of a `Y`-piece element is its value in the sample (proved).** The match
+`m_σ` of the hull class of the `Y`-term `t` is the value of `t` at the sample bundle (Y-language of
+the sample), by `Stage2Data83.gen`. -/
+theorem infra_83_m_yHull_mk (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
+    (σ : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n})
+    (t : (LS83.pairLangM2 P.E Pr.n).Term (Fin (σ.1.card.pred + 1) × Fin 2)) :
+    s2.m σ (yHull83 P Pr T.hc T.hcoh T.hY _ (Quotient.mk _ t)) =
+      @Term.realize _ sd.N ((psiM P.E Pr.n).reduct sd.N) _
+        (fun p => Hull83.bundleOf (fun i => sd.base (s2.e i)) σ.1
+          (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr σ.2.1)).symm (p.1, p.2.castSucc)) t := by
+  have h1 : yHull83 P Pr T.hc T.hcoh T.hY _ (Quotient.mk _ t) =
+      Quotient.mk (Hull83.hullSetoid _) (((psiM P.E Pr.n).onTerm t).relabel
+        (Prod.map id (fun i : Fin 2 => i.castSucc))) := rfl
+  rw [h1, infra_83_hull_mk_realize, ← HomClass.realize_term, Term.realize_relabel]
+  letI := (psiM P.E Pr.n).reduct sd.N
+  rw [LHom.realize_onTerm]
+  congr 1
+  funext p
+  exact s2.gen σ (p.1, p.2.castSucc)
+
 /-- **(3g.13b) The retraction image is a hull element of the enlarged support (open).** Paper: "their
 representing positions were included in the partial matching". For `a ∉ σ` (`|σ| ≤ n + 1`) the sample
 value `ret (base (e a) 0, m_σ (yHull x'))` is the match `m_τ` of a `Y`-piece element `w` of
@@ -522,7 +543,39 @@ theorem infra_83_ret_hull_eq (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (
         sd.g (Structure.funMap (retM3 P.E Pr.n)
           ![sd.base (s2.e a) 0, s2.m (smallSup83 n σ (hσ.trans (Nat.le_succ _)))
             (yHull83 P Pr T.hc T.hcoh T.hY _ x')]) := by
-  sorry
+  classical
+  let τ : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n} :=
+    smallSup83 n ⟨insert a σ.1, Finset.insert_nonempty a σ.1⟩ hτ
+  let σ' : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n} :=
+    smallSup83 n σ (hσ.trans (Nat.le_succ _))
+  have hst : σ'.1 ⊆ τ.1 := Finset.subset_insert a σ.1
+  have hmem : a ∈ τ.1 := Finset.mem_insert_self a σ.1
+  obtain ⟨pos, hpos⟩ : ∃ pos : Fin ((insert a σ.1).card.pred + 1),
+      τ.1.orderEmbOfFin (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr τ.2.1)).symm pos = a := by
+    have : a ∈ Set.range (τ.1.orderEmbOfFin
+        (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr τ.2.1)).symm) := by
+      rw [Finset.range_orderEmbOfFin]; exact hmem
+    exact this
+  induction x' using Quotient.inductionOn with
+  | _ t =>
+    refine ⟨Quotient.mk _ (Term.func (Sum.inl (Sum.inl (Sum.inl (Sum.inr PUnit.unit))) :
+      (LS83.pairLangM2 P.E Pr.n).Functions 2)
+      ![Term.var (pos, 0), t.relabel (Prod.map (placeSucc hst σ'.2.1 τ.2.1) id)]), ?_⟩
+    rw [infra_83_m_yHull_mk T n sd I s2 τ, infra_83_m_yHull_mk T n sd I s2 σ' t]
+    show sd.g (Structure.funMap (retM3 P.E Pr.n) _) = sd.g (Structure.funMap (retM3 P.E Pr.n) _)
+    congr 2
+    funext i
+    fin_cases i
+    · show Hull83.bundleOf (fun i => sd.base (s2.e i)) τ.1 _ (pos, (0 : Fin 2).castSucc) = _
+      simp only [Hull83.bundleOf, hpos]
+      rfl
+    · show @Term.realize _ sd.N ((psiM P.E Pr.n).reduct sd.N) _ _
+        (t.relabel (Prod.map (placeSucc hst σ'.2.1 τ.2.1) id)) = _
+      rw [@Term.realize_relabel]
+      congr 1
+      funext p
+      exact infra_83_bundleOf_placeSucc (fun i => sd.base (s2.e i)) hst σ'.2.1 τ.2.1 _ _
+        (p.1, p.2.castSucc)
 
 /-- **(3g.13c) A `Y`-piece element matched into the `X`-copy is matched like an `X`-piece element
 (open).** Paper: "belong to the embedded `X_H`, because their representing positions were included in

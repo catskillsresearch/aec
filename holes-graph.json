@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:35:07Z",
+ "updated": "2026-12-02T22:37:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 851,
+ "sorryCount": 39,
+ "doneCount": 853,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 50,
   "provisional": 24,
-  "done": 851,
+  "done": 853,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 12,
   "provisional": 14,
-  "done": 785,
+  "done": 787,
   "retired": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 4,
+   "T3": 3,
    "T4": 2,
    "T5": 2
   },
@@ -15075,6 +15075,31 @@
    "blockers": []
   },
   {
+   "id": "infra_83_m_yHull_mk",
+   "label": "The hull match of a Y-piece class is the sample value of the Y-term at the bundle",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "m_sigma (yHull (mk t)) = realize t (bundle) via gen, realize_term, realize_onTerm.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "The hull match of a Y-piece class is the sample value of the Y-term at the bundle",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_83_map_unique_of_surj",
    "label": "Chart transition order embeddings h_e are unique (F(h₁)∘ε = F(h₂)∘ε, ε surjective ⇒ h₁ = h₂)",
    "section": 8,
@@ -17812,8 +17837,7 @@
     "infra_83_stage3_gY_hull"
    ],
    "blockers": [
-    "infra_83_ret_Xsort",
-    "infra_83_ret_hull_eq"
+    "infra_83_ret_Xsort"
    ],
    "difficulty": {
     "score": 16,
@@ -17884,25 +17908,25 @@
    "label": "Lemma 8.3, 3g.13b: ret(base(e a) 0, m_sigma(yHull x')) = m_tau(yHull w) for a Y-piece element w of tau = sigma + a",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "ret is in the Y-language; w = ret(generator (a,0), x' moved along sigma <= tau); Stage2Data83.gen/compat, yHull83_map.",
+   "detail": "Proved: w = ret(generator (pos,0), t moved along placeSucc); m_yHull_mk, bundleOf_placeSucc.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.13b: ret(base(e a) 0, m_sigma(yHull x')) = m_tau(yHull w) for a Y-piece element w of tau = sigma + a",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
    "deps": [
+    "infra_83_m_yHull_mk",
     "infra_83_stage3_gY_hull"
    ],
    "blockers": [],
@@ -31565,6 +31589,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_m_yHull_mk",
+   "to": "infra_83_ret_hull_eq",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -31696,8 +31725,7 @@
   }
  ],
  "frontier": [
-  "infra_83_ret_Xsort",
-  "infra_83_ret_hull_eq"
+  "infra_83_ret_Xsort"
  ],
  "columnCount": 46
 }

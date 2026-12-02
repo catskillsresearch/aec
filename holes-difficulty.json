@@ -1391,18 +1391,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_83_ret_hull_eq": {
-  "score": 40,
-  "tier": "T3",
-  "tierName": "moderate",
-  "reason": "Define w by funMap of ret in the Y-piece at tau; yHull is a pairLangM2-embedding (hullVal injective, hullVal_yHull83), m_tau commutes with funMap, m_tau gen = base (e a) 0 (gen, bundleOf, orderEmbOfFin), and m_sigma = m_tau o hullMapEmb (compat, yHull83_map). About 120 lines.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_ret_Xsort": {
   "score": 62,
   "tier": "T4",
