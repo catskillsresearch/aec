@@ -227,20 +227,22 @@ end Strip
 section Arbitrary
 
 /-- **Proposition 6.15 at the paper's strength** (`G = P.E`): insert into `J` an *arbitrary* fresh
-convex strip of size `µ` with countably many disjoint convex substrips, each of size `µ`
-(and padded, as the paper's order enlargements are: each substrip has a well-ordered subset of
-size `µ`), and call the result `A⁺ = P.E(J⁺)`.  Then every same-level extension of `A = P.E(J)`
+convex strip of size `µ` with countably many disjoint convex substrips, each of size `µ`, and call
+the result `A⁺ = P.E(J⁺)`.  No padding of the substrips is assumed: the paper's proof only uses that
+`G(S ∪ V)` is a level object "because `|V| = µ`" (p. 49).  Then every same-level extension of `A = P.E(J)`
 embeds strongly into `A⁺` over `A`.  `J⁺` is `J ⊔ strip`, with `J` order-embedded by `emb` and the
 strip a convex region disjoint from the image.  Open: needs the `MSeg` tower of `FreshStrip.lean`
-over an abstract strip (`infra_615_realize_at_cut` is already abstract). -/
+over an abstract strip.  `infra_615_realize_at_cut` is abstract in the base but asks for a copy of
+`lvlOrder μ` inside the fiber; for an arbitrary substrip the one-substrip step has to be redone as
+in the paper, by model saturation of `G(S ∪ V)` (every element of `G(S ∪ V)` is a term over positions
+of `S ∪ V`, so no placement lemma is needed). -/
 theorem fid_615_arbitrary_strip (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
     (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
     (strip : Set Jplus) (V : ℕ → Set Jplus)
     (hJplus : #Jplus = μ) (hstrip : IsConvexRegion strip) (hscard : #strip = μ)
-    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip ∧
-      ∃ S ⊆ V n, #S = μ ∧ S.WellFoundedOn (· < ·))
+    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip)
     (hVd : Pairwise (Function.onFun Disjoint V))
     (hcover : Set.range emb ∪ strip = Set.univ) (hdisj : Disjoint (Set.range emb) strip) :
     ∀ (B : Model K.τ) (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),

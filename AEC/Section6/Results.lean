@@ -711,7 +711,7 @@ theorem infra_615_terminal {K : AbstractElementaryClass.{u}} (P : SingleModelDat
 
 /-- **Proposition 6.15** (Universality of a fresh strip), `G = F = P.E`.  At a closed level, put
 `A = P.E(J)` and insert into `J` an arbitrary fresh convex strip of size `μ` with countably many
-disjoint convex (padded) substrips of size `μ`; call the result `A⁺ = P.E(J⁺)`.  Then every
+disjoint convex substrips of size `μ`; call the result `A⁺ = P.E(J⁺)`.  Then every
 same-level extension of `A` embeds strongly into `A⁺` over `A`.  The terminal specialization
 is `infra_615_terminal`, not this theorem. -/
 theorem proposition_6_15 {K : AbstractElementaryClass.{u}} (P : SingleModelData K) :
@@ -721,8 +721,7 @@ theorem proposition_6_15 {K : AbstractElementaryClass.{u}} (P : SingleModelData 
         ∀ (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
           (strip : Set Jplus) (V : ℕ → Set Jplus),
           #Jplus = μ → IsConvexRegion strip → #strip = μ →
-          (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip ∧
-            ∃ S ⊆ V n, #S = μ ∧ S.WellFoundedOn (· < ·)) →
+          (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) →
           Pairwise (Function.onFun Disjoint V) →
           Set.range emb ∪ strip = Set.univ → Disjoint (Set.range emb) strip →
           ∀ (B : Model K.τ)

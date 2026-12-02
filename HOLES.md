@@ -2,7 +2,7 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T17:15:01Z  
+**Updated:** 2026-12-02T17:21:00Z  
 **`sorry` tokens in `AEC/`:** 39 · 11 open · 44 blocked · 797 done + 22 provisional · 0 retired · 874 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -26,7 +26,7 @@ _None._
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
 | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams | `AEC/Section5/PresentationClause.lean` |  |
-| `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex padded level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) | `AEC/Section6/FreshStripGeneral.lean` |  |
+| `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) | `AEC/Section6/FreshStripGeneral.lean` |  |
 | `fid_67_general_package` | fid | fid_67_general_package | `AEC/Section7/Results.lean` |  |
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
@@ -244,7 +244,7 @@ _None._
 | done | `audit_free_from_vacuous` | audit | Audit: untied IsFreeFrom vacuous |  |
 | provisional | `corollary_6_16` | goal | Cor 6.16 | `proposition_6_15` |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
-| open | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex padded level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
+| open | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
 | open | `fid_67_general_package` | fid | fid_67_general_package |  |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
