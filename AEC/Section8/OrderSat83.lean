@@ -531,49 +531,79 @@ theorem extend_orderEmbedding_linear {κ : Cardinal.{u}} {J H : Type u} [LinearO
   obtain ⟨g, hg, hgf⟩ := extend_strictMono_linear hJ hH D f f.strictMono
   exact ⟨OrderEmbedding.ofStrictMono g hg, hgf⟩
 
-/-- **A genuine gap** `(A, Aᶜ)` of `J` (a Dedekind cut with neither a greatest element on the left nor
-a least element on the right): `A` is a nonempty lower set with no maximum and nonempty complement
-with no minimum.  Lemma 8.3 inserts the fresh convex strip at such a cut, so that the strip is
-adjacent to no element of `J`. -/
-def IsGap {J : Type u} [LinearOrder J] (A : Set J) : Prop :=
-  IsLowerSet A ∧ A.Nonempty ∧ Aᶜ.Nonempty ∧ (∀ a ∈ A, ∃ a' ∈ A, a < a') ∧
-    ∀ b ∈ Aᶜ, ∃ b' ∈ Aᶜ, b' < b
+/-- **A `ν`-gap** `(A, Aᶜ)` of `J`: a lower set `A` such that every set of fewer than `ν` points of `A`
+is bounded above in `A`, and every set of fewer than `ν` points of `Aᶜ` is bounded below in `Aᶜ`.  For
+`1 < ν` this is a *genuine gap*: `A` is nonempty without maximum and `Aᶜ` nonempty without minimum.
+Lemma 8.3 inserts the fresh convex strip at such a cut, so that the strip is adjacent to no element of
+`J`; the size `ν` (above the size of every partial match) is what lets the recursion of the proof
+extend the partial matches into `A` and `Aᶜ` separately ("In a recursion of at most `λ` steps, each
+next position specifies an order pattern over at most `λ` earlier positions"). -/
+def IsGap (ν : Cardinal.{u}) {J : Type u} [LinearOrder J] (A : Set J) : Prop :=
+  IsLowerSet A ∧ (∀ S : Set J, S ⊆ A → #S < ν → ∃ a ∈ A, ∀ s ∈ S, s < a) ∧
+    ∀ S : Set J, S ⊆ Aᶜ → #S < ν → ∃ b ∈ Aᶜ, ∀ s ∈ S, b < s
 
-/-- **A `κ`-order-saturated order with `ℵ₀ < κ` has a genuine gap.**  Take an increasing
-`ω`-sequence `a₀ < a₁ < …` (each step is a one-sided cut over a single point, realized by
-saturation); put `A` = the lower set it generates.  `A` has no maximum since the sequence increases;
-the cut `({aₙ}, ∅)` has size `ℵ₀ < κ` and is realized, so `Aᶜ` is nonempty; and for `b ∉ A` the cut
-`({aₙ}, {b})` is realized by some `x` with `aₙ < x < b` for all `n`, which is again outside `A`, so
-`Aᶜ` has no minimum.  No hypothesis beyond saturation is used. -/
-theorem infra_83_exists_gap {κ : Cardinal.{u}} (hκ : aleph0 < κ) {J : Type u} [LinearOrder J]
-    [Nonempty J] (hJ : OrderSaturated κ J) : ∃ A : Set J, IsGap A := by
-  have hsmall : ∀ S : Set J, #S ≤ aleph0 → #S < κ := fun S hS => hS.trans_lt hκ
-  have hstep : ∀ x : J, ∃ y : J, x < y := fun x => by
-    obtain ⟨y, hy, -⟩ := hJ {x} ∅ (by simpa using one_lt_aleph0.trans hκ) (by simpa using aleph0_pos.trans hκ)
-      (by simp)
-    exact ⟨y, hy x rfl⟩
-  choose nxt hnxt using hstep
-  let a : ℕ → J := fun n => Nat.rec (Classical.arbitrary J) (fun _ x => nxt x) n
-  have ha : ∀ n, a n < a (n + 1) := fun n => hnxt (a n)
-  have hmono : StrictMono a := strictMono_nat_of_lt_succ ha
-  have hrange : #(Set.range a) ≤ aleph0 := by
-    simpa using Cardinal.mk_range_le_lift (f := a)
-  set A : Set J := {x | ∃ n, x ≤ a n} with hA
-  have hAout : ∀ x, x ∉ A ↔ ∀ n, a n < x := fun x => by
+theorem IsGap.mono {ν ν' : Cardinal.{u}} (hle : ν ≤ ν') {J : Type u} [LinearOrder J] {A : Set J}
+    (h : IsGap ν' A) : IsGap ν A :=
+  ⟨h.1, fun S hS hc => h.2.1 S hS (hc.trans_le hle), fun S hS hc => h.2.2 S hS (hc.trans_le hle)⟩
+
+theorem IsGap.nonempty {ν : Cardinal.{u}} (hν : 0 < ν) {J : Type u} [LinearOrder J] {A : Set J}
+    (h : IsGap ν A) : A.Nonempty := by
+  obtain ⟨a, ha, -⟩ := h.2.1 ∅ (Set.empty_subset _) (by simpa using hν)
+  exact ⟨a, ha⟩
+
+theorem IsGap.compl_nonempty {ν : Cardinal.{u}} (hν : 0 < ν) {J : Type u} [LinearOrder J]
+    {A : Set J} (h : IsGap ν A) : Aᶜ.Nonempty := by
+  obtain ⟨a, ha, -⟩ := h.2.2 ∅ (Set.empty_subset _) (by simpa using hν)
+  exact ⟨a, ha⟩
+
+/-- **A `ν⁺`-order-saturated order has a `ν`-gap, for regular `ν`** (the genuine gap where Lemma 8.3
+inserts the strip).  Take a strictly increasing sequence `a : ν.ord.ToType → J` (the recursion of
+`extend_strictMono`, each step a cut over fewer than `ν` earlier points), and let `A` be the lower set
+it generates.  A set of fewer than `ν` points of `A` is bounded by some `a h₀`, since `ν` is regular
+(the index set has cofinality `ν`).  For fewer than `ν` points `S'` of `Aᶜ`, the cut
+`(range a, S')` has size at most `ν < ν⁺` and is realized by `x` with `a h < x < s'`; `x ∉ A` since the
+sequence has no last term.  Only saturation is used. -/
+theorem infra_83_exists_gap {ν : Cardinal.{u}} (hν : ν.IsRegular) {J : Type u} [LinearOrder J]
+    (hJ : OrderSaturated (Order.succ ν) J) : ∃ A : Set J, IsGap ν A := by
+  classical
+  have hν0 : ℵ₀ ≤ ν := hν.aleph0_le
+  have hsν : ν < Order.succ ν := Order.lt_succ_of_not_isMax (not_isMax ν)
+  haveI : WellFoundedLT ν.ord.ToType := inferInstance
+  obtain ⟨a, ha, -⟩ := extend_strictMono (κ := Order.succ ν) (hν0.trans hsν.le) hJ
+    (H := ν.ord.ToType) (by simpa using hsν) (∅ : Set ν.ord.ToType)
+    (fun d => (d.2.elim : J)) (fun x => x.2.elim)
+  have hcof : Order.cof ν.ord.ToType = ν := by
+    rw [Ordinal.cof_toType, hν.cof_ord]
+  have hbdd : ∀ S : Set ν.ord.ToType, #S < ν → ∃ h₀, ∀ s ∈ S, s < h₀ := by
+    intro S hS
+    by_contra hcon
+    push Not at hcon
+    have hcof' : IsCofinal S := fun x => by
+      obtain ⟨s, hs, hxs⟩ := hcon x
+      exact ⟨s, hs, hxs⟩
+    have := Order.cof_le hcof'
+    rw [hcof] at this
+    exact absurd this (not_le.2 hS)
+  set A : Set J := {x | ∃ h, x ≤ a h} with hA
+  have hAout : ∀ x, x ∉ A ↔ ∀ h, a h < x := fun x => by
     simp only [hA, Set.mem_ofPred_eq, not_exists, not_le]
-  refine ⟨A, ?_, ⟨a 0, 0, le_rfl⟩, ?_, ?_, ?_⟩
-  · intro x y hxy ⟨n, hy⟩
-    exact ⟨n, hxy.trans hy⟩
-  · obtain ⟨y, hy, -⟩ := hJ (Set.range a) ∅ (hsmall _ hrange) (by simpa using aleph0_pos.trans hκ)
-      (by simp)
-    exact ⟨y, (hAout y).2 fun n => hy _ ⟨n, rfl⟩⟩
-  · rintro x ⟨n, hn⟩
-    exact ⟨a (n + 1), ⟨n + 1, le_rfl⟩, hn.trans_lt (ha n)⟩
-  · intro b hb
-    have hb' := (hAout b).1 hb
-    obtain ⟨x, hx1, hx2⟩ := hJ (Set.range a) {b} (hsmall _ hrange) (by simpa using one_lt_aleph0.trans hκ)
-      (by rintro _ ⟨n, rfl⟩ _ rfl; exact hb' n)
-    exact ⟨x, (hAout x).2 fun n => hx1 _ ⟨n, rfl⟩, hx2 b rfl⟩
+  refine ⟨A, ?_, ?_, ?_⟩
+  · intro x y hxy ⟨h, hy⟩
+    exact ⟨h, hxy.trans hy⟩
+  · intro S hSA hS
+    choose h hh using fun s : S => hSA s.2
+    have hr : #(Set.range h) ≤ #S := Cardinal.mk_range_le
+    obtain ⟨h₀, hh₀⟩ := hbdd (Set.range h) (hr.trans_lt hS)
+    exact ⟨a h₀, ⟨h₀, le_rfl⟩, fun s hs =>
+      (hh ⟨s, hs⟩).trans_lt (ha (hh₀ _ ⟨⟨s, hs⟩, rfl⟩))⟩
+  · intro S hSA hS
+    have hrange : #(Set.range a) ≤ ν := by
+      simpa using Cardinal.mk_range_le (f := a)
+    obtain ⟨x, hx1, hx2⟩ := hJ (Set.range a) S (hrange.trans_lt hsν) (hS.trans hsν)
+      (by
+        rintro _ ⟨h, rfl⟩ s hs
+        exact (hAout s).1 (hSA hs) h)
+    refine ⟨x, (hAout x).2 fun h => hx1 _ ⟨h, rfl⟩, hx2⟩
 
 end OrderSat83
 end AEC

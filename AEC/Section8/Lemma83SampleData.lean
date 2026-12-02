@@ -104,7 +104,7 @@ structure SampleData83 (P : SingleModelData K)
   W_seq_mem : ∀ j, W_seq j ∈ W
   /-- The strip sits in a genuine gap of `J` (paper: "Insert into `J` a fresh convex strip"): a cut
   `(A, Aᶜ)` of `J`, `A` without maximum and `Aᶜ` without minimum, with `emb[A] < W < emb[Aᶜ]`. -/
-  W_gap : ∃ A : Set J, OrderSat83.IsGap A ∧
+  W_gap : ∃ A : Set J, OrderSat83.IsGap lam A ∧
     ∀ y ∈ W, (∀ a ∈ A, emb a < y) ∧ ∀ b, b ∉ A → y < emb b
   /-- The base order `Z` of the `Y`-chart (`Y_H ≃ F(Z_H)`) and the identification `ι : F(Z) ≅ M.Y`. -/
   Z : Type u

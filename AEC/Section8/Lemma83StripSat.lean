@@ -171,20 +171,22 @@ respective sample orders"): the base order `J` and the strip `W = J⁺ ∖ J` of
 carries an increasing copy `w : J ↪o J⁺` of `J` (Lemma 8.3: "take a long ordinal-indexed sequence
 bundling an increasing sequence in each order sort"; the sorts are `J`, `Z` and `W`, so `W` must
 contain increasing sequences indexed like those of `J`). The strip sits in a genuine gap of `J`
-(paper: "Insert into `J` a fresh convex strip"): there is a cut `(A, Aᶜ)` of `J`, `A` with no
-maximum and `Aᶜ` with no minimum, with `emb[A] < W < emb[Aᶜ]`. -/
+(paper: "Insert into `J` a fresh convex strip"): there is a `κ`-gap `(A, Aᶜ)` of `J` (`IsGap κ A`:
+every set of fewer than `κ` points of `A` is bounded in `A`, every such set of `Aᶜ` bounded below in
+`Aᶜ`; in particular `A` has no maximum and `Aᶜ` no minimum), with `emb[A] < W < emb[Aᶜ]`. -/
 def StripSat83 (κ : Cardinal.{u}) {J Jp : Type u} [LinearOrder J] [LinearOrder Jp]
     (emb : J ↪o Jp) : Prop :=
   OrderSat83.OrderSaturated κ J ∧ ∃ W : Set Jp, IsConvexRegion W ∧
     (∀ y, y ∈ Set.range emb ∨ y ∈ W) ∧ Disjoint (Set.range emb) W ∧
     OrderSat83.OrderSaturated κ W ∧ (∃ w : J ↪o Jp, ∀ j, w j ∈ W) ∧
-    ∃ A : Set J, OrderSat83.IsGap A ∧ ∀ y ∈ W, (∀ a ∈ A, emb a < y) ∧ ∀ b, b ∉ A → y < emb b
+    ∃ A : Set J, OrderSat83.IsGap κ A ∧ ∀ y ∈ W, (∀ a ∈ A, emb a < y) ∧ ∀ b, b ∉ A → y < emb b
 
 
 theorem StripSat83.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J Jp : Type u} [LinearOrder J]
     [LinearOrder Jp] {emb : J ↪o Jp} (h : StripSat83 κ' emb) : StripSat83 κ emb := by
   obtain ⟨hJ, W, hW, hcov, hdisj, hsat, hw⟩ := h
-  exact ⟨hJ.mono hle, W, hW, hcov, hdisj, hsat.mono hle, hw⟩
+  obtain ⟨hw, A, hA, hAW⟩ := hw
+  exact ⟨hJ.mono hle, W, hW, hcov, hdisj, hsat.mono hle, hw, A, hA.mono hle, hAW⟩
 
 section Strip
 
@@ -333,9 +335,9 @@ saturated strip of `infra_83_saturated_strip` (Proposition 6.15 in its presentat
 The enlarged order is `κ`-order-saturated, as is `W`. -/
 theorem infra_83_samples_saturated_strip (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {κ μ : Cardinal.{u}}
-    (hκ : ℵ₀ < κ) (hκμ : κ < μ) (hμ : μ ∈ infra_78_closedTail P ∩ infra_615_closed P)
+    (hκ : ℵ₀ ≤ κ) (hκμ : κ < μ) (hμ : μ ∈ infra_78_closedTail P ∩ infra_615_closed P)
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
-    (hsat : OrderSat83.OrderSaturated κ J)
+    (hsat2 : OrderSat83.OrderSaturated (Order.succ (Order.succ κ)) J)
     (W : Type u) [LinearOrder W] [Nonempty W] (hWsat : OrderSat83.OrderSaturated κ W)
     (hWd : DenselyOrdered W) (hWc : #W = μ) (hWp : ∃ S : Set W, #S = μ ∧ S.WellFoundedOn (· < ·))
     (ι : (ℕ ×ₗ lvlOrder μ) ↪o W) (V : ℕ → Set W)
@@ -350,7 +352,7 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
             ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier)) ∧
         ∃ (A : Set J) (W : Type u) (_ : LinearOrder W) (_ : Nonempty W)
           (emb : J ↪o GapSum J A W),
-          OrderSat83.IsGap A ∧
+          OrderSat83.IsGap κ A ∧
           OrderSat83.OrderSaturated κ W ∧ DenselyOrdered W ∧ #W = μ ∧
           (∃ S : Set W, #S = μ ∧ S.WellFoundedOn (· < ·)) ∧
           OrderSat83.OrderSaturated κ (GapSum J A W) ∧ #(GapSum J A W) = μ ∧
@@ -375,8 +377,14 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
   let φ := SMObject.ofModelEquiv (P.E.obj J) (P.hE J) hcJ
   have hsX : K.Strong φ.toEmbedding := strong_of_equiv K φ (P.hE J)
   have hcY : Model.card ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit) = μ := SMObject.card Y
-  obtain ⟨A, hAgap⟩ := OrderSat83.infra_83_exists_gap hκ hsat
-  obtain ⟨hAl, hAn, hBn, hAmax, hBmin⟩ := hAgap
+  have hsat : OrderSat83.OrderSaturated κ J :=
+    hsat2.mono ((Order.le_succ κ).trans (Order.le_succ _))
+  obtain ⟨A, hAgap'⟩ := OrderSat83.infra_83_exists_gap (Cardinal.isRegular_succ hκ) hsat2
+  have hAgap : OrderSat83.IsGap κ A := hAgap'.mono (Order.le_succ κ)
+  have hκ0 : (0 : Cardinal) < Order.succ κ := (aleph0_pos.trans_le hκ).trans (Order.lt_succ_of_not_isMax (not_isMax κ))
+  have hAl : IsLowerSet A := hAgap.1
+  have hAn : A.Nonempty := hAgap'.nonempty hκ0
+  have hBn : Aᶜ.Nonempty := hAgap'.compl_nonempty hκ0
   obtain ⟨emb, hembl, hembr, hemb⟩ := infra_615_gap_transfer P hμ.2 J hJ A hAl hAn hBn W ι
   obtain ⟨F, hF, hFi⟩ := hemb _ ((M.incl.onVertex PUnit.unit).comp φ.toEmbedding)
     ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
@@ -401,7 +409,7 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
       · refine ⟨OrderEmbedding.ofStrictMono (fun j => stripMid J A W (eJW j)) (fun a b h => ?_),
           fun j => ⟨eJW j, rfl⟩⟩
         exact (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr (eJW.strictMono h))
-      · refine ⟨A, ⟨hAl, hAn, hBn, hAmax, hBmin⟩, ?_⟩
+      · refine ⟨A, hAgap, ?_⟩
         rintro _ ⟨w, rfl⟩
         refine ⟨fun a ha => ?_, fun b hb => ?_⟩
         · rw [hembl a ha]
@@ -409,9 +417,9 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
         · rw [hembr b hb]
           exact (Sum.Lex.inr_lt_inr_iff).mpr (Sum.Lex.inl_lt_inr _ _)
   refine ⟨M, rfl, φ.toEmbedding, φ.bijective, hsX, fun Z _ _ hZ => ?_,
-    A, W, inferInstance, inferInstance, emb, ⟨hAl, hAn, hBn, hAmax, hBmin⟩, hWsat, hWd, hWc, hWp,
+    A, W, inferInstance, inferInstance, emb, hAgap, hWsat, hWd, hWc, hWp,
     infra_83_stripSum_of_saturated hsat hWsat hAl,
-    stripSum_card (hκ.le.trans hκμ.le) J A hJ W hWc, ⟨V, hV, hVd⟩, hSS, F, hF, hFi⟩
+    stripSum_card (hκ.trans hκμ.le) J A hJ W hWc, ⟨V, hV, hVd⟩, hSS, F, hF, hFi⟩
   have hcat' := SingleModelData.categorical (P := P) hμe
   exact hcat'.unique_model (P.E.obj Z) _ (P.hE Z) ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
     (SingleModelData.card_obj_eq hμe Z hZ) hcY
@@ -459,28 +467,28 @@ theorem infra_83_large_saturated_samples (P : SingleModelData K)
               (P.E.obj Jplus).carrier,
             K.Strong F ∧ (∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
             StripSat83 κ emb := by
-  -- the saturation used is `max κ ℵ₁ ≥ ℵ₁`, so that a genuine gap of `J` exists (`infra_83_exists_gap`)
-  set κ₁ : Cardinal.{u} := max κ (Order.succ ℵ₀) with hκ₁
-  have hκκ₁ : κ ≤ κ₁ := le_max_left _ _
-  have hκ₁0 : ℵ₀ < κ₁ := (Order.lt_succ_of_not_isMax (not_isMax ℵ₀)).trans_le (le_max_right _ _)
+  -- the saturation used is `κ⁺⁺`, so that a `κ`-gap of `J` exists (`infra_83_exists_gap`)
+  set κ₁ : Cardinal.{u} := Order.succ (Order.succ κ) with hκ₁
+  have hκκ₁ : κ ≤ κ₁ := (Order.le_succ κ).trans (Order.le_succ _)
+  have hκ₁0 : ℵ₀ ≤ κ₁ := hκ.trans hκκ₁
   obtain ⟨hle, h1, h2⟩ := infra_78_closedTower_sup_mem P (max θ (Order.succ κ))
   set μ := ⨆ n, infra_78_closedTower P (max θ (Order.succ κ)) n
   have hκμ : κ < μ :=
     (Order.lt_succ_of_not_isMax (not_isMax κ)).trans_le ((le_max_right _ _).trans hle)
   have hsl : μ.IsStrongLimit := h1.1.1.working.strongLimit
   have hκ₁μ : κ₁ < μ :=
-    max_lt hκμ (hsl.isSuccLimit.succ_lt ((hκ.trans_lt hκμ)))
+    hsl.isSuccLimit.succ_lt (hsl.isSuccLimit.succ_lt hκμ)
   obtain ⟨J, _, hne, hsat, hdense, hJ, hS, ι, V, hV, hVd, hVι⟩ :=
-    infra_83_saturated_strip hκ₁0.le hsl hκ₁μ
+    infra_83_saturated_strip hκ₁0 hsl hκ₁μ
   obtain ⟨M, hMμ, eX, hb, hs, hZ, A, W, _, _, emb, -, -, -, hWc, -, -, hJpc, ⟨V, hV, hVd⟩, hSS, F, hF,
-    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ₁0 hκ₁μ ⟨h1, h2⟩ J hJ hsat J hsat hdense hJ hS ι V hV hVd hVι
+    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ hκμ ⟨h1, h2⟩ J hJ hsat J (hsat.mono hκκ₁) hdense hJ hS ι V hV hVd hVι
       (OrderIso.refl J).toOrderEmbedding
   refine ⟨μ, (le_max_left _ _).trans hle, hκμ, ⟨h1, h2⟩, J, inferInstance, hne,
     hsat.mono hκκ₁, hdense, hJ,
     hS, M, hMμ, eX, hb, hs, hZ, GapSum J A W, inferInstance, inferInstance, emb,
     stripMid J A W '' Set.univ, fun n => stripMid J A W '' V n, hJpc,
     stripMid_convex J A W (fun _ _ _ _ _ _ _ => Set.mem_univ _), ?_, fun n => ⟨?_, ?_, ?_⟩, ?_,
-    F, hF, hFi, hSS.mono hκκ₁⟩
+    F, hF, hFi, hSS⟩
   · rw [Cardinal.mk_image_eq (stripMid_injective J A W), Cardinal.mk_univ]; exact hWc
   · exact stripMid_convex J A W (hV n).1
   · rw [Cardinal.mk_image_eq (stripMid_injective J A W)]; exact (hV n).2
