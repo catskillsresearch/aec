@@ -29,7 +29,7 @@ theorem infra_83_ret_samples (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     (θ : Cardinal.{u}) :
     ∃ μ : Cardinal.{u}, θ ≤ μ ∧ κ < μ ∧ μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧
-    ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J), OrderSat83.OrderSaturated κ J ∧ #J = μ ∧
+    ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J), OrderSat83.OrderSaturated κ J ∧ #J = μ ∧ (∃ S : Set J, #S = μ ∧ S.WellFoundedOn (· < ·)) ∧
     ∃ M : MarkedPair K oneVertexShape P.scheme Pr, M.μ = μ ∧
       ∃ eX : Language.Embedding K.τ (P.E.obj J).carrier
           ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier,
@@ -59,7 +59,7 @@ theorem infra_83_ret_samples (P : SingleModelData K)
             F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
         StripSat83 κ emb := by
   classical
-  obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, -, hJ, -, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb,
+  obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, -, hJ, hWO, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb,
     strip, -, -, hconv, hstrip, -, -, F, sF, hF, str, hred, hcl, hX, hY, hJpsat⟩ :=
     infra_83_ls_expanded_samples P Pr hκ θ
   have hM615 : M.μ ∈ infra_615_closed P := h8 ▸ h3.2
@@ -96,7 +96,7 @@ theorem infra_83_ret_samples (P : SingleModelData K)
     split_ifs
     · exact hXY (hev _ _)
     · exact ha
-  refine ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb, strip, hstrip,
+  refine ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, hWO, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb, strip, hstrip,
     hconv, F, sF, hF, R,
     code, str, g, codeE.bijective, hcl, hred, fun f x hx => LS83.retExp_closed str g hX hgX f x hx,
     fun f x hx => LS83.retExp_closed str g hY hgY f x hx, fun i y => ?_, hJpsat⟩
@@ -120,7 +120,7 @@ theorem infra_83_ret_coherent_colors (P : SingleModelData K)
       ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
         c m' hm' = Hull83.tpResB 3 f (c m hm) := by
   refine Hull83.tpB_coherent_colors fun κ => ?_
-  obtain ⟨μ, hθ, -, -, J, i1, i2, -, hJ, M, -, eX, -, -, hZ, Jplus, i3, i4, emb, strip, hstrip, -,
+  obtain ⟨μ, hθ, -, -, J, i1, i2, -, hJ, -, M, -, eX, -, -, hZ, Jplus, i3, i4, emb, strip, hstrip, -,
     F, -, -, R, code, str, g, -, hcl, -, -, -, -⟩ :=
     infra_83_ret_samples P Pr (κ := ℵ₀) le_rfl κ
   obtain ⟨ι⟩ := hZ J hJ

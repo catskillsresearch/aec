@@ -62,7 +62,7 @@ theorem infra_83_pair3_coherent_colors (P : SingleModelData K)
       ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
         c m' hm' = Hull83.tpResB 3 f (c m hm) := by
   refine Hull83.tpB_coherent_colors fun κ => ?_
-  obtain ⟨μ, hθ, -, -, J, i1, i2, -, hJ, M, -, eX, -, -, ι, Jplus, i3, i4, emb, strip, hstrip, -,
+  obtain ⟨μ, hθ, -, -, J, i1, i2, -, hJ, -, M, -, eX, -, -, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, -, -, s₀, hcl, -⟩ := infra_83_pair3_samples P Pr (κ := ℵ₀) le_rfl κ
   obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
   refine ⟨J, i1, (P.E.obj Jplus).carrier, @Language.sumStructure _ _ _

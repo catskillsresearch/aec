@@ -26,7 +26,7 @@ theorem infra_83_pair3_samples (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     (θ : Cardinal.{u}) :
     ∃ μ : Cardinal.{u}, θ ≤ μ ∧ κ < μ ∧ μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧
-    ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J), OrderSat83.OrderSaturated κ J ∧ #J = μ ∧
+    ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J), OrderSat83.OrderSaturated κ J ∧ #J = μ ∧ (∃ S : Set J, #S = μ ∧ S.WellFoundedOn (· < ·)) ∧
     ∃ M : MarkedPair K oneVertexShape P.scheme Pr, M.μ = μ ∧
       ∃ eX : Language.Embedding K.τ (P.E.obj J).carrier
           ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier,
@@ -73,11 +73,11 @@ theorem infra_83_pair3_samples (P : SingleModelData K)
               F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
           StripSat83 κ emb := by
   classical
-  obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb, strip, hs, hc,
+  obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, hWO, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb, strip, hs, hc,
     F, sF, hF, s₀, hcl, hred, hX, hY, hlab, hfull, hlabR, hret⟩ := infra_83_pair2_samples P Pr hκ θ
   obtain ⟨ι⟩ := hZ J hJ
   have hinj : Function.Injective (fun y => F (ι y)) := F.injective.comp ι.injective
-  refine ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, ι, Jplus, i3, i4, emb, strip, hs, hc,
+  refine ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, hWO, M, h8, eX, h9, sX, ι, Jplus, i3, i4, emb, strip, hs, hc,
     F, sF, hF, s₀, hcl, hred, hX, hlab, ?_, fun t => ?_, fun t => hfull t, hlabR, hret⟩
   · intro n f x hx
     rcases f with f | a

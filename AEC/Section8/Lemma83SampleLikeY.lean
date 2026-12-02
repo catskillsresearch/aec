@@ -276,7 +276,7 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
       ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
         (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm := by
   refine Hull83.tpB_coherent_colors_formula2 (thetaM P.E Pr.n) (rhoM P.E Pr.n) fun κ => ?_
-  obtain ⟨μ, hθ, hμ, -, J, i1, i2, -, hJ, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
+  obtain ⟨μ, hθ, hμ, -, J, i1, i2, -, hJ, -, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
   obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
@@ -462,14 +462,16 @@ theorem infra_83_ret_good_in (P : SingleModelData K)
   exact hi.2 ⟨x, hx, hne⟩
 
 /-- The stage-0 joint demand on the colors `c`: for every size, a sample of that size, admitted
-by `pairMAdmittedS3`, whose size is at most its saturation demand `retSatS3`, on which `c` is
-homogeneous at every arity. -/
+by `pairMAdmittedS3`, whose size is at most its saturation demand `retSatS3`, **with a well-ordered
+index set** (Lemma 8.3: a long ordinal-indexed sequence, so that the horizontal index set contains
+an order copy of every well-order `H` of smaller size), on which `c` is homogeneous at every
+arity. -/
 def S3JointDemand (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m) : Prop :=
   ∀ (n : ℕ) (κ : Cardinal.{u}),
     ∃ S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3),
       Hull83.TpSampleD (fun N _ => pairMAdmittedS3 P Pr N) (fun N _ => retSatS3 P Pr N) 3 S ∧
-        κ ≤ #S.α ∧ Hull83.Homog S n c
+        κ ≤ #S.α ∧ WellFoundedLT S.α ∧ Hull83.Homog S n c
 
 /-- **Coherent colors over ret-admitted samples, with the stage-0 saturation demand.**
 As `infra_83_pairMS3_coherent_colors`, with the samples additionally meeting the demand `retSatS3`
@@ -480,7 +482,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
     ∃ c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m,
       (∀ (n : ℕ) (κ : Cardinal.{u}), ∃ S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3),
         Hull83.TpSampleD (fun N _ => pairMAdmittedS3 P Pr N) (fun N _ => retSatS3 P Pr N) 3 S ∧
-          κ ≤ #S.α ∧ Hull83.Homog S n c) ∧
+          κ ≤ #S.α ∧ WellFoundedLT S.α ∧ Hull83.Homog S n c) ∧
       (∀ (n : ℕ) (κ : Cardinal.{u}),
         Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ) ∧
       (∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
@@ -491,7 +493,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm := by
   refine Hull83.tpB_coherent_colors_formula2_demand (fun N _ => retSatS3 P Pr N)
     (thetaM P.E Pr.n) (rhoM P.E Pr.n) fun κ => ?_
-  obtain ⟨μ, hθ, hμ, hμcl, J, i1, i2, -, hJ, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
+  obtain ⟨μ, hθ, hμ, hμcl, J, i1, i2, -, hJ, hWO, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := max κ ℵ₀) (le_max_right _ _) (max κ ℵ₀)
   obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
@@ -522,7 +524,9 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
   have hcardN : max κ ℵ₀ ≤ #(P.E.obj Jplus).carrier := by
     have h1 : #(P.E.obj J).carrier = μ := SingleModelData.card_obj_eq hμe J hJ
     exact hθ.trans (h1 ▸ Cardinal.mk_le_of_injective e₀.injective)
-  refine ⟨J, i1, (P.E.obj Jplus).carrier, str,
+  obtain ⟨H0, hH0, hH0wo⟩ := hWO
+  haveI hwf0 : WellFoundedLT ↥H0 := by exact hH0wo
+  refine ⟨↥H0, inferInstance, hwf0, (P.E.obj Jplus).carrier, str,
     ⟨⟨⟨hcl, J, Jplus, i1, i2, i3, i4, emb, Equiv.refl _, fun f x hx => hX f x hx,
       fun T _ hT => hchX T hT, fun x => Iff.rfl,
       fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
@@ -535,9 +539,10 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩, hQ.toRet⟩,
-    (hJ ▸ (le_max_left κ ℵ₀).trans hθ), (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
-    jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
-      (fun j => P.E.skeleton (e j).1), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
+    (by rw [show #↥H0 = μ from hH0]; exact (le_max_left κ ℵ₀).trans hθ),
+    (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
+    fun a => jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
+      (fun j => P.E.skeleton (e j).1) a.1, fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · intro k f x hx
     have hx' : ∀ i, x i ∈ Set.range F := fun i => by
       obtain ⟨y, hy⟩ := hx i
@@ -556,22 +561,23 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
     obtain ⟨j, rfl⟩ : ∃ j, P.E.skeleton (emb j) = x := hx
     exact hrF ⟨_, (hF (P.E.skeleton j)).trans (P.E.skeleton_natural emb j)⟩
   · fin_cases i
-    · exact P.E.skeleton.injective.comp emb.injective
-    · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
-    · exact P.E.skeleton.injective.comp (Subtype.val_injective.comp e.injective)
+    · exact (P.E.skeleton.injective.comp emb.injective).comp Subtype.val_injective
+    · exact (F.injective.comp (ι.injective.comp P.E.skeleton.injective)).comp Subtype.val_injective
+    · exact (P.E.skeleton.injective.comp (Subtype.val_injective.comp e.injective)).comp
+        Subtype.val_injective
   · fin_cases i
     · exact (thetaM_zero _ _ _).2
-        (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a) from ⟨a, rfl⟩)
+        (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a.1) from ⟨a.1, rfl⟩)
     · exact (thetaM_one _ _ _).2
-        (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a)) from ⟨a, rfl⟩)
+        (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a.1)) from ⟨a.1, rfl⟩)
     · simp [thetaM]
   · fin_cases i
     · exact (rhoM_zero _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) =
-        P.E.skeleton (emb a) ∧ P.E.skeleton (emb j') = P.E.skeleton (emb b) from
-        ⟨a, b, hab, rfl, rfl⟩)
+        P.E.skeleton (emb a.1) ∧ P.E.skeleton (emb j') = P.E.skeleton (emb b.1) from
+        ⟨a.1, b.1, hab, rfl, rfl⟩)
     · exact (rhoM_one _ _ _ _).2 (show ∃ z z', z < z' ∧ F (ι (P.E.skeleton z)) =
-        F (ι (P.E.skeleton a)) ∧ F (ι (P.E.skeleton z')) = F (ι (P.E.skeleton b)) from
-        ⟨a, b, hab, rfl, rfl⟩)
+        F (ι (P.E.skeleton a.1)) ∧ F (ι (P.E.skeleton z')) = F (ι (P.E.skeleton b.1)) from
+        ⟨a.1, b.1, hab, rfl, rfl⟩)
     · simp [rhoM]
 
 theorem StripSat83.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J Jp : Type u} [LinearOrder J]
@@ -601,13 +607,13 @@ theorem infra_83_S3_demand_saturated {P : SingleModelData K}
     {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m}
     (h : S3JointDemand P Pr c) (n : ℕ) (lam : Cardinal.{u}) :
     ∃ S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3),
-      Hull83.Homog S n c ∧ lam < #S.α ∧
+      Hull83.Homog S n c ∧ lam < #S.α ∧ WellFoundedLT S.α ∧
       ∃ (N : Type u) (inst : (LS83.pairLangM3 P.E Pr.n).Structure N), pairMAdmittedS3 P Pr N ∧
         ∃ base : S.α → Fin 3 → N, (∀ i, Function.Injective fun a => base a i) ∧
           (∀ (m : ℕ) (s : Finset S.α) (hs : s.card = m),
             S.col m s = Hull83.tpCode (Hull83.bundleOf base s hs)) ∧
           RetSampleLikeQ P Pr (StripSat83 lam) N := by
-  obtain ⟨S, ⟨N, inst, ⟨hP, hsat⟩, base, hinj, hcol⟩, hκ, hhom⟩ := h n (Order.succ lam)
+  obtain ⟨S, ⟨N, inst, ⟨hP, hsat⟩, base, hinj, hcol⟩, hκ, hwf, hhom⟩ := h n (Order.succ lam)
   have hlt : lam < #S.α := (Order.lt_succ_of_not_isMax (not_isMax lam)).trans_le hκ
   have hlt' : lam < retSatS3 P Pr N := hlt.trans_le hsat
   unfold retSatS3 at hlt'
@@ -616,7 +622,7 @@ theorem infra_83_S3_demand_saturated {P : SingleModelData K}
   · rw [he, csSup_empty] at hlt'
     exact absurd hlt' not_lt_bot
   · obtain ⟨κ', ⟨_, hR⟩, hlk⟩ := exists_lt_of_lt_csSup hne hlt'
-    exact ⟨S, hhom, hlt, N, inst, hP, base, hinj, hcol,
+    exact ⟨S, hhom, hlt, hwf, N, inst, hP, base, hinj, hcol,
       hR.mono fun emb he => he.mono hlk.le⟩
 
 

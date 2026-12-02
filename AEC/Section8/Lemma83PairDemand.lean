@@ -49,7 +49,7 @@ theorem infra_83_pairR4_colors_demand (P : SingleModelData K)
         c m' hm' = Hull83.tpResB 3 f (c m hm) := by
   classical
   refine Hull83.tpB_coherent_colors_demand _ fun κ => ?_
-  obtain ⟨μ, hθ, hκμ, -, J, i1, i2, hsat, hJ, M, -, eX, -, -, ι, Jplus, i3, i4, emb, strip, hstrip,
+  obtain ⟨μ, hθ, hκμ, -, J, i1, i2, hsat, hJ, -, M, -, eX, -, -, ι, Jplus, i3, i4, emb, strip, hstrip,
     -, F, -, -, s₀, hcl, -⟩ :=
     infra_83_pairR_samples P Pr (κ := max κ ℵ₀) (le_max_right _ _) κ
   obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)

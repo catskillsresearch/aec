@@ -204,18 +204,20 @@ theorem tpB_coherent_colors_formula2 {P : ∀ (M : Type u) [L.Structure M], Prop
 
 /-- **Coherent colors with formulas on coordinates and increasing pairs, under the joint size /
 saturation demand.** As `tpB_coherent_colors_formula2`, with the samples additionally meeting the
-demand `sat` at least their size. -/
+demand `sat` at least their size and having **well-ordered index sets** (Lemma 8.3: "take a long
+ordinal-indexed sequence"; the sample's horizontal index set must contain an order copy of the
+input well-order `H`, and thinning a well-order keeps it a well-order). -/
 theorem tpB_coherent_colors_formula2_demand {P : ∀ (M : Type u) [L.Structure M], Prop}
     (sat : ∀ (M : Type u) [L.Structure M], Cardinal.{u}) {r : ℕ}
     (θ : Fin r → L.Formula (Fin 1)) (ρ : Fin r → L.Formula (Fin 2))
-    (hlarge : ∀ κ : Cardinal.{u}, ∃ (α : Type u) (_ : LinearOrder α) (M : Type u)
+    (hlarge : ∀ κ : Cardinal.{u}, ∃ (α : Type u) (_ : LinearOrder α) (_ : WellFoundedLT α) (M : Type u)
       (_ : L.Structure M), P M ∧ κ ≤ #α ∧ κ ≤ sat M ∧
       ∃ base : α → Fin r → M, (∀ i, Function.Injective fun a => base a i) ∧
         (∀ a i, (θ i).Realize fun _ => base a i) ∧
         ∀ a b, a < b → ∀ i, (ρ i).Realize ![base a i, base b i]) :
     ∃ c : (m : ℕ) → 0 < m → TpColorB L r m,
       (∀ (n : ℕ) (κ : Cardinal.{u}), ∃ S : ColorSample (TpColorB L r),
-        TpSampleD P sat r S ∧ κ ≤ #S.α ∧ Homog S n c) ∧
+        TpSampleD P sat r S ∧ κ ≤ #S.α ∧ WellFoundedLT S.α ∧ Homog S n c) ∧
       (∀ (n : ℕ) (κ : Cardinal.{u}), Joint (TpSampleB P r) n c κ) ∧
       (∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
         c m' hm' = tpResB r f (c m hm)) ∧
@@ -232,30 +234,36 @@ theorem tpB_coherent_colors_formula2_demand {P : ∀ (M : Type u) [L.Structure M
       exact tpSampleBF2_reindex S _ hS
     obtain ⟨M, inst, ⟨hP, hs⟩, rest⟩ := h1
     exact ⟨M, inst, ⟨hP, (Cardinal.mk_set_le H).trans hs⟩, rest⟩
-  have hlarge' : ∀ κ : Cardinal.{u}, ∃ S, TpSampleBF2 (fun M _ => P M ∧ #S.α ≤ sat M) θ ρ S ∧
-      κ ≤ #S.α := by
+  have hlarge' : ∀ κ : Cardinal.{u}, ∃ S, (TpSampleBF2 (fun M _ => P M ∧ #S.α ≤ sat M) θ ρ S ∧
+      WellFoundedLT S.α) ∧ κ ≤ #S.α := by
     intro κ
-    obtain ⟨α, lin, M, inst, hP, hκ, hsat, base, hinj, hθ, hρ⟩ := hlarge κ
+    obtain ⟨α, lin, hwf, M, inst, hP, hκ, hsat, base, hinj, hθ, hρ⟩ := hlarge κ
     obtain ⟨H, hH⟩ := Cardinal.le_mk_iff_exists_set.mp hκ
     let base' : ↥H → Fin r → M := fun a => base a.1
     refine ⟨⟨↥H, fun m s => if h : s.card = m then tpCode (bundleOf base' s h) else ∅⟩,
-      ⟨M, inst, ⟨hP, ?_⟩, base', fun i => (hinj i).comp Subtype.val_injective,
-        fun a i => hθ a.1 i, fun a b hab i => hρ a.1 b.1 hab i, fun m s h => by simp [h]⟩, ?_⟩
+      ⟨⟨M, inst, ⟨hP, ?_⟩, base', fun i => (hinj i).comp Subtype.val_injective,
+        fun a i => hθ a.1 i, fun a b hab i => hρ a.1 b.1 hab i, fun m s h => by simp [h]⟩,
+        inferInstanceAs (WellFoundedLT ↥H)⟩, ?_⟩
     · show #↥H ≤ _
       rw [hH]; exact hsat
     · show κ ≤ #↥H
       rw [hH]
   have hres' : ∀ S (H : Set S.α),
-      TpSampleBF2 (fun M _ => P M ∧ #S.α ≤ sat M) θ ρ S →
-      TpSampleBF2 (fun M _ => P M ∧ #(S.restrict H).α ≤ sat M) θ ρ (S.restrict H) := hres
+      (TpSampleBF2 (fun M _ => P M ∧ #S.α ≤ sat M) θ ρ S ∧ WellFoundedLT S.α) →
+      (TpSampleBF2 (fun M _ => P M ∧ #(S.restrict H).α ≤ sat M) θ ρ (S.restrict H) ∧
+        WellFoundedLT (S.restrict H).α) :=
+    fun S H hS => ⟨hres S H hS.1, by
+      haveI := hS.2
+      exact inferInstanceAs (WellFoundedLT ↥H)⟩
   obtain ⟨c, hc⟩ := coherent_colors
-    (P := fun S => TpSampleBF2 (fun M _ => P M ∧ #S.α ≤ sat M) θ ρ S) hres' hlarge'
+    (P := fun S => TpSampleBF2 (fun M _ => P M ∧ #S.α ≤ sat M) θ ρ S ∧ WellFoundedLT S.α)
+    hres' hlarge'
   have hD : ∀ (n : ℕ) (κ : Cardinal.{u}), ∃ S : ColorSample (TpColorB L r),
-      TpSampleD P sat r S ∧ κ ≤ #S.α ∧ Homog S n c := fun n κ => by
-    obtain ⟨S, ⟨M, inst, hP, base, hinj, -, -, hcol⟩, hκ, hhom⟩ := hc n κ
-    exact ⟨S, ⟨M, inst, hP, base, hinj, hcol⟩, hκ, hhom⟩
+      TpSampleD P sat r S ∧ κ ≤ #S.α ∧ WellFoundedLT S.α ∧ Homog S n c := fun n κ => by
+    obtain ⟨S, ⟨⟨M, inst, hP, base, hinj, -, -, hcol⟩, hwf⟩, hκ, hhom⟩ := hc n κ
+    exact ⟨S, ⟨M, inst, hP, base, hinj, hcol⟩, hκ, hwf, hhom⟩
   have hcB : ∀ (n : ℕ) (κ : Cardinal.{u}), Joint (TpSampleB P r) n c κ := fun n κ => by
-    obtain ⟨S, hS, hκ, hhom⟩ := hD n κ
+    obtain ⟨S, hS, hκ, -, hhom⟩ := hD n κ
     exact ⟨S, tpSampleB_mono (fun M _ h => h.1) hS, hκ, hhom⟩
   have hsample : ∀ (m : ℕ) (hm : 0 < m), ∃ (S : ColorSample (TpColorB L r)) (M : Type u)
       (_ : L.Structure M) (base : S.α → Fin r → M) (s : Finset S.α) (hs : s.card = m),
@@ -263,7 +271,7 @@ theorem tpB_coherent_colors_formula2_demand {P : ∀ (M : Type u) [L.Structure M
       (∀ a b, a < b → ∀ i, (ρ i).Realize ![base a i, base b i]) ∧
       c m hm = tpCode (bundleOf base s hs) := by
     intro m hm
-    obtain ⟨S, ⟨M, inst, hP, base, hinj, hθ, hρ, hcol⟩, hκ, hhom⟩ := hc m (m : Cardinal.{u})
+    obtain ⟨S, ⟨⟨M, inst, hP, base, hinj, hθ, hρ, hcol⟩, -⟩, hκ, hhom⟩ := hc m (m : Cardinal.{u})
     obtain ⟨s, hs⟩ : ∃ s : Finset S.α, s.card = m := by
       obtain ⟨t, ht⟩ := Cardinal.le_mk_iff_exists_set.mp hκ
       have hfin : t.Finite :=

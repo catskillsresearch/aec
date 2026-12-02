@@ -39,6 +39,8 @@ structure SampleData83 (P : SingleModelData K)
   S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3)
   hom : Hull83.Homog S q c
   size : lam < #S.α
+  /-- The horizontal index set is a well-order (a long ordinal-indexed sequence). -/
+  wf : WellFoundedLT S.α
   N : Type u
   [str : (LS83.pairLangM3 P.E Pr.n).Structure N]
   adm : pairMAdmittedS3 P Pr N
@@ -140,6 +142,21 @@ theorem lam_le_mu (sd : SampleData83 P Pr c q lam) : lam ≤ sd.M.μ := by
     exact Cardinal.mk_le_of_injective sd.eX.injective
   exact h1.trans (h2.trans h3)
 
+/-- **The horizontal index set contains an order copy of every well-order of size at most `lam`**
+(Lemma 8.3: "with a horizontal index set containing an order copy of `H`"): `S.α` is a well-order
+of size above `lam`, hence of order type at least the initial ordinal of `#S.α`, which exceeds the
+order type of any well-order of size at most `lam`. -/
+theorem orderCopy (sd : SampleData83 P Pr c q lam) (H : Type u) [LinearOrder H]
+    [WellFoundedLT H] (hH : #H ≤ lam) : Nonempty (H ↪o sd.S.α) := by
+  haveI := sd.wf
+  have h1 : Ordinal.type (α := H) (· < ·) < (#sd.S.α).ord := by
+    rw [Cardinal.lt_ord, Ordinal.card_type]
+    exact hH.trans_lt sd.size
+  have h2 : (#sd.S.α).ord ≤ Ordinal.type (α := sd.S.α) (· < ·) := by
+    simpa using Cardinal.ord_card_le (Ordinal.type (α := sd.S.α) (· < ·))
+  obtain ⟨f⟩ := Ordinal.type_le_iff'.1 (h1.le.trans h2)
+  exact ⟨RelEmbedding.orderEmbeddingOfLTEmbedding f⟩
+
 end SampleData83
 
 /-- **Stage 0 of `infra_83_bounded_list_match` (proved from the stage-0 demand).** Paper (Lemma 8.3,
@@ -153,10 +170,10 @@ theorem infra_83_stage0_sample (P : SingleModelData K)
     {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m}
     (h : S3JointDemand P Pr c) (q : ℕ) (lam : Cardinal.{u}) :
     Nonempty (SampleData83 P Pr c q lam) := by
-  obtain ⟨S, hhom, hlt, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
+  obtain ⟨S, hhom, hlt, hwf, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
     a10, a11, a12, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs⟩⟩ := hR
-  exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
+  exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt hwf N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
     code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 acl W hWc hWcov hWdisj hJ hWs⟩
 
 end AEC
