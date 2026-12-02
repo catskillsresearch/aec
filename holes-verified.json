@@ -815,6 +815,8 @@
   "infra_83_ret_code",
   "infra_83_m_yHull_mk",
   "infra_83_ret_hull_eq",
-  "infra_83_reindex"
+  "infra_83_reindex",
+  "infra_83_yHullSet_closed",
+  "infra_83_yHullSet_chart_ne"
  ]
 }

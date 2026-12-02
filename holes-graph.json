@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:39:53Z",
+ "updated": "2026-12-02T22:41:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 854,
+ "sorryCount": 39,
+ "doneCount": 856,
  "counts": {
-  "open": 13,
+  "open": 11,
   "blocked": 51,
   "provisional": 24,
-  "done": 854,
+  "done": 856,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 11,
   "blocked": 13,
   "provisional": 14,
-  "done": 788,
+  "done": 790,
   "retired": 0
  },
  "legend": {
@@ -43,8 +43,8 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
-   "T2": 4,
+   "T1": 1,
+   "T2": 3,
    "T3": 4,
    "T4": 1,
    "T5": 2
@@ -17732,9 +17732,7 @@
     "infra_83_yHullSet_closed"
    ],
    "blockers": [
-    "infra_83_yHullSet_chart",
-    "infra_83_yHullSet_chart_ne",
-    "infra_83_yHullSet_closed"
+    "infra_83_yHullSet_chart"
    ],
    "difficulty": {
     "score": 14,
@@ -20314,7 +20312,7 @@
    "label": "Lemma 8.3, 3g.13c.2: the hull set meets the X-chart",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Generator (0,0): witB_realize, thetaM_zero, chartXM_emb, chart_X.",
    "path": "main",
@@ -20322,12 +20320,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.13c.2: the hull set meets the X-chart",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20353,7 +20350,7 @@
    "label": "Lemma 8.3, 3g.13c.1: g[m_tau[Y-piece hull]] is closed under the X-language",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Y-piece closed under the Y-language, which contains pairLangR; m_tau commutes (m_yHull_mk).",
    "path": "main",
@@ -20361,12 +20358,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.13c.1: g[m_tau[Y-piece hull]] is closed under the X-language",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -31909,9 +31905,7 @@
   }
  ],
  "frontier": [
-  "infra_83_yHullSet_chart",
-  "infra_83_yHullSet_chart_ne",
-  "infra_83_yHullSet_closed"
+  "infra_83_yHullSet_chart"
  ],
  "columnCount": 47
 }

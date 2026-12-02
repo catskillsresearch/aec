@@ -2940,13 +2940,11 @@
   ],
   "infra_83_yHullSet_chart_ne": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_yHullSet_closed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3702,7 +3700,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T22:39:52Z",
+ "generated": "2026-12-02T22:41:32Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

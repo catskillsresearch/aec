@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:39:53Z  
-**`sorry` tokens in `AEC/`:** 41 · 13 open · 51 blocked · 854 done + 24 provisional · 0 retired · 942 nodes.
+**Updated:** 2026-12-02T22:41:33Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 51 blocked · 856 done + 24 provisional · 0 retired · 942 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -33,8 +33,6 @@ _None._
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_83_yHullSet_chart` | infra | Lemma 8.3, 3g.13c.3: a chart-X point of the hull set is a matched position e0(JHinj_tau p) | `AEC/Section8/Lemma83ListStages.lean` |  |
-| `infra_83_yHullSet_chart_ne` | infra | Lemma 8.3, 3g.13c.2: the hull set meets the X-chart | `AEC/Section8/Lemma83ListStages.lean` |  |
-| `infra_83_yHullSet_closed` | infra | Lemma 8.3, 3g.13c.1: g[m_tau[Y-piece hull]] is closed under the X-language | `AEC/Section8/Lemma83ListStages.lean` |  |
 
 ## Paper results
 
@@ -941,7 +939,7 @@ _None._
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
 | done | `infra_83_retSample_Y_link` | infra | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) |  |
-| blocked | `infra_83_ret_Xsort` | infra | Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element | `infra_83_yHullSet_chart`, `infra_83_yHullSet_chart_ne`, `infra_83_yHullSet_closed` |
+| blocked | `infra_83_ret_Xsort` | infra | Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element | `infra_83_yHullSet_chart` |
 | done | `infra_83_ret_admission` | infra | Lemma 8.3 (P.scheme): admission records that ret evaluates the Cor 6.16 retractions of the sample's marked pair (the Y∩X-sort half is tracked as infra_83_YX_meet) |  |
 | done | `infra_83_ret_avoid` | infra | Lemma 8.3, 3g.14: fewer than #I finite supports leave #I free indices |  |
 | done | `infra_83_ret_code` | infra | Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0) |  |
@@ -1037,8 +1035,8 @@ _None._
 | done | `infra_83_wellOrder_into_saturated` | infra | Well-orders of size < kappa embed into kappa-order-saturated orders |  |
 | done | `infra_83_witness_strong` | infra | List-based tower, strongness: a Galois match (b,s) ~ (b',s') over X gives one strong amalgam (galois_common); hence for a strong witness submodel W of Y inside the list s, a -> s'(phi a) is a strong embedding W -> N (factor through the amalgam + coherence) |  |
 | open | `infra_83_yHullSet_chart` | infra | Lemma 8.3, 3g.13c.3: a chart-X point of the hull set is a matched position e0(JHinj_tau p) |  |
-| open | `infra_83_yHullSet_chart_ne` | infra | Lemma 8.3, 3g.13c.2: the hull set meets the X-chart |  |
-| open | `infra_83_yHullSet_closed` | infra | Lemma 8.3, 3g.13c.1: g[m_tau[Y-piece hull]] is closed under the X-language |  |
+| done | `infra_83_yHullSet_chart_ne` | infra | Lemma 8.3, 3g.13c.2: the hull set meets the X-chart |  |
+| done | `infra_83_yHullSet_closed` | infra | Lemma 8.3, 3g.13c.1: g[m_tau[Y-piece hull]] is closed under the X-language |  |
 | done | `infra_84_C_tests_single` | infra | Lemma 8.4 for P.scheme: tests from C alone, uniform k(sigma) |  |
 | done | `infra_84_UA_tests_single` | infra | Lemma 8.4 (P.scheme): joint tests whose C-part lies in A, uniform bound |  |
 | blocked | `infra_84_U_part_bound` | infra | Lemma 8.4 (P.scheme): uniform bound on the U-part of joint tests (natural layout (8)) | `infra_84_layout_amalgam` |

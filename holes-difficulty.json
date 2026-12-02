@@ -1403,30 +1403,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_83_yHullSet_closed": {
-  "score": 26,
-  "tier": "T2",
-  "tierName": "easy",
-  "reason": "Choose representing terms of the inputs (Quotient.exists_rep), form func (inl f) ts, apply m_yHull_mk, realize_onTerm; funMap of inl f is xFun f. About 50 lines.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
- "infra_83_yHullSet_chart_ne": {
-  "score": 12,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "As the generator case of hull_range / ret_code. About 30 lines.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_yHullSet_chart": {
   "score": 42,
   "tier": "T3",

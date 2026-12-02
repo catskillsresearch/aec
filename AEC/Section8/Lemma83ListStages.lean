@@ -593,7 +593,23 @@ theorem infra_83_yHullSet_closed (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 
     ∀ {k} (f : (LS83.pairLangR P.E).Functions k) (x : Fin k → sd.N),
       (∀ i, sd.g (x i) ∈ yHullSet83 T n sd I s2 τ hτ) →
         sd.g (xFun P.E Pr.n f x) ∈ yHullSet83 T n sd I s2 τ hτ := by
-  sorry
+  classical
+  intro k' f x hx
+  choose z hz using hx
+  have hz' : ∀ i, s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ (z i)) = x i :=
+    fun i => sd.g.injective (hz i)
+  choose t ht using fun i => Quotient.exists_rep (z i)
+  refine ⟨Quotient.mk _ (Term.func (Sum.inl f : (LS83.pairLangM2 P.E Pr.n).Functions k') t), ?_⟩
+  show sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ (Quotient.mk _ _))) = _
+  rw [infra_83_m_yHull_mk T n sd I s2 (smallSup83 n τ hτ)]
+  congr 1
+  change Structure.funMap (L := LS83.pairLangM3 P.E Pr.n) ((psiM P.E Pr.n).onFunction (Sum.inl f))
+    (fun i => @Term.realize _ sd.N ((psiM P.E Pr.n).reduct sd.N) _ _ (t i)) =
+    Structure.funMap (L := LS83.pairLangM3 P.E Pr.n)
+      (((psiM P.E Pr.n).comp (chiM P.E Pr.n)).onFunction f) x
+  congr 1
+  funext i
+  rw [← infra_83_m_yHull_mk T n sd I s2 (smallSup83 n τ hτ), ht i, hz' i]
 
 /-- **(3g.13c.2) The hull set meets the `X`-chart (open).** A chart-`X` point of the hull: the generator
 `(0, 0)` (`hθ`, `chartXM_emb`, `chart_X`). -/
@@ -601,7 +617,18 @@ theorem infra_83_yHullSet_chart_ne (n : ℕ) (sd : SampleData83 P Pr T.c (arity8
     (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I) (τ : OCol83.Idx I)
     (hτ : τ.1.card ≤ n + 2) :
     ∃ j : sd.J, P.E.skeleton (sd.emb j) ∈ yHullSet83 T n sd I s2 τ hτ := by
-  sorry
+  classical
+  let k := τ.1.card.pred
+  have hX : chartXM P.E Pr.n (s2.m (smallSup83 n τ hτ)
+      (Quotient.mk _ (Term.var ((0 : Fin (k + 1)), (0 : Fin 3))))) := by
+    refine (chartXM_emb P Pr (s2.m (smallSup83 n τ hτ)) _).2 ?_
+    refine (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) _) _).1 ?_
+    show chartXM P.E Pr.n ((Hull83.witB T.hc k).v (0, 0))
+    exact (thetaM_zero _ _ _).1 (Hull83.witB_realize T.hc T.hθ k 0 0)
+  obtain ⟨j, hj⟩ := (sd.chart_X _).1 hX
+  refine ⟨j, Quotient.mk _ (Term.var ((0 : Fin (k + 1)), (0 : Fin 2))), ?_⟩
+  rw [hj]
+  rfl
 
 /-- **(3g.13c.3) The chart of the hull set consists of matched positions (open).** Paper: "their
 representing positions were included in the partial matching". A chart-`X` point of the sample lying in
