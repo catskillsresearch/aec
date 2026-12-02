@@ -2092,7 +2092,6 @@
   ],
   "infra_83_kapL_compat": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3502,7 +3501,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T20:21:06Z",
+ "generated": "2026-12-02T20:21:53Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

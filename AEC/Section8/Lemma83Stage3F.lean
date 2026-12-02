@@ -156,6 +156,25 @@ theorem infra_83_kapL_strictMono (s2 : Stage2Data83 T n sd I)
   rw [← e1, ← e2]
   exact hjj
 
+theorem Template83Data.lPt_map (k l : ℕ) (e : Fin (k + 1) ↪o Fin (l + 1))
+    (p : ↥(T.lcol.ch k).H) :
+    T.lPt l (T.lcol.h e p) = (LPieces83 P Pr T.hc T.hcoh T.hL).map e (T.lPt k p) := by
+  apply (T.lcol.ch l).ε.injective
+  refine (T.lPt_eps l _).trans ?_
+  refine Eq.trans ?_ (T.lcol.hnat e (T.lPt k p)).symm
+  rw [T.lPt_eps, P.E.skeleton_natural]
+
+theorem Stage2Data83.valNL_compat (s2 : Stage2Data83 T n sd I)
+    {s t : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n}} (h : s.1 ⊆ t.1)
+    (p : ↥(T.lcol.ch s.1.card.pred).H) :
+    Stage2Data83.valNL T sd s2 t (T.lcol.h (placeSucc h s.2.1 t.2.1) p) =
+      Stage2Data83.valNL T sd s2 s p := by
+  have hc := congrArg (fun f => f (T.lPt s.1.card.pred p)) (s2.compat h)
+  simp only [Language.Embedding.comp_apply] at hc
+  unfold Stage2Data83.valNL
+  rw [T.lPt_map, ← hc]
+  rfl
+
 /-- **(3f.3) `κ^L_s` is compatible along `s ⊆ t` (open).** From the stage-2 `compat` and the
 naturality `T.lcol.hnat` of the `L`-charts. -/
 theorem infra_83_kapL_compat (s2 : Stage2Data83 T n sd I)
@@ -163,7 +182,8 @@ theorem infra_83_kapL_compat (s2 : Stage2Data83 T n sd I)
     (p : ↥(T.lcol.ch s.1.card.pred).H) :
     Stage2Data83.kapL T sd s2 t (T.lcol.h (placeSucc h s.2.1 t.2.1) p) =
       Stage2Data83.kapL T sd s2 s p := by
-  sorry
+  apply P.E.skeleton.injective
+  rw [Stage2Data83.kapL_spec, Stage2Data83.kapL_spec, Stage2Data83.valNL_compat]
 
 /-- **(3f.4) `κ^L_s` extends the `X`-match (open).** On the image of the `X`-chart orders,
 `κ^L_s (ι p) = emb (κ_s p)`: the sample identifies the chart-`X` points of `N` with the chart-`L`
