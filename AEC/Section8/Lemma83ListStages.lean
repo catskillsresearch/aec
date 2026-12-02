@@ -110,10 +110,9 @@ read off the hull match of stage 2 (arity `q`: `PieceSupport83`), the partial or
 (`infra_83_gY_strong_of_FZ`), the range clause by `infra_83_hull_image_closed` (`Y` closed under the
 `Y`-language), and `X_H = F(J_H)` from `ColimitData83` for `ψ`.
 
-**Not fillable in the present colors.** The paper's positions live in `J_H + W_H` with
-`L_H = F(J_H + W_H)`; the Lean colors record the orders of the `J`- and `Z`-charts only, and the
-template has no chart data for the `L`-pieces. See `HOLES-NOTES.md` ("Stage 3 analysis") for the
-gaps and the sub-stub plan (3a)-(3g). -/
+**Status.** The colors, samples and `L`-colimit data are in place (sub-plan (3a)-(3e), (3d) filled);
+what remains is (3f)/(3g). They need the `X ⊆ Y ⊆ L` link recorded in the `S2` class and a joint
+extension of `J_H` and `W_H`; see `HOLES-NOTES.md` ("3f/3g analysis"). -/
 theorem infra_83_stage3_matched_piece (n : ℕ)
     (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
