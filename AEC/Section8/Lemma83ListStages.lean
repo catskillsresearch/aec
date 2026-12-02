@@ -178,7 +178,21 @@ theorem infra_83_stage3_G (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
     (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
     (sj : Stage3jData83 T n sd I s2) :
     Nonempty (Stage3GData83 T n sd I hI D Piece s1 s2 sj) := by
-  sorry
+  obtain ⟨ψ, hψs, hψ⟩ := infra_83_stage3_psi T I hI
+  obtain ⟨ψY, hψYs, hψY⟩ := infra_83_stage3_psiY T n sd I hI D Piece s1 s2 sj ψ hψ
+  refine ⟨⟨ψ, (P.E.map sj.eL).comp ψY, hψs, ?_, fun x => ?_, fun x => ?_⟩⟩
+  · exact infra_83_gY_strong_of_FZ P.E (A := (P.scheme.asSystem hI s1.Yu).obj PUnit.unit) ψY
+      hψYs sj.eL _ (fun y => rfl)
+  · exact infra_83_stage3_gY_range T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup s1 s2 sj
+      ψY x
+  · show P.E.map sj.eL (ψY (s1.inclu.onVertex PUnit.unit x)) = _
+    rw [hψY]
+    have h1 := congrArg (fun φ => φ (ψ x)) (P.E.map_comp sj.ιI sj.eL)
+    have h2 := congrArg (fun φ => φ (ψ x)) (P.E.map_comp sj.e0 sd.emb)
+    simp only [Language.Embedding.comp_apply] at h1 h2
+    have hs : sj.ιI.trans sj.eL = sj.e0.trans sd.emb := by
+      ext y; exact sj.hsq y
+    rw [← h1, ← h2, hs]
 
 /-- **(3g) The actual tuple and the retained retractions (open).** Paper: "The specified positions
 match those representing an actual tuple `u_* ∈ Y` and its images under the corresponding actual
