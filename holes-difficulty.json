@@ -227,30 +227,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_83_all_dominated": {
-  "score": 12,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry; waits on arity_removal.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 10,
-   "unfinishedBlockers": 1,
-   "sorryAxInAxioms": false
-  }
- },
- "infra_83_hull_extraction": {
-  "score": 12,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry; waits on template_from_colors.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 3,
-   "unfinishedBlockers": 1,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_84_layout_amalgam": {
   "score": 12,
   "tier": "T1",
@@ -259,30 +235,6 @@
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 36,
-   "unfinishedBlockers": 1,
-   "sorryAxInAxioms": false
-  }
- },
- "infra_83_arity_removal": {
-  "score": 14,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry (Lemma83TupleDominated.lean, 548 lines); waits on pair_values_small.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 45,
-   "unfinishedBlockers": 1,
-   "sorryAxInAxioms": false
-  }
- },
- "infra_83_bounded_arity_free": {
-  "score": 14,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry; waits on bounded_list_match.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 42,
    "unfinishedBlockers": 1,
    "sorryAxInAxioms": false
   }
@@ -308,18 +260,6 @@
    "statementTokens": null,
    "hardDeclaredDeps": 22,
    "unfinishedBlockers": 1,
-   "sorryAxInAxioms": false
-  }
- },
- "infra_83_template_from_colors": {
-  "score": 15,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry (HullExtract83.lean); re-check against pairMS3 interface after the redesign.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 26,
-   "unfinishedBlockers": 2,
    "sorryAxInAxioms": false
   }
  },

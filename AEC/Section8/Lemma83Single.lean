@@ -14,7 +14,7 @@ pair at a level is isomorphic to a value of this template of that size."
 Proved here for `P.scheme`: the doubled template, the values, the same-size order arrows, and
 every pair isomorphic to a value. The cross-level order arrows come from `infra_82_pair_extend_mixed` (Theorem 7.9 mixed
 primeness), giving the cycle-95 statement `infra_83_lemma_8_3_weak_single` (weaker than the English; the
-faithful `infra_83_lemma_8_3_full_single` is open).
+faithful `infra_83_lemma_8_3_full_single` is in `Lemma83PieceMatch`).
 -/
 
 universe u
@@ -186,7 +186,7 @@ theorem infra_82_pair_extend_mixed (P : SingleModelData K)
 cycle-95 restatement, which is weaker than the English (audit `infra_83_template_presents_pair`,
 cycle 101): clause (1) only gives per-vertex isomorphisms unrelated to the pair's inclusion and
 marks, and clause (2) gives some marked arrow, not `F^b(f)`. The faithful statement is
-`Lemma83Conclusion` (`infra_83_lemma_8_3_full_single`, open). The cycle-95
+`Lemma83Conclusion` (`infra_83_lemma_8_3_full_single`, in `Lemma83PieceMatch`). The cycle-95
 `lemma_8_3` conclusion for `W := P.scheme` with `F^b = infra_83_doubledTemplate P.template`:
 values on well-orders of tail size, marked arrows from order embeddings (same size by
 `infra_82_pair_extend_same_level`, larger size by `infra_82_pair_extend_mixed`), and every marked
@@ -278,18 +278,5 @@ theorem infra_83_clause3_single (P : SingleModelData K)
   obtain ⟨e, he⟩ := infra_83_arrow_of_equiv M.X (val _ hI).X E
   obtain ⟨arr, harr, hbij⟩ := infra_82_iso_any P Pr M (val _ hI) e he trivial
   exact ⟨arr, fun v => harr ▸ he v, hbij⟩
-
-/-- **Lemma 8.3 for the Prop 5.6 scheme, faithful form (open).** The restated
-`Lemma83Conclusion` (cycle 101, matching the English: the template values are the marked pairs,
-edge and marks included; order embeddings give the marked arrows `F^b(f)`; every marked pair is
-isomorphic as a marked pair to the value of its size) for `W := P.scheme`. English (Lemma 8.3):
-"There is a fixed set-sized finitary term template F^b such that, on a further class of
-sufficiently closed eligible levels, its values on well-orders are objects of C^b. Order
-embeddings give the componentwise arrows of Definition 8.1, also between such levels. Every marked
-pair at a level is isomorphic to a value of this template of that size." -/
-theorem infra_83_lemma_8_3_full_single (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
-    Lemma83Conclusion P.scheme Pr := by
-  sorry
 
 end AEC

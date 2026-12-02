@@ -4518,17 +4518,13 @@ variable {K : AbstractElementaryClass.{u}}
 open FirstOrder.Language
 
 set_option maxHeartbeats 6400000 in
-/-- **`full_single` from realization + template-side piece data for the nested lists (proved
-reduction).** As `infra_83_full_single_of_template_list_piece_arrows`, with each piece arrow
-supplied by `infra_83_one_match_of_piece` from template-side piece data (as in
-`infra_83_marked_of_piece_data`, now for `c = nestedList n`): a marked sample pair `N` at a closed
-level `≥ #I` with strong surjective `eX : F(J) → N.X`, strong `F : N.Y → F(Jp)` over `emb`, a
-Cor 6.16 family with bijective codes evaluated by `G`; a piece `X_I ≤ Y_u ≤ Y_I` holding a
-preimage `d` of `(mk_I, nestedList n)` whose mark part is at positions `m`; strong
-`ψ : X_I → F(J₀)` with `e₀ : J₀ ↪o J`; strong `gY : Y_u → F(Jp)` inside `F[N.Y]` agreeing with
-`F(emb) ∘ F(e₀) ∘ ψ` on `X_I`; an `L₀`-reading `mY` of `gY` with `ret` read as `G`; the sort
-intersection; and `gY ∘ m = F ∘ markY`. -/
-theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
+/-- **Template-side piece data for the nested lists (the content of `infra_83_bounded_list_match`).**
+The hypothesis of `infra_83_full_single_of_template_list_piece_data`, named: for every template
+bundle, a realization of the template mark at closed tail levels together with, for each piece system
+and nested-list index `n`, a marked sample pair `N` and the template-side piece data of the nested
+list `(mk_I, nestedList n)` (piece `X_I ≤ Y_u ≤ Y_I`, strong maps `ψ`, `gY`, the pair-language
+reading `mY` with `ret` read as `G`, the sort intersection, and the mark reading). -/
+def ListPieceData83 (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         P.scheme.Object #I hI)
@@ -4536,9 +4532,8 @@ theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
         SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
           (P.scheme.asSystem hI (Y I hI)))
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
-    (hT : Template83 P Pr X Y incl mk) :
-      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))) : Prop :=
+      ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
           (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P),
           (∃ realEq : ULift.{u} (Fin Pr.n) ≃ (Pr.assign hI.2.1 (X I hI.2.1)).idx,
             SameGaloisType (asTuple (incl I hI.2.1) trivial
@@ -4597,9 +4592,32 @@ theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
               (∀ s, j.mapOcc (d s) = seqJoint
                 (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)
                 (fun k => (Y I hI.2.1).occ k.1) s) ∧
-              (∀ a, d (Sum.inl a) = ⟨PUnit.unit, m a.down⟩)) →
+              (∀ a, d (Sum.inl a) = ⟨PUnit.unit, m a.down⟩)
+
+/-- **`full_single` from realization + template-side piece data for the nested lists (proved
+reduction).** As `infra_83_full_single_of_template_list_piece_arrows`, with each piece arrow
+supplied by `infra_83_one_match_of_piece` from template-side piece data (as in
+`infra_83_marked_of_piece_data`, now for `c = nestedList n`): a marked sample pair `N` at a closed
+level `≥ #I` with strong surjective `eX : F(J) → N.X`, strong `F : N.Y → F(Jp)` over `emb`, a
+Cor 6.16 family with bijective codes evaluated by `G`; a piece `X_I ≤ Y_u ≤ Y_I` holding a
+preimage `d` of `(mk_I, nestedList n)` whose mark part is at positions `m`; strong
+`ψ : X_I → F(J₀)` with `e₀ : J₀ ↪o J`; strong `gY : Y_u → F(Jp)` inside `F[N.Y]` agreeing with
+`F(emb) ∘ F(e₀) ∘ ψ` on `X_I`; an `L₀`-reading `mY` of `gY` with `ret` read as `G`; the sort
+intersection; and `gY ∘ m = F ∘ markY`. -/
+theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        P.scheme.Object #I hI)
+      (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
+          (P.scheme.asSystem hI (Y I hI)))
+      (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
+    (hT : Template83 P Pr X Y incl mk) :
+      ListPieceData83 P Pr X Y incl mk →
       Lemma83Conclusion P.scheme Pr := by
   intro hS
+  unfold ListPieceData83 at hS
   refine infra_83_full_single_of_template_list_piece_arrows P Pr X Y incl mk hT (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
   intro D Piece hDm hDc hDk hPm hPk hPS hPc n
   obtain ⟨N, hlC, hlT, hνl, J, Jp, J0, i1, i2, i3, i4, i5, i6, emb, eX, F, R, code, G, Yu, ψ, e0,
@@ -4610,6 +4628,45 @@ theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
   refine ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hsq, hjd, fun a => ?_, hcount d⟩
   rw [hdm]
   exact hτ a
+end
+
+section
+variable {K : AbstractElementaryClass.{u}}
+
+/-- **Lemma 8.3, bounded lists (open; the only remaining sorry of the Lemma 8.3 chain).** Paper
+(proof of Lemma 8.3, "Bounded horizontal arity" and "Removing the arity restriction"): for the
+template bundle of `infra_83_pair_template_clauses_small`, the nested lists of a piece system of
+`Y_I` over `X_I` carry template-side piece data matched into a marked sample pair
+(`ListPieceData83`): the piece `X_I ≤ Y_u ≤ Y_I`, the strong maps `ψ`, `gY`, the pair-language
+reading of the piece, the sort intersection and the mark reading. -/
+theorem infra_83_bounded_list_match (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        P.scheme.Object #I hI)
+    (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
+        (P.scheme.asSystem hI (Y I hI)))
+    (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
+    (hT : Template83 P Pr X Y incl mk) : ListPieceData83 P Pr X Y incl mk := by
+  sorry
+
+/-- **Lemma 8.3 for the Prop 5.6 scheme, faithful form.** The restated `Lemma83Conclusion`
+(matching the English: the template values are the marked pairs, edge and marks included; order
+embeddings give the marked arrows `F^b(f)`; every marked pair is isomorphic as a marked pair to the
+value of its size) for `W := P.scheme`. English (Lemma 8.3): "There is a fixed set-sized finitary
+term template F^b such that, on a further class of sufficiently closed eligible levels, its values
+on well-orders are objects of C^b. Order embeddings give the componentwise arrows of Definition 8.1,
+also between such levels. Every marked pair at a level is isomorphic to a value of this template of
+that size." Proved from the template bundle (`infra_83_pair_template_clauses_small`) and the
+bounded-list piece data (`infra_83_bounded_list_match`) via
+`infra_83_full_single_of_template_list_piece_data`. -/
+theorem infra_83_lemma_8_3_full_single (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    Lemma83Conclusion P.scheme Pr := by
+  obtain ⟨X, Y, incl, mk, hT⟩ := infra_83_pair_template_clauses_small P Pr
+  exact infra_83_full_single_of_template_list_piece_data P Pr X Y incl mk hT
+    (infra_83_bounded_list_match P Pr X Y incl mk hT)
 end
 
 end AEC

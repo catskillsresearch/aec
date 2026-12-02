@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-02T16:21:33Z",
+ "updated": "2026-12-02T16:27:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
  "doneCount": 827,
  "counts": {
-  "open": 12,
-  "blocked": 46,
+  "open": 10,
+  "blocked": 43,
   "provisional": 2,
   "done": 827,
   "retired": 0
@@ -18,8 +18,8 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 12,
-  "blocked": 9,
+  "open": 10,
+  "blocked": 6,
   "provisional": 0,
   "done": 753,
   "retired": 0
@@ -43,14 +43,14 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 4,
+   "T1": 2,
    "T2": 3,
    "T3": 3,
    "T4": 1,
    "T5": 1
   },
   "blocked": {
-   "T1": 9,
+   "T1": 6,
    "T2": 3,
    "T3": 15,
    "T4": 16,
@@ -231,7 +231,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 27
   },
   {
    "id": "claim_11_11",
@@ -274,7 +274,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 28
   },
   {
    "id": "claim_11_12",
@@ -319,7 +319,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 29
   },
   {
    "id": "claim_11_13",
@@ -364,7 +364,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 30
   },
   {
    "id": "corollary_10_10",
@@ -408,7 +408,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 24
   },
   {
    "id": "corollary_14_4",
@@ -451,7 +451,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 38
   },
   {
    "id": "corollary_6_16",
@@ -550,7 +550,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "exists_split",
@@ -607,7 +607,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 18
   },
   {
    "id": "fid_106_freelift",
@@ -639,7 +639,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 20
+   "column": 19
   },
   {
    "id": "fid_108_clause3",
@@ -671,7 +671,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22
+   "column": 21
   },
   {
    "id": "fid_46_packaging",
@@ -722,7 +722,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "fid_52_presentation_clause",
@@ -775,7 +775,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -867,7 +867,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "fid_91_free_products",
@@ -899,7 +899,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "fid_93_def91_iterated",
@@ -931,7 +931,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_10_product_axioms",
@@ -9922,7 +9922,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -10975,129 +10975,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_all_dominated",
-   "label": "Lemma 8.3 proof (P.scheme): Y_H all-dominated over X_H + b (Lemma 7.6 isolation + Prop 7.5 constructive primeness, removing the arity restriction)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83Single.lean",
-   "status": "blocked",
-   "blocker": null,
-   "detail": "Cycle 101 split ('The actual sample pair is all-dominated' / 'Removing the arity restriction'). | Cycle 109: all-domination pulls back to sub-objects containing the mark (infra_83_dominated_pull) and transports along onto arrows (infra_83_dominated_push). | Cycle 109: reduced (infra_83_dominated_of_realizes_onto) to: values realize the prescribed type + the prime-pair arrow Y'' -> Y_I over X_I sending the mark to mk_I is onto. | Cycle 109 caveat: the onto-prime-arrow route (infra_83_dominated_of_realizes_onto') may not apply (non-onto self-embeddings over X+b); direct domination is the primary route. | Cycle 110: Lemma 7.6 step done for same-level pair arrows (infra_83_dominated_descend_pair). Remaining: (7) tied-free lifts (Lemma 6.11 majority with retraction images), a same-level pair arrow from the value into an all-dominated pair, and the arity-removal recursion (Prop 7.5). | Cycle 110: reduced (infra_83_dominated_of_retraction_pair) to a same-level pair arrow from the value into an all-dominated sample pair whose Cor 6.16 retractions send the value's Y into its X. Remaining: building that arrow from colors + order saturation (the paper's partial-match extension), or the tuple-wise variant + Prop 7.5 arity removal. | Cycle 110: cross-level form done (infra_83_dominated_of_retraction_pair_mixed). Remaining: the pair arrow value -> actual sample (paper: partial matches from homogeneous colors extended by sample order saturation) with the samples' Cor 6.16 retractions mapping the value's Y into its X (paper only needs it for tested tuples + Prop 7.5 recursion). | Cycles 162-167: all-domination from tuple retraction images only (infra_83_dominated_of_tuple_retractions, infra_83_descent_of_tuple_retractions, infra_83_dominated_of_matched_tuples, infra_83_dominated_of_marked_matches). Arity removal (Prop 7.5 / nested lists) is not needed for the bounded-c definition of AllDominated once matches exist for every bounded c; remaining input is infra_83_bounded_list_match. | Cycle 174 CORRECTION: the cycle-169 note that 'the Prop 7.5 arity-removal step is not needed' is wrong as a route claim. infra_83_marked_of_marked_matches needs a match for EVERY bounded c, but a sample homogeneous only at bounded arity matches only lists whose entries have bounded horizontal width; general c (entries of unbounded width) need the arity removal, tracked as infra_83_arity_removal.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof (P.scheme): Y_H all-dominated over X_H + b (Lemma 7.6 isolation + Prop 7.5 constructive primeness, removing the arity restriction)",
-   "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_83_arity_removal",
-    "infra_83_descent_of_tuple_retractions",
-    "infra_83_dominated_of_marked_matches",
-    "infra_83_dominated_of_matched_tuples",
-    "infra_83_dominated_of_realizes_onto",
-    "infra_83_dominated_of_retraction_pair",
-    "infra_83_dominated_of_retraction_pair_mixed",
-    "infra_83_dominated_of_tuple_retractions",
-    "infra_83_isolation_descend_pair",
-    "infra_83_ret_admission"
-   ],
-   "blockers": [
-    "infra_83_arity_removal"
-   ],
-   "difficulty": {
-    "score": 12,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry; waits on arity_removal.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 10,
-     "unfinishedBlockers": 1,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 2
-  },
-  {
-   "id": "infra_83_arity_removal",
-   "label": "Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull).",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83TupleDominated.lean",
-   "status": "open",
-   "blocker": null,
-   "detail": "Open (cycle 174 correction). | Cycles 207-208: domination localized (proved): infra_83_dominated_of_local_arrows (per-c arrows into isolating pairs at the same level) and infra_83_dominated_of_piece_isolation (isolation of tp(d/X) on a piece X <= Y_u <= Y holding a preimage of (b, c); pieces exist by infra_83_piece_with_tuple). Remaining: the isolation on the piece for entries of unbounded width (Prop 7.5 constructive primeness over nested bounded-width lists). | Cycles 209, 211-212: marked from pieces (infra_83_marked_of_pieces); the prescribed-type clause and relative isolation are local to pieces holding the list (infra_83_realizes_piece_iff, infra_83_relIso_piece_iff). So arity removal may be done on the LS piece of X_I + (b, c) (infra_83_piece_for_list). | Cycles 220-229: reduced to constructive primeness of Y_I over X_I; proved dominated <-> primeness (global tail and pointwise at closed levels). Remaining: primeness via paper's nested bounded-width lists + Prop 7.5(1). | Cycles 236-249 (07:03-07:25): union/chain gluing (arrow_of_cover, _substructure_cover, _chain(_seq), _model_chain(_seq)); dominated-chain primeness (arrow_of_dominated_chain(_inv), template_arrow_of_chain(_inv)); Prop 7.5(1) from isolation along ONE chosen tower (embed_of_tower 172a82d), all-domination from it (dominated_of_tower_at 67b6f95) and from sample matches of the tower stages (dominated_of_tower_matches_at ef9eae1). CAVEAT for next tip: tower stages are small strong submodels; at countable cofinality their sizes tend to mu, so their entries have UNBOUNDED width and a bounded-arity sample cannot match them directly. Next: a list-based tower (infra_75_place on bounded-width lists s_n, map defined elementwise, embedding via Galois equality of finite sublists) or a sample homogeneity argument covering the stage lists. | Cycles 250-251: dominated_of_small_pieces_at (2d7a411) and dominated_iff_small_pieces_at (12f18ed): at closed levels all-domination of the template mark is EXACTLY isolation (relative to the mark, over X_I) of (b, M) for every small strong M <= Y_I holding b. Next tip unchanged: get that isolation although such M have entries of unbounded width (list-based tower via infra_75_place on bounded-width lists, or a homogeneity argument for small strong pieces). | Cycles 253-268 (list-based tower): proved embed_of_lists/dominated_of_lists_at, nested_lists, dominated_of_bounded_lists_at, full_single_of_bounded_lists (Lemma 8.3 <= realization + isolation of nested bounded-width lists), and template piece data: range_pieces, finPieces_pieces, pieces_transport, template_list_data, hull_card_le(_finite), subLangPieces_card, pair_values_small (#FY.obj k <= ls K), eligible_list_data. Remaining: (1) wire pair_values_small's FY/eY into the X,Y of full_single_of_bounded_lists (template clauses from pair_values_small); (2) isolation of (mark, nestedList n) over X_I via isolation_of_matched_tuple: X-part by F(order embedding J_I+W_n -> sample), list part by bounded-arity (<= n) colour matches; (3) realization of the template mark. | Cycles 269-270: pair_template_clauses_small (FY pieces <= ls K, Y_I ≅ FY.limit I) and full_single_of_template_lists: Lemma 8.3 now reduces to realization of the template mark + isolation of (mark, nestedList n) for template piece systems; piece/exhaustion data discharged.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull).",
-   "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_83_arrow_of_chain",
-    "infra_83_arrow_of_chain_seq",
-    "infra_83_arrow_of_cover",
-    "infra_83_arrow_of_dominated_chain",
-    "infra_83_arrow_of_dominated_chain_inv",
-    "infra_83_arrow_of_model_chain",
-    "infra_83_arrow_of_model_chain_seq",
-    "infra_83_arrow_of_substructure_cover",
-    "infra_83_dominated_iff_pieces",
-    "infra_83_dominated_iff_primeness",
-    "infra_83_dominated_iff_primeness_at",
-    "infra_83_dominated_iff_small_pieces_at",
-    "infra_83_dominated_of_bounded_lists_at",
-    "infra_83_dominated_of_lists_at",
-    "infra_83_dominated_of_local_arrows",
-    "infra_83_dominated_of_piece_isolation",
-    "infra_83_dominated_of_primeness",
-    "infra_83_dominated_of_primeness_at",
-    "infra_83_dominated_of_small_pieces_at",
-    "infra_83_dominated_of_tower_at",
-    "infra_83_dominated_of_tower_matches_at",
-    "infra_83_dominated_reindex",
-    "infra_83_eligible_list_data",
-    "infra_83_embed_of_lists",
-    "infra_83_embed_of_tower",
-    "infra_83_finPieces_pieces",
-    "infra_83_hull_card_le",
-    "infra_83_hull_card_le_finite",
-    "infra_83_list_realizations",
-    "infra_83_marked_iff_pieces",
-    "infra_83_marked_of_pieces",
-    "infra_83_nested_lists",
-    "infra_83_pair_template_clauses_small",
-    "infra_83_pair_values_small",
-    "infra_83_pieces_transport",
-    "infra_83_range_pieces",
-    "infra_83_realizes_piece_iff",
-    "infra_83_realizes_reindex",
-    "infra_83_relIso_piece_iff",
-    "infra_83_subLangPieces_card",
-    "infra_83_template_arrow_of_chain",
-    "infra_83_template_arrow_of_chain_inv",
-    "infra_83_template_arrow_of_dominated",
-    "infra_83_template_list_data",
-    "infra_83_witness_strong"
-   ],
-   "blockers": [],
-   "difficulty": {
-    "score": 14,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry (Lemma83TupleDominated.lean, 548 lines); waits on pair_values_small.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 45,
-     "unfinishedBlockers": 1,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 1
-  },
-  {
    "id": "infra_83_arrow_of_chain",
    "label": "Recursion-and-union skeleton of the nested-list arity removal: if M is the union of an increasing chain of strong substructures A n and every strong g : A n -> N extends to a strong g' : A (n+1) -> N, then any strong g0 : A 0 -> N extends to a strong f : M -> N",
    "section": 8,
@@ -11298,90 +11175,13 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_bounded_arity_free",
-   "label": "Lemma 8.3 proof (P.scheme): bounded horizontal arity - the mark of Y_H realizes p_{X_H} and tp(u*/X) is the free extension of tp(u/X_H) (7), via retractions and Lemma 6.11",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83Single.lean",
-   "status": "blocked",
-   "blocker": null,
-   "detail": "Cycle 101 split ('Bounded horizontal arity'). | Cycle 109: reduced (infra_83_marked_of_sub) to embedding the template value Y_I over X_I into a Lemma 8.2(1) marked pair over X_I with b_I going to its mark. | Cycle 109: realizes descends along pair arrows across levels (infra_83_realizes_descend); remaining: a pair arrow from the template value into a realizing pair (e.g. into a value at a larger level known to realize, or into a sample-derived pair). | Cycle 109: reduced to realizing on a cofinal class of levels (infra_83_values_realize_of_cofinal); the paper's argument (colors record the mark's type over finite parts + Lemma 6.11 / retractions) is the remaining new math. | Cycles 160-169: bounded-list route assembled without any whole-object arrow: infra_83_marked_of_marked_matches (Lemma83TupleDominated.lean) gives 'b realizes p_X' and Y' all-dominated over X'+b' from, for each bounded c, a match (marked sample pair N at closed level >= nu, toA : X' -> N.X, Cor 6.16 family R with nu indices S sending u*=(N.b o tau, c*) into toA[X'], and tp(b,c/X') = tp(u*/N.X) restricted along toA). Remaining = producing these matches for the template values: infra_83_bounded_list_match (+ infra_83_XH_sort at template-value level for toA).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof (P.scheme): bounded horizontal arity - the mark of Y_H realizes p_{X_H} and tp(u*/X) is the free extension of tp(u/X_H) (7), via retractions and Lemma 6.11",
-   "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_83_bounded_list_match",
-    "infra_83_bundleOf_orderMap",
-    "infra_83_bundleOf_placeSucc",
-    "infra_83_card_codes",
-    "infra_83_good_codes_of_match",
-    "infra_83_good_of_closure",
-    "infra_83_hull_emb_const",
-    "infra_83_hull_emb_ext",
-    "infra_83_hull_emb_term",
-    "infra_83_hull_match_compat",
-    "infra_83_hull_mk_realize",
-    "infra_83_isolation_of_matched_tuple",
-    "infra_83_limit_into_sample",
-    "infra_83_marked_of_marked_matches",
-    "infra_83_marked_of_marked_matches_card",
-    "infra_83_marked_of_sample_tuples",
-    "infra_83_mix_hullVal_match",
-    "infra_83_mix_pair_into_sample",
-    "infra_83_mix_pair_into_sample_along",
-    "infra_83_mix_pair_into_saturated_sample",
-    "infra_83_orderEmbOfFin_placeSucc",
-    "infra_83_pair_into_sample",
-    "infra_83_pair_into_sample_along",
-    "infra_83_pair_limit_desc",
-    "infra_83_piece_into_sample",
-    "infra_83_piece_matches",
-    "infra_83_piece_matches_bounded",
-    "infra_83_piece_matches_tp",
-    "infra_83_range_closed",
-    "infra_83_range_closed_binary",
-    "infra_83_realizes_descend",
-    "infra_83_realizes_of_match",
-    "infra_83_ret_admission",
-    "infra_83_retr_fix_small",
-    "infra_83_retr_majority",
-    "infra_83_sample_tp_orderMap",
-    "infra_83_subLang_limit_into_sample",
-    "infra_83_tied_from_marked_retractions",
-    "infra_83_tied_from_retractions_tuple",
-    "infra_83_values_realize_down",
-    "infra_83_values_realize_of_cofinal",
-    "infra_83_wellOrder_into_saturated"
-   ],
-   "blockers": [
-    "infra_83_bounded_list_match"
-   ],
-   "difficulty": {
-    "score": 14,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry; waits on bounded_list_match.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 42,
-     "unfinishedBlockers": 1,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 2
-  },
-  {
    "id": "infra_83_bounded_list_match",
    "label": "Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u*",
    "section": 8,
-   "file": "AEC/Section8/Lemma83RetGood.lean",
+   "file": "AEC/Section8/Lemma83PieceMatch.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Open (cycle 154 plan). | Target interface fixed (cycle 169): the hmatch hypothesis of infra_83_marked_of_marked_matches. | Cycles 170-172: count clause supplied from a piece match: infra_83_retained_of_match_ret (YI = hull of one bounded list) gives >= #X_I retained indices with r_i(onY x) in onX[X_I]; infra_83_marked_of_marked_matches_card consumes 'nu <= #good'. Remaining for each bounded c: (i) the piece match mY (order map of the positions of u and r_i(u) into the bounded-arity sample, extended by OrderSat83.extend_orderEmbedding_linear), (ii) toA : X' -> N.X as a SystemArrow from the template value's X_H (infra_83_XH_sort at template level), (iii) the Galois-type identification tp(b,c/X') = tp(u*/N.X)|toA from matched hull diagrams, (iv) hmeet on the piece (infra_83_XH_sort_sample). | Cycles 174-181 (Lemma83PieceMatch.lean): bounded-width piece matches along any order map (infra_83_piece_matches_bounded_along); Galois match from an arrow of a piece Y_u (infra_83_sgt_of_piece_arrow) and its assembly (infra_83_marked_of_piece_arrows); tuple count from a piece count (infra_83_tuple_count_of_piece_count); tau-embeddings X_H=F(J0) -> X and F(Z0) -> N forming the pair square (infra_83_sample_X_embedding, infra_83_sample_pair_square); order maps for the square by saturation (infra_83_square_extension). Remaining: (i) promote the tau-embeddings to scheme SystemArrows (strongness via E.map_strong + the tau-iso g; the sample's tau-reduct as the scheme object N.Y), (ii) identify the template piece Y_u with F(Z0) and its mark with the sample mark under F(e) (L-terms beyond E: LS witnesses), (iii) the piece-level count via infra_83_retained_of_match_ret with YI = Y_u. Caveat: range(F(e)) meets range(F(emb)) in range(F(i0;e)) is NOT available in general (no support-uniqueness axiom on E), hence X_H must be the X-sort part of the hull (infra_83_XH_sort). | Cycles 183-190: sample side of one match is done: RetSampleLike strengthened (eX strong tau-iso, F strong tau-embedding; real samples re-verified), toA as a scheme arrow from X' = F(J0) (infra_83_toA_arrow), h : Y_u -> M.Y by factoring a strong gY through F (coherence; infra_83_piece_arrow_factor), the square (infra_83_square_of_F, infra_83_piece_match_arrows), the count clause (infra_83_piece_count) and the mark clause (infra_83_mark_clause). Remaining (template side, per bounded c of bounded horizontal width): a scheme piece X_I <= Y_u <= Y_I containing (mk_I, c) with a strong identification psi : X_I -> F(J_I) (infra_83_XH_sort at template level), a strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing with F(emb) o F(e0) o psi on X_I and reading the marks as markY, its L0-embedding reading (from the hull matches infra_83_piece_matches_bounded_along), and the sort intersection on the piece. General c: infra_83_arity_removal.",
+   "detail": "Open (cycle 154 plan). | Target interface fixed (cycle 169): the hmatch hypothesis of infra_83_marked_of_marked_matches. | Cycles 170-172: count clause supplied from a piece match: infra_83_retained_of_match_ret (YI = hull of one bounded list) gives >= #X_I retained indices with r_i(onY x) in onX[X_I]; infra_83_marked_of_marked_matches_card consumes 'nu <= #good'. Remaining for each bounded c: (i) the piece match mY (order map of the positions of u and r_i(u) into the bounded-arity sample, extended by OrderSat83.extend_orderEmbedding_linear), (ii) toA : X' -> N.X as a SystemArrow from the template value's X_H (infra_83_XH_sort at template level), (iii) the Galois-type identification tp(b,c/X') = tp(u*/N.X)|toA from matched hull diagrams, (iv) hmeet on the piece (infra_83_XH_sort_sample). | Cycles 174-181 (Lemma83PieceMatch.lean): bounded-width piece matches along any order map (infra_83_piece_matches_bounded_along); Galois match from an arrow of a piece Y_u (infra_83_sgt_of_piece_arrow) and its assembly (infra_83_marked_of_piece_arrows); tuple count from a piece count (infra_83_tuple_count_of_piece_count); tau-embeddings X_H=F(J0) -> X and F(Z0) -> N forming the pair square (infra_83_sample_X_embedding, infra_83_sample_pair_square); order maps for the square by saturation (infra_83_square_extension). Remaining: (i) promote the tau-embeddings to scheme SystemArrows (strongness via E.map_strong + the tau-iso g; the sample's tau-reduct as the scheme object N.Y), (ii) identify the template piece Y_u with F(Z0) and its mark with the sample mark under F(e) (L-terms beyond E: LS witnesses), (iii) the piece-level count via infra_83_retained_of_match_ret with YI = Y_u. Caveat: range(F(e)) meets range(F(emb)) in range(F(i0;e)) is NOT available in general (no support-uniqueness axiom on E), hence X_H must be the X-sort part of the hull (infra_83_XH_sort). | Cycles 183-190: sample side of one match is done: RetSampleLike strengthened (eX strong tau-iso, F strong tau-embedding; real samples re-verified), toA as a scheme arrow from X' = F(J0) (infra_83_toA_arrow), h : Y_u -> M.Y by factoring a strong gY through F (coherence; infra_83_piece_arrow_factor), the square (infra_83_square_of_F, infra_83_piece_match_arrows), the count clause (infra_83_piece_count) and the mark clause (infra_83_mark_clause). Remaining (template side, per bounded c of bounded horizontal width): a scheme piece X_I <= Y_u <= Y_I containing (mk_I, c) with a strong identification psi : X_I -> F(J_I) (infra_83_XH_sort at template level), a strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing with F(emb) o F(e0) o psi on X_I and reading the marks as markY, its L0-embedding reading (from the hull matches infra_83_piece_matches_bounded_along), and the sort intersection on the piece. General c: infra_83_arity_removal. | 2026-12-02: now a Lean declaration (Lemma83PieceMatch.lean, sorry): the content of ListPieceData83 (piece data for the nested lists, incl. the arity-removal recursion) for every Template83 bundle; infra_83_lemma_8_3_full_single is proved from it via infra_83_full_single_of_template_list_piece_data. infra_83_arity_removal, infra_83_all_dominated, infra_83_bounded_arity_free, infra_83_hull_extraction, infra_83_template_from_colors deleted as obsolete (their content is the nested-list route / the Template83 bundle).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11427,7 +11227,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 1,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_83_bundleOf_orderMap",
@@ -13561,44 +13368,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_hull_extraction",
-   "label": "Lemma 8.3 proof (P.scheme): fixed finitary expansion + homogeneous finite hulls (Theorem 2.6 finite-arity extraction) giving the pair template F^b with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83Single.lean",
-   "status": "blocked",
-   "blocker": null,
-   "detail": "Cycle 101 split ('Homogeneous finite hulls'). | Cycle 102: split into infra_83_color_tower (done), infra_83_pair_sample_family, infra_83_template_from_colors.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof (P.scheme): fixed finitary expansion + homogeneous finite hulls (Theorem 2.6 finite-arity extraction) giving the pair template F^b with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H)",
-   "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_83_color_tower",
-    "infra_83_pair_sample_family",
-    "infra_83_template_from_colors"
-   ],
-   "blockers": [
-    "infra_83_template_from_colors"
-   ],
-   "difficulty": {
-    "score": 12,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry; waits on template_from_colors.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 3,
-     "unfinishedBlockers": 1,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 2
-  },
-  {
    "id": "infra_83_hull_finpieces",
    "label": "Lemma 8.3 proof: hull pieces of an expansion with vertex LS witnesses form FinPieces K",
    "section": 8,
@@ -13951,10 +13720,10 @@
    "id": "infra_83_lemma_8_3_full_single",
    "label": "Lemma 8.3 for P.scheme, faithful form: Lemma83Conclusion P.scheme Pr (template values are the marked pairs incl. edge and marks; arrows of (2) are F^b(f) as marked arrows; every pair isomorphic as marked pair to a value)",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Single.lean",
+   "file": "AEC/Section8/Lemma83PieceMatch.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Cycle 101 restatement (ruling): stated with sorry. The cycle-95 proof now proves infra_83_lemma_8_3_weak_single only. Needs a pair template on the doubled shape whose values are marked pairs functorially (marks as designated terms), e.g. X = E(I), Y = E(I +lex extra) with the mark realized by terms (stationarity), plus marked-arrow uniqueness. | Cycle 109: assembly done (infra_83_conclusion_of_marked_values: template clauses (1)-(2) + clause (3) + realEq); remaining = template values are marked pairs on a tail (realizes + all-dominated), reducible via infra_83_marked_of_sub to an embedding over X_I into a marked pair over X_I sending mk_I to its mark. | PLAN (cycle 154, from re-reading the Lemma 8.3 proof, paper pp. 62-64): (a) the paper never maps a whole template value into one sample. Bounded horizontal arity: fix a bounded list u=(b,c) of Y_H whose entries use <= q horizontal indices each; take a sample homogeneous only at the arities needed to compare such positions (<= 2x a fixed finite arity) with an order copy of H and order saturation > lambda; match only the positions representing u and r_i(u) (i among lambda distinguished retraction indices) and extend these partial ORDER maps to order embeddings J_H -> J, W_H -> W by saturation (not a map of the term hull). F of that order embedding embeds X_H = F(J_H) into X = F(J) and identifies u with an actual u*. The stationary prescription gives that the mark realizes p_{X_H}; (7) tp(u*/X) is the free extension of tp(u/X_H) by the majority estimate of Lemma 6.11 over kappa retained retractions whose images of u* lie in the embedded X_H (their representing positions were matched); Lemma 7.6 then gives tp(b,c/X_H) isolated relative to b. Removing the arity restriction: exhaust Y_H by countably many nested bounded lists of uniformly finite per-entry arity (with small vertex witness models), realize each over the previous assignment and X_H in an all-dominated V by Prop 7.5 constructive primeness; the union is an arrow Y_H -> V over X_H, so Y_H is all-dominated. Galois types enter only through bounded diagram preservation/reflection, never through an all-arity sample. (b) Y_H cap X-sort = X_H is not an extra hypothesis: in the paper J_H, Z_H, W_H are the chart sorts of the WHOLE evaluated term data and X_H = F(J_H) is the X-sort part of the hull (both directions of generation via representation tags/coordinates). Our X_I (X-language hull of the J-coordinates only) is smaller; the fix is to take X_H := X-sort part of the Y_H hull (tip infra_83_XH_sort), not to change the samples. New route tips: infra_83_XH_sort, infra_83_bounded_list_match, then infra_83_bounded_arity_free, infra_83_all_dominated. Retired as off-path: infra_83_all_arity_sample (needs an omega-Erdos-type sample; audit JointNoAllArity), infra_83_pairMS3_rebase (whole-arrow route), infra_83_YX_meet (superseded by infra_83_XH_sort). The proved whole-arrow reductions (infra_83_full_single_of_sample_arrows/_families/_ret_evals) stay as proved but off-path lemmas. | Cycles 173/177: reductions infra_83_full_single_of_value_matches and infra_83_full_single_of_piece_arrows (Lemma83FullMatches.lean, Lemma83PieceMatch.lean) assemble Lemma83Conclusion via conclusion_of_marked_values_idx from per-bounded-c matches / piece arrows. Their hypotheses quantify over ALL bounded c of Y_I; per the cycle-174 correction, lists whose entries have unbounded horizontal width additionally need infra_83_arity_removal. | Cycle 194: reduced to template-side piece data (infra_83_full_single_of_piece_data); cycles 191-193 assemble one match from piece data into an admitted ret-sample (infra_83_one_match_of_piece, infra_83_one_match_of_retSample, infra_83_marked_of_piece_data). | Cycle 215: also reduced to realization of the template mark plus isolation of each bounded (mk_I, c) type on some piece of Y_I (infra_83_full_single_of_pieces); by infra_83_relIso_piece_iff this is exactly all-domination, so the remaining content is (a) realization and (b) isolation for unbounded-width c (infra_83_arity_removal), with bounded-width c covered by the piece-data route once infra_83_XH_sort inputs (i)-(iv) are supplied. | 06:30-07:10 window (cycles 216-229): full_single reduced to realization + all-domination of the template mark (full_single_of_dominated, cbcc5f4), equivalently constructive primeness (full_single_of_primeness; dominated_iff_primeness cd2bf26 / _at fc2962a). Open: realization of the template mark and its all-domination (Prop 7.5 nested lists). | Cycles 230-234: full_single_of_dominated_target (8199c1b), _of_realization_target (217da17), dominated_reindex (7684f8f), realizes_reindex (9922e2f), _of_template_arrows (06259ba): Lemma 8.3 now follows from template arrows Y_I -> V over X_I (carrying the mark) into every all-dominated realization of Pr at closed levels. Next tip: build that arrow (constructive primeness of Y_I via nested bounded-width lists + Prop 7.5(1)), plus mN and hpts. | Cycle 248: full_single_of_towers (581ca28): Lemma 8.3 from realization of the template mark + one exhausting countable tower of Y_I containing the mark with stages isolated relative to it over X_I. | Cycle 252: full_single_of_small_pieces (a004647): Lemma 8.3 from realization of the template mark + isolation (relative to the mark, over X_I) of every small strong M <= Y_I holding it; exact by dominated_iff_small_pieces_at. | Nov 19 (cycle 271): reduced to full_single_of_template_list_matches: realization of the template mark + per (piece system, n) sample match of (mark, nestedList n) [toA, retractions, himg, hExt, sample isolation]; isolation discharged via isolation_of_matched_tuple. Next: produce the match from template-side piece data via infra_83_one_match_of_piece (X part by F(order embedding J_I -> sample J), list part by bounded-arity colours, n-wide entries), then mark realization.",
+   "detail": "Cycle 101 restatement (ruling): stated with sorry. The cycle-95 proof now proves infra_83_lemma_8_3_weak_single only. Needs a pair template on the doubled shape whose values are marked pairs functorially (marks as designated terms), e.g. X = E(I), Y = E(I +lex extra) with the mark realized by terms (stationarity), plus marked-arrow uniqueness. | Cycle 109: assembly done (infra_83_conclusion_of_marked_values: template clauses (1)-(2) + clause (3) + realEq); remaining = template values are marked pairs on a tail (realizes + all-dominated), reducible via infra_83_marked_of_sub to an embedding over X_I into a marked pair over X_I sending mk_I to its mark. | PLAN (cycle 154, from re-reading the Lemma 8.3 proof, paper pp. 62-64): (a) the paper never maps a whole template value into one sample. Bounded horizontal arity: fix a bounded list u=(b,c) of Y_H whose entries use <= q horizontal indices each; take a sample homogeneous only at the arities needed to compare such positions (<= 2x a fixed finite arity) with an order copy of H and order saturation > lambda; match only the positions representing u and r_i(u) (i among lambda distinguished retraction indices) and extend these partial ORDER maps to order embeddings J_H -> J, W_H -> W by saturation (not a map of the term hull). F of that order embedding embeds X_H = F(J_H) into X = F(J) and identifies u with an actual u*. The stationary prescription gives that the mark realizes p_{X_H}; (7) tp(u*/X) is the free extension of tp(u/X_H) by the majority estimate of Lemma 6.11 over kappa retained retractions whose images of u* lie in the embedded X_H (their representing positions were matched); Lemma 7.6 then gives tp(b,c/X_H) isolated relative to b. Removing the arity restriction: exhaust Y_H by countably many nested bounded lists of uniformly finite per-entry arity (with small vertex witness models), realize each over the previous assignment and X_H in an all-dominated V by Prop 7.5 constructive primeness; the union is an arrow Y_H -> V over X_H, so Y_H is all-dominated. Galois types enter only through bounded diagram preservation/reflection, never through an all-arity sample. (b) Y_H cap X-sort = X_H is not an extra hypothesis: in the paper J_H, Z_H, W_H are the chart sorts of the WHOLE evaluated term data and X_H = F(J_H) is the X-sort part of the hull (both directions of generation via representation tags/coordinates). Our X_I (X-language hull of the J-coordinates only) is smaller; the fix is to take X_H := X-sort part of the Y_H hull (tip infra_83_XH_sort), not to change the samples. New route tips: infra_83_XH_sort, infra_83_bounded_list_match, then infra_83_bounded_arity_free, infra_83_all_dominated. Retired as off-path: infra_83_all_arity_sample (needs an omega-Erdos-type sample; audit JointNoAllArity), infra_83_pairMS3_rebase (whole-arrow route), infra_83_YX_meet (superseded by infra_83_XH_sort). The proved whole-arrow reductions (infra_83_full_single_of_sample_arrows/_families/_ret_evals) stay as proved but off-path lemmas. | Cycles 173/177: reductions infra_83_full_single_of_value_matches and infra_83_full_single_of_piece_arrows (Lemma83FullMatches.lean, Lemma83PieceMatch.lean) assemble Lemma83Conclusion via conclusion_of_marked_values_idx from per-bounded-c matches / piece arrows. Their hypotheses quantify over ALL bounded c of Y_I; per the cycle-174 correction, lists whose entries have unbounded horizontal width additionally need infra_83_arity_removal. | Cycle 194: reduced to template-side piece data (infra_83_full_single_of_piece_data); cycles 191-193 assemble one match from piece data into an admitted ret-sample (infra_83_one_match_of_piece, infra_83_one_match_of_retSample, infra_83_marked_of_piece_data). | Cycle 215: also reduced to realization of the template mark plus isolation of each bounded (mk_I, c) type on some piece of Y_I (infra_83_full_single_of_pieces); by infra_83_relIso_piece_iff this is exactly all-domination, so the remaining content is (a) realization and (b) isolation for unbounded-width c (infra_83_arity_removal), with bounded-width c covered by the piece-data route once infra_83_XH_sort inputs (i)-(iv) are supplied. | 06:30-07:10 window (cycles 216-229): full_single reduced to realization + all-domination of the template mark (full_single_of_dominated, cbcc5f4), equivalently constructive primeness (full_single_of_primeness; dominated_iff_primeness cd2bf26 / _at fc2962a). Open: realization of the template mark and its all-domination (Prop 7.5 nested lists). | Cycles 230-234: full_single_of_dominated_target (8199c1b), _of_realization_target (217da17), dominated_reindex (7684f8f), realizes_reindex (9922e2f), _of_template_arrows (06259ba): Lemma 8.3 now follows from template arrows Y_I -> V over X_I (carrying the mark) into every all-dominated realization of Pr at closed levels. Next tip: build that arrow (constructive primeness of Y_I via nested bounded-width lists + Prop 7.5(1)), plus mN and hpts. | Cycle 248: full_single_of_towers (581ca28): Lemma 8.3 from realization of the template mark + one exhausting countable tower of Y_I containing the mark with stages isolated relative to it over X_I. | Cycle 252: full_single_of_small_pieces (a004647): Lemma 8.3 from realization of the template mark + isolation (relative to the mark, over X_I) of every small strong M <= Y_I holding it; exact by dominated_iff_small_pieces_at. | Nov 19 (cycle 271): reduced to full_single_of_template_list_matches: realization of the template mark + per (piece system, n) sample match of (mark, nestedList n) [toA, retractions, himg, hExt, sample isolation]; isolation discharged via isolation_of_matched_tuple. Next: produce the match from template-side piece data via infra_83_one_match_of_piece (X part by F(order embedding J_I -> sample J), list part by bounded-arity colours, n-wide entries), then mark realization. | 2026-12-02: proved from infra_83_pair_template_clauses_small + infra_83_bounded_list_match (the only sorry on the chain).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13964,8 +13733,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_83_all_dominated",
-    "infra_83_bounded_arity_free",
+    "infra_83_bounded_list_match",
     "infra_83_clause3_single",
     "infra_83_conclusion_of_marked_values",
     "infra_83_conclusion_of_marked_values_idx",
@@ -13991,7 +13759,6 @@
     "infra_83_full_single_of_value_matches",
     "infra_83_full_single_reduction",
     "infra_83_good_of_ret_eval",
-    "infra_83_hull_extraction",
     "infra_83_marked_of_sample_arrow",
     "infra_83_marked_pair_transport",
     "infra_83_marked_sub_pair",
@@ -14003,9 +13770,7 @@
     "infra_83_tuple_match_of_piece_arrow"
    ],
    "blockers": [
-    "infra_83_all_dominated",
-    "infra_83_bounded_arity_free",
-    "infra_83_hull_extraction"
+    "infra_83_bounded_list_match"
    ],
    "axioms": [
     "propext",
@@ -14026,7 +13791,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_lemma_8_3_single",
@@ -17944,64 +17709,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_template_from_colors",
-   "label": "Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H)",
-   "section": 8,
-   "file": "AEC/Section8/HullExtract83.lean",
-   "status": "open",
-   "blocker": null,
-   "detail": "Cycle 102 split of infra_83_hull_extraction. | Cycle 103: single-sort template from expanded samples done generically (infra_83_hull_presentation: given an expansion L of K.tau with HullStrong admitted class, coherent types -> FinPieces K + PieceEnum -> OrderPresentation K). Remaining: three sorts X <= Y <= L (sort predicates / separate hull reducts and PiecesHom between them), mark as designated terms, and matching F(J), F(Z) (infra_83_pair_pieces), plus the concrete expanded pair language and its HullStrong samples (infra_83_pair_sample_family). | Cycle 105 status: the candidate F^b is infra_83_pairM_template (three nested languages, mark constants, chart relations; strong natural X→Y→L; presentation with values F_L(I)). Remaining: the piece-level identifications X_H ≅ F(J_H), Y_H ≅ F(Z_H) (infra_83_X_hull_eq_FJ, infra_83_Y_hull_eq_FZ: sample-level versions done) and the marked pair structure of the values. | Cycle 106: candidate F^b is now infra_83_pairMS2_template (X- and Y-sample-like admitted class; X_k ≅ F(J_k), Y_k ≅ F(Z_k); coherent coordinate charts). Remaining: global F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) (see infra_83_X_hull_eq_FJ), marked-pair structure of the values. | Cycle 108: F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) natural with functorial colimit orders and skeleton compatibility done. Next: single-c joint form, then marked pairs. | Cycle 108: infra_83_pair_pieces done (joint single-c template). Remaining for this tip: L_H = F(J_H + W_H) (identification of the L-values), and infra_83_label_sort_match (possibly superseded by the chart route — hull of the full J-skeleton = X is not used by the chart-based identifications). | Cycle 108 (end): pair_pieces, template_strong done; label_sort_match retired (superseded by chart route); F^b as TermTemplate (pairTemplate83) with clauses (1)-(2) unmarked (infra_83_pair_template_clauses). Remaining for THIS tip: L_H = F(J_H + W_H) (identify the L-values; analogue of the X/Y chart route for the full language).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H)",
-   "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_83_JZW_template",
-    "infra_83_JZ_template",
-    "infra_83_bundled_presentation",
-    "infra_83_colim_card_eq",
-    "infra_83_color_coherence",
-    "infra_83_em_extension_generic",
-    "infra_83_em_natural_maps",
-    "infra_83_em_pieces_system",
-    "infra_83_hull_presentation",
-    "infra_83_label_symbols",
-    "infra_83_ls_presentation",
-    "infra_83_order_colimit_card",
-    "infra_83_pair2_template",
-    "infra_83_pair3_template",
-    "infra_83_pairMS_template",
-    "infra_83_pairM_template",
-    "infra_83_pairR_template",
-    "infra_83_pair_pieces",
-    "infra_83_pair_template_clauses",
-    "infra_83_pair_term_template",
-    "infra_83_pair_values",
-    "infra_83_ret_template",
-    "infra_83_value_arrow",
-    "infra_83_value_object",
-    "infra_83_value_pair"
-   ],
-   "blockers": [],
-   "difficulty": {
-    "score": 15,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry (HullExtract83.lean); re-check against pairMS3 interface after the redesign.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 26,
-     "unfinishedBlockers": 2,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 1
-  },
-  {
    "id": "infra_83_template_list_data",
    "label": "If N ≃ F.limit I for finite pieces of size <= lam, #I = mu >= aleph0, cf mu = aleph0, then N carries an exhaustion D n of I (|D n| < mu) and monotone strong covering finite-support pieces of size <= lam: all data of dominated_of_bounded_lists_at except list isolation",
    "section": 8,
@@ -18519,7 +18226,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_U_tests_single",
@@ -18865,7 +18572,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -19002,7 +18709,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_84_layout_testing_single_presented",
@@ -19418,7 +19125,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -19783,7 +19490,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_cube_scheme",
@@ -20139,7 +19846,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 16
   },
   {
    "id": "lemma_10_4",
@@ -20184,7 +19891,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 18
   },
   {
    "id": "lemma_10_8",
@@ -20233,7 +19940,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 22
   },
   {
    "id": "lemma_11_2",
@@ -20355,7 +20062,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 33
   },
   {
    "id": "lemma_12_5",
@@ -20400,7 +20107,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 34
   },
   {
    "id": "lemma_12_6",
@@ -20445,7 +20152,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 35
   },
   {
    "id": "lemma_13_2",
@@ -20572,7 +20279,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 36
   },
   {
    "id": "lemma_2_1",
@@ -21515,7 +21222,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "lemma_8_3",
@@ -21564,7 +21271,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "lemma_8_4",
@@ -21611,7 +21318,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "lemma_8_5",
@@ -21659,7 +21366,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "lemma_9_5",
@@ -21729,7 +21436,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "proposition_10_2",
@@ -21774,7 +21481,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "proposition_10_6",
@@ -21823,7 +21530,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 20
   },
   {
    "id": "proposition_10_7",
@@ -21868,7 +21575,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 21
   },
   {
    "id": "proposition_11_6",
@@ -21916,7 +21623,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 25
   },
   {
    "id": "proposition_11_7",
@@ -21961,7 +21668,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 26
   },
   {
    "id": "proposition_13_1",
@@ -22570,7 +22277,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "splitRealize_map",
@@ -22670,7 +22377,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 19
   },
   {
    "id": "theorem_10_9",
@@ -22715,7 +22422,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "theorem_11_9",
@@ -22761,7 +22468,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 31
   },
   {
    "id": "theorem_12_2",
@@ -22806,7 +22513,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 32
   },
   {
    "id": "theorem_13_5",
@@ -22878,7 +22585,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 37
   },
   {
    "id": "theorem_14_5",
@@ -22921,7 +22628,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 39
   },
   {
    "id": "theorem_1_2",
@@ -22965,7 +22672,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 40
   },
   {
    "id": "theorem_1_3",
@@ -23008,7 +22715,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 40
   },
   {
    "id": "theorem_2_6",
@@ -23295,7 +23002,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "theorem_9_3",
@@ -23346,7 +23053,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "theorem_9_6",
@@ -23392,7 +23099,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "theorem_9_8",
@@ -23437,7 +23144,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 15
   }
  ],
  "edges": [
@@ -27696,22 +27403,7 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_hull_extraction",
-   "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_template_strong",
-   "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_bounded_arity_free",
-   "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_all_dominated",
    "to": "infra_83_lemma_8_3_full_single",
    "kind": "hard"
   },
@@ -27738,21 +27430,6 @@
   {
    "from": "infra_83_samples_strip",
    "to": "infra_83_samples",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_color_tower",
-   "to": "infra_83_hull_extraction",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_sample_family",
-   "to": "infra_83_hull_extraction",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_template_from_colors",
-   "to": "infra_83_hull_extraction",
    "kind": "hard"
   },
   {
@@ -27796,33 +27473,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_color_coherence",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_em_pieces_system",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_em_extension_generic",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_pieces",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_em_functor_generic",
    "to": "infra_83_em_extension_generic",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_em_natural_maps",
-   "to": "infra_83_template_from_colors",
    "kind": "hard"
   },
   {
@@ -27846,11 +27498,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_hull_presentation",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_sublanguage_hulls",
    "to": "infra_83_pair_pieces",
    "kind": "hard"
@@ -27871,11 +27518,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_bundled_presentation",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_subbundle_hom",
    "to": "infra_83_pair_pieces",
    "kind": "hard"
@@ -27883,11 +27525,6 @@
   {
    "from": "infra_83_pieces_hom_comp",
    "to": "infra_83_pair_pieces",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_piece_into_sample",
-   "to": "infra_83_bounded_arity_free",
    "kind": "hard"
   },
   {
@@ -27941,11 +27578,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_ls_presentation",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_pair_sort_chain",
    "to": "infra_83_pair_pieces",
    "kind": "hard"
@@ -27972,17 +27604,7 @@
   },
   {
    "from": "infra_83_JZ_template",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_JZ_template",
    "to": "infra_83_pair_pieces",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_JZW_template",
-   "to": "infra_83_template_from_colors",
    "kind": "hard"
   },
   {
@@ -28002,22 +27624,12 @@
   },
   {
    "from": "infra_83_ret_template",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_ret_template",
    "to": "infra_83_pair_pieces",
    "kind": "hard"
   },
   {
    "from": "infra_83_label_symbols",
    "to": "infra_83_pair_sample_family",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_label_symbols",
-   "to": "infra_83_template_from_colors",
    "kind": "hard"
   },
   {
@@ -28051,11 +27663,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_pair2_template",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_X_hull_eq_FJ",
    "to": "infra_83_pair_pieces",
    "kind": "hard"
@@ -28073,11 +27680,6 @@
   {
    "from": "infra_83_pair3_template",
    "to": "infra_83_pair_pieces",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair3_template",
-   "to": "infra_83_template_from_colors",
    "kind": "hard"
   },
   {
@@ -28113,11 +27715,6 @@
   {
    "from": "infra_83_pairR_template",
    "to": "infra_83_pair_pieces",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairR_template",
-   "to": "infra_83_template_from_colors",
    "kind": "hard"
   },
   {
@@ -28187,11 +27784,6 @@
   },
   {
    "from": "infra_83_pairM_template",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairM_template",
    "to": "infra_83_template_strong",
    "kind": "hard"
   },
@@ -28228,11 +27820,6 @@
   {
    "from": "infra_83_pairMS_template",
    "to": "infra_83_pair_pieces",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS_template",
-   "to": "infra_83_template_from_colors",
    "kind": "hard"
   },
   {
@@ -28436,11 +28023,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_order_colimit_card",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_chart_coord_natural",
    "to": "infra_83_X_hull_eq_FJ",
    "kind": "hard"
@@ -28506,41 +28088,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_colim_card_eq",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_value_object",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_value_pair",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_value_arrow",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_term_template",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_values",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_template_clauses",
-   "to": "infra_83_template_from_colors",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_marked_pair_transport",
    "to": "infra_83_lemma_8_3_full_single",
    "kind": "hard"
@@ -28556,48 +28103,13 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_dominated_of_realizes_onto",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_realizes_descend",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_values_realize_down",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_conclusion_of_realizing_onto_values",
    "to": "infra_83_lemma_8_3_full_single",
    "kind": "hard"
   },
   {
-   "from": "infra_83_values_realize_of_cofinal",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_full_single_reduction",
    "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_isolation_descend_pair",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_retraction_pair",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_retraction_pair_mixed",
-   "to": "infra_83_all_dominated",
    "kind": "hard"
   },
   {
@@ -28636,151 +28148,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_pair_limit_desc",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_hull_mk_realize",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_hull_emb_ext",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_hull_match_compat",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_orderEmbOfFin_placeSucc",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_bundleOf_placeSucc",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_piece_matches",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_piece_matches_tp",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_bundleOf_orderMap",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_sample_tp_orderMap",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_limit_into_sample",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_into_sample",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_into_sample_along",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_subLang_limit_into_sample",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_mix_hullVal_match",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_mix_pair_into_sample",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_mix_pair_into_sample_along",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_wellOrder_into_saturated",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_mix_pair_into_saturated_sample",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_good_of_closure",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_piece_matches_bounded",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_ret_admission",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_ret_admission",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_hull_emb_const",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_hull_emb_term",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_range_closed",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_range_closed_binary",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_card_codes",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_good_codes_of_match",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_ret_term_into_X",
    "to": "infra_83_ret_admission",
    "kind": "hard"
@@ -28816,11 +28183,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_bounded_list_match",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_XH_sort_sample",
    "to": "infra_83_XH_sort",
    "kind": "hard"
@@ -28833,71 +28195,6 @@
   {
    "from": "infra_83_order_extend_linear",
    "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_retr_fix_small",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_retr_majority",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_tied_from_retractions_tuple",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_tied_from_marked_retractions",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_tuple_retractions",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_descent_of_tuple_retractions",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_marked_of_sample_tuples",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_isolation_of_matched_tuple",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_matched_tuples",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_marked_matches",
-   "to": "infra_83_all_dominated",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_realizes_of_match",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_marked_of_marked_matches",
-   "to": "infra_83_bounded_arity_free",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_marked_of_marked_matches_card",
-   "to": "infra_83_bounded_arity_free",
    "kind": "hard"
   },
   {
@@ -28918,11 +28215,6 @@
   {
    "from": "infra_83_piece_matches_bounded_along",
    "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arity_removal",
-   "to": "infra_83_all_dominated",
    "kind": "hard"
   },
   {
@@ -29086,43 +28378,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_dominated_of_local_arrows",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_piece_isolation",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_marked_of_pieces",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_piece_for_list",
    "to": "infra_83_XH_sort",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_realizes_piece_iff",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_relIso_piece_iff",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_iff_pieces",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_marked_iff_pieces",
-   "to": "infra_83_arity_removal",
    "kind": "hard"
   },
   {
@@ -29138,16 +28395,6 @@
   {
    "from": "infra_83_piece_of_suborder",
    "to": "infra_83_XH_sort",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_primeness",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_primeness_at",
-   "to": "infra_83_arity_removal",
    "kind": "hard"
   },
   {
@@ -29186,18 +28433,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_dominated_iff_primeness",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_full_single_of_dominated",
    "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_iff_primeness_at",
-   "to": "infra_83_arity_removal",
    "kind": "hard"
   },
   {
@@ -29211,83 +28448,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_dominated_reindex",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_realizes_reindex",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_full_single_of_template_arrows",
    "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_template_arrow_of_dominated",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_cover",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_substructure_cover",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_chain",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_model_chain",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_dominated_chain",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_template_arrow_of_chain",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_chain_seq",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_model_chain_seq",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_arrow_of_dominated_chain_inv",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_template_arrow_of_chain_inv",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_embed_of_tower",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_tower_at",
-   "to": "infra_83_arity_removal",
    "kind": "hard"
   },
   {
@@ -29296,108 +28458,13 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_dominated_of_tower_matches_at",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_small_pieces_at",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_iff_small_pieces_at",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_full_single_of_small_pieces",
    "to": "infra_83_lemma_8_3_full_single",
    "kind": "hard"
   },
   {
-   "from": "infra_83_witness_strong",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_list_realizations",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_embed_of_lists",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_lists_at",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_nested_lists",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_dominated_of_bounded_lists_at",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_full_single_of_bounded_lists",
    "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_range_pieces",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_finPieces_pieces",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pieces_transport",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_template_list_data",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_hull_card_le",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_hull_card_le_finite",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_subLangPieces_card",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_values_small",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_eligible_list_data",
-   "to": "infra_83_arity_removal",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pair_template_clauses_small",
-   "to": "infra_83_arity_removal",
    "kind": "hard"
   },
   {
@@ -29654,6 +28721,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_bounded_list_match",
+   "to": "infra_83_lemma_8_3_full_single",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -29785,9 +28857,7 @@
   }
  ],
  "frontier": [
-  "infra_83_arity_removal",
-  "infra_83_bounded_list_match",
-  "infra_83_template_from_colors"
+  "infra_83_bounded_list_match"
  ],
- "columnCount": 41
+ "columnCount": 40
 }

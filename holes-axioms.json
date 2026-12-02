@@ -1667,6 +1667,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_bounded_list_match": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_bundleOf_orderMap": [
    "propext",
    "Classical.choice",
@@ -3395,7 +3401,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T16:21:33Z",
+ "generated": "2026-12-02T16:27:20Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3730,6 +3736,7 @@
   "infra_83_arrow_of_model_chain": "theorem",
   "infra_83_arrow_of_model_chain_seq": "theorem",
   "infra_83_arrow_of_substructure_cover": "theorem",
+  "infra_83_bounded_list_match": "theorem",
   "infra_83_bundleOf_orderMap": "theorem",
   "infra_83_bundleOf_placeSucc": "theorem",
   "infra_83_card_codes": "theorem",
