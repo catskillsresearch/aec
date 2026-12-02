@@ -268,8 +268,6 @@ theorem infra_82_comparison_reflection_single (P : SingleModelData K)
   have hlev₂ : M₂.μ ≤ N₂.μ := hMM ▸ hNN ▸ hlt.le
   have hMrec0 : M₁.μ ∈ recursionClosedLevels P ℵ₀ :=
     ⟨hM.1, fun β₀ hβ => hM.2 ℵ₀ le_rfl hμ0 β₀ hβ⟩
-  have hNrec0 : N₁.μ ∈ recursionClosedLevels P ℵ₀ :=
-    ⟨hNT.1, fun β₀ hβ => hNT.2 ℵ₀ le_rfl (hμ0.trans hlt) β₀ hβ⟩
   obtain ⟨V, DR⟩ := infra_82_reflect_realize_single hiso hTA f₂ hM₂ hN₂ hlev₂ t₂ (hMM ▸ hι)
     (fun j => β.onX.mapOcc (f₁.onX.mapOcc (L₁ j))) (hMM ▸ hδ)
   have hcomm : ∀ {A B : MarkedPair K oneVertexShape P.scheme Pr}
@@ -334,7 +332,7 @@ theorem infra_82_comparison_reflection_single (P : SingleModelData K)
   let q' : TupleOver K oneVertexShape P.scheme M₁.hμ M₁.X :=
     ⟨M₂.μ, M₂.hμ, M₂.Y, SystemArrow.comp e M₂.incl, trivial, M₁.bIdx ⊕ ι,
       seqJoint (fun k => M₂.b (σ k)) t₂⟩
-  have hmk := infra_82_mark_reflect_single hiso hTA f₁ f₂ β σ hβσ hMM hNN hlt.le hMrec0 hNrec0
+  have hmk := infra_82_mark_reflect_single hiso hTA f₁ f₂ β σ hβσ hMM hNN hlt.le hMrec0
     e hbij
   have hmarg : SameGaloisType
       ((asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁)).marginal (Equiv.refl _))

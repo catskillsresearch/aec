@@ -455,7 +455,6 @@ theorem infra_84_layout_tests_determined
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
     (hrec : ν ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ ν)
-    (hrecμ : μ ∈ recursionClosedLevels P σ)
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
@@ -485,7 +484,7 @@ theorem infra_84_layout_tests_determined
       (Sum.elim (fun i => (qB₂.val ((eB₂.symm.trans e).symm i)).2)
         (fun b => qB₂.incl.onVertex PUnit.unit (p b))) :=
   infra_84_tests_of_sameGaloisType qB₁ qB₂ _ _
-    (infra_84_layout_type_determined P σ hσ hν hμ hνμ hrec hσSucc hrecμ f hf q qB₁ qB₂ eB₁ eB₂ e
+    (infra_84_layout_type_determined P σ hσ hν hμ hνμ hrec hσSucc f hf q qB₁ qB₂ eB₁ eB₂ e
       hqν hB₁ν hB₂ν hidx hidxν W hW hExt₁ hExt₂ hMarg₁ hMarg₂)
     D PUnit.unit _ _ (fun _ => rfl) (fun _ => rfl) p hρinf hj ht₁ ht₂
 
@@ -499,7 +498,6 @@ theorem infra_84_layout_agree_single
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
     (hrec : ν ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ ν)
-    (hrecμ : μ ∈ recursionClosedLevels P σ)
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
@@ -546,7 +544,7 @@ theorem infra_84_layout_agree_single
     (fun i => (qB₁.val ((eB₁.symm.trans e).symm i)).2)
     (fun i => (qB₂.val ((eB₂.symm.trans e).symm i)).2)
   refine (h3 P₀ P₁ h₀ h₁).2 fun {β} _ ρ hρinf _ p hj ht₀ ht₁ => ?_
-  exact infra_84_layout_tests_determined P σ hσ hν hμ hνμ hrec hσSucc hrecμ f hf q qB₁ qB₂
+  exact infra_84_layout_tests_determined P σ hσ hν hμ hνμ hrec hσSucc f hf q qB₁ qB₂
     eB₁ eB₂ e hqν hB₁ν hB₂ν hidx hidxν W hW hExt₁ hExt₂ hMarg₁ hMarg₂ P.D (fun b => c (p b))
     hρinf hj ht₀ ht₁
 
@@ -558,7 +556,6 @@ theorem infra_84_layout_agree_presented
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
     (hrec : ν ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ ν)
-    (hrecμ : μ ∈ recursionClosedLevels P σ)
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
@@ -591,7 +588,7 @@ theorem infra_84_layout_agree_presented
         P₀.AgreeOn P.E P.D P₁ Set.univ := by
   have : Nonempty (Lex (I₁ ⊕ I₂)) := ⟨toLex (Sum.inl (Classical.arbitrary I₁))⟩
   obtain ⟨c⟩ := P.exists_present_equiv hμ B (Lex (I₁ ⊕ I₂)) hI
-  exact ⟨c, fun P₀ P₁ h₀ h₁ => infra_84_layout_agree_single P σ hσ hν hμ hνμ hrec hσSucc hrecμ
+  exact ⟨c, fun P₀ P₁ h₀ h₁ => infra_84_layout_agree_single P σ hσ hν hμ hνμ hrec hσSucc
     f hf q qB₁ qB₂ eB₁ eB₂ e hqν hB₁ν hB₂ν hidx hidxν W hW hExt₁ hExt₂ hMarg₁ hMarg₂ I₁ I₂ hI c
     hτinf hτ hα P₀ P₁ h₀ h₁⟩
 

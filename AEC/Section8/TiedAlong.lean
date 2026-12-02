@@ -305,7 +305,7 @@ theorem infra_82_mark_positional_mixed {P : SingleModelData K}
     {Pr : StationaryPrescription K oneVertexShape P.scheme} (hTA : Pr.TiedAlong)
     {M N : MarkedPair K oneVertexShape P.scheme Pr}
     (f : MarkedArrow K oneVertexShape P.scheme Pr M N) (hlev : M.μ ≤ N.μ)
-    (hMrec : M.μ ∈ recursionClosedLevels P ℵ₀) (hNrec : N.μ ∈ recursionClosedLevels P ℵ₀) :
+    (hMrec : M.μ ∈ recursionClosedLevels P ℵ₀) :
     SameGaloisType (infra_82_markImage f) (asTuple N.incl N.incl_arrow N.b)
       (Equiv.refl M.bIdx).symm
       ((M.realEq.trans ((Pr.arity M.hμ M.X).trans (Pr.arity N.hμ N.X).symm)).trans

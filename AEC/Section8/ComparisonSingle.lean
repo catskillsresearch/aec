@@ -53,7 +53,6 @@ theorem infra_82_mark_transport_cross_single {P : SingleModelData K}
     (f₂ : MarkedArrow K oneVertexShape P.scheme Pr M₂ N₂)
     (α : MarkedArrow K oneVertexShape P.scheme Pr M₁ M₂) (hN : N₁.μ = N₂.μ)
     (hlev : M₁.μ ≤ N₁.μ) (hMrec : M₁.μ ∈ recursionClosedLevels P ℵ₀)
-    (hNrec : N₁.μ ∈ recursionClosedLevels P ℵ₀)
     (e : SystemArrow K oneVertexShape (P.scheme.asSystem N₁.hμ N₁.X)
       (P.scheme.asSystem N₂.hμ N₂.X))
     (hbij : ∀ v, Function.Bijective (e.onVertex v)) :
@@ -62,9 +61,8 @@ theorem infra_82_mark_transport_cross_single {P : SingleModelData K}
       (Equiv.refl _) (Equiv.refl _) := by
   classical
   have hlev₂ : M₁.μ ≤ N₂.μ := hN ▸ hlev
-  have hNrec₂ : N₂.μ ∈ recursionClosedLevels P ℵ₀ := hN ▸ hNrec
-  have B1 := infra_82_mark_positional_mixed hTA f₁ hlev hMrec hNrec
-  have Bg := infra_82_mark_positional_mixed hTA (infra_82_markedComp α f₂) hlev₂ hMrec hNrec₂
+  have B1 := infra_82_mark_positional_mixed hTA f₁ hlev hMrec
+  have Bg := infra_82_mark_positional_mixed hTA (infra_82_markedComp α f₂) hlev₂ hMrec
   have Bg' := infra_82_sgt_restrict e trivial Bg
   have I := infra_82_mark_type_iso_single hiso N₁ N₂ hN e hbij
   have hμ0 : ℵ₀ < N₁.μ := P.aleph0_lt N₁.hμ
@@ -139,9 +137,7 @@ theorem infra_82_comparison_preservation_single (P : SingleModelData K)
   have hExt := infra_82_marked_arrow_ext_single f₁ t₁
   have hMrec0 : M₁.μ ∈ recursionClosedLevels P ℵ₀ :=
     ⟨hM.1, fun β₀ hβ => hM.2 ℵ₀ le_rfl hμ0 β₀ hβ⟩
-  have hNrec0 : N₁.μ ∈ recursionClosedLevels P ℵ₀ :=
-    ⟨hNT.1, fun β₀ hβ => hNT.2 ℵ₀ le_rfl (hμ0.trans hlt) β₀ hβ⟩
-  have hMk := infra_82_mark_transport_cross_single hiso hTA f₁ f₂ α hNN hlt.le hMrec0 hNrec0 e
+  have hMk := infra_82_mark_transport_cross_single hiso hTA f₁ f₂ α hNN hlt.le hMrec0 e
     hbij
   have hTied := infra_82_mark_tied_along_mixed hTA f₁ hlt.le
   have hιN : #ι < N₁.μ := hι.trans hlt
@@ -284,7 +280,7 @@ theorem infra_82_mark_reflect_single {P : SingleModelData K}
     (β : MarkedArrow K oneVertexShape P.scheme Pr N₁ N₂) (σ : M₁.bIdx ≃ M₂.bIdx)
     (hβσ : β.markMap = f₁.markMap.symm.trans (σ.trans f₂.markMap))
     (hM : M₁.μ = M₂.μ) (hN : N₁.μ = N₂.μ) (hlev : M₁.μ ≤ N₁.μ)
-    (hMrec : M₁.μ ∈ recursionClosedLevels P ℵ₀) (hNrec : N₁.μ ∈ recursionClosedLevels P ℵ₀)
+    (hMrec : M₁.μ ∈ recursionClosedLevels P ℵ₀)
     (e : SystemArrow K oneVertexShape (P.scheme.asSystem M₁.hμ M₁.X)
       (P.scheme.asSystem M₂.hμ M₂.X))
     (hbij : ∀ v, Function.Bijective (e.onVertex v)) :
@@ -294,19 +290,18 @@ theorem infra_82_mark_reflect_single {P : SingleModelData K}
   have hlevg : M₁.μ ≤ N₂.μ := hN ▸ hlev
   have hlev₂ : M₂.μ ≤ N₂.μ := hM ▸ hN ▸ hlev
   have hM₂rec : M₂.μ ∈ recursionClosedLevels P ℵ₀ := hM ▸ hMrec
-  have hN₂rec : N₂.μ ∈ recursionClosedLevels P ℵ₀ := hN ▸ hNrec
   have hμ0 : ℵ₀ < M₂.μ := P.aleph0_lt M₂.hμ
   have hμ0₁ : ℵ₀ < M₁.μ := P.aleph0_lt M₁.hμ
   have hfinB : Finite M₁.bIdx :=
     Finite.of_equiv _ (M₁.realEq.trans (Pr.arity M₁.hμ M₁.X)).symm
   have hfinN : Finite N₂.bIdx :=
     Finite.of_equiv _ (N₂.realEq.trans (Pr.arity N₂.hμ N₂.X)).symm
-  have PQ := infra_82_mark_positional_mixed hTA (infra_82_markedComp f₁ β) hlevg hMrec hN₂rec
+  have PQ := infra_82_mark_positional_mixed hTA (infra_82_markedComp f₁ β) hlevg hMrec
   have PQr := infra_82_sgt_restrict f₂.onX trivial PQ
   have E := infra_82_markVia_ext f₁ f₂ β σ hβσ
   have A1 := infra_612_galois_trans_last_base (infra_73_sgt_uncommon (SameGaloisType.symm PQr))
     (SameGaloisType.symm E) ℵ₀ le_rfl hμ0 (Cardinal.lt_aleph0_of_finite N₂.bIdx).le rfl
-  have Pf := infra_82_mark_positional_mixed hTA f₂ hlev₂ hM₂rec hN₂rec
+  have Pf := infra_82_mark_positional_mixed hTA f₂ hlev₂ hM₂rec
   have Pfr := infra_82_sgt_restrict f₂.onX trivial Pf
   have Ef := infra_82_mark_ext_single f₂
   have B1 := infra_612_galois_trans_last_base (infra_73_sgt_uncommon (SameGaloisType.symm Pfr))
