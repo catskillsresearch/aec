@@ -116,6 +116,17 @@ structure SampleData83 (P : SingleModelData K)
   Y_lab : ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N) (z : Fin m → (P.E.obj Z).carrier),
     (∀ i, g (y i) = F (ιY (z i))) →
       g (yFun P.E Pr.n (Sum.inr (Sum.inl (Sum.inl a))) y) = F (ιY (Lab83.labFun a z))
+  /-- The `L`-chart points (sort `2`) of `N` are all skeleton points of `E(J⁺)`. -/
+  chart_L : ∀ x, chartLM P.E Pr.n x ↔ ∃ j, P.E.skeleton j = g x
+  /-- The `L`-chart order is the order of `J⁺`. -/
+  chart_ltL : ∀ x y, chartLtLM P.E Pr.n x y ↔
+    ∃ j j', j < j' ∧ P.E.skeleton j = g x ∧ P.E.skeleton j' = g y
+  /-- The `L`-coordinate functions give the chosen representation positions. -/
+  L_rep : ∀ (i : ℕ) (x : N), g (lRepFun P.E Pr.n i x) =
+    Lab83.repFun (OrderIso.refl Jp).toOrderEmbedding i (g x)
+  /-- The `L`-labels act as the labels of `E(J⁺)`. -/
+  L_lab : ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
+    g (lLabFun P.E Pr.n a y) = Lab83.labFun a (g ∘ y)
 
 attribute [instance] SampleData83.str SampleData83.ordJ SampleData83.neJ SampleData83.ordJp
   SampleData83.neJp SampleData83.ordZ SampleData83.neZ
@@ -197,9 +208,9 @@ theorem infra_83_stage0_sample (P : SingleModelData K)
     Nonempty (SampleData83 P Pr c q lam) := by
   obtain ⟨S, hhom, hlt, hwf, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ⟨Z, iZ, nZ, ιY, hcY, hcltY, hlabY⟩, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, hWq⟩⟩ := hR
+    a10, a11, a12, a13, a14, ⟨Z, iZ, nZ, ιY, hcY, hcltY, hlabY⟩, ⟨hcL, hcltL, hrepL, hlabL⟩, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, hWq⟩⟩ := hR
   exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt hwf N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
-    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec Z iZ nZ ιY hcY hcltY hlabY⟩
+    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec Z iZ nZ ιY hcY hcltY hlabY hcL hcltL hrepL hlabL⟩
 
 /-- **Sub-plan (3e): the `Y`-chart of the sample lies in `F[M.Y]`** (Lemma 8.3: `Y_H ≃ F(Z_H)`,
 `F(Z_H) ⊆ L_H = F(J_H + W_H)`, with `Y` the copy of the marked pair's upper object inside

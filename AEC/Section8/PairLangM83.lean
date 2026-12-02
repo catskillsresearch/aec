@@ -42,7 +42,7 @@ theorem pairLangM2_functions_le : max ℵ₀ #(Σ i, (pairLangM2 E n).Functions 
 
 theorem pairLangM3_functions_le : max ℵ₀ #(Σ i, (pairLangM3 E n).Functions i) ≤ ls K :=
   sum_functions_le (sum_functions_le (pairLangM2_functions_le E n) (labLang_card_le E))
-    (by rw [Lab83.chartLang_functions]; exact zero_le)
+    (Lab83.chartLang_functions.trans (isLSBound_ls K).1)
 
 end LS83
 end AEC

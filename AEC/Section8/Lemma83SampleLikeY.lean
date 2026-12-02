@@ -164,6 +164,46 @@ abbrev pairMAdmittedS2 (E : OrderPresentation K) (n : ℕ) (N : Type u)
 abbrev retM3 (E : OrderPresentation K) (n : ℕ) : (LS83.pairLangM3 E n).Functions 2 :=
   Sum.inl (Sum.inl (Sum.inl (Sum.inl (Sum.inl (Sum.inr PUnit.unit)))))
 
+/-- `L`-chart predicate (sort `2`). -/
+def chartLM (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    (x : N) : Prop :=
+  Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) ![x]
+
+/-- `L`-chart order (sort `2`). -/
+def chartLtLM (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    (x y : N) : Prop :=
+  Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inr ⟨⟨2⟩, rfl⟩)) ![x, y]
+
+/-- The `i`-th `L`-coordinate function `rep_i` of a `pairLangM3`-structure. -/
+abbrev lRepFun (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    (i : ℕ) (x : N) : N :=
+  Structure.funMap (L := LS83.pairLangM3 E n)
+    (show (LS83.pairLangM3 E n).Functions 1 from Sum.inr ⟨⟨i⟩, rfl⟩) ![x]
+
+/-- The full-label function of a `pairLangM3`-structure (labels of `E(J⁺)`). -/
+abbrev lLabFun (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    {m : ℕ} (a : (Lab83.labLang E).Functions m) (y : Fin m → N) : N :=
+  Structure.funMap (L := LS83.pairLangM3 E n)
+    (show (LS83.pairLangM3 E n).Functions m from Sum.inl (Sum.inr a)) y
+
+/-- **The `L`-chart of a ret-sample (Lemma 8.3: `L_H = F(J_H + W_H)`).** Paper (proof of Lemma 8.3,
+"The samples and their language"): "For each element of a chart choose a representing label and its
+finite list of positions. Representation tags record the label arity; coordinate functions have
+default values outside their arity", for the chart of `L = F(J + W)` as for those of `X` and `Y`.
+The sort-`2` chart points of `N` are all skeleton points of `E(J⁺)`, ordered as `J⁺`; the `L`-labels
+act as the labels of `E(J⁺)` and the `L`-coordinate functions `rep_i` give the `i`-th position of the
+chosen representation (`Lab83.repFun` for the identity embedding). -/
+def LLink83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] {Jp : Type u} [LinearOrder Jp]
+    [Nonempty Jp] (g : N ≃ (P.E.obj Jp).carrier) : Prop :=
+  (∀ x, chartLM P.E Pr.n x ↔ ∃ j, P.E.skeleton j = g x) ∧
+  (∀ x y, chartLtLM P.E Pr.n x y ↔
+    ∃ j j', j < j' ∧ P.E.skeleton j = g x ∧ P.E.skeleton j' = g y) ∧
+  (∀ (i : ℕ) (x : N), g (lRepFun P.E Pr.n i x) =
+    Lab83.repFun (OrderIso.refl Jp).toOrderEmbedding i (g x)) ∧
+  ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
+    g (lLabFun P.E Pr.n a y) = Lab83.labFun a (g ∘ y)
+
 /-- **The `Y`-chart link of a ret-sample (Lemma 8.3: `Y_H ≃ F(Z_H)` inside `L_H = F(J_H + W_H)`).**
 The chart points of the `Y`-sort of `N` are the points `F(ι(skeleton z))` of the copy of the `Y`
 of the marked pair inside `E(J⁺)`: so the `Y`-chart points lie in `F[M.Y]` (the range of `F`),
@@ -221,7 +261,7 @@ def RetSampleLike (P : SingleModelData K) (Pr : StationaryPrescription K oneVert
     (∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
       (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
         g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y)) ∧
-    YLink83 P Pr g M F
+    YLink83 P Pr g M F ∧ LLink83 P Pr g
 
 /-- `RetSampleLike` together with a predicate `Q` on the index embedding `J ↪o J⁺` of its
 witnesses (the stage-0 demand is `Q = StripSat83 κ`). -/
@@ -259,7 +299,7 @@ def RetSampleLikeQ (P : SingleModelData K) (Pr : StationaryPrescription K oneVer
     (∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
       (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
         g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y)) ∧
-    YLink83 P Pr g M F ∧
+    YLink83 P Pr g M F ∧ LLink83 P Pr g ∧
     M.μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧ Q emb
 
 /-- A `Q`-demanding ret-sample-like structure is ret-sample-like. -/
@@ -269,9 +309,9 @@ theorem RetSampleLikeQ.toRet {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLike P Pr N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay, -, -⟩ := h
+    a10, a11, a12, a13, a14, ay, al, -, -⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay⟩
+    a10, a11, a12, a13, a14, ay, al⟩
 
 /-- **The saturation demand cardinal of a ret sample** (Lemma 8.3: "Choose the sample with order
 saturation above `λ`"): the supremum of the `κ ≤ #N` for which `N` is ret-sample-like with its
@@ -384,7 +424,8 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
       ⟨J, i1, i2, ι, fun x => Iff.rfl, fun x y => Iff.rfl, fun {m} a y z hy => by
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
-        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩⟩
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩,
+      ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩⟩
   · fin_cases i
     · exact P.E.skeleton.injective.comp emb.injective
     · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
@@ -580,6 +621,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩,
+      ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩,
       hM ▸ hμcl, hss⟩
   have hμe : μ ∈ P.eligible := hM ▸ M.hμ
   have hcardN : max κ ℵ₀ ≤ #(P.E.obj Jplus).carrier := by
@@ -657,9 +699,9 @@ theorem RetSampleLikeQ.mono {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLikeQ P Pr Q' N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay, acl, a15⟩ := h
+    a10, a11, a12, a13, a14, ay, al, acl, a15⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay, acl, hQ emb a15⟩
+    a10, a11, a12, a13, a14, ay, al, acl, hQ emb a15⟩
 
 /-- **Extracting the stage-0 saturation from the demand** (Lemma 8.3: "Choose the sample with
 order saturation above `λ`"). Under `S3JointDemand`, for every arity `n` and every `λ` there is a
