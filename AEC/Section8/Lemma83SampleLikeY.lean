@@ -121,7 +121,8 @@ theorem thetaM_one' (E : OrderPresentation K) (n : ℕ) {N : Type u}
 `Z`-coordinates in `Y`-chart order. -/
 def rhoM (E : OrderPresentation K) (n : ℕ) : Fin 3 → (LS83.pairLangM3 E n).Formula (Fin 2) :=
   ![Relations.formula₂ (Sum.inr (Sum.inr ⟨⟨0⟩, rfl⟩)) (Term.var 0) (Term.var 1),
-    Relations.formula₂ (Sum.inr (Sum.inr ⟨⟨1⟩, rfl⟩)) (Term.var 0) (Term.var 1), ⊤]
+    Relations.formula₂ (Sum.inr (Sum.inr ⟨⟨1⟩, rfl⟩)) (Term.var 0) (Term.var 1),
+    Relations.formula₂ (Sum.inr (Sum.inr ⟨⟨2⟩, rfl⟩)) (Term.var 0) (Term.var 1)]
 
 theorem rhoM_zero (E : OrderPresentation K) (n : ℕ) {N : Type u}
     [(LS83.pairLangM3 E n).Structure N] (x y : N) :
@@ -137,6 +138,17 @@ theorem rhoM_one (E : OrderPresentation K) (n : ℕ) {N : Type u}
     [(LS83.pairLangM3 E n).Structure N] (x y : N) :
     (rhoM E n 1).Realize ![x, y] ↔ chartLtYM E n x y := by
   simp only [rhoM, Matrix.cons_val_one, chartLtYM]
+  show Structure.RelMap _ _ ↔ _
+  apply iff_of_eq
+  congr 1
+  funext i
+  fin_cases i <;> rfl
+
+theorem rhoM_two (E : OrderPresentation K) (n : ℕ) {N : Type u}
+    [(LS83.pairLangM3 E n).Structure N] (x y : N) :
+    (rhoM E n 2).Realize ![x, y] ↔
+      Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inr ⟨⟨2⟩, rfl⟩)) ![x, y] := by
+  simp only [rhoM, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
   show Structure.RelMap _ _ ↔ _
   apply iff_of_eq
   congr 1
@@ -289,7 +301,9 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
   obtain ⟨μ, hθ, hμ, -, J, i1, i2, -, hJ, -, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
-  obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
+  obtain ⟨w⟩ : Nonempty (J ↪o Jplus) := by
+    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, w, -⟩ := hret
+    exact ⟨w⟩
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
       (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -317,7 +331,7 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
         subst hyz
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩, ?_⟩,
     hJ ▸ hθ, jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
-      (fun j => P.E.skeleton (e j).1), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
+      (fun j => P.E.skeleton (w j)), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · intro k f x hx
     have hx' : ∀ i, x i ∈ Set.range F := fun i => by
       obtain ⟨y, hy⟩ := hx i
@@ -348,13 +362,14 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
   · fin_cases i
     · exact P.E.skeleton.injective.comp emb.injective
     · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
-    · exact P.E.skeleton.injective.comp (Subtype.val_injective.comp e.injective)
+    · exact P.E.skeleton.injective.comp w.injective
   · fin_cases i
     · exact (thetaM_zero _ _ _).2
         (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a) from ⟨a, rfl⟩)
     · exact (thetaM_one _ _ _).2
         (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a)) from ⟨a, rfl⟩)
-    · simp [thetaM]
+    · exact (thetaM_two _ _ _).2
+        (show ∃ j, P.E.skeleton j = P.E.skeleton (w a) from ⟨_, rfl⟩)
   · fin_cases i
     · exact (rhoM_zero _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) =
         P.E.skeleton (emb a) ∧ P.E.skeleton (emb j') = P.E.skeleton (emb b) from
@@ -362,7 +377,8 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
     · exact (rhoM_one _ _ _ _).2 (show ∃ z z', z < z' ∧ F (ι (P.E.skeleton z)) =
         F (ι (P.E.skeleton a)) ∧ F (ι (P.E.skeleton z')) = F (ι (P.E.skeleton b)) from
         ⟨a, b, hab, rfl, rfl⟩)
-    · simp [rhoM]
+    · exact (rhoM_two _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton j = P.E.skeleton (w a) ∧
+        P.E.skeleton j' = P.E.skeleton (w b) from ⟨w a, w b, w.strictMono hab, rfl, rfl⟩)
 
 /-- **Good ret codes in a ret-sample-like structure.** In a structure satisfying
 `RetSampleLike`, for every finite `A ⊆ J` exactly `μ` codes `c_i` have `ret(c_i, -)` fixing
@@ -507,7 +523,9 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
   obtain ⟨μ, hθ, hμ, hμcl, J, i1, i2, -, hJ, hWO, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := max κ ℵ₀) (le_max_right _ _) (max κ ℵ₀)
-  obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
+  obtain ⟨w⟩ : Nonempty (J ↪o Jplus) := by
+    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, w, -⟩ := hret
+    exact ⟨w⟩
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
       (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -555,7 +573,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
     (by rw [show #↥H0 = μ from hH0]; exact (le_max_left κ ℵ₀).trans hθ),
     (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
     fun a => jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
-      (fun j => P.E.skeleton (e j).1) a.1, fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
+      (fun j => P.E.skeleton (w j)) a.1, fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · intro k f x hx
     have hx' : ∀ i, x i ∈ Set.range F := fun i => by
       obtain ⟨y, hy⟩ := hx i
@@ -576,14 +594,15 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
   · fin_cases i
     · exact (P.E.skeleton.injective.comp emb.injective).comp Subtype.val_injective
     · exact (F.injective.comp (ι.injective.comp P.E.skeleton.injective)).comp Subtype.val_injective
-    · exact (P.E.skeleton.injective.comp (Subtype.val_injective.comp e.injective)).comp
+    · exact (P.E.skeleton.injective.comp w.injective).comp
         Subtype.val_injective
   · fin_cases i
     · exact (thetaM_zero _ _ _).2
         (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a.1) from ⟨a.1, rfl⟩)
     · exact (thetaM_one _ _ _).2
         (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a.1)) from ⟨a.1, rfl⟩)
-    · simp [thetaM]
+    · exact (thetaM_two _ _ _).2
+        (show ∃ j, P.E.skeleton j = P.E.skeleton (w a.1) from ⟨_, rfl⟩)
   · fin_cases i
     · exact (rhoM_zero _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) =
         P.E.skeleton (emb a.1) ∧ P.E.skeleton (emb j') = P.E.skeleton (emb b.1) from
@@ -591,7 +610,8 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
     · exact (rhoM_one _ _ _ _).2 (show ∃ z z', z < z' ∧ F (ι (P.E.skeleton z)) =
         F (ι (P.E.skeleton a.1)) ∧ F (ι (P.E.skeleton z')) = F (ι (P.E.skeleton b.1)) from
         ⟨a.1, b.1, hab, rfl, rfl⟩)
-    · simp [rhoM]
+    · exact (rhoM_two _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton j = P.E.skeleton (w a.1) ∧
+        P.E.skeleton j' = P.E.skeleton (w b.1) from ⟨w a.1, w b.1, w.strictMono hab, rfl, rfl⟩)
 
 theorem StripSat83.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J Jp : Type u} [LinearOrder J]
     [LinearOrder Jp] {emb : J ↪o Jp} (h : StripSat83 κ' emb) : StripSat83 κ emb := by

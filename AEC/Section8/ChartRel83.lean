@@ -21,10 +21,12 @@ open FirstOrder FirstOrder.Language Cardinal
 namespace AEC
 namespace Lab83
 
-/-- Chart relations: unary `isChart_s` and binary `chartLt_s` for the two sorts `s : Fin 2`. -/
+/-- Chart relations: unary `isChart_s` and binary `chartLt_s` for the three sorts `s : Fin 3`:
+`0` the `X`-chart `J`, `1` the `Y`-chart `Z`, `2` the `L`-chart `J + W = Jp` (all skeleton points of
+`E(Jp)`; its `W`-part is the sort-`2` points that are not sort-`0` points). -/
 def chartLang : Language.{u, u} where
   Functions _ := PEmpty
-  Relations n := {_s : ULift.{u} (Fin 2) // n = 1} ⊕ {_s : ULift.{u} (Fin 2) // n = 2}
+  Relations n := {_s : ULift.{u} (Fin 3) // n = 1} ⊕ {_s : ULift.{u} (Fin 3) // n = 2}
 
 variable {K : AbstractElementaryClass.{u}} {E : OrderPresentation K}
   {J Z Jp : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Z] [Nonempty Z]
@@ -32,7 +34,8 @@ variable {K : AbstractElementaryClass.{u}} {E : OrderPresentation K}
 
 open Classical in
 /-- Interpretation on `L = E(J⁺)`: sort `0` is the `X`-chart `skeleton ∘ emb`, sort `1` the
-`Y`-chart `e ∘ skeleton`, each with its chart order. -/
+`Y`-chart `e ∘ skeleton`, sort `2` the `L`-chart `skeleton` of all of `J⁺ = J + W`, each with its
+chart order. -/
 @[instance_reducible]
 noncomputable def chartStr (emb : J ↪o Jp) (e : (E.obj Z).carrier → (E.obj Jp).carrier) :
     (chartLang.{u}).Structure (E.obj Jp).carrier where
@@ -40,12 +43,14 @@ noncomputable def chartStr (emb : J ↪o Jp) (e : (E.obj Z).carrier → (E.obj J
   RelMap := fun {n} r x => match r with
     | Sum.inl ⟨⟨s⟩, h⟩ =>
       if s = 0 then ∃ j, E.skeleton (emb j) = x ⟨0, by omega⟩
-      else ∃ z, e (E.skeleton z) = x ⟨0, by omega⟩
+      else if s = 1 then ∃ z, e (E.skeleton z) = x ⟨0, by omega⟩
+      else ∃ j, E.skeleton j = x ⟨0, by omega⟩
     | Sum.inr ⟨⟨s⟩, h⟩ =>
       if s = 0 then ∃ j j', j < j' ∧ E.skeleton (emb j) = x ⟨0, by omega⟩ ∧
         E.skeleton (emb j') = x ⟨1, by omega⟩
-      else ∃ z z', z < z' ∧ e (E.skeleton z) = x ⟨0, by omega⟩ ∧
+      else if s = 1 then ∃ z z', z < z' ∧ e (E.skeleton z) = x ⟨0, by omega⟩ ∧
         e (E.skeleton z') = x ⟨1, by omega⟩
+      else ∃ j j', j < j' ∧ E.skeleton j = x ⟨0, by omega⟩ ∧ E.skeleton j' = x ⟨1, by omega⟩
 
 /-- `chartLang` has no function symbols. -/
 theorem chartLang_functions : #(Σ i, (chartLang.{u}).Functions i) = 0 := by

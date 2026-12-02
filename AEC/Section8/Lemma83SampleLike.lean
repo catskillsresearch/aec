@@ -113,12 +113,25 @@ theorem xHull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u}
 `Y`-chart points. -/
 def thetaM (E : OrderPresentation K) (n : ℕ) : Fin 3 → (LS83.pairLangM3 E n).Formula (Fin 1) :=
   ![Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨0⟩, rfl⟩)) (Term.var 0),
-    Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨1⟩, rfl⟩)) (Term.var 0), ⊤]
+    Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨1⟩, rfl⟩)) (Term.var 0),
+    Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) (Term.var 0)]
 
 theorem thetaM_zero (E : OrderPresentation K) (n : ℕ) {N : Type u}
     [(LS83.pairLangM3 E n).Structure N] (x : N) :
     (thetaM E n 0).Realize (fun _ => x) ↔ chartXM E n x := by
   simp only [thetaM, Matrix.cons_val_zero, chartXM]
+  show Structure.RelMap _ _ ↔ _
+  apply iff_of_eq
+  congr 1
+  funext i
+  fin_cases i
+  rfl
+
+theorem thetaM_two (E : OrderPresentation K) (n : ℕ) {N : Type u}
+    [(LS83.pairLangM3 E n).Structure N] (x : N) :
+    (thetaM E n 2).Realize (fun _ => x) ↔
+      Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) ![x] := by
+  simp only [thetaM, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
   show Structure.RelMap _ _ ↔ _
   apply iff_of_eq
   congr 1
@@ -155,8 +168,9 @@ theorem infra_83_pairMS_coherent_colors (P : SingleModelData K)
         (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm := by
   refine Hull83.tpB_coherent_colors_formula (thetaM P.E Pr.n) fun κ => ?_
   obtain ⟨μ, hθ, -, -, J, i1, i2, -, hJ, -, M, -, eX, -, -, ι, Jplus, i3, i4, emb, strip, hstrip, -,
-    F, -, -, s₀, hcl, hred, hX, hchX, -, -, -, -, hlabX, -⟩ := infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
-  obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
+    F, -, -, s₀, hcl, hred, hX, hchX, -, -, -, -, hlabX, -, -, -, -, hss⟩ :=
+    infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
+  obtain ⟨-, -, -, -, -, -, w, -⟩ := hss
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
       (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -171,17 +185,17 @@ theorem infra_83_pairMS_coherent_colors (P : SingleModelData K)
       fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred),
       fun x y => Iff.rfl, fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y hy)⟩,
     hJ ▸ hθ, jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
-      (fun j => P.E.skeleton (e j).1), fun i => ?_, fun a i => ?_⟩
+      (fun j => P.E.skeleton (w j)), fun i => ?_, fun a i => ?_⟩
   · fin_cases i
     · exact P.E.skeleton.injective.comp emb.injective
     · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
-    · exact P.E.skeleton.injective.comp (Subtype.val_injective.comp e.injective)
+    · exact P.E.skeleton.injective.comp w.injective
   · fin_cases i
     · exact (thetaM_zero _ _ _).2
         (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a) from ⟨a, rfl⟩)
     · exact (thetaM_one _ _ _).2
         (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a)) from ⟨a, rfl⟩)
-    · simp [thetaM]
+    · exact (thetaM_two _ _ _).2 (show ∃ j, P.E.skeleton j = P.E.skeleton (w a) from ⟨_, rfl⟩)
 
 /-- **`X_H = F(J_H)` for the template pieces**: in the witness sample of every arity, the
 `X`-language hull of the `J`-coordinates (the `X`-piece) is, through the sample identification
