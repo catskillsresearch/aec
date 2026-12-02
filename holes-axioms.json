@@ -3103,7 +3103,6 @@
   ],
   "lemma_7_2_mixed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3406,7 +3405,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T14:34:49Z",
+ "generated": "2026-12-02T14:38:17Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

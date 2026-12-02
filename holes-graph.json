@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-02T14:34:49Z",
+ "updated": "2026-12-02T14:38:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 39,
- "doneCount": 796,
+ "sorryCount": 38,
+ "doneCount": 823,
  "counts": {
-  "open": 13,
-  "blocked": 54,
-  "provisional": 32,
-  "done": 796,
+  "open": 15,
+  "blocked": 50,
+  "provisional": 7,
+  "done": 823,
   "retired": 0
  },
  "goalCounts": {
   "open": 1,
-  "blocked": 38,
-  "provisional": 14,
-  "done": 60,
+  "blocked": 37,
+  "provisional": 7,
+  "done": 68,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 12,
-  "blocked": 16,
-  "provisional": 18,
-  "done": 736,
+  "open": 14,
+  "blocked": 13,
+  "provisional": 0,
+  "done": 755,
   "retired": 0
  },
  "legend": {
@@ -42,14 +42,154 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_72_mixed_level",
-   "from": "open",
+   "id": "fid_72_mixed_sentence",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_711_succ_assembly",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_711_succ_base_change",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_711_succ_product",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_712_prechain",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_712_recursion",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_712_succ",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_713_realize",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_713_realize_finite",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_75_eval_product",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_75_free_eval_level",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_75_product_free_level",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_79_descent",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_79_existence",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_79_existence_of_parts",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_79_lift_isolate",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_79_primeness_mixed",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_79_primeness_same_level",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_lemma_8_2_single",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_marked_pair_exists",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_lemma_8_3_single",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "lemma_7_12_uniqueness",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "lemma_7_2",
+   "from": "provisional",
    "to": "done"
   },
   {
    "id": "lemma_7_2_mixed",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "lemma_7_6",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "proposition_7_3",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "proposition_7_5",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "proposition_7_5_product_free",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "proposition_7_8",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_7_9",
+   "from": "provisional",
+   "to": "done"
   }
  ],
  "nodes": [
@@ -621,24 +761,22 @@
    "label": "fid_72_mixed_sentence",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "AVA-8 (Dec 2): closed by lemma_7_2_mixed in Results.lean (proof infra_72_mixed_level) once sorry-free. | FIDELITY GAP (audit Nov 19): lemma_7_2: the English last sentence (A at a smaller level than B) is not in the Lean statement (it is infra_72_mixed_level, off-path because nothing downstream uses it). Under the 100%-fidelity rule the statement must include it; needs a ruling on fidelity vs. off-path proof work.",
+   "detail": "CLOSED (AVA-8, Dec 2): lemma_7_2_mixed in Results.lean states the English last sentence of Lemma 7.2 and is axiom-clean. | AVA-8 (Dec 2): closed by lemma_7_2_mixed in Results.lean (proof infra_72_mixed_level) once sorry-free. | FIDELITY GAP (audit Nov 19): lemma_7_2: the English last sentence (A at a smaller level than B) is not in the Lean statement (it is infra_72_mixed_level, off-path because nothing downstream uses it). Under the 100%-fidelity rule the statement must include it; needs a ruling on fidelity vs. off-path proof work.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_72_mixed_sentence",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_72_mixed_level",
     "lemma_7_2_mixed"
    ],
-   "blockers": [
-    "lemma_7_2_mixed"
-   ]
+   "blockers": []
   },
   {
    "id": "fid_75_clauses",
@@ -3623,7 +3761,7 @@
    "label": "7.11 successor from the product over M_i",
    "section": "7",
    "file": "AEC/Section7/Lemma711Successor.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": "",
    "detail": "CASCADE-BLOCKED on infra_75_product_free_level (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_711_successor_of_product: IH + level 7.5(3) (infra_75_product_free_level) + infra_78_tiedFree_trans. The successor statement and infra_711_induction tail now use closure at infra_75_wide P ℵ₀ (paper: sufficiently closed). The IsTiedFree/IsTiedFreeMixed adapter is definitional at ν = μ (no lemma needed).",
    "path": "main",
@@ -3639,18 +3777,16 @@
     "infra_75_product_free_level",
     "infra_78_tiedFree_trans"
    ],
-   "blockers": [
-    "infra_75_product_free_level"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_711_succ_base_change",
    "label": "7.11 successor: products lift freely to M_i",
    "section": "7",
    "file": "AEC/Section7/Lemma711Successor.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_75_eval_product (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: infra_711_succ_base_change (Lemma711Successor.lean): base change level-joints 6.12 with p=tp(x/A), q=tp(b_i/A), joint=(x,b_i) over A; tp(b_i/M_i) pushed into x's host (target_push) and reindexed (infra_711_tiedFree_base_equiv); axioms clean",
+   "detail": "CASCADE-BLOCKED on infra_75_eval_product (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: infra_711_succ_base_change (Lemma711Successor.lean): base change level-joints 6.12 with p=tp(x/A), q=tp(b_i/A), joint=(x,b_i) over A; tp(b_i/M_i) pushed into x's host (target_push) and reindexed (infra_711_tiedFree_base_equiv); axioms clean",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -3666,9 +3802,7 @@
     "infra_711_tied_chain",
     "infra_75_eval_product"
    ],
-   "blockers": [
-    "infra_75_eval_product"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -3714,9 +3848,9 @@
    "label": "7.11 successor: x and b_i have tied product over M_i",
    "section": "7",
    "file": "AEC/Section7/Lemma711Successor.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "infra_711_succ_pair (open), infra_711_succ_base_change (open); glue infra_711_succ_product_of_parts done",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_711_succ_base_change (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: infra_711_succ_product = succ_product_of_parts(succ_pair, succ_base_change); axioms clean",
+   "detail": "CASCADE-BLOCKED on infra_711_succ_base_change (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: infra_711_succ_product = succ_product_of_parts(succ_pair, succ_base_change); axioms clean",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -3730,9 +3864,7 @@
     "infra_711_succ_pair",
     "infra_711_succ_product_glue"
    ],
-   "blockers": [
-    "infra_711_succ_base_change"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -3782,9 +3914,7 @@
     "infra_78_tiedFree_trans"
    ],
    "blockers": [
-    "infra_711_succ_assembly",
-    "infra_711_succ_product",
-    "infra_75_product_free_level"
+    "infra_711_succ_assembly"
    ]
   },
   {
@@ -3887,7 +4017,7 @@
    "label": "7.12(1) pre-chain construction",
    "section": 7,
    "file": "AEC/Section7/Lemma712Existence.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "CASCADE-BLOCKED on theorem_7_9, infra_712_recursion (proof itself sorry-free; not done while a hard predecessor is open). infra_712_prechain_statement PROVED cycle 86: infra_712_prechain_of_recursion P (infra_712_recursion P) (successor infra_712_succ, limit infra_712_limit, recursion infra_712_recursion). Axioms clean.",
    "path": "main",
@@ -3904,10 +4034,7 @@
     "infra_712_recursion",
     "theorem_7_9"
    ],
-   "blockers": [
-    "infra_712_recursion",
-    "theorem_7_9"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_712_products",
@@ -3999,9 +4126,9 @@
    "label": "7.12(1) recursion assembly",
    "section": 7,
    "file": "AEC/Section7/Lemma712Recursion.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_712_succ (proof itself sorry-free; not done while a hard predecessor is open). infra_712_recursion PROVED cycle 86 (AEC/Section7/Lemma712Recursion.lean): stages = StrongSub L.host (level-mu object + strong embedding into L.host; subset = range), built by infra_78_coherent_chain_engine (WellFounded.fix, maps Unit, Arr = subset); scheme arrows = factorEmbedding through the larger stage, strong by K.coherence (no new axiom/field); successors infra_712_succ, limits infra_712_limit (image of the union = union of images); marks = preimages of L.val; top = L.host, listToTop = id. Axioms: propext, Classical.choice, Quot.sound.",
+   "detail": "CASCADE-BLOCKED on infra_712_succ (proof itself sorry-free; not done while a hard predecessor is open). infra_712_recursion PROVED cycle 86 (AEC/Section7/Lemma712Recursion.lean): stages = StrongSub L.host (level-mu object + strong embedding into L.host; subset = range), built by infra_78_coherent_chain_engine (WellFounded.fix, maps Unit, Arr = subset); scheme arrows = factorEmbedding through the larger stage, strong by K.coherence (no new axiom/field); successors infra_712_succ, limits infra_712_limit (image of the union = union of images); marks = preimages of L.val; top = L.host, listToTop = id. Axioms: propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4013,9 +4140,7 @@
    "deps": [
     "infra_712_succ"
    ],
-   "blockers": [
-    "infra_712_succ"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -4028,9 +4153,9 @@
    "label": "7.12(1) successor step",
    "section": 7,
    "file": "AEC/Section7/Lemma712Existence.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on theorem_7_9 (proof itself sorry-free; not done while a hard predecessor is open). infra_712_succ PROVED cycle 85c: at a 7.9 level, X mapped into N by g, finite b' in N => all-dominated f : X -> Y with b realizing tp(b'/X), and h : Y -> N over X with h b = b'. Uses infra_79_existence_at (level-wise 7.9 existence, factored out of infra_79_existence_of_parts) and infra_79_primeness_same_level. Axioms: propext, Classical.choice, Quot.sound.",
+   "detail": "CASCADE-BLOCKED on theorem_7_9 (proof itself sorry-free; not done while a hard predecessor is open). infra_712_succ PROVED cycle 85c: at a 7.9 level, X mapped into N by g, finite b' in N => all-dominated f : X -> Y with b realizing tp(b'/X), and h : Y -> N over X with h b = b'. Uses infra_79_existence_at (level-wise 7.9 existence, factored out of infra_79_existence_of_parts) and infra_79_primeness_same_level. Axioms: propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4042,9 +4167,7 @@
    "deps": [
     "theorem_7_9"
    ],
-   "blockers": [
-    "theorem_7_9"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -4979,9 +5102,9 @@
    "label": "Thm 7.13 (3) level-wise",
    "section": 7,
    "file": "AEC/Section7/Prop78General.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_713_realize_finite (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean; moved to Prop78General.lean): finite + infinite cases. | Open, not started (cycle 91) per instruction. infra_713_realize_statement: all-dominated Y over X + b realizing tp(b/X), mapped over X, b into an ambient containing L. Needs the general bounded-mark Prop 7.8 / Thm 7.9 (cf. infra_78_def77_bounded_marks, soft) -- hard. | Cycle 93 split: glue proved (case on Finite L.whole.idx); finite case done (infra_713_realize_finite), infinite case is the open tip infra_713_realize_infinite. Paper statement unchanged.",
+   "detail": "CASCADE-BLOCKED on infra_713_realize_finite (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean; moved to Prop78General.lean): finite + infinite cases. | Open, not started (cycle 91) per instruction. infra_713_realize_statement: all-dominated Y over X + b realizing tp(b/X), mapped over X, b into an ambient containing L. Needs the general bounded-mark Prop 7.8 / Thm 7.9 (cf. infra_78_def77_bounded_marks, soft) -- hard. | Cycle 93 split: glue proved (case on Finite L.whole.idx); finite case done (infra_713_realize_finite), infinite case is the open tip infra_713_realize_infinite. Paper statement unchanged.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4994,9 +5117,7 @@
     "infra_713_realize_finite",
     "infra_713_realize_infinite"
    ],
-   "blockers": [
-    "infra_713_realize_finite"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -5009,9 +5130,9 @@
    "label": "Thm 7.13 (3) for a finite list",
    "section": 7,
    "file": "AEC/Section7/Theorem713.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_79_existence (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 93 (axioms clean): Finite L.whole.idx; infra_79_existence_at (levels infra_712_levels subset closedTail and 615_closed) + infra_79_primeness_same_level with N = L.host, h = id.",
+   "detail": "CASCADE-BLOCKED on infra_79_existence (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 93 (axioms clean): Finite L.whole.idx; infra_79_existence_at (levels infra_712_levels subset closedTail and 615_closed) + infra_79_primeness_same_level with N = L.host, h = id.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5023,9 +5144,7 @@
    "deps": [
     "infra_79_existence"
    ],
-   "blockers": [
-    "infra_79_existence"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -5725,9 +5844,9 @@
    "label": "7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y",
    "section": "7",
    "file": "AEC/Section7/ProductFreeLevel.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_2 (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_75_eval_product via infra_75_product_extend: re-realize x⊗b with x and a tied free lift y_b into x.host (indep_level_joints), level-μ amalgam (infra_78_same_level_type_amalgam), carry c along, Lemma 7.2 tied (infra_73_tied_of_isolated, isolation from AllDominated) makes (y_b, c) tied free; helpers infra_75_tiedFree_base_congr, infra_75_tiedFree_target_push. Axioms clean.",
+   "detail": "CASCADE-BLOCKED on lemma_7_2 (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_75_eval_product via infra_75_product_extend: re-realize x⊗b with x and a tied free lift y_b into x.host (indep_level_joints), level-μ amalgam (infra_78_same_level_type_amalgam), carry c along, Lemma 7.2 tied (infra_73_tied_of_isolated, isolation from AllDominated) makes (y_b, c) tied free; helpers infra_75_tiedFree_base_congr, infra_75_tiedFree_target_push. Axioms clean.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5742,9 +5861,7 @@
     "infra_78_same_level_type_amalgam",
     "lemma_7_2"
    ],
-   "blockers": [
-    "lemma_7_2"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -5804,9 +5921,9 @@
    "label": "Prop 7.5(3) level: free evaluation of x on bounded tests from Y",
    "section": 7,
    "file": "AEC/Section7/ProductFreeLevel.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_75_eval_product (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_75_free_eval_level = glue(eval_product, eval_project). Axioms clean.",
+   "detail": "CASCADE-BLOCKED on infra_75_eval_product (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_75_free_eval_level = glue(eval_product, eval_project). Axioms clean.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5820,9 +5937,7 @@
     "infra_75_eval_project",
     "infra_75_free_eval_glue"
    ],
-   "blockers": [
-    "infra_75_eval_product"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -5835,9 +5950,9 @@
    "label": "Prop 7.5(3) tied, actual coupling, level joints",
    "section": 7,
    "file": "AEC/Section7/ProductFreeLevel.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_2, infra_75_free_eval_level (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_75_product_free_level (tests reduction + free evaluation). Axioms clean. Narrowed (cycle 79) to levels also closed at infra_75_wide P σ; the general infra_75_product_free stays tracked.",
+   "detail": "CASCADE-BLOCKED on lemma_7_2, infra_75_free_eval_level (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_75_product_free_level (tests reduction + free evaluation). Axioms clean. Narrowed (cycle 79) to levels also closed at infra_75_wide P σ; the general infra_75_product_free stays tracked.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5854,10 +5969,7 @@
     "infra_75_tests_reduction",
     "lemma_7_2"
    ],
-   "blockers": [
-    "infra_75_free_eval_level",
-    "lemma_7_2"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -8723,9 +8835,9 @@
    "label": "Thm 7.9 descent: isolation over A descends to A' (Lemma 6.17 + mixed Lemma 7.6)",
    "section": 7,
    "file": "AEC/Section7/Theorem79Existence.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_6 (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 70. Level-lambda pair A <= U, level-nu pair A' <= U' (nu <= lambda, both in infra_615_closed and infra_78_closedTail), commuting square, nu arrows r_i : U -> A almost fixing A with r_i[U'] in A'. If every tp(b,c/A), |c| < nu, is isolated relative to b, then U' is all-dominated over A' + b' (AllDominated, statement exactly Def of all-dominated). Proof: infra_617_tied_from_retractions (tied Lemma 6.17) + infra_617_same_galois + infra_78_tied_descent_mixed with fragment parameter max(aleph0,|b,c|) < nu (infra_79_closedTail_sigma2). Axioms: propext, Classical.choice, Quot.sound.",
+   "detail": "CASCADE-BLOCKED on lemma_7_6 (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 70. Level-lambda pair A <= U, level-nu pair A' <= U' (nu <= lambda, both in infra_615_closed and infra_78_closedTail), commuting square, nu arrows r_i : U -> A almost fixing A with r_i[U'] in A'. If every tp(b,c/A), |c| < nu, is isolated relative to b, then U' is all-dominated over A' + b' (AllDominated, statement exactly Def of all-dominated). Proof: infra_617_tied_from_retractions (tied Lemma 6.17) + infra_617_same_galois + infra_78_tied_descent_mixed with fragment parameter max(aleph0,|b,c|) < nu (infra_79_closedTail_sigma2). Axioms: propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8739,9 +8851,7 @@
     "lemma_6_17",
     "lemma_7_6"
    ],
-   "blockers": [
-    "lemma_7_6"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -8779,9 +8889,9 @@
    "label": "Thm 7.9 existence: all-dominated realization of a finite p",
    "section": 7,
    "file": "AEC/Section7/RetractionPair.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_79_existence_of_parts (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 72 (theorem infra_79_existence := infra_79_existence_of_parts P <infra_79_tail P, infra_79_retraction_pair P>; statement unchanged). Axioms: propext, Classical.choice, Quot.sound. Cycle 71: infra_79_tail DONE; blocked only on infra_79_retraction_pair. Blocked (cycle 70 split). = infra_79_existence_of_parts (done) applied to infra_79_tail (open) and infra_79_retraction_pair (open); the other paper steps infra_79_lift_isolate, infra_79_descent, infra_79_identify are DONE (all with only propext, Classical.choice, Quot.sound). Statement unchanged (Lean def infra_79_existence_statement): exists a tail T such that for mu in T, X at mu and finite p over X (host any level) there are Y >= X at mu and b with AllDominated f hf p.idx b and SameGaloisType p (asTuple f hf b) refl refl. Previous: Open (cycle 68; Lean def infra_79_existence_statement). Exists a tail T such that for mu in T, X at mu and finite p over X (host any level) there are Y >= X at mu and b with AllDominated f hf p.idx b and SameGaloisType p (asTuple f hf b) refl refl. Paper proof (Theorem 7.9): lift X by a presentation arrow to a much larger level lambda and apply proposition_7_8 there with theta = nu (DONE); Corollary 6.16 retractions r_j : U -> A (j < nu) almost fixing A (DONE); mixed LS closure to a level-nu pair A' <= U' containing I_p, b with r_j[U'] in A' (closure under nu maps, countably many rounds); lemma_6_17 (tied, DONE) gives tp(b,d/A) = free lift of tp(b,d/A'); downward transfer (lemma_7_6_tied, DONE) gives isolation of tp(b,d/A') relative to b for every bounded d in U'; anchors + bounded diagram homogeneity give A' ~ X and transport (infra_78_anchor_iso / iso_rename pattern). Likely split: lift_isolate, retraction_pair, descent, identify. Tail must make Prop 7.8 (at lambda), lemma_6_17 (at nu and lambda) and the anchor isomorphism available.",
+   "detail": "CASCADE-BLOCKED on infra_79_existence_of_parts (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 72 (theorem infra_79_existence := infra_79_existence_of_parts P <infra_79_tail P, infra_79_retraction_pair P>; statement unchanged). Axioms: propext, Classical.choice, Quot.sound. Cycle 71: infra_79_tail DONE; blocked only on infra_79_retraction_pair. Blocked (cycle 70 split). = infra_79_existence_of_parts (done) applied to infra_79_tail (open) and infra_79_retraction_pair (open); the other paper steps infra_79_lift_isolate, infra_79_descent, infra_79_identify are DONE (all with only propext, Classical.choice, Quot.sound). Statement unchanged (Lean def infra_79_existence_statement): exists a tail T such that for mu in T, X at mu and finite p over X (host any level) there are Y >= X at mu and b with AllDominated f hf p.idx b and SameGaloisType p (asTuple f hf b) refl refl. Previous: Open (cycle 68; Lean def infra_79_existence_statement). Exists a tail T such that for mu in T, X at mu and finite p over X (host any level) there are Y >= X at mu and b with AllDominated f hf p.idx b and SameGaloisType p (asTuple f hf b) refl refl. Paper proof (Theorem 7.9): lift X by a presentation arrow to a much larger level lambda and apply proposition_7_8 there with theta = nu (DONE); Corollary 6.16 retractions r_j : U -> A (j < nu) almost fixing A (DONE); mixed LS closure to a level-nu pair A' <= U' containing I_p, b with r_j[U'] in A' (closure under nu maps, countably many rounds); lemma_6_17 (tied, DONE) gives tp(b,d/A) = free lift of tp(b,d/A'); downward transfer (lemma_7_6_tied, DONE) gives isolation of tp(b,d/A') relative to b for every bounded d in U'; anchors + bounded diagram homogeneity give A' ~ X and transport (infra_78_anchor_iso / iso_rename pattern). Likely split: lift_isolate, retraction_pair, descent, identify. Tail must make Prop 7.8 (at lambda), lemma_6_17 (at nu and lambda) and the anchor isomorphism available.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8795,9 +8905,7 @@
     "infra_79_retraction_pair",
     "infra_79_tail"
    ],
-   "blockers": [
-    "infra_79_existence_of_parts"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -8862,9 +8970,9 @@
    "label": "Thm 7.9 existence clause from its parts",
    "section": 7,
    "file": "AEC/Section7/Theorem79Existence.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_79_lift_isolate, infra_79_descent (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 70. infra_79_existence_of_parts P : infra_79_tail_statement P AND infra_79_retraction_pair_statement P -> infra_79_existence_statement P, on the tail infra_78_closedTail P INTER infra_615_closed P: level-mu copy p' of p (infra_612_exists_level_copy), closed lambda > mu, lift_isolate, retraction pair, descent, identify, renaming along phi (infra_78_iso_rename_asTuple), and p ~ p' ~ b' (infra_612_galois_trans_cross_level_right_base). theorem_7_9 is now `refine infra_79_of_existence P (infra_79_existence_of_parts P ?_); sorry`. Axioms: propext, Classical.choice, Quot.sound.",
+   "detail": "CASCADE-BLOCKED on infra_79_lift_isolate, infra_79_descent (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 70. infra_79_existence_of_parts P : infra_79_tail_statement P AND infra_79_retraction_pair_statement P -> infra_79_existence_statement P, on the tail infra_78_closedTail P INTER infra_615_closed P: level-mu copy p' of p (infra_612_exists_level_copy), closed lambda > mu, lift_isolate, retraction pair, descent, identify, renaming along phi (infra_78_iso_rename_asTuple), and p ~ p' ~ b' (infra_612_galois_trans_cross_level_right_base). theorem_7_9 is now `refine infra_79_of_existence P (infra_79_existence_of_parts P ?_); sorry`. Axioms: propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8880,10 +8988,7 @@
     "infra_79_identify",
     "infra_79_lift_isolate"
    ],
-   "blockers": [
-    "infra_79_descent",
-    "infra_79_lift_isolate"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -9009,9 +9114,9 @@
    "label": "Thm 7.9 lift X to a closed level lambda > nu and isolate (Prop 7.8, theta = nu)",
    "section": 7,
    "file": "AEC/Section7/Theorem79Existence.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on proposition_7_8 (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 70. For nu in infra_78_closedTail, X at nu, finite p with p.nu = nu, and closed lambda > nu: presentation arrow iota : X -> B at lambda, mixed tied free lift of p (infra_78_tied_free_lift_mixed, reindexed to p.idx), Prop 7.8 at lambda with theta = nu (infra_78_marginal_general_level). Output in the form of infra_78_marginal_identify_level: bounded diagrams of the restricted upper mark equal those of p, IsTiedFreeMixed iota (q|X) q refl, and every tp(b,c/B), |c| <= nu, isolated relative to b. Axioms: propext, Classical.choice, Quot.sound.",
+   "detail": "CASCADE-BLOCKED on proposition_7_8 (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 70. For nu in infra_78_closedTail, X at nu, finite p with p.nu = nu, and closed lambda > nu: presentation arrow iota : X -> B at lambda, mixed tied free lift of p (infra_78_tied_free_lift_mixed, reindexed to p.idx), Prop 7.8 at lambda with theta = nu (infra_78_marginal_general_level). Output in the form of infra_78_marginal_identify_level: bounded diagrams of the restricted upper mark equal those of p, IsTiedFreeMixed iota (q|X) q refl, and every tp(b,c/B), |c| <= nu, isolated relative to b. Axioms: propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9026,9 +9131,7 @@
     "infra_79_tiedFreeMixed_right_congr",
     "proposition_7_8"
    ],
-   "blockers": [
-    "proposition_7_8"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -9069,9 +9172,9 @@
    "label": "Thm 7.9 embedding clause, ambient above the level of X",
    "section": 7,
    "file": "AEC/Section7/Theorem79.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_79_primeness_same_level (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 69 (theorem infra_79_primeness_mixed : infra_79_primeness_mixed_statement P, statement unchanged). Level-mu copy N0 -> N over X of b' (infra_612_exists_level_copy_arrow); Yb ~ copy via infra_612_galois_trans_last_base twice (through p and through N); infra_75_embed into N0; compose with N0 -> N. Axioms: propext, Classical.choice, Quot.sound. Previous: Open (cycle 68; Lean def infra_79_primeness_mixed_statement). Paper: Theorem 7.9 embedding 'with the mixed-level conventions of Proposition 7.5' (the target may be at a larger eligible level). Lean proposition_7_5 has only the same-level target. Planned route: take a level-mu strong sub-object N0 of the level-nu ambient N containing g(X) and b' (the sub-presentation construction of infra_612_exists_level_copy, exposing the arrow r : N0 -> N over X with r(b0') = b'), get Yb ~ N0b0' by tests through p and N (to_sameD chain + infra_612_same_galois at mu), apply infra_79_primeness_same_level into N0, and compose with r.",
+   "detail": "CASCADE-BLOCKED on infra_79_primeness_same_level (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 69 (theorem infra_79_primeness_mixed : infra_79_primeness_mixed_statement P, statement unchanged). Level-mu copy N0 -> N over X of b' (infra_612_exists_level_copy_arrow); Yb ~ copy via infra_612_galois_trans_last_base twice (through p and through N); infra_75_embed into N0; compose with N0 -> N. Axioms: propext, Classical.choice, Quot.sound. Previous: Open (cycle 68; Lean def infra_79_primeness_mixed_statement). Paper: Theorem 7.9 embedding 'with the mixed-level conventions of Proposition 7.5' (the target may be at a larger eligible level). Lean proposition_7_5 has only the same-level target. Planned route: take a level-mu strong sub-object N0 of the level-nu ambient N containing g(X) and b' (the sub-presentation construction of infra_612_exists_level_copy, exposing the arrow r : N0 -> N over X with r(b0') = b'), get Yb ~ N0b0' by tests through p and N (to_sameD chain + infra_612_same_galois at mu), apply infra_79_primeness_same_level into N0, and compose with r.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9086,9 +9189,7 @@
     "infra_612_galois_trans_last_base",
     "infra_79_primeness_same_level"
    ],
-   "blockers": [
-    "infra_79_primeness_same_level"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -9126,9 +9227,9 @@
    "label": "Thm 7.9 embedding clause, ambient at the level of X",
    "section": 7,
    "file": "AEC/Section7/Theorem79.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on proposition_7_5 (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 68. Any all-dominated realization (Y, b) of a finite p (host any level) embeds over X, b -> b', into any same-level N realizing p: infra_612_galois_trans_mid_any (Yb ~ p ~ Nb') then infra_75_embed (Prop 7.5 (1)). Works at every eligible level. Axioms: propext, Classical.choice, Quot.sound.",
+   "detail": "CASCADE-BLOCKED on proposition_7_5 (proof itself sorry-free; not done while a hard predecessor is open). DONE cycle 68. Any all-dominated realization (Y, b) of a finite p (host any level) embeds over X, b -> b', into any same-level N realizing p: infra_612_galois_trans_mid_any (Yb ~ p ~ Nb') then infra_75_embed (Prop 7.5 (1)). Works at every eligible level. Axioms: propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9141,9 +9242,7 @@
     "infra_612_galois_trans_mid_any",
     "proposition_7_5"
    ],
-   "blockers": [
-    "proposition_7_5"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -9587,9 +9686,9 @@
    "label": "Lean lemma_8_2 statement for the Prop 5.6 scheme",
    "section": 8,
    "file": "AEC/Section8/MarkedPairExists.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_82_marked_pair_exists (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean). Not lemma_8_2 itself: that is stated for an arbitrary WorkingScheme (Section 8 is applied to the derived schemes C^b, so specializing to P.scheme would narrow it). Audit note: the Lean lemma_8_2 asks only for a MarkedArrow extending e, while the English asks for an isomorphism of pairs plus the pointed iff clause, orbit preservation and mixed reflection. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
+   "detail": "CASCADE-BLOCKED on infra_82_marked_pair_exists (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean). Not lemma_8_2 itself: that is stated for an arbitrary WorkingScheme (Section 8 is applied to the derived schemes C^b, so specializing to P.scheme would narrow it). Audit note: the Lean lemma_8_2 asks only for a MarkedArrow extending e, while the English asks for an isomorphism of pairs plus the pointed iff clause, orbit preservation and mixed reflection. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
    "path": "off",
    "kind": "infra",
    "paperGoal": false,
@@ -9602,9 +9701,7 @@
     "infra_82_marked_pair_exists",
     "infra_82_pair_extend"
    ],
-   "blockers": [
-    "infra_82_marked_pair_exists"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -9821,9 +9918,9 @@
    "label": "Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair",
    "section": 8,
    "file": "AEC/Section8/MarkedPairExists.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on theorem_7_9 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean): for SingleModelData and any StationaryPrescription, on infra_78_closedTail ∩ infra_615_closed, infra_79_existence_at gives an all-dominated realization of the prescribed (finite) mark; e = id. Covers the first clause of lemma_8_2 for P.scheme; lemma_8_2 itself stays blocked (arbitrary WorkingScheme statement; pair isomorphism clause).",
+   "detail": "CASCADE-BLOCKED on theorem_7_9 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean): for SingleModelData and any StationaryPrescription, on infra_78_closedTail ∩ infra_615_closed, infra_79_existence_at gives an all-dominated realization of the prescribed (finite) mark; e = id. Covers the first clause of lemma_8_2 for P.scheme; lemma_8_2 itself stays blocked (arbitrary WorkingScheme statement; pair isomorphism clause).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9835,9 +9932,7 @@
    "deps": [
     "theorem_7_9"
    ],
-   "blockers": [
-    "theorem_7_9"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -13700,9 +13795,9 @@
    "label": "Lean lemma_8_3 statement for the Prop 5.6 scheme",
    "section": 8,
    "file": "AEC/Section8/MarkedPairExists.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_82_marked_pair_exists (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean): F := P.template; marked pair over the coded E(I) (infra_82_marked_pair_exists); M.Y ≅ E(I) by SingleModelData.categorical. Not lemma_8_3 itself (arbitrary WorkingScheme). Audit note: Lean lemma_8_3 only asks F(I) ≅ M.Y for some marked pair M; the English template presents the whole pair (X, Y, b) and every marked pair at such a level is isomorphic to a value.",
+   "detail": "CASCADE-BLOCKED on infra_82_marked_pair_exists (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94 (axioms clean): F := P.template; marked pair over the coded E(I) (infra_82_marked_pair_exists); M.Y ≅ E(I) by SingleModelData.categorical. Not lemma_8_3 itself (arbitrary WorkingScheme). Audit note: Lean lemma_8_3 only asks F(I) ≅ M.Y for some marked pair M; the English template presents the whole pair (X, Y, b) and every marked pair at such a level is isomorphic to a value.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13714,9 +13809,7 @@
    "deps": [
     "infra_82_marked_pair_exists"
    ],
-   "blockers": [
-    "infra_82_marked_pair_exists"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -20992,8 +21085,7 @@
     "theorem_7_9"
    ],
    "blockers": [
-    "infra_711_successor",
-    "theorem_7_9"
+    "infra_711_successor"
    ],
    "axioms": [
     "propext",
@@ -21096,8 +21188,7 @@
    "blockers": [
     "infra_712_free_marks",
     "infra_712_prechain",
-    "lemma_7_11",
-    "theorem_7_9"
+    "lemma_7_11"
    ],
    "axioms": [
     "propext",
@@ -21111,7 +21202,7 @@
    "label": "Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam",
    "section": 7,
    "file": "AEC/Section7/Lemma712Uniqueness.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "CASCADE-BLOCKED on theorem_7_9 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 89: clause (2) of lemma_7_12 via lemma_7_12_of_marks from infra_712u_marks. Axioms clean.",
    "path": "main",
@@ -21128,17 +21219,15 @@
     "infra_712u_marks",
     "theorem_7_9"
    ],
-   "blockers": [
-    "theorem_7_9"
-   ]
+   "blockers": []
   },
   {
    "id": "lemma_7_2",
    "label": "Lem 7.2",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on fid_72_mixed_sentence (proof itself sorry-free; not done while a hard predecessor is open). Done. Path A lemma_7_2 unchanged. English-complete form lemma_7_2_tied (Results) = infra_72_lemma_tied: projection clause plus, under the English free-extension hypothesis (tied-free u-marginal, hMargTied), qB is IsTiedFree and IsRelativelyIsolated over B. The untied IsFreeLift marginal hypothesis of lemma_7_2 is too weak for clause 2 (it follows from hExt). | Cycle 96 audit: the mixed-level last sentence of the English is not formalized; tracked as infra_72_mixed_level.",
+   "status": "done",
+   "detail": "CASCADE-BLOCKED on fid_72_mixed_sentence (proof itself sorry-free; not done while a hard predecessor is open). Done. Path A lemma_7_2 unchanged. English-complete form lemma_7_2_tied (Results) = infra_72_lemma_tied: projection clause plus, under the English free-extension hypothesis (tied-free u-marginal, hMargTied), qB is IsTiedFree and IsRelativelyIsolated over B. The untied IsFreeLift marginal hypothesis of lemma_7_2 is too weak for clause 2 (it follows from hExt). | Cycle 96 audit: the mixed-level last sentence of the English is not formalized; tracked as infra_72_mixed_level.",
    "blocker": null,
    "path": "main",
    "kind": "goal",
@@ -21157,10 +21246,7 @@
     "lemma_7_2_mixed",
     "theorem_6_10"
    ],
-   "blockers": [
-    "fid_72_mixed_sentence",
-    "lemma_7_2_mixed"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -21173,15 +21259,15 @@
    "label": "Lem 7.2 last sentence (mixed levels), Results statement",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "STUB (AVA-8 step 4). Paper-facing statement of the last sentence of Lemma 7.2 in Results.lean: A at level nu <= mu, bounds at nu; conclusion IsTiedFreeMixed f q qB eB and IsIsolatingFragment qB (pushed fragment). Proof = infra_72_mixed_level. Closes fid_72_mixed_sentence.",
+   "detail": "DONE (AVA-8, Dec 2): = infra_72_mixed_level. #print axioms: propext, Classical.choice, Quot.sound. | was stub (AVA-8 step 4). Paper-facing statement of the last sentence of Lemma 7.2 in Results.lean: A at level nu <= mu, bounds at nu; conclusion IsTiedFreeMixed f q qB eB and IsIsolatingFragment qB (pushed fragment). Proof = infra_72_mixed_level. Closes fid_72_mixed_sentence.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "Lem 7.2 last sentence (mixed levels), Results statement",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "deps": [
@@ -21190,7 +21276,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21201,9 +21286,9 @@
    "label": "Lem 7.6",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on proposition_7_5 (proof itself sorry-free; not done while a hard predecessor is open). Path A push-only descent green (infra_76_lemma). English Lem 7.6 (arbitrary isolating fragment W of q_B, same level, tied-free lift): lemma_7_6_tied (AEC/Section7/TiedDescent.lean), no sorryAx. Mixed nu<mu still deferred.",
+   "detail": "CASCADE-BLOCKED on proposition_7_5 (proof itself sorry-free; not done while a hard predecessor is open). Path A push-only descent green (infra_76_lemma). English Lem 7.6 (arbitrary isolating fragment W of q_B, same level, tied-free lift): lemma_7_6_tied (AEC/Section7/TiedDescent.lean), no sorryAx. Mixed nu<mu still deferred.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -21216,9 +21301,7 @@
     "infra_76_arbitrary_fragment",
     "proposition_7_5"
    ],
-   "blockers": [
-    "proposition_7_5"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -21255,7 +21338,6 @@
     "theorem_7_13"
    ],
    "blockers": [
-    "infra_82_marked_pair_exists",
     "infra_82_mixed_reflection",
     "infra_8_general_calculus",
     "theorem_7_13"
@@ -21293,7 +21375,6 @@
     "lemma_8_2"
    ],
    "blockers": [
-    "infra_83_lemma_8_3_single",
     "infra_8_general_calculus",
     "lemma_8_2"
    ],
@@ -22043,8 +22124,8 @@
    "label": "Prop 7.3",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_2 (proof itself sorry-free; not done while a hard predecessor is open). Path A dichotomy green (infra_73_lemma). English uniform shrink green, no sorryAx: proposition_7_3_uniform (AEC/Section7/BlockRestriction.lean) = proposition_7_3_uniform_of_block (AltTwoTied.lean) + infra_73_block_restriction.",
+   "status": "done",
+   "detail": "CASCADE-BLOCKED on lemma_7_2 (proof itself sorry-free; not done while a hard predecessor is open). Path A dichotomy green (infra_73_lemma). English uniform shrink green, no sorryAx: proposition_7_3_uniform (AEC/Section7/BlockRestriction.lean) = proposition_7_3_uniform_of_block (AltTwoTied.lean) + infra_73_block_restriction.",
    "blocker": null,
    "path": "main",
    "kind": "goal",
@@ -22059,9 +22140,7 @@
     "infra_73_tied_of_isolated",
     "lemma_7_2"
    ],
-   "blockers": [
-    "lemma_7_2"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -22074,9 +22153,9 @@
    "label": "Prop 7.5",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on proposition_7_3, infra_75_product_free_level (proof itself sorry-free; not done while a hard predecessor is open). Done for SingleModelData: same-level clause 1 embedding and clause 2 structural iso. Clause 3, mixed-level N, and prescribed tuple match demoted. 0 sorry.",
+   "detail": "CASCADE-BLOCKED on proposition_7_3, infra_75_product_free_level (proof itself sorry-free; not done while a hard predecessor is open). Done for SingleModelData: same-level clause 1 embedding and clause 2 structural iso. Clause 3, mixed-level N, and prescribed tuple match demoted. 0 sorry.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -22092,10 +22171,7 @@
     "infra_79_primeness_mixed_bounded",
     "proposition_7_3"
    ],
-   "blockers": [
-    "infra_75_product_free_level",
-    "proposition_7_3"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -22108,9 +22184,9 @@
    "label": "Prop 7.5(3) (paper clause, tail form)",
    "section": 7,
    "file": "AEC/Section7/ProductFreeLevel.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on infra_75_product_free_level (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 93 (axioms clean). English: 'Let Y be all-dominated over X + b at a sufficiently closed eligible level µ. ... 3. In an actual coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free from X.' Tail of levels closed at sigma and at infra_75_wide P sigma (a function of sigma: 'sufficiently closed'); actual coupling x.nu = mu; tied product/freeness. From infra_75_product_free_level. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
+   "detail": "CASCADE-BLOCKED on infra_75_product_free_level (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 93 (axioms clean). English: 'Let Y be all-dominated over X + b at a sufficiently closed eligible level µ. ... 3. In an actual coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free from X.' Tail of levels closed at sigma and at infra_75_wide P sigma (a function of sigma: 'sufficiently closed'); actual coupling x.nu = mu; tied product/freeness. From infra_75_product_free_level. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
    "path": "off",
    "kind": "goal",
    "paperGoal": true,
@@ -22122,9 +22198,7 @@
    "deps": [
     "infra_75_product_free_level"
    ],
-   "blockers": [
-    "infra_75_product_free_level"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -22137,9 +22211,9 @@
    "label": "Prop 7.8",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_6, proposition_7_3 (proof itself sorry-free; not done while a hard predecessor is open). Cycle 95: restated to include the English 'More generally the assertion holds for a bounded mark b satisfying Definition 7.7, with |b| ≤ θ' as a second conjunct (hypotheses #p.idx ≤ θ and SatisfiesContinuityTied p, exactly the English), proved by infra_78_general. | DONE cycle 67, statement unchanged: proof := <infra_78_closedTail P, infra_78_closedTail_tail P, infra_78_marginal_general_level P>. Axioms: propext, Classical.choice, Quot.sound (no sorryAx). RESTATED (grokbot_01 Phase 1.1), open with sorry. Now over SingleModelData P (P.scheme, oneVertexShape: the package of theorem_6_10, proposition_6_13, proposition_7_3_uniform, lemma_7_6_tied) instead of a bare WorkingScheme; tail T chosen before theta (uniform closure). Bounded-mark (Def 7.7) generalization not stated. Blocked on infra_78_mixed_level_isolation (stubs in AEC/Section7/MixedLevel.lean). AUDIT NOTE (cycle 64, no statement change): paper 'Proposition 7.8. Let lambda be a sufficiently closed eligible level, let X be an object there, and let p = tp(b/X) be a finite-tuple type. For every infinite theta < lambda there is a same-level extension X <= U containing a realization of p such that tp(b, c/X) is isolated relative to b for every c in U with |c| <= theta.' Types are Theorem 6.6's tp(v/A; B) for arrows A -> B0, B1 (identification in an amalgam over A), with no restriction on the level of B; so the Lean p with any host level >= lambda matches the English as written. Its proof for hosts above lambda uses the cross-level identification the paper takes from Theorem 6.6, whose Lean form (infra_78_cross_level_galois / infra_612_galois_trans_cross_level, via infra_78_tuple_amalgam_large) is unverified. The case p.nu = lambda is infra_78_matrix_assembly_level. Cycle 66: the case p.nu = lambda is proved (infra_78_matrix_assembly_level, sorry-free); proposition_7_8 unchanged and still sorry.",
+   "detail": "CASCADE-BLOCKED on lemma_7_6, proposition_7_3 (proof itself sorry-free; not done while a hard predecessor is open). Cycle 95: restated to include the English 'More generally the assertion holds for a bounded mark b satisfying Definition 7.7, with |b| ≤ θ' as a second conjunct (hypotheses #p.idx ≤ θ and SatisfiesContinuityTied p, exactly the English), proved by infra_78_general. | DONE cycle 67, statement unchanged: proof := <infra_78_closedTail P, infra_78_closedTail_tail P, infra_78_marginal_general_level P>. Axioms: propext, Classical.choice, Quot.sound (no sorryAx). RESTATED (grokbot_01 Phase 1.1), open with sorry. Now over SingleModelData P (P.scheme, oneVertexShape: the package of theorem_6_10, proposition_6_13, proposition_7_3_uniform, lemma_7_6_tied) instead of a bare WorkingScheme; tail T chosen before theta (uniform closure). Bounded-mark (Def 7.7) generalization not stated. Blocked on infra_78_mixed_level_isolation (stubs in AEC/Section7/MixedLevel.lean). AUDIT NOTE (cycle 64, no statement change): paper 'Proposition 7.8. Let lambda be a sufficiently closed eligible level, let X be an object there, and let p = tp(b/X) be a finite-tuple type. For every infinite theta < lambda there is a same-level extension X <= U containing a realization of p such that tp(b, c/X) is isolated relative to b for every c in U with |c| <= theta.' Types are Theorem 6.6's tp(v/A; B) for arrows A -> B0, B1 (identification in an amalgam over A), with no restriction on the level of B; so the Lean p with any host level >= lambda matches the English as written. Its proof for hosts above lambda uses the cross-level identification the paper takes from Theorem 6.6, whose Lean form (infra_78_cross_level_galois / infra_612_galois_trans_cross_level, via infra_78_tuple_amalgam_large) is unverified. The case p.nu = lambda is infra_78_matrix_assembly_level. Cycle 66: the case p.nu = lambda is proved (infra_78_matrix_assembly_level, sorry-free); proposition_7_8 unchanged and still sorry.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -22159,10 +22233,7 @@
     "proposition_6_13",
     "proposition_7_3"
    ],
-   "blockers": [
-    "lemma_7_6",
-    "proposition_7_3"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -22735,7 +22806,6 @@
     "proposition_6_13"
    ],
    "blockers": [
-    "infra_713_realize",
     "lemma_7_12"
    ],
    "axioms": [
@@ -22750,9 +22820,9 @@
    "label": "Thm 7.9",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on proposition_7_8, infra_79_primeness_same_level, infra_79_existence, infra_79_primeness_mixed (proof itself sorry-free; not done while a hard predecessor is open). Cycle 95: restated to include 'More generally this holds for a bounded marginal satisfying Definition 7.7' (hypotheses #p.idx < μ and SatisfiesContinuityTied p) with existence and the mixed-level embedding clause; proved by infra_79_existence_general + bounded primeness. | DONE cycle 72: theorem_7_9 := infra_79_of_existence P (infra_79_existence P); no sorry; axioms propext, Classical.choice, Quot.sound. Statement = the cycle-68 audited English form (existence clause + embedding clause into an ambient at any eligible level >= mu); the paper's \"more generally ... bounded marginal satisfying Definition 7.7\" sentence is the soft hypothesis infra_78_def77_bounded_marks, treated exactly as for proposition_7_8. Cycle 71: theorem_7_9 = infra_79_of_existence (infra_79_existence_of_parts P <infra_79_tail P, ?_>); the one sorry is exactly infra_79_retraction_pair_statement. Cycle 70: existence clause split; theorem_7_9 = infra_79_of_existence (infra_79_existence_of_parts P ?_) with the one sorry standing for infra_79_tail AND infra_79_retraction_pair. Cycle 69: infra_79_primeness_mixed DONE, so theorem_7_9 = infra_79_of_existence applied to infra_79_existence_statement (the only open part; one sorry). Blocked (cycle 68 audit + split). Statement audit vs English ('At sufficiently closed eligible levels, every finite-tuple type p = tp(b/X) has an all-dominated realization: there is Y >= X all-dominated over X + b realizing p. More generally this holds for a bounded marginal satisfying Definition 7.7. An all-dominated realization embeds over X, b into any actual ambient containing a realization of that type, with the mixed-level conventions of Proposition 7.5.'): the Phase 3.1 Lean form omitted the embedding clause; RESTATED cycle 68 to existence AND (every all-dominated realization embeds over X, b into any ambient N at any eligible level nu >= mu containing a realization of p). The bounded-marginal generalization is a paper hypothesis (infra_78_def77_bounded_marks, soft), as for proposition_7_8. Full claim = infra_79_existence (open) + infra_79_primeness_same_level (done) + infra_79_primeness_mixed (open) + infra_79_assemble (done). Previous: Open (cycle 67): every hard dep done (proposition_7_8 done cycle 67, lemma_6_17). RESTATED (grokbot_01 Phase 3.1), open with sorry: over SingleModelData (was bare WorkingScheme, underhypothesized). Omitted: bounded-mark generalization, primeness clause. Blocked on proposition_7_8.",
+   "detail": "CASCADE-BLOCKED on proposition_7_8, infra_79_primeness_same_level, infra_79_existence, infra_79_primeness_mixed (proof itself sorry-free; not done while a hard predecessor is open). Cycle 95: restated to include 'More generally this holds for a bounded marginal satisfying Definition 7.7' (hypotheses #p.idx < μ and SatisfiesContinuityTied p) with existence and the mixed-level embedding clause; proved by infra_79_existence_general + bounded primeness. | DONE cycle 72: theorem_7_9 := infra_79_of_existence P (infra_79_existence P); no sorry; axioms propext, Classical.choice, Quot.sound. Statement = the cycle-68 audited English form (existence clause + embedding clause into an ambient at any eligible level >= mu); the paper's \"more generally ... bounded marginal satisfying Definition 7.7\" sentence is the soft hypothesis infra_78_def77_bounded_marks, treated exactly as for proposition_7_8. Cycle 71: theorem_7_9 = infra_79_of_existence (infra_79_existence_of_parts P <infra_79_tail P, ?_>); the one sorry is exactly infra_79_retraction_pair_statement. Cycle 70: existence clause split; theorem_7_9 = infra_79_of_existence (infra_79_existence_of_parts P ?_) with the one sorry standing for infra_79_tail AND infra_79_retraction_pair. Cycle 69: infra_79_primeness_mixed DONE, so theorem_7_9 = infra_79_of_existence applied to infra_79_existence_statement (the only open part; one sorry). Blocked (cycle 68 audit + split). Statement audit vs English ('At sufficiently closed eligible levels, every finite-tuple type p = tp(b/X) has an all-dominated realization: there is Y >= X all-dominated over X + b realizing p. More generally this holds for a bounded marginal satisfying Definition 7.7. An all-dominated realization embeds over X, b into any actual ambient containing a realization of that type, with the mixed-level conventions of Proposition 7.5.'): the Phase 3.1 Lean form omitted the embedding clause; RESTATED cycle 68 to existence AND (every all-dominated realization embeds over X, b into any ambient N at any eligible level nu >= mu containing a realization of p). The bounded-marginal generalization is a paper hypothesis (infra_78_def77_bounded_marks, soft), as for proposition_7_8. Full claim = infra_79_existence (open) + infra_79_primeness_same_level (done) + infra_79_primeness_mixed (open) + infra_79_assemble (done). Previous: Open (cycle 67): every hard dep done (proposition_7_8 done cycle 67, lemma_6_17). RESTATED (grokbot_01 Phase 3.1), open with sorry: over SingleModelData (was bare WorkingScheme, underhypothesized). Omitted: bounded-mark generalization, primeness clause. Blocked on proposition_7_8.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -22773,12 +22843,7 @@
     "lemma_6_17",
     "proposition_7_8"
    ],
-   "blockers": [
-    "infra_79_existence",
-    "infra_79_primeness_mixed",
-    "infra_79_primeness_same_level",
-    "proposition_7_8"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",

@@ -134,8 +134,9 @@ theorem lemma_7_2_mixed {K : AbstractElementaryClass.{u}}
     (hMargTied : IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))
       (Equiv.refl uIdx)) :
     IsTiedFreeMixed f q qB eB ∧
-      IsIsolatingFragment qB (eB.symm.trans e) (pushParams f W) := by
-  sorry
+      IsIsolatingFragment qB (eB.symm.trans e) (pushParams f W) :=
+  infra_72_mixed_level P σ hσ hν hμ hνμ hrec hσSucc f hf q qB eB e hqν hBν hidx hidxν W hW hExt
+    hMargTied
 
 /-- **Proposition 7.3.** At recursion-closed levels there is a scheme-only bound `h` such that
 either `q` is isolated relative to `u` by a fragment of size at most `h(σ)`, or there is a
