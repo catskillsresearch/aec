@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-02T21:04:55Z",
+ "updated": "2026-12-02T21:06:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
+ "sorryCount": 53,
  "doneCount": 818,
  "counts": {
   "open": 16,
@@ -10530,7 +10530,7 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, stage 3, sub-plan 3f.8: a point of J^L_X lies below all of W_H or above all of W_H",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [

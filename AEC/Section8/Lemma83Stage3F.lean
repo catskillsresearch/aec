@@ -276,12 +276,23 @@ theorem infra_83_X_to_L_colimit
       ∀ x, ιI x ∈ T.JLX I := by
   sorry
 
-/-- **(3f.8) Cut of `J_H` in `J^L_I` (open).** A point of `J^L_X` lies below all of `W_H` or above all
+/-- **(3f.8) Cut of `J_H` in `J^L_I` (proved from 3f.6).** A point of `J^L_X` lies below all of `W_H` or above all
 of it (order theory, from the convexity (3f.6): a point of `J^L_X` between two points of `W_H` would
 lie in `W_H`). -/
 theorem infra_83_JLX_cut (I : Type u) [LinearOrder I] {x : T.JL I} (hx : x ∈ T.JLX I) :
     (∀ w ∈ (T.JLX I)ᶜ, x < w) ∨ ∀ w ∈ (T.JLX I)ᶜ, w < x := by
-  sorry
+  have hx' : x ∉ (T.JLX I)ᶜ := fun h => h hx
+  by_cases h : ∃ w ∈ (T.JLX I)ᶜ, w < x
+  · right
+    obtain ⟨w, hw, hwx⟩ := h
+    intro w' hw'
+    by_contra hle
+    have hxw' : x ≤ w' := not_lt.mp hle
+    exact hx' ((infra_83_JLW_convex T I) w hw w' hw' x hwx.le hxw')
+  · left
+    push_neg at h
+    intro w hw
+    exact lt_of_le_of_ne (h w hw) (fun e => hx' (e ▸ hw))
 
 /-- The positions of `J^L_I` given by supports of at most `n + 2` indices. -/
 abbrev RepL83 (n : ℕ) (I : Type u) [LinearOrder I] :=
