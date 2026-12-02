@@ -2104,12 +2104,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_meet_of_chart": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_meet_of_subset": [],
   "infra_83_mix_hullVal_match": [
    "propext",
    "Quot.sound"
@@ -3367,7 +3361,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T16:58:44Z",
+ "generated": "2026-12-02T17:00:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3791,8 +3785,6 @@
   "infra_83_marked_of_pieces": "theorem",
   "infra_83_marked_of_sample_arrow": "theorem",
   "infra_83_marked_of_sample_tuples": "theorem",
-  "infra_83_meet_of_chart": "theorem",
-  "infra_83_meet_of_subset": "theorem",
   "infra_83_mix_hullVal_match": "theorem",
   "infra_83_mix_pair_into_sample": "theorem",
   "infra_83_mix_pair_into_sample_along": "theorem",

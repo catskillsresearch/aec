@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T16:58:44Z",
+ "updated": "2026-12-02T17:00:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
- "doneCount": 820,
+ "doneCount": 818,
  "counts": {
   "open": 10,
   "blocked": 43,
   "provisional": 2,
-  "done": 820,
+  "done": 818,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 10,
   "blocked": 6,
   "provisional": 0,
-  "done": 746,
+  "done": 744,
   "retired": 0
  },
  "legend": {
@@ -40,33 +40,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_615_strip_transfer",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_stripSum_saturated",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_stripSum_of_saturated",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_saturated_strip",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_samples_saturated_strip",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 2,
@@ -14238,52 +14212,6 @@
    "holes": [],
    "deps": [],
    "blockers": []
-  },
-  {
-   "id": "infra_83_meet_of_chart",
-   "label": "hmeet for an X-closed matched Y_I-image T reduces (via the X-chart clause T ∩ X = F(chart T)) to F(chart T) ⊆ matched X_I-image",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83RetGood.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 153: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "hmeet for an X-closed matched Y_I-image T reduces (via the X-chart clause T ∩ X = F(chart T)) to F(chart T) ⊆ matched X_I-image",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_meet_of_subset",
-   "label": "hmeet from the set inclusion range(F∘onY) ∩ F(incl X) ⊆ matched X_I-image (injective Y_I-match)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83RetGood.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 153: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "hmeet from the set inclusion range(F∘onY) ∩ F(incl X) ⊆ matched X_I-image (injective Y_I-match)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem"
   },
   {
    "id": "infra_83_mix_hullVal_match",

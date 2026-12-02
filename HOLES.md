@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T16:58:44Z  
-**`sorry` tokens in `AEC/`:** 38 · 10 open · 43 blocked · 820 done + 2 provisional · 0 retired · 875 nodes.
+**Updated:** 2026-12-02T17:00:22Z  
+**`sorry` tokens in `AEC/`:** 38 · 10 open · 43 blocked · 818 done + 2 provisional · 0 retired · 873 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_615_strip_transfer` | open | done |
-| `infra_83_stripSum_saturated` | open | done |
-| `infra_83_stripSum_of_saturated` | open | done |
-| `infra_83_saturated_strip` | open | done |
-| `infra_83_samples_saturated_strip` | open | done |
+_None._
 
 ## Open now
 
@@ -816,8 +810,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_marked_of_sample_tuples` | infra | A pair with an arrow of pairs into a marked sample pair is marked (realizes p_X, all-dominated over X+b) given only that the nu retractions send each bounded tuple (b,c) into the image of X |  |
 | done | `infra_83_marked_pair_transport` | infra | Lemma 8.3 proof (P.scheme): marked pairs are invariant under an onto arrow of the upper object (realizes with the same realEq, all-domination), MarkedPair.pushY |  |
 | done | `infra_83_marked_sub_pair` | infra | Lemma 8.3 proof (P.scheme): a sub-pair X <= Y of a marked pair over X containing the mark is marked (realizes with the same realEq + all-dominated), MarkedPair.pullY |  |
-| done | `infra_83_meet_of_chart` | infra | hmeet for an X-closed matched Y_I-image T reduces (via the X-chart clause T ∩ X = F(chart T)) to F(chart T) ⊆ matched X_I-image |  |
-| done | `infra_83_meet_of_subset` | infra | hmeet from the set inclusion range(F∘onY) ∩ F(incl X) ⊆ matched X_I-image (injective Y_I-match) |  |
 | done | `infra_83_mix_hullVal_match` | infra | Matches of the X and Y sublanguage pieces into a sample commute with the mixed sort map (template ηXY) |  |
 | done | `infra_83_mix_pair_into_sample` | infra | The mixed sublanguage template pair X_I ≤ Y_I (subLangMixHom) maps strongly into a homogeneous sample, commuting with the inclusion |  |
 | done | `infra_83_mix_pair_into_sample_along` | infra | Mixed sublanguage template pair into a homogeneous sample along I ↪o S.α |  |
