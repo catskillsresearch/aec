@@ -255,7 +255,30 @@ theorem infra_84_layout_amalgam_T (P : SingleModelData K)
       (Sum.elim (fun i => (SystemArrow.comp (SystemArrow.comp S.iso.onY L.φ'.onY)
           L.arr.onY).mapOcc (ZU i)) (fun j => L.VH'.incl.mapOcc (ZS j)))
       (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun j => S.cT.mapOcc (L.sT.mapOcc (ZS j)))) := by
-  sorry
+  have h1 := infra_84_layout_amalgam P Pr hν hμ hνμ S L
+    (fun i => S.iso.onY.mapOcc (ZU i)) ZS hι hκ
+  have hι' : #ι < S.M.μ := by rw [S.hM]; exact hι
+  have hνμ' : S.M.μ < μ := by rw [S.hM]; exact hνμ
+  have h2 := infra_84_layout_diagrams_single P hμ.1 S.M S.M' hνμ' S.iso S.C S.Tt S.Tt'
+    S.cT S.cT' S.hcT S.hcT' S.uT S.uT' (fun t ht => S.htypes t (by rwa [S.hM] at ht))
+    ZU (fun j => L.sT.mapOcc (ZS j)) hι' (hκ.trans hνμ)
+  -- drop the marks from the joint lists of `h2`
+  have h3 := (P.scheme.diagram_reindex S.Tt S.Tt'
+    ((Equiv.sumAssoc ι S.M.bIdx κ).trans ((Equiv.sumCongr (Equiv.refl ι)
+      (Equiv.sumComm S.M.bIdx κ)).trans (Equiv.sumAssoc ι κ S.M.bIdx).symm)) _ _).mp h2
+  have h3' : P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
+      (Sum.elim (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun j => S.cT.mapOcc (L.sT.mapOcc (ZS j))))
+        (fun j => S.uT.mapOcc (S.M.b j)))
+      (Sum.elim (Sum.elim (fun i => S.uT'.mapOcc (S.iso.onY.mapOcc (ZU i)))
+        (fun j => S.cT'.mapOcc (L.sT.mapOcc (ZS j))))
+        (fun j => S.uT'.mapOcc (S.iso.onY.mapOcc (S.M.b j)))) :=
+    infra_73_diagramEq_of_eq h3 (fun t => by rcases t with (i | j) | b <;> rfl)
+      (fun t => by rcases t with (i | j) | b <;> rfl)
+  have h5 := (P.scheme.diagram_restrict S.Tt S.Tt' _ _ _ _ h3').1
+  exact P.scheme.diagram_trans _ _ _ _ _ _
+    (infra_73_diagramEq_of_eq h1 (fun t => by rcases t with i | j <;> rfl)
+      (fun t => by rcases t with i | j <;> rfl))
+    (P.scheme.diagram_symm _ _ _ _ h5)
 
 /-- **Leaf L5 (two-segment chart carrying the layout).** English (Lemma 8.4 proof): "The layout has
 two well-ordered horizontal segments with designated term parts." There are well-orders `I₁`, `I₂`
