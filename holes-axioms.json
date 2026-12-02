@@ -1586,7 +1586,6 @@
   ],
   "infra_83_XH_chart_natural": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3430,7 +3429,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T15:30:19Z",
+ "generated": "2026-12-02T15:34:36Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

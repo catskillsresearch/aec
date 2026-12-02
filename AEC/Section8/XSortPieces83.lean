@@ -164,6 +164,96 @@ theorem xSortSet83_map {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1))
   show yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e z.1) = _
   rw [hf z.1]; rfl
 
+/-- Chart-`X` order is preserved by the `Y`-piece maps. -/
+theorem yPieces83_map_chartLt {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1))
+    {z z' : ((yPieces83 P Pr hc hcoh hY).obj k).carrier}
+    (hz : chartLtXM (M := (Hull83.witB hc k).M) P.E Pr.n (yPieceVal83 P Pr hc hcoh hY k z)
+      (yPieceVal83 P Pr hc hcoh hY k z')) :
+    chartLtXM (M := (Hull83.witB hc l).M) P.E Pr.n
+      (yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e z))
+      (yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e z')) := by
+  have h := (Hull83.subLangPieces_rel (psiM P.E Pr.n)
+    ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) hc hcoh
+    (fun i : Fin 2 => i.castSucc) hY e (n := 2) (Sum.inr (Sum.inr ⟨⟨0⟩, rfl⟩)) ![z, z']).1
+  have key : ∀ (m : ℕ) (w w' : ((yPieces83 P Pr hc hcoh hY).obj m).carrier),
+      (fun i : Fin 2 => (Hull83.subHullEmb (psiM P.E Pr.n)
+        ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
+        ((Hull83.witB hc m).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc)) (![w, w'] i) :
+          (Hull83.witB hc m).M)) =
+        ![yPieceVal83 P Pr hc hcoh hY m w, yPieceVal83 P Pr hc hcoh hY m w'] := fun m w w' => by
+    funext i; fin_cases i <;> rfl
+  have key2 : ∀ (w w' : ((yPieces83 P Pr hc hcoh hY).obj k).carrier),
+      (fun i : Fin 2 => (Hull83.subHullEmb (psiM P.E Pr.n)
+        ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
+        ((Hull83.witB hc l).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc))
+        ((yPieces83 P Pr hc hcoh hY).map e (![w, w'] i)) : (Hull83.witB hc l).M)) =
+        ![yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e w),
+          yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e w')] := fun w w' => by
+    funext i; fin_cases i <;> rfl
+  rw [key, key2] at h
+  exact h hz
+
+/-- `Y`-piece maps commute with the label functions of the `X`-language. -/
+theorem yPieces83_map_xFun {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) {m : ℕ}
+    (a : (Lab83.labLang P.E).Functions m)
+    (ys : Fin m → ((yPieces83 P Pr hc hcoh hY).obj k).carrier)
+    (y : ((yPieces83 P Pr hc hcoh hY).obj k).carrier)
+    (hy : yPieceVal83 P Pr hc hcoh hY k y =
+      xFun (N := (Hull83.witB hc k).M) P.E Pr.n (Sum.inl (Sum.inr a))
+        (fun i => yPieceVal83 P Pr hc hcoh hY k (ys i))) :
+    yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e y) =
+      xFun (N := (Hull83.witB hc l).M) P.E Pr.n (Sum.inl (Sum.inr a))
+        (fun i => yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e (ys i))) := by
+  obtain ⟨f, hf⟩ := yPieces83_map_emb P Pr hc hcoh hY e
+  let i1 := (psiM P.E Pr.n).reduct (Hull83.witB hc k).M
+  let i2 := (psiM P.E Pr.n).reduct (Hull83.witB hc l).M
+  let vk := (Hull83.witB hc k).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc)
+  let vl := (Hull83.witB hc l).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc)
+  let y' : Hull83.Hull (L := LS83.pairLangM2 P.E Pr.n) vk := y
+  let ys' : Fin m → Hull83.Hull (L := LS83.pairLangM2 P.E Pr.n) vk := ys
+  have h1 : y' = Structure.funMap ((chiM P.E Pr.n).onFunction (Sum.inl (Sum.inr a))) ys' := by
+    apply (@Hull83.hullEmb _ _ i1 _ vk).injective
+    rw [(@Hull83.hullEmb _ _ i1 _ vk).map_fun]
+    exact hy
+  have h2 := f.map_fun ((chiM P.E Pr.n).onFunction (Sum.inl (Sum.inr a))) ys'
+  have h3 := (@Hull83.hullEmb _ _ i2 _ vl).map_fun ((chiM P.E Pr.n).onFunction (Sum.inl (Sum.inr a)))
+    (f ∘ ys')
+  have h4 : yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e y) =
+      @Hull83.hullEmb _ _ i2 _ vl (f y') := by rw [hf y]; rfl
+  have h5 : ∀ i, yPieceVal83 P Pr hc hcoh hY l ((yPieces83 P Pr hc hcoh hY).map e (ys i)) =
+      @Hull83.hullEmb _ _ i2 _ vl (f (ys' i)) := fun i => by rw [hf]; rfl
+  rw [h4, h1, h2, h3]
+  congr 1
+  funext i
+  exact (h5 i).symm
+
+/-- The `X`-sort set is closed under the label functions of the `X`-language (within `Y_k`). -/
+theorem yPieces83_xFun_mem (k : ℕ) {m : ℕ} (a : (Lab83.labLang P.E).Functions m)
+    (ys : Fin m → ((yPieces83 P Pr hc hcoh hY).obj k).carrier)
+    (hys : ∀ i, ys i ∈ xSortSet83 P Pr hc hcoh hY k) :
+    ∃ y, yPieceVal83 P Pr hc hcoh hY k y =
+        xFun (N := (Hull83.witB hc k).M) P.E Pr.n (Sum.inl (Sum.inr a))
+          (fun i => yPieceVal83 P Pr hc hcoh hY k (ys i)) ∧
+      y ∈ xSortSet83 P Pr hc hcoh hY k := by
+  let i1 := (psiM P.E Pr.n).reduct (Hull83.witB hc k).M
+  let vk := (Hull83.witB hc k).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc)
+  let ys' : Fin m → Hull83.Hull (L := LS83.pairLangM2 P.E Pr.n) vk := ys
+  let y : ((yPieces83 P Pr hc hcoh hY).obj k).carrier :=
+    (Structure.funMap ((chiM P.E Pr.n).onFunction (Sum.inl (Sum.inr a))) ys' :
+      Hull83.Hull (L := LS83.pairLangM2 P.E Pr.n) vk)
+  have hval : yPieceVal83 P Pr hc hcoh hY k y =
+      xFun (N := (Hull83.witB hc k).M) P.E Pr.n (Sum.inl (Sum.inr a))
+        (fun i => yPieceVal83 P Pr hc hcoh hY k (ys i)) :=
+    (@Hull83.hullEmb _ _ i1 _ vk).map_fun ((chiM P.E Pr.n).onFunction (Sum.inl (Sum.inr a))) ys'
+  refine ⟨y, hval, ?_⟩
+  choose t ht using hys
+  refine ⟨Term.func (Sum.inl (Sum.inr a)) t, ?_⟩
+  rw [hval]
+  show xFun (N := (Hull83.witB hc k).M) P.E Pr.n (Sum.inl (Sum.inr a)) _ = _
+  congr 1
+  funext i
+  exact ht i
+
 /-- **Sample package of the `X`-sort of `Y_k`.** In the witness sample of `Y_k` (through the
 identification `g` with `F(Jp)`): the image `T` of `Y_k` meets the `X`-copy in `F` of its own
 `X`-chart, and an element lies in the `X`-sort set exactly when its image lies in the `X`-copy. -/
@@ -511,16 +601,53 @@ chart facts, every `X'`-piece map is `F(h_e)` for an order embedding `h_e : H'_k
 `Hull83.subLangPieces_rel`; label functions are preserved as `Y`-language functions). -/
 theorem infra_83_XH_chart_natural (FX : EM83.FinPieces K)
     (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
+    (hη : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k)
     (ch : ∀ k, PieceChart P.E (FX.obj k) k) (hbij : ∀ k, Function.Bijective (ch k).ε)
     (hf : XChartFacts83 P Pr hc hcoh hY FX η ch) {k l : ℕ}
     (e : Fin (k + 1) ↪o Fin (l + 1)) :
     ∃ h : (ch k).H ↪o (ch l).H, ∀ x, (ch l).ε (FX.map e x) = P.E.map h ((ch k).ε x) := by
-  sorry
+  have hnat : ∀ x, η.app l (FX.map e x) = (yPieces83 P Pr hc hcoh hY).map e (η.app k x) :=
+    fun x => congrFun (congrArg (⇑) (η.natural e)) x
+  have hx : ∀ p : (ch k).H, ∃ x, (ch k).ε x = P.E.skeleton p := fun p => (hbij k).2 _
+  choose xp hxp using hx
+  have hq : ∀ p : (ch k).H, ∃ q : (ch l).H, (ch l).ε (FX.map e (xp p)) = P.E.skeleton q :=
+    fun p => ((hf l).2.1 _).2 (by
+      rw [hnat]
+      exact yPieces83_map_chartX P Pr hc hcoh hY e (((hf k).2.1 _).1 ⟨p, hxp p⟩))
+  choose q hq using hq
+  have hmono : StrictMono q := fun p p' hpp =>
+    ((hf l).2.2.1 _ _ _ _ (hq p) (hq p')).2 (by
+      rw [hnat, hnat]
+      exact yPieces83_map_chartLt P Pr hc hcoh hY e
+        (((hf k).2.2.1 _ _ p p' (hxp p) (hxp p')).1 hpp))
+  refine ⟨OrderEmbedding.ofStrictMono q hmono, fun x => ?_⟩
+  obtain ⟨m, a, p, hp, hy⟩ := Lab83.exists_label_value (E := P.E) ((ch k).ε x)
+  obtain ⟨y'', hy'', hmem''⟩ := yPieces83_xFun_mem P Pr hc hcoh hY k a
+    (fun i => η.app k (xp (p i))) (fun i => (hη k _).1 ⟨_, rfl⟩)
+  obtain ⟨x'', rfl⟩ := (hη k y'').2 hmem''
+  have hx'' : x'' = x := by
+    apply (hbij k).1
+    rw [(hf k).2.2.2 a (fun i => xp (p i)) x'' hy'']
+    simp only [hxp]
+    exact hy
+  subst hx''
+  have hl := (hf l).2.2.2 a (fun i => FX.map e (xp (p i))) (FX.map e x'') (by
+    rw [hnat]
+    simp only [hnat]
+    exact yPieces83_map_xFun P Pr hc hcoh hY e a (fun i => η.app k (xp (p i))) _ hy'')
+  rw [hl]
+  show _ = P.E.map _ ((ch k).ε x'')
+  rw [← hy, ← Lab83.labFun_map]
+  congr 1
+  funext i
+  rw [hq, P.E.skeleton_natural]
+  rfl
 
 /-- **Stub 5 (the chart embeddings form a functor).** The chosen `h_e` satisfy `h_id = id`,
 `h_(e ≫ f) = h_f ∘ h_e` and carry the coordinates `j a` to `j (e a)`. -/
 theorem infra_83_XH_chart_functor (FX : EM83.FinPieces K)
     (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
+    (hη : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k)
     (ch : ∀ k, PieceChart P.E (FX.obj k) k) (hbij : ∀ k, Function.Bijective (ch k).ε)
     (hf : XChartFacts83 P Pr hc hcoh hY FX η ch) :
     ∃ h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H,

@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T15:30:19Z  
-**`sorry` tokens in `AEC/`:** 43 · 10 open · 54 blocked · 830 done + 5 provisional · 0 retired · 899 nodes.
+**Updated:** 2026-12-02T15:34:36Z  
+**`sorry` tokens in `AEC/`:** 42 · 10 open · 53 blocked · 831 done + 5 provisional · 0 retired · 899 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_XH_chart_natural` | blocked | open |
-| `infra_83_XH_coord` | open | done |
+| `infra_83_XH_chart_functor` | blocked | open |
+| `infra_83_XH_chart_natural` | open | done |
 
 ## Open now
 
@@ -34,7 +34,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_XH_chart_natural` | infra | Lemma 8.3: every X'-piece map is F of an order embedding of the X-charts | `AEC/Section8/XSortPieces83.lean` |  |
+| `infra_83_XH_chart_functor` | infra | Lemma 8.3: the chart order embeddings of X' form a functor carrying coordinates to coordinates | `AEC/Section8/XSortPieces83.lean` |  |
 
 ## Paper results
 
@@ -660,8 +660,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_J_colors` | infra | Lemma 8.3 proof: coherent type colors of the J-skeleton sequences in LS-expanded samples (one-sort bundles, arbitrarily large homogeneous LS-closed samples) |  |
 | done | `infra_83_L0_reading_transport` | infra | L0 reading of a piece by transport: a pair-language embedding mN of the piece into a sample N and the identification g : N = F(Jp) give the induced structure on F(Jp), the L-embedding g o mN, and r read as g(r(g^-1 a, g^-1 b)) (the mY/ret clauses of the piece data) |  |
 | blocked | `infra_83_XH_F_pieces` | infra | Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps | `infra_83_XH_chart_functor` |
-| blocked | `infra_83_XH_chart_functor` | infra | Lemma 8.3: the chart order embeddings of X' form a functor carrying coordinates to coordinates | `infra_83_XH_chart_natural` |
-| open | `infra_83_XH_chart_natural` | infra | Lemma 8.3: every X'-piece map is F of an order embedding of the X-charts |  |
+| open | `infra_83_XH_chart_functor` | infra | Lemma 8.3: the chart order embeddings of X' form a functor carrying coordinates to coordinates |  |
+| done | `infra_83_XH_chart_natural` | infra | Lemma 8.3: every X'-piece map is F of an order embedding of the X-charts |  |
 | blocked | `infra_83_XH_colimit_data` | infra | Lemma 8.3: colimit data F_X'(I) = F(J'_I), natural in I, coordinates g_I : I embeds in J'_I, #J'_I <= |I^<omega| ls K | `infra_83_XH_F_pieces` |
 | done | `infra_83_XH_coord` | infra | Lemma 8.3: charts X'_k = F(H'_k) of the X-sort pieces with coordinates, skeleton = chart-X points, order and labels |  |
 | done | `infra_83_XH_pieces` | infra | Lemma 8.3: the X-sort pieces X'_k of the Y-pieces with strong natural inclusion into Y |  |
