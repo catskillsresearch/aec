@@ -1602,6 +1602,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_XH_sort": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_XH_sort_pieces": [
    "propext",
    "Classical.choice",
@@ -3425,7 +3430,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T15:48:14Z",
+ "generated": "2026-12-02T15:49:52Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3747,6 +3752,7 @@
   "infra_83_XH_colimit_data": "theorem",
   "infra_83_XH_coord": "theorem",
   "infra_83_XH_pieces": "theorem",
+  "infra_83_XH_sort": "theorem",
   "infra_83_XH_sort_pieces": "theorem",
   "infra_83_XH_sort_sample": "theorem",
   "infra_83_XH_sort_sample_iso": "theorem",

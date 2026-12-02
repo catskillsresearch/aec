@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T15:48:14Z",
+ "updated": "2026-12-02T15:49:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
- "doneCount": 838,
+ "doneCount": 839,
  "counts": {
   "open": 12,
-  "blocked": 47,
+  "blocked": 46,
   "provisional": 2,
-  "done": 838,
+  "done": 839,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 12,
-  "blocked": 10,
+  "blocked": 9,
   "provisional": 0,
-  "done": 764,
+  "done": 765,
   "retired": 0
  },
  "legend": {
@@ -50,7 +50,7 @@
    "T5": 1
   },
   "blocked": {
-   "T1": 10,
+   "T1": 9,
    "T2": 3,
    "T3": 15,
    "T4": 16,
@@ -10598,8 +10598,8 @@
    "id": "infra_83_XH_sort",
    "label": "Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation",
    "section": 8,
-   "file": "AEC/Section8/Lemma83RetGood.lean",
-   "status": "open",
+   "file": "AEC/Section8/XSortPieces83.lean",
+   "status": "done",
    "blocker": null,
    "detail": "Dec 2 (X_H redesign, corrected construction): the Y-pieces' X-copy is not related to the Z-chart through e0, so X' is NOT built from the Y chart functor; it is the X-sort set of the Y-piece (X-language closure of its chart-X points), a tau-substructure of Y_k with chart J'_k = X-chart of the Y-hull (infra_83_XH_sort_sample / _pieces). Decomposition: infra_83_XH_sort_sample_iso -> _pieces -> _coord -> _chart_natural -> _chart_functor -> _F_pieces -> _colimit_data -> infra_83_pairMS3_joint -> this node; then re-point infra_83_pair_values / _small / pair_template_clauses and the hS piece-match data. | Open (cycle 154 plan). | Cycle 156: piece level done (infra_83_XH_sort_sample, infra_83_XH_sort_pieces). Remaining: transport to the template values (limits over finite subsets of H) as an X_H object with X_H = F(J_H), J_H := X-chart of the Y_H hull, natural in H, and use it in place of the X-language hull X_I. | Cycles 195-206 (template-side piece toolkit, all proved): piece objects X' <= Y_u <= Y_I holding a small tuple with a preimage d (infra_83_piece_object, infra_83_piece_with_tuple, infra_83_mark_positions); and piece clauses from ONE pair-language match mN : Y_u -> N (infra_83_piece_clauses_of_match, from infra_83_tau_embedding_of_reading, infra_83_gY_strong_of_FZ, infra_83_hull_image_closed, infra_83_piece_XH_of_chart, infra_83_piece_meet, infra_83_L0_reading_transport; marks infra_83_piece_mark_reading; expansion to scheme values infra_83_expansion_transport). Remaining inputs for one bounded c: (i) the pair-language match mN of the hull piece of X_I + c into an admitted sample (this needs the type of c over ALL of X_I: X_I-entries have unbounded width, so this is where infra_83_arity_removal enters); (ii) Y_u = F(Z_u) via a strong psiY with g o mN = F(eZ) o psiY; (iii) the X-chart of the matched piece lying in g(mN[X_I]); (iv) the Y-copy closure (hv, hT) and the link of RetSampleLike's F to YSampleLike's e0. | Cycles 216-226: Y-link (retSample_Y_link), piece = F(Z_u) (piece_of_suborder/support/finite_support/FZ_piece_for_list), X-chart reduced to chart points (chart_sub_of_points, piece_meet_of_chart ad6396e). Open: hpts (chart points in e0[J0]) and the pair-language match mN of the hull piece. | Dec 2 analysis (AVA-9, no Lean written): the template-side X_I of infra_83_pairMS2_joint is the X-language hull of the J-COORDINATES only, but the paper's X_H is the X-sort part of the whole Y_H hull (chart sort J_H = X-chart points of the hull), which contains the retraction images r_i(u) needed for (7) and for the hS count clause (r_i(h d) in toA[X_I]). In samples X-sort ∩ (Y-hull T) = F(chart T) = X-language hull of the chart-X points of T (infra_83_XH_sort_sample), and chart-X points are L-atomic (chartXM), so the fix is FX' := X-language hull of the chartXM points of the Y-hull pieces (NOT the hull of the J-coordinates), with FX' -> FY strong natural and FX'(I) ~ F(J'_I) natural (re-do of infra_83_pairMS2_X_hull_natural_c / PieceChart / OCol83 for that generator set). Obstacle: the Hull83 API indexes generators by ι : Type (countable), the chart points of a hull piece form a Type u family, so the hull API needs a universe-polymorphic generator index first. Everything downstream of pairMS2_joint (pair_template_clauses, pair_values_small, PieceMatch hS data) then re-targets FX'. Also: infra_83_template_from_colors / hull_extraction only ask for 'L_H = F(J_H+W_H)', which no consumer in the Lean chain (hS of full_single_of_template_list_piece_data, Lemma83Conclusion) uses; if the redesign above lands these two nodes are candidates for deletion as obsolete.",
    "path": "main",
@@ -10649,7 +10649,13 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_83_XH_sort_pieces",
@@ -11365,7 +11371,7 @@
    "label": "Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u*",
    "section": 8,
    "file": "AEC/Section8/Lemma83RetGood.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Open (cycle 154 plan). | Target interface fixed (cycle 169): the hmatch hypothesis of infra_83_marked_of_marked_matches. | Cycles 170-172: count clause supplied from a piece match: infra_83_retained_of_match_ret (YI = hull of one bounded list) gives >= #X_I retained indices with r_i(onY x) in onX[X_I]; infra_83_marked_of_marked_matches_card consumes 'nu <= #good'. Remaining for each bounded c: (i) the piece match mY (order map of the positions of u and r_i(u) into the bounded-arity sample, extended by OrderSat83.extend_orderEmbedding_linear), (ii) toA : X' -> N.X as a SystemArrow from the template value's X_H (infra_83_XH_sort at template level), (iii) the Galois-type identification tp(b,c/X') = tp(u*/N.X)|toA from matched hull diagrams, (iv) hmeet on the piece (infra_83_XH_sort_sample). | Cycles 174-181 (Lemma83PieceMatch.lean): bounded-width piece matches along any order map (infra_83_piece_matches_bounded_along); Galois match from an arrow of a piece Y_u (infra_83_sgt_of_piece_arrow) and its assembly (infra_83_marked_of_piece_arrows); tuple count from a piece count (infra_83_tuple_count_of_piece_count); tau-embeddings X_H=F(J0) -> X and F(Z0) -> N forming the pair square (infra_83_sample_X_embedding, infra_83_sample_pair_square); order maps for the square by saturation (infra_83_square_extension). Remaining: (i) promote the tau-embeddings to scheme SystemArrows (strongness via E.map_strong + the tau-iso g; the sample's tau-reduct as the scheme object N.Y), (ii) identify the template piece Y_u with F(Z0) and its mark with the sample mark under F(e) (L-terms beyond E: LS witnesses), (iii) the piece-level count via infra_83_retained_of_match_ret with YI = Y_u. Caveat: range(F(e)) meets range(F(emb)) in range(F(i0;e)) is NOT available in general (no support-uniqueness axiom on E), hence X_H must be the X-sort part of the hull (infra_83_XH_sort). | Cycles 183-190: sample side of one match is done: RetSampleLike strengthened (eX strong tau-iso, F strong tau-embedding; real samples re-verified), toA as a scheme arrow from X' = F(J0) (infra_83_toA_arrow), h : Y_u -> M.Y by factoring a strong gY through F (coherence; infra_83_piece_arrow_factor), the square (infra_83_square_of_F, infra_83_piece_match_arrows), the count clause (infra_83_piece_count) and the mark clause (infra_83_mark_clause). Remaining (template side, per bounded c of bounded horizontal width): a scheme piece X_I <= Y_u <= Y_I containing (mk_I, c) with a strong identification psi : X_I -> F(J_I) (infra_83_XH_sort at template level), a strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing with F(emb) o F(e0) o psi on X_I and reading the marks as markY, its L0-embedding reading (from the hull matches infra_83_piece_matches_bounded_along), and the sort intersection on the piece. General c: infra_83_arity_removal.",
    "path": "main",
@@ -11400,9 +11406,7 @@
     "infra_83_toA_arrow",
     "infra_83_tuple_count_of_piece_count"
    ],
-   "blockers": [
-    "infra_83_XH_sort"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 15,
     "tier": "T1",

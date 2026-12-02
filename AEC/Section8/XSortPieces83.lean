@@ -963,6 +963,32 @@ theorem infra_83_pairMS3_joint :
     infra_83_XH_colimit_data P Pr hc hcoh hY hθ hρ FX η hη dX hdX,
     infra_83_pairMS2_Y_hull_natural_c P Pr c hc hcoh hθ hρ hY, hc3⟩
 
+/-- **Lemma 8.3: `X_H` as the `X`-sort part of the `Y_H` term hull (template level).** English
+(Lemma 8.3 proof): "write the resulting chart orders as `J_H` … `X_H = F(J_H)`", both directions of
+generation. For one coherent choice of colors, the `X`-sort parts `X'_k` of the `Y`-pieces form a
+piece functor with a strong natural inclusion `η : X' → Y`, whose image in each `Y_k` is exactly
+the `X`-sort set (the `X`-language closure of its chart-`X` points); and `X'` carries the colimit
+data `X'(I) ≅ F(J'_I)` (charts `X'_k ≅ F(H'_k)`, functorial orders `H'`, natural in `I`), with
+coordinates the preimages of the `Y`-coordinates `(a, 0)`. -/
+theorem infra_83_XH_sort :
+    ∃ (c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m)
+      (hc : ∀ (n : ℕ) (κ : Cardinal.{u}),
+        Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS2 P.E Pr.n N) 3) n c κ)
+      (hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
+        c m' hm' = Hull83.tpResB 3 f (c m hm))
+      (hY : Hull83.SubHullStrong (psiM P.E Pr.n)
+        ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
+        (fun N _ => pairMAdmittedS2 P.E Pr.n N))
+      (FX : EM83.FinPieces K) (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
+      (dX : ∀ k, Fin (k + 1) → (FX.obj k).carrier),
+      (∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k) ∧
+      (∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Strong (η.limMap I)) ∧
+      (∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (dX k a)) = (Hull83.witB hc k).v (a, 0)) ∧
+      ColimitData83 P FX dX := by
+  obtain ⟨c, hc, hcoh, hY, FX, η, FL, ηYL, E, dX, hη, -, hstr, -, hd, hXc, -, -⟩ :=
+    infra_83_pairMS3_joint P Pr
+  exact ⟨c, hc, hcoh, hY, FX, η, dX, hη, fun I _ _ => (hstr I).1, hd, hXc⟩
+
 end XSort
 
 section PairValues
