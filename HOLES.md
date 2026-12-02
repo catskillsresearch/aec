@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T14:38:17Z  
-**`sorry` tokens in `AEC/`:** 38 · 15 open · 50 blocked · 823 done + 7 provisional · 0 retired · 895 nodes.
+**Updated:** 2026-12-02T14:43:26Z  
+**`sorry` tokens in `AEC/`:** 38 · 15 open · 50 blocked · 819 done + 7 provisional · 0 retired · 891 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,38 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `fid_72_mixed_sentence` | blocked | done |
-| `infra_711_succ_assembly` | blocked | open |
-| `infra_711_succ_base_change` | provisional | done |
-| `infra_711_succ_product` | provisional | done |
-| `infra_712_prechain` | blocked | open |
-| `infra_712_recursion` | provisional | done |
-| `infra_712_succ` | provisional | done |
-| `infra_713_realize` | provisional | done |
-| `infra_713_realize_finite` | provisional | done |
-| `infra_75_eval_product` | provisional | done |
-| `infra_75_free_eval_level` | provisional | done |
-| `infra_75_product_free_level` | provisional | done |
-| `infra_79_descent` | provisional | done |
-| `infra_79_existence` | provisional | done |
-| `infra_79_existence_of_parts` | provisional | done |
-| `infra_79_lift_isolate` | provisional | done |
-| `infra_79_primeness_mixed` | provisional | done |
-| `infra_79_primeness_same_level` | provisional | done |
-| `infra_82_lemma_8_2_single` | provisional | done |
-| `infra_82_marked_pair_exists` | provisional | done |
-| `infra_83_lemma_8_3_single` | provisional | done |
-| `lemma_7_12_uniqueness` | blocked | open |
-| `lemma_7_2` | provisional | done |
-| `lemma_7_2_mixed` | open | done |
-| `lemma_7_6` | provisional | done |
-| `proposition_7_3` | provisional | done |
-| `proposition_7_5` | provisional | done |
-| `proposition_7_5_product_free` | provisional | done |
-| `proposition_7_8` | provisional | done |
-| `theorem_7_9` | provisional | done |
+_None._
 
 ## Open now
 
@@ -645,13 +614,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_72_ext_align_mixed` | infra | Lemma 7.2 mixed, step (b): hExt alignment across levels |  |
 | done | `infra_72_level_hull` | infra | Level-nu hull between A and B containing a small list |  |
 | done | `infra_72_marginal_over_A_mixed` | infra | Lemma 7.2 mixed, step (a): same u-marginal over A |  |
-| done | `infra_72_mixed_level_closed` | infra | Lemma 7.2 clause 2 at mixed levels with B's level closed (helper, ruling 3) |  |
 | done | `infra_72_tiedFreeMixed_of_sameGalois` | infra | Lemma 7.2 mixed, step (d): mixed tied freeness transfers along equal types over B |  |
 | done | `infra_72_tiedFree_restrict_factor` | infra | Mixed tied freeness restricts to a level-nu factor A -> B0 -> B |  |
-| done | `infra_72_tied_move_mixed` | infra | Lemma 7.2 mixed: tied moves across levels |  |
 | done | `infra_72_tied_of_isolated_mixed` | infra | Lemma 7.2 mixed tied step (mixed infra_73_tied_of_isolated), bounds at nu only |  |
-| done | `infra_72_tied_unique_mixed` | infra | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions |  |
-| done | `infra_72_tied_unique_mixed_rec` | infra | Mixed tied move and uniqueness from recursion closure at the base level |  |
 | done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
 | done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
 | done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |

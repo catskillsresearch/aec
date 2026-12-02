@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T14:38:17Z",
+ "updated": "2026-12-02T14:43:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
- "doneCount": 823,
+ "doneCount": 819,
  "counts": {
   "open": 15,
   "blocked": 50,
   "provisional": 7,
-  "done": 823,
+  "done": 819,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 14,
   "blocked": 13,
   "provisional": 0,
-  "done": 755,
+  "done": 751,
   "retired": 0
  },
  "legend": {
@@ -40,158 +40,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "fid_72_mixed_sentence",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_711_succ_assembly",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_711_succ_base_change",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_711_succ_product",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_712_prechain",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_712_recursion",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_712_succ",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_713_realize",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_713_realize_finite",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_75_eval_product",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_75_free_eval_level",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_75_product_free_level",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_79_descent",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_79_existence",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_79_existence_of_parts",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_79_lift_isolate",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_79_primeness_mixed",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_79_primeness_same_level",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_82_lemma_8_2_single",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_82_marked_pair_exists",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_lemma_8_3_single",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "lemma_7_12_uniqueness",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "lemma_7_2",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "lemma_7_2_mixed",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "lemma_7_6",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "proposition_7_3",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "proposition_7_5",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "proposition_7_5_product_free",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "proposition_7_8",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "theorem_7_9",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "nodes": [
   {
    "id": "AllDominated.append",
@@ -5537,33 +5386,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_72_mixed_level_closed",
-   "label": "Lemma 7.2 clause 2 at mixed levels with B's level closed (helper, ruling 3)",
-   "section": 8,
-   "file": "AEC/Section7/Lemma72Mixed.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE cycle 97. Extra hypotheses vs English: nu in infra_73_tailSet and mu recursion closed, used only by the uniqueness step (infra_72_tied_unique_mixed: testing over B). All other steps use bounds at nu only. For 8.2(5). Axioms clean. | Cycle 98: hypothesis nu in infra_73_tailSet removed (uniqueness via infra_72_tied_unique_mixed_rec). Only extra hypothesis vs English: mu (B's level) recursion closed.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 7.2 clause 2 at mixed levels with B's level closed (helper, ruling 3)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_72_tied_unique_mixed_rec"
-   ],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_72_mixed_tied_unique",
    "label": "Lemma 7.2 mixed: uniqueness of mixed tied-free extensions over B, bounds at the level of A",
    "section": 7,
@@ -5668,31 +5490,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_72_tied_move_mixed",
-   "label": "Lemma 7.2 mixed: tied moves across levels",
-   "section": 8,
-   "file": "AEC/Section7/Lemma72Mixed.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE cycle 96. Port of infra_73_tied_move with A at nu in the sigma-tail, B at mu >= nu; via infra_78_sequence_mixed and infra_78_move_mixed. Axioms clean. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 7.2 mixed: tied moves across levels",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_72_tied_of_isolated_mixed",
    "label": "Lemma 7.2 mixed tied step (mixed infra_73_tied_of_isolated), bounds at nu only",
    "section": 8,
@@ -5704,56 +5501,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 7.2 mixed tied step (mixed infra_73_tied_of_isolated), bounds at nu only",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_72_tied_unique_mixed",
-   "label": "Lemma 7.2 mixed: uniqueness of mixed tied-free extensions",
-   "section": 8,
-   "file": "AEC/Section7/Lemma72Mixed.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE cycle 96. Port of infra_73_tied_unique; needs mu in recursionClosedLevels (testing over B via infra_73_differing_test). Axioms clean. | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
-   "path": "off",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 7.2 mixed: uniqueness of mixed tied-free extensions",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_72_tied_unique_mixed_rec",
-   "label": "Mixed tied move and uniqueness from recursion closure at the base level",
-   "section": 8,
-   "file": "AEC/Section7/Lemma72Mixed.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "DONE cycle 98. infra_72_tied_move_mixed_rec / infra_72_tied_unique_mixed_rec: base tuple hosted at nu, recursion closure at nu and sigma+ <= nu replace nu in infra_73_tailSet.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Mixed tied move and uniqueness from recursion closure at the base level",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -9534,7 +9281,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_72_mixed_level_closed",
+    "infra_72_mixed_level",
     "infra_82_base_homogeneity_cross_single",
     "infra_82_comparison_preservation_single",
     "infra_82_comparison_reflection_single",
@@ -26940,11 +26687,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_72_mixed_level_closed",
-   "to": "infra_82_comparison_single",
-   "kind": "hard"
-  },
-  {
    "from": "infra_82_mark_tied_along_mixed",
    "to": "infra_82_mark_positional_mixed",
    "kind": "hard"
@@ -26952,11 +26694,6 @@
   {
    "from": "infra_82_mark_positional_mixed",
    "to": "infra_82_comparison_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_72_tied_unique_mixed_rec",
-   "to": "infra_72_mixed_level_closed",
    "kind": "hard"
   },
   {
@@ -29210,6 +28947,12 @@
    "to": "lemma_7_2",
    "kind": "hard",
    "note": "Lemma 7.2 last sentence"
+  },
+  {
+   "from": "infra_72_mixed_level",
+   "to": "infra_82_comparison_single",
+   "kind": "hard",
+   "note": "mixed over-B isolation (Lean uses infra_72_mixed_level)"
   },
   {
    "from": "lemma_6_1",

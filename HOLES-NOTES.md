@@ -75,7 +75,7 @@ Theorem 10.5 as stated: the abstract `productCopies` needs more axioms.
 
 ## Main-path assessment (Nov 19, 2026): Sections 6-7 for a general working package
 
-Priority (Lars, Nov 19): reach `theorem_1_2` / `theorem_1_3`. Off the main path: `infra_72_mixed_level` (its stale hard edge to the done `infra_82_comparison_single` was removed; that proof uses `infra_72_mixed_level_closed`). On the main path besides 8.3: `infra_8_general_calculus`, `infra_82_mixed_reflection`.
+Priority (Lars, Nov 19): reach `theorem_1_2` / `theorem_1_3`. `infra_72_mixed_level` is proved English-exact (AVA-8, Dec 2) and is used by `infra_82_comparison_single`. On the main path besides 8.3: `infra_8_general_calculus`, `infra_82_mixed_reflection`.
 
 **Size of the generalization.**
 - Already general: Section 6 up to 6.13 (`lemma_6_1`, `lemma_6_9`, `theorem_6_10`, `lemma_6_11_untied`, `proposition_6_12/13_untied`) is stated over a `WorkingScheme`.
@@ -208,12 +208,12 @@ Ruling (Lars): prove only what `theorem_1_2` / `theorem_1_3` use. The nodes belo
 - `infra_72_ext_align_mixed` (done)
 - `infra_72_level_hull` (done)
 - `infra_72_marginal_over_A_mixed` (done)
-- `infra_72_mixed_level` (open)
+- `infra_72_mixed_differing_test` (done)
+- `infra_72_mixed_level` (done)
+- `infra_72_mixed_tied_unique` (done)
 - `infra_72_tiedFreeMixed_of_sameGalois` (done)
 - `infra_72_tiedFree_restrict_factor` (done)
-- `infra_72_tied_move_mixed` (done)
 - `infra_72_tied_of_isolated_mixed` (done)
-- `infra_72_tied_unique_mixed` (done)
 - `infra_78_cross_level_galois` (done)
 - `infra_78_def77_bounded_marks` (done)
 - `infra_78_def77_meet_of_closed` (done)
@@ -611,17 +611,16 @@ Lean: imports `Section5.Results` and `Section6.Results`. Soft paper chain after 
 | `infra_82_comparison_single` | Lemma 8.2(5) for `P.scheme`: comparisons preserved and reflected | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
 | `infra_82_mark_type_iso_single` | Lemma 8.2(5) for `P.scheme`: base isomorphisms carry the mark type | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
 | `infra_72_ext_align_mixed` | Lemma 7.2 mixed, step (b): `hExt` alignment across levels | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
-| `infra_72_tied_move_mixed` | Lemma 7.2 mixed: tied moves across levels | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
-| `infra_72_tied_unique_mixed` | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
 | `infra_72_tiedFreeMixed_of_sameGalois` | Lemma 7.2 mixed, step (d): mixed tied freeness transfers along equal types over `B` | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
 | `infra_72_marginal_over_A_mixed` | Lemma 7.2 mixed, step (a): same `u`-marginal over `A` (bounds at `A`'s level only) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
 | `infra_72_level_hull` | Level-`ν` hull between `A` and `B` containing a small list (for the mixed `tied_answer`) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
 | `infra_72_tiedFree_restrict_factor` | Mixed tied freeness restricts to a level-`ν` factor `A → B₀ → B` | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
 | `infra_72_tied_of_isolated_mixed` | Lemma 7.2 mixed tied step (bounds at `A`'s level only) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
-| `infra_72_mixed_level_closed` | Lemma 7.2 mixed clause 2 with `B`'s level recursion closed (only extra hypothesis since cycle 98; helper for 8.2(5); English-exact form stays open) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
+| `infra_72_mixed_differing_test` | Lemma 7.2 mixed: testing over `B` at any eligible level | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, AVA-8) |
+| `infra_72_mixed_tied_unique` | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions, bounds at `A`'s level | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, AVA-8) |
+| `infra_72_mixed_level` | Lemma 7.2 last sentence, English-exact | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, AVA-8) |
 | `infra_82_mark_tied_along_mixed` | Tied freeness of the mark along marked arrows, mixed levels | [`TiedAlong.lean`](AEC/Section8/TiedAlong.lean) (**done**, cycle 98) |
 | `infra_82_mark_positional_mixed` | Marked arrows' mark maps are positional up to type (mixed levels; input to 8.2(5)) | [`TiedAlong.lean`](AEC/Section8/TiedAlong.lean) (**done**, cycle 98) |
-| `infra_72_tied_unique_mixed_rec` | Mixed tied move/uniqueness from recursion closure at the base level | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 98) |
 | `infra_82_mark_transport_cross_single` | Mark transport between pairs at a larger level (with `infra_82_markedComp`) | [`ComparisonSingle.lean`](AEC/Section8/ComparisonSingle.lean) (**done**, cycle 98) |
 | `infra_82_comparison_preservation_single` | Lemma 8.2(5) for P.scheme, preservation direction | [`ComparisonSingle.lean`](AEC/Section8/ComparisonSingle.lean) (**done**, cycle 98) |
 | `infra_82_mark_reflect_single` | Lemma 8.2(5) reflection: mark marginal transported to the small level | [`ComparisonSingle.lean`](AEC/Section8/ComparisonSingle.lean) (**done**, cycle 98) |

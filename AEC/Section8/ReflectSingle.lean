@@ -87,7 +87,7 @@ bounded tuple `t` of `M.Y` and a bounded list `Wl` of `N.X`, there is a list `V`
 `(b, t, V)` in `M.Y` has the joint diagram of `(b′ ∘ markMap, f t, Wl)` in `N.Y`. English
 (Lemma 8.2 proof): realize inside the small base a copy of the list over the small approximation
 list (saturation, `infra_82_saturate_inside`); the approximation list isolates the free extension
-over the large base (`infra_72_mixed_level_closed`), so an automorphism of the large base fixing
+over the large base (`infra_72_mixed_level`), so an automorphism of the large base fixing
 it and matching the copy with `Wl` transports the joint type (`infra_82_isolated_fixing_iso`). -/
 theorem infra_82_reflect_realize_single {P : SingleModelData K}
     {Pr : StationaryPrescription K oneVertexShape P.scheme} (hiso : Pr.CommutesWithIso)
@@ -124,15 +124,13 @@ theorem infra_82_reflect_realize_single {P : SingleModelData K}
   have hκμ : κ < M.μ := max_lt hbι hμ0
   have hrec : M.μ ∈ recursionClosedLevels P κ :=
     ⟨hM.1, fun β₀ hβ => hM.2 κ hκ hκμ β₀ hβ⟩
-  have hrecN : N.μ ∈ recursionClosedLevels P κ :=
-    ⟨hN.1, fun β₀ hβ => hN.2 κ hκ (hκμ.trans_le hlev) β₀ hβ⟩
   have hκSucc : Order.succ κ ≤ M.μ := Order.succ_le_of_lt hκμ
   have hidx : #(M.bIdx ⊕ ι) ≤ κ := le_max_left _ _
-  have hW := infra_72_mixed_level_closed P κ hκ M.hμ N.hμ hlev hrec hκSucc hrecN f.onX
+  have hW := (infra_72_mixed_level P κ hκ M.hμ N.hμ hlev hrec hκSucc f.onX
     trivial (asTuple M.incl M.incl_arrow (seqJoint M.b t))
     (asTuple N.incl N.incl_arrow (seqJoint N.b (fun i => f.onY.mapOcc (t i))))
     (Equiv.sumCongr f.markMap (Equiv.refl ι)) (Equiv.refl _) rfl rfl hidx hbι Z ⟨hγ, HZ⟩
-    hExt hTied
+    hExt hTied).2
   -- realize a copy of `Wl` over `f Z` inside `M.X`
   have hsat : IsSaturated P.scheme := P.isSaturated
   obtain ⟨ws, hws, hD⟩ := infra_82_saturate_inside (W := P.scheme) M.X N.X Z

@@ -101,7 +101,7 @@ at one level, the `N`s at one larger level) carry bounded lists in the same pair
 (marks matched along `σ`) to lists in the same pair orbit (marks matched along
 `f₁.markMap⁻¹ ∘ σ ∘ f₂.markMap`). Proof as for clause (4): bounded diagram homogeneity across the
 two pairs, mark transport (`infra_82_mark_transport_cross_single`), mixed over-`B` isolation
-(`infra_72_mixed_level_closed`; the `N` level is recursion closed on this tail), and the pair
+(`infra_72_mixed_level`, Lemma 7.2 last sentence), and the pair
 isomorphism test (clause 3). -/
 theorem infra_82_comparison_preservation_single (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) (hiso : Pr.CommutesWithIso)
@@ -150,8 +150,6 @@ theorem infra_82_comparison_preservation_single (P : SingleModelData K)
   have hκμ : κ < M₁.μ := max_lt hbι hμ0
   have hrec : M₁.μ ∈ recursionClosedLevels P κ :=
     ⟨hM.1, fun β₀ hβ => hM.2 κ hκ hκμ β₀ hβ⟩
-  have hrecN : N₁.μ ∈ recursionClosedLevels P κ :=
-    ⟨hNT.1, fun β₀ hβ => hNT.2 κ hκ (hκμ.trans hlt) β₀ hβ⟩
   have hκSucc : Order.succ κ ≤ M₁.μ := Order.succ_le_of_lt hκμ
   have hidx : #(M₁.bIdx ⊕ ι) ≤ κ := le_max_left _ _
   -- the pair-isomorphism test at the `N`s
@@ -189,11 +187,11 @@ theorem infra_82_comparison_preservation_single (P : SingleModelData K)
     obtain ⟨arr, hX, hσ', hY, hmap⟩ := H.mpr ⟨hbase, hsgt⟩
     exact ⟨arr, hσ', fun v => by rw [hX]; exact hbij v, hY, hmap⟩
   -- mixed over-`B` isolation
-  have hW := infra_72_mixed_level_closed P κ hκ M₁.hμ N₁.hμ hlt.le hrec hκSucc hrecN f₁.onX
+  have hW := (infra_72_mixed_level P κ hκ M₁.hμ N₁.hμ hlt.le hrec hκSucc f₁.onX
     trivial (asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁))
     (asTuple N₁.incl N₁.incl_arrow (seqJoint N₁.b (fun i => f₁.onY.mapOcc (t₁ i))))
     (Equiv.sumCongr f₁.markMap (Equiv.refl ι)) (Equiv.refl _) rfl rfl hidx hbι Z ⟨hγ, HZ⟩
-    hExt hTied
+    hExt hTied).2
   let q' : TupleOver K oneVertexShape P.scheme N₁.hμ N₁.X :=
     ⟨N₂.μ, N₂.hμ, N₂.Y, SystemArrow.comp e N₂.incl, trivial, M₁.bIdx ⊕ ι,
       seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k))) (fun i => f₂.onY.mapOcc (t₂ i))⟩

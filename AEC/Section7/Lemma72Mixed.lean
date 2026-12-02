@@ -14,7 +14,7 @@ than `B`, provided `(u, c)` and the required uniform bounds are below the level 
 `infra_72_over_B_isolation` is the same-level clause 2; this file states the mixed-level clause:
 `A` at level `ν ≤ μ`, `B` at level `μ`, the bounds (`recursionClosedLevels`, `σ⁺ ≤ ν`, `|q| < ν`)
 at the level of `A`, and the tied-free marginal hypothesis in its mixed form `IsTiedFreeMixed`.
-Needed for Lemma 8.2(5) preservation across levels. Open (audit finding, cycle 96).
+Needed for Lemma 8.2(5) preservation across levels. Proved (AVA-8).
 -/
 
 namespace AEC
@@ -68,47 +68,10 @@ theorem infra_72_ext_align_mixed
     cases b <;> rfl
   exact infra_73_diagramEq_of_eq h1 (congrFun hL) (congrFun hR)
 
-/-- **Mixed-level tied moves (proved; port of `infra_73_tied_move`, toward
-`infra_72_mixed_level`).** For `A` at a level `ν` in the `σ`-tail and `f : A → B` with `B` at
-`μ ≥ ν`, every query from `B` of size at most `g(σ) + LS(K)` is a mixed sequence-move of a query
-from `A`, for a long approximation sequence of `p`. -/
-theorem infra_72_tied_move_mixed
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hνT : ν ∈ infra_73_tailSet P σ)
-    {hμ : μ ∈ P.eligible} (hνμ : ν ≤ μ)
-    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A) (hidx : #p.idx ≤ σ)
-    {β : Type u} (Y : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (hβ : #β ≤ P.g σ + ls K) :
-    ∃ (seq : ApproximationSequence p)
-      (Y0 : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A)),
-      seq.τ + ℵ₀ < #(seq.κIndex) ∧ #β ≤ seq.τ ∧ #β < ν ∧
-        infra_78_isMoveMixed f seq Y Y0 := by
-  classical
-  have hσlt : σ < ν := (Order.lt_succ σ).trans_le (infra_73_tail_succ hνT)
-  have hhν : infra_73_h P σ < ν := infra_73_h_lt hν hνT
-  obtain ⟨seq, -, hκ, hg, hlong⟩ := infra_78_sequence_mixed P σ hσ hν hνT p hidx
-  have hτlt : seq.τ < ν := (lt_of_le_of_lt le_self_add hlong).trans (hκ ▸ hhν)
-  have hβτ : #β ≤ seq.τ := hβ.trans hg
-  have hβν : #β < ν := hβτ.trans_lt hτlt
-  let xs : seq.κIndex × p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hν A) :=
-    fun ij => seq.family ij.1 ij.2
-  have hα : #(seq.κIndex × p.idx) < ν := by
-    rw [mk_prod, lift_id, lift_id]
-    exact mul_lt_of_lt (P.aleph0_le hν) (hκ ▸ hhν) (hidx.trans_lt hσlt)
-  obtain ⟨Y0, hY0⟩ := infra_78_move_mixed f hf hνμ xs Y hα hβν
-  refine ⟨seq, Y0, hlong, hβτ, hβν, ?_⟩
-  intro i
-  have h := infra_73_scheme_comp hY0
-    (fun t : p.idx ⊕ β => Sum.map (fun j => (i, j)) id t)
-  exact infra_73_diagramEq_of_eq h (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
-
-/-- **Mixed-level tied move from recursion closure (proved; cycle 98).** As
-`infra_72_tied_move_mixed`, but with the base tuple hosted at the base level `ν` and only
-recursion closure at `ν` with `σ⁺ ≤ ν` (the hypotheses of the same-level `infra_73_tied_move`),
-instead of `ν` in `infra_73_tailSet P σ`. -/
+/-- **Mixed-level tied move (proved; port of `infra_73_tied_move`).** For `f : A → B` with `A`
+at level `ν` (base tuple hosted at `ν`, recursion closure at `ν`, `σ⁺ ≤ ν`) and `B` at `μ ≥ ν`,
+every query from `B` of size at most `g(σ) + LS(K)` is a mixed sequence-move of a query from `A`,
+for a long approximation sequence of `p`. -/
 theorem infra_72_tied_move_mixed_rec
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hrec : ν ∈ recursionClosedLevels P σ)
@@ -140,77 +103,6 @@ theorem infra_72_tied_move_mixed_rec
   have h := infra_73_scheme_comp hY0
     (fun t : p.idx ⊕ β => Sum.map (fun j => (i, j)) id t)
   exact infra_73_diagramEq_of_eq h (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
-
-/-- **Mixed-level uniqueness of tied-free extensions from recursion closure (proved; cycle 98).**
-As `infra_72_tied_unique_mixed`, with the base tuple hosted at `ν`, recursion closure at `ν` and
-`σ⁺ ≤ ν` in place of `ν ∈ infra_73_tailSet P σ`. -/
-theorem infra_72_tied_unique_mixed_rec
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hrec : ν ∈ recursionClosedLevels P σ)
-    (hσSuccν : Order.succ σ ≤ ν)
-    (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
-    (hrecμ : μ ∈ recursionClosedLevels P σ)
-    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A) (hpν : p.ν = ν) (hidx : #p.idx ≤ σ)
-    (pB1 pB2 : TupleOver K oneVertexShape P.scheme hμ B)
-    (eB1 : p.idx ≃ pB1.idx) (eB2 : p.idx ≃ pB2.idx)
-    (h1ν : pB1.ν = μ) (h2ν : pB2.ν = μ)
-    (hT1 : IsTiedFreeMixed f p pB1 eB1) (hT2 : IsTiedFreeMixed f p pB2 eB2) :
-    SameGaloisType pB1 pB2 eB1.symm eB2.symm := by
-  classical
-  have hσSucc : Order.succ σ ≤ μ := hσSuccν.trans hνμ
-  have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
-  have hidx1 : #pB1.idx ≤ σ := by rw [← Cardinal.mk_congr eB1]; exact hidx
-  by_contra hneq
-  obtain ⟨β, Y, hβ, hnot⟩ :=
-    infra_73_differing_test P σ hσ hμ hrecμ hσSucc pB1 pB2 eB1.symm eB2.symm h1ν h2ν
-      hidx1 (hidx1.trans_lt hσlt) hneq
-  apply hnot
-  obtain ⟨seq, Y0, hlong, hβτ, hβν, hmv⟩ :=
-    infra_72_tied_move_mixed_rec P σ hσ hν hrec hσSuccν hνμ f hf p hpν hidx Y hβ
-  have d1 := hT1 seq Y Y0 hlong hβτ hβν hmv
-  have d2 := hT2 seq Y Y0 hlong hβτ hβν hmv
-  have d := P.scheme.diagram_trans pB1.host p.host pB2.host _ _ _
-    (P.scheme.diagram_symm p.host pB1.host _ _ d1) d2
-  exact infra_73_diagramEq_of_eq d (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
-
-/-- **Mixed-level uniqueness of tied-free extensions (proved; port of `infra_73_tied_unique`).**
-Two mixed tied-free extensions over `B` (level `μ`, recursion closed) of `p` over `A` (level `ν`
-in the `σ`-tail) have the same Galois type over `B`. The level hypothesis at `μ` is the one of
-`infra_73_differing_test` (testing over `B`). -/
-theorem infra_72_tied_unique_mixed
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hνT : ν ∈ infra_73_tailSet P σ)
-    (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
-    (hrecμ : μ ∈ recursionClosedLevels P σ)
-    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A) (hidx : #p.idx ≤ σ)
-    (pB1 pB2 : TupleOver K oneVertexShape P.scheme hμ B)
-    (eB1 : p.idx ≃ pB1.idx) (eB2 : p.idx ≃ pB2.idx)
-    (h1ν : pB1.ν = μ) (h2ν : pB2.ν = μ)
-    (hT1 : IsTiedFreeMixed f p pB1 eB1) (hT2 : IsTiedFreeMixed f p pB2 eB2) :
-    SameGaloisType pB1 pB2 eB1.symm eB2.symm := by
-  classical
-  have hσSuccν : Order.succ σ ≤ ν := infra_73_tail_succ hνT
-  have hσSucc : Order.succ σ ≤ μ := hσSuccν.trans hνμ
-  have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
-  have hidx1 : #pB1.idx ≤ σ := by rw [← Cardinal.mk_congr eB1]; exact hidx
-  by_contra hneq
-  obtain ⟨β, Y, hβ, hnot⟩ :=
-    infra_73_differing_test P σ hσ hμ hrecμ hσSucc pB1 pB2 eB1.symm eB2.symm h1ν h2ν
-      hidx1 (hidx1.trans_lt hσlt) hneq
-  apply hnot
-  obtain ⟨seq, Y0, hlong, hβτ, hβν, hmv⟩ :=
-    infra_72_tied_move_mixed P σ hσ hν hνT hνμ f hf p hidx Y hβ
-  have d1 := hT1 seq Y Y0 hlong hβτ hβν hmv
-  have d2 := hT2 seq Y Y0 hlong hβτ hβν hmv
-  have d := P.scheme.diagram_trans pB1.host p.host pB2.host _ _ _
-    (P.scheme.diagram_symm p.host pB1.host _ _ d1) d2
-  exact infra_73_diagramEq_of_eq d (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
 
 /-- **Mixed tied freeness transfers along equal Galois types over `B` (proved; step (d) of
 `infra_72_mixed_level`).** If `qB` is a mixed tied-free extension of `q` and `q''` has the same
@@ -573,115 +465,6 @@ theorem infra_72_tied_of_isolated_mixed
     (fun t => by cases t <;> rfl)
   exact P.scheme.diagram_trans _ _ _ _ _ _ ans (P.scheme.diagram_symm _ _ _ _ d2)
 
-set_option maxHeartbeats 6400000 in
-/-- **English Lemma 7.2 clause 2 at mixed levels, with the level of `B` closed (proved helper;
-cycle 97 ruling 3).** As `infra_72_mixed_level`, with one extra hypothesis: `B`'s level `μ`
-recursion closed (cycle 98: the former second extra hypothesis, `A`'s level in
-`infra_73_tailSet P σ`, is removed; the uniqueness step now uses
-`infra_72_tied_unique_mixed_rec`, which needs at `ν` only the recursion closure and `σ⁺ ≤ ν`
-already among the English-side hypotheses). Only the uniqueness step (testing over `B`) uses
-`hrecμ`; every other step uses bounds at `ν` only. Used for Lemma 8.2(5), where both levels lie in the tail. The English-exact statement
-`infra_72_mixed_level` stays open. -/
-theorem infra_72_mixed_level_closed
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
-    (hrec : ν ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ ν)
-    (hrecμ : μ ∈ recursionClosedLevels P σ)
-    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hν A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
-    (eB : q.idx ≃ qB.idx)
-    {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
-    (hqν : q.ν = ν) (hBν : qB.ν = μ)
-    (hidx : #q.idx ≤ σ) (hidxν : #q.idx < ν)
-    {wι : Type u} (W : wι → Occurrence K oneVertexShape (P.scheme.asSystem hν A))
-    (hW : IsIsolatingFragment q e W)
-    (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
-    (hMargTied : IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))
-      (Equiv.refl uIdx)) :
-    IsIsolatingFragment qB (eB.symm.trans e) (pushParams f W) := by
-  classical
-  have hσlt : σ < ν := (Order.lt_succ σ).trans_le hσSucc
-  refine ⟨hW.1.trans_le hνμ, ?_⟩
-  intro q'' e'' hν'' hMargB hDEW
-  let qA : TupleOver K oneVertexShape P.scheme hν A := q''.restrict f hf
-  -- (a)
-  have hMargA := infra_72_marginal_over_A_mixed P σ hσ hν hμ hνμ hrec hσSucc f hf q qB q''
-    eB e e'' hqν hBν.ge hν''.ge hidx hMargTied hMargB
-  -- (b)
-  have hWA : P.scheme.DiagramEq (X := q.host) (Y := qA.host)
-      (alignJoint e (typeJoint (p := q) W)) (alignJoint e'' (typeJoint (p := qA) W)) := by
-    have d0 := infra_72_ext_align_mixed hνμ f hf q qB eB e hqν hBν hidxν hExt W hW.1
-    have d0' := infra_73_diagramEq_of_eq d0 (fun _ => rfl)
-      (fun t => (by cases t <;> rfl :
-        alignJoint (eB.symm.trans e) (typeJoint (p := qB.restrict f hf) W) t =
-        alignJoint (eB.symm.trans e) (typeJoint (p := qB) (pushParams f W)) t))
-    have d := P.scheme.diagram_trans q.host qB.host q''.host _ _ _ d0' hDEW
-    exact infra_73_diagramEq_of_eq d (fun _ => rfl) (fun t => by cases t <;> rfl)
-  -- (c) realize the competitor read over `A` at level `ν`, then isolate
-  have hqAidx : #qA.idx < ν := by
-    have : #q''.idx = #q.idx := Cardinal.mk_congr (e''.trans e.symm)
-    change #q''.idx < ν
-    rw [this]; exact hidxν
-  obtain ⟨r, er, hrν, hRr⟩ := infra_78_same_level_realization qA hqAidx
-  have huidx : #uIdx ≤ #q.idx :=
-    Cardinal.mk_le_of_injective (f := fun i : uIdx => e.symm (Sum.inl i))
-      (fun a b h => Sum.inl.inj (e.symm.injective h))
-  have hMr0 := infra_72_sgt_marginal hRr e''
-  have hMr : SameGaloisType (q.marginal e) (r.marginal (er.trans e''))
-      (Equiv.refl uIdx) (Equiv.refl uIdx) :=
-    infra_612_galois_trans_last_base hMargA hMr0 σ hσ hσlt (huidx.trans hidx) hrν
-  have hWr : P.scheme.DiagramEq (X := q.host) (Y := r.host)
-      (alignJoint e (typeJoint (p := q) W)) (alignJoint (er.trans e'') (typeJoint (p := r) W)) := by
-    have hb : #(qA.idx ⊕ wι) < ν := by
-      rw [mk_sum, lift_id, lift_id]
-      exact add_lt_of_lt (P.aleph0_le hν) hqAidx hW.1
-    have d := infra_78_diagramEq_of_sameGalois hRr W (hb.trans_le (hνμ.trans hν''.ge))
-      (by rw [hrν]; exact hb)
-    have d1 := infra_73_scheme_comp d (Sum.map e''.symm id)
-    have d2 := infra_73_diagramEq_of_eq d1 (xs' := alignJoint e'' (typeJoint (p := qA) W))
-      (ys' := alignJoint (er.trans e'') (typeJoint (p := r) W))
-      (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
-    exact P.scheme.diagram_trans _ _ _ _ _ _ hWA d2
-  have hSameR := hW.2 r (er.trans e'') hrν hMr hWr
-  have h12 := infra_73_sgt_uncommon hRr
-  have h32 := SameGaloisType.symm (infra_73_sgt_uncommon hSameR)
-  have hAq := infra_612_galois_trans_last_base h12 h32 σ hσ hσlt
-    (by change #q''.idx ≤ σ; rw [Cardinal.mk_congr (e''.trans e.symm)]; exact hidx) hqν
-  have hqA := infra_73_sgt_uncommon (SameGaloisType.symm hAq)
-  let eB'' : q.idx ≃ q''.idx := e.trans e''.symm
-  have hE : (Equiv.refl q.idx).trans (((Equiv.refl qA.idx).trans er.symm).trans
-      (e.trans (er.trans e'').symm).symm).symm = eB'' := by
-    ext k
-    exact Equiv.apply_symm_apply er _
-  have hExt'' : SameGaloisType q (q''.restrict f hf) eB'' (Equiv.refl q''.idx) :=
-    cast (congrArg (fun E => SameGaloisType q qA E (Equiv.refl qA.idx)) hE) hqA
-  have he'' : eB''.symm.trans e = e'' := by
-    ext k
-    simp [eB'']
-  -- (d)
-  have hMargTied'' : IsTiedFreeMixed f (q.marginal e) (q''.marginal (eB''.symm.trans e))
-      (Equiv.refl uIdx) := by
-    rw [he'']
-    exact infra_72_tiedFreeMixed_of_sameGalois hνμ f (q.marginal e)
-      (qB.marginal (eB.symm.trans e)) (q''.marginal e'')
-      (Equiv.refl uIdx) (Equiv.refl uIdx) (Equiv.refl uIdx)
-      hBν.ge hν''.ge (huidx.trans_lt hidxν) hMargTied hMargB
-  -- (e)
-  have hIso : IsRelativelyIsolated q e := IsRelativelyIsolated.of_fragment hW
-  have hT := infra_72_tied_of_isolated_mixed P σ hσ hν hμ hνμ hrec hσSucc f hf q qB eB e
-    hqν hBν.ge hidx hidxν hIso hExt hMargTied
-  have hT'' := infra_72_tied_of_isolated_mixed P σ hσ hν hμ hνμ hrec hσSucc f hf q q'' eB'' e
-    hqν hν''.ge hidx hidxν hIso hExt'' hMargTied''
-  have hU := infra_72_tied_unique_mixed_rec P σ hσ hν hrec hσSucc hμ hνμ hrecμ f hf q hqν hidx
-    qB q'' eB eB''
-    hBν hν'' hT hT''
-  have hU' := infra_73_sgt_equiv_trans hU e
-  rw [he''] at hU'
-  exact hU'
-
 set_option maxHeartbeats 800000 in
 /-- **Testing over `B` at an eligible level (proved; step 1 of `infra_72_mixed_level`).** The
 differing test of `infra_73_differing_test` at any eligible level `μ` with `σ⁺ ≤ μ`: two bounded
@@ -898,8 +681,6 @@ theorem infra_72_mixed_level
   have hU' := infra_73_sgt_equiv_trans hU e
   rw [he''] at hU'
   exact hU'
-
-set_option maxHeartbeats 800000 in
 
 end
 end AEC

@@ -296,8 +296,7 @@ A_{H'} is the prescribed free extension. Lemma 7.2 determines its joint type." F
 `q` over `A` (level `ν`) isolated relative to its `u`-part (the marks) by a fragment `W`, any two
 extensions `qB₁`, `qB₂` of `q` over `B` (level `μ ≥ ν`, hosts at `μ`) whose `u`-marginals are
 tied free extensions of `q`'s `u`-marginal have the same Galois type over `B`. Here `B` may be
-`A_{H'}` or `C`; the recursion closure at `μ` is that of the helper `infra_72_mixed_level_closed`
-(the closure tail of Section 8). -/
+`A_{H'}` or `C` (`infra_72_mixed_level`, `infra_72_mixed_tied_unique`). -/
 theorem infra_84_layout_type_determined
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
@@ -321,12 +320,12 @@ theorem infra_84_layout_type_determined
     (hMarg₂ : IsTiedFreeMixed f (q.marginal e) (qB₂.marginal (eB₂.symm.trans e))
       (Equiv.refl uIdx)) :
     SameGaloisType qB₁ qB₂ (eB₁.symm.trans e) (eB₂.symm.trans e) := by
-  have hiso := infra_72_mixed_level_closed P σ hσ hν hμ hνμ hrec hσSucc hrecμ f hf q qB₁ eB₁ e
-    hqν hB₁ν hidx hidxν W hW hExt₁ hMarg₁
+  have hiso := (infra_72_mixed_level P σ hσ hν hμ hνμ hrec hσSucc f hf q qB₁ eB₁ e
+    hqν hB₁ν hidx hidxν W hW hExt₁ hMarg₁).2
   have huidx : #uIdx ≤ #q.idx :=
     Cardinal.mk_le_of_injective (f := fun i : uIdx => e.symm (Sum.inl i))
       (fun a b h => Sum.inl.inj (e.symm.injective h))
-  have hmarg := infra_72_tied_unique_mixed_rec P σ hσ hν hrec hσSucc hμ hνμ hrecμ f hf
+  have hmarg := infra_72_mixed_tied_unique P σ hσ hν hrec hσSucc hμ hνμ f hf
     (q.marginal e) hqν (huidx.trans hidx) (qB₁.marginal (eB₁.symm.trans e))
     (qB₂.marginal (eB₂.symm.trans e)) (Equiv.refl uIdx) (Equiv.refl uIdx) hB₁ν hB₂ν
     hMarg₁ hMarg₂
