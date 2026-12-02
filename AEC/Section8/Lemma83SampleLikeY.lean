@@ -84,7 +84,9 @@ def LSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
 /-- **`X ⊆ L` naturality of a sample-like structure** (sort `0` inside sort `2`; paper, proof of
 Lemma 8.3: "Proposition 6.15 ... puts `Y` over `X` into `L = F(J + W)`", "`X_H = F(J_H)`,
 `L_H = F(J_H + W_H)`"). The `X`-chart points are `L`-chart points, the `X`-chart order is the
-restriction of the `L`-chart order, and the `X`-labels on `X`-chart points are the `L`-labels. This is
+restriction of the `L`-chart order, and the `X`-labels on `X`-chart points are the `L`-labels; the
+`L`-chart points that are not `X`-chart points (`W`) form a convex region of the `L`-chart order
+("Insert into `J` a fresh convex strip"). This is
 what makes the `X`-piece `X_H = F(J_H)` the sub-piece `F(J_H) ⊆ F(J_H + W_H)` of `L_H`, naturally in
 the supports. (g-free: the chart predicates, the chart orders and the label functions of the
 language.) -/
@@ -92,8 +94,10 @@ def XLLink0 (E : OrderPresentation K) (n : ℕ) (N : Type u)
     [(LS83.pairLangM3 E n).Structure N] : Prop :=
   (∀ x : N, chartXM E n x → chartLM E n x) ∧
   (∀ x y : N, chartLtXM E n x y → chartLtLM E n x y) ∧
-  ∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N),
-    (∀ i, chartXM E n (y i)) → xFun E n (Sum.inl (Sum.inr a)) y = lLabFun E n a y
+  (∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N),
+    (∀ i, chartXM E n (y i)) → xFun E n (Sum.inl (Sum.inr a)) y = lLabFun E n a y) ∧
+  ∀ x y z : N, chartLtLM E n x y → chartLtLM E n y z → ¬ chartXM E n x → ¬ chartXM E n z →
+    ¬ chartXM E n y
 
 /-- **Sample-like structures, `Y`-side data.** -/
 def YSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
@@ -395,9 +399,7 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
   obtain ⟨μ, hθ, hμ, -, J, i1, i2, -, hJ, -, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
-  obtain ⟨w⟩ : Nonempty (J ↪o Jplus) := by
-    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, ⟨w, -⟩, -⟩ := hret
-    exact ⟨w⟩
+  obtain ⟨R', code', hcode', hev', -, W', hWconv, hWcov, hWdisj, -, ⟨w, hwW⟩, -⟩ := id hret
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
       (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -435,7 +437,19 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
           ⟨emb j, emb j', emb.strictMono hjj, h1, h2⟩),
       fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y (fun i => by
         obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = y i from hy i)
-        exact ⟨P.E.skeleton j, by rw [P.E.skeleton_natural]; exact hj⟩))⟩⟩, ?_⟩,
+        exact ⟨P.E.skeleton j, by rw [P.E.skeleton_natural]; exact hj⟩)),
+      fun x y z hxy hyz hx hz hy => by
+        obtain ⟨a, b, hab, ha, hb⟩ :=
+          (show ∃ j j', j < j' ∧ P.E.skeleton j = x ∧ P.E.skeleton j' = y from hxy)
+        obtain ⟨b', c, hbc, hb', hc⟩ :=
+          (show ∃ j j', j < j' ∧ P.E.skeleton j = y ∧ P.E.skeleton j' = z from hyz)
+        have hbb : b' = b := P.E.skeleton.injective (hb'.trans hb.symm)
+        subst hbb
+        have haW : a ∈ W' := (hWcov a).resolve_left fun ⟨j, hj⟩ => hx ⟨j, by rw [hj]; exact ha⟩
+        have hcW : c ∈ W' := (hWcov c).resolve_left fun ⟨j, hj⟩ => hz ⟨j, by rw [hj]; exact hc⟩
+        have hbW : b' ∈ W' := hWconv a haW c hcW b' hab.le hbc.le
+        obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = y from hy)
+        exact Set.disjoint_left.1 hWdisj ⟨j, P.E.skeleton.injective (hj.trans hb.symm)⟩ hbW⟩⟩, ?_⟩,
     hJ ▸ hθ, jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
       (fun j => P.E.skeleton (w j)), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · intro k f x hx
@@ -481,8 +495,10 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
         (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a) from ⟨a, rfl⟩)
     · exact (thetaM_one _ _ _).2
         (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a)) from ⟨a, rfl⟩)
-    · exact (thetaM_two _ _ _).2
-        (show ∃ j, P.E.skeleton j = P.E.skeleton (w a) from ⟨_, rfl⟩)
+    · exact (thetaM_two _ _ _).2 ⟨(show ∃ j, P.E.skeleton j = P.E.skeleton (w a) from ⟨_, rfl⟩),
+        fun hx => by
+          obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (w a) from hx)
+          exact Set.disjoint_left.1 hWdisj ⟨j, P.E.skeleton.injective hj⟩ (hwW _)⟩
   · fin_cases i
     · exact (rhoM_zero _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) =
         P.E.skeleton (emb a) ∧ P.E.skeleton (emb j') = P.E.skeleton (emb b) from
@@ -636,9 +652,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
   obtain ⟨μ, hθ, hμ, hμcl, J, i1, i2, -, hJ, hWO, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := max κ ℵ₀) (le_max_right _ _) (max κ ℵ₀)
-  obtain ⟨w⟩ : Nonempty (J ↪o Jplus) := by
-    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, ⟨w, -⟩, -⟩ := hret
-    exact ⟨w⟩
+  obtain ⟨R', code', hcode', hev', -, W', hWconv, hWcov, hWdisj, -, ⟨w, hwW⟩, -⟩ := id hret
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
       (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -701,7 +715,19 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
           ⟨emb j, emb j', emb.strictMono hjj, h1, h2⟩),
       fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y (fun i => by
         obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = y i from hy i)
-        exact ⟨P.E.skeleton j, by rw [P.E.skeleton_natural]; exact hj⟩))⟩⟩, hQ.toRet⟩,
+        exact ⟨P.E.skeleton j, by rw [P.E.skeleton_natural]; exact hj⟩)),
+      fun x y z hxy hyz hx hz hy => by
+        obtain ⟨a, b, hab, ha, hb⟩ :=
+          (show ∃ j j', j < j' ∧ P.E.skeleton j = x ∧ P.E.skeleton j' = y from hxy)
+        obtain ⟨b', c, hbc, hb', hc⟩ :=
+          (show ∃ j j', j < j' ∧ P.E.skeleton j = y ∧ P.E.skeleton j' = z from hyz)
+        have hbb : b' = b := P.E.skeleton.injective (hb'.trans hb.symm)
+        subst hbb
+        have haW : a ∈ W' := (hWcov a).resolve_left fun ⟨j, hj⟩ => hx ⟨j, by rw [hj]; exact ha⟩
+        have hcW : c ∈ W' := (hWcov c).resolve_left fun ⟨j, hj⟩ => hz ⟨j, by rw [hj]; exact hc⟩
+        have hbW : b' ∈ W' := hWconv a haW c hcW b' hab.le hbc.le
+        obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = y from hy)
+        exact Set.disjoint_left.1 hWdisj ⟨j, P.E.skeleton.injective (hj.trans hb.symm)⟩ hbW⟩⟩, hQ.toRet⟩,
     (by rw [show #↥H0 = μ from hH0]; exact (le_max_left κ ℵ₀).trans hθ),
     (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
     fun a => jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
@@ -733,8 +759,10 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a.1) from ⟨a.1, rfl⟩)
     · exact (thetaM_one _ _ _).2
         (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a.1)) from ⟨a.1, rfl⟩)
-    · exact (thetaM_two _ _ _).2
-        (show ∃ j, P.E.skeleton j = P.E.skeleton (w a.1) from ⟨_, rfl⟩)
+    · exact (thetaM_two _ _ _).2 ⟨(show ∃ j, P.E.skeleton j = P.E.skeleton (w a.1) from ⟨_, rfl⟩),
+        fun hx => by
+          obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (w a.1) from hx)
+          exact Set.disjoint_left.1 hWdisj ⟨j, P.E.skeleton.injective hj⟩ (hwW _)⟩
   · fin_cases i
     · exact (rhoM_zero _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) =
         P.E.skeleton (emb a.1) ∧ P.E.skeleton (emb j') = P.E.skeleton (emb b.1) from

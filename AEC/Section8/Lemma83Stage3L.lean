@@ -166,7 +166,7 @@ theorem infra_83_L_coord_pts
       (lCoordH P Pr hc k b) := by
   refine ⟨fun a => ?_, fun a b hab => ?_⟩
   · refine (chartLM_hull _ _ _ _).2 ?_
-    exact (thetaM_two _ _ _).1 (Hull83.witB_realize hc hθ k a 2)
+    exact ((thetaM_two _ _ _).1 (Hull83.witB_realize hc hθ k a 2)).1
   · refine (chartLtLM_hull _ _ _ _ _).2 ?_
     exact (rhoM_two _ _ _ _).1 (Hull83.witB_realize2 hc hρ k hab 2)
 

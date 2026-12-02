@@ -110,11 +110,13 @@ theorem xHull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u}
   rw [← hchart (g '' S) hcl', Set.inter_eq_left.mpr hsub]
 
 /-- The coordinate formulas: `J`-coordinates are `X`-chart points, `Z`-coordinates are
-`Y`-chart points. -/
+`Y`-chart points, `W`-coordinates are `L`-chart points that are not `X`-chart points (`L = F(J + W)`,
+`W` the complement of `J`: paper, "`L_H = F(J_H + W_H)`"). -/
 def thetaM (E : OrderPresentation K) (n : ℕ) : Fin 3 → (LS83.pairLangM3 E n).Formula (Fin 1) :=
   ![Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨0⟩, rfl⟩)) (Term.var 0),
     Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨1⟩, rfl⟩)) (Term.var 0),
-    Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) (Term.var 0)]
+    (Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) (Term.var 0)) ⊓
+      ∼(Relations.formula₁ (Sum.inr (Sum.inl ⟨⟨0⟩, rfl⟩)) (Term.var 0))]
 
 theorem thetaM_zero (E : OrderPresentation K) (n : ℕ) {N : Type u}
     [(LS83.pairLangM3 E n).Structure N] (x : N) :
@@ -130,8 +132,13 @@ theorem thetaM_zero (E : OrderPresentation K) (n : ℕ) {N : Type u}
 theorem thetaM_two (E : OrderPresentation K) (n : ℕ) {N : Type u}
     [(LS83.pairLangM3 E n).Structure N] (x : N) :
     (thetaM E n 2).Realize (fun _ => x) ↔
-      Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) ![x] := by
-  simp only [thetaM, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+      Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) ![x] ∧
+        ¬ chartXM E n x := by
+  have h0 := thetaM_zero E n x
+  simp only [thetaM, Matrix.cons_val_zero] at h0
+  simp only [thetaM, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, Formula.Realize,
+    BoundedFormula.realize_inf, BoundedFormula.realize_not]
+  refine and_congr ?_ (not_congr h0)
   show Structure.RelMap _ _ ↔ _
   apply iff_of_eq
   congr 1
@@ -170,7 +177,7 @@ theorem infra_83_pairMS_coherent_colors (P : SingleModelData K)
   obtain ⟨μ, hθ, -, -, J, i1, i2, -, hJ, -, M, -, eX, -, -, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, -, -, s₀, hcl, hred, hX, hchX, -, -, -, -, hlabX, -, -, -, -, hss⟩ :=
     infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
-  obtain ⟨-, -, -, -, -, -, ⟨w, -⟩, -⟩ := hss
+  obtain ⟨-, W, -, -, hWdisj, -, ⟨w, hwW⟩, -⟩ := hss
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
       (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -195,7 +202,10 @@ theorem infra_83_pairMS_coherent_colors (P : SingleModelData K)
         (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a) from ⟨a, rfl⟩)
     · exact (thetaM_one _ _ _).2
         (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a)) from ⟨a, rfl⟩)
-    · exact (thetaM_two _ _ _).2 (show ∃ j, P.E.skeleton j = P.E.skeleton (w a) from ⟨_, rfl⟩)
+    · exact (thetaM_two _ _ _).2 ⟨(show ∃ j, P.E.skeleton j = P.E.skeleton (w a) from ⟨_, rfl⟩),
+        fun hx => by
+          obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (w a) from hx)
+          exact Set.disjoint_left.1 hWdisj ⟨j, P.E.skeleton.injective hj⟩ (hwW a)⟩
 
 /-- **`X_H = F(J_H)` for the template pieces**: in the witness sample of every arity, the
 `X`-language hull of the `J`-coordinates (the `X`-piece) is, through the sample identification
