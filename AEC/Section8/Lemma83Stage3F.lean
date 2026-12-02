@@ -337,7 +337,7 @@ theorem infra_83_JLW_convex (I : Type u) [LinearOrder I] :
     ((chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n)
       (Hull83.witB T.hc u.1.card.pred).v) (T.lPt _ (x 1))).2 hxc)
 
-/-- **(3f.7) `J_H ↪o J^L_X` (open).** Paper: "`X_H = F(J_H)`, `L_H = F(J_H + W_H)`". The colimit of the
+/-- **(3f.7) `J_H ↪o J^L_X` (proved).** Paper: "`X_H = F(J_H)`, `L_H = F(J_H + W_H)`". The colimit of the
 embeddings `ι_k` of `infra_83_X_to_L_chart` (`OCol83.lift`), landing in the `X`-part. -/
 theorem infra_83_X_to_L_colimit
     (ι : ∀ k, ↥(T.xcol.ch k).H ↪o ↥(T.lcol.ch k).H)
@@ -348,7 +348,30 @@ theorem infra_83_X_to_L_colimit
     (I : Type u) [LinearOrder I] :
     ∃ ιI : T.JH I ↪o T.JL I, (∀ s p, ιI (T.JHinj I s p) = T.JLinj I s (ι _ p)) ∧
       ∀ x, ιI x ∈ T.JLX I := by
-  sorry
+  let ιI : T.JH I ↪o T.JL I := OCol83.lift (OCol83.phiH T.xcol.h I)
+    (OCol83.phiH_comp T.xcol.h T.xcol.hcomp I)
+    (fun s => (ι s.1.card.pred).trans (T.JLinj I s))
+    (fun {s t} hst x => by
+      show T.JLinj I t (ι _ (T.xcol.h (placeSucc hst s.2 t.2) x)) = T.JLinj I s (ι _ x)
+      rw [hιh]
+      exact OCol83.iota_comp (OCol83.phiH T.lcol.h I)
+        (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I) (OCol83.phiH_id T.lcol.h T.lcol.hid I) hst _)
+  have hιi : ∀ s p, ιI (T.JHinj I s p) = T.JLinj I s (ι _ p) := fun s p => rfl
+  refine ⟨ιI, hιi, fun x => ?_⟩
+  obtain ⟨s, p, rfl⟩ := OCol83.iota_surj (OCol83.phiH T.xcol.h I)
+    (OCol83.phiH_comp T.xcol.h T.xcol.hcomp I) (OCol83.phiH_id T.xcol.h T.xcol.hid I) x
+  show T.JLinj I s (ι _ p) ∈ T.JLX I
+  rw [infra_83_JLX_mem]
+  have hl : T.lPt _ (ι _ p) = yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ (T.xPt _ p)) :=
+    (T.lcol.ch _).ε.injective ((T.lPt_eps _ _).trans (hι _ p).symm)
+  unfold Template83Data.XL
+  rw [hl]
+  refine (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n)
+    (Hull83.witB T.hc s.1.card.pred).v) _).1 ?_
+  show chartXM P.E Pr.n (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n)
+    (Hull83.witB T.hc s.1.card.pred).v _)
+  rw [hullVal_yHull83]
+  exact T.chartX_xPt _ p
 
 /-- **(3f.8) Cut of `J_H` in `J^L_I` (proved from 3f.6).** A point of `J^L_X` lies below all of `W_H` or above all
 of it (order theory, from the convexity (3f.6): a point of `J^L_X` between two points of `W_H` would

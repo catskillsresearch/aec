@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T21:12:31Z  
-**`sorry` tokens in `AEC/`:** 48 · 14 open · 53 blocked · 824 done + 24 provisional · 0 retired · 915 nodes.
+**Updated:** 2026-12-02T21:13:57Z  
+**`sorry` tokens in `AEC/`:** 47 · 13 open · 53 blocked · 825 done + 24 provisional · 0 retired · 915 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,7 +32,6 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_X_to_L_colimit` | infra | Lemma 8.3, stage 3, sub-plan 3f.7: colimit of the X-to-L chart embeddings, J_H embeds in J^L_I with image J^L_X | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_joint_extension_abstract` | infra | Lemma 8.3, stage 3, sub-plan 3f.11: order-theoretic joint extension of a partial map Q -> emb[A] + W + emb[A^c] with Q = Low + W_H + Up (extend into the three saturated pieces and glue) | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_match_cut` | infra | Lemma 8.3, stage 3, sub-plan 3f.10: the matched positions respect the cut of W_H (X-chart positions below W_H go into emb[A], above into emb[A^c], W_H positions into the strip W) | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_stage3_psi` | infra | Lemma 8.3, stage 3, sub-plan 3f.14: the strong identification psi : X_I -> F(J_H) from the X-colimit data (X_H = F(J_H)) | `AEC/Section8/Lemma83ListStages.lean` |  |
@@ -373,6 +372,19 @@ _None._
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -593,19 +605,6 @@ _None._
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence` |
 
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -692,7 +691,7 @@ _None._
 | done | `infra_83_X_pieces_iso` | infra | Lemma 8.3 proof: X_k ≅ F(J_k): every X-piece (X-language hull of the J-coordinates of the witness bundle) has a bijective τ-embedding onto F of its chart, compatible with the sample identification (sample-like class now includes τ-compatibility of g) |  |
 | done | `infra_83_X_pieces_setlevel` | infra | Lemma 8.3 proof: strengthened admitted class (LS-closed and sample-like); colors record that J-coordinates are chart points; in every witness sample the X-piece's image is exactly F(J_H) for its chart (set level, through the sample identification g) |  |
 | done | `infra_83_X_to_L_chart` | infra | Lemma 8.3, stage 3, sub-plan 3f.1: the X-chart orders embed naturally in the L-chart orders (X_H = F(J_H) inside L_H = F(J_H + W_H)) |  |
-| open | `infra_83_X_to_L_colimit` | infra | Lemma 8.3, stage 3, sub-plan 3f.7: colimit of the X-to-L chart embeddings, J_H embeds in J^L_I with image J^L_X |  |
+| done | `infra_83_X_to_L_colimit` | infra | Lemma 8.3, stage 3, sub-plan 3f.7: colimit of the X-to-L chart embeddings, J_H embeds in J^L_I with image J^L_X |  |
 | done | `infra_83_Y_hull_eq_FZ` | infra | Lemma 8.3 proof: in the pair3 template, the Y-sort piece over Z_H is isomorphic to F(Z_H) (transported labels generate Y from the ι-image of the Z-skeleton) |  |
 | done | `infra_83_Y_label_clause` | infra | Lemma 8.3 proof: Y-labels act as e₀ ∘ labFun in Y-sample-like structures |  |
 | done | `infra_83_Y_samplelike` | infra | Lemma 8.3 proof: Y-side sample-like data (τ-embedding e₀ : F(Z) → L with Y closed under the Y-language incl. mark, Y chart generation, Y-chart relation, X ⊆ Y), Y-hull = e₀(F(Z_H)) through g, coherent colors over X- and Y-sample-like structures |  |
@@ -978,9 +977,9 @@ _None._
 | blocked | `infra_83_stage3_gY_range` | infra | Lemma 8.3, stage 3, sub-plan 3f.16: gY[Y_u] lies in F[M.Y] (hull image closed under the Y-language) | `infra_83_stage3_psiY`, `infra_83_stage3j_joint` |
 | blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_stage3_G`, `infra_83_stage3_U`, `infra_83_stage3j_joint` |
 | open | `infra_83_stage3_psi` | infra | Lemma 8.3, stage 3, sub-plan 3f.14: the strong identification psi : X_I -> F(J_H) from the X-colimit data (X_H = F(J_H)) |  |
-| blocked | `infra_83_stage3_psiY` | infra | Lemma 8.3, stage 3, sub-plan 3f.15: psiY : Y_u -> F(J^L_I) strong, equal to F(iota) o psi on X_I (Y_H over X_H inside L_H = F(J_H + W_H)) | `infra_83_X_to_L_colimit`, `infra_83_stage3_psi`, `infra_83_stage3j_joint` |
+| blocked | `infra_83_stage3_psiY` | infra | Lemma 8.3, stage 3, sub-plan 3f.15: psiY : Y_u -> F(J^L_I) strong, equal to F(iota) o psi on X_I (Y_H over X_H inside L_H = F(J_H + W_H)) | `infra_83_stage3_psi`, `infra_83_stage3j_joint` |
 | done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |
-| blocked | `infra_83_stage3j_joint` | infra | Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension) | `infra_83_X_to_L_colimit`, `infra_83_joint_extension` |
+| blocked | `infra_83_stage3j_joint` | infra | Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension) | `infra_83_joint_extension` |
 | provisional | `infra_83_stage4_hcnt` | infra | Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law | `infra_83_stage3_matched_piece` |
 | provisional | `infra_83_stage5_mark_reading` | infra | Lemma 8.3, stage 5 of bounded_list_match: the mark reading gY o m = F o markY from stage 3 (the mark is the first part of u*) and stage 1 (hdm) | `infra_83_stage3_matched_piece` |
 | done | `infra_83_stripSum_of_saturated` | infra | Lemma 8.3 proof: J<=c + W + J>c is kappa-order-saturated when J and the strip W are |  |

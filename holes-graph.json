@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T21:12:31Z",
+ "updated": "2026-12-02T21:13:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 824,
+ "sorryCount": 47,
+ "doneCount": 825,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 53,
   "provisional": 24,
-  "done": 824,
+  "done": 825,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 13,
   "blocked": 15,
   "provisional": 14,
-  "done": 758,
+  "done": 759,
   "retired": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 3,
    "T5": 2
   },
@@ -11533,7 +11533,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3f.7: colimit of the X-to-L chart embeddings, J_H embeds in J^L_I with image J^L_X",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3F.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "OCol83.lift of the natural chart embeddings of infra_83_X_to_L_chart; image lies in J^L_X by lPt/hι.",
    "path": "main",
@@ -11541,12 +11541,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, stage 3, sub-plan 3f.7: colimit of the X-to-L chart embeddings, J_H embeds in J^L_I with image J^L_X",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18699,7 +18698,6 @@
     "infra_83_stage3j_joint"
    ],
    "blockers": [
-    "infra_83_X_to_L_colimit",
     "infra_83_stage3_psi",
     "infra_83_stage3j_joint"
    ],
@@ -18774,7 +18772,6 @@
     "infra_83_stage2_hull_match"
    ],
    "blockers": [
-    "infra_83_X_to_L_colimit",
     "infra_83_joint_extension"
    ],
    "difficulty": {

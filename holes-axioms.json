@@ -1715,7 +1715,6 @@
   ],
   "infra_83_X_to_L_colimit": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3590,7 +3589,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:12:31Z",
+ "generated": "2026-12-02T21:13:57Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

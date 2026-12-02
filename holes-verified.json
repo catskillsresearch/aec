@@ -784,6 +784,7 @@
   "infra_83_JLX_cut",
   "infra_83_JLW_nonempty",
   "infra_83_kapL_le_iff",
-  "infra_83_JL_card_lt"
+  "infra_83_JL_card_lt",
+  "infra_83_X_to_L_colimit"
  ]
 }
