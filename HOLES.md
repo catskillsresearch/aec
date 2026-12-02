@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T20:21:53Z  
-**`sorry` tokens in `AEC/`:** 40 · 11 open · 47 blocked · 817 done + 24 provisional · 0 retired · 899 nodes.
+**Updated:** 2026-12-02T20:22:23Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 46 blocked · 818 done + 24 provisional · 0 retired · 899 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_kapL_compat` | open | done |
+| `infra_83_kapL_X` | open | done |
+| `infra_83_stage3_matched_piece` | blocked | open |
 
 ## Open now
 
@@ -34,7 +35,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_kapL_X` | infra | Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s) | `AEC/Section8/Lemma83Stage3F.lean` |  |
+| `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `AEC/Section8/Lemma83ListStages.lean` |  |
 
 ## Paper results
 
@@ -372,6 +373,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -592,19 +606,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence` |
 
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -798,7 +799,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_isolation_of_matched_tuple` | infra | Bounded-arity step for one matched tuple: X_H -> X by toA, u in Y_H identified with u* in the sample (Galois type over X_H), only retraction images of u* in toA[X_H], tp(u*/X) isolated rel b* => tp(u/X_H) isolated rel b (tuple (7) + left congr + mixed Lemma 7.6); no arrow of Y_H |  |
 | done | `infra_83_joint_S3_good` | infra | Joint ret-admitted samples (homogeneous through n, size ≥ κ) live in structures where every finite part of X is fixed by μ codes whose ret-translates send Y into X |  |
 | done | `infra_83_joint_demand` | infra | Lemma 8.3 proof: coherent color extraction retaining size and order saturation as one cardinal demand |  |
-| open | `infra_83_kapL_X` | infra | Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s) |  |
+| done | `infra_83_kapL_X` | infra | Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s) |  |
 | done | `infra_83_kapL_compat` | infra | Lemma 8.3, stage 3, sub-plan 3f.3: kappa^L_s is compatible along s subset t |  |
 | done | `infra_83_kapL_strictMono` | infra | Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone |  |
 | done | `infra_83_labFun_natural` | infra | Lemma 8.3 proof: labels are natural under E(f): labFun a (E(f) ∘ x) = E(f) (labFun a x) |  |
@@ -961,7 +962,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_stage0_sample` | infra | Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed |  |
 | done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
-| blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_kapL_X` |
+| open | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) |  |
 | done | `infra_83_stage3b_X_part` | infra | Lemma 8.3, stage 3, sub-plan 3b: the X-part e0 : J_H ↪o J (J_H = colimit of the template's X-chart orders) matching the stage-2 hull match on all positions of supports of at most n+2 indices, extended by saturation of J (Stage3bData83) |  |
 | done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |
 | provisional | `infra_83_stage4_hcnt` | infra | Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law | `infra_83_stage3_matched_piece` |

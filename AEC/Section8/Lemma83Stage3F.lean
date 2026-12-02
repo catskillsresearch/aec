@@ -194,7 +194,12 @@ theorem infra_83_kapL_X (s2 : Stage2Data83 T n sd I)
       P.E.skeleton (ι k p))
     (s : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n}) (p : ↥(T.xcol.ch s.1.card.pred).H) :
     Stage2Data83.kapL T sd s2 s (ι _ p) = sd.emb (Stage2Data83.kap T sd s2 s p) := by
-  sorry
+  have hl : T.lPt _ (ι _ p) = yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ (T.xPt _ p)) :=
+    (T.lcol.ch _).ε.injective ((T.lPt_eps _ _).trans (hι _ p).symm)
+  apply P.E.skeleton.injective
+  rw [Stage2Data83.kapL_spec, Stage2Data83.kap_spec]
+  unfold Stage2Data83.valNL Stage2Data83.valN
+  rw [hl]
 
 end Stage3F
 end AEC
