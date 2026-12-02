@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:18:01Z",
+ "updated": "2026-12-02T22:23:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 848,
+ "sorryCount": 39,
+ "doneCount": 850,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 49,
   "provisional": 24,
-  "done": 848,
+  "done": 850,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 11,
   "provisional": 14,
-  "done": 782,
+  "done": 784,
   "retired": 0
  },
  "legend": {
@@ -46,7 +46,7 @@
    "T1": 1,
    "T2": 3,
    "T3": 3,
-   "T4": 2,
+   "T4": 1,
    "T5": 3
   },
   "blocked": {
@@ -12165,6 +12165,31 @@
    "blockers": []
   },
   {
+   "id": "infra_83_chartYM_emb",
+   "label": "The Y-chart predicate is preserved and reflected by pairLangM3-embeddings",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Analogue of chartXM_emb for the Y-chart relation (slot 1).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "The Y-chart predicate is preserved and reflected by pairLangM3-embeddings",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_83_chart_coord_natural",
    "label": "Chart transition order embeddings move coordinates: h_e(j_k a) = j_l(e a) (X and Y)",
    "section": 8,
@@ -14229,25 +14254,25 @@
    "label": "Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Paper: Y_H = F(Z_H) inside L_H. Y-coordinates are Y-chart points (hθ, chart_Y) hence in F[M.Y]; Y_closed. Plan: generalize infra_83_hull_image_closed to a map with only map_fun (or build the pairLangM2-embedding m o yHull from hullVal_yHull83/hullVal_subToHull/hullEmb.map_fun), generators (a,1) via gen, hθ, chartYM_emb.",
+   "detail": "Proved: term induction over the Y-piece hull representative; generators (a,0) are X-chart points (F_incl, skeleton_natural), (a,1) are Y-chart points (chart_Y); Y_closed.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
    "deps": [
+    "infra_83_chartYM_emb",
     "infra_83_hull_image_closed",
     "infra_83_stage3e_Y_link"
    ],
@@ -18774,7 +18799,6 @@
     "infra_83_template_mark_hmk"
    ],
    "blockers": [
-    "infra_83_hull_range",
     "infra_83_stage3_ret_X"
    ],
    "difficulty": {
@@ -31382,6 +31406,11 @@
   {
    "from": "infra_83_stage3_ret_X",
    "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_chartYM_emb",
+   "to": "infra_83_hull_range",
    "kind": "hard"
   },
   {

@@ -1367,18 +1367,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_83_hull_range": {
-  "score": "46",
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Induction on Y-language terms of the Y-piece: the generators m(gen (a,1)) are chart-Y points of N (hθ + chart_Y), and F[M.Y] is closed under Y-functions (Y_closed). Needs the pairLangM2-compatibility of m o yHull83 (hullVal injectivity, hullVal_subToHull, hullEmb.map_fun). About 120 lines.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_ret_core": {
   "score": "72",
   "tier": "T5",

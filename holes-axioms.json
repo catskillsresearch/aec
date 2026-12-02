@@ -1794,6 +1794,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_chartYM_emb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_chart_sub_of_points": [
    "propext",
    "Classical.choice",
@@ -2116,7 +2121,6 @@
   ],
   "infra_83_hull_range": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3654,7 +3658,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T22:18:00Z",
+ "generated": "2026-12-02T22:23:15Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -4014,6 +4018,7 @@
   "infra_83_bundleOf_placeSucc": "theorem",
   "infra_83_card_codes": "theorem",
   "infra_83_card_codes_cofinite": "theorem",
+  "infra_83_chartYM_emb": "theorem",
   "infra_83_chart_sub_of_points": "theorem",
   "infra_83_clause3_single": "theorem",
   "infra_83_colim_card_eq": "theorem",

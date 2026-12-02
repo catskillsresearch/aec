@@ -394,20 +394,70 @@ theorem infra_83_stage3_d_support (n : ℕ) (I : Type u) [LinearOrder I] [Nonemp
     exact ⟨σ, by simp [σ], _, infra_83_stage3_mark_support T n I hI D Piece s1 a σ⟩
   · exact infra_83_stage3_entry_support T n I hI D Piece hPsup s1 k
 
-/-- **(3g.12) The `Y`-hull image lies in `F[M.Y]` (open).** Paper ("Y_H ≃ F(Z_H)", "`Y` inside `L`"):
+theorem infra_83_chartYM_emb (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    {A B : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure A]
+    [(LS83.pairLangM3 P.E Pr.n).Structure B] (f : A ↪[LS83.pairLangM3 P.E Pr.n] B) (a : A) :
+    chartYM P.E Pr.n (f a) ↔ chartYM P.E Pr.n a := by
+  have h := f.map_rel (Sum.inr (Sum.inl ⟨⟨1⟩, rfl⟩) : (LS83.pairLangM3 P.E Pr.n).Relations 1) ![a]
+  have h2 : (⇑f ∘ ![a]) = ![f a] := by funext i; fin_cases i; rfl
+  rw [h2] at h
+  exact h
+
+/-- **(3g.12) The `Y`-hull image lies in `F[M.Y]` (proved).** Paper ("Y_H ≃ F(Z_H)", "`Y` inside `L`"):
 the hull match sends every element of the `Y`-piece `Y_σ` (a term of the `Y`-language in the
-`Y`-coordinates `(a, 1)`) to a point of `N` whose `g`-image is in `F[M.Y]`: the `Y`-coordinates are
-`Y`-chart points (`hθ`, `chart_Y`), hence in `F[M.Y]`, and `F[M.Y]` is closed under the `Y`-language
-(`SampleData83.Y_closed`). Plan: `infra_83_hull_image_closed` with `L = pairLangM2`, `T = g⁻¹[F[M.Y]]`,
-generators `(a, 1) ↦ m(gen)`; needs the `pairLangM2`-compatibility of `yHull83` (`hullVal_yHull83`,
-`hullVal_subToHull`, `hullEmb.map_fun`) and that `m_σ` maps the `Y`-coordinate generators `(a,1)` to
-chart-`Y` points (`gen`, `hθ`, `chartYM_emb`). -/
+coordinates `(a, 0)`, `(a, 1)`) to a point of `N` whose `g`-image is in `F[M.Y]`. The coordinate
+`(a, 1)` is a `Y`-chart point (`hθ`, `chart_Y`); the coordinate `(a, 0)` is an `X`-chart point
+(`hθ`, `chart_X`), and `g` of it is `E(emb)` of a skeleton point, which is `F(incl(eX ·))`
+(`F_incl`, `skeleton_natural`); `F[M.Y]` is closed under the `Y`-language
+(`SampleData83.Y_closed`). The term induction runs over the hull representative
+(`infra_83_hull_mk_realize`, `LHom.realize_onTerm`). -/
 theorem infra_83_hull_range (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
     (σ : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n})
     (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier) :
     sd.g (s2.m σ (yHull83 P Pr T.hc T.hcoh T.hY _ x')) ∈ Set.range sd.F := by
-  sorry
+  classical
+  let k := σ.1.card.pred
+  let gen : Fin (k + 1) × Fin 3 → Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v :=
+    fun p => Quotient.mk (Hull83.hullSetoid _) (Term.var p)
+  have hgen : ∀ (a : Fin (k + 1)) (i : Fin 3), (i = 0 ∨ i = 1) →
+      sd.g (s2.m σ (gen (a, i))) ∈ Set.range sd.F := by
+    intro a i hi
+    rcases hi with rfl | rfl
+    · have hX : chartXM P.E Pr.n (s2.m σ (gen (a, 0))) := by
+        refine (chartXM_emb P Pr (s2.m σ) _).2 ?_
+        refine (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) _) _).1 ?_
+        show chartXM P.E Pr.n ((Hull83.witB T.hc k).v (a, 0))
+        exact (thetaM_zero _ _ _).1 (Hull83.witB_realize T.hc T.hθ k a 0)
+      obtain ⟨j, hj⟩ := (sd.chart_X _).1 hX
+      exact ⟨_, (sd.F_incl _).trans ((P.E.skeleton_natural sd.emb j).trans hj)⟩
+    · have hY : chartYM P.E Pr.n (s2.m σ (gen (a, 1))) := by
+        refine (infra_83_chartYM_emb P Pr (s2.m σ) _).2 ?_
+        refine (infra_83_chartYM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) _) _).1 ?_
+        show chartYM P.E Pr.n ((Hull83.witB T.hc k).v (a, 1))
+        exact (thetaM_one' _ _ _).1 (Hull83.witB_realize T.hc T.hθ k a 1)
+      obtain ⟨z, hz⟩ := (sd.chart_Y _).1 hY
+      exact ⟨_, hz⟩
+  -- the match of a term of the `Y`-language in the generators `(a, 0)`, `(a, 1)`
+  have hterm : ∀ t : (LS83.pairLangM2 P.E Pr.n).Term (Fin (k + 1) × Fin 2),
+      sd.g (@Term.realize _ sd.N ((psiM P.E Pr.n).reduct sd.N) _
+        (fun p => s2.m σ (gen (p.1, p.2.castSucc))) t) ∈ Set.range sd.F := by
+    intro t
+    induction t with
+    | var p => exact hgen p.1 p.2.castSucc (by rcases p with ⟨a, i⟩; fin_cases i <;> simp)
+    | func f ts ih =>
+      exact sd.Y_closed f _ ih
+  revert x'
+  intro x'
+  induction x' using Quotient.inductionOn with
+  | _ t =>
+    have h1 : yHull83 P Pr T.hc T.hcoh T.hY k (Quotient.mk _ t) =
+        Quotient.mk (Hull83.hullSetoid _) (((psiM P.E Pr.n).onTerm t).relabel
+          (Prod.map id (fun i : Fin 2 => i.castSucc))) := rfl
+    rw [h1, infra_83_hull_mk_realize, ← HomClass.realize_term, Term.realize_relabel]
+    letI := (psiM P.E Pr.n).reduct sd.N
+    rw [LHom.realize_onTerm]
+    exact hterm t
 
 /-- **(3g.13) The retained retractions (open).** Paper: "The images of `u_*` under the `λ` selected
 actual retractions belong to the embedded `X_H`, because their representing positions were included

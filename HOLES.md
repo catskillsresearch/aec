@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:18:01Z  
-**`sorry` tokens in `AEC/`:** 40 · 12 open · 49 blocked · 848 done + 24 provisional · 0 retired · 933 nodes.
+**Updated:** 2026-12-02T22:23:16Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 49 blocked · 850 done + 24 provisional · 0 retired · 934 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,7 +32,6 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_hull_range` | infra | Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F | `AEC/Section8/Lemma83ListStages.lean` |  |
 | `infra_83_ret_core` | infra | Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I] | `AEC/Section8/Lemma83ListStages.lean` |  |
 
 ## Paper results
@@ -713,6 +712,7 @@ _None._
 | done | `infra_83_card_codes` | infra | at least #X_I retraction indices have codes in the matched base when codes cover it |  |
 | done | `infra_83_card_codes_cofinite` | infra | Removing finitely many indices from an infinite bijective preimage keeps its size |  |
 | done | `infra_83_chain_ls_expansion` | infra | Lemma 8.3 proof: LS witness expansion of L respecting a strong chain X ⊆ Y ⊆ L (X, Y closed under all expanded functions; nonempty closed sets strong) |  |
+| done | `infra_83_chartYM_emb` | infra | The Y-chart predicate is preserved and reflected by pairLangM3-embeddings |  |
 | done | `infra_83_chart_coord_natural` | infra | Chart transition order embeddings move coordinates: h_e(j_k a) = j_l(e a) (X and Y) |  |
 | done | `infra_83_chart_coords_increasing` | infra | Lemma 8.3 proof: the coordinate maps j_k : Fin (k+1) → H_k (X) and z_k (Y) of the piece charts are strictly increasing (PieceChart.mono) |  |
 | done | `infra_83_chart_generation` | infra | Lemma 8.3 proof: both directions of generation for X: a set closed under the X-restricted labels and the chosen representation positions meets X exactly in F(J_S), J_S its chart |  |
@@ -801,7 +801,7 @@ _None._
 | done | `infra_83_hull_match_compat` | infra | Partial matches of hull pieces into one sample are compatible along position maps |  |
 | done | `infra_83_hull_mk_realize` | infra | Term-hull elements are terms evaluated at the generators |  |
 | done | `infra_83_hull_presentation` | infra | Lemma 8.3 proof: enumerated hull pieces and the EM order presentation of expanded samples |  |
-| open | `infra_83_hull_range` | infra | Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F |  |
+| done | `infra_83_hull_range` | infra | Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F |  |
 | done | `infra_83_hullstrong_substructures` | infra | Lemma 8.3 proof: vertex LS witnesses — strong closed substructures give HullStrong |  |
 | done | `infra_83_isolation_descend_pair` | infra | Lemma 8.3 proof (P.scheme): 'the actual sample pair is all-dominated' — Lemma 7.6 applied to (7) along an arrow of pairs: bounded tuples with tied-free lift have tp(b,c/X) isolated relative to b; and all-domination descends when (7) holds for every bounded tuple |  |
 | done | `infra_83_isolation_of_matched_tuple` | infra | Bounded-arity step for one matched tuple: X_H -> X by toA, u in Y_H identified with u* in the sample (Galois type over X_H), only retraction images of u* in toA[X_H], tp(u*/X) isolated rel b* => tp(u/X_H) isolated rel b (tuple (7) + left congr + mixed Lemma 7.6); no arrow of Y_H |  |
@@ -981,7 +981,7 @@ _None._
 | done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
 | done | `infra_83_stage3_G` | infra | Lemma 8.3, stage 3, sub-plan 3f: the gY data (psi, gY = F(e_L) o psiY, strongness, the square gY o inclu = F(emb) o F(e0) o psi, the range clause) |  |
-| blocked | `infra_83_stage3_U` | infra | Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H | `infra_83_hull_range`, `infra_83_stage3_ret_X` |
+| blocked | `infra_83_stage3_U` | infra | Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H | `infra_83_stage3_ret_X` |
 | done | `infra_83_stage3_d_support` | infra | Lemma 8.3, 3g.11: every tested entry d s has a support of at most n+2 indices |  |
 | done | `infra_83_stage3_entry_support` | infra | Lemma 8.3, 3g.7: every nested-list entry has a support of at most n+2 indices (PieceSupport83) |  |
 | done | `infra_83_stage3_gY_hull` | infra | Lemma 8.3, 3g.6: gY on an element of bounded support is the hull match: gY y = g(m_s(yHull x')) when j y = eY(canon_s x'), |s| <= n+2 |  |
