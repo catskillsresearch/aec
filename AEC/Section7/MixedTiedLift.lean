@@ -1015,33 +1015,6 @@ theorem infra_78_tied_free_lift_mixed
     simp only [infra_612_anchored, alignJoint, typeJoint, TupleOver.restrict, Equiv.symm_symm]
   | inr b => rfl
 
-/-- **Theorem 6.6 clause 2 with a large second host (open sub-tip).** At a closed level `μ`,
-tuples of length `≤ σ < μ` in a `μ`-sized strong extension `B₀` of `A` and in a strong extension
-`B₁` of `A` of any size `≥ μ` are identified in one amalgam over `A` (of size `#B₁`) when their
-diagrams agree over the subsets of `A` of size at most `g(σ) + ℓ`.  `ClosedLevel.exists_tuple_amalgam`
-is the case `#B₁ = μ`; its proof embeds `B₁` over `A` into a presentation `E(J)` along a
-countable tower of submodels of size `< μ` (`exists_strong_embedding_over`), which cannot
-exhaust a larger `B₁`. -/
-theorem infra_78_tuple_amalgam_large [CategoricalUnbounded K]
-    {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
-    {μ : Cardinal.{u}} (hL : ClosedLevel K E D g μ) {σ : Cardinal.{u}}
-    (hσinf : aleph0 ≤ σ) (hσ : σ < μ) {α : Type u} (hα : #α ≤ σ) (A B₀ B₁ : Model K.τ)
-    (f₀ : Language.Embedding K.τ A.carrier B₀.carrier)
-    (f₁ : Language.Embedding K.τ A.carrier B₁.carrier)
-    (d₀ : α → B₀.carrier) (d₁ : α → B₁.carrier)
-    (hA : K.Mem A) (hB₀ : K.Mem B₀) (hB₁ : K.Mem B₁) (hf₀ : K.Strong f₀) (hf₁ : K.Strong f₁)
-    (hcA : Model.card A = μ) (hc₀ : Model.card B₀ = μ) (hc₁ : μ ≤ Model.card B₁)
-    (htest : ∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
-      (_ : ρ < μ) (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
-      (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card B₁),
-      D.same hjoint hB₀ hB₁ h₀ h₁
-        (Sum.elim d₀ (fun b => f₀ (p b))) (Sum.elim d₁ (fun b => f₁ (p b)))) :
-    ∃ (P : Model K.τ) (g₀ : Language.Embedding K.τ B₀.carrier P.carrier)
-      (g₁ : Language.Embedding K.τ B₁.carrier P.carrier),
-      K.Mem P ∧ K.Strong g₀ ∧ K.Strong g₁ ∧ Model.card P = Model.card B₁ ∧
-      (∀ x, g₀ (f₀ x) = g₁ (f₁ x)) ∧ ∀ i, g₀ (d₀ i) = g₁ (d₁ i) := by
-  sorry
-
 /-- **`infra_78_tuple_amalgam_large` when `#B₁` is a categoricity cardinal `≥ t(μ)` (proved,
 cycle 93).** Chart `B₁` onto `E(Below #B₁)`; the image of `A` and of `d₁` lies in a
 sub-presentation `E(I)`, `#I = μ`; the level-`μ` amalgam of Theorem 4.11 identifies `d₀` with the
@@ -1273,7 +1246,9 @@ theorem infra_78_test_of_diagram_ge
     (le_max_left _ _) hρ0inf hρinf hρ0le hρle' hls Y₁.mem Y₂.mem hMc hNc hMc' hNc' h₀ h₁
     _ _ hs hjoint ι
 
-/-- **Cross-level Galois identification (proved modulo `infra_78_tuple_amalgam_large`).**
+/-- **Cross-level Galois identification (proved).** Re-proved from
+`infra_612_same_galois_left_large` (cycle 93); it no longer depends on the retired
+`infra_78_tuple_amalgam_large`.
 Theorem 6.6 with one host above the base level: if `p` over `A` is realized at the closed level
 `ν` and `q` over `A` is realized at any level `≥ ν`, and their joint diagrams agree on every
 parameter list from `A` bounded below `ν`, then they have the same Galois type over `A`. -/

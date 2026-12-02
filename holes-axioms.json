@@ -1293,12 +1293,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_78_tuple_amalgam_large": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_78_tuple_amalgam_large_cat": [
    "propext",
    "Classical.choice",
@@ -3397,7 +3391,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T12:54:28Z",
+ "generated": "2026-12-02T13:16:59Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3657,7 +3651,6 @@
   "infra_78_tiedFree_trans_gen": "theorem",
   "infra_78_tied_free_lift_mixed": "theorem",
   "infra_78_tied_local_bounded": "theorem",
-  "infra_78_tuple_amalgam_large": "theorem",
   "infra_78_tuple_amalgam_large_cat": "theorem",
   "infra_78_tuple_amalgam_large_categorical": "theorem",
   "infra_79_assemble": "theorem",

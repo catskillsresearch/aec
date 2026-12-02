@@ -28,7 +28,7 @@ Open (tracked): `infra_78_marginal_identify` — identify `p` with the renamed m
 realizes the mixed free lift of `p` (`infra_78_tied_free_lift_mixed`, which needs `p.ν = λ`),
 invariant (5) and mixed transitivity keep it tied free over `X` at stage `i`, and the small-test
 diagram agreement is turned into `SameGaloisType` across the levels `λ ≤ κ`
-(`infra_78_cross_level_galois`, itself modulo `infra_78_tuple_amalgam_large`).
+(`infra_78_cross_level_galois`, proved independently of the retired `infra_78_tuple_amalgam_large`).
 -/
 
 universe u

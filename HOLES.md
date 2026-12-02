@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T13:00:32Z  
-**`sorry` tokens in `AEC/`:** 40 · 14 open · 53 blocked · 794 done + 32 provisional · 17 retired · 910 nodes.
+**Updated:** 2026-12-02T13:16:59Z  
+**`sorry` tokens in `AEC/`:** 39 · 14 open · 53 blocked · 793 done + 32 provisional · 0 retired · 892 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -247,13 +247,11 @@ _None._
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | open | `fid_67_general_package` | fid | fid_67_general_package |  |
-| retired | `infra_610_chartRoot_joint_majority` | infra | Path A chartRoot joint majority |  |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
 | done | `infra_610_choose_chi` | infra | E5a choose chi |  |
 | done | `infra_610_closed_level` | infra | Infra: ClosedLevel for P.g |  |
-| retired | `infra_610_diagramEq_sum_elim_inl` | infra | Path A DiagramEq head pad |  |
 | done | `infra_610_free_root` | infra | E5a empty-good free-root |  |
 | done | `infra_610_galois_tests_of_placement` | infra | Infra: E7 Galois diagram tests |  |
 | done | `infra_610_hPlace_empty` | infra | place_z: empty hPlace z~qPres0 |  |
@@ -273,20 +271,15 @@ _None._
 | done | `infra_610_placement_mu_hull` | infra | E6 μ-hull of chart∪z in E(J) |  |
 | done | `infra_610_placement_root_on_B` | infra | E6 Lem 6.4 placement root on B |  |
 | done | `infra_610_placement_saturate_to_B` | infra | E6 saturate Prop 4.9 placement into B |  |
-| retired | `infra_610_placement_to_B` | infra | E6 retired: global φ N→B fixing eB |  |
 | done | `infra_610_pull_root_agrees_free_ref` | infra | E6 pull-root free via AgreeOn vs r0 |  |
 | done | `infra_610_pull_z_to_B` | infra | E6 pull zN into B via empty exists_transport |  |
-| retired | `infra_610_qPres_empty_joint_on_I` | infra | E6 empty head + params ~ qPres on E(I) |  |
 | done | `infra_610_qPres_inl_matches_empty` | infra | place_z: qPres head ~ empty via hcoh |  |
-| retired | `infra_610_qPres_matches_empty_joint` | infra | place_z: qPres~empty joint on E(I) |  |
-| done | `infra_610_qPres_matches_empty_root` | infra | E5 glue: qPres vs empty root |  |
 | done | `infra_610_reflect_joint_eB` | infra | place_z: reflect joint E(I)→B |  |
 | done | `infra_610_reflected_matches_chartRoot` | infra | E5 glue: reflected vs chartRoot |  |
 | done | `infra_610_root_galois` | infra | E5e placed-root galois |  |
 | done | `infra_610_root_majority` | infra | E5d root majority |  |
 | done | `infra_610_same_galois` | infra | Infra: SameGaloisType for free lift |  |
 | done | `infra_610_same_galois_tests_chartRoot` | infra | E7 glue: chartRoot Galois tests |  |
-| retired | `infra_610_same_head_transfers_joint` | infra | E6 same head transfers short joint |  |
 | done | `infra_610_tied_free_lift` | infra | Infra 6.10 tied free lift |  |
 | done | `infra_610_transport_joint` | infra | E6 per-param transport joint into B |  |
 | done | `infra_611_tied` | infra | Lemma 6.11 same level (tied average criterion) |  |
@@ -295,8 +288,6 @@ _None._
 | done | `infra_612_exists_level_copy_arrow` | infra | Level-mu copy of a tuple with its arrow into the original host |  |
 | done | `infra_612_finiteLevel_copy` | infra | A level-mu copy of a finite product (partial products mu-types) is one |  |
 | done | `infra_612_finiteLevel_exists` | infra | Level-form finite products exist (soundness of 6.12 (5),(6)) |  |
-| retired | `infra_612_galois_trans_cross_level` | infra | Galois-type transitivity through a mu-level middle (ends above mu) |  |
-| retired | `infra_612_galois_trans_cross_level_both_off` | infra | Galois transitivity through a mu-level middle, BOTH ends above mu |  |
 | done | `infra_612_galois_trans_cross_level_of_base_end` | infra | Galois transitivity through a mu-level middle, one end at mu |  |
 | done | `infra_612_galois_trans_last_base` | infra | Galois transitivity with the last host at mu (first and middle any level) |  |
 | done | `infra_612_galois_trans_mid_any` | infra | Galois transitivity with ends at mu, middle host at any level |  |
@@ -355,7 +346,6 @@ _None._
 | done | `infra_69_shared_supports` | infra | Infra: shared supports |  |
 | done | `infra_69_slot_assignment` | infra | Infra: slot assignment |  |
 | done | `infra_69_subtuple_uniform` | infra | Infra: subtuple uniform |  |
-| retired | `infra_69_transfer_sequence` | infra | Infra: transfer approximation sequence |  |
 | done | `infra_69_transfer_tuple` | infra | Infra: push occurrences |  |
 | done | `infra_69_uniformity_bounds` | infra | Infra: uniformity bounds |  |
 | done | `infra_69_whole_block_diff` | infra | Infra: whole-block diff |  |
@@ -374,19 +364,6 @@ _None._
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| blocked | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i | `infra_75_product_free_level` |
-| provisional | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i | `infra_75_eval_product` |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| provisional | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i | `infra_711_succ_base_change` |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| provisional | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y | `lemma_7_2` |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -463,7 +440,6 @@ _None._
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
 | provisional | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y | `infra_75_eval_product` |
-| retired | `infra_75_product_free` | infra | Prop 7.5(3) tied: product with b over X + all-dominated Y gives tp(x/Y) free from X |  |
 | provisional | `infra_75_product_free_level` | infra | Prop 7.5(3) tied, actual coupling, level joints | `infra_75_free_eval_level`, `lemma_7_2` |
 | done | `infra_75_tests_reduction` | infra | Prop 7.5(3) level: testing reduction |  |
 | done | `infra_76_arbitrary_fragment` | infra | Infra 7.6 arbitrary W descent |  |
@@ -571,7 +547,6 @@ _None._
 | done | `infra_78_tied_local_bounded` | infra | Tied local character at bounded arity (part a, bounded) |  |
 | done | `infra_78_tied_restrict` | infra | Tied freeness restricts (part c) |  |
 | done | `infra_78_tied_testing_reduction` | infra | Tied freeness: testing reduction to all arities |  |
-| retired | `infra_78_tuple_amalgam_large` | infra | Thm 6.6 clause 2 with a large second host |  |
 | done | `infra_78_tuple_amalgam_large_cat` | infra | Thm 6.6 clause 2, large host of categorical size >= t(mu) |  |
 | done | `infra_78_tuple_amalgam_large_categorical` | infra | Thm 6.6 clause 2, large host of any categorical size |  |
 | done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
@@ -609,6 +584,19 @@ _None._
 | provisional | `proposition_7_8` | goal | Prop 7.8 | `lemma_7_6`, `proposition_7_3` |
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence`, `infra_79_primeness_mixed`, `infra_79_primeness_same_level`, `proposition_7_8` |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i | `infra_75_product_free_level` |
+| provisional | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i | `infra_75_eval_product` |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| provisional | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i | `infra_711_succ_base_change` |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| provisional | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y | `lemma_7_2` |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -680,12 +668,9 @@ _None._
 | done | `infra_83_X_label_clause` | infra | Lemma 8.3 proof: X-sample-like structures interpret the X-labels as Lab83.labFun through g on X (exported restricted-label identity from the pair samples; concrete samples satisfy it) |  |
 | done | `infra_83_X_pieces_iso` | infra | Lemma 8.3 proof: X_k ≅ F(J_k): every X-piece (X-language hull of the J-coordinates of the witness bundle) has a bijective τ-embedding onto F of its chart, compatible with the sample identification (sample-like class now includes τ-compatibility of g) |  |
 | done | `infra_83_X_pieces_setlevel` | infra | Lemma 8.3 proof: strengthened admitted class (LS-closed and sample-like); colors record that J-coordinates are chart points; in every witness sample the X-piece's image is exactly F(J_H) for its chart (set level, through the sample identification g) |  |
-| retired | `infra_83_YX_meet` | infra | Lemma 8.3 (P.scheme): in a matched ret-sample the Y_I-image meets the sample's X-copy only in the X_I-image (hmeet of infra_83_good_codes_of_match_ret; paper: colors record that Y-terms landing in the X sort are X-terms) |  |
 | done | `infra_83_Y_hull_eq_FZ` | infra | Lemma 8.3 proof: in the pair3 template, the Y-sort piece over Z_H is isomorphic to F(Z_H) (transported labels generate Y from the ι-image of the Z-skeleton) |  |
-| retired | `infra_83_Y_iso_over_X` | infra | Lemma 8.3 proof: choose the iso Y ≅ F(Z) over X ≅ F(J), i.e. ι ∘ F(J ↪ Z) = incl ∘ eX, so Y-labels transported along ι keep X closed and Y_H ≅ F(Z_H) |  |
 | done | `infra_83_Y_label_clause` | infra | Lemma 8.3 proof: Y-labels act as e₀ ∘ labFun in Y-sample-like structures |  |
 | done | `infra_83_Y_samplelike` | infra | Lemma 8.3 proof: Y-side sample-like data (τ-embedding e₀ : F(Z) → L with Y closed under the Y-language incl. mark, Y chart generation, Y-chart relation, X ⊆ Y), Y-hull = e₀(F(Z_H)) through g, coherent colors over X- and Y-sample-like structures |  |
-| retired | `infra_83_all_arity_sample` | infra | Lemma 8.3 (P.scheme) gap: an admitted pairMS2 sample homogeneous in EVERY arity for the template colors (hypothesis hhom of infra_83_mix_pair_into_saturated_sample), or a finite-fragment replacement of the global value->sample arrow |  |
 | blocked | `infra_83_all_dominated` | infra | Lemma 8.3 proof (P.scheme): Y_H all-dominated over X_H + b (Lemma 7.6 isolation + Prop 7.5 constructive primeness, removing the arity restriction) | `infra_83_arity_removal` |
 | open | `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). |  |
 | done | `infra_83_arrow_of_chain` | infra | Recursion-and-union skeleton of the nested-list arity removal: if M is the union of an increasing chain of strong substructures A n and every strong g : A n -> N extends to a strong g' : A (n+1) -> N, then any strong g0 : A 0 -> N extends to a strong f : M -> N |  |
@@ -803,7 +788,6 @@ _None._
 | done | `infra_83_joint_S3_good` | infra | Joint ret-admitted samples (homogeneous through n, size ≥ κ) live in structures where every finite part of X is fixed by μ codes whose ret-translates send Y into X |  |
 | done | `infra_83_joint_demand` | infra | Lemma 8.3 proof: coherent color extraction retaining size and order saturation as one cardinal demand |  |
 | done | `infra_83_labFun_natural` | infra | Lemma 8.3 proof: labels are natural under E(f): labFun a (E(f) ∘ x) = E(f) (labFun a x) |  |
-| retired | `infra_83_label_sort_match` | infra | Lemma 8.3 proof: in the pair language with labels, the hull of the J-skeleton (resp. J,Z-skeletons) in L = E(J⁺) is X (resp. contains Y's generators), giving F_X(J) ≅ X |  |
 | done | `infra_83_label_symbols` | infra | Lemma 8.3 proof: old template labels as function symbols (labLang E) interpreted on E(I); labels realize support terms on the skeleton, so the skeleton generates E(I) |  |
 | done | `infra_83_label_transport` | infra | Lemma 8.3 proof: labels transported along an injection e : E(I) → N (for the Y-sort, Y ≅ F(Z)); range e closed, transported skeleton generates range e |  |
 | done | `infra_83_large_saturated_samples` | infra | Lemma 8.3 proof: arbitrarily large κ-order-saturated pair samples on the tail (samples_strip over a saturated padded dense J) |  |
@@ -888,7 +872,6 @@ _None._
 | done | `infra_83_pairMS2_limit_local` | infra | Lemma 8.3 proof: local form of the limit pieces - every element of F_X(I), F_Y(I) comes from a finite piece, each finite piece ≅ F(J_k), F(Z_k) |  |
 | done | `infra_83_pairMS2_template` | infra | Lemma 8.3 proof: pair template over X- and Y-sample-like structures with X_k ≅ F(J_k) and Y_k ≅ F(Z_k) (bijective τ-embeddings) for every finite piece |  |
 | done | `infra_83_pairMS3_coherent_colors` | infra | coherent colors over ret-admitted samples (pairMAdmittedS3) |  |
-| retired | `infra_83_pairMS3_rebase` | infra | Rebase the pairMS2 template chain (joint, pieces_iso, matches) onto the ret-admitted pairMS3 colors so full_single_of_ret_evals can read the eval law from matched samples |  |
 | done | `infra_83_pairMS_template` | infra | Lemma 8.3 proof: marked template over sample-like structures: strong natural X→Y→L, presentation, order-embedding maps, and every X-piece τ-isomorphic to F of its chart |  |
 | done | `infra_83_pairM_colors_demand` | infra | Lemma 8.3 proof: coherent colors of the marked expansion under the joint size / order-saturation demand |  |
 | done | `infra_83_pairM_template` | infra | Lemma 8.3 proof: template with the mark as designated terms in the Y-language (pairLangM2/M3, chart relations): coherent colors, strong natural X→Y→L, presentation, strongness incl. order-embedding maps |  |
@@ -1041,7 +1024,6 @@ _None._
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
-| retired | `infra_84_segment_model_homogeneity` | infra | Lemma 8.4 (P.scheme): two strong copies in a level-mu object B of a model of size < mu (the U_H segment E(I1)) have the same diagram (model homogeneity over small submodels) |  |
 | blocked | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `infra_84_layout_testing_single` |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |

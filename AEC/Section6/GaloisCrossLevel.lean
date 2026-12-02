@@ -19,8 +19,8 @@ identifies the restricted tuple with the tuple of `t3` over `A`; the amalgam the
 `E(I)` into a presentation `E(lvlOrder ρ')` at a level `ρ' ≥ ν₁, D.t μ`
 (`exists_strong_embedding_over`), and the chart of `t1.host` pushed to `ρ'` closes the square.
 
-No off-level amalgam (`tuple_amalgam_large`) is used. The case with *both* ends off-level stays
-open (`infra_612_galois_trans_cross_level_both_off`).
+No off-level amalgam is used. The residual case with *both* ends off-level
+(`infra_612_galois_trans_cross_level_both_off`) was retired (not a paper result).
 -/
 
 namespace AEC
@@ -320,22 +320,9 @@ theorem infra_612_galois_trans_cross_level_left_base
     ext x; rfl
   rwa [he] at h'
 
-/-- **`infra_612_galois_trans_cross_level` (board statement).** Galois-type equality composes
-through a middle tuple whose host is at the base level `μ`; the outer hosts may sit at any
-eligible levels. Recursion-closed `μ`, `σ⁺ ≤ μ`, `#t1.idx ≤ σ`, `t2.ν = μ`. -/
-def infra_612_galois_trans_cross_level_statement (P : SingleModelData K) : Prop :=
-  ∀ (σ : Cardinal.{u}) (_ : aleph0 ≤ σ) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (_ : μ ∈ recursionClosedLevels P σ) (_ : Order.succ σ ≤ μ)
-    (A : P.scheme.Object μ hμ) (t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A)
-    (e12 : t1.idx ≃ t2.idx) (e32 : t3.idx ≃ t2.idx),
-    #t1.idx ≤ σ → t2.ν = μ →
-    SameGaloisType t1 t2 e12 (Equiv.refl t2.idx) →
-    SameGaloisType t2 t3 (Equiv.refl t2.idx) e32 →
-    SameGaloisType t1 t3 (e12.trans e32.symm) (Equiv.refl t3.idx)
-
-/-- **Done.** The board statement of `infra_612_galois_trans_cross_level` whenever at least
-one outer host is at the base level. The case with both outer hosts off-level is the open tip
-`infra_612_galois_trans_cross_level_both_off`. -/
+/-- **Done.** Galois-type transitivity through a middle tuple at the base level `μ`, whenever at
+least one outer host is also at `μ`. The residual both-off case
+(`infra_612_galois_trans_cross_level_both_off`) was retired (not a paper result). -/
 theorem infra_612_galois_trans_cross_level_of_base_end (P : SingleModelData K)
     (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)

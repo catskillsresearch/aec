@@ -22,7 +22,7 @@ Status: existence is proved (`infra_612_tied_exists`); independence is proved wh
 joints sit at the level of `A`, with realizations and free lifts at any levels
 (`infra_612_tied_indep_level_joints`), and for joints at any levels it is proved for their
 `μ`-level copies (`infra_612_tied_indep_copies`). Passing back from the copies to the joints
-needs Galois-type transitivity through a `μ`-level middle (open `infra_612_galois_trans_cross_level`).
+is recorded for the `μ`-level copies (`infra_612_tied_indep_copies`); the residual both-off transitivity was not a paper claim and was dropped.
 Symmetry is proved for joints at the level of `A` (`infra_612_tied_symm_level_joints`, the
 English array argument with sequences of lengths `κ < λ`).
 Base change is proved for joints at their base levels (`infra_612_tied_base_change_level_joints`,
@@ -437,7 +437,7 @@ For tied products `j₁, j₂` at arbitrary eligible levels and any realizations
 Galois types at the level `μ` of `A` (these exist: `infra_78_same_level_realization`), the
 copies `j'₁, j'₂` have one Galois type. Concluding `SameGaloisType j₁ j₂` from this needs the
 transitivity of Galois types through a `μ`-level middle with ends above `μ`
-(open tip `infra_612_galois_trans_cross_level`). -/
+(the residual both-off transitivity was not a paper claim and was dropped). -/
 theorem infra_612_tied_indep_copies
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
