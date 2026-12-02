@@ -715,7 +715,7 @@ theorem infra_83_joint_extension_abstract {κ : Cardinal.{u}} {J Jp Q : Type u} 
   · show g x ∈ W
     rw [hgW' x hx]; exact (gW ⟨x, hx⟩).2
 
-/-- **(3f.12) The joint extension `e_L : J^L_I ↪o J⁺` (open).** From the matched positions
+/-- **(3f.12) The joint extension `e_L : J^L_I ↪o J⁺` (proved).** From the matched positions
 (`kapL`, strictly monotone and compatible: 3f.2, 3f.3, 3f.9), their respect of the cut (3f.10), the
 convexity of `W_H` (3f.6), and the abstract extension (3f.11) with `Q = J^L_I`, `Xs = J^L_X`,
 `D` the matched positions. `#J^L_I < λ` (`infra_83_JL_card_lt`). -/
@@ -725,7 +725,76 @@ theorem infra_83_joint_extension [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI :
       (∀ r : RepL83 T n I, eL (T.JLinj I r.1.1 r.2) =
         Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2) ∧
       (∀ x ∈ T.JLX I, eL x ∈ Set.range sd.emb) ∧ ∀ x, x ∉ T.JLX I → eL x ∈ sd.W := by
-  sorry
+  classical
+  obtain ⟨A, hA, hAW⟩ := sd.W_gap
+  let ρ : RepL83 T n I → T.JL I := fun r => T.JLinj I r.1.1 r.2
+  let kR : RepL83 T n I → sd.Jp := fun r =>
+    Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2
+  have hle : ∀ r r', ρ r ≤ ρ r' ↔ kR r ≤ kR r' := fun r r' => infra_83_kapL_le_iff T sd s2 r r'
+  let D : Set (T.JL I) := Set.range ρ
+  let f : D → sd.Jp := fun z => kR (Classical.choose z.2)
+  have hfz : ∀ z : D, ρ (Classical.choose z.2) = z := fun z => Classical.choose_spec z.2
+  have hfr : ∀ (z : D) (r : RepL83 T n I), ρ r = z → f z = kR r := by
+    intro z r hr
+    have h1 : ρ (Classical.choose z.2) = ρ r := (hfz z).trans hr.symm
+    exact le_antisymm ((hle _ _).1 h1.le) ((hle _ _).1 h1.ge)
+  have hf : StrictMono f := by
+    intro z z' hzz
+    have e1 := hfr z _ (hfz z)
+    have e2 := hfr z' _ (hfz z')
+    have hlt : ρ (Classical.choose z.2) < ρ (Classical.choose z'.2) := by
+      rw [hfz z, hfz z']; exact hzz
+    rw [e1, e2]
+    refine lt_of_le_of_ne ((hle _ _).1 hlt.le) fun heq => ?_
+    exact absurd ((hle _ _).2 heq.ge) (not_le.2 hlt)
+  have hXmem : ∀ r : RepL83 T n I, ρ r ∈ T.JLX I ↔ T.XL _ r.2 := fun r =>
+    infra_83_JLX_mem T I r.1.1 r.2
+  obtain ⟨g, hg, hgX, hgW⟩ := infra_83_joint_extension_abstract (κ := lam) sd.J_sat sd.emb sd.W
+    sd.W_sat sd.W_convex (fun y => (sd.W_cover y).symm) A hA hAW
+    (infra_83_JL_card_lt T hI hlam) (T.JLX I) (infra_83_JLW_convex T I)
+    (infra_83_JLW_nonempty T I) D f hf
+    (fun d hd => by
+      obtain ⟨r, hr⟩ := d.2
+      have : f d = kR r := hfr d r hr
+      rw [this]
+      have hX : T.XL _ r.2 := (hXmem r).1 (by rw [show ρ r = d.1 from hr]; exact hd)
+      obtain ⟨j, hj⟩ := (Stage2Data83.kapL_X_iff T sd s2 (smallSup83 n r.1.1 r.1.2) r.2).1 hX
+      exact ⟨j, hj.symm⟩)
+    (fun d hd => by
+      obtain ⟨r, hr⟩ := d.2
+      have : f d = kR r := hfr d r hr
+      rw [this]
+      have hX : ¬ T.XL _ r.2 := fun h => hd ((show ρ r = d.1 from hr) ▸ (hXmem r).2 h)
+      exact Stage2Data83.kapL_W T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 hX)
+    (fun d hd hlow => by
+      obtain ⟨r, hr⟩ := d.2
+      have : f d = kR r := hfr d r hr
+      rw [this]
+      have hmem : T.JLinj I r.1.1 r.2 ∈ T.JLX I := by
+        show ρ r ∈ T.JLX I
+        rw [show ρ r = d.1 from hr]; exact hd
+      have hl' : ∀ w ∈ (T.JLX I)ᶜ, T.JLinj I r.1.1 r.2 < w := by
+        intro w hw
+        have := hlow w hw
+        rw [← show ρ r = d.1 from hr] at this
+        exact this
+      exact (infra_83_match_cut T sd s2 A hAW r).1 hmem |>.1 hl')
+    (fun d hd hup => by
+      obtain ⟨r, hr⟩ := d.2
+      have : f d = kR r := hfr d r hr
+      rw [this]
+      have hmem : T.JLinj I r.1.1 r.2 ∈ T.JLX I := by
+        show ρ r ∈ T.JLX I
+        rw [show ρ r = d.1 from hr]; exact hd
+      have hu' : ∀ w ∈ (T.JLX I)ᶜ, w < T.JLinj I r.1.1 r.2 := by
+        intro w hw
+        have := hup w hw
+        rw [← show ρ r = d.1 from hr] at this
+        exact this
+      exact (infra_83_match_cut T sd s2 A hAW r).1 hmem |>.2 hu')
+  refine ⟨g, fun r => ?_, hgX, hgW⟩
+  have := hg ⟨ρ r, ⟨r, rfl⟩⟩
+  exact this.trans (hfr ⟨ρ r, ⟨r, rfl⟩⟩ r rfl)
 
 /-- **Stage 3j: the joint extension with its `X`-part.** `e_L : J^L_I ↪o J⁺` (all of `J_H + W_H`),
 the order embedding `ι : J_H ↪o J^L_X` of the `X`-chart orders, and `e₀ : J_H ↪o J` with

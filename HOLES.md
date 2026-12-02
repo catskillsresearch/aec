@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T21:20:16Z  
-**`sorry` tokens in `AEC/`:** 44 · 12 open · 52 blocked · 827 done + 24 provisional · 0 retired · 915 nodes.
+**Updated:** 2026-12-02T21:23:19Z  
+**`sorry` tokens in `AEC/`:** 43 · 12 open · 51 blocked · 828 done + 24 provisional · 0 retired · 915 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,8 +32,8 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_joint_extension` | infra | Lemma 8.3, stage 3, sub-plan 3f.12: the joint extension e_L : J^L_I -> J+ of the matched positions (J_H into emb[J], W_H into W) | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_stage3_psi` | infra | Lemma 8.3, stage 3, sub-plan 3f.14: the strong identification psi : X_I -> F(J_H) from the X-colimit data (X_H = F(J_H)) | `AEC/Section8/Lemma83ListStages.lean` |  |
+| `infra_83_stage3j_joint` | infra | Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension) | `AEC/Section8/Lemma83Stage3F.lean` |  |
 
 ## Paper results
 
@@ -804,7 +804,7 @@ _None._
 | done | `infra_83_isolation_of_matched_tuple` | infra | Bounded-arity step for one matched tuple: X_H -> X by toA, u in Y_H identified with u* in the sample (Galois type over X_H), only retraction images of u* in toA[X_H], tp(u*/X) isolated rel b* => tp(u/X_H) isolated rel b (tuple (7) + left congr + mixed Lemma 7.6); no arrow of Y_H |  |
 | done | `infra_83_joint_S3_good` | infra | Joint ret-admitted samples (homogeneous through n, size ≥ κ) live in structures where every finite part of X is fixed by μ codes whose ret-translates send Y into X |  |
 | done | `infra_83_joint_demand` | infra | Lemma 8.3 proof: coherent color extraction retaining size and order saturation as one cardinal demand |  |
-| open | `infra_83_joint_extension` | infra | Lemma 8.3, stage 3, sub-plan 3f.12: the joint extension e_L : J^L_I -> J+ of the matched positions (J_H into emb[J], W_H into W) |  |
+| done | `infra_83_joint_extension` | infra | Lemma 8.3, stage 3, sub-plan 3f.12: the joint extension e_L : J^L_I -> J+ of the matched positions (J_H into emb[J], W_H into W) |  |
 | done | `infra_83_joint_extension_abstract` | infra | Lemma 8.3, stage 3, sub-plan 3f.11: order-theoretic joint extension of a partial map Q -> emb[A] + W + emb[A^c] with Q = Low + W_H + Up (extend into the three saturated pieces and glue) |  |
 | done | `infra_83_kapL_X` | infra | Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s) |  |
 | done | `infra_83_kapL_compat` | infra | Lemma 8.3, stage 3, sub-plan 3f.3: kappa^L_s is compatible along s subset t |  |
@@ -978,7 +978,7 @@ _None._
 | open | `infra_83_stage3_psi` | infra | Lemma 8.3, stage 3, sub-plan 3f.14: the strong identification psi : X_I -> F(J_H) from the X-colimit data (X_H = F(J_H)) |  |
 | blocked | `infra_83_stage3_psiY` | infra | Lemma 8.3, stage 3, sub-plan 3f.15: psiY : Y_u -> F(J^L_I) strong, equal to F(iota) o psi on X_I (Y_H over X_H inside L_H = F(J_H + W_H)) | `infra_83_stage3_psi`, `infra_83_stage3j_joint` |
 | done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |
-| blocked | `infra_83_stage3j_joint` | infra | Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension) | `infra_83_joint_extension` |
+| open | `infra_83_stage3j_joint` | infra | Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension) |  |
 | provisional | `infra_83_stage4_hcnt` | infra | Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law | `infra_83_stage3_matched_piece` |
 | provisional | `infra_83_stage5_mark_reading` | infra | Lemma 8.3, stage 5 of bounded_list_match: the mark reading gY o m = F o markY from stage 3 (the mark is the first part of u*) and stage 1 (hdm) | `infra_83_stage3_matched_piece` |
 | done | `infra_83_stripSum_of_saturated` | infra | Lemma 8.3 proof: J<=c + W + J>c is kappa-order-saturated when J and the strip W are |  |
