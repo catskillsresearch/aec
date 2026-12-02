@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:31:15Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 49 blocked · 850 done + 24 provisional · 0 retired · 934 nodes.
+**Updated:** 2026-12-02T22:33:35Z  
+**`sorry` tokens in `AEC/`:** 41 · 13 open · 50 blocked · 850 done + 24 provisional · 0 retired · 937 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,7 +32,9 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_ret_core` | infra | Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I] | `AEC/Section8/Lemma83ListStages.lean` |  |
+| `infra_83_ret_Xsort` | infra | Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element | `AEC/Section8/Lemma83ListStages.lean` |  |
+| `infra_83_ret_code` | infra | Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0) | `AEC/Section8/Lemma83ListStages.lean` |  |
+| `infra_83_ret_hull_eq` | infra | Lemma 8.3, 3g.13b: ret(base(e a) 0, m_sigma(yHull x')) = m_tau(yHull w) for a Y-piece element w of tau = sigma + a | `AEC/Section8/Lemma83ListStages.lean` |  |
 
 ## Paper results
 
@@ -937,11 +939,14 @@ _None._
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
 | done | `infra_83_retSample_Y_link` | infra | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) |  |
+| open | `infra_83_ret_Xsort` | infra | Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element |  |
 | done | `infra_83_ret_admission` | infra | Lemma 8.3 (P.scheme): admission records that ret evaluates the Cor 6.16 retractions of the sample's marked pair (the Y∩X-sort half is tracked as infra_83_YX_meet) |  |
 | done | `infra_83_ret_avoid` | infra | Lemma 8.3, 3g.14: fewer than #I finite supports leave #I free indices |  |
-| open | `infra_83_ret_core` | infra | Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I] |  |
+| open | `infra_83_ret_code` | infra | Lemma 8.3, 3g.13a: injective retraction codes i_a with E(emb)(code i_a) = g(base (e a) 0) |  |
+| blocked | `infra_83_ret_core` | infra | Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I] | `infra_83_ret_Xsort`, `infra_83_ret_code`, `infra_83_ret_hull_eq` |
 | done | `infra_83_ret_good_card_mu` | infra | For infinite μ and finite A ⊆ J, exactly μ codes fix F(A) pointwise and send F(Y) into F(J). |  |
 | done | `infra_83_ret_good_in` | infra | For infinite T ⊆ J and finite A, at least #T codes lie in T, fix F(A) pointwise and send F(Y) into F(J) (code-cover half of #I ≤ #{good i}) |  |
+| open | `infra_83_ret_hull_eq` | infra | Lemma 8.3, 3g.13b: ret(base(e a) 0, m_sigma(yHull x')) = m_tau(yHull w) for a Y-piece element w of tau = sigma + a |  |
 | done | `infra_83_ret_image_into_X` | infra | Set form: ret(c_i, ·) '' F(Y) ⊆ F(J) for every code under the Cor 6.16 eval law. |  |
 | done | `infra_83_ret_interpretation` | infra | Lemma 8.3 proof: interpret ret in the LS-expanded samples by the approximate retraction family r_i : Y → X (indices coded by elements of X; ret(x, y) = r_x(y) on Y, x otherwise), X and Y closed |  |
 | done | `infra_83_ret_sample_tau` | infra | RetSampleLike strengthened: eX a strong (bijective) tau-embedding F(J) -> X and F a strong tau-embedding Y -> F(Jp); re-verified on the real samples (infra_83_pairMS3_coherent_colors); exposed by infra_83_ret_sample_tau |  |

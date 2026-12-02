@@ -1368,10 +1368,10 @@
   }
  },
  "infra_83_ret_core": {
-  "score": "72",
-  "tier": "T5",
-  "tierName": "very hard",
-  "reason": "Define i_a through code_bij at the X-chart position of base(e a) 0; show the L-hull element ret(x_a, yHull x') of the support sigma+a (size <= arity83 n) has representing positions in the X-part of the L-chart (a template-side ret/closure property of the hull, derived from the S3 colors and L_rep), so its g-image is F(e_L)(F(iota)(psi x)); then X_square. Split further into: (i) code/position choice and injectivity, (ii) hull element ret(x_a, yHull x') and its sample position, (iii) X-part of the positions. About 300 lines.",
+  "score": 16,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly of ret_code, ret_hull_eq, ret_Xsort with gY_hull, ret_eval, F_incl, eX_surj, X_square, psi_canon (done modulo the three stubs).",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -1384,6 +1384,42 @@
   "tier": "T2",
   "tierName": "easy",
   "reason": "Assembly: supports of the entries (d_support), #I free indices (ret_avoid), core at each entry. About 25 lines (done, modulo infra_83_ret_core).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_ret_code": {
+  "score": 22,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Choice of codes by chart_X (hθ not needed: base slot 0 is chart X by homogeneity/witB) and code_bij.surjInv; injectivity from base_inj, e.injective. Needs chart X of base (e a) 0 from sd.col_eq/hom and hθ (or via the Stage2 gen and chartXM_emb as in hull_range). About 60 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_ret_hull_eq": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Define w by funMap of ret in the Y-piece at tau; yHull is a pairLangM2-embedding (hullVal injective, hullVal_yHull83), m_tau commutes with funMap, m_tau gen = base (e a) 0 (gen, bundleOf, orderEmbOfFin), and m_sigma = m_tau o hullMapEmb (compat, yHull83_map). About 120 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_ret_Xsort": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "X_inter with T' gives E(chart T'); chart T' = {j | skeleton(emb j) in T'} is the image of JHinj_tau o e0 on the X-chart of the X-piece (chart-X points of the Y-piece are eta of X-piece points via hηr and xcol.facts, matched by hmatch); build r : chart T' ->o H^X_k inverse of the strictly monotone (JHinj o e0) and take x0 = eps^-1 (E(r) w). About 200 lines; split further if needed (T' closed under xFun; chart T' subset of matched positions; reindexing along r).",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

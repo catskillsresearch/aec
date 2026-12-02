@@ -147,6 +147,10 @@ structure Stage3GData83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order
       (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s x') →
     ψY y = P.E.map (T.JLinj I s) ((T.lcol.ch s.1.card.pred).ε
       (yHull83 P Pr T.hc T.hcoh T.hY _ x'))
+  /-- The canonical reading of `ψ` on `X_I`: `ψ (eX (canon_s x)) = F(JHinj_s)(ε_s x)`. -/
+  ψ_canon : ∀ (s : OCol83.Idx I) (x : (T.FX.obj s.1.card.pred).carrier),
+    ψ (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x)) =
+      P.E.map (T.JHinj I s) ((T.xcol.ch _).ε x)
 
 /-- **(3f.15) `ψY : Y_u → F(J^L_I)` (proved).** Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", `Y` over `X`
 in `L`. The piece `Y_u ≤ Y_I`, `Y_I ≅ F(Col^Y_I)` (`ColimitData83`, `hYb`, `heY`), sits in
@@ -233,7 +237,7 @@ theorem infra_83_stage3_G (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
     Nonempty (Stage3GData83 T n sd I hI D Piece s1 s2 sj) := by
   obtain ⟨ψ, hψs, hψ⟩ := infra_83_stage3_psi T I hI
   obtain ⟨ψY, hψYs, hψY, hcan⟩ := infra_83_stage3_psiY T n sd I hI D Piece s1 s2 sj ψ hψ
-  refine ⟨⟨ψ, (P.E.map sj.eL).comp ψY, hψs, ?_, fun x => ?_, ψY, fun y => rfl, hcan⟩⟩
+  refine ⟨⟨ψ, (P.E.map sj.eL).comp ψY, hψs, ?_, fun x => ?_, ψY, fun y => rfl, hcan, hψ⟩⟩
   · exact infra_83_gY_strong_of_FZ P.E (A := (P.scheme.asSystem hI s1.Yu).obj PUnit.unit) ψY
       hψYs sj.eL _ (fun y => rfl)
   · show P.E.map sj.eL (ψY (s1.inclu.onVertex PUnit.unit x)) = _
@@ -459,16 +463,61 @@ theorem infra_83_hull_range (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (O
     rw [LHom.realize_onTerm]
     exact hterm t
 
-/-- **(3g.13) The retained retractions (open).** Paper: "The images of `u_*` under the `λ` selected
-actual retractions belong to the embedded `X_H`, because their representing positions were included
-in the partial matching." Positions: the retraction code `i_a` of `a ∈ I` is the code at the
-`X`-chart position `base (e a) 0` (`code_bij`, `chart_X`), `a ↦ i_a` injective (`base_inj`). For
-`a ∉ σ` (`|σ| ≤ n + 1`, so `|σ ∪ {a}| ≤ n + 2`, inside the matched supports) and `u = u_*` read from `y` with `j y = eY(canon_σ x')`
-(`gY y = F u`): `F(incl(retr_{i_a} u)) = G (code i_a) (F u) = g (ret (g⁻¹ code, m_σ (yHull x')))
-= g (m_{σ∪a} (ret(x_a, yHull x')))` (`ret_eval`, `kapL_val`), an `L`-hull element all of whose
-representing positions (`lRepFun`, `L_rep`) lie in the `X`-chart part `JLX` (the retraction lands in
-`F[M.X] = F(emb)[F(J)]`, `X_inter`/`X_lab`), so it is `gY` of a point of `X_I`
-(`ψY_canon`, `Stage3jData83.hιε`, `X_square`). -/
+/-- **(3g.13a) The retraction codes of the retained indices (open).** Paper: the `λ` selected actual
+retractions. The retraction code `i_a` of `a ∈ I` is the code at the `X`-chart position `base (e a) 0`
+(`chart_X`: it is `skeleton (emb j)`; `code_bij` gives the index); `a ↦ i_a` is injective (`base_inj`,
+`e` injective, `g` injective, `skeleton` injective), and `E(emb)(code i_a) = g (base (e a) 0)`. -/
+theorem infra_83_ret_code (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I) :
+    ∃ iA : I → sd.R.index, Function.Injective iA ∧
+      ∀ a, P.E.map sd.emb (sd.code (iA a)) = sd.g (sd.base (s2.e a) 0) := by
+  sorry
+
+/-- **(3g.13b) The retraction image is a hull element of the enlarged support (open).** Paper: "their
+representing positions were included in the partial matching". For `a ∉ σ` (`|σ| ≤ n + 1`) the sample
+value `ret (base (e a) 0, m_σ (yHull x'))` is the match `m_τ` of a `Y`-piece element `w` of
+`τ = σ ∪ {a}` (`|τ| ≤ n + 2`): `ret` is a function of the `Y`-language (`pairLangR ⊆ pairLangM2`),
+`w = ret (x_a, x')` with the generator `x_a = (a, 0)` of `τ` and `x'` moved along `σ ⊆ τ`
+(`Stage2Data83.gen`, `compat`, `yHull83_map`). -/
+theorem infra_83_ret_hull_eq (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
+    (σ : OCol83.Idx I) (hσ : σ.1.card ≤ n + 1) (a : I) (ha : a ∉ σ.1)
+    (hτ : (insert a σ.1).card ≤ n + 2)
+    (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier) :
+    ∃ w : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj (insert a σ.1).card.pred).carrier,
+      sd.g (s2.m (smallSup83 n ⟨insert a σ.1, Finset.insert_nonempty a σ.1⟩ hτ)
+          (yHull83 P Pr T.hc T.hcoh T.hY _ w)) =
+        sd.g (Structure.funMap (retM3 P.E Pr.n)
+          ![sd.base (s2.e a) 0, s2.m (smallSup83 n σ (hσ.trans (Nat.le_succ _)))
+            (yHull83 P Pr T.hc T.hcoh T.hY _ x')]) := by
+  sorry
+
+/-- **(3g.13c) A `Y`-piece element matched into the `X`-copy is matched like an `X`-piece element
+(open).** Paper: "belong to the embedded `X_H`, because their representing positions were included in
+the partial matching". If `g (m_τ (yHull w)) ∈ E(emb)[E(J)]` for a support `τ` of at most `n + 2`
+indices, then the sample set `T' = g[m_τ[Y-piece hull]]` is closed under the `X`-language (the hull is
+closed, `xFun_emb`), so `X_inter` (`T' ∩ X = F(chart T')`) puts the value in `E(chart T')`; the chart
+`{j | skeleton (emb j) ∈ T'}` consists of the matched `X`-chart positions `emb`-images of `e₀ ∘ JHinj_τ`
+(chart-`X` points of the `Y`-piece are `η` of `X`-piece points, `chartX_xPt`, and `hmatch`), so the value
+is `F(emb ∘ e₀ ∘ JHinj_τ)(ε x₀)` for an `X`-piece element `x₀`. -/
+theorem infra_83_ret_Xsort (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) (τ : OCol83.Idx I) (hτ : τ.1.card ≤ n + 2)
+    (w : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj τ.1.card.pred).carrier)
+    (hw : sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ w)) ∈
+      Set.range (P.E.map sd.emb)) :
+    ∃ x0 : (T.FX.obj τ.1.card.pred).carrier,
+      sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ w)) =
+        P.E.map (((T.JHinj I τ).trans sj.e0).trans sd.emb) ((T.xcol.ch _).ε x0) := by
+  sorry
+
+/-- **(3g.13) The retained retractions (proved from 3g.13a-c).** Paper: "The images of `u_*` under the
+`λ` selected actual retractions belong to the embedded `X_H`, because their representing positions
+were included in the partial matching." For `a ∉ σ` and `u = u_*` read from `y` with
+`j y = eY(canon_σ x')` (`gY y = F u`): `F(incl(retr_{i_a} u)) = g (ret (base (e a) 0, m_σ (yHull x')))`
+(`ret_eval`, `infra_83_stage3_gY_hull`, 3g.13a) `= g (m_τ (yHull w))` (3g.13b) lies in `E(emb)[E(J)]`
+(`F_incl`, `eX_surj`), so (3g.13c) it is `F(emb ∘ e₀ ∘ JHinj_τ)(ε x₀)`, which is `gY` of
+`eX (canon_τ x₀) ∈ X_I` (`X_square`, `ψ_canon`). -/
 theorem infra_83_ret_core (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
     (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
@@ -489,7 +538,35 @@ theorem infra_83_ret_core (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
           ∃ yX, sd.F (sd.M.incl.onVertex PUnit.unit
             ((sd.R.retr (iA a)).onVertex PUnit.unit u)) =
             G.gY (s1.inclu.onVertex PUnit.unit yX) := by
-  sorry
+  obtain ⟨iA, hiA, hcode⟩ := infra_83_ret_code T n sd I s2
+  refine ⟨iA, hiA, fun σ hσ x' a ha y u hy hu => ?_⟩
+  have hσ2 : σ.1.card ≤ n + 2 := hσ.trans (Nat.le_succ _)
+  have hτ : (insert a σ.1).card ≤ n + 2 :=
+    (Finset.card_insert_le a σ.1).trans (by omega)
+  let τ : OCol83.Idx I := ⟨insert a σ.1, Finset.insert_nonempty a σ.1⟩
+  have hFu : sd.F u = sd.g (s2.m (smallSup83 n σ hσ2) (yHull83 P Pr T.hc T.hcoh T.hY _ x')) :=
+    hu.symm.trans (infra_83_stage3_gY_hull T n sd I hI D Piece s1 s2 sj G σ hσ2 x' y hy)
+  have hev := sd.ret_eval (iA a) u
+  rw [hcode, Equiv.symm_apply_apply, hFu, Equiv.symm_apply_apply] at hev
+  obtain ⟨w, hw⟩ := infra_83_ret_hull_eq T n sd I s2 σ hσ a ha hτ x'
+  have hval : sd.F (sd.M.incl.onVertex PUnit.unit
+      ((sd.R.retr (iA a)).onVertex PUnit.unit u)) =
+      sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ w)) := by
+    rw [← hev, hw]
+  have hX : sd.F (sd.M.incl.onVertex PUnit.unit
+      ((sd.R.retr (iA a)).onVertex PUnit.unit u)) ∈ Set.range (P.E.map sd.emb) := by
+    obtain ⟨x1, hx1⟩ := sd.eX_surj ((sd.R.retr (iA a)).onVertex PUnit.unit u)
+    exact ⟨x1, by rw [← hx1]; exact (sd.F_incl x1).symm⟩
+  obtain ⟨x0, hx0⟩ := infra_83_ret_Xsort T n sd I s2 sj τ hτ w (hval ▸ hX)
+  refine ⟨T.eX I hI PUnit.unit ((T.FX.limit I).canon τ x0), ?_⟩
+  rw [hval, hx0, G.X_square, G.ψ_canon]
+  have h1 := congrArg (fun φ => φ ((P.E.map (T.JHinj I τ)) ((T.xcol.ch _).ε x0)))
+    (P.E.map_comp sj.e0 sd.emb)
+  have h2 := congrArg (fun φ => φ ((T.xcol.ch _).ε x0))
+    (P.E.map_comp (T.JHinj I τ) (sj.e0.trans sd.emb))
+  simp only [Language.Embedding.comp_apply] at h1 h2
+  rw [← h1, ← h2]
+  rfl
 
 /-- **(3g.14) Many indices avoid all the supports of the tested entries (proved).** A family of fewer
 than `#I` finite supports in an infinite `I` of size above `ℵ₀` leaves `#I` indices free (cardinal

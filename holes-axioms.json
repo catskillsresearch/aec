@@ -2558,8 +2558,20 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_ret_Xsort": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_ret_avoid": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ret_code": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2576,6 +2588,12 @@
   ],
   "infra_83_ret_good_in": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ret_hull_eq": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3658,7 +3676,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T22:31:15Z",
+ "generated": "2026-12-02T22:33:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -4174,10 +4192,13 @@
   "infra_83_relIso_piece_iff": "theorem",
   "infra_83_retSampleLike_good": "theorem",
   "infra_83_retSample_Y_link": "theorem",
+  "infra_83_ret_Xsort": "theorem",
   "infra_83_ret_avoid": "theorem",
+  "infra_83_ret_code": "theorem",
   "infra_83_ret_core": "theorem",
   "infra_83_ret_good_card_mu": "theorem",
   "infra_83_ret_good_in": "theorem",
+  "infra_83_ret_hull_eq": "theorem",
   "infra_83_ret_image_into_X": "theorem",
   "infra_83_ret_sample_tau": "theorem",
   "infra_83_ret_template": "theorem",
