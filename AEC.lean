@@ -135,6 +135,7 @@ public import AEC.Section6.AverageDescent
 public import AEC.Section6.BoundedProducts
 public import AEC.Section6.LocalCharacter
 public import AEC.Section6.FreshStrip
+public import AEC.Section6.FreshStripGeneral
 public import AEC.Section6.ApproxRetractionProof
 public import AEC.Section6.DescentRetraction
 public import AEC.Section7.AllDominated
@@ -217,6 +218,7 @@ public import AEC.Section8.ReflectSingle
 public import AEC.Section8.Layout84Single
 public import AEC.Section8.TermGen84Single
 public import AEC.Section8.Lemma83Samples
+public import AEC.Section8.Lemma83StripSat
 public import AEC.Section8.HullExtract83
 public import AEC.Section8.OrderSat83
 public import AEC.Section8.HullExtract83Section2

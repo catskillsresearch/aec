@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T16:46:34Z  
-**`sorry` tokens in `AEC/`:** 38 · 10 open · 43 blocked · 815 done + 2 provisional · 0 retired · 870 nodes.
+**Updated:** 2026-12-02T16:58:44Z  
+**`sorry` tokens in `AEC/`:** 38 · 10 open · 43 blocked · 820 done + 2 provisional · 0 retired · 875 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_615_strip_transfer` | open | done |
+| `infra_83_stripSum_saturated` | open | done |
+| `infra_83_stripSum_of_saturated` | open | done |
+| `infra_83_saturated_strip` | open | done |
+| `infra_83_samples_saturated_strip` | open | done |
 
 ## Open now
 
@@ -311,6 +317,7 @@ _None._
 | done | `infra_612_tied_symm_level_joints` | infra | Prop 6.12 (3) symmetry, joints at A's level (tied) |  |
 | done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
 | done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
+| done | `infra_615_strip_transfer` | infra | Proposition 6.15 for a prescribed strip order W (G = P.E): every same-level extension of P.E(J) embeds over P.E(J) into P.E(J<=c + W + J>c) for any level-size W carrying the standard fibers N x lvlOrder mu (transport of infra_615_middle_exhaust along the fiber copy) |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
 | done | `infra_69_anchor_bound` | infra | Infra: anchor bound |  |
 | done | `infra_69_assemble` | infra | Infra: assemble approx seq |  |
@@ -927,8 +934,10 @@ _None._
 | done | `infra_83_samples_core` | infra | Lemma 8.3 proof (P.scheme): sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J +lex W) over the base |  |
 | done | `infra_83_samples_order_exists` | infra | Lemma 8.3 proof (P.scheme): some W gives P.E(J +lex W) a categorical size >= t(mu) |  |
 | done | `infra_83_samples_retractions` | infra | Lemma 8.3 proof (P.scheme): every marked pair at a 6.15-closed level carries a Cor 6.16 retraction family Y -> X |  |
+| done | `infra_83_samples_saturated_strip` | infra | Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(J<=c + W + J>c) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated |  |
 | done | `infra_83_samples_strip` | infra | Lemma 8.3 proof (P.scheme): for any J of the level size (dense padded allowed), sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J+) over the base, J+ with fresh strip of disjoint convex level-size fibers (Prop 6.15) |  |
 | done | `infra_83_saturated_orders_exist` | infra | Lemma 8.3 proof: for every κ, κ-order-saturated padded dense orders at every eligible level above κ |  |
+| done | `infra_83_saturated_strip` | infra | Lemma 8.3 proof: padded dense kappa-saturated strip W of the level size, with countably many disjoint convex level-size substrips and a copy of N x lvlOrder mu inside them (W = Lex(WithTop(N x lvl mu) x J0)) |  |
 | done | `infra_83_saturation_demand` | infra | Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand (TpSampleD), saturation read from the X-chart relations (chartSat) |  |
 | done | `infra_83_sgt_of_piece_arrow` | infra | Galois-type match from an arrow of a piece: a sub-object Y_u of Y_I over X_I containing the tuple d, with h : Y_u -> U over toA, gives tp(j(d)/X_I) = tp(h(d)/A)|toA (Galois transitivity at the base level); no arrow of Y_I |  |
 | done | `infra_83_single_parts` | infra | Lemma 8.3 for P.scheme: template, values, same-size arrows, pairs are values |  |
@@ -936,6 +945,8 @@ _None._
 | done | `infra_83_sort_pieces_hom` | infra | Lemma 8.3 proof: sublanguage pieces as FinPieces K with a strong natural PiecesHom into the full pieces (sort maps of the template) |  |
 | done | `infra_83_square_extension` | infra | Order maps for the pair square by saturation: a strictly increasing partial map on matched positions D (containing i0[J0], agreeing with emb o e0) extends to e : Z0 -> Jp with e0;emb = i0;e when Jp is kappa-order-saturated and #Z0 < kappa |  |
 | done | `infra_83_square_of_F` | infra | The pair square inclu;h = toA;incl as scheme arrows from the F(Jp) readings F(h(inclu x)) = F(incl(toA x)) (F injective); supplies hh of infra_83_sgt_of_piece_arrow |  |
+| done | `infra_83_stripSum_of_saturated` | infra | Lemma 8.3 proof: J<=c + W + J>c is kappa-order-saturated when J and the strip W are |  |
+| done | `infra_83_stripSum_saturated` | infra | Lemma 8.3 proof: the sum X + W + Y is kappa-order-saturated when W is and X, Y realize the cuts with a nonempty upper (resp. lower) side |  |
 | done | `infra_83_subLangPieces_card` | infra | Every piece of the sublanguage hull pieces subLangPieces (finite pieces of the template X/Y values) has at most max aleph0 #(Σ L0.Functions) elements: the uniform lam for template_list_data |  |
 | done | `infra_83_subLang_limit_into_sample` | infra | The sublanguage (subLangPieces) template value of I embeds strongly into the L0-reduct of a homogeneous sample |  |
 | done | `infra_83_subbundle_hom` | infra | Lemma 8.3 proof: hulls of selected sort coordinates (X_H from the J-coordinates) with strong natural inclusion into the bundled pieces |  |

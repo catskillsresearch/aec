@@ -766,5 +766,65 @@
    "unfinishedBlockers": 1,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_615_strip_transfer": {
+  "score": 30,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Filled: transport of the existing exhaustion along an order embedding; one lemma plus a strict-mono case analysis.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stripSum_saturated": {
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled: three-way case analysis on the cut.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stripSum_of_saturated": {
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Filled: sides of a saturated order.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_saturated_strip": {
+  "score": 30,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Filled: lex product with small saturated order; convexity and cardinal bookkeeping.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_samples_saturated_strip": {
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled: samples_strip with the new strip.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

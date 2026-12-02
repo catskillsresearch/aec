@@ -402,6 +402,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_615_strip_transfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_69_anchor_bound": [
    "propext",
    "Classical.choice",
@@ -2477,7 +2482,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_samples_saturated_strip": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_samples_strip": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_saturated_strip": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -2498,6 +2513,16 @@
    "Quot.sound"
   ],
   "infra_83_square_of_F": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stripSum_of_saturated": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stripSum_saturated": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3342,7 +3367,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T16:46:31Z",
+ "generated": "2026-12-02T16:58:44Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3423,6 +3448,7 @@
   "infra_612_tied_symm_core": "theorem",
   "infra_612_tied_symm_level_joints": "theorem",
   "infra_613_freeFrom_trans": "theorem",
+  "infra_615_strip_transfer": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",
   "infra_69_chart_iso": "theorem",
@@ -3843,11 +3869,15 @@
   "infra_83_samples_core": "theorem",
   "infra_83_samples_order_exists": "theorem",
   "infra_83_samples_retractions": "theorem",
+  "infra_83_samples_saturated_strip": "theorem",
   "infra_83_samples_strip": "theorem",
+  "infra_83_saturated_strip": "theorem",
   "infra_83_sgt_of_piece_arrow": "theorem",
   "infra_83_single_parts": "theorem",
   "infra_83_square_extension": "theorem",
   "infra_83_square_of_F": "theorem",
+  "infra_83_stripSum_of_saturated": "theorem",
+  "infra_83_stripSum_saturated": "theorem",
   "infra_83_subLangPieces_card": "theorem",
   "infra_83_subLang_limit_into_sample": "theorem",
   "infra_83_support_set": "theorem",
