@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T17:06:25Z",
+ "updated": "2026-12-02T17:13:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
  "doneCount": 797,
@@ -40,113 +40,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "corollary_6_16",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_712_free_marks",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_712_free_step",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_712_prechain",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_712_recursion",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_712_succ",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_713_realize",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_713_realize_finite",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_79_existence",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_79_retraction_pair",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_82_lemma_8_2_single",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_82_marked_pair_exists",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_83_lemma_8_3_single",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "lemma_7_11",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "lemma_7_12",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "lemma_7_12_bounded",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "lemma_7_12_existence",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "lemma_7_12_uniqueness",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "proposition_6_15",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "theorem_7_13",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "theorem_7_9",
-   "from": "done",
-   "to": "provisional"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 2,
@@ -13782,10 +13676,10 @@
    "id": "infra_83_large_saturated_samples",
    "label": "Lemma 8.3 proof: arbitrarily large κ-order-saturated pair samples on the tail (samples_strip over a saturated padded dense J)",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Samples.lean",
+   "file": "AEC/Section8/Lemma83StripSat.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Cycle 102: infra_83_large_saturated_samples — the 'arbitrarily large samples' input of Hull83.coherent_colors for the pair samples. Axioms clean.",
+   "detail": "Dec 2 2026: re-pointed from infra_83_samples_strip (specific strip) to infra_83_samples_saturated_strip; now also returns the kappa-order-saturation of J+ (carried through ls_expanded, ret, pair2/pair3, pairR samples).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13794,7 +13688,9 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_samples_saturated_strip"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -28675,6 +28571,11 @@
   {
    "from": "fid_615_arbitrary_strip",
    "to": "proposition_6_15",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_samples_saturated_strip",
+   "to": "infra_83_large_saturated_samples",
    "kind": "hard"
   },
   {

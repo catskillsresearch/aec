@@ -2,7 +2,7 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T17:06:25Z  
+**Updated:** 2026-12-02T17:13:46Z  
 **`sorry` tokens in `AEC/`:** 39 · 11 open · 44 blocked · 797 done + 22 provisional · 0 retired · 874 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,29 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `corollary_6_16` | done | provisional |
-| `infra_712_free_marks` | done | provisional |
-| `infra_712_free_step` | done | provisional |
-| `infra_712_prechain` | done | provisional |
-| `infra_712_recursion` | done | provisional |
-| `infra_712_succ` | done | provisional |
-| `infra_713_realize` | done | provisional |
-| `infra_713_realize_finite` | done | provisional |
-| `infra_79_existence` | done | provisional |
-| `infra_79_retraction_pair` | done | provisional |
-| `infra_82_lemma_8_2_single` | done | provisional |
-| `infra_82_marked_pair_exists` | done | provisional |
-| `infra_83_lemma_8_3_single` | done | provisional |
-| `lemma_7_11` | done | provisional |
-| `lemma_7_12` | done | provisional |
-| `lemma_7_12_bounded` | done | provisional |
-| `lemma_7_12_existence` | done | provisional |
-| `lemma_7_12_uniqueness` | done | provisional |
-| `proposition_6_15` | done | blocked |
-| `theorem_7_13` | done | provisional |
-| `theorem_7_9` | done | provisional |
+_None._
 
 ## Open now
 

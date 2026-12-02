@@ -54,12 +54,13 @@ theorem infra_83_ret_samples (P : SingleModelData K)
         (∀ {n} (f : (LS83.retLang K).Functions n) (x : Fin n → (P.E.obj Jplus).carrier),
           (∀ i, x i ∈ Set.range F) →
             @Language.Structure.funMap _ _ (LS83.retExp str g) n f x ∈ Set.range F) ∧
-        ∀ (i : R.index) (y : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
+        (∀ (i : R.index) (y : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
           g (P.E.map emb (code i)) (F y) =
-            F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y)) := by
+            F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
+        OrderSat83.OrderSaturated κ Jplus := by
   classical
   obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, -, hJ, -, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb,
-    strip, -, -, hconv, hstrip, -, -, F, sF, hF, str, hred, hcl, hX, hY⟩ :=
+    strip, -, -, hconv, hstrip, -, -, F, sF, hF, str, hred, hcl, hX, hY, hJpsat⟩ :=
     infra_83_ls_expanded_samples P Pr hκ θ
   have hM615 : M.μ ∈ infra_615_closed P := h8 ▸ h3.2
   obtain ⟨R⟩ := infra_83_samples_retractions P Pr M hM615
@@ -98,7 +99,7 @@ theorem infra_83_ret_samples (P : SingleModelData K)
   refine ⟨μ, h1, h2, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb, strip, hstrip,
     hconv, F, sF, hF, R,
     code, str, g, codeE.bijective, hcl, hred, fun f x hx => LS83.retExp_closed str g hX hgX f x hx,
-    fun f x hx => LS83.retExp_closed str g hY hgY f x hx, fun i y => ?_⟩
+    fun f x hx => LS83.retExp_closed str g hY hgY f x hx, fun i y => ?_, hJpsat⟩
   have h : (∃ i', jX (code i') = jX (code i)) ∧ (∃ y', F y' = F y) := ⟨⟨i, rfl⟩, ⟨y, rfl⟩⟩
   have key : g (jX (code i)) (F y) = ev h.1.choose h.2.choose := dite_eq_left h
   have e1 : h.1.choose = i := hjX h.1.choose_spec

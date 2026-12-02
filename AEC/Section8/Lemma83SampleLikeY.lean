@@ -261,7 +261,7 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
   · intro x hx
     obtain ⟨j, rfl⟩ : ∃ j, P.E.skeleton (emb j) = x := hx
     exact hrF ⟨_, (hF (P.E.skeleton j)).trans (P.E.skeleton_natural emb j)⟩
-  · obtain ⟨R, code, hcode, hev⟩ := hret
+  · obtain ⟨R, code, hcode, hev, -⟩ := hret
     exact ⟨M, J, Jplus, i1, i2, i3, i4, emb, Equiv.refl _, eX, F, R, code, hbij.2, F.injective, hsX, hsF,
       hF, hcode, by rw [hM]; exact hμ.le, fun x => Iff.rfl, fun f x hx => hX f x hx,
       fun T _ hT => hchX T hT, fun i y => hev i y, fun {k} f x hx => by

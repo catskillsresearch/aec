@@ -343,6 +343,71 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
   exact hcat'.unique_model (P.E.obj Z) _ (P.hE Z) ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
     (SingleModelData.card_obj_eq hμe Z hZ) hcY
 
+/-- **Order-saturated sample orders at every eligible level** (Lemma 8.3, "Choose the
+presentations sufficiently rich for any prescribed set-sized order-saturation bound").  Every
+eligible level is a strong limit, so above any infinite `κ` it carries a dense
+`κ`-order-saturated order of the level size with a well-ordered subset of the level size
+(a padded dense order).  Combined with `infra_83_samples_strip` (any `J` of the level size) and
+`OrderSat83.extend_strictMono` (the use the proof makes of saturation). -/
+theorem infra_83_saturated_sample_order (P : SingleModelData K) {κ μ : Cardinal.{u}}
+    (hκ : ℵ₀ ≤ κ) (hμ : μ ∈ P.eligible) (hκμ : κ < μ) :
+    ∃ (J : Type u) (_ : LinearOrder J), OrderSat83.OrderSaturated κ J ∧ DenselyOrdered J ∧
+      #J = μ ∧ ∃ S : Set J, #S = μ ∧ S.WellFoundedOn (· < ·) :=
+  OrderSat83.exists_saturated_padded hκ hμ.1.working.strongLimit hκμ
+
+
+/-- **Arbitrarily large order-saturated samples** (Lemma 8.3, "The samples and their language"
+with "Choose the presentations sufficiently rich for any prescribed set-sized order-saturation
+bound").  For every infinite `κ` and every bound `θ` there is a level `μ ≥ θ` of the tail
+`infra_78_closedTail P ∩ infra_615_closed P` and a dense `κ`-order-saturated order `J` of size
+`μ` with a well-ordered subset of size `μ`, carrying the sample of `infra_83_samples_saturated_strip`:
+the strip is the saturated padded `W` of `infra_83_saturated_strip` inserted into `J`
+(Proposition 6.15 in its presentation-invariant form), and the enlargement `J⁺` is `κ`-order-saturated.
+This is the "arbitrarily large samples" input of the color extraction (`Hull83.coherent_colors`). -/
+theorem infra_83_large_saturated_samples (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
+    (θ : Cardinal.{u}) :
+    ∃ μ : Cardinal.{u}, θ ≤ μ ∧ κ < μ ∧ μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧
+    ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J), OrderSat83.OrderSaturated κ J ∧
+      DenselyOrdered J ∧ #J = μ ∧ (∃ S : Set J, #S = μ ∧ S.WellFoundedOn (· < ·)) ∧
+    ∃ M : MarkedPair K oneVertexShape P.scheme Pr, M.μ = μ ∧
+      ∃ eX : Language.Embedding K.τ (P.E.obj J).carrier
+          ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier,
+        Function.Bijective eX ∧ K.Strong eX ∧
+        (∀ (Z : Type u) [LinearOrder Z] [Nonempty Z], #Z = μ →
+          Nonempty ((P.E.obj Z).carrier ≃[K.τ]
+            ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier)) ∧
+        ∃ (Jplus : Type u) (_ : LinearOrder Jplus) (_ : Nonempty Jplus) (emb : J ↪o Jplus)
+          (strip : Set Jplus) (V : ℕ → Set Jplus),
+          #Jplus = μ ∧ IsConvexRegion strip ∧ #strip = μ ∧
+          (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) ∧
+          Pairwise (Function.onFun Disjoint V) ∧
+          ∃ F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
+              (P.E.obj Jplus).carrier,
+            K.Strong F ∧ (∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
+            OrderSat83.OrderSaturated κ Jplus := by
+  obtain ⟨hle, h1, h2⟩ := infra_78_closedTower_sup_mem P (max θ (Order.succ κ))
+  set μ := ⨆ n, infra_78_closedTower P (max θ (Order.succ κ)) n
+  have hκμ : κ < μ :=
+    (Order.lt_succ_of_not_isMax (not_isMax κ)).trans_le ((le_max_right _ _).trans hle)
+  obtain ⟨J, _, hsat, hdense, hJ, hS⟩ := infra_83_saturated_sample_order P hκ h1.1 hκμ
+  have hne : Nonempty J := by
+    rw [← Cardinal.mk_ne_zero_iff, hJ]
+    exact (aleph0_pos.trans (hκ.trans_lt hκμ)).ne'
+  obtain ⟨M, hMμ, eX, hb, hs, hZ, c, W, _, _, emb, -, -, hWc, -, hJpsat, hJpc, ⟨V, hV, hVd⟩, F, hF,
+    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ hκμ ⟨h1, h2⟩ J hJ hsat
+  refine ⟨μ, (le_max_left _ _).trans hle, hκμ, ⟨h1, h2⟩, J, inferInstance, hne, hsat, hdense, hJ,
+    hS, M, hMμ, eX, hb, hs, hZ, StripSum J c W, inferInstance, inferInstance, emb,
+    stripMid J c W '' Set.univ, fun n => stripMid J c W '' V n, hJpc,
+    stripMid_convex J c W (fun _ _ _ _ _ _ _ => Set.mem_univ _), ?_, fun n => ⟨?_, ?_, ?_⟩, ?_,
+    F, hF, hFi, hJpsat⟩
+  · rw [Cardinal.mk_image_eq (stripMid_injective J c W), Cardinal.mk_univ]; exact hWc
+  · exact stripMid_convex J c W (hV n).1
+  · rw [Cardinal.mk_image_eq (stripMid_injective J c W)]; exact (hV n).2
+  · exact Set.image_mono (Set.subset_univ _)
+  · intro m n hmn
+    exact Set.disjoint_image_iff (stripMid_injective J c W) |>.mpr (hVd hmn)
+
 end Sample
 
 end AEC

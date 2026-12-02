@@ -81,7 +81,7 @@ theorem infra_83_JZ_skeleton_large (P : SingleModelData K)
       (∀ {n} (f : (LS83.lsLang K).Functions n) (x : Fin n → (P.E.obj Jplus).carrier),
         (∀ i, x i ∈ Ymap) → @Language.Structure.funMap _ _ str n f x ∈ Ymap) := by
   obtain ⟨μ, hθ, -, -, J, i1, i2, -, -, hJ, -, M, -, eX, -, -, hZ, Jplus, i3, i4, emb, -, -, -, -,
-    -, -, -, F, -, hF, str, -, hcl, -, hY⟩ :=
+    -, -, -, F, -, hF, str, -, hcl, -, hY, -⟩ :=
     infra_83_ls_expanded_samples P Pr (κ := ℵ₀) le_rfl κ
   obtain ⟨ι⟩ := hZ J hJ
   refine ⟨J, i1, Jplus, i3, i4, emb, i2, str, fun j => F (ι (P.E.skeleton j)), Set.range F, hcl,

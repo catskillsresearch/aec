@@ -74,10 +74,11 @@ theorem infra_83_pairR_samples (P : SingleModelData K)
             Lab83.labR (Set.range (P.E.map emb)) a x) ∧
         ∃ (R : ApproximateRetraction K oneVertexShape P.scheme M.hμ M.X M.Y M.incl)
           (code : R.index → (P.E.obj J).carrier), Function.Bijective code ∧
-          ∀ (i : R.index) (y : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
+          (∀ (i : R.index) (y : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
             @Language.Structure.funMap _ _ sR 2 (Sum.inl (Sum.inl (Sum.inr PUnit.unit)))
               ![P.E.map emb (code i), F y] =
-              F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y)) := by
+              F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
+          OrderSat83.OrderSaturated κ Jplus := by
   classical
   obtain ⟨μ, h1, h2, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, ι, Jplus, i3, i4, emb, strip, hs, hc,
     F, sF, hF, s₀, hcl, hred, hX, -, hY, hYlab, hfull, hlabR, hret⟩ := infra_83_pair3_samples P Pr hκ θ

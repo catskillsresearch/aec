@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.Lemma83Samples
+public import AEC.Section8.Lemma83StripSat
 public import AEC.Section8.LSNested83
 
 @[expose] public section
@@ -58,9 +58,10 @@ theorem infra_83_ls_expanded_samples (P : SingleModelData K)
                   @Language.Structure.funMap _ _ str n f x ∈ Set.range (P.E.map emb)) ∧
               (∀ {n} (f : (LS83.lsLang K).Functions n) (x : Fin n → (P.E.obj Jplus).carrier),
                 (∀ i, x i ∈ Set.range F) →
-                  @Language.Structure.funMap _ _ str n f x ∈ Set.range F) := by
+                  @Language.Structure.funMap _ _ str n f x ∈ Set.range F) ∧
+              OrderSat83.OrderSaturated κ Jplus := by
   obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, h5, h6, h7, M, h8, eX, h9, sX, h10, Jplus, i3, i4, emb,
-    strip, V, h11, h12, h13, h14, h15, F, sF, hF⟩ := infra_83_large_saturated_samples P Pr hκ θ
+    strip, V, h11, h12, h13, h14, h15, F, sF, hF, hJpsat⟩ := infra_83_large_saturated_samples P Pr hκ θ
   have hL : K.Mem (P.E.obj Jplus) := P.hE Jplus
   have hY : K.Mem ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit) :=
     (P.scheme.asSystem M.hμ M.Y).inK PUnit.unit
@@ -74,7 +75,7 @@ theorem infra_83_ls_expanded_samples (P : SingleModelData K)
   obtain ⟨str, hred, hcl, hX', hY'⟩ :=
     LS83.exists_chain_ls_expansion hL (P.hE J) hY jX F sjX sF hXY
   refine ⟨μ, h1, h2, h3, J, i1, i2, h4, h5, h6, h7, M, h8, eX, h9, sX, h10, Jplus, i3, i4, emb,
-    strip, V, h11, h12, h13, h14, h15, F, sF, hF, str, hred, hcl, ?_, hY'⟩
+    strip, V, h11, h12, h13, h14, h15, F, sF, hF, str, hred, hcl, ?_, hY', hJpsat⟩
   intro n f x hx
   rw [← hjX] at hx ⊢
   exact hX' f x hx
