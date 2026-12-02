@@ -2716,7 +2716,6 @@
   ],
   "infra_83_stage3j_joint": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3586,7 +3585,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:23:19Z",
+ "generated": "2026-12-02T21:24:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

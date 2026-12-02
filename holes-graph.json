@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T21:23:19Z",
+ "updated": "2026-12-02T21:24:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 828,
+ "sorryCount": 42,
+ "doneCount": 829,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 51,
   "provisional": 24,
-  "done": 828,
+  "done": 829,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 13,
   "provisional": 14,
-  "done": 762,
+  "done": 763,
   "retired": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 1,
    "T5": 2
   },
@@ -18434,8 +18434,7 @@
    "blockers": [
     "infra_83_stage3_gY_range",
     "infra_83_stage3_psi",
-    "infra_83_stage3_psiY",
-    "infra_83_stage3j_joint"
+    "infra_83_stage3_psiY"
    ],
    "difficulty": {
     "score": 12,
@@ -18480,8 +18479,7 @@
     "infra_83_stage3j_joint"
    ],
    "blockers": [
-    "infra_83_stage3_G",
-    "infra_83_stage3j_joint"
+    "infra_83_stage3_G"
    ],
    "difficulty": {
     "score": 70,
@@ -18526,8 +18524,7 @@
     "infra_83_stage3j_joint"
    ],
    "blockers": [
-    "infra_83_stage3_psiY",
-    "infra_83_stage3j_joint"
+    "infra_83_stage3_psiY"
    ],
    "difficulty": {
     "score": 44,
@@ -18602,8 +18599,7 @@
    ],
    "blockers": [
     "infra_83_stage3_G",
-    "infra_83_stage3_U",
-    "infra_83_stage3j_joint"
+    "infra_83_stage3_U"
    ],
    "difficulty": {
     "score": 92,
@@ -18691,8 +18687,7 @@
     "infra_83_stage3j_joint"
    ],
    "blockers": [
-    "infra_83_stage3_psi",
-    "infra_83_stage3j_joint"
+    "infra_83_stage3_psi"
    ],
    "difficulty": {
     "score": 58,
@@ -18740,7 +18735,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3F.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "e0 read off e_L and iota; hmatch from kapL_X and match_val.",
    "path": "main",
@@ -18748,12 +18743,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30839,8 +30833,7 @@
   }
  ],
  "frontier": [
-  "infra_83_stage3_psi",
-  "infra_83_stage3j_joint"
+  "infra_83_stage3_psi"
  ],
  "columnCount": 47
 }

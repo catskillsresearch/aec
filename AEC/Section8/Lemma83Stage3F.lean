@@ -820,12 +820,28 @@ structure Stage3jData83 (n : ℕ) {lam : Cardinal.{u}}
       sd.g (s2.m ⟨s, hs, hq.trans (by unfold arity83; omega)⟩ hh) =
         P.E.map (((T.JHinj I ⟨s, hs⟩).trans e0).trans sd.emb) ((T.xcol.ch s.card.pred).ε x)
 
-/-- **(3f.13) Stage 3j (open).** From the joint extension (3f.12), the `X ⊆ L` colimit map (3f.7), the
+/-- **(3f.13) Stage 3j (proved).** From the joint extension (3f.12), the `X ⊆ L` colimit map (3f.7), the
 `X`-match `κ^L_s ∘ ι = emb ∘ κ_s` (3f.4) and `Stage2Data83.match_val`: `e₀` is read off `e_L` and `ι`
 (`emb` is injective and `e_L[J^L_X] ⊆ emb[J]`). Supersedes `infra_83_stage3b_X_part`. -/
 theorem infra_83_stage3j_joint [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #I ∈ P.eligible)
     (hlam : #I < lam) : Nonempty (Stage3jData83 T n sd I s2) := by
-  sorry
+  obtain ⟨eL, hpos, hX, hW⟩ := infra_83_joint_extension T sd s2 hI hlam
+  obtain ⟨ι, hι, hιh⟩ := infra_83_X_to_L_chart T
+  obtain ⟨ιI, hιi, hιX⟩ := infra_83_X_to_L_colimit T ι hι hιh I
+  choose e0f he0f using fun x => hX (ιI x) (hιX x)
+  let e0 : T.JH I ↪o sd.J := OrderEmbedding.ofStrictMono e0f (fun a b h =>
+    sd.emb.lt_iff_lt.1 (by
+      rw [he0f a, he0f b]
+      exact eL.lt_iff_lt.2 (ιI.lt_iff_lt.2 h)))
+  have he0 : ∀ r : Rep83 T n I, e0 (T.JHinj I r.1.1 r.2) =
+      Stage2Data83.kap T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 := fun r => by
+    apply sd.emb.injective
+    show sd.emb (e0f _) = _
+    rw [he0f, hιi, hpos ⟨r.1, ι _ r.2⟩]
+    exact infra_83_kapL_X T sd s2 ι hι (smallSup83 n r.1.1 r.1.2) r.2
+  refine ⟨⟨eL, ιI, e0, hιX, fun x => (he0f x).symm, hW, fun s hs hq x => ?_⟩⟩
+  exact ⟨yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x), hullVal_yHull83 P Pr T.hc T.hcoh T.hY _ _,
+    Stage2Data83.match_val T sd s2 e0 he0 ⟨s, hs⟩ hq x⟩
 
 end Stage3F
 end AEC
