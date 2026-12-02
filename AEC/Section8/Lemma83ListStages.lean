@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma83Stages12
+public import AEC.Section8.Lemma83Stage3X
 public import AEC.Section8.Lemma83SampleData
 
 @[expose] public section

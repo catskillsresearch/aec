@@ -994,5 +994,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_83_stage3b_X_part": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Positions of supports <= n+2 glue (union <= arity83 n) to a strictly monotone partial map by chart_lt + stage-2 compatibility; saturation of J extends it (OrderSat83.extend_strictMono_linear, #J_H <= #I < lam). Needs: hull lift of Y-piece elements, chart_X/chart_lt/X_lab of the sample (added), hcanon of the colimit data. Expected 300-500 lines, no new definitions.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }
