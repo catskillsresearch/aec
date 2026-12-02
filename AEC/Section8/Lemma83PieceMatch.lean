@@ -3637,7 +3637,7 @@ theorem infra_83_pair_values_small (P : SingleModelData K)
             (∀ b, onY (eY I hI b) = eY J hJ (EM83.gEmMap (F := FY) f b)) ∧
             (∀ x, onY (incl I hI x) = incl J hJ (onX x)) ∧
             ∀ i, onY (eY I hI (b I i)) = eY J hJ (b J i) := by
-  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, -, hE, hstr, hnat, -, hXb, hYb, -⟩ :=
+  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, -, -, -, hE, hstr, hnat, -, hXb, hYb, -⟩ :=
     infra_83_pairMS3_joint P Pr
   unfold ColimitData83 at hXb hYb
   obtain ⟨chX, hX', hidX, hcompX, mX, hvX, hmX, -, -, -, gX, -, -, -, hcX⟩ := hXb
@@ -3750,6 +3750,13 @@ structure Template83Data (P : SingleModelData K) (Pr : StationaryPrescription K 
   hc3 : (∀ (n : ℕ) (κ : Cardinal.{u}),
       Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ) ∧
       S3JointDemand P Pr c
+  /-- The base slots are chart points: slot `i` of every bundle satisfies the chart formula
+  `θ_i` (slot 0 an `X`-chart point, slot 1 a `Y`-chart point). -/
+  hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+      (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm
+  /-- The base slots are increasing in the chart orders: `a < b` gives `ρ_i(a, b)`. -/
+  hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
+      (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm
 
 /-- **The template bundle of Lemma 8.3 (existence).** At least one `Template83Data` for the values
 `X, Y, incl, mk`. -/
@@ -3802,7 +3809,7 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))),
       Template83 P Pr X Y incl mk := by
-  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, hηr, hE, hstr, hnat, hvals, hXb, hYb, hc3⟩ :=
+  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, hθ, hρ, hηr, hE, hstr, hnat, hvals, hXb, hYb, hc3⟩ :=
     infra_83_pairMS3_joint P Pr
   have hXb' := hXb
   have hYb' := hYb
@@ -3819,7 +3826,7 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
     fun I _ _ hI i => ⟨PUnit.unit, eY I hI (b I i)⟩, ⟨⟨c, hc, hcoh, hYs, FX, ηXY, dX,
     fun I _ _ hI _ => eX I hI, fun I _ _ hI _ => eY I hI, fun I _ _ hI v x => (hincl I hI).2 x,
     ?_, fun k => (infra_83_subLangPieces_card _ _ hc hcoh _ hYs k).trans
-      (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb', hc3⟩⟩⟩
+      (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb', hc3, hθ, hρ⟩⟩⟩
   intro I J _ _ _ _ f hI hJ
   obtain ⟨onX, onY, h1, h2, h3, h4, h5⟩ := infra_83_value_arrow (X I hI).mem (Y I hI).mem
     (EM83.FinPieces.limit_spec _ J).1 (EM83.FinPieces.limit_spec _ J).1 (ηXY.limMap I)

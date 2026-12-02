@@ -917,6 +917,10 @@ theorem infra_83_pairMS3_joint :
       (FX : EM83.FinPieces K) (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
       (FL : EM83.FinPieces K) (ηYL : EM83.PiecesHom (yPieces83 P Pr hc hcoh hY) FL)
       (E : OrderPresentation K) (dX : ∀ k, Fin (k + 1) → (FX.obj k).carrier),
+      (∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+        (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm) ∧
+      (∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
+        (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm) ∧
       (∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k) ∧
       (∀ (I : Type u) [LinearOrder I] [Nonempty I], E.obj I = (FL.limit I).obj) ∧
       (∀ (I : Type u) [LinearOrder I] [Nonempty I],
@@ -956,7 +960,7 @@ theorem infra_83_pairMS3_joint :
   exact ⟨c, hc, hcoh, hY, FX, η, _, ηYL,
     Hull83.tpPresentationB hc hcoh (by norm_num)
       ((psiM P.E Pr.n).comp ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))))
-      hL (LS83.pairLangM3_functions_le P.E Pr.n), dX, hη, fun I _ _ => rfl,
+      hL (LS83.pairLangM3_functions_le P.E Pr.n), dX, hθ, hρ, hη, fun I _ _ => rfl,
     fun I _ _ => ⟨η.limMap_strong I, ηYL.limMap_strong I⟩,
     fun f => ⟨η.limMap_natural f, ηYL.limMap_natural f⟩, hdX,
     infra_83_XH_colimit_data P Pr hc hcoh hY hθ hρ FX η hη dX hdX,
@@ -984,7 +988,7 @@ theorem infra_83_XH_sort :
       (∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Strong (η.limMap I)) ∧
       (∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (dX k a)) = (Hull83.witB hc k).v (a, 0)) ∧
       ColimitData83 P FX dX := by
-  obtain ⟨c, hc, hcoh, hY, FX, η, FL, ηYL, E, dX, hη, -, hstr, -, hd, hXc, -, -⟩ :=
+  obtain ⟨c, hc, hcoh, hY, FX, η, FL, ηYL, E, dX, -, -, hη, -, hstr, -, hd, hXc, -, -⟩ :=
     infra_83_pairMS3_joint P Pr
   exact ⟨c, hc, hcoh, hY, FX, η, dX, hη, fun I _ _ => (hstr I).1, hd, hXc⟩
 
@@ -1026,7 +1030,7 @@ theorem infra_83_pair_values (P : SingleModelData K)
             (∀ b, onY (eY I hI b) = eY J hJ (EM83.gEmMap (F := FY) f b)) ∧
             (∀ x, onY (incl I hI x) = incl J hJ (onX x)) ∧
             ∀ i, onY (eY I hI (b I i)) = eY J hJ (b J i) := by
-  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, -, hE, hstr, hnat, -, hXb, hYb, -⟩ :=
+  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, -, -, -, hE, hstr, hnat, -, hXb, hYb, -⟩ :=
     infra_83_pairMS3_joint P Pr
   unfold ColimitData83 at hXb hYb
   obtain ⟨chX, hX', hidX, hcompX, mX, hvX, hmX, -, -, -, gX, -, -, -, hcX⟩ := hXb
