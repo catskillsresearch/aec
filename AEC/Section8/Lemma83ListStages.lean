@@ -245,15 +245,261 @@ theorem infra_83_stage3_G (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
       ext y; exact sj.hsq y
     rw [← h1, ← h2, hs]
 
-/-- **(3g) The actual tuple and the retained retractions (open).** Paper: "The specified positions
-match those representing an actual tuple `u_* ∈ Y` and its images under the corresponding actual
-retractions. ... The host-order embedding identifies `u` with `u_*` and embeds `X_H` into `X`. ... The
-images of `u_*` under the `λ` selected actual retractions belong to the embedded `X_H`, because their
-representing positions were included in the partial matching." The tuple `u_*` is read off the matched
-positions (`mark_u`: its first part is the sample mark; `read`: `gY (d s) = F(u_* s)`, the entries of
-the piece's tested list sit at supports of at most `n + 2` indices, whose matches are the `g`-values of
-the hull match), and for the `#I` retained retractions the images of `u_*` lie at matched `X`-chart
-positions, hence in `gY[X_I]` by the square. -/
+/-- **(3g.6) `gY` on an element of bounded support is the hull match (proved).** Paper: "The
+specified positions match those representing an actual tuple `u_*`". If the image `j y` of `y ∈ Y_u`
+in `Y_I` is `eY(canon_s x')` for a support `s` of at most `n + 2` indices, then `gY y = F(e_L)(ψY y)`
+`= F(e_L ∘ JLinj_s)(ε_s (yHull x')) = F(κ^L_s)(ε_s (yHull x')) = g (m_s (yHull x'))`
+(`Stage3GData83.gY_eq`, `ψY_canon`, `Stage3jData83.hposL`, `infra_83_kapL_val`). -/
+theorem infra_83_stage3_gY_hull (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (D : ℕ → Set I)
+    (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) (G : Stage3GData83 T n sd I hI D Piece s1 s2 sj)
+    (σ : OCol83.Idx I) (hσ : σ.1.card ≤ n + 2)
+    (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier)
+    (y : ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier)
+    (hy : s1.j.onVertex PUnit.unit y = T.eY I hI PUnit.unit
+      (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon σ x')) :
+    G.gY y = sd.g (s2.m (smallSup83 n σ hσ) (yHull83 P Pr T.hc T.hcoh T.hY _ x')) := by
+  rw [G.gY_eq, G.ψY_canon σ x' y hy]
+  have h1 := congrArg (fun φ => φ ((T.lcol.ch σ.1.card.pred).ε
+    (yHull83 P Pr T.hc T.hcoh T.hY _ x'))) (P.E.map_comp (T.JLinj I σ) sj.eL)
+  simp only [Language.Embedding.comp_apply] at h1
+  rw [← h1]
+  have hs : (T.JLinj I σ).trans sj.eL = OrderEmbedding.ofStrictMono
+      (Stage2Data83.kapL T sd s2 (smallSup83 n σ hσ))
+      (infra_83_kapL_strictMono T sd s2 (smallSup83 n σ hσ)) := by
+    ext p
+    exact sj.hposL ⟨⟨σ, hσ⟩, p⟩
+  rw [hs]
+  exact infra_83_kapL_val T sd s2 (smallSup83 n σ hσ) _
+
+/-- **(3g.7) The tested entries have supports of at most `n + 2` indices (proved).** Paper ("Bounded
+horizontal arity": "at each step every entry uses at most a fixed finite number of horizontal
+indices"): an entry `k` of the `n`-th nested list lies in `Piece J` with `|J| ≤ n`, so by
+`PieceSupport83` it is `eY(canon_s x')` with `|s| ≤ |J| + 1 ≤ n + 1`. -/
+theorem infra_83_stage3_entry_support (n : ℕ)
+    (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (D : ℕ → Set I)
+    (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n)
+    (k : nestedList83 D (fun J => (Piece J : Set (Y I hI).model.carrier)) n) :
+    ∃ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 2)
+      (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier),
+      s1.j.onVertex PUnit.unit (s1.d (Sum.inr k)).2 = T.eY I hI PUnit.unit
+        (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon σ x') := by
+  obtain ⟨J, hk⟩ := Set.mem_iUnion.1 k.2
+  obtain ⟨σ, hσ, x', hx'⟩ := hPsup J.1 k.1 hk
+  refine ⟨σ, hσ.trans (by have := J.2.2; omega), x', ?_⟩
+  have h := s1.hjd (Sum.inr k)
+  have h2 : s1.j.onVertex PUnit.unit (s1.d (Sum.inr k)).2 = k.1 :=
+    congrArg Sigma.snd h
+  rw [h2]
+  exact hx'.symm
+
+/-- **(3g.8) The mark part of `d` is the mark-constant class (proved).** The template mark is
+`eY(canon_s (markY piece i))` at every support (`Template83Data.hmk`), and `j` carries the mark part
+`m` of `d` to the template mark (`hjd`, `hdm`). -/
+theorem infra_83_stage3_mark_support (n : ℕ)
+    (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (D : ℕ → Set I)
+    (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (a : ULift.{u} (Fin Pr.n))
+    (σ : OCol83.Idx I) :
+    s1.j.onVertex PUnit.unit (s1.d (Sum.inl a)).2 = T.eY I hI PUnit.unit
+      (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon σ
+        (pairMS2_markY P Pr T.c T.hc T.hcoh T.hY _ a.down)) := by
+  have h := s1.hjd (Sum.inl a)
+  have h2 : s1.j.onVertex PUnit.unit (s1.d (Sum.inl a)).2 = (mk I hI a.down).2 :=
+    congrArg Sigma.snd h
+  rw [h2, T.hmk I hI a.down σ]
+
+/-- **The `Y`-hull class of a mark constant is the mark constant of the `L`-hull (proved).** -/
+theorem infra_83_yHull_mark (k : ℕ) (i : Fin Pr.n) :
+    yHull83 P Pr T.hc T.hcoh T.hY k (pairMS2_markY P Pr T.c T.hc T.hcoh T.hY k i) =
+      Structure.funMap (L := LS83.pairLangM3 P.E Pr.n)
+        ((psiM P.E Pr.n).onFunction (Sum.inr (Sum.inr ⟨⟨i⟩, rfl⟩) :
+          (LS83.pairLangM2 P.E Pr.n).Functions 0)) (Fin.elim0 :
+            Fin 0 → Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v) := by
+  apply Hull83.hullVal_injective
+  rw [hullVal_yHull83]
+  show _ = Term.realize _ (Term.func _ _)
+  simp only [Term.realize]
+  have h0 : ∀ (f : Fin 0 → (LS83.pairLangM3 P.E Pr.n).Term (Fin (k + 1) × Fin 3)),
+      (fun i : Fin 0 => Term.realize (Hull83.witB T.hc k).v (f i)) = Fin.elim0 :=
+    fun f => funext fun i => i.elim0
+  rw [h0]
+  unfold yPieceVal83 pairMS2_markY
+  unfold Hull83.subHullEmb
+  show @Term.realize _ _ ((psiM P.E Pr.n).reduct _) _ _ (Term.func _ Fin.elim0) = _
+  show @Structure.funMap (LS83.pairLangM2 P.E Pr.n) _ ((psiM P.E Pr.n).reduct _) _ _ _ = _
+  show @Structure.funMap (LS83.pairLangM3 P.E Pr.n) _ _ _ _ (fun i => _) = _
+  congr 1
+  funext i
+  exact i.elim0
+
+/-- **(3g.9) The hull match reads the template mark as the sample mark (proved).** Paper ("The mixed
+stationary prescription first shows that the mark in `Y_H` realizes `p_{X_H}`"): the mark constant of
+the `Y`-piece goes under the full-language hull match `m_s` to the mark constant of the sample, which
+is `F ∘ markY` (`SampleData83.mark_val`, "Expand a sample by ... the mark"). -/
+theorem infra_83_mark_hull_val (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
+    (σ : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n}) (i : Fin Pr.n) :
+    sd.g (s2.m σ (yHull83 P Pr T.hc T.hcoh T.hY _
+      (pairMS2_markY P Pr T.c T.hc T.hcoh T.hY σ.1.card.pred i))) = sd.F (markY sd.M i) := by
+  rw [infra_83_yHull_mark, (s2.m σ).map_fun]
+  refine Eq.trans (congrArg sd.g ?_) (sd.mark_val i)
+  show @Structure.funMap (LS83.pairLangM3 P.E Pr.n) _ _ _ _ _ = @Structure.funMap (LS83.pairLangM3 P.E Pr.n) _ _ _ _ _
+  congr 1
+  funext j
+  exact j.elim0
+
+/-- **(3g.10) The mark part of `d` is read by `gY` as the sample mark (proved).** Paper ("The mixed
+stationary prescription first shows that the mark in `Y_H` realizes `p_{X_H}`"): `j (m a)` is the
+template mark, i.e. the class of the mark constant at the support `{i₀}` (`infra_83_stage3_mark_support`),
+which `gY` reads as `g (m_{i₀} (yHull ·))` (`infra_83_stage3_gY_hull`) `= F (markY M a)`
+(`infra_83_mark_hull_val`). -/
+theorem infra_83_stage3_mark_read (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
+    (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
+    (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
+    (hPS : ∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI).model) (Piece J).subtype)
+    (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) (G : Stage3GData83 T n sd I hI D Piece s1 s2 sj) (a : ULift.{u} (Fin Pr.n)) :
+    G.gY (s1.d (Sum.inl a)).2 = sd.F (markY sd.M a.down) := by
+  let i0 : I := Classical.arbitrary I
+  let σ : OCol83.Idx I := ⟨{i0}, Finset.singleton_nonempty i0⟩
+  have hσ : σ.1.card ≤ n + 2 := by simp [σ]
+  rw [infra_83_stage3_gY_hull T n sd I hI D Piece s1 s2 sj G σ hσ _ _
+    (infra_83_stage3_mark_support T n I hI D Piece s1 a σ)]
+  exact infra_83_mark_hull_val T n sd I s2 (smallSup83 n σ hσ) a.down
+
+/-- **(3g.11) Every tested entry has a bounded support (proved).** The mark part (`hmk`) and the
+nested-list entries (`PieceSupport83`): `j (d s)` is `eY(canon_σ x')` for a support `σ` of at most
+`n + 2` indices. -/
+theorem infra_83_stage3_d_support (n : ℕ) (I : Type u) [LinearOrder I] [Nonempty I]
+    (hI : #I ∈ P.eligible) (D : ℕ → Set I)
+    (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n)
+    (s : ULift.{u} (Fin Pr.n) ⊕ nestedList83 D (fun J => (Piece J : Set (Y I hI).model.carrier)) n) :
+    ∃ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 2)
+      (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier),
+      s1.j.onVertex PUnit.unit (s1.d s).2 = T.eY I hI PUnit.unit
+        (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon σ x') := by
+  rcases s with a | k
+  · let i0 : I := Classical.arbitrary I
+    let σ : OCol83.Idx I := ⟨{i0}, Finset.singleton_nonempty i0⟩
+    exact ⟨σ, by simp [σ], _, infra_83_stage3_mark_support T n I hI D Piece s1 a σ⟩
+  · exact infra_83_stage3_entry_support T n I hI D Piece hPsup s1 k
+
+/-- **(3g.12) The `Y`-hull image lies in `F[M.Y]` (open).** Paper ("Y_H ≃ F(Z_H)", "`Y` inside `L`"):
+the hull match sends every element of the `Y`-piece `Y_σ` (a term of the `Y`-language in the
+`Y`-coordinates `(a, 1)`) to a point of `N` whose `g`-image is in `F[M.Y]`: the `Y`-coordinates are
+`Y`-chart points (`hθ`, `chart_Y`), hence in `F[M.Y]`, and `F[M.Y]` is closed under the `Y`-language
+(`SampleData83.Y_closed`). Plan: `infra_83_hull_image_closed` with `L = pairLangM2`, `T = g⁻¹[F[M.Y]]`,
+generators `(a, 1) ↦ m(gen)`; needs the `pairLangM2`-compatibility of `yHull83` (`hullVal_yHull83`,
+`hullVal_subToHull`, `hullEmb.map_fun`) and that `m_σ` maps the `Y`-coordinate generators `(a,1)` to
+chart-`Y` points (`gen`, `hθ`, `chartYM_emb`). -/
+theorem infra_83_hull_range (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
+    (σ : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n})
+    (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier) :
+    sd.g (s2.m σ (yHull83 P Pr T.hc T.hcoh T.hY _ x')) ∈ Set.range sd.F := by
+  sorry
+
+/-- **(3g.13) The retained retractions (open).** Paper: "The images of `u_*` under the `λ` selected
+actual retractions belong to the embedded `X_H`, because their representing positions were included
+in the partial matching." Positions: the retraction code `i_a` of `a ∈ I` is the code at the
+`X`-chart position `base (e a) 0` (`code_bij`, `chart_X`), `a ↦ i_a` injective (`base_inj`). For
+`a ∉ σ` (`|σ| ≤ n + 2`, so `|σ ∪ {a}| ≤ arity83 n`) and `u = u_*` read from `y` with `j y = eY(canon_σ x')`
+(`gY y = F u`): `F(incl(retr_{i_a} u)) = G (code i_a) (F u) = g (ret (g⁻¹ code, m_σ (yHull x')))
+= g (m_{σ∪a} (ret(x_a, yHull x')))` (`ret_eval`, `kapL_val`), an `L`-hull element all of whose
+representing positions (`lRepFun`, `L_rep`) lie in the `X`-chart part `JLX` (the retraction lands in
+`F[M.X] = F(emb)[F(J)]`, `X_inter`/`X_lab`), so it is `gY` of a point of `X_I`
+(`ψY_canon`, `Stage3jData83.hιε`, `X_square`). -/
+theorem infra_83_ret_core (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
+    (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
+    (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
+    (hPS : ∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI).model) (Piece J).subtype)
+    (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) (G : Stage3GData83 T n sd I hI D Piece s1 s2 sj) :
+    ∃ iA : I → sd.R.index, Function.Injective iA ∧
+      ∀ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 2)
+        (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier) (a : I), a ∉ σ.1 →
+        ∀ (y : ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier)
+          (u : ((P.scheme.asSystem sd.M.hμ sd.M.Y).obj PUnit.unit).carrier),
+          s1.j.onVertex PUnit.unit y = T.eY I hI PUnit.unit
+            (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon σ x') →
+          G.gY y = sd.F u →
+          ∃ yX, sd.F (sd.M.incl.onVertex PUnit.unit
+            ((sd.R.retr (iA a)).onVertex PUnit.unit u)) =
+            G.gY (s1.inclu.onVertex PUnit.unit yX) := by
+  sorry
+
+/-- **(3g.14) Many indices avoid all the supports of the tested entries (proved).** A family of fewer
+than `#I` finite supports in an infinite `I` of size above `ℵ₀` leaves `#I` indices free (cardinal
+arithmetic: `#(⋃ σ) ≤ #ι · ℵ₀ < #I`). -/
+theorem infra_83_ret_avoid {I ι : Type u} (hI : ℵ₀ < #I) (hι : #ι < #I) (σ : ι → Finset I) :
+    ∃ A : Set I, #A = #I ∧ ∀ s, ∀ a ∈ A, a ∉ σ s := by
+  classical
+  haveI : Infinite I := Cardinal.infinite_iff.2 hI.le
+  let E : Set I := ⋃ s, (σ s : Set I)
+  have hE : #E < #I := by
+    have h1 : #E ≤ #ι * ⨆ s, #(σ s : Set I) := Cardinal.mk_iUnion_le _
+    have h2 : (⨆ s, #(σ s : Set I)) ≤ ℵ₀ :=
+      ciSup_le' fun s => (Cardinal.lt_aleph0_of_finite _).le
+    have h3 : #ι * ℵ₀ ≤ max (max #ι ℵ₀) ℵ₀ := Cardinal.mul_le_max _ _
+    exact lt_of_le_of_lt (h1.trans (mul_le_mul' le_rfl h2) |>.trans h3)
+      (max_lt (max_lt hι hI) hI)
+  refine ⟨Eᶜ, Cardinal.mk_compl_of_infinite E hE, fun s a ha has => ha ?_⟩
+  exact Set.mem_iUnion.2 ⟨s, has⟩
+
+/-- **(3g.15) The retained retractions of `u_*` land in `X_I` (proved from 3g.11-3g.14).** -/
+theorem infra_83_stage3_ret_X (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
+    (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
+    (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
+    (hPS : ∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI).model) (Piece J).subtype)
+    (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) (G : Stage3GData83 T n sd I hI D Piece s1 s2 sj)
+    (ustar : ULift.{u} (Fin Pr.n) ⊕
+        nestedList83 D (fun J => (Piece J : Set (Y I hI).model.carrier)) n →
+      ((P.scheme.asSystem sd.M.hμ sd.M.Y).obj PUnit.unit).carrier)
+    (hread : ∀ s, G.gY (s1.d s).2 = sd.F (ustar s)) :
+    ∃ Ret : Set sd.R.index, #I ≤ #Ret ∧ ∀ i ∈ Ret, ∀ s, ∃ y,
+      sd.F (sd.M.incl.onVertex PUnit.unit ((sd.R.retr i).onVertex PUnit.unit (ustar s))) =
+        G.gY (s1.inclu.onVertex PUnit.unit y) := by
+  obtain ⟨iA, hiA, hcore⟩ := infra_83_ret_core T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup
+    s1 s2 sj G
+  choose σ hσ x' hx' using fun s => infra_83_stage3_d_support T n I hI D Piece hPsup s1 s
+  obtain ⟨hcard, -, -⟩ := infra_83_nested_lists (P.aleph0_lt hI) (P.ls_lt hI) D hDm hDc hDk
+    (fun J => (Piece J : Set (Y I hI).model.carrier)) hPk
+  have hι : #(ULift.{u} (Fin Pr.n) ⊕
+      nestedList83 D (fun J => (Piece J : Set (Y I hI).model.carrier)) n) < #I := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (P.aleph0_le hI)
+      ((Cardinal.lt_aleph0_of_finite _).trans_le (P.aleph0_le hI)) (hcard n)
+  obtain ⟨A, hA, hAσ⟩ := infra_83_ret_avoid (P.aleph0_lt hI) hι (fun s => (σ s).1)
+  refine ⟨iA '' A, ?_, ?_⟩
+  · rw [Cardinal.mk_image_eq hiA, hA]
+  · rintro _ ⟨a, ha, rfl⟩ s
+    exact hcore (σ s) (hσ s) (x' s) a (hAσ s a ha) _ _ (hx' s) (hread s)
+
+/-- **(3g) The actual tuple and the retained retractions (proved from 3g.9-3g.15; two open stubs
+remain: `infra_83_hull_range`, `infra_83_ret_core`).** Paper: "The specified positions match those
+representing an actual tuple `u_* ∈ Y` and its images under the corresponding actual retractions. ...
+The host-order embedding identifies `u` with `u_*` and embeds `X_H` into `X`. ... The images of `u_*`
+under the `λ` selected actual retractions belong to the embedded `X_H`, because their representing
+positions were included in the partial matching." `u_*` is read off `gY (d s)` (range from
+`infra_83_hull_range` through `infra_83_stage3_gY_hull`); its mark part is the sample mark
+(`infra_83_stage3_mark_read`, `F` injective). -/
 theorem infra_83_stage3_U (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
     (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
@@ -271,7 +517,18 @@ theorem infra_83_stage3_U (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
       ∃ Ret : Set sd.R.index, #I ≤ #Ret ∧ ∀ i ∈ Ret, ∀ s, ∃ y,
         sd.F (sd.M.incl.onVertex PUnit.unit ((sd.R.retr i).onVertex PUnit.unit (ustar s))) =
           G.gY (s1.inclu.onVertex PUnit.unit y) := by
-  sorry
+  have hrange : ∀ s, ∃ u, G.gY (s1.d s).2 = sd.F u := by
+    intro s
+    obtain ⟨σ, hσ, x', hx'⟩ := infra_83_stage3_d_support T n I hI D Piece hPsup s1 s
+    exact ⟨_, (infra_83_stage3_gY_hull T n sd I hI D Piece s1 s2 sj G σ hσ x' _ hx').trans
+      (infra_83_hull_range T n sd I s2 (smallSup83 n σ hσ) x').choose_spec.symm⟩
+  choose ustar hread using hrange
+  refine ⟨ustar, hread, fun a => ?_, ?_⟩
+  · apply sd.F_inj
+    rw [← hread, infra_83_stage3_mark_read T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup
+      s1 s2 sj G a]
+  · exact infra_83_stage3_ret_X T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup s1 s2 sj G
+      ustar hread
 
 /-- **Stage 3 (proved from the stubs).** Paper (proof of Lemma 8.3, "Bounded horizontal arity"): "The specified
 positions match those representing an actual tuple `u_* ∈ Y` and its images under the corresponding

@@ -802,6 +802,13 @@
   "infra_83_template_mark_hmk",
   "infra_83_stage3j_hposL",
   "infra_83_stage3_psiY_canon",
-  "infra_83_kapL_val"
+  "infra_83_kapL_val",
+  "infra_83_stage3_gY_hull",
+  "infra_83_stage3_entry_support",
+  "infra_83_stage3_mark_support",
+  "infra_83_mark_hull_val",
+  "infra_83_stage3_mark_read",
+  "infra_83_stage3_d_support",
+  "infra_83_ret_avoid"
  ]
 }
