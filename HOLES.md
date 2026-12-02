@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T19:57:22Z  
-**`sorry` tokens in `AEC/`:** 42 · 11 open · 52 blocked · 808 done + 24 provisional · 0 retired · 895 nodes.
+**Updated:** 2026-12-02T19:58:27Z  
+**`sorry` tokens in `AEC/`:** 41 · 11 open · 51 blocked · 809 done + 24 provisional · 0 retired · 895 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_L_hull_eq_chart` | open | done |
+| `infra_83_L_chart_at` | blocked | open |
+| `infra_83_L_coord_pts` | open | done |
 
 ## Open now
 
@@ -34,7 +35,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_L_coord_pts` | infra | Lemma 8.3, stage 3, sub-plan 3d.3a: the coordinates (a,2) of the L-hull are chart points, strictly increasing in the chart order | `AEC/Section8/Lemma83Stage3L.lean` |  |
+| `infra_83_L_chart_at` | infra | Lemma 8.3, stage 3, sub-plan 3d.3b: chart of one L-piece, L_k = F(H_k) with the chart facts | `AEC/Section8/Lemma83Stage3L.lean` |  |
 
 ## Paper results
 
@@ -661,12 +662,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_JZ_colors` | infra | Lemma 8.3 proof: coherent type colors of two-sort skeleton bundles (J-skeleton in X, Z-skeleton copy in Y) in LS-expanded samples |  |
 | done | `infra_83_JZ_template` | infra | Lemma 8.3 proof: X → Y template from the two-sort skeleton colors (F_X = hulls of J-coordinates, F_Y = hulls of J,Z-coordinates; presentation of K with values F_Y(I); strong natural F_X(I) → F_Y(I)) |  |
 | done | `infra_83_J_colors` | infra | Lemma 8.3 proof: coherent type colors of the J-skeleton sequences in LS-expanded samples (one-sort bundles, arbitrarily large homogeneous LS-closed samples) |  |
-| blocked | `infra_83_L_chart_at` | infra | Lemma 8.3, stage 3, sub-plan 3d.3b: chart of one L-piece, L_k = F(H_k) with the chart facts | `infra_83_L_coord_pts` |
+| open | `infra_83_L_chart_at` | infra | Lemma 8.3, stage 3, sub-plan 3d.3b: chart of one L-piece, L_k = F(H_k) with the chart facts |  |
 | blocked | `infra_83_L_chart_functor` | infra | Lemma 8.3, stage 3, sub-plan 3d.5: the L-chart embeddings are functorial and fix the coordinates | `infra_83_L_chart_natural`, `infra_83_L_coord` |
 | blocked | `infra_83_L_chart_natural` | infra | Lemma 8.3, stage 3, sub-plan 3d.4: the L-piece maps are F of order embeddings of the charts | `infra_83_L_chart_at` |
 | blocked | `infra_83_L_colimit_data` | infra | Lemma 8.3, stage 3, sub-plan 3d: colimit data (charts L_k = F(H^L_k), functorial orders, colimit L(I) = F(J_H + W_H)) for the full-language L-pieces, coordinates (a, 2) | `infra_83_L_chart_functor`, `infra_83_L_coord` |
 | blocked | `infra_83_L_coord` | infra | Lemma 8.3, stage 3, sub-plan 3d.3: charts of all L-pieces (choose over infra_83_L_chart_at) | `infra_83_L_chart_at` |
-| open | `infra_83_L_coord_pts` | infra | Lemma 8.3, stage 3, sub-plan 3d.3a: the coordinates (a,2) of the L-hull are chart points, strictly increasing in the chart order |  |
+| done | `infra_83_L_coord_pts` | infra | Lemma 8.3, stage 3, sub-plan 3d.3a: the coordinates (a,2) of the L-hull are chart points, strictly increasing in the chart order |  |
 | done | `infra_83_L_hull_eq_chart` | infra | Lemma 8.3, stage 3, sub-plan 3d.2: a full-language-closed set containing an L-chart point is E of its chart (set level) |  |
 | done | `infra_83_S3_demand_saturated` | infra | Lemma 8.3: from the stage-0 demand, a sample above lambda whose J and strip W are lambda-order-saturated |  |
 | done | `infra_83_XH_F_pieces` | infra | Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps |  |

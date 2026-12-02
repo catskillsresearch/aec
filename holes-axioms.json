@@ -1615,7 +1615,6 @@
   ],
   "infra_83_L_coord_pts": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3486,7 +3485,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T19:57:22Z",
+ "generated": "2026-12-02T19:58:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

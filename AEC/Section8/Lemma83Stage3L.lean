@@ -72,6 +72,35 @@ theorem infra_83_L_hull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u
   rw [hX, Set.inter_univ] at h1
   exact h1
 
+/-- The `L`-chart predicate of a hull is that of its value in the ambient structure. -/
+theorem chartLM_hull (E : OrderPresentation K) (n : ℕ) {M : Type u}
+    [(LS83.pairLangM3 E n).Structure M] {ι : Type} (v : ι → M)
+    (x : Hull83.Hull (L := LS83.pairLangM3 E n) v) :
+    chartLM E n x ↔ chartLM E n (Hull83.hullVal v x) :=
+  ((Hull83.hullEmb (L := LS83.pairLangM3 E n) v).map_rel
+    (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩) : (LS83.pairLangM3 E n).Relations 1) ![x]).symm.trans
+    (iff_of_eq (by
+      show Structure.RelMap _ (fun i => Hull83.hullVal v (![x] i)) =
+        Structure.RelMap _ ![Hull83.hullVal v x]
+      congr 1
+      funext i
+      fin_cases i
+      rfl))
+
+/-- The `L`-chart order of a hull is that of the values in the ambient structure. -/
+theorem chartLtLM_hull (E : OrderPresentation K) (n : ℕ) {M : Type u}
+    [(LS83.pairLangM3 E n).Structure M] {ι : Type} (v : ι → M)
+    (x y : Hull83.Hull (L := LS83.pairLangM3 E n) v) :
+    chartLtLM E n x y ↔ chartLtLM E n (Hull83.hullVal v x) (Hull83.hullVal v y) :=
+  ((Hull83.hullEmb (L := LS83.pairLangM3 E n) v).map_rel
+    (Sum.inr (Sum.inr ⟨⟨2⟩, rfl⟩) : (LS83.pairLangM3 E n).Relations 2) ![x, y]).symm.trans
+    (iff_of_eq (by
+      show Structure.RelMap _ (fun i => Hull83.hullVal v (![x, y] i)) =
+        Structure.RelMap _ ![Hull83.hullVal v x, Hull83.hullVal v y]
+      congr 1
+      funext i
+      fin_cases i <;> rfl))
+
 section LPieces
 variable (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
   {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m}
@@ -135,7 +164,11 @@ theorem infra_83_L_coord_pts
     ∀ a b : Fin (k + 1), a < b → chartLtLM P.E Pr.n
       (lCoordH P Pr hc k a)
       (lCoordH P Pr hc k b) := by
-  sorry
+  refine ⟨fun a => ?_, fun a b hab => ?_⟩
+  · refine (chartLM_hull _ _ _ _).2 ?_
+    exact (thetaM_two _ _ _).1 (Hull83.witB_realize hc hθ k a 2)
+  · refine (chartLtLM_hull _ _ _ _ _).2 ?_
+    exact (rhoM_two _ _ _ _).1 (Hull83.witB_realize2 hc hρ k hab 2)
 
 /-- **(3d.3b) Chart of one `L`-piece (open).** Paper (Lemma 8.3 proof): "`L_H = F(J_H + W_H)`",
 "for each element of a chart choose a representing label and its finite list of positions". The
