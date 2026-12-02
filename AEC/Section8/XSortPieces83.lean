@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.OrderColimit83
+public import AEC.Section8.Lemma83RetGood
 
 @[expose] public section
 
@@ -85,7 +86,70 @@ theorem infra_83_XH_sort_sample_iso (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m
       (emb : J ↪o Jp) (g : (Hull83.witB hc k).M ≃ (P.E.obj Jp).carrier),
       ∀ y, y ∈ xSortSet83 P Pr hc hcoh hY k ↔
         g (yPieceVal83 P Pr hc hcoh hY k y) ∈ Set.range (P.E.map emb) := by
-  sorry
+  obtain ⟨J, Jp, i1, i2, i3, i4, emb, g, hX, hch, hcx, hτf, hτr, hlt, hlab⟩ :=
+    (Hull83.witB hc k).mem.1.2
+  refine ⟨J, Jp, i1, i2, i3, i4, emb, g, fun y => ⟨?_, ?_⟩⟩
+  · rintro ⟨t, ht⟩
+    have key : ∀ t : (LS83.pairLangR P.E).Term
+        {z : ((yPieces83 P Pr hc hcoh hY).obj k).carrier //
+          chartXM (M := (Hull83.witB hc k).M) P.E Pr.n (yPieceVal83 P Pr hc hcoh hY k z)},
+        g (@Term.realize _ (Hull83.witB hc k).M
+          (((psiM P.E Pr.n).comp (chiM P.E Pr.n)).reduct (Hull83.witB hc k).M) _
+          (fun z => yPieceVal83 P Pr hc hcoh hY k z.1) t) ∈ Set.range (P.E.map emb) := by
+      intro t
+      induction t with
+      | var z =>
+        obtain ⟨j, hj⟩ := (hcx _).1 z.2
+        exact ⟨P.E.skeleton j, by
+          show _ = g (yPieceVal83 P Pr hc hcoh hY k z.1)
+          rw [← hj]; exact (P.E.skeleton_natural emb j)⟩
+      | func f ts ih => exact hX f _ ih
+    rw [← ht]; exact key t
+  · intro hy
+    obtain ⟨j0, hj0⟩ : ∃ j, P.E.skeleton (emb j) = g ((Hull83.witB hc k).v (0, 0)) :=
+      (hcx _).1 ((thetaM_zero _ _ _).1 (Hull83.witB_realize hc hθ k 0 0))
+    have hne : Nonempty (Lab83.chart emb (g '' Set.range (@Hull83.hullVal _ _
+        ((psiM P.E Pr.n).reduct _) _ ((Hull83.witB hc k).v ∘
+          Prod.map id (fun i : Fin 2 => i.castSucc))))) := by
+      refine ⟨⟨j0, ?_⟩⟩
+      simp only [Lab83.chart, Set.mem_ofPred_eq]
+      rw [hj0]
+      refine ⟨_, ⟨Quotient.mk _ (FirstOrder.Language.Term.var ((0 : Fin (k + 1)), (0 : Fin 2))),
+        rfl⟩, ?_⟩
+      rfl
+    have hsort := @infra_83_XH_sort_sample _ P.E Pr.n _ _ J Jp i1 i2 i3 i4 emb g
+      (fun T _ hT => hch T hT) _ _ hne
+    have hmem : g (yPieceVal83 P Pr hc hcoh hY k y) ∈
+        g '' Set.range (@Hull83.hullVal _ _ ((psiM P.E Pr.n).reduct _) _ ((Hull83.witB hc k).v ∘
+          Prod.map id (fun i : Fin 2 => i.castSucc))) ∩ Set.range (P.E.map emb) :=
+      ⟨⟨_, ⟨y, rfl⟩, rfl⟩, hy⟩
+    rw [hsort] at hmem
+    obtain ⟨w, hw⟩ := hmem
+    obtain ⟨n, a, p, -, hp⟩ := Lab83.exists_label_value (E := P.E) w
+    have hz : ∀ i, ∃ z : ((yPieces83 P Pr hc hcoh hY).obj k).carrier,
+        g (yPieceVal83 P Pr hc hcoh hY k z) = P.E.skeleton (emb (p i).1) := by
+      intro i
+      obtain ⟨_, ⟨z, rfl⟩, hz⟩ := (p i).2
+      exact ⟨z, hz⟩
+    choose z hz using hz
+    have hzX : ∀ i, chartXM (M := (Hull83.witB hc k).M) P.E Pr.n
+        (yPieceVal83 P Pr hc hcoh hY k (z i)) := fun i =>
+      (hcx _).2 ⟨(p i).1, (hz i).symm⟩
+    refine ⟨Term.func (Sum.inl (Sum.inr a)) (fun i => Term.var ⟨z i, hzX i⟩), ?_⟩
+    apply g.injective
+    have h1 : g (xFun (N := (Hull83.witB hc k).M) P.E Pr.n (Sum.inl (Sum.inr a))
+        (fun i => yPieceVal83 P Pr hc hcoh hY k (z i))) =
+        Lab83.labFun a (fun i => P.E.skeleton (emb (p i).1)) := by
+      refine (hlab a (fun i => yPieceVal83 P Pr hc hcoh hY k (z i)) (fun i => ?_)).trans ?_
+      · rw [hz i]; exact ⟨P.E.skeleton (p i).1, P.E.skeleton_natural emb _⟩
+      · congr 1; funext i; exact hz i
+    have h2 : (P.E.map (Lab83.chartEmb emb _)) w = Lab83.labFun a
+        (fun i => P.E.skeleton (emb (p i).1)) := by
+      rw [← hp, ← Lab83.labFun_map]
+      congr 1; funext i
+      exact P.E.skeleton_natural _ _
+    exact h1.trans (h2.symm.trans hw)
+
 
 /-- **Stub 2 (the `X`-pieces `X'_k` and their inclusion into `Y`).** The `X`-sort parts of the
 `Y`-pieces form piece functor `X'` (strong `τ`-substructures of `Y_k`, restricted piece maps) with

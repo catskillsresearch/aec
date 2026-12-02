@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T15:12:06Z",
+ "updated": "2026-12-02T15:14:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 46,
- "doneCount": 827,
+ "sorryCount": 45,
+ "doneCount": 828,
  "counts": {
   "open": 10,
-  "blocked": 57,
+  "blocked": 56,
   "provisional": 5,
-  "done": 827,
+  "done": 828,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 10,
-  "blocked": 20,
+  "blocked": 19,
   "provisional": 3,
-  "done": 753,
+  "done": 754,
   "retired": 0
  },
  "legend": {
@@ -42,69 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_XH_sort",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_arity_removal",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_pair_template_clauses",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_83_pair_values",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_83_pair_values_small",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_83_template_from_colors",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
    "id": "infra_83_XH_pieces",
-   "from": "open",
-   "to": "blocked"
+   "from": "blocked",
+   "to": "open"
   },
   {
-   "id": "infra_83_XH_coord",
+   "id": "infra_83_XH_sort_sample_iso",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_XH_chart_natural",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_XH_chart_functor",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_XH_F_pieces",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_XH_colimit_data",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_pairMS3_joint",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "nodes": [
@@ -10297,7 +10242,7 @@
    "file": "AEC/Section8/XSortPieces83.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_XH_chart_functor. STUB (Dec 2, X_H redesign step 6). Port of infra_83_pairMS2_X_F_pieces_c to X' (orderPieces83, orderPieces83Hom, infra_83_orderPieces_iso_limit).",
+   "detail": "STUB (Dec 2, X_H redesign step 6). Port of infra_83_pairMS2_X_F_pieces_c to X' (orderPieces83, orderPieces83Hom, infra_83_orderPieces_iso_limit).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10327,7 +10272,7 @@
    "file": "AEC/Section8/XSortPieces83.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_XH_chart_natural. STUB (Dec 2, X_H redesign step 5). Port of infra_83_pairMS2_X_chart_functor_c to X'.",
+   "detail": "STUB (Dec 2, X_H redesign step 5). Port of infra_83_pairMS2_X_chart_functor_c to X'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10357,7 +10302,7 @@
    "file": "AEC/Section8/XSortPieces83.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_XH_coord. STUB (Dec 2, X_H redesign step 4). Port of infra_83_pairMS2_X_chart_natural_c / _skeleton / _orderEmb to X' with charts XChartFacts83: Y-piece maps preserve chart-X points and the chart-X order (Hull83.subLangPieces_rel) and the label functions.",
+   "detail": "STUB (Dec 2, X_H redesign step 4). Port of infra_83_pairMS2_X_chart_natural_c / _skeleton / _orderEmb to X' with charts XChartFacts83: Y-piece maps preserve chart-X points and the chart-X order (Hull83.subLangPieces_rel) and the label functions.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10387,7 +10332,7 @@
    "file": "AEC/Section8/XSortPieces83.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_XH_F_pieces. STUB (Dec 2, X_H redesign step 7). ColimitData83 for X' with coordinates the preimages of the Y-coordinates (a,0): port of infra_83_pairMS2_X_hull_natural_c / infra_83_pairMS2_X_hull_eq_FJ with infra_83_orderPieces_cocone_bij, infra_83_pairMS2_X_limit_of_cocone.",
+   "detail": "STUB (Dec 2, X_H redesign step 7). ColimitData83 for X' with coordinates the preimages of the Y-coordinates (a,0): port of infra_83_pairMS2_X_hull_natural_c / infra_83_pairMS2_X_hull_eq_FJ with infra_83_orderPieces_cocone_bij, infra_83_pairMS2_X_limit_of_cocone.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10417,7 +10362,7 @@
    "file": "AEC/Section8/XSortPieces83.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_XH_pieces. STUB (Dec 2, X_H redesign step 3). Chart eps'_k : X'_k = F(H'_k), H'_k the X-chart of the Y-hull; coordinates (a,0) go to increasing skeleton points; skeleton points are exactly the chart-X points; skeleton order = chart-X order; label functions are F's (XChartFacts83). Port of pairMS2_X_coord_of with the sort piece in place of the X-hull of the J-coordinates; the iso comes from the X-sample iso E.map emb through infra_83_XH_sort_sample_iso.",
+   "detail": "STUB (Dec 2, X_H redesign step 3). Chart eps'_k : X'_k = F(H'_k), H'_k the X-chart of the Y-hull; coordinates (a,0) go to increasing skeleton points; skeleton points are exactly the chart-X points; skeleton order = chart-X order; label functions are F's (XChartFacts83). Port of pairMS2_X_coord_of with the sort piece in place of the X-hull of the J-coordinates; the iso comes from the X-sample iso E.map emb through infra_83_XH_sort_sample_iso.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10445,9 +10390,9 @@
    "label": "Lemma 8.3: the X-sort pieces X'_k of the Y-pieces with strong natural inclusion into Y",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_XH_sort_sample_iso. STUB (Dec 2, X_H redesign step 2). X'_k = sub-tau-structure of Y_k on xSortSet83 k (K.Mem via infra_83_XH_sort_sample_iso: X'_k = F(chart) in the sample; strong in Y_k by coherence with the strong embedding into the sample), maps = restricted Y-piece maps (they preserve the X-language and the chart-X points, Hull83.subLangPieces_rel). Output: FX : FinPieces, eta : PiecesHom FX Y with range = sort set. Replaces the X-hull of the J-coordinates (too small).",
+   "detail": "STUB (Dec 2, X_H redesign step 2). X'_k = sub-tau-structure of Y_k on xSortSet83 k (K.Mem via infra_83_XH_sort_sample_iso: X'_k = F(chart) in the sample; strong in Y_k by coherence with the strong embedding into the sample), maps = restricted Y-piece maps (they preserve the X-language and the chart-X points, Hull83.subLangPieces_rel). Output: FX : FinPieces, eta : PiecesHom FX Y with range = sort set. Replaces the X-hull of the J-coordinates (too small).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10459,9 +10404,7 @@
    "deps": [
     "infra_83_XH_sort_sample_iso"
    ],
-   "blockers": [
-    "infra_83_XH_sort_sample_iso"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -10477,7 +10420,7 @@
    "file": "AEC/Section8/Lemma83RetGood.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_pairMS3_joint. Dec 2 (X_H redesign, corrected construction): the Y-pieces' X-copy is not related to the Z-chart through e0, so X' is NOT built from the Y chart functor; it is the X-sort set of the Y-piece (X-language closure of its chart-X points), a tau-substructure of Y_k with chart J'_k = X-chart of the Y-hull (infra_83_XH_sort_sample / _pieces). Decomposition: infra_83_XH_sort_sample_iso -> _pieces -> _coord -> _chart_natural -> _chart_functor -> _F_pieces -> _colimit_data -> infra_83_pairMS3_joint -> this node; then re-point infra_83_pair_values / _small / pair_template_clauses and the hS piece-match data. | Open (cycle 154 plan). | Cycle 156: piece level done (infra_83_XH_sort_sample, infra_83_XH_sort_pieces). Remaining: transport to the template values (limits over finite subsets of H) as an X_H object with X_H = F(J_H), J_H := X-chart of the Y_H hull, natural in H, and use it in place of the X-language hull X_I. | Cycles 195-206 (template-side piece toolkit, all proved): piece objects X' <= Y_u <= Y_I holding a small tuple with a preimage d (infra_83_piece_object, infra_83_piece_with_tuple, infra_83_mark_positions); and piece clauses from ONE pair-language match mN : Y_u -> N (infra_83_piece_clauses_of_match, from infra_83_tau_embedding_of_reading, infra_83_gY_strong_of_FZ, infra_83_hull_image_closed, infra_83_piece_XH_of_chart, infra_83_piece_meet, infra_83_L0_reading_transport; marks infra_83_piece_mark_reading; expansion to scheme values infra_83_expansion_transport). Remaining inputs for one bounded c: (i) the pair-language match mN of the hull piece of X_I + c into an admitted sample (this needs the type of c over ALL of X_I: X_I-entries have unbounded width, so this is where infra_83_arity_removal enters); (ii) Y_u = F(Z_u) via a strong psiY with g o mN = F(eZ) o psiY; (iii) the X-chart of the matched piece lying in g(mN[X_I]); (iv) the Y-copy closure (hv, hT) and the link of RetSampleLike's F to YSampleLike's e0. | Cycles 216-226: Y-link (retSample_Y_link), piece = F(Z_u) (piece_of_suborder/support/finite_support/FZ_piece_for_list), X-chart reduced to chart points (chart_sub_of_points, piece_meet_of_chart ad6396e). Open: hpts (chart points in e0[J0]) and the pair-language match mN of the hull piece. | Dec 2 analysis (AVA-9, no Lean written): the template-side X_I of infra_83_pairMS2_joint is the X-language hull of the J-COORDINATES only, but the paper's X_H is the X-sort part of the whole Y_H hull (chart sort J_H = X-chart points of the hull), which contains the retraction images r_i(u) needed for (7) and for the hS count clause (r_i(h d) in toA[X_I]). In samples X-sort ∩ (Y-hull T) = F(chart T) = X-language hull of the chart-X points of T (infra_83_XH_sort_sample), and chart-X points are L-atomic (chartXM), so the fix is FX' := X-language hull of the chartXM points of the Y-hull pieces (NOT the hull of the J-coordinates), with FX' -> FY strong natural and FX'(I) ~ F(J'_I) natural (re-do of infra_83_pairMS2_X_hull_natural_c / PieceChart / OCol83 for that generator set). Obstacle: the Hull83 API indexes generators by ι : Type (countable), the chart points of a hull piece form a Type u family, so the hull API needs a universe-polymorphic generator index first. Everything downstream of pairMS2_joint (pair_template_clauses, pair_values_small, PieceMatch hS data) then re-targets FX'. Also: infra_83_template_from_colors / hull_extraction only ask for 'L_H = F(J_H+W_H)', which no consumer in the Lean chain (hS of full_single_of_template_list_piece_data, Lemma83Conclusion) uses; if the redesign above lands these two nodes are candidates for deletion as obsolete.",
+   "detail": "Dec 2 (X_H redesign, corrected construction): the Y-pieces' X-copy is not related to the Z-chart through e0, so X' is NOT built from the Y chart functor; it is the X-sort set of the Y-piece (X-language closure of its chart-X points), a tau-substructure of Y_k with chart J'_k = X-chart of the Y-hull (infra_83_XH_sort_sample / _pieces). Decomposition: infra_83_XH_sort_sample_iso -> _pieces -> _coord -> _chart_natural -> _chart_functor -> _F_pieces -> _colimit_data -> infra_83_pairMS3_joint -> this node; then re-point infra_83_pair_values / _small / pair_template_clauses and the hS piece-match data. | Open (cycle 154 plan). | Cycle 156: piece level done (infra_83_XH_sort_sample, infra_83_XH_sort_pieces). Remaining: transport to the template values (limits over finite subsets of H) as an X_H object with X_H = F(J_H), J_H := X-chart of the Y_H hull, natural in H, and use it in place of the X-language hull X_I. | Cycles 195-206 (template-side piece toolkit, all proved): piece objects X' <= Y_u <= Y_I holding a small tuple with a preimage d (infra_83_piece_object, infra_83_piece_with_tuple, infra_83_mark_positions); and piece clauses from ONE pair-language match mN : Y_u -> N (infra_83_piece_clauses_of_match, from infra_83_tau_embedding_of_reading, infra_83_gY_strong_of_FZ, infra_83_hull_image_closed, infra_83_piece_XH_of_chart, infra_83_piece_meet, infra_83_L0_reading_transport; marks infra_83_piece_mark_reading; expansion to scheme values infra_83_expansion_transport). Remaining inputs for one bounded c: (i) the pair-language match mN of the hull piece of X_I + c into an admitted sample (this needs the type of c over ALL of X_I: X_I-entries have unbounded width, so this is where infra_83_arity_removal enters); (ii) Y_u = F(Z_u) via a strong psiY with g o mN = F(eZ) o psiY; (iii) the X-chart of the matched piece lying in g(mN[X_I]); (iv) the Y-copy closure (hv, hT) and the link of RetSampleLike's F to YSampleLike's e0. | Cycles 216-226: Y-link (retSample_Y_link), piece = F(Z_u) (piece_of_suborder/support/finite_support/FZ_piece_for_list), X-chart reduced to chart points (chart_sub_of_points, piece_meet_of_chart ad6396e). Open: hpts (chart points in e0[J0]) and the pair-language match mN of the hull piece. | Dec 2 analysis (AVA-9, no Lean written): the template-side X_I of infra_83_pairMS2_joint is the X-language hull of the J-COORDINATES only, but the paper's X_H is the X-sort part of the whole Y_H hull (chart sort J_H = X-chart points of the hull), which contains the retraction images r_i(u) needed for (7) and for the hS count clause (r_i(h d) in toA[X_I]). In samples X-sort ∩ (Y-hull T) = F(chart T) = X-language hull of the chart-X points of T (infra_83_XH_sort_sample), and chart-X points are L-atomic (chartXM), so the fix is FX' := X-language hull of the chartXM points of the Y-hull pieces (NOT the hull of the J-coordinates), with FX' -> FY strong natural and FX'(I) ~ F(J'_I) natural (re-do of infra_83_pairMS2_X_hull_natural_c / PieceChart / OCol83 for that generator set). Obstacle: the Hull83 API indexes generators by ι : Type (countable), the chart points of a hull piece form a Type u family, so the hull API needs a universe-polymorphic generator index first. Everything downstream of pairMS2_joint (pair_template_clauses, pair_values_small, PieceMatch hS data) then re-targets FX'. Also: infra_83_template_from_colors / hull_extraction only ask for 'L_H = F(J_H+W_H)', which no consumer in the Lean chain (hS of full_single_of_template_list_piece_data, Lemma83Conclusion) uses; if the redesign above lands these two nodes are candidates for deletion as obsolete.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10572,7 +10515,7 @@
    "label": "Lemma 8.3: in a witness sample the X-sort set of the Y-piece is the part mapped into the X-copy (both directions of generation)",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 1). xSortSet83 k = X-language closure of the chart-X points of the Y-piece Y_k (paper: X_H = X-sort part of the term hull Y_H). Claim: y in xSortSet83 iff g(val y) in range(E.map emb) in the witness sample. Inputs: infra_83_XH_sort_sample (hull meets the X-copy in F(chart T), done) for 'sort part is inside the closure of chart points' and X-closure of the generated points for the converse.",
    "path": "main",
@@ -10589,7 +10532,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10869,7 +10811,7 @@
    "file": "AEC/Section8/Lemma83TupleDominated.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_pair_values_small. Open (cycle 174 correction). | Cycles 207-208: domination localized (proved): infra_83_dominated_of_local_arrows (per-c arrows into isolating pairs at the same level) and infra_83_dominated_of_piece_isolation (isolation of tp(d/X) on a piece X <= Y_u <= Y holding a preimage of (b, c); pieces exist by infra_83_piece_with_tuple). Remaining: the isolation on the piece for entries of unbounded width (Prop 7.5 constructive primeness over nested bounded-width lists). | Cycles 209, 211-212: marked from pieces (infra_83_marked_of_pieces); the prescribed-type clause and relative isolation are local to pieces holding the list (infra_83_realizes_piece_iff, infra_83_relIso_piece_iff). So arity removal may be done on the LS piece of X_I + (b, c) (infra_83_piece_for_list). | Cycles 220-229: reduced to constructive primeness of Y_I over X_I; proved dominated <-> primeness (global tail and pointwise at closed levels). Remaining: primeness via paper's nested bounded-width lists + Prop 7.5(1). | Cycles 236-249 (07:03-07:25): union/chain gluing (arrow_of_cover, _substructure_cover, _chain(_seq), _model_chain(_seq)); dominated-chain primeness (arrow_of_dominated_chain(_inv), template_arrow_of_chain(_inv)); Prop 7.5(1) from isolation along ONE chosen tower (embed_of_tower 172a82d), all-domination from it (dominated_of_tower_at 67b6f95) and from sample matches of the tower stages (dominated_of_tower_matches_at ef9eae1). CAVEAT for next tip: tower stages are small strong submodels; at countable cofinality their sizes tend to mu, so their entries have UNBOUNDED width and a bounded-arity sample cannot match them directly. Next: a list-based tower (infra_75_place on bounded-width lists s_n, map defined elementwise, embedding via Galois equality of finite sublists) or a sample homogeneity argument covering the stage lists. | Cycles 250-251: dominated_of_small_pieces_at (2d7a411) and dominated_iff_small_pieces_at (12f18ed): at closed levels all-domination of the template mark is EXACTLY isolation (relative to the mark, over X_I) of (b, M) for every small strong M <= Y_I holding b. Next tip unchanged: get that isolation although such M have entries of unbounded width (list-based tower via infra_75_place on bounded-width lists, or a homogeneity argument for small strong pieces). | Cycles 253-268 (list-based tower): proved embed_of_lists/dominated_of_lists_at, nested_lists, dominated_of_bounded_lists_at, full_single_of_bounded_lists (Lemma 8.3 <= realization + isolation of nested bounded-width lists), and template piece data: range_pieces, finPieces_pieces, pieces_transport, template_list_data, hull_card_le(_finite), subLangPieces_card, pair_values_small (#FY.obj k <= ls K), eligible_list_data. Remaining: (1) wire pair_values_small's FY/eY into the X,Y of full_single_of_bounded_lists (template clauses from pair_values_small); (2) isolation of (mark, nestedList n) over X_I via isolation_of_matched_tuple: X-part by F(order embedding J_I+W_n -> sample), list part by bounded-arity (<= n) colour matches; (3) realization of the template mark. | Cycles 269-270: pair_template_clauses_small (FY pieces <= ls K, Y_I ≅ FY.limit I) and full_single_of_template_lists: Lemma 8.3 now reduces to realization of the template mark + isolation of (mark, nestedList n) for template piece systems; piece/exhaustion data discharged.",
+   "detail": "Open (cycle 174 correction). | Cycles 207-208: domination localized (proved): infra_83_dominated_of_local_arrows (per-c arrows into isolating pairs at the same level) and infra_83_dominated_of_piece_isolation (isolation of tp(d/X) on a piece X <= Y_u <= Y holding a preimage of (b, c); pieces exist by infra_83_piece_with_tuple). Remaining: the isolation on the piece for entries of unbounded width (Prop 7.5 constructive primeness over nested bounded-width lists). | Cycles 209, 211-212: marked from pieces (infra_83_marked_of_pieces); the prescribed-type clause and relative isolation are local to pieces holding the list (infra_83_realizes_piece_iff, infra_83_relIso_piece_iff). So arity removal may be done on the LS piece of X_I + (b, c) (infra_83_piece_for_list). | Cycles 220-229: reduced to constructive primeness of Y_I over X_I; proved dominated <-> primeness (global tail and pointwise at closed levels). Remaining: primeness via paper's nested bounded-width lists + Prop 7.5(1). | Cycles 236-249 (07:03-07:25): union/chain gluing (arrow_of_cover, _substructure_cover, _chain(_seq), _model_chain(_seq)); dominated-chain primeness (arrow_of_dominated_chain(_inv), template_arrow_of_chain(_inv)); Prop 7.5(1) from isolation along ONE chosen tower (embed_of_tower 172a82d), all-domination from it (dominated_of_tower_at 67b6f95) and from sample matches of the tower stages (dominated_of_tower_matches_at ef9eae1). CAVEAT for next tip: tower stages are small strong submodels; at countable cofinality their sizes tend to mu, so their entries have UNBOUNDED width and a bounded-arity sample cannot match them directly. Next: a list-based tower (infra_75_place on bounded-width lists s_n, map defined elementwise, embedding via Galois equality of finite sublists) or a sample homogeneity argument covering the stage lists. | Cycles 250-251: dominated_of_small_pieces_at (2d7a411) and dominated_iff_small_pieces_at (12f18ed): at closed levels all-domination of the template mark is EXACTLY isolation (relative to the mark, over X_I) of (b, M) for every small strong M <= Y_I holding b. Next tip unchanged: get that isolation although such M have entries of unbounded width (list-based tower via infra_75_place on bounded-width lists, or a homogeneity argument for small strong pieces). | Cycles 253-268 (list-based tower): proved embed_of_lists/dominated_of_lists_at, nested_lists, dominated_of_bounded_lists_at, full_single_of_bounded_lists (Lemma 8.3 <= realization + isolation of nested bounded-width lists), and template piece data: range_pieces, finPieces_pieces, pieces_transport, template_list_data, hull_card_le(_finite), subLangPieces_card, pair_values_small (#FY.obj k <= ls K), eligible_list_data. Remaining: (1) wire pair_values_small's FY/eY into the X,Y of full_single_of_bounded_lists (template clauses from pair_values_small); (2) isolation of (mark, nestedList n) over X_I via isolation_of_matched_tuple: X-part by F(order embedding J_I+W_n -> sample), list part by bounded-arity (<= n) colour matches; (3) realization of the template mark. | Cycles 269-270: pair_template_clauses_small (FY pieces <= ls K, Y_I ≅ FY.limit I) and full_single_of_template_lists: Lemma 8.3 now reduces to realization of the template mark + isolation of (mark, nestedList n) for template piece systems; piece/exhaustion data discharged.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -15606,7 +15548,7 @@
    "file": "AEC/Section8/XSortPieces83.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_XH_colimit_data. STUB (Dec 2, X_H redesign step 8). Replaces infra_83_pairMS2_joint: same colors for Y, L; X' = X-sort pieces with strong natural inclusion into Y; ColimitData83 for X' and Y. Then re-point infra_83_pair_values, infra_83_pair_values_small, infra_83_pair_template_clauses (they only use the joint) and delete the X-hull chain (infra_83_pairMS2_X_hull_*, X_pieces_coord, X_chart_*, X_F_pieces*, X_limit_of_cocone, pairMS2_X_coord_of) once unused.",
+   "detail": "STUB (Dec 2, X_H redesign step 8). Replaces infra_83_pairMS2_joint: same colors for Y, L; X' = X-sort pieces with strong natural inclusion into Y; ColimitData83 for X' and Y. Then re-point infra_83_pair_values, infra_83_pair_values_small, infra_83_pair_template_clauses (they only use the joint) and delete the X-hull chain (infra_83_pairMS2_X_hull_*, X_pieces_coord, X_chart_*, X_F_pieces*, X_limit_of_cocone, pairMS2_X_coord_of) once unused.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -18012,7 +17954,7 @@
    "file": "AEC/Section8/HullExtract83.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_pair_template_clauses, infra_83_pair_values. Cycle 102 split of infra_83_hull_extraction. | Cycle 103: single-sort template from expanded samples done generically (infra_83_hull_presentation: given an expansion L of K.tau with HullStrong admitted class, coherent types -> FinPieces K + PieceEnum -> OrderPresentation K). Remaining: three sorts X <= Y <= L (sort predicates / separate hull reducts and PiecesHom between them), mark as designated terms, and matching F(J), F(Z) (infra_83_pair_pieces), plus the concrete expanded pair language and its HullStrong samples (infra_83_pair_sample_family). | Cycle 105 status: the candidate F^b is infra_83_pairM_template (three nested languages, mark constants, chart relations; strong natural X→Y→L; presentation with values F_L(I)). Remaining: the piece-level identifications X_H ≅ F(J_H), Y_H ≅ F(Z_H) (infra_83_X_hull_eq_FJ, infra_83_Y_hull_eq_FZ: sample-level versions done) and the marked pair structure of the values. | Cycle 106: candidate F^b is now infra_83_pairMS2_template (X- and Y-sample-like admitted class; X_k ≅ F(J_k), Y_k ≅ F(Z_k); coherent coordinate charts). Remaining: global F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) (see infra_83_X_hull_eq_FJ), marked-pair structure of the values. | Cycle 108: F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) natural with functorial colimit orders and skeleton compatibility done. Next: single-c joint form, then marked pairs. | Cycle 108: infra_83_pair_pieces done (joint single-c template). Remaining for this tip: L_H = F(J_H + W_H) (identification of the L-values), and infra_83_label_sort_match (possibly superseded by the chart route — hull of the full J-skeleton = X is not used by the chart-based identifications). | Cycle 108 (end): pair_pieces, template_strong done; label_sort_match retired (superseded by chart route); F^b as TermTemplate (pairTemplate83) with clauses (1)-(2) unmarked (infra_83_pair_template_clauses). Remaining for THIS tip: L_H = F(J_H + W_H) (identify the L-values; analogue of the X/Y chart route for the full language).",
+   "detail": "Cycle 102 split of infra_83_hull_extraction. | Cycle 103: single-sort template from expanded samples done generically (infra_83_hull_presentation: given an expansion L of K.tau with HullStrong admitted class, coherent types -> FinPieces K + PieceEnum -> OrderPresentation K). Remaining: three sorts X <= Y <= L (sort predicates / separate hull reducts and PiecesHom between them), mark as designated terms, and matching F(J), F(Z) (infra_83_pair_pieces), plus the concrete expanded pair language and its HullStrong samples (infra_83_pair_sample_family). | Cycle 105 status: the candidate F^b is infra_83_pairM_template (three nested languages, mark constants, chart relations; strong natural X→Y→L; presentation with values F_L(I)). Remaining: the piece-level identifications X_H ≅ F(J_H), Y_H ≅ F(Z_H) (infra_83_X_hull_eq_FJ, infra_83_Y_hull_eq_FZ: sample-level versions done) and the marked pair structure of the values. | Cycle 106: candidate F^b is now infra_83_pairMS2_template (X- and Y-sample-like admitted class; X_k ≅ F(J_k), Y_k ≅ F(Z_k); coherent coordinate charts). Remaining: global F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) (see infra_83_X_hull_eq_FJ), marked-pair structure of the values. | Cycle 108: F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) natural with functorial colimit orders and skeleton compatibility done. Next: single-c joint form, then marked pairs. | Cycle 108: infra_83_pair_pieces done (joint single-c template). Remaining for this tip: L_H = F(J_H + W_H) (identification of the L-values), and infra_83_label_sort_match (possibly superseded by the chart route — hull of the full J-skeleton = X is not used by the chart-based identifications). | Cycle 108 (end): pair_pieces, template_strong done; label_sort_match retired (superseded by chart route); F^b as TermTemplate (pairTemplate83) with clauses (1)-(2) unmarked (infra_83_pair_template_clauses). Remaining for THIS tip: L_H = F(J_H + W_H) (identify the L-values; analogue of the X/Y chart route for the full language).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
