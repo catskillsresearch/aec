@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:06:34Z",
+ "updated": "2026-12-02T22:08:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 839,
+ "doneCount": 840,
  "counts": {
   "open": 11,
   "blocked": 47,
   "provisional": 24,
-  "done": 839,
+  "done": 840,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 9,
   "provisional": 14,
-  "done": 773,
+  "done": 774,
   "retired": 0
  },
  "legend": {
@@ -18601,6 +18601,7 @@
     "infra_83_match_cut",
     "infra_83_sample_mark_clause",
     "infra_83_stage3_G",
+    "infra_83_stage3_psiY_canon",
     "infra_83_stage3j_hposL",
     "infra_83_stage3j_joint",
     "infra_83_template_mark_hmk"
@@ -18779,6 +18780,29 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_83_stage3_psiY_canon",
+   "label": "Lemma 8.3, 3g.4: Stage3GData83 exposes psiY, gY = F(e_L) o psiY and the canonical reading psiY y = F(JLinj_s)(eps_s(yHull x')) when j y = eY(canon_s x')",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: 'Y_H = F(Z_H) in L_H = F(J_H + W_H)': psiY = m^L_I o lim(etaYL) o eY^-1 o j (infra_83_stage3_psiY), so on an element whose image in Y_I has finite support s it is read at the chart of s by hcanon and limMap_canon. Needed by 3g to compare gY on the tested entries with the hull match.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.4: Stage3GData83 exposes psiY, gY = F(e_L) o psiY and the canonical reading psiY y = F(JLinj_s)(eps_s(yHull x')) when j y = eY(canon_s x')",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_stage3_psiY"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_83_stage3e_Y_link",
@@ -30879,6 +30903,16 @@
   },
   {
    "from": "infra_83_stage3j_hposL",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_psiY",
+   "to": "infra_83_stage3_psiY_canon",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_psiY_canon",
    "to": "infra_83_stage3_U",
    "kind": "hard"
   },

@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:06:34Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 47 blocked · 839 done + 24 provisional · 0 retired · 921 nodes.
+**Updated:** 2026-12-02T22:08:43Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 47 blocked · 840 done + 24 provisional · 0 retired · 922 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -979,6 +979,7 @@ _None._
 | blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_stage3_U` |
 | done | `infra_83_stage3_psi` | infra | Lemma 8.3, stage 3, sub-plan 3f.14: the strong identification psi : X_I -> F(J_H) from the X-colimit data (X_H = F(J_H)) |  |
 | done | `infra_83_stage3_psiY` | infra | Lemma 8.3, stage 3, sub-plan 3f.15: psiY : Y_u -> F(J^L_I) strong, equal to F(iota) o psi on X_I (Y_H over X_H inside L_H = F(J_H + W_H)) |  |
+| done | `infra_83_stage3_psiY_canon` | infra | Lemma 8.3, 3g.4: Stage3GData83 exposes psiY, gY = F(e_L) o psiY and the canonical reading psiY y = F(JLinj_s)(eps_s(yHull x')) when j y = eY(canon_s x') |  |
 | done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |
 | done | `infra_83_stage3j_hposL` | infra | Lemma 8.3, 3g.3: Stage3jData83.hposL: e_L(JLinj_s p) = kappa^L_s p for supports of at most n+2 indices |  |
 | done | `infra_83_stage3j_joint` | infra | Lemma 8.3, stage 3, sub-plan 3f.13: the joint extension with its X-part, e0 : J_H -> J with emb o e0 = e_L o iota matching the stage-2 hull match (Stage3jData83; supersedes the X-only extension) |  |

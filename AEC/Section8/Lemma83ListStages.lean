@@ -134,6 +134,19 @@ structure Stage3GData83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order
   gY_strong : K.Strong gY
   X_square : ∀ x, gY (s1.inclu.onVertex PUnit.unit x) =
     P.E.map sd.emb (P.E.map sj.e0 (ψ x))
+  /-- `Y_u ↪ F(J^L_I)`, with `gY = F(e_L) ∘ ψY`. -/
+  ψY : Language.Embedding K.τ ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier
+    (P.E.obj (T.JL I)).carrier
+  gY_eq : ∀ y, gY y = P.E.map sj.eL (ψY y)
+  /-- The canonical reading of `ψY` on an element of `Y_u` whose image in `Y_I` has finite support
+  `s`: `ψY y = F(JLinj_s)(ε_s (yHull x'))`. -/
+  ψY_canon : ∀ (s : OCol83.Idx I)
+    (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj s.1.card.pred).carrier)
+    (y : ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier),
+    s1.j.onVertex PUnit.unit y = T.eY I hI PUnit.unit
+      (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s x') →
+    ψY y = P.E.map (T.JLinj I s) ((T.lcol.ch s.1.card.pred).ε
+      (yHull83 P Pr T.hc T.hcoh T.hY _ x'))
 
 /-- **(3f.15) `ψY : Y_u → F(J^L_I)` (proved).** Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", `Y` over `X`
 in `L`. The piece `Y_u ≤ Y_I`, `Y_I ≅ F(Col^Y_I)` (`ColimitData83`, `hYb`, `heY`), sits in
@@ -152,7 +165,14 @@ theorem infra_83_stage3_psiY (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (
           P.E.map (T.JHinj I s) ((T.xcol.ch _).ε x)) :
     ∃ ψY : Language.Embedding K.τ ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier
         (P.E.obj (T.JL I)).carrier,
-      K.Strong ψY ∧ ∀ x, ψY (s1.inclu.onVertex PUnit.unit x) = P.E.map sj.ιI (ψ x) := by
+      K.Strong ψY ∧ (∀ x, ψY (s1.inclu.onVertex PUnit.unit x) = P.E.map sj.ιI (ψ x)) ∧
+      ∀ (s : OCol83.Idx I)
+        (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj s.1.card.pred).carrier)
+        (y : ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier),
+        s1.j.onVertex PUnit.unit y = T.eY I hI PUnit.unit
+          (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s x') →
+        ψY y = P.E.map (T.JLinj I s) ((T.lcol.ch s.1.card.pred).ε
+          (yHull83 P Pr T.hc T.hcoh T.hY _ x')) := by
   obtain ⟨ηYL, hηYL⟩ := infra_83_YL_hom T
   have hYm := (P.scheme.asSystem hI (Y I hI)).inK PUnit.unit
   have hes : K.Strong (T.eY I hI PUnit.unit).symm.toEmbedding :=
@@ -161,7 +181,17 @@ theorem infra_83_stage3_psiY (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (
   refine ⟨(T.lcol.cd.m I).comp ((ηYL.limMap I).comp
       ((T.eY I hI PUnit.unit).symm.toEmbedding.comp (s1.j.onVertex PUnit.unit))),
     K.strong_trans _ _ (K.strong_trans _ _ (K.strong_trans _ _ (s1.j.onVertex_strong _) hes)
-      (ηYL.limMap_strong I)) (T.lcol.cd.hm I).1, fun x => ?_⟩
+      (ηYL.limMap_strong I)) (T.lcol.cd.hm I).1, fun x => ?_, fun s x' y hy => ?_⟩
+  swap
+  · show T.lcol.cd.m I (ηYL.limMap I ((T.eY I hI PUnit.unit).symm (s1.j.onVertex PUnit.unit y))) = _
+    have h3 : (T.eY I hI PUnit.unit).symm (s1.j.onVertex PUnit.unit y) =
+        ((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s x' := by
+      rw [hy]
+      exact (T.eY I hI PUnit.unit).symm_apply_apply _
+    have h5 : ηYL.limMap I (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s x') =
+        ((LPieces83 P Pr T.hc T.hcoh T.hL).limit I).canon s (ηYL.app _ x') :=
+      congrFun (congrArg (⇑) (ηYL.limMap_canon I s)) x'
+    rw [h3, h5, T.lcol.cd.hcanon I s, hηYL]
   obtain ⟨s, x0, hx0⟩ := (T.FX.limit I).joint ((T.eX I hI PUnit.unit).symm x)
   have hx : x = T.eX I hI PUnit.unit ((T.FX.limit I).canon s x0) := by
     rw [hx0]; exact ((T.eX I hI PUnit.unit).apply_symm_apply x).symm
@@ -202,8 +232,8 @@ theorem infra_83_stage3_G (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
     (sj : Stage3jData83 T n sd I s2) :
     Nonempty (Stage3GData83 T n sd I hI D Piece s1 s2 sj) := by
   obtain ⟨ψ, hψs, hψ⟩ := infra_83_stage3_psi T I hI
-  obtain ⟨ψY, hψYs, hψY⟩ := infra_83_stage3_psiY T n sd I hI D Piece s1 s2 sj ψ hψ
-  refine ⟨⟨ψ, (P.E.map sj.eL).comp ψY, hψs, ?_, fun x => ?_⟩⟩
+  obtain ⟨ψY, hψYs, hψY, hcan⟩ := infra_83_stage3_psiY T n sd I hI D Piece s1 s2 sj ψ hψ
+  refine ⟨⟨ψ, (P.E.map sj.eL).comp ψY, hψs, ?_, fun x => ?_, ψY, fun y => rfl, hcan⟩⟩
   · exact infra_83_gY_strong_of_FZ P.E (A := (P.scheme.asSystem hI s1.Yu).obj PUnit.unit) ψY
       hψYs sj.eL _ (fun y => rfl)
   · show P.E.map sj.eL (ψY (s1.inclu.onVertex PUnit.unit x)) = _
