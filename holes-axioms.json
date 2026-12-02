@@ -3385,7 +3385,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T14:43:26Z",
+ "generated": "2026-12-02T14:44:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

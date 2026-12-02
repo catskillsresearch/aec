@@ -795,6 +795,12 @@
   "infra_72_mixed_tied_unique",
   "infra_72_mixed_level",
   "fid_72_mixed_sentence",
-  "lemma_7_2_mixed"
+  "lemma_7_2_mixed",
+  "infra_711_succ_assembly",
+  "infra_712_prechain",
+  "lemma_7_12_uniqueness",
+  "infra_711_successor",
+  "infra_712_free_step",
+  "infra_712_free_marks"
  ]
 }

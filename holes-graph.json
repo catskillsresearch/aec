@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-02T14:43:26Z",
+ "updated": "2026-12-02T14:44:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
- "doneCount": 819,
+ "doneCount": 830,
  "counts": {
-  "open": 15,
-  "blocked": 50,
-  "provisional": 7,
-  "done": 819,
+  "open": 12,
+  "blocked": 47,
+  "provisional": 2,
+  "done": 830,
   "retired": 0
  },
  "goalCounts": {
-  "open": 1,
+  "open": 0,
   "blocked": 37,
-  "provisional": 7,
-  "done": 68,
+  "provisional": 2,
+  "done": 74,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 14,
-  "blocked": 13,
+  "open": 12,
+  "blocked": 10,
   "provisional": 0,
-  "done": 751,
+  "done": 756,
   "retired": 0
  },
  "legend": {
@@ -3610,15 +3610,15 @@
    "label": "7.11 successor from the product over M_i",
    "section": "7",
    "file": "AEC/Section7/Lemma711Successor.lean",
-   "status": "open",
+   "status": "done",
    "blocker": "",
-   "detail": "CASCADE-BLOCKED on infra_75_product_free_level (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_711_successor_of_product: IH + level 7.5(3) (infra_75_product_free_level) + infra_78_tiedFree_trans. The successor statement and infra_711_induction tail now use closure at infra_75_wide P ℵ₀ (paper: sufficiently closed). The IsTiedFree/IsTiedFreeMixed adapter is definitional at ν = μ (no lemma needed).",
+   "detail": "VERIFIED (Dec 2): infra_711_successor_of_product #print axioms clean. | CASCADE-BLOCKED on infra_75_product_free_level (proof itself sorry-free; not done while a hard predecessor is open). Proved (cycle 80): infra_711_successor_of_product: IH + level 7.5(3) (infra_75_product_free_level) + infra_78_tiedFree_trans. The successor statement and infra_711_induction tail now use closure at infra_75_wide P ℵ₀ (paper: sufficiently closed). The IsTiedFree/IsTiedFreeMixed adapter is definitional at ν = μ (no lemma needed).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "7.11 successor from the product over M_i",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -3745,15 +3745,15 @@
    "label": "Lemma 7.11 successor step",
    "section": 7,
    "file": "AEC/Section7/Lemma711Induction.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": "infra_711_succ_product (open); assembly done",
-   "detail": "CASCADE-BLOCKED on infra_75_product_free_level, infra_711_succ_assembly, infra_711_succ_product (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: infra_711_successor = successor_of_product(succ_product); axioms clean",
+   "detail": "VERIFIED (Dec 2): theorem infra_711_successor (Lemma711Successor.lean) #print axioms clean. | CASCADE-BLOCKED on infra_75_product_free_level, infra_711_succ_assembly, infra_711_succ_product (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: infra_711_successor = successor_of_product(succ_product); axioms clean",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 7.11 successor step",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -3762,9 +3762,7 @@
     "infra_75_product_free_level",
     "infra_78_tiedFree_trans"
    ],
-   "blockers": [
-    "infra_711_succ_assembly"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_711_tied_chain",
@@ -3792,47 +3790,43 @@
    "label": "7.12(1) freeness of marks",
    "section": 7,
    "file": "AEC/Section7/Lemma712Existence.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "CASCADE-BLOCKED on infra_712_free_step (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87: infra_712_free_marks := infra_712_free_marks_of_step P (infra_712_free_step P).",
+   "detail": "VERIFIED (Dec 2): theorem infra_712_free_marks (Lemma712Products.lean) #print axioms clean. | CASCADE-BLOCKED on infra_712_free_step (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87: infra_712_free_marks := infra_712_free_marks_of_step P (infra_712_free_step P).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "7.12(1) freeness of marks",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_712_free_step"
    ],
-   "blockers": [
-    "infra_712_free_step"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_712_free_step",
    "label": "7.12(1) one freeness step",
    "section": 7,
    "file": "AEC/Section7/Lemma712Existence.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "CASCADE-BLOCKED on lemma_7_11 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87: infra_712_free_step := infra_712_free_step_of_products P (infra_712_products P).",
+   "detail": "VERIFIED (Dec 2): theorem infra_712_free_step (Lemma712Products.lean) #print axioms clean. | CASCADE-BLOCKED on lemma_7_11 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87: infra_712_free_step := infra_712_free_step_of_products P (infra_712_products P).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "7.12(1) one freeness step",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_712_products",
     "lemma_7_11"
    ],
-   "blockers": [
-    "lemma_7_11"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_712_limit",
@@ -3866,15 +3860,15 @@
    "label": "7.12(1) pre-chain construction",
    "section": 7,
    "file": "AEC/Section7/Lemma712Existence.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "CASCADE-BLOCKED on theorem_7_9, infra_712_recursion (proof itself sorry-free; not done while a hard predecessor is open). infra_712_prechain_statement PROVED cycle 86: infra_712_prechain_of_recursion P (infra_712_recursion P) (successor infra_712_succ, limit infra_712_limit, recursion infra_712_recursion). Axioms clean.",
+   "detail": "VERIFIED (Dec 2): infra_712_prechain_of_recursion and infra_712_recursion #print axioms clean. | CASCADE-BLOCKED on theorem_7_9, infra_712_recursion (proof itself sorry-free; not done while a hard predecessor is open). infra_712_prechain_statement PROVED cycle 86: infra_712_prechain_of_recursion P (infra_712_recursion P) (successor infra_712_succ, limit infra_712_limit, recursion infra_712_recursion). Axioms clean.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "7.12(1) pre-chain construction",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -20812,9 +20806,9 @@
    "label": "Lem 7.11",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": "infra_711_successor",
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on theorem_7_9, infra_711_successor (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: lemma_7_11 = infra_711_induction(infra_711_successor); statement unchanged (tied, matches English); #print axioms: propext, Classical.choice, Quot.sound",
+   "detail": "CASCADE-BLOCKED on theorem_7_9, infra_711_successor (proof itself sorry-free; not done while a hard predecessor is open). cycle 83: lemma_7_11 = infra_711_induction(infra_711_successor); statement unchanged (tied, matches English); #print axioms: propext, Classical.choice, Quot.sound",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -20831,9 +20825,7 @@
     "proposition_6_13",
     "theorem_7_9"
    ],
-   "blockers": [
-    "infra_711_successor"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -20846,9 +20838,9 @@
    "label": "Lem 7.12",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_11, lemma_7_12_existence, lemma_7_12_uniqueness, lemma_7_12_bounded (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 89 (sorry-free; #print axioms: propext, Classical.choice, Quot.sound). RESTATED cycle 76 to the tied notions (English Lemma 7.12): over SingleModelData P, a tail of levels; (1) L well-ordered, #L.delta <= mu (Def 7.10 size convention), ProductIndependentTied L (tied finite products of finite sublists, IsFiniteProductTied)  ==>  exists C : TiedListWitnessingChain L with C.AllDominatedIncrement (top/listToTop/mark_spec = the whole configuration retained in an extension of the given ambient); (2) L, L' of total length <= mu with tied witnessing chains and the same successive marginal types over A (order iso e, per-entry equivs ei)  ==>  SameGaloisType L.whole L'.whole (one amalgam identifies the entire lists). Old untied statement removed (unused). Split: lemma_7_12_existence (clause 1), lemma_7_12_uniqueness (clause 2); the paper's extension of (2) to bounded individual tuples is lemma_7_12_bounded. Remaining untied consumer: theorem_7_13 still uses ProductIndependent / ListWitnessingChain-era notions.",
+   "detail": "CASCADE-BLOCKED on lemma_7_11, lemma_7_12_existence, lemma_7_12_uniqueness, lemma_7_12_bounded (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 89 (sorry-free; #print axioms: propext, Classical.choice, Quot.sound). RESTATED cycle 76 to the tied notions (English Lemma 7.12): over SingleModelData P, a tail of levels; (1) L well-ordered, #L.delta <= mu (Def 7.10 size convention), ProductIndependentTied L (tied finite products of finite sublists, IsFiniteProductTied)  ==>  exists C : TiedListWitnessingChain L with C.AllDominatedIncrement (top/listToTop/mark_spec = the whole configuration retained in an extension of the given ambient); (2) L, L' of total length <= mu with tied witnessing chains and the same successive marginal types over A (order iso e, per-entry equivs ei)  ==>  SameGaloisType L.whole L'.whole (one amalgam identifies the entire lists). Old untied statement removed (unused). Split: lemma_7_12_existence (clause 1), lemma_7_12_uniqueness (clause 2); the paper's extension of (2) to bounded individual tuples is lemma_7_12_bounded. Remaining untied consumer: theorem_7_13 still uses ProductIndependent / ListWitnessingChain-era notions.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -20865,12 +20857,7 @@
     "lemma_7_12_existence",
     "lemma_7_12_uniqueness"
    ],
-   "blockers": [
-    "lemma_7_11",
-    "lemma_7_12_bounded",
-    "lemma_7_12_existence",
-    "lemma_7_12_uniqueness"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -20883,9 +20870,9 @@
    "label": "Lemma 7.12(2) for bounded individual tuples",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_12_uniqueness (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 90 (sorry-free; axioms propext, Classical.choice, Quot.sound). AEC/Section7/Results.lean lemma_7_12_bounded = 7.12(2) with each entry bounded (#(indexAt i) < mu, no TupleList.FiniteEach), total lengths <= mu, tied witnessing chains, same successive marginals ==> SameGaloisType L.whole L'.whole (one amalgam identifies the entire lists; a bounded total list is the special case). Refactor: TupleList finiteness is now the class TupleList.FiniteEach (carried by lemma_7_11 / lemma_7_12 clause 1-2, matching 'finite tuples'). Proof: infra_712b_chain_succ (successor at arity sigma = max(#idx, aleph0) < mu), the Lemma712Common packed recursion under infra_712b_Bnd, and infra_712u_common/marks generalized to bounded entries.",
+   "detail": "CASCADE-BLOCKED on lemma_7_12_uniqueness (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 90 (sorry-free; axioms propext, Classical.choice, Quot.sound). AEC/Section7/Results.lean lemma_7_12_bounded = 7.12(2) with each entry bounded (#(indexAt i) < mu, no TupleList.FiniteEach), total lengths <= mu, tied witnessing chains, same successive marginals ==> SameGaloisType L.whole L'.whole (one amalgam identifies the entire lists; a bounded total list is the special case). Refactor: TupleList finiteness is now the class TupleList.FiniteEach (carried by lemma_7_11 / lemma_7_12 clause 1-2, matching 'finite tuples'). Proof: infra_712b_chain_succ (successor at arity sigma = max(#idx, aleph0) < mu), the Lemma712Common packed recursion under infra_712b_Bnd, and infra_712u_common/marks generalized to bounded entries.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -20899,9 +20886,7 @@
     "infra_712b_free_pull",
     "lemma_7_12_uniqueness"
    ],
-   "blockers": [
-    "lemma_7_12_uniqueness"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -20914,9 +20899,9 @@
    "label": "Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains",
    "section": 7,
    "file": "AEC/Section7/Lemma712Products.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_11, theorem_7_9, infra_712_prechain, infra_712_free_marks (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87/88. lemma_7_12_existence: at mu in closedTail, 615closed, recursionClosedLevels P aleph0 (+succ), recursionClosedLevels P (wide P aleph0) (+succ) gives infra_712_existence_at (verbatim clause (1) of lemma_7_12). Cycle 88: lemma_7_12_existence_tail gives the paper form 'at sufficiently closed eligible levels': on the tail infra_712_levels P = closedTail ∩ 615closed ∩ {wide P aleph0 < mu} (infra_712_levels_tail, from infra_79_tail) every hypothesis holds (615closed gives recursionClosedLevels at every smaller infinite size: infra_712_recursionClosed_of_615). No weakening: lemma_7_12 is itself 'exists tail T'. Axioms clean.",
+   "detail": "CASCADE-BLOCKED on lemma_7_11, theorem_7_9, infra_712_prechain, infra_712_free_marks (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 87/88. lemma_7_12_existence: at mu in closedTail, 615closed, recursionClosedLevels P aleph0 (+succ), recursionClosedLevels P (wide P aleph0) (+succ) gives infra_712_existence_at (verbatim clause (1) of lemma_7_12). Cycle 88: lemma_7_12_existence_tail gives the paper form 'at sufficiently closed eligible levels': on the tail infra_712_levels P = closedTail ∩ 615closed ∩ {wide P aleph0 < mu} (infra_712_levels_tail, from infra_79_tail) every hypothesis holds (615closed gives recursionClosedLevels at every smaller infinite size: infra_712_recursionClosed_of_615). No weakening: lemma_7_12 is itself 'exists tail T'. Axioms clean.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -20932,11 +20917,7 @@
     "lemma_7_11",
     "theorem_7_9"
    ],
-   "blockers": [
-    "infra_712_free_marks",
-    "infra_712_prechain",
-    "lemma_7_11"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -20949,15 +20930,15 @@
    "label": "Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam",
    "section": 7,
    "file": "AEC/Section7/Lemma712Uniqueness.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "CASCADE-BLOCKED on theorem_7_9 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 89: clause (2) of lemma_7_12 via lemma_7_12_of_marks from infra_712u_marks. Axioms clean.",
+   "detail": "VERIFIED (Dec 2): lemma_7_12_of_marks and infra_712u_marks #print axioms clean. | CASCADE-BLOCKED on theorem_7_9 (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 89: clause (2) of lemma_7_12 via lemma_7_12_of_marks from infra_712u_marks. Axioms clean.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -21086,8 +21067,7 @@
    ],
    "blockers": [
     "infra_82_mixed_reflection",
-    "infra_8_general_calculus",
-    "theorem_7_13"
+    "infra_8_general_calculus"
    ],
    "axioms": [
     "propext",
@@ -22531,9 +22511,9 @@
    "label": "Thm 7.13",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on lemma_7_12, infra_713_realize (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94, sorry-free (axioms clean): infra_713_of_parts with lift, continuity, realize. | Cycle 91: ASSEMBLED theorem_7_13 := infra_713_of_parts P (infra_713_lift P) (infra_713_continuity P) (infra_713_realize P) on the tail infra_712_levels P; (1a) = infra_713_unique (done). Remaining sorries: infra_713_lift (1b), infra_713_continuity (2), infra_713_realize (3). RESTATED cycle 90 to the tied notions (per the cycle-76 7.12 precedent), matching the English: over SingleModelData P, a tail; L well-ordered, finite entries (TupleList.FiniteEach), ProductIndependentTied, bounded (#(Sigma i, idx) < mu). (1a) any product-independent L' of finite tuples with the same marginals has the same whole type; (1b) a tied free lift q of L.whole along X -> B (IsTiedFree) has every finite sublist the IsFiniteProductTied of the lifted marginals, and any q' over B with the same finite-subtuple types has q's type; (2) SatisfiesContinuityTied L.whole (tied Definition 7.7, WIDENED cycle 91 per review to the English quantifier: exists a tail T such that at every mu' in T with mu <= mu', every SameLevelChain at mu', base arrow A -> X_0 across levels, tied free lift at X_0 via IsTiedFreeMixed, tied freeness at every stage ==> tied freeness over the union; no proved result used the narrow same-level form); (3) all-dominated Y over X + b realizing tp(b/X), mapped over X, b into an ambient containing L. Old untied statement (WorkingScheme, ProductIndependent, IsFreeLift, SatisfiesContinuity) removed (no consumers). Open sorry. Plan: (1a) from lemma_7_12 existence + uniqueness (transport the order along e); (1b) Prop 6.12 tied finite projections + (1a) at base B; (2) infra_78_tied_continuity on finite subtuples + (1b); (3) Theorem 7.9 general form (needs bounded marks: infra_78_def77_bounded_marks / Prop 7.8 general) -- clause (3) is the hard one. | Cycle 93: (1a), (1b), (2) all proved; only (3) infra_713_realize remains (blocked on def77_bounded_marks / bounded-mark 7.8/7.9).",
+   "detail": "CASCADE-BLOCKED on lemma_7_12, infra_713_realize (proof itself sorry-free; not done while a hard predecessor is open). PROVED cycle 94, sorry-free (axioms clean): infra_713_of_parts with lift, continuity, realize. | Cycle 91: ASSEMBLED theorem_7_13 := infra_713_of_parts P (infra_713_lift P) (infra_713_continuity P) (infra_713_realize P) on the tail infra_712_levels P; (1a) = infra_713_unique (done). Remaining sorries: infra_713_lift (1b), infra_713_continuity (2), infra_713_realize (3). RESTATED cycle 90 to the tied notions (per the cycle-76 7.12 precedent), matching the English: over SingleModelData P, a tail; L well-ordered, finite entries (TupleList.FiniteEach), ProductIndependentTied, bounded (#(Sigma i, idx) < mu). (1a) any product-independent L' of finite tuples with the same marginals has the same whole type; (1b) a tied free lift q of L.whole along X -> B (IsTiedFree) has every finite sublist the IsFiniteProductTied of the lifted marginals, and any q' over B with the same finite-subtuple types has q's type; (2) SatisfiesContinuityTied L.whole (tied Definition 7.7, WIDENED cycle 91 per review to the English quantifier: exists a tail T such that at every mu' in T with mu <= mu', every SameLevelChain at mu', base arrow A -> X_0 across levels, tied free lift at X_0 via IsTiedFreeMixed, tied freeness at every stage ==> tied freeness over the union; no proved result used the narrow same-level form); (3) all-dominated Y over X + b realizing tp(b/X), mapped over X, b into an ambient containing L. Old untied statement (WorkingScheme, ProductIndependent, IsFreeLift, SatisfiesContinuity) removed (no consumers). Open sorry. Plan: (1a) from lemma_7_12 existence + uniqueness (transport the order along e); (1b) Prop 6.12 tied finite projections + (1a) at base B; (2) infra_78_tied_continuity on finite subtuples + (1b); (3) Theorem 7.9 general form (needs bounded marks: infra_78_def77_bounded_marks / Prop 7.8 general) -- clause (3) is the hard one. | Cycle 93: (1a), (1b), (2) all proved; only (3) infra_713_realize remains (blocked on def77_bounded_marks / bounded-mark 7.8/7.9).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -22552,9 +22532,7 @@
     "lemma_7_12",
     "proposition_6_13"
    ],
-   "blockers": [
-    "lemma_7_12"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
