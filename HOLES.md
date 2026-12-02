@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T15:40:13Z  
-**`sorry` tokens in `AEC/`:** 39 · 10 open · 50 blocked · 834 done + 5 provisional · 0 retired · 899 nodes.
+**Updated:** 2026-12-02T15:41:48Z  
+**`sorry` tokens in `AEC/`:** 38 · 12 open · 47 blocked · 838 done + 2 provisional · 0 retired · 899 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,10 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_83_XH_colimit_data` | open | done |
-| `infra_83_pairMS3_joint` | blocked | open |
+_None._
 
 ## Open now
 
@@ -34,7 +31,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_pairMS3_joint` | infra | Lemma 8.3: joint theorem for the pair template with X_H the X-sort part of Y_H | `AEC/Section8/XSortPieces83.lean` |  |
+| `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation | `AEC/Section8/Lemma83RetGood.lean` |  |
+| `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). | `AEC/Section8/Lemma83TupleDominated.lean` |  |
+| `infra_83_template_from_colors` | infra | Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H) | `AEC/Section8/HullExtract83.lean` |  |
 
 ## Paper results
 
@@ -369,19 +368,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -602,6 +588,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -665,7 +664,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_XH_colimit_data` | infra | Lemma 8.3: colimit data F_X'(I) = F(J'_I), natural in I, coordinates g_I : I embeds in J'_I, #J'_I <= |I^<omega| ls K |  |
 | done | `infra_83_XH_coord` | infra | Lemma 8.3: charts X'_k = F(H'_k) of the X-sort pieces with coordinates, skeleton = chart-X points, order and labels |  |
 | done | `infra_83_XH_pieces` | infra | Lemma 8.3: the X-sort pieces X'_k of the Y-pieces with strong natural inclusion into Y |  |
-| blocked | `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation | `infra_83_pairMS3_joint` |
+| open | `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation |  |
 | done | `infra_83_XH_sort_pieces` | infra | For the template colors, in each piece-k witness sample the Y-hull of the J/Z-coordinates meets the X-copy exactly in F of its own (nonempty) X-chart: the paper's X_H at piece level |  |
 | done | `infra_83_XH_sort_sample` | infra | Sample level: the Y-language hull of any family meets the X-copy exactly in F of its own X-chart (X_H = F(J_H) for X_H the X-sort of the whole hull) |  |
 | done | `infra_83_XH_sort_sample_iso` | infra | Lemma 8.3: in a witness sample the X-sort set of the Y-piece is the part mapped into the X-copy (both directions of generation) |  |
@@ -678,7 +677,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_Y_label_clause` | infra | Lemma 8.3 proof: Y-labels act as e₀ ∘ labFun in Y-sample-like structures |  |
 | done | `infra_83_Y_samplelike` | infra | Lemma 8.3 proof: Y-side sample-like data (τ-embedding e₀ : F(Z) → L with Y closed under the Y-language incl. mark, Y chart generation, Y-chart relation, X ⊆ Y), Y-hull = e₀(F(Z_H)) through g, coherent colors over X- and Y-sample-like structures |  |
 | blocked | `infra_83_all_dominated` | infra | Lemma 8.3 proof (P.scheme): Y_H all-dominated over X_H + b (Lemma 7.6 isolation + Prop 7.5 constructive primeness, removing the arity restriction) | `infra_83_arity_removal` |
-| blocked | `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). | `infra_83_pair_values_small` |
+| open | `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). |  |
 | done | `infra_83_arrow_of_chain` | infra | Recursion-and-union skeleton of the nested-list arity removal: if M is the union of an increasing chain of strong substructures A n and every strong g : A n -> N extends to a strong g' : A (n+1) -> N, then any strong g0 : A 0 -> N extends to a strong f : M -> N |  |
 | done | `infra_83_arrow_of_chain_seq` | infra | Sequence form of arrow_of_chain: compatible strong G n : A n -> N on an exhausting chain of strong substructures glue to a strong f : M -> N extending every G n (lets the chain carry an invariant) |  |
 | done | `infra_83_arrow_of_cover` | infra | Compatible strong embeddings on a strong directed cover of M (images covering M) glue to one strong f : M -> N extending them (via Lemma 2.1 limit in K, M identified with the limit); the union step of the nested-list arity removal |  |
@@ -878,7 +877,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_pairMS2_limit_local` | infra | Lemma 8.3 proof: local form of the limit pieces - every element of F_X(I), F_Y(I) comes from a finite piece, each finite piece ≅ F(J_k), F(Z_k) |  |
 | done | `infra_83_pairMS2_template` | infra | Lemma 8.3 proof: pair template over X- and Y-sample-like structures with X_k ≅ F(J_k) and Y_k ≅ F(Z_k) (bijective τ-embeddings) for every finite piece |  |
 | done | `infra_83_pairMS3_coherent_colors` | infra | coherent colors over ret-admitted samples (pairMAdmittedS3) |  |
-| open | `infra_83_pairMS3_joint` | infra | Lemma 8.3: joint theorem for the pair template with X_H the X-sort part of Y_H |  |
+| done | `infra_83_pairMS3_joint` | infra | Lemma 8.3: joint theorem for the pair template with X_H the X-sort part of Y_H |  |
 | done | `infra_83_pairMS_template` | infra | Lemma 8.3 proof: marked template over sample-like structures: strong natural X→Y→L, presentation, order-embedding maps, and every X-piece τ-isomorphic to F of its chart |  |
 | done | `infra_83_pairM_colors_demand` | infra | Lemma 8.3 proof: coherent colors of the marked expansion under the joint size / order-saturation demand |  |
 | done | `infra_83_pairM_template` | infra | Lemma 8.3 proof: template with the mark as designated terms in the Y-language (pairLangM2/M3, chart relations): coherent colors, strong natural X→Y→L, presentation, strongness incl. order-embedding maps |  |
@@ -892,11 +891,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_pair_sample_family` | infra | Lemma 8.3 proof: expanded pair samples as a thinning-closed ColorSample family (colors = iso types of displayed finite hulls in the fixed finitary expansion; set-sized palettes; arbitrarily large) |  |
 | done | `infra_83_pair_samples_X` | infra | Lemma 8.3 proof: samples in the pair language (LS witnesses + ret + labels of F) with LS-closed reduct, X = range F(emb) closed under all symbols and generated by the J-skeleton |  |
 | done | `infra_83_pair_sort_chain` | infra | Lemma 8.3 proof: generic sort chain X → Y → L of bundled hull pieces (nested sort selections σ∘τ ⊆ σ ⊆ all), strong natural PiecesHoms and composite template maps |  |
-| provisional | `infra_83_pair_template_clauses` | infra | Lemma 8.3 clauses (1)-(2), unmarked, in Lemma83Conclusion format: TermTemplate F^b on the doubled shape, values iso to scheme objects X_I → Y_I carrying the edge, order embeddings give commuting system arrows equal to F^b(f) | `infra_83_pairMS3_joint` |
+| done | `infra_83_pair_template_clauses` | infra | Lemma 8.3 clauses (1)-(2), unmarked, in Lemma83Conclusion format: TermTemplate F^b on the doubled shape, values iso to scheme objects X_I → Y_I carrying the edge, order embeddings give commuting system arrows equal to F^b(f) |  |
 | done | `infra_83_pair_template_clauses_small` | infra | pair_template_clauses plus finite pieces FY of size <= ls K with Y_I ≅ FY.limit I at every eligible #I (feeds eligible_list_data for the template Y_I) |  |
 | done | `infra_83_pair_term_template` | infra | Lemma 8.3 proof: the pair template F^b as a TermTemplate on the doubled shape (values F_X(I) → F_Y(I), maps F_X(f), F_Y(f)) |  |
-| provisional | `infra_83_pair_values` | infra | Lemma 8.3 clauses (1)-(2) without the mark: values X_I ⊆ Y_I are scheme objects at level |I| (iso to F_X(I) → F_Y(I)), and order embeddings give strong commuting arrows equal to F_X(f), F_Y(f) | `infra_83_pairMS3_joint` |
-| provisional | `infra_83_pair_values_small` | infra | infra_83_pair_values plus the uniform piece bound #(FY.obj k) <= ls K for the template's finite pieces (subLangPieces_card + pairLangM2_functions_le); with ls K < mu this is the lam < mu of template_list_data for Y_I ≅ FY.limit I | `infra_83_pairMS3_joint` |
+| done | `infra_83_pair_values` | infra | Lemma 8.3 clauses (1)-(2) without the mark: values X_I ⊆ Y_I are scheme objects at level |I| (iso to F_X(I) → F_Y(I)), and order embeddings give strong commuting arrows equal to F_X(f), F_Y(f) |  |
+| done | `infra_83_pair_values_small` | infra | infra_83_pair_values plus the uniform piece bound #(FY.obj k) <= ls K for the template's finite pieces (subLangPieces_card + pairLangM2_functions_le); with ls K < mu this is the lam < mu of template_list_data for Y_I ≅ FY.limit I |  |
 | done | `infra_83_piece_XH_of_chart` | infra | X-sort reading of a piece from its chart: if gY[Y_u] meets the X-copy W exactly in the chart copy C and C lies in gY[X'], then every point of gY[Y_u] in W comes from X' (hXH of piece_meet) |  |
 | done | `infra_83_piece_arrow_factor` | infra | Piece arrow h by factoring: a strong tau-embedding gY : Y_u -> F(Jp) with image in F[M.Y] factors as F o h for a scheme arrow h : Y_u -> M.Y (strongness by AEC coherence) |  |
 | done | `infra_83_piece_clauses_of_match` | infra | Piece clauses from one pair-language match of the piece: from mN into a sample (tau-reduct respected by g), g o mN = F(eZ) o psiY with psiY strong, hull generators landing in the F[M.Y] preimage (L-closed), and the X-chart copy lying in g(mN[X']), get the strong tau-embedding gY = g o mN inside F[M.Y] with the sort intersection and the L-reading with ret transported |  |
@@ -977,7 +976,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_template_arrow_of_chain` | infra | Template arrow (hypothesis of full_single_of_template_arrows) from nested-list chain data: first piece A0 over X holding the mark (all-dominated, < mu), chain exhausting Y with steps all-dominated and realized in V; then for every (V,f,b') with tp(b'/X)=tp(m/X), Y maps over X into V sending mk to b' (Prop 7.5(1) first step + dominated chain) |  |
 | done | `infra_83_template_arrow_of_chain_inv` | infra | Template arrow (full_single_of_template_arrows hypothesis) from nested-list chain data where step realizations are needed only along an invariant Inv that holds for every first-step arrow over X carrying m to b' and is re-established by each Prop 7.5(1) step |  |
 | done | `infra_83_template_arrow_of_dominated` | infra | Converse for full_single_of_template_arrows: an all-dominated mark realizing p gives arrows over X carrying it into every realization (V,b') of p (Theorem 7.9 same-level primeness); so the template-arrow hypothesis is exactly all-domination of the template mark |  |
-| blocked | `infra_83_template_from_colors` | infra | Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H) | `infra_83_pair_template_clauses`, `infra_83_pair_values` |
+| open | `infra_83_template_from_colors` | infra | Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H) |  |
 | done | `infra_83_template_list_data` | infra | If N ≃ F.limit I for finite pieces of size <= lam, #I = mu >= aleph0, cf mu = aleph0, then N carries an exhaustion D n of I (|D n| < mu) and monotone strong covering finite-support pieces of size <= lam: all data of dominated_of_bounded_lists_at except list isolation |  |
 | done | `infra_83_template_presents_pair` | infra | Lemma 8.3 audit: F^b(I) must present the marked pair val I itself |  |
 | done | `infra_83_template_strong` | infra | Lemma 8.3 proof (P.scheme): X_H -> Y_H -> L_H componentwise strong, also for maps induced by order embeddings of H incl. mixed sizes (vertex LS witnesses, directed unions) |  |

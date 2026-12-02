@@ -930,10 +930,38 @@ theorem infra_83_pairMS3_joint :
             (EM83.gEmMap (F := FL) f).comp (ηYL.limMap I)) ∧
       (∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (dX k a)) = (Hull83.witB hc k).v (a, 0)) ∧
       ColimitData83 P FX dX ∧
-      ColimitData83 P (yPieces83 P Pr hc hcoh hY) (fun k a => Quotient.mk _ (Term.var (a, (1 : Fin 2)))) ∧
+      ColimitData83 P (yPieces83 P Pr hc hcoh hY) (fun _ a => Quotient.mk _ (Term.var (a, (1 : Fin 2)))) ∧
       ∀ (n : ℕ) (κ : Cardinal.{u}),
         Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ := by
-  sorry
+  obtain ⟨c, hc, hcoh, hθ, hρ, hc3⟩ := infra_83_pairMS2_coherent_colors P Pr
+  have hY : Hull83.SubHullStrong (psiM P.E Pr.n)
+      ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
+      (fun N _ => pairMAdmittedS2 P.E Pr.n N) :=
+    fun M _ hM => pairM_subHullStrongY P.E Pr.n M hM.1.1
+  have hL : Hull83.HullStrong ((psiM P.E Pr.n).comp ((chiM P.E Pr.n).comp
+      ((LS83.pairInlR P.E).comp (LS83.lsInl K)))) (fun N _ => pairMAdmittedS2 P.E Pr.n N) :=
+    fun M _ hM => pairM_hullStrong P.E Pr.n M hM.1.1
+  obtain ⟨FX, η, hη⟩ := infra_83_XH_pieces P Pr hc hcoh hY hθ
+  have hex : ∀ k (a : Fin (k + 1)), ∃ x, yPieceVal83 P Pr hc hcoh hY k (η.app k x) =
+      (Hull83.witB hc k).v (a, 0) := by
+    intro k a
+    have hmem : (Quotient.mk _ (Term.var (a, (0 : Fin 2))) :
+        ((yPieces83 P Pr hc hcoh hY).obj k).carrier) ∈ xSortSet83 P Pr hc hcoh hY k :=
+      ⟨Term.var ⟨_, (thetaM_zero _ _ _).1 (Hull83.witB_realize hc hθ k a 0)⟩, rfl⟩
+    obtain ⟨x, hx⟩ := (hη k _).2 hmem
+    exact ⟨x, by rw [hx]; rfl⟩
+  choose dX hdX using hex
+  let ηYL := Hull83.subLangChain (psiM P.E Pr.n)
+    ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
+    hc hcoh (fun i : Fin 2 => i.castSucc) hY hL
+  exact ⟨c, hc, hcoh, hY, FX, η, _, ηYL,
+    Hull83.tpPresentationB hc hcoh (by norm_num)
+      ((psiM P.E Pr.n).comp ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))))
+      hL (LS83.pairLangM3_functions_le P.E Pr.n), dX, hη, fun I _ _ => rfl,
+    fun I _ _ => ⟨η.limMap_strong I, ηYL.limMap_strong I⟩,
+    fun f => ⟨η.limMap_natural f, ηYL.limMap_natural f⟩, hdX,
+    infra_83_XH_colimit_data P Pr hc hcoh hY hθ hρ FX η hη dX hdX,
+    infra_83_pairMS2_Y_hull_natural_c P Pr c hc hcoh hθ hρ hY, hc3⟩
 
 end XSort
 

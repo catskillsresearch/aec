@@ -2259,7 +2259,6 @@
   ],
   "infra_83_pairMS3_joint": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3426,7 +3425,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T15:40:13Z",
+ "generated": "2026-12-02T15:41:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
