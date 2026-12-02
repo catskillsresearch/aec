@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T21:48:04Z  
-**`sorry` tokens in `AEC/`:** 40 · 11 open · 49 blocked · 834 done + 24 provisional · 0 retired · 918 nodes.
+**Updated:** 2026-12-02T21:53:39Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 47 blocked · 836 done + 24 provisional · 0 retired · 918 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,7 +32,7 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_stage3_gY_range` | infra | Lemma 8.3, stage 3, sub-plan 3f.16: gY[Y_u] lies in F[M.Y] (hull image closed under the Y-language) | `AEC/Section8/Lemma83ListStages.lean` |  |
+| `infra_83_stage3_U` | infra | Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H | `AEC/Section8/Lemma83ListStages.lean` |  |
 
 ## Paper results
 
@@ -964,6 +964,7 @@ _None._
 | done | `infra_83_saturated_strip` | infra | Lemma 8.3 proof: padded dense kappa-saturated strip W of the level size, with countably many disjoint convex level-size substrips and a copy of N x lvlOrder mu inside them (W = Lex(WithTop(N x lvl mu) x J0)) |  |
 | done | `infra_83_saturation_demand` | infra | Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand (TpSampleD), saturation read from the X-chart relations (chartSat) |  |
 | done | `infra_83_sgt_of_piece_arrow` | infra | Galois-type match from an arrow of a piece: a sub-object Y_u of Y_I over X_I containing the tuple d, with h : Y_u -> U over toA, gives tp(j(d)/X_I) = tp(h(d)/A)|toA (Galois transitivity at the base level); no arrow of Y_I |  |
+| done | `infra_83_sgt_of_piece_cospan` | infra | Lemma 8.3, cospan refactor 2: Galois-type match of a piece from a cospan Y_u -> top <- U (replaces the arrow h : Y_u -> N.Y of sgt_of_piece_arrow) |  |
 | done | `infra_83_single_parts` | infra | Lemma 8.3 for P.scheme: template, values, same-size arrows, pairs are values |  |
 | done | `infra_83_small_saturated_order` | infra | Lemma 8.3 proof: for every κ, some κ-order-saturated linear order J0 : Type u exists (lex power, size 2^κ⁺) |  |
 | done | `infra_83_sort_pieces_hom` | infra | Lemma 8.3 proof: sublanguage pieces as FinPieces K with a strong natural PiecesHom into the full pieces (sort maps of the template) |  |
@@ -972,10 +973,9 @@ _None._
 | done | `infra_83_stage0_sample` | infra | Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed |  |
 | done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
-| blocked | `infra_83_stage3_G` | infra | Lemma 8.3, stage 3, sub-plan 3f: the gY data (psi, gY = F(e_L) o psiY, strongness, the square gY o inclu = F(emb) o F(e0) o psi, the range clause) | `infra_83_stage3_gY_range` |
-| blocked | `infra_83_stage3_U` | infra | Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H | `infra_83_stage3_G` |
-| open | `infra_83_stage3_gY_range` | infra | Lemma 8.3, stage 3, sub-plan 3f.16: gY[Y_u] lies in F[M.Y] (hull image closed under the Y-language) |  |
-| blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_stage3_G`, `infra_83_stage3_U` |
+| done | `infra_83_stage3_G` | infra | Lemma 8.3, stage 3, sub-plan 3f: the gY data (psi, gY = F(e_L) o psiY, strongness, the square gY o inclu = F(emb) o F(e0) o psi, the range clause) |  |
+| open | `infra_83_stage3_U` | infra | Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H |  |
+| blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_stage3_U` |
 | done | `infra_83_stage3_psi` | infra | Lemma 8.3, stage 3, sub-plan 3f.14: the strong identification psi : X_I -> F(J_H) from the X-colimit data (X_H = F(J_H)) |  |
 | done | `infra_83_stage3_psiY` | infra | Lemma 8.3, stage 3, sub-plan 3f.15: psiY : Y_u -> F(J^L_I) strong, equal to F(iota) o psi on X_I (Y_H over X_H inside L_H = F(J_H + W_H)) |  |
 | done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |

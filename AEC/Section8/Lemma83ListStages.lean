@@ -61,7 +61,7 @@ variable (T : Template83Data P Pr X Y incl mk)
 
 /-- **Stage 3: the matched piece.** For the sample `sd`, the piece of stage 1 and the hull match of
 stage 2: orders `J₀` with a strong `ψ : X_I → F(J₀)` and `e₀ : J₀ ↪o J`, and a strong
-`gY : Y_u → F(Jp)` inside `F[M.Y]` with `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ` (the square); an actual
+`gY : Y_u → F(Jp)` (no range clause: the paper matches only `u_*` and `X_H`) with `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ` (the square); an actual
 tuple `u_*` of the sample's `Y` beginning with the sample mark, read by `gY` along `d`
 (`gY (d s) = F (u_* s)`: "the host-order embedding identifies `u` with `u_*`"); and `#I` many
 codes of the Cor 6.16 family whose retractions send every entry of `u_*` into `gY[X_I]`: "The images
@@ -85,7 +85,6 @@ structure Stage3Data83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.
     ((P.scheme.asSystem sd.M.hμ sd.M.Y).obj PUnit.unit).carrier
   ψ_strong : K.Strong ψ
   gY_strong : K.Strong gY
-  gY_range : ∀ x, gY x ∈ Set.range sd.F
   X_square : ∀ x, gY (s1.inclu.onVertex PUnit.unit x) =
     P.E.map sd.emb (P.E.map e0 (ψ x))
   read : ∀ s, gY (s1.d s).2 = sd.F (ustar s)
@@ -120,7 +119,7 @@ theorem infra_83_stage3_psi (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I �
   exact T.xcol.cd.hcanon I s x
 
 /-- **The first half of the matched piece (the `gY` data).** The strong `ψ : X_I → F(J_H)`, the strong
-`gY : Y_u → F(J⁺)` inside `F[M.Y]`, and the square `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ`, for the joint
+`gY : Y_u → F(J⁺)` (no range clause), and the square `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ`, for the joint
 extension `sj` (so `J₀ = J_H`, `e₀ = sj.e0`). -/
 structure Stage3GData83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (D : ℕ → Set I)
@@ -133,7 +132,6 @@ structure Stage3GData83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order
     (P.E.obj sd.Jp).carrier
   ψ_strong : K.Strong ψ
   gY_strong : K.Strong gY
-  gY_range : ∀ x, gY x ∈ Set.range sd.F
   X_square : ∀ x, gY (s1.inclu.onVertex PUnit.unit x) =
     P.E.map sd.emb (P.E.map sj.e0 (ψ x))
 
@@ -190,27 +188,6 @@ theorem infra_83_stage3_psiY (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (
   rw [h3, h4, h5, T.lcol.cd.hcanon I s, hηYL]
   exact sj.hιε s x0
 
-/-- **(3f.16) The range clause (open; BLOCKED, see `HOLES-NOTES.md`, "(3f.14)–(3f.15) filled; (3f.16) BLOCKED").**
-As stated the clause covers every `x ∈ Y_u`, but `Y_u` (`infra_83_stage1_piece`: `LS` at cardinal `#I`) is a
-strong piece with no bound on the supports of its elements beyond the tested entries (`PieceSupport83`
-bounds only those), while the hull match and `e_L` agree only on supports of at most `arity83 n` indices.
-The paper matches only `u_*` and `X_H`: "The host-order embedding identifies `u` with `u_*` and embeds
-`X_H` into `X`." It does not claim `gY[Y_u] ⊆ F[M.Y]`. Not provable without a paper-unstated assumption,
-so left as a stub; see the notes for the two repair options. -/
-theorem infra_83_stage3_gY_range (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
-    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
-    (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
-    (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
-    (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
-    (hPS : ∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI).model) (Piece J).subtype)
-    (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
-    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
-    (sj : Stage3jData83 T n sd I s2)
-    (ψY : Language.Embedding K.τ ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier
-      (P.E.obj (T.JL I)).carrier) :
-    ∀ x, P.E.map sj.eL (ψY x) ∈ Set.range sd.F := by
-  sorry
-
 /-- **(3f) The `gY` data (proved from 3f.13-3f.16).** `gY = F(e_L) ∘ ψY`: strong by
 `infra_83_gY_strong_of_FZ`; the square `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ` by functoriality of `F` and
 `emb ∘ e₀ = e_L ∘ ι` (`Stage3jData83.hsq`). -/
@@ -226,11 +203,9 @@ theorem infra_83_stage3_G (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
     Nonempty (Stage3GData83 T n sd I hI D Piece s1 s2 sj) := by
   obtain ⟨ψ, hψs, hψ⟩ := infra_83_stage3_psi T I hI
   obtain ⟨ψY, hψYs, hψY⟩ := infra_83_stage3_psiY T n sd I hI D Piece s1 s2 sj ψ hψ
-  refine ⟨⟨ψ, (P.E.map sj.eL).comp ψY, hψs, ?_, fun x => ?_, fun x => ?_⟩⟩
+  refine ⟨⟨ψ, (P.E.map sj.eL).comp ψY, hψs, ?_, fun x => ?_⟩⟩
   · exact infra_83_gY_strong_of_FZ P.E (A := (P.scheme.asSystem hI s1.Yu).obj PUnit.unit) ψY
       hψYs sj.eL _ (fun y => rfl)
-  · exact infra_83_stage3_gY_range T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup s1 s2 sj
-      ψY x
   · show P.E.map sj.eL (ψY (s1.inclu.onVertex PUnit.unit x)) = _
     rw [hψY]
     have h1 := congrArg (fun φ => φ (ψ x)) (P.E.map_comp sj.ιI sj.eL)
@@ -292,7 +267,7 @@ theorem infra_83_stage3_matched_piece (n : ℕ)
   obtain ⟨G⟩ := infra_83_stage3_G T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup s1 s2 sj
   obtain ⟨ustar, hread, hmark, Ret, hRet, hgood⟩ :=
     infra_83_stage3_U T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup s1 s2 sj G
-  exact ⟨⟨T.JH I, G.ψ, sj.e0, G.gY, ustar, G.ψ_strong, G.gY_strong, G.gY_range, G.X_square,
+  exact ⟨⟨T.JH I, G.ψ, sj.e0, G.gY, ustar, G.ψ_strong, G.gY_strong, G.X_square,
     hread, hmark, Ret, hRet, hgood⟩⟩
 
 /-- **Stage 4: the retraction count (proved from stage 3).** At least `#I` codes of the Cor 6.16
@@ -331,7 +306,7 @@ theorem infra_83_stage5_mark_reading (n : ℕ) (sd : SampleData83 P Pr T.c (arit
 Lemma 8.3): "The mixed stationary prescription first shows that the mark in `Y_H` realizes
 `p_{X_H}`": the mark part of the piece data of any one nested list is matched into the marked
 sample pair `N`, whose mark realizes `p_{N.X}`, and `Pr.along` carries this to `X_I`
-(`infra_83_sgt_of_piece_arrow`, `infra_83_realizes_of_match`). -/
+(`infra_83_sgt_of_piece_cospan`, `infra_83_realizes_of_match`). -/
 theorem infra_83_realization_of_tail (I : Type u) [LinearOrder I] [Nonempty I]
     (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P) (D : ℕ → Set I)
     (Piece : Finset I → K.τ.Substructure (Y I hI.2.1).model.carrier) (n : ℕ)
@@ -342,16 +317,17 @@ theorem infra_83_realization_of_tail (I : Type u) [LinearOrder I] [Nonempty I]
         (Pr.assign hI.2.1 (X I hI.2.1)) realEq (Equiv.refl _) := by
   obtain ⟨N, hlC, hlT, hνl, J, Jp, J0, i1, i2, i3, i4, i5, i6, emb, eX, F, R, code, G, Yu, ψ, e0,
     inclu, j, gY, m, d, hsX, hsF, hF, hev, hψ, hgY, hr, hX, hcnt, hm, hj, hjd, hdm⟩ := tail
-  obtain ⟨toA, h, τ, hsq, hτ, -⟩ := infra_83_one_match_of_piece P emb eX F hsX hsF hF
-    R code G hev ψ hψ e0 inclu gY hgY hr hX m hm d hcnt
+  obtain ⟨toA, τ, ρ0, hρ0, top0, f1', f2', u, hsq, hdu, hτ, -⟩ := infra_83_one_match_of_piece P
+    emb eX F hsX hsF hF R code G hev ψ hψ e0 inclu gY hgY hX m hm d hdm hr hcnt
   have hd : #(ULift.{u} (Fin Pr.n)) < #I := by
     exact (Cardinal.lt_aleph0_of_finite _).trans (P.aleph0_lt hI.2.1)
-  have hD0 := infra_83_sgt_of_piece_arrow P inclu (incl I hI.2.1) j hj toA N.incl h hsq
-    (fun a : ULift.{u} (Fin Pr.n) => d (Sum.inl a)) hd
+  have hD0 := infra_83_sgt_of_piece_cospan P inclu (incl I hI.2.1) j hj toA N.incl f1' f2' hsq
+    (fun a : ULift.{u} (Fin Pr.n) => d (Sum.inl a)) (fun a => u (Sum.inl a))
+    (fun a => hdu (Sum.inl a)) hd
   have e1 : (fun k : ULift.{u} (Fin Pr.n) => j.mapOcc (d (Sum.inl k))) =
       fun a => mk I hI.2.1 a.down := funext fun k => hjd (Sum.inl k)
-  have e2 : (fun k : ULift.{u} (Fin Pr.n) => h.mapOcc (d (Sum.inl k))) =
-      fun a => N.b (τ a) := funext fun k => by rw [hdm]; exact hτ k
+  have e2 : (fun k : ULift.{u} (Fin Pr.n) => u (Sum.inl k)) =
+      fun a => N.b (τ a) := funext hτ
   rw [e1, e2] at hD0
   have hD : SameGaloisType (asTuple (incl I hI.2.1) trivial
       (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down))
@@ -389,7 +365,7 @@ theorem infra_83_list_piece_tail_of_stages (I : Type u) [LinearOrder I] [WellFou
   exact ⟨sd.M, sd.mu_closed.2, sd.mu_closed.1, (Order.le_succ _).trans sd.lam_le_mu, sd.J, sd.Jp,
     s3.J0, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     sd.emb, sd.eX, sd.F, sd.R, sd.code, sd.G, s1.Yu, s3.ψ, s3.e0, s1.inclu, s1.j, s3.gY, s1.m, s1.d,
-    sd.eX_strong, sd.F_strong, sd.F_incl, sd.G_eval, s3.ψ_strong, s3.gY_strong, s3.gY_range,
+    sd.eX_strong, sd.F_strong, sd.F_incl, sd.G_eval, s3.ψ_strong, s3.gY_strong, fun s => ⟨s3.ustar s, (s3.read s).symm⟩,
     s3.X_square, infra_83_stage4_hcnt T n sd I hI.2.1 D Piece s1 s2 s3,
     infra_83_stage5_mark_reading T n sd I hI.2.1 D Piece s1 s2 s3, s1.hj, s1.hjd, s1.hdm⟩
 

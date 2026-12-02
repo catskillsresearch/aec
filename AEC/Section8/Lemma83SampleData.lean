@@ -219,7 +219,7 @@ theorem infra_83_stage0_sample (P : SingleModelData K)
 /-- **Sub-plan (3e): the `Y`-chart of the sample lies in `F[M.Y]`** (Lemma 8.3: `Y_H ≃ F(Z_H)`,
 `F(Z_H) ⊆ L_H = F(J_H + W_H)`, with `Y` the copy of the marked pair's upper object inside
 `E(J⁺)`). Every `Y`-chart point of `N`, read through `g`, is `F(ι(skeleton z))`, hence in the range
-of `F`; this is what `gY_range` of stage 3 needs. -/
+of `F`; used for the range of the tested entries `gY (d s)` in stage 3g. -/
 theorem infra_83_stage3e_Y_link (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m} {q : ℕ}

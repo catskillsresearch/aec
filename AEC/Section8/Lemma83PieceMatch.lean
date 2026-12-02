@@ -136,6 +136,55 @@ end
 section
 variable {K : AbstractElementaryClass.{u}}
 
+/-- **Galois-type match from a cospan of a piece (proved).** Paper (Lemma 8.3 proof): "F of that order
+map embeds `X_H` into `X`, identifying `u` with `u*`". The piece `Y_u` of `Y_I` over `X_I` and the sample's
+`U` both map into one scheme object `top` (here, an object above `F(Jp)`, `infra_83_top_of_order`): `f1 :
+Y_u → top`, `f2 : U → top`, agreeing on `X_I` (`inclu ; f1 = toA ; incl ; f2`) and identifying the tested
+tuple `d` of the piece with a tuple `u` of `U` (`f1 d = f2 u`). Then `tp(j(d)/X_I)` in `Y_I` equals the
+restriction along `toA` of `tp(u/A)`. No arrow `Y_u → U` is needed (and none is claimed by the paper): this
+replaces `infra_83_sgt_of_piece_arrow`, whose arrow `h` forced the over-strong range clause
+`gY[Y_u] ⊆ F[M.Y]`. -/
+theorem infra_83_sgt_of_piece_cospan (P : SingleModelData K) {ν l ρ : Cardinal.{u}}
+    {hν : ν ∈ P.eligible} {hl : l ∈ P.eligible} {hρ : ρ ∈ P.eligible}
+    {X Yu YI : P.scheme.Object ν hν} {A U : P.scheme.Object l hl} {top : P.scheme.Object ρ hρ}
+    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hν Yu))
+    (inclI : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hν YI))
+    (j : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem hν YI))
+    (hj : SystemArrow.comp inclu j = inclI)
+    (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hl A))
+    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hl A) (P.scheme.asSystem hl U))
+    (f1 : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem hρ top))
+    (f2 : SystemArrow K oneVertexShape (P.scheme.asSystem hl U) (P.scheme.asSystem hρ top))
+    (hh : SystemArrow.comp inclu f1 = SystemArrow.comp (SystemArrow.comp toA incl) f2)
+    {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu))
+    (u : idx → Occurrence K oneVertexShape (P.scheme.asSystem hl U))
+    (hdu : ∀ k, f1.mapOcc (d k) = f2.mapOcc (u k))
+    (hd : #idx < ν) :
+    SameGaloisType (asTuple inclI trivial (fun k => j.mapOcc (d k)))
+      ((asTuple incl trivial u).restrict toA trivial)
+      (Equiv.refl _) (Equiv.refl _) := by
+  have h12 : SameGaloisType (asTuple inclu trivial d)
+      ((asTuple incl trivial u).restrict toA trivial)
+      (Equiv.refl _) (Equiv.refl _) :=
+    ⟨ρ, hρ, top, f1, f2, trivial, trivial,
+      fun v => congrArg (fun φ : SystemArrow K oneVertexShape _ _ => φ.onVertex v) hh,
+      fun k => hdu k⟩
+  have h23 : SameGaloisType (asTuple inclu trivial d) (asTuple inclI trivial (fun k => j.mapOcc (d k)))
+      (Equiv.refl _) (Equiv.refl _) :=
+    ⟨ν, hν, YI, j, SystemArrow.refl _, trivial, trivial,
+      fun v => congrArg (fun φ : SystemArrow K oneVertexShape _ _ => φ.onVertex v) hj,
+      fun k => rfl⟩
+  have hσ : ℵ₀ ≤ max ℵ₀ #idx := le_max_left _ _
+  have hσν : max ℵ₀ #idx < ν := max_lt (P.aleph0_lt hν) hd
+  have T := infra_612_galois_trans_last_base h12.symm h23 (max ℵ₀ #idx) hσ hσν
+    (le_max_right _ _) rfl
+  exact T.symm
+end
+
+
+section
+variable {K : AbstractElementaryClass.{u}}
+
 set_option maxHeartbeats 3200000 in
 /-- **Marked from piece arrows into marked sample pairs (proved).** As
 `infra_83_marked_of_marked_matches_card`, with the Galois-type match supplied by
@@ -638,38 +687,60 @@ theorem infra_83_one_match_of_piece (P : SingleModelData K)
     (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
     (gY : Language.Embedding K.τ ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier
       (P.E.obj Jp).carrier) (hgY : K.Strong gY)
-    (hr : ∀ x, gY x ∈ Set.range F)
     (hX : ∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x)))
     (m : Fin Pr.n → ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
     (hm : ∀ k, gY (m k) = F (markY M k))
-    {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu))
+    {cIdx : Type u} (d : ULift.{u} (Fin Pr.n) ⊕ cIdx →
+      Occurrence K oneVertexShape (P.scheme.asSystem hν Yu))
+    (hdm : ∀ a : ULift.{u} (Fin Pr.n), d (Sum.inl a) = ⟨PUnit.unit, m a.down⟩)
+    (hr : ∀ s, gY (d s).2 ∈ Set.range F)
     (hcnt : ν ≤ #{i : R.index // ∀ s, ∃ y, gY (inclu.onVertex PUnit.unit y) =
       G (P.E.map emb (code i)) (gY (d s).2)}) :
     ∃ (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X')
         (P.scheme.asSystem M.hμ M.X))
-      (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu)
-        (P.scheme.asSystem M.hμ M.Y))
-      (τ : ULift.{u} (Fin Pr.n) ≃ M.bIdx),
-      SystemArrow.comp inclu h = SystemArrow.comp toA M.incl ∧
-      (∀ a : ULift.{u} (Fin Pr.n), h.mapOcc ⟨PUnit.unit, m a.down⟩ = M.b (τ a)) ∧
-      ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-        (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)} := by
-  obtain ⟨toA, h, hsq, hh⟩ :=
-    infra_83_piece_match_arrows P emb eX F hsX hsF hF ψ hψ e0 inclu gY hgY hr hX
-  obtain ⟨τ, hτ⟩ := infra_83_mark_clause P F F.injective h m (fun k => by rw [hh, hm])
+      (τ : ULift.{u} (Fin Pr.n) ≃ M.bIdx)
+      (ρ : Cardinal.{u}) (hρ : ρ ∈ P.eligible) (top : P.scheme.Object ρ hρ)
+      (f1 : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem hρ top))
+      (f2 : SystemArrow K oneVertexShape (P.scheme.asSystem M.hμ M.Y) (P.scheme.asSystem hρ top))
+      (u : ULift.{u} (Fin Pr.n) ⊕ cIdx →
+        Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y)),
+      SystemArrow.comp inclu f1 = SystemArrow.comp (SystemArrow.comp toA M.incl) f2 ∧
+      (∀ s, f1.mapOcc (d s) = f2.mapOcc (u s)) ∧
+      (∀ a : ULift.{u} (Fin Pr.n), u (Sum.inl a) = M.b (τ a)) ∧
+      ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (u s).1 y =
+        (R.retr i).onVertex (u s).1 (u s).2} := by
+  obtain ⟨toA, htoA⟩ := infra_83_toA_arrow P X' emb eX F hsX hF ψ hψ e0
+  obtain ⟨ρ, hρ, top, φ, hφ⟩ := infra_83_top_of_order P Jp
+  choose us hus using hr
+  let f1 : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem hρ top) :=
+    ⟨fun _ => φ.comp gY, fun _ => K.strong_trans _ _ hgY hφ, fun h => h.elim⟩
+  let f2 : SystemArrow K oneVertexShape (P.scheme.asSystem M.hμ M.Y) (P.scheme.asSystem hρ top) :=
+    ⟨fun _ => φ.comp F, fun _ => K.strong_trans _ _ hsF hφ, fun h => h.elim⟩
   have hFi : Function.Injective (fun z => F (M.incl.onVertex PUnit.unit z)) :=
     F.injective.comp (M.incl.onVertex PUnit.unit).injective
-  have hcomm : ∀ x, h.onVertex PUnit.unit (inclu.onVertex PUnit.unit x) =
-      M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit x) := fun x =>
-    congrArg (fun φ : SystemArrow K oneVertexShape _ _ => φ.onVertex PUnit.unit x) hsq
-  refine ⟨toA, h, τ, hsq, hτ, hcnt.trans (Cardinal.mk_subtype_mono fun i hi s => ?_)⟩
-  obtain ⟨y, hy⟩ := hi s
-  refine ⟨y, hFi ?_⟩
-  show F (M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit y)) =
-    F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit
-      (h.onVertex PUnit.unit (d s).2)))
-  exact ((congrArg (fun z => F z) (hcomm y).symm).trans ((hh _).trans hy)).trans
-    ((congrArg (G (P.E.map emb (code i))) (hh (d s).2).symm).trans (heval i _))
+  have hsq : ∀ x, F (M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit x)) =
+      gY (inclu.onVertex PUnit.unit x) := fun x => (htoA x).trans (hX x).symm
+  refine ⟨toA, Equiv.ulift.trans ((Pr.arity M.hμ M.X).symm.trans M.realEq.symm), ρ, hρ, top, f1, f2,
+    fun s => ⟨(d s).1, us s⟩, ?_, fun s => ?_, fun a => ?_, ?_⟩
+  · apply SystemArrow.ext
+    intro v
+    cases v
+    ext x
+    exact congrArg φ (hsq x).symm
+  · show (⟨(d s).1, φ (gY (d s).2)⟩ : Occurrence K oneVertexShape (P.scheme.asSystem hρ top)) =
+      ⟨(d s).1, φ (F (us s))⟩
+    rw [hus]
+  · have h1 : F (us (Sum.inl a)) = F (markY M a.down) := by
+      rw [hus, hdm, hm]
+    apply Sigma.ext
+    · exact Subsingleton.elim _ _
+    · exact heq_of_eq (F.injective h1)
+  · refine hcnt.trans (Cardinal.mk_subtype_mono fun i hi s => ?_)
+    obtain ⟨y, hy⟩ := hi s
+    refine ⟨y, hFi ?_⟩
+    show F (M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit y)) =
+      F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit (us s)))
+    rw [hsq, hy, ← heval, hus]
 end
 
 
@@ -4014,15 +4085,18 @@ theorem infra_83_tuple_match_of_piece_arrow (P : SingleModelData K)
       (P.scheme.asSystem hνC.1 Yu))
     (j : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 Yu)
       (P.scheme.asSystem hνC.1 Y'))
-    (h : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 Yu)
-      (P.scheme.asSystem hlC.1 N.Y))
+    {ρ : Cardinal.{u}} {hρ : ρ ∈ P.eligible} {top : P.scheme.Object ρ hρ}
+    (f1 : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 Yu) (P.scheme.asSystem hρ top))
+    (f2 : SystemArrow K oneVertexShape (P.scheme.asSystem hlC.1 N.Y) (P.scheme.asSystem hρ top))
+    (u : bIdx ⊕ cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hlC.1 N.Y))
     (d : bIdx ⊕ cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 Yu))
     (hj : SystemArrow.comp inclu j = incl')
-    (hh : SystemArrow.comp inclu h = SystemArrow.comp toA N.incl)
+    (hh : SystemArrow.comp inclu f1 = SystemArrow.comp (SystemArrow.comp toA N.incl) f2)
     (hjd : ∀ s, j.mapOcc (d s) = seqJoint b c s)
-    (hb : ∀ a, h.mapOcc (d (Sum.inl a)) = N.b (τ a))
-    (hcount : ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-          (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)}) :
+    (hdu : ∀ s, f1.mapOcc (d s) = f2.mapOcc (u s))
+    (hb : ∀ a, u (Sum.inl a) = N.b (τ a))
+    (hcount : ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (u s).1 y =
+          (R.retr i).onVertex (u s).1 (u s).2}) :
     ∃ (ι : Type u) (r : ι → SystemArrow K oneVertexShape
         (P.scheme.asSystem hlC.1 N.Y) (P.scheme.asSystem hlC.1 N.X))
       (_ : #ι = ν)
@@ -4035,8 +4109,8 @@ theorem infra_83_tuple_match_of_piece_arrow (P : SingleModelData K)
       IsRelativelyIsolated (uIdx := bIdx) (cIdx := cIdx) (asTuple N.incl trivial dU)
         (Equiv.refl _) := by
   let cU : cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hlC.1 N.Y) :=
-    fun k => h.mapOcc (d (Sum.inr k))
-  have hx : seqJoint (fun a => N.b (τ a)) cU = fun s => h.mapOcc (d s) := by
+    fun k => u (Sum.inr k)
+  have hx : seqJoint (fun a => N.b (τ a)) cU = u := by
     funext s
     rcases s with a | k
     · exact (hb a).symm
@@ -4060,7 +4134,7 @@ theorem infra_83_tuple_match_of_piece_arrow (P : SingleModelData K)
   · rw [hx]
     exact hSg i.1 i.2 s
   · rw [hx, hy]
-    exact infra_83_sgt_of_piece_arrow P inclu incl' j hj toA N.incl h hh d hd
+    exact infra_83_sgt_of_piece_cospan P inclu incl' j hj toA N.incl f1 f2 hh d u hdu hd
 end
 
 
@@ -4106,31 +4180,38 @@ theorem infra_83_full_single_of_template_list_piece_arrows (P : SingleModelData 
                 (P.scheme.asSystem hI.2.1 Yu))
               (j : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)
                 (P.scheme.asSystem hI.2.1 (Y I hI.2.1)))
-              (h : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)
-                (P.scheme.asSystem hlC.1 N.Y))
+              (ρ : Cardinal.{u}) (hρ : ρ ∈ P.eligible) (top : P.scheme.Object ρ hρ)
+              (f1 : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)
+                (P.scheme.asSystem hρ top))
+              (f2 : SystemArrow K oneVertexShape (P.scheme.asSystem hlC.1 N.Y)
+                (P.scheme.asSystem hρ top))
+              (u : ULift.{u} (Fin Pr.n) ⊕
+                  nestedList83 D (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) n →
+                Occurrence K oneVertexShape (P.scheme.asSystem hlC.1 N.Y))
               (d : ULift.{u} (Fin Pr.n) ⊕
                   nestedList83 D (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) n →
                 Occurrence K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)),
               SystemArrow.comp inclu j = incl I hI.2.1 ∧
-              SystemArrow.comp inclu h = SystemArrow.comp toA N.incl ∧
+              SystemArrow.comp inclu f1 = SystemArrow.comp (SystemArrow.comp toA N.incl) f2 ∧
               (∀ s, j.mapOcc (d s) = seqJoint
                 (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)
                 (fun k => (Y I hI.2.1).occ k.1) s) ∧
-              (∀ a, h.mapOcc (d (Sum.inl a)) = N.b (τ a)) ∧
-              #I ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-                (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)}) →
+              (∀ s, f1.mapOcc (d s) = f2.mapOcc (u s)) ∧
+              (∀ a, u (Sum.inl a) = N.b (τ a)) ∧
+              #I ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (u s).1 y =
+                (R.retr i).onVertex (u s).1 (u s).2}) →
       Lemma83Conclusion P.scheme Pr := by
   intro hS
   refine infra_83_full_single_of_template_list_matches P Pr X Y incl mk T (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
   intro D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
-  obtain ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hh, hjd, hb, hcount⟩ :=
+  obtain ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, ρ, hρ, top, f1, f2, u, d, hj, hh, hjd, hdu, hb, hcount⟩ :=
     (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
   obtain ⟨hcard, -, -⟩ := infra_83_nested_lists (P.aleph0_lt hI.2.1) (P.ls_lt hI.2.1) D hDm hDc
     hDk (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) hPk
   obtain ⟨ι, r, hι, hal, dU, himg, hExt, hIso⟩ := infra_83_tuple_match_of_piece_arrow P Pr hI.2
     (incl I hI.2.1) (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)
     (fun k : nestedList83 D (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) n =>
-      (Y I hI.2.1).occ k.1) (hcard n) N hlC hνl toA R τ Yu inclu j h d hj hh hjd hb hcount
+      (Y I hI.2.1).occ k.1) (hcard n) N hlC hνl toA R τ Yu inclu j f1 f2 u d hj hh hjd hdu hb hcount
   exact ⟨N.μ, hlC, hlT, hνl, N.X, N.Y, toA, trivial, N.incl, trivial, ι, r, hι, hal, dU, himg,
     hExt, hIso⟩
 end
@@ -4185,7 +4266,7 @@ def ListPieceTail83 (P : SingleModelData K)
               (∀ x, F (N.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
               (∀ i y, G (P.E.map emb (code i)) (F y) =
                 F (N.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
-              K.Strong ψ ∧ K.Strong gY ∧ (∀ x, gY x ∈ Set.range F) ∧
+              K.Strong ψ ∧ K.Strong gY ∧ (∀ s, gY (d s).2 ∈ Set.range F) ∧
               (∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x))) ∧
               #I ≤ #{i : R.index // ∀ s, ∃ y, gY (inclu.onVertex PUnit.unit y) =
                 G (P.E.map emb (code i)) (gY (d s).2)} ∧
@@ -4260,11 +4341,10 @@ theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
   obtain ⟨N, hlC, hlT, hνl, J, Jp, J0, i1, i2, i3, i4, i5, i6, emb, eX, F, R, code, G, Yu, ψ, e0,
     inclu, j, gY, m, d, hsX, hsF, hF, hev, hψ, hgY, hr, hX, hcnt, hm, hj, hjd, hdm⟩ :=
     (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
-  obtain ⟨toA, h, τ, hsq, hτ, hcount⟩ := infra_83_one_match_of_piece P emb eX F hsX hsF hF
-    R code G hev ψ hψ e0 inclu gY hgY hr hX m hm d hcnt
-  refine ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hsq, hjd, fun a => ?_, hcount⟩
-  rw [hdm]
-  exact hτ a
+  obtain ⟨toA, τ, ρ, hρ, top, f1, f2, u, hsq, hdu, hτ, hcount⟩ := infra_83_one_match_of_piece P emb
+    eX F hsX hsF hF R code G hev ψ hψ e0 inclu gY hgY hX m hm d hdm hr hcnt
+  exact ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, ρ, hρ, top, f1, f2, u, d, hj, hsq, hjd, hdu, hτ,
+    hcount⟩
 end
 
 end AEC

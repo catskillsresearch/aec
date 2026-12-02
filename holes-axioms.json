@@ -2653,6 +2653,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_sgt_of_piece_cospan": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_single_parts": [
    "propext",
    "Classical.choice",
@@ -2685,17 +2690,10 @@
   ],
   "infra_83_stage3_G": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_stage3_U": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_stage3_gY_range": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -3598,7 +3596,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:48:04Z",
+ "generated": "2026-12-02T21:53:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -4133,6 +4131,7 @@
   "infra_83_samples_strip": "theorem",
   "infra_83_saturated_strip": "theorem",
   "infra_83_sgt_of_piece_arrow": "theorem",
+  "infra_83_sgt_of_piece_cospan": "theorem",
   "infra_83_single_parts": "theorem",
   "infra_83_square_extension": "theorem",
   "infra_83_square_of_F": "theorem",
@@ -4141,7 +4140,6 @@
   "infra_83_stage2_hull_match": "theorem",
   "infra_83_stage3_G": "theorem",
   "infra_83_stage3_U": "theorem",
-  "infra_83_stage3_gY_range": "theorem",
   "infra_83_stage3_matched_piece": "theorem",
   "infra_83_stage3_psi": "theorem",
   "infra_83_stage3_psiY": "theorem",

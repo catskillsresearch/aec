@@ -794,6 +794,9 @@
   "infra_83_X_to_L_eps",
   "infra_83_YL_hom",
   "infra_83_stage3_psiY",
-  "infra_83_top_of_order"
+  "infra_83_top_of_order",
+  "infra_83_sgt_of_piece_cospan",
+  "infra_83_stage3_G",
+  "infra_83_realization_of_tail"
  ]
 }
