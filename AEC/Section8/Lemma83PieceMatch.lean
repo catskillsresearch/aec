@@ -1276,7 +1276,7 @@ theorem infra_83_retSample_Y_link (P : SingleModelData K)
       ∀ {k} (f : (LS83.pairLangM2 P.E Pr.n).Functions k) (x : Fin k → N),
         (∀ i, g (x i) ∈ Set.range F) → g (yFun P.E Pr.n f x) ∈ Set.range F := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, -, -, -, -, -, -, -, -, -, -, -,
-    hY⟩ := hN
+    hY, -⟩ := hN
   exact ⟨M, Jp, i3, i4, g, F, fun f x hx => hY f x hx⟩
 end
 

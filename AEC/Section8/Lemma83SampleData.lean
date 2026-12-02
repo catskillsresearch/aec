@@ -83,6 +83,14 @@ structure SampleData83 (P : SingleModelData K)
       F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))
   Y_closed : ∀ {k} (f : (LS83.pairLangM2 P.E Pr.n).Functions k) (x : Fin k → N),
     (∀ i, g (x i) ∈ Set.range F) → g (yFun P.E Pr.n f x) ∈ Set.range F
+  /-- The chart order of the `X`-chart points of `N`: `chartLt` is the order of `J` read through
+  `g` and `emb`. -/
+  chart_lt : ∀ x y, chartLtXM P.E Pr.n x y ↔
+    ∃ j j', j < j' ∧ P.E.skeleton (emb j) = g x ∧ P.E.skeleton (emb j') = g y
+  /-- The `X`-language labels of `N` act on `X`-chart points as the labels of `E(J⁺)`. -/
+  X_lab : ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
+    (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
+      g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y)
   mu_closed : M.μ ∈ infra_78_closedTail P ∩ infra_615_closed P
   /-- The strip `W`, the convex complement of `emb[J]` in `Jp`. -/
   W : Set Jp
@@ -172,8 +180,8 @@ theorem infra_83_stage0_sample (P : SingleModelData K)
     Nonempty (SampleData83 P Pr c q lam) := by
   obtain ⟨S, hhom, hlt, hwf, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs⟩⟩ := hR
+    a10, a11, a12, a13, a14, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs⟩⟩ := hR
   exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt hwf N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
-    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 acl W hWc hWcov hWdisj hJ hWs⟩
+    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs⟩
 
 end AEC
