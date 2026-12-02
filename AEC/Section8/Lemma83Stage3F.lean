@@ -372,7 +372,7 @@ theorem infra_83_JLX_cut (I : Type u) [LinearOrder I] {x : T.JL I} (hx : x ∈ T
 abbrev RepL83 (n : ℕ) (I : Type u) [LinearOrder I] :=
   Σ s : {s : OCol83.Idx I // s.1.card ≤ n + 2}, ↥(T.lcol.ch s.1.1.card.pred).H
 
-/-- **(3f.9) The matches `κ^L_s` glue to a strictly monotone partial map on `J^L_I` (open).** As
+/-- **(3f.9) The matches `κ^L_s` glue to a strictly monotone partial map on `J^L_I` (proved).** As
 `Stage2Data83.kap_le_iff` (from `infra_83_kapL_strictMono` and `infra_83_kapL_compat`; two supports of at
 most `n + 2` indices have union of at most `arity83 n`). -/
 theorem infra_83_kapL_le_iff [Nonempty I] (s2 : Stage2Data83 T n sd I)
@@ -380,7 +380,25 @@ theorem infra_83_kapL_le_iff [Nonempty I] (s2 : Stage2Data83 T n sd I)
     T.JLinj I r.1.1 r.2 ≤ T.JLinj I r'.1.1 r'.2 ↔
       Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 ≤
         Stage2Data83.kapL T sd s2 (smallSup83 n r'.1.1 r'.1.2) r'.2 := by
-  sorry
+  obtain ⟨⟨s, hs⟩, p⟩ := r
+  obtain ⟨⟨t, ht⟩, p'⟩ := r'
+  let u : OCol83.Idx I := OCol83.up s t
+  have hsu : s.1 ⊆ u.1 := Finset.subset_union_left
+  have htu : t.1 ⊆ u.1 := Finset.subset_union_right
+  have hu : u.1.card ≤ arity83 n := by
+    refine (Finset.card_union_le _ _).trans ?_
+    unfold arity83; omega
+  let uS : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n} := ⟨u.1, u.2, hu⟩
+  have h1 := OCol83.leS_iff (OCol83.phiH T.lcol.h I) (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I)
+    (a := (⟨s, p⟩ : Σ s : OCol83.Idx I, ↥(T.lcol.ch s.1.card.pred).H))
+    (b := (⟨t, p'⟩ : Σ s : OCol83.Idx I, ↥(T.lcol.ch s.1.card.pred).H)) (u := u) hsu htu
+  have h2 := (infra_83_kapL_strictMono T sd s2 uS).le_iff_le
+    (a := T.lcol.h (placeSucc hsu s.2 u.2) p) (b := T.lcol.h (placeSucc htu t.2 u.2) p')
+  have h3 := infra_83_kapL_compat T sd s2 (s := smallSup83 n s hs) (t := uS) hsu p
+  have h4 := infra_83_kapL_compat T sd s2 (s := smallSup83 n t ht) (t := uS) htu p'
+  show OCol83.leS _ (⟨s, p⟩ : Σ s : OCol83.Idx I, ↥(T.lcol.ch s.1.card.pred).H) ⟨t, p'⟩ ↔ _
+  rw [h1, ← h3, ← h4]
+  exact h2.symm
 
 theorem infra_83_JL_card_lt [Nonempty I] (hI : #I ∈ P.eligible) (hlam : #I < lam) :
     #(T.JL I) < lam := by
