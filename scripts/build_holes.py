@@ -1,0 +1,408 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
+# Released under Apache-2.0 license as described in file LICENSE.
+"""Build the proof-hole board for the AEC (eventual categoricity) formalization.
+
+Ported from the WeakPathwiseIto / Ananova–Cont 2026 board (scripts/build_holes.py),
+including the transitive-blocked rule: a node is open only when every hard
+predecessor is done (followed transitively). Soft edges are drawn but do not
+affect status.
+
+The node catalog, labels, files, details, and hard/soft edges come from the
+existing AEC board (holes-graph.json). They are not rediscovered from Lean
+module imports, because this formalization's prove-first order is the paper's
+logical dependency graph (infra tips, fidelity gaps, retired nodes), not the
+Lean import graph. Verification state is the node-id list in holes-verified.json
+(seeded from the done marks at the time of the port).
+
+Status:
+  * retired  = already retired on the board (kept as-is);
+  * done     = listed in holes-verified.json, and every hard predecessor is done
+               (retired predecessors do not block);
+  * open     = not done / not retired, and every hard predecessor is done;
+  * blocked  = some hard predecessor is not done;
+  * provisional = would be blocked, but is in VERIFIED and has no recorded
+                  sorry of its own (waiting only on unfinished dependencies).
+
+Outputs: HOLES.md, holes-graph.json, holes-edges.txt, and the JSON embedded
+into holes.html.
+
+    python3 scripts/axioms_check.py   # optional, after lake build
+    python3 scripts/build_holes.py
+    scripts/serve_holes.sh            # http://127.0.0.1:8771/holes.html
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIB = "AEC"
+LEAN_ROOT = ROOT / LIB
+OUT_JSON = ROOT / "holes-graph.json"
+OUT_HTML = ROOT / "holes.html"
+OUT_MD = ROOT / "HOLES.md"
+OUT_EDGES = ROOT / "holes-edges.txt"
+AXIOMS_JSON = ROOT / "holes-axioms.json"
+VERIFIED_JSON = ROOT / "holes-verified.json"
+HTML_EMBED_MARKER = "/*HOLES_GRAPH_JSON*/"
+
+SORRY_RE = re.compile(r"(?<![A-Za-z0-9_])sorry(?![A-Za-z0-9_])")
+STATUSES = ("open", "blocked", "provisional", "done", "retired")
+PAPER = ("Eventual categoricity for abstract elementary classes "
+         "(Shelah’s eventual categoricity conjecture, formalized in Lean 4)")
+TAG = "TRANSITIVE-BLOCKED"
+
+
+def load_verified() -> set[str]:
+    if not VERIFIED_JSON.exists():
+        raise SystemExit(f"missing {VERIFIED_JSON}; seed it from the previous done set")
+    data = json.loads(VERIFIED_JSON.read_text(encoding="utf-8"))
+    return set(data.get("verified") or data.get("ids") or [])
+
+
+def strip_lean_comments(text: str) -> str:
+    text = re.sub(r"/-.*?-/", "", text, flags=re.S)
+    text = re.sub(r"--[^\n]*", "", text)
+    return text
+
+
+def repo_sorry_count() -> int:
+    total = 0
+    if not LEAN_ROOT.exists():
+        return 0
+    for p in LEAN_ROOT.rglob("*.lean"):
+        text = strip_lean_comments(p.read_text(encoding="utf-8", errors="replace"))
+        total += len(SORRY_RE.findall(text))
+    return total
+
+
+def kind_of(nid: str) -> str:
+    if nid.startswith("infra_"):
+        return "infra"
+    if nid.startswith("fid_"):
+        return "fid"
+    if nid.startswith("audit_"):
+        return "audit"
+    return "goal"
+
+
+def strip_status_tag(detail: str) -> str:
+    if not detail:
+        return ""
+    return re.sub(r"^" + TAG + r" on [^.]+\. ", "", detail)
+
+
+def build():
+    if not OUT_JSON.exists():
+        raise SystemExit(f"missing {OUT_JSON}; the AEC board catalog is required")
+    prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    raw_nodes = prev["nodes"]
+    raw_edges = prev["edges"]
+    verified = load_verified()
+    axioms: dict[str, list[str]] = {}
+    if AXIOMS_JSON.exists():
+        axioms = json.loads(AXIOMS_JSON.read_text(encoding="utf-8")).get("axioms", {})
+
+    nodes: dict[str, dict] = {}
+    for n in raw_nodes:
+        i = n["id"]
+        node = dict(n)  # preserve label, section, file, detail, path, flags, …
+        node["kind"] = kind_of(i)
+        node["paperGoal"] = node["kind"] == "goal"
+        node["paper"] = node.get("label") or i
+        node["sectionTitle"] = (
+            f"Section {node['section']}" if node.get("section") not in (None, "") else ""
+        )
+        node["verified"] = i in verified
+        node["sorryCount"] = node.get("sorryCount") or 0
+        node["holes"] = node.get("holes") or []
+        if i in axioms:
+            node["axioms"] = axioms[i]
+        nodes[i] = node
+
+    hard_preds: dict[str, set[str]] = defaultdict(set)
+    soft_edges: list[tuple[str, str]] = []
+    hard_edges: list[tuple[str, str]] = []
+    for e in raw_edges:
+        a, b = e["from"], e["to"]
+        kind = e.get("kind") or "hard"
+        if kind == "soft":
+            soft_edges.append((a, b, e.get("note")))
+        else:
+            hard_preds[b].add(a)
+            hard_edges.append((a, b, e.get("note"), kind))
+
+    retired = {i for i, n in nodes.items() if n.get("status") == "retired"}
+
+    status: dict[str, str] = {}
+    memo_done: dict[str, bool] = {}
+
+    def is_done(i: str, stack: tuple[str, ...] = ()) -> bool:
+        if i in memo_done:
+            return memo_done[i]
+        if i in retired:
+            memo_done[i] = True
+            return True
+        if i not in nodes:
+            memo_done[i] = False
+            return False
+        # Axiom-checked nodes with no sorryAx are done once deps are done,
+        # even if not (yet) in the VERIFIED list.
+        ax = nodes[i].get("axioms")
+        axiom_ok = ax is not None and "sorryAx" not in ax
+        if i not in verified and not axiom_ok:
+            memo_done[i] = False
+            return False
+        if i in stack:
+            memo_done[i] = False
+            return False
+        ok = all(is_done(p, stack + (i,)) for p in hard_preds[i] if p in nodes or p in retired)
+        memo_done[i] = ok
+        return ok
+
+    for i, n in nodes.items():
+        if i in retired:
+            status[i] = "retired"
+        elif is_done(i):
+            status[i] = "done"
+        else:
+            preds_done = all(
+                (p in retired) or (p in nodes and is_done(p))
+                for p in hard_preds[i]
+            )
+            status[i] = "open" if preds_done else "blocked"
+
+    # Provisional: listed in VERIFIED (or axiom-clean) but waiting on deps, no own sorry.
+    for i, n in nodes.items():
+        if status[i] == "blocked" and n["sorryCount"] == 0 and (
+            i in verified or ("axioms" in n and "sorryAx" not in n["axioms"])
+        ):
+            status[i] = "provisional"
+
+    prev_status = {n["id"]: n.get("status") for n in raw_nodes}
+
+    for i, n in nodes.items():
+        n["status"] = status[i]
+        n["deps"] = sorted(hard_preds[i])
+        n["blockers"] = (
+            [] if status[i] in ("done", "retired") else
+            sorted(d for d in hard_preds[i] if d in nodes and status[d] not in ("done", "retired"))
+        )
+        detail = strip_status_tag(n.get("detail") or "")
+        if status[i] == "blocked" and n["blockers"] and prev_status.get(i) == "open":
+            n["detail"] = (
+                f"{TAG} on {', '.join(n['blockers'])}. " + detail
+            )
+        elif status[i] == "provisional":
+            n["detail"] = (
+                "PROVISIONAL (verified or axiom-clean; waiting on dependencies). " + detail
+            )
+        else:
+            n["detail"] = detail
+
+    counts = {s: sum(1 for n in nodes.values() if n["status"] == s) for s in STATUSES}
+    goal_ids = [i for i, n in nodes.items() if n["kind"] == "goal"]
+    infra_ids = [i for i, n in nodes.items() if n["kind"] != "goal"]
+    def subcounts(ids):
+        return {s: sum(1 for i in ids if nodes[i]["status"] == s) for s in STATUSES}
+
+    goal_counts = subcounts(goal_ids)
+    sub_counts = subcounts(infra_ids)
+
+    edges_out = []
+    for a, b, note, kind in hard_edges:
+        e = {"from": a, "to": b, "kind": kind or "hard"}
+        if note:
+            e["note"] = note
+        edges_out.append(e)
+    for a, b, note in soft_edges:
+        e = {"from": a, "to": b, "kind": "soft"}
+        if note:
+            e["note"] = note
+        edges_out.append(e)
+
+    flipped = []
+    for i, n in nodes.items():
+        old, new = prev_status.get(i), n["status"]
+        if old != new:
+            flipped.append({"id": i, "from": old, "to": new})
+
+    notes = list(prev.get("notes") or [])
+    port_note = (
+        "Board engine ported from Ananova–Cont / WeakPathwiseIto on 2026-12-02: "
+        "scripts/build_holes.py recomputes open/blocked/done with the transitive "
+        "hard-predecessor rule (a node is open only when every hard predecessor is "
+        "done). Labels, files, details, retired marks, and hard/soft edges are the "
+        "existing AEC catalog. Verification state is holes-verified.json. "
+        "The previous long-form HOLES.md narrative is in HOLES-NOTES.md. "
+        "Serve with scripts/serve_holes.sh (default http://127.0.0.1:8771/holes.html)."
+    )
+    if not any("2026-12-02" in str(x) and "Ananova" in str(x) for x in notes):
+        notes = [port_note] + notes
+
+    return {
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "paper": PAPER,
+        "sorryCount": repo_sorry_count(),
+        "doneCount": counts["done"],
+        "counts": counts,
+        "goalCounts": goal_counts,
+        "subgoalCounts": sub_counts,
+        "legend": {
+            "open": "Every hard predecessor is done — work on it next",
+            "blocked": "Waiting on a hard predecessor that is not done (transitive)",
+            "provisional": "In VERIFIED (or axiom-clean) but waiting only on unfinished dependencies",
+            "done": "Listed in holes-verified.json and every hard predecessor is done",
+            "retired": "Retired from the board (does not block successors)",
+        },
+        "notes": notes,
+        "statusChanges": flipped,
+        "nodes": [nodes[i] for i in sorted(nodes)],
+        "edges": edges_out,
+    }
+
+
+def write_md(data):
+    nodes = data["nodes"]
+    c = data["counts"]
+    by = {n["id"]: n for n in nodes}
+    L = [
+        "# Proof holes (AEC / eventual categoricity)",
+        "",
+        "Live inventory of the AEC holes board. A node is **done** only if it is listed "
+        "in `holes-verified.json` and every hard predecessor is done (retired predecessors "
+        "do not block). A node is **open** only when every hard predecessor is already "
+        "done; otherwise it is **blocked**. Soft edges are recorded but do not affect "
+        "status. The previous long-form narrative (statement audits, counterexamples, "
+        "cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).",
+        "",
+        f"**Updated:** {data['updated']}  ",
+        f"**`sorry` tokens in `AEC/`:** {data['sorryCount']} · "
+        f"{c.get('open', 0)} open · {c.get('blocked', 0)} blocked · "
+        f"{c.get('done', 0)} done + {c.get('provisional', 0)} provisional · "
+        f"{c.get('retired', 0)} retired · {len(nodes)} nodes.",
+        "",
+        "**Live board:** [`holes.html`](holes.html) (graph embedded; or "
+        "`scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).",
+        "",
+        "```bash",
+        "python3 scripts/axioms_check.py  # optional, after lake build → holes-axioms.json",
+        "python3 scripts/build_holes.py   # refreshes HOLES.md, holes-graph.json, holes-edges.txt, holes.html",
+        "python3 scripts/check_board_view.py",
+        "scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html",
+        "```",
+        "",
+        "## Status changes on last rebuild",
+        "",
+    ]
+    ch = data.get("statusChanges") or []
+    if ch:
+        L += ["| Id | Was | Now |", "|---|---|---|"]
+        for x in ch:
+            L.append(f"| `{x['id']}` | {x['from']} | {x['to']} |")
+    else:
+        L.append("_None._")
+    L += ["", "## Open now", ""]
+    opens = [n for n in nodes if n["status"] == "open"]
+    if opens:
+        L += ["| Node | Kind | Label | File | Blocked by |", "|---|---|---|---|---|"]
+        for n in opens:
+            L.append(
+                f"| `{n['id']}` | {n['kind']} | {n.get('label') or ''} | "
+                f"`{n.get('file') or '—'}` | "
+                f"{', '.join('`'+b+'`' for b in n.get('blockers') or [])} |"
+            )
+    else:
+        L.append("_None._")
+    L += ["", "## Paper results", ""]
+    L += ["| Status | Node | Label | File | Blocked by |", "|---|---|---|---|---|"]
+    for n in nodes:
+        if n["kind"] == "goal":
+            L.append(
+                f"| {n['status']} | `{n['id']}` | {n.get('label') or ''} | "
+                f"`{n.get('file') or '—'}` | "
+                f"{', '.join('`'+b+'`' for b in n.get('blockers') or [])} |"
+            )
+    # sections
+    L += ["", "## All nodes by section", ""]
+    def sec_key(s):
+        try:
+            return (0, int(s))
+        except (TypeError, ValueError):
+            return (1, str(s))
+    sections = sorted({n.get("section") for n in nodes if n.get("section") is not None},
+                      key=sec_key)
+    for sec in sections:
+        group = [n for n in nodes if n.get("section") == sec]
+        L += [f"### Section {sec}", "",
+              "| Status | Node | Kind | Label | Blocked by |", "|---|---|---|---|---|"]
+        for n in group:
+            L.append(
+                f"| {n['status']} | `{n['id']}` | {n['kind']} | {n.get('label') or ''} | "
+                f"{', '.join('`'+b+'`' for b in n.get('blockers') or [])} |"
+            )
+        L.append("")
+    OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def write_edges(data):
+    hard = [e for e in data["edges"] if e.get("kind") != "soft"]
+    soft = [e for e in data["edges"] if e.get("kind") == "soft"]
+    L = [
+        f"# Nodes: (see holes-graph.json)  Hard edges: {len(hard)}  Soft edges: {len(soft)}",
+        "# Convention: FROM --> TO means the English proof of TO requires FROM.",
+        "# Status uses hard edges only, transitively. Regenerated by scripts/build_holes.py.",
+        "",
+    ]
+    for e in sorted(hard, key=lambda e: (e["from"], e["to"])):
+        L.append(f"{e['from']} --> {e['to']}")
+    if soft:
+        L.append("")
+        L.append("# Soft edges (drawn, not used for status)")
+        for e in sorted(soft, key=lambda e: (e["from"], e["to"])):
+            L.append(f"# soft: {e['from']} --> {e['to']}")
+    OUT_EDGES.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def embed_html(data):
+    if not OUT_HTML.exists():
+        raise SystemExit("holes.html is missing; copy the viewer template first")
+    html = OUT_HTML.read_text(encoding="utf-8")
+    pat = re.compile(r"const EMBEDDED_HOLES_GRAPH = .*?; " + re.escape(HTML_EMBED_MARKER), re.S)
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    new = f"const EMBEDDED_HOLES_GRAPH = {blob}; {HTML_EMBED_MARKER}"
+    html, k = pat.subn(lambda _m: new, html)
+    if k != 1:
+        raise SystemExit(f"holes.html: embed marker not found or not unique (k={k})")
+    OUT_HTML.write_text(html, encoding="utf-8")
+
+
+def main():
+    data = build()
+    OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_md(data)
+    write_edges(data)
+    embed_html(data)
+    c = data["counts"]
+    g, sc = data["goalCounts"], data["subgoalCounts"]
+    print(
+        f"{sum(1 for n in data['nodes'] if n['kind']=='goal')} paper results, "
+        f"{sum(1 for n in data['nodes'] if n['kind']!='goal')} infra/fid/audit, "
+        f"{data['sorryCount']} sorry; "
+        f"all {c['open']} open / {c['blocked']} blocked / {c['done']} done + "
+        f"{c['provisional']} provisional / {c['retired']} retired; "
+        f"goals {g['open']} open / {g['blocked']} blocked / {g['done']} done; "
+        f"infra {sc['open']} open / {sc['blocked']} blocked / {sc['done']} done"
+    )
+    ch = data.get("statusChanges") or []
+    print(f"status changes vs previous catalog: {len(ch)}")
+    for x in ch:
+        print(f"  {x['from']} -> {x['to']}: {x['id']}")
+
+
+if __name__ == "__main__":
+    main()

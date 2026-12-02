@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Propagate hard-edge status on the holes board (holes-graph.json + HOLES.md).
 
+Superseded for day-to-day use by scripts/build_holes.py (ported from
+Ananova–Cont on 2026-12-02), which applies the same idea transitively and
+refreshes holes.html. This script is kept for the older one-hop CASCADE-BLOCKED
+rewrite of HOLES.md narrative rows; prefer build_holes.py.
+
 * A done node with a non-done hard predecessor becomes blocked and is tagged CASCADE-BLOCKED
   (its Lean proof may be sorry-free; it waits on an upstream tip, e.g. an open fidelity gap).
 * A CASCADE-BLOCKED node whose hard predecessors are all done again becomes done.

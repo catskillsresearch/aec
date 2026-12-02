@@ -1,1264 +1,1146 @@
-# Proof holes (BFS dependency order)
+# Proof holes (AEC / eventual categoricity)
 
-Inventory of Lean `sorry` holes in this repository, ordered **prove-first**: Layer 0
-are holes with no remaining unfinished prerequisites; later layers wait on earlier
-ones. Apex theorems 1.2 and 1.3 are **last**.
+Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Count:** 40 `sorry`, 0 `admit`.
-Sections **2**, **3**, **4**, and **13** have no holes.
+**Updated:** 2026-12-02T12:01:26Z  
+**`sorry` tokens in `AEC/`:** 40 · 17 open · 87 blocked · 794 done + 0 provisional · 12 retired · 910 nodes.
 
-**Dependency basis:** paper/logical order from `dependencies.mermaid`
-(`A --> B` means B waits on A), reconciled with the current hole set, plus
-within-section paper numbering and Lean `Results`→`Results` imports
-(S7–S11 on S5/S6).
+**Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
-**Note on Lean-import BFS:** A module-only BFS among hole-bearing `Results.lean`
-files would place S1, S12, and S14 in Layer 0 because those stubs do not import
-later Results. That ranking is wrong for prove-first work; this file uses the
-logical order instead.
-
-**Reconciliation with `dependencies.mermaid`:** The mermaid “Presentations”
-subgraph (Lemmas 2.1–2.5, Theorem 2.6, Proposition 2.3 converse) is **filled**
-(Section 2 has no `sorry`). Those nodes are omitted from the cluster DAG below.
-Section 13 is complete and was never on that chain.
-
----
-
-## Counts by section
-
-| Section | Holes | File |
-|--------:|------:|------|
-| 1 | 2 | `AEC/Section1/Results.lean` (2) |
-| 2 | 0 | — |
-| 3 | 0 | — |
-| 4 | 0 | — |
-| 5 | 0 | — |
-| 6 | 0 | — |
-| 7 | 2 | `AEC/Section7/Lemma72Mixed.lean` (1), `AEC/Section7/MixedTiedLift.lean` (1) |
-| 8 | 5 | `AEC/Section8/Results.lean` (5) |
-| 9 | 6 | `AEC/Section9/Results.lean` (6) |
-| 10 | 9 | `AEC/Section10/Results.lean` (9) |
-| 11 | 7 | `AEC/Section11/Results.lean` (7) |
-| 12 | 4 | `AEC/Section12/Results.lean` (4) |
-| 13 | 0 | — |
-| 14 | 4 | `AEC/Section14/Results.lean` (4) |
-| **Total** | **39** | |
-
-The table is the previous `Results.lean` rollup. The live count of declarations using
-`sorry` is **32** (48 at the start of the overnight run). `WorkingScheme.exists_approximationSequence`
-was retired (unused; Lemma 6.9 is `SingleModelData.exists_approximationSequence`).
-Statement audit: `AEC/Audit/TinyAEC.lean` builds `tinyAEC` (empty language, at most one
-element per model); `AEC/Audit/Counterexamples.lean` refutes unconditional Prop 10.2, the old
-4th clause of Lemma 11.2, the old Lemma 10.8 statement (when a new realization exists),
-unconditional Thm 9.3 (`emptyAEC`), and Thms 9.8, 11.9, 12.2, 14.3 for arbitrary face families /
-geometric systems. `AEC/Section5/EmptiedScheme.lean` shows `IsWorkingPackage` is vacuous for
-object-free schemes; Thm 8.6, Thm 9.3, Prop 10.6, Prop 11.7 have sorry-free degenerate proofs that way (counted as NOT done; board flag `degenerate`); Prop 11.6 is proved degenerately on a constant
-geometric system (now with `[CategoricalUnbounded K]`).
-`AEC/Audit/AllSets.lean` builds the AEC of all sets (chain unions are direct limits) and
-`AllSetsMinimal.lean` a `MinimalData` on it; they refute Prop 10.7 as stated and the original
-point-set hypotheses of Thm 10.9 / Cor 10.10 (restated to `P(B) = f[P(A)]`).
-Overnight additions: `AEC/Audit/EqPattern.lean` (an `OrderPresentation` and a `StableDiagram` on the
-AEC of all sets) refutes Lemma 12.6 as formalized and the original form of Lemma 12.5 (restated:
-query type `ι` inside the hypothesis); `AEC/Audit/BoundaryGlue.lean` refutes Lemma 12.3 and
-`AEC/Audit/FaceGlue.lean` refutes Lemma 9.7 (tops may glue faces along a non-face overlap);
-`AEC/Audit/Counterexamples.lean` also refutes Claims 11.10 and 11.13 as formalized;
-`AEC/Audit/PredSets.lean` (sets with a unary predicate + `MinimalData`) refutes the
-unconditional Corollary 14.4 (restated with `[CategoricalUnbounded K]`).
-**Degenerate closures are NOT counted as done** (board flag `degenerate`, status blocked):
-Thm 8.6, Prop 9.1, Cor 9.2, Thm 9.3, Thm 9.6, Lem 10.1, Prop 10.6, Prop 11.6, Prop 11.7,
-Claim 11.12 (the last via `AEC/Section11/Repiece.lean`). Each carries a proposed honest
-restatement in `holes-graph.json`, as does every refuted-as-formalized node.
-`AEC/Audit/NoPairs.lean` (a `MinimalData` with no independent pairs) refutes Lemma 10.4 and
-Theorem 10.5 as stated: the abstract `productCopies` needs more axioms.
-
----
-
-## Main-path assessment (Nov 19, 2026): Sections 6-7 for a general working package
-
-Priority (Lars, Nov 19): reach `theorem_1_2` / `theorem_1_3`. Off the main path: `infra_78_tuple_amalgam_large`, `infra_612_galois_trans_cross_level_both_off`, `infra_75_product_free`, `infra_84_segment_model_homogeneity`, `infra_72_mixed_level` (its stale hard edge to the done `infra_82_comparison_single` was removed; that proof uses `infra_72_mixed_level_closed`). On the main path besides 8.3: `infra_8_general_calculus`, `infra_82_mixed_reflection`.
-
-**Size of the generalization.**
-- Already general: Section 6 up to 6.13 (`lemma_6_1`, `lemma_6_9`, `theorem_6_10`, `lemma_6_11_untied`, `proposition_6_12/13_untied`) is stated over a `WorkingScheme`.
-- `SingleModelData`-specific: `proposition_6_15`, `corollary_6_16`, `lemma_6_17` and all of Section 7 (`lemma_7_2` … `theorem_7_13`). Also 6.3-6.7, which are stated for `K`-model presentations with `[CategoricalUnbounded K]` rather than for scheme objects.
-- Scale: Section 6 has 32 files and about 19.2k lines, 22 of them mentioning `SingleModelData`. Section 7 has 59 files and about 28.5k lines, 52 of them mentioning it. Together that is roughly 1,400 uses of `P.E`/`P.D`/`P.g`/`P.tester`, over 1,000 of them in Section 6, about 320 in `FreshStrip.lean` alone.
-- The heavy dependence is concentrated in three places:
-  - (a) Presentation combinatorics: `E.obj`, `E.map`, supports, fresh strips (6.15, 6.16).
-  - (b) Level closure: `infra_615_closed`, `infra_78_closedTail`, pad recursion, which are closure points of `{D.t, g}`.
-  - (c) Testing bounds: `P.tester` (Prop 4.8) and `P.D` (Prop 4.2).
-- Section 7 mostly goes through `P.scheme`, `TupleOver`, `SameGaloisType`, `AllDominated` and Section 6 results. Once 6.15-6.17 and the level closures are abstract, it ports by changing the parameter: oneVertexShape becomes `S`, and `P.scheme` becomes `W`.
-
-**Prerequisite gap in Def 5.2.** `IsWorkingPackage` currently has four parts: `HasChainUnions ∧ HasMixedDownward ∧ IsSaturated ∧ SatisfiesExhaustion`. It does not include `HasPresentations`, and `HasPresentations` itself only asks for vertexwise isomorphism plus some permitted arrow per order embedding. The paper's Def 5.2(2) asks for more:
-- objects are finite-support label terms on `I`;
-- `F(f)` arrows are induced by substitution, including across levels;
-- every object is isomorphic to a well-ordered presentation;
-- diagrams on term lists are natural (5.2(3), last sentence).
-
-6.15/6.16 (fresh strip, approximate retractions) and 8.3 (`F = C`'s template) use exactly this. So the first step is a faithful restatement: add a presentation clause with finite supports, natural `F(f)` arrows and natural term diagrams to `IsWorkingPackage`. Then re-prove it for `P.scheme` in `proposition_5_6` (`E` is an `OrderPresentation`, so the supports exist) and add it to `theorem_8_6`'s output. For the output, 8.3's `F^b` comes from `EM83.FinPieces` and has finite supports (`infra_83_finite_support`).
-
-**Can the 8.3 single machinery be restated generically?** Partly.
-- The proved generic layer carries over unchanged:
-  - the arrow-gluing lemmas: `arrow_of_cover`, `arrow_of_substructure_cover`, `arrow_of_chain`;
-  - the list tower: `embed_of_lists`, `infra_83_list_realizations`, `nested_lists`, `range_pieces`, `pieces_transport`;
-  - the sample/colour layer (`Hull83`, `EM83.FinPieces`, `pairTemplate83`), apart from `P.E`, `P.scheme` and oneVertexShape.
-- What is tied to `SingleModelData`:
-  - the sample languages: `pairLangM*`, `LS83`, built from `P.E` labels;
-  - `infra_75_place` / `dominated_of_primeness_at` (Prop 7.5 / Section 7);
-  - the closed-level sets.
-- Once Sections 6-7 and Def 5.2(2) are generic, these follow by replacing `P.E` with `W.template` (finite-support labels) and oneVertexShape with `S`. The shape change matters because objects become systems rather than single models; most lemmas are per-vertex.
-- Estimate: about 30-50% of the 8.3 files touched, mostly signatures.
-
-**`infra_82_mixed_reflection` for general W.** The paper's proof (8.2 text, line 34) uses only package clauses:
-1. a large pair isomorphism;
-2. mixed saturation in the underlying scheme (`IsSaturated`, whose witness may be at a larger level);
-3. small-level homogeneity (diagram equality iff structural isomorphism, a `WorkingScheme` field).
-
-It does not use Sections 6-7 or the `both_off` cross-level Galois transitivity. The board's current note ("both hosts large: the both_off obstruction") reflects the `P.scheme` Galois-type formulation. Restated with W's `DiagramEq` and proved from `IsSaturated` plus homogeneity, it looks directly provable and generic. Recommended as the next independent tip.
-
-**Fastest order to `theorem_8_6`.**
-1. Faithful Def 5.2(2) presentation clause in `IsWorkingPackage`, re-proved for `P.scheme`.
-2. `infra_82_mixed_reflection`, generic over W (package clauses only).
-3. Finish `infra_83_lemma_8_3_full_single` for `P.scheme`: list isolation plus mark realization, the current tip.
-4. Abstract the level closure. Replace `infra_615_closed` / `infra_78_closedTail` with a `ClosedLevels W` predicate given by the bound functions used in 6.15-7.13; Theorem 13.5 bookkeeping supplies it.
-5. Port 6.15-6.17 to `W.template` (the largest single job, about 6-8k lines touched), then Section 7 by reparametrization.
-6. Restate 8.2-8.5 over W and reuse the single proofs.
-7. `theorem_8_6` assembly: Lemma 8.5 unions plus 8.3 template plus 8.2.
-
-Steps 1-3 are small or medium. Steps 4-5 are the bulk: weeks of cycles at the current rate. Alternative considered: code marked pairs as single models of an expanded AEC `K^b` and reuse `SingleModelData` verbatim. It is not viable as stated, because `K^b` must be an AEC at all cardinalities (chains, LS), while marked pairs are only defined at eligible levels. The paper deliberately works with schemes for this reason.
-
-## Fidelity gaps (audit Nov 19, 2026)
-
-Rule (Lars): Lean statements must match the paper text 100%. Scope: paper-numbered nodes that are hard-edge ancestors of `theorem_1_2`/`theorem_1_3`, plus the goal theorems. Method: keyword audit of every such node's board record and Lean docstring (omitted / not stated / not formalized / demoted / degenerate / Path A packaging / weaker), plus a direct check of `theorem_1_2`, `theorem_1_3` against the text. **This is not yet a line-by-line comparison of all ~100 statements.** Each gap is a tracked tip (node `fid_*`, status open, hard edge to the affected node).
-
-| Tip | Affected | Gap |
-|---|---|---|
-| `fid_52_presentation_clause` | `proposition_5_6`, `theorem_8_6` | Def 5.2(2) presentation clause missing from IsWorkingPackage: HasPresentations is not a conjunct, and as stated it only gives vertexwise isos + some permitted arrow per order embedding. Paper: elements are labels on finite increasing lists (finite support), substitution along order embeddings induces the arrow (incl. mixed levels), every object iso to a well-ordered presentation, natural term diagrams (5.2(3) last sentence). RULED (Lars Nov 19): restate faithfully, later window. **DONE Nov 26**: `HasTermPresentations` (`PresentationClause.lean`) is a conjunct of `IsWorkingPackage`; `SingleModelData.isWorkingPackage` proves it (`SingleModelPresentation.lean`). Opens `infra_57_named_term_presentations`. |
-| `fid_523_natural_term_diagrams` | `proposition_5_6`, `proposition_5_7` | Def 5.2(3) last sentence (natural term diagrams, also across levels) missing from `IsWorkingPackage`; found Nov 26 while generalizing 6.15. (**open**) |
-| `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | [`SingleModelPresentation.lean`](AEC/Section5/SingleModelPresentation.lean) (**done**, cycle 555) |
-| `fid_67_general_package` | `infra_8_general_calculus` | Sections 6.15-7.13 stated only for SingleModelData / P.scheme (Path A packaging: recursion-closed levels, same-level hosts) where the paper's Sections 6-7 are for any scheme with the working package and template F: corollary_6_16, proposition_6_15 (G = P.E), lemma_6_17, lemma_7_2, proposition_7_3, proposition_7_5, lemma_7_6, proposition_7_8, theorem_7_9, lemma_7_11, lemma_7_12, theorem_7_13. Same work as infra_8_general_calculus. |
-| `fid_72_mixed_sentence` | `lemma_7_2` | lemma_7_2: the English last sentence (A at a smaller level than B) is not in the Lean statement (it is infra_72_mixed_level, off-path because nothing downstream uses it). Under the 100%-fidelity rule the statement must include it; needs a ruling on fidelity vs. off-path proof work. |
-| `fid_75_clauses` | `proposition_7_5` | proposition_7_5: English clause 3 (product freeness from X), mixed-level targets, and prescribed extra tuple matches are demoted (not in the statement); also SingleModelData/same-level packaging. **Nov 26 partial**: clause 1 mixed targets (ν ≥ µ) and clause 3 now in `proposition_7_5`; open: prescribed bounded tuple match riders of clauses 1–2. **DONE Nov 26**: prescribed-match riders of clauses 1–2 added (`AllDominated.append`). |
-| `AllDominated.append` | Prop 7.5 riders: all-dominated over X+b gives all-dominated over X+(b,x) for bounded x (prescribed bounded tuple match in clauses 1-2) | [`PrescribedMatch.lean`](AEC/Section7/PrescribedMatch.lean) (**done**, cycle 563) |
-| `fid_79_clauses` | `theorem_7_9` | theorem_7_9: omitted from the statement: the bounded-mark generalization ('more generally ... /b/ <= theta') and the primeness clause. **DONE Nov 26 (verified)**: both clauses are in `theorem_7_9` since cycle 95 (bounded Def 7.7 marginal; primeness into any ambient at ν ≥ μ). |
-| `fid_86_marked_arrows` | `theorem_8_6` | theorem_8_6: the correspondence of W' permitted arrows with MarkedArrows is not yet stated (and 'fixed template F^b' / mixed arrows between output levels should be checked against the English). |
-| `fid_91_free_products` | `proposition_9_1` | proposition_9_1: witnessed free products and commutation with isomorphisms are not stated. |
-| `fid_93_def91_iterated` | `theorem_9_3` | theorem_9_3: the iterated marked-increment construction (Def 9.1 / 8.1 iterated over the axes) is not formalized; the link 'C_n is the marked increment of the single-model scheme' is captured only by a properness clause. |
-| `fid_105_clause2` | `theorem_10_5` | theorem_10_5: clause (2)'s preservation under strong maps is omitted from the statement. |
-| `fid_106_freelift` | `proposition_10_6` | proposition_10_6: the free-lift clauses for p^B along (mixed) pointed arrows are not yet stated. |
-| `fid_108_clause3` | `lemma_10_8` | lemma_10_8: clause 3 (the prescription recurs at arbitrarily large single-model levels) is not stated. |
-| `fid_46_packaging` | `lemma_4_6` | **Verified, no gap (Nov 19):** registered statement uses `BlockRegions` (convex regions, two adjacent blocks each) = English. Original concern: lemma_4_6: board notes the DisjointBlockSwap/OrderIso packaging is degenerate (orderIso_swaps_blocks_empty); the done proof goes through the English pipeline (BlockRegions/LexTree). Verify the registered lemma_4_6 statement is the English one, not the degenerate packaging. |
-
-Checked and matching the text: `theorem_1_2` (via `IsUniformThreshold`: for infinite λ, μ(λ) ≥ λ, every K with LS(K) ≤ λ, categorical at one κ ≥ μ(λ) ⇒ at all κ' ≥ μ(λ)), `theorem_1_3` (`CategoricalUnbounded K → CategoricalOnTail K`). The untied 6.11/6.12/6.13/6.17 wrappers are degenerate but are not the registered nodes (the registered nodes are the tied, faithful forms).
-
-## Off-path nodes (Nov 19, 2026)
-
-Ruling (Lars): prove only what `theorem_1_2` / `theorem_1_3` use. The nodes below are not hard-edge ancestors of either goal theorem; they are kept (not deleted) and get no further work. Field `path` in `holes-graph.json` is `off` for them, `main` otherwise.
-
-- `audit_7_12_vacuous` (done)
-- `infra_610_chartRoot_joint_majority` (retired)
-- `infra_610_chart_of_B` (done)
-- `infra_610_chart_support` (done)
-- `infra_610_choose_chi` (done)
-- `infra_610_diagramEq_sum_elim_inl` (retired)
-- `infra_610_free_root` (done)
-- `infra_610_hPlace_empty` (done)
-- `infra_610_hPlace_full` (done)
-- `infra_610_isFreeLift_same_galois` (done)
-- `infra_610_majority_matches_root` (done)
-- `infra_610_majority_qPres` (done)
-- `infra_610_move_query` (done)
-- `infra_610_moved_majority` (done)
-- `infra_610_param_freeing_qPres` (done)
-- `infra_610_place_z_as_free_lift` (done)
-- `infra_610_place_z_prop49` (done)
-- `infra_610_placement_mu_hull` (done)
-- `infra_610_placement_root_on_B` (done)
-- `infra_610_placement_saturate_to_B` (done)
-- `infra_610_placement_to_B` (retired)
-- `infra_610_pull_root_agrees_free_ref` (done)
-- `infra_610_pull_z_to_B` (done)
-- `infra_610_qPres_empty_joint_on_I` (retired)
-- `infra_610_qPres_inl_matches_empty` (done)
-- `infra_610_qPres_matches_empty_joint` (retired)
-- `infra_610_qPres_matches_empty_root` (done)
-- `infra_610_reflect_joint_eB` (done)
-- `infra_610_reflected_matches_chartRoot` (done)
-- `infra_610_root_galois` (done)
-- `infra_610_root_majority` (done)
-- `infra_610_same_galois` (done)
-- `infra_610_same_galois_tests_chartRoot` (done)
-- `infra_610_same_head_transfers_joint` (retired)
-- `infra_610_transport_joint` (done)
-- `infra_612_finiteLevel_copy` (done)
-- `infra_612_finiteLevel_exists` (done)
-- `infra_612_galois_trans_cross_level` (blocked)
-- `infra_612_galois_trans_cross_level_both_off` (open)
-- `infra_612_isProductTied_copy` (done)
-- `infra_612_tiedFreeMixed_copy` (done)
-- `infra_612_tied_assoc` (done)
-- `infra_612_tied_assoc_copies` (done)
-- `infra_612_tied_base_change` (done)
-- `infra_612_tied_base_change_copies` (done)
-- `infra_612_tied_exists_witness_aux` (done)
-- `infra_612_tied_finite` (done)
-- `infra_612_tied_indep_copies` (done)
-- `infra_612_tied_indep_same_level` (done)
-- `infra_612_tied_independence` (done)
-- `infra_612_tied_symm_copies` (done)
-- `infra_612_tied_symm_core` (done)
-- `infra_612_tied_symmetry` (done)
-- `infra_69_chart_iso` (done)
-- `infra_69_diagram_transport` (done)
-- `infra_69_pad_exists_closed` (done)
-- `infra_69_place_type` (done)
-- `infra_69_transfer_sequence` (retired)
-- `infra_69_transfer_tuple` (done)
-- `infra_712_products_transfer` (done)
-- `infra_712_trans_level` (done)
-- `infra_712u_reduce` (done)
-- `infra_72_ext_align_mixed` (done)
-- `infra_72_level_hull` (done)
-- `infra_72_marginal_over_A_mixed` (done)
-- `infra_72_mixed_level` (open)
-- `infra_72_tiedFreeMixed_of_sameGalois` (done)
-- `infra_72_tiedFree_restrict_factor` (done)
-- `infra_72_tied_move_mixed` (done)
-- `infra_72_tied_of_isolated_mixed` (done)
-- `infra_72_tied_unique_mixed` (done)
-- `infra_75_product_free` (open)
-- `infra_78_cross_level_galois` (done)
-- `infra_78_def77_bounded_marks` (done)
-- `infra_78_def77_meet_of_closed` (done)
-- `infra_78_general_of_closed_def77` (done)
-- `infra_78_tuple_amalgam_large` (open)
-- `infra_78_tuple_amalgam_large_cat` (done)
-- `infra_78_tuple_amalgam_large_categorical` (done)
-- `infra_82_lemma_8_2_single` (done)
-- `infra_82_pointed_all` (done)
-- `infra_83_lemma_8_3_weak_single` (done)
-- `infra_84_segment_model_homogeneity` (open)
-- `lemma_6_4` (done)
-- `lemma_6_5` (done)
-- `proposition_6_12` (done)
-- `proposition_6_3` (done)
-- `proposition_7_5_product_free` (done)
-
-## Remaining hole clusters (prove-first DAG)
-
-```mermaid
-flowchart TD
-  subgraph L0 [L0 Foundations]
-    S4["Section 4: Lem 4.5 … Thm 4.11"]
-  end
-  subgraph L1 [L1 Schemes start]
-    S5["Section 5: Prop 5.6–5.8"]
-  end
-  subgraph L2 [L2]
-    S6["Section 6: 0 sorry"]
-  end
-  subgraph L3to6 [L3–L6]
-    S7["Section 7"]
-    S8["Section 8"]
-    S9["Section 9"]
-    S10["Section 10"]
-  end
-  subgraph L7 [L7 Geometry systems]
-    S11["Section 11"]
-  end
-  subgraph L8 [L8]
-    S12["Section 12"]
-  end
-  subgraph L9 [L9 Transfer]
-    S14["Section 14"]
-  end
-  subgraph L10 [L10 Apex]
-    T12["Theorem 1.2"]
-    T13["Theorem 1.3"]
-  end
-  S4 --> S5 --> S6 --> S7 --> S8 --> S9 --> S10
-  S5 --> S8
-  S5 --> S9
-  S5 --> S10
-  S6 --> S8
-  S6 --> S9
-  S6 --> S10
-  S10 --> S11 --> S12 --> S14 --> T12
-  S14 --> T13
+```bash
+python3 scripts/axioms_check.py  # optional, after lake build → holes-axioms.json
+python3 scripts/build_holes.py   # refreshes HOLES.md, holes-graph.json, holes-edges.txt, holes.html
+python3 scripts/check_board_view.py
+scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 ```
 
-Within a layer, siblings are listed in paper number order.
+## Status changes on last rebuild
 
----
+_None._
 
-## BFS layers (individual holes)
+## Open now
 
-### L0 — Independent foundations (0 open)
+| Node | Kind | Label | File | Blocked by |
+|---|---|---|---|---|
+| `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
+| `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
+| `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
+| `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams | `AEC/Section5/PresentationClause.lean` |  |
+| `fid_67_general_package` | fid | fid_67_general_package | `AEC/Section7/Results.lean` |  |
+| `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence | `AEC/Section7/Results.lean` |  |
+| `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
+| `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
+| `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
+| `infra_612_galois_trans_cross_level_both_off` | infra | Galois transitivity through a mu-level middle, BOTH ends above mu | `AEC/Section6/GaloisCrossLevel.lean` |  |
+| `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B | `AEC/Section7/Lemma72Mixed.lean` |  |
+| `infra_78_tuple_amalgam_large` | infra | Thm 6.6 clause 2 with a large second host | `AEC/Section7/MixedTiedLift.lean` |  |
+| `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
+| `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation | `AEC/Section8/Lemma83RetGood.lean` |  |
+| `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). | `AEC/Section8/Lemma83TupleDominated.lean` |  |
+| `infra_83_template_from_colors` | infra | Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H) | `AEC/Section8/HullExtract83.lean` |  |
+| `infra_84_segment_model_homogeneity` | infra | Lemma 8.4 (P.scheme): two strong copies in a level-mu object B of a model of size < mu (the U_H segment E(I1)) have the same diagram (model homogeneity over small submodels) | `AEC/Section8/TermGen84Single.lean` |  |
 
-No unfinished Results prerequisites. Section 3 is complete (Theorem 3.11 closed by the
-`θ⁺ · a^θ` renaming kill); Section 4 (the diagrams/orbits stack) is complete (Theorem 4.11 closed
-by the countable tower of Lemma 4.10 lifts into one categorical `E(J)`).
+## Paper results
 
-**Live board:** [`holes.html`](holes.html) + [`holes-graph.json`](holes-graph.json).
-Edge **B→A** means the English proof of A requires B (no soft/narrative-only edges).
-Blue = done; green = open; grey = blocked. No separate failed status unless a
-counterexample refutes the program.
+| Status | Node | Label | File | Blocked by |
+|---|---|---|---|---|
+| done | `AllDominated.append` | Prop 7.5 riders: all-dominated over X+b gives all-dominated over X+(b,x) for bounded x (prescribed bounded tuple match in clauses 1-2) | `AEC/Section7/PrescribedMatch.lean` |  |
+| done | `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
+| done | `TermTemplate.FiniteSupport.withFixedSupport` | Prop 5.7 proof: split labels over J make H ↦ F(J ⊕ₗ H) a finite-support term template (Def 5.2(2) term data for the named template; splitPattern, splitPos_pair) | `AEC/Section5/FixedSupportTerms.lean` |  |
+| done | `WorkingScheme.isWorkingPackageCore_withTemplate` | Prop 5.7 proof: replacing the template (withTemplate) keeps the four non-presentation clauses; the named scheme gets template F.withFixedSupport I0 | `AEC/Section5/NamedPresentation.lean` |  |
+| blocked | `claim_11_10` | Clm 11.10 | `AEC/Section11/Results.lean` | `proposition_11_7` |
+| blocked | `claim_11_11` | Clm 11.11 | `AEC/Section11/Results.lean` | `claim_11_10` |
+| blocked | `claim_11_12` | Clm 11.12 | `AEC/Section11/Results.lean` | `claim_11_11` |
+| blocked | `claim_11_13` | Clm 11.13 | `AEC/Section11/Results.lean` | `claim_11_12` |
+| blocked | `corollary_10_10` | Cor 10.10 | `AEC/Section10/Results.lean` | `theorem_10_9` |
+| blocked | `corollary_14_4` | Cor 14.4 | `AEC/Section14/Results.lean` | `theorem_14_3` |
+| done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
+| done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
+| blocked | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `proposition_9_1` |
+| done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
+| blocked | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` | `theorem_9_8` |
+| blocked | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` | `proposition_10_2` |
+| blocked | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `fid_108_clause3`, `proposition_10_7`, `proposition_5_7` |
+| done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
+| done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
+| done | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` |  |
+| blocked | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `theorem_12_2` |
+| blocked | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `lemma_12_3` |
+| blocked | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `lemma_12_5` |
+| done | `lemma_13_2` | Thm 13.2 | `AEC/Section13/Results.lean` |  |
+| done | `lemma_13_3` | Thm 13.3 | `AEC/Section13/Results.lean` |  |
+| done | `lemma_13_4` | Thm 13.4 | `AEC/Section13/Results.lean` |  |
+| blocked | `lemma_14_2` | Lem 14.2 | `AEC/Section14/Results.lean` | `lemma_12_6` |
+| done | `lemma_2_1` | Thm 2.1 | `AEC/Section2/Results.lean` |  |
+| done | `lemma_2_2` | Thm 2.2 | `AEC/Section2/Results.lean` |  |
+| done | `lemma_2_5` | Thm 2.5 | `AEC/Section2/Results.lean` |  |
+| done | `lemma_3_10` | Thm 3.10 | `AEC/Section3/Results.lean` |  |
+| done | `lemma_3_2` | Thm 3.2 | `AEC/Section3/Results.lean` |  |
+| done | `lemma_3_3` | Thm 3.3 | `AEC/Section3/Results.lean` |  |
+| done | `lemma_3_4` | Thm 3.4 | `AEC/Section3/Results.lean` |  |
+| done | `lemma_3_6` | Thm 3.6 | `AEC/Section3/Results.lean` |  |
+| done | `lemma_3_7` | Thm 3.7 | `AEC/Section3/Results.lean` |  |
+| done | `lemma_3_8` | Thm 3.8 | `AEC/Section3/Results.lean` |  |
+| done | `lemma_4_1` | Thm 4.1 | `AEC/Section4/Results.lean` |  |
+| done | `lemma_4_10` | Lem 4.10 | `AEC/Section4/Results.lean` |  |
+| done | `lemma_4_5` | Lem 4.5 | `AEC/Section4/Results.lean` |  |
+| done | `lemma_4_6` | Lem 4.6 | `AEC/Section4/BlockInterchange.lean` |  |
+| done | `lemma_4_7` | Lem 4.7 | `AEC/Section4/Results.lean` |  |
+| done | `lemma_5_4` | Lem 5.4 | `AEC/Section5/Results.lean` |  |
+| done | `lemma_5_5` | Lem 5.5 | `AEC/Section5/Results.lean` |  |
+| done | `lemma_6_1` | Lem 6.1 | `AEC/Section6/Results.lean` |  |
+| done | `lemma_6_11` | Lem 6.11 | `AEC/Section6/AverageDescentTied.lean` |  |
+| done | `lemma_6_14` | Thm 6.14 | `AEC/Section6/Results.lean` |  |
+| done | `lemma_6_17` | Lem 6.17 | `AEC/Section6/DescentRetractionTied.lean` |  |
+| done | `lemma_6_4` | Lem 6.4 | `AEC/Section6/Results.lean` |  |
+| done | `lemma_6_5` | Lem 6.5 | `AEC/Section6/Results.lean` |  |
+| done | `lemma_6_9` | Lem 6.9 | `AEC/Section6/Results.lean` |  |
+| blocked | `lemma_7_11` | Lem 7.11 | `AEC/Section7/Results.lean` | `infra_711_successor`, `theorem_7_9` |
+| blocked | `lemma_7_12` | Lem 7.12 | `AEC/Section7/Results.lean` | `lemma_7_11`, `lemma_7_12_bounded`, `lemma_7_12_existence`, `lemma_7_12_uniqueness` |
+| blocked | `lemma_7_12_bounded` | Lemma 7.12(2) for bounded individual tuples | `AEC/Section7/Results.lean` | `lemma_7_12_uniqueness` |
+| blocked | `lemma_7_12_existence` | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `AEC/Section7/Lemma712Products.lean` | `infra_712_free_marks`, `infra_712_prechain`, `lemma_7_11`, `theorem_7_9` |
+| blocked | `lemma_7_12_uniqueness` | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `AEC/Section7/Lemma712Uniqueness.lean` | `theorem_7_9` |
+| blocked | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` | `fid_72_mixed_sentence` |
+| blocked | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` | `proposition_7_5` |
+| blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_marked_pair_exists`, `infra_82_mixed_reflection`, `infra_8_general_calculus`, `theorem_7_13` |
+| blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_83_lemma_8_3_single`, `infra_8_general_calculus`, `lemma_8_2` |
+| blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
+| blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
+| done | `lemma_9_5` | Lem 9.5 | `AEC/Section9/Results.lean` |  |
+| blocked | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `theorem_9_6` |
+| blocked | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` | `lemma_10_1`, `proposition_5_6` |
+| blocked | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` | `fid_106_freelift`, `proposition_5_7`, `theorem_10_5` |
+| blocked | `proposition_10_7` | Prop 10.7 | `AEC/Section10/Results.lean` | `proposition_10_6` |
+| blocked | `proposition_11_6` | Prop 11.6 | `AEC/Section11/Results.lean` | `corollary_10_10`, `theorem_10_5` |
+| blocked | `proposition_11_7` | Prop 11.7 | `AEC/Section11/Results.lean` | `proposition_11_6` |
+| done | `proposition_13_1` | Thm 13.1 | `AEC/Section13/Results.lean` |  |
+| done | `proposition_2_3` | Thm 2.3 | `AEC/Section2/Results.lean` |  |
+| done | `proposition_3_9` | Thm 3.9 | `AEC/Section3/Results.lean` |  |
+| done | `proposition_4_2` | Thm 4.2 | `AEC/Section4/Results.lean` |  |
+| done | `proposition_4_3` | Prop 4.3 | `AEC/Section4/Results.lean` |  |
+| done | `proposition_4_8` | Prop 4.8 | `AEC/Section4/Results.lean` |  |
+| done | `proposition_4_9` | Prop 4.9 | `AEC/Section4/Results.lean` |  |
+| blocked | `proposition_5_6` | Prop 5.6 | `AEC/Section5/Results.lean` | `fid_523_natural_term_diagrams` |
+| blocked | `proposition_5_7` | Prop 5.7 | `AEC/Section5/Results.lean` | `fid_523_natural_term_diagrams` |
+| done | `proposition_5_8` | Prop 5.8 | `AEC/Section5/Results.lean` |  |
+| done | `proposition_5_9` | Prop 5.9 | `AEC/Section5/Results.lean` |  |
+| done | `proposition_6_12` | Prop 6.12 | `AEC/Section6/ProductTied.lean` |  |
+| done | `proposition_6_13` | Prop 6.13 | `AEC/Section6/LocalCharacterTied.lean` |  |
+| done | `proposition_6_15` | Prop 6.15 | `AEC/Section6/Results.lean` |  |
+| done | `proposition_6_3` | Prop 6.3 | `AEC/Section6/Results.lean` |  |
+| blocked | `proposition_7_3` | Prop 7.3 | `AEC/Section7/Results.lean` | `lemma_7_2` |
+| blocked | `proposition_7_5` | Prop 7.5 | `AEC/Section7/Results.lean` | `infra_75_product_free_level`, `proposition_7_3` |
+| blocked | `proposition_7_5_product_free` | Prop 7.5(3) (paper clause, tail form) | `AEC/Section7/ProductFreeLevel.lean` | `infra_75_product_free_level` |
+| blocked | `proposition_7_8` | Prop 7.8 | `AEC/Section7/Results.lean` | `lemma_7_6`, `proposition_7_3` |
+| blocked | `proposition_9_1` | Prop 9.1 | `AEC/Section9/Results.lean` | `fid_91_free_products`, `theorem_8_6` |
+| done | `splitRealize_map` | Prop 5.7 proof: split-label realization in F(J ⊕ₗ H) is surjective (splitRealize_surjective) and substitution along H ↪o H' is F(id ⊕ f) (splitRealize_map) | `AEC/Section5/FixedSupportTerms.lean` |  |
+| done | `stationary_free_extension_exists` | Infra: free-lift existence | `AEC/Section6/StationaryFreeExtension.lean` |  |
+| blocked | `theorem_10_5` | Thm 10.5 | `AEC/Section10/Results.lean` | `fid_105_clause2`, `lemma_10_4` |
+| blocked | `theorem_10_9` | Thm 10.9 | `AEC/Section10/Results.lean` | `lemma_10_8` |
+| blocked | `theorem_11_9` | Thm 11.9 | `AEC/Section11/Results.lean` | `claim_11_13` |
+| blocked | `theorem_12_2` | Thm 12.2 | `AEC/Section12/Results.lean` | `theorem_11_9` |
+| done | `theorem_13_5` | Thm 13.5 | `AEC/Section13/Results.lean` |  |
+| blocked | `theorem_14_3` | Thm 14.3 | `AEC/Section14/Results.lean` | `lemma_14_2` |
+| blocked | `theorem_14_5` | Thm 14.5 | `AEC/Section14/Results.lean` | `corollary_14_4` |
+| blocked | `theorem_1_2` | Thm 1.2 | `AEC/Section1/Results.lean` | `theorem_14_5` |
+| blocked | `theorem_1_3` | Thm 1.3 | `AEC/Section1/Results.lean` | `theorem_14_5` |
+| done | `theorem_2_6` | Thm 2.6 | `AEC/Section2/Results.lean` |  |
+| done | `theorem_3_11` | Thm 3.11 | `AEC/Section3/Results.lean` |  |
+| done | `theorem_3_5` | Thm 3.5 | `AEC/Section3/Results.lean` |  |
+| done | `theorem_4_11` | Thm 4.11 | `AEC/Section4/Results.lean` |  |
+| done | `theorem_6_10` | Thm 6.10 | `AEC/Section6/Results.lean` |  |
+| done | `theorem_6_6` | Thm 6.6 | `AEC/Section6/Results.lean` |  |
+| blocked | `theorem_7_13` | Thm 7.13 | `AEC/Section7/Results.lean` | `infra_713_realize`, `lemma_7_12` |
+| blocked | `theorem_7_9` | Thm 7.9 | `AEC/Section7/Results.lean` | `infra_79_existence`, `infra_79_primeness_mixed`, `infra_79_primeness_same_level`, `proposition_7_8` |
+| blocked | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `fid_86_marked_arrows`, `lemma_8_5` |
+| blocked | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `corollary_9_2`, `fid_93_def91_iterated`, `proposition_5_6`, `proposition_5_7` |
+| blocked | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` | `theorem_9_3` |
+| blocked | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` | `lemma_9_7` |
 
-**Dependency rule:** edge B→A only if the English proof of A requires B, or A
-needs an explicit Lean infra subgoal B (not a paper-number chain).
+## All nodes by section
 
-**Blocked (split):** `infra_78_mixed_level_isolation` — **grokbot cycle 31:** split into tracked sub-tips (`infra_78_fixed_list_eventually_free` **done**; `infra_78_same_level_type_amalgam` **done** (cycle 32), `infra_78_nonfree_extension_tied` **done** (cycle 33); `infra_78_bookkeeping_closure` split (cycle 34: `infra_78_mixed_ls_pair` **done**; `infra_78_code_copies_bounded` **done** (cycle 35); `infra_78_copies_persist_at_limits` **done** (cycle 36); `infra_78_bookkeeping_assembly` split (cycle 37: `infra_78_cardinal_closure` **done**; `infra_78_bookkeeping_sets_construction` split (cycle 38: `infra_78_bookkeeping_sets_abstract` **done**; cycle 39: `infra_78_bookkeeping_sets_instantiate` **done** ([`Bookkeeping.lean`](AEC/Section7/Bookkeeping.lean)), closing `infra_78_bookkeeping_sets_construction`; `infra_78_bookkeeping_req1_high_cof` / `req2_high_cof` now **open**; the matrix composition law and continuity at limits are tracked outputs of `infra_78_matrix_construction`; cycle 40: `infra_78_bookkeeping_req1_high_cof` **done** (with `Infra78Matrix.CompLaw` as explicit hypothesis); cycle 41: `infra_78_bookkeeping_req2_high_cof` **done** (with `CompLaw` + `ContAtLimits`), closing `infra_78_bookkeeping_assembly` and `infra_78_bookkeeping_closure`; `infra_78_matrix_construction` now **open**; cycle 42: `infra_78_matrix_construction` split (`infra_78_bookkeeping_stage_local` **done**, `infra_78_matrix_successor_step` / `infra_78_matrix_limit_step` open, `infra_78_matrix_recursion` blocked); cycle 43: `infra_78_matrix_successor_step` **done** ([`SuccessorStep.lean`](AEC/Section7/SuccessorStep.lean)), `infra_78_matrix_recursion` now blocked only on `infra_78_matrix_limit_step`; cycle 44: `infra_78_matrix_limit_step` split (`infra_78_chain_union_kappa` **done** ([`LimitStep.lean`](AEC/Section7/LimitStep.lean)), `infra_78_limit_pair` / `infra_78_limit_invariant5` open; cycle 45: `infra_78_limit_pair` **done**, identity law `Infra78Matrix.IdLaw` tracked on `infra_78_matrix_construction`; cycle 46: `infra_78_limit_invariant5` **done** for `|b| < cf δ` (all finite marks), bounded marks at small cofinality = paper's Def 7.7 hypothesis tracked as `infra_78_def77_bounded_marks`; `infra_78_matrix_limit_step` open (assembly); cycle 47: `infra_78_matrix_limit_step` **done**, `infra_78_matrix_recursion` now **open**; cycle 48: `infra_78_matrix_recursion` split (`infra_78_recursion_succ_stage` **done** ([`MatrixRecursion.lean`](AEC/Section7/MatrixRecursion.lean)), `infra_78_recursion_plumbing` open, `infra_78_recursion_outputs` blocked; cycle 49: `infra_78_recursion_plumbing` split (`infra_78_coherent_chain_engine` **done** ([`ChainEngine.lean`](AEC/Section7/ChainEngine.lean)), `infra_78_engine_matrix_instantiate` open; cycle 50: `infra_78_engine_matrix_instantiate` split (`infra_78_pair_chain_matrix` **done** ([`MatrixEngine.lean`](AEC/Section7/MatrixEngine.lean)), `infra_78_matrix_operators` open; cycle 51: `infra_78_matrix_operators` split (`infra_78_matrix_mark_ops` **done** ([`MatrixOperators.lean`](AEC/Section7/MatrixOperators.lean)), `infra_78_matrix_bookkeeping_ops` open; cycle 52: `infra_78_matrix_bookkeeping_ops` split (`infra_78_cand_coverage` **done**, coverage = all `S_i`-lists per the paper, `infra_78_rnext_closure` open; cycle 53: `infra_78_rnext_closure` **done** ([`RnextClosure.lean`](AEC/Section7/RnextClosure.lean): closure for the new pair, sizes, forward closure, continuity, pair closure, `S_i ≠ ∅`, requirements 1/2), closing `infra_78_matrix_bookkeeping_ops`, `infra_78_matrix_operators`, `infra_78_engine_matrix_instantiate` and `infra_78_recursion_plumbing`; `infra_78_recursion_outputs` now **open**; cycle 54: `infra_78_recursion_outputs` **done** ([`RecursionOutputs.lean`](AEC/Section7/RecursionOutputs.lean): seeds with base `X_0` and identity base map, (5) at every stage by induction incl. limits on the engine's cocone, `b ⊆ S_k`, `I_p ⊆ R_k`, failing-list property at every stage), closing `infra_78_matrix_recursion` and `infra_78_matrix_construction`; `infra_78_isolated_stage` now **open**; cycle 55: `infra_78_isolated_stage` split (`infra_78_isolated_stage_core` **done** ([`IsolatedStage.lean`](AEC/Section7/IsolatedStage.lean): Fodor contradiction for `cIdx`-lists, local character in the whole `ρ⁺`-union), `infra_78_isolated_stage_padding` open (shorter lists by padding / subtuple projection); cycle 56: `infra_78_isolated_stage_padding` **done** (pad with a point `p_i(x_i) ∈ S_i`, competitor padded with the same base point added to the fragment, injective diagram reindexing only), closing `infra_78_isolated_stage`; `infra_78_theta_shrink` now **open**; cycle 57: `infra_78_theta_shrink` split — `infra_78_theta_union` **done**, `infra_78_theta_chain` **open**, `infra_78_theta_free_identity` **open** (tied `IsTiedFreeMixed`); theta_shrink **blocked**; cycle 57b: `infra_78_theta_chain` **done** (+`infra_78_theta_chain_rc`), theta_shrink blocked on `infra_78_theta_free_identity`; cycle 58: `infra_78_theta_free_identity` **done** (tied), `infra_78_theta_shrink_inj` **done** (repetition-free `(b,c)`), `infra_78_theta_shrink_repeats` **open**, theta_shrink blocked on it; cycle 59: list-indexed requirement 2 → `infra_78_theta_shrink_repeats` **done**, `infra_78_theta_shrink` **done**, `infra_78_isolation_transfer` **open**; new open obligation `infra_78_theta_shrink_closure_level` (`λ ≤ σ` not implied by Lean `proposition_7_8` as stated); cycle 60: `infra_78_theta_shrink_closure_level` **done** via the better-closed existential tail `infra_78_closedTail` (paper: closure uniform in bounded arities, θ not fixed before the level; no hypothesis added to 7.8); cycle 61: `infra_78_isolation_transfer` split — `infra_78_isolation_over_A`, `infra_78_anchor_iso` **done**; `infra_78_marginal_anchor`, `infra_78_iso_rename` **open**; correction: the matrix level is chosen after θ, so λ ≤ σ is met by σ := λ; `infra_78_closedTail` remains the 7.8 tail (Lemma 7.6 closure at every θ < λ)))))))); open: `infra_78_bookkeeping_sets_instantiate`); blocked: `infra_78_bookkeeping_req1_high_cof`, `infra_78_bookkeeping_req2_high_cof`)); blocked: `infra_78_matrix_construction`, `infra_78_isolated_stage`, `infra_78_theta_shrink`, `infra_78_isolation_transfer`); the full claim stays tracked. **grokbot_02:** mixed-level tied freeness and Lemma 7.6 for `ν ≤ μ` are now proved (`infra_78_tied_free_lift_mixed` in `MixedTiedLift.lean`, `infra_78_lemma_7_6_mixed` in `MixedDescent.lean`); what remains is the `ρ⁺` matrix argument itself; its stationary combinatorics are done (`infra_78_stationary_combinatorics`: `infra_78_stationary_high_cof`, `infra_78_bounded_in_earlier_stage`, `infra_78_stationary_fixed_list`). **Audit (grokbot_02):** the untied `IsFreeFrom` is vacuous (`AEC/Audit/FreeFromVacuous.lean`: it holds whenever the restriction has an approximation sequence), so `lemma_6_11` and `proposition_6_13` were demoted to degenerate/NOT done (`proposition_6_13` is now restated with `IsTiedFree` and **done** in `AEC/Section6/LocalCharacterTied.lean`), and the fixed-list local-character contradiction is split off as open tip `infra_78_tied_local_character` (tied local character + base monotonicity), now **done** (`infra_78_tied_local`, with the testing reduction `infra_78_tiedFree_of_upTo`), so `infra_78_mixed_level_isolation` is open again. Follow-up audit: `proposition_6_12`, `lemma_6_17` and `infra_78_finite_continuity` also rest on the untied notion and were demoted to degenerate/NOT done (tied restatements proposed in `holes-graph.json`; `infra_78_finite_continuity` is now restated with `IsTiedFree` and **done**). Hard-edge counts in `holes-edges.txt` and `holes-graph.json` reconciled (4 file-only edges added to the JSON). Earlier notes: Proposition 7.8 shrinks a level-`κ` matrix `X_i ≤ Y_i` (`ρ⁺` stages, Fodor) to level-`λ` pairs `A ≤ U` and applies Lemma 7.6 with `A` at level `λ < κ`; the Lean tied-freeness / move / descent infrastructure is same-level only (`infra_73_move_iso` is a structural iso). Needed: mixed-level tied freeness and Lemma 7.6 for `ν < μ`. `proposition_7_8` is **blocked** on it (and its Lean statement, over an arbitrary `WorkingScheme`, should first be restated for `SingleModelData`). **Done this round:** `infra_76_arbitrary_fragment` / `lemma_7_6_tied` ([`TiedDescent.lean`](AEC/Section7/TiedDescent.lean): English Lemma 7.6 for an arbitrary isolating fragment along a tied-free lift; symmetry of the tied answer `infra_76_tied_majority`, fragment = an approximation list of `tp(W/A)`). `infra_73_block_restriction` ([`BlockRestriction.lean`](AEC/Section7/BlockRestriction.lean): block presentation `A ≅ E(σ⁺ ×ₗ μ)`, `J₀` = sequence supports ∪ a `χ₀⁺` reservoir per block, placements of `q` and `q'` (Prop 4.9 with `χ^σ = χ`), a block `b` met by neither placement, `A* = E(J₀ ∪ b)` with `g : A ≅ A*` fixing the sequence, differing tests moved inside `b` into the reservoir); hence `infra_73_alt2_tied_marginal` and the unconditional English uniform shrink `proposition_7_3_uniform`. **Done this run:** `infra_610_tied_free_lift` ([`TiedFreeLift.lean`](AEC/Section7/TiedFreeLift.lean)), `infra_73_tied_of_isolated` (restated: `hMargFree : IsFreeLift` → `hMargTied : IsTiedFree` on the `u`-marginal; the old form was false), `infra_72_over_B_isolation`, `lemma_7_2` (English form `lemma_7_2_tied`), `objectOfEmptyChain` sorry removed (`lemma_5_4` gains `hObj`). Retired and removed: `infra_69_transfer_sequence`, `infra_610_same_head_transfers_joint`. `lemma_7_6` done (English form `lemma_7_6_tied`). `proposition_7_5` stays done. `infra_78_finite_continuity` done (Def 7.7 for finite marks via the tied Prop 6.13).
+### Section 1
 
-**Definition 5.2 repairs (made for Proposition 5.6).** The planned statement of Proposition 5.6 (a working package with an object at every eligible level) was refutable from the definitions; each obstruction was checked in Lean before the repair.
-1. `WorkingScheme.diagram_iso` is now for lists with `#α < μ`, and `WorkingScheme.diagram_preserved` for lists with `#α < μ` and `#α < ν` (`AEC/Section5/WorkingScheme.lean`). Unbounded, the two fields applied to the list of all occurrences of an object made every permitted arrow between objects at one level vertexwise bijective; the stable diagram `D` only controls bounded lists. `diagram_refl`, `diagram_symm`, `diagram_trans`, `diagram_reindex`, `diagram_restrict`, `diagram_empty` are unchanged.
-2. `IsSaturated.saturated` now assumes `∀ i, ext (Sum.inl i) = base i` (`AEC/Section5/PackageClauses.lean`): the witness extends the list whose diagram is that of the actual list. Before, `ext` was unrelated to `base` and `xs`, and the clause failed for a constant `ext` over an injective `xs`.
-3. `HasChainUnions.union` now assumes the cocone condition `∀ i j, SystemArrow.comp (le i j) (toZ j) = toZ i` in its universal property (`AEC/Section5/PackageClauses.lean`). This repair was not planned: after 1 and 2 the statement was still refutable, since for a two-element constant family the clause identified any two permitted arrows `X → Z`, which with mixed downward closure refutes every package that has an object.
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `theorem_1_2` | goal | Thm 1.2 | `theorem_14_5` |
+| blocked | `theorem_1_3` | goal | Thm 1.3 | `theorem_14_5` |
 
-Callers: `namedWorkingScheme` now takes `hι : #ι < μ0`, `hTail : ∀ μ ∈ T, μ0 ≤ μ`, `hinf : ∀ μ ∈ T, ℵ₀ ≤ μ` (a bounded list together with the names is bounded); `named_index_lt_of_tail` and `sum_mk_lt_of_lt` moved to `NamedWorkingScheme.lean`. Props 5.7, 5.8, 5.9 remain proved without `sorry`.
+### Section 2
 
-**Known residual in `HasChainUnions`.** The clause quantifies over arrows `le i j` for *every* ordered pair `(i, j)`, composing strictly, so its families consist of mutually inverse isomorphisms; with the cocone condition the clause holds in every scheme (take `U := obj i₀`). A faithful clause would index `le` over `i ≤ j` in a directed order. It was left unchanged (minimal repairs); the real content for single models is `SingleModelData.exists_directed_union`. Re-index the clause when Sections 6–11 first need a chain union.
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `lemma_2_1` | goal | Thm 2.1 |  |
+| done | `lemma_2_2` | goal | Thm 2.2 |  |
+| done | `lemma_2_5` | goal | Thm 2.5 |  |
+| done | `proposition_2_3` | goal | Thm 2.3 |  |
+| done | `theorem_2_6` | goal | Thm 2.6 |  |
 
-**Lemma 6.1 is done, with a repaired statement** (`AEC/Section6/ParameterOrbits.lean`). The bare-scheme statement was refutable (`DiagramEq` may be equality of lists). Assuming a working package with presentations is not enough: `IsWorkingPackage` and `HasPresentations` do not make the automorphisms of the vertex models, which Lemma 4.5 produces, structural isomorphisms of the scheme (counterexample pattern, not formalized: isomorphisms that preserve a colouring by more than `χ` colours). The statement now has:
-1. `hiso : AssemblesStructIso W b` (new definition): at every object there is a set `B` of at most `b` occurrences such that strong vertex automorphisms fixing `B` and commuting with the specified maps are the vertex maps of a structural isomorphism. The English bound `b` and `hb : b + σ < χ` are kept.
-2. `hχ : ls K + 2^(2^σ) ≤ χ`, the bound of Lemma 4.5, `hcat : ∀ μ ∈ W.eligible, Categorical K μ`, and `[CategoricalUnbounded K]`.
-3. `hedge : ∀ i j, ¬ S.specified i j`: the shape has no specified map. Lemma 4.5 gives vertex automorphisms one vertex at a time, and they need not commute with the maps of a system. Any finite number of vertices is covered. A one-vertex hypothesis was not used: it is not needed, and it does not suffice for this proof (one vertex with a specified map to itself).
+### Section 3
 
-`IsWorkingPackage` and `HasPresentations` are not hypotheses; the proof does not use them. `hiso` holds for the Prop 5.6 scheme with `b = 0` (`SingleModelData.assemblesStructIso`, from `assemblesStructIso_bijective`) and for the Prop 5.7 named scheme with `b + #names` (`WorkingScheme.assemblesStructIso_named`). `SingleModelData.exists_parameter_orbit_reps` is the lemma for the Prop 5.6 scheme with no scheme hypothesis left. `proposition_5_6` does not export `hedge`, `hcat` or `hiso` for its existential scheme: callers of Lemma 6.1 use `SingleModelData.scheme` directly, or the statement of Prop 5.6 has to be extended. Shapes with specified maps remain open for Lemma 6.1 (they need orbits of system automorphisms, not of vertex automorphisms). Hard edge `4.5 → 6.1` added; Prop 6.3 is done (PlacedTester packaging); Lemma 6.4 is done; Lemma 6.5 is done (next paragraph).
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `lemma_3_10` | goal | Thm 3.10 |  |
+| done | `lemma_3_2` | goal | Thm 3.2 |  |
+| done | `lemma_3_3` | goal | Thm 3.3 |  |
+| done | `lemma_3_4` | goal | Thm 3.4 |  |
+| done | `lemma_3_6` | goal | Thm 3.6 |  |
+| done | `lemma_3_7` | goal | Thm 3.7 |  |
+| done | `lemma_3_8` | goal | Thm 3.8 |  |
+| done | `proposition_3_9` | goal | Thm 3.9 |  |
+| done | `theorem_3_11` | goal | Thm 3.11 |  |
+| done | `theorem_3_5` | goal | Thm 3.5 |  |
 
-**Lemma 6.5 is done, with a repaired statement** (`AEC/Section6/PlacedComparisons.lean`). The old Lean form had `SameGaloisType` (scheme amalgamation) on the left of the iff; that is Theorem 6.6, and English Lemma 6.5 says its argument "does not require an amalgamation relation on types". Its `g` was only monotone (the iff fails for small `g`), and a bare `WorkingScheme` has no presentation in which to place a tuple. The statement is now at the level of a presentation, like Prop 6.3 and Lemma 6.4: `hL : ClosedLevel K E D g μ`, `I` a well-order of size `μ`, `A = E(I)`, and tuples `d₀`, `d₁` of length at most `σ < μ` in strong `μ`-extensions `B₀`, `B₁` of `A`. It has three clauses:
-1. existence: some placement over `I` lifts the bounded diagrams of `d₀` (`Placement.LiftsBounded`), from `exists_boundedDiagramLift` (Lemma 4.10);
-2. uniqueness: two such placements agree over all of `A` (`Placement.AgreeOn … Set.univ`), from `Placement.LiftsBounded.agreeOn_univ`. This clause is not in the planned statement; it is the English sentence "unique as a diagram over all of `A`";
-3. testing: for lifts `P₀` of `d₀` and `P₁` of `d₁`, `P₀.AgreeOn E D P₁ Set.univ` iff the diagrams of `d₀` and `d₁` agree at the bounded levels `ρ < μ` over all `p : β → A` with `#β ≤ g σ + ls K` (the right side of Theorem 4.11 (2)). `←` is `agreeOn_univ_of_tests` (the placed tester). `→` is new, `Placement.LiftsBounded.same_of_agreeOn`: equal comparisons make `P₀` lift `d₁` as well (`Placement.LiftsBounded.of_agreeOn`), so both tuples have the diagram of its placed tuple; it holds for every bounded query, without the bound on `#β`.
+### Section 4
 
-`σ` is any infinite bound on the length, in place of `|v| + ℵ₀`. The separate hypothesis `hg : PlacedTester K E D g` of the planned statement is omitted, since it is the field `hL.tester`. `hs₁ : K.Strong incl₁` is kept but not used by the proof (a comparison of `d₁` is a hypothesis of clause 3). The last sentence of the English statement (other natural parameter layouts) is not formalized: `NaturalParameterLayout` has no placement data. Hard edges `4.10 → 6.5`, `4.8 → 6.5` and `6.3 → 6.5` added (the English proof says Proposition 6.3 identifies the full placed comparisons; in Lean its `PlacedTester` is the tester of `ClosedLevel`); `6.4 → 6.5` stays hard (the English proof applies Lemma 6.4, and the Lean proof reaches the same `compact_placement` through Lemma 4.10). Theorem 6.6 is done (next paragraph). By hard edges alone `lemma_5_4`, `lemma_5_5`, `proposition_5_8`, `proposition_5_9` and `lemma_6_1` do not reach the apex (`lemma_6_1` has only the soft edge to `proposition_6_3`); the header of `holes-edges.txt` now says so.
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `fid_46_packaging` | fid | fid_46_packaging |  |
+| done | `infra_countable_back_and_forth` | infra | Infra: ω back-and-forth → iso |  |
+| done | `infra_pair_coloring_glue` | infra | Infra: pair-color glue |  |
+| done | `infra_rank_slice` | infra | Infra: rank-slice V_β |  |
+| done | `infra_relcode_joint_canonical` | infra | Infra: RelCode ⇒ joint canon |  |
+| done | `infra_relcode_orbit_record` | infra | Infra: RelCode = orbit record |  |
+| done | `infra_stable_diagram_realize` | infra | Infra: D.same ⇒ strong map |  |
+| done | `infra_type_u_witness_set` | infra | Infra: Type-u witness set |  |
+| done | `infra_zeta_model_existence` | infra | Infra: ∃ model size ζ |  |
+| done | `lemma_4_1` | goal | Thm 4.1 |  |
+| done | `lemma_4_10` | goal | Lem 4.10 |  |
+| done | `lemma_4_5` | goal | Lem 4.5 |  |
+| done | `lemma_4_6` | goal | Lem 4.6 |  |
+| done | `lemma_4_7` | goal | Lem 4.7 |  |
+| done | `proposition_4_2` | goal | Thm 4.2 |  |
+| done | `proposition_4_3` | goal | Prop 4.3 |  |
+| done | `proposition_4_8` | goal | Prop 4.8 |  |
+| done | `proposition_4_9` | goal | Prop 4.9 |  |
+| done | `theorem_4_11` | goal | Thm 4.11 |  |
 
-**Theorem 6.6 is done, with a repaired statement.** The old Lean form quantified over a bare `WorkingScheme` with unconstrained `g` and ad-hoc vertex matching (`SameGaloisType` / scheme amalgamation), which is refutable. It is now the presentation-level packaging of `ClosedLevel.amalgamation` and `ClosedLevel.tuple_amalgamation_iff` under `hL : ClosedLevel K E D g μ`: strong `μ`-extensions of a `μ`-model amalgamate, and an amalgam identifying two bounded tuples exists iff their diagrams agree on parameter queries of size at most `g(σ) + ℓ` at levels `ρ < μ`. The English ω-tower / Lem 6.4–6.5 argument is already the engine of Theorem 4.11 (2); Section 6 numbering packages that. Hard edge `4.11 → 6.6`; `6.5 → 6.6` softened (English narrative). Corollary 6.7 is done (next paragraph).
+### Section 5
 
-**Corollary 6.7 is done, with a repaired statement** (`AEC/Section6/LargerLevelRealization.lean`). The old Lean form quantified over a bare `WorkingScheme` (`Tail` / `SystemArrow` / `permitted`) with no closed levels, strongness, sizes or testing bound for the Theorem 4.11 engine to use, and it had neither the prescribed tuple nor the type clause of the English statement. It is now at the level of a presentation, like Theorem 6.6, under two closed levels `hν : ClosedLevel K E D g ν`, `hμ : ClosedLevel K E D g μ`, `ν < μ`, for a strong `f : A → B` of `ν`-models and a strong `i : A → N` into a `μ`-model. It has three clauses:
-1. realization: a strong `F : B → N` with `F ∘ f = i` (`exists_strong_embedding_into_larger_base`, the empty tuple in clause 2);
-2. prescribed tuple: for `d : α → B`, `z : α → N` with `#α < ν`, if the diagrams of `(d, f p)` and `(z, i p)` agree at the bounded levels `ρ < ν` over all `p : β → A` with `#β ≤ g(#α ⊔ ℵ₀) + ls K`, there is such an `F` with `F ∘ d = z` (`exists_strong_embedding_into_larger`);
-3. actual `ν`-types: a tuple `x : α → N` with `#α < ν` lies in a strong `ν`-submodel `B'` of `N` containing `A`, and the diagrams of `(x, i p)` in `N` and of its copy in `B'` agree at every bounded level `ρ < ν` (`exists_actual_nu_type`: exact-size strong hull, coherence, `D.of_strong`).
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `TermTemplate.FiniteSupport.withFixedSupport` | goal | Prop 5.7 proof: split labels over J make H ↦ F(J ⊕ₗ H) a finite-support term template (Def 5.2(2) term data for the named template; splitPattern, splitPos_pair) |  |
+| done | `WorkingScheme.isWorkingPackageCore_withTemplate` | goal | Prop 5.7 proof: replacing the template (withTemplate) keeps the four non-presentation clauses; the named scheme gets template F.withFixedSupport I0 |  |
+| done | `exists_split` | goal | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) |  |
+| open | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams |  |
+| done | `fid_52_presentation_clause` | fid | fid_52_presentation_clause |  |
+| done | `infra_55_enumerate_added` | infra | Infra: enumerate added |  |
+| done | `infra_55_one_point_cut` | infra | Infra: one-point cut |  |
+| done | `infra_55_pattern_realize` | infra | Infra: pattern realize |  |
+| done | `infra_57_named_term_presentations` | infra | Prop 5.7 presentation clause for named scheme |  |
+| done | `infra_eligible_reclass` | infra | Infra: eligible reclass T |  |
+| done | `infra_named_working_package` | infra | Infra: named package xfer |  |
+| done | `infra_named_working_scheme` | infra | Infra: named WorkingScheme |  |
+| done | `infra_single_model_package` | infra | Infra: single-model package |  |
+| done | `infra_single_model_scheme` | infra | Infra: single-model WorkingScheme |  |
+| done | `infra_template_fixed_support` | infra | Infra: template F(J+H) |  |
+| done | `lemma_5_4` | goal | Lem 5.4 |  |
+| done | `lemma_5_5` | goal | Lem 5.5 |  |
+| blocked | `proposition_5_6` | goal | Prop 5.6 | `fid_523_natural_term_diagrams` |
+| blocked | `proposition_5_7` | goal | Prop 5.7 | `fid_523_natural_term_diagrams` |
+| done | `proposition_5_8` | goal | Prop 5.8 |  |
+| done | `proposition_5_9` | goal | Prop 5.9 |  |
+| done | `splitRealize_map` | goal | Prop 5.7 proof: split-label realization in F(J ⊕ₗ H) is surjective (splitRealize_surjective) and substitution along H ↪o H' is F(id ⊕ f) (splitRealize_map) |  |
 
-Proof of clause 2. Identify `N` with its chart `E(Below μ)` (categoricity at `μ`). The images of `A` and `z` are at most `ν` terms, so they lie in `N₀ = E(S)` for a suborder `S ⊆ Below μ` of size `ν` (`exists_suborder_cover`), and `A → N₀` is strong by coherence. `B` and `N₀` are `ν`-sized strong extensions of `A` whose tuples pass the tests, so Theorem 4.11 (2) at `ν` (`ClosedLevel.exists_tuple_amalgam`) gives a `ν`-sized amalgam `P` over `A` identifying `d` with `z`. Now `N₀ → N` is an order map of the presentation and `μ ≥ t(ν)` is a categoricity cardinal, so the countable tower of Theorem 4.11 at the source level `ν` (`exists_strong_embedding_over`, with target chart `J = Below μ`) embeds `P` into `N` over `N₀`; the target is not enlarged. The English proof runs the exhaustion of Theorem 6.6 directly into `N`: it places each new tuple in a chart of `N` and uses saturation at `μ` to realize the joint diagram of the placed tuple, `A` and the previously assigned list back in `N`. That saturation step is not formalized. A direct Lean version by lift extensions was tried and not closed: a lift found over the chart of `A` lives in a presentation `E(J₁)`, and `D.exists_transport` into `N` matches the previously assigned list but not the image of `A`; fixing all of `A` would take a comparison of length `ν` between its images in `N` and in `E(J₁)`, and `D.of_strong` from the `ν`-model `A` does not give one (`t(ν) > ν`). Passing through `N₀ = E(S)` makes the inclusion into `N` an order map, where the level-`ν` comparisons of Theorem 4.11 apply. Hard edge `4.11 → 6.7`; `6.6 → 6.7` softened (the English proof reuses the exhaustion of Theorem 6.6; the Lean proof calls `ClosedLevel.exists_tuple_amalgam` and `exists_strong_embedding_over`, not `theorem_6_6`). Soft edge `corollary_6_7 → lemma_6_9` (English 6.9 does not use Cor 6.7). Theorem 6.10 is unblocked (hard `lemma_6_9 → theorem_6_10`).
+### Section 6
 
-**Lemma 6.9 is done for `SingleModelData`.** The chain is `infra_69_recursion_tail`, then `infra_69_assemble` at a same-level tuple `p.ν = μ`. Theorem 6.10 is restated the same way. `stationary_free_extension_exists` packages `IsFreeLift` by amalgamating `p`'s host with `B` and pushing majority values along the `B` leg. A single head in `B` for every parameter list is retired (`qPres_empty_joint_on_I`, `preserves_atomic`). Per-query realization is `qPres_empty_free`. Demoted: `same_head`. Soft-pad placeRoot / global `placement_to_B` stay retired. Majority uniqueness is proved. No constant-family alternate.
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `audit_free_from_vacuous` | audit | Audit: untied IsFreeFrom vacuous |  |
+| done | `corollary_6_16` | goal | Cor 6.16 |  |
+| done | `corollary_6_7` | goal | Cor 6.7 |  |
+| open | `fid_67_general_package` | fid | fid_67_general_package |  |
+| retired | `infra_610_chartRoot_joint_majority` | infra | Path A chartRoot joint majority |  |
+| done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
+| done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
+| done | `infra_610_chart_support` | infra | E5c chart support |  |
+| done | `infra_610_choose_chi` | infra | E5a choose chi |  |
+| done | `infra_610_closed_level` | infra | Infra: ClosedLevel for P.g |  |
+| retired | `infra_610_diagramEq_sum_elim_inl` | infra | Path A DiagramEq head pad |  |
+| done | `infra_610_free_root` | infra | E5a empty-good free-root |  |
+| done | `infra_610_galois_tests_of_placement` | infra | Infra: E7 Galois diagram tests |  |
+| done | `infra_610_hPlace_empty` | infra | place_z: empty hPlace z~qPres0 |  |
+| done | `infra_610_hPlace_full` | infra | place_z: full hPlace joint |  |
+| done | `infra_610_isFreeLift_same_galois` | infra | E5 restore SameGaloisType in IsFreeLift |  |
+| done | `infra_610_majority_matches_root` | infra | E5d match majority to placed root |  |
+| done | `infra_610_majority_of_placement` | infra | Infra: majority clause after placement |  |
+| done | `infra_610_majority_prescription` | infra | Infra: majority prescriptions on chart of B |  |
+| done | `infra_610_majority_qPres` | infra | E5b majority qPres |  |
+| done | `infra_610_move_query` | infra | Infra: move query B→A over sequence |  |
+| done | `infra_610_moved_majority` | infra | E5d moved majority |  |
+| done | `infra_610_param_freeing_qPres` | infra | E5b param-freeing qPres |  |
+| done | `infra_610_place_on_B` | infra | Infra: place majority on chart of B |  |
+| done | `infra_610_place_prescriptions` | infra | Infra: E6 Lem 6.4 place prescriptions |  |
+| done | `infra_610_place_z_as_free_lift` | infra | E6 Lem 6.4 / Thm 6.6 p vs chartRoot |  |
+| done | `infra_610_place_z_prop49` | infra | place_z: Prop 4.9 z/hPlace package |  |
+| done | `infra_610_placement_mu_hull` | infra | E6 μ-hull of chart∪z in E(J) |  |
+| done | `infra_610_placement_root_on_B` | infra | E6 Lem 6.4 placement root on B |  |
+| done | `infra_610_placement_saturate_to_B` | infra | E6 saturate Prop 4.9 placement into B |  |
+| retired | `infra_610_placement_to_B` | infra | E6 retired: global φ N→B fixing eB |  |
+| done | `infra_610_pull_root_agrees_free_ref` | infra | E6 pull-root free via AgreeOn vs r0 |  |
+| done | `infra_610_pull_z_to_B` | infra | E6 pull zN into B via empty exists_transport |  |
+| retired | `infra_610_qPres_empty_joint_on_I` | infra | E6 empty head + params ~ qPres on E(I) |  |
+| done | `infra_610_qPres_inl_matches_empty` | infra | place_z: qPres head ~ empty via hcoh |  |
+| retired | `infra_610_qPres_matches_empty_joint` | infra | place_z: qPres~empty joint on E(I) |  |
+| done | `infra_610_qPres_matches_empty_root` | infra | E5 glue: qPres vs empty root |  |
+| done | `infra_610_reflect_joint_eB` | infra | place_z: reflect joint E(I)→B |  |
+| done | `infra_610_reflected_matches_chartRoot` | infra | E5 glue: reflected vs chartRoot |  |
+| done | `infra_610_root_galois` | infra | E5e placed-root galois |  |
+| done | `infra_610_root_majority` | infra | E5d root majority |  |
+| done | `infra_610_same_galois` | infra | Infra: SameGaloisType for free lift |  |
+| done | `infra_610_same_galois_tests_chartRoot` | infra | E7 glue: chartRoot Galois tests |  |
+| retired | `infra_610_same_head_transfers_joint` | infra | E6 same head transfers short joint |  |
+| done | `infra_610_tied_free_lift` | infra | Infra 6.10 tied free lift |  |
+| done | `infra_610_transport_joint` | infra | E6 per-param transport joint into B |  |
+| done | `infra_611_tied` | infra | Lemma 6.11 same level (tied average criterion) |  |
+| done | `infra_611_tied_mixed` | infra | Lemma 6.11 mixed levels nu < mu (tied) |  |
+| done | `infra_612_exists_level_copy` | infra | Level-mu copy of a tuple hosted at any level (direct witness) |  |
+| done | `infra_612_exists_level_copy_arrow` | infra | Level-mu copy of a tuple with its arrow into the original host |  |
+| done | `infra_612_finiteLevel_copy` | infra | A level-mu copy of a finite product (partial products mu-types) is one |  |
+| done | `infra_612_finiteLevel_exists` | infra | Level-form finite products exist (soundness of 6.12 (5),(6)) |  |
+| blocked | `infra_612_galois_trans_cross_level` | infra | Galois-type transitivity through a mu-level middle (ends above mu) | `infra_612_galois_trans_cross_level_both_off` |
+| open | `infra_612_galois_trans_cross_level_both_off` | infra | Galois transitivity through a mu-level middle, BOTH ends above mu |  |
+| done | `infra_612_galois_trans_cross_level_of_base_end` | infra | Galois transitivity through a mu-level middle, one end at mu |  |
+| done | `infra_612_galois_trans_last_base` | infra | Galois transitivity with the last host at mu (first and middle any level) |  |
+| done | `infra_612_galois_trans_mid_any` | infra | Galois transitivity with ends at mu, middle host at any level |  |
+| done | `infra_612_isProductTied_copy` | infra | A level-mu copy of a tied product is a tied product |  |
+| done | `infra_612_same_galois_left_large` | infra | Thm 6.6 testing criterion with the first host at any level |  |
+| done | `infra_612_tiedFreeMixed_copy` | infra | A level copy of a tied free lift is a tied free lift |  |
+| done | `infra_612_tied_assoc` | infra | Prop 6.12 (4) associativity (tied) |  |
+| done | `infra_612_tied_assoc_copies` | infra | Associativity for level-mu copies of triple products |  |
+| done | `infra_612_tied_assoc_level_joints` | infra | Prop 6.12 (4) associativity, products at A's level (tied) |  |
+| done | `infra_612_tied_base_change` | infra | Prop 6.12 (7) base change (p⊗q)^B = p_B⊗q^B (tied) |  |
+| done | `infra_612_tied_base_change_copies` | infra | Base change for level-mu' copies |  |
+| done | `infra_612_tied_base_change_level_joints` | infra | Prop 6.12 (7) base change, joints at base levels (tied) |  |
+| done | `infra_612_tied_exists` | infra | Prop 6.12 (1) existence of tied product |  |
+| done | `infra_612_tied_exists_witness_aux` | infra | Tied product witness with free lift at level mu |  |
+| done | `infra_612_tied_finite` | infra | Prop 6.12 (5,6) finite products: permutation invariance and projections (tied) |  |
+| done | `infra_612_tied_finite_perm_level` | infra | Prop 6.12 (5) permutation invariance, products at A's level (tied) |  |
+| done | `infra_612_tied_finite_proj_level` | infra | Prop 6.12 (6) projections, products at A's level (tied) |  |
+| done | `infra_612_tied_indep_copies` | infra | Prop 6.12 (2) independence for mu-level copies of joints (tied) |  |
+| done | `infra_612_tied_indep_level_joints` | infra | Prop 6.12 (2) independence, joints at A's level (tied) |  |
+| done | `infra_612_tied_indep_same_level` | infra | Prop 6.12 (2) independence, single level (tied) |  |
+| done | `infra_612_tied_independence` | infra | Prop 6.12 (2) independence of choices (tied) |  |
+| done | `infra_612_tied_symm_copies` | infra | Symmetry for level-mu copies of joints at any levels |  |
+| done | `infra_612_tied_symm_core` | infra | Symmetry core (diagram-form joint hypotheses) |  |
+| done | `infra_612_tied_symm_level_joints` | infra | Prop 6.12 (3) symmetry, joints at A's level (tied) |  |
+| done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
+| done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
+| done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
+| done | `infra_69_anchor_bound` | infra | Infra: anchor bound |  |
+| done | `infra_69_assemble` | infra | Infra: assemble approx seq |  |
+| done | `infra_69_chart_iso` | infra | Infra: chart iso |  |
+| done | `infra_69_choose_supports` | infra | Infra: choose supports |  |
+| done | `infra_69_copy_cluster` | infra | Infra: copy cluster |  |
+| done | `infra_69_cut_clusters` | infra | Infra: cut clusters |  |
+| done | `infra_69_diagram_transport` | infra | Infra: diagram transport |  |
+| done | `infra_69_disjoint_regions` | infra | Infra: disjoint regions |  |
+| done | `infra_69_finitary_exceptions` | infra | Infra: finitary exceptions |  |
+| done | `infra_69_hit_bound` | infra | Infra: hit bound |  |
+| done | `infra_69_include_shared` | infra | Infra: include shared |  |
+| done | `infra_69_interpret_copies` | infra | Infra: interpret copies |  |
+| done | `infra_69_lem61_off_hits` | infra | Infra: Lem 6.1 off hits |  |
+| done | `infra_69_no_internal_hits` | infra | Infra: no internal hits |  |
+| done | `infra_69_off_hit_diagramEq` | infra | Infra: off-hit DiagramEq |  |
+| done | `infra_69_pad_count` | infra | Infra: down-set profile count |  |
+| done | `infra_69_pad_downset` | infra | Infra: down-set profile code |  |
+| done | `infra_69_pad_exists_closed` | infra | Infra: recursion-closed levels |  |
+| done | `infra_69_pad_obstruction` | infra | Infra: padded profile obstruction |  |
+| done | `infra_69_pad_recursion` | infra | Infra: σ⁺ profile recursion |  |
+| done | `infra_69_pad_recursion_closed` | infra | Infra: recursion below the level |  |
+| done | `infra_69_pad_stage_card` | infra | Infra: σ⁺ stage cardinals |  |
+| done | `infra_69_place_on_fills` | infra | Infra: place on cut-filling chart |  |
+| done | `infra_69_place_type` | infra | Infra: place type |  |
+| done | `infra_69_present_padded` | infra | Infra: present padded |  |
+| done | `infra_69_recursion_tail` | infra | Infra: recursion-closed tail |  |
+| done | `infra_69_richness_arity` | infra | Infra: richness arity |  |
+| done | `infra_69_separators` | infra | Infra: separators |  |
+| done | `infra_69_shared_supports` | infra | Infra: shared supports |  |
+| done | `infra_69_slot_assignment` | infra | Infra: slot assignment |  |
+| done | `infra_69_subtuple_uniform` | infra | Infra: subtuple uniform |  |
+| retired | `infra_69_transfer_sequence` | infra | Infra: transfer approximation sequence |  |
+| done | `infra_69_transfer_tuple` | infra | Infra: push occurrences |  |
+| done | `infra_69_uniformity_bounds` | infra | Infra: uniformity bounds |  |
+| done | `infra_69_whole_block_diff` | infra | Infra: whole-block diff |  |
+| done | `infra_78_tied_local_character` | infra | Tied local character + base monotonicity (Prop 6.13 tied form) |  |
+| done | `lemma_6_1` | goal | Lem 6.1 |  |
+| done | `lemma_6_11` | goal | Lem 6.11 |  |
+| done | `lemma_6_14` | goal | Thm 6.14 |  |
+| done | `lemma_6_17` | goal | Lem 6.17 |  |
+| done | `lemma_6_4` | goal | Lem 6.4 |  |
+| done | `lemma_6_5` | goal | Lem 6.5 |  |
+| done | `lemma_6_9` | goal | Lem 6.9 |  |
+| done | `proposition_6_12` | goal | Prop 6.12 |  |
+| done | `proposition_6_13` | goal | Prop 6.13 |  |
+| done | `proposition_6_15` | goal | Prop 6.15 |  |
+| done | `proposition_6_3` | goal | Prop 6.3 |  |
+| done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
+| done | `theorem_6_10` | goal | Thm 6.10 |  |
+| done | `theorem_6_6` | goal | Thm 6.6 |  |
 
-**Lemma 6.11 has a sorry-free same-level `SingleModelData` proof (demoted grokbot_02: degenerate, untied `IsFreeFrom` conclusion is vacuous).** `infra_611_fresh_code` builds a Lemma 6.9 code for `p = q.restrict`. The given sequence and that code meet in `infra_611_bridge` (`infra_610_majority_eq_type`, `infra_610_majority_unique`). `infra_611_code_majority` transports the majority onto `q ↾ Z`. Parameter queries are moved by `infra_610_move_query` (`infra_611_image_agree`); `infra_610_same_galois` is the testing criterion. `IsFreeFrom` is that `IsFreeLift`. Mixed `ν < μ` is deferred. Proposition 6.12 is done for same-level existence and anchored independence. Proposition 6.13 (**demoted grokbot_02: degenerate, its untied `IsFreeFrom` conclusion is vacuous**) has sorry-free same-level local character and continuity (`SameLevelChain`, stage-trapped Lemma 6.9 code, `infra_611_isFreeFrom`, `infra_613_freeFrom_trans`). Hard board edges into §7: `proposition_7_8`, `lemma_7_11`, `theorem_7_13` (Def 7.7 / local character). Soft only to `proposition_6_15`. Mixed levels stay deferred. Proposition 6.15 is done for the two-sided strip (`G = P.E`); `infra_615_terminal` is the one-sided specialization. Corollary 6.16 is done for `SingleModelData` (μ blocks on `lvlOrder μ ×ₗ (ℕ ×ₗ lvlOrder μ)`, middle-strip exhaustion postcomposed back onto `A`). Lemma 6.17 has a sorry-free mixed `ν ≤ μ` proof (`DescentRetraction.lean`) but is demoted (grokbot_02: untied `IsFreeLift` conclusion, degenerate). `infra_610_tied_free_lift` done. Open tip: `infra_78_mixed_level_isolation` (blocks `proposition_7_8`). Lemma 7.2 English-complete (`lemma_7_2_tied`); Prop 7.3 English uniform green (`proposition_7_3_uniform`); Lemma 7.6 English green (`lemma_7_6_tied`); Path A Lean Results stay green.
+### Section 7
 
-**Wired (intended use, reach apex):** `5.6 → 9.3, 10.2`; `5.7 → 9.3, 10.6, 10.8`;
-`2.3 → 1.2`; `3.11 → 4.2, 5.8`; `4.2 → 4.9, 4.10, 4.11`; `4.3 → 4.10, 4.11`; `4.5 → 6.1`; `4.6 → 4.9`; `4.7 → 4.8, 12.5`; `4.8 → 4.10, 4.11, 6.3, 6.5`; `4.10 → 4.11, 6.5`; `6.3 → 6.5`; `6.4 → 6.5`; `4.11 → 5.6, 6.6, 6.7`; `infra_69_place_on_fills → infra_69_assemble → 6.9` (hard; 6.9 done for `SingleModelData`); `infra_610_move_query → infra_610_free_root / infra_610_param_freeing_qPres → infra_610_chart_support → infra_610_moved_majority → infra_610_root_majority + infra_610_root_galois → infra_610_chart_prescriptions → infra_610_place_prescriptions → infra_610_majority_of_placement → infra_610_majority_prescription → infra_610_place_on_B → stationary_free_extension_exists → 6.10` with `infra_610_majority_matches_root → infra_610_majority_prescription` and `infra_610_galois_tests_of_placement → infra_610_majority_prescription` with `infra_610_closed_level → infra_610_same_galois → infra_610_isFreeLift_same_galois` (hard restore tip; majority path soft on same_galois; E5 tipport / moved_majority / root_majority done; E5d′/E5e reflected done; `IsFreeLift` majority-only)
-Full hard-edge list: [`holes-edges.txt`](holes-edges.txt). Target: every Results/paper
-node reaches Thm 1.2 or 1.3; completed work should admit dead-code analysis of each edge.
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i | `infra_75_product_free_level` |
+| blocked | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i | `infra_75_eval_product` |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| blocked | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i | `infra_711_succ_base_change` |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| blocked | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y | `lemma_7_2` |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
-| Decl | Title | Location |
-|------|-------|----------|
-| `theorem_3_11` | Theorem 3.11 | `AEC/Section3/Results.lean` (**done**: no `sorryAx`; recurring-profile pigeonhole `exists_asymmetric_common_setup` in `ReversalKill.lean`, Prop 3.9 alignment, `θ⁺ · a^θ` kill `exists_killed_copy` in `RenamingKill.lean` via chains of strong self-maps `selfChainRec`) |
-| `proposition_4_3` | Proposition 4.3 | `AEC/Section4/Results.lean` (**done**: `prop43_hull_back_and_forth` in `Prop43BAF.lean`; hull back-and-forth on `HullMatch` stages, uses the new `StableDiagram.trans` field) |
-| `lemma_4_5` | Lemma 4.5 | `AEC/Section4/Results.lean` (**done**: no `sorryAx`; mixed S⊕new occupancy closed in `fingerprint_same_order_and_occupancy`) |
-| `lemma_4_6` | Lemma 4.6 | `AEC/Section4/BlockInterchange.lean` (**done**: English tree/repeat/orbit via `BlockRegions` + `lemma_4_5_with_E`; `DisjointBlockSwap` packaging is degenerate) |
-| `lemma_4_7` | Lemma 4.7 | `AEC/Section4/Results.lean` (**done**: `type_u_witness_set_param`) |
-| `proposition_4_8` | Proposition 4.8 | `AEC/Section4/Results.lean` (**done**: no `sorryAx`; `g σ = max ℵ₀ σ`, test set = joint support `testingSet`; `sameNaturalDiagram_restrict_iff` via the cut-lex amalgam `exists_linearOrder_amalgam` in `UniformTesting.lean`. Statement changes: `DiagramsDifferOnSubset` now compares the restrictions of the given placements, and the hypothesis `ℵ₀ ≤ σ` was added since `StableDiagram.of_strong` is only available for infinite `σ`) |
-| `proposition_4_9` | Proposition 4.9 | `AEC/Section4/Results.lean` (**done**: no `sorryAx`; English support-profile obstruction `compact_placement` in `CompactPlacement.lean`: profiles over `S_X` (`SameProfile`, `SupportProfile.ofTerms`, at most `χ` codes `mk_profileCode_le`), no-event continuations `exists_inert_continuation`, no-event comparison by Lemma 4.6 on the slots `sameNaturalDiagram_of_sameProfile_noEvent`, local realizability by Prop 4.2 `exists_local_placement`, `σ⁺` stages with at most `σ` new events. Statement changes: added `[CategoricalUnbounded K]`, `ℵ₀ ≤ σ`, the natural-parameter clause `hnat` and the coherence clause `hcoh`; possibility needs no hypothesis since the prescription for `p` is the diagram of the tuple `q p` of `E(I)`) |
-| `lemma_4_10` | Lemma 4.10 | `AEC/Section4/Results.lean` (**done**: no `sorryAx`; `boundedDiagramLift` in `BoundedDiagramLift.lean`: cofinal `χ = 2^(κ ⊔ σ)`, prescription `(φ ∘ d, p)` for a strong `φ : B → E(I)` fixing `p` (`exists_paramFixing`), `compact_placement` at `χ` (`exists_placement_lifting`), agreement of two lifts on `≤ g(σ)` positions (`agreeOn_of_lifts`) and hence everywhere by the placed tester, uniqueness `Placement.LiftsBounded.agreeOn_univ`, restriction `Placement.LiftsBounded.reindex`; the placed tester is the English Prop 4.8 over the base, `exists_placedTester` in `PlacedTesting.lean` (`FrozenData`, `Layout`, Lemma 4.7), exposed as `proposition_4_8_over_base`. Statement changes: the old statement was vacuous (each test clause assumed `D.t μ ≤ Model.card B` with `Model.card B = μ < D.t μ`); the lift clauses are now at bounded levels `ρ < μ`, `J` is produced with `D.t μ ≤ ‖E(J)‖`, uniqueness is the level-`μ` comparison over all of `A`; added `[CategoricalUnbounded K]`, `hcat : Categorical K μ`, `ℵ₀ ≤ σ`, `hg : PlacedTester K E D g`) |
-| `theorem_4_11` | Theorem 4.11 | `AEC/Section4/Results.lean` (**done**: no `sorryAx`; `S` = closure points `μ > ℓ` of `{t, g}`, unbounded by `exists_closurePoint_ge` and categorical by Prop 4.3 (`categorical_of_closurePoint`) in `ClosedLevels.lean`. `ClosedLevelAmalgam.lean`: `A ≅ E(I)`, `I` of order type `μ`; `G = E(J)` of a categoricity size `≥ t(μ)`; `LiftsTuple` (a tuple of `E(J)` lifting the bounded diagrams over `A`), one step `exists_lift_extension` (Lemma 4.10 lift, uniqueness at level `μ`, transport into `G` by `StableDiagram.exists_transport`), countable tower of small strong submodels `exists_strong_tower`, each lifted stage strong by `to_strong` (`exists_strong_of_liftsTuple`), union `exists_strong_of_nat_exhaustion`, giving `exists_strong_embedding_over` and the amalgams `exists_amalgam_of_common_lift` / `exists_amalgam_of_agreeOn`; clause 2 from the placed tester `agreeOn_univ_of_tests` and necessity `StableDiagram.same_of_amalgam`. `ClosedLevelTypes.lean`: clauses `ClosedLevel.amalgamation`, `ClosedLevel.tuple_amalgamation_iff`, `ClosedLevel.singleton_types`; singleton codes = label + cuts of the finite support in `I` (`Placement.singletonCode`, `mk_singletonCode_le`, `Placement.AgreeOn.of_sameProfile_univ`). Statement changes: added `[CategoricalUnbounded K]`, `E : OrderPresentation K`, `hg : PlacedTester K E D g` (replacing monotone `g`); clause 2: added `ℵ₀ ≤ σ`, and the old right side, vacuous under `D.t μ ≤ Model.card Bᵢ`, is now the tests at the bounded levels `ρ < μ` over **all** parameter lists `p : β → A` with `#β ≤ g σ + ls K` (`β` is quantified inside the iff: with one fixed `β` the iff fails for small `β`; `+ ls K` because `PlacedTester` bounds positions of `I`, and `≤ g(σ)` positions support `≤ g(σ) + ℓ` elements); clause 3: the old form compared `x, y ∈ A` under `g₀ = g₁` on `A`, which forces `x = y` and is satisfied by any injection `A → μ`; now `code B f x` for elements of all `μ`-extensions `(B, f)` of `A`, with equal codes iff an amalgam over `A` identifies them (the old form is the case `B₀ = B₁ = A`)) |
+### Section 7
 
-Section 4 is complete: Theorem 4.11, its last hole, is done (hard deps 4.2, 4.3, 4.8, 4.10 closed).
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
+| open | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
+| done | `fid_75_clauses` | fid | fid_75_clauses |  |
+| done | `fid_79_clauses` | fid | fid_79_clauses |  |
+| done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
+| done | `infra_711_limit` | infra | Lemma 7.11 limit step |  |
+| blocked | `infra_711_successor` | infra | Lemma 7.11 successor step | `infra_711_succ_assembly`, `infra_711_succ_product`, `infra_75_product_free_level` |
+| done | `infra_711_tied_chain` | infra | Def 7.10 tied list-linked witnessing chain |  |
+| blocked | `infra_712_free_marks` | infra | 7.12(1) freeness of marks | `infra_712_free_step` |
+| blocked | `infra_712_free_step` | infra | 7.12(1) one freeness step | `lemma_7_11` |
+| done | `infra_712_limit` | infra | 7.12(1) limit step |  |
+| blocked | `infra_712_prechain` | infra | 7.12(1) pre-chain construction | `infra_712_recursion`, `theorem_7_9` |
+| done | `infra_712_products` | infra | 7.12(1) products of b_i with earlier marks |  |
+| done | `infra_712_products_L` | infra | 7.12(1) products in the list: b_i tied-product with finite earlier selections |  |
+| done | `infra_712_products_level` | infra | 7.12: plain finite tied products -> level products |  |
+| done | `infra_712_products_transfer` | infra | Tied products transfer along level Galois identifications + chain-to-list glue |  |
+| blocked | `infra_712_recursion` | infra | 7.12(1) recursion assembly | `infra_712_succ` |
+| blocked | `infra_712_succ` | infra | 7.12(1) successor step | `theorem_7_9` |
+| done | `infra_712_trans_level` | infra | Galois transitivity, all hosts at the level, any index size |  |
+| done | `infra_712b_chain_succ` | infra | 7.12(2) bounded: successor step of the common-object recursion for bounded entries |  |
+| done | `infra_712b_free_pull` | infra | 7.12(2) bounded: free_pull for a bounded entry |  |
+| done | `infra_712u_base` | infra | 7.12(2) base of the common objects: first stage maps back onto A |  |
+| done | `infra_712u_chain_succ` | infra | 7.12(2) successor step in chain form (both witnessing chains) |  |
+| done | `infra_712u_common` | infra | 7.12(2): common level-mu object receiving both chains' last stages, identifying marks |  |
+| done | `infra_712u_common_long` | infra | 7.12(2) common object for lists with |delta| > mu (total length <= mu, so all but <= mu entries empty) |  |
+| done | `infra_712u_common_short` | infra | 7.12(2) common object for lists with |delta| <= mu |  |
+| done | `infra_712u_good` | infra | 7.12(2) common-object recursion valid at every stage |  |
+| done | `infra_712u_limit` | infra | 7.12(2) limit: arrows out of a continuous stage factor through the directed union |  |
+| done | `infra_712u_limit_finish` | infra | 7.12(2) validity at a limit from any packed limit; onto steps pass to limits |  |
+| done | `infra_712u_marks` | infra | 7.12(2): two witnessing chains' marks have the same type |  |
+| done | `infra_712u_nontriv_card` | infra | 7.12(2) at most mu nontrivial indices for a list of total length <= mu |  |
+| done | `infra_712u_nontrivial_card` | infra | 7.12(2) at most mu non-surjective successor steps in a level-mu witnessing chain |  |
+| done | `infra_712u_packed` | infra | 7.12(2) packed successor and limit steps (arrows as carrier functions + IsArr predicate) |  |
+| done | `infra_712u_packed_limit_cofinal` | infra | 7.12(2) packed limit over a cofinal set of at most mu earlier stages |  |
+| done | `infra_712u_packed_limit_stable` | infra | 7.12(2) stable limit: system constant from some b < k keeps N_b |  |
+| done | `infra_712u_reduce` | infra | 7.12 assembled from the marks statement |  |
+| done | `infra_712u_step` | infra | 7.12(2) successor comparison: b_i and the common free lift c have the same type over M_i |  |
+| done | `infra_712u_succ` | infra | 7.12(2) successor of the common objects N_j (both chains, marks identified) |  |
+| done | `infra_712u_trivial_R` | infra | 7.12(2) trivial successor step (empty entry, onto steps): keep N |  |
+| done | `infra_713_continuity` | infra | Thm 7.13 (2) level-wise |  |
+| done | `infra_713_continuity_same_level` | infra | Thm 7.13 (2), same-level case mu' = mu |  |
+| done | `infra_713_continuity_up` | infra | Thm 7.13 (2), levels mu' > mu |  |
+| done | `infra_713_continuity_up_of_pi_mixed` | infra | 7.13(2) at mu' > mu from (1b) across levels |  |
+| done | `infra_713_finite_base_change` | infra | Finite tied product (level) under tied free base change |  |
+| done | `infra_713_finite_base_change_mixed` | infra | Finite level tied product under mixed tied free base change |  |
+| done | `infra_713_finite_continuity_level` | infra | Finite tied continuity from the bottom stage, level form |  |
+| done | `infra_713_lift` | infra | Thm 7.13 (1b) level-wise |  |
+| done | `infra_713_lift_det` | infra | Thm 7.13 (1b-ii): tied free lift determined by finite data |  |
+| done | `infra_713_lift_pi` | infra | Thm 7.13 (1b-i): tied free lift of a PI list is PI |  |
+| done | `infra_713_lift_pi_mixed` | infra | Thm 7.13 (1b) across levels: mixed tied free lift of a PI list is PI |  |
+| done | `infra_713_pi_core` | infra | Finite products from tied free factor/selection lifts |  |
+| done | `infra_713_productTied_base_change` | infra | Binary tied product under tied free base change (level) |  |
+| done | `infra_713_productTied_base_change_mixed` | infra | Binary tied product under mixed tied free base change |  |
+| done | `infra_713_productTied_congr_joint` | infra | Tied product: replace joint by a same-Galois level joint |  |
+| blocked | `infra_713_realize` | infra | Thm 7.13 (3) level-wise | `infra_713_realize_finite` |
+| blocked | `infra_713_realize_finite` | infra | Thm 7.13 (3) for a finite list | `infra_79_existence` |
+| done | `infra_713_realize_infinite` | infra | Thm 7.13 (3) for an infinite list (bounded marks) |  |
+| done | `infra_713_realize_of_general` | infra | Thm 7.13 (3) from general Thm 7.9 |  |
+| done | `infra_713_tiedFreeMixed_base_sameGalois` | infra | Source transfer of mixed tied freeness along SameGaloisType |  |
+| done | `infra_713_tiedFree_of_finite` | infra | Tied freeness of a bounded PI list from its finite subtuples |  |
+| done | `infra_713_tiedFree_reindex` | infra | Finite projections of tied free lifts are tied free lifts |  |
+| done | `infra_713_tiedFree_reindex_mixed` | infra | Finite projections of mixed tied free lifts |  |
+| done | `infra_713_tied_exists_level` | infra | Existence of a tied product with level joint |  |
+| done | `infra_713_tied_move_mixed` | infra | Mixed tied move (query copy over an approximation sequence, mu -> mu') |  |
+| done | `infra_713_unique_long` | infra | Thm 7.13 (1a) for |delta| > mu (bounded total) |  |
+| done | `infra_713_unique_short` | infra | Thm 7.13 (1a) for |delta| <= mu |  |
+| done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
+| done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
+| done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
+| done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
+| blocked | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y | `infra_75_eval_product` |
+| blocked | `infra_75_product_free` | infra | Prop 7.5(3) tied: product with b over X + all-dominated Y gives tp(x/Y) free from X | `infra_75_product_free_level`, `lemma_7_2` |
+| blocked | `infra_75_product_free_level` | infra | Prop 7.5(3) tied, actual coupling, level joints | `infra_75_free_eval_level`, `lemma_7_2` |
+| done | `infra_75_tests_reduction` | infra | Prop 7.5(3) level: testing reduction |  |
+| done | `infra_76_arbitrary_fragment` | infra | Infra 7.6 arbitrary W descent |  |
+| done | `infra_78_anchor_answers` | infra | Prop 7.8: same approximation answers on restriction (two base arrows agreeing on the anchors) |  |
+| done | `infra_78_anchor_iso` | infra | Prop 7.8: bounded diagram homogeneity A ~ X carrying the anchors I_p |  |
+| done | `infra_78_anchor_transport` | infra | Prop 7.8: anchor isomorphism X ~ A carrying I_p, with the same approximation answers |  |
+| done | `infra_78_assembly_glue` | infra | Prop 7.8 assembly glue for p realized at the level of X |  |
+| done | `infra_78_assembly_levels` | infra | Prop 7.8: level choices rho = 2^lambda, kappa > rho^+, closures at lambda, theta, sigma2 theta |  |
+| done | `infra_78_assembly_levels_in` | infra | Prop 7.8 level choices inside a cofinal set of closed levels |  |
+| done | `infra_78_bookkeeping_assembly` | infra | Prop 7.8: assemble R_i subset S_i along the matrix |  |
+| done | `infra_78_bookkeeping_closure` | infra | Prop 7.8: bookkeeping closures R_i subset S_i |  |
+| done | `infra_78_bookkeeping_req1_high_cof` | infra | Prop 7.8: closure requirement 1 at cf > lambda |  |
+| done | `infra_78_bookkeeping_req2_high_cof` | infra | Prop 7.8: closure requirement 2 at cf > lambda |  |
+| done | `infra_78_bookkeeping_sets_abstract` | infra | Prop 7.8: bookkeeping sets along a directed system (successor/limit) |  |
+| done | `infra_78_bookkeeping_sets_construction` | infra | Prop 7.8: build R_i subset S_i along a given pair-chain |  |
+| done | `infra_78_bookkeeping_sets_instantiate` | infra | Prop 7.8: instantiate bookkeeping sets on the pair-chain |  |
+| done | `infra_78_bookkeeping_stage_local` | infra | Prop 7.8: stage-local bookkeeping closure for one pair |  |
+| done | `infra_78_cand_coverage` | infra | Prop 7.8 recursion: candidate lists from S_i, list count, failing-list/coverage property |  |
+| done | `infra_78_cardinal_closure` | infra | Prop 7.8: cardinal closure for lambda^+ steps |  |
+| done | `infra_78_chain_stage_free` | infra | Def 7.7 stage hypothesis from matrix invariant (5) via cancellation |  |
+| done | `infra_78_chain_union_kappa` | infra | Prop 7.8 limit step: chain unions of objects at level kappa |  |
+| done | `infra_78_code_copies_bounded` | infra | Prop 7.8: bounded Lemma 6.9 copies (closure req. 2 supply) |  |
+| done | `infra_78_coherent_chain_engine` | infra | Prop 7.8 recursion: generic coherent-chain engine from successor/limit operators |  |
+| done | `infra_78_copies_persist_at_limits` | infra | Prop 7.8: copies persist over X_i at cf > lambda limits |  |
+| done | `infra_78_cross_level_galois` | infra | Cross-level Galois identification (Thm 6.6, one host above base level) |  |
+| done | `infra_78_def77_at_congr` | infra | Def 7.7 at a level is invariant under Galois type |  |
+| done | `infra_78_def77_bounded_marks` | infra | Def 7.7 for bounded marks at small cofinality (paper hypothesis of the general Prop 7.8) |  |
+| done | `infra_78_def77_meet_of_closed` | infra | Tail meet when the Def 7.7 levels are closed |  |
+| done | `infra_78_def77_tail_meet` | infra | Def 7.7 tail meets the matrix closure tail |  |
+| done | `infra_78_def77_transfer_lift` | infra | Def 7.7 transfers to a mixed tied free lift |  |
+| done | `infra_78_engine_matrix_instantiate` | infra | Prop 7.8 recursion: instantiate the chain engine for the rho^+ matrix |  |
+| done | `infra_78_finite_continuity` | infra | Infra 7.8 finite continuity |  |
+| done | `infra_78_fixed_list_eventually_free` | infra | Prop 7.8: fixed list eventually free along a chain |  |
+| done | `infra_78_fodor` | infra | Pressing-down on rho^+ (Fodor) |  |
+| done | `infra_78_general` | infra | General Prop 7.8: bounded mark satisfying Def 7.7, |b| <= theta |  |
+| done | `infra_78_general_assembly` | infra | Prop 7.8 general: matrix assembly for bounded marks |b| <= theta |  |
+| done | `infra_78_general_assembly_closed` | infra | Prop 7.8 assembly for bounded marks (closed-level Def 7.7) |  |
+| done | `infra_78_general_closed` | infra | General Prop 7.8 under the closed-level reading of Def 7.7 |  |
+| done | `infra_78_general_finite` | infra | Prop 7.8 general form, finite marks |  |
+| done | `infra_78_general_limit_invariant` | infra | Prop 7.8 general: invariant (5) at a limit from freeness over some stage |  |
+| done | `infra_78_general_of_closed_def77` | infra | General Prop 7.8 for marks with closed Def 7.7 levels |  |
+| done | `infra_78_general_of_tail_meet` | infra | infra_78_general from the tail meet |  |
+| done | `infra_78_general_small_cof` | infra | Prop 7.8 general: invariant (5) at matrix limits with cf(delta) <= |b| |  |
+| done | `infra_78_hF_of_def77` | infra | Def 7.7 discharges the continuity oracle |  |
+| done | `infra_78_iso_rename` | infra | Prop 7.8: base change of relative isolation / Galois type along a structural isomorphism X ~ A (renaming U) |  |
+| done | `infra_78_isolated_stage` | infra | Prop 7.8: a stage where every list is isolated |  |
+| done | `infra_78_isolated_stage_core` | infra | Prop 7.8: a stage where every cIdx-list from S_i is isolated (Fodor contradiction) |  |
+| done | `infra_78_isolated_stage_padding` | infra | Prop 7.8: shorter lists at the isolated stage (padding / subtuple projection) |  |
+| done | `infra_78_isolation_over_A` | infra | Prop 7.8: Lemma 7.6 at the shrink: tp(b,c/A) (in the level-lambda section U) isolated relative to b for every c in U, |c| <= theta |  |
+| done | `infra_78_isolation_transfer` | infra | Prop 7.8: Lemma 7.6 transfer and A ~ X transport |  |
+| done | `infra_78_lemma_7_6_mixed` | infra | Mixed-level Lemma 7.6 |  |
+| done | `infra_78_limit_inv5_cocone_def77` | infra | Invariant (5) at a limit for a covering cocone under Def 7.7 |  |
+| done | `infra_78_limit_invariant5` | infra | Prop 7.8 limit step: invariant (5) at limits (bounded-mark Def 7.7) |  |
+| done | `infra_78_limit_pair` | infra | Prop 7.8 limit step: union pair, cocone arrows, comm square, ContAtLimits at delta |  |
+| done | `infra_78_marginal_anchor` | infra | Prop 7.8: I_p still determines the marginal; tp(b/A) carried to p by the anchor isomorphism |  |
+| done | `infra_78_marginal_general_level` | infra | Prop 7.8: marginal identification for p hosted above the level of X |  |
+| done | `infra_78_marginal_identify_level` | infra | Prop 7.8: I_p determines the marginal; tp(b/A) carried to p (p realized at the level of X) |  |
+| done | `infra_78_marginal_section` | infra | Prop 7.8: the mark computed in the level-lambda section U, over X along phi >> gu |  |
+| done | `infra_78_matrix` | infra | rho^+ matrix data (Prop 7.8) |  |
+| done | `infra_78_matrix_assembly_level` | infra | Prop 7.8 assembly for p realized at the level of X |  |
+| done | `infra_78_matrix_bookkeeping_ops` | infra | Prop 7.8 recursion: concrete bookkeeping update Rnext and candidate-list selection cand |  |
+| done | `infra_78_matrix_construction` | infra | Prop 7.8: rho^+ matrix with invariant (5) |  |
+| done | `infra_78_matrix_limit_step` | infra | Prop 7.8: matrix limit step (unions, CompLaw, ContAtLimits, (5) at limits) |  |
+| done | `infra_78_matrix_limit_step_def77` | infra | Prop 7.8 matrix limit step under Def 7.7 (no cofinality) |  |
+| done | `infra_78_matrix_limit_step_gen` | infra | Prop 7.8 matrix limit step, cofinality hypothesis replaced by mark continuity |  |
+| done | `infra_78_matrix_mark_ops` | infra | Prop 7.8 recursion: concrete successor operator and limit mark data (mark/base as plain stage data) |  |
+| done | `infra_78_matrix_operators` | infra | Prop 7.8 recursion: concrete successor/limit operators for the pair-chain engine |  |
+| done | `infra_78_matrix_recursion` | infra | Prop 7.8: interleaved rho^+ recursion of pairs and bookkeeping sets |  |
+| done | `infra_78_matrix_successor_step` | infra | Prop 7.8: matrix successor step (nonfree extension + amalgam, invariant (5)) |  |
+| done | `infra_78_mixed_level_isolation` | infra | Infra 7.8 mixed-level isolation |  |
+| done | `infra_78_mixed_ls_pair` | infra | Prop 7.8: mixed Lowenheim-Skolem for pairs (closure req. 1) |  |
+| done | `infra_78_nonfree_extension_tied` | infra | Prop 7.8: tied nonfree extension at a failing stage |  |
+| done | `infra_78_pair_chain_matrix` | infra | Prop 7.8 recursion: plain-map/arrow conversion and pair-chain matrix from the engine |  |
+| done | `infra_78_presentation_arrow` | infra | Prop 7.8: a level-kappa object X_0 with an arrow X -> X_0 |  |
+| done | `infra_78_rc_inv5_all_def77` | infra | Invariant (5) at every recursion stage under Def 7.7 |  |
+| done | `infra_78_rc_stage_seed` | infra | Every recursion stage with (5) carries the seed |  |
+| done | `infra_78_recursion_outputs` | infra | Prop 7.8 recursion: verification of the required outputs |  |
+| done | `infra_78_recursion_plumbing` | infra | Prop 7.8 recursion: transfinite plumbing over rho^+ (coherent partial matrices) |  |
+| done | `infra_78_recursion_succ_stage` | infra | Prop 7.8 recursion: successor stage in pair form (identity or nonfree extension) |  |
+| done | `infra_78_rnext_closure` | infra | Prop 7.8 recursion: concrete bookkeeping update Rnext (stage-local closure) and its properties |  |
+| done | `infra_78_sameGalois_of_hostRel` | infra | Host relation gives same Galois type |  |
+| done | `infra_78_same_level_type_amalgam` | infra | Prop 7.8: type-identifying amalgamation at kappa |  |
+| done | `infra_78_seed_lift` | infra | Prop 7.8: Y_0, p0 : X_0 -> Y_0 and b0 carrying the mixed tied free lift of p in matrix mark form |  |
+| done | `infra_78_seed_stage` | infra | Prop 7.8: the seed X -> X_0, Y_0 with the mixed free lift of p, R_0 = closure of iota(I_p) + b |  |
+| done | `infra_78_seq_diagram_transfer` | infra | Prop 7.8: the fixed list I_p is an approximation sequence for any tuple with the same small-test diagrams |  |
+| done | `infra_78_stage_transport` | infra | Prop 7.8: the seed mark and base map carried to every matrix stage |  |
+| done | `infra_78_stationary_combinatorics` | infra | Prop 7.8 stationary combinatorics |  |
+| done | `infra_78_theta_chain` | infra | Prop 7.8 theta-shrink: theta^+ recursion of pairs A_alpha <= U_alpha with approximation copies |  |
+| done | `infra_78_theta_free_identity` | infra | Prop 7.8 theta-shrink: tied majority free-extension identity tp(b,c/X_i) = tp(b,c/A)^fr |  |
+| done | `infra_78_theta_shrink` | infra | Prop 7.8: theta^+ shrink to level-lambda A <= U |  |
+| done | `infra_78_theta_shrink_closure_level` | infra | Prop 7.8: the matrix level is recursion-closed at a sigma >= lambda >= theta^+ (closure hypothesis of infra_78_theta_shrink) |  |
+| done | `infra_78_theta_shrink_inj` | infra | Prop 7.8 theta-shrink assembled at the recursion matrix (joint lists (b,c) without repeated entries) |  |
+| done | `infra_78_theta_shrink_repeats` | infra | Prop 7.8 theta-shrink for joint lists (b,c) with repeated entries |  |
+| done | `infra_78_theta_union` | infra | Prop 7.8 theta-shrink: union of a directed family of level-lambda pairs into X_i -> Y_i |  |
+| done | `infra_78_tiedFreeMixed_forward` | infra | Prop 7.8: mixed tied freeness and small-test diagrams carried forward along the upper arrow of a commuting square |  |
+| done | `infra_78_tiedFreeMixed_left_congr` | infra | Prop 7.8: mixed tied freeness depends only on the small-test diagrams of the restricted type |  |
+| done | `infra_78_tiedFreeMixed_trans` | infra | Prop 7.8: mixed transitivity of tied freeness (seed free lift + invariant (5)) |  |
+| done | `infra_78_tiedFreeMixed_trans_gen2` | infra | General mixed-mixed transitivity of tied freeness (arbitrary marks and bijections) |  |
+| done | `infra_78_tiedFreeMixed_trans_mm` | infra | Mixed-mixed transitivity of tied freeness |  |
+| done | `infra_78_tiedFree_cancel` | infra | Cancellation of tied freeness X -> A -> B |  |
+| done | `infra_78_tiedFree_trans` | infra | Transitivity of tied freeness |  |
+| done | `infra_78_tiedFree_trans_gen` | infra | Transitivity of tied freeness, general top |  |
+| done | `infra_78_tied_base_mono` | infra | Tied freeness base monotonicity (part b) |  |
+| done | `infra_78_tied_free_lift_mixed` | infra | Mixed-level tied free lift |  |
+| done | `infra_78_tied_local_bounded` | infra | Tied local character at bounded arity (part a, bounded) |  |
+| done | `infra_78_tied_restrict` | infra | Tied freeness restricts (part c) |  |
+| done | `infra_78_tied_testing_reduction` | infra | Tied freeness: testing reduction to all arities |  |
+| open | `infra_78_tuple_amalgam_large` | infra | Thm 6.6 clause 2 with a large second host |  |
+| done | `infra_78_tuple_amalgam_large_cat` | infra | Thm 6.6 clause 2, large host of categorical size >= t(mu) |  |
+| done | `infra_78_tuple_amalgam_large_categorical` | infra | Thm 6.6 clause 2, large host of any categorical size |  |
+| done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
+| blocked | `infra_79_descent` | infra | Thm 7.9 descent: isolation over A descends to A' (Lemma 6.17 + mixed Lemma 7.6) | `lemma_7_6` |
+| done | `infra_79_descent_bounded` | infra | Thm 7.9 descent step for a bounded mark |  |
+| blocked | `infra_79_existence` | infra | Thm 7.9 existence: all-dominated realization of a finite p | `infra_79_existence_of_parts` |
+| done | `infra_79_existence_at_bounded` | infra | Thm 7.9 existence clause for a bounded mark with Def 7.7, at one level |  |
+| done | `infra_79_existence_general` | infra | Thm 7.9 general existence, any host level |  |
+| blocked | `infra_79_existence_of_parts` | infra | Thm 7.9 existence clause from its parts | `infra_79_descent`, `infra_79_lift_isolate` |
+| done | `infra_79_general` | infra | General Thm 7.9: bounded marginal satisfying Def 7.7 (level-wise) |  |
+| done | `infra_79_general_primeness` | infra | Primeness clause of general Thm 7.9 |  |
+| done | `infra_79_identify` | infra | Thm 7.9 identify A' with X carrying the marginal of b to p |  |
+| done | `infra_79_identify_bounded` | infra | Thm 7.9 identification step for a bounded mark |  |
+| blocked | `infra_79_lift_isolate` | infra | Thm 7.9 lift X to a closed level lambda > nu and isolate (Prop 7.8, theta = nu) | `proposition_7_8` |
+| done | `infra_79_lift_isolate_bounded` | infra | Thm 7.9 lift and isolate for a bounded mark with Def 7.7 |  |
+| blocked | `infra_79_primeness_mixed` | infra | Thm 7.9 embedding clause, ambient above the level of X | `infra_79_primeness_same_level` |
+| done | `infra_79_primeness_mixed_bounded` | infra | Thm 7.9 mixed-level primeness for a bounded mark |  |
+| blocked | `infra_79_primeness_same_level` | infra | Thm 7.9 embedding clause, ambient at the level of X | `proposition_7_5` |
+| done | `infra_79_primeness_same_level_bounded` | infra | Thm 7.9 same-level primeness for a bounded mark |  |
+| done | `infra_79_retraction_pair` | infra | Thm 7.9 retraction-closed level-nu pair A' <= U' inside B <= U |  |
+| done | `infra_79_retraction_pair_bounded` | infra | Thm 7.9 retraction pair for a bounded mark |  |
+| done | `infra_79_tail` | infra | Thm 7.9 tail: closedTail of 7.8 meets the Section 6 closed levels unboundedly |  |
+| done | `infra_79_tiedFreeMixed_right_congr` | infra | Mixed tied freeness transported along a Galois type of the upper tuple |  |
+| done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
+| blocked | `lemma_7_11` | goal | Lem 7.11 | `infra_711_successor`, `theorem_7_9` |
+| blocked | `lemma_7_12` | goal | Lem 7.12 | `lemma_7_11`, `lemma_7_12_bounded`, `lemma_7_12_existence`, `lemma_7_12_uniqueness` |
+| blocked | `lemma_7_12_bounded` | goal | Lemma 7.12(2) for bounded individual tuples | `lemma_7_12_uniqueness` |
+| blocked | `lemma_7_12_existence` | goal | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `infra_712_free_marks`, `infra_712_prechain`, `lemma_7_11`, `theorem_7_9` |
+| blocked | `lemma_7_12_uniqueness` | goal | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `theorem_7_9` |
+| blocked | `lemma_7_2` | goal | Lem 7.2 | `fid_72_mixed_sentence` |
+| blocked | `lemma_7_6` | goal | Lem 7.6 | `proposition_7_5` |
+| blocked | `proposition_7_3` | goal | Prop 7.3 | `lemma_7_2` |
+| blocked | `proposition_7_5` | goal | Prop 7.5 | `infra_75_product_free_level`, `proposition_7_3` |
+| blocked | `proposition_7_5_product_free` | goal | Prop 7.5(3) (paper clause, tail form) | `infra_75_product_free_level` |
+| blocked | `proposition_7_8` | goal | Prop 7.8 | `lemma_7_6`, `proposition_7_3` |
+| blocked | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
+| blocked | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence`, `infra_79_primeness_mixed`, `infra_79_primeness_same_level`, `proposition_7_8` |
 
-### L1 — Section 5 after diagrams (0 open)
+### Section 8
 
-Proposition 5.6 is done (single-model working package on the closure points of `{t, g}` above `ℓ`). The former seed-object hole `objectOfEmptyChain` is closed: it now takes the hypothesis `hObj : ∀ μ hμ, Nonempty (W.Object μ hμ)` (the existence half of Definition 5.2(2), not recorded by `HasPresentations`), which `lemma_5_4` takes and `proposition_5_6` supplies for single models. Section 5 has no `sorry`.
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `AllDominated.append` | goal | Prop 7.5 riders: all-dominated over X+b gives all-dominated over X+(b,x) for bounded x (prescribed bounded tuple match in clauses 1-2) |  |
+| done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |
+| open | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
+| done | `infra_72_ext_align_mixed` | infra | Lemma 7.2 mixed, step (b): hExt alignment across levels |  |
+| done | `infra_72_level_hull` | infra | Level-nu hull between A and B containing a small list |  |
+| done | `infra_72_marginal_over_A_mixed` | infra | Lemma 7.2 mixed, step (a): same u-marginal over A |  |
+| open | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B |  |
+| done | `infra_72_mixed_level_closed` | infra | Lemma 7.2 clause 2 at mixed levels with B's level closed (helper, ruling 3) |  |
+| done | `infra_72_tiedFreeMixed_of_sameGalois` | infra | Lemma 7.2 mixed, step (d): mixed tied freeness transfers along equal types over B |  |
+| done | `infra_72_tiedFree_restrict_factor` | infra | Mixed tied freeness restricts to a level-nu factor A -> B0 -> B |  |
+| done | `infra_72_tied_move_mixed` | infra | Lemma 7.2 mixed: tied moves across levels |  |
+| done | `infra_72_tied_of_isolated_mixed` | infra | Lemma 7.2 mixed tied step (mixed infra_73_tied_of_isolated), bounds at nu only |  |
+| done | `infra_72_tied_unique_mixed` | infra | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions |  |
+| done | `infra_72_tied_unique_mixed_rec` | infra | Mixed tied move and uniqueness from recursion closure at the base level |  |
+| done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
+| done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
+| done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |
+| done | `infra_82_comparison_preservation_single` | infra | Lemma 8.2(5) for P.scheme, preservation direction |  |
+| done | `infra_82_comparison_reflection_single` | infra | 8.2(5) reflection for P.scheme (N-orbit equality implies M-orbit equality) |  |
+| done | `infra_82_comparison_single` | infra | Lemma 8.2(5) for P.scheme: comparisons preserved and reflected (small level to larger level) |  |
+| done | `infra_82_diag_eq_transfer` | infra | Equal entries transfer along DiagramEq at equal levels |  |
+| done | `infra_82_diagram_iso_cross` | infra | Cross-system diagram_iso at equal levels (bijective permitted iso matching lists) |  |
+| done | `infra_82_iso_any` | infra | Lemma 8.2(2) for P.scheme at every eligible level |  |
+| done | `infra_82_iso_single` | infra | Lemma 8.2(2) pair iso for P.scheme |  |
+| done | `infra_82_isolated_fixing_iso` | infra | Isolated types are invariant under base self-arrows fixing the fragment |  |
+| blocked | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme | `infra_82_marked_pair_exists` |
+| done | `infra_82_mark_positional_mixed` | infra | Mark map of a marked arrow is positional up to type (P.scheme, mixed levels) |  |
+| done | `infra_82_mark_reflect_single` | infra | Lemma 8.2(5) reflection, mark marginal (P.scheme) |  |
+| done | `infra_82_mark_tied_along_mixed` | infra | Tied freeness of the mark along marked arrows, mixed levels (P.scheme) |  |
+| done | `infra_82_mark_tied_along_single` | infra | Tied freeness of the mark along same-level marked arrows (P.scheme) |  |
+| done | `infra_82_mark_transport_cross_single` | infra | Mark transport between two pairs at a larger level along a base isomorphism (P.scheme) |  |
+| done | `infra_82_mark_type_auto_single` | infra | Lemma 8.2(4) for P.scheme: base automorphisms keep tp(b/X) positionwise |  |
+| done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
+| done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
+| blocked | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair | `theorem_7_9` |
+| open | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
+| done | `infra_82_orbit_base_auto_single` | infra | Lemma 8.2(4) for P.scheme: the base automorphism |  |
+| done | `infra_82_orbit_criterion_single` | infra | Lemma 8.2(4) reduction for P.scheme: base automorphism criterion |  |
+| done | `infra_82_orbit_diagram_cross_single` | infra | Lemma 8.2(5) for P.scheme: diagram transport between two pairs |  |
+| done | `infra_82_orbit_diagram_single` | infra | Lemma 8.2(4) for P.scheme: diagram transport (b', f t1, f Z) ~ (b', f t2, f alpha Z) |  |
+| done | `infra_82_orbit_preservation_of_tied_single` | infra | Lemma 8.2(4) for P.scheme given tied freeness of the mark and diagonal closure |  |
+| done | `infra_82_orbit_preservation_single` | infra | Lemma 8.2(4) for P.scheme: same-level arrows preserve bounded pair orbits |  |
+| done | `infra_82_orbit_tail_single` | infra | Lemma 8.2(4) for P.scheme: diagonal closure on the clause-(3) tail |  |
+| done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
+| done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
+| done | `infra_82_pointed_all` | infra | Lemma 8.2(3) for P.scheme at every level |  |
+| done | `infra_82_pointed_single` | infra | Lemma 8.2(3) pointed iff for P.scheme |  |
+| done | `infra_82_reflect_realize_single` | infra | 8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram |  |
+| done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
+| done | `infra_82_reflect_type_transport` | infra | Lemma 8.2(5) reflection: the small isomorphism transports the joint type |  |
+| done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |
+| done | `infra_82_tiedFreeMixed_base_equiv` | infra | Mixed tied freeness under a reindexed change of base tuple |  |
+| done | `infra_83_FZ_piece_for_list` | infra | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w |  |
+| done | `infra_83_JZW_template` | infra | Lemma 8.3 proof: X → Y → L template from three-sort skeleton colors (J in X, Z in Y, W in the fresh strip of L), strong natural induced maps F_X(I) → F_Y(I) → F_L(I), presentation with values F_L(I) |  |
+| done | `infra_83_JZ_colors` | infra | Lemma 8.3 proof: coherent type colors of two-sort skeleton bundles (J-skeleton in X, Z-skeleton copy in Y) in LS-expanded samples |  |
+| done | `infra_83_JZ_template` | infra | Lemma 8.3 proof: X → Y template from the two-sort skeleton colors (F_X = hulls of J-coordinates, F_Y = hulls of J,Z-coordinates; presentation of K with values F_Y(I); strong natural F_X(I) → F_Y(I)) |  |
+| done | `infra_83_J_colors` | infra | Lemma 8.3 proof: coherent type colors of the J-skeleton sequences in LS-expanded samples (one-sort bundles, arbitrarily large homogeneous LS-closed samples) |  |
+| done | `infra_83_L0_reading_transport` | infra | L0 reading of a piece by transport: a pair-language embedding mN of the piece into a sample N and the identification g : N = F(Jp) give the induced structure on F(Jp), the L-embedding g o mN, and r read as g(r(g^-1 a, g^-1 b)) (the mY/ret clauses of the piece data) |  |
+| open | `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation |  |
+| done | `infra_83_XH_sort_pieces` | infra | For the template colors, in each piece-k witness sample the Y-hull of the J/Z-coordinates meets the X-copy exactly in F of its own (nonempty) X-chart: the paper's X_H at piece level |  |
+| done | `infra_83_XH_sort_sample` | infra | Sample level: the Y-language hull of any family meets the X-copy exactly in F of its own X-chart (X_H = F(J_H) for X_H the X-sort of the whole hull) |  |
+| done | `infra_83_XY_incl_transport` | infra | Lemma 8.3 proof: X ⊆ Y in J/Z coordinates: strong natural ι_I : F(J_I) → F(Z_I) with ι_I ∘ m^X_I = m^Y_I ∘ η_I |  |
+| done | `infra_83_X_hull_eq_FJ` | infra | Lemma 8.3 proof: in the pair2 template, the X-sort piece over J_H is (isomorphic to) F(J_H) over the J-skeleton, via restricted labels generating X from the J-skeleton (Lab83.labR_of_mem, closure_skeleton_eq) |  |
+| done | `infra_83_X_label_clause` | infra | Lemma 8.3 proof: X-sample-like structures interpret the X-labels as Lab83.labFun through g on X (exported restricted-label identity from the pair samples; concrete samples satisfy it) |  |
+| done | `infra_83_X_pieces_iso` | infra | Lemma 8.3 proof: X_k ≅ F(J_k): every X-piece (X-language hull of the J-coordinates of the witness bundle) has a bijective τ-embedding onto F of its chart, compatible with the sample identification (sample-like class now includes τ-compatibility of g) |  |
+| done | `infra_83_X_pieces_setlevel` | infra | Lemma 8.3 proof: strengthened admitted class (LS-closed and sample-like); colors record that J-coordinates are chart points; in every witness sample the X-piece's image is exactly F(J_H) for its chart (set level, through the sample identification g) |  |
+| retired | `infra_83_YX_meet` | infra | Lemma 8.3 (P.scheme): in a matched ret-sample the Y_I-image meets the sample's X-copy only in the X_I-image (hmeet of infra_83_good_codes_of_match_ret; paper: colors record that Y-terms landing in the X sort are X-terms) |  |
+| done | `infra_83_Y_hull_eq_FZ` | infra | Lemma 8.3 proof: in the pair3 template, the Y-sort piece over Z_H is isomorphic to F(Z_H) (transported labels generate Y from the ι-image of the Z-skeleton) |  |
+| retired | `infra_83_Y_iso_over_X` | infra | Lemma 8.3 proof: choose the iso Y ≅ F(Z) over X ≅ F(J), i.e. ι ∘ F(J ↪ Z) = incl ∘ eX, so Y-labels transported along ι keep X closed and Y_H ≅ F(Z_H) |  |
+| done | `infra_83_Y_label_clause` | infra | Lemma 8.3 proof: Y-labels act as e₀ ∘ labFun in Y-sample-like structures |  |
+| done | `infra_83_Y_samplelike` | infra | Lemma 8.3 proof: Y-side sample-like data (τ-embedding e₀ : F(Z) → L with Y closed under the Y-language incl. mark, Y chart generation, Y-chart relation, X ⊆ Y), Y-hull = e₀(F(Z_H)) through g, coherent colors over X- and Y-sample-like structures |  |
+| retired | `infra_83_all_arity_sample` | infra | Lemma 8.3 (P.scheme) gap: an admitted pairMS2 sample homogeneous in EVERY arity for the template colors (hypothesis hhom of infra_83_mix_pair_into_saturated_sample), or a finite-fragment replacement of the global value->sample arrow |  |
+| blocked | `infra_83_all_dominated` | infra | Lemma 8.3 proof (P.scheme): Y_H all-dominated over X_H + b (Lemma 7.6 isolation + Prop 7.5 constructive primeness, removing the arity restriction) | `infra_83_arity_removal` |
+| open | `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). |  |
+| done | `infra_83_arrow_of_chain` | infra | Recursion-and-union skeleton of the nested-list arity removal: if M is the union of an increasing chain of strong substructures A n and every strong g : A n -> N extends to a strong g' : A (n+1) -> N, then any strong g0 : A 0 -> N extends to a strong f : M -> N |  |
+| done | `infra_83_arrow_of_chain_seq` | infra | Sequence form of arrow_of_chain: compatible strong G n : A n -> N on an exhausting chain of strong substructures glue to a strong f : M -> N extending every G n (lets the chain carry an invariant) |  |
+| done | `infra_83_arrow_of_cover` | infra | Compatible strong embeddings on a strong directed cover of M (images covering M) glue to one strong f : M -> N extending them (via Lemma 2.1 limit in K, M identified with the limit); the union step of the nested-list arity removal |  |
+| done | `infra_83_arrow_of_dominated_chain` | infra | Constructive primeness along a dominated chain (Prop 7.5(1) per step + union): Y exhausted by pieces A n with steps adding marks c n (< mu) all-dominated over A n; if V realizes each g-pushed type of c n over A n, every arrow A 0 -> V extends to Y -> V |  |
+| done | `infra_83_arrow_of_dominated_chain_inv` | infra | Dominated-chain primeness with an invariant: step realizations needed only for arrows g : A n -> V satisfying Inv n g, each Prop 7.5(1) extension re-establishing Inv; the glued F : Y -> V extends g0 and restricts to Inv-arrows on every A n (removes the too-strong all-g realization hypothesis) |  |
+| done | `infra_83_arrow_of_model_chain` | infra | Abstract-chain form of arrow_of_chain for scheme pieces given as arrows: strong pieces A n with strong steps and strong e n : A n -> M covering M; one-step extensions of strong arrows into N give a strong f : M -> N extending g0 (reduced via ranges of e n) |  |
+| done | `infra_83_arrow_of_model_chain_seq` | infra | Sequence form of arrow_of_model_chain: compatible strong G n : A n -> N (G(n+1) o s n = G n) on an exhausting chain of strong pieces glue to a strong f : M -> N with f o e n = G n for all n |  |
+| done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
+| blocked | `infra_83_bounded_arity_free` | infra | Lemma 8.3 proof (P.scheme): bounded horizontal arity - the mark of Y_H realizes p_{X_H} and tp(u*/X) is the free extension of tp(u/X_H) (7), via retractions and Lemma 6.11 | `infra_83_bounded_list_match` |
+| blocked | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* | `infra_83_XH_sort` |
+| done | `infra_83_bundleOf_orderMap` | infra | Bundles along an order embedding are the bundles of the image support |  |
+| done | `infra_83_bundleOf_placeSucc` | infra | Sample bundles enumerated by s ⊆ t agree along the position map |  |
+| done | `infra_83_bundled_finpieces` | infra | Lemma 8.3 proof: FinPieces K from bundled samples (hull maps along Prod.map e id) |  |
+| done | `infra_83_bundled_presentation` | infra | Lemma 8.3 proof: enumeration data and EM order presentation for bundled hull pieces |  |
+| done | `infra_83_bundled_type_colors` | infra | Lemma 8.3 proof: coherent type colors for bundled samples (one sequence per order sort per index); hulls generalized to arbitrary variable types |  |
+| done | `infra_83_card_codes` | infra | at least #X_I retraction indices have codes in the matched base when codes cover it |  |
+| done | `infra_83_card_codes_cofinite` | infra | Removing finitely many indices from an infinite bijective preimage keeps its size |  |
+| done | `infra_83_chain_ls_expansion` | infra | Lemma 8.3 proof: LS witness expansion of L respecting a strong chain X ⊆ Y ⊆ L (X, Y closed under all expanded functions; nonempty closed sets strong) |  |
+| done | `infra_83_chart_coord_natural` | infra | Chart transition order embeddings move coordinates: h_e(j_k a) = j_l(e a) (X and Y) |  |
+| done | `infra_83_chart_coords_increasing` | infra | Lemma 8.3 proof: the coordinate maps j_k : Fin (k+1) → H_k (X) and z_k (Y) of the piece charts are strictly increasing (PieceChart.mono) |  |
+| done | `infra_83_chart_generation` | infra | Lemma 8.3 proof: both directions of generation for X: a set closed under the X-restricted labels and the chosen representation positions meets X exactly in F(J_S), J_S its chart |  |
+| done | `infra_83_chart_generation_Y` | infra | Lemma 8.3 proof: both directions of generation for Y ≅ F(Z): transported representation positions (repTFun/repTStr) and S ∩ range e = e(F(Z_S)) for sets closed under transported labels and positions |  |
+| done | `infra_83_chart_order_colors` | infra | Lemma 8.3 proof: chart-order clauses in the X/Y sample-like classes (chartLt_X, chartLt_Y name the chart orders through g) and coherent colors recording two-variable formulas on increasing coordinate pairs; the pairMS2 colors record that increasing J- (Z-) coordinates are in chart order |  |
+| done | `infra_83_chart_relations` | infra | Lemma 8.3 proof: chart relations (X-/Y-chart predicates, chart orders) in the full language pairLangR4; template with chart relations (colors record the charts and their orders) |  |
+| done | `infra_83_chart_sub_of_points` | infra | X-chart of a matched piece lies in the image of X' from its points: if gY o inclu = F(emb) o F(e0) o psi with psi onto and every X-chart point of T lies in e0[J0], then F of the chart of T lies in gY[X'] (input (iii), hsub of piece_XH_of_chart) |  |
+| done | `infra_83_clause3_single` | infra | Lemma 8.3 (P.scheme), faithful clause (3) for any family of values of the right levels |  |
+| done | `infra_83_colim_card_eq` | infra | Lemma 8.3 proof: colimit orders J_I, Z_I have size |I| at tail levels (|I| ≥ max(ℵ₀, LS K)) |  |
+| done | `infra_83_color_coherence` | infra | Lemma 8.3 proof: extracted colors are coherent under sub-tuple restriction maps (EM-limit compatibility), generic |  |
+| done | `infra_83_color_tower` | infra | Lemma 8.3 proof: generic coherent color extraction (Theorem 2.6 tower) for any thinning-closed family of colored samples |  |
+| done | `infra_83_color_tower_section2` | infra | Lemma 8.3 reuse check: Section 2 coherent colors (JointSample for FamilyCode/tupleCode) are an instance of the generic tower |  |
+| done | `infra_83_colors_formula` | infra | Lemma 8.3 proof: coherent colors recording prescribed coordinate formulas; witness bundles satisfy them |  |
+| done | `infra_83_conclusion_of_marked_values` | infra | Lemma 8.3 proof (P.scheme): faithful Lemma83Conclusion from a pair template (data of infra_83_pair_template_clauses) whose values are marked pairs on a tail (realizes via arity + all-dominated); clause (3) by infra_83_clause3_single |  |
+| done | `infra_83_conclusion_of_marked_values_idx` | infra | Lemma 8.3 assembly with per-value mark indexing (bIdx_I ≃ Fin n) |  |
+| done | `infra_83_conclusion_of_realizing_onto_values` | infra | Lemma 8.3 proof (P.scheme): faithful Lemma83Conclusion from pair-template data on a tail inside the Lemma 8.2 tail once the values (R) realize p and (O) prime arrows into Y_I over X_I hitting mk_I are onto (any mark indexing) |  |
+| done | `infra_83_descent_of_tuple_retractions` | infra | Thm 7.9 descent step (mixed levels nu<=l, bounded mark) with the whole-object image hypothesis replaced by retraction images of each bounded tuple toU(b',c) only |  |
+| done | `infra_83_directed_cover_strong` | infra | Lemma 8.3 proof: a model covered by a strong directed system, strong in N through it, is strong in N |  |
+| done | `infra_83_dominated_iff_pieces` | infra | All-domination checked on pieces: Y is all-dominated over X + b iff for every bounded c and every piece X <= Y_u <= Y holding a preimage d of (b, c), tp(d/X) in Y_u is isolated relative to its b-part (pieces exist by piece_with_tuple) |  |
+| done | `infra_83_dominated_iff_primeness` | infra | All-domination iff constructive primeness on the Theorem 7.9 tail: for finite b, Y is all-dominated over X+b iff Y maps over X (b to b') into every all-dominated V over X+b' with the same type; so full_single_of_primeness loses nothing |  |
+| done | `infra_83_dominated_iff_primeness_at` | infra | Pointwise at every closed level: all-domination of a finite mark iff constructive primeness (forward by infra_79_primeness_same_level, backward by dominated_of_primeness_at) |  |
+| done | `infra_83_dominated_iff_small_pieces_at` | infra | At a closed level, all-domination of a finite mark iff isolation (relative to the mark, over X) of (b, M) for every small strong submodel M of Y containing b; the small-pieces reduction loses nothing |  |
+| done | `infra_83_dominated_of_bounded_lists_at` | infra | At a closed level, with strong monotone finite-support pieces Piece J (size <= lam < mu) covering Y and an exhaustion D n of the indices, the mark is all-dominated once each nested bounded-width list (elements over <= n indices of D n) is isolated with the mark relative to it over X (nested_lists + dominated_of_lists_at) |  |
+| done | `infra_83_dominated_of_lists_at` | infra | At a closed level a finite mark is all-dominated once Y is covered by a directed family of strong witness substructures, each inside one of nested small lists s n with (b, s n) isolated relative to b over X (embed_of_lists + dominated_of_primeness_at) |  |
+| done | `infra_83_dominated_of_local_arrows` | infra | All-domination from per-list arrows into isolating pairs: if for every bounded c an arrow h_c : Y -> Y'_c makes tp(h_c(b), h_c(c)/X) isolated relative to h_c(b) over the pushed inclusion, then Y is all-dominated over X + b (local form of dominated_pull for arity removal) |  |
+| done | `infra_83_dominated_of_marked_matches` | infra | All-domination of Y' over X'+b from per-bounded-tuple matches into marked sample pairs with Cor 6.16 families (nu indices sending u*=(N.b o tau, c*) into toA[X'], u* identified with (b,c) over X'); isolation from N.dominated |  |
+| done | `infra_83_dominated_of_matched_tuples` | infra | All-domination of Y' over X'+b from per-bounded-tuple matching data into closed-level sample pairs (identification of (b,c) with u*, retraction images of u* in toA[X'], isolation of tp(u*/A) rel b*); matching may vary with c |  |
+| done | `infra_83_dominated_of_piece_isolation` | infra | All-domination from isolation on pieces: if for every bounded c a piece X <= Y_u <= Y holds a preimage d of (b, c) with tp(d/X) in Y_u isolated relative to its b-part, then Y is all-dominated over X + b (relIso_push along j) |  |
+| done | `infra_83_dominated_of_primeness` | infra | Arity removal reduced to constructive primeness: on the Theorem 7.9 tail, Y is all-dominated over X + b (finite b) once Y maps over X onto b' into every all-dominated V over X + b' with tp(b'/X) = tp(b/X) (Theorem 7.9 existence + dominated_pull); no arity bound on c |  |
+| done | `infra_83_dominated_of_primeness_at` | infra | Arity removal via constructive primeness at a closed level: on the Lemma 8.3 tail (closedTail and 615-closed), Y is all-dominated over X + b once Y maps over X onto b' into every all-dominated realization V of tp(b/X) (Theorem 7.9 existence at the level + dominated_pull) |  |
+| done | `infra_83_dominated_of_realizes_onto` | infra | Lemma 8.3 proof (P.scheme): at a Lemma 8.2 tail level, a realizing tuple b of X <= Y gives all-domination when every arrow into Y over X hitting b from a pair mark is onto (primeness + domination push) |  |
+| done | `infra_83_dominated_of_retraction_pair` | infra | Lemma 8.3 proof (P.scheme): (7) by Lemma 6.17 retractions + Lemma 7.6: a pair with a same-level pair arrow into an all-dominated pair carrying a retraction family (almost fixing X', images of Y inside X) is all-dominated |  |
+| done | `infra_83_dominated_of_retraction_pair_mixed` | infra | Lemma 8.3 proof (P.scheme): cross-level — a pair at a closed level nu with a pair arrow into an all-dominated pair at a closed level l >= nu carrying nu retractions (almost fixing X', images of Y inside X) is all-dominated (Thm 7.9 descent step) |  |
+| done | `infra_83_dominated_of_small_pieces_at` | infra | At a closed level a finite mark b is all-dominated if every small strong submodel M of Y containing b has (b, M) isolated relative to b over X (tower from exists_strong_tower, countable cofinality; then dominated_of_tower_at) |  |
+| done | `infra_83_dominated_of_tower_at` | infra | At a closed level a finite mark b of X <= Y is all-dominated once Y has one exhausting countable tower of small strong submodels M n (b in M 0) with each (b, M n) isolated relative to b over X (embed_of_tower + dominated_of_primeness_at) |  |
+| done | `infra_83_dominated_of_tower_matches_at` | infra | At a closed level a finite mark is all-dominated once Y has an exhausting countable tower of small strong submodels containing it whose stage lists (b, M n) each have a sample match (toA into a sample base at a closed level >= mu, mu retractions almost fixing A, retraction images of the matched list in toA[X], type over X = restricted sample type, sample type isolated relative to the mark): isolation_of_matched_tuple per stage + dominated_of_tower_at |  |
+| done | `infra_83_dominated_of_tuple_retractions` | infra | All-domination along an arrow of pairs into an all-dominated pair from retraction images of each bounded tuple (b,c) only (tuple (7) + host transfer + Lemma 7.6); no whole-object image hypothesis |  |
+| done | `infra_83_dominated_reindex` | infra | All-domination of a mark is invariant under relabelling its index type by a bijection (via infra_82_isolated_reindex_mark); bridge from Pr.assign indices to the template ULift (Fin n) |  |
+| done | `infra_83_eX_bijective` | infra | In ret-sample data the X-identification eX : F(J) -> X is bijective (surjective + F o incl o eX = F(emb) injective) |  |
+| done | `infra_83_eligible_list_data` | infra | At an eligible #I, a model N ≃ F.limit I with finite pieces of size <= ls K carries an exhaustion D n of I (|D n| < #I) and monotone strong covering finite-support pieces of size <= ls K < #I: every input of dominated_of_bounded_lists_at except list isolation |  |
+| done | `infra_83_em_extension_generic` | infra | Lemma 8.3 proof: generic EM order presentation from FinPieces with enumeration data (PieceEnum: small labels enumerating pieces, distinguished singleton element with distinct copies) |  |
+| done | `infra_83_em_functor_generic` | infra | Lemma 8.3 proof: generic EM values are functorial (E(f) strong, E(id) = id, E(g∘f) = E(g)∘E(f)) for any FinPieces |  |
+| done | `infra_83_em_natural_maps` | infra | Lemma 8.3 proof: natural strong maps of pieces (X -> Y -> L components) induce strong maps of EM values, natural in the index order |  |
+| done | `infra_83_em_pieces_system` | infra | Lemma 8.3 proof: generic EM directed system and direct limit in K for any functor of finite pieces (FinPieces); Section 2 pieces as instance |  |
+| done | `infra_83_em_presentation_section2` | infra | Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance) |  |
+| done | `infra_83_embed_of_lists` | infra | List-based tower (Prop 7.5(1) without strong-submodel stages): if Y is covered by a directed family of strong witness substructures each inside one of nested small lists s n, and every (b, s n) is isolated relative to b over X, then Y maps over X into every N realizing tp(b/X), b to b' (element-wise map from consistent realizations; strong on each witness via the Galois amalgam; glued by arrow_of_substructure_cover) |  |
+| done | `infra_83_embed_of_tower` | infra | Prop 7.5(1) along one chosen tower: if Y is exhausted by a countable tower of small strong submodels M n (b in M 0) and each (b, M n) is isolated relative to b over X, Y maps over X into every N realizing tp(b/X) sending b to b'; infra_75_embed with AllDominated replaced by isolation on the given stages (the paper's arity removal with bounded-width stages) |  |
+| done | `infra_83_expansion_transport` | infra | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) |  |
+| done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |
+| done | `infra_83_finite_support` | infra | Finite supports in F(Z): every element of an order presentation value F(Z) has a finite support s, lying in F(S) for every nonempty S containing s (realize_surjective, realize_map); supplies the support sets of piece_of_support |  |
+| done | `infra_83_full_single_of_bounded_lists` | infra | Lemma 8.3 (full_single) reduces to, at each closed well-ordered level: realization of the prescription by the template mark, plus strong monotone covering finite-support pieces of Y_I of size <= lam < #I over an index type with exhaustion D n (|D n| < #I) such that each nested bounded-width list is isolated with the mark relative to it over X_I |  |
+| done | `infra_83_full_single_of_dominated` | infra | Lemma 8.3 from the pair-language templates once, at each closed well-ordered level, the template mark realizes the prescription and is all-dominated over X_I (equivalent to the primeness form) |  |
+| done | `infra_83_full_single_of_dominated_target` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I maps over X_I into some V where the image of the mark is all-dominated (pulled back by dominated_pull) |  |
+| done | `infra_83_full_single_of_piece_arrows` | infra | Lemma83Conclusion for the constructed template from piece arrows of each value: per bounded c, a piece Y_u of Y_I over X_I with a preimage of (mk_I,c), h : Y_u -> N.Y over toA : X_I -> N.X carrying the mark, and >= #I good Cor 6.16 indices |  |
+| done | `infra_83_full_single_of_piece_data` | infra | Lemma 8.3 (P.scheme) reduced to template-side piece data: Lemma83Conclusion holds once every (I, bounded c) has piece data X_I <= Y_u <= Y_I (strong psi, strong gY into ret-sample data inside F[N.Y], L0 reading with ret, sort intersection, mark reading) at a closed level >= #I |  |
+| done | `infra_83_full_single_of_pieces` | infra | Lemma 8.3 (P.scheme) reduced to realization plus isolation on pieces: Lemma83Conclusion holds once, at every closed-tail well-order I, the template mark realizes the prescribed type and every bounded (mk_I, c) type is isolated on some piece X_I <= Y_u <= Y_I holding a preimage |  |
+| done | `infra_83_full_single_of_primeness` | infra | Lemma 8.3 (P.scheme) reduced to realization plus constructive primeness: Lemma83Conclusion holds once at every closed-tail well-order I the template mark realizes the prescribed type and Y_I maps over X_I (carrying the mark) into every all-dominated realization of the mark's type at level #I; no width bound on dominated tuples |  |
+| done | `infra_83_full_single_of_realization_target` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, Y_I maps over X_I into some V where the image of the template mark realizes the prescription and is all-dominated (both pulled back: realizes_pull, dominated_pull); Theorem 7.9 existence supplies V, the template arrow h remains |  |
+| done | `infra_83_full_single_of_ret_evals` | infra | Lemma 8.3 (P.scheme) reduced to arrows into retraction-expanded samples with >= #I evaluation indices mapping Y_I into X_I |  |
+| done | `infra_83_full_single_of_sample_arrows` | infra | Lemma 8.3 (P.scheme) reduced to retraction-carrying arrows from the template values into marked sample pairs |  |
+| done | `infra_83_full_single_of_sample_families` | infra | Lemma 8.3 (P.scheme) reduced to arrows into marked samples whose Cor 6.16 family has >= #I members sending Y_I into X_I |  |
+| done | `infra_83_full_single_of_small_pieces` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and every small strong submodel of Y_I holding the mark is isolated relative to it over X_I (exact form of the remaining all-domination input) |  |
+| done | `infra_83_full_single_of_template_arrows` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, Y_I maps over X_I into every all-dominated realization (V,b') of the prescribed type carrying the mark to b' up to a relabelling ULift(Fin n) = idx; Theorem 7.9 existence at closed levels supplies (V,b'), realization and all-domination pulled back. Remaining: the template arrow (constructive primeness of Y_I) |  |
+| done | `infra_83_full_single_of_template_list_matches` | infra | Lemma 8.3 (full_single) reduces to realization of the template mark plus, for every template piece system and n, a sample match of (mark, nestedList n) into an actual sample pair A <= U at a closed level >= #I (toA : X_I -> A, #I almost-fixing retractions, retraction images in toA[X_I], same Galois type along toA, tp(dU/A) isolated rel. mark); isolation discharged via isolation_of_matched_tuple |  |
+| done | `infra_83_full_single_of_template_list_piece_arrows` | infra | Lemma 8.3 (full_single) from realization of the template mark + for every template piece system and n, piece-arrow data for (mark, nestedList n) into a marked sample pair (piece Y_u over X_I with preimage d, h over toA, marks to N.b∘tau, >= #I good Cor 6.16 indices); this is the planned tip infra_83_dominated_of_list_piece_arrows |  |
+| done | `infra_83_full_single_of_template_list_piece_data` | infra | Lemma 8.3 (full_single) from realization + per (D, Piece, n) template-side piece data for (mark, nestedList n) (strong psi : X_I -> F(J0), e0, gY : Y_u -> F(Jp) in F[N.Y], L0-reading with ret = G, sort meet, marks) into a ret-sample marked pair; via infra_83_one_match_of_piece |  |
+| done | `infra_83_full_single_of_template_lists` | infra | Lemma 8.3 (full_single) reduces to: at each closed well-ordered level, realization of the prescription by the template mark, and isolation (relative to the mark over X_I) of the mark with each nested bounded-width list for any exhaustion D of I and monotone strong covering finite-support pieces of Y_I of size <= ls K; the piece data itself is now supplied by the template |  |
+| done | `infra_83_full_single_of_towers` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I has one exhausting countable tower of small strong submodels containing the mark whose stages are isolated relative to the mark over X_I |  |
+| done | `infra_83_full_single_of_value_matches` | infra | Lemma83Conclusion for the constructed pair template from bounded-list matches of each value (per bounded c: marked sample N, toA : X_I -> N.X, >= #I Cor 6.16 indices sending u* into toA[X_I], tp(mk_I,c/X_I) = tp(u*/N.X)|toA); no whole-value arrow |  |
+| done | `infra_83_full_single_reduction` | infra | Lemma 8.3 (P.scheme) reduced, for the constructed pair template (infra_83_pair_template_clauses), to (R) values realize p and (O) onto prime arrows on the Lemma 8.2 tail |  |
+| done | `infra_83_gY_strong_of_FZ` | infra | Strongness of gY from a Y_H = F(Z_H) identification: if the piece is identified with F(Z0) by a strong psiY and gY = F(eZ) o psiY for an order embedding eZ, then gY is strong |  |
+| done | `infra_83_good_codes_of_match` | infra | at least #X_I evaluation indices send matched Y_I into matched X_I (closure + sort intersection + eval law + code cover) |  |
+| done | `infra_83_good_codes_of_match_ret` | infra | With the eval law, surjective eX and bijective codes, codes cover every X_I-match, so at least #X_I codes send matched Y_I into matched X_I given only the Y_I-match (with ret) and the sort intersection |  |
+| done | `infra_83_good_of_closure` | infra | good evaluation indices from closure of Y_I under ret and the sort intersection Y_I ∩ X = X_I |  |
+| done | `infra_83_good_of_ret_eval` | infra | Good retraction indices from the retraction evaluation g(code_i, F y) = F(incl(r_i y)) |  |
+| done | `infra_83_hull_card_le` | infra | The term hull of v : iota -> M has at most max aleph0 #(iota ⊕ Σ L.Functions) elements (a quotient of L.Term iota): source of the piece-size bound F.obj k <= lam for template_list_data |  |
+| done | `infra_83_hull_card_le_finite` | infra | For a finite tuple the term hull has at most max aleph0 #(Σ L.Functions) elements |  |
+| done | `infra_83_hull_closed_strong` | infra | Lemma 8.3 proof: submodels containing the LS hull N_s of each of their finite subsets are strong |  |
+| done | `infra_83_hull_emb_const` | infra | matches of template hulls carry designated constants (marks) to the sample's constants |  |
+| done | `infra_83_hull_emb_ext` | infra | Embeddings of a term hull are determined by the generators (compatibility of partial matches) |  |
+| done | `infra_83_hull_emb_term` | infra | matches of template hulls evaluate terms at the matched generators |  |
+| done | `infra_83_hull_eq_card` | infra | Chart colimit orders have #I ≤ #J_I ≤ #(Finset I)·LS(K) (so #J_I = #I on levels ≥ LS(K)) |  |
+| done | `infra_83_hull_eq_coord_embedding` | infra | F_X(I) ≅ F(J_I) / F_Y(I) ≅ F(Z_I) now also give I ↪o J_I (coordinates of the chart colimit) |  |
+| blocked | `infra_83_hull_extraction` | infra | Lemma 8.3 proof (P.scheme): fixed finitary expansion + homogeneous finite hulls (Theorem 2.6 finite-arity extraction) giving the pair template F^b with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H) | `infra_83_template_from_colors` |
+| done | `infra_83_hull_finpieces` | infra | Lemma 8.3 proof: hull pieces of an expansion with vertex LS witnesses form FinPieces K |  |
+| done | `infra_83_hull_image_closed` | infra | Image of a hull piece stays in a closed set: if every element of the piece is a term in generators v, mN is an L-embedding, and T is closed under L-functions and contains mN(v i), then mN[A] is inside T (the range clause gY x in F[M.Y] from the Y-copy closure) |  |
+| done | `infra_83_hull_in_sort` | infra | Lemma 8.3 proof: in LS-closed samples, hulls of tuples from a function-closed strong sort (X or Y) are strong submodels of that sort |  |
+| done | `infra_83_hull_match_compat` | infra | Partial matches of hull pieces into one sample are compatible along position maps |  |
+| done | `infra_83_hull_mk_realize` | infra | Term-hull elements are terms evaluated at the generators |  |
+| done | `infra_83_hull_presentation` | infra | Lemma 8.3 proof: enumerated hull pieces and the EM order presentation of expanded samples |  |
+| done | `infra_83_hullstrong_substructures` | infra | Lemma 8.3 proof: vertex LS witnesses — strong closed substructures give HullStrong |  |
+| done | `infra_83_images_of_good_codes` | infra | Good evaluation codes (ret(code i, F(onY x)) in F[incl[onX[X_I]]]) give retraction images r_i(onY x) in onX[X_I] (eval law + F o incl injective), as a cardinal bound feeding the count clause of marked_of_marked_matches_card |  |
+| done | `infra_83_isolation_descend_pair` | infra | Lemma 8.3 proof (P.scheme): 'the actual sample pair is all-dominated' — Lemma 7.6 applied to (7) along an arrow of pairs: bounded tuples with tied-free lift have tp(b,c/X) isolated relative to b; and all-domination descends when (7) holds for every bounded tuple |  |
+| done | `infra_83_isolation_of_matched_tuple` | infra | Bounded-arity step for one matched tuple: X_H -> X by toA, u in Y_H identified with u* in the sample (Galois type over X_H), only retraction images of u* in toA[X_H], tp(u*/X) isolated rel b* => tp(u/X_H) isolated rel b (tuple (7) + left congr + mixed Lemma 7.6); no arrow of Y_H |  |
+| done | `infra_83_joint_S3_good` | infra | Joint ret-admitted samples (homogeneous through n, size ≥ κ) live in structures where every finite part of X is fixed by μ codes whose ret-translates send Y into X |  |
+| done | `infra_83_joint_demand` | infra | Lemma 8.3 proof: coherent color extraction retaining size and order saturation as one cardinal demand |  |
+| done | `infra_83_labFun_natural` | infra | Lemma 8.3 proof: labels are natural under E(f): labFun a (E(f) ∘ x) = E(f) (labFun a x) |  |
+| retired | `infra_83_label_sort_match` | infra | Lemma 8.3 proof: in the pair language with labels, the hull of the J-skeleton (resp. J,Z-skeletons) in L = E(J⁺) is X (resp. contains Y's generators), giving F_X(J) ≅ X |  |
+| done | `infra_83_label_symbols` | infra | Lemma 8.3 proof: old template labels as function symbols (labLang E) interpreted on E(I); labels realize support terms on the skeleton, so the skeleton generates E(I) |  |
+| done | `infra_83_label_transport` | infra | Lemma 8.3 proof: labels transported along an injection e : E(I) → N (for the Y-sort, Y ≅ F(Z)); range e closed, transported skeleton generates range e |  |
+| done | `infra_83_large_saturated_samples` | infra | Lemma 8.3 proof: arbitrarily large κ-order-saturated pair samples on the tail (samples_strip over a saturated padded dense J) |  |
+| blocked | `infra_83_lemma_8_3_full_single` | infra | Lemma 8.3 for P.scheme, faithful form: Lemma83Conclusion P.scheme Pr (template values are the marked pairs incl. edge and marks; arrows of (2) are F^b(f) as marked arrows; every pair isomorphic as marked pair to a value) | `infra_83_all_dominated`, `infra_83_bounded_arity_free`, `infra_83_hull_extraction` |
+| blocked | `infra_83_lemma_8_3_single` | infra | Lean lemma_8_3 statement for the Prop 5.6 scheme | `infra_82_marked_pair_exists` |
+| done | `infra_83_lemma_8_3_weak_single` | infra | Weaker cycle-95 form of Lemma 8.3 for P.scheme (doubled template; vertexwise isos unrelated to the pair edge/marks; some marked arrow per order embedding) |  |
+| done | `infra_83_limit_into_sample` | infra | The bundled-piece EM value F(I) embeds strongly into a homogeneous sample, generators to bundles |  |
+| done | `infra_83_list_realizations` | infra | List-based tower, realizations: for small lists s n of Y with each (b, s n) isolated relative to b over X and N realizing tp(b/X), there are realizations s' n in N matching (b, s n) over X for every n and consistent along entries repeated in s (n+1) (iterated infra_75_place; no strong-submodel stages) |  |
+| done | `infra_83_ls_expanded_samples` | infra | Lemma 8.3 proof: large order-saturated samples X = F(J) ≤ Y ≤ L = F(J⁺) with L expanded by vertex LS witnesses (reduct L, nonempty closed sets strong, X and Y closed) |  |
+| done | `infra_83_ls_pair_lang` | infra | Lemma 8.3 proof: LS-closedness passes to further expansions of lsLang K (HullStrong for the pair language) and hulls of tuples from closed sorts stay in the sort |  |
+| done | `infra_83_ls_presentation` | infra | Lemma 8.3 proof (single sort): K with arbitrarily large models has an order presentation from coherent types of LS-closed expansions |  |
+| done | `infra_83_ls_system` | infra | Lemma 8.3 proof: coherent finite-subset LS system over an arbitrary index type |  |
+| done | `infra_83_map_unique_of_surj` | infra | Chart transition order embeddings h_e are unique (F(h₁)∘ε = F(h₂)∘ε, ε surjective ⇒ h₁ = h₂) |  |
+| done | `infra_83_mark_clause` | infra | Mark clause of one bounded-list match: if h reads the template mark positions as the sample mark values (F(h(m k)) = F(markY M k)), then with the sample's position identification tau, h carries the mark part to M.b o tau |  |
+| done | `infra_83_mark_language` | infra | Lemma 8.3 proof: the mark as designated terms: n mark constants (n = Pr.n fixed by the prescription), interpretation, closure, countable |  |
+| done | `infra_83_mark_positions` | infra | Mark positions of a piece tuple: every tuple d of a one-vertex piece indexed by Fin n + cIdx has d (inl a) = <*, m a> with m k := (d (inl k)).2 (hdm of the piece data) |  |
+| done | `infra_83_mark_values` | infra | Lemma 8.3 proof: the mark of a sample indexed by Fin Pr.n (markY) and Y closed under the mark constants |  |
+| done | `infra_83_marked_iff_pieces` | infra | Marked pairs checked on one piece holding the mark: (X <= Y, b) is marked iff b0 realizes the prescribed type in a piece Y0 holding it and every bounded (b, c) type is isolated on every piece holding a preimage |  |
+| done | `infra_83_marked_of_marked_matches` | infra | Template-side pair X'<=Y' with finite b is marked (b realizes p_X' and Y' all-dominated over X'+b) from per-bounded-tuple matches into marked sample pairs with Cor 6.16 families; no arrow of the whole Y' |  |
+| done | `infra_83_marked_of_marked_matches_card` | infra | Marked from bounded matches where each match only needs at least nu Cor 6.16 indices whose images of u* lie in toA[X'] (retain exactly nu: infra_83_pick_retained) |  |
+| done | `infra_83_marked_of_piece_arrows` | infra | Marked from piece arrows: per bounded c, a piece Y_u of Y' over X' holding a preimage d of (b,c), h : Y_u -> N.Y over toA carrying the mark part to N.b o tau, and >= nu Cor 6.16 indices with retraction images of h(d) in toA[X'] (Galois match via infra_83_sgt_of_piece_arrow) |  |
+| done | `infra_83_marked_of_piece_data` | infra | Marked from template-side piece data: as marked_of_piece_arrows (bIdx = Fin n) with the per-c input being template piece data (psi, e0, piece Yu with strong gY inside F[N.Y], L0 reading with ret as G, sort intersection, marks read as markY) into ret-sample data at a closed level >= nu |  |
+| done | `infra_83_marked_of_pieces` | infra | Marked from pieces: X <= Y with mark b is marked once a piece X <= Y0 <= Y holding a preimage of b realizes the prescribed type there (realizes_push) and every bounded c has a piece holding a preimage of (b, c) with relatively isolated type |  |
+| done | `infra_83_marked_of_sample_arrow` | infra | Lemma 8.3 proof (P.scheme): a pair with a mark-preserving pair arrow into a marked sample pair at a closed level >= its own, carrying a retraction family into the image of X, is marked (realizes + all-dominated) |  |
+| done | `infra_83_marked_of_sample_tuples` | infra | A pair with an arrow of pairs into a marked sample pair is marked (realizes p_X, all-dominated over X+b) given only that the nu retractions send each bounded tuple (b,c) into the image of X |  |
+| done | `infra_83_marked_pair_transport` | infra | Lemma 8.3 proof (P.scheme): marked pairs are invariant under an onto arrow of the upper object (realizes with the same realEq, all-domination), MarkedPair.pushY |  |
+| done | `infra_83_marked_sub_pair` | infra | Lemma 8.3 proof (P.scheme): a sub-pair X <= Y of a marked pair over X containing the mark is marked (realizes with the same realEq + all-dominated), MarkedPair.pullY |  |
+| done | `infra_83_meet_of_chart` | infra | hmeet for an X-closed matched Y_I-image T reduces (via the X-chart clause T ∩ X = F(chart T)) to F(chart T) ⊆ matched X_I-image |  |
+| done | `infra_83_meet_of_subset` | infra | hmeet from the set inclusion range(F∘onY) ∩ F(incl X) ⊆ matched X_I-image (injective Y_I-match) |  |
+| done | `infra_83_mix_hullVal_match` | infra | Matches of the X and Y sublanguage pieces into a sample commute with the mixed sort map (template ηXY) |  |
+| done | `infra_83_mix_pair_into_sample` | infra | The mixed sublanguage template pair X_I ≤ Y_I (subLangMixHom) maps strongly into a homogeneous sample, commuting with the inclusion |  |
+| done | `infra_83_mix_pair_into_sample_along` | infra | Mixed sublanguage template pair into a homogeneous sample along I ↪o S.α |  |
+| done | `infra_83_mix_pair_into_saturated_sample` | infra | The mixed template pair of a small well-order maps strongly into an order-saturated homogeneous sample |  |
+| done | `infra_83_nested_lists` | infra | Nested bounded-width lists from an exhaustion D n (size < mu) of the index set: with pieces Piece J over finite J of size <= lam < mu covering Y, the lists of elements in a piece over <= n indices of D n are small, nested, and absorb every piece (entries of list n have width <= n) |  |
+| done | `infra_83_one_match_of_piece` | infra | One bounded-list match assembled from template-side piece data: from ret-sample data and a piece X' <= Y_u with strong psi : X' -> F(J0), strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing on X', an L0 reading of gY, the sort intersection and mark positions read as markY, get toA, h, tau with the square, mark and count clauses |  |
+| done | `infra_83_one_match_of_retSample` | infra | One bounded-list match into any admitted ret-sample: RetSampleLike N supplies M (aleph0 <= mu), J <-o Jp, strong F, a Cor 6.16 family R and the ret evaluation G read through g, such that template-side piece data over it give toA, h, tau with square, mark and count clauses |  |
+| done | `infra_83_orderEmbOfFin_placeSucc` | infra | Position maps of supports commute with increasing enumerations |  |
+| done | `infra_83_orderPieces_cocone` | infra | Order cocones ι_s : H_(|s|-1) ↪o J induce strong maps (F∘H)(I) → F(J) restricting to F(ι_s) |  |
+| done | `infra_83_orderPieces_cocone_bij` | infra | Covering order cocones make (F∘H)(I) → F(J) a strong bijection |  |
+| done | `infra_83_orderPieces_hom` | infra | F along functors of orders: natural order embeddings g_k induce strong PiecesHom k ↦ F(g_k) |  |
+| done | `infra_83_orderPieces_iso_limit` | infra | F faithful on order embeddings; F(order iso) surjective; natural order isos give strong bijective maps of EM values of F-along-order functors |  |
+| done | `infra_83_order_arrows_mixed` | infra | Lemma 8.3(2) cross-level order arrows for P.scheme |  |
+| done | `infra_83_order_colimit` | infra | Directed colimit J_I of a functor of linear orders over finite supports of I: linear order, compatible order embeddings ι_s, F(ι_s) cover F(J_I) |  |
+| done | `infra_83_order_colimit_card` | infra | Size of J_I: #J_I ≤ #(finite supports)·κ; coherent strictly increasing coordinates give I ↪o J_I |  |
+| done | `infra_83_order_colimit_natural` | infra | J_I universal property (lift) and naturality in I: f : I ↪o I' induces J_f : J_I ↪o J_I' on generators ι_s x ↦ ι_{f(s)}(h(indexCast f s) x) |  |
+| done | `infra_83_order_extend_linear` | infra | Order saturation extends any strictly monotone partial map from ANY linear order of size < κ (not only well-orders): the paper's extension of partial matches to J_H → J, W_H → W (OrderSat83.extend_strictMono_linear / extend_orderEmbedding_linear) |  |
+| done | `infra_83_order_sat_extension` | infra | Lemma 8.3 proof: κ-order saturation and the extension lemma (partial embeddings of a well-order of size < κ extend into a κ-saturated order) |  |
+| done | `infra_83_order_sat_lex` | infra | Lemma 8.3 proof: I ×lex J0 is κ-order-saturated for a well-order I with top and κ-saturated J0 (saturated orders of the level size from a small saturated J0) |  |
+| done | `infra_83_order_sat_pilex` | infra | Lemma 8.3 proof: lex power Lex(ι → V) is κ-order-saturated (ι well-order with small sets strictly bounded; V without endpoints separating small S ≤ U) |  |
+| done | `infra_83_padded_dense_exists` | infra | Lemma 8.3 proof: padded dense orders of every infinite size exist |  |
+| done | `infra_83_pair2_samples` | infra | Lemma 8.3 proof: samples in the two-copy pair language (sublanguage τ+LS+ret+labels restricted to X keeps X and Y closed, restricted labels generate X from the J-skeleton; full label copy generates L from the J⁺-skeleton) |  |
+| done | `infra_83_pair2_template` | infra | Lemma 8.3 proof: concrete three-sort template in pairLang2 (coherent colors of J/Z/W skeleton bundles; X_H, Y_H sublanguage hulls, L_H full hulls; strong natural X→Y→L; order presentation with values F_L(I)) |  |
+| done | `infra_83_pair3_samples` | infra | Lemma 8.3 proof: three-copy pair samples (pairLang3: X-restricted labels, Y-labels transported along ι : F(J) ≅ Y via F, full labels); X, Y closed in their languages; Y-labels on the ι-skeleton realize F∘ι of support terms |  |
+| done | `infra_83_pair3_template` | infra | Lemma 8.3 proof: three-language template (X_H in pairLang, Y_H in pairLang2, L_H in pairLang3): coherent colors of the J/Z/W skeleton bundles, strong natural X→Y→L, order presentation with values F_L(I) |  |
+| done | `infra_83_pair3_template_strong` | infra | Lemma 8.3 proof: pair3 template strongness: sort maps X_H → Y_H → L_H strong (and their composite), maps induced by any order embedding (mixed sizes) strong on each sort and commuting with the sort maps |  |
+| done | `infra_83_pairMS2_X_F_pieces` | infra | F_X ≅ F∘H: X-pieces naturally iso to k ↦ F(H_k), e ↦ F(h_e); F_X(I) ≅ (F∘H)(I) strong bijective |  |
+| done | `infra_83_pairMS2_X_chart_functor` | infra | X-chart order embeddings h_e form a functor (h_id = id, h_(e≫f) = h_f ∘ h_e) |  |
+| done | `infra_83_pairMS2_X_chart_maps` | infra | Lemma 8.3 proof: transported X-piece maps θ_e = ε_l ∘ F_X(e) ∘ ε_k⁻¹ : F(H_k) → F(H_l) are injective, send skeleton(j_k a) to skeleton(j_l(e a)), and form a functor (θ_id = id, θ_{e≫f} = θ_f ∘ θ_e) |  |
+| done | `infra_83_pairMS2_X_chart_natural` | infra | X-chart pieces natural: ε_l ∘ F_X(e) = E.map h_e ∘ ε_k for an order embedding h_e |  |
+| done | `infra_83_pairMS2_X_chart_orderEmb` | infra | Lemma 8.3 proof: each X-piece map e induces an order embedding h_e : H_k ↪o H_l with θ_e(skeleton p) = skeleton(h_e p) |  |
+| done | `infra_83_pairMS2_X_chart_pieces` | infra | Lemma 8.3 proof: X-pieces naturally isomorphic (strong natural PiecesHom, bijective in each arity) to chart pieces k ↦ F(H_k) with transported maps θ_e |  |
+| done | `infra_83_pairMS2_X_chart_skeleton` | infra | Lemma 8.3 proof: X-piece maps send chart skeleton points to chart skeleton points, preserving and reflecting the chart order (intrinsic characterization of chart points and chart order through ε_k; transport via subLangPieces_rel) |  |
+| done | `infra_83_pairMS2_X_charts_coherent` | infra | Lemma 8.3 proof: coherent coordinate charts of the X-pieces (PieceChart family ε_k : X_k ≅ F(H_k), coordinate a ↦ skeleton j_k a, and the piece map of e sends coordinate a to the point charted by j_l(e a)) |  |
+| done | `infra_83_pairMS2_X_hull_eq_FJ` | infra | F_X(I) ≅ F(J_I) (strong bijective) with J_I the directed colimit of the X-chart orders |  |
+| done | `infra_83_pairMS2_X_limit_of_cocone` | infra | F_X(I) ≅ F(J) (strong bijective) from any covering cocone of the X-chart orders |  |
+| done | `infra_83_pairMS2_X_pieces_coord` | infra | Lemma 8.3 proof: X_k ≅ F(J_k) sends the a-th J-coordinate of the piece to the skeleton point of j a, with j : Fin (k+1) → J_k injective |  |
+| done | `infra_83_pairMS2_Y_F_pieces` | infra | F_Y ≅ F∘H: Y-pieces naturally iso to k ↦ F(H_k), e ↦ F(h_e); F_Y(I) ≅ (F∘H)(I) strong bijective |  |
+| done | `infra_83_pairMS2_Y_chart_functor` | infra | Y-chart order embeddings h_e form a functor (h_id = id, h_(e≫f) = h_f ∘ h_e) |  |
+| done | `infra_83_pairMS2_Y_chart_maps` | infra | Lemma 8.3 proof: transported Y-piece maps on F(H_k) (Z-charts) form a functor moving skeleton coordinates, as for X |  |
+| done | `infra_83_pairMS2_Y_chart_natural` | infra | Y-chart pieces natural: ε_l ∘ F_Y(e) = E.map h_e ∘ ε_k for an order embedding h_e |  |
+| done | `infra_83_pairMS2_Y_chart_pieces` | infra | Lemma 8.3 proof: Y-pieces naturally isomorphic (strong natural PiecesHom, bijective in each arity) to chart pieces k ↦ F(H_k) (Z-charts) |  |
+| done | `infra_83_pairMS2_Y_charts_coherent` | infra | Lemma 8.3 proof: coherent coordinate charts of the Y-pieces (Z-coordinates), as for X |  |
+| done | `infra_83_pairMS2_Y_coord_charts` | infra | Lemma 8.3 proof: Y-piece charts characterize skeleton points, chart order and labels |  |
+| done | `infra_83_pairMS2_Y_hull_eq_FZ` | infra | F_Y(I) ≅ F(Z_I) (strong bijective) with Z_I the directed colimit of the Y-chart orders |  |
+| done | `infra_83_pairMS2_Y_limit_of_cocone` | infra | F_Y(I) ≅ F(J) (strong bijective) from any covering cocone of the Y-chart orders |  |
+| done | `infra_83_pairMS2_Y_marks` | infra | Lemma 8.3 proof: marks as designated terms of the Y-template: mark constants give b_I in F_Y(I), preserved by F_Y(f) and transported by F(Z_f) |  |
+| done | `infra_83_pairMS2_Y_pieces_coord` | infra | Lemma 8.3 proof: Y_k ≅ F(Z_k) sends the a-th Z-coordinate of the piece to the skeleton point of z a, with z : Fin (k+1) → Z_k injective |  |
+| done | `infra_83_pairMS2_c_parametric` | infra | Lemma 8.3 proof: X/Y chart chain parametric in the coherent colors c (chart_natural_c, chart_functor_c, F_pieces_c, hull_natural_c) |  |
+| done | `infra_83_pairMS2_chart_limits` | infra | Lemma 8.3 proof: EM values of the X- and Y-pieces are strongly and bijectively mapped onto the EM values of the chart pieces (F_X(I) ≅ F_X^c(I), F_Y(I) ≅ F_Y^c(I)); generic PiecesHom.limMap_bijective |  |
+| done | `infra_83_pairMS2_hull_natural` | infra | F_X(I) ≅ F(J_I) and F_Y(I) ≅ F(Z_I) naturally in I: m_I' ∘ F_X(f) = F(J_f) ∘ m_I |  |
+| done | `infra_83_pairMS2_joint` | infra | Lemma 8.3 proof: one color family c for X, Y, L: template F_X → F_Y → F_L + presentation, with F_X(I) ≅ F(J_I) and F_Y(I) ≅ F(Z_I) for the same pieces |  |
+| done | `infra_83_pairMS2_limit_local` | infra | Lemma 8.3 proof: local form of the limit pieces - every element of F_X(I), F_Y(I) comes from a finite piece, each finite piece ≅ F(J_k), F(Z_k) |  |
+| done | `infra_83_pairMS2_template` | infra | Lemma 8.3 proof: pair template over X- and Y-sample-like structures with X_k ≅ F(J_k) and Y_k ≅ F(Z_k) (bijective τ-embeddings) for every finite piece |  |
+| done | `infra_83_pairMS3_coherent_colors` | infra | coherent colors over ret-admitted samples (pairMAdmittedS3) |  |
+| retired | `infra_83_pairMS3_rebase` | infra | Rebase the pairMS2 template chain (joint, pieces_iso, matches) onto the ret-admitted pairMS3 colors so full_single_of_ret_evals can read the eval law from matched samples |  |
+| done | `infra_83_pairMS_template` | infra | Lemma 8.3 proof: marked template over sample-like structures: strong natural X→Y→L, presentation, order-embedding maps, and every X-piece τ-isomorphic to F of its chart |  |
+| done | `infra_83_pairM_colors_demand` | infra | Lemma 8.3 proof: coherent colors of the marked expansion under the joint size / order-saturation demand |  |
+| done | `infra_83_pairM_template` | infra | Lemma 8.3 proof: template with the mark as designated terms in the Y-language (pairLangM2/M3, chart relations): coherent colors, strong natural X→Y→L, presentation, strongness incl. order-embedding maps |  |
+| done | `infra_83_pairR_samples` | infra | Lemma 8.3 proof: pair samples with representation positions in the X-language: X and Y closed in their languages, every set closed under the X-language meets X in F(J_S) (chart generation), Y-labels and full labels realize support terms |  |
+| done | `infra_83_pairR_template` | infra | Lemma 8.3 proof: template with representation positions (X_H in pairLangR, Y_H in pairLangR2, L_H in pairLangR3): coherent colors, strong natural X→Y→L, order presentation, template strongness incl. order-embedding maps |  |
+| done | `infra_83_pair_into_sample` | infra | The template pair (sub-bundle X ≤ bundle Y) of I maps strongly into a homogeneous sample, commuting with the inclusion |  |
+| done | `infra_83_pair_into_sample_along` | infra | The template pair of I maps strongly into a homogeneous sample along any I ↪o S.α |  |
+| done | `infra_83_pair_language` | infra | Lemma 8.3 proof: the pair language τ(K) + LS witnesses + ret + old template labels (HullStrong for LS-closed reducts, closed sorts, ≤ LS(K) function symbols) |  |
+| done | `infra_83_pair_limit_desc` | infra | Compatible strong piece embeddings of a template pair into a sample pair extend to commuting strong embeddings of the EM values |  |
+| done | `infra_83_pair_pieces` | infra | Lemma 8.3 proof: FinPieces functors for the X, Y, L components coded by the coherent pair colors, with natural strong maps X -> Y -> L |  |
+| done | `infra_83_pair_sample_family` | infra | Lemma 8.3 proof: expanded pair samples as a thinning-closed ColorSample family (colors = iso types of displayed finite hulls in the fixed finitary expansion; set-sized palettes; arbitrarily large) |  |
+| done | `infra_83_pair_samples_X` | infra | Lemma 8.3 proof: samples in the pair language (LS witnesses + ret + labels of F) with LS-closed reduct, X = range F(emb) closed under all symbols and generated by the J-skeleton |  |
+| done | `infra_83_pair_sort_chain` | infra | Lemma 8.3 proof: generic sort chain X → Y → L of bundled hull pieces (nested sort selections σ∘τ ⊆ σ ⊆ all), strong natural PiecesHoms and composite template maps |  |
+| done | `infra_83_pair_template_clauses` | infra | Lemma 8.3 clauses (1)-(2), unmarked, in Lemma83Conclusion format: TermTemplate F^b on the doubled shape, values iso to scheme objects X_I → Y_I carrying the edge, order embeddings give commuting system arrows equal to F^b(f) |  |
+| done | `infra_83_pair_template_clauses_small` | infra | pair_template_clauses plus finite pieces FY of size <= ls K with Y_I ≅ FY.limit I at every eligible #I (feeds eligible_list_data for the template Y_I) |  |
+| done | `infra_83_pair_term_template` | infra | Lemma 8.3 proof: the pair template F^b as a TermTemplate on the doubled shape (values F_X(I) → F_Y(I), maps F_X(f), F_Y(f)) |  |
+| done | `infra_83_pair_values` | infra | Lemma 8.3 clauses (1)-(2) without the mark: values X_I ⊆ Y_I are scheme objects at level |I| (iso to F_X(I) → F_Y(I)), and order embeddings give strong commuting arrows equal to F_X(f), F_Y(f) |  |
+| done | `infra_83_pair_values_small` | infra | infra_83_pair_values plus the uniform piece bound #(FY.obj k) <= ls K for the template's finite pieces (subLangPieces_card + pairLangM2_functions_le); with ls K < mu this is the lam < mu of template_list_data for Y_I ≅ FY.limit I |  |
+| done | `infra_83_piece_XH_of_chart` | infra | X-sort reading of a piece from its chart: if gY[Y_u] meets the X-copy W exactly in the chart copy C and C lies in gY[X'], then every point of gY[Y_u] in W comes from X' (hXH of piece_meet) |  |
+| done | `infra_83_piece_arrow_factor` | infra | Piece arrow h by factoring: a strong tau-embedding gY : Y_u -> F(Jp) with image in F[M.Y] factors as F o h for a scheme arrow h : Y_u -> M.Y (strongness by AEC coherence) |  |
+| done | `infra_83_piece_clauses_of_match` | infra | Piece clauses from one pair-language match of the piece: from mN into a sample (tau-reduct respected by g), g o mN = F(eZ) o psiY with psiY strong, hull generators landing in the F[M.Y] preimage (L-closed), and the X-chart copy lying in g(mN[X']), get the strong tau-embedding gY = g o mN inside F[M.Y] with the sort intersection and the L-reading with ret transported |  |
+| done | `infra_83_piece_count` | infra | Count clause of one bounded-list match: for a piece X' <= Y_u with toA, h into a ret-sample forming the pair square, an L0-embedding of Y_u reading F o h with ret = eval, and the sort intersection on the piece, at least nu = |X'| Cor 6.16 indices send h(d) into toA[X'] for every tuple d |  |
+| done | `infra_83_piece_for_list` | infra | Piece, preimage and mark positions for one bounded list: for incl' : X' -> Y', a mark b indexed by Fin n and a bounded c, a piece X' <= Y_u <= Y', a preimage d of (b, c) and mark positions m with d (inl a) = <*, m a> (hj, hjd, hdm of the piece data) |  |
+| done | `infra_83_piece_into_sample` | infra | Lemma 8.3 proof: template pieces embed in every homogeneous bundled sample at the enumerated bundles (representation equalities hold in actual samples) |  |
+| done | `infra_83_piece_mark_reading` | infra | Mark reading of a piece from mark constants: if template marks are constants of the piece, mN embeds the piece into the sample, the sample reads the constants through g as F(markY M k), and gY = g o mN, then gY (m k) = F(markY M k) |  |
+| done | `infra_83_piece_match_arrows` | infra | Arrow part of one bounded-list match: with X' = F(J0) via strong psi, e0 : J0 -> J, and a piece Y_u >= X' mapping strongly into F(Jp) inside F[M.Y] and agreeing on X' with F(emb) o F(e0) o psi, there are scheme arrows toA : X' -> M.X, h : Y_u -> M.Y forming the pair square with F o h = gY |  |
+| done | `infra_83_piece_matches` | infra | Compatible partial matches of the template pieces into a homogeneous bundled sample |  |
+| done | `infra_83_piece_matches_bounded` | infra | bounded-arity compatible matches of template pieces into a sample homogeneous through n |  |
+| done | `infra_83_piece_matches_bounded_along` | infra | Bounded-width pieces along an arbitrary order map e : D -> S.alpha into a sample homogeneous only through arity n: pieces on supports of size <= n embed compatibly, generators to moved bundles (with infra_83_sample_tp_orderMap_bounded) |  |
+| done | `infra_83_piece_matches_tp` | infra | Compatible matches of template pieces from bundle families with the template colors, indexed by supports of I |  |
+| done | `infra_83_piece_meet` | infra | Sort intersection on a template piece from its X-sort reading: if gY[Y_u] meets the X-copy F(emb)[F(J)] only inside gY[X'], then gY x' = F(incl z) forces x' in X' (the hmeet clause of the piece data) |  |
+| done | `infra_83_piece_meet_of_chart` | infra | Sort intersection on a piece from the sample chart and its chart points: if gY[Y_u] meets the X-copy exactly in F of its X-chart, gY o inclu = F(emb) o F(e0) o psi with psi onto, and every chart point lies in e0[J0], then the hmeet clause of the piece data holds |  |
+| done | `infra_83_piece_object` | infra | Template piece between X' and Y' holding a small set: for incl' : X' -> Y' at level nu and at most nu points s of Y', a scheme object Y_u at level nu with inclu : X' -> Y_u, j : Y_u -> Y', inclu ; j = incl', j[Y_u] containing every s i (LS at exact cardinality, coherence) |  |
+| done | `infra_83_piece_of_suborder` | infra | A piece Y_u = F(Z_u) from a sub-order: if Y' is identified with F(Z) by a tau-iso phi, sZ : Z0 <-o Z with |F(Z0)| = nu, and phi o incl' lands in F(sZ)[F(Z0)], then there is a piece X' <= Y_u <= Y' with a strong psiY : Y_u -> F(Z0) and phi o j = F(sZ) o psiY |  |
+| done | `infra_83_piece_of_support` | infra | A piece Y_u = F(S) on a support set holding given points: for Y' identified with F(Z), S in Z with #S = nu, phi o incl' landing in F(S), and points w with phi-images in F(S), a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, holding every w i (piece_of_suborder now also gives psiY onto) |  |
+| done | `infra_83_piece_with_tuple` | infra | Template piece holding a preimage of a small tuple: for incl' : X' -> Y' and at most nu occurrences w of Y' (e.g. seqJoint b c), a piece X' <= Y_u <= Y' and a tuple d of Y_u with j(d) = w |  |
+| done | `infra_83_pieces_coord_natural` | infra | Lemma 8.3 proof: template piece maps send the hull element of coordinate (a, σ i) to that of (e a, σ i) |  |
+| done | `infra_83_pieces_hom_comp` | infra | Lemma 8.3 proof: composition of piece transformations and of the induced template maps (sort chain X -> Y -> L) |  |
+| done | `infra_83_pieces_rel_natural` | infra | Lemma 8.3 proof: template piece maps preserve and reflect every full-language relation of hull elements (in the witness samples) |  |
+| done | `infra_83_pieces_transport` | infra | Monotone strong covering pieces of size <= lam on M transport to any N ≃ M (images under the iso); moves FY.limit I pieces to Y_I along eY |  |
+| done | `infra_83_pilex_params` | infra | Lemma 8.3 proof: parameters for the lex power: ι = κ⁺.ord.ToType (small sets bounded) and V = Lex(ιᵒᵈ × ι) (endpoint-free, separates small S ≤ U) |  |
+| done | `infra_83_range_closed` | infra | images of L-embeddings (template matches) are closed under the function symbols |  |
+| done | `infra_83_range_closed_binary` | infra | matched Y-images are closed under g(code, -) for codes in the image (hclosed of good_of_closure) |  |
+| done | `infra_83_range_pieces` | infra | Strong embeddings e J : A J -> M from members of size <= lam, indexed by finite sets, with increasing ranges covering M give monotone strong covering pieces Piece J := range (e J) of size <= lam (the piece data of dominated_of_bounded_lists_at) |  |
+| done | `infra_83_realizes_descend` | infra | Lemma 8.3 proof (P.scheme): the prescribed-type clause descends along arrows of pairs carrying the mark, also across eligible levels (restriction + stationarity Pr.along) |  |
+| done | `infra_83_realizes_of_match` | infra | The mark realizes p_X from a match over the base only: b has the Galois type over X of the restriction along onX of a tuple b' realizing p_X' (Pr.along); no arrow of the upper objects |  |
+| done | `infra_83_realizes_piece_iff` | infra | Prescribed-type clause is local to pieces: for a piece X <= Y0 <= Y holding a preimage b0 of the mark b, b realizes the prescribed type over X in Y iff b0 does in Y0 (realizes_push / realizes_pull) |  |
+| done | `infra_83_realizes_reindex` | infra | If b' realizes p with identity index maps, b' o e realizes p through the bijection e (companion of dominated_reindex for feeding Theorem 7.9 existence into full_single_of_realization_target) |  |
+| done | `infra_83_relIso_piece_iff` | infra | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) |  |
+| done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
+| done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
+| done | `infra_83_retSample_Y_link` | infra | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) |  |
+| done | `infra_83_ret_admission` | infra | Lemma 8.3 (P.scheme): admission records that ret evaluates the Cor 6.16 retractions of the sample's marked pair (the Y∩X-sort half is tracked as infra_83_YX_meet) |  |
+| done | `infra_83_ret_good_card_mu` | infra | For infinite μ and finite A ⊆ J, exactly μ codes fix F(A) pointwise and send F(Y) into F(J). |  |
+| done | `infra_83_ret_good_in` | infra | For infinite T ⊆ J and finite A, at least #T codes lie in T, fix F(A) pointwise and send F(Y) into F(J) (code-cover half of #I ≤ #{good i}) |  |
+| done | `infra_83_ret_image_into_X` | infra | Set form: ret(c_i, ·) '' F(Y) ⊆ F(J) for every code under the Cor 6.16 eval law. |  |
+| done | `infra_83_ret_interpretation` | infra | Lemma 8.3 proof: interpret ret in the LS-expanded samples by the approximate retraction family r_i : Y → X (indices coded by elements of X; ret(x, y) = r_x(y) on Y, x otherwise), X and Y closed |  |
+| done | `infra_83_ret_sample_tau` | infra | RetSampleLike strengthened: eX a strong (bijective) tau-embedding F(J) -> X and F a strong tau-embedding Y -> F(Jp); re-verified on the real samples (infra_83_pairMS3_coherent_colors); exposed by infra_83_ret_sample_tau |  |
+| done | `infra_83_ret_symbol` | infra | Lemma 8.3 proof: retraction-evaluation symbol ret added to the LS language (hulls stay strong, closed sorts stay closed if ret preserves them, ≤ LS(K) symbols) |  |
+| done | `infra_83_ret_template` | infra | Lemma 8.3 proof: X → Y → L template of the retraction-expanded samples (pair language τ + LS witnesses + ret; sorts J, Z, W), strong natural induced maps, presentation with values F_L(I) |  |
+| done | `infra_83_ret_term_fix_card` | infra | With #index infinite, the codes c_i fixing F(x) for all x in a finite A ⊆ J have full cardinality #index (toward #I ≤ #{good i}). |  |
+| done | `infra_83_ret_term_fix_card_mu` | infra | For a marked pair of infinite size μ, the codes fixing F(x) on a finite A ⊆ J number exactly μ. |  |
+| done | `infra_83_ret_term_fix_finite` | infra | Under the eval law, for finite A ⊆ J only finitely many codes c_i move some F(x), x ∈ A (via infra_83_ret_term_almost_id from Cor 6.16 almost_id). |  |
+| done | `infra_83_ret_term_into_X` | infra | Ret-terms ret(c_i, y), y ∈ F(Y), land in the X-copy F(J) under the Cor 6.16 eval law (paper's (7): ret over the J-skeleton lands in X). |  |
+| done | `infra_83_retained_of_match_ret` | infra | Piece match into a ret-sample (YI may be one bounded list's hull) gives at least #X_I Cor 6.16 indices with r_i(onY x) in onX[X_I] for all x (good_codes_of_match_ret + images_of_good_codes) |  |
+| done | `infra_83_retr_fix_small` | infra | For Z ⊆ X, all but at most |Z| + ℵ₀ Cor 6.16 retractions fix Z pointwise (paper's (7) majority setup) |  |
+| done | `infra_83_retr_majority` | infra | Of κ retained retractions, exactly κ fix a set Z with |Z| + ℵ₀ < κ pointwise (majority setup of (7) with Lemma 6.11) |  |
+| done | `infra_83_retraction_subfamily` | infra | Sub-families of exactly nu members of a Corollary 6.16 approximate retraction family, chosen from a set of >= nu indices, still almost fix the base |  |
+| done | `infra_83_sample_X_embedding` | infra | In a sample-like structure (g : N = F(Jp), X = g^-1 F(emb)[F(J)]), every order embedding e : J0 -> J gives a tau-embedding F(J0) -> N with image in X (g o phi = F(emb) o F(e)); g is a tau-isomorphism (infra_83_sample_tauEquiv) |  |
+| done | `infra_83_sample_X_hull_eq_FJ` | infra | Lemma 8.3 proof: in a sample, the X-language hull of J-skeleton points is exactly F(J_H) for its chart J_H |  |
+| done | `infra_83_sample_Y_hull_eq_FZ` | infra | Lemma 8.3 proof: in a sample, the Y-language hull of Y-points (one a transported skeleton point) is exactly e(F(Z_H)) for its chart Z_H |  |
+| done | `infra_83_sample_pair_square` | infra | Pair square into a sample-like structure along order maps: e0 : J0 -> J, e : Z0 -> Jp, i0 : J0 -> Z0 with e0;emb = i0;e give tau-embeddings phiX : F(J0) -> N (into X), phiY : F(Z0) -> N with phiY o F(i0) = phiX |  |
+| done | `infra_83_sample_toA` | infra | Carrier map of toA: for e0 : J0 -> J, eX o F(e0) : F(J0) -> X of a ret-sample is a strong tau-embedding with F(incl(phi x)) = F(emb)(F(e0) x) |  |
+| done | `infra_83_sample_tp_orderMap` | infra | Homogeneous samples restricted along I ↪o S.α have the template bundle colors |  |
+| done | `infra_83_samples` | infra | Lemma 8.3 proof (P.scheme): samples X = F(J) <= Y ~ F(Z), Y all-dominated over X+b, Y over X into L = F(J+W) (Prop 6.15 presentation-invariant), padded dense orders |  |
+| done | `infra_83_samples_core` | infra | Lemma 8.3 proof (P.scheme): sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J +lex W) over the base |  |
+| done | `infra_83_samples_order_exists` | infra | Lemma 8.3 proof (P.scheme): some W gives P.E(J +lex W) a categorical size >= t(mu) |  |
+| done | `infra_83_samples_retractions` | infra | Lemma 8.3 proof (P.scheme): every marked pair at a 6.15-closed level carries a Cor 6.16 retraction family Y -> X |  |
+| done | `infra_83_samples_strip` | infra | Lemma 8.3 proof (P.scheme): for any J of the level size (dense padded allowed), sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J+) over the base, J+ with fresh strip of disjoint convex level-size fibers (Prop 6.15) |  |
+| done | `infra_83_saturated_orders_exist` | infra | Lemma 8.3 proof: for every κ, κ-order-saturated padded dense orders at every eligible level above κ |  |
+| done | `infra_83_saturation_demand` | infra | Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand (TpSampleD), saturation read from the X-chart relations (chartSat) |  |
+| done | `infra_83_sgt_of_piece_arrow` | infra | Galois-type match from an arrow of a piece: a sub-object Y_u of Y_I over X_I containing the tuple d, with h : Y_u -> U over toA, gives tp(j(d)/X_I) = tp(h(d)/A)|toA (Galois transitivity at the base level); no arrow of Y_I |  |
+| done | `infra_83_single_parts` | infra | Lemma 8.3 for P.scheme: template, values, same-size arrows, pairs are values |  |
+| done | `infra_83_small_saturated_order` | infra | Lemma 8.3 proof: for every κ, some κ-order-saturated linear order J0 : Type u exists (lex power, size 2^κ⁺) |  |
+| done | `infra_83_sort_pieces_hom` | infra | Lemma 8.3 proof: sublanguage pieces as FinPieces K with a strong natural PiecesHom into the full pieces (sort maps of the template) |  |
+| done | `infra_83_square_extension` | infra | Order maps for the pair square by saturation: a strictly increasing partial map on matched positions D (containing i0[J0], agreeing with emb o e0) extends to e : Z0 -> Jp with e0;emb = i0;e when Jp is kappa-order-saturated and #Z0 < kappa |  |
+| done | `infra_83_square_of_F` | infra | The pair square inclu;h = toA;incl as scheme arrows from the F(Jp) readings F(h(inclu x)) = F(incl(toA x)) (F injective); supplies hh of infra_83_sgt_of_piece_arrow |  |
+| done | `infra_83_subLangPieces_card` | infra | Every piece of the sublanguage hull pieces subLangPieces (finite pieces of the template X/Y values) has at most max aleph0 #(Σ L0.Functions) elements: the uniform lam for template_list_data |  |
+| done | `infra_83_subLang_limit_into_sample` | infra | The sublanguage (subLangPieces) template value of I embeds strongly into the L0-reduct of a homogeneous sample |  |
+| done | `infra_83_subbundle_hom` | infra | Lemma 8.3 proof: hulls of selected sort coordinates (X_H from the J-coordinates) with strong natural inclusion into the bundled pieces |  |
+| done | `infra_83_sublang_bundle_chain` | infra | Lemma 8.3 proof: bundled hull pieces in a sublanguage L₀ ⊆ L; nested σ∘τ ⊆ σ maps in L₀ (X_H → Y_H) and L₀-to-L inclusion composed with subBundleHom (Y_H → L_H), all strong and natural |  |
+| done | `infra_83_sublang_mix_hom` | infra | Lemma 8.3 proof: sort map between hulls in two nested sublanguages L₁ ⊆ L₂ ⊆ L (X_H in the X-language into Y_H in the Y-language), bundled: strong natural PiecesHom |  |
+| done | `infra_83_sublanguage_hulls` | infra | Lemma 8.3 proof: sort hulls in nested sublanguages and their strong inclusions |  |
+| done | `infra_83_support_set` | infra | Support set of size nu for a base set and at most nu points: for T in Z with #T = nu >= aleph0 and at most nu elements x i of F(Z), some S containing T has #S = nu and every x i in F(S) |  |
+| done | `infra_83_tau_embedding_of_reading` | infra | tau-embedding gY of a piece from its pair-language match: if the piece's L-structure reducts along phi to its L'-structure and g carries the phi-reduct of the sample to B, then g o mN is an L'-embedding |  |
+| done | `infra_83_template_arrow_of_chain` | infra | Template arrow (hypothesis of full_single_of_template_arrows) from nested-list chain data: first piece A0 over X holding the mark (all-dominated, < mu), chain exhausting Y with steps all-dominated and realized in V; then for every (V,f,b') with tp(b'/X)=tp(m/X), Y maps over X into V sending mk to b' (Prop 7.5(1) first step + dominated chain) |  |
+| done | `infra_83_template_arrow_of_chain_inv` | infra | Template arrow (full_single_of_template_arrows hypothesis) from nested-list chain data where step realizations are needed only along an invariant Inv that holds for every first-step arrow over X carrying m to b' and is re-established by each Prop 7.5(1) step |  |
+| done | `infra_83_template_arrow_of_dominated` | infra | Converse for full_single_of_template_arrows: an all-dominated mark realizing p gives arrows over X carrying it into every realization (V,b') of p (Theorem 7.9 same-level primeness); so the template-arrow hypothesis is exactly all-domination of the template mark |  |
+| open | `infra_83_template_from_colors` | infra | Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H) |  |
+| done | `infra_83_template_list_data` | infra | If N ≃ F.limit I for finite pieces of size <= lam, #I = mu >= aleph0, cf mu = aleph0, then N carries an exhaustion D n of I (|D n| < mu) and monotone strong covering finite-support pieces of size <= lam: all data of dominated_of_bounded_lists_at except list isolation |  |
+| done | `infra_83_template_presents_pair` | infra | Lemma 8.3 audit: F^b(I) must present the marked pair val I itself |  |
+| done | `infra_83_template_strong` | infra | Lemma 8.3 proof (P.scheme): X_H -> Y_H -> L_H componentwise strong, also for maps induced by order embeddings of H incl. mixed sizes (vertex LS witnesses, directed unions) |  |
+| done | `infra_83_tied_from_marked_retractions` | infra | (7) in a marked sample pair: nu distinguished Cor 6.16 retraction indices whose images of a tuple d of N.Y lie in toA[A'] give tp(d/N.X) tied free over its restriction to A' |  |
+| done | `infra_83_tied_from_retractions_tuple` | infra | (7) for one tuple: if every retraction image r_i(d) of a tuple d of U lies in toA[A'], tp(d/A) is tied free over its restriction to A' (Lemma 6.11 mixed; no whole-object arrow) |  |
+| done | `infra_83_toA_arrow` | infra | toA as a scheme arrow: a template-side base X' identified with F(J0) by a strong tau-embedding psi and an order map e0 : J0 -> J into a ret-sample give SystemArrow toA : X' -> M.X with F(incl(toA x)) = F(emb)(F(e0)(psi x)) |  |
+| done | `infra_83_tuple_count_of_piece_count` | infra | Count clause for one tuple from a piece-level count: nu retractions sending h[Y_u] into toA[X'] send h(d) into toA[X'] for every tuple d of Y_u (bridges infra_83_retained_of_match_ret to marked_of_piece_arrows) |  |
+| done | `infra_83_tuple_match_of_piece_arrow` | infra | For one tuple c (#c < nu), piece-arrow data into a marked sample pair N (piece Y_u over X' with preimage d of (b,c), h : Y_u -> N.Y over toA, marks to N.b∘tau, >= nu good Cor 6.16 indices) give the matched-tuple datum of isolation_of_matched_tuple: retained retractions, images in toA[X'], Galois type along toA, sample isolation |  |
+| done | `infra_83_type_colors` | infra | Lemma 8.3 proof: type colors of samples in an expanded language (thinning-closed, sub-tuple restriction, coherent extraction) |  |
+| done | `infra_83_type_hull_pieces` | infra | Lemma 8.3 proof: term hulls of tuples and the L-level template pieces read off coherent types |  |
+| done | `infra_83_value_arrow` | infra | Lemma 8.3 proof: template maps F_X(f), F_Y(f) transport to strong commuting arrows of the value pairs (clause (2) without marks) |  |
+| done | `infra_83_value_object` | infra | Lemma 8.3 proof: template values F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) are scheme objects (SMObject) at the level |I| |  |
+| done | `infra_83_value_pair` | infra | Lemma 8.3 proof: template inclusion F_X(I) → F_Y(I) as a strong inclusion of scheme objects X ⊆ Y at level |I| |  |
+| done | `infra_83_values_realize_down` | infra | Lemma 8.3 proof (P.scheme): for the pair template, realizing p propagates from the value at J to the value at every I embedding into J (across levels) |  |
+| done | `infra_83_values_realize_of_cofinal` | infra | Lemma 8.3 proof (P.scheme): template values realize p on all eligible well-orders once they do on all well-orders of a cofinal class of eligible levels |  |
+| done | `infra_83_vertex_ls_expansion` | infra | Lemma 8.3 proof: LS witness expansion — expand sample structures by <= ls K functions so every closed substructure is strong (Shelah presentation-style, finite-subset directed LS system) |  |
+| done | `infra_83_wellOrder_into_saturated` | infra | Well-orders of size < kappa embed into kappa-order-saturated orders |  |
+| done | `infra_83_witness_strong` | infra | List-based tower, strongness: a Galois match (b,s) ~ (b',s') over X gives one strong amalgam (galois_common); hence for a strong witness submodel W of Y inside the list s, a -> s'(phi a) is a strong embedding W -> N (factor through the amalgam + coherence) |  |
+| done | `infra_84_C_tests_single` | infra | Lemma 8.4 for P.scheme: tests from C alone, uniform k(sigma) |  |
+| done | `infra_84_UA_tests_single` | infra | Lemma 8.4 (P.scheme): joint tests whose C-part lies in A, uniform bound |  |
+| blocked | `infra_84_U_part_bound` | infra | Lemma 8.4 (P.scheme): uniform bound on the U-part of joint tests (natural layout (8)) | `infra_84_layout_amalgam` |
+| done | `infra_84_U_tests_single` | infra | Lemma 8.4 (P.scheme): tests from U alone, uniform bound g(sigma)+LS (C-free part) |  |
+| done | `infra_84_U_tests_single'` | infra | Lemma 8.4 (P.scheme): U-only tests, chart discharged (PUnit +lex nu.ord.ToType) |  |
+| done | `infra_84_agreeOn_of_generator_tests` | infra | Lemma 8.4 (P.scheme): bounded generator tests (parameters from E(X+i0)) give placed agreement on X |  |
+| done | `infra_84_agree_of_amalgam` | infra | Lemma 8.4 (P.scheme): a common amalgam over E(I) gives placed agreement on every small position set |  |
+| done | `infra_84_base_testing_single` | infra | Lemma 8.4 for P.scheme: one-base testing bound (tests from C) |  |
+| done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
+| done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
+| done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
+| done | `infra_84_joint_C_extension_single` | infra | Lemma 8.4 (P.scheme): joint tests with a fixed bounded U-part extend from C-parts of size <= g(s)+LS to C-parts < mu |  |
+| done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
+| done | `infra_84_layout_agree_single` | infra | Lemma 8.4 (P.scheme): over a layout object charted onto E(I1 +lex I2), the Lemma 7.2 extensions have lifting placements with the same full comparison |  |
+| blocked | `infra_84_layout_amalgam` | infra | Lemma 8.4 (P.scheme): natural layout (8) - a common object D generated by U and C inside T and T' (or the strip replacement) | `infra_83_lemma_8_3_full_single` |
+| done | `infra_84_layout_diagrams_of_type` | infra | Layout (8), diagram level: equal types over C give equal bounded joint diagrams with C (overlaps recorded) |  |
+| done | `infra_84_layout_diagrams_single` | infra | Layout (8) for Lemma 8.4 (P.scheme): bounded joint diagrams of U (with mark) and C agree in T and T' (Lemma 7.2 step) |  |
+| done | `infra_84_layout_one_ambient` | infra | Layout (8): equal bounded layout diagrams give T ~= T' moving L to L'; T/T' comparisons become comparisons in one ambient |  |
+| done | `infra_84_layout_testing_presented` | infra | Layout (8) testing over the presented two-segment layout: agreement on parameter sets <= g(sigma)+LS gives agreement on all bounded layout parameters |  |
+| blocked | `infra_84_layout_testing_single` | infra | Lemma 8.4 for P.scheme: joint tests with U (natural layout (8)) | `infra_84_U_part_bound` |
+| done | `infra_84_layout_testing_single_presented` | infra | Layout (8) testing for P over the presented two-segment layout (SameD form): agreement at g(sigma)+LS gives agreement for all params < nu |  |
+| done | `infra_84_layout_tests_determined` | infra | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests (equal diagrams with every bounded parameter list of B, incl. mixed terms) |  |
+| done | `infra_84_layout_type_determined` | infra | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C (mixed level) |  |
+| done | `infra_84_local_realization_sameD` | infra | Layout (8): a bounded test in T as a D-diagram in a level-nu model over A |  |
+| done | `infra_84_local_realization_single` | infra | Layout (8): bounded tests realized locally in a level-nu object over A inside T (same diagram) |  |
+| done | `infra_84_mixed_tests_of_amalgam` | infra | Lemma 8.4 (P.scheme): a common amalgam over E(I) identifying the candidates gives all bounded tests, incl. mixed-term parameters |  |
+| done | `infra_84_object_testing_single` | infra | Layout (8) testing over a level-nu base object via a two-segment chart: agreement at g(sigma)+LS gives agreement for all base parameters < nu (P.scheme) |  |
+| done | `infra_84_object_witness_single` | infra | Layout (8): a disagreement on a bounded base test has a witness of size <= g(sigma)+LS |  |
+| done | `infra_84_pair_bounded_generation` | infra | Lemma 8.4 (P.scheme): bounded lists of E(I1 +lex I2) lie in the sub-presentation generated by <= theta positions in each segment |  |
+| done | `infra_84_pair_generator_tests_agree` | infra | Lemma 8.4 (P.scheme): generator tests on bounded segment parts (X1,X2 <= g sigma) give full placed agreement over the pair |  |
+| done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
+| done | `infra_84_sameD_of_eq` | infra | Pointwise rewriting in D-diagram equality |  |
+| done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
+| done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
+| done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
+| open | `infra_84_segment_model_homogeneity` | infra | Lemma 8.4 (P.scheme): two strong copies in a level-mu object B of a model of size < mu (the U_H segment E(I1)) have the same diagram (model homogeneity over small submodels) |  |
+| blocked | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `infra_84_layout_testing_single` |
+| done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
+| done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
+| done | `infra_84_testing_of_common_base` | infra | Lemma 8.4 (P.scheme): joint testing when U and C readings factor through one generated object D |  |
+| done | `infra_84_testing_of_small_common_base` | infra | Lemma 8.4 (P.scheme): joint testing through a common generated base at the small level nu |  |
+| done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
+| done | `infra_84_transfer_of_agreeOn` | infra | Lemma 8.4 (P.scheme): placed agreement on generator positions X transfers to all bounded term parameters supported in X |  |
+| done | `infra_84_transfer_of_agreeOn_values` | infra | Lemma 8.4 (P.scheme): placed agreement on S transfers to all bounded parameter lists with values in the generated E(S) |  |
+| done | `infra_84_two_segment_generated` | infra | Lemma 8.4 (P.scheme): the U_H and A_{H'} segments' images lie in the sub-presentation generated by both segments' positions |  |
+| done | `infra_84_two_segment_placed_comparison` | infra | Lemma 6.5 over the two-segment layout (8): lifted placements agree iff candidates agree on layout parameter sets <= g(sigma)+LS |  |
+| done | `infra_84_two_segment_placement` | infra | Lemma 6.4 over the two-segment layout (8): compact placement in E(I1 +lex I2) |  |
+| done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
+| done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
+| done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
+| blocked | `infra_8_general_calculus` | infra | Sections 6-7 calculus/isolation for a general working scheme | `fid_67_general_package` |
+| blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_82_marked_pair_exists`, `infra_82_mixed_reflection`, `infra_8_general_calculus`, `theorem_7_13` |
+| blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_83_lemma_8_3_single`, `infra_8_general_calculus`, `lemma_8_2` |
+| blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
+| blocked | `lemma_8_5` | goal | Lem 8.5 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
+| blocked | `theorem_8_6` | goal | Thm 8.6 | `fid_86_marked_arrows`, `lemma_8_5` |
 
-| Decl | Title | Location |
-|------|-------|----------|
-| `proposition_5_6` | Proposition 5.6 | `AEC/Section5/Results.lean` (**blocked** on `fid_523_natural_term_diagrams` (CASCADE-BLOCKED); proof sorry-free, was done: no `sorryAx`; `SingleModelData.scheme` in `SingleModelScheme.lean` and `SingleModelData.isWorkingPackage` in `SingleModelPackage.lean`. One vertex; objects at `μ` = `K`-structures on the carrier `μ.ord.ToType` in `K` (`SMObject`); arrows = strong maps; eligible = closure points of `{D.t, g}` above `ls K`; `E` from `exists_orderPresentation_of_categoricalUnbounded`, with `CategoricalUnbounded K` from `D`. `DiagramEq` compares two lists by `D.same` inside the presentation `E(ρ)` at every eligible `ρ` above both levels and the length, after canonical charts (`chart`, `push`); for lists bounded at both levels it is `D.same` in the models (`diagramEq_iff_sameD`); `diagram_iso` by Prop 4.3. Saturation `exists_saturation`: a Prop 4.3 automorphism of `E(max μ ν)` moves the base of the witness onto the actual list, then a strong hull of size `μ`. Statement changes: inputs stay `(K) (D) (g)`; the conclusion is now `∃ S W, IsWorkingPackage W ∧ HasPresentations W W.template ∧ (∀ μ hμ, Nonempty (W.Object μ hμ)) ∧ Nonempty S.Vertex ∧ Subsingleton S.Vertex ∧ (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ W.eligible) ∧ ∀ μ ∈ W.eligible, IsClosurePoint {D.t, g} μ`, the hypotheses that Proposition 5.7 consumes. Needed the Definition 5.2 repairs above. Feeds Thm 9.3, Prop 10.2) |
-| `infra_single_model_scheme` | Single-model WorkingScheme | `AEC/Section5/SingleModelScheme.lean` (**done**: `oneVertexShape`, `SMObject`, `SingleModelData`, `SingleModelData.DiagramEq`, `SingleModelData.scheme`; no `sorry`) |
-| `infra_single_model_package` | Single-model package clauses | `AEC/Section5/SingleModelPackage.lean` (**done**: `nonempty_object`, `hasPresentations`, `hasMixedDownward`, `isSaturated`, `satisfiesExhaustion`, `hasChainUnions`, `isWorkingPackage`, `exists_directed_union`; no `sorry`) |
-| `proposition_5_7` | Proposition 5.7 | `AEC/Section5/Results.lean` (**blocked** on `fid_523_natural_term_diagrams` (CASCADE-BLOCKED); proof sorry-free, was done: no `sorryAx`; re-proved Nov 26 with Def 5.2(2) in `IsWorkingPackage` via `infra_57_named_term_presentations`; `exists_named_realization_of_arrow` via `wellOrder_arrow` + `diagram_preserved` in `NamedRealizationExistence.lean`; packaged with `namedWorkingScheme` / `isWorkingPackage_namedWorkingScheme` on `eligibleTail (μ0 ⊔ ℵ₀)`; the named scheme takes `#ι < μ0` and the tail bounds after the Definition 5.2 repairs) |
-| `infra_57_named_term_presentations` | Prop 5.7, presentation clause (Def 5.2(2)) for the named package | [`Results.lean`](AEC/Section5/Results.lean) (**done**, cycle 561: `WorkingScheme.hasTermPresentations_named` in `NamedPresentation.lean`, template `H ↦ F(I0 ⊕ₗ H)` with split labels `TermTemplate.FiniteSupport.withFixedSupport`) |
-| `WorkingScheme.isWorkingPackageCore_withTemplate` | Prop 5.7 proof: replacing the template (withTemplate) keeps the four non-presentation clauses; the named scheme gets template F.withFixedSupport I0 | [`NamedPresentation.lean`](AEC/Section5/NamedPresentation.lean) (**done**, cycle 560) |
-| `TermTemplate.FiniteSupport.withFixedSupport` | Prop 5.7 proof: split labels over J make H ↦ F(J ⊕ₗ H) a finite-support term template (Def 5.2(2) term data for the named template; splitPattern, splitPos_pair) | [`FixedSupportTerms.lean`](AEC/Section5/FixedSupportTerms.lean) (**done**, cycle 559) |
-| `splitRealize_map` | Prop 5.7 proof: split-label realization in F(J ⊕ₗ H) is surjective (splitRealize_surjective) and substitution along H ↪o H' is F(id ⊕ f) (splitRealize_map) | [`FixedSupportTerms.lean`](AEC/Section5/FixedSupportTerms.lean) (**done**, cycle 558) |
-| `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | [`FixedSupportTerms.lean`](AEC/Section5/FixedSupportTerms.lean) (**done**, cycle 557) |
-| `infra_template_fixed_support` | Template F(J+H) | `AEC/Section5/TermTemplate.lean` (**done**: `withFixedSupport`, `sumLexEmbedRight` / `sumLexEmbedLeftIncl`, `fixedSupportArrow`) |
-| `infra_eligible_reclass` | Convention 5.3 tails / Lim | `AEC/Section5/EligibleSubclass.lean` (**done**: `eligibleTail`, `EligibleSubclass.tail` / `lim` / `aboveNamingThreshold`) |
-| `infra_named_working_scheme` | Named WorkingScheme ctor | `AEC/Section5/NamedWorkingScheme.lean` (**done**: `WorkingScheme.IsStructIso` + `namedWorkingScheme` packer; no `sorry`) |
-| `infra_named_working_package` | Named package transfer | `AEC/Section5/NamedPackageTransfer.lean` (**done**: `isWorkingPackage_namedWorkingScheme`; no `sorry`) |
-| `objectOfEmptyChain` | Seed object at eligible level | `AEC/Section5/Results.lean` (**done**: takes `hObj` instead of a `sorry`; `lemma_5_4` gains `hObj`; `infra_69_present_padded`/`infra_69_chart_iso` use `A` itself and no longer call `lemma_5_4`) |
-| `proposition_5_8` | Proposition 5.8 | `AEC/Section5/Results.lean` (**done**: Lean residual via `diagram_iso` + `structural_iso`) |
+### Section 9
 
-### L2 — Section 6 unlock (Lem 6.9 infra board + package)
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `corollary_9_2` | goal | Cor 9.2 | `proposition_9_1` |
+| open | `fid_91_free_products` | fid | fid_91_free_products |  |
+| open | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
+| done | `infra_9_cube_scheme` | infra | CubeScheme API |  |
+| done | `infra_9_projection` | infra | Scheme projection API (Prop 9.1 hypotheses) |  |
+| done | `lemma_9_5` | goal | Lem 9.5 |  |
+| blocked | `lemma_9_7` | goal | Lem 9.7 | `theorem_9_6` |
+| blocked | `proposition_9_1` | goal | Prop 9.1 | `fid_91_free_products`, `theorem_8_6` |
+| blocked | `theorem_9_3` | goal | Thm 9.3 | `corollary_9_2`, `fid_93_def91_iterated`, `proposition_5_6`, `proposition_5_7` |
+| blocked | `theorem_9_6` | goal | Thm 9.6 | `theorem_9_3` |
+| blocked | `theorem_9_8` | goal | Thm 9.8 | `lemma_9_7` |
 
-Waits on Section 5 working package. Lean: later Results import this module.
+### Section 10
 
-| Decl | Title | Location |
-|------|-------|----------|
-| `lemma_6_1` | Lemma 6.1 | `AEC/Section6/Results.lean` (**done**: no `sorryAx`; `WorkingScheme.exists_parameter_orbit_reps` in `ParameterOrbits.lean`: Lemma 4.5 at each vertex over the parameters and the exceptional occurrences (`exists_vertexwise_orbit_reps`), `AssemblesStructIso`, `W.diagram_iso` for the list of length `≤ χ < μ`; tail = eligible levels above `χ` and the threshold of Lemma 4.5. Statement changes: added `[CategoricalUnbounded K]`, `hedge`, `hcat`, `hχ`, `hiso : AssemblesStructIso W b`; `b` and `b + σ < χ` kept; see the paragraph above) |
-| `proposition_6_3` | Proposition 6.3 | `AEC/Section6/Results.lean` (**done**: no `sorryAx`; `exists_layoutTestingFunction` in `LayoutTesting.lean` packages `exists_placedTester` as `TestingFunction layout` with `g.g σ = max σ g0 σ`. Statement repair: dropped `SameGaloisType`/`Tail`/`WorkingScheme` (English placed comparisons; amalgamation is Lem 6.5); inputs `[CategoricalUnbounded K]`, `E`, `D`, `layout`. Softened false `6.1→6.3` and `6.3→6.4`; hard `4.8→6.3`, `4.7→6.3`) |
-| `lemma_6_4` | Lemma 6.4 | `AEC/Section6/Results.lean` (**done**: no `sorryAx`; alias of `proposition_4_9` / `compact_placement`. Statement repair: presentation-level with `hnat`/`hcoh`; dropped bare `WorkingScheme` and unused `b`; `hχ = ls K + σ < χ`. Hard `4.9→6.4`) |
-| `lemma_6_5` | Lemma 6.5 | `AEC/Section6/Results.lean` (**done**: no `sorryAx`; `placedComparisons` in `PlacedComparisons.lean`: `exists_placedComparison` (`exists_boundedDiagramLift`), `placedComparison_unique` (`Placement.LiftsBounded.agreeOn_univ`), `placedComparison_agree_iff_tests` (← `agreeOn_univ_of_tests`, → `Placement.LiftsBounded.same_of_agreeOn`). Statement repair: dropped `SameGaloisType`/`Tail`/`WorkingScheme` and the monotone-only `g`; presentation-level under `ClosedLevel K E D g μ`, with existence, uniqueness over all of `A`, and the testing iff at bounded levels `ρ < μ` with `#β ≤ g σ + ls K`. Hard `4.10→6.5`, `4.8→6.5`, `6.3→6.5`; `6.4→6.5` kept hard) |
-| `theorem_6_6` | Theorem 6.6 | `AEC/Section6/Results.lean` (**done**: no `sorryAx`; packages `ClosedLevel.amalgamation` and `ClosedLevel.tuple_amalgamation_iff`. Statement repair: dropped bare `WorkingScheme`/`SameGaloisType`/unconstrained `g`; presentation-level under `ClosedLevel K E D g μ`. Hard `4.11→6.6`; soft `6.5→6.6`) |
-| `corollary_6_7` | Corollary 6.7 | `AEC/Section6/Results.lean` (**done**: no `sorryAx`; `exists_strong_embedding_into_larger`, `exists_strong_embedding_into_larger_base`, `exists_actual_nu_type` in `LargerLevelRealization.lean`: chart `N ≅ E(Below μ)`, suborder `S` of size `ν` covering the images of `A` and the tuple (`exists_suborder_cover`), `ClosedLevel.exists_tuple_amalgam` at `ν`, then `exists_strong_embedding_over` at `ν` into the chart of `N`. Statement repair: dropped bare `WorkingScheme`/`Tail`/`SystemArrow`; presentation-level under `ClosedLevel` at `ν < μ`, with realization, prescribed tuple (tests `#β ≤ g(#α ⊔ ℵ₀) + ls K` at `ρ < ν`) and actual `ν`-types. Hard `4.11→6.7`; soft `6.6→6.7`) |
-| `infra_55_one_point_cut` | Infra: one-point cut | `AEC/Section5/OrderPatternRealization.lean` (**done**) |
-| `infra_55_enumerate_added` | Infra: enumerate added | `AEC/Section5/OrderPatternRealization.lean` (**done**) |
-| `infra_55_pattern_realize` | Infra: pattern realize | `AEC/Section5/OrderPatternRealization.lean` (**done**: was `order_pattern_realized_over_old`) |
-| `infra_69_present_padded` | Infra: present padded | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_chart_iso` | Infra: chart iso | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_place_type` | Infra: place type | `AEC/Section6/UniformApproximations.lean` (**done**: placement ≤τ on the IsPadded well-ordered skeleton; that skeleton does not fill cuts) |
-| `infra_69_pad_recursion` | Infra: σ⁺ profile recursion | `AEC/Section6/PaddedPlacement.lean` (**done**: `β₀`, `2^β+σ+b`, suprema at limits) |
-| `infra_69_pad_recursion_closed` | Infra: recursion below the level | `AEC/Section6/PaddedPlacement.lean` (**done**: the hypothesis, not a `{D.t,g}`-closure theorem) |
-| `infra_69_pad_exists_closed` | Infra: recursion-closed levels | `AEC/Section6/PaddedPlacement.lean` (**done**: cofinality-`ℵ₀` strong limits above one full recursion) |
-| `infra_69_pad_downset` | Infra: down-set profile code | `AEC/Section6/PaddedPlacement.lean` (**done**: no `leastElt`; equal codes are `SameProfile`) |
-| `infra_69_pad_count` | Infra: down-set profile count | `AEC/Section6/PaddedPlacement.lean` (**done**: at most `2^{\|S\|+σ+b}`) |
-| `infra_69_pad_stage_card` | Infra: σ⁺ stage cardinals | `AEC/Section6/PaddedPlacement.lean` (**done**: stages and their union stay under the recursion) |
-| `infra_69_pad_obstruction` | Infra: padded profile obstruction | `AEC/Section6/PaddedPlacement.lean` (**done**: `σ⁺` first-time events; reuses inert continuation, no-event comparison, event codes, local placement) |
-| `infra_69_place_on_fills` | Infra: place on cut-filling chart | `AEC/Section6/UniformApproximations.lean` (**done**: under `infra_69_pad_recursion_closed`; one `Placement` over the padded chart lifting joints of size at most `max σ τ`) |
-| `infra_69_shared_supports` | Infra: shared supports | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_cut_clusters` | Infra: cut clusters | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_separators` | Infra: separators | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_include_shared` | Infra: include shared | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_anchor_bound` | Infra: anchor bound | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_slot_assignment` | Infra: slot assignment | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_disjoint_regions` | Infra: disjoint regions | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_copy_cluster` | Infra: copy cluster | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_richness_arity` | Infra: richness arity | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_interpret_copies` | Infra: interpret copies | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_choose_supports` | Infra: choose supports | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_whole_block_diff` | Infra: whole-block diff | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_no_internal_hits` | Infra: no internal hits | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_lem61_off_hits` | Infra: Lem 6.1 off hits | `AEC/Section6/UniformApproximations.lean` (**done**: `SameNaturalDiagram` by `lemma_4_6_blockInterchange` on `ChartOffHit` / `CopyInterchange` in `OffHitBlock.lean`. Statement narrowed: the scheme sentence is `OffHitCopyDiagramEq`) |
-| `infra_69_off_hit_diagramEq` | Infra: off-hit DiagramEq | `AEC/Section6/UniformApproximations.lean` (**done**: `OffHitCopyDiagramEq` on `SingleModelData`. `ChartOffHit.readCopy` is the occurrence reading of `movedJoint`; `Placement.Lifts`, `SameNaturalDiagram.same`, and `diagramEq_iff_sameD` give `D(vᵢ, Z) = p↾Z`. Caller supplies `hplaced` and `hread`) |
-| `infra_69_hit_bound` | Infra: hit bound | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_finitary_exceptions` | Infra: finitary exceptions | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_subtuple_uniform` | Infra: subtuple uniform | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_uniformity_bounds` | Infra: uniformity bounds | `AEC/Section6/UniformApproximations.lean` (**done**) |
-| `infra_69_assemble` | Infra: assemble approx seq | `AEC/Section6/UniformApproximations.lean` (**done** under `infra_69_pad_recursion_closed`: `present_padded`, chart equivalence, `place_on_fills`, `support_copy_sequence`) |
-| `infra_69_recursion_tail` | Infra: recursion-closed tail | `AEC/Section6/UniformApproximations.lean` (**done**: eligible levels closed under `{D.t, g}` and under the `σ⁺` profile recursion at every smaller test size) |
-| `infra_69_transfer_tuple` | Infra: push occurrences | `AEC/Section6/UniformApproximations.lean` (**done**: occurrence list along a carrier equivalence) |
-| `infra_69_diagram_transport` | Infra: diagram transport | `AEC/Section6/UniformApproximations.lean` (**done** inside `P.scheme`: carrier equiv → permitted bijective arrow → `DiagramEq`) |
-| `infra_69_transfer_sequence` | Infra: transfer approximation sequence | `AEC/Section6/UniformApproximations.lean` (**retired**, removed from Lean: unused, under-hypothesized, had a `sorry`; not the path to Theorem 6.10) |
-| `lemma_6_9` | Lemma 6.9 | `AEC/Section6/Results.lean` (**done** for `SingleModelData` on `infra_69_recursion_tail`, by `infra_69_assemble`) |
-| `infra_610_move_query` | Infra: move query B→A | `AEC/Section6/StationaryFreeExtension.lean` (**done**: saturate over concat, `diagram_iso` pullback into `A`) |
-| `infra_610_chart_of_B` | Infra: E5a chart of B | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_choose_chi` | Infra: E5a′ power-fixed χ | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_free_root` | Infra: E5a″ empty-good free-root | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_param_freeing_qPres` | Infra: E5b legacy param-freeing q/hnat/hcoh | `AEC/Section6/StationaryFreeExtension.lean` (**done**; retired from support) |
-| `infra_610_majority_qPres` | Infra: E5b majority-valued q/hnat/hcoh/hinr | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_chart_support` | Infra: E5c support package | `AEC/Section6/StationaryFreeExtension.lean` (**done**: majority `qPres`, `χ = seq.τ`) |
-| `infra_610_moved_majority` | Infra: E5d moved majority | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_majority_matches_root` | Infra: E5d′ match majority to placed root | `AEC/Section6/StationaryFreeExtension.lean` (**done**: reflected `eB∘qPres`; `diagram_refl`) |
-| `infra_610_root_majority` | Infra: E5d″ root majority field | `AEC/Section6/StationaryFreeExtension.lean` (**done**: packaging of `moved_majority`) |
-| `infra_610_root_galois` | Infra: E5e placed-root Galois tests | `AEC/Section6/StationaryFreeExtension.lean` (**done**: reflected `eB∘qPres` RHS; majority transport; no Thm 6.6) |
-| `infra_610_chart_prescriptions` | Infra: E5 assembler | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_place_prescriptions` | Infra: E6 Lem 6.4 place prescriptions | `AEC/Section6/StationaryFreeExtension.lean` (**done**: `proposition_4_9` + chart-root `TupleOver` over `B` with `q.ν = μ`) |
-| `infra_610_majority_of_placement` | Infra: majority clause after placement | `AEC/Section6/StationaryFreeExtension.lean` (**done**: packaging of chart-root `hmajority`) |
-| `infra_610_galois_tests_of_placement` | Infra: E7 Galois diagram tests | `AEC/Section6/StationaryFreeExtension.lean` (**done**: unfold chart-root packaging of `data.hgalois`) |
-| `infra_610_majority_prescription` | Infra: E5–E7 assembler | `AEC/Section6/StationaryFreeExtension.lean` (**done**: amalgam `IsFreeLift`) |
-| `infra_610_place_on_B` | Infra: place majority on B | `AEC/Section6/StationaryFreeExtension.lean` (**done**: packaging wrapper of `infra_610_majority_prescription`) |
-| `infra_610_closed_level` | Infra: ClosedLevel for `P.g` | `AEC/Section6/StationaryFreeExtension.lean` (**done**: `ClosedLevel.of_closurePoint P.tester`; `SingleModelData` carries `PlacedTester`) |
-| `infra_610_same_galois` | Infra: SameGaloisType free lift | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_diagramEq_sum_elim_inl` | Infra: Path A DiagramEq head pad | `AEC/Section6/StationaryFreeExtension.lean` (**retired**: no English sentence) |
-| `infra_610_place_z_prop49` | Infra: Prop 4.9 z/hPlace package | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_hPlace_empty` | Infra: empty hPlace z~qPres0 | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_hPlace_full` | Infra: full hPlace joint | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_qPres_matches_empty_joint` | Infra: qPres~empty joint on E(I) | `AEC/Section6/StationaryFreeExtension.lean` (**retired**: no §6.2 sentence; soft-pad) |
-| `infra_610_qPres_inl_matches_empty` | Infra: qPres head ~ empty via hcoh | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_placement_mu_hull` | Infra: μ-hull of chart∪z in E(J) | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_placement_to_B` | Infra: global φ : N → B fixing eB | `AEC/Section6/StationaryFreeExtension.lean` (**retired**: impossible; no §6.2 sentence) |
-| `infra_610_pull_z_to_B` | Infra: pull zN into B | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_transport_joint` | Infra: per-param transport joint into B | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_qPres_empty_joint_on_I` | Infra: empty head + params ~ qPres on E(I) | `AEC/Section6/StationaryFreeExtension.lean` (**retired**: soft-pad; `preserves_atomic`) |
-| `infra_610_qPres_empty_free` | Infra: type-good push realizes qPres on B | `AEC/Section6/StationaryFreeExtension.lean` (**done**: E4 majority uniqueness) |
-| `infra_610_pull_root_agrees_free_ref` | Infra: per-query freeness wrapper | `AEC/Section6/StationaryFreeExtension.lean` (**done**: wrapper of `qPres_empty_free`) |
-| `infra_610_same_head_transfers_joint` | Infra: same head transfers joint | `AEC/Section6/StationaryFreeExtension.lean` (**retired**, removed from Lean: unused and false as stated; had a `sorry`) |
-| `infra_610_placement_saturate_to_B` | Infra: per-query prescription on B | `AEC/Section6/StationaryFreeExtension.lean` (**done**: type-good push) |
-| `infra_610_placement_root_on_B` | Infra: Lem 6.4 placement root on B | `AEC/Section6/StationaryFreeExtension.lean` (**done**: per query) |
-| `infra_610_reflect_joint_eB` | Infra: reflect joint E(I)→B | `AEC/Section6/StationaryFreeExtension.lean` (**done**) |
-| `infra_610_reflected_matches_chartRoot` | Infra: reflected prescription realized on B | `AEC/Section6/StationaryFreeExtension.lean` (**done**: per-query head) |
-| `infra_610_place_z_as_free_lift` | Infra: Galois tests of p vs eB∘qPres | `AEC/Section6/StationaryFreeExtension.lean` (**done**: `hgalois`) |
-| `infra_610_isFreeLift_same_galois` | Infra: IsFreeLift via amalgam | `AEC/Section6/StationaryFreeExtension.lean` (**done**: amalgam + majority transport) |
-| `stationary_free_extension_exists` | Infra: free-lift existence | `AEC/Section6/StationaryFreeExtension.lean` (**done**: amalgam `IsFreeLift`) |
-| `theorem_6_10` | Theorem 6.10 | `AEC/Section6/Results.lean` (**done** for `SingleModelData`) |
-| `lemma_6_11` | Lemma 6.11 | `AEC/Section6/AverageDescentTied.lean` (**done**; no `sorry`. Restated to the full English `ν ≤ μ` with tied conclusion `IsTiedFreeMixed`; `ν = μ` by `infra_611_tied`, `ν < μ` by `infra_611_tied_mixed`. Old degenerate wrapper renamed `lemma_6_11_untied`) |
-| `infra_611_tied` | Lemma 6.11 same level (tied) | `AEC/Section7/TiedLocalCharacter.lean` (**done**; no `sorry`) |
-| `infra_611_tied_mixed` | Lemma 6.11 mixed `ν < μ` (tied) | `AEC/Section6/AverageDescentTied.lean` (**done**; no `sorry`: level-`ν` realization of `q ↾ A`, its mixed tied free lift, Theorem 6.6 at `μ`) |
-| `proposition_6_12` | Proposition 6.12 | `AEC/Section6/ProductTied.lean` (**restated to the full English** with tied products `IsProductTied`/`IsFiniteProductTied`: existence, independence, symmetry, associativity, permutation invariance, projections, base change, across levels; **done** cycle 93, sorry-free: (2)–(7) restated to the actual-μ-type copy form per Cor 6.7 and proved. Old degenerate wrapper renamed `proposition_6_12_untied`) |
-| `infra_612_tied_exists` | Prop 6.12 (1) existence | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_tied_independence` | Prop 6.12 (2) independence | `AEC/Section6/ProductTied.lean` (**done** cycle 93: clause 2 restated to the English actual-μ-type form (Cor 6.7) — any μ-level copies of two products have one Galois type — and proved by `infra_612_tied_indep_copies`; the old common-top form was stronger than the English) |
-| `infra_612_tied_indep_level_joints` | Prop 6.12 (2), joints at A's level, x/y any level | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_tied_indep_copies` | Prop 6.12 (2), mu-level copies of joints at any level | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_galois_trans_cross_level` | Galois transitivity via a mu-level middle, ends above mu | [`GaloisCrossLevel.lean`](AEC/Section6/GaloisCrossLevel.lean) (**blocked**, split cycle 67; statement `infra_612_galois_trans_cross_level_statement` = `infra_612_galois_trans_cross_level_of_base_end` (done) + `infra_612_galois_trans_cross_level_both_off` (open)) |
-| `infra_612_same_galois_left_large` | Thm 6.6 testing criterion, first host at any level | [`GaloisCrossLevel.lean`](AEC/Section6/GaloisCrossLevel.lean) (**done**, cycle 67; sub-presentation `E(I)` of the chart, level-`μ` amalgam, `exists_strong_embedding_over`) |
-| `infra_612_exists_level_copy` | level-`μ` copy of a tuple hosted at any level (direct witness) | [`GaloisCrossLevel.lean`](AEC/Section6/GaloisCrossLevel.lean) (**done**, cycle 67) |
-| `infra_612_galois_trans_cross_level_of_base_end` | Galois transitivity via a mu-level middle, one end at mu | [`GaloisCrossLevel.lean`](AEC/Section6/GaloisCrossLevel.lean) (**done**, cycle 67; `_right_base`, `_left_base`) |
-| `infra_612_galois_trans_cross_level_both_off` | Galois transitivity via a mu-level middle, both ends above mu | board-only (**open**; needs a common top for two large hosts (straightening of arbitrary strong embeddings `E(I) → E(K)`); off-path since cycle 93: `infra_612_tied_independence` now uses the faithful copy form) |
-| `infra_612_tied_indep_same_level` | Prop 6.12 (2) independence, single level | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_tied_symmetry` | Prop 6.12 (3) symmetry | `AEC/Section6/ProductTied.lean` (**done** cycle 93: restated to the actual-μ-type copy form, `infra_612_tied_symm_copies` via `infra_612_tied_symm_core`; at-level case is a corollary) |
-| `infra_612_tied_symm_level_joints` | Prop 6.12 (3) symmetry, joints at A's level | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_tied_assoc` | Prop 6.12 (4) associativity | `AEC/Section6/ProductTied.lean` (**done** cycle 93: restated to the actual-μ-type copy form, `infra_612_tied_assoc_copies` via `infra_612_isProductTied_copy`; at-level case is a corollary) |
-| `infra_612_tied_assoc_level_joints` | Prop 6.12 (4) associativity, products at A's level | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_tied_finite` | Prop 6.12 (5,6) finite products | `AEC/Section6/ProductTied.lean` (**done** cycle 93: restated to the actual-μ-type copy form, partial products μ-types; `infra_612_finiteLevel_copy`) |
-| `infra_612_tied_finite_perm_level` | Prop 6.12 (5) permutation invariance, products at A's level | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_tied_finite_proj_level` | Prop 6.12 (6) projections, products at A's level | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `infra_612_tied_base_change` | Prop 6.12 (7) base change | `AEC/Section6/ProductTied.lean` (**done** cycle 93: restated to the actual-type copy form, `infra_612_tied_base_change_copies` via `infra_612_tiedFreeMixed_copy`) |
-| `infra_612_tied_base_change_level_joints` | Prop 6.12 (7) base change, joints at base levels | `AEC/Section6/ProductTied.lean` (**done**; no `sorry`) |
-| `proposition_6_13` | Proposition 6.13 | `AEC/Section6/LocalCharacterTied.lean` (**done**, honest tied restatement: local character `infra_78_tied_local` and continuity `infra_78_tied_continuity` with `IsTiedFree`; no `sorry`. Old untied wrapper renamed `proposition_6_13_untied` in `Section6/Results.lean`, degenerate) |
-| `infra_78_tiedFree_trans` | Transitivity of tied freeness | `AEC/Section7/TiedLocalCharacter.lean` (**done**; no `sorry`) |
-| `infra_615_terminal` | Infra: terminal fresh strip | `AEC/Section6/FreshStrip.lean` (**done**; demoted from false paper 6.15 close) |
-| `proposition_6_15` | Proposition 6.15 | `AEC/Section6/Results.lean` (**done** for the two-sided strip, `G = P.E`; `FreshStrip.lean`) |
-| `corollary_6_16` | Corollary 6.16 | `AEC/Section6/Results.lean` (**done** for `SingleModelData`: `μ`-indexed approximate retractions; `ApproxRetractionProof.lean`) |
-| `lemma_6_17` | Lemma 6.17 | `AEC/Section6/DescentRetractionTied.lean` (**done**; no `sorry`. Restated to the English with tied conclusion `IsTiedFreeMixed`; proof via mixed Lemma 6.11 `infra_611_tied_mixed` and Corollary 6.7. Old degenerate wrapper renamed `lemma_6_17_untied`) |
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `corollary_10_10` | goal | Cor 10.10 | `theorem_10_9` |
+| open | `fid_105_clause2` | fid | fid_105_clause2 |  |
+| open | `fid_106_freelift` | fid | fid_106_freelift |  |
+| open | `fid_108_clause3` | fid | fid_108_clause3 |  |
+| done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
+| blocked | `lemma_10_1` | goal | Lem 10.1 | `theorem_9_8` |
+| blocked | `lemma_10_4` | goal | Lem 10.4 | `proposition_10_2` |
+| blocked | `lemma_10_8` | goal | Lem 10.8 | `fid_108_clause3`, `proposition_10_7`, `proposition_5_7` |
+| blocked | `proposition_10_2` | goal | Prop 10.2 | `lemma_10_1`, `proposition_5_6` |
+| blocked | `proposition_10_6` | goal | Prop 10.6 | `fid_106_freelift`, `proposition_5_7`, `theorem_10_5` |
+| blocked | `proposition_10_7` | goal | Prop 10.7 | `proposition_10_6` |
+| blocked | `theorem_10_5` | goal | Thm 10.5 | `fid_105_clause2`, `lemma_10_4` |
+| blocked | `theorem_10_9` | goal | Thm 10.9 | `lemma_10_8` |
 
-(`lemma_6_14` is proved, widened to χ-indexed queries plus a fixed `T★`, and is a hard dependency of `proposition_6_15`. `lemma_6_1` is done and stays in the table for its statement changes.)
+### Section 11
 
-### L3 — Section 7 (4 sorry)
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `claim_11_10` | goal | Clm 11.10 | `proposition_11_7` |
+| blocked | `claim_11_11` | goal | Clm 11.11 | `claim_11_10` |
+| blocked | `claim_11_12` | goal | Clm 11.12 | `claim_11_11` |
+| blocked | `claim_11_13` | goal | Clm 11.13 | `claim_11_12` |
+| done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
+| done | `lemma_11_2` | goal | Lem 11.2 |  |
+| done | `lemma_11_4` | goal | Thm 11.4 |  |
+| done | `lemma_11_5` | goal | Thm 11.5 |  |
+| blocked | `proposition_11_6` | goal | Prop 11.6 | `corollary_10_10`, `theorem_10_5` |
+| blocked | `proposition_11_7` | goal | Prop 11.7 | `proposition_11_6` |
+| blocked | `theorem_11_9` | goal | Thm 11.9 | `claim_11_13` |
 
-Lean: imports `AEC.Section6.Results`.
+### Section 12
 
-| Decl | Title | Location |
-|------|-------|----------|
-| `lemma_7_2` | Lemma 7.2 | `AEC/Section7/Results.lean` (**blocked** on `fid_72_mixed_sentence` (CASCADE-BLOCKED); proof sorry-free, was done: Path A `lemma_7_2`; English form `lemma_7_2_tied` via `infra_72_over_B_isolation` under tied-free `u`-marginal) |
-| `proposition_7_3` | Proposition 7.3 | `AEC/Section7/Results.lean` (done: Path A dichotomy green; English uniform shrink `proposition_7_3_uniform` in `BlockRestriction.lean` = `proposition_7_3_uniform_of_block` + `infra_73_block_restriction`) |
-| `proposition_7_5` | Proposition 7.5 | `AEC/Section7/Results.lean` (**blocked** on `proposition_7_3`, `infra_75_product_free_level` (CASCADE-BLOCKED); proof sorry-free, was done: clauses 1–2) |
-| `lemma_7_6` | Lemma 7.6 | `AEC/Section7/Results.lean` (done: Path A push-only green; English arbitrary-fragment form `lemma_7_6_tied` in `TiedDescent.lean`) |
-| `proposition_7_8` | Proposition 7.8 | `AEC/Section7/Results.lean` (**blocked** on `lemma_7_6`, `proposition_7_3` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 67, statement unchanged: `infra_78_closedTail` + `infra_78_marginal_general_level`; no `sorryAx`); cycle 95: restated with the English "more generally" bounded-mark clause (Def 7.7 hypothesis), proved by `infra_78_general` |
-| `theorem_7_9` | Theorem 7.9 | `AEC/Section7/Results.lean` (**blocked** on `proposition_7_8`, `infra_79_primeness_same_level`, `infra_79_existence`, `infra_79_primeness_mixed` (CASCADE-BLOCKED); proof sorry-free, was done; cycle 95: restated to include the English "More generally this holds for a bounded marginal satisfying Definition 7.7" clause (existence + embedding, ambient at any level `ν ≥ μ`), proved by `infra_79_existence_general` and bounded primeness; axioms clean) |
-| `infra_79_existence` | Thm 7.9 existence of an all-dominated realization | [`RetractionPair.lean`](AEC/Section7/RetractionPair.lean) (**blocked** on `infra_79_existence_of_parts` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 72; `infra_79_existence_of_parts` on `infra_79_tail` + `infra_79_retraction_pair`; statement `infra_79_existence_statement` unchanged) |
-| `infra_79_primeness_same_level` | Thm 7.9 embedding into a same-level ambient | [`Theorem79.lean`](AEC/Section7/Theorem79.lean) (**blocked** on `proposition_7_5` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 68; `infra_612_galois_trans_mid_any` + `infra_75_embed`) |
-| `infra_79_primeness_mixed` | Thm 7.9 embedding into an ambient above the level of `X` | [`Theorem79.lean`](AEC/Section7/Theorem79.lean) (**blocked** on `infra_79_primeness_same_level` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 69; level-`μ` copy `N0 → N`, `infra_612_galois_trans_last_base`, `infra_75_embed`) |
-| `infra_612_exists_level_copy_arrow` | level-`μ` copy of a tuple with its arrow into the original host | [`Theorem79.lean`](AEC/Section7/Theorem79.lean) (**done**, cycle 69) |
-| `infra_612_galois_trans_last_base` | Galois transitivity, last host at `μ`, first and middle at any level | [`Theorem79.lean`](AEC/Section7/Theorem79.lean) (**done**, cycle 69) |
-| `infra_79_assemble` | Thm 7.9 from its parts | [`Theorem79.lean`](AEC/Section7/Theorem79.lean) (**done**, cycle 68) |
-| `infra_612_galois_trans_mid_any` | Galois transitivity, ends at `μ`, middle at any level | [`Theorem79.lean`](AEC/Section7/Theorem79.lean) (**done**, cycle 68) |
-| `infra_79_lift_isolate` | Thm 7.9 lift to a closed `λ > ν`, Prop 7.8 there with `θ = ν` | [`Theorem79Existence.lean`](AEC/Section7/Theorem79Existence.lean) (**blocked** on `proposition_7_8` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 70; presentation arrow, `infra_78_tied_free_lift_mixed`, `infra_78_marginal_general_level`) |
-| `infra_79_tiedFreeMixed_right_congr` | mixed tied freeness along a Galois type of the upper tuple | [`Theorem79Existence.lean`](AEC/Section7/Theorem79Existence.lean) (**done**, cycle 70) |
-| `infra_79_descent` | Thm 7.9 descent: isolation over `A` to all-dominated over `A' + b'` | [`Theorem79Existence.lean`](AEC/Section7/Theorem79Existence.lean) (**blocked** on `lemma_7_6` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 70; tied Lemma 6.17 + mixed Lemma 7.6 `infra_78_tied_descent_mixed`) |
-| `infra_79_identify` | Thm 7.9 `φ : X ≅ A'` carrying the marginal of `b'` to `p` | [`Theorem79Existence.lean`](AEC/Section7/Theorem79Existence.lean) (**done**, cycle 70; `infra_78_tied_at_mixed` sequence + `infra_78_marginal_identify_level`) |
-| `infra_79_existence_of_parts` | Thm 7.9 existence clause from tail + retraction pair | [`Theorem79Existence.lean`](AEC/Section7/Theorem79Existence.lean) (**blocked** on `infra_79_lift_isolate`, `infra_79_descent` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 70; tail `infra_78_closedTail ∩ infra_615_closed`) |
-| `infra_79_retraction_pair` | Thm 7.9 level-`ν` pair `A' ≤ U'` closed under `ν` Cor 6.16 retractions | [`RetractionPair.lean`](AEC/Section7/RetractionPair.lean) (**done**, cycle 72; `ν` of the `λ` Cor 6.16 retractions, `ω`-chain of `infra_78_mixed_ls_pair` stages (`Classical.epsilon`), `infra_78_factor_arrow` chain arrows, `infra_78_theta_union` over `ULift ℕ`) |
-| `infra_79_tail` | Thm 7.9 tail: `infra_78_closedTail ∩ infra_615_closed` unbounded | [`Theorem79Existence.lean`](AEC/Section7/Theorem79Existence.lean) (**done**, cycle 71; witness `⨆ n, infra_78_closedTower P κ n` is in both sets by `infra_78_closedTower_sup_mem` (`ClosureLevel.lean`); no `ω`-sup closure assumed) |
-| `lemma_7_11` | Lemma 7.11 | `AEC/Section7/Results.lean` (**blocked** on `theorem_7_9`, `infra_711_successor` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 83; tied statement unchanged since cycle 73, matches the English; proof `infra_711_induction P (infra_711_successor P)`; `#print axioms`: propext, Classical.choice, Quot.sound) |
-| `infra_711_tied_chain` | Def 7.10 tied list-linked chain | [`TiedListChain.lean`](AEC/Section7/TiedListChain.lean) (**done**, cycle 73; `free` = tied `tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr`) |
-| `infra_711_limit` | Lemma 7.11 limit step | [`Lemma711Limit.lean`](AEC/Section7/Lemma711Limit.lean) (**done**, cycle 73b; stages below `j` as a `SameLevelChain` via `Ordinal.enum`, union `M_j`; second clause of the tied Prop 6.13) |
-| `infra_711_successor` | Lemma 7.11 successor step | [`Lemma711Successor.lean`](AEC/Section7/Lemma711Successor.lean) **done** (cycle 83; `infra_711_successor` = `infra_711_successor_of_product` ∘ `infra_711_succ_product`, axioms clean) |
-| `infra_711_succ_assembly` | 7.11 successor from the product over `Mᵢ` | **done** (cycle 80) |
-| `infra_711_succ_product` | 7.11 successor: tied product of `tp(x/Mᵢ)`, `tp(bᵢ/Mᵢ)` | **done** (cycle 83; `infra_711_succ_product` from pair + base change, axioms clean) |
-| `infra_711_succ_pair` | 7.11: `(x, bᵢ)` has tied products with selections below `i` | **done** (cycle 83; `infra_711_succ_pair`, axioms clean) |
-| `infra_711_succ_base_change` | 7.11: products lift freely to `Mᵢ` | **done** (cycle 83; `infra_711_succ_base_change`, axioms clean) |
-| `infra_711_succ_product_glue` | 7.11: product over `Mᵢ` from its parts | **done** (cycle 81) |
-| `infra_75_product_free_level` | Prop 7.5(3) tied, actual coupling, level joints | [`ProductFreeLevel.lean`](AEC/Section7/ProductFreeLevel.lean) (**blocked** on `lemma_7_2`, `infra_75_free_eval_level` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 80: `infra_75_product_free_level`; levels also closed at `infra_75_wide P σ`) |
-| `infra_75_tests_reduction` | Prop 7.5(3) level: testing reduction | [`ProductFreeLevel.lean`](AEC/Section7/ProductFreeLevel.lean) (**done**, cycle 77; `infra_75_tiedFree_of_tests`, `infra_75_product_free_level_of_eval`; bounded tests via `infra_73_differing_test`, no amalgam) |
-| `infra_75_free_eval_level` | Prop 7.5(3) level: free evaluation on bounded tests | **done** (cycle 80: glue of `infra_75_eval_product` + `infra_75_eval_project`) |
-| `infra_75_eval_product` | 7.5(3) (i)-(iii): x has tied product with (b,Z) over X, every bounded test Z | **done** (cycle 80: `infra_75_eval_product` via `infra_75_product_extend`; level-μ amalgam + Lemma 7.2 tied, no large amalgam) |
-| `infra_75_eval_project` | 7.5(3) (iv): symmetry + projection give free evaluation | **done** (cycle 79: `infra_75_eval_project` via `infra_75_eval_one`; symmetry at arity `infra_75_wide P σ`; the level 7.5(3) statements now also assume closure at that arity) |
-| `infra_75_free_eval_glue` | free evaluation from the two steps | **done** (`infra_75_free_eval_of_parts`) |
-| `infra_75_product_free` | Prop 7.5(3) tied: product with `b` + all-dominated `Y` ⇒ `tp(x/Y)` free from `X` | **open**, off-path (cycle 93: closure at `σ` only; the paper clause is `proposition_7_5_product_free`, **done**) |
-| `infra_612_finiteLevel_exists` | Prop 6.12 (5,6) soundness: level-form finite products exist | `AEC/Section6/ProductTied.lean` (**done** cycle 93; soft edge into `proposition_6_12`) |
-| `proposition_7_5_product_free` | Prop 7.5(3), paper clause (tail of sufficiently closed levels) | `AEC/Section7/ProductFreeLevel.lean` (**blocked** on `infra_75_product_free_level` (CASCADE-BLOCKED); proof sorry-free, was done cycle 93) |
-| `infra_711_induction` | Lemma 7.11 induction assembly | [`Lemma711Induction.lean`](AEC/Section7/Lemma711Induction.lean) (**done**, cycle 75; `lemma_7_11` from `infra_711_successor_statement`; first stage via `infra_711_tiedFree_of_bijective`, limit via tied 6.13) |
-| `lemma_7_12` | Lemma 7.12 | `AEC/Section7/Results.lean` (**blocked** on `lemma_7_11`, `lemma_7_12_existence`, `lemma_7_12_uniqueness`, `lemma_7_12_bounded` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 89: sorry-free, axioms propext / Classical.choice / Quot.sound; restated cycle 76 to the tied notions: `ProductIndependentTied`, `TiedListWitnessingChain`) |
-| `lemma_7_12_existence` | Lemma 7.12(1) | done (cycle 87/88): lemma_7_12_existence + lemma_7_12_existence_tail (tail infra_712_levels) |
-| `infra_712_prechain` | 7.12(1) pre-chain construction | **done** (cycle 86; `infra_712_prechain_of_recursion P (infra_712_recursion P)`) |
-| `infra_712_succ` | 7.12(1) successor step | **done** (cycle 85c; `infra_712_succ` via level-wise `infra_79_existence_at` + `infra_79_primeness_same_level`; axioms clean) |
-| `infra_712_limit` | 7.12(1) limit step | **done** (cycle 85d; `infra_712_limit` via `infra_78_chain_union_kappa`; axioms clean) |
-| `infra_712_recursion` | 7.12(1) recursion assembly | [`Lemma712Recursion.lean`](AEC/Section7/Lemma712Recursion.lean) (**blocked** on `infra_712_succ` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 86; strong subsets of `L.host` via the chain engine; factor arrows strong by coherence; axioms clean) |
-| `infra_712_free_marks` | 7.12(1) all marks free | done (cycle 87): AEC/Section7/Lemma712Products.lean |
-| `infra_712_free_step` | 7.12(1) one freeness step | done (cycle 87): AEC/Section7/Lemma712Products.lean |
-| `infra_712_products` | 7.12(1) products of `bᵢ` with earlier marks | done (cycle 87): AEC/Section7/Lemma712Products.lean |
-| `infra_712_products_level` | 7.12: plain finite tied products → level | [`Lemma712Products.lean`](AEC/Section7/Lemma712Products.lean) (**done**, cycle 86; level copies + one-amalgam pullback; axioms clean) |
-| `lemma_7_12_uniqueness` | Lemma 7.12(2) | done (cycle 89): lemma_7_12_of_marks + infra_712u_marks |
-| `lemma_7_12_bounded` | Lemma 7.12(2), bounded individual tuples | **done** (cycle 90, sorry-free; `TupleList.FiniteEach` refactor) |
-| `infra_712b_free_pull` | 7.12(2) bounded: `free_pull_of_lt` | **done** (cycle 90) |
-| `infra_712b_chain_succ` | 7.12(2) bounded: successor step at arity `max(#idx, ℵ₀) < μ` | **done** (cycle 90) |
-| `theorem_7_13` | Theorem 7.13 | `AEC/Section7/Results.lean` (**blocked** on `lemma_7_12`, `infra_713_realize` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 94, sorry-free: lift, continuity, realize; restated cycle 90 to tied notions; Def 7.7 tail ⊆ `infra_78_closedTail` per ruling (a)) |
-| `infra_713_unique_short` | Thm 7.13 (1a), `|δ| ≤ μ` | **done** (cycle 90, `Theorem713.lean`) |
-| `infra_713_unique_long` | Thm 7.13 (1a), `|δ| > μ` | **done** (cycle 91, `infra_713_unique`) |
-| `infra_713_lift` | Thm 7.13 (1b) | **done** (cycle 92: both halves proved) |
-| `infra_713_lift_pi` | Thm 7.13 (1b-i), tied free lift is PI | **done** (cycle 92, `infra_713_lift_pi_permitted`; (1b) now assumes `permitted f`, as the English extension `B ≥ X`) |
-| `infra_713_tiedFree_reindex` | finite projections of tied free lifts | **done** (cycle 92, `TiedFreeProject.lean`) |
-| `infra_713_productTied_congr_joint` | tied product: replace the joint by a same-Galois level joint | **done** (cycle 92, `Theorem713Products.lean`) |
-| `infra_713_tied_exists_level` | tied product exists with a level joint | **done** (cycle 92, `Theorem713Products.lean`) |
-| `infra_713_productTied_base_change` | binary tied product under tied free base change (level) | **done** (cycle 92, `Theorem713Products.lean`) |
-| `infra_713_finite_base_change` | finite level tied product under tied free base change | **done** (cycle 92, `Theorem713Products.lean`) |
-| `infra_713_pi_core` | finite products from tied free factor/selection lifts | **done** (cycle 92, `Theorem713.lean`) |
-| `infra_713_lift_det` | Thm 7.13 (1b-ii), determined by finite data | **done** (cycle 92, `infra_713_lift_det_permitted`) |
-| `infra_713_tiedFree_of_finite` | tied freeness of a bounded PI list from its finite subtuples | **done** (cycle 92, `Theorem713.lean`; toward `infra_713_continuity`) |
-| `infra_713_continuity` | Thm 7.13 (2), tied Def 7.7 | **done** (cycle 93: same-level + higher levels) |
-| `infra_713_finite_continuity_level` | level-wise finite tied continuity from `X₀` | **done** (cycle 93) |
-| `infra_713_continuity_same_level` | Thm 7.13 (2), level `μ' = μ` | **done** (cycle 93) |
-| `infra_713_continuity_up` | Thm 7.13 (2), levels `μ' > μ` (mixed base) | **done** (cycle 93, via `infra_713_continuity_up_of_pi_mixed`) |
-| `infra_713_lift_pi_mixed` | Thm 7.13 (1b) across levels: mixed tied free lift of a PI list is PI | **done** (cycle 93; no cross-level transitivity needed) |
-| `infra_713_productTied_base_change_mixed` / `infra_713_finite_base_change_mixed` / `infra_713_tiedFreeMixed_base_sameGalois` | mixed base change and source transfer | **done** (cycle 93) |
-| `infra_713_tied_move_mixed` | mixed tied move | **done** (cycle 93) |
-| `infra_713_tiedFree_reindex_mixed` | finite projections of mixed tied free lifts | **done** (cycle 93) |
-| `infra_713_realize` | Thm 7.13 (3) | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**blocked** on `infra_713_realize_finite` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 94: finite + infinite cases) |
-| `infra_713_realize_finite` | Thm 7.13 (3), finite list | **done** (cycle 93, via Thm 7.9 at the level) |
-| `infra_713_realize_infinite` | Thm 7.13 (3), infinite list | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94, from `infra_79_general`) |
-| `infra_79_general` | Thm 7.9 general form (bounded marginal with Def 7.7) | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94: `infra_79_existence_at_bounded` + `infra_79_general_primeness`) |
-| `infra_78_general` | Prop 7.8 general form (bounded mark with Def 7.7, `|b| ≤ θ`) | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94: `infra_78_general` from `infra_78_general_of_tail_meet` + `infra_78_def77_tail_meet`) |
-| `infra_78_general_small_cof` | Prop 7.8 general: invariant (5) at limits with `cf δ ≤ |b|` via Def 7.7 | **done** (cycle 93: `infra_78_rc_inv5_all_def77`, `infra_78_limit_inv5_cocone_def77`, `infra_78_matrix_limit_step_def77`, cancellation `infra_78_tiedFree_cancel`, `infra_78_chain_stage_free`, `infra_78_rc_stage_seed`) |
-| `infra_78_general_assembly` | Prop 7.8 general: matrix assembly for bounded marks | **done** (cycle 93: `infra_78_general_assembly_closed`, Def 7.7 at every closed matrix level) |
-| `infra_78_def77_tail_meet` | Def 7.7 tail vs the matrix closure tail | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94; ruling (a): `SatisfiesContinuityTied` requires `T ⊆ infra_78_closedTail P`, English "every sufficiently closed eligible level"; supplied by `infra_713_continuity` with `T = infra_712_levels P`) |
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `lemma_12_3` | goal | Lem 12.3 | `theorem_12_2` |
+| blocked | `lemma_12_5` | goal | Lem 12.5 | `lemma_12_3` |
+| blocked | `lemma_12_6` | goal | Lem 12.6 | `lemma_12_5` |
+| blocked | `theorem_12_2` | goal | Thm 12.2 | `theorem_11_9` |
 
-### L4 — Section 8 (5 sorry)
+### Section 13
 
-Lean: imports `Section5.Results` and `Section6.Results`. Soft paper chain after S7.
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `lemma_13_2` | goal | Thm 13.2 |  |
+| done | `lemma_13_3` | goal | Thm 13.3 |  |
+| done | `lemma_13_4` | goal | Thm 13.4 |  |
+| done | `proposition_13_1` | goal | Thm 13.1 |  |
+| done | `theorem_13_5` | goal | Thm 13.5 |  |
 
-| Decl | Title | Location |
-|------|-------|----------|
-| `lemma_8_2` | Lemma 8.2 | `AEC/Section8/Results.lean:76` (restated to the English, cycle 95) |
-| `infra_82_marked_pair_exists` | Lemma 8.2 (1), Prop 5.6 scheme: every object sits in a marked pair | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**blocked** on `theorem_7_9` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 94) |
-| `infra_82_pair_extend` | Lemma 8.2 (2), Prop 5.6 scheme: base embedding extends to a marked-pair arrow | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**done**, cycle 94: `infra_82_pair_extend_same_level`) |
-| `infra_82_lemma_8_2_single` | Lean `lemma_8_2` statement for `W := P.scheme` | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**blocked** on `infra_82_marked_pair_exists` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 94; `lemma_8_2` itself, over an arbitrary scheme, stays open) |
-| `infra_8_general_calculus` | Sections 6–7 calculus for a general working scheme | `AEC/Section8/Results.lean` (blocked; needed by restated 8.2–8.5) |
-| `infra_81_prescription_iso` | Def 8.1 prescription commutes with isomorphisms | `AEC/Section8/StationaryPrescription.lean` (**done**, cycle 95: `StationaryPrescription.CommutesWithIso` hypothesis predicate) |
-| `infra_82_mixed_reflection` | Lemma 8.2 clause (5), mixed-level reflection | `AEC/Section8/Results.lean` (blocked; both_off for `P.scheme`) |
-| `infra_82_iso_single` | Lemma 8.2 clause (2) pair iso for `P.scheme` | [`PairIsoSingle.lean`](AEC/Section8/PairIsoSingle.lean) (**done**, cycle 95) |
-| `infra_82_pointed_single` | Lemma 8.2 clause (3) pointed iff for `P.scheme` | [`PairPointedSingle.lean`](AEC/Section8/PairPointedSingle.lean) (**done**, cycle 95) |
-| `infra_82_iso_any` | Lemma 8.2(2) for `P.scheme` at every level | [`PairIsoSingle.lean`](AEC/Section8/PairIsoSingle.lean) (**done**, cycle 95) |
-| `infra_83_single_parts` | Lemma 8.3 for `P.scheme`: template, values, same-size arrows, pairs are values | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (**done**, cycle 95) |
-| `infra_83_order_arrows_mixed` | Lemma 8.3(2) cross-level order arrows for `P.scheme` | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (**done**, cycle 95) |
-| `infra_82_pair_extend_mixed` | Cross-level marked-pair extension for `P.scheme` | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (**done**, cycle 95) |
-| `infra_83_lemma_8_3_full_single` | Lemma 8.3 for `P.scheme`, faithful (cycle 101) form `Lemma83Conclusion` | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (open, cycle 101; stated with sorry) |
-| `infra_83_lemma_8_3_weak_single` | Weaker cycle-95 form of Lemma 8.3 for `P.scheme` (vertexwise isos only) | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (**done**, cycle 95; weaker than the English) |
-| `infra_83_lemma_8_3_single` | Lean `lemma_8_3` statement for `W := P.scheme` | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**blocked** on `infra_82_marked_pair_exists` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 94, categoricity; `lemma_8_3` itself stays open) |
-| `infra_85_lemma_8_5_single` | Lean `lemma_8_5` statement for `W := P.scheme` | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**done**, cycle 94, categoricity + pair extension; audit: Lean 8.5 lacks the chain/union clause, restatement needed) |
-| `infra_82_orbit_preservation_single` | Lemma 8.2(4) for `P.scheme`: same-level arrows preserve pair orbits (under Def 8.1 `CommutesWithIso` + `TiedAlong`) | [`TiedAlong.lean`](AEC/Section8/TiedAlong.lean) (**done**, cycle 97) |
-| `infra_82_orbit_criterion_single` | Lemma 8.2(4) reduction for `P.scheme`: base automorphism criterion | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_mark_type_auto_single` | Lemma 8.2(4) for `P.scheme`: base automorphisms keep tp(b/X) | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_base_homogeneity_single` | Lemma 8.2(4) for `P.scheme`: bounded diagram homogeneity in the base | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_marked_arrow_ext_single` | Lemma 8.2(4) for `P.scheme`: marked arrows extend tp(b,t/X) | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_orbit_diagram_single` | Lemma 8.2(4) for `P.scheme`: diagram transport | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_orbit_base_auto_single` | Lemma 8.2(4) for `P.scheme`: the base automorphism | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_orbit_preservation_of_tied_single` | Lemma 8.2(4) for `P.scheme` given tied mark freeness (tail `infra_615_closed`) | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_base_homogeneity_cross_single` | Lemma 8.2(5) for `P.scheme`: homogeneity between two bases | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_orbit_diagram_cross_single` | Lemma 8.2(5) for `P.scheme`: diagram transport between two pairs | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_comparison_single` | Lemma 8.2(5) for `P.scheme`: comparisons preserved and reflected | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_mark_type_iso_single` | Lemma 8.2(5) for `P.scheme`: base isomorphisms carry the mark type | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_72_ext_align_mixed` | Lemma 7.2 mixed, step (b): `hExt` alignment across levels | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
-| `infra_72_tied_move_mixed` | Lemma 7.2 mixed: tied moves across levels | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
-| `infra_72_tied_unique_mixed` | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
-| `infra_72_tiedFreeMixed_of_sameGalois` | Lemma 7.2 mixed, step (d): mixed tied freeness transfers along equal types over `B` | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 96) |
-| `infra_72_marginal_over_A_mixed` | Lemma 7.2 mixed, step (a): same `u`-marginal over `A` (bounds at `A`'s level only) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
-| `infra_72_level_hull` | Level-`ν` hull between `A` and `B` containing a small list (for the mixed `tied_answer`) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
-| `infra_72_tiedFree_restrict_factor` | Mixed tied freeness restricts to a level-`ν` factor `A → B₀ → B` | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
-| `infra_72_tied_of_isolated_mixed` | Lemma 7.2 mixed tied step (bounds at `A`'s level only) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
-| `infra_72_mixed_level_closed` | Lemma 7.2 mixed clause 2 with `B`'s level recursion closed (only extra hypothesis since cycle 98; helper for 8.2(5); English-exact form stays open) | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 97) |
-| `infra_82_mark_tied_along_mixed` | Tied freeness of the mark along marked arrows, mixed levels | [`TiedAlong.lean`](AEC/Section8/TiedAlong.lean) (**done**, cycle 98) |
-| `infra_82_mark_positional_mixed` | Marked arrows' mark maps are positional up to type (mixed levels; input to 8.2(5)) | [`TiedAlong.lean`](AEC/Section8/TiedAlong.lean) (**done**, cycle 98) |
-| `infra_72_tied_unique_mixed_rec` | Mixed tied move/uniqueness from recursion closure at the base level | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (**done**, cycle 98) |
-| `infra_82_mark_transport_cross_single` | Mark transport between pairs at a larger level (with `infra_82_markedComp`) | [`ComparisonSingle.lean`](AEC/Section8/ComparisonSingle.lean) (**done**, cycle 98) |
-| `infra_82_comparison_preservation_single` | Lemma 8.2(5) for P.scheme, preservation direction | [`ComparisonSingle.lean`](AEC/Section8/ComparisonSingle.lean) (**done**, cycle 98) |
-| `infra_82_mark_reflect_single` | Lemma 8.2(5) reflection: mark marginal transported to the small level | [`ComparisonSingle.lean`](AEC/Section8/ComparisonSingle.lean) (**done**, cycle 98) |
-| `infra_82_reflect_small_realization` | 8.2(5) reflection: realize the transported approximation list inside the small base | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_reflect_type_transport` | 8.2(5) reflection: small isomorphism transports the joint type | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_saturate_inside` | Saturation realized inside the object (8.2(5) reflection) | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_isolated_fixing_iso` | Isolated types invariant under base self-arrows fixing the fragment | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_reflect_realize_single` | 8.2(5) reflection core: large-base lists realized in the small pair with the same joint diagram | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_comparison_reflection_single` | 8.2(5) reflection for P.scheme (N-orbit equality implies M-orbit equality) | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_diagram_iso_cross` | Cross-system diagram_iso at equal levels (bijective permitted iso matching lists) | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_82_diag_eq_transfer` | Equal entries transfer along DiagramEq at equal levels | [`ReflectSingle.lean`](AEC/Section8/ReflectSingle.lean) (**done**, cycle 99) |
-| `infra_84_joint_C_extension_single` | Lemma 8.4 (P.scheme): joint tests with a fixed bounded U-part extend in the C-part | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (**done**, cycle 99) |
-| `infra_84_U_part_bound` | Lemma 8.4 (P.scheme): uniform bound on the U-part of joint tests (natural layout (8)) | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (open, cycle 99) |
-| `infra_84_testing_of_common_base` | Lemma 8.4 (P.scheme): joint testing through a common generated object D | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (**done**, cycle 99) |
-| `infra_84_layout_amalgam` | Lemma 8.4 (P.scheme): natural layout (8), common object of U and C in T, T' | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (open, cycle 99) |
-| `infra_84_layout_diagrams_of_type` | Layout (8), diagram level: equal types over C give equal bounded joint diagrams | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_layout_diagrams_single` | Layout (8) for Lemma 8.4: bounded joint diagrams of U (with mark) and C agree in T, T' | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_strip_realize_single` | Cor 6.7 strip step for Lemma 8.4 (diagram level): A_{H'} realized inside C over A | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_two_segment_tester` | Prop 6.3 for the two-segment layout (8): template-only placed testing bound | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_two_segment_placement` | Lemma 6.4 over the two-segment layout (8) | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_layout_one_ambient` | Layout (8): equal layout diagrams move T' comparisons into one ambient | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_local_realization_single` | Layout (8): bounded tests realized locally at level nu over A | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_two_segment_witness` | Layout (8): small placed witness split into U-part and A_{H'}-part | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_layout_type_determined` | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_two_segment_placed_comparison` | Lemma 6.5 over the two-segment layout (8) | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_layout_testing_presented` | Layout (8): testing over the presented two-segment layout (template-only bound) | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_closedLevel_single` | Eligible levels of P are closed levels of its presentation data | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_same_relevel_single` | Change of bound for D.same at an eligible size | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_layout_testing_single_presented` | Layout (8) testing for P over the presented two-segment layout (SameD form) | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_scheme_diagramEq_iff_sameD` | Bridge: P.scheme diagrams are canonical-bound D-diagrams | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_local_realization_sameD` | Layout (8): bounded test in T as a D-diagram at level nu over A | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_object_testing_single` | Layout (8) testing over a level-nu base object via a two-segment chart | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_sameD_of_eq` | Pointwise rewriting in D-diagram equality | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_object_witness_single` | Layout (8): small witness of a disagreement over a level-nu base | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_U_tests_single` | Lemma 8.4 (P.scheme): tests from U alone, uniform bound (C-free part) | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_U_tests_single'` | Lemma 8.4 (P.scheme): U-only tests, uniform bound, chart discharged | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_testing_of_small_common_base` | Lemma 8.4 (P.scheme): joint testing through a common generated base at level nu | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_UA_tests_single` | Lemma 8.4 (P.scheme): joint tests with C-part in A, uniform bound | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
-| `infra_84_term_generation_single` | Lemma 8.4 (P.scheme): bounded lists are term values over bounded generator positions | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_transfer_of_agreeOn` | Lemma 8.4 (P.scheme): agreement on generators transfers to term parameters | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_agreeOn_of_generator_tests` | Lemma 8.4 (P.scheme): generator tests give placed agreement on the generators | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_transfer_of_agreeOn_values` | Lemma 8.4 (P.scheme): agreement on S transfers to parameters in E(S) | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_generator_transfer_iff` | Lemma 8.4 (P.scheme): bounded generator tests iff all tests over the generated sub-presentation | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_range_map_subset` | Order presentations: images of E(A) lie in the generated sub-presentation | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_two_segment_generated` | Lemma 8.4 (P.scheme): both segments lie in the jointly generated sub-presentation | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_pair_bounded_generation` | Lemma 8.4 (P.scheme): bounded generation in the two-segment presentation | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_pair_generator_tests_agree` | Lemma 8.4 (P.scheme): bounded generator tests over the segments give full placed agreement | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_83_template_presents_pair` | Lemma 8.3 audit: F^b(I) must present the marked pair itself (edge/mark-compatible isos) | [`Results.lean`](AEC/Section8/Results.lean) (**done**, cycle 101: restated as `Lemma83Conclusion`) |
-| `infra_84_mixed_tests_of_amalgam` | Lemma 8.4 (P.scheme): mixed-term tests from a common amalgam over the pair | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_agree_of_amalgam` | Lemma 8.4 (P.scheme): placed agreement from a common amalgam over the pair | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_tests_of_sameGaloisType` | Lemma 8.4: equal Galois types give all bounded tests over the base | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_layout_tests_determined` | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_layout_agree_single` | Lemma 8.4 (P.scheme): layout extensions have the same placed comparison over the presented pair | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_layout_agree_presented` | Lemma 8.4 (P.scheme): two-segment chart of the layout object with placed agreement | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_segment_chart_of_diagramEq` | Lemma 8.4 (P.scheme): segment-compatible chart from a diagram condition | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (**done**, cycle 101) |
-| `infra_84_segment_model_homogeneity` | Lemma 8.4 (P.scheme): small submodel copies in a level-mu object have the same diagram | [`TermGen84Single.lean`](AEC/Section8/TermGen84Single.lean) (open, off-path: rerouted via faithful 8.3 clause (2), cycle 101) |
-| `infra_83_clause3_single` | Lemma 8.3 (P.scheme): faithful clause (3) for any values of the right levels | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (**done**, cycle 101) |
-| `infra_83_samples` | Lemma 8.3 proof (P.scheme): samples X = F(J) <= Y ~ F(Z) inside L = F(J+W) | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (**done**, cycle 102) |
-| `infra_83_hull_extraction` | Lemma 8.3 proof (P.scheme): homogeneous finite hulls give the pair template F^b | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (open, cycle 101) |
-| `infra_83_template_strong` | Lemma 8.3 proof (P.scheme): template values and order maps are componentwise strong | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_bounded_arity_free` | Lemma 8.3 proof (P.scheme): bounded-arity mark realizes p and free extension (7) | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (open, cycle 101) |
-| `infra_83_all_dominated` | Lemma 8.3 proof (P.scheme): template values are all-dominated | [`Lemma83Single.lean`](AEC/Section8/Lemma83Single.lean) (open, cycle 101) |
-| `infra_83_marked_pair_transport` | Lemma 8.3 proof (P.scheme): marked pairs invariant under an onto arrow of the upper object (realizes + all-domination) | [`MarkedPairTransport.lean`](AEC/Section8/MarkedPairTransport.lean) (**done**, cycle 109) |
-| `infra_83_marked_sub_pair` | Lemma 8.3 proof (P.scheme): sub-pairs of marked pairs containing the mark are marked (realizes + all-dominated) | [`MarkedPairTransport.lean`](AEC/Section8/MarkedPairTransport.lean) (**done**, cycle 109) |
-| `infra_83_conclusion_of_marked_values` | Lemma 8.3 proof (P.scheme): faithful conclusion from a pair template whose values are marked pairs (clauses (1)-(3), realEq) | [`Lemma83Assembly.lean`](AEC/Section8/Lemma83Assembly.lean) (**done**, cycle 109) |
-| `infra_83_dominated_of_realizes_onto` | Lemma 8.3 proof (P.scheme): realizing mark + onto prime arrow over X gives all-domination | [`MarkedPairTransport.lean`](AEC/Section8/MarkedPairTransport.lean) (**done**, cycle 109) |
-| `infra_83_realizes_descend` | Lemma 8.3 proof (P.scheme): realizing the prescribed type descends along pair arrows, across levels | [`MarkedPairTransport.lean`](AEC/Section8/MarkedPairTransport.lean) (**done**, cycle 109) |
-| `infra_83_values_realize_down` | Lemma 8.3 proof (P.scheme): realizing p propagates down the pair template along order embeddings | [`Lemma83Assembly.lean`](AEC/Section8/Lemma83Assembly.lean) (**done**, cycle 109) |
-| `infra_83_conclusion_of_realizing_onto_values` | Lemma 8.3 proof (P.scheme): faithful conclusion from template values that realize p and have onto prime arrows | [`Lemma83Assembly.lean`](AEC/Section8/Lemma83Assembly.lean) (**done**, cycle 109) |
-| `infra_83_values_realize_of_cofinal` | Lemma 8.3 proof (P.scheme): values realize p everywhere once they do on a cofinal class of levels | [`Lemma83Assembly.lean`](AEC/Section8/Lemma83Assembly.lean) (**done**, cycle 109) |
-| `infra_83_full_single_reduction` | Lemma 8.3 (P.scheme): faithful conclusion for the constructed template reduced to (R) realizing + (O) onto prime arrows | [`Lemma83Assembly.lean`](AEC/Section8/Lemma83Assembly.lean) (**done**, cycle 109) |
-| `infra_83_isolation_descend_pair` | Lemma 8.3 proof (P.scheme): Lemma 7.6 applied to (7) along pair arrows — isolation and all-domination descend | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 110) |
-| `infra_83_dominated_of_retraction_pair` | Lemma 8.3 proof (P.scheme): (7) via Lemma 6.17 retractions + Lemma 7.6 gives all-domination along a pair arrow | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 110) |
-| `infra_83_dominated_of_retraction_pair_mixed` | Lemma 8.3 proof (P.scheme): cross-level all-domination from a retraction-carrying arrow into a larger all-dominated pair | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 110) |
-| `infra_83_marked_of_sample_arrow` | Lemma 8.3 proof (P.scheme): pair with retraction-carrying arrow into a marked sample is marked | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 110) |
-| `infra_83_conclusion_of_marked_values_idx` | Lemma 8.3 assembly with per-value mark indexing | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 111) |
-| `infra_83_full_single_of_sample_arrows` | Lemma 8.3 (P.scheme) ⟸ retraction-carrying arrows from template values into marked samples | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 111) |
-| `infra_83_retraction_subfamily` | ν-sized sub-families of a Cor 6.16 retraction family | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 112) |
-| `infra_83_full_single_of_sample_families` | Lemma 8.3 (P.scheme) ⟸ arrows into marked samples with ≥ #I good Cor 6.16 retractions | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 112) |
-| `infra_83_good_of_ret_eval` | good retraction indices from the sample's retraction evaluation | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 113) |
-| `infra_83_full_single_of_ret_evals` | Lemma 8.3 (P.scheme) ⟸ arrows into ret-expanded samples with ≥ #I good evaluation indices | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 113) |
-| `infra_83_pair_limit_desc` | compatible piece embeddings of a template pair into a sample pair extend to the EM values | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 114) |
-| `infra_83_hull_mk_realize` | term-hull elements are terms in the generators | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 115) |
-| `infra_83_hull_emb_ext` | hull embeddings are determined by the generators | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 115) |
-| `infra_83_hull_match_compat` | partial matches of hull pieces into a sample are compatible | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 116) |
-| `infra_83_orderEmbOfFin_placeSucc` | position maps of supports commute with enumerations | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 117) |
-| `infra_83_bundleOf_placeSucc` | sample bundles agree along support position maps | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 117) |
-| `infra_83_piece_matches` | compatible partial matches of template pieces into a homogeneous sample | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 118) |
-| `infra_83_piece_matches_tp` | compatible template-piece matches from bundle families with template colors | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 119) |
-| `infra_83_bundleOf_orderMap` | bundles along an order embedding | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 119) |
-| `infra_83_sample_tp_orderMap` | homogeneous samples along `I ↪o S.α` have the template colors | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 119) |
-| `infra_83_limit_into_sample` | the bundled-piece EM value `F(I)` embeds strongly into a homogeneous sample | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 120) |
-| `infra_83_pair_into_sample` | the template pair `F_X(I) ≤ F_Y(I)` maps strongly into a homogeneous sample | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 121) |
-| `infra_83_pair_into_sample_along` | template pair of `I` into a homogeneous sample along `I ↪o S.α` | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 122) |
-| `infra_83_subLang_limit_into_sample` | sublanguage template value of `I` into the `L₀`-reduct of a homogeneous sample | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 123) |
-| `infra_83_mix_hullVal_match` | sample matches of the sublanguage X/Y pieces commute with the mixed sort map | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 124) |
-| `infra_83_mix_pair_into_sample` | the mixed sublanguage template pair `X_I ≤ Y_I` maps strongly into a homogeneous sample | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 125) |
-| `infra_83_mix_pair_into_sample_along` | mixed template pair into a homogeneous sample along `I ↪o S.α` | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 126) |
-| `infra_83_wellOrder_into_saturated` | well-orders of size `< κ` embed into `κ`-order-saturated orders | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 127) |
-| `infra_83_mix_pair_into_saturated_sample` | mixed template pair of a small well-order into an order-saturated homogeneous sample | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 128) |
-| `infra_83_good_of_closure` | good evaluation indices from closure of Y_I under ret and the sort intersection Y_I ∩ X = X_I | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 129) |
-| `infra_83_piece_matches_bounded` | bounded-arity compatible matches of template pieces into a sample homogeneous through n | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 130) |
-| `infra_83_piece_matches_bounded_along` | Bounded-width pieces along an arbitrary order map e : D -> S.alpha into a sample homogeneous only through arity n: pieces on supports of size <= n embed compatibly, generators to moved bundles (with infra_83_sample_tp_orderMap_bounded) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 174) |
-| `infra_83_sgt_of_piece_arrow` | Galois-type match from an arrow of a piece: a sub-object Y_u of Y_I over X_I containing the tuple d, with h : Y_u -> U over toA, gives tp(j(d)/X_I) = tp(h(d)/A)|toA (Galois transitivity at the base level); no arrow of Y_I | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 175) |
-| `infra_83_marked_of_piece_arrows` | Marked from piece arrows: per bounded c, a piece Y_u of Y' over X' holding a preimage d of (b,c), h : Y_u -> N.Y over toA carrying the mark part to N.b o tau, and >= nu Cor 6.16 indices with retraction images of h(d) in toA[X'] (Galois match via infra_83_sgt_of_piece_arrow) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 176) |
-| `infra_83_tuple_count_of_piece_count` | Count clause for one tuple from a piece-level count: nu retractions sending h[Y_u] into toA[X'] send h(d) into toA[X'] for every tuple d of Y_u (bridges infra_83_retained_of_match_ret to marked_of_piece_arrows) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 178) |
-| `infra_83_sample_X_embedding` | In a sample-like structure (g : N = F(Jp), X = g^-1 F(emb)[F(J)]), every order embedding e : J0 -> J gives a tau-embedding F(J0) -> N with image in X (g o phi = F(emb) o F(e)); g is a tau-isomorphism (infra_83_sample_tauEquiv) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 179) |
-| `infra_83_sample_pair_square` | Pair square into a sample-like structure along order maps: e0 : J0 -> J, e : Z0 -> Jp, i0 : J0 -> Z0 with e0;emb = i0;e give tau-embeddings phiX : F(J0) -> N (into X), phiY : F(Z0) -> N with phiY o F(i0) = phiX | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 180) |
-| `infra_83_square_extension` | Order maps for the pair square by saturation: a strictly increasing partial map on matched positions D (containing i0[J0], agreeing with emb o e0) extends to e : Z0 -> Jp with e0;emb = i0;e when Jp is kappa-order-saturated and #Z0 < kappa | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 181) |
-| `infra_83_eX_bijective` | In ret-sample data the X-identification eX : F(J) -> X is bijective (surjective + F o incl o eX = F(emb) injective) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 182) |
-| `infra_83_ret_sample_tau` | RetSampleLike strengthened: eX a strong (bijective) tau-embedding F(J) -> X and F a strong tau-embedding Y -> F(Jp); re-verified on the real samples (infra_83_pairMS3_coherent_colors); exposed by infra_83_ret_sample_tau | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 183) |
-| `infra_83_sample_toA` | Carrier map of toA: for e0 : J0 -> J, eX o F(e0) : F(J0) -> X of a ret-sample is a strong tau-embedding with F(incl(phi x)) = F(emb)(F(e0) x) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 184) |
-| `infra_83_toA_arrow` | toA as a scheme arrow: a template-side base X' identified with F(J0) by a strong tau-embedding psi and an order map e0 : J0 -> J into a ret-sample give SystemArrow toA : X' -> M.X with F(incl(toA x)) = F(emb)(F(e0)(psi x)) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 185) |
-| `infra_83_piece_arrow_factor` | Piece arrow h by factoring: a strong tau-embedding gY : Y_u -> F(Jp) with image in F[M.Y] factors as F o h for a scheme arrow h : Y_u -> M.Y (strongness by AEC coherence) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 186) |
-| `infra_83_square_of_F` | The pair square inclu;h = toA;incl as scheme arrows from the F(Jp) readings F(h(inclu x)) = F(incl(toA x)) (F injective); supplies hh of infra_83_sgt_of_piece_arrow | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 187) |
-| `infra_83_piece_match_arrows` | Arrow part of one bounded-list match: with X' = F(J0) via strong psi, e0 : J0 -> J, and a piece Y_u >= X' mapping strongly into F(Jp) inside F[M.Y] and agreeing on X' with F(emb) o F(e0) o psi, there are scheme arrows toA : X' -> M.X, h : Y_u -> M.Y forming the pair square with F o h = gY | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 188) |
-| `infra_83_piece_count` | Count clause of one bounded-list match: for a piece X' <= Y_u with toA, h into a ret-sample forming the pair square, an L0-embedding of Y_u reading F o h with ret = eval, and the sort intersection on the piece, at least nu = |X'| Cor 6.16 indices send h(d) into toA[X'] for every tuple d | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 189) |
-| `infra_83_mark_clause` | Mark clause of one bounded-list match: if h reads the template mark positions as the sample mark values (F(h(m k)) = F(markY M k)), then with the sample's position identification tau, h carries the mark part to M.b o tau | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 190) |
-| `infra_83_one_match_of_piece` | One bounded-list match assembled from template-side piece data: from ret-sample data and a piece X' <= Y_u with strong psi : X' -> F(J0), strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing on X', an L0 reading of gY, the sort intersection and mark positions read as markY, get toA, h, tau with the square, mark and count clauses | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 191) |
-| `infra_83_one_match_of_retSample` | One bounded-list match into any admitted ret-sample: RetSampleLike N supplies M (aleph0 <= mu), J <-o Jp, strong F, a Cor 6.16 family R and the ret evaluation G read through g, such that template-side piece data over it give toA, h, tau with square, mark and count clauses | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 192) |
-| `infra_83_marked_of_piece_data` | Marked from template-side piece data: as marked_of_piece_arrows (bIdx = Fin n) with the per-c input being template piece data (psi, e0, piece Yu with strong gY inside F[N.Y], L0 reading with ret as G, sort intersection, marks read as markY) into ret-sample data at a closed level >= nu | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 193) |
-| `infra_83_full_single_of_piece_data` | Lemma 8.3 (P.scheme) reduced to template-side piece data: Lemma83Conclusion holds once every (I, bounded c) has piece data X_I <= Y_u <= Y_I (strong psi, strong gY into ret-sample data inside F[N.Y], L0 reading with ret, sort intersection, mark reading) at a closed level >= #I | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 194) |
-| `infra_83_piece_meet` | Sort intersection on a template piece from its X-sort reading: if gY[Y_u] meets the X-copy F(emb)[F(J)] only inside gY[X'], then gY x' = F(incl z) forces x' in X' (the hmeet clause of the piece data) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 195) |
-| `infra_83_L0_reading_transport` | L0 reading of a piece by transport: a pair-language embedding mN of the piece into a sample N and the identification g : N = F(Jp) give the induced structure on F(Jp), the L-embedding g o mN, and r read as g(r(g^-1 a, g^-1 b)) (the mY/ret clauses of the piece data) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 196) |
-| `infra_83_piece_mark_reading` | Mark reading of a piece from mark constants: if template marks are constants of the piece, mN embeds the piece into the sample, the sample reads the constants through g as F(markY M k), and gY = g o mN, then gY (m k) = F(markY M k) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 197) |
-| `infra_83_tau_embedding_of_reading` | tau-embedding gY of a piece from its pair-language match: if the piece's L-structure reducts along phi to its L'-structure and g carries the phi-reduct of the sample to B, then g o mN is an L'-embedding | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 198) |
-| `infra_83_hull_image_closed` | Image of a hull piece stays in a closed set: if every element of the piece is a term in generators v, mN is an L-embedding, and T is closed under L-functions and contains mN(v i), then mN[A] is inside T (the range clause gY x in F[M.Y] from the Y-copy closure) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 199) |
-| `infra_83_gY_strong_of_FZ` | Strongness of gY from a Y_H = F(Z_H) identification: if the piece is identified with F(Z0) by a strong psiY and gY = F(eZ) o psiY for an order embedding eZ, then gY is strong | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 200) |
-| `infra_83_piece_XH_of_chart` | X-sort reading of a piece from its chart: if gY[Y_u] meets the X-copy W exactly in the chart copy C and C lies in gY[X'], then every point of gY[Y_u] in W comes from X' (hXH of piece_meet) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 201) |
-| `infra_83_piece_clauses_of_match` | Piece clauses from one pair-language match of the piece: from mN into a sample (tau-reduct respected by g), g o mN = F(eZ) o psiY with psiY strong, hull generators landing in the F[M.Y] preimage (L-closed), and the X-chart copy lying in g(mN[X']), get the strong tau-embedding gY = g o mN inside F[M.Y] with the sort intersection and the L-reading with ret transported | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 202) |
-| `infra_83_expansion_transport` | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 203) |
-| `infra_83_piece_object` | Template piece between X' and Y' holding a small set: for incl' : X' -> Y' at level nu and at most nu points s of Y', a scheme object Y_u at level nu with inclu : X' -> Y_u, j : Y_u -> Y', inclu ; j = incl', j[Y_u] containing every s i (LS at exact cardinality, coherence) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 204) |
-| `infra_83_piece_with_tuple` | Template piece holding a preimage of a small tuple: for incl' : X' -> Y' and at most nu occurrences w of Y' (e.g. seqJoint b c), a piece X' <= Y_u <= Y' and a tuple d of Y_u with j(d) = w | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 205) |
-| `infra_83_mark_positions` | Mark positions of a piece tuple: every tuple d of a one-vertex piece indexed by Fin n + cIdx has d (inl a) = <*, m a> with m k := (d (inl k)).2 (hdm of the piece data) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 206) |
-| `infra_83_piece_for_list` | Piece, preimage and mark positions for one bounded list: for incl' : X' -> Y', a mark b indexed by Fin n and a bounded c, a piece X' <= Y_u <= Y', a preimage d of (b, c) and mark positions m with d (inl a) = <*, m a> (hj, hjd, hdm of the piece data) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 210) |
-| `infra_83_dominated_of_local_arrows` | All-domination from per-list arrows into isolating pairs: if for every bounded c an arrow h_c : Y -> Y'_c makes tp(h_c(b), h_c(c)/X) isolated relative to h_c(b) over the pushed inclusion, then Y is all-dominated over X + b (local form of dominated_pull for arity removal) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 207) |
-| `infra_83_dominated_of_piece_isolation` | All-domination from isolation on pieces: if for every bounded c a piece X <= Y_u <= Y holds a preimage d of (b, c) with tp(d/X) in Y_u isolated relative to its b-part, then Y is all-dominated over X + b (relIso_push along j) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 208) |
-| `infra_83_marked_of_pieces` | Marked from pieces: X <= Y with mark b is marked once a piece X <= Y0 <= Y holding a preimage of b realizes the prescribed type there (realizes_push) and every bounded c has a piece holding a preimage of (b, c) with relatively isolated type | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 209) |
-| `infra_83_realizes_piece_iff` | Prescribed-type clause is local to pieces: for a piece X <= Y0 <= Y holding a preimage b0 of the mark b, b realizes the prescribed type over X in Y iff b0 does in Y0 (realizes_push / realizes_pull) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 211) |
-| `infra_83_relIso_piece_iff` | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 212) |
-| `infra_83_dominated_iff_pieces` | All-domination checked on pieces: Y is all-dominated over X + b iff for every bounded c and every piece X <= Y_u <= Y holding a preimage d of (b, c), tp(d/X) in Y_u is isolated relative to its b-part (pieces exist by piece_with_tuple) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 213) |
-| `infra_83_marked_iff_pieces` | Marked pairs checked on one piece holding the mark: (X <= Y, b) is marked iff b0 realizes the prescribed type in a piece Y0 holding it and every bounded (b, c) type is isolated on every piece holding a preimage | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 214) |
-| `infra_83_full_single_of_pieces` | Lemma 8.3 (P.scheme) reduced to realization plus isolation on pieces: Lemma83Conclusion holds once, at every closed-tail well-order I, the template mark realizes the prescribed type and every bounded (mk_I, c) type is isolated on some piece X_I <= Y_u <= Y_I holding a preimage | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 215) |
-| `infra_83_retSample_Y_link` | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 216) |
-| `infra_83_piece_of_suborder` | A piece Y_u = F(Z_u) from a sub-order: if Y' is identified with F(Z) by a tau-iso phi, sZ : Z0 <-o Z with |F(Z0)| = nu, and phi o incl' lands in F(sZ)[F(Z0)], then there is a piece X' <= Y_u <= Y' with a strong psiY : Y_u -> F(Z0) and phi o j = F(sZ) o psiY | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 217) |
-| `infra_83_dominated_of_primeness` | Arity removal reduced to constructive primeness: on the Theorem 7.9 tail, Y is all-dominated over X + b (finite b) once Y maps over X onto b' into every all-dominated V over X + b' with tp(b'/X) = tp(b/X) (Theorem 7.9 existence + dominated_pull); no arity bound on c | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 218) |
-| `infra_83_dominated_iff_primeness` | All-domination iff constructive primeness on the Theorem 7.9 tail: for finite b, Y is all-dominated over X+b iff Y maps over X (b to b') into every all-dominated V over X+b' with the same type; so full_single_of_primeness loses nothing | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 227) |
-| `infra_83_dominated_iff_primeness_at` | Pointwise at every closed level: all-domination of a finite mark iff constructive primeness (forward by infra_79_primeness_same_level, backward by dominated_of_primeness_at) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 229) |
-| `infra_83_full_single_of_dominated` | Lemma 8.3 from the pair-language templates once, at each closed well-ordered level, the template mark realizes the prescription and is all-dominated over X_I (equivalent to the primeness form) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 228) |
-| `infra_83_full_single_of_dominated_target` | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I maps over X_I into some V where the image of the mark is all-dominated (pulled back by dominated_pull) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 230) |
-| `infra_83_full_single_of_realization_target` | Lemma 8.3 from the templates once, at each closed well-ordered level, Y_I maps over X_I into some V where the image of the template mark realizes the prescription and is all-dominated (both pulled back: realizes_pull, dominated_pull); Theorem 7.9 existence supplies V, the template arrow h remains | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 231) |
-| `infra_83_dominated_reindex` | All-domination of a mark is invariant under relabelling its index type by a bijection (via infra_82_isolated_reindex_mark); bridge from Pr.assign indices to the template ULift (Fin n) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 232) |
-| `infra_83_realizes_reindex` | If b' realizes p with identity index maps, b' o e realizes p through the bijection e (companion of dominated_reindex for feeding Theorem 7.9 existence into full_single_of_realization_target) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 233) |
-| `infra_83_full_single_of_template_arrows` | Lemma 8.3 from the templates once, at each closed well-ordered level, Y_I maps over X_I into every all-dominated realization (V,b') of the prescribed type carrying the mark to b' up to a relabelling ULift(Fin n) = idx; Theorem 7.9 existence at closed levels supplies (V,b'), realization and all-domination pulled back. Remaining: the template arrow (constructive primeness of Y_I) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 234) |
-| `infra_83_arrow_of_cover` | Compatible strong embeddings on a strong directed cover of M (images covering M) glue to one strong f : M -> N extending them (via Lemma 2.1 limit in K, M identified with the limit); the union step of the nested-list arity removal | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 236) |
-| `infra_83_arrow_of_substructure_cover` | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 237) |
-| `infra_83_arrow_of_chain` | Recursion-and-union skeleton of the nested-list arity removal: if M is the union of an increasing chain of strong substructures A n and every strong g : A n -> N extends to a strong g' : A (n+1) -> N, then any strong g0 : A 0 -> N extends to a strong f : M -> N | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 238) |
-| `infra_83_arrow_of_chain_seq` | Sequence form of arrow_of_chain: compatible strong G n : A n -> N on an exhausting chain of strong substructures glue to a strong f : M -> N extending every G n (lets the chain carry an invariant) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 242) |
-| `infra_83_arrow_of_model_chain_seq` | Sequence form of arrow_of_model_chain: compatible strong G n : A n -> N (G(n+1) o s n = G n) on an exhausting chain of strong pieces glue to a strong f : M -> N with f o e n = G n for all n | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 243) |
-| `infra_83_arrow_of_dominated_chain_inv` | Dominated-chain primeness with an invariant: step realizations needed only for arrows g : A n -> V satisfying Inv n g, each Prop 7.5(1) extension re-establishing Inv; the glued F : Y -> V extends g0 and restricts to Inv-arrows on every A n (removes the too-strong all-g realization hypothesis) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 244) |
-| `infra_83_template_arrow_of_chain_inv` | Template arrow (full_single_of_template_arrows hypothesis) from nested-list chain data where step realizations are needed only along an invariant Inv that holds for every first-step arrow over X carrying m to b' and is re-established by each Prop 7.5(1) step | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 245) |
-| `infra_83_embed_of_tower` | Prop 7.5(1) along one chosen tower: if Y is exhausted by a countable tower of small strong submodels M n (b in M 0) and each (b, M n) is isolated relative to b over X, Y maps over X into every N realizing tp(b/X) sending b to b'; infra_75_embed with AllDominated replaced by isolation on the given stages (the paper's arity removal with bounded-width stages) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 246) |
-| `infra_83_dominated_of_tower_at` | At a closed level a finite mark b of X <= Y is all-dominated once Y has one exhausting countable tower of small strong submodels M n (b in M 0) with each (b, M n) isolated relative to b over X (embed_of_tower + dominated_of_primeness_at) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 247) |
-| `infra_83_full_single_of_towers` | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I has one exhausting countable tower of small strong submodels containing the mark whose stages are isolated relative to the mark over X_I | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 248) |
-| `infra_83_dominated_of_tower_matches_at` | At a closed level a finite mark is all-dominated once Y has an exhausting countable tower of small strong submodels containing it whose stage lists (b, M n) each have a sample match (toA into a sample base at a closed level >= mu, mu retractions almost fixing A, retraction images of the matched list in toA[X], type over X = restricted sample type, sample type isolated relative to the mark): isolation_of_matched_tuple per stage + dominated_of_tower_at | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 249) |
-| `infra_83_dominated_of_small_pieces_at` | At a closed level a finite mark b is all-dominated if every small strong submodel M of Y containing b has (b, M) isolated relative to b over X (tower from exists_strong_tower, countable cofinality; then dominated_of_tower_at) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 250) |
-| `infra_83_dominated_iff_small_pieces_at` | At a closed level, all-domination of a finite mark iff isolation (relative to the mark, over X) of (b, M) for every small strong submodel M of Y containing b; the small-pieces reduction loses nothing | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 251) |
-| `infra_83_full_single_of_small_pieces` | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and every small strong submodel of Y_I holding the mark is isolated relative to it over X_I (exact form of the remaining all-domination input) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 252) |
-| `infra_83_witness_strong` | List-based tower, strongness: a Galois match (b,s) ~ (b',s') over X gives one strong amalgam (galois_common); hence for a strong witness submodel W of Y inside the list s, a -> s'(phi a) is a strong embedding W -> N (factor through the amalgam + coherence) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 253) |
-| `infra_83_list_realizations` | List-based tower, realizations: for small lists s n of Y with each (b, s n) isolated relative to b over X and N realizing tp(b/X), there are realizations s' n in N matching (b, s n) over X for every n and consistent along entries repeated in s (n+1) (iterated infra_75_place; no strong-submodel stages) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 254) |
-| `infra_83_embed_of_lists` | List-based tower (Prop 7.5(1) without strong-submodel stages): if Y is covered by a directed family of strong witness substructures each inside one of nested small lists s n, and every (b, s n) is isolated relative to b over X, then Y maps over X into every N realizing tp(b/X), b to b' (element-wise map from consistent realizations; strong on each witness via the Galois amalgam; glued by arrow_of_substructure_cover) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 255) |
-| `infra_83_dominated_of_lists_at` | At a closed level a finite mark is all-dominated once Y is covered by a directed family of strong witness substructures, each inside one of nested small lists s n with (b, s n) isolated relative to b over X (embed_of_lists + dominated_of_primeness_at) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 256) |
-| `infra_83_nested_lists` | Nested bounded-width lists from an exhaustion D n (size < mu) of the index set: with pieces Piece J over finite J of size <= lam < mu covering Y, the lists of elements in a piece over <= n indices of D n are small, nested, and absorb every piece (entries of list n have width <= n) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 257) |
-| `infra_83_dominated_of_bounded_lists_at` | At a closed level, with strong monotone finite-support pieces Piece J (size <= lam < mu) covering Y and an exhaustion D n of the indices, the mark is all-dominated once each nested bounded-width list (elements over <= n indices of D n) is isolated with the mark relative to it over X (nested_lists + dominated_of_lists_at) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 258) |
-| `infra_83_range_pieces` | Strong embeddings e J : A J -> M from members of size <= lam, indexed by finite sets, with increasing ranges covering M give monotone strong covering pieces Piece J := range (e J) of size <= lam (the piece data of dominated_of_bounded_lists_at) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 260) |
-| `infra_83_finPieces_pieces` | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 261) |
-| `infra_83_pieces_transport` | Monotone strong covering pieces of size <= lam on M transport to any N ≃ M (images under the iso); moves FY.limit I pieces to Y_I along eY | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 262) |
-| `infra_83_template_list_data` | If N ≃ F.limit I for finite pieces of size <= lam, #I = mu >= aleph0, cf mu = aleph0, then N carries an exhaustion D n of I (|D n| < mu) and monotone strong covering finite-support pieces of size <= lam: all data of dominated_of_bounded_lists_at except list isolation | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 263) |
-| `infra_83_hull_card_le` | The term hull of v : iota -> M has at most max aleph0 #(iota ⊕ Σ L.Functions) elements (a quotient of L.Term iota): source of the piece-size bound F.obj k <= lam for template_list_data | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 264) |
-| `infra_83_hull_card_le_finite` | For a finite tuple the term hull has at most max aleph0 #(Σ L.Functions) elements | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 265) |
-| `infra_83_subLangPieces_card` | Every piece of the sublanguage hull pieces subLangPieces (finite pieces of the template X/Y values) has at most max aleph0 #(Σ L0.Functions) elements: the uniform lam for template_list_data | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 266) |
-| `infra_83_pair_values_small` | infra_83_pair_values plus the uniform piece bound #(FY.obj k) <= ls K for the template's finite pieces (subLangPieces_card + pairLangM2_functions_le); with ls K < mu this is the lam < mu of template_list_data for Y_I ≅ FY.limit I | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 267) |
-| `infra_83_eligible_list_data` | At an eligible #I, a model N ≃ F.limit I with finite pieces of size <= ls K carries an exhaustion D n of I (|D n| < #I) and monotone strong covering finite-support pieces of size <= ls K < #I: every input of dominated_of_bounded_lists_at except list isolation | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 268) |
-| `infra_83_pair_template_clauses_small` | pair_template_clauses plus finite pieces FY of size <= ls K with Y_I ≅ FY.limit I at every eligible #I (feeds eligible_list_data for the template Y_I) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 269) |
-| `infra_83_full_single_of_template_lists` | Lemma 8.3 (full_single) reduces to: at each closed well-ordered level, realization of the prescription by the template mark, and isolation (relative to the mark over X_I) of the mark with each nested bounded-width list for any exhaustion D of I and monotone strong covering finite-support pieces of Y_I of size <= ls K; the piece data itself is now supplied by the template | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 270) |
-| `infra_83_full_single_of_template_list_matches` | Lemma 8.3 (full_single) reduces to realization of the template mark plus, for every template piece system and n, a sample match of (mark, nestedList n) into an actual sample pair A <= U at a closed level >= #I (toA : X_I -> A, #I almost-fixing retractions, retraction images in toA[X_I], same Galois type along toA, tp(dU/A) isolated rel. mark); isolation discharged via isolation_of_matched_tuple | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 271) |
-| `infra_83_tuple_match_of_piece_arrow` | For one tuple c (#c < nu), piece-arrow data into a marked sample pair N (piece Y_u over X' with preimage d of (b,c), h : Y_u -> N.Y over toA, marks to N.b∘tau, >= nu good Cor 6.16 indices) give the matched-tuple datum of isolation_of_matched_tuple: retained retractions, images in toA[X'], Galois type along toA, sample isolation | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 272) |
-| `infra_83_full_single_of_template_list_piece_arrows` | Lemma 8.3 (full_single) from realization of the template mark + for every template piece system and n, piece-arrow data for (mark, nestedList n) into a marked sample pair (piece Y_u over X_I with preimage d, h over toA, marks to N.b∘tau, >= #I good Cor 6.16 indices); this is the planned tip infra_83_dominated_of_list_piece_arrows | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 273) |
-| `infra_83_full_single_of_template_list_piece_data` | Lemma 8.3 (full_single) from realization + per (D, Piece, n) template-side piece data for (mark, nestedList n) (strong psi : X_I -> F(J0), e0, gY : Y_u -> F(Jp) in F[N.Y], L0-reading with ret = G, sort meet, marks) into a ret-sample marked pair; via infra_83_one_match_of_piece | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 274) |
-| `infra_83_full_single_of_bounded_lists` | Lemma 8.3 (full_single) reduces to, at each closed well-ordered level: realization of the prescription by the template mark, plus strong monotone covering finite-support pieces of Y_I of size <= lam < #I over an index type with exhaustion D n (|D n| < #I) such that each nested bounded-width list is isolated with the mark relative to it over X_I | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 259) |
-| `infra_83_arrow_of_model_chain` | Abstract-chain form of arrow_of_chain for scheme pieces given as arrows: strong pieces A n with strong steps and strong e n : A n -> M covering M; one-step extensions of strong arrows into N give a strong f : M -> N extending g0 (reduced via ranges of e n) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 239) |
-| `infra_83_arrow_of_dominated_chain` | Constructive primeness along a dominated chain (Prop 7.5(1) per step + union): Y exhausted by pieces A n with steps adding marks c n (< mu) all-dominated over A n; if V realizes each g-pushed type of c n over A n, every arrow A 0 -> V extends to Y -> V | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 240) |
-| `infra_83_template_arrow_of_chain` | Template arrow (hypothesis of full_single_of_template_arrows) from nested-list chain data: first piece A0 over X holding the mark (all-dominated, < mu), chain exhausting Y with steps all-dominated and realized in V; then for every (V,f,b') with tp(b'/X)=tp(m/X), Y maps over X into V sending mk to b' (Prop 7.5(1) first step + dominated chain) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 241) |
-| `infra_83_template_arrow_of_dominated` | Converse for full_single_of_template_arrows: an all-dominated mark realizing p gives arrows over X carrying it into every realization (V,b') of p (Theorem 7.9 same-level primeness); so the template-arrow hypothesis is exactly all-domination of the template mark | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 235) |
-| `infra_83_dominated_of_primeness_at` | Arity removal via constructive primeness at a closed level: on the Lemma 8.3 tail (closedTail and 615-closed), Y is all-dominated over X + b once Y maps over X onto b' into every all-dominated realization V of tp(b/X) (Theorem 7.9 existence at the level + dominated_pull) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 219) |
-| `infra_83_full_single_of_primeness` | Lemma 8.3 (P.scheme) reduced to realization plus constructive primeness: Lemma83Conclusion holds once at every closed-tail well-order I the template mark realizes the prescribed type and Y_I maps over X_I (carrying the mark) into every all-dominated realization of the mark's type at level #I; no width bound on dominated tuples | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 220) |
-| `infra_83_piece_of_support` | A piece Y_u = F(S) on a support set holding given points: for Y' identified with F(Z), S in Z with #S = nu, phi o incl' landing in F(S), and points w with phi-images in F(S), a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, holding every w i (piece_of_suborder now also gives psiY onto) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 221) |
-| `infra_83_finite_support` | Finite supports in F(Z): every element of an order presentation value F(Z) has a finite support s, lying in F(S) for every nonempty S containing s (realize_surjective, realize_map); supplies the support sets of piece_of_support | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 222) |
-| `infra_83_support_set` | Support set of size nu for a base set and at most nu points: for T in Z with #T = nu >= aleph0 and at most nu elements x i of F(Z), some S containing T has #S = nu and every x i in F(S) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 223) |
-| `infra_83_FZ_piece_for_list` | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 224) |
-| `infra_83_chart_sub_of_points` | X-chart of a matched piece lies in the image of X' from its points: if gY o inclu = F(emb) o F(e0) o psi with psi onto and every X-chart point of T lies in e0[J0], then F of the chart of T lies in gY[X'] (input (iii), hsub of piece_XH_of_chart) | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 225) |
-| `infra_83_piece_meet_of_chart` | Sort intersection on a piece from the sample chart and its chart points: if gY[Y_u] meets the X-copy exactly in F of its X-chart, gY o inclu = F(emb) o F(e0) o psi with psi onto, and every chart point lies in e0[J0], then the hmeet clause of the piece data holds | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 226) |
-| `infra_83_full_single_of_piece_arrows` | Lemma83Conclusion for the constructed template from piece arrows of each value: per bounded c, a piece Y_u of Y_I over X_I with a preimage of (mk_I,c), h : Y_u -> N.Y over toA : X_I -> N.X carrying the mark, and >= #I good Cor 6.16 indices | [`Lemma83PieceMatch.lean`](AEC/Section8/Lemma83PieceMatch.lean) (**done**, cycle 177) |
-| `infra_83_hull_emb_const` | matches of template hulls carry designated constants (marks) to the sample's constants | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 132) |
-| `infra_83_hull_emb_term` | matches of template hulls evaluate terms at the matched generators | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 132) |
-| `infra_83_range_closed` | images of L-embeddings (template matches) are closed under the function symbols | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 133) |
-| `infra_83_range_closed_binary` | matched Y-images are closed under g(code, -) for codes in the image (hclosed of good_of_closure) | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 133) |
-| `infra_83_card_codes` | at least #X_I retraction indices have codes in the matched base when codes cover it | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 134) |
-| `infra_83_good_codes_of_match` | at least #X_I evaluation indices send matched Y_I into matched X_I (closure + sort intersection + eval law + code cover) | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (**done**, cycle 134) |
-| `infra_83_ret_term_into_X` | Ret-terms ret(c_i, y), y ∈ F(Y), land in the X-copy F(J) under the Cor 6.16 eval law (paper's (7): ret over the J-skeleton lands in X). | [`Lemma83PairSamplesR.lean`](AEC/Section8/Lemma83PairSamplesR.lean) (**done**, cycle 139) |
-| `infra_83_ret_term_fix_finite` | Under the eval law, for finite A ⊆ J only finitely many codes c_i move some F(x), x ∈ A (via infra_83_ret_term_almost_id from Cor 6.16 almost_id). | [`Lemma83PairSamplesR.lean`](AEC/Section8/Lemma83PairSamplesR.lean) (**done**, cycle 140) |
-| `infra_83_ret_term_fix_card` | With #index infinite, the codes c_i fixing F(x) for all x in a finite A ⊆ J have full cardinality #index (toward #I ≤ #{good i}). | [`Lemma83PairSamplesR.lean`](AEC/Section8/Lemma83PairSamplesR.lean) (**done**, cycle 141) |
-| `infra_83_ret_term_fix_card_mu` | For a marked pair of infinite size μ, the codes fixing F(x) on a finite A ⊆ J number exactly μ. | [`Lemma83PairSamplesR.lean`](AEC/Section8/Lemma83PairSamplesR.lean) (**done**, cycle 142) |
-| `infra_83_ret_image_into_X` | Set form: ret(c_i, ·) '' F(Y) ⊆ F(J) for every code under the Cor 6.16 eval law. | [`Lemma83PairSamplesR.lean`](AEC/Section8/Lemma83PairSamplesR.lean) (**done**, cycle 143) |
-| `infra_83_ret_good_card_mu` | For infinite μ and finite A ⊆ J, exactly μ codes fix F(A) pointwise and send F(Y) into F(J). | [`Lemma83PairSamplesR.lean`](AEC/Section8/Lemma83PairSamplesR.lean) (**done**, cycle 144) |
-| `infra_83_all_arity_sample` | gap: admitted sample homogeneous in every arity (or a bounded-arity replacement of the global value→sample arrow) | [`Lemma83Isolation.lean`](AEC/Section8/Lemma83Isolation.lean) (open, cycle 131; abstract-Joint obstruction in [`JointNoAllArity.lean`](AEC/Audit/JointNoAllArity.lean), cycle 150 — use the tuple-wise reformulation) — **retired** cycle 154 (off-path, see Lemma 8.3 plan) |
-| `infra_83_ret_admission` | admission records ret = Cor 6.16 retractions of the sample's marked pair (RetSampleLike / pairMAdmittedS3; verified on the pairR samples by infra_83_pairMS3_coherent_colors) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 145) |
-| `infra_83_YX_meet` | matched Y_I-image meets the sample's X-copy only in the X_I-image (hmeet; colors record Y-terms landing in X are X-terms) — split off from ret_admission | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**retired**, cycle 154: off-path, see Lemma 8.3 plan) |
-| `infra_83_XH_sort` | X_H := X-sort part of the Y_H term hull (paper: chart sorts of the whole hull); X_H = F(J_H) | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (open, cycle 154) |
-| `infra_83_XH_sort_sample` | Sample level: the Y-language hull of any family meets the X-copy exactly in F of its own X-chart (X_H = F(J_H) for X_H the X-sort of the whole hull) | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**done**, cycle 155) |
-| `infra_83_XH_sort_pieces` | For the template colors, in each piece-k witness sample the Y-hull of the J/Z-coordinates meets the X-copy exactly in F of its own (nonempty) X-chart: the paper's X_H at piece level | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**done**, cycle 156) |
-| `infra_83_bounded_list_match` | bounded list u and r_i(u) positions match a bounded-arity homogeneous sample; partial order maps extend to J_H → J, W_H → W; F embeds X_H into X, u ↦ u* | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (open, cycle 154) |
-| `infra_83_arity_removal` | Prop 7.5 arity removal: nested bounded-width lists + constructive primeness give Y_I -> V over X_I+b with V all-dominated; pull back | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (open, cycle 174) |
-| `infra_83_order_extend_linear` | order saturation extends strictly monotone partial maps from any linear order of size < κ (J_H → J, W_H → W) | [`OrderSat83.lean`](AEC/Section8/OrderSat83.lean) (**done**, cycle 157) |
-| `infra_83_retr_fix_small` | For Z ⊆ X, all but at most |Z| + ℵ₀ Cor 6.16 retractions fix Z pointwise (paper's (7) majority setup) | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**done**, cycle 158) |
-| `infra_83_retr_majority` | Of κ retained retractions, exactly κ fix a set Z with |Z| + ℵ₀ < κ pointwise (majority setup of (7) with Lemma 6.11) | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**done**, cycle 159) |
-| `infra_83_tied_from_retractions_tuple` | (7) for one tuple: if every retraction image r_i(d) of a tuple d of U lies in toA[A'], tp(d/A) is tied free over its restriction to A' (Lemma 6.11 mixed; no whole-object arrow) | [`Lemma83TupleDescent.lean`](AEC/Section8/Lemma83TupleDescent.lean) (**done**, cycle 160) |
-| `infra_83_isolation_of_matched_tuple` | Bounded-arity step for one matched tuple: X_H -> X by toA, u in Y_H identified with u* in the sample (Galois type over X_H), only retraction images of u* in toA[X_H], tp(u*/X) isolated rel b* => tp(u/X_H) isolated rel b (tuple (7) + left congr + mixed Lemma 7.6); no arrow of Y_H | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 165) |
-| `infra_83_realizes_of_match` | The mark realizes p_X from a match over the base only: b has the Galois type over X of the restriction along onX of a tuple b' realizing p_X' (Pr.along); no arrow of the upper objects | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 168) |
-| `infra_83_dominated_of_matched_tuples` | All-domination of Y' over X'+b from per-bounded-tuple matching data into closed-level sample pairs (identification of (b,c) with u*, retraction images of u* in toA[X'], isolation of tp(u*/A) rel b*); matching may vary with c | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 166) |
-| `infra_83_dominated_of_marked_matches` | All-domination of Y' over X'+b from per-bounded-tuple matches into marked sample pairs with Cor 6.16 families (nu indices sending u*=(N.b o tau, c*) into toA[X'], u* identified with (b,c) over X'); isolation from N.dominated | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 167) |
-| `infra_83_marked_of_marked_matches` | Template-side pair X'<=Y' with finite b is marked (b realizes p_X' and Y' all-dominated over X'+b) from per-bounded-tuple matches into marked sample pairs with Cor 6.16 families; no arrow of the whole Y' | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 169) |
-| `infra_83_marked_of_marked_matches_card` | Marked from bounded matches where each match only needs at least nu Cor 6.16 indices whose images of u* lie in toA[X'] (retain exactly nu: infra_83_pick_retained) | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 170) |
-| `infra_83_full_single_of_value_matches` | Lemma83Conclusion for the constructed pair template from bounded-list matches of each value (per bounded c: marked sample N, toA : X_I -> N.X, >= #I Cor 6.16 indices sending u* into toA[X_I], tp(mk_I,c/X_I) = tp(u*/N.X)|toA); no whole-value arrow | [`Lemma83FullMatches.lean`](AEC/Section8/Lemma83FullMatches.lean) (**done**, cycle 173) |
-| `infra_83_images_of_good_codes` | Good evaluation codes (ret(code i, F(onY x)) in F[incl[onX[X_I]]]) give retraction images r_i(onY x) in onX[X_I] (eval law + F o incl injective), as a cardinal bound feeding the count clause of marked_of_marked_matches_card | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 171) |
-| `infra_83_retained_of_match_ret` | Piece match into a ret-sample (YI may be one bounded list's hull) gives at least #X_I Cor 6.16 indices with r_i(onY x) in onX[X_I] for all x (good_codes_of_match_ret + images_of_good_codes) | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 172) |
-| `infra_83_dominated_of_tuple_retractions` | All-domination along an arrow of pairs into an all-dominated pair from retraction images of each bounded tuple (b,c) only (tuple (7) + host transfer + Lemma 7.6); no whole-object image hypothesis | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 162) |
-| `infra_83_descent_of_tuple_retractions` | Thm 7.9 descent step (mixed levels nu<=l, bounded mark) with the whole-object image hypothesis replaced by retraction images of each bounded tuple toU(b',c) only | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 163) |
-| `infra_83_marked_of_sample_tuples` | A pair with an arrow of pairs into a marked sample pair is marked (realizes p_X, all-dominated over X+b) given only that the nu retractions send each bounded tuple (b,c) into the image of X | [`Lemma83TupleDominated.lean`](AEC/Section8/Lemma83TupleDominated.lean) (**done**, cycle 164) |
-| `infra_83_tied_from_marked_retractions` | (7) in a marked sample pair: nu distinguished Cor 6.16 retraction indices whose images of a tuple d of N.Y lie in toA[A'] give tp(d/N.X) tied free over its restriction to A' | [`Lemma83TupleDescent.lean`](AEC/Section8/Lemma83TupleDescent.lean) (**done**, cycle 161) |
-| `infra_83_meet_of_subset` | hmeet from the set inclusion range(F∘onY) ∩ F(incl X) ⊆ matched X_I-image | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**done**, cycle 153) |
-| `infra_83_meet_of_chart` | hmeet for an X-closed matched Y_I-image T reduces (via the X-chart clause T ∩ X = F(chart T)) to F(chart T) ⊆ matched X_I-image | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**done**, cycle 153) |
-| `infra_83_pairMS3_rebase` | rebase the pairMS2 template chain (joint, pieces, matches) onto the ret-admitted pairMS3 colors | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**retired**, cycle 154: off-path, see Lemma 8.3 plan) |
-| `infra_83_pairMS3_coherent_colors` | coherent colors over ret-admitted samples (pairMAdmittedS3), witnesses = pairR samples with str | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 145) |
-| `infra_83_retSampleLike_good` | in a RetSampleLike structure, for finite A ⊆ J exactly μ codes fix F(A) and send F(Y) into F(J) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 148) |
-| `infra_83_joint_S3_good` | Joint ret-admitted samples (homogeneous through n, size ≥ κ) live in structures where every finite part of X is fixed by μ codes whose ret-translates send Y into X | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 148) |
-| `infra_83_card_codes_cofinite` | removing finitely many indices from an infinite bijective preimage keeps its size | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 149) |
-| `infra_83_good_codes_of_match_ret` | With the eval law, surjective eX and bijective codes, codes cover every X_I-match, so at least #X_I codes send matched Y_I into matched X_I given only the Y_I-match (with ret) and the sort intersection | [`Lemma83RetGood.lean`](AEC/Section8/Lemma83RetGood.lean) (**done**, cycle 152) |
-| `infra_83_ret_good_in` | For infinite T ⊆ J and finite A, at least #T codes lie in T, fix F(A) pointwise and send F(Y) into F(J) (code-cover half of #I ≤ #{good i}) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 149) |
-| `infra_83_samples_core` | Lemma 8.3 proof (P.scheme): sample pair with base E(J) embedded into E(J + W) over the base | [`Lemma83Samples.lean`](AEC/Section8/Lemma83Samples.lean) (**done**, cycle 101) |
-| `infra_83_samples_order_exists` | Lemma 8.3 proof (P.scheme): the W of the samples exists | [`Lemma83Samples.lean`](AEC/Section8/Lemma83Samples.lean) (**done**, cycle 101) |
-| `infra_83_samples_retractions` | Lemma 8.3 proof (P.scheme): retraction family of the samples | [`Lemma83Samples.lean`](AEC/Section8/Lemma83Samples.lean) (**done**, cycle 101) |
-| `infra_83_padded_dense_exists` | Lemma 8.3 proof: padded dense orders exist | [`Lemma83Samples.lean`](AEC/Section8/Lemma83Samples.lean) (**done**, cycle 101) |
-| `infra_83_samples_strip` | Lemma 8.3 proof (P.scheme): samples for any J, Y into E(J+) over the base (Prop 6.15) | [`Lemma83Samples.lean`](AEC/Section8/Lemma83Samples.lean) (**done**, cycle 101) |
-| `infra_83_color_tower` | Lemma 8.3 proof: generic coherent color extraction (Theorem 2.6 tower) | [`HullExtract83.lean`](AEC/Section8/HullExtract83.lean) (**done**, cycle 102) |
-| `infra_83_pair_sample_family` | Lemma 8.3 proof: expanded pair samples as a thinning-closed colored sample family | [`HullExtract83.lean`](AEC/Section8/HullExtract83.lean) (**done**, cycle 105: `infra_83_pairM_colors_demand` in [`Lemma83PairDemandM.lean`](AEC/Section8/Lemma83PairDemandM.lean)) |
-| `infra_83_template_from_colors` | Lemma 8.3 proof: EM-limit pair template from coherent colors | [`HullExtract83.lean`](AEC/Section8/HullExtract83.lean) (open, cycle 102) |
-| `infra_83_order_sat_extension` | Lemma 8.3 proof: order saturation extension lemma | [`OrderSat83.lean`](AEC/Section8/OrderSat83.lean) (**done**, cycle 102) |
-| `infra_83_saturated_orders_exist` | Lemma 8.3 proof: saturated padded dense orders at tail levels | [`Lemma83Samples.lean`](AEC/Section8/Lemma83Samples.lean) (**done**, cycle 102) |
-| `infra_83_color_tower_section2` | Lemma 8.3 reuse check: Section 2 colors as instance of the generic tower | [`HullExtract83Section2.lean`](AEC/Section8/HullExtract83Section2.lean) (**done**, cycle 102) |
-| `infra_83_order_sat_lex` | Lemma 8.3 proof: lex product with a complete well-order preserves order saturation | [`OrderSat83.lean`](AEC/Section8/OrderSat83.lean) (**done**, cycle 102) |
-| `infra_83_small_saturated_order` | Lemma 8.3 proof: some κ-order-saturated order exists | [`OrderSat83.lean`](AEC/Section8/OrderSat83.lean) (**done**, cycle 102) |
-| `infra_83_order_sat_pilex` | Lemma 8.3 proof: saturation of a lexicographic power | [`OrderSat83.lean`](AEC/Section8/OrderSat83.lean) (**done**, cycle 102) |
-| `infra_83_pilex_params` | Lemma 8.3 proof: index and value orders for the lex power | [`OrderSat83.lean`](AEC/Section8/OrderSat83.lean) (**done**, cycle 102) |
-| `infra_83_large_saturated_samples` | Lemma 8.3 proof: arbitrarily large order-saturated pair samples | [`Lemma83Samples.lean`](AEC/Section8/Lemma83Samples.lean) (**done**, cycle 102) |
-| `infra_83_color_coherence` | Lemma 8.3 proof: coherence of extracted colors under sub-tuple restriction | [`HullExtract83.lean`](AEC/Section8/HullExtract83.lean) (**done**, cycle 102) |
-| `infra_83_em_pieces_system` | Lemma 8.3 proof: generic EM directed system from finite pieces | [`EMExtend83.lean`](AEC/Section8/EMExtend83.lean) (**done**, cycle 102) |
-| `infra_83_em_extension_generic` | Lemma 8.3 proof: generic EM order presentation from finite pieces | [`EMPresent83.lean`](AEC/Section8/EMPresent83.lean) (**done**, cycle 103) |
-| `infra_83_pair_pieces` | Lemma 8.3 proof: finite-piece functors for the pair components | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_em_functor_generic` | Lemma 8.3 proof: functoriality of generic EM values | [`EMExtend83.lean`](AEC/Section8/EMExtend83.lean) (**done**, cycle 102) |
-| `infra_83_em_natural_maps` | Lemma 8.3 proof: natural maps of EM values from natural maps of pieces | [`EMExtend83.lean`](AEC/Section8/EMExtend83.lean) (**done**, cycle 102) |
-| `infra_83_em_presentation_section2` | Lemma 8.3 reuse check: Section 2 pieces as a generic presentation instance | [`EMPresent83.lean`](AEC/Section8/EMPresent83.lean) (**done**, cycle 103) |
-| `infra_83_type_colors` | Lemma 8.3 proof: coherent type colors for samples in an expanded language | [`HullTypes83.lean`](AEC/Section8/HullTypes83.lean) (**done**, cycle 103) |
-| `infra_83_type_hull_pieces` | Lemma 8.3 proof: term hulls and template pieces from coherent types (expanded language) | [`HullPieces83.lean`](AEC/Section8/HullPieces83.lean) (**done**, cycle 103) |
-| `infra_83_hull_finpieces` | Lemma 8.3 proof: hull pieces with vertex LS witnesses form `FinPieces K` | [`HullReduct83.lean`](AEC/Section8/HullReduct83.lean) (**done**, cycle 103) |
-| `infra_83_hull_presentation` | Lemma 8.3 proof: enumerated hull pieces and EM order presentation of expanded samples | [`HullReduct83.lean`](AEC/Section8/HullReduct83.lean) (**done**, cycle 103) |
-| `infra_83_sublanguage_hulls` | Lemma 8.3 proof: sort hulls in nested sublanguages, strong inclusions | [`HullSub83.lean`](AEC/Section8/HullSub83.lean) (**done**, cycle 103) |
-| `infra_83_sort_pieces_hom` | Lemma 8.3 proof: sublanguage pieces with strong natural maps into the full pieces | [`HullSub83.lean`](AEC/Section8/HullSub83.lean) (**done**, cycle 103) |
-| `infra_83_bundled_type_colors` | Lemma 8.3 proof: coherent type colors for bundled (multi-sort) samples | [`HullTypes83.lean`](AEC/Section8/HullTypes83.lean) (**done**, cycle 103) |
-| `infra_83_bundled_finpieces` | Lemma 8.3 proof: finite pieces of `K` from bundled samples | [`HullBundle83.lean`](AEC/Section8/HullBundle83.lean) (**done**, cycle 103) |
-| `infra_83_bundled_presentation` | Lemma 8.3 proof: EM order presentation of bundled hull pieces | [`HullBundle83.lean`](AEC/Section8/HullBundle83.lean) (**done**, cycle 103) |
-| `infra_83_subbundle_hom` | Lemma 8.3 proof: hulls of selected sort coordinates, strong natural inclusion | [`HullBundle83.lean`](AEC/Section8/HullBundle83.lean) (**done**, cycle 103) |
-| `infra_83_pieces_hom_comp` | Lemma 8.3 proof: composition of piece transformations and induced template maps | [`HullBundle83.lean`](AEC/Section8/HullBundle83.lean) (**done**, cycle 103) |
-| `infra_83_piece_into_sample` | Lemma 8.3 proof: template pieces embed in homogeneous samples at enumerated bundles | [`HullBundle83.lean`](AEC/Section8/HullBundle83.lean) (**done**, cycle 103) |
-| `infra_83_joint_demand` | Lemma 8.3 proof: color extraction with size and saturation as one demand | [`HullTypes83.lean`](AEC/Section8/HullTypes83.lean) (**done**, cycle 103) |
-| `infra_83_hullstrong_substructures` | Lemma 8.3 proof: strong closed substructures give strong term hulls | [`HullReduct83.lean`](AEC/Section8/HullReduct83.lean) (**done**, cycle 103) |
-| `infra_83_vertex_ls_expansion` | Lemma 8.3 proof: LS witness expansion so nonempty closed substructures are strong | [`LSExpansion83.lean`](AEC/Section8/LSExpansion83.lean) (**done**, cycle 104) |
-| `infra_83_ls_system` | Lemma 8.3 proof: coherent finite-subset LS system over any index type | [`LSSystem83.lean`](AEC/Section8/LSSystem83.lean) (**done**, cycle 103) |
-| `infra_83_directed_cover_strong` | Lemma 8.3 proof: models covered by strong directed systems are strong | [`LSSystem83.lean`](AEC/Section8/LSSystem83.lean) (**done**, cycle 103) |
-| `infra_83_hull_closed_strong` | Lemma 8.3 proof: submodels closed under finite LS hulls are strong | [`LSSystem83.lean`](AEC/Section8/LSSystem83.lean) (**done**, cycle 103) |
-| `infra_83_chain_ls_expansion` | Lemma 8.3 proof: LS witness expansion respecting a strong chain X ⊆ Y ⊆ L | [`LSNested83.lean`](AEC/Section8/LSNested83.lean) (**done**, cycle 104) |
-| `infra_83_ls_expanded_samples` | Lemma 8.3 proof: large samples X ≤ Y ≤ L with L expanded by LS witnesses, X and Y closed | [`Lemma83ExpSamples.lean`](AEC/Section8/Lemma83ExpSamples.lean) (**done**, cycle 104) |
-| `infra_83_ls_pair_lang` | Lemma 8.3 proof: HullStrong for further expansions of the LS language; hulls stay in closed sorts | [`LSPairLang83.lean`](AEC/Section8/LSPairLang83.lean) (**done**, cycle 104) |
-| `infra_83_ls_presentation` | Lemma 8.3 proof (single sort): order presentation from coherent types of LS-closed expansions | [`LSPairLang83.lean`](AEC/Section8/LSPairLang83.lean) (**done**, cycle 104) |
-| `infra_83_pair_sort_chain` | Lemma 8.3 proof: sort chain X → Y → L of bundled hull pieces | [`PairChain83.lean`](AEC/Section8/PairChain83.lean) (**done**, cycle 104) |
-| `infra_83_hull_in_sort` | Lemma 8.3 proof: hulls of tuples from a closed strong sort are strong in that sort | [`LSPairLang83.lean`](AEC/Section8/LSPairLang83.lean) (**done**, cycle 104) |
-| `infra_83_J_colors` | Lemma 8.3 proof: coherent colors of the J-skeleton in LS-expanded samples | [`Lemma83JColors.lean`](AEC/Section8/Lemma83JColors.lean) (**done**, cycle 104) |
-| `infra_83_JZ_colors` | Lemma 8.3 proof: coherent colors of two-sort (J in X, Z in Y) skeleton bundles | [`Lemma83JColors.lean`](AEC/Section8/Lemma83JColors.lean) (**done**, cycle 104) |
-| `infra_83_JZ_template` | Lemma 8.3 proof: X → Y template from two-sort skeleton colors | [`Lemma83JColors.lean`](AEC/Section8/Lemma83JColors.lean) (**done**, cycle 104) |
-| `infra_83_JZW_template` | Lemma 8.3 proof: X → Y → L template from three-sort skeleton colors | [`Lemma83JColors.lean`](AEC/Section8/Lemma83JColors.lean) (**done**, cycle 104) |
-| `infra_83_ret_symbol` | Lemma 8.3 proof: retraction-evaluation symbol in the LS language | [`LSRet83.lean`](AEC/Section8/LSRet83.lean) (**done**, cycle 104) |
-| `infra_83_ret_interpretation` | Lemma 8.3 proof: interpret ret by the samples' approximate retraction family | [`Lemma83RetSamples.lean`](AEC/Section8/Lemma83RetSamples.lean) (**done**, cycle 104) |
-| `infra_83_ret_template` | Lemma 8.3 proof: X → Y → L template of the retraction-expanded samples | [`Lemma83RetSamples.lean`](AEC/Section8/Lemma83RetSamples.lean) (**done**, cycle 104) |
-| `infra_83_label_symbols` | Lemma 8.3 proof: old template labels as function symbols; skeleton generates E(I) | [`LabLang83.lean`](AEC/Section8/LabLang83.lean) (**done**, cycle 104) |
-| `infra_83_label_sort_match` | Lemma 8.3 proof: hull of the J-skeleton in the labelled pair language is X | [`LabLang83.lean`](AEC/Section8/LabLang83.lean) (retired, cycle 108: superseded by the chart route) |
-| `infra_83_pair_language` | Lemma 8.3 proof: pair language τ + LS witnesses + ret + template labels | [`PairLang83.lean`](AEC/Section8/PairLang83.lean) (**done**, cycle 104) |
-| `infra_83_pair_samples_X` | Lemma 8.3 proof: pair-language samples, X closed and generated by the J-skeleton | [`Lemma83PairSamples.lean`](AEC/Section8/Lemma83PairSamples.lean) (**done**, cycle 104) |
-| `infra_83_label_transport` | Lemma 8.3 proof: labels transported along E(I) → N (Y-sort labels) | [`LabLang83.lean`](AEC/Section8/LabLang83.lean) (**done**, cycle 104) |
-| `infra_83_pair2_samples` | Lemma 8.3 proof: samples in the two-copy pair language, X and Y closed in the sublanguage | [`Lemma83PairSamples.lean`](AEC/Section8/Lemma83PairSamples.lean) (**done**, cycle 105) |
-| `infra_83_Y_iso_over_X` | Lemma 8.3 proof: iso Y ≅ F(Z) over X ≅ F(J) | [`Lemma83PairSamples.lean`](AEC/Section8/Lemma83PairSamples.lean) (retired, cycle 105: superseded by mixed-sublanguage chain) |
-| `infra_83_sublang_bundle_chain` | Lemma 8.3 proof: sort chain X_H → Y_H (sublanguage) → L_H via bundled subPiecesHom | [`HullSubBundle83.lean`](AEC/Section8/HullSubBundle83.lean) (**done**, cycle 105) |
-| `infra_83_pair2_template` | Lemma 8.3 proof: concrete three-sort pair2 template, strong natural X→Y→L | [`Lemma83PairTemplate.lean`](AEC/Section8/Lemma83PairTemplate.lean) (**done**, cycle 105) |
-| `infra_83_X_hull_eq_FJ` | Lemma 8.3 proof: X-sort pieces are F(J_H) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_sublang_mix_hom` | Lemma 8.3 proof: X_H (X-language) → Y_H (Y-language) bundled sort map | [`HullSubMix83.lean`](AEC/Section8/HullSubMix83.lean) (**done**, cycle 105) |
-| `infra_83_pair3_samples` | Lemma 8.3 proof: three-copy pair samples (X-, Y-, full labels) | [`Lemma83PairSamples3.lean`](AEC/Section8/Lemma83PairSamples3.lean) (**done**, cycle 105) |
-| `infra_83_pair3_template` | Lemma 8.3 proof: three-language template, strong natural X→Y→L | [`Lemma83PairTemplate3.lean`](AEC/Section8/Lemma83PairTemplate3.lean) (**done**, cycle 105) |
-| `infra_83_Y_hull_eq_FZ` | Lemma 8.3 proof: Y-sort pieces are F(Z_H) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_pair3_template_strong` | Lemma 8.3 proof: pair3 template sort maps and order-embedding maps strong and commuting | [`Lemma83PairTemplate3.lean`](AEC/Section8/Lemma83PairTemplate3.lean) (**done**, cycle 105) |
-| `infra_83_chart_generation` | Lemma 8.3 proof: S ∩ X = F(J_S) for sets closed under X-labels and representation positions | [`LabRep83.lean`](AEC/Section8/LabRep83.lean) (**done**, cycle 105) |
-| `infra_83_rep_language` | Lemma 8.3 proof: representation-position functions and pair languages pairLangR/R2/R3 | [`PairLangR83.lean`](AEC/Section8/PairLangR83.lean) (**done**, cycle 105) |
-| `infra_83_pairR_samples` | Lemma 8.3 proof: samples with representation positions; X-closed sets meet X in F(J_S) | [`Lemma83PairSamplesR.lean`](AEC/Section8/Lemma83PairSamplesR.lean) (**done**, cycle 105) |
-| `infra_83_pairR_template` | Lemma 8.3 proof: template with representation positions; strong natural X→Y→L | [`Lemma83PairTemplateR.lean`](AEC/Section8/Lemma83PairTemplateR.lean) (**done**, cycle 105) |
-| `infra_83_sample_X_hull_eq_FJ` | Lemma 8.3 proof: sample X-language hull of chart points = F(J_H) | [`LabRepHull83.lean`](AEC/Section8/LabRepHull83.lean) (**done**, cycle 105) |
-| `infra_83_chart_generation_Y` | Lemma 8.3 proof: S ∩ Y = e(F(Z_S)) via transported labels and representation positions | [`LabRepT83.lean`](AEC/Section8/LabRepT83.lean) (**done**, cycle 105) |
-| `infra_83_sample_Y_hull_eq_FZ` | Lemma 8.3 proof: sample Y-language hull = e(F(Z_H)) | [`LabRepHull83.lean`](AEC/Section8/LabRepHull83.lean) (**done**, cycle 105) |
-| `infra_83_chart_relations` | Lemma 8.3 proof: chart relations in pairLangR4 and template with them | [`Lemma83PairTemplateR4.lean`](AEC/Section8/Lemma83PairTemplateR4.lean) (**done**, cycle 105) |
-| `infra_83_saturation_demand` | Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand | [`Lemma83PairDemand.lean`](AEC/Section8/Lemma83PairDemand.lean) (**done**, cycle 105) |
-| `infra_83_mark_language` | Lemma 8.3 proof: mark constants (designated terms) | [`MarkLang83.lean`](AEC/Section8/MarkLang83.lean) (**done**, cycle 105) |
-| `infra_83_mark_values` | Lemma 8.3 proof: sample mark values in Y, Y closed under mark constants | [`Lemma83MarkValues.lean`](AEC/Section8/Lemma83MarkValues.lean) (**done**, cycle 105) |
-| `infra_83_pairM_template` | Lemma 8.3 proof: template with mark constants and chart relations; strong natural X→Y→L | [`Lemma83PairTemplateM.lean`](AEC/Section8/Lemma83PairTemplateM.lean) (**done**, cycle 105) |
-| `infra_83_pairM_colors_demand` | Lemma 8.3 proof: marked template colors under the joint demand | [`Lemma83PairDemandM.lean`](AEC/Section8/Lemma83PairDemandM.lean) (**done**, cycle 105) |
-| `infra_83_colors_formula` | Lemma 8.3 proof: colors recording coordinate formulas (witness coordinates are chart points) | [`HullColorsFormula83.lean`](AEC/Section8/HullColorsFormula83.lean) (**done**, cycle 106) |
-| `infra_83_X_pieces_setlevel` | Lemma 8.3 proof: sample-like admitted class; X-pieces equal F(J_H) through g | [`Lemma83SampleLike.lean`](AEC/Section8/Lemma83SampleLike.lean) (**done**, cycle 106) |
-| `infra_83_X_pieces_iso` | Lemma 8.3 proof: X-pieces τ-isomorphic to F(J_k) | [`Lemma83SampleLike.lean`](AEC/Section8/Lemma83SampleLike.lean) (**done**, cycle 106) |
-| `infra_83_pairMS_template` | Lemma 8.3 proof: marked template over sample-like structures with X_k ≅ F(J_k) | [`Lemma83SampleLike.lean`](AEC/Section8/Lemma83SampleLike.lean) (**done**, cycle 106) |
-| `infra_83_Y_samplelike` | Lemma 8.3 proof: Y-side sample-like data, Y-hull = e₀(F(Z_H)), colors over S2 | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_template` | Lemma 8.3 proof: pair template with X_k ≅ F(J_k), Y_k ≅ F(Z_k) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_limit_local` | Lemma 8.3 proof: local form of the limit pieces F_X(I), F_Y(I) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_pieces_coord` | Lemma 8.3 proof: X_k ≅ F(J_k) maps coordinates to skeleton points j a (j injective) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_Y_pieces_coord` | Lemma 8.3 proof: Y_k ≅ F(Z_k) maps coordinates to skeleton points z a (z injective) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pieces_coord_natural` | Lemma 8.3 proof: piece maps move coordinates to coordinates | [`HullSubBundle83.lean`](AEC/Section8/HullSubBundle83.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_charts_coherent` | Lemma 8.3 proof: coherent coordinate charts of the X-pieces | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_Y_charts_coherent` | Lemma 8.3 proof: coherent coordinate charts of the Y-pieces | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_chart_maps` | Lemma 8.3 proof: transported X-piece maps on F(H_k) form a functor moving skeleton coordinates | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_Y_chart_maps` | Lemma 8.3 proof: transported Y-piece maps on F(H_k) form a functor moving skeleton coordinates | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_chart_pieces` | Lemma 8.3 proof: X-pieces naturally ≅ chart pieces k ↦ F(H_k) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_Y_chart_pieces` | Lemma 8.3 proof: Y-pieces naturally ≅ chart pieces k ↦ F(H_k) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_chart_limits` | Lemma 8.3 proof: F_X(I) ≅ F_X^c(I), F_Y(I) ≅ F_Y^c(I) (strong bijective) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_chart_order_colors` | Lemma 8.3 proof: chart-order clauses + colors recording two-variable formulas on increasing pairs | [`HullColorsFormula83.lean`](AEC/Section8/HullColorsFormula83.lean) (**done**, cycle 107) |
-| `infra_83_chart_coords_increasing` | Lemma 8.3 proof: chart coordinate maps j_k, z_k strictly increasing | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pieces_rel_natural` | Lemma 8.3 proof: piece maps preserve and reflect full-language relations of hull elements | [`HullSubBundle83.lean`](AEC/Section8/HullSubBundle83.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_skeleton` | Lemma 8.3 proof: X-piece maps send chart skeleton points to skeleton points, in order | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_orderEmb` | Lemma 8.3 proof: X-piece maps induce chart order embeddings h_e with θ_e(skel p) = skel(h_e p) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_labFun_natural` | Lemma 8.3 proof: label functions natural under E(f) | [`LabLang83.lean`](AEC/Section8/LabLang83.lean) (**done**, cycle 107) |
-| `infra_83_X_label_clause` | Lemma 8.3 proof: X-labels act as labFun in X-sample-like structures | [`Lemma83SampleLike.lean`](AEC/Section8/Lemma83SampleLike.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_natural` | X-chart naturality: ε_l ∘ F_X(e) = E.map h_e ∘ ε_k | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_Y_label_clause` | Lemma 8.3 proof: Y-labels act as e₀ ∘ labFun in Y-sample-like structures | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_Y_coord_charts` | Lemma 8.3 proof: Y-piece charts characterize skeleton points, chart order and labels | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_Y_chart_natural` | Y-chart naturality: ε_l ∘ F_Y(e) = E.map h_e ∘ ε_k | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_functor` | X-chart order embeddings h_e form a functor | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_Y_chart_functor` | Y-chart order embeddings h_e form a functor | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_F_pieces` | X-pieces naturally iso to F∘H (k ↦ F(H_k), e ↦ F(h_e)); limit values identified | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_Y_F_pieces` | Y-pieces naturally iso to F∘H (k ↦ F(H_k), e ↦ F(h_e)); limit values identified | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_orderPieces_hom` | Natural order embeddings induce strong PiecesHom between F-along-order functors | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_orderPieces_iso_limit` | F faithful on order embeddings; natural order isos identify EM values of F-along-order functors | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_map_unique_of_surj` | Chart transition order embeddings are unique | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_orderPieces_cocone` | Order cocones induce strong maps (F∘H)(I) → F(J) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_orderPieces_cocone_bij` | Covering order cocones identify (F∘H)(I) with F(J) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_limit_of_cocone` | F_X(I) ≅ F(J) from a covering cocone of the X-chart orders | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_Y_limit_of_cocone` | F_Y(I) ≅ F(J) from a covering cocone of the Y-chart orders | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_order_colimit` | Directed colimit J_I of chart orders: linear order, compatible ι_s, F(ι_s) cover F(J_I) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_hull_eq_FJ` | F_X(I) ≅ F(J_I), J_I the colimit of the X-chart orders (pointwise in I) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_Y_hull_eq_FZ` | F_Y(I) ≅ F(Z_I), Z_I the colimit of the Y-chart orders (pointwise in I) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_order_colimit_card` | Size bounds for J_I: upper bound via supports, I ↪o J_I from coherent coordinates | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_chart_coord_natural` | Chart transition order embeddings move coordinates: h_e ∘ j_k = j_l ∘ e | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_hull_eq_coord_embedding` | I ↪o J_I (resp. Z_I) via chart coordinates, with F_X(I) ≅ F(J_I) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_hull_eq_card` | Chart colimit orders: I ↪o J_I and #J_I ≤ #(Finset I)·LS(K) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_order_colimit_natural` | J_I universal property and naturality in I (J_f : J_I ↪o J_I') | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_hull_natural` | F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) naturally in I (squares with F(J_f) commute) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_c_parametric` | Lemma 8.3 proof: X/Y chart chain parametric in the colors c | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_pairMS2_joint` | Lemma 8.3 proof: one color family for X, Y, L with both identifications | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_pairMS2_Y_marks` | Lemma 8.3 proof: marks as designated terms of the Y-template | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_XY_incl_transport` | Lemma 8.3 proof: X ⊆ Y transported to F(J_I) → F(Z_I), natural | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_colim_card_eq` | Lemma 8.3 proof: colimit orders have size \|I\| at tail levels | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_value_object` | Lemma 8.3 proof: template values are scheme objects at level \|I\| | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_value_pair` | Lemma 8.3 proof: template inclusion as an inclusion of scheme objects at level \|I\| | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_value_arrow` | Lemma 8.3 proof: template maps give commuting arrows of the value pairs | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_pair_term_template` | Lemma 8.3 proof: pair template F^b as a TermTemplate on the doubled shape | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_pair_values` | Lemma 8.3 clauses (1)–(2) without the mark: scheme-object values and arrows | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_pair_template_clauses` | Lemma 8.3 clauses (1)–(2) unmarked, in Lemma83Conclusion format | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_72_mixed_level` | Lemma 7.2 last sentence (A at a smaller level than B), stated with sorry (audit). Off the main path since Nov 19: stale hard edge to `infra_82_comparison_single` removed (that proof uses `infra_72_mixed_level_closed`), edge to `lemma_7_2` demoted to soft | [`Lemma72Mixed.lean`](AEC/Section7/Lemma72Mixed.lean) (open, cycle 96) |
-| `infra_82_tiedFreeMixed_base_equiv` | Mixed tied freeness under a reindexed change of base tuple | [`TiedAlong.lean`](AEC/Section8/TiedAlong.lean) (**done**, cycle 97) |
-| `infra_82_mark_tied_along_single` | Lemma 8.2(4) for `P.scheme`: tied freeness of the mark along arrows (Def 8.1 tied, cycle 97 ruling) | [`TiedAlong.lean`](AEC/Section8/TiedAlong.lean) (**done**, cycle 97) |
-| `infra_82_orbit_tail_single` | Lemma 8.2(4) for `P.scheme`: diagonal closure (via `infra_615_closed`) | [`PairOrbitSingle.lean`](AEC/Section8/PairOrbitSingle.lean) (**done**, cycle 96) |
-| `infra_82_pointed_all` | Lemma 8.2(3) for `P.scheme` at every level | [`PairPointedSingle.lean`](AEC/Section8/PairPointedSingle.lean) (**done**, cycle 96) |
-| `infra_84_base_testing_single` | Lemma 8.4 for `P.scheme`: one-base testing bound | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (**done**, cycle 96) |
-| `infra_84_diagonal_tail` | Lemma 8.4 uniformity: diagonal recursion tail | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (**done**, cycle 96) |
-| `infra_84_C_tests_single` | Lemma 8.4 for `P.scheme`: tests from C alone, uniform k(σ) | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (**done**, cycle 96) |
-| `infra_84_layout_testing_single` | Lemma 8.4 for `P.scheme`: joint tests with U (natural layout (8)) | `AEC/Section8/Lemma84Single.lean` (open, cycle 96) |
-| `infra_84_single` | `Lemma84Conclusion P.scheme Pr` (uniform testing bound; no both_off) | `AEC/Section8/Results.lean` (open, cycle 96) |
-| `lemma_8_3` | Lemma 8.3 | `AEC/Section8/Results.lean:197` (restated, cycle 101: `Lemma83Conclusion`) |
-| `lemma_8_4` | Lemma 8.4 | `AEC/Section8/Results.lean:242` (restated, cycle 95; conclusion `Lemma84Conclusion`) |
-| `lemma_8_5` | Lemma 8.5 | `AEC/Section8/Results.lean:255` (restated, cycle 95) |
-| `theorem_8_6` |  Theorem 8.6 | `AEC/Section8/Results.lean` (**restated, open**: nonempty objects, doubled shape, marked-pair correspondence) |
-**Lemma 8.3 route (cycle 154 plan, from the paper's proof pp. 62–64).** The paper never maps a whole template value into one sample. For a bounded list u of Y_H (≤ q horizontal indices per entry) it matches only the positions of u and of r_i(u) into an actual sample homogeneous at bounded arity, extends these partial order maps to J_H → J, W_H → W by order saturation, and lets F of that order map embed X_H = F(J_H) into X (u ↦ u*). The stationary prescription gives the mark's type; (7) comes from Lemma 6.11 over retained retractions whose images of u* lie in X_H; Lemma 7.6 gives isolation relative to b. All-domination follows by exhausting Y_H with nested bounded lists and Prop 7.5 (arrow Y_H → V). X_H is the X-sort part of the whole hull (both directions of generation), so Y_H ∩ X = X_H holds by definition. Tips: `infra_83_XH_sort` → `infra_83_bounded_list_match` → `infra_83_bounded_arity_free` → `infra_83_all_dominated`. Retired as off-path: `infra_83_all_arity_sample`, `infra_83_pairMS3_rebase`, `infra_83_YX_meet`.
+### Section 14
 
-**Cycles 160–169 (bounded-list consumer side done).** `infra_83_marked_of_marked_matches` (`AEC/Section8/Lemma83TupleDominated.lean`) proves that a template-side pair `X' ≤ Y'` with finite mark `b` is marked (realizes `p_{X'}`, all-dominated over `X' + b`) from per-bounded-tuple matches into marked sample pairs: Lemma 6.11 over ν retained retractions whose images of `u*` lie in `toA[X']` (`infra_83_tied_from_retractions_tuple`), left congruence along the identification `tp(b,c/X') = tp(u*/X)|toA`, mixed Lemma 7.6, and `Pr.along` for the mark. No arrow of a whole template value is used. **Correction (cycle 174):** matches can be produced only for lists whose entries have bounded horizontal width (bounded-arity homogeneity), so for general bounded `c` the Prop 7.5 arity-removal step is still needed (`infra_83_arity_removal`). Remaining: produce the matches (`infra_83_bounded_list_match`, with `infra_83_XH_sort` at template-value level for `toA`).
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| blocked | `corollary_14_4` | goal | Cor 14.4 | `theorem_14_3` |
+| blocked | `lemma_14_2` | goal | Lem 14.2 | `lemma_12_6` |
+| blocked | `theorem_14_3` | goal | Thm 14.3 | `lemma_14_2` |
+| blocked | `theorem_14_5` | goal | Thm 14.5 | `corollary_14_4` |
 
-### L5 — Section 9 (6 sorry)
-
-Lean: imports S5/S6 Results. Unlocks boundary story for later geometry.
-
-| Decl | Title | Location |
-|------|-------|----------|
-| `proposition_9_1` | Proposition 9.1 | `AEC/Section9/Results.lean` (**restated, open**: explicit SchemeProjection) |
-| `corollary_9_2` | Corollary 9.2 | `AEC/Section9/Results.lean` (**restated, open**: explicit SchemeProjection) |
-| `theorem_9_3` |  Theorem 9.3 | `AEC/Section9/Results.lean` (**restated, open**: ∃ marked `CubeScheme` with proper increments; emptied-scheme proof retired) |
-| `lemma_9_5` | Lemma 9.5 | `AEC/Section9/Results.lean` (**done**: `hpres` along `J.incl`, `h.onFace`, `Kf.incl`, joined by `htrans`; cycle 73: axioms clean, edge `theorem_9_3 --> lemma_9_5` relabelled soft) |
-| `theorem_9_6` | Theorem 9.6 | `AEC/Section9/Results.lean` (**restated, open**: marked `CubeScheme`, permitted top arrows into a common same-level object; degenerate proof retired; **blocked** on `theorem_9_3`, whose marked-increment scheme the English proof uses) |
-| `lemma_9_7` | Lemma 9.7 | `AEC/Section9/Results.lean` (**restated, open**: marked `CubeScheme`, boundary occurrences, scheme `DiagramEq`) |
-| `theorem_9_8` |  Theorem 9.8 | `AEC/Section9/Results.lean` (**restated, open**: marked `CubeScheme`, `IsStructIso` extension agreeing with `h` on proper faces) |
-
-### L6 — Section 10 (9 sorry)
-
-Lean: imports S5/S6 Results. Soft chain after S9; feeds Corollary 10.10 into S11.
-
-| Decl | Title | Location |
-|------|-------|----------|
-| `lemma_10_1` | Lemma 10.1 | `AEC/Section10/Results.lean` (**restated, open**: honest hypotheses incl. `MinimalData.ProductAxioms`; see board detail) |
-| `proposition_10_2` | Proposition 10.2 | `AEC/Section10/Results.lean` (open; **statement change**: now assumes `[CategoricalUnbounded K]`; unconditional form refuted by `AEC.Audit.proposition_10_2_unconditional_false`) |
-| `lemma_10_4` | Lemma 10.4 | `AEC/Section10/Results.lean` (**restated, open**: honest hypotheses incl. `MinimalData.ProductAxioms`; see board detail) |
-| `theorem_10_5` | Theorem 10.5 | `AEC/Section10/Results.lean` (**restated, open**: honest hypotheses incl. `MinimalData.ProductAxioms`; see board detail) |
-| `proposition_10_6` |  Proposition 10.6 | `AEC/Section10/Results.lean` (**restated, open**: honest hypotheses incl. `MinimalData.ProductAxioms`; see board detail) |
-| `proposition_10_7` | Proposition 10.7 | `AEC/Section10/Results.lean` (**restated, open**: honest hypotheses incl. `MinimalData.ProductAxioms`; see board detail) |
-| `lemma_10_8` | Lemma 10.8 | `AEC/Section10/Results.lean` (**restated, open**: honest hypotheses incl. `MinimalData.ProductAxioms`; see board detail) |
-| `theorem_10_9` | Theorem 10.9 | `AEC/Section10/Results.lean` (open; **statement change**: hypothesis now `P(B) = f[P(A)]`; original refuted by `AEC.Audit.theorem_10_9_original_false`) |
-| `corollary_10_10` | Corollary 10.10 | `AEC/Section10/Results.lean` (open; **statement change**: hypothesis now `P(B) = f[P(A)]`; original refuted by `AEC.Audit.corollary_10_10_original_false`) |
-
-### L7 — Section 11 (7 sorry)
-
-Lean: imports S5/S6 Results. Soft internal chain:
-`claim_11_10 → claim_11_11 → claim_11_12 → claim_11_13 → theorem_11_9`
-(`lemma_11_2` former last clause dropped as false for abstract `GeometricSystem`).
-
-| Decl | Title | Location |
-|------|-------|----------|
-| `lemma_11_2` | Lemma 11.2 | `AEC/Section11/Results.lean` (**done**; **statement change**: false 4th clause dropped, refuted by `AEC.Audit.lemma_11_2_inactive_vertex_false`; cycle 73: axioms clean, edge `corollary_10_10 --> lemma_11_2` relabelled soft) |
-| `proposition_11_6` | Proposition 11.6 | `AEC/Section11/Results.lean` (**restated, open**: pointed geometric systems `GeometricSystem.IsPointed D`; see board detail; **blocked** on `theorem_10_5` and `corollary_10_10`, used by the English proof) |
-| `proposition_11_7` |  Proposition 11.7 | `AEC/Section11/Results.lean` (**restated, open**: pointed geometric systems `GeometricSystem.IsPointed D`; see board detail) |
-| `claim_11_10` | Claim 11.10 | `AEC/Section11/Results.lean` (**restated, open**: pointed geometric systems `GeometricSystem.IsPointed D`; see board detail) |
-| `claim_11_11` | Claim 11.11 | `AEC/Section11/Results.lean:306` |
-| `claim_11_12` | Claim 11.12 | `AEC/Section11/Results.lean` (**restated, open**: pointed geometric systems `GeometricSystem.IsPointed D`; see board detail) |
-| `claim_11_13` | Claim 11.13 | `AEC/Section11/Results.lean` (**restated, open**: pointed geometric systems `GeometricSystem.IsPointed D`; see board detail) |
-| `theorem_11_9` |  Theorem 11.9 | `AEC/Section11/Results.lean` (**restated, open**: pointed geometric systems `GeometricSystem.IsPointed D`; see board detail) |
-
-### L8 — Section 12 (4 sorry)
-
-Waits on geometric systems / exact boundary story (soft: fewer-axis lifting).
-
-| Decl | Title | Location |
-|------|-------|----------|
-| `theorem_12_2` |  Theorem 12.2 | `AEC/Section12/Results.lean` (**restated, open**; see board detail) |
-| `lemma_12_3` | Lemma 12.3 | `AEC/Section12/Results.lean` (**restated, open**; see board detail) |
-| `lemma_12_5` | Lemma 12.5 | `AEC/Section12/Results.lean` (**restated, open**; see board detail) |
-| `lemma_12_6` | Lemma 12.6 | `AEC/Section12/Results.lean` (**restated, open**; see board detail) |
-
-### L9 — Section 14 transfer (4 sorry)
-
-Chain: `lemma_14_2 → theorem_14_3 → corollary_14_4 → theorem_14_5`.
-
-| Decl | Title | Location |
-|------|-------|----------|
-| `lemma_14_2` | Lemma 14.2 | `AEC/Section14/Results.lean` (**restated, open**: pointed systems linked to the assignment; see board detail) |
-| `theorem_14_3` |  Theorem 14.3 | `AEC/Section14/Results.lean` (**restated, open**: pointed systems linked to the assignment; see board detail) |
-| `corollary_14_4` | Corollary 14.4 | `AEC/Section14/Results.lean:107` (open; **restated** with `[CategoricalUnbounded K]`; unconditional refuted: `AEC.Audit.Pred.corollary_14_4_unconditional_false`) |
-| `theorem_14_5` | Theorem 14.5 | `AEC/Section14/Results.lean:112` |
-
-### L10 — Apex (2 sorry)
-
-Uniform eventual categoricity and the qualitative form. Depend on the transfer
-layer (and thus the whole stack).
-
-| Decl | Title | Location |
-|------|-------|----------|
-| `theorem_1_2` | Theorem 1.2 | `AEC/Section1/Results.lean:22` |
-| `theorem_1_3` | Theorem 1.3 | `AEC/Section1/Results.lean:28` |
-
----
-
-## Layer size check
-
-Counts are standalone `sorry` lines in `AEC/` (`git grep -nE '^\s*sorry\s*$'`), by the section of the file; L1 = Section 5, L2 = Section 6, ..., L10 = Section 1 (apex). Synced cycle 68.
-
-| Layer | Count |
-|------:|------:|
-| L0 | 0 |
-| L1 | 0 |
-| L2 | 1 |
-| L3 | 4 |
-| L4 | 5 |
-| L5 | 6 |
-| L6 | 9 |
-| L7 | 7 |
-| L8 | 4 |
-| L9 | 4 |
-| L10 | 2 |
-| **Total** | **42** |
-| `infra_9_cube_scheme` | infra_9_cube_scheme | `AEC/Section9/CubeScheme.lean` (done: cube shape, `CubeScheme`, `faces`, `IsMarked`) |
-| `infra_10_product_axioms` | infra_10_product_axioms | `AEC/Section10/ProductAxioms.lean` (done: `MinimalData.ProductAxioms`, `pointIndep`, `pointClosure`; audit `AEC/Audit/ProductAxiomsAudit.lean`) |
-| `infra_11_pointed_system` | infra_11_pointed_system | `AEC/Section11/PointedSystem.lean` (done: `IsPointed`, pointed arrows, `ReflectsPieces`, `GLCategoricalAt`) |
-| `infra_78_tied_free_lift_mixed` | infra_78_tied_free_lift_mixed | `AEC/Section7/MixedTiedLift.lean` (**done**, grokbot_02; restriction in diagram form, +hrecμ) |
-| `infra_78_cross_level_galois` | infra_78_cross_level_galois | `AEC/Section7/MixedTiedLift.lean` (**done** cycle 93, directly via `infra_612_same_galois_left_large`; no longer uses `infra_78_tuple_amalgam_large`) |
-| `infra_78_tuple_amalgam_large` | infra_78_tuple_amalgam_large | `AEC/Section7/MixedTiedLift.lean` (**open**, off-path: Thm 6.6 clause 2 with an arbitrary host of size ≥ μ; no consumer since cycle 93; an amalgamation property over a μ-model with an arbitrary larger model) |
-| `infra_78_tuple_amalgam_large_cat` | infra_78_tuple_amalgam_large, `#B₁` categorical and `≥ t(μ)` | `AEC/Section7/MixedTiedLift.lean` (**done** cycle 93) |
-| `infra_78_tuple_amalgam_large_categorical` | infra_78_tuple_amalgam_large, any categorical `#B₁` | `AEC/Section7/MixedTiedLift.lean` (**done** cycle 93; residual of the full claim: non-categorical `#B₁`) |
-| `infra_78_lemma_7_6_mixed` | infra_78_lemma_7_6_mixed | `AEC/Section7/MixedDescent.lean` (**done**, grokbot_02) |
-| `infra_78_mixed_level_isolation` | infra_78_mixed_level_isolation | `AEC/Section7/MixedDescent.lean` (**done**, cycle 67: all hard deps done; conclusion delivered by `infra_78_marginal_general_level`) |
-| `infra_78_fixed_list_eventually_free` | Prop 7.8 fixed list eventually free | `AEC/Section7/TiedLocalCharacter.lean` (**done**: past some stage `j`, `p ↾ X_k` is tied free from `X_i` for all `j ≤ i ≤ k`) |
-| `infra_78_nonfree_extension_tied` | Prop 7.8 tied nonfree extension | `AEC/Section7/BlockRestriction.lean` (**done**: not relatively isolated ⇒ same-level extension with tied-free marginal and non-tied-free joint; helper `infra_78_tied_dichotomy`) |
-| `infra_78_same_level_type_amalgam` | Prop 7.8 amalgamation at κ | `AEC/Section7/MixedLevel.lean` (**done**: same Galois type over level-κ `A` with hosts at κ ⇒ amalgam at level κ identifying the tuples) |
-| `infra_78_bookkeeping_closure` | Prop 7.8 bookkeeping `R_i ⊆ S_i` | `AEC/Section7/Bookkeeping.lean` (**done** cycle 41 via `infra_78_bookkeeping_assembly`) |
-| `infra_78_mixed_ls_pair` | Prop 7.8 mixed Löwenheim–Skolem for pairs | `AEC/Section7/MixedLevel.lean` (**done**: level-`λ` pair `A ≤ V` over `X ≤ Y` at `κ` containing given `≤ λ` sets) |
-| `infra_78_code_copies_bounded` | Prop 7.8 bounded Lemma 6.9 copies | `AEC/Section7/TiedLocalCharacter.lean` (**done**: `seq.τ = ℓ`, `ℓ⁺` copies, `≤ ℓ⁺` coordinates) |
-| `infra_78_copies_persist_at_limits` | Prop 7.8 copies persist at cf > λ limits | `AEC/Section6/ProductTied.lean` (**done**: copies from an intervening base push to an approximation sequence over `X_i`; chain form `infra_78_copies_persist_chain`) |
-| `infra_78_bookkeeping_assembly` | Prop 7.8 assemble `R_i ⊆ S_i` | `AEC/Section7/Bookkeeping.lean` (**done** cycle 41: requirements 1–2 at non-limit stages and at cf > λ, over a matrix with `CompLaw` + `ContAtLimits`) |
-| `infra_78_cardinal_closure` | Prop 7.8 cardinal closure for `λ⁺` steps | `AEC/Section7/MixedDescent.lean` (**done**: `λ < ρ = ρ^λ`, requests of size `≤ ρ` ⇒ closed `R ⊇ R₀` with `#R ≤ ρ`) |
-| `infra_78_bookkeeping_sets_construction` | Prop 7.8 build `R_i ⊆ S_i` along a pair-chain | `AEC/Section7/Bookkeeping.lean` (**done** cycle 39 via `infra_78_bookkeeping_sets_instantiate`, over any `Infra78Matrix`) |
-| `infra_78_bookkeeping_sets_abstract` | Prop 7.8 bookkeeping sets along a directed system | `AEC/Section7/MixedDescent.lean` (**done**: successor closure / limit union, sizes `≤ ρ`; `ρ⁺` instance `infra_78_bookkeeping_sets_succ`) |
-| `infra_78_bookkeeping_sets_instantiate` | Prop 7.8 instantiate on the pair-chain | `AEC/Section7/Bookkeeping.lean` (**done**: carriers `X_i ⊕ Y_i`; pair closure at every stage (comm law only); requirement-1/2 supply at non-limit stages from `infra_78_mixed_ls_pair` / `infra_78_code_copies_bounded`; request bound `infra_78_bkRequests_card`) |
-| `infra_78_bookkeeping_req1_high_cof` | Prop 7.8 requirement 1 at cf > λ | `AEC/Section7/Bookkeeping.lean` (**done** cycle 40; explicit hypothesis `Infra78Matrix.CompLaw` = the composition-law obligation of `infra_78_matrix_construction`; combined form `infra_78_bookkeeping_sets_req1`) |
-| `infra_78_bookkeeping_req2_high_cof` | Prop 7.8 requirement 2 at cf > λ | `AEC/Section7/Bookkeeping.lean` (**done** cycle 41; hypotheses `Infra78Matrix.CompLaw` + `Infra78Matrix.ContAtLimits`, obligations of `infra_78_matrix_construction`; via `infra_78_stageChain`, `infra_78_tied_local`, `infra_78_seq_host_transfer`, `infra_78_copies_persist_at_limits`) |
-| `infra_78_matrix_construction` | Prop 7.8 ρ⁺ matrix with invariant (5) | [`RecursionOutputs.lean`](AEC/Section7/RecursionOutputs.lean) (**done**, cycle 54: all parts done; outputs via `infra_78_recursion_outputs`) |
-| `infra_78_bookkeeping_stage_local` | Prop 7.8 stage-local bookkeeping for one pair | `AEC/Section7/Bookkeeping.lean` (**done** cycle 42: `infra_78_pair_bookkeeping_close`) |
-| `infra_78_matrix_successor_step` | Prop 7.8 successor step (nonfree extension + amalgam, (5)) | [`SuccessorStep.lean`](AEC/Section7/SuccessorStep.lean) (**done**, cycle 43; host-relation transfer lemmas; non-failing stages use the identity step) |
-| `infra_78_matrix_limit_step` | Prop 7.8 limit step (unions, `CompLaw`, `ContAtLimits`, (5) at limits) | [`LimitStep.lean`](AEC/Section7/LimitStep.lean) (**done**, cycle 47; marks with `|b| < cf δ`, all finite marks) |
-| `infra_78_chain_union_kappa` | Prop 7.8 limit step: chain unions at level κ (from the AEC chain axioms, no new axioms) | [`LimitStep.lean`](AEC/Section7/LimitStep.lean) (**done**, cycle 44) |
-| `infra_78_limit_pair` | Prop 7.8 limit step: union pair, cocone arrows, commuting square, `ContAtLimits` at δ | [`LimitStep.lean`](AEC/Section7/LimitStep.lean) (**done**, cycle 45; uses ρ⁺ < κ; defines `Infra78Matrix.IdLaw`, a tracked output of `infra_78_matrix_construction`) |
-| `infra_78_limit_invariant5` | Prop 7.8 limit step: invariant (5) at limits for marks with `|b| < cf δ` (all finite marks) | [`LimitStep.lean`](AEC/Section7/LimitStep.lean) (**done**, cycle 46; via `infra_78_tied_continuity`) |
-| `infra_78_def77_bounded_marks` | Def 7.7 for bounded marks (paper hypothesis) | **resolved** (cycle 95): a hypothesis of the "more generally" clauses of `proposition_7_8` / `theorem_7_9`, as in the English; `theorem_7_13` has no such hypothesis (clause (3) uses clause (2)) |
-| `infra_78_matrix_recursion` | Prop 7.8 interleaved ρ⁺ recursion of pairs and bookkeeping sets | [`RecursionOutputs.lean`](AEC/Section7/RecursionOutputs.lean) (**done**, cycle 54) |
-| `infra_78_recursion_succ_stage` | Prop 7.8 recursion: successor stage in pair form | [`MatrixRecursion.lean`](AEC/Section7/MatrixRecursion.lean) (**done**, cycle 48) |
-| `infra_78_recursion_plumbing` | Prop 7.8 recursion: transfinite plumbing over ρ⁺ (coherent partial matrices) | [`RnextClosure.lean`](AEC/Section7/RnextClosure.lean) (**done**, cycle 53: `infra_78_rcMatrix`) |
-| `infra_78_coherent_chain_engine` | Prop 7.8 recursion: generic coherent-chain engine (succ/limit operators, non-dependent stage/map data, `WellFounded.fix`, identity + composition laws) | [`ChainEngine.lean`](AEC/Section7/ChainEngine.lean) (**done**, cycle 49) |
-| `infra_78_engine_matrix_instantiate` | Prop 7.8 recursion: instantiate the engine for the ρ⁺ matrix (raw carrier maps → `Infra78Matrix`) | [`MatrixEngine.lean`](AEC/Section7/MatrixEngine.lean) (**done**, cycle 53) |
-| `infra_78_pair_chain_matrix` | Prop 7.8 recursion: fixed carrier (`rfl`), plain-map/arrow conversion, pair-chain `Infra78Matrix` with `IdLaw`/`CompLaw`/`ContAtLimits` for any successor operator | [`MatrixEngine.lean`](AEC/Section7/MatrixEngine.lean) (**done**, cycle 50) |
-| `infra_78_matrix_operators` | Prop 7.8 recursion: concrete successor (recursion_succ_stage + stage-local bookkeeping) and limit operators, mark/base/R as plain stage data | [`MatrixOperators.lean`](AEC/Section7/MatrixOperators.lean) (**done**, cycle 53) |
-| `infra_78_matrix_mark_ops` | Prop 7.8 recursion: concrete successor operator `infra_78_succOp` (spec, `hsop`, (5) propagation at successors), limit mark data, mark/base coherence | [`MatrixOperators.lean`](AEC/Section7/MatrixOperators.lean) (**done**, cycle 51) |
-| `infra_78_matrix_bookkeeping_ops` | Prop 7.8 recursion: concrete bookkeeping update `Rnext` and candidate-list selection `cand` | [`MatrixOperators.lean`](AEC/Section7/MatrixOperators.lean) (**done**, cycle 53) |
-| `infra_78_cand_coverage` | Prop 7.8 recursion: candidates = all lists from `S_i` (paper check: no enumeration needed), list count `≤ ρ`, failing-list/coverage property `infra_78_opMatrix_failing_list` (required input of `infra_78_isolated_stage`) | [`MatrixOperators.lean`](AEC/Section7/MatrixOperators.lean) (**done**, cycle 52) |
-| `infra_78_rnext_closure` | Prop 7.8 recursion: concrete `Rnext` via stage-local closure; size, forward closure, continuity, `S_i ≠ ∅`, requirement supply | [`RnextClosure.lean`](AEC/Section7/RnextClosure.lean) (**done**, cycle 53) |
-| `infra_78_recursion_outputs` | Prop 7.8 recursion: verification of `CompLaw`, `IdLaw`, `ContAtLimits`, (5), bookkeeping supply, failing lists, interleaving | [`RecursionOutputs.lean`](AEC/Section7/RecursionOutputs.lean) (**done**, cycle 54) |
-| `infra_78_isolated_stage` | Prop 7.8 stage with all lists isolated | [`IsolatedStage.lean`](AEC/Section7/IsolatedStage.lean) (**done**, cycle 56: core + padding) |
-| `infra_78_isolated_stage_core` | Prop 7.8: a stage `cf(i) > λ` where every `cIdx`-list from `S_i` is isolated (Fodor + `infra_78_matrix_eventually_free` + `infra_78_rc_failing_list`) | [`IsolatedStage.lean`](AEC/Section7/IsolatedStage.lean) (**done**, cycle 55) |
-| `infra_78_isolated_stage_padding` | Prop 7.8: shorter lists (`|J| ≤ θ`, incl. empty) at that stage, by padding with a point of `S_i` + projection of relative isolation (`infra_78_isolated_of_pad`) | [`IsolatedStage.lean`](AEC/Section7/IsolatedStage.lean) (**done**, cycle 56) |
-| `infra_78_theta_shrink` | Prop 7.8 θ⁺ shrink to `A ≤ U` (every `c ⊆ U`, `|c| ≤ θ`, repetitions allowed; tied `IsTiedFreeMixed`) | [`ThetaShrink.lean`](AEC/Section7/ThetaShrink.lean) (**done**, cycle 59; = `infra_78_theta_shrink_inj` + `infra_78_theta_shrink_repeats`; hypothesis `λ ≤ σ` tracked as `infra_78_theta_shrink_closure_level`) |
-| `infra_78_theta_union` | Prop 7.8 θ-shrink: union of a directed family of level-λ pairs into `X_i → Y_i` (legs, `A → X_i`, `U → Y_i`, square, covering) | `AEC/Section7/ThetaShrink.lean` (**done**, cycle 57) |
-| `infra_78_theta_chain` | Prop 7.8 θ-shrink: θ⁺ recursion of pairs inside `R_i, S_i` with requirement-2 approximation copies (exactly λ, test size λ) of every top list `c ⊆ U`, `|c| ≤ θ`, inside `A`; `infra_78_theta_chain_rc` at the recursion matrix (requirement 2 at a recursion-closed `σ' ≥ λ`) | [`ThetaShrink.lean`](AEC/Section7/ThetaShrink.lean) (**done**, cycle 57) |
-| `infra_78_theta_free_identity` | Prop 7.8 θ-shrink: tied majority identity `IsTiedFreeMixed iA (q.restrict iA) q` from copies inside `A` | [`ThetaShrink.lean`](AEC/Section7/ThetaShrink.lean) (**done**, cycle 58; tied only) |
-| `infra_78_theta_shrink_inj` | Prop 7.8 θ-shrink assembled at the recursion matrix: `A ≤ U` and tied free identity for every `c ⊆ U`, `|c| ≤ θ`, with `(b,c)` repetition-free | [`ThetaShrink.lean`](AEC/Section7/ThetaShrink.lean) (**done**, cycle 58) |
-| `infra_78_theta_shrink_repeats` | Prop 7.8 θ-shrink for `(b,c)` with repeated entries (list-indexed requirement 2: `infra_78_pairRepCopyReq`, `infra_78_bkListTuple`, `infra_78_bookkeeping_req2_list_high_cof`; injective reindexing only) | [`Bookkeeping.lean`](AEC/Section7/Bookkeeping.lean), [`RnextClosure.lean`](AEC/Section7/RnextClosure.lean), [`ThetaShrink.lean`](AEC/Section7/ThetaShrink.lean) (**done**, cycle 59) |
-| `infra_78_theta_shrink_closure_level` | Prop 7.8: a tail of levels `μ` in `infra_73_tailSet P σ` for every infinite `σ < μ`, limits of eligible levels (`infra_78_closedTail`, `infra_78_closedTail_tail`); for every `θ < μ` an eligible `λ`, `ρ = 2^λ` with `θ⁺ ≤ λ = σ`, `ρ^λ = ρ`, `ρ⁺ < μ` — the level hypotheses of `infra_78_theta_shrink`. Faithful: the paper's tail is existential and its closure uniform in the arity | [`ClosureLevel.lean`](AEC/Section7/ClosureLevel.lean) (**done**, cycle 60) |
-| `infra_78_isolation_transfer` | Prop 7.8 Lemma 7.6 transfer, `A ≃ X` | [`IsolationTransfer.lean`](AEC/Section7/IsolationTransfer.lean) (**done**, cycle 67; = `infra_78_isolation_over_A` + `infra_78_anchor_iso` + `infra_78_marginal_anchor` + `infra_78_iso_rename`, all done) |
-| `infra_78_isolation_over_A` | Prop 7.8: Lemma 7.6 at the shrink — `tp(b,c/A)` (in `U`) isolated over `b`, every `c ⊆ U`, `|c| ≤ θ` (host transfer + `infra_78_tied_descent_mixed`) | [`IsolationTransfer.lean`](AEC/Section7/IsolationTransfer.lean) (**done**, cycle 61) |
-| `infra_78_anchor_iso` | Prop 7.8: bounded diagram homogeneity `A ≃ X` carrying the anchors (`diagram_iso`) | [`IsolationTransfer.lean`](AEC/Section7/IsolationTransfer.lean) (**done**, cycle 61) |
-| `infra_78_marginal_anchor` | Prop 7.8: `I_p` still determines the marginal; `tp(b/A)` carried to `p` by the anchor isomorphism | [`MarginalAnchor.lean`](AEC/Section7/MarginalAnchor.lean) (**done**, cycle 67; = `anchor_answers` + `anchor_transport` + `marginal_section` + `tiedFreeMixed_trans` + `marginal_identify_level` + `marginal_general_level`, all done) |
-| `infra_78_anchor_answers` | Prop 7.8: same approximation answers for two base arrows agreeing on the anchors (tied mixed freeness) | [`MarginalAnchor.lean`](AEC/Section7/MarginalAnchor.lean) (**done**, cycle 63) |
-| `infra_78_anchor_transport` | Prop 7.8: `φ : X ≃ A` carrying `I_p`, with the same small-test answers | [`MarginalAnchor.lean`](AEC/Section7/MarginalAnchor.lean) (**done**, cycle 63) |
-| `infra_78_marginal_section` | Prop 7.8: the mark in `U` over `X` along `φ ≫ gu` has the type of `q ↾ (φ ≫ jA)` | [`MarginalAnchor.lean`](AEC/Section7/MarginalAnchor.lean) (**done**, cycle 63) |
-| `infra_78_tiedFreeMixed_trans` | Prop 7.8: mixed transitivity of tied freeness (seed free lift + invariant (5)) | [`MarginalAnchor.lean`](AEC/Section7/MarginalAnchor.lean) (**done**, cycle 63) |
-| `infra_78_tiedFreeMixed_trans_mm` | Thm 7.9 (bounded): mixed–mixed transitivity of tied freeness (`ν ≤ l ≤ μ`) | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 93) |
-| `infra_78_tiedFreeMixed_trans_gen2` | Thm 7.9 (bounded): mixed–mixed transitivity, arbitrary marks/bijections | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94) |
-| `infra_78_def77_transfer_lift` | Thm 7.9 (bounded): Def 7.7 transfers to the mixed tied free lift | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94) |
-| `infra_79_lift_isolate_bounded` | Thm 7.9 (bounded): lift and isolate via general Prop 7.8 at λ | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94) |
-| `infra_79_existence_at_bounded` | Thm 7.9 (bounded): existence clause at one level | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 94) |
-| `infra_79_existence_general` | Thm 7.9 general existence, any host level | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 95) |
-| `infra_79_primeness_mixed_bounded` | Thm 7.9 mixed-level primeness, bounded mark | [`Prop78General.lean`](AEC/Section7/Prop78General.lean) (**done**, cycle 95) |
-| `infra_78_marginal_identify_level` | Prop 7.8: `tp(b/A)` carried to `p` for `p` realized at the level of `X` (Theorem 6.6 at that level) | [`MarginalAnchor.lean`](AEC/Section7/MarginalAnchor.lean) (**done**, cycle 63) |
-| `infra_78_marginal_general_level` | Prop 7.8: marginal identification for `p` hosted above the level of `X` (needs `infra_612_galois_trans_cross_level`, or alternatively `infra_78_cross_level_galois`; cycle 64: no route avoids a cross-level identification) | [`GeneralLevel.lean`](AEC/Section7/GeneralLevel.lean) (**done**, cycle 67; level copy + `matrix_assembly_level` + `galois_trans_cross_level_right_base`) |
-| `infra_78_matrix_assembly_level` | Prop 7.8 assembly (seed, levels `ρ, κ`, matrix, shrink, rename) for `p` realized at the level of `X` | [`AssemblyGlue.lean`](AEC/Section7/AssemblyGlue.lean) (**done**, cycle 66; statement `infra_78_matrix_assembly_level_statement` (unchanged) = `assembly_levels` + `seq_diagram_transfer` + `stage_transport` + `seed_stage` + `assembly_glue`, all done; `proposition_7_8` done cycle 67 via `infra_78_marginal_general_level`) |
-| `infra_78_assembly_levels` | Prop 7.8: `ρ = 2^λ`, matrix level `κ > ρ⁺`, closures at `λ`, `θ`, `σ₂(θ)` | [`AssemblyLevel.lean`](AEC/Section7/AssemblyLevel.lean) (**done**, cycle 64) |
-| `infra_78_seq_diagram_transfer` | Prop 7.8: `I_p` is an approximation sequence for any tuple with the same small-test diagrams | [`AssemblyLevel.lean`](AEC/Section7/AssemblyLevel.lean) (**done**, cycle 64) |
-| `infra_78_presentation_arrow` | Prop 7.8: level-`κ` object `X_0` with an arrow `X → X_0` | [`SeedStage.lean`](AEC/Section7/SeedStage.lean) (**done**, cycle 66) |
-| `infra_78_tiedFreeMixed_left_congr` | Prop 7.8: mixed tied freeness depends only on small-test diagrams of the restricted type | [`SeedStage.lean`](AEC/Section7/SeedStage.lean) (**done**, cycle 66) |
-| `infra_78_seed_lift` | Prop 7.8: `Y_0`, `p0`, `b0` carrying the mixed tied free lift of `p` (mark form) | [`SeedStage.lean`](AEC/Section7/SeedStage.lean) (**done**, cycle 66) |
-| `infra_78_seed_stage` | Prop 7.8: seed `X → X_0`, `Y_0` with the mixed free lift of `p`, `R_0` = closure of `ι(I_p)` + `b` | [`SeedStage.lean`](AEC/Section7/SeedStage.lean) (**done**, cycle 66) |
-| `infra_78_tiedFreeMixed_forward` | Prop 7.8: mixed tied freeness + small-test diagrams carried forward along the upper arrow of a commuting square | [`StageTransport.lean`](AEC/Section7/StageTransport.lean) (**done**, cycle 65) |
-| `infra_78_stage_transport` | Prop 7.8: seed mark and base map carried to every matrix stage | [`StageTransport.lean`](AEC/Section7/StageTransport.lean) (**done**, cycle 65; `e.g_k` = X-step, `e.b_k` = Y-step ∘ `b0`, seed's mixed tied freeness and small-test diagrams at every stage) |
-| `infra_78_assembly_glue` | Prop 7.8 assembly glue (levels, seed, over_A, marginal_identify_level, iso_rename) | [`AssemblyGlue.lean`](AEC/Section7/AssemblyGlue.lean) (**done**, cycle 66; theorem `infra_78_matrix_assembly_level`) |
-| `infra_78_iso_rename` | Prop 7.8: base change of relative isolation / Galois type along a structural isomorphism `X ≃ A` (renaming `U`) | [`IsoRename.lean`](AEC/Section7/IsoRename.lean) (**done**, cycle 62: iff for isolation and Galois type; `infra_78_iso_rename_asTuple` gives the 7.8-shaped conclusion with `f := φ ≫ gu`) |
-| `infra_78_stationary_combinatorics` | infra_78_stationary_combinatorics | `AEC/Section7/MixedDescent.lean` (**done**: `infra_78_stationary_high_cof`, `infra_78_bounded_in_earlier_stage`, `infra_78_stationary_fixed_list`) |
-| `audit_free_from_vacuous` | audit_free_from_vacuous | `AEC/Audit/FreeFromVacuous.lean` (**done**: `Audit.isFreeFrom_of_approximationSequence`, untied `IsFreeFrom` holds whenever the restriction has an approximation sequence) |
-| `infra_78_tied_local_character` | infra_78_tied_local_character | `AEC/Section7/TiedLocalCharacter.lean` (**done**: (a) `infra_78_tied_local`, (b) `infra_78_tiedFree_base_mono`, (c) `infra_78_tiedFree_restrict`; no `sorry`) |
-| `infra_78_finite_continuity` | infra_78_finite_continuity | `AEC/Section7/FiniteIsolation.lean` (**done**, honest tied restatement: finite-mark Def 7.7 with `IsTiedFree` via `infra_78_tied_local` / `infra_78_tied_continuity`; no `sorry`) |
-| `infra_78_tied_restrict` | infra_78_tied_restrict | `AEC/Section7/TiedLocalCharacter.lean` (**done**: `infra_78_tiedFree_restrict`) |
-| `infra_78_tied_base_mono` | infra_78_tied_base_mono | `AEC/Section7/TiedLocalCharacter.lean` (**done**: `infra_78_tiedFree_base_mono`) |
-| `infra_78_tied_local_bounded` | infra_78_tied_local_bounded | `AEC/Section7/TiedLocalCharacter.lean` (**done**: `infra_78_tied_local_bounded`, `IsTiedFreeUpTo`) |
-| `infra_78_tied_testing_reduction` | infra_78_tied_testing_reduction | `AEC/Section7/TiedLocalCharacter.lean` (**done**: `infra_78_tiedFree_of_upTo` — tied-free up to arity `g(σ)+LS(K)` ⇒ full `IsTiedFree`, via the tied free lift + Thm 6.6 testing; no `sorry`) |
-| `infra_712_products_transfer` | infra_712_products_transfer | done (cycle 87): Lemma712Products.lean |
-| `infra_712_products_L` | infra_712_products_L | done (cycle 87): AEC/Section7/Lemma712Products.lean |
-| `infra_712_trans_level` | infra_712_trans_level | done (cycle 88): AEC/Section7/Lemma712Uniqueness.lean |
-| `infra_712u_reduce` | infra_712u_reduce | done (cycle 88): AEC/Section7/Lemma712Uniqueness.lean |
-| `infra_712u_marks` | infra_712u_marks | done (cycle 89): infra_712u_marks_of_common + infra_712u_common |
-| `infra_712u_step` | infra_712u_step | done (cycle 88): AEC/Section7/Lemma712Uniqueness.lean |
-| `infra_712u_succ` | infra_712u_succ | done (cycle 88): AEC/Section7/Lemma712Uniqueness.lean |
-| `infra_712u_limit` | infra_712u_limit | done (cycle 88): AEC/Section7/Lemma712Uniqueness.lean |
-| `infra_712u_chain_succ` | infra_712u_chain_succ | done (cycle 88): AEC/Section7/Lemma712Uniqueness.lean |
-| `infra_712u_common` | infra_712u_common | done (cycle 89): AEC/Section7/Lemma712Common.lean (common_short + common_long) |
-| `infra_712u_packed` | infra_712u_packed | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_good` | infra_712u_good | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_common_short` | infra_712u_common_short | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_common_long` | infra_712u_common_long | done (cycle 89): AEC/Section7/Lemma712Common.lean (long-list recursion infra_712u_good2) |
-| `infra_712u_packed_limit_cofinal` | infra_712u_packed_limit_cofinal | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_nontrivial_card` | infra_712u_nontrivial_card | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_trivial_R` | infra_712u_trivial_R | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_packed_limit_stable` | infra_712u_packed_limit_stable | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_nontriv_card` | infra_712u_nontriv_card | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_limit_finish` | infra_712u_limit_finish | done (cycle 89): AEC/Section7/Lemma712Common.lean |
-| `infra_712u_base` | infra_712u_base | done (cycle 88): AEC/Section7/Lemma712Uniqueness.lean |
