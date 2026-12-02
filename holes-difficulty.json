@@ -826,5 +826,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "fid_615_arbitrary_strip": {
+  "score": 78,
+  "tier": "T5",
+  "tierName": "very hard",
+  "reason": "Generalize the MSeg/MTop exhaustion tower (about 600 lines in FreshStrip.lean) from the standard strip to an abstract padded strip with arbitrarily arranged substrips; the one-substrip realization is already abstract, the tower, step maps and union are not.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": true
+  }
  }
 }

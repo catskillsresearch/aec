@@ -20,6 +20,7 @@ public import AEC.Section6.AverageDescent
 public import AEC.Section6.BoundedProducts
 public import AEC.Section6.LocalCharacter
 public import AEC.Section6.FreshStrip
+public import AEC.Section6.FreshStripGeneral
 public import AEC.Section6.ApproxRetractionProof
 public import AEC.Section6.DescentRetraction
 
@@ -708,33 +709,30 @@ theorem infra_615_terminal {K : AbstractElementaryClass.{u}} (P : SingleModelDat
         freshFiber_disjoint μ, freshFiber_subset_inr μ⟩,
       fun B f hB hf hc => infra_615_exhaust_embed P hμ hJ f hB hf hc⟩⟩
 
-/-- **Proposition 6.15** (Universality of a fresh strip). At a closed level, for `G = P.E` and
-a nonempty linear order `J` of size `μ`, there is an enlargement `J⁺` obtained by inserting
-into `J` a fresh convex strip of size `μ` with countably many disjoint convex μ-fibers, so
-that old points of `J` may lie on **both** sides of the strip, and every same-level strong
-extension of `E(J)` embeds strongly into `E(J⁺)` over `E.map emb`.
-
-Paper ID matches the English middle-strip statement (for `G = F = P.E`). The terminal
-specialization is `infra_615_terminal`, not this theorem. -/
+/-- **Proposition 6.15** (Universality of a fresh strip), `G = F = P.E`.  At a closed level, put
+`A = P.E(J)` and insert into `J` an arbitrary fresh convex strip of size `μ` with countably many
+disjoint convex (padded) substrips of size `μ`; call the result `A⁺ = P.E(J⁺)`.  Then every
+same-level extension of `A` embeds strongly into `A⁺` over `A`.  The terminal specialization
+is `infra_615_terminal`, not this theorem. -/
 theorem proposition_6_15 {K : AbstractElementaryClass.{u}} (P : SingleModelData K) :
     ∃ T, ∃ hT : Tail P.eligible T,
       ∀ μ (hμ : μ ∈ T) (J : Type u) [LinearOrder J] [Nonempty J],
         #J = μ →
-        ∃ (Jplus : Type u) (_ : LinearOrder Jplus) (_ : Nonempty Jplus) (emb : J ↪o Jplus)
+        ∀ (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
           (strip : Set Jplus) (V : ℕ → Set Jplus),
-          #Jplus = μ ∧
-          IsConvexRegion strip ∧ #strip = μ ∧
-          (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) ∧
-          Pairwise (Function.onFun Disjoint V) ∧
-          (∃ (a b : J), emb a < emb b ∧
-            (∃ s ∈ strip, emb a < s ∧ s < emb b)) ∧
+          #Jplus = μ → IsConvexRegion strip → #strip = μ →
+          (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip ∧
+            ∃ S ⊆ V n, #S = μ ∧ S.WellFoundedOn (· < ·)) →
+          Pairwise (Function.onFun Disjoint V) →
+          Set.range emb ∪ strip = Set.univ → Disjoint (Set.range emb) strip →
           ∀ (B : Model K.τ)
             (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
             K.Mem B → K.Strong f → Model.card B = μ →
             ∃ g : Language.Embedding K.τ B.carrier (P.E.obj Jplus).carrier,
               K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a :=
-  ⟨infra_615_closed P, infra_615_tail P, fun μ hμ J _ _ hJ =>
-    infra_615_two_sided P hμ J hJ⟩
+  ⟨infra_615_closed P, infra_615_tail P, fun μ hμ J _ _ hJ Jplus _ _ emb strip V hJp hs hc hV hVd
+      hcov hdis B f hB hf hBc =>
+    fid_615_arbitrary_strip P hμ J hJ Jplus emb strip V hJp hs hc hV hVd hcov hdis B f hB hf hBc⟩
 
 /-- **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
 `A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the

@@ -72,6 +72,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "fid_615_arbitrary_strip": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_55_enumerate_added": [
    "propext",
    "Classical.choice",
@@ -3199,6 +3205,7 @@
   ],
   "proposition_6_15": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3361,7 +3368,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T17:00:22Z",
+ "generated": "2026-12-02T17:06:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3376,6 +3383,7 @@
   "corollary_6_7": "theorem",
   "corollary_9_2": "theorem",
   "exists_split": "theorem",
+  "fid_615_arbitrary_strip": "theorem",
   "infra_55_enumerate_added": "theorem",
   "infra_55_one_point_cut": "theorem",
   "infra_55_pattern_realize": "theorem",
