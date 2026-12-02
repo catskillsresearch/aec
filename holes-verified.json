@@ -781,6 +781,7 @@
   "infra_83_exists_gap",
   "infra_83_JLX_mem",
   "infra_83_JLW_convex",
-  "infra_83_JLX_cut"
+  "infra_83_JLX_cut",
+  "infra_83_JLW_nonempty"
  ]
 }

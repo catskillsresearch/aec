@@ -386,11 +386,27 @@ theorem infra_83_JL_card_lt [Nonempty I] (hI : #I ∈ P.eligible) (hlam : #I < l
     #(T.JL I) < lam := by
   sorry
 
-/-- **(3f.9c) `W_H` is nonempty (open).** For `I` nonempty, the `W`-coordinate `(i, 2)` of a hull is an
+/-- **(3f.9c) `W_H` is nonempty (proved).** For `I` nonempty, the `W`-coordinate `(i, 2)` of a hull is an
 `L`-chart point that is not an `X`-chart point (`thetaM_two`, refactor 2b), so `J^L_I \ J^L_X ≠ ∅`. -/
 theorem infra_83_JLW_nonempty (I : Type u) [LinearOrder I] [Nonempty I] :
     ((T.JLX I)ᶜ).Nonempty := by
-  sorry
+  obtain ⟨i⟩ := ‹Nonempty I›
+  let s : OCol83.Idx I := ⟨{i}, Finset.singleton_nonempty i⟩
+  refine ⟨T.JLinj I s ((T.lcol.ch _).j ⟨0, Nat.succ_pos _⟩), ?_⟩
+  rw [Set.mem_compl_iff, infra_83_JLX_mem]
+  intro hXL
+  have hεq : T.lPt s.1.card.pred ((T.lcol.ch _).j ⟨0, Nat.succ_pos _⟩) =
+      lCoordH P Pr T.hc s.1.card.pred ⟨0, Nat.succ_pos _⟩ :=
+    (T.lcol.ch _).ε.injective ((T.lPt_eps _ _).trans (T.lcol.cd.hv _ _).symm)
+  have hnX : ¬ chartXM P.E Pr.n
+      (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.1.card.pred).v
+        (lCoordH P Pr T.hc s.1.card.pred ⟨0, Nat.succ_pos _⟩)) :=
+    ((thetaM_two _ _ _).1 (Hull83.witB_realize T.hc T.hθ s.1.card.pred ⟨0, Nat.succ_pos _⟩ 2)).2
+  apply hnX
+  have hX : chartXM P.E Pr.n (lCoordH P Pr T.hc s.1.card.pred ⟨0, Nat.succ_pos _⟩) := by
+    rw [← hεq]; exact hXL
+  exact (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n)
+    (Hull83.witB T.hc s.1.card.pred).v) _).2 hX
 
 /-- **(3f.10) The matched positions respect the cut (open).** Paper: the recorded comparisons. Let
 `(A, Aᶜ)` be the gap of the sample (`W_gap`: `emb[A] < W < emb[Aᶜ]`). A matched `X`-chart position below

@@ -1580,7 +1580,6 @@
   ],
   "infra_83_JLW_nonempty": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3593,7 +3592,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:09:37Z",
+ "generated": "2026-12-02T21:10:51Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
