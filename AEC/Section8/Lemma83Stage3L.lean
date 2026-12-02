@@ -41,7 +41,36 @@ theorem infra_83_L_hull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u
     ∃ _ : Nonempty (Lab83.chart (OrderIso.refl Jp).toOrderEmbedding (g '' S)),
       g '' S = Set.range (E.map (Lab83.chartEmb (OrderIso.refl Jp).toOrderEmbedding
         (g '' S))) := by
-  sorry
+  obtain ⟨hchart, -, hrep, hlab⟩ := hg
+  set e : Jp ↪o Jp := (OrderIso.refl Jp).toOrderEmbedding with he
+  obtain ⟨x0, hx0S, hx0⟩ := hne
+  obtain ⟨j0, hj0⟩ := (hchart x0).1 hx0
+  have hne' : Nonempty (Lab83.chart e (g '' S)) :=
+    ⟨⟨j0, show E.skeleton (e j0) ∈ g '' S from ⟨x0, hx0S, by rw [← hj0]; rfl⟩⟩⟩
+  refine ⟨hne', ?_⟩
+  have hX : Set.range (E.map e) = Set.univ := by
+    ext y
+    simp only [Set.mem_range, Set.mem_univ, iff_true]
+    exact ⟨y, by rw [he, E.map_id]; rfl⟩
+  haveI := hne'
+  have h1 := @Lab83.inter_eq_chart _ E Jp Jp _ _ _ _ e (g '' S) hne'
+    (fun {m} a y hy => by
+      rw [Lab83.labR_of_mem a y (fun k => by rw [hX]; trivial)]
+      obtain ⟨z, hzS, hz⟩ : ∃ z : Fin m → N, (∀ k, z k ∈ S) ∧ g ∘ z = y :=
+        ⟨fun k => g.symm (y k), fun k => by
+          obtain ⟨w, hw, hwy⟩ := hy k
+          show g.symm (y k) ∈ S
+          rw [← hwy]; simpa using hw, funext fun k => by simp⟩
+      rw [← hz, ← hlab a z]
+      exact ⟨_, hS _ z hzS, rfl⟩)
+    (fun x hx k => by
+      obtain ⟨w, hwS, hw⟩ := hx
+      have h2 := hrep k.1 w
+      rw [hw, Lab83.repFun_map, dif_pos k.2] at h2
+      exact ⟨_, hS (show (LS83.pairLangM3 E n).Functions 1 from Sum.inr ⟨⟨k.1⟩, rfl⟩) ![w]
+        (fun i => by simpa using hwS), h2⟩)
+  rw [hX, Set.inter_univ] at h1
+  exact h1
 
 section LPieces
 variable (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T19:56:19Z",
+ "updated": "2026-12-02T19:57:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 807,
+ "sorryCount": 42,
+ "doneCount": 808,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 52,
   "provisional": 24,
-  "done": 807,
+  "done": 808,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 14,
   "provisional": 14,
-  "done": 741,
+  "done": 742,
   "retired": 0
  },
  "legend": {
@@ -42,46 +42,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_L_chart_at",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_L_chart_functor",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_L_chart_natural",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_L_colimit_data",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_L_coord",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_L_coord_pts",
-   "from": "done",
-   "to": "open"
-  },
-  {
    "id": "infra_83_L_hull_eq_chart",
-   "from": "done",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 1,
    "T5": 2
   },
@@ -10582,8 +10552,7 @@
     "infra_83_L_hull_eq_chart"
    ],
    "blockers": [
-    "infra_83_L_coord_pts",
-    "infra_83_L_hull_eq_chart"
+    "infra_83_L_coord_pts"
    ],
    "difficulty": {
     "score": 48,
@@ -10694,7 +10663,7 @@
    "file": "AEC/Section8/Lemma83Stage3L.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_L_chart_functor, infra_83_L_coord. Paper (Lemma 8.3, proof): 'L_H = F(J_H + W_H)'. Sub-plan (3d) of HOLES-NOTES.md; needs the third chart sort (3c, done).",
+   "detail": "Paper (Lemma 8.3, proof): 'L_H = F(J_H + W_H)'. Sub-plan (3d) of HOLES-NOTES.md; needs the third chart sort (3c, done).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10824,7 +10793,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3d.2: a full-language-closed set containing an L-chart point is E of its chart (set level)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3L.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Paper (Lemma 8.3 proof): 'The evaluation and representation functions give both directions of generation ... L_H = F(J_H + W_H)'. Lab83.inter_eq_chart for the identity embedding, with the L-labels and the L-coordinate functions rep_i.",
    "path": "main",
@@ -10837,7 +10806,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -29771,8 +29739,7 @@
   }
  ],
  "frontier": [
-  "infra_83_L_coord_pts",
-  "infra_83_L_hull_eq_chart"
+  "infra_83_L_coord_pts"
  ],
  "columnCount": 47
 }

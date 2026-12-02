@@ -1621,7 +1621,6 @@
   ],
   "infra_83_L_hull_eq_chart": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3487,7 +3486,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T19:56:19Z",
+ "generated": "2026-12-02T19:57:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

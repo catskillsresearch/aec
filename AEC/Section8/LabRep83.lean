@@ -99,6 +99,20 @@ noncomputable def repStr : (repLang.{u}).Structure (E.obj Jp).carrier where
   funMap := fun {n} f x => repFun emb f.1.down (x ⟨0, f.2 ▸ Nat.zero_lt_one⟩)
   RelMap := fun r => PEmpty.elim r
 
+/-- `rep_i` on an element of `X`: the `i`-th chosen position of its representation, or the
+element itself past the arity. -/
+theorem repFun_map (i : ℕ) (x : (E.obj J).carrier) :
+    repFun emb i (E.map emb x) =
+      if hi : i < repN emb x then E.skeleton (emb (repP emb x ⟨i, hi⟩)) else E.map emb x := by
+  have h : ∃ x', E.map emb x' = E.map emb x := ⟨x, rfl⟩
+  have hc : h.choose = x := (E.map emb).injective h.choose_spec
+  unfold repFun
+  rw [dif_pos h]
+  revert hc
+  generalize h.choose = x'
+  rintro rfl
+  rfl
+
 /-- Any set containing `X` is closed under the representation positions. -/
 theorem repFun_mem {S : Set (E.obj Jp).carrier} (hXS : Set.range (E.map emb) ⊆ S) (i : ℕ)
     {y : (E.obj Jp).carrier} (hy : y ∈ S) : repFun emb i y ∈ S := by
