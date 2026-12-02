@@ -202,6 +202,34 @@ theorem infra_83_kapL_X (s2 : Stage2Data83 T n sd I)
   rw [hl]
 
 
+/-- **(3g.5) The hull match is read through `κ^L_s` on the whole `L`-hull (proved).** Paper (Lemma 8.3:
+"The specified positions match those representing an actual tuple"): every element of the `L`-piece
+of a support `s` of at most `arity83 n` indices is a label value on chart points (`L_H ≅ F(H^L_s)`), the
+hull match `m_s` preserves the `L`-labels and sends the chart point `p` to the skeleton point `κ^L_s p`
+(`L_lab`, `kapL_spec`): so `g (m_s hl) = F(κ^L_s)(ε_s hl)` for every element `hl` of the hull. -/
+theorem infra_83_kapL_val (s2 : Stage2Data83 T n sd I)
+    (s : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n})
+    (hl : Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.1.card.pred).v) :
+    P.E.map (OrderEmbedding.ofStrictMono (Stage2Data83.kapL T sd s2 s)
+      (infra_83_kapL_strictMono T sd s2 s)) ((T.lcol.ch s.1.card.pred).ε hl) =
+      sd.g (s2.m s hl) := by
+  obtain ⟨m, a, p, -, hy⟩ := Lab83.exists_label_value (E := P.E) ((T.lcol.ch s.1.card.pred).ε hl)
+  have hx'' : lLabFun (N := Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n)
+      (Hull83.witB T.hc s.1.card.pred).v) P.E Pr.n a (fun i => T.lPt _ (p i)) = hl := by
+    apply (T.lcol.hbij _).1
+    rw [(T.lcol.facts _).2.2.2 a (fun i => T.lPt _ (p i)) _ rfl]
+    simp only [T.lPt_eps]
+    exact hy
+  have e2 : s2.m s hl = lLabFun (N := sd.N) P.E Pr.n a (fun i => s2.m s (T.lPt _ (p i))) := by
+    rw [← hx'']
+    exact (s2.m s).map_fun
+      (show (LS83.pairLangM3 P.E Pr.n).Functions m from Sum.inl (Sum.inr a)) _
+  rw [e2, sd.L_lab, ← hy, ← Lab83.labFun_map]
+  congr 1
+  funext i
+  rw [P.E.skeleton_natural]
+  exact (Stage2Data83.kapL_spec T sd s2 s (p i))
+
 /-! ### Joint extension of `J_H` and `W_H` (refactor 2)
 
 Paper (proof of Lemma 8.3, p. 63): "Extend the partial matches to embeddings of the entire orders

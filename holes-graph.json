@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:08:43Z",
+ "updated": "2026-12-02T22:10:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 840,
+ "doneCount": 841,
  "counts": {
   "open": 11,
   "blocked": 47,
   "provisional": 24,
-  "done": 840,
+  "done": 841,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 9,
   "provisional": 14,
-  "done": 774,
+  "done": 775,
   "retired": 0
  },
  "legend": {
@@ -14587,6 +14587,31 @@
    "column": 1
   },
   {
+   "id": "infra_83_kapL_val",
+   "label": "Lemma 8.3, 3g.5: the hull match is read through kappa^L_s on the whole L-hull: F(kappa^L_s)(eps_s hl) = g(m_s hl)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Stage3F.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: the specified positions match those representing an actual tuple: every L-hull element is a label value on chart points (exists_label_value, L_H = F(H^L_s)); the hull match preserves the L-labels (L_lab) and sends chart point p to the skeleton point kappa^L_s p (kapL_spec).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.5: the hull match is read through kappa^L_s on the whole L-hull: F(kappa^L_s)(eps_s hl) = g(m_s hl)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_83_labFun_natural",
    "label": "Lemma 8.3 proof: labels are natural under E(f): labFun a (E(f) ∘ x) = E(f) (labFun a x)",
    "section": 8,
@@ -18598,6 +18623,7 @@
    "declKind": "theorem",
    "deps": [
     "infra_83_hull_image_closed",
+    "infra_83_kapL_val",
     "infra_83_match_cut",
     "infra_83_sample_mark_clause",
     "infra_83_stage3_G",
@@ -30913,6 +30939,11 @@
   },
   {
    "from": "infra_83_stage3_psiY_canon",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_kapL_val",
    "to": "infra_83_stage3_U",
    "kind": "hard"
   },

@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:08:43Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 47 blocked · 840 done + 24 provisional · 0 retired · 922 nodes.
+**Updated:** 2026-12-02T22:10:43Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 47 blocked · 841 done + 24 provisional · 0 retired · 923 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -370,6 +370,19 @@ _None._
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -590,19 +603,6 @@ _None._
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence` |
 
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -811,6 +811,7 @@ _None._
 | done | `infra_83_kapL_compat` | infra | Lemma 8.3, stage 3, sub-plan 3f.3: kappa^L_s is compatible along s subset t |  |
 | done | `infra_83_kapL_le_iff` | infra | Lemma 8.3, stage 3, sub-plan 3f.9: the matches kappa^L_s of positions of small supports glue to a strictly monotone map on J^L_I (order of positions iff order of matches) |  |
 | done | `infra_83_kapL_strictMono` | infra | Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone |  |
+| done | `infra_83_kapL_val` | infra | Lemma 8.3, 3g.5: the hull match is read through kappa^L_s on the whole L-hull: F(kappa^L_s)(eps_s hl) = g(m_s hl) |  |
 | done | `infra_83_labFun_natural` | infra | Lemma 8.3 proof: labels are natural under E(f): labFun a (E(f) ∘ x) = E(f) (labFun a x) |  |
 | done | `infra_83_label_symbols` | infra | Lemma 8.3 proof: old template labels as function symbols (labLang E) interpreted on E(I); labels realize support terms on the skeleton, so the skeleton generates E(I) |  |
 | done | `infra_83_label_transport` | infra | Lemma 8.3 proof: labels transported along an injection e : E(I) → N (for the Y-sort, Y ≅ F(Z)); range e closed, transported skeleton generates range e |  |
