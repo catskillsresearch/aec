@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T21:14:48Z",
+ "updated": "2026-12-02T21:18:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 46,
- "doneCount": 825,
+ "sorryCount": 45,
+ "doneCount": 826,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 53,
   "provisional": 24,
-  "done": 825,
+  "done": 826,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 15,
   "provisional": 14,
-  "done": 759,
+  "done": 760,
   "retired": 0
  },
  "legend": {
@@ -46,7 +46,7 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 3,
+   "T4": 2,
    "T5": 2
   },
   "blocked": {
@@ -14289,7 +14289,6 @@
     "infra_83_stage0_sample"
    ],
    "blockers": [
-    "infra_83_joint_extension_abstract",
     "infra_83_match_cut"
    ],
    "difficulty": {
@@ -14311,7 +14310,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3f.11: order-theoretic joint extension of a partial map Q -> emb[A] + W + emb[A^c] with Q = Low + W_H + Up (extend into the three saturated pieces and glue)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3F.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Paper: extend the partial matches to embeddings of the entire orders J_H, W_H; saturation realizes each next position.",
    "path": "main",
@@ -14319,12 +14318,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, stage 3, sub-plan 3f.11: order-theoretic joint extension of a partial map Q -> emb[A] + W + emb[A^c] with Q = Low + W_H + Up (extend into the three saturated pieces and glue)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30848,7 +30846,6 @@
   }
  ],
  "frontier": [
-  "infra_83_joint_extension_abstract",
   "infra_83_match_cut"
  ],
  "columnCount": 49

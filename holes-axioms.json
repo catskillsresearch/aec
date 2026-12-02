@@ -2127,7 +2127,6 @@
   ],
   "infra_83_joint_extension_abstract": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3589,7 +3588,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:14:48Z",
+ "generated": "2026-12-02T21:18:26Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

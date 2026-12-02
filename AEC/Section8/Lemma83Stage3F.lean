@@ -472,7 +472,7 @@ theorem infra_83_match_cut [Nonempty I] (s2 : Stage2Data83 T n sd I) (A : Set sd
       Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 ∈ sd.W) := by
   sorry
 
-/-- **(3f.11) The order-theoretic joint extension (open).** Paper: "Extend the partial matches to
+/-- **(3f.11) The order-theoretic joint extension (proved).** Paper: "Extend the partial matches to
 embeddings of the entire orders `J_H`, `W_H` into the respective sample orders. In a recursion of at
 most `λ` steps, each next position specifies an order pattern over at most `λ` earlier positions, and
 sample order saturation realizes it." Pure order theory. `Jp = emb[A] + W + emb[Aᶜ]` with `(A, Aᶜ)` a
@@ -495,7 +495,165 @@ theorem infra_83_joint_extension_abstract {κ : Cardinal.{u}} {J Jp Q : Type u} 
     (hup : ∀ d : D, d.1 ∈ Xs → (∀ w ∈ Xsᶜ, w < d.1) → ∃ j, j ∉ A ∧ f d = emb j) :
     ∃ g : Q ↪o Jp, (∀ d : D, g d = f d) ∧ (∀ x ∈ Xs, g x ∈ Set.range emb) ∧
       ∀ x, x ∉ Xs → g x ∈ W := by
-  sorry
+  classical
+  have hκ0 : (0 : Cardinal) < κ := lt_of_le_of_lt zero_le hQ
+  obtain ⟨w0, hw0⟩ := hne
+  -- the three pieces `Low`, `Xsᶜ`, `Up` of `Q`
+  let Low : Set Q := {x | x ∈ Xs ∧ ∀ w ∈ Xsᶜ, x < w}
+  let Up : Set Q := {x | x ∈ Xs ∧ ∀ w ∈ Xsᶜ, w < x}
+  have hcls : ∀ x ∈ Xs, x ∈ Low ∨ x ∈ Up := by
+    intro x hx
+    have hx' : x ∉ Xsᶜ := fun h => h hx
+    by_cases h : ∃ w ∈ Xsᶜ, w < x
+    · right
+      obtain ⟨w, hw, hwx⟩ := h
+      refine ⟨hx, fun w' hw' => ?_⟩
+      by_contra hle
+      exact hx' (hXs w hw w' hw' x hwx.le (not_lt.mp hle))
+    · left
+      simp only [not_exists, not_and, not_lt] at h
+      exact ⟨hx, fun w hw => lt_of_le_of_ne (h w hw) (fun e => hx' (e ▸ hw))⟩
+  -- saturation of `A`, `Aᶜ`
+  have satA : OrderSat83.OrderSaturated κ A := by
+    intro S T hS hT hST
+    have hST' : ∀ a ∈ Subtype.val '' S, ∀ b ∈ Subtype.val '' T, a < b := by
+      rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+      exact hST a ha b hb
+    by_cases hTe : T.Nonempty
+    · obtain ⟨x, hx1, hx2⟩ := hJsat _ _ (lt_of_le_of_lt Cardinal.mk_image_le hS)
+        (lt_of_le_of_lt Cardinal.mk_image_le hT) hST'
+      obtain ⟨t, ht⟩ := hTe
+      have hxA : x ∈ A := hA.1 (hx2 _ ⟨t, ht, rfl⟩).le t.2
+      exact ⟨⟨x, hxA⟩, fun a ha => hx1 _ ⟨a, ha, rfl⟩, fun b hb => hx2 _ ⟨b, hb, rfl⟩⟩
+    · obtain ⟨a, haA, hsa⟩ := hA.2.1 (Subtype.val '' S) (by rintro _ ⟨s, _, rfl⟩; exact s.2)
+        (lt_of_le_of_lt Cardinal.mk_image_le hS)
+      exact ⟨⟨a, haA⟩, fun s hs => hsa _ ⟨s, hs, rfl⟩, fun b hb => (hTe ⟨b, hb⟩).elim⟩
+  have satB : OrderSat83.OrderSaturated κ (Aᶜ : Set J) := by
+    intro S T hS hT hST
+    have hST' : ∀ a ∈ Subtype.val '' S, ∀ b ∈ Subtype.val '' T, a < b := by
+      rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+      exact hST a ha b hb
+    by_cases hSe : S.Nonempty
+    · obtain ⟨x, hx1, hx2⟩ := hJsat _ _ (lt_of_le_of_lt Cardinal.mk_image_le hS)
+        (lt_of_le_of_lt Cardinal.mk_image_le hT) hST'
+      obtain ⟨t, ht⟩ := hSe
+      have hxA : x ∉ A := fun hx => t.2 (hA.1 (hx1 _ ⟨t, ht, rfl⟩).le hx)
+      exact ⟨⟨x, hxA⟩, fun a ha => hx1 _ ⟨a, ha, rfl⟩, fun b hb => hx2 _ ⟨b, hb, rfl⟩⟩
+    · obtain ⟨b, hbA, hbs⟩ := hA.2.2 (Subtype.val '' T) (by rintro _ ⟨s, _, rfl⟩; exact s.2)
+        (lt_of_le_of_lt Cardinal.mk_image_le hT)
+      exact ⟨⟨b, hbA⟩, fun a ha => (hSe ⟨a, ha⟩).elim, fun s hs => hbs _ ⟨s, hs, rfl⟩⟩
+  -- the three partial maps
+  have hcardsub : ∀ S : Set Q, #S < κ := fun S => lt_of_le_of_lt (Cardinal.mk_set_le _) hQ
+  -- low
+  let DL : Set Low := {x | x.1 ∈ D}
+  have hl : ∀ d : DL, ∃ j : A, f ⟨d.1.1, d.2⟩ = emb j.1 := fun d => by
+    obtain ⟨j, hj, e⟩ := hlow ⟨d.1.1, d.2⟩ d.1.2.1 d.1.2.2
+    exact ⟨⟨j, hj⟩, e⟩
+  choose jA hjA using hl
+  have hmA : StrictMono jA := fun d d' hdd => by
+    have h1 : f ⟨d.1.1, d.2⟩ < f ⟨d'.1.1, d'.2⟩ := hf (show (⟨d.1.1, d.2⟩ : D) < ⟨d'.1.1, d'.2⟩ from hdd)
+    rw [hjA d, hjA d'] at h1
+    exact emb.lt_iff_lt.1 h1
+  obtain ⟨gA, hgA⟩ := OrderSat83.extend_orderEmbedding_linear satA (hcardsub Low) DL
+    (OrderEmbedding.ofStrictMono jA hmA)
+  -- up
+  let DU : Set Up := {x | x.1 ∈ D}
+  have hu : ∀ d : DU, ∃ j : (Aᶜ : Set J), f ⟨d.1.1, d.2⟩ = emb j.1 := fun d => by
+    obtain ⟨j, hj, e⟩ := hup ⟨d.1.1, d.2⟩ d.1.2.1 d.1.2.2
+    exact ⟨⟨j, hj⟩, e⟩
+  choose jU hjU using hu
+  have hmU : StrictMono jU := fun d d' hdd => by
+    have h1 : f ⟨d.1.1, d.2⟩ < f ⟨d'.1.1, d'.2⟩ := hf (show (⟨d.1.1, d.2⟩ : D) < ⟨d'.1.1, d'.2⟩ from hdd)
+    rw [hjU d, hjU d'] at h1
+    exact emb.lt_iff_lt.1 h1
+  obtain ⟨gU, hgU⟩ := OrderSat83.extend_orderEmbedding_linear satB (hcardsub Up) DU
+    (OrderEmbedding.ofStrictMono jU hmU)
+  -- the strip
+  let DW : Set (Xsᶜ : Set Q) := {x | x.1 ∈ D}
+  have hw : ∀ d : DW, ∃ y : W, f ⟨d.1.1, d.2⟩ = y.1 := fun d =>
+    ⟨⟨f ⟨d.1.1, d.2⟩, hfW ⟨d.1.1, d.2⟩ d.1.2⟩, rfl⟩
+  choose jW hjW using hw
+  have hmW : StrictMono jW := fun d d' hdd => by
+    have h1 : f ⟨d.1.1, d.2⟩ < f ⟨d'.1.1, d'.2⟩ := hf (show (⟨d.1.1, d.2⟩ : D) < ⟨d'.1.1, d'.2⟩ from hdd)
+    rw [hjW d, hjW d'] at h1
+    exact h1
+  obtain ⟨gW, hgW⟩ := OrderSat83.extend_orderEmbedding_linear hWsat (hcardsub (Xsᶜ)) DW
+    (OrderEmbedding.ofStrictMono jW hmW)
+  -- gluing
+  obtain ⟨y0, -⟩ := hWsat ∅ ∅ (by simpa using hκ0) (by simpa using hκ0) (by simp)
+  let g : Q → Jp := fun x =>
+    if h : x ∈ Low then emb (gA ⟨x, h⟩).1
+    else if h' : x ∈ (Xsᶜ : Set Q) then (gW ⟨x, h'⟩).1
+    else if h'' : x ∈ Up then emb (gU ⟨x, h''⟩).1 else y0.1
+  have hXin : ∀ x : Q, x ∉ (Xsᶜ : Set Q) → x ∈ Xs := fun x h => by simpa using h
+  have hgL : ∀ x (h : x ∈ Low), g x = emb (gA ⟨x, h⟩).1 := fun x h => by simp [g, h]
+  have hgW' : ∀ x (h : x ∈ (Xsᶜ : Set Q)), g x = (gW ⟨x, h⟩).1 := fun x h => by
+    have : x ∉ Low := fun hl => h hl.1
+    simp only [g, dite_cond_eq_false (eq_false this), dite_cond_eq_true (eq_true h)]
+  have hgU' : ∀ x (h : x ∈ Up), g x = emb (gU ⟨x, h⟩).1 := fun x h => by
+    have h1 : x ∉ Low := fun hl => lt_asymm (hl.2 w0 hw0) (h.2 w0 hw0)
+    have h2 : x ∉ (Xsᶜ : Set Q) := fun hx => hx h.1
+    simp only [g, dite_cond_eq_false (eq_false h1), dite_cond_eq_false (eq_false h2),
+      dite_cond_eq_true (eq_true h)]
+  have hlowW : ∀ x ∈ Low, ∀ y ∈ (Xsᶜ : Set Q), x < y := fun x hx y hy => hx.2 y hy
+  have hWup : ∀ x ∈ Up, ∀ y ∈ (Xsᶜ : Set Q), y < x := fun x hx y hy => hx.2 y hy
+  have hAemb : ∀ (a : A) (b : (Aᶜ : Set J)), emb a.1 < emb b.1 := fun a b =>
+    emb.lt_iff_lt.2 (lt_of_not_ge fun hba => b.2 (hA.1 hba a.2))
+  have hmono : StrictMono g := by
+    intro x y hxy
+    by_cases hxL : x ∈ Low <;> by_cases hyL : y ∈ Low
+    · rw [hgL x hxL, hgL y hyL]
+      exact emb.lt_iff_lt.2 (gA.lt_iff_lt.2 (show (⟨x, hxL⟩ : Low) < ⟨y, hyL⟩ from hxy))
+    · -- x low, y not low
+      by_cases hyW : y ∈ (Xsᶜ : Set Q)
+      · rw [hgL x hxL, hgW' y hyW]
+        exact (hAW _ (gW ⟨y, hyW⟩).2).1 _ (gA ⟨x, hxL⟩).2
+      · have hyU : y ∈ Up := by
+            exact (hcls y (hXin y hyW)).resolve_left hyL
+        rw [hgL x hxL, hgU' y hyU]
+        exact hAemb _ _
+    · -- x not low, y low : impossible
+      exfalso
+      by_cases hxW : x ∈ (Xsᶜ : Set Q)
+      · exact lt_asymm hxy (hlowW y hyL x hxW)
+      · have hxU : x ∈ Up := (hcls x (hXin x hxW)).resolve_left hxL
+        have := hlowW y hyL w0 hw0
+        exact lt_asymm (lt_trans hxy this) (hWup x hxU w0 hw0)
+    · by_cases hxW : x ∈ (Xsᶜ : Set Q) <;> by_cases hyW : y ∈ (Xsᶜ : Set Q)
+      · rw [hgW' x hxW, hgW' y hyW]
+        exact gW.lt_iff_lt.2 (show (⟨x, hxW⟩ : (Xsᶜ : Set Q)) < ⟨y, hyW⟩ from hxy)
+      · have hyU : y ∈ Up := (hcls y (hXin y hyW)).resolve_left hyL
+        rw [hgW' x hxW, hgU' y hyU]
+        exact (hAW _ (gW ⟨x, hxW⟩).2).2 _ (gU ⟨y, hyU⟩).2
+      · exfalso
+        have hxU : x ∈ Up := (hcls x (hXin x hxW)).resolve_left hxL
+        exact lt_asymm hxy (lt_trans (hWup x hxU y hyW) hxy |> fun _ => hWup x hxU y hyW)
+      · have hxU : x ∈ Up := (hcls x (hXin x hxW)).resolve_left hxL
+        have hyU : y ∈ Up := (hcls y (hXin y hyW)).resolve_left hyL
+        rw [hgU' x hxU, hgU' y hyU]
+        exact emb.lt_iff_lt.2 (gU.lt_iff_lt.2 (show (⟨x, hxU⟩ : Up) < ⟨y, hyU⟩ from hxy))
+  refine ⟨OrderEmbedding.ofStrictMono g hmono, fun d => ?_, fun x hx => ?_, fun x hx => ?_⟩
+  · show g d.1 = f d
+    rcases em (d.1 ∈ Xs) with hX | hX
+    · rcases hcls d.1 hX with hL | hU
+      · rw [hgL _ hL]
+        have := hgA (⟨⟨d.1, hL⟩, d.2⟩ : DL)
+        rw [show (gA ⟨d.1, hL⟩) = jA ⟨⟨d.1, hL⟩, d.2⟩ from this]
+        exact (hjA ⟨⟨d.1, hL⟩, d.2⟩).symm
+      · rw [hgU' _ hU]
+        have := hgU (⟨⟨d.1, hU⟩, d.2⟩ : DU)
+        rw [show (gU ⟨d.1, hU⟩) = jU ⟨⟨d.1, hU⟩, d.2⟩ from this]
+        exact (hjU ⟨⟨d.1, hU⟩, d.2⟩).symm
+    · rw [hgW' _ hX]
+      have := hgW (⟨⟨d.1, hX⟩, d.2⟩ : DW)
+      rw [show (gW ⟨d.1, hX⟩) = jW ⟨⟨d.1, hX⟩, d.2⟩ from this]
+      exact (hjW ⟨⟨d.1, hX⟩, d.2⟩).symm
+  · show g x ∈ Set.range emb
+    rcases hcls x hx with hL | hU
+    · rw [hgL _ hL]; exact ⟨_, rfl⟩
+    · rw [hgU' _ hU]; exact ⟨_, rfl⟩
+  · show g x ∈ W
+    rw [hgW' x hx]; exact (gW ⟨x, hx⟩).2
 
 /-- **(3f.12) The joint extension `e_L : J^L_I ↪o J⁺` (open).** From the matched positions
 (`kapL`, strictly monotone and compatible: 3f.2, 3f.3, 3f.9), their respect of the cut (3f.10), the
