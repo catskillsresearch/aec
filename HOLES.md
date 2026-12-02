@@ -2,7 +2,7 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T19:02:35Z  
+**Updated:** 2026-12-02T19:08:23Z  
 **`sorry` tokens in `AEC/`:** 39 · 11 open · 46 blocked · 806 done + 24 provisional · 0 retired · 887 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,10 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_83_stage3_matched_piece` | blocked | open |
-| `infra_83_stage3b_X_part` | open | done |
+_None._
 
 ## Open now
 
