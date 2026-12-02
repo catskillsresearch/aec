@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T23:27:04Z",
+ "updated": "2026-12-02T23:28:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 59,
  "doneCount": 859,
@@ -21446,7 +21446,7 @@
    "file": "AEC/Section8/Layout84Assembly.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Paper: present (A,U,b)=F^b(H), include the questioned C-tuple over A in V <= C (infra_84_local_realization_single), append a universal strip (L1), Corollary 6.7 embeds A_{H'} into C (L2). On a tail inside the closed levels: every setup and every bounded list ZC from C has a layout (VH, VH', phi', arr, sT) with ZC inside the image of sT.",
+   "detail": "Paper: present (A,U,b)=F^b(H), include the questioned C-tuple over A in V <= C (infra_84_local_realization_single), append a universal strip (L1), Corollary 6.7 embeds A_{H'} into C (L2). On a tail inside the closed levels: every setup and every bounded list ZC from C has a layout (VH, VH', phi', arr, sT) with ZC inside the image of sT. NOTE (cycle 102): the tail of Lemma83Conclusion is existential and does not record T ⊆ infra_615_closed P; the proofs build it inside infra_78_closedTail P ∩ infra_615_closed P (Lemma83Assembly.infra_83_conclusion_of_realizing_onto_values has hT0 : T ⊆ that set). To intersect with the 8.4 requirement the glue must either re-run that final step to expose the inclusion, or restate infra_84_layout_exists with T ⊆ P.eligible (L2 now only needs eligibility via infra_84_closedLevel_single; L1 needs a check). infra_84_strip_into_C is filled (929ebad).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
