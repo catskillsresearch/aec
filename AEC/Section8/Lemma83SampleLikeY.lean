@@ -36,6 +36,47 @@ def chartLtYM (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3
     (x y : N) : Prop :=
   Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inr ⟨⟨1⟩, rfl⟩)) ![x, y]
 
+/-- `L`-chart predicate (sort `2`). -/
+def chartLM (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    (x : N) : Prop :=
+  Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) ![x]
+
+/-- `L`-chart order (sort `2`). -/
+def chartLtLM (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    (x y : N) : Prop :=
+  Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inr ⟨⟨2⟩, rfl⟩)) ![x, y]
+
+/-- The `i`-th `L`-coordinate function `rep_i` of a `pairLangM3`-structure. -/
+abbrev lRepFun (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    (i : ℕ) (x : N) : N :=
+  Structure.funMap (L := LS83.pairLangM3 E n)
+    (show (LS83.pairLangM3 E n).Functions 1 from Sum.inr ⟨⟨i⟩, rfl⟩) ![x]
+
+/-- The full-label function of a `pairLangM3`-structure (labels of `E(J⁺)`). -/
+abbrev lLabFun (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    {m : ℕ} (a : (Lab83.labLang E).Functions m) (y : Fin m → N) : N :=
+  Structure.funMap (L := LS83.pairLangM3 E n)
+    (show (LS83.pairLangM3 E n).Functions m from Sum.inl (Sum.inr a)) y
+
+/-- The `L`-link clauses of a `pairLangM3`-structure `N` read through `g : N ≃ E(J⁺)` (see
+`LLink83`); independent of the marked pair. -/
+def LLink0 (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
+    {Jp : Type u} [LinearOrder Jp] [Nonempty Jp] (g : N ≃ (E.obj Jp).carrier) : Prop :=
+  (∀ x, chartLM E n x ↔ ∃ j, E.skeleton j = g x) ∧
+  (∀ x y, chartLtLM E n x y ↔ ∃ j j', j < j' ∧ E.skeleton j = g x ∧ E.skeleton j' = g y) ∧
+  (∀ (i : ℕ) (x : N), g (lRepFun E n i x) =
+    Lab83.repFun (OrderIso.refl Jp).toOrderEmbedding i (g x)) ∧
+  ∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N),
+    g (lLabFun E n a y) = Lab83.labFun a (g ∘ y)
+
+/-- **Sample-like structures, `L`-side data** (sort `2`): some `J⁺` and `g : N ≃ E(J⁺)` with the
+`L`-chart clauses. Paper: the chart of `L = F(J + W)` with its representation and coordinate
+functions. (A conjunct of `YSampleLike`, which is the `Y`/`L` side of the admitted class.) -/
+def LSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
+    [(LS83.pairLangM3 E n).Structure N] : Prop :=
+  ∃ (Jp : Type u) (_ : LinearOrder Jp) (_ : Nonempty Jp) (g : N ≃ (E.obj Jp).carrier),
+    LLink0 E n g
+
 /-- **Sample-like structures, `Y`-side data.** -/
 def YSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
     [(LS83.pairLangM3 E n).Structure N] : Prop :=
@@ -56,9 +97,10 @@ def YSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
       (@Structure.RelMap _ _ ((tauRed E n).reduct N) k r x ↔ Structure.RelMap r (g ∘ x))) ∧
     (∀ x y, chartLtYM E n x y ↔
       ∃ z z', z < z' ∧ e₀ (E.skeleton z) = g x ∧ e₀ (E.skeleton z') = g y) ∧
-    ∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N) (z : Fin m → (E.obj Z).carrier),
+    (∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N) (z : Fin m → (E.obj Z).carrier),
       (∀ i, g (y i) = e₀ (z i)) →
-        g (yFun E n (Sum.inr (Sum.inl (Sum.inl a))) y) = e₀ (Lab83.labFun a z)
+        g (yFun E n (Sum.inr (Sum.inl (Sum.inl a))) y) = e₀ (Lab83.labFun a z)) ∧
+    LSampleLike E n N
 
 /-- **`Y_H ≅ F(Z_H)` in a sample-like structure** (set level, through `g`). -/
 theorem yHull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u}
@@ -164,28 +206,6 @@ abbrev pairMAdmittedS2 (E : OrderPresentation K) (n : ℕ) (N : Type u)
 abbrev retM3 (E : OrderPresentation K) (n : ℕ) : (LS83.pairLangM3 E n).Functions 2 :=
   Sum.inl (Sum.inl (Sum.inl (Sum.inl (Sum.inl (Sum.inr PUnit.unit)))))
 
-/-- `L`-chart predicate (sort `2`). -/
-def chartLM (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
-    (x : N) : Prop :=
-  Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩)) ![x]
-
-/-- `L`-chart order (sort `2`). -/
-def chartLtLM (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
-    (x y : N) : Prop :=
-  Structure.RelMap (L := LS83.pairLangM3 E n) (Sum.inr (Sum.inr ⟨⟨2⟩, rfl⟩)) ![x, y]
-
-/-- The `i`-th `L`-coordinate function `rep_i` of a `pairLangM3`-structure. -/
-abbrev lRepFun (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
-    (i : ℕ) (x : N) : N :=
-  Structure.funMap (L := LS83.pairLangM3 E n)
-    (show (LS83.pairLangM3 E n).Functions 1 from Sum.inr ⟨⟨i⟩, rfl⟩) ![x]
-
-/-- The full-label function of a `pairLangM3`-structure (labels of `E(J⁺)`). -/
-abbrev lLabFun (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E n).Structure N]
-    {m : ℕ} (a : (Lab83.labLang E).Functions m) (y : Fin m → N) : N :=
-  Structure.funMap (L := LS83.pairLangM3 E n)
-    (show (LS83.pairLangM3 E n).Functions m from Sum.inl (Sum.inr a)) y
-
 /-- **The `L`-chart of a ret-sample (Lemma 8.3: `L_H = F(J_H + W_H)`).** Paper (proof of Lemma 8.3,
 "The samples and their language"): "For each element of a chart choose a representing label and its
 finite list of positions. Representation tags record the label arity; coordinate functions have
@@ -196,13 +216,7 @@ chosen representation (`Lab83.repFun` for the identity embedding). -/
 def LLink83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] {Jp : Type u} [LinearOrder Jp]
     [Nonempty Jp] (g : N ≃ (P.E.obj Jp).carrier) : Prop :=
-  (∀ x, chartLM P.E Pr.n x ↔ ∃ j, P.E.skeleton j = g x) ∧
-  (∀ x y, chartLtLM P.E Pr.n x y ↔
-    ∃ j j', j < j' ∧ P.E.skeleton j = g x ∧ P.E.skeleton j' = g y) ∧
-  (∀ (i : ℕ) (x : N), g (lRepFun P.E Pr.n i x) =
-    Lab83.repFun (OrderIso.refl Jp).toOrderEmbedding i (g x)) ∧
-  ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
-    g (lLabFun P.E Pr.n a y) = Lab83.labFun a (g ∘ y)
+  LLink0 P.E Pr.n g
 
 /-- **The `Y`-chart link of a ret-sample (Lemma 8.3: `Y_H ≃ F(Z_H)` inside `L_H = F(J_H + W_H)`).**
 The chart points of the `Y`-sort of `N` are the points `F(ι(skeleton z))` of the copy of the `Y`
@@ -388,10 +402,10 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
      J, Jplus, i1, i2, i3, i4, e₀, Equiv.refl _, ?_, ?_, fun x => Iff.rfl, ?_,
       fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
       fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred),
-      fun x y => Iff.rfl, fun a y z hy => by
+      fun x y => Iff.rfl, (fun a y z hy => by
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
-        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩, ?_⟩,
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩⟩, ?_⟩,
     hJ ▸ hθ, jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
       (fun j => P.E.skeleton (w j)), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · intro k f x hx
@@ -638,10 +652,10 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
      J, Jplus, i1, i2, i3, i4, e₀, Equiv.refl _, ?_, ?_, fun x => Iff.rfl, ?_,
       fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
       fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred),
-      fun x y => Iff.rfl, fun a y z hy => by
+      fun x y => Iff.rfl, (fun a y z hy => by
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
-        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩, hQ.toRet⟩,
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩⟩, hQ.toRet⟩,
     (by rw [show #↥H0 = μ from hH0]; exact (le_max_left κ ℵ₀).trans hθ),
     (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
     fun a => jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
@@ -1025,7 +1039,7 @@ theorem pairMS2_Y_coord_of (P : SingleModelData K)
               ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
               ((Hull83.witB hc k).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc)) (xs i) : (Hull83.witB hc k).M)) →
             ε x = Lab83.labFun a (fun i => ε (xs i)) := by
-  obtain ⟨Z, Jp, i1, i2, i3, i4, e₀, g, hY, hch, hcy, hXY, hτf, hτr, hlt, hlab⟩ := (Hull83.witB hc k).mem.2
+  obtain ⟨Z, Jp, i1, i2, i3, i4, e₀, g, hY, hch, hcy, hXY, hτf, hτr, hlt, hlab, -⟩ := (Hull83.witB hc k).mem.2
   have hv : ∀ p : Fin (k + 1) × Fin 2,
       g (((Hull83.witB hc k).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc)) p) ∈
         Set.range e₀ := by
