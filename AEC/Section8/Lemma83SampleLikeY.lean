@@ -595,9 +595,9 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
 
 theorem StripSat83.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J Jp : Type u} [LinearOrder J]
     [LinearOrder Jp] {emb : J ↪o Jp} (h : StripSat83 κ' emb) : StripSat83 κ emb := by
-  obtain ⟨hJ, W, hW, hcov, hdisj, hsat⟩ := h
+  obtain ⟨hJ, W, hW, hcov, hdisj, hsat, hw⟩ := h
   exact ⟨fun A B hA hB hAB => hJ A B (hA.trans_le hle) (hB.trans_le hle) hAB, W, hW, hcov, hdisj,
-    fun A B hA hB hAB => hsat A B (hA.trans_le hle) (hB.trans_le hle) hAB⟩
+    fun A B hA hB hAB => hsat A B (hA.trans_le hle) (hB.trans_le hle) hAB, hw⟩
 
 /-- The demand predicate is monotone. -/
 theorem RetSampleLikeQ.mono {P : SingleModelData K}

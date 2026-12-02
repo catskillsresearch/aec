@@ -166,12 +166,15 @@ theorem OrderSat83_of_orderIso {κ : Cardinal.{u}} {α β : Type u} [LinearOrder
 /-- **The saturation demand of a sample** (Lemma 8.3: "Choose the sample with order saturation
 above `λ`. Extend the partial matches to embeddings of the entire orders `J_H`, `W_H` into the
 respective sample orders"): the base order `J` and the strip `W = J⁺ ∖ J` of the sample order
-`J⁺ = J + W` are `κ`-order-saturated, where `W` is the convex complement of `emb[J]`. -/
+`J⁺ = J + W` are `κ`-order-saturated, where `W` is the convex complement of `emb[J]`, and the strip
+carries an increasing copy `w : J ↪o J⁺` of `J` (Lemma 8.3: "take a long ordinal-indexed sequence
+bundling an increasing sequence in each order sort"; the sorts are `J`, `Z` and `W`, so `W` must
+contain increasing sequences indexed like those of `J`). -/
 def StripSat83 (κ : Cardinal.{u}) {J Jp : Type u} [LinearOrder J] [LinearOrder Jp]
     (emb : J ↪o Jp) : Prop :=
   OrderSat83.OrderSaturated κ J ∧ ∃ W : Set Jp, IsConvexRegion W ∧
     (∀ y, y ∈ Set.range emb ∨ y ∈ W) ∧ Disjoint (Set.range emb) W ∧
-    OrderSat83.OrderSaturated κ W
+    OrderSat83.OrderSaturated κ W ∧ ∃ w : J ↪o Jp, ∀ j, w j ∈ W
 
 
 section Strip
@@ -322,7 +325,12 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {κ μ : Cardinal.{u}}
     (hκ : ℵ₀ ≤ κ) (hκμ : κ < μ) (hμ : μ ∈ infra_78_closedTail P ∩ infra_615_closed P)
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
-    (hsat : OrderSat83.OrderSaturated κ J) :
+    (hsat : OrderSat83.OrderSaturated κ J)
+    (W : Type u) [LinearOrder W] [Nonempty W] (hWsat : OrderSat83.OrderSaturated κ W)
+    (hWd : DenselyOrdered W) (hWc : #W = μ) (hWp : ∃ S : Set W, #S = μ ∧ S.WellFoundedOn (· < ·))
+    (ι : (ℕ ×ₗ lvlOrder μ) ↪o W) (V : ℕ → Set W)
+    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ) (hVd : Pairwise (Function.onFun Disjoint V))
+    (hVι : ∀ n a, ι (toLex (n, a)) ∈ V n) (eJW : J ↪o W) :
     ∃ M : MarkedPair K oneVertexShape P.scheme Pr, M.μ = μ ∧
       ∃ eX : Language.Embedding K.τ (P.E.obj J).carrier
           ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier,
@@ -356,8 +364,6 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
   let φ := SMObject.ofModelEquiv (P.E.obj J) (P.hE J) hcJ
   have hsX : K.Strong φ.toEmbedding := strong_of_equiv K φ (P.hE J)
   have hcY : Model.card ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit) = μ := SMObject.card Y
-  obtain ⟨W, _, _, hWsat, hWd, hWc, hWp, ι, V, hV, hVd, hVι⟩ :=
-    infra_83_saturated_strip hκ hμe.1.working.strongLimit hκμ
   obtain ⟨c, r, hcr, emb, hembl, hembr, hemb⟩ := infra_615_strip_transfer P hμ.2 J hJ W ι
   obtain ⟨F, hF, hFi⟩ := hemb _ ((M.incl.onVertex PUnit.unit).comp φ.toEmbedding)
     ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
@@ -377,8 +383,11 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
         simp [stripMid] at hw
       · rw [hembr j (not_le.1 hj)] at hw
         simp [stripMid] at hw
-    · exact OrderSat83_of_orderIso (StrictMono.orderIso (stripMid J c W)
-        (fun a b h => (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr h))) hWsat
+    · refine ⟨OrderSat83_of_orderIso (StrictMono.orderIso (stripMid J c W)
+        (fun a b h => (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr h))) hWsat, ?_⟩
+      refine ⟨OrderEmbedding.ofStrictMono (fun j => stripMid J c W (eJW j)) (fun a b h => ?_),
+        fun j => ⟨eJW j, rfl⟩⟩
+      exact (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr (eJW.strictMono h))
   refine ⟨M, rfl, φ.toEmbedding, φ.bijective, hsX, fun Z _ _ hZ => ?_,
     c, W, inferInstance, inferInstance, emb, hWsat, hWd, hWc, hWp,
     infra_83_stripSum_of_saturated hsat hWsat c,
@@ -434,12 +443,11 @@ theorem infra_83_large_saturated_samples (P : SingleModelData K)
   set μ := ⨆ n, infra_78_closedTower P (max θ (Order.succ κ)) n
   have hκμ : κ < μ :=
     (Order.lt_succ_of_not_isMax (not_isMax κ)).trans_le ((le_max_right _ _).trans hle)
-  obtain ⟨J, _, hsat, hdense, hJ, hS⟩ := infra_83_saturated_sample_order P hκ h1.1 hκμ
-  have hne : Nonempty J := by
-    rw [← Cardinal.mk_ne_zero_iff, hJ]
-    exact (aleph0_pos.trans (hκ.trans_lt hκμ)).ne'
+  obtain ⟨J, _, hne, hsat, hdense, hJ, hS, ι, V, hV, hVd, hVι⟩ :=
+    infra_83_saturated_strip hκ h1.1.1.working.strongLimit hκμ
   obtain ⟨M, hMμ, eX, hb, hs, hZ, c, W, _, _, emb, -, -, hWc, -, -, hJpc, ⟨V, hV, hVd⟩, hSS, F, hF,
-    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ hκμ ⟨h1, h2⟩ J hJ hsat
+    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ hκμ ⟨h1, h2⟩ J hJ hsat J hsat hdense hJ hS ι V hV hVd hVι
+      (OrderIso.refl J).toOrderEmbedding
   refine ⟨μ, (le_max_left _ _).trans hle, hκμ, ⟨h1, h2⟩, J, inferInstance, hne, hsat, hdense, hJ,
     hS, M, hMμ, eX, hb, hs, hZ, StripSum J c W, inferInstance, inferInstance, emb,
     stripMid J c W '' Set.univ, fun n => stripMid J c W '' V n, hJpc,
