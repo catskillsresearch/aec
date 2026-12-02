@@ -792,6 +792,7 @@
   "infra_83_stage3j_joint",
   "infra_83_stage3_psi",
   "infra_83_X_to_L_eps",
-  "infra_83_YL_hom"
+  "infra_83_YL_hom",
+  "infra_83_stage3_psiY"
  ]
 }

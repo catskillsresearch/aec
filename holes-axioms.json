@@ -2714,7 +2714,6 @@
   ],
   "infra_83_stage3_psiY": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3594,7 +3593,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:34:05Z",
+ "generated": "2026-12-02T21:35:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

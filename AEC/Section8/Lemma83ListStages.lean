@@ -137,7 +137,7 @@ structure Stage3GData83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order
   X_square : ∀ x, gY (s1.inclu.onVertex PUnit.unit x) =
     P.E.map sd.emb (P.E.map sj.e0 (ψ x))
 
-/-- **(3f.15) `ψY : Y_u → F(J^L_I)` (open).** Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", `Y` over `X`
+/-- **(3f.15) `ψY : Y_u → F(J^L_I)` (proved).** Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", `Y` over `X`
 in `L`. The piece `Y_u ≤ Y_I`, `Y_I ≅ F(Col^Y_I)` (`ColimitData83`, `hYb`, `heY`), sits in
 `L_H = F(J^L_I)` by the `Y ⊆ L` chart embedding (`YLLink`, as `infra_83_X_to_L_chart` for `X`); on the
 `X`-part it is `F(ι) ∘ ψ` (the `X ⊆ Y ⊆ L` naturality, `XLLink0`). Strong as `Y_I → L_H` is.
@@ -155,7 +155,40 @@ theorem infra_83_stage3_psiY (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (
     ∃ ψY : Language.Embedding K.τ ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier
         (P.E.obj (T.JL I)).carrier,
       K.Strong ψY ∧ ∀ x, ψY (s1.inclu.onVertex PUnit.unit x) = P.E.map sj.ιI (ψ x) := by
-  sorry
+  obtain ⟨ηYL, hηYL⟩ := infra_83_YL_hom T
+  have hYm := (P.scheme.asSystem hI (Y I hI)).inK PUnit.unit
+  have hes : K.Strong (T.eY I hI PUnit.unit).symm.toEmbedding :=
+    K.transport_strong (Language.Embedding.refl K.τ _) (T.eY I hI PUnit.unit).symm
+      (K.strong_refl _ hYm)
+  refine ⟨(T.lcol.cd.m I).comp ((ηYL.limMap I).comp
+      ((T.eY I hI PUnit.unit).symm.toEmbedding.comp (s1.j.onVertex PUnit.unit))),
+    K.strong_trans _ _ (K.strong_trans _ _ (K.strong_trans _ _ (s1.j.onVertex_strong _) hes)
+      (ηYL.limMap_strong I)) (T.lcol.cd.hm I).1, fun x => ?_⟩
+  obtain ⟨s, x0, hx0⟩ := (T.FX.limit I).joint ((T.eX I hI PUnit.unit).symm x)
+  have hx : x = T.eX I hI PUnit.unit ((T.FX.limit I).canon s x0) := by
+    rw [hx0]; exact ((T.eX I hI PUnit.unit).apply_symm_apply x).symm
+  rw [hx, hψ s x0]
+  have h1 : s1.j.onVertex PUnit.unit (s1.inclu.onVertex PUnit.unit
+      (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x0))) =
+      (incl I hI).onVertex PUnit.unit (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x0)) :=
+    congrArg (fun a => a.onVertex PUnit.unit (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x0)))
+      s1.hj
+  have h2 := T.hincl I hI PUnit.unit ((T.FX.limit I).canon s x0)
+  have h3 : (T.eY I hI PUnit.unit).symm (s1.j.onVertex PUnit.unit (s1.inclu.onVertex PUnit.unit
+      (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x0)))) =
+      T.η.limMap I ((T.FX.limit I).canon s x0) := by
+    rw [h1, h2]
+    exact (T.eY I hI PUnit.unit).symm_apply_apply _
+  have h4 : T.η.limMap I ((T.FX.limit I).canon s x0) =
+      ((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s (T.η.app _ x0) :=
+    congrFun (congrArg (⇑) (T.η.limMap_canon I s)) x0
+  have h5 : ηYL.limMap I (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s (T.η.app _ x0)) =
+      ((LPieces83 P Pr T.hc T.hcoh T.hL).limit I).canon s (ηYL.app _ (T.η.app _ x0)) :=
+    congrFun (congrArg (⇑) (ηYL.limMap_canon I s)) (T.η.app _ x0)
+  show T.lcol.cd.m I (ηYL.limMap I ((T.eY I hI PUnit.unit).symm (s1.j.onVertex PUnit.unit
+    (s1.inclu.onVertex PUnit.unit (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x0)))))) = _
+  rw [h3, h4, h5, T.lcol.cd.hcanon I s, hηYL]
+  exact sj.hιε s x0
 
 /-- **(3f.16) The range clause (open).** Paper: "the images ... belong to the embedded `X_H`" is the
 `X`-clause; the range clause `gY[Y_u] ⊆ F[M.Y]` is `infra_83_hull_image_closed`: `Y_u` is generated
