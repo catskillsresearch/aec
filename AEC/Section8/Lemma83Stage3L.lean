@@ -415,25 +415,38 @@ theorem infra_83_L_chart_functor
     have h2 := key l m f (h k l e p) _ (key k l e p x hx)
     exact P.E.skeleton.injective (h1.symm.trans h2)
 
-/-- **(3d) Colimit data for the `L`-pieces (proved from the stubs `infra_83_L_coord` and
-`infra_83_L_chart_natural`).** Paper (Lemma 8.3, proof): "`L_H = F(J_H + W_H)`". The `L`-pieces
-with the coordinates `(a, 2)` carry the colimit data `L_k ≅ F(H^L_k)` with chart orders `H^L_k`
-(the sort-`2` chart points of the hull piece, i.e. `J_k + W_k`), functorial in
-`Fin (k+1) ↪o Fin (l+1)`, and colimit orders `Col_I` with `L(I) ≅ F(Col_I)` natural in `I`: the
-`X`-chart assembly (`infra_83_XH_F_pieces`, `colimitDataT83_of_pieces`) applied to the `L`-charts. -/
-theorem infra_83_L_colimit_data
+/-- **Type-level colimit data of the `L`-pieces** (the `L`-analogue of `XColimit83`): the charts
+`ε_k : L_k ≅ F(H^L_k)` with their chart facts, the functor `h` of chart orders, naturality of the
+charts, the coordinates and the colimit data over them. -/
+structure LColimit83 where
+  ch : ∀ k, PieceChart P.E ((LPieces83 P Pr hc hcoh hL).obj k) k
+  h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H
+  hid : ∀ k (p : (ch k).H), h (idEmb (α := Fin (k + 1))) p = p
+  hcomp : ∀ {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (f : Fin (l + 1) ↪o Fin (m + 1))
+    (p : (ch k).H), h (e.trans f) p = h f (h e p)
+  facts : LChartFacts83 P Pr hc hcoh hL ch
+  hbij : ∀ k, Function.Bijective (ch k).ε
+  hnat : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
+    (ch l).ε ((LPieces83 P Pr hc hcoh hL).map e x) = P.E.map (h e) ((ch k).ε x)
+  hjc : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (a : Fin (k + 1)),
+    h e ((ch k).j a) = (ch l).j (e a)
+  cd : ColimitDataT83 P (LPieces83 P Pr hc hcoh hL)
+    (fun _ a => Quotient.mk _ (Term.var (a, (2 : Fin 3)))) ch h hid hcomp
+
+/-- **(3d) Colimit data for the `L`-pieces, type level (proved from the stubs `infra_83_L_coord`
+and `infra_83_L_chart_natural`).** Paper (Lemma 8.3, proof): "`L_H = F(J_H + W_H)`". -/
+theorem infra_83_L_colimit_dataT
     (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
       (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
     (hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
       (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm) :
-    ColimitData83 P (LPieces83 P Pr hc hcoh hL)
-      (fun _ a => Quotient.mk _ (Term.var (a, (2 : Fin 3)))) := by
+    Nonempty (LColimit83 P Pr hc hcoh hL) := by
   obtain ⟨ch, hbij, hf⟩ := infra_83_L_coord P Pr hc hcoh hL hθ hρ
   obtain ⟨h, hnat, hjc, hid, hcomp⟩ := infra_83_L_chart_functor P Pr hc hcoh hL ch hbij hf
   obtain ⟨η', happ, -, hlim⟩ := infra_83_XH_F_pieces P (LPieces83 P Pr hc hcoh hL) ch h hid hcomp hnat
-  refine ⟨ch, h, hid, hcomp, ?_⟩
-  refine colimitDataT83_of_pieces P (LPieces83 P Pr hc hcoh hL) (fun _ a => lCoord83 P Pr hc hcoh hL _ a)
-    ch h hid hcomp hjc η' (fun k a => (hf k).1 a) happ hlim ?_
+  refine ⟨⟨ch, h, hid, hcomp, hf, hbij, hnat, hjc, ?_⟩⟩
+  refine (colimitDataT83_of_pieces P (LPieces83 P Pr hc hcoh hL) (fun _ a => lCoord83 P Pr hc hcoh hL _ a)
+    ch h hid hcomp hjc η' (fun k a => (hf k).1 a) happ hlim ?_).some
   intro k
   have hsurj : Function.Surjective
       (fun t : (LS83.pairLangM3 P.E Pr.n).Term (Fin (k + 1) × Fin 3) =>
@@ -445,6 +458,18 @@ theorem infra_83_L_colimit_data
     ((Cardinal.mk_le_of_injective (sigma_mk_injective
       (β := fun n => (LS83.pairLangM3 P.E Pr.n).Term (Fin n × Fin 3)) (i := k + 1))).trans
       (Hull83.card_bundle_terms_le 3 (LS83.pairLangM3_functions_le P.E Pr.n)))
+
+/-- **(3d) Colimit data for the `L`-pieces.** Paper (Lemma 8.3, proof): "`L_H = F(J_H + W_H)`".
+(`Prop` form of `infra_83_L_colimit_dataT`.) -/
+theorem infra_83_L_colimit_data
+    (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+      (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
+    (hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
+      (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm) :
+    ColimitData83 P (LPieces83 P Pr hc hcoh hL)
+      (fun _ a => Quotient.mk _ (Term.var (a, (2 : Fin 3)))) := by
+  obtain ⟨L⟩ := infra_83_L_colimit_dataT P Pr hc hcoh hL hθ hρ
+  exact ⟨L.ch, L.h, L.hid, L.hcomp, ⟨L.cd⟩⟩
 
 end LPieces
 end AEC

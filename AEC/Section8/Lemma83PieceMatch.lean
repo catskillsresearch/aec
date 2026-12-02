@@ -3755,8 +3755,7 @@ structure Template83Data (P : SingleModelData K) (Pr : StationaryPrescription K 
   hL : Hull83.HullStrong ((psiM P.E Pr.n).comp ((chiM P.E Pr.n).comp
       ((LS83.pairInlR P.E).comp (LS83.lsInl K)))) (fun N _ => pairMAdmittedS2 P.E Pr.n N)
   /-- Colimit data of the `L`-pieces (paper: `L_H = F(J_H + W_H)`), coordinates `(a, 2)`. -/
-  hLb : ColimitData83 P (LPieces83 P Pr hc hcoh hL)
-      (fun _ a => Quotient.mk _ (FirstOrder.Language.Term.var (a, (2 : Fin 3))))
+  hLb : Nonempty (LColimit83 P Pr hc hcoh hL)
   /-- The base slots are chart points: slot `i` of every bundle satisfies the chart formula
   `θ_i` (slot 0 an `X`-chart point, slot 1 a `Y`-chart point). -/
   hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
@@ -3837,7 +3836,7 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
     fun I _ _ hI _ => eX I hI, fun I _ _ hI _ => eY I hI, fun I _ _ hI v x => (hincl I hI).2 x,
     ?_, fun k => (infra_83_subLangPieces_card _ _ hc hcoh _ hYs k).trans
       (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb', hc3,
-    hLs, infra_83_L_colimit_data P Pr hc hcoh hLs hθ hρ, hθ, hρ⟩⟩⟩
+    hLs, infra_83_L_colimit_dataT P Pr hc hcoh hLs hθ hρ, hθ, hρ⟩⟩⟩
   intro I J _ _ _ _ f hI hJ
   obtain ⟨onX, onY, h1, h2, h3, h4, h5⟩ := infra_83_value_arrow (X I hI).mem (Y I hI).mem
     (EM83.FinPieces.limit_spec _ J).1 (EM83.FinPieces.limit_spec _ J).1 (ηXY.limMap I)
