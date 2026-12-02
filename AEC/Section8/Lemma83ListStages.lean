@@ -190,12 +190,13 @@ theorem infra_83_stage3_psiY (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (
   rw [h3, h4, h5, T.lcol.cd.hcanon I s, hηYL]
   exact sj.hιε s x0
 
-/-- **(3f.16) The range clause (open).** Paper: "the images ... belong to the embedded `X_H`" is the
-`X`-clause; the range clause `gY[Y_u] ⊆ F[M.Y]` is `infra_83_hull_image_closed`: `Y_u` is generated
-by the supports of the entries of the tested list (`PieceSupport83`, arity `≤ n + 2`), whose generators
-`e_L(position)` are the matched sample points `κ^L_s` (`sj` matches them, `hmatch`/`infra_83_joint_extension`)
-and hence `g`-values of the hull match, lying in `F[M.Y]` because `M.Y` is closed under the
-`Y`-language (`YSampleLike`). -/
+/-- **(3f.16) The range clause (open; BLOCKED, see `HOLES-NOTES.md`, "(3f.14)–(3f.15) filled; (3f.16) BLOCKED").**
+As stated the clause covers every `x ∈ Y_u`, but `Y_u` (`infra_83_stage1_piece`: `LS` at cardinal `#I`) is a
+strong piece with no bound on the supports of its elements beyond the tested entries (`PieceSupport83`
+bounds only those), while the hull match and `e_L` agree only on supports of at most `arity83 n` indices.
+The paper matches only `u_*` and `X_H`: "The host-order embedding identifies `u` with `u_*` and embeds
+`X_H` into `X`." It does not claim `gY[Y_u] ⊆ F[M.Y]`. Not provable without a paper-unstated assumption,
+so left as a stub; see the notes for the two repair options. -/
 theorem infra_83_stage3_gY_range (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
     (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
