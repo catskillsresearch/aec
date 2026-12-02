@@ -357,34 +357,5 @@ theorem Stage2Data83.match_val [Nonempty I] (s2 : Stage2Data83 T n sd I) (e0 : T
   rw [h3]
   exact (Stage2Data83.kap_spec T sd s2 (smallSup83 n s hs) (p i)).symm
 
-
-/-- **Stage 3b: the `X`-part.** The order embedding `e₀ : J_H ↪o J` of the colimit of the
-template's `X`-chart orders into the sample's base order, matching the hull match of stage (2) on
-all positions of supports of at most `n + 2` indices: for every such support `s` and every element
-`x` of the `X`-piece `X'_{|s|-1}`, the hull element of `x` (the unique `hh` of the `Y`-language hull
-with the value of `x`) goes under the sample match `m_s` and `g` to `F(emb ∘ e₀ ∘ ι_s)(ε_s x)`. -/
-structure Stage3bData83 (n : ℕ) {lam : Cardinal.{u}}
-    (sd : SampleData83 P Pr T.c (arity83 n) lam) (I : Type u) [LinearOrder I] [Nonempty I]
-    (s2 : Stage2Data83 T n sd I) where
-  e0 : T.JH I ↪o sd.J
-  hmatch : ∀ (s : Finset I) (hs : s.Nonempty) (hq : s.card ≤ n + 2)
-      (x : (T.FX.obj s.card.pred).carrier),
-    ∃ hh : Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v,
-      Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v hh =
-        yPieceVal83 P Pr T.hc T.hcoh T.hY s.card.pred (T.η.app s.card.pred x) ∧
-      sd.g (s2.m ⟨s, hs, hq.trans (by unfold arity83; omega)⟩ hh) =
-        P.E.map (((T.JHinj I ⟨s, hs⟩).trans e0).trans sd.emb) ((T.xcol.ch s.card.pred).ε x)
-
-/-- **Stage 3b.** Paper: "Extend the partial matches to embeddings of the entire orders ...
-The initial partial maps are order embeddings by the recorded comparisons." -/
-theorem infra_83_stage3b_X_part (n : ℕ) {lam : Cardinal.{u}}
-    (sd : SampleData83 P Pr T.c (arity83 n) lam) (I : Type u) [LinearOrder I] [Nonempty I]
-    (hI : #I ∈ P.eligible) (hlam : #I < lam) (s2 : Stage2Data83 T n sd I) :
-    Nonempty (Stage3bData83 T n sd I s2) := by
-  obtain ⟨e0, he0⟩ := Stage2Data83.exists_e0 T sd s2 hI hlam
-  refine ⟨⟨e0, fun s hs hq x => ⟨yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x), ?_, ?_⟩⟩⟩
-  · exact hullVal_yHull83 P Pr T.hc T.hcoh T.hY _ _
-  · exact Stage2Data83.match_val T sd s2 e0 he0 ⟨s, hs⟩ hq x
-
 end Stage3X
 end AEC

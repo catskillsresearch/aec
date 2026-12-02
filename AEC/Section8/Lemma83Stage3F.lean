@@ -37,7 +37,7 @@ variable (T : Template83Data P Pr X Y incl mk)
 /-- **The type-level `L`-colimit data of the template**, chosen once. -/
 noncomputable def Template83Data.lcol : LColimit83 P Pr T.hc T.hcoh T.hL := T.hLb.some
 
-/-- **(3f.1) `X_H ⊆ L_H` on the chart orders (open).** Paper: "`X_H = F(J_H)`, `L_H = F(J_H + W_H)`",
+/-- **(3f.1) `X_H ⊆ L_H` on the chart orders.** Paper: "`X_H = F(J_H)`, `L_H = F(J_H + W_H)`",
 `Y` over `X` in `L`. The chart orders of the `X`-pieces embed in those of the `L`-pieces, naturally:
 the `L`-hull element of the `X`-piece element with chart point `p` is the `L`-chart point `ι_k p`,
 and `ι` commutes with the piece maps. From the `X ⊆ L` clause of the `S2` class (`XLLink0`):
@@ -140,7 +140,7 @@ theorem Stage2Data83.kapL_spec (s2 : Stage2Data83 T n sd I)
     P.E.skeleton (Stage2Data83.kapL T sd s2 s p) = sd.g (Stage2Data83.valNL T sd s2 s p) :=
   (Stage2Data83.valNL_chart T sd s2 s p).choose_spec
 
-/-- **(3f.2) `κ^L_s` is strictly monotone (open).** The `L`-chart order of the hull is preserved by
+/-- **(3f.2) `κ^L_s` is strictly monotone.** The `L`-chart order of the hull is preserved by
 the full-language match and read as the order of `J⁺` by `chart_ltL`. -/
 theorem infra_83_kapL_strictMono (s2 : Stage2Data83 T n sd I)
     (s : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n}) :
@@ -175,7 +175,7 @@ theorem Stage2Data83.valNL_compat (s2 : Stage2Data83 T n sd I)
   rw [T.lPt_map, ← hc]
   rfl
 
-/-- **(3f.3) `κ^L_s` is compatible along `s ⊆ t` (open).** From the stage-2 `compat` and the
+/-- **(3f.3) `κ^L_s` is compatible along `s ⊆ t`.** From the stage-2 `compat` and the
 naturality `T.lcol.hnat` of the `L`-charts. -/
 theorem infra_83_kapL_compat (s2 : Stage2Data83 T n sd I)
     {s t : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n}} (h : s.1 ⊆ t.1)
@@ -185,7 +185,7 @@ theorem infra_83_kapL_compat (s2 : Stage2Data83 T n sd I)
   apply P.E.skeleton.injective
   rw [Stage2Data83.kapL_spec, Stage2Data83.kapL_spec, Stage2Data83.valNL_compat]
 
-/-- **(3f.4) `κ^L_s` extends the `X`-match (open).** On the image of the `X`-chart orders,
+/-- **(3f.4) `κ^L_s` extends the `X`-match.** On the image of the `X`-chart orders,
 `κ^L_s (ι p) = emb (κ_s p)`: the sample identifies the chart-`X` points of `N` with the chart-`L`
 points inside `emb[J]` (`X ⊆ L`), and both `κ`'s are read from the same stage-2 match. -/
 theorem infra_83_kapL_X (s2 : Stage2Data83 T n sd I)
@@ -200,6 +200,198 @@ theorem infra_83_kapL_X (s2 : Stage2Data83 T n sd I)
   rw [Stage2Data83.kapL_spec, Stage2Data83.kap_spec]
   unfold Stage2Data83.valNL Stage2Data83.valN
   rw [hl]
+
+
+/-! ### Joint extension of `J_H` and `W_H` (refactor 2)
+
+Paper (proof of Lemma 8.3, p. 63): "Extend the partial matches to embeddings of the entire orders
+`J_H`, `W_H` into the respective sample orders. In a recursion of at most `λ` steps, each next position
+specifies an order pattern over at most `λ` earlier positions, and sample order saturation realizes
+it. The initial partial maps are order embeddings by the recorded comparisons." The template side is
+`L_H = F(J_H + W_H)`: `J^L_I` is the colimit of the `L`-chart orders, `J^L_X ⊆ J^L_I` its `X`-chart
+part (the paper's `J_H`), and `W_H` the complement. The sample side is `J⁺ = A + W + Aᶜ`, the strip `W`
+inserted at a `λ`-gap `(A, Aᶜ)` of `J` (`StripSat83`, `SampleData83.W_gap`). The sample `W` is convex, so
+by `XLLink0` `W_H` is convex in `J^L_I` and each `J_H`-point lies below all of `W_H` (it goes into `A`)
+or above all of it (it goes into `Aᶜ`); the three extensions (into `A`, `W`, `Aᶜ`, all `λ`-saturated)
+glue to one order embedding `e_L : J^L_I ↪o J⁺`. -/
+
+/-- **`J^L_I`: the colimit of the `L`-chart orders over the finite supports of `I`** (`L_H = F(J_H + W_H)`). -/
+abbrev Template83Data.JL (I : Type u) [LinearOrder I] : Type u :=
+  OCol83.Col (OCol83.phiH T.lcol.h I) (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I)
+
+noncomputable instance (I : Type u) [LinearOrder I] : LinearOrder (T.JL I) :=
+  OCol83.instLinearOrderCol _ (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I)
+
+/-- `J^L_I` is nonempty for nonempty `I` (the coordinate `(i, 2)` of the support `{i}`). -/
+noncomputable instance {I' : Type u} [LinearOrder I'] [Nonempty I'] : Nonempty (T.JL I') := by
+  obtain ⟨i⟩ := ‹Nonempty I'›
+  exact ⟨OCol83.iota (OCol83.phiH T.lcol.h I') (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I')
+    (OCol83.phiH_id T.lcol.h T.lcol.hid I') ⟨{i}, Finset.singleton_nonempty i⟩
+    ((T.lcol.ch _).j ⟨0, Nat.succ_pos _⟩)⟩
+
+/-- `J_H` is nonempty for nonempty `I`. -/
+noncomputable instance {I' : Type u} [LinearOrder I'] [Nonempty I'] : Nonempty (T.JH I') := by
+  obtain ⟨i⟩ := ‹Nonempty I'›
+  exact ⟨OCol83.iota (OCol83.phiH T.xcol.h I') (OCol83.phiH_comp T.xcol.h T.xcol.hcomp I')
+    (OCol83.phiH_id T.xcol.h T.xcol.hid I') ⟨{i}, Finset.singleton_nonempty i⟩
+    ((T.xcol.ch _).j ⟨0, Nat.succ_pos _⟩)⟩
+
+/-- The colimit injection of a support, `ι_s : H^L_{|s|-1} ↪o J^L_I`. -/
+noncomputable abbrev Template83Data.JLinj (I : Type u) [LinearOrder I] (s : OCol83.Idx I) :=
+  OCol83.iota (OCol83.phiH T.lcol.h I) (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I)
+    (OCol83.phiH_id T.lcol.h T.lcol.hid I) s
+
+/-- The `L`-chart point `p` of the `k`-th piece is an `X`-chart point of the hull. -/
+def Template83Data.XL (k : ℕ) (p : ↥(T.lcol.ch k).H) : Prop :=
+  chartXM P.E Pr.n (T.lPt k p)
+
+/-- **`J^L_X`: the `X`-chart part of `J^L_I`** (the paper's `J_H`). -/
+def Template83Data.JLX (I : Type u) [LinearOrder I] : Set (T.JL I) :=
+  {x | ∃ (s : OCol83.Idx I) (p : ↥(T.lcol.ch s.1.card.pred).H), T.XL _ p ∧ x = T.JLinj I s p}
+
+/-- **(3f.5) The `X`-part of `J^L_I` is well defined (open).** Along `e`, the hull element of
+`h e p` is the image of that of `p` under an `L`-embedding (`lPt_map`), which preserves the `X`-chart
+predicate both ways (`chartXM_emb`); two representatives of one point meet at a common support. -/
+theorem infra_83_JLX_mem (I : Type u) [LinearOrder I] (s : OCol83.Idx I)
+    (p : ↥(T.lcol.ch s.1.card.pred).H) : T.JLinj I s p ∈ T.JLX I ↔ T.XL _ p := by
+  sorry
+
+/-- **(3f.6) `W_H` is convex in `J^L_I` (open).** Paper: "Insert into `J` a fresh convex strip".
+From the `XLLink0` clause of the `S2` class (the non-`X` chart points of a hull form a convex
+region of the `L`-chart order), at a support containing the supports of the three points. -/
+theorem infra_83_JLW_convex (I : Type u) [LinearOrder I] :
+    IsConvexRegion (T.JLX I)ᶜ := by
+  sorry
+
+/-- **(3f.7) `J_H ↪o J^L_X` (open).** Paper: "`X_H = F(J_H)`, `L_H = F(J_H + W_H)`". The colimit of the
+embeddings `ι_k` of `infra_83_X_to_L_chart` (`OCol83.lift`), landing in the `X`-part. -/
+theorem infra_83_X_to_L_colimit
+    (ι : ∀ k, ↥(T.xcol.ch k).H ↪o ↥(T.lcol.ch k).H)
+    (hι : ∀ k p, (T.lcol.ch k).ε (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k (T.xPt k p))) =
+      P.E.skeleton (ι k p))
+    (hιh : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (p : ↥(T.xcol.ch k).H),
+      ι l (T.xcol.h e p) = T.lcol.h e (ι k p))
+    (I : Type u) [LinearOrder I] :
+    ∃ ιI : T.JH I ↪o T.JL I, (∀ s p, ιI (T.JHinj I s p) = T.JLinj I s (ι _ p)) ∧
+      ∀ x, ιI x ∈ T.JLX I := by
+  sorry
+
+/-- **(3f.8) Cut of `J_H` in `J^L_I` (open).** A point of `J^L_X` lies below all of `W_H` or above all
+of it (order theory, from the convexity (3f.6): a point of `J^L_X` between two points of `W_H` would
+lie in `W_H`). -/
+theorem infra_83_JLX_cut (I : Type u) [LinearOrder I] {x : T.JL I} (hx : x ∈ T.JLX I) :
+    (∀ w ∈ (T.JLX I)ᶜ, x < w) ∨ ∀ w ∈ (T.JLX I)ᶜ, w < x := by
+  sorry
+
+/-- The positions of `J^L_I` given by supports of at most `n + 2` indices. -/
+abbrev RepL83 (n : ℕ) (I : Type u) [LinearOrder I] :=
+  Σ s : {s : OCol83.Idx I // s.1.card ≤ n + 2}, ↥(T.lcol.ch s.1.1.card.pred).H
+
+/-- **(3f.9) The matches `κ^L_s` glue to a strictly monotone partial map on `J^L_I` (open).** As
+`Stage2Data83.kap_le_iff` (from `infra_83_kapL_strictMono` and `infra_83_kapL_compat`; two supports of at
+most `n + 2` indices have union of at most `arity83 n`). -/
+theorem infra_83_kapL_le_iff [Nonempty I] (s2 : Stage2Data83 T n sd I)
+    (r r' : RepL83 T n I) :
+    T.JLinj I r.1.1 r.2 ≤ T.JLinj I r'.1.1 r'.2 ↔
+      Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 ≤
+        Stage2Data83.kapL T sd s2 (smallSup83 n r'.1.1 r'.1.2) r'.2 := by
+  sorry
+
+theorem infra_83_JL_card_lt [Nonempty I] (hI : #I ∈ P.eligible) (hlam : #I < lam) :
+    #(T.JL I) < lam := by
+  sorry
+
+/-- **(3f.9c) `W_H` is nonempty (open).** For `I` nonempty, the `W`-coordinate `(i, 2)` of a hull is an
+`L`-chart point that is not an `X`-chart point (`thetaM_two`, refactor 2b), so `J^L_I \ J^L_X ≠ ∅`. -/
+theorem infra_83_JLW_nonempty (I : Type u) [LinearOrder I] [Nonempty I] :
+    ((T.JLX I)ᶜ).Nonempty := by
+  sorry
+
+/-- **(3f.10) The matched positions respect the cut (open).** Paper: the recorded comparisons. Let
+`(A, Aᶜ)` be the gap of the sample (`W_gap`: `emb[A] < W < emb[Aᶜ]`). A matched `X`-chart position below
+`W_H` goes to `emb[A]`, one above `W_H` to `emb[Aᶜ]`; a matched `W_H` position goes to `W`. Uses the
+`W`-coordinate `(i, 2)`, `i ∈ s`, of the hull of `s` (`thetaM 2`: an `L`-chart point that is not an
+`X`-chart point), which is comparable with the position at the support `s` itself, and
+`infra_83_kapL_strictMono`; the chart sort of the match is preserved (`chartXM_emb`). -/
+theorem infra_83_match_cut [Nonempty I] (s2 : Stage2Data83 T n sd I) (A : Set sd.J)
+    (hAW : ∀ y ∈ sd.W, (∀ a ∈ A, sd.emb a < y) ∧ ∀ b, b ∉ A → y < sd.emb b)
+    (r : RepL83 T n I) :
+    (T.JLinj I r.1.1 r.2 ∈ T.JLX I →
+      ((∀ w ∈ (T.JLX I)ᶜ, T.JLinj I r.1.1 r.2 < w) →
+        ∃ j ∈ A, Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 = sd.emb j) ∧
+      ((∀ w ∈ (T.JLX I)ᶜ, w < T.JLinj I r.1.1 r.2) →
+        ∃ j, j ∉ A ∧ Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 = sd.emb j)) ∧
+    (T.JLinj I r.1.1 r.2 ∉ T.JLX I →
+      Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 ∈ sd.W) := by
+  sorry
+
+/-- **(3f.11) The order-theoretic joint extension (open).** Paper: "Extend the partial matches to
+embeddings of the entire orders `J_H`, `W_H` into the respective sample orders. In a recursion of at
+most `λ` steps, each next position specifies an order pattern over at most `λ` earlier positions, and
+sample order saturation realizes it." Pure order theory. `Jp = emb[A] + W + emb[Aᶜ]` with `(A, Aᶜ)` a
+`κ`-gap of the `κ`-saturated `J` and `W` a convex `κ`-saturated strip; `Q` is an order of size `< κ`
+with a convex region `Qᶜ` (`W_H`), `D ⊆ Q` the matched positions, `f : D → Jp` strictly monotone with
+`f[D ∩ Xs] ⊆ emb[A]` below `Qᶜ`, `⊆ emb[Aᶜ]` above it, and `f[D ∩ Qᶜ] ⊆ W`. Then `f` extends to
+`g : Q ↪o Jp` with `g[Xs] ⊆ emb[J]`, `g[Xsᶜ] ⊆ W`. Proof: `Q = Low + Qᶜ + Up`; the three pieces extend
+into `emb[A]`, `W`, `emb[Aᶜ]` by `OrderSat83.extend_orderEmbedding_linear` (`emb[A]`, `emb[Aᶜ]` are
+`κ`-saturated: `IsGap`, `OrderSaturated`), and the three maps glue. -/
+theorem infra_83_joint_extension_abstract {κ : Cardinal.{u}} {J Jp Q : Type u} [LinearOrder J]
+    [LinearOrder Jp] [LinearOrder Q] (hJsat : OrderSat83.OrderSaturated κ J)
+    (emb : J ↪o Jp) (W : Set Jp) (hWsat : OrderSat83.OrderSaturated κ W)
+    (hWconv : IsConvexRegion W) (hcover : ∀ y, y ∈ W ∨ y ∈ Set.range emb)
+    (A : Set J) (hA : OrderSat83.IsGap κ A)
+    (hAW : ∀ y ∈ W, (∀ a ∈ A, emb a < y) ∧ ∀ b, b ∉ A → y < emb b)
+    (hQ : #Q < κ) (Xs : Set Q) (hXs : IsConvexRegion Xsᶜ) (hne : Xsᶜ.Nonempty)
+    (D : Set Q) (f : D → Jp) (hf : StrictMono f)
+    (hfX : ∀ d : D, d.1 ∈ Xs → f d ∈ Set.range emb) (hfW : ∀ d : D, d.1 ∉ Xs → f d ∈ W)
+    (hlow : ∀ d : D, d.1 ∈ Xs → (∀ w ∈ Xsᶜ, d.1 < w) → ∃ j ∈ A, f d = emb j)
+    (hup : ∀ d : D, d.1 ∈ Xs → (∀ w ∈ Xsᶜ, w < d.1) → ∃ j, j ∉ A ∧ f d = emb j) :
+    ∃ g : Q ↪o Jp, (∀ d : D, g d = f d) ∧ (∀ x ∈ Xs, g x ∈ Set.range emb) ∧
+      ∀ x, x ∉ Xs → g x ∈ W := by
+  sorry
+
+/-- **(3f.12) The joint extension `e_L : J^L_I ↪o J⁺` (open).** From the matched positions
+(`kapL`, strictly monotone and compatible: 3f.2, 3f.3, 3f.9), their respect of the cut (3f.10), the
+convexity of `W_H` (3f.6), and the abstract extension (3f.11) with `Q = J^L_I`, `Xs = J^L_X`,
+`D` the matched positions. `#J^L_I < λ` (`infra_83_JL_card_lt`). -/
+theorem infra_83_joint_extension [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #I ∈ P.eligible)
+    (hlam : #I < lam) :
+    ∃ eL : T.JL I ↪o sd.Jp,
+      (∀ r : RepL83 T n I, eL (T.JLinj I r.1.1 r.2) =
+        Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2) ∧
+      (∀ x ∈ T.JLX I, eL x ∈ Set.range sd.emb) ∧ ∀ x, x ∉ T.JLX I → eL x ∈ sd.W := by
+  sorry
+
+/-- **Stage 3j: the joint extension with its `X`-part.** `e_L : J^L_I ↪o J⁺` (all of `J_H + W_H`),
+the order embedding `ι : J_H ↪o J^L_X` of the `X`-chart orders, and `e₀ : J_H ↪o J` with
+`emb ∘ e₀ = e_L ∘ ι` (the paper's "`e₀` embeds `X_H` into `X`"), matching the hull match of stage 2 on
+all positions of supports of at most `n + 2` indices: for every such support `s` and every element
+`x` of the `X`-piece `X'_{|s|-1}`, the hull element of `x` goes under the sample match `m_s` and `g` to
+`F(emb ∘ e₀ ∘ ι_s)(ε_s x)`. Replaces `Stage3bData83` (an `e₀` extended by `J`-saturation alone need not
+respect the cut of `W_H`). -/
+structure Stage3jData83 (n : ℕ) {lam : Cardinal.{u}}
+    (sd : SampleData83 P Pr T.c (arity83 n) lam) (I : Type u) [LinearOrder I] [Nonempty I]
+    (s2 : Stage2Data83 T n sd I) where
+  eL : T.JL I ↪o sd.Jp
+  ιI : T.JH I ↪o T.JL I
+  e0 : T.JH I ↪o sd.J
+  hιX : ∀ x, ιI x ∈ T.JLX I
+  hsq : ∀ x, eL (ιI x) = sd.emb (e0 x)
+  hW : ∀ x, x ∉ T.JLX I → eL x ∈ sd.W
+  hmatch : ∀ (s : Finset I) (hs : s.Nonempty) (hq : s.card ≤ n + 2)
+      (x : (T.FX.obj s.card.pred).carrier),
+    ∃ hh : Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v,
+      Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v hh =
+        yPieceVal83 P Pr T.hc T.hcoh T.hY s.card.pred (T.η.app s.card.pred x) ∧
+      sd.g (s2.m ⟨s, hs, hq.trans (by unfold arity83; omega)⟩ hh) =
+        P.E.map (((T.JHinj I ⟨s, hs⟩).trans e0).trans sd.emb) ((T.xcol.ch s.card.pred).ε x)
+
+/-- **(3f.13) Stage 3j (open).** From the joint extension (3f.12), the `X ⊆ L` colimit map (3f.7), the
+`X`-match `κ^L_s ∘ ι = emb ∘ κ_s` (3f.4) and `Stage2Data83.match_val`: `e₀` is read off `e_L` and `ι`
+(`emb` is injective and `e_L[J^L_X] ⊆ emb[J]`). Supersedes `infra_83_stage3b_X_part`. -/
+theorem infra_83_stage3j_joint [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #I ∈ P.eligible)
+    (hlam : #I < lam) : Nonempty (Stage3jData83 T n sd I s2) := by
+  sorry
 
 end Stage3F
 end AEC

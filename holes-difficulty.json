@@ -983,18 +983,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_83_stage3b_X_part": {
-  "score": 58,
-  "tier": "T3",
-  "tierName": "medium",
-  "reason": "Positions of supports <= n+2 glue (union <= arity83 n) to a strictly monotone partial map by chart_lt + stage-2 compatibility; saturation of J extends it (OrderSat83.extend_strictMono_linear, #J_H <= #I < lam). Needs: hull lift of Y-piece elements, chart_X/chart_lt/X_lab of the sample (added), hcanon of the colimit data. Expected 300-500 lines, no new definitions.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_stage3e_Y_link": {
   "score": 22,
   "tier": "T2",
@@ -1156,6 +1144,198 @@
   "tier": "T3",
   "tierName": "moderate",
   "reason": "Increasing omega-sequence by recursion, lower hull, two saturation applications.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_JLX_mem": {
+  "score": 14,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Two representatives meet at a common support (OCol83.eqS_iff); XL is invariant along h e by lPt_map and chartXM_emb (an L-embedding preserves and reflects the X-chart predicate). About 40 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_JLW_convex": {
+  "score": 22,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Three points of the colimit: common support u; the L-chart order at u is the colimit order (leS_iff), W-convexity clause of XLLink0 of the witness at u, and JLX_mem to translate non-X. About 60 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_X_to_L_colimit": {
+  "score": 18,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "OCol83.lift of the natural embeddings (hιh), strictly monotone by leS_iff/le of lift; XL (ι p) from hι (lPt (ι p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_JLX_cut": {
+  "score": 8,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Purely order-theoretic: if some w < x and some w2 < x fails, x lies between two points of the convex region W_H; no Lean beyond by_cases (about 20 lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_kapL_le_iff": {
+  "score": 16,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Copy of kap_le_iff: positions of two supports of at most n+2 indices; leS_iff at the union (arity83 n = 2(n+2)); kapL_compat and strictMono. About 45 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_JL_card_lt": {
+  "score": 6,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Copy of the card_JH_lt argument with lcol.cd.hcard (about 12 lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_JLW_nonempty": {
+  "score": 14,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "The coordinate point (i,2) of the support {i}, via L_coord_pts/thetaM_two; its colimit class is not in JLX by JLX_mem. About 35 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_match_cut": {
+  "score": 34,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Needs, for a position r of small support s, the W-point (i,2) of the same support s (JLW_nonempty), the comparison r < w_(i,2) in the hull order and the g-value of the match of (i,2): the match of a non-X point lies in the strip W (the sample chart sort), then emb[A] < W < emb[A^c] and strictMono give the side. The sample facts (chart_X, W-membership of non-X chart points of the sample) must be read off SampleData83. About 120 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_joint_extension_abstract": {
+  "score": 46,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Split Q into Low, Wc, Up (convexity of Wc, hne); extend the three restricted partial maps by OrderSat83.extend_orderEmbedding_linear into the lower set A, W and A^c (each kappa-saturated: A, A^c by IsGap + J saturated, W by hWsat), then glue by case split and prove strict monotonicity across the pieces using hAW. About 200 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_joint_extension": {
+  "score": 26,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Instantiate infra_83_joint_extension_abstract with Q = J^L_I, Xs = JLX, D = range of the position map (f well defined by kapL_le_iff), saturation and W facts from SampleData83 (J_sat, W_sat, W_gap, W_cover, W_conv), cut from match_cut. About 90 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3j_joint": {
+  "score": 30,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "e_L(iota x) lies in emb[J] (JLX), define e0 by emb-injectivity; hmatch by kapL_X (match of an X-position equals emb of the X match) and Stage2Data83.match_val copied for e_L; positions of small support from the joint extension. About 80 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3_psi": {
+  "score": 22,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "psi = m_I of xcol composed with (eX)^-1; strong by hm and the strongness of eX (a tau-isomorphism); the canon formula is hcanon through the identification of the present limit with FX.limit. About 60 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3_psiY": {
+  "score": 58,
+  "tier": "T5",
+  "tierName": "very hard",
+  "reason": "A new Y-to-L chart embedding and its colimit map (as X_to_L_chart/X_to_L_colimit, but for the Y-pieces, over the X-part), identification of Y_I with F(Col^Y_I) (hYb, heY, a nonconstructive iso heY), composing with F of the colimit map; equation on X_I from the Y-restricts-to-X naturality; strongness from strong maps. About 250 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3_gY_range": {
+  "score": 44,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Y_u generated by the supports of the list (hPsup); generators map to matched sample points (positions of supports with at most n+2 indices, sj matching) whose g-values lie in F[M.Y]; closure of F[M.Y] under the Y-language (YSampleLike) by hull_image_closed. About 150 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3_G": {
+  "score": 12,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "gY = F(eL) o psiY; strong by infra_83_gY_strong_of_FZ; square from F map_comp, psiY o inclu = F(iota) o psi and emb o e0 = eL o iota; range by gY_range. About 30 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3_U": {
+  "score": 70,
+  "tier": "T5",
+  "tierName": "very hard",
+  "reason": "Choose u_* in M.Y from the matched positions (surjectivity onto M.Y of the F-range, gY_range), prove read and mark_u from the identification of the first part of d with the mark; for the #I selected retractions the images of u_* have X-chart positions among the matched ones (match_cut/kapL_X) hence lie in gY[X_I] by the square. Needs the position data of s1.d (PieceSupport83) and the retraction positions of the Cor 6.16 family. About 300 lines.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

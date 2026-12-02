@@ -1573,6 +1573,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_JLW_convex": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_JLW_nonempty": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_JLX_cut": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_JLX_mem": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_JL_card_lt": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_JZW_template": [
    "propext",
    "Classical.choice",
@@ -1685,6 +1715,12 @@
   ],
   "infra_83_X_to_L_chart": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_X_to_L_colimit": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2089,6 +2125,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_joint_extension": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_joint_extension_abstract": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_kapL_X": [
    "propext",
    "Classical.choice",
@@ -2096,6 +2144,12 @@
   ],
   "infra_83_kapL_compat": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_kapL_le_iff": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2188,6 +2242,12 @@
   ],
   "infra_83_marked_of_sample_tuples": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_match_cut": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2623,19 +2683,50 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_stage3_G": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_U": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_gY_range": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_stage3_matched_piece": [
    "propext",
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_stage3b_X_part": [
+  "infra_83_stage3_psi": [
    "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_psiY": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_stage3e_Y_link": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3j_joint": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3505,7 +3596,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T20:53:59Z",
+ "generated": "2026-12-02T21:04:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3821,6 +3912,11 @@
   "infra_82_saturate_inside": "theorem",
   "infra_82_tiedFreeMixed_base_equiv": "theorem",
   "infra_83_FZ_piece_for_list": "theorem",
+  "infra_83_JLW_convex": "theorem",
+  "infra_83_JLW_nonempty": "theorem",
+  "infra_83_JLX_cut": "theorem",
+  "infra_83_JLX_mem": "theorem",
+  "infra_83_JL_card_lt": "theorem",
   "infra_83_JZW_template": "theorem",
   "infra_83_JZ_template": "theorem",
   "infra_83_L_chart_at": "theorem",
@@ -3844,6 +3940,7 @@
   "infra_83_XH_sort_sample_iso": "theorem",
   "infra_83_XY_incl_transport": "theorem",
   "infra_83_X_to_L_chart": "theorem",
+  "infra_83_X_to_L_colimit": "theorem",
   "infra_83_arrow_of_chain": "theorem",
   "infra_83_arrow_of_chain_seq": "theorem",
   "infra_83_arrow_of_cover": "theorem",
@@ -3926,8 +4023,11 @@
   "infra_83_isolation_descend_pair": "theorem",
   "infra_83_isolation_of_matched_tuple": "theorem",
   "infra_83_joint_S3_good": "theorem",
+  "infra_83_joint_extension": "theorem",
+  "infra_83_joint_extension_abstract": "theorem",
   "infra_83_kapL_X": "theorem",
   "infra_83_kapL_compat": "theorem",
+  "infra_83_kapL_le_iff": "theorem",
   "infra_83_kapL_strictMono": "theorem",
   "infra_83_large_saturated_samples": "theorem",
   "infra_83_lemma_8_3_full_single": "theorem",
@@ -3946,6 +4046,7 @@
   "infra_83_marked_of_pieces": "theorem",
   "infra_83_marked_of_sample_arrow": "theorem",
   "infra_83_marked_of_sample_tuples": "theorem",
+  "infra_83_match_cut": "theorem",
   "infra_83_mix_hullVal_match": "theorem",
   "infra_83_mix_pair_into_sample": "theorem",
   "infra_83_mix_pair_into_sample_along": "theorem",
@@ -4034,9 +4135,14 @@
   "infra_83_stage0_sample": "theorem",
   "infra_83_stage1_piece": "theorem",
   "infra_83_stage2_hull_match": "theorem",
+  "infra_83_stage3_G": "theorem",
+  "infra_83_stage3_U": "theorem",
+  "infra_83_stage3_gY_range": "theorem",
   "infra_83_stage3_matched_piece": "theorem",
-  "infra_83_stage3b_X_part": "theorem",
+  "infra_83_stage3_psi": "theorem",
+  "infra_83_stage3_psiY": "theorem",
   "infra_83_stage3e_Y_link": "theorem",
+  "infra_83_stage3j_joint": "theorem",
   "infra_83_stage4_hcnt": "theorem",
   "infra_83_stage5_mark_reading": "theorem",
   "infra_83_stripSum_of_saturated": "theorem",

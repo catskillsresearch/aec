@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.Lemma83Stages12
 public import AEC.Section8.Lemma83Stage3X
+public import AEC.Section8.Lemma83Stage3F
 public import AEC.Section8.Lemma83SampleData
 
 @[expose] public section
@@ -95,7 +96,119 @@ structure Stage3Data83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.
 
 attribute [instance] Stage3Data83.ordJ0 Stage3Data83.neJ0
 
-/-- **Stage 3 (open).** Paper (proof of Lemma 8.3, "Bounded horizontal arity"): "The specified
+/-- **(3f.14) `ψ : X_I → F(J_H)` (open).** Paper: "`X_H = F(J_H)`". The strong bijective identification
+`m_I : F(I) ≅ F(Col^X_I)` of the `X`-colimit data (`ColimitData83`, `hm`) composed with the template's
+presentation `eX`: it sends the canonical image of `x` at the support `s` to `F(ι_s)(ε_s x)`
+(`hcanon`). -/
+theorem infra_83_stage3_psi (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) :
+    ∃ ψ : Language.Embedding K.τ ((P.scheme.asSystem hI (X I hI)).obj PUnit.unit).carrier
+        (P.E.obj (T.JH I)).carrier,
+      K.Strong ψ ∧ ∀ (s : OCol83.Idx I) (x : (T.FX.obj s.1.card.pred).carrier),
+        ψ (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x)) =
+          P.E.map (T.JHinj I s) ((T.xcol.ch _).ε x) := by
+  sorry
+
+/-- **The first half of the matched piece (the `gY` data).** The strong `ψ : X_I → F(J_H)`, the strong
+`gY : Y_u → F(J⁺)` inside `F[M.Y]`, and the square `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ`, for the joint
+extension `sj` (so `J₀ = J_H`, `e₀ = sj.e0`). -/
+structure Stage3GData83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (D : ℕ → Set I)
+    (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) : Type (u + 1) where
+  ψ : Language.Embedding K.τ ((P.scheme.asSystem hI (X I hI)).obj PUnit.unit).carrier
+    (P.E.obj (T.JH I)).carrier
+  gY : Language.Embedding K.τ ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier
+    (P.E.obj sd.Jp).carrier
+  ψ_strong : K.Strong ψ
+  gY_strong : K.Strong gY
+  gY_range : ∀ x, gY x ∈ Set.range sd.F
+  X_square : ∀ x, gY (s1.inclu.onVertex PUnit.unit x) =
+    P.E.map sd.emb (P.E.map sj.e0 (ψ x))
+
+/-- **(3f.15) `ψY : Y_u → F(J^L_I)` (open).** Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", `Y` over `X`
+in `L`. The piece `Y_u ≤ Y_I`, `Y_I ≅ F(Col^Y_I)` (`ColimitData83`, `hYb`, `heY`), sits in
+`L_H = F(J^L_I)` by the `Y ⊆ L` chart embedding (`YLLink`, as `infra_83_X_to_L_chart` for `X`); on the
+`X`-part it is `F(ι) ∘ ψ` (the `X ⊆ Y ⊆ L` naturality, `XLLink0`). Strong as `Y_I → L_H` is. -/
+theorem infra_83_stage3_psiY (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (D : ℕ → Set I)
+    (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2)
+    (ψ : Language.Embedding K.τ ((P.scheme.asSystem hI (X I hI)).obj PUnit.unit).carrier
+      (P.E.obj (T.JH I)).carrier)
+    (hψ : ∀ (s : OCol83.Idx I) (x : (T.FX.obj s.1.card.pred).carrier),
+        ψ (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x)) =
+          P.E.map (T.JHinj I s) ((T.xcol.ch _).ε x)) :
+    ∃ ψY : Language.Embedding K.τ ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier
+        (P.E.obj (T.JL I)).carrier,
+      K.Strong ψY ∧ ∀ x, ψY (s1.inclu.onVertex PUnit.unit x) = P.E.map sj.ιI (ψ x) := by
+  sorry
+
+/-- **(3f.16) The range clause (open).** Paper: "the images ... belong to the embedded `X_H`" is the
+`X`-clause; the range clause `gY[Y_u] ⊆ F[M.Y]` is `infra_83_hull_image_closed`: `Y_u` is generated
+by the supports of the entries of the tested list (`PieceSupport83`, arity `≤ n + 2`), whose generators
+`e_L(position)` are the matched sample points `κ^L_s` (`sj` matches them, `hmatch`/`infra_83_joint_extension`)
+and hence `g`-values of the hull match, lying in `F[M.Y]` because `M.Y` is closed under the
+`Y`-language (`YSampleLike`). -/
+theorem infra_83_stage3_gY_range (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
+    (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
+    (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
+    (hPS : ∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI).model) (Piece J).subtype)
+    (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2)
+    (ψY : Language.Embedding K.τ ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier
+      (P.E.obj (T.JL I)).carrier) :
+    ∀ x, P.E.map sj.eL (ψY x) ∈ Set.range sd.F := by
+  sorry
+
+/-- **(3f) The `gY` data (proved from 3f.13-3f.16).** `gY = F(e_L) ∘ ψY`: strong by
+`infra_83_gY_strong_of_FZ`; the square `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ` by functoriality of `F` and
+`emb ∘ e₀ = e_L ∘ ι` (`Stage3jData83.hsq`). -/
+theorem infra_83_stage3_G (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
+    (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
+    (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
+    (hPS : ∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI).model) (Piece J).subtype)
+    (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) :
+    Nonempty (Stage3GData83 T n sd I hI D Piece s1 s2 sj) := by
+  sorry
+
+/-- **(3g) The actual tuple and the retained retractions (open).** Paper: "The specified positions
+match those representing an actual tuple `u_* ∈ Y` and its images under the corresponding actual
+retractions. ... The host-order embedding identifies `u` with `u_*` and embeds `X_H` into `X`. ... The
+images of `u_*` under the `λ` selected actual retractions belong to the embedded `X_H`, because their
+representing positions were included in the partial matching." The tuple `u_*` is read off the matched
+positions (`mark_u`: its first part is the sample mark; `read`: `gY (d s) = F(u_* s)`, the entries of
+the piece's tested list sit at supports of at most `n + 2` indices, whose matches are the `g`-values of
+the hull match), and for the `#I` retained retractions the images of `u_*` lie at matched `X`-chart
+positions, hence in `gY[X_I]` by the square. -/
+theorem infra_83_stage3_U (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
+    (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
+    (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
+    (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
+    (hPS : ∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI).model) (Piece J).subtype)
+    (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
+    (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) (G : Stage3GData83 T n sd I hI D Piece s1 s2 sj) :
+    ∃ ustar : ULift.{u} (Fin Pr.n) ⊕
+        nestedList83 D (fun J => (Piece J : Set (Y I hI).model.carrier)) n →
+      ((P.scheme.asSystem sd.M.hμ sd.M.Y).obj PUnit.unit).carrier,
+      (∀ s, G.gY (s1.d s).2 = sd.F (ustar s)) ∧
+      (∀ a : ULift.{u} (Fin Pr.n), ustar (Sum.inl a) = markY sd.M a.down) ∧
+      ∃ Ret : Set sd.R.index, #I ≤ #Ret ∧ ∀ i ∈ Ret, ∀ s, ∃ y,
+        sd.F (sd.M.incl.onVertex PUnit.unit ((sd.R.retr i).onVertex PUnit.unit (ustar s))) =
+          G.gY (s1.inclu.onVertex PUnit.unit y) := by
+  sorry
+
+/-- **Stage 3 (proved from the stubs).** Paper (proof of Lemma 8.3, "Bounded horizontal arity"): "The specified
 positions match those representing an actual tuple `u_* ∈ Y` and its images under the corresponding
 actual retractions. ... Extend the partial matches to embeddings of the entire orders `J_H, W_H`
 into the respective sample orders. In a recursion of at most `λ` steps, each next position
@@ -103,19 +216,11 @@ specifies an order pattern over at most `λ` earlier positions, and sample order
 it. The initial partial maps are order embeddings by the recorded comparisons. ... The host-order
 embedding identifies `u` with `u_*` and embeds `X_H` into `X`. ... The images of `u_*` under the
 `λ` selected actual retractions belong to the embedded `X_H`, because their representing positions
-were included in the partial matching." Content: `Y_u ↪ Y_I ≅ F(Z_H)` through a support set
-`S ⊆ Z_H` (`infra_83_FZ_piece_for_list`), the positions of the entries `d s` and of `r_i(d s)`
-read off the hull match of stage 2 (arity `q`: `PieceSupport83`), the partial order map extended by
-`infra_83_square_extension` (saturation of `J` and `W`, `StripSat83`), then `gY = F(e_Z) ∘ ψY`
-(`infra_83_gY_strong_of_FZ`), the range clause by `infra_83_hull_image_closed` (`Y` closed under the
-`Y`-language), and `X_H = F(J_H)` from `ColimitData83` for `ψ`.
-
-**Status.** The colors, samples and `L`-colimit data are in place (sub-plan (3a)-(3e), (3d) filled);
-what remains is (3f)/(3g). They need the `X ⊆ Y ⊆ L` link recorded in the `S2` class and a joint
-extension of `J_H` and `W_H`; see `HOLES-NOTES.md` ("3f/3g analysis"). -/
+were included in the partial matching." Assembled from `infra_83_stage3j_joint` (the joint extension of
+`J_H` and `W_H`), `infra_83_stage3_G` (`gY`, the square, the range) and `infra_83_stage3_U` (`u_*`). -/
 theorem infra_83_stage3_matched_piece (n : ℕ)
-    (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
-    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I)) (hI : #I ∈ P.eligible)
     (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
     (hDm : Monotone D) (hDc : ∀ z, ∃ n, z ∈ D n) (hDk : ∀ n, #(D n) < #I)
     (hPm : Monotone Piece) (hPk : ∀ J, #(Piece J) ≤ ls K)
@@ -123,7 +228,12 @@ theorem infra_83_stage3_matched_piece (n : ℕ)
     (hPc : ∀ y, ∃ J, y ∈ Piece J) (hPsup : PieceSupport83 T I hI Piece)
     (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I) :
     Nonempty (Stage3Data83 T n sd I hI D Piece s1 s2) := by
-  sorry
+  obtain ⟨sj⟩ := infra_83_stage3j_joint T sd s2 hI (Order.lt_succ (#I))
+  obtain ⟨G⟩ := infra_83_stage3_G T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup s1 s2 sj
+  obtain ⟨ustar, hread, hmark, Ret, hRet, hgood⟩ :=
+    infra_83_stage3_U T n sd I hI D Piece hDm hDc hDk hPm hPk hPS hPc hPsup s1 s2 sj G
+  exact ⟨⟨T.JH I, G.ψ, sj.e0, G.gY, ustar, G.ψ_strong, G.gY_strong, G.gY_range, G.X_square,
+    hread, hmark, Ret, hRet, hgood⟩⟩
 
 /-- **Stage 4: the retraction count (proved from stage 3).** At least `#I` codes of the Cor 6.16
 family whose evaluation `G` sends every entry `gY (d s)` of the tested list into `gY[X_I]`: for
@@ -214,7 +324,7 @@ theorem infra_83_list_piece_tail_of_stages (I : Type u) [LinearOrder I] [WellFou
   obtain ⟨s1⟩ := infra_83_stage1_piece (P := P) (Pr := Pr) (X := X) (Y := Y) (incl := incl)
     (mk := mk) I hI.2.1 D Piece hDm hDc hDk hPk n
   obtain ⟨s2⟩ := infra_83_stage2_hull_match T n sd I (Order.le_succ _)
-  obtain ⟨s3⟩ := infra_83_stage3_matched_piece T n sd I hI.2.1 D Piece hDm hDc hDk hPm hPk hPS
+  obtain ⟨s3⟩ := infra_83_stage3_matched_piece T n I sd hI.2.1 D Piece hDm hDc hDk hPm hPk hPS
     hPc hPsup s1 s2
   exact ⟨sd.M, sd.mu_closed.2, sd.mu_closed.1, (Order.le_succ _).trans sd.lam_le_mu, sd.J, sd.Jp,
     s3.J0, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
@@ -227,7 +337,7 @@ theorem infra_83_list_piece_tail_of_stages (I : Type u) [LinearOrder I] [WellFou
 lists of arity-bounded pieces of `Y_I` over `X_I` carry template-side piece data matched into a
 marked sample pair (`ListPieceData83`): the realization of the mark (from one list,
 `infra_83_realization_of_tail`) and, for every list, the stages (0)-(5)
-(`infra_83_list_piece_tail_of_stages`). The only open stage is (3), `infra_83_stage3_matched_piece`. -/
+(`infra_83_list_piece_tail_of_stages`). Stage (3) `infra_83_stage3_matched_piece` is assembled from the stubs `infra_83_stage3j_joint`, `infra_83_stage3_G`, `infra_83_stage3_U`. -/
 theorem infra_83_bounded_list_match (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
