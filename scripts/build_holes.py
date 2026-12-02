@@ -97,6 +97,57 @@ def strip_status_tag(detail: str) -> str:
     return re.sub(r"^" + TAG + r" on [^.]+\. ", "", detail)
 
 
+HIDDEN_STATUSES = {"done", "provisional", "retired"}
+
+
+def hide_done_columns(nodes, edges):
+    """Board columns of the Hide Done view, ALAP layout (Lars, Dec 2).
+
+    The shown nodes are the open/blocked ones; hard edges are contracted through hidden nodes.
+    ASAP depth = longest path from a source (column 1 = no shown predecessor).  Each node is then
+    placed exactly one column before its earliest-column dependent (as late as possible); a node
+    with no dependent keeps its ASAP column.  Column 1 is the frontier.  Returns {id: column}.
+    """
+    status = {n["id"]: n["status"] for n in nodes}
+    shown = {i for i, st in status.items() if st not in HIDDEN_STATUSES}
+    succ = defaultdict(list)
+    for e in edges:
+        if e.get("kind") == "soft":
+            continue
+        succ[e["from"]].append(e["to"])
+    ssucc = {u: set() for u in shown}
+    for u in shown:
+        seen, stack = set(), list(succ[u])
+        while stack:
+            v = stack.pop()
+            if v in seen:
+                continue
+            seen.add(v)
+            if v in shown:
+                if v != u:
+                    ssucc[u].add(v)
+            else:
+                stack.extend(succ[v])
+    spred = {v: set() for v in shown}
+    for u, vs in ssucc.items():
+        for v in vs:
+            spred[v].add(u)
+    asap, alap = {}, {}
+
+    def early(v):
+        if v not in asap:
+            asap[v] = 1
+            asap[v] = 1 + max((early(u) for u in spred[v]), default=0)
+        return asap[v]
+
+    def late(v):
+        if v not in alap:
+            alap[v] = min(late(w) for w in ssucc[v]) - 1 if ssucc[v] else early(v)
+        return alap[v]
+
+    return {v: max(early(v), late(v)) for v in shown}
+
+
 def build():
     if not OUT_JSON.exists():
         raise SystemExit(f"missing {OUT_JSON}; the AEC board catalog is required")
@@ -419,6 +470,12 @@ def embed_html(data):
 
 def main():
     data = build()
+    cols = hide_done_columns(data["nodes"], data["edges"])
+    for n in data["nodes"]:
+        if n["id"] in cols:
+            n["column"] = cols[n["id"]]
+    data["frontier"] = sorted(i for i, c in cols.items() if c == 1)
+    data["columnCount"] = max(cols.values(), default=0)
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     write_md(data)
     write_edges(data)

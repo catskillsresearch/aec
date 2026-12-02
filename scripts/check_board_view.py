@@ -56,15 +56,31 @@ for v, us in pred.items():
     for u in us:
         par[find(u)] = find(v)
 comps = len({find(i) for i in shown})
-depth = {}
+# ASAP depth, then ALAP layout (Lars, Dec 2): a node sits exactly one column before its
+# earliest-column dependent; a node with no dependent keeps its ASAP column. Column 1 = frontier.
+succs = defaultdict(set)
+for v, us in pred.items():
+    for u in us:
+        succs[u].add(v)
+asap, alap = {}, {}
+def early(v):
+    if v not in asap:
+        asap[v] = 1
+        asap[v] = 1 + max((early(u) for u in pred[v]), default=0)
+    return asap[v]
+def late(v):
+    if v not in alap:
+        alap[v] = (min(late(w) for w in succs[v]) - 1) if succs[v] else early(v)
+    return alap[v]
+depth = {v: max(early(v), late(v)) for v in shown}
 def col(v):
-    if v not in depth:
-        depth[v] = 0
-        depth[v] = 1 + max((col(u) for u in pred[v]), default=0)
     return depth[v]
 cols = max((col(v) for v in shown), default=0)
-print(f"board view: {cols} visible columns (longest Hide Done path), {len(shown)} shown, "
+print(f"board view: {cols} visible columns (ALAP layout, Hide Done), {len(shown)} shown, "
       f"{comps} components, {len(bad)} gray nodes without a green upstream")
+mism = [v for n in G["nodes"] for v in [n["id"]] if v in shown and n.get("column") != depth[v]]
+for v in mism:
+    print("  COLUMN MISMATCH with holes-graph.json:", v)
 succv = defaultdict(set)
 for v, us in pred.items():
     for u in us:
@@ -76,9 +92,9 @@ def ht(v):
         height[v] = 1 + max((ht(w) for w in succv[v]), default=0)
     return height[v]
 left = sorted((v for v in shown if col(v) == 1), key=lambda v: (-ht(v), v))
-print("leftmost column (chain length through node):")
+print("column 1 = frontier (chain length through node):")
 for v in left:
     print(f"  {ht(v):3d}  {status[v]:8s} {v}")
 for v in bad:
     print("  NO GREEN UPSTREAM:", v)
-sys.exit(1 if bad else 0)
+sys.exit(1 if (bad or mism) else 0)

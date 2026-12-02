@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T15:55:28Z",
+ "updated": "2026-12-02T16:13:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
  "doneCount": 827,
@@ -230,7 +230,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 28
   },
   {
    "id": "claim_11_11",
@@ -272,7 +273,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 29
   },
   {
    "id": "claim_11_12",
@@ -316,7 +318,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 30
   },
   {
    "id": "claim_11_13",
@@ -360,7 +363,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 31
   },
   {
    "id": "corollary_10_10",
@@ -403,7 +407,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 25
   },
   {
    "id": "corollary_14_4",
@@ -445,7 +450,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 39
   },
   {
    "id": "corollary_6_16",
@@ -543,7 +549,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 12
   },
   {
    "id": "exists_split",
@@ -599,7 +606,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 19
   },
   {
    "id": "fid_106_freelift",
@@ -630,7 +638,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 20
   },
   {
    "id": "fid_108_clause3",
@@ -661,7 +670,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 22
   },
   {
    "id": "fid_46_packaging",
@@ -711,7 +721,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 12
   },
   {
    "id": "fid_52_presentation_clause",
@@ -763,7 +774,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 4
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -854,7 +866,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 9
   },
   {
    "id": "fid_91_free_products",
@@ -885,7 +898,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 10
   },
   {
    "id": "fid_93_def91_iterated",
@@ -916,7 +930,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 12
   },
   {
    "id": "infra_10_product_axioms",
@@ -9906,7 +9921,8 @@
      "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 5
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -11000,7 +11016,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 2
   },
   {
    "id": "infra_83_arity_removal",
@@ -11077,7 +11094,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 1
   },
   {
    "id": "infra_83_arrow_of_chain",
@@ -11353,7 +11371,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 2
   },
   {
    "id": "infra_83_bounded_list_match",
@@ -11407,7 +11426,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 1
   },
   {
    "id": "infra_83_bundleOf_orderMap",
@@ -13575,7 +13595,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 2
   },
   {
    "id": "infra_83_hull_finpieces",
@@ -14004,7 +14025,8 @@
      "unfinishedBlockers": 3,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 3
   },
   {
    "id": "infra_83_lemma_8_3_single",
@@ -17976,7 +17998,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 1
   },
   {
    "id": "infra_83_template_list_data",
@@ -18495,7 +18518,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 5
   },
   {
    "id": "infra_84_U_tests_single",
@@ -18840,7 +18864,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 4
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -18976,7 +19001,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 6
   },
   {
    "id": "infra_84_layout_testing_single_presented",
@@ -19391,7 +19417,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 7
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -19755,7 +19782,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": false
     }
-   }
+   },
+   "column": 5
   },
   {
    "id": "infra_9_cube_scheme",
@@ -20110,7 +20138,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 17
   },
   {
    "id": "lemma_10_4",
@@ -20154,7 +20183,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 19
   },
   {
    "id": "lemma_10_8",
@@ -20202,7 +20232,8 @@
      "unfinishedBlockers": 3,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 23
   },
   {
    "id": "lemma_11_2",
@@ -20323,7 +20354,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 34
   },
   {
    "id": "lemma_12_5",
@@ -20367,7 +20399,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 35
   },
   {
    "id": "lemma_12_6",
@@ -20411,7 +20444,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 36
   },
   {
    "id": "lemma_13_2",
@@ -20537,7 +20571,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 37
   },
   {
    "id": "lemma_2_1",
@@ -21479,7 +21514,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 6
   },
   {
    "id": "lemma_8_3",
@@ -21527,7 +21563,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 7
   },
   {
    "id": "lemma_8_4",
@@ -21573,7 +21610,8 @@
      "unfinishedBlockers": 3,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 8
   },
   {
    "id": "lemma_8_5",
@@ -21620,7 +21658,8 @@
      "unfinishedBlockers": 3,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 9
   },
   {
    "id": "lemma_9_5",
@@ -21689,7 +21728,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 15
   },
   {
    "id": "proposition_10_2",
@@ -21733,7 +21773,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 18
   },
   {
    "id": "proposition_10_6",
@@ -21781,7 +21822,8 @@
      "unfinishedBlockers": 3,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 21
   },
   {
    "id": "proposition_10_7",
@@ -21825,7 +21867,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 22
   },
   {
    "id": "proposition_11_6",
@@ -21872,7 +21915,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 26
   },
   {
    "id": "proposition_11_7",
@@ -21916,7 +21960,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 27
   },
   {
    "id": "proposition_13_1",
@@ -22524,7 +22569,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 11
   },
   {
    "id": "splitRealize_map",
@@ -22623,7 +22669,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 20
   },
   {
    "id": "theorem_10_9",
@@ -22667,7 +22714,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 24
   },
   {
    "id": "theorem_11_9",
@@ -22712,7 +22760,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 32
   },
   {
    "id": "theorem_12_2",
@@ -22756,7 +22805,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 33
   },
   {
    "id": "theorem_13_5",
@@ -22827,7 +22877,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 38
   },
   {
    "id": "theorem_14_5",
@@ -22869,7 +22920,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 40
   },
   {
    "id": "theorem_1_2",
@@ -22912,7 +22964,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 41
   },
   {
    "id": "theorem_1_3",
@@ -22954,7 +23007,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 41
   },
   {
    "id": "theorem_2_6",
@@ -23240,7 +23294,8 @@
      "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 10
   },
   {
    "id": "theorem_9_3",
@@ -23290,7 +23345,8 @@
      "unfinishedBlockers": 4,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 13
   },
   {
    "id": "theorem_9_6",
@@ -23335,7 +23391,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 14
   },
   {
    "id": "theorem_9_8",
@@ -23379,7 +23436,8 @@
      "unfinishedBlockers": 1,
      "sorryAxInAxioms": true
     }
-   }
+   },
+   "column": 16
   }
  ],
  "edges": [
@@ -29725,5 +29783,11 @@
    "to": "infra_78_def77_tail_meet",
    "kind": "soft"
   }
- ]
+ ],
+ "frontier": [
+  "infra_83_arity_removal",
+  "infra_83_bounded_list_match",
+  "infra_83_template_from_colors"
+ ],
+ "columnCount": 41
 }
