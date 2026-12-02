@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T15:36:44Z",
+ "updated": "2026-12-02T15:40:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 833,
+ "sorryCount": 39,
+ "doneCount": 834,
  "counts": {
   "open": 10,
-  "blocked": 51,
+  "blocked": 50,
   "provisional": 5,
-  "done": 833,
+  "done": 834,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 10,
-  "blocked": 14,
+  "blocked": 13,
   "provisional": 3,
-  "done": 759,
+  "done": 760,
   "retired": 0
  },
  "legend": {
@@ -42,12 +42,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_XH_F_pieces",
+   "id": "infra_83_XH_colimit_data",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_83_XH_colimit_data",
+   "id": "infra_83_pairMS3_joint",
    "from": "blocked",
    "to": "open"
   }
@@ -10321,7 +10321,7 @@
    "label": "Lemma 8.3: colimit data F_X'(I) = F(J'_I), natural in I, coordinates g_I : I embeds in J'_I, #J'_I <= |I^<omega| ls K",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 7). ColimitData83 for X' with coordinates the preimages of the Y-coordinates (a,0): port of infra_83_pairMS2_X_hull_natural_c / infra_83_pairMS2_X_hull_eq_FJ with infra_83_orderPieces_cocone_bij, infra_83_pairMS2_X_limit_of_cocone.",
    "path": "main",
@@ -10338,7 +10338,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -15531,7 +15530,7 @@
    "label": "Lemma 8.3: joint theorem for the pair template with X_H the X-sort part of Y_H",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 8). Replaces infra_83_pairMS2_joint: same colors for Y, L; X' = X-sort pieces with strong natural inclusion into Y; ColimitData83 for X' and Y. Then re-point infra_83_pair_values, infra_83_pair_values_small, infra_83_pair_template_clauses (they only use the joint) and delete the X-hull chain (infra_83_pairMS2_X_hull_*, X_pieces_coord, X_chart_*, X_F_pieces*, X_limit_of_cocone, pairMS2_X_coord_of) once unused.",
    "path": "main",
@@ -15545,9 +15544,7 @@
    "deps": [
     "infra_83_XH_colimit_data"
    ],
-   "blockers": [
-    "infra_83_XH_colimit_data"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",

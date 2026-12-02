@@ -1589,7 +1589,6 @@
   ],
   "infra_83_XH_colimit_data": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3427,7 +3426,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T15:36:44Z",
+ "generated": "2026-12-02T15:40:13Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
