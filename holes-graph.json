@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T21:11:59Z",
+ "updated": "2026-12-02T21:12:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 823,
+ "sorryCount": 48,
+ "doneCount": 824,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 53,
   "provisional": 24,
-  "done": 823,
+  "done": 824,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 15,
+  "open": 14,
   "blocked": 15,
   "provisional": 14,
-  "done": 757,
+  "done": 758,
   "retired": 0
  },
  "legend": {
@@ -43,7 +43,7 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 3,
    "T3": 5,
    "T4": 3,
@@ -10597,7 +10597,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3f.9b: #J^L_I < lam",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3F.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "hcard of the L-colimit data and #I < lam.",
    "path": "main",
@@ -10605,12 +10605,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, stage 3, sub-plan 3f.9b: #J^L_I < lam",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14291,7 +14290,6 @@
     "infra_83_stage0_sample"
    ],
    "blockers": [
-    "infra_83_JL_card_lt",
     "infra_83_joint_extension_abstract",
     "infra_83_match_cut"
    ],
@@ -30853,7 +30851,6 @@
   }
  ],
  "frontier": [
-  "infra_83_JL_card_lt",
   "infra_83_joint_extension_abstract",
   "infra_83_match_cut"
  ],

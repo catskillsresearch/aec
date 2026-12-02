@@ -1595,7 +1595,6 @@
   ],
   "infra_83_JL_card_lt": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3591,7 +3590,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:11:59Z",
+ "generated": "2026-12-02T21:12:31Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

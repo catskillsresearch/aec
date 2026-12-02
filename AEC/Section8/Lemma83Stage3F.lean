@@ -402,7 +402,12 @@ theorem infra_83_kapL_le_iff [Nonempty I] (s2 : Stage2Data83 T n sd I)
 
 theorem infra_83_JL_card_lt [Nonempty I] (hI : #I ∈ P.eligible) (hlam : #I < lam) :
     #(T.JL I) < lam := by
-  sorry
+  have h1 : #(T.JL I) ≤ #(Finset I) * ls K := T.lcol.cd.hcard I
+  have hinf : Infinite I := Cardinal.infinite_iff.2 (P.aleph0_le hI)
+  rw [Cardinal.mk_finset_of_infinite] at h1
+  have h2 : #I * ls K ≤ #I * #I := mul_le_mul' le_rfl (P.ls_lt hI).le
+  rw [Cardinal.mul_eq_self (P.aleph0_le hI)] at h2
+  exact lt_of_le_of_lt (h1.trans h2) hlam
 
 /-- **(3f.9c) `W_H` is nonempty (proved).** For `I` nonempty, the `W`-coordinate `(i, 2)` of a hull is an
 `L`-chart point that is not an `X`-chart point (`thetaM_two`, refactor 2b), so `J^L_I \ J^L_X ≠ ∅`. -/
