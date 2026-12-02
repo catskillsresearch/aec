@@ -281,12 +281,61 @@ theorem infra_83_JLX_mem (I : Type u) [LinearOrder I] (s : OCol83.Idx I)
   · intro h
     exact ⟨s, p, h, rfl⟩
 
-/-- **(3f.6) `W_H` is convex in `J^L_I` (open).** Paper: "Insert into `J` a fresh convex strip".
+/-- **(3f.6) `W_H` is convex in `J^L_I` (proved).** Paper: "Insert into `J` a fresh convex strip".
 From the `XLLink0` clause of the `S2` class (the non-`X` chart points of a hull form a convex
 region of the `L`-chart order), at a support containing the supports of the three points. -/
 theorem infra_83_JLW_convex (I : Type u) [LinearOrder I] :
     IsConvexRegion (T.JLX I)ᶜ := by
-  sorry
+  intro a ha b hb c hac hcb
+  obtain ⟨s0, -, -⟩ := OCol83.iota_surj (OCol83.phiH T.lcol.h I)
+    (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I) (OCol83.phiH_id T.lcol.h T.lcol.hid I) a
+  haveI : Nonempty I := ⟨s0.1.min' s0.2⟩
+  obtain ⟨u, x, hx⟩ := OCol83.exists_common (OCol83.phiH T.lcol.h I)
+    (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I) (OCol83.phiH_id T.lcol.h T.lcol.hid I)
+    ![a, c, b]
+  have ha' : T.JLinj I u (x 0) = a := hx 0
+  have hc' : T.JLinj I u (x 1) = c := hx 1
+  have hb' : T.JLinj I u (x 2) = b := hx 2
+  have hXL : ∀ k, XLLink0 P.E Pr.n (Hull83.witB T.hc k).M := fun k => by
+    obtain ⟨Z, Jy, -, -, -, -, e₀, gy, -, -, -, -, -, -, -, -, ⟨-, hXL⟩⟩ := (Hull83.witB T.hc k).mem.2
+    exact hXL
+  have hnX : ∀ y, ¬ T.XL _ y → ¬ chartXM P.E Pr.n
+      (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc u.1.card.pred).v
+        (T.lPt _ y)) := fun y hy h =>
+    hy ((chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n)
+      (Hull83.witB T.hc u.1.card.pred).v) (T.lPt _ y)).1 h)
+  have hna : ¬ T.XL _ (x 0) := fun h => ha ((infra_83_JLX_mem T I u (x 0)).2 h |> fun h' => by
+    rw [ha'] at h'; exact h')
+  have hnb : ¬ T.XL _ (x 2) := fun h => hb ((infra_83_JLX_mem T I u (x 2)).2 h |> fun h' => by
+    rw [hb'] at h'; exact h')
+  have h01 : x 0 ≤ x 1 := by
+    rw [← (OCol83.iota (OCol83.phiH T.lcol.h I) (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I)
+      (OCol83.phiH_id T.lcol.h T.lcol.hid I) u).le_iff_le]
+    exact ha'.symm ▸ hc'.symm ▸ hac
+  have h12 : x 1 ≤ x 2 := by
+    rw [← (OCol83.iota (OCol83.phiH T.lcol.h I) (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I)
+      (OCol83.phiH_id T.lcol.h T.lcol.hid I) u).le_iff_le]
+    exact hc'.symm ▸ hb'.symm ▸ hcb
+  rcases h01.eq_or_lt with h01 | h01
+  · have : c = a := by rw [← hc', ← ha', h01]
+    rw [this]; exact ha
+  rcases h12.eq_or_lt with h12 | h12
+  · have : c = b := by rw [← hc', ← hb', h12]
+    rw [this]; exact hb
+  intro hcX
+  have hxc : T.XL _ (x 1) := (infra_83_JLX_mem T I u (x 1)).1 (hc' ▸ hcX)
+  have hlt : ∀ y y' : ↥(T.lcol.ch u.1.card.pred).H, y < y' →
+      chartLtLM P.E Pr.n
+        (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc u.1.card.pred).v
+          (T.lPt _ y))
+        (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc u.1.card.pred).v
+          (T.lPt _ y')) := fun y y' hyy =>
+    (chartLtLM_hull _ _ _ _ _).1
+      (((T.lcol.facts _).2.2.1 (T.lPt _ y) (T.lPt _ y') y y' (T.lPt_eps _ y)
+        (T.lPt_eps _ y')).2 hyy)
+  exact (hXL u.1.card.pred).2.2.2 _ _ _ (hlt _ _ h01) (hlt _ _ h12) (hnX _ hna) (hnX _ hnb)
+    ((chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n)
+      (Hull83.witB T.hc u.1.card.pred).v) (T.lPt _ (x 1))).2 hxc)
 
 /-- **(3f.7) `J_H ↪o J^L_X` (open).** Paper: "`X_H = F(J_H)`, `L_H = F(J_H + W_H)`". The colimit of the
 embeddings `ι_k` of `infra_83_X_to_L_chart` (`OCol83.lift`), landing in the `X`-part. -/

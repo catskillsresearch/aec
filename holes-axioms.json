@@ -1575,7 +1575,6 @@
   ],
   "infra_83_JLW_convex": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1587,7 +1586,6 @@
   ],
   "infra_83_JLX_cut": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3595,7 +3593,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:08:12Z",
+ "generated": "2026-12-02T21:09:37Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
