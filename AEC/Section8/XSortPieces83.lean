@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section8.OrderColimit83
-public import AEC.Section8.Lemma83RetGood
+public import AEC.Section8.XSortSample83
 
 @[expose] public section
 
@@ -964,5 +964,109 @@ theorem infra_83_pairMS3_joint :
     infra_83_pairMS2_Y_hull_natural_c P Pr c hc hcoh hθ hρ hY, hc3⟩
 
 end XSort
+
+section PairValues
+
+variable {K : AbstractElementaryClass.{u}}
+
+/-- **Lemma 8.3, clauses (1)–(2) without the mark**: from one coherent color family, the pair
+template `F_X → F_Y` (strong inclusion `η`) has, at every `I` of eligible size, values that are
+scheme objects `X_I ⊆ Y_I` at level `|I|` (`τ`-isomorphisms `e_X`, `e_Y` carrying `η_I` to the
+inclusion), and every order embedding `f : I ↪o J` gives strong arrows `X_I → X_J`, `Y_I → Y_J`
+equal to `F_X(f)`, `F_Y(f)` under the isomorphisms and commuting with the inclusions. The mark
+constants give mark tuples `b_I` in `F_Y(I)` fixed by `F_Y(f)`, so the `Y`-arrows carry the
+transported marks to the marks. (The realized type of the mark and domination remain.) -/
+theorem infra_83_pair_values (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    ∃ (FX FY : EM83.FinPieces K) (η : EM83.PiecesHom FX FY)
+      (b : ∀ (I : Type u) [LinearOrder I] [Nonempty I], Fin Pr.n → (FY.limit I).obj.carrier),
+      (∀ (I J : Type u) [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (f : I ↪o J)
+        (i : Fin Pr.n), EM83.gEmMap (F := FY) f (b I i) = b J i) ∧
+      (∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Strong (η.limMap I)) ∧
+      ∃ (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I], #I ∈ P.eligible → SMObject K #I)
+        (eX : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+          (FX.limit I).obj.carrier ≃[K.τ] (X I hI).model.carrier)
+        (eY : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+          (FY.limit I).obj.carrier ≃[K.τ] (Y I hI).model.carrier)
+        (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+          (X I hI).model.carrier ↪[K.τ] (Y I hI).model.carrier),
+        (∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+          K.Strong (incl I hI) ∧ ∀ a, incl I hI (eX I hI a) = eY I hI (η.limMap I a)) ∧
+        ∀ (I J : Type u) [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (f : I ↪o J)
+          (hI : #I ∈ P.eligible) (hJ : #J ∈ P.eligible),
+          ∃ (onX : (X I hI).model.carrier ↪[K.τ] (X J hJ).model.carrier)
+            (onY : (Y I hI).model.carrier ↪[K.τ] (Y J hJ).model.carrier),
+            K.Strong onX ∧ K.Strong onY ∧
+            (∀ a, onX (eX I hI a) = eX J hJ (EM83.gEmMap (F := FX) f a)) ∧
+            (∀ b, onY (eY I hI b) = eY J hJ (EM83.gEmMap (F := FY) f b)) ∧
+            (∀ x, onY (incl I hI x) = incl J hJ (onX x)) ∧
+            ∀ i, onY (eY I hI (b I i)) = eY J hJ (b J i) := by
+  obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, -, hE, hstr, hnat, -, hXb, hYb, -⟩ :=
+    infra_83_pairMS3_joint P Pr
+  unfold ColimitData83 at hXb hYb
+  obtain ⟨chX, hX', hidX, hcompX, mX, hvX, hmX, -, -, -, gX, -, -, -, hcX⟩ := hXb
+  obtain ⟨chY, hY', hidY, hcompY, mY, hvY, hmY, -, -, -, gY, -, -, -, hcY⟩ := hYb
+  have key : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible), _ :=
+    fun I _ _ hI => infra_83_value_pair (J := OCol83.Col (OCol83.phiH hX' I) (OCol83.phiH_comp hX' hcompX I))
+      (Z := OCol83.Col (OCol83.phiH hY' I) (OCol83.phiH_comp hY' hcompY I)) P hI rfl (gX I) (hcX I) (gY I) (hcY I) _ _
+      (EM83.FinPieces.limit_spec _ I).1 (ηXY.limMap I) (hstr I).1 (mX I) (hmX I).2 (mY I) (hmY I).2
+  choose X Y eX eY incl hincl using key
+  obtain ⟨b, -, hb, -⟩ := infra_83_pairMS2_Y_marks_c P Pr c hc hcoh hYs
+  refine ⟨_, _, ηXY, b, fun I J _ _ _ _ f i => hb I J f i, fun I _ _ => (hstr I).1, X, Y, eX, eY,
+    incl, hincl, ?_⟩
+  intro I J _ _ _ _ f hI hJ
+  obtain ⟨onX, onY, h1, h2, h3, h4, h5⟩ := infra_83_value_arrow (X I hI).mem (Y I hI).mem (EM83.FinPieces.limit_spec _ J).1
+    (EM83.FinPieces.limit_spec _ J).1 (ηXY.limMap I) (ηXY.limMap J) (eX I hI) (eY I hI)
+    (eX J hJ) (eY J hJ) (incl I hI) (incl J hJ) (hincl I hI).2 (hincl J hJ).2
+    (EM83.gEmMap f) (EM83.gEmMap f) (EM83.gEmMap_strong f) (EM83.gEmMap_strong f)
+    (fun a => congrFun (congrArg (⇑) ((hnat f).1)) a)
+  exact ⟨onX, onY, h1, h2, h3, h4, h5, fun i => (h4 _).trans (congrArg _ (hb I J f i))⟩
+
+/-- **Lemma 8.3 clauses (1)–(2), unmarked, in the format of `Lemma83Conclusion`**: the pair
+template `F^b` is a `TermTemplate` on the doubled shape; at every `I` of eligible size its base and
+extension copies are `τ`-isomorphic to scheme objects `X_I`, `Y_I`, with a system arrow
+`X_I → Y_I` carrying the template edge; and every order embedding gives commuting system arrows
+`X_I → X_J`, `Y_I → Y_J` equal to `F^b(f)` under the isomorphisms, the `Y`-arrows carrying the mark
+occurrences (mark constants) of `Y_I` to those of `Y_J`. -/
+theorem infra_83_pair_template_clauses (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    ∃ (F : TermTemplate K oneVertexShape.{u}.doubled)
+      (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible), P.scheme.Object #I hI)
+      (eX : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v,
+        ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ] ((P.scheme.asSystem hI (X I hI)).obj v).carrier)
+      (eY : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v,
+        ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ] ((P.scheme.asSystem hI (Y I hI)).obj v).carrier)
+      (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI)) (P.scheme.asSystem hI (Y I hI)))
+      (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))),
+      (∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v x,
+        (incl I hI).onVertex v (eX I hI v x) =
+          eY I hI v ((F.present I).edge
+            (show (oneVertexShape.{u}).doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x)) ∧
+      ∀ (I J : Type u) [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (f : I ↪o J)
+        (hI : #I ∈ P.eligible) (hJ : #J ∈ P.eligible),
+        ∃ (onX : SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI)) (P.scheme.asSystem hJ (X J hJ)))
+          (onY : SystemArrow K oneVertexShape (P.scheme.asSystem hI (Y I hI)) (P.scheme.asSystem hJ (Y J hJ))),
+          SystemArrow.comp (incl I hI) onY = SystemArrow.comp onX (incl J hJ) ∧
+          (∀ v x, onX.onVertex v (eX I hI v x) = eX J hJ v ((F.onOrder f).onVertex (Sum.inl v) x)) ∧
+          (∀ v x, onY.onVertex v (eY I hI v x) = eY J hJ v ((F.onOrder f).onVertex (Sum.inr v) x)) ∧
+          ∀ i, (⟨(mk I hI i).1, onY.onVertex (mk I hI i).1 (mk I hI i).2⟩ :
+            Occurrence K oneVertexShape (P.scheme.asSystem hJ (Y J hJ))) = mk J hJ i := by
+  obtain ⟨FX, FY, η, b, -, hη, X, Y, eX, eY, incl, hincl, harr⟩ := infra_83_pair_values P Pr
+  refine ⟨pairTemplate83 FX FY η, X, Y, fun I _ _ hI _ => eX I hI, fun I _ _ hI _ => eY I hI,
+    fun I _ _ hI => oneVertexArrow (incl I hI) (hincl I hI).1,
+    fun I _ _ hI i => ⟨PUnit.unit, eY I hI (b I i)⟩, fun I _ _ hI v x => (hincl I hI).2 x,
+    fun I J _ _ _ _ f hI hJ => ?_⟩
+  obtain ⟨onX, onY, h1, h2, h3, h4, h5, h6⟩ := harr I J f hI hJ
+  refine ⟨oneVertexArrow onX h1, oneVertexArrow onY h2, ?_, fun v x => h3 x, fun v x => h4 x,
+    fun i => Sigma.ext rfl (heq_of_eq (h6 i))⟩
+  show SystemArrow.mk _ _ _ = SystemArrow.mk _ _ _
+  congr 1
+  funext v
+  ext x
+  exact h5 x
+
+end PairValues
 
 end AEC

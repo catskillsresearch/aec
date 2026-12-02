@@ -267,6 +267,7 @@ public import AEC.Section8.Lemma83TupleDominated
 public import AEC.Section8.Lemma83FullMatches
 public import AEC.Section8.Lemma83PieceMatch
 public import AEC.Section8.OrderColimit83
+public import AEC.Section8.XSortSample83
 public import AEC.Section8.XSortPieces83
 public import AEC.Section8.Lemma84Single
 public import AEC.Section8.Results

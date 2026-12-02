@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.OrderColimit83
+public import AEC.Section8.XSortPieces83
 public import AEC.Section8.MarkedPairTransport
 public import AEC.Section8.Lemma83Single
 
