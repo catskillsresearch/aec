@@ -682,7 +682,8 @@ theorem infra_72_mixed_level_closed
   rw [he''] at hU'
   exact hU'
 
-/-- **Testing over `B` at an eligible level (stub; step 1 of `infra_72_mixed_level`).** The
+set_option maxHeartbeats 800000 in
+/-- **Testing over `B` at an eligible level (proved; step 1 of `infra_72_mixed_level`).** The
 differing test of `infra_73_differing_test` at any eligible level `μ` with `σ⁺ ≤ μ`: two bounded
 tuples over `A` with different Galois types already differ on a parameter query of size at most
 `g(σ) + LS(K)`. English Theorem 6.6 holds at every eligible level (`ClosedLevel.of_closurePoint`);
@@ -703,7 +704,56 @@ theorem infra_72_mixed_differing_test
       ¬ P.scheme.DiagramEq (X := q.host) (Y := q'.host)
         (alignJoint e (typeJoint (p := q) Z))
         (alignJoint e' (typeJoint (p := q') Z)) := by
-  sorry
+  classical
+  by_contra hall
+  push Not at hall
+  have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
+  have hL : ClosedLevel K P.E P.D P.g μ := by
+    haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+    exact ClosedLevel.of_closurePoint P.tester hμ.1 hμ.2
+  let fA := SystemArrow.refl (P.scheme.asSystem hμ A)
+  have hExt : SameGaloisType q (q'.restrict fA trivial) (e.trans e'.symm) (Equiv.refl q'.idx) := by
+    refine infra_610_same_galois fA trivial q q' (e.trans e'.symm) σ hσ hσlt hidx hqν hq'ν hL ?_
+    intro β hβ ρ hρinf hρμ params hjoint h0 h1
+    let Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
+      fun b => A.occ (params b)
+    have hDE := hall β Z hβ
+    have hcong : #(ι ⊕ β) = #(q'.idx ⊕ β) :=
+      (Cardinal.mk_congr (Equiv.sumCongr e' (Equiv.refl β))).symm
+    have hαμ : #(ι ⊕ β) < μ := by
+      rw [hcong]
+      exact hjoint.trans_lt hρμ
+    have hαle : #(ι ⊕ β) ≤ ρ := by
+      rw [hcong]; exact hjoint
+    convert infra_612_test_of_diagram
+      (alignJoint e (typeJoint (p := q) Z))
+      (alignJoint e' (typeJoint (p := q') Z)) hDE
+      (by simpa [hqν] using hαμ) (by simpa [hq'ν] using hαμ)
+      μ hμ (by simpa [hqν] using q.host.card) (by simpa [hq'ν] using q'.host.card)
+      hρinf hρμ hjoint (Sum.map e' (fun b : β => b)) hαle h0 h1 using 2
+    · next c =>
+        cases c with
+        | inl i =>
+          simp only [Sum.map_inl, alignJoint, typeJoint, Equiv.symm_trans_apply,
+            Equiv.symm_symm, Equiv.apply_symm_apply, Sum.elim_inl]
+          rfl
+        | inr b =>
+          simp only [Sum.map_inr, alignJoint, typeJoint, Z, SMObject.val, oneVertexVal,
+            SMObject.occ, Sum.elim_inr]
+          rfl
+    · next c =>
+        cases c with
+        | inl i =>
+          simp only [Sum.map_inl, alignJoint, typeJoint, Equiv.symm_apply_apply,
+            TupleOver.restrict, Sum.elim_inl]
+          rfl
+        | inr b =>
+          simp only [Sum.map_inr, alignJoint, typeJoint, Z, TupleOver.restrict,
+            SystemArrow.comp, SystemArrow.refl, fA, Language.Embedding.comp_apply,
+            Language.Embedding.refl_apply, SMObject.val, oneVertexVal, SMObject.occ,
+            Sum.elim_inr]
+          rfl
+  exact hneq (infra_73_sgt_common e e' (infra_73_sgt_restrict_refl _ hExt))
 
 /-- **Mixed-level uniqueness of tied-free extensions, bounds at the level of `A` (stub; step 2
 of `infra_72_mixed_level`).** As `infra_72_tied_unique_mixed_rec`, without recursion closure at

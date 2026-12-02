@@ -839,7 +839,6 @@
   ],
   "infra_72_mixed_differing_test": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3409,7 +3408,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T14:20:20Z",
+ "generated": "2026-12-02T14:25:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

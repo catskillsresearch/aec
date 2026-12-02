@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T14:20:41Z",
+ "updated": "2026-12-02T14:25:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 793,
+ "sorryCount": 41,
+ "doneCount": 794,
  "counts": {
   "open": 13,
-  "blocked": 57,
+  "blocked": 56,
   "provisional": 32,
-  "done": 793,
+  "done": 794,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 13,
-  "blocked": 18,
+  "blocked": 17,
   "provisional": 18,
-  "done": 733,
+  "done": 734,
   "retired": 0
  },
  "legend": {
@@ -40,7 +40,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_72_mixed_differing_test",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_72_mixed_tied_unique",
+   "from": "blocked",
+   "to": "open"
+  }
+ ],
  "nodes": [
   {
    "id": "AllDominated.append",
@@ -5354,22 +5365,21 @@
    "label": "Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B)",
    "section": 7,
    "file": "AEC/Section7/Lemma72Mixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "STUB (AVA-8 step 1). infra_73_differing_test without the recursion-closure hypothesis at the level of B. English proof of Lemma 7.2: \"The testing theorem identifies the types over B.\" Theorem 6.6 holds at every eligible level (ClosedLevel.of_closurePoint); infra_610_closed_level ignores its recursion-closure argument, so the mu-testing proviso is not needed.",
+   "detail": "DONE (AVA-8, Dec 2): proof of infra_73_differing_test with ClosedLevel from eligibility (ClosedLevel.of_closurePoint); #print axioms: propext, Classical.choice, Quot.sound. | was stub (AVA-8 step 1). infra_73_differing_test without the recursion-closure hypothesis at the level of B. English proof of Lemma 7.2: \"The testing theorem identifies the types over B.\" Theorem 6.6 holds at every eligible level (ClosedLevel.of_closurePoint); infra_610_closed_level ignores its recursion-closure argument, so the mu-testing proviso is not needed.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B)",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5443,7 +5453,7 @@
    "label": "Lemma 7.2 mixed: uniqueness of mixed tied-free extensions over B, bounds at the level of A",
    "section": 7,
    "file": "AEC/Section7/Lemma72Mixed.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "STUB (AVA-8 step 2). infra_72_tied_unique_mixed_rec without hrecmu: differing test over B by infra_72_mixed_differing_test, tied move by infra_72_tied_move_mixed_rec. English: \"a competing type over B ... The argument just given identifies it with q_{B^fr}.\"",
    "path": "main",
@@ -5457,9 +5467,7 @@
    "deps": [
     "infra_72_mixed_differing_test"
    ],
-   "blockers": [
-    "infra_72_mixed_differing_test"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
