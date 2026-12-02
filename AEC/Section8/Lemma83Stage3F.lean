@@ -854,7 +854,7 @@ theorem infra_83_YL_hom :
       ∀ k z, ηYL.app k z = yHull83 P Pr T.hc T.hcoh T.hY k z := by
   sorry
 
-/-- **(3f.15b) The `X`-piece in `L_k` through the chart embedding (open).** `X_H = F(J_H) ⊆ L_H =
+/-- **(3f.15b) The `X`-piece in `L_k` through the chart embedding (proved).** `X_H = F(J_H) ⊆ L_H =
 F(J_H + W_H)`: the `L`-chart image of the `L`-hull element of `η_k x` is `F(ι_k)` of the `X`-chart image
 of `x`. Both sides are `τ`-embeddings `X_k → F(H^L_k)` which agree on the chart points (`hι`), and `X_k`
 is generated from its chart points by labels (`Lab83.exists_label_value`, as in `Stage2Data83.match_val`),
@@ -866,7 +866,54 @@ theorem infra_83_X_to_L_eps
     (k : ℕ) (x : (T.FX.obj k).carrier) :
     (T.lcol.ch k).ε (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k x)) =
       P.E.map (ι k) ((T.xcol.ch k).ε x) := by
-  sorry
+  have hXL : XLLink0 P.E Pr.n (Hull83.witB T.hc k).M := by
+    obtain ⟨Z, Jy, -, -, -, -, e₀, gy, -, -, -, -, -, -, -, -, ⟨-, hXL⟩⟩ := (Hull83.witB T.hc k).mem.2
+    exact hXL
+  obtain ⟨m', a, p, -, hx⟩ := Lab83.exists_label_value (E := P.E) ((T.xcol.ch k).ε x)
+  have hmem : ∀ i, T.η.app _ (T.xPt _ (p i)) ∈ xSortSet83 P Pr T.hc T.hcoh T.hY k :=
+    fun i => (T.hηr _ _).1 ⟨_, rfl⟩
+  obtain ⟨y, hyv, hyx⟩ := yPieces83_xFun_mem P Pr T.hc T.hcoh T.hY k a
+    (fun i => T.η.app _ (T.xPt _ (p i))) hmem
+  obtain ⟨x', rfl⟩ := (T.hηr _ _).2 hyx
+  have hx' : (T.xcol.ch k).ε x' = (T.xcol.ch k).ε x := by
+    rw [← hx]
+    refine ((T.xcol.facts _).2.2.2 a (fun i => T.xPt _ (p i)) x' hyv).trans ?_
+    congr 1
+    funext i
+    exact T.xPt_eps _ (p i)
+  have hxx : x' = x := (T.xcol.ch _).ε.injective hx'
+  subst hxx
+  set ys : Fin m' → Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v :=
+    fun i => yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ (T.xPt _ (p i))) with hys
+  have h1 : yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x') =
+      xFun P.E Pr.n (Sum.inl (Sum.inr a)) ys := by
+    apply Hull83.hullVal_injective (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v
+    have := xFun_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v)
+      (Sum.inl (Sum.inr a)) ys
+    simp only [Hull83.hullEmb_apply, hys, hullVal_yHull83] at this ⊢
+    rw [this, hyv]
+  have h2 : xFun P.E Pr.n (Sum.inl (Sum.inr a)) ys = lLabFun P.E Pr.n a ys := by
+    apply Hull83.hullVal_injective (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v
+    have e1 := xFun_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v)
+      (Sum.inl (Sum.inr a)) ys
+    have e2 : Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v
+        (lLabFun P.E Pr.n a ys) = lLabFun P.E Pr.n a
+          (fun i => Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v (ys i)) :=
+      (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v).map_fun
+        (show (LS83.pairLangM3 P.E Pr.n).Functions m' from Sum.inl (Sum.inr a)) ys
+    simp only [Hull83.hullEmb_apply] at e1
+    rw [e1, e2]
+    exact hXL.2.2.1 a _ (fun i => by
+      show chartXM P.E Pr.n (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n)
+        (Hull83.witB T.hc k).v (yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ (T.xPt _ (p i)))))
+      rw [hullVal_yHull83]
+      exact T.chartX_xPt _ (p i))
+  rw [h1, h2, (T.lcol.facts k).2.2.2 a ys _ rfl]
+  rw [← hx, ← Lab83.labFun_map]
+  congr 1
+  funext i
+  rw [P.E.skeleton_natural]
+  exact hι _ (p i)
 
 end Stage3F
 end AEC

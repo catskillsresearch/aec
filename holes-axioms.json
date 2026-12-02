@@ -1720,7 +1720,6 @@
   ],
   "infra_83_X_to_L_eps": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3596,7 +3595,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:27:41Z",
+ "generated": "2026-12-02T21:29:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
