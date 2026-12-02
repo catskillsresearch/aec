@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T19:27:57Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 46 blocked · 807 done + 24 provisional · 0 retired · 888 nodes.
+**Updated:** 2026-12-02T19:30:20Z  
+**`sorry` tokens in `AEC/`:** 40 · 11 open · 47 blocked · 807 done + 24 provisional · 0 retired · 889 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_L_colimit_data` | done | open |
+| `infra_83_stage3_matched_piece` | open | blocked |
 
 ## Open now
 
@@ -32,7 +35,7 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `AEC/Section8/Lemma83ListStages.lean` |  |
+| `infra_83_L_colimit_data` | infra | Lemma 8.3, stage 3, sub-plan 3d: colimit data (charts L_k = F(H^L_k), functorial orders, colimit L(I) = F(J_H + W_H)) for the full-language L-pieces, coordinates (a, 2) | `AEC/Section8/Lemma83Stage3L.lean` |  |
 
 ## Paper results
 
@@ -659,6 +662,7 @@ _None._
 | done | `infra_83_JZ_colors` | infra | Lemma 8.3 proof: coherent type colors of two-sort skeleton bundles (J-skeleton in X, Z-skeleton copy in Y) in LS-expanded samples |  |
 | done | `infra_83_JZ_template` | infra | Lemma 8.3 proof: X → Y template from the two-sort skeleton colors (F_X = hulls of J-coordinates, F_Y = hulls of J,Z-coordinates; presentation of K with values F_Y(I); strong natural F_X(I) → F_Y(I)) |  |
 | done | `infra_83_J_colors` | infra | Lemma 8.3 proof: coherent type colors of the J-skeleton sequences in LS-expanded samples (one-sort bundles, arbitrarily large homogeneous LS-closed samples) |  |
+| open | `infra_83_L_colimit_data` | infra | Lemma 8.3, stage 3, sub-plan 3d: colimit data (charts L_k = F(H^L_k), functorial orders, colimit L(I) = F(J_H + W_H)) for the full-language L-pieces, coordinates (a, 2) |  |
 | done | `infra_83_S3_demand_saturated` | infra | Lemma 8.3: from the stage-0 demand, a sample above lambda whose J and strip W are lambda-order-saturated |  |
 | done | `infra_83_XH_F_pieces` | infra | Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps |  |
 | done | `infra_83_XH_chart_functor` | infra | Lemma 8.3: the chart order embeddings of X' form a functor carrying coordinates to coordinates |  |
@@ -948,7 +952,7 @@ _None._
 | done | `infra_83_stage0_sample` | infra | Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed |  |
 | done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
-| open | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) |  |
+| blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_L_colimit_data` |
 | done | `infra_83_stage3b_X_part` | infra | Lemma 8.3, stage 3, sub-plan 3b: the X-part e0 : J_H ↪o J (J_H = colimit of the template's X-chart orders) matching the stage-2 hull match on all positions of supports of at most n+2 indices, extended by saturation of J (Stage3bData83) |  |
 | done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |
 | provisional | `infra_83_stage4_hcnt` | infra | Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law | `infra_83_stage3_matched_piece` |

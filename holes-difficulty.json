@@ -1018,5 +1018,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_83_L_colimit_data": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Run the Y-chart construction (OrderColimit83 ~950 lines + XSortPieces83 chart/colimit packaging) for the third sort of the full-language hull: chart orders = sort-2 points of the hull, ε : L_k = F(H^L_k) from the labels/positions of E(Jp) (positions of a label are sort-2 points; the full language has the coordinate functions), functoriality from the hull maps, strong bijective limit maps. Expected 700-1200 lines; no new definitions beyond a sort-2 analogue of the Y-chart lemmas.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

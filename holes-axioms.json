@@ -1583,6 +1583,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_L_colimit_data": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_S3_demand_saturated": [
    "propext",
    "Classical.choice",
@@ -3445,7 +3451,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T19:27:57Z",
+ "generated": "2026-12-02T19:30:20Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3763,6 +3769,7 @@
   "infra_83_FZ_piece_for_list": "theorem",
   "infra_83_JZW_template": "theorem",
   "infra_83_JZ_template": "theorem",
+  "infra_83_L_colimit_data": "theorem",
   "infra_83_S3_demand_saturated": "theorem",
   "infra_83_XH_F_pieces": "theorem",
   "infra_83_XH_chart_functor": "theorem",
