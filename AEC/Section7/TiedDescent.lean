@@ -185,7 +185,7 @@ def infra_76_sigma2 (P : SingleModelData K) (σ : Cardinal.{u}) : Cardinal.{u} :
 theorem infra_76_two_good {κ : Type u} (E1 E2 : Set κ) {c : Cardinal.{u}} (hc : ℵ₀ ≤ c)
     (h1 : #E1 ≤ c) (h2 : #E2 ≤ c) (hκ : c < #κ) : ∃ k, k ∉ E1 ∧ k ∉ E2 := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hU : E1 ∪ E2 = Set.univ := Set.eq_univ_of_forall fun k => by
     by_cases hk : k ∈ E1
     · exact Or.inl hk

@@ -130,7 +130,7 @@ theorem infra_78_succOp_spec {ι cIdx L : Type u} (Xb : P.scheme.Object κ hκ)
     (h : ∃ out, infra_78_SuccSpec Xb Rnext (cand β s) s out) :
     infra_78_SuccSpec Xb Rnext (cand β s) s (infra_78_succOp Xb Rnext cand β s) := by
   unfold infra_78_succOp
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 /-- The concrete successor operator always produces stage arrows (the `hsop` input of
@@ -146,7 +146,7 @@ theorem infra_78_succOp_stageArr {ι cIdx L : Type u} (Xb : P.scheme.Object κ h
   by_cases h : ∃ out, infra_78_SuccSpec Xb Rnext (cand β s) s out
   · exact infra_78_succSpec_stageArr (infra_78_succOp_spec Xb Rnext cand β s h)
   · unfold infra_78_succOp
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     exact infra_78_stageArr_id s
 
 
@@ -285,7 +285,7 @@ theorem infra_78_succOp_moves {ι : Type u} (cand : ι → Infra78Stage P hκ (I
   · obtain ⟨-, -, -, hg, hb, -⟩ := infra_78_succOp_spec Xb Rnext cand β s h
     exact ⟨hg, hb⟩
   · unfold infra_78_succOp
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     exact ⟨rfl, rfl⟩
 
 include hρκ in
@@ -326,7 +326,7 @@ theorem infra_78_opMatrix_coherent (i k : (Order.succ ρ).ord.ToType) (hik : i �
   have hL := (infra_78_pairMatrix_limit hρκ s0 (infra_78_succOp Xb Rnext cand)
     (infra_78_limMarkE e0) hsop hk).2.2.1
   have hne : Nonempty (Set.Iio k) := ⟨⟨i, hik⟩⟩
-  simp only [infra_78_limMarkE, dif_pos hne] at hL
+  simp only [infra_78_limMarkE, dite_eq_left hne] at hL
   set j0 := Classical.choice hne
   have key : ∀ {D : Type u} (f : Infra78MarkData κ uIdx → D → κ.ord.ToType)
       (π : Infra78Step κ → κ.ord.ToType → κ.ord.ToType)
@@ -368,7 +368,7 @@ noncomputable def infra_78_candS {ι : Type u} (cIdx : Type u) (_β : ι)
 theorem infra_78_candS_of_mem {ι cIdx : Type u} (β : ι)
     (s : Infra78Stage P hκ (Infra78MarkData κ uIdx)) (l : cIdx → κ.ord.ToType)
     (hl : Set.range l ⊆ infra_78_Spart s) : infra_78_candS cIdx β s l = l := by
-  unfold infra_78_candS; rw [if_pos hl]
+  unfold infra_78_candS; rw [ite_eq_left hl]
 
 theorem infra_78_candS_mem {ι cIdx : Type u} (β : ι)
     (s : Infra78Stage P hκ (Infra78MarkData κ uIdx))
@@ -376,8 +376,8 @@ theorem infra_78_candS_mem {ι cIdx : Type u} (β : ι)
     Set.range (infra_78_candS cIdx β s l) ⊆ infra_78_Spart s := by
   unfold infra_78_candS
   by_cases hl : Set.range l ⊆ infra_78_Spart s
-  · rw [if_pos hl]; exact hl
-  · rw [if_neg hl, dif_pos hS]; exact Classical.choose_spec hS
+  · rw [ite_eq_left hl]; exact hl
+  · rw [ite_eq_right hl, dite_eq_left hS]; exact Classical.choose_spec hS
 
 /-- An `S`-list exists as soon as `S_i` is nonempty (e.g. it contains a coordinate of `b`). -/
 theorem infra_78_exists_Slist {cIdx : Type u} (s : Infra78Stage P hκ (Infra78MarkData κ uIdx))

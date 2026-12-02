@@ -145,11 +145,11 @@ theorem infra_78_coherent_chain_engine (Arr : S → S → M → Prop)
       have hkk : m k k = idM := by rw [hmk]; simp
       refine ⟨fun i hi => ?_, hkk, fun i j hij hjk => ?_⟩
       · rcases hi.lt_or_eq with hi | rfl
-        · rw [hmk, if_pos hi, hck]
+        · rw [hmk, ite_eq_left hi, hck]
           exact hArrComp ((IH β hβ.lt).1 i (hle i hi)) (hsop _ _)
         · rw [hkk]; exact hArrId _
       · rcases hjk.lt_or_eq with hjk | rfl
-        · rw [hmk i, hmk j, if_pos (hij.trans_lt hjk), if_pos hjk,
+        · rw [hmk i, hmk j, ite_eq_left (hij.trans_lt hjk), ite_eq_left hjk,
             (IH β hβ.lt).2.2 i j hij (hle j hjk), hassoc]
         · rw [hkk, hidr]
     by_cases hmin : IsMin k
@@ -168,10 +168,10 @@ theorem infra_78_coherent_chain_engine (Arr : S → S → M → Prop)
       (fun i j l hij hjl => (IH l.1 l.2).2.2 i.1 j.1 hij hjl)
     refine ⟨fun i hi => ?_, hkk, fun i j hij hjk => ?_⟩
     · rcases hi.lt_or_eq with hi | rfl
-      · rw [hmk, dif_pos hi, hck]; exact hA ⟨i, hi⟩
+      · rw [hmk, dite_eq_left hi, hck]; exact hA ⟨i, hi⟩
       · rw [hkk]; exact hArrId _
     · rcases hjk.lt_or_eq with hjk | rfl
-      · rw [hmk i, hmk j, dif_pos (hij.trans_lt hjk), dif_pos hjk]
+      · rw [hmk i, hmk j, dite_eq_left (hij.trans_lt hjk), dite_eq_left hjk]
         exact (hC ⟨i, hij.trans_lt hjk⟩ ⟨j, hjk⟩ hij).symm
       · rw [hkk, hidr]
   exact ⟨fun i k hik => (key k).1 i hik, fun k => (key k).2.1,

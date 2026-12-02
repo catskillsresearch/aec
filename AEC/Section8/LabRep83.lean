@@ -117,9 +117,9 @@ theorem rep_closed {S : Set (E.obj Jp).carrier}
   have hc : h.choose = x := (E.map emb).injective h.choose_spec
   have := hS k.1 _ hx
   unfold repFun at this
-  rw [dif_pos h] at this
+  rw [dite_eq_left h] at this
   have hk : k.1 < repN emb h.choose := by rw [hc]; exact k.2
-  rw [dif_pos hk] at this
+  rw [dite_eq_left hk] at this
   have key : ∀ (z : (E.obj J).carrier) (hz : z = x) (hk : k.1 < repN emb z),
       E.skeleton (emb (repP emb z ⟨k.1, hk⟩)) = E.skeleton (emb (repP emb x k)) := by
     rintro z rfl hk

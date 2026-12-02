@@ -52,7 +52,7 @@ theorem labFun_skeleton (t : SupportTerm E.lab E.arity I) :
   have h : ∃ p : Fin (E.arity t.label) → I, StrictMono p ∧
       ∀ k, E.skeleton (p k) = E.skeleton (t.pos k) := ⟨t.pos, t.increasing, fun _ => rfl⟩
   unfold labFun
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hp : h.choose = t.pos := funext fun k => E.skeleton.injective (h.choose_spec.2 k)
   congr 1
   exact SupportTerm.ext_of_label_eq rfl fun k => by simp [hp]
@@ -166,7 +166,7 @@ theorem labFun_map {J Jp : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jp]
     have hc : h'.choose = f ∘ h.choose := funext fun k => E.skeleton.injective (by
       rw [h'.choose_spec.2 k, ← h.choose_spec.2 k, E.skeleton_natural]; rfl)
     unfold labFun
-    rw [dif_pos h', dif_pos h, E.realize_map]
+    rw [dite_eq_left h', dite_eq_left h, E.realize_map]
     congr 1
     exact SupportTerm.ext_of_label_eq rfl fun k => by simp [hc]
   · have h' : ¬ ∃ p : Fin n → Jp, StrictMono p ∧ ∀ k, E.skeleton (p k) = E.map f (x k) := by
@@ -180,7 +180,7 @@ theorem labFun_map {J Jp : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jp]
         exact f.lt_iff_lt.mp this
       · rw [E.skeleton_natural, hq k, hpx k]
     unfold labFun
-    rw [dif_neg h', dif_neg h]
+    rw [dite_eq_right h', dite_eq_right h]
 
 section Transport
 
@@ -208,7 +208,7 @@ theorem labT_skeleton (he : Function.Injective e) (t : SupportTerm E.lab E.arity
       e (E.realize t) := by
   have h : ∀ k, ∃ y, e y = e (E.skeleton (t.pos k)) := fun k => ⟨_, rfl⟩
   unfold labT
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hc : (fun k => (h k).choose) = fun k => E.skeleton (t.pos k) :=
     funext fun k => he (h k).choose_spec
   rw [hc, labFun_skeleton]
@@ -265,7 +265,7 @@ theorem labR_mem {R S : Set (E.obj I).carrier}
 theorem labR_of_mem {R : Set (E.obj I).carrier} {n : ℕ} (a : (labLang E).Functions n)
     (x : Fin n → (E.obj I).carrier) (hx : ∀ k, x k ∈ R) : labR R a x = labFun a x := by
   unfold labR
-  rw [if_pos hx]
+  rw [ite_eq_left hx]
 
 end Restricted
 

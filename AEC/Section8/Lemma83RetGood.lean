@@ -185,7 +185,7 @@ theorem infra_83_XH_sort_pieces (P : SingleModelData K)
       ((psiM P.E Pr.n).reduct _) _ ((Hull83.witB hc k).v ∘
         Prod.map id (fun i : Fin 2 => i.castSucc))))) := by
     refine ⟨⟨j, ?_⟩⟩
-    simp only [Lab83.chart, Set.mem_setOf_eq]
+    simp only [Lab83.chart, Set.mem_ofPred_eq]
     rw [hj]
     refine ⟨_, ⟨Quotient.mk _ (FirstOrder.Language.Term.var ((0 : Fin (k + 1)), (0 : Fin 2))),
       rfl⟩, ?_⟩
@@ -243,7 +243,7 @@ theorem infra_83_retr_majority (P : SingleModelData K)
     ext i
     simp [bad]
   rw [heq]
-  refine le_antisymm ((Cardinal.mk_le_mk_of_subset Set.diff_subset).trans hS.le) ?_
+  refine le_antisymm ((Cardinal.mk_le_mk_of_subset Set.sdiff_subset).trans hS.le) ?_
   by_contra hlt
   rw [not_le] at hlt
   have h1 := Cardinal.le_mk_sdiff_add_mk S bad

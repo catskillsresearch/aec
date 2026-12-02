@@ -154,10 +154,10 @@ theorem exists_split {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [Linear
     unfold splitPos
     by_cases hi : i.val < k
     · have hi' : (Fin.cast (congrArg arity (rfl : b.label = a).symm) i).val < b.k := hi
-      rw [dif_pos hi']
+      rw [dite_eq_left hi']
       exact hposL _ hi _ rfl
     · have hi' : ¬ (Fin.cast (congrArg arity (rfl : b.label = a).symm) i).val < b.k := hi
-      rw [dif_neg hi']
+      rw [dite_eq_right hi']
       refine (hposR _ (hqlt _) (by omega) _ ?_)
       simp only [Fin.val_cast, b]; omega
 

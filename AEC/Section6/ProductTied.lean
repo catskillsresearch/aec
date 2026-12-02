@@ -721,7 +721,7 @@ theorem infra_612_tied_symm_core
   -- a good column
   obtain ⟨j, hj⟩ : ∃ j, j ∉ badCol ∪ ⋃ i, badCol2 i := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     have hU : #(⋃ i, badCol2 i) ≤ #a.κIndex := by
       refine (Cardinal.mk_iUnion_le _).trans ?_
       calc #a.κIndex * ⨆ i, #(badCol2 i) ≤ #a.κIndex * #a.κIndex :=
@@ -738,7 +738,7 @@ theorem infra_612_tied_symm_core
   -- a good row
   obtain ⟨i, hi⟩ : ∃ i, i ∉ badRow1 j ∪ badRow2 := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     have h1 : #a.κIndex ≤ E :=
       calc #a.κIndex = #(Set.univ : Set a.κIndex) := Cardinal.mk_univ.symm
         _ ≤ #(badRow1 j ∪ badRow2 : Set a.κIndex) :=
@@ -1187,7 +1187,7 @@ theorem infra_612_exists_outside_union {κ ι : Type u} (S : Set κ) (F : ι →
     (hlt : #ι < #κ) : ∃ k, k ∉ S ∧ ∀ i, k ∉ F i := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hι : ℵ₀ ≤ #ι := hc.trans hcι
   have hcov : (Set.univ : Set κ) ⊆ S ∪ ⋃ i, F i := fun k _ => by
     by_cases hk : k ∈ S
@@ -2109,10 +2109,10 @@ theorem infra_612_tied_finite_proj_level
       rw [hFi i k k' hkk]
       congr 1
       by_cases hi : ∃ a, sf a = i
-      · simp only [dif_pos hi]
+      · simp only [dite_eq_left hi]
         rw [hF'i (Classical.choose hi) (fun a => k (sf a)) (fun a => k' (sf a)) (fun a ha =>
           hkk (sf a) (fun hh => ha (sf.injective (hh.trans (Classical.choose_spec hi).symm))))]
-      · simp only [dif_neg hi])
+      · simp only [dite_eq_right hi])
   have hk1 : ∀ i, k i ∉ F i k := fun i hi => hk i (Or.inl hi)
   have h3 : ∀ (a c : Fin m) (hc : c = a) (h' : κ (sf a) = κ (sf c)),
       k (sf a) ∈ F' a (fun a => k (sf a)) → cast h' (k (sf a)) ∈ F' c (fun a => k (sf a)) := by
@@ -2124,7 +2124,7 @@ theorem infra_612_tied_finite_proj_level
     show k (sf a) ∈ (if hi : ∃ a', sf a' = sf a then
       (fun v : κ (sf a) => cast (congrArg κ (Classical.choose_spec hi).symm) v) ⁻¹'
         F' (Classical.choose hi) (fun a => k (sf a)) else ∅)
-    rw [dif_pos h0]
+    rw [dite_eq_left h0]
     exact h3 a _ (sf.injective (Classical.choose_spec h0)) _ ha
   have D1 := hF k hk1
   have D2 := hF' (fun a => k (sf a)) hk2

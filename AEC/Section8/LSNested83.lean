@@ -86,16 +86,16 @@ noncomputable def chainCh (A : Set M.carrier) : ChosenHull K M A :=
 
 theorem chainCh_respects_X : Respects (chainCh hM hX hY jX jY sX sY) (Set.range jX) := by
   intro A hA
-  rw [chainCh, dif_pos hA]
+  rw [chainCh, dite_eq_left hA]
   exact pullHull_range hX jX sX A hA
 
 theorem chainCh_respects_Y (hXY : Set.range jX ⊆ Set.range jY) :
     Respects (chainCh hM hX hY jX jY sX sY) (Set.range jY) := by
   intro A hA
   by_cases hx : A ⊆ Set.range jX
-  · rw [chainCh, dif_pos hx]
+  · rw [chainCh, dite_eq_left hx]
     exact (pullHull_range hX jX sX A hx).trans hXY
-  · rw [chainCh, dif_neg hx, dif_pos hA]
+  · rw [chainCh, dite_eq_right hx, dite_eq_left hA]
     exact pullHull_range hY jY sY A hA
 
 end Chain

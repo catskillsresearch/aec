@@ -80,7 +80,7 @@ theorem term_eq_iff_of_tp {M N : Type u} [L.Structure M] [L.Structure N] {ι : T
     {v : ι → M} {w : ι → N} (h : tpCode (L := L) v = tpCode w) (t t' : L.Term ι) :
     t.realize v = t'.realize v ↔ t.realize w = t'.realize w := by
   have := congrArg (fun c : Set (L.Formula ι) => (Term.equal t t' : L.Formula ι) ∈ c) h
-  simp only [tpCode, Set.mem_setOf_eq, Formula.realize_equal] at this
+  simp only [tpCode, Set.mem_ofPred_eq, Formula.realize_equal] at this
   exact Iff.of_eq this
 
 /-- Tuples of the same type satisfy the same atomic relations on terms. -/
@@ -90,7 +90,7 @@ theorem rel_iff_of_tp {M N : Type u} [L.Structure M] [L.Structure N] {ι : Type}
     Structure.RelMap r (fun i => (ts i).realize v) ↔
       Structure.RelMap r (fun i => (ts i).realize w) := by
   have := congrArg (fun c : Set (L.Formula ι) => (r.formula ts : L.Formula ι) ∈ c) h
-  simp only [tpCode, Set.mem_setOf_eq, Formula.realize_rel] at this
+  simp only [tpCode, Set.mem_ofPred_eq, Formula.realize_rel] at this
   exact Iff.of_eq this
 
 section HullMap

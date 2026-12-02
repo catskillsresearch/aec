@@ -31,7 +31,7 @@ theorem tpCode_reduct' {M N : Type u} [L.Structure M] [L.Structure N] {ι : Type
   letI := ψ.reduct N
   ext θ
   have := congrArg (fun c : Set (L.Formula ι) => ψ.onFormula θ ∈ c) h
-  simp only [tpCode, Set.mem_setOf_eq, LHom.realize_onFormula] at this
+  simp only [tpCode, Set.mem_ofPred_eq, LHom.realize_onFormula] at this
   exact Iff.of_eq this
 
 theorem subToHull_hullMap' {M N : Type u} [L.Structure M] [L.Structure N] {ι ι' : Type}
@@ -153,7 +153,7 @@ theorem subLangPieces_rel (hP₀ : SubHullStrong ψ φ₀ P) {k l : ℕ}
   subst hx
   have hφ := congrArg (fun c => (R.formula fun i => ψ.onTerm (t i)) ∈ c)
     (subBundle_tp hc hcoh σ e)
-  simp only [tpCode, Set.mem_setOf_eq, Formula.realize_rel] at hφ
+  simp only [tpCode, Set.mem_ofPred_eq, Formula.realize_rel] at hφ
   refine (iff_of_eq (congrArg (@Structure.RelMap L (witB hc k).M _ n R)
     (funext fun i => ?_))).trans ((Iff.of_eq hφ).trans
       (iff_of_eq (congrArg (@Structure.RelMap L (witB hc l).M _ n R) (funext fun i => ?_))))

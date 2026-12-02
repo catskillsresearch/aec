@@ -372,7 +372,7 @@ theorem infra_78_theta_chain {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) (hθℓ :
         seq.τ = ℓ ∧ #seq.κIndex = ℓ ∧
         ∀ a b, (Sum.inl ((M.X i).val (seq.family a b)) : infra_78_bkCarrier M i) ∈ F D := by
     intro D hD hDl
-    have e : F D = Classical.choose (step D hD hDl) := dif_pos ⟨hD, hDl⟩
+    have e : F D = Classical.choose (step D hD hDl) := dite_eq_left ⟨hD, hDl⟩
     rw [e]
     obtain ⟨h1, h2⟩ := Classical.choose_spec (step D hD hDl)
     exact ⟨h1, h2⟩

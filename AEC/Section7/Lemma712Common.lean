@@ -632,7 +632,7 @@ theorem infra_712u_nontriv_card (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt
     ¬ Function.Surjective ((C'.step (e.withTopCongr.monotone h.le)).onVertex PUnit.unit)}
   have hsub : {β : WithTop L.δ | ¬ infra_712u_Triv C C' e β} ⊆ S1 ∪ S2 ∪ S3 := by
     intro β hβ
-    simp only [Set.mem_setOf_eq, infra_712u_Triv, not_and_or, not_forall] at hβ
+    simp only [Set.mem_ofPred_eq, infra_712u_Triv, not_and_or, not_forall] at hβ
     rcases hβ with ⟨j, hj, hne⟩ | ⟨k, h, hk⟩
     · exact Or.inl (Or.inl ⟨j, hj, not_isEmpty_iff.1 hne⟩)
     · rcases hk with h2 | h3
@@ -848,7 +848,7 @@ theorem infra_712u_Mp_self (k : WithTop L.δ) (x) :
   unfold infra_712u_Mp
   by_cases hs : ∃ β, β ⋖ k
   · obtain ⟨β, hβ⟩ := hs
-    rw [(infra_78_engine_succ_eq _ _ _ _ _ hβ).2 k, if_neg (lt_irrefl k)]
+    rw [(infra_78_engine_succ_eq _ _ _ _ _ hβ).2 k, ite_eq_right (lt_irrefl k)]
     rfl
   by_cases hk : IsMin k
   · rw [(infra_78_engine_min_eq _ _ _ _ _ hk).2 k]
@@ -880,7 +880,7 @@ theorem infra_712u_good (k : WithTop L.δ) : infra_712u_Good C C' e ei h0 h1 hm 
       · exact absurd hgt (h1'.2 hβ.lt)
     have hsop : infra_712u_sop C C' e ei h0 h1 hm β (O β) =
         Classical.choose (infra_712u_succ_R C C' e ei h0 h1 hm β Hc.choose Hc.choose_spec.1
-          (O β) Hc.choose_spec.2) := dif_pos Hc
+          (O β) Hc.choose_spec.2) := dite_eq_left Hc
     have spec := Classical.choose_spec (infra_712u_succ_R C C' e ei h0 h1 hm β Hc.choose
       Hc.choose_spec.1 (O β) Hc.choose_spec.2)
     rw [← hsop, hck] at spec
@@ -896,7 +896,7 @@ theorem infra_712u_good (k : WithTop L.δ) : infra_712u_Good C C' e ei h0 h1 hm 
     · rcases hik.lt_or_eq with hik | rfl
       · have hiβ := hle i hik
         obtain ⟨a1, a2, a3⟩ := IHβ.2.1 i hiβ
-        rw [hM i, if_pos hik, hO]
+        rw [hM i, ite_eq_left hik, hO]
         refine ⟨a1.comp harr, fun x => ?_, fun x => ?_⟩
         · show R.2 (Mp i β ((O i).2.1 x)) = _
           have := DFunLike.congr_fun (C.step_comp hiβ hβ.le PUnit.unit) x
@@ -915,7 +915,7 @@ theorem infra_712u_good (k : WithTop L.δ) : infra_712u_Good C C' e ei h0 h1 hm 
         · rw [hself]; exact congrArg _ (infra_712u_step_self _ _ x).symm
     · rcases hjk.lt_or_eq with hjk | rfl
       · have hik := lt_of_le_of_lt hij hjk
-        rw [hM i, if_pos hik, hM j, if_pos hjk]
+        rw [hM i, ite_eq_left hik, hM j, ite_eq_left hjk]
         exact congrArg R.2 (IHβ.2.2.2 i j hij (hle j hjk) x)
       · rw [hself]
   by_cases hk : IsMin k
@@ -923,7 +923,7 @@ theorem infra_712u_good (k : WithTop L.δ) : infra_712u_Good C C' e ei h0 h1 hm 
     have H : ∃ k : WithTop L.δ, IsMin k := ⟨k, hk⟩
     have hck : H.choose = k := le_antisymm (H.choose_spec (hk' _)) (hk' _)
     have hs0 : infra_712u_s0 C C' e ei = Classical.choose
-        (infra_712u_base_R C C' e ei H.choose H.choose_spec) := dif_pos H
+        (infra_712u_base_R C C' e ei H.choose H.choose_spec) := dite_eq_left H
     have spec := Classical.choose_spec (infra_712u_base_R C C' e ei H.choose H.choose_spec)
     rw [← hs0, hck] at spec
     have hO : O k = infra_712u_s0 C C' e ei := (infra_78_engine_min_eq _ _ _ _ _ hk).1
@@ -951,7 +951,7 @@ theorem infra_712u_good (k : WithTop L.δ) : infra_712u_Good C C' e ei h0 h1 hm 
       fun i x => hself i.1 x, fun i j l hij hjl x => (IH l.1 l.2).2.2.2 i.1 j.1 hij hjl x,
       fun i j h x => ((IH j.1 j.2).2.1 i.1 h).2.1 x, fun i j h x => ((IH j.1 j.2).2.1 i.1 h).2.2 x⟩
   have hlop : infra_712u_lop C C' e ei hcard k cf mf =
-      Classical.choose (infra_712u_lim_R C C' e ei hcard k cf mf HL) := dif_pos HL
+      Classical.choose (infra_712u_lim_R C C' e ei hcard k cf mf HL) := dite_eq_left HL
   have spec := Classical.choose_spec (infra_712u_lim_R C C' e ei hcard k cf mf HL)
   rw [← hlop] at spec
   set R := infra_712u_lop C C' e ei hcard k cf mf with hRdef
@@ -960,7 +960,7 @@ theorem infra_712u_good (k : WithTop L.δ) : infra_712u_Good C C' e ei h0 h1 hm 
   have hM : ∀ i (hi : i < k), Mp i k = R.2 ⟨i, hi⟩ := fun i hi => by
     have := (infra_78_engine_lim_eq (infra_712u_s0 C C' e ei) id (fun f g => g ∘ f)
       (infra_712u_sop C C' e ei h0 h1 hm) (infra_712u_lop C C' e ei hcard) hk hs).2 i
-    rw [dif_pos hi] at this
+    rw [dite_eq_left hi] at this
     exact this
   refine ⟨hO ▸ okR, fun i hik => ?_, hself k, fun i j hij hjk x => ?_⟩
   · rcases hik.lt_or_eq with hik | rfl
@@ -1016,21 +1016,21 @@ theorem infra_712u_sop2_spec {β k : WithTop L.δ} (hβ : β ⋖ k) (s : infra_7
     have hdef : infra_712u_sop2 C C' e ei h0 h1 hm β s = Classical.choose
         (infra_712u_trivial_R C C' e ei β H.2.choose H.2.choose_spec.1 s
         H.2.choose_spec.2 H.1.1 (H.1.2 _ H.2.choose_spec.1).1 (H.1.2 _ H.2.choose_spec.1).2) :=
-      dif_pos H
+      dite_eq_left H
     have spec := Classical.choose_spec (infra_712u_trivial_R C C' e ei β H.2.choose
       H.2.choose_spec.1 s H.2.choose_spec.2 H.1.1 (H.1.2 _ H.2.choose_spec.1).1
       (H.1.2 _ H.2.choose_spec.1).2)
     rw [← hdef, hck] at spec
     exact ⟨spec.1, fun _ => spec.2⟩
   · have hdef : infra_712u_sop2 C C' e ei h0 h1 hm β s = infra_712u_sop C C' e ei h0 h1 hm β s :=
-      dif_neg fun H => hT H.1
+      dite_eq_right fun H => hT H.1
     rw [hdef]
     refine ⟨?_, fun h => absurd h hT⟩
     have Hc : ∃ k', β ⋖ k' ∧ infra_712u_StateOK C C' e ei β s := ⟨k, hβ, hs⟩
     have hck : Hc.choose = k := infra_712u_succ_unique Hc.choose_spec.1 hβ
     have hsop : infra_712u_sop C C' e ei h0 h1 hm β s =
         Classical.choose (infra_712u_succ_R C C' e ei h0 h1 hm β Hc.choose Hc.choose_spec.1
-          s Hc.choose_spec.2) := dif_pos Hc
+          s Hc.choose_spec.2) := dite_eq_left Hc
     have spec := Classical.choose_spec (infra_712u_succ_R C C' e ei h0 h1 hm β Hc.choose
       Hc.choose_spec.1 s Hc.choose_spec.2)
     rw [← hsop, hck] at spec
@@ -1115,7 +1115,7 @@ theorem infra_712u_Mp2_self (k : WithTop L.δ) (x) :
   unfold infra_712u_Mp2
   by_cases hs : ∃ β, β ⋖ k
   · obtain ⟨β, hβ⟩ := hs
-    rw [(infra_78_engine_succ_eq _ _ _ _ _ hβ).2 k, if_neg (lt_irrefl k)]
+    rw [(infra_78_engine_succ_eq _ _ _ _ _ hβ).2 k, ite_eq_right (lt_irrefl k)]
     rfl
   by_cases hk : IsMin k
   · rw [(infra_78_engine_min_eq _ _ _ _ _ hk).2 k]
@@ -1153,7 +1153,7 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
     · rcases hik.lt_or_eq with hik | rfl
       · have hiβ := hle i hik
         obtain ⟨a1, a2, a3⟩ := IHβ.2.1 i hiβ
-        rw [hM i, if_pos hik, hO]
+        rw [hM i, ite_eq_left hik, hO]
         refine ⟨a1.comp harr, fun x => ?_, fun x => ?_⟩
         · show R.2 (Mp i β ((O i).2.1 x)) = _
           have := DFunLike.congr_fun (C.step_comp hiβ hβ.le PUnit.unit) x
@@ -1172,7 +1172,7 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
         · rw [hself]; exact congrArg _ (infra_712u_step_self _ _ x).symm
     · rcases hjk.lt_or_eq with hjk | rfl
       · have hik := lt_of_le_of_lt hij hjk
-        rw [hM i, if_pos hik, hM j, if_pos hjk]
+        rw [hM i, ite_eq_left hik, hM j, ite_eq_left hjk]
         exact congrArg R.2 (IHβ.2.2.2 i j hij (hle j hjk) x)
       · rw [hself]
   by_cases hk : IsMin k
@@ -1180,7 +1180,7 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
     have H : ∃ k : WithTop L.δ, IsMin k := ⟨k, hk⟩
     have hck : H.choose = k := le_antisymm (H.choose_spec (hk' _)) (hk' _)
     have hs0 : infra_712u_s0 C C' e ei = Classical.choose
-        (infra_712u_base_R C C' e ei H.choose H.choose_spec) := dif_pos H
+        (infra_712u_base_R C C' e ei H.choose H.choose_spec) := dite_eq_left H
     have spec := Classical.choose_spec (infra_712u_base_R C C' e ei H.choose H.choose_spec)
     rw [← hs0, hck] at spec
     have hO : O k = infra_712u_s0 C C' e ei := (infra_78_engine_min_eq _ _ _ _ _ hk).1
@@ -1212,14 +1212,14 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
     fun i hi => by
       have := (infra_78_engine_lim_eq (infra_712u_s0 C C' e ei) id (fun f g => g ∘ f)
         (infra_712u_sop2 C C' e ei h0 h1 hm) (infra_712u_lop2 C C' e ei) hk hs).2 i
-      rw [dif_pos hi] at this
+      rw [dite_eq_left hi] at this
       exact this
   have spec : infra_712u_LimSpec C C' e ei k cf mf (infra_712u_lop2 C C' e ei k cf mf) := by
     by_cases HS : ∃ b, infra_712u_StableAt C C' e k cf mf b
     · have hdef : infra_712u_lop2 C C' e ei k cf mf =
           Classical.choose (infra_712u_stable_R C C' e ei k cf mf HL HS) := by
         unfold infra_712u_lop2
-        rw [dif_pos HL, dif_pos HS]
+        rw [dite_eq_left HL, dite_eq_left HS]
       rw [hdef]
       exact (Classical.choose_spec (infra_712u_stable_R C C' e ei k cf mf HL HS)).1
     · -- the nontrivial indices below `k` are cofinal
@@ -1263,7 +1263,7 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
                   have := (infra_78_engine_succ_eq (infra_712u_s0 C C' e ei) id
                     (fun f g => g ∘ f) (infra_712u_sop2 C C' e ei h0 h1 hm)
                     (infra_712u_lop2 C C' e ei) hβ).2 i0.1
-                  rw [if_pos hlt] at this
+                  rw [ite_eq_left hlt] at this
                   exact this
                 obtain ⟨-, s2⟩ := (hT β hiβ hβk).2 j hβ
                 obtain ⟨s1, -⟩ := (hT β hiβ hβk).2 j hβ
@@ -1315,7 +1315,7 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
                 have hdef : infra_712u_lop2 C C' e ei j cfj mfj =
                     Classical.choose (infra_712u_stable_R C C' e ei j cfj mfj HLj HSj) := by
                   unfold infra_712u_lop2
-                  rw [dif_pos HLj, dif_pos HSj]
+                  rw [dite_eq_left HLj, dite_eq_left HSj]
                 obtain ⟨hLS, b', hb'st, hU, hid⟩ :=
                   Classical.choose_spec (infra_712u_stable_R C C' e ei j cfj mfj HLj HSj)
                 rw [← hdef] at hLS hU hid
@@ -1325,7 +1325,7 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
                   have := (infra_78_engine_lim_eq (infra_712u_s0 C C' e ei) id
                     (fun f g => g ∘ f) (infra_712u_sop2 C C' e ei h0 h1 hm)
                     (infra_712u_lop2 C C' e ei) hjmin hsj).2 i0.1
-                  rw [dif_pos hlt] at this
+                  rw [dite_eq_left hlt] at this
                   exact this
                 refine ⟨?_, fun x => ?_, ?_, ?_⟩
                 · rw [hOj, hU]
@@ -1358,7 +1358,7 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
       have hdef : infra_712u_lop2 C C' e ei k cf mf =
           Classical.choose (infra_712u_cof_R C C' e ei k cf mf HL HC) := by
         unfold infra_712u_lop2
-        rw [dif_pos HL, dif_neg HS, dif_pos HC]
+        rw [dite_eq_left HL, dite_eq_right HS, dite_eq_left HC]
       rw [hdef]
       exact Classical.choose_spec (infra_712u_cof_R C C' e ei k cf mf HL HC)
   set R := infra_712u_lop2 C C' e ei k cf mf with hRdef

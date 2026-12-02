@@ -100,7 +100,7 @@ theorem infra_83_ret_samples (P : SingleModelData K)
     code, str, g, codeE.bijective, hcl, hred, fun f x hx => LS83.retExp_closed str g hX hgX f x hx,
     fun f x hx => LS83.retExp_closed str g hY hgY f x hx, fun i y => ?_⟩
   have h : (∃ i', jX (code i') = jX (code i)) ∧ (∃ y', F y' = F y) := ⟨⟨i, rfl⟩, ⟨y, rfl⟩⟩
-  have key : g (jX (code i)) (F y) = ev h.1.choose h.2.choose := dif_pos h
+  have key : g (jX (code i)) (F y) = ev h.1.choose h.2.choose := dite_eq_left h
   have e1 : h.1.choose = i := hjX h.1.choose_spec
   have e2 : h.2.choose = y := F.injective h.2.choose_spec
   refine key.trans ?_

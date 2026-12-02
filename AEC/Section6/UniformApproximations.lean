@@ -2755,7 +2755,7 @@ theorem infra_69_support_copy_sequence
           have h2 := Classical.choose_spec h'
           have : C.old (Classical.choose h) < C.old (Classical.choose h') := by
             rw [h1, h2]; exact hlt
-          simpa [locPos, dif_pos h, dif_pos h'] using (C.old.lt_iff_lt).mp this
+          simpa [locPos, dite_eq_left h, dite_eq_left h'] using (C.old.lt_iff_lt).mp this
         · have h1 := Classical.choose_spec h
           have hsh : j ∈ C.shared := ⟨hj, ⟨Classical.choose h, h1⟩⟩
           have ha : C.old (Classical.choose h) ∈ C.anchors := by
@@ -2766,7 +2766,7 @@ theorem infra_69_support_copy_sequence
             have hpre : C.old (Classical.choose h) < j' := by simpa [h1] using hlt
             simpa [a, toU] using hpre
           have hcmp := (hsideY i (toU j' hj' h') a).1.mpr hlt'
-          simpa [locPos, dif_pos h, dif_neg h', a] using hcmp
+          simpa [locPos, dite_eq_left h, dite_eq_right h', a] using hcmp
       · by_cases h' : ∃ t : I, C.old t = j'
         · have h2 := Classical.choose_spec h'
           have hsh : j' ∈ C.shared := ⟨hj', ⟨Classical.choose h', h2⟩⟩
@@ -2778,9 +2778,9 @@ theorem infra_69_support_copy_sequence
             have hpre : j < C.old (Classical.choose h') := by simpa [h2] using hlt
             simpa [a, toU] using hpre
           have hcmp := (hsideY i (toU j hj h) a).2.mpr hlt'
-          simpa [locPos, dif_neg h, dif_pos h', a] using hcmp
+          simpa [locPos, dite_eq_right h, dite_eq_left h', a] using hcmp
         · have hpts : toU j hj h < toU j' hj' h' := Subtype.coe_lt_coe.mp hlt
-          simpa [locPos, dif_neg h, dif_neg h'] using hglueMono i hpts
+          simpa [locPos, dite_eq_right h, dite_eq_right h'] using hglueMono i hpts
     let copyTerm (i : κIndex) (a : p.idx) : SupportTerm P.E.lab P.E.arity I :=
       { label := (Q.z a).label
         pos := fun k => locPos i ((Q.z a).pos k)
@@ -2850,12 +2850,12 @@ theorem infra_69_support_copy_sequence
             H.interchange.srcEmb (posSrc j hj) = j := by
           by_cases h : ∃ t : I, C.old t = j
           · unfold posSrc
-            rw [dif_pos h]
+            rw [dite_eq_left h]
             simp only [CopyInterchange.srcEmb_apply, CopyInterchange.sumOrig_inr,
               ChartOffHit.embParm_apply]
             exact Classical.choose_spec h
           · unfold posSrc
-            rw [dif_neg h]
+            rw [dite_eq_right h]
             rfl
         let t (a : p.idx) :
             SupportTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange) :=
@@ -2885,7 +2885,7 @@ theorem infra_69_support_copy_sequence
           rcases hsec with ⟨p, hpval, ⟨c, hcross⟩⟩
           by_cases hex : ∃ t0 : I, C.old t0 = (Q.z a).pos k
           · have hval : ((t a).pos k).val = Sum.inr (parmOf _ (hposMem a k) hex) := by
-              simp [t, posSrc, dif_pos hex]
+              simp [t, posSrc, dite_eq_left hex]
             rw [hval] at hpval
             injection hpval with hpeq
             have hp1 : p.1 = Classical.choose hex := by
@@ -2899,7 +2899,7 @@ theorem infra_69_support_copy_sequence
               rw [C.old.lt_iff_lt]
               exact (H.hslot c ⟨p.1, ha⟩).1.symm
             exact hcross (propext hiff)
-          · simp [t, posSrc, dif_neg hex] at hpval
+          · simp [t, posSrc, dite_eq_right hex] at hpval
         have hplaced : ∀ c,
             SupportTerm.along H.interchange.srcEmb ((Sum.elim t s) c) =
               Q.joint (fun b => supportTermOf P.E (qv b)) c := by
@@ -2935,10 +2935,10 @@ theorem infra_69_support_copy_sequence
               have hmove : u.pos k = H.interchange.srcDstEquiv ((t a).pos k) := rfl
               rw [hmove, CopyInterchange.dstEmb_apply, CopyInterchange.srcDstEquiv_val]
               by_cases hex : ∃ t0 : I, C.old t0 = (Q.z a).pos k
-              · simp only [t, posSrc, copyTerm, locPos, dif_pos hex, parmOf,
+              · simp only [t, posSrc, copyTerm, locPos, dite_eq_left hex, parmOf,
                   CopyInterchange.sumCopy_inr, ChartOffHit.embParm_apply]
                 rfl
-              · simp only [t, posSrc, copyTerm, locPos, dif_neg hex, glue, glueEmb,
+              · simp only [t, posSrc, copyTerm, locPos, dite_eq_right hex, glue, glueEmb,
                   OrderEmbedding.coe_ofStrictMono, CopyInterchange.sumCopy_inl,
                   ChartOffHit.embCopy_apply]
                 rfl

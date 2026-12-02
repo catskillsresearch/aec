@@ -46,13 +46,13 @@ theorem infra_69_pad_recursion_zero (σ b β₀ : Cardinal.{u}) :
     infra_69_pad_recursion σ b β₀ 0 = β₀ := by
   rw [infra_69_pad_recursion, WellFounded.fix_eq]
   have hbot : (0 : Ordinal.{u}) = ⊥ := bot_eq_zero.symm
-  rw [hbot, dif_pos Order.isSuccPrelimit_bot, if_pos rfl]
+  rw [hbot, dite_eq_left Order.isSuccPrelimit_bot, ite_eq_left rfl]
 
 theorem infra_69_pad_recursion_succ (σ b β₀ : Cardinal.{u}) (j : Ordinal.{u}) :
     infra_69_pad_recursion σ b β₀ (Order.succ j) =
       (2 : Cardinal.{u}) ^ infra_69_pad_recursion σ b β₀ j + σ + b := by
   rw [infra_69_pad_recursion, WellFounded.fix_eq]
-  rw [dif_neg (Order.not_isSuccPrelimit_succ j)]
+  rw [dite_eq_right (Order.not_isSuccPrelimit_succ j)]
   set hex : ∃ k, CovBy k (Order.succ j) := by
     by_contra hno
     exact Order.not_isSuccPrelimit_succ j (fun k hk => hno ⟨k, hk⟩)
@@ -81,7 +81,7 @@ theorem infra_69_pad_recursion_limit {σ b β₀ : Cardinal.{u}} {i : Ordinal.{u
       · by_contra hlt
         exact hj.2 (Order.lt_succ j) (lt_of_not_ge hlt)
       · exact Order.succ_le_of_lt hj.1)
-  rw [infra_69_pad_recursion, WellFounded.fix_eq, dif_pos hlim, if_neg h0]
+  rw [infra_69_pad_recursion, WellFounded.fix_eq, dite_eq_left hlim, ite_eq_right h0]
 
 theorem infra_69_pad_recursion_mono (σ b β₀ : Cardinal.{u}) :
     Monotone (infra_69_pad_recursion σ b β₀) := by
@@ -262,9 +262,9 @@ theorem infra_69_pad_downset {S : Set I} {P P' : Placement lab arity I α}
     have habove := congrArg Prod.snd h3
     constructor
     · have hmem := congrArg (fun t : Set ↥S => (⟨s, hs⟩ : ↥S) ∈ t) hbelow
-      simpa [Set.mem_setOf_eq] using hmem
+      simpa [Set.mem_ofPred_eq] using hmem
     · have hmem := congrArg (fun t : Set ↥S => (⟨s, hs⟩ : ↥S) ∈ t) habove
-      simpa [Set.mem_setOf_eq] using hmem
+      simpa [Set.mem_ofPred_eq] using hmem
 
 /-- **Infra `infra_69_pad_count`.** There are at most `2^{|S| + σ + b}` down-set profiles. -/
 theorem infra_69_pad_count {σ b : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hb : ℵ₀ ≤ b)

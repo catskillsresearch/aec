@@ -112,7 +112,7 @@ theorem infra_78_closeR_spec {ρ ℓ : Cardinal.{u}} (hℓel : ℓ ∈ P.eligibl
       T ⊆ T' ∧ infra_78_PairClosed ρ hℓel (infra_78_toArr hp) trivial T' :=
     ⟨hp, infra_78_pair_bookkeeping_close (infra_78_toArr hp) trivial hℓel hℓκ hℓρ hpow T hT⟩
   unfold infra_78_closeR
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact (Classical.choose_spec (Classical.choose_spec hex)).2
 
 variable {uIdx : Type u}
@@ -177,7 +177,7 @@ theorem infra_78_rc_succ_cases {β k : (Order.succ ρ).ord.ToType} (hβ : β ⋖
     exact Or.inl hR
   · refine Or.inr ?_
     unfold infra_78_succOp
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     exact ⟨rfl, rfl⟩
 
 include hρκ in
@@ -191,7 +191,7 @@ theorem infra_78_rc_limit {k : (Order.succ ρ).ord.ToType} (hk : Order.IsSuccLim
   have hne : Nonempty (Set.Iio k) := by
     obtain ⟨b, hb⟩ := not_isMin_iff.1 hk.not_isMin
     exact ⟨⟨b, hb⟩⟩
-  simp only [infra_78_limMarkE, dif_pos hne] at hL
+  simp only [infra_78_limMarkE, dite_eq_left hne] at hL
   exact congrArg Infra78MarkData.R hL
 
 /-- Case split for stages of a well order: least, successor, or limit. -/

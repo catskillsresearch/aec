@@ -27,7 +27,7 @@ theorem labT_apply (he : Function.Injective e) {n : ℕ} (a : (labLang E).Functi
     (y : Fin n → (E.obj I).carrier) : labT e a (fun k => e (y k)) = e (labFun a y) := by
   have h : ∀ k, ∃ z, e z = e (y k) := fun k => ⟨_, rfl⟩
   unfold labT
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hc : (fun k => (h k).choose) = y := funext fun k => he (h k).choose_spec
   rw [hc]
 
@@ -103,9 +103,9 @@ theorem repT_closed (he : Function.Injective e) {S : Set N}
   have hc : h.choose = x := he h.choose_spec
   have := hS k.1 _ hx
   unfold repTFun at this
-  rw [dif_pos h] at this
+  rw [dite_eq_left h] at this
   have hk : k.1 < repTN h.choose := by rw [hc]; exact k.2
-  rw [dif_pos hk] at this
+  rw [dite_eq_left hk] at this
   have key : ∀ (z : (E.obj I).carrier) (hz : z = x) (hk : k.1 < repTN z),
       e (E.skeleton (repTP z ⟨k.1, hk⟩)) = e (E.skeleton (repTP x k)) := by
     rintro z rfl hk

@@ -240,7 +240,7 @@ theorem infra_78_pairLop_spec {ι : Type u} [Preorder ι] {E : Type u}
     (h : ∃ out, infra_78_LimSpec cf mf (limE k cf mf) out) :
     infra_78_LimSpec cf mf (limE k cf mf) (infra_78_pairLop s0 limE k cf mf) := by
   unfold infra_78_pairLop
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 variable (hρκ : Order.succ ρ < κ) {E : Type u} (s0 : Infra78Stage P hκ E)
@@ -371,7 +371,7 @@ theorem infra_78_pairMatrix_limit {k : (Order.succ ρ).ord.ToType} (hk : Order.I
       infra_78_pairLop s0 limE k (fun j : Set.Iio k => infra_78_pcObj s0 sop limE j.1)
         (fun i j : Set.Iio k => infra_78_pcMap s0 sop limE i.1 j.1) := by
     refine Prod.ext hc (funext fun j => ?_)
-    exact (hm j.1).trans (dif_pos j.2)
+    exact (hm j.1).trans (dite_eq_left j.2)
   rw [hout]
   exact hspec
 
@@ -395,7 +395,7 @@ theorem infra_78_pairMatrix_succ {β k : (Order.succ ρ).ord.ToType} (hβ : β �
       (infra_78_pairLop s0 limE) β β = infra_78_stepId :=
     (infra_78_pairChain_laws hρκ s0 sop limE hsop).2.1 β
   refine ⟨hc, (hm β).trans ?_⟩
-  rw [if_pos hβ.lt, H]
+  rw [ite_eq_left hβ.lt, H]
   rfl
 
 /-- At the least stage the recursion matrix is the seed `s0`. -/

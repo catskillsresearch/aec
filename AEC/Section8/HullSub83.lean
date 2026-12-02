@@ -123,7 +123,7 @@ theorem tpCode_reduct {M N : Type u} [L.Structure M] [L.Structure N] {m : ℕ}
   letI := ψ.reduct N
   ext θ
   have := congrArg (fun c : TpColor L m => ψ.onFormula θ ∈ c) h
-  simp only [tpCode, Set.mem_setOf_eq, LHom.realize_onFormula] at this
+  simp only [tpCode, Set.mem_ofPred_eq, LHom.realize_onFormula] at this
   exact Iff.of_eq this
 
 theorem subToHull_hullMap {M N : Type u} [L.Structure M] [L.Structure N] {m m' : ℕ}

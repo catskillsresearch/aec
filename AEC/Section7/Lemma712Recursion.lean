@@ -108,7 +108,7 @@ structure LimOut {ι : Type u} (cf : ι → StrongSub L.host) where
   strong : K.Strong h
   range : ∀ y, (∃ x, h x = y) ↔ ∃ j, y ∈ (cf j).set
 
-theorem limOut_nonempty (hδ : #L.δ ≤ μ) [LinearOrder L.δ] [L.FiniteEach] (k : WithTop L.δ)
+theorem limOut_nonempty (hδ : #L.δ ≤ μ) [LinearOrder L.δ] (k : WithTop L.δ)
     (cf : Set.Iio k → StrongSub L.host) (hne : ∃ j, j < k)
     (hmono : ∀ i j : Set.Iio k, i ≤ j → (cf i).set ⊆ (cf j).set) : Nonempty (LimOut L cf) := by
   obtain ⟨j0, hj0⟩ := hne
@@ -193,7 +193,7 @@ theorem limStage_spec (k : WithTop L.δ) (cf : Set.Iio k → StrongSub L.host) (
       ⟨⟨(Classical.choice (limOut_nonempty L hδ k cf hne hmono)).U,
         (Classical.choice (limOut_nonempty L hδ k cf hne hmono)).h⟩,
         (Classical.choice (limOut_nonempty L hδ k cf hne hmono)).strong⟩ :=
-    dif_pos (⟨hne, hmono⟩ : (∃ j, j < k) ∧ ∀ i j : Set.Iio k, i ≤ j → (cf i).set ⊆ (cf j).set)
+    dite_eq_left (⟨hne, hmono⟩ : (∃ j, j < k) ∧ ∀ i j : Set.Iio k, i ≤ j → (cf i).set ⊆ (cf j).set)
   rw [he]
   exact (Classical.choice (limOut_nonempty L hδ k cf hne hmono)).range y
 

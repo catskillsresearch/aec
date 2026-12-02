@@ -184,7 +184,7 @@ theorem tpCode_comp {M N : Type u} [L.Structure M] [L.Structure N] {ι ι' : Typ
     tpCode (L := L) (v ∘ g) = tpCode (w ∘ g) := by
   ext θ
   have := congrArg (fun c : Set (L.Formula ι) => θ.relabel g ∈ c) h
-  simp only [tpCode, Set.mem_setOf_eq, Formula.realize_relabel] at this
+  simp only [tpCode, Set.mem_ofPred_eq, Formula.realize_relabel] at this
   exact Iff.of_eq this
 
 section SubBundle

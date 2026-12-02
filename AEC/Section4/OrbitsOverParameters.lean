@@ -875,8 +875,7 @@ theorem abstractifySoft_apply_T_gamma {δ : _root_.Ordinal.{u}} (T : Set δ.ToTy
     intro g₁ hg₁ g₂ hg₂ heq
     exact ofColex.injective (mapDomain_injOn (S := S) hinjRename hg₁ hg₂ heq)
   have hxU : ((ofColex x).support : Set (Gamma δ)) ⊆ U := by
-    intro g' hg'
-    intro i hi
+    intro g' hg' i hi
     exact Or.inr (support_subset_hSupport x hg' hi)
   have hgU : g ∈ U := by
     intro i hi
