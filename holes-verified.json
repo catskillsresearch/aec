@@ -817,6 +817,11 @@
   "infra_83_ret_hull_eq",
   "infra_83_reindex",
   "infra_83_yHullSet_closed",
-  "infra_83_yHullSet_chart_ne"
+  "infra_83_yHullSet_chart_ne",
+  "infra_83_yHullSet_chart",
+  "infra_83_ret_Xsort",
+  "infra_83_ret_core",
+  "infra_83_stage3_ret_X",
+  "infra_83_stage3_U"
  ]
 }

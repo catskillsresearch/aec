@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:41:33Z",
+ "updated": "2026-12-02T22:43:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 39,
- "doneCount": 856,
+ "sorryCount": 38,
+ "doneCount": 867,
  "counts": {
   "open": 11,
-  "blocked": 51,
-  "provisional": 24,
-  "done": 856,
+  "blocked": 42,
+  "provisional": 22,
+  "done": 867,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 11,
-  "blocked": 13,
-  "provisional": 14,
-  "done": 790,
+  "blocked": 4,
+  "provisional": 12,
+  "done": 801,
   "retired": 0
  },
  "legend": {
@@ -43,18 +43,18 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 2,
    "T2": 3,
-   "T3": 4,
+   "T3": 3,
    "T4": 1,
    "T5": 2
   },
   "blocked": {
-   "T1": 7,
-   "T2": 9,
-   "T3": 15,
+   "T1": 6,
+   "T2": 3,
+   "T3": 14,
    "T4": 16,
-   "T5": 4
+   "T5": 3
   }
  },
  "nodes": [
@@ -237,7 +237,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 25
   },
   {
    "id": "claim_11_11",
@@ -280,7 +280,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 26
   },
   {
    "id": "claim_11_12",
@@ -325,7 +325,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 27
   },
   {
    "id": "claim_11_13",
@@ -370,7 +370,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 28
   },
   {
    "id": "corollary_10_10",
@@ -414,7 +414,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 22
   },
   {
    "id": "corollary_14_4",
@@ -457,7 +457,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 36
   },
   {
    "id": "corollary_6_16",
@@ -558,7 +558,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 9
   },
   {
    "id": "exists_split",
@@ -615,7 +615,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 25
+   "column": 16
   },
   {
    "id": "fid_106_freelift",
@@ -647,7 +647,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 26
+   "column": 17
   },
   {
    "id": "fid_108_clause3",
@@ -679,7 +679,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 28
+   "column": 19
   },
   {
    "id": "fid_46_packaging",
@@ -730,7 +730,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 9
   },
   {
    "id": "fid_52_presentation_clause",
@@ -790,7 +790,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 1
   },
   {
    "id": "fid_67_general_package",
@@ -822,7 +822,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 1
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -914,7 +914,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15
+   "column": 6
   },
   {
    "id": "fid_91_free_products",
@@ -946,7 +946,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 7
   },
   {
    "id": "fid_93_def91_iterated",
@@ -978,7 +978,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 9
   },
   {
    "id": "infra_10_product_axioms",
@@ -10017,7 +10017,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 2
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -11948,7 +11948,7 @@
    "label": "Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u*",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Open (cycle 154 plan). | Target interface fixed (cycle 169): the hmatch hypothesis of infra_83_marked_of_marked_matches. | Cycles 170-172: count clause supplied from a piece match: infra_83_retained_of_match_ret (YI = hull of one bounded list) gives >= #X_I retained indices with r_i(onY x) in onX[X_I]; infra_83_marked_of_marked_matches_card consumes 'nu <= #good'. Remaining for each bounded c: (i) the piece match mY (order map of the positions of u and r_i(u) into the bounded-arity sample, extended by OrderSat83.extend_orderEmbedding_linear), (ii) toA : X' -> N.X as a SystemArrow from the template value's X_H (infra_83_XH_sort at template level), (iii) the Galois-type identification tp(b,c/X') = tp(u*/N.X)|toA from matched hull diagrams, (iv) hmeet on the piece (infra_83_XH_sort_sample). | Cycles 174-181 (Lemma83PieceMatch.lean): bounded-width piece matches along any order map (infra_83_piece_matches_bounded_along); Galois match from an arrow of a piece Y_u (infra_83_sgt_of_piece_arrow) and its assembly (infra_83_marked_of_piece_arrows); tuple count from a piece count (infra_83_tuple_count_of_piece_count); tau-embeddings X_H=F(J0) -> X and F(Z0) -> N forming the pair square (infra_83_sample_X_embedding, infra_83_sample_pair_square); order maps for the square by saturation (infra_83_square_extension). Remaining: (i) promote the tau-embeddings to scheme SystemArrows (strongness via E.map_strong + the tau-iso g; the sample's tau-reduct as the scheme object N.Y), (ii) identify the template piece Y_u with F(Z0) and its mark with the sample mark under F(e) (L-terms beyond E: LS witnesses), (iii) the piece-level count via infra_83_retained_of_match_ret with YI = Y_u. Caveat: range(F(e)) meets range(F(emb)) in range(F(i0;e)) is NOT available in general (no support-uniqueness axiom on E), hence X_H must be the X-sort part of the hull (infra_83_XH_sort). | Cycles 183-190: sample side of one match is done: RetSampleLike strengthened (eX strong tau-iso, F strong tau-embedding; real samples re-verified), toA as a scheme arrow from X' = F(J0) (infra_83_toA_arrow), h : Y_u -> M.Y by factoring a strong gY through F (coherence; infra_83_piece_arrow_factor), the square (infra_83_square_of_F, infra_83_piece_match_arrows), the count clause (infra_83_piece_count) and the mark clause (infra_83_mark_clause). Remaining (template side, per bounded c of bounded horizontal width): a scheme piece X_I <= Y_u <= Y_I containing (mk_I, c) with a strong identification psi : X_I -> F(J_I) (infra_83_XH_sort at template level), a strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing with F(emb) o F(e0) o psi on X_I and reading the marks as markY, its L0-embedding reading (from the hull matches infra_83_piece_matches_bounded_along), and the sort intersection on the piece. General c: infra_83_arity_removal. | 2026-12-02: now a Lean declaration (Lemma83PieceMatch.lean, sorry): the content of ListPieceData83 (piece data for the nested lists, incl. the arity-removal recursion) for every Template83 bundle; infra_83_lemma_8_3_full_single is proved from it via infra_83_full_single_of_template_list_piece_data. infra_83_arity_removal, infra_83_all_dominated, infra_83_bounded_arity_free, infra_83_hull_extraction, infra_83_template_from_colors deleted as obsolete (their content is the nested-list route / the Template83 bundle). | 2026-12-02 (stage-interface audit): the stub's piece clauses are now the paper's bounded ones. The old stub asked for an L0-embedding of the whole piece Y_u (which contains all of X_I) with ret read as G, the sort intersection on all of Y_u, and the count over all of Y_u; that is closure of Y_u under the sample retractions, which the paper says is neither claimed nor needed (Lemma 8.3 proof, after (7)). It is replaced by hcnt: >= #I codes whose G-translates of the entries of the tested list d lie in gY[X_I]. Deleted as obsolete: infra_83_piece_count, _piece_meet, _L0_reading_transport, _piece_clauses_of_match, _piece_meet_of_chart, _tuple_count_of_piece_count, _retained_of_match_ret, _images_of_good_codes, _good_codes_of_match_ret, _one_match_of_retSample, _marked_of_piece_data, _full_single_of_piece_data. infra_83_one_match_of_piece now takes the bounded hcnt.",
    "path": "main",
@@ -11964,9 +11964,7 @@
     "infra_83_list_piece_tail_of_stages",
     "infra_83_realization_of_tail"
    ],
-   "blockers": [
-    "infra_83_list_piece_tail_of_stages"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 30,
     "tier": "T2",
@@ -11982,7 +11980,6 @@
    "column": 8,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14767,7 +14764,7 @@
    "label": "Lemma 8.3 for P.scheme, faithful form: Lemma83Conclusion P.scheme Pr (template values are the marked pairs incl. edge and marks; arrows of (2) are F^b(f) as marked arrows; every pair isomorphic as marked pair to a value)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Cycle 101 restatement (ruling): stated with sorry. The cycle-95 proof now proves infra_83_lemma_8_3_weak_single only. Needs a pair template on the doubled shape whose values are marked pairs functorially (marks as designated terms), e.g. X = E(I), Y = E(I +lex extra) with the mark realized by terms (stationarity), plus marked-arrow uniqueness. | Cycle 109: assembly done (infra_83_conclusion_of_marked_values: template clauses (1)-(2) + clause (3) + realEq); remaining = template values are marked pairs on a tail (realizes + all-dominated), reducible via infra_83_marked_of_sub to an embedding over X_I into a marked pair over X_I sending mk_I to its mark. | PLAN (cycle 154, from re-reading the Lemma 8.3 proof, paper pp. 62-64): (a) the paper never maps a whole template value into one sample. Bounded horizontal arity: fix a bounded list u=(b,c) of Y_H whose entries use <= q horizontal indices each; take a sample homogeneous only at the arities needed to compare such positions (<= 2x a fixed finite arity) with an order copy of H and order saturation > lambda; match only the positions representing u and r_i(u) (i among lambda distinguished retraction indices) and extend these partial ORDER maps to order embeddings J_H -> J, W_H -> W by saturation (not a map of the term hull). F of that order embedding embeds X_H = F(J_H) into X = F(J) and identifies u with an actual u*. The stationary prescription gives that the mark realizes p_{X_H}; (7) tp(u*/X) is the free extension of tp(u/X_H) by the majority estimate of Lemma 6.11 over kappa retained retractions whose images of u* lie in the embedded X_H (their representing positions were matched); Lemma 7.6 then gives tp(b,c/X_H) isolated relative to b. Removing the arity restriction: exhaust Y_H by countably many nested bounded lists of uniformly finite per-entry arity (with small vertex witness models), realize each over the previous assignment and X_H in an all-dominated V by Prop 7.5 constructive primeness; the union is an arrow Y_H -> V over X_H, so Y_H is all-dominated. Galois types enter only through bounded diagram preservation/reflection, never through an all-arity sample. (b) Y_H cap X-sort = X_H is not an extra hypothesis: in the paper J_H, Z_H, W_H are the chart sorts of the WHOLE evaluated term data and X_H = F(J_H) is the X-sort part of the hull (both directions of generation via representation tags/coordinates). Our X_I (X-language hull of the J-coordinates only) is smaller; the fix is to take X_H := X-sort part of the Y_H hull (tip infra_83_XH_sort), not to change the samples. New route tips: infra_83_XH_sort, infra_83_bounded_list_match, then infra_83_bounded_arity_free, infra_83_all_dominated. Retired as off-path: infra_83_all_arity_sample (needs an omega-Erdos-type sample; audit JointNoAllArity), infra_83_pairMS3_rebase (whole-arrow route), infra_83_YX_meet (superseded by infra_83_XH_sort). The proved whole-arrow reductions (infra_83_full_single_of_sample_arrows/_families/_ret_evals) stay as proved but off-path lemmas. | Cycles 173/177: reductions infra_83_full_single_of_value_matches and infra_83_full_single_of_piece_arrows (Lemma83FullMatches.lean, Lemma83PieceMatch.lean) assemble Lemma83Conclusion via conclusion_of_marked_values_idx from per-bounded-c matches / piece arrows. Their hypotheses quantify over ALL bounded c of Y_I; per the cycle-174 correction, lists whose entries have unbounded horizontal width additionally need infra_83_arity_removal. | Cycle 194: reduced to template-side piece data (infra_83_full_single_of_piece_data); cycles 191-193 assemble one match from piece data into an admitted ret-sample (infra_83_one_match_of_piece, infra_83_one_match_of_retSample, infra_83_marked_of_piece_data). | Cycle 215: also reduced to realization of the template mark plus isolation of each bounded (mk_I, c) type on some piece of Y_I (infra_83_full_single_of_pieces); by infra_83_relIso_piece_iff this is exactly all-domination, so the remaining content is (a) realization and (b) isolation for unbounded-width c (infra_83_arity_removal), with bounded-width c covered by the piece-data route once infra_83_XH_sort inputs (i)-(iv) are supplied. | 06:30-07:10 window (cycles 216-229): full_single reduced to realization + all-domination of the template mark (full_single_of_dominated, cbcc5f4), equivalently constructive primeness (full_single_of_primeness; dominated_iff_primeness cd2bf26 / _at fc2962a). Open: realization of the template mark and its all-domination (Prop 7.5 nested lists). | Cycles 230-234: full_single_of_dominated_target (8199c1b), _of_realization_target (217da17), dominated_reindex (7684f8f), realizes_reindex (9922e2f), _of_template_arrows (06259ba): Lemma 8.3 now follows from template arrows Y_I -> V over X_I (carrying the mark) into every all-dominated realization of Pr at closed levels. Next tip: build that arrow (constructive primeness of Y_I via nested bounded-width lists + Prop 7.5(1)), plus mN and hpts. | Cycle 248: full_single_of_towers (581ca28): Lemma 8.3 from realization of the template mark + one exhausting countable tower of Y_I containing the mark with stages isolated relative to it over X_I. | Cycle 252: full_single_of_small_pieces (a004647): Lemma 8.3 from realization of the template mark + isolation (relative to the mark, over X_I) of every small strong M <= Y_I holding it; exact by dominated_iff_small_pieces_at. | Nov 19 (cycle 271): reduced to full_single_of_template_list_matches: realization of the template mark + per (piece system, n) sample match of (mark, nestedList n) [toA, retractions, himg, hExt, sample isolation]; isolation discharged via isolation_of_matched_tuple. Next: produce the match from template-side piece data via infra_83_one_match_of_piece (X part by F(order embedding J_I -> sample J), list part by bounded-arity colours, n-wide entries), then mark realization. | 2026-12-02: proved from infra_83_pair_template_clauses_small + infra_83_bounded_list_match (the only sorry on the chain).",
    "path": "main",
@@ -14814,12 +14811,9 @@
     "infra_83_template_strong",
     "infra_83_tuple_match_of_piece_arrow"
    ],
-   "blockers": [
-    "infra_83_bounded_list_match"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14922,7 +14916,7 @@
    "label": "Lemma 8.3: the tail of ListPieceData83 (the piece data of one nested list) assembled from stages 0-5",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Assembly of the six stages; open only through stage 3.",
    "path": "main",
@@ -14935,7 +14929,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14948,11 +14941,7 @@
     "infra_83_stage4_hcnt",
     "infra_83_stage5_mark_reading"
    ],
-   "blockers": [
-    "infra_83_stage3_matched_piece",
-    "infra_83_stage4_hcnt",
-    "infra_83_stage5_mark_reading"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 32,
     "tier": "T2",
@@ -17706,7 +17695,7 @@
    "label": "Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Assembled from yHullSet_closed, yHullSet_chart_ne, yHullSet_chart, reindex via X_inter.",
    "path": "main",
@@ -17714,12 +17703,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17731,9 +17719,7 @@
     "infra_83_yHullSet_chart_ne",
     "infra_83_yHullSet_closed"
    ],
-   "blockers": [
-    "infra_83_yHullSet_chart"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 14,
     "tier": "T2",
@@ -17842,7 +17828,7 @@
    "label": "Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I]",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Assembled from infra_83_ret_code, infra_83_ret_hull_eq, infra_83_ret_Xsort.",
    "path": "main",
@@ -17850,12 +17836,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I]",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -17867,9 +17852,7 @@
     "infra_83_ret_hull_eq",
     "infra_83_stage3_gY_hull"
    ],
-   "blockers": [
-    "infra_83_ret_Xsort"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 16,
     "tier": "T2",
@@ -18945,7 +18928,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Paper: the specified positions match those representing an actual tuple u_* and its images under the actual retractions; the images belong to the embedded X_H because their positions were included in the partial matching.",
    "path": "main",
@@ -18953,12 +18936,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18979,9 +18961,7 @@
     "infra_83_stage3j_joint",
     "infra_83_template_mark_hmk"
    ],
-   "blockers": [
-    "infra_83_stage3_ret_X"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 18,
     "tier": "T2",
@@ -19139,7 +19119,7 @@
    "label": "Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "OPEN. Paper (Lemma 8.3, Bounded horizontal arity): extend the partial matches to embeddings of the entire orders J_H, W_H into the sample orders by saturation (recursion of <= lambda steps); the host-order embedding identifies u with u* and embeds X_H into X; the images of u* under the lambda selected actual retractions belong to the embedded X_H because their positions were included in the partial matching. Inputs: sample (stage 0), piece (stage 1), hull match (stage 2), PieceSupport83 (arity). Proof route: Y_u -> Y_I = F(Z_H) through a support set (infra_83_FZ_piece_for_list), positions of d s and r_i(d s) read off the hull match, infra_83_square_extension, infra_83_gY_strong_of_FZ, infra_83_hull_image_closed, X_H = F(J_H) from ColimitData83. Likely needs Template83Data to expose the chart clauses theta/rho of the colors and a Type-level ColimitData83.",
    "path": "main",
@@ -19152,7 +19132,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19191,9 +19170,7 @@
     "infra_83_stage3j_joint",
     "infra_83_toA_arrow"
    ],
-   "blockers": [
-    "infra_83_stage3_U"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -19322,7 +19299,7 @@
    "label": "Lemma 8.3, 3g.15: the retained retractions of u_* land in X_I (assembled from 3g.11, 3g.13, 3g.14)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Choose #I indices avoiding the supports of all tested entries and apply the core to each entry.",
    "path": "main",
@@ -19330,12 +19307,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.15: the retained retractions of u_* land in X_I (assembled from 3g.11, 3g.13, 3g.14)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19345,9 +19321,7 @@
     "infra_83_ret_core",
     "infra_83_stage3_d_support"
    ],
-   "blockers": [
-    "infra_83_ret_core"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": "20",
     "tier": "T2",
@@ -19460,9 +19434,9 @@
    "label": "Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Done when added (proved from Stage3Data83 and SampleData83.G_eval).",
+   "detail": "Done when added (proved from Stage3Data83 and SampleData83.G_eval).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19480,18 +19454,16 @@
    "deps": [
     "infra_83_stage3_matched_piece"
    ],
-   "blockers": [
-    "infra_83_stage3_matched_piece"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_83_stage5_mark_reading",
    "label": "Lemma 8.3, stage 5 of bounded_list_match: the mark reading gY o m = F o markY from stage 3 (the mark is the first part of u*) and stage 1 (hdm)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Done when added (proved from Stage3Data83 and Stage1Data83).",
+   "detail": "Done when added (proved from Stage3Data83 and Stage1Data83).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19509,9 +19481,7 @@
    "deps": [
     "infra_83_stage3_matched_piece"
    ],
-   "blockers": [
-    "infra_83_stage3_matched_piece"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_83_stripSum_of_saturated",
@@ -20271,7 +20241,7 @@
    "label": "Lemma 8.3, 3g.13c.3: a chart-X point of the hull set is a matched position e0(JHinj_tau p)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Chart X point of the Y-piece = eta of an X-piece point (hηr, xcol.facts); hmatch gives its sample value.",
    "path": "main",
@@ -20279,12 +20249,11 @@
    "paperGoal": false,
    "paper": "Lemma 8.3, 3g.13c.3: a chart-X point of the hull set is a matched position e0(JHinj_tau p)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20473,7 +20442,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 2
   },
   {
    "id": "infra_84_U_tests_single",
@@ -20755,7 +20724,7 @@
    "label": "Lemma 8.4 (P.scheme): natural layout (8) - a common object D generated by U and C inside T and T' (or the strip replacement)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Single.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Cycle 99 split of infra_84_U_part_bound. Needed input for infra_84_testing_of_common_base: D at level mu with dT : D -> T, dT' : D -> T', j jointly surjective from U-and-C occurrences, uT = dT o j and uT' o iso = dT' o j. Paper: (A,U,b) = F^b(H), universal strip H' in C (Cor 6.7), joint diagrams of U and AH' equal those of the natural layout UH cup AH' inside UH' (Lemma 7.2 with b isolated over A, b/AH' prescribed free), Lemma 6.4 / Prop 6.3. Caveat: T and T' need not literally share D; the paper only matches bounded joint diagrams, so the realistic Lean target is a diagram-level version (bounded tests of U,C in T and in T' agree with those of a fixed layout). | Cycle 100: retargeted to the diagram-level version (English layout (8): 'The joint bounded diagrams of U and A_{H'} inside T are the diagrams of the natural layout U_H cup A_{H'} inside U_{H'}.'). Proved pieces: infra_84_layout_diagrams_of_type / infra_84_layout_diagrams_single (bounded joint diagrams of U+b and C agree in T, T'), infra_84_layout_type_determined (Lemma 7.2 step), infra_84_strip_realize_single (Cor 6.7 strip, diagram level), infra_84_local_realization_single (local realization at level nu), infra_84_layout_one_ambient, infra_84_two_segment_tester (Prop 6.3), infra_84_two_segment_placement (Lemma 6.4), infra_84_two_segment_placed_comparison (Lemma 6.5), infra_84_two_segment_witness. Remaining assembly: (i) present U_{H'} = E(I1 +lex I2) at level nu via lemma_8_3 for P.scheme with A_{H'} as the second segment (P.scheme objects vs E-presented models bridge); (ii) realize a questioned candidate test over the layout inside a level-nu strong extension B0 of E(I1 +lex I2) with the same diagram as in T (strip_realize + local_realization + layout_diagrams); (iii) Lemma 6.5 iff in both directions to transfer the g(sigma)+LS agreement to all bounded parameters; (iv) read the witness parts back into U and C (two_segment_witness, strip). infra_84_testing_of_common_base kept as is (valid reduction; the diagram route goes through Lemma 6.5 at level nu, not through a shared D). | Cycle 100 end: proved U-only (infra_84_U_tests_single') and C-only (infra_84_C_tests_single) uniform testing, and level-nu base testing (infra_84_object_testing_single / _witness). Precise remaining gap for joint U-and-C tests: a level-nu base X with arrows into T and T' extending uT, uT' o iso on U and cT, cT' on a level-nu V <= C (or on A_{H'}) such that X-parameter tests reduce to tests from U and C. In the paper X = U_{H'} is term-generated over U_H cup A_{H'} by the pair template F (designated term parts), so X-tests reduce to generator tests; Lean lacks (a) the F^b(H) presentation of the small pair as a P.scheme object with term-generation, (b) the diagram transfer from generator parameters to term parameters. A hull of U cup V is not enough (its parameters are not joint tests), and matching all of U in T vs T' needs types of nu-length tuples, which the hypothesis only gives below nu. | Cycle 101 (TermGen84Single.lean): term generation + transfer done: infra_84_term_generation_single, infra_84_pair_bounded_generation, infra_84_two_segment_generated, infra_84_range_map_subset, infra_84_transfer_of_agreeOn(_values), infra_84_agreeOn_of_generator_tests, infra_84_generator_transfer_iff, infra_84_pair_generator_tests_agree (generator tests on bounded segment parts -> full placed agreement over E(I1 +lex I2)). Remaining: (a) the generator tests include mixed terms (positions in both segments), which the 8.4 hypothesis (tests from U and from C separately) does not supply directly; the paper gets them from layout (8) / Lemma 7.2 (type of the candidate over U_{H'} determined by its parts over U_H and A_{H'}): realize both candidates over a level-nu strong extension of E(I1 +lex I2) with the T/T' diagrams (strip_realize + local_realization + layout_type_determined), then read off mixed-term tests; (b) honest F^b(H) presentation of the pair (infra_83_template_presents_pair). | Cycle 101 end: the layout side is now proved end-to-end once the candidates are given as Lemma 7.2 extensions over the layout object: infra_84_tests_of_sameGaloisType, infra_84_layout_tests_determined (all bounded tests over B, incl. mixed terms), infra_84_layout_agree_single / _presented (same placed comparison through a two-segment chart). Remaining for the 8.4 assembly: (ii) from candidates in T, T' (hypothesis: equal bounded tests from U and from C) build TupleOver extensions qB1, qB2 over the level-nu layout object with hExt (restriction to A has q's type) and hMarg (tied-free mixed marginal over A_{H'}) - needs strip (Cor 6.7) + local realization at nu + a chart compatible with the U_H segment (the honest F^b(H) presentation, infra_83_template_presents_pair); (iv) read the agreement back to bounded tests in T, T' (two_segment_witness, strip).",
    "path": "main",
@@ -20804,9 +20773,7 @@
     "infra_84_two_segment_tester",
     "infra_84_two_segment_witness"
    ],
-   "blockers": [
-    "infra_83_lemma_8_3_full_single"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 12,
     "tier": "T1",
@@ -20819,7 +20786,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 1
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -20956,7 +20923,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 3
   },
   {
    "id": "infra_84_layout_testing_single_presented",
@@ -21372,7 +21339,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 4
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -21737,7 +21704,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 2
   },
   {
    "id": "infra_9_cube_scheme",
@@ -22093,7 +22060,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 14
   },
   {
    "id": "lemma_10_4",
@@ -22138,7 +22105,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 16
   },
   {
    "id": "lemma_10_8",
@@ -22187,7 +22154,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 20
   },
   {
    "id": "lemma_11_2",
@@ -22309,7 +22276,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 31
   },
   {
    "id": "lemma_12_5",
@@ -22354,7 +22321,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 32
   },
   {
    "id": "lemma_12_6",
@@ -22399,7 +22366,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 33
   },
   {
    "id": "lemma_13_2",
@@ -22526,7 +22493,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 34
   },
   {
    "id": "lemma_2_1",
@@ -23487,7 +23454,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 3
   },
   {
    "id": "lemma_8_3",
@@ -23537,7 +23504,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 4
   },
   {
    "id": "lemma_8_4",
@@ -23584,7 +23551,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 5
   },
   {
    "id": "lemma_8_5",
@@ -23632,7 +23599,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 6
   },
   {
    "id": "lemma_9_5",
@@ -23702,7 +23669,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 12
   },
   {
    "id": "proposition_10_2",
@@ -23747,7 +23714,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 15
   },
   {
    "id": "proposition_10_6",
@@ -23796,7 +23763,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 18
   },
   {
    "id": "proposition_10_7",
@@ -23841,7 +23808,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 19
   },
   {
    "id": "proposition_11_6",
@@ -23889,7 +23856,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 23
   },
   {
    "id": "proposition_11_7",
@@ -23934,7 +23901,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 24
   },
   {
    "id": "proposition_13_1",
@@ -24351,7 +24318,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 11,
+   "column": 2,
    "difficulty": {
     "score": 12,
     "tier": "T1",
@@ -24560,7 +24527,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 8
   },
   {
    "id": "splitRealize_map",
@@ -24660,7 +24627,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 17
   },
   {
    "id": "theorem_10_9",
@@ -24705,7 +24672,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 21
   },
   {
    "id": "theorem_11_9",
@@ -24751,7 +24718,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 29
   },
   {
    "id": "theorem_12_2",
@@ -24796,7 +24763,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 30
   },
   {
    "id": "theorem_13_5",
@@ -24868,7 +24835,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 35
   },
   {
    "id": "theorem_14_5",
@@ -24911,7 +24878,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 46
+   "column": 37
   },
   {
    "id": "theorem_1_2",
@@ -24955,7 +24922,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 38
   },
   {
    "id": "theorem_1_3",
@@ -24998,7 +24965,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 38
   },
   {
    "id": "theorem_2_6",
@@ -25290,7 +25257,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 7
   },
   {
    "id": "theorem_9_3",
@@ -25341,7 +25308,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 10
   },
   {
    "id": "theorem_9_6",
@@ -25387,7 +25354,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 11
   },
   {
    "id": "theorem_9_8",
@@ -25432,7 +25399,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 13
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -31905,7 +31872,9 @@
   }
  ],
  "frontier": [
-  "infra_83_yHullSet_chart"
+  "fid_615_arbitrary_strip",
+  "fid_67_general_package",
+  "infra_84_layout_amalgam"
  ],
- "columnCount": 47
+ "columnCount": 38
 }

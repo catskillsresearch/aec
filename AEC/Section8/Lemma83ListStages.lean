@@ -640,7 +640,32 @@ theorem infra_83_yHullSet_chart (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n
     (sj : Stage3jData83 T n sd I s2) (τ : OCol83.Idx I) (hτ : τ.1.card ≤ n + 2) (j : sd.J)
     (hj : P.E.skeleton (sd.emb j) ∈ yHullSet83 T n sd I s2 τ hτ) :
     ∃ p : ↥(T.xcol.ch τ.1.card.pred).H, sj.e0 (T.JHinj I τ p) = j := by
-  sorry
+  classical
+  obtain ⟨z, hz⟩ := hj
+  have h1 : chartXM P.E Pr.n (s2.m (smallSup83 n τ hτ)
+      (yHull83 P Pr T.hc T.hcoh T.hY _ z)) := (sd.chart_X _).2 ⟨j, hz.symm⟩
+  have h2 : chartXM (M := (Hull83.witB T.hc τ.1.card.pred).M) P.E Pr.n
+      (yPieceVal83 P Pr T.hc T.hcoh T.hY _ z) := by
+    have h3 := (chartXM_emb P Pr (s2.m (smallSup83 n τ hτ)) _).1 h1
+    have h4 := (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) _) _).2 h3
+    rw [Hull83.hullEmb_apply, hullVal_yHull83] at h4
+    exact h4
+  have h5 : z ∈ xSortSet83 P Pr T.hc T.hcoh T.hY τ.1.card.pred :=
+    ⟨Term.var ⟨z, h2⟩, rfl⟩
+  obtain ⟨x1, rfl⟩ := (T.hηr _ _).2 h5
+  obtain ⟨p, hp⟩ := ((T.xcol.facts τ.1.card.pred).2.1 x1).2 h2
+  obtain ⟨hh, hhv, hhm⟩ := sj.hmatch τ.1 τ.2 (hτ) x1
+  have hhh : hh = yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x1) :=
+    Hull83.hullVal_injective (L := LS83.pairLangM3 P.E Pr.n) _ (hhv.trans (hullVal_yHull83 _ _ _ _ _ _ _).symm)
+  subst hhh
+  refine ⟨p, ?_⟩
+  have hz' : sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x1))) =
+      P.E.skeleton (sd.emb j) := hz
+  rw [hhm, hp] at hz'
+  have h6 : P.E.skeleton (sd.emb (sj.e0 (T.JHinj I τ p))) = P.E.skeleton (sd.emb j) := by
+    rw [← hz', P.E.skeleton_natural]
+    rfl
+  exact sd.emb.injective (P.E.skeleton.injective h6)
 
 /-- **(3g.13c.4) Reindexing along an order embedding (proved).** If the set `C ⊆ J` lies in the range of
 `φ : A ↪o J`, every element of `E(C)` is, in `E(J)`, the image of an element of `E(A)`. -/

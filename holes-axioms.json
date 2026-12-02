@@ -1770,7 +1770,6 @@
   ],
   "infra_83_bounded_list_match": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2181,7 +2180,6 @@
   ],
   "infra_83_lemma_8_3_full_single": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2202,7 +2200,6 @@
   ],
   "infra_83_list_piece_tail_of_stages": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2570,7 +2567,6 @@
   ],
   "infra_83_ret_Xsort": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2586,7 +2582,6 @@
   ],
   "infra_83_ret_core": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2752,7 +2747,6 @@
   ],
   "infra_83_stage3_U": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2783,7 +2777,6 @@
   ],
   "infra_83_stage3_matched_piece": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2799,7 +2792,6 @@
   ],
   "infra_83_stage3_ret_X": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2934,7 +2926,6 @@
   ],
   "infra_83_yHullSet_chart": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3700,7 +3691,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T22:41:32Z",
+ "generated": "2026-12-02T22:43:40Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

@@ -1402,17 +1402,5 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
- },
- "infra_83_yHullSet_chart": {
-  "score": 42,
-  "tier": "T3",
-  "tierName": "moderate",
-  "reason": "From j with skeleton(emb j) = g(m(yHull z)): chartXM z (chartXM_emb twice, hullVal_yHull83); z in xSortSet83 (var term) so z = eta x1 (hηr); (xcol.facts).2.1 gives p with eps x1 = skeleton p; hmatch gives the sample value E.map(emb o e0 o JHinj)(skeleton p) = skeleton(emb (e0 (JHinj p))); injectivity of skeleton and emb. About 100 lines.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
  }
 }
