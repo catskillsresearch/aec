@@ -855,7 +855,6 @@
   ],
   "infra_72_mixed_tied_unique": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3408,7 +3407,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T14:25:22Z",
+ "generated": "2026-12-02T14:31:15Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

@@ -755,7 +755,7 @@ theorem infra_72_mixed_differing_test
           rfl
   exact hneq (infra_73_sgt_common e e' (infra_73_sgt_restrict_refl _ hExt))
 
-/-- **Mixed-level uniqueness of tied-free extensions, bounds at the level of `A` (stub; step 2
+/-- **Mixed-level uniqueness of tied-free extensions, bounds at the level of `A` (proved; step 2
 of `infra_72_mixed_level`).** As `infra_72_tied_unique_mixed_rec`, without recursion closure at
 the level `μ` of `B`: testing over `B` uses `infra_72_mixed_differing_test`. English: "a competing
 type over `B` ... The argument just given identifies it with `q_{B^fr}`." -/
@@ -773,7 +773,22 @@ theorem infra_72_mixed_tied_unique
     (h1ν : pB1.ν = μ) (h2ν : pB2.ν = μ)
     (hT1 : IsTiedFreeMixed f p pB1 eB1) (hT2 : IsTiedFreeMixed f p pB2 eB2) :
     SameGaloisType pB1 pB2 eB1.symm eB2.symm := by
-  sorry
+  classical
+  have hσSucc : Order.succ σ ≤ μ := hσSuccν.trans hνμ
+  have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
+  have hidx1 : #pB1.idx ≤ σ := by rw [← Cardinal.mk_congr eB1]; exact hidx
+  by_contra hneq
+  obtain ⟨β, Y, hβ, hnot⟩ :=
+    infra_72_mixed_differing_test P σ hσ hμ hσSucc pB1 pB2 eB1.symm eB2.symm h1ν h2ν
+      hidx1 (hidx1.trans_lt hσlt) hneq
+  apply hnot
+  obtain ⟨seq, Y0, hlong, hβτ, hβν, hmv⟩ :=
+    infra_72_tied_move_mixed_rec P σ hσ hν hrec hσSuccν hνμ f hf p hpν hidx Y hβ
+  have d1 := hT1 seq Y Y0 hlong hβτ hβν hmv
+  have d2 := hT2 seq Y Y0 hlong hβτ hβν hmv
+  have d := P.scheme.diagram_trans pB1.host p.host pB2.host _ _ _
+    (P.scheme.diagram_symm p.host pB1.host _ _ d1) d2
+  exact infra_73_diagramEq_of_eq d (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
 
 /-- **English Lemma 7.2, clause 2 at mixed levels (open; step 3, assembly).** English: "The
 second assertion also holds when `A` is at a smaller eligible level than `B`, provided `(u, c)`
