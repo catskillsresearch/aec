@@ -274,7 +274,7 @@ theorem infra_83_stage3_gY_hull (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n
   rw [hs]
   exact infra_83_kapL_val T sd s2 (smallSup83 n σ hσ) _
 
-/-- **(3g.7) The tested entries have supports of at most `n + 2` indices (proved).** Paper ("Bounded
+/-- **(3g.7) The tested entries have supports of at most `n + 1` indices (proved).** Paper ("Bounded
 horizontal arity": "at each step every entry uses at most a fixed finite number of horizontal
 indices"): an entry `k` of the `n`-th nested list lies in `Piece J` with `|J| ≤ n`, so by
 `PieceSupport83` it is `eY(canon_s x')` with `|s| ≤ |J| + 1 ≤ n + 1`. -/
@@ -284,7 +284,7 @@ theorem infra_83_stage3_entry_support (n : ℕ)
     (hPsup : PieceSupport83 T I hI Piece)
     (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n)
     (k : nestedList83 D (fun J => (Piece J : Set (Y I hI).model.carrier)) n) :
-    ∃ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 2)
+    ∃ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 1)
       (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier),
       s1.j.onVertex PUnit.unit (s1.d (Sum.inr k)).2 = T.eY I hI PUnit.unit
         (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon σ x') := by
@@ -377,14 +377,14 @@ theorem infra_83_stage3_mark_read (n : ℕ) (sd : SampleData83 P Pr T.c (arity83
 
 /-- **(3g.11) Every tested entry has a bounded support (proved).** The mark part (`hmk`) and the
 nested-list entries (`PieceSupport83`): `j (d s)` is `eY(canon_σ x')` for a support `σ` of at most
-`n + 2` indices. -/
+`n + 1` indices. -/
 theorem infra_83_stage3_d_support (n : ℕ) (I : Type u) [LinearOrder I] [Nonempty I]
     (hI : #I ∈ P.eligible) (D : ℕ → Set I)
     (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
     (hPsup : PieceSupport83 T I hI Piece)
     (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n)
     (s : ULift.{u} (Fin Pr.n) ⊕ nestedList83 D (fun J => (Piece J : Set (Y I hI).model.carrier)) n) :
-    ∃ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 2)
+    ∃ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 1)
       (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier),
       s1.j.onVertex PUnit.unit (s1.d s).2 = T.eY I hI PUnit.unit
         (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon σ x') := by
@@ -463,7 +463,7 @@ theorem infra_83_hull_range (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (O
 actual retractions belong to the embedded `X_H`, because their representing positions were included
 in the partial matching." Positions: the retraction code `i_a` of `a ∈ I` is the code at the
 `X`-chart position `base (e a) 0` (`code_bij`, `chart_X`), `a ↦ i_a` injective (`base_inj`). For
-`a ∉ σ` (`|σ| ≤ n + 2`, so `|σ ∪ {a}| ≤ arity83 n`) and `u = u_*` read from `y` with `j y = eY(canon_σ x')`
+`a ∉ σ` (`|σ| ≤ n + 1`, so `|σ ∪ {a}| ≤ n + 2`, inside the matched supports) and `u = u_*` read from `y` with `j y = eY(canon_σ x')`
 (`gY y = F u`): `F(incl(retr_{i_a} u)) = G (code i_a) (F u) = g (ret (g⁻¹ code, m_σ (yHull x')))
 = g (m_{σ∪a} (ret(x_a, yHull x')))` (`ret_eval`, `kapL_val`), an `L`-hull element all of whose
 representing positions (`lRepFun`, `L_rep`) lie in the `X`-chart part `JLX` (the retraction lands in
@@ -479,7 +479,7 @@ theorem infra_83_ret_core (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
     (s1 : Stage1Data83 P Pr X Y incl mk I hI D Piece n) (s2 : Stage2Data83 T n sd I)
     (sj : Stage3jData83 T n sd I s2) (G : Stage3GData83 T n sd I hI D Piece s1 s2 sj) :
     ∃ iA : I → sd.R.index, Function.Injective iA ∧
-      ∀ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 2)
+      ∀ (σ : OCol83.Idx I) (_ : σ.1.card ≤ n + 1)
         (x' : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj σ.1.card.pred).carrier) (a : I), a ∉ σ.1 →
         ∀ (y : ((P.scheme.asSystem hI s1.Yu).obj PUnit.unit).carrier)
           (u : ((P.scheme.asSystem sd.M.hμ sd.M.Y).obj PUnit.unit).carrier),
@@ -569,7 +569,8 @@ theorem infra_83_stage3_U (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Ord
           G.gY (s1.inclu.onVertex PUnit.unit y) := by
   have hrange : ∀ s, ∃ u, G.gY (s1.d s).2 = sd.F u := by
     intro s
-    obtain ⟨σ, hσ, x', hx'⟩ := infra_83_stage3_d_support T n I hI D Piece hPsup s1 s
+    obtain ⟨σ, hσ1, x', hx'⟩ := infra_83_stage3_d_support T n I hI D Piece hPsup s1 s
+    have hσ : σ.1.card ≤ n + 2 := hσ1.trans (Nat.le_succ _)
     exact ⟨_, (infra_83_stage3_gY_hull T n sd I hI D Piece s1 s2 sj G σ hσ x' _ hx').trans
       (infra_83_hull_range T n sd I s2 (smallSup83 n σ hσ) x').choose_spec.symm⟩
   choose ustar hread using hrange
