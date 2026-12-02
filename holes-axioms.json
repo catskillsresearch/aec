@@ -1683,6 +1683,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_X_to_L_chart": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_arrow_of_chain": [
    "propext",
    "Classical.choice",
@@ -2076,6 +2082,24 @@
   ],
   "infra_83_joint_S3_good": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_kapL_X": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_kapL_compat": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_kapL_strictMono": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3480,7 +3504,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T20:16:38Z",
+ "generated": "2026-12-02T20:19:45Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3818,6 +3842,7 @@
   "infra_83_XH_sort_sample": "theorem",
   "infra_83_XH_sort_sample_iso": "theorem",
   "infra_83_XY_incl_transport": "theorem",
+  "infra_83_X_to_L_chart": "theorem",
   "infra_83_arrow_of_chain": "theorem",
   "infra_83_arrow_of_chain_seq": "theorem",
   "infra_83_arrow_of_cover": "theorem",
@@ -3899,6 +3924,9 @@
   "infra_83_isolation_descend_pair": "theorem",
   "infra_83_isolation_of_matched_tuple": "theorem",
   "infra_83_joint_S3_good": "theorem",
+  "infra_83_kapL_X": "theorem",
+  "infra_83_kapL_compat": "theorem",
+  "infra_83_kapL_strictMono": "theorem",
   "infra_83_large_saturated_samples": "theorem",
   "infra_83_lemma_8_3_full_single": "theorem",
   "infra_83_lemma_8_3_single": "theorem",

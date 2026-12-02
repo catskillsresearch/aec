@@ -1102,5 +1102,53 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_83_X_to_L_chart": {
+  "score": 22,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Chart-X points of the hull are chart-L points (XLLink0.1 at the witness, chartLM_hull, hullVal_yHull83), order restricts (XLLink0.2), so epsilon_L(yHull(eta x_p)) = skeleton(iota p) with iota strictly monotone; naturality from yHull83_map and the L-chart naturality. About 70 lines, copy of the X chart_natural pattern.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_kapL_strictMono": {
+  "score": 14,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Copy of kap_strictMono with chartLtLM_emb and sd.chart_ltL (about 30 lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_kapL_compat": {
+  "score": 16,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Copy of valN_compat/kap_compat: s2.compat applied to the L-piece element lPt, lcol.hnat and lPt_map (about 40 lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_kapL_X": {
+  "score": 14,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "valN s p and valNL s (iota p) are the match of the same hull element (yHull of eta of xPt, versus lPt of iota p, equal by injectivity of epsilon_L); skeleton injectivity gives kapL = emb kap (about 40 lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

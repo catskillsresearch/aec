@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-02T20:16:38Z",
+ "updated": "2026-12-02T20:19:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 39,
+ "sorryCount": 43,
  "doneCount": 814,
  "counts": {
-  "open": 11,
-  "blocked": 46,
+  "open": 13,
+  "blocked": 48,
   "provisional": 24,
   "done": 814,
   "retired": 0
@@ -18,8 +18,8 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 11,
-  "blocked": 8,
+  "open": 13,
+  "blocked": 10,
   "provisional": 14,
   "done": 748,
   "retired": 0
@@ -44,17 +44,17 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 3,
-   "T3": 3,
+   "T2": 5,
+   "T3": 4,
    "T4": 1,
-   "T5": 3
+   "T5": 2
   },
   "blocked": {
    "T1": 7,
-   "T2": 5,
+   "T2": 6,
    "T3": 15,
    "T4": 16,
-   "T5": 3
+   "T5": 4
   }
  },
  "nodes": [
@@ -237,7 +237,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 31
   },
   {
    "id": "claim_11_11",
@@ -280,7 +280,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 32
   },
   {
    "id": "claim_11_12",
@@ -325,7 +325,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 33
   },
   {
    "id": "claim_11_13",
@@ -370,7 +370,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 34
   },
   {
    "id": "corollary_10_10",
@@ -414,7 +414,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 28
   },
   {
    "id": "corollary_14_4",
@@ -457,7 +457,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 42
   },
   {
    "id": "corollary_6_16",
@@ -558,7 +558,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "exists_split",
@@ -615,7 +615,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 20
+   "column": 22
   },
   {
    "id": "fid_106_freelift",
@@ -647,7 +647,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 23
   },
   {
    "id": "fid_108_clause3",
@@ -679,7 +679,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 25
   },
   {
    "id": "fid_46_packaging",
@@ -730,7 +730,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "fid_52_presentation_clause",
@@ -790,7 +790,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "fid_67_general_package",
@@ -822,7 +822,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -914,7 +914,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "fid_91_free_products",
@@ -946,7 +946,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "fid_93_def91_iterated",
@@ -978,7 +978,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "infra_10_product_axioms",
@@ -10017,7 +10017,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -11286,6 +11286,48 @@
    "blockers": []
   },
   {
+   "id": "infra_83_X_to_L_chart",
+   "label": "Lemma 8.3, stage 3, sub-plan 3f.1: the X-chart orders embed naturally in the L-chart orders (X_H = F(J_H) inside L_H = F(J_H + W_H))",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Stage3F.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper: 'X_H = F(J_H), Y_H = F(Z_H), L_H = F(J_H + W_H)'; Prop 6.15 puts Y over X into L. From XLLink0 of the S2 class.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, stage 3, sub-plan 3f.1: the X-chart orders embed naturally in the L-chart orders (X_H = F(J_H) inside L_H = F(J_H + W_H))",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_L_colimit_data",
+    "infra_83_XH_colimit_data"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": 22,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Chart-X points of the hull are chart-L points (XLLink0.1 at the witness, chartLM_hull, hullVal_yHull83), order restricts (XLLink0.2), so epsilon_L(yHull(eta x_p)) = skeleton(iota p) with iota strictly monotone; naturality from yHull83_map and the L-chart naturality. About 70 lines, copy of the X chart_natural pattern.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_83_Y_hull_eq_FZ",
    "label": "Lemma 8.3 proof: in the pair3 template, the Y-sort piece over Z_H is isomorphic to F(Z_H) (transported labels generate Y from the ι-image of the Z-skeleton)",
    "section": 8,
@@ -11613,7 +11655,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13947,6 +13989,131 @@
    "blockers": []
   },
   {
+   "id": "infra_83_kapL_X",
+   "label": "Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Stage3F.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "X inside L at the sample: both kappa's are read from the same stage-2 match, g-values are skeleton points.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_X_to_L_chart"
+   ],
+   "blockers": [
+    "infra_83_X_to_L_chart"
+   ],
+   "difficulty": {
+    "score": 14,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "valN s p and valNL s (iota p) are the match of the same hull element (yHull of eta of xPt, versus lPt of iota p, equal by injectivity of epsilon_L); skeleton injectivity gives kapL = emb kap (about 40 lines).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_83_kapL_compat",
+   "label": "Lemma 8.3, stage 3, sub-plan 3f.3: kappa^L_s is compatible along s subset t",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Stage3F.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Sort-2 analogue of Stage2Data83.kap_compat from the stage-2 compat and the L-chart naturality.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, stage 3, sub-plan 3f.3: kappa^L_s is compatible along s subset t",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_L_colimit_data"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": 16,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Copy of valN_compat/kap_compat: s2.compat applied to the L-piece element lPt, lcol.hnat and lPt_map (about 40 lines).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_83_kapL_strictMono",
+   "label": "Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Stage3F.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Sort-2 analogue of Stage2Data83.kap_strictMono: L-chart order of the hull, preserved by the full-language match, read through chart_ltL.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_L_colimit_data"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": 14,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Copy of kap_strictMono with chartLtLM_emb and sd.chart_ltL (about 30 lines).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
+  },
+  {
    "id": "infra_83_labFun_natural",
    "label": "Lemma 8.3 proof: labels are natural under E(f): labFun a (E(f) ∘ x) = E(f) (labFun a x)",
    "section": 8,
@@ -14104,7 +14271,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_83_lemma_8_3_single",
@@ -14233,7 +14400,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_83_list_realizations",
@@ -17802,7 +17969,7 @@
    "label": "Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "OPEN. Paper (Lemma 8.3, Bounded horizontal arity): extend the partial matches to embeddings of the entire orders J_H, W_H into the sample orders by saturation (recursion of <= lambda steps); the host-order embedding identifies u with u* and embeds X_H into X; the images of u* under the lambda selected actual retractions belong to the embedded X_H because their positions were included in the partial matching. Inputs: sample (stage 0), piece (stage 1), hull match (stage 2), PieceSupport83 (arity). Proof route: Y_u -> Y_I = F(Z_H) through a support set (infra_83_FZ_piece_for_list), positions of d s and r_i(d s) read off the hull match, infra_83_square_extension, infra_83_gY_strong_of_FZ, infra_83_hull_image_closed, X_H = F(J_H) from ColimitData83. Likely needs Template83Data to expose the chart clauses theta/rho of the colors and a Type-level ColimitData83.",
    "path": "main",
@@ -17825,10 +17992,14 @@
     "infra_83_L_colimit_data",
     "infra_83_XH_colimit_data",
     "infra_83_XH_sort",
+    "infra_83_X_to_L_chart",
     "infra_83_chart_sub_of_points",
     "infra_83_eX_bijective",
     "infra_83_gY_strong_of_FZ",
     "infra_83_hull_image_closed",
+    "infra_83_kapL_X",
+    "infra_83_kapL_compat",
+    "infra_83_kapL_strictMono",
     "infra_83_mark_clause",
     "infra_83_marked_of_piece_arrows",
     "infra_83_order_extend_linear",
@@ -17848,7 +18019,12 @@
     "infra_83_stage3e_Y_link",
     "infra_83_toA_arrow"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_X_to_L_chart",
+    "infra_83_kapL_X",
+    "infra_83_kapL_compat",
+    "infra_83_kapL_strictMono"
+   ],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -17861,7 +18037,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_83_stage3b_X_part",
@@ -18786,7 +18962,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_84_U_tests_single",
@@ -19132,7 +19308,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -19269,7 +19445,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_84_layout_testing_single_presented",
@@ -19685,7 +19861,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -20050,7 +20226,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_9_cube_scheme",
@@ -20406,7 +20582,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 20
   },
   {
    "id": "lemma_10_4",
@@ -20451,7 +20627,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 22
   },
   {
    "id": "lemma_10_8",
@@ -20500,7 +20676,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 26
   },
   {
    "id": "lemma_11_2",
@@ -20622,7 +20798,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 37
   },
   {
    "id": "lemma_12_5",
@@ -20667,7 +20843,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 38
   },
   {
    "id": "lemma_12_6",
@@ -20712,7 +20888,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 39
   },
   {
    "id": "lemma_13_2",
@@ -20839,7 +21015,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 40
   },
   {
    "id": "lemma_2_1",
@@ -21800,7 +21976,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "lemma_8_3",
@@ -21850,7 +22026,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "lemma_8_4",
@@ -21897,7 +22073,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "lemma_8_5",
@@ -21945,7 +22121,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "lemma_9_5",
@@ -22015,7 +22191,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 18
   },
   {
    "id": "proposition_10_2",
@@ -22060,7 +22236,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 21
   },
   {
    "id": "proposition_10_6",
@@ -22109,7 +22285,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 24
   },
   {
    "id": "proposition_10_7",
@@ -22154,7 +22330,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 25
   },
   {
    "id": "proposition_11_6",
@@ -22202,7 +22378,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 29
   },
   {
    "id": "proposition_11_7",
@@ -22247,7 +22423,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 30
   },
   {
    "id": "proposition_13_1",
@@ -22664,7 +22840,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 6,
+   "column": 8,
    "difficulty": {
     "score": 12,
     "tier": "T1",
@@ -22873,7 +23049,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 14
   },
   {
    "id": "splitRealize_map",
@@ -22973,7 +23149,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 23
   },
   {
    "id": "theorem_10_9",
@@ -23018,7 +23194,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 27
   },
   {
    "id": "theorem_11_9",
@@ -23064,7 +23240,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 35
   },
   {
    "id": "theorem_12_2",
@@ -23109,7 +23285,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 36
   },
   {
    "id": "theorem_13_5",
@@ -23181,7 +23357,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 41
   },
   {
    "id": "theorem_14_5",
@@ -23224,7 +23400,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 43
   },
   {
    "id": "theorem_1_2",
@@ -23268,7 +23444,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 44
   },
   {
    "id": "theorem_1_3",
@@ -23311,7 +23487,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 44
   },
   {
    "id": "theorem_2_6",
@@ -23603,7 +23779,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "theorem_9_3",
@@ -23654,7 +23830,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 16
   },
   {
    "id": "theorem_9_6",
@@ -23700,7 +23876,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 17
   },
   {
    "id": "theorem_9_8",
@@ -23745,7 +23921,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 19
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -29582,6 +29758,51 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_L_colimit_data",
+   "to": "infra_83_X_to_L_chart",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XH_colimit_data",
+   "to": "infra_83_X_to_L_chart",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_L_colimit_data",
+   "to": "infra_83_kapL_strictMono",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_L_colimit_data",
+   "to": "infra_83_kapL_compat",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_X_to_L_chart",
+   "to": "infra_83_kapL_X",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_X_to_L_chart",
+   "to": "infra_83_stage3_matched_piece",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_kapL_strictMono",
+   "to": "infra_83_stage3_matched_piece",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_kapL_compat",
+   "to": "infra_83_stage3_matched_piece",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_kapL_X",
+   "to": "infra_83_stage3_matched_piece",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -29713,7 +29934,7 @@
   }
  ],
  "frontier": [
-  "infra_83_stage3_matched_piece"
+  "infra_83_X_to_L_chart"
  ],
- "columnCount": 42
+ "columnCount": 44
 }
