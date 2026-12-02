@@ -843,16 +843,19 @@ theorem infra_83_stage3j_joint [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #
   exact ⟨yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x), hullVal_yHull83 P Pr T.hc T.hcoh T.hY _ _,
     Stage2Data83.match_val T sd s2 e0 he0 ⟨s, hs⟩ hq x⟩
 
-/-- **(3f.15a) `Y_H ⊆ L_H`: the hull map `Y_k → L_k` is a natural family of strong embeddings (open).**
+/-- **(3f.15a) `Y_H ⊆ L_H`: the hull map `Y_k → L_k` is a natural family of strong embeddings (proved).**
 Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", "Proposition 6.15 ... puts `Y` over `X` into `L`".
 The `Y`-piece `Y_k` is the sublanguage hull of the `Y`-coordinates, the `L`-piece `L_k` the full-language
 hull (`yHull83`: the `Y`-hull element read in the `L`-hull); `yHull83` is a `τ`-embedding natural in `k`
 (`yHull83_map`), and strong because `Y_k` and `L_k` both embed strongly in the common
-`F(J⁺)` of the `S2` witness (`hY`, `hL`, `YSampleLike`, `LSampleLike`) and `K` is coherent. -/
+`F(J⁺)` of the `S2` witness (`hY`, `hL`, `YSampleLike`, `LSampleLike`) and `K` is coherent (this is `Hull83.subLangChain`: the sublanguage hull into the `L`-hull of the `Y`-coordinates, then
+into the full `L`-hull, strong by `HullStrong`/`SubHullStrong` and natural by `subBundle_tp`). -/
 theorem infra_83_YL_hom :
     ∃ ηYL : EM83.PiecesHom (yPieces83 P Pr T.hc T.hcoh T.hY) (LPieces83 P Pr T.hc T.hcoh T.hL),
-      ∀ k z, ηYL.app k z = yHull83 P Pr T.hc T.hcoh T.hY k z := by
-  sorry
+      ∀ k z, ηYL.app k z = yHull83 P Pr T.hc T.hcoh T.hY k z :=
+  ⟨Hull83.subLangChain (psiM P.E Pr.n)
+      ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) T.hc T.hcoh
+      (fun i : Fin 2 => i.castSucc) T.hY T.hL, fun k z => rfl⟩
 
 /-- **(3f.15b) The `X`-piece in `L_k` through the chart embedding (proved).** `X_H = F(J_H) ⊆ L_H =
 F(J_H + W_H)`: the `L`-chart image of the `L`-hull element of `η_k x` is `F(ι_k)` of the `X`-chart image

@@ -1725,7 +1725,6 @@
   ],
   "infra_83_YL_hom": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3595,7 +3594,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:29:35Z",
+ "generated": "2026-12-02T21:31:21Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
