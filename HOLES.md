@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T23:28:23Z  
-**`sorry` tokens in `AEC/`:** 59 · 13 open · 59 blocked · 859 done + 22 provisional · 0 retired · 953 nodes.
+**Updated:** 2026-12-02T23:43:35Z  
+**`sorry` tokens in `AEC/`:** 58 · 13 open · 58 blocked · 861 done + 22 provisional · 0 retired · 954 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -30,7 +30,7 @@ _None._
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
-| `general_levelClosure` | goal | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
+| `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -55,19 +55,19 @@ _None._
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
 | blocked | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `proposition_9_1` |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
-| blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_levelClosure`, `general_proposition_6_15` |
-| blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16`, `general_levelClosure` |
-| blocked | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` | `general_levelClosure`, `general_theorem_7_9` |
-| blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11`, `general_levelClosure` |
-| blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17`, `general_levelClosure` |
-| blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_levelClosure`, `general_proposition_7_5` |
-| open | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_proposition_6_15` | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` | `general_levelClosure` |
-| blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2`, `general_levelClosure` |
-| blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_levelClosure`, `general_proposition_7_3` |
-| blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_levelClosure`, `general_proposition_7_3` |
-| blocked | `general_theorem_7_13` | general Thm 7.13 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_12`, `general_levelClosure` |
-| blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17`, `general_levelClosure`, `general_proposition_7_8` |
+| blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_6_15` |
+| blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16` |
+| blocked | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` | `general_theorem_7_9` |
+| blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
+| blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
+| blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
+| done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
+| open | `general_proposition_6_15` | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` |  |
+| blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2` |
+| blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_3` |
+| blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_proposition_7_3` |
+| blocked | `general_theorem_7_13` | general Thm 7.13 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_12` |
+| blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17`, `general_proposition_7_8` |
 | blocked | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` | `theorem_9_8` |
 | blocked | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` | `proposition_10_2` |
 | blocked | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `fid_108_clause3`, `proposition_10_7`, `proposition_5_7` |
@@ -262,7 +262,7 @@ _None._
 | provisional | `corollary_6_16` | goal | Cor 6.16 | `proposition_6_15` |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | open | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_corollary_6_16`, `general_lemma_6_17`, `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_2`, `general_lemma_7_6`, `general_levelClosure`, `general_proposition_6_15`, `general_proposition_7_3`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
+| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_corollary_6_16`, `general_lemma_6_17`, `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_2`, `general_lemma_7_6`, `general_proposition_6_15`, `general_proposition_7_3`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -627,25 +627,26 @@ _None._
 | done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |
 | open | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
-| blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_levelClosure`, `general_proposition_6_15` |
-| blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16`, `general_levelClosure` |
-| blocked | `general_lemma_7_11` | goal | general Lemma 7.11 | `general_levelClosure`, `general_theorem_7_9` |
-| blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11`, `general_levelClosure` |
-| blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17`, `general_levelClosure` |
-| blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_levelClosure`, `general_proposition_7_5` |
-| open | `general_levelClosure` | goal | general level closure |  |
-| blocked | `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) | `general_levelClosure` |
-| blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2`, `general_levelClosure` |
-| blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_levelClosure`, `general_proposition_7_3` |
-| blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6`, `general_levelClosure`, `general_proposition_7_3` |
-| blocked | `general_theorem_7_13` | goal | general Thm 7.13 | `general_lemma_7_12`, `general_levelClosure` |
-| blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_lemma_6_17`, `general_levelClosure`, `general_proposition_7_8` |
+| blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_proposition_6_15` |
+| blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16` |
+| blocked | `general_lemma_7_11` | goal | general Lemma 7.11 | `general_theorem_7_9` |
+| blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11` |
+| blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
+| blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
+| done | `general_levelClosure` | goal | general level closure |  |
+| open | `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) |  |
+| blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2` |
+| blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_proposition_7_3` |
+| blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6`, `general_proposition_7_3` |
+| blocked | `general_theorem_7_13` | goal | general Thm 7.13 | `general_lemma_7_12` |
+| blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_lemma_6_17`, `general_proposition_7_8` |
 | done | `infra_72_ext_align_mixed` | infra | Lemma 7.2 mixed, step (b): hExt alignment across levels |  |
 | done | `infra_72_level_hull` | infra | Level-nu hull between A and B containing a small list |  |
 | done | `infra_72_marginal_over_A_mixed` | infra | Lemma 7.2 mixed, step (a): same u-marginal over A |  |
 | done | `infra_72_tiedFreeMixed_of_sameGalois` | infra | Lemma 7.2 mixed, step (d): mixed tied freeness transfers along equal types over B |  |
 | done | `infra_72_tiedFree_restrict_factor` | infra | Mixed tied freeness restricts to a level-nu factor A -> B0 -> B |  |
 | done | `infra_72_tied_of_isolated_mixed` | infra | Lemma 7.2 mixed tied step (mixed infra_73_tied_of_isolated), bounds at nu only |  |
+| done | `infra_78_closedTowerT_sup_mem` | infra | closure tower inside eligible subclass T |  |
 | done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
 | done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
 | done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |

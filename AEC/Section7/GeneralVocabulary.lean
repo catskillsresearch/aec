@@ -27,30 +27,28 @@ noncomputable section
 
 variable {K : AbstractElementaryClass.{u}}
 
+/-- **The closure tail.** Members of the eligible subclass `T` (Convention 5.3) closed at every
+infinite `σ` below them (`infra_73_tailSet P σ`: profile-recursion closed at `σ` and above `h(σ)`),
+and limits of members of `T`: the refined subclass of the second paragraph of Convention 5.3
+(abstraction of `infra_78_closedTail P`). -/
+def closureTail (P : SingleModelData K) (T : Set Cardinal.{u}) : Set Cardinal.{u} :=
+  {μ | μ ∈ T ∧ (∀ σ, ℵ₀ ≤ σ → σ < μ → μ ∈ infra_73_tailSet P σ) ∧
+    ∀ θ, θ < μ → ∃ ℓ, ℓ ∈ T ∧ θ < ℓ ∧ ℓ < μ}
+
 /-- **Level-closure abstraction.** The paper's "sufficiently closed eligible level" is relative to the
 stable-diagram function `D` of Proposition 4.2, the placed-testing bound `g` of Proposition 4.8 and the
-order presentation of Theorem 2.6 (all properties of `K`; in the single-model package they are the
-fields of `SingleModelData`). A level closure for the working scheme `W` is such data `P`
-(`SingleModelData K`, used only through `D`, `g`, `E`, tester) whose closure points contain every
-eligible level of `W` (Convention 5.3), with unboundedly many eligible levels closed at each infinite
-`σ` (`infra_73_tailSet P σ`: profile-recursion closed at `σ` and above `h(σ)`). -/
-structure LevelClosure {S : SystemShape.{u}} (W : WorkingScheme K S) where
+order presentation of Theorem 2.6 (properties of `K`; in the single-model package they are the fields
+of `SingleModelData`, used here only through those fields). Given the eligible subclass `T` of
+Convention 5.3, a level closure is such data `P` together with the unboundedness of the refined
+subclass `closureTail P T` inside `T`. -/
+structure LevelClosure {S : SystemShape.{u}} (W : WorkingScheme K S) (T : Set Cardinal.{u}) where
   P : SingleModelData K
-  eligible_sub : W.eligible ⊆ P.eligible
-  closed_tail : ∀ σ, ℵ₀ ≤ σ → ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ W.eligible ∧
-    μ ∈ infra_73_tailSet P σ
+  tail_unbounded : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ closureTail P T
 
-/-- The eligible levels of `W` closed at `σ`. -/
-def LevelClosure.closed {S : SystemShape.{u}} {W : WorkingScheme K S} (C : LevelClosure W)
-    (σ : Cardinal.{u}) : Set Cardinal.{u} :=
-  {μ | μ ∈ W.eligible ∧ μ ∈ infra_73_tailSet C.P σ}
-
-/-- The closure tail: eligible levels of `W` closed at every infinite `σ` below them, and limits of
-eligible levels (the abstraction of `infra_78_closedTail P`). -/
-def LevelClosure.tail {S : SystemShape.{u}} {W : WorkingScheme K S} (C : LevelClosure W) :
-    Set Cardinal.{u} :=
-  {μ | μ ∈ W.eligible ∧ (∀ σ, ℵ₀ ≤ σ → σ < μ → μ ∈ infra_73_tailSet C.P σ) ∧
-    ∀ θ, θ < μ → ∃ ℓ, ℓ ∈ W.eligible ∧ θ < ℓ ∧ ℓ < μ}
+/-- The closure tail of a level closure. -/
+def LevelClosure.tail {S : SystemShape.{u}} {W : WorkingScheme K S} {T : Set Cardinal.{u}}
+    (C : LevelClosure W T) : Set Cardinal.{u} :=
+  closureTail C.P T
 
 /-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
 def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
@@ -260,7 +258,7 @@ structure SameLevelChain {S : SystemShape.{u}} (W : WorkingScheme K S) {μ : Car
 
 /-- **Definition 7.7 (continuity, tied), general scheme.** As `SatisfiesContinuityTied`, with the
 closure tail of the level closure `C`. -/
-def SatisfiesContinuityTied {S : SystemShape.{u}} {W : WorkingScheme K S} (C : LevelClosure W)
+def SatisfiesContinuityTied {S : SystemShape.{u}} {W : WorkingScheme K S} {T5 : Set Cardinal.{u}} (C : LevelClosure W T5)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
     (p : TupleOver K S W hμ A) : Prop :=
   ∃ T, ∃ hT : Tail W.eligible T, T ⊆ C.tail ∧ ∀ μ' (hμ' : μ' ∈ T), μ ≤ μ' →

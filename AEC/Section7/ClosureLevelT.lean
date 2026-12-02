@@ -1,0 +1,165 @@
+module
+
+public import AEC.Section7.ClosureLevel
+public import AEC.Section7.GeneralVocabulary
+public import AEC.Section5.EligibleSubclass
+
+@[expose] public section
+
+/-!
+# The closure tower inside an eligible subclass (`general_levelClosure`, cycle 102)
+
+The paper's second paragraph of Convention 5.3: "For a fixed definable bound function, choose
+successive members of T beyond all its values on the ordinals below the previous member, and take
+their countable supremum. This gives arbitrarily large members of T strictly closed under that
+bound." This is `infra_78_closedTower` (`ClosureLevel.lean`) with the successive members chosen in
+`T` (an unbounded, countably-sup-closed class) instead of the next eligible level of `P`.
+-/
+
+universe u
+
+open Cardinal
+
+namespace AEC
+
+variable {K : AbstractElementaryClass.{u}}
+
+/-- The `ω`-tower of the closure level. -/
+noncomputable def infra_78_closedTowerT (P : SingleModelData K) (T : Set Cardinal.{u})
+    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) :
+    ℕ → Cardinal.{u}
+  | 0 => Classical.choose (hunb (max κ (Order.succ (max (ls K) ℵ₀))))
+  | n + 1 =>
+      let prev := infra_78_closedTowerT P T hunb κ n
+      Classical.choose (hunb (Order.succ (max
+        (max ((2 : Cardinal.{u}) ^ prev ⊔ closureBound P.D.t P.g prev)
+          (infra_69_pad_recursion prev (max (ls K) ℵ₀) prev (Order.succ prev).ord))
+        (max (infra_78_hBound P prev) (ls K)))))
+
+theorem infra_78_closedTowerT_mem (P : SingleModelData K) (T : Set Cardinal.{u})
+    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) (n : ℕ) :
+    infra_78_closedTowerT P T hunb κ n ∈ T := by
+  cases n with
+  | zero => exact (Classical.choose_spec (hunb _)).2
+  | succ n => exact (Classical.choose_spec (hunb _)).2
+
+theorem infra_78_closedTowerT_zero_ge (P : SingleModelData K) (T : Set Cardinal.{u})
+    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) :
+    max κ (Order.succ (max (ls K) ℵ₀)) ≤ infra_78_closedTowerT P T hunb κ 0 :=
+  (Classical.choose_spec (hunb _)).1
+
+
+theorem infra_78_closedTowerT_succ_gt (P : SingleModelData K) (T : Set Cardinal.{u})
+    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) (n : ℕ) :
+    max (max ((2 : Cardinal.{u}) ^ infra_78_closedTowerT P T hunb κ n ⊔
+        closureBound P.D.t P.g (infra_78_closedTowerT P T hunb κ n))
+      (infra_69_pad_recursion (infra_78_closedTowerT P T hunb κ n) (max (ls K) ℵ₀)
+        (infra_78_closedTowerT P T hunb κ n) (Order.succ (infra_78_closedTowerT P T hunb κ n)).ord))
+      (max (infra_78_hBound P (infra_78_closedTowerT P T hunb κ n))
+        (ls K)) <
+      infra_78_closedTowerT P T hunb κ (n + 1) :=
+  Order.succ_le_iff.mp (Classical.choose_spec (hunb _)).1
+
+theorem infra_78_closedTowerT_strictMono (P : SingleModelData K) (T : Set Cardinal.{u})
+    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) :
+    StrictMono (infra_78_closedTowerT P T hunb κ) := by
+  refine strictMono_nat_of_lt_succ fun n => ?_
+  refine ((cantor _).trans_le ?_).trans (infra_78_closedTowerT_succ_gt P T hunb κ n)
+  exact le_sup_left.trans ((le_max_left _ _).trans (le_max_left _ _))
+
+theorem infra_78_closedTowerT_le_iSup (P : SingleModelData K) (T : Set Cardinal.{u})
+    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) (n : ℕ) :
+    infra_78_closedTowerT P T hunb κ n ≤ ⨆ n, infra_78_closedTowerT P T hunb κ n :=
+  le_ciSup (f := infra_78_closedTowerT P T hunb κ) bddAbove_of_small n
+
+/-- **The supremum of the closure tower lies in both closure tails (proved).** The tower step
+dominates the `infra_615_tower` step (it contains `2^x ⊔ closureBound t g x` and the profile
+recursion at `x`), so the same supremum is in `infra_78_closedTail P` and in
+`infra_615_closed P`: no closure of either set under `ω`-suprema is assumed. -/
+theorem infra_78_closedTowerT_sup_mem (P : SingleModelData K) (T : Set Cardinal.{u})
+    (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (hsup : CountablySupClosed T)
+    (κ : Cardinal.{u}) :
+    κ ≤ (⨆ n, infra_78_closedTowerT P T hunb κ n) ∧
+      (⨆ n, infra_78_closedTowerT P T hunb κ n) ∈ General.closureTail P T := by
+  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let t := P.D.t
+  let g := P.g
+  let tower := infra_78_closedTowerT P T hunb κ
+  let μ : Cardinal.{u} := ⨆ n, tower n
+  have hle : ∀ n, tower n ≤ μ := infra_78_closedTowerT_le_iSup P T hunb κ
+  have h0' : max κ (Order.succ (max (ls K) ℵ₀)) ≤ μ :=
+    (infra_78_closedTowerT_zero_ge P T hunb κ).trans (hle 0)
+  have hgt := infra_78_closedTowerT_succ_gt P T hunb κ
+  have hμge : κ ≤ μ := le_trans (le_max_left _ _) h0'
+  have hinf : ℵ₀ ≤ μ :=
+    le_trans (le_max_right (ls K) ℵ₀)
+      (le_trans (le_of_lt (Order.lt_succ (max (ls K) ℵ₀)))
+        (le_trans (le_max_right κ _) h0'))
+  have hbelow : ∀ x, x < μ → ∃ n, x < tower n := fun x hx =>
+    (lt_ciSup_iff' (f := tower) bddAbove_of_small).mp hx
+  have hSL : μ.IsStrongLimit := by
+    refine ⟨(aleph0_pos.trans_le hinf).ne', fun x hx => ?_⟩
+    obtain ⟨n, hn⟩ := hbelow x hx
+    have h2 : (2 : Cardinal.{u}) ^ tower n < tower (n + 1) :=
+      lt_of_le_of_lt (le_sup_left.trans ((le_max_left _ _).trans (le_max_left _ _))) (hgt n)
+    exact (power_le_power_left two_ne_zero (le_of_lt hn)).trans_lt (h2.trans_le (hle (n + 1)))
+  have hcof : Ordinal.cof μ.ord = ℵ₀ := by
+    rw [Ordinal.iSup_ord]
+    exact cof_iSup_nat_of_strictMono (fun n => (tower n).ord)
+      fun i j hij => ord_lt_ord.mpr (infra_78_closedTowerT_strictMono P T hunb κ hij)
+  have hworking : IsWorkingLevel μ := ⟨hinf, hSL, hcof⟩
+  have hclosedFun : IsClosurePoint {t, g} μ := by
+    refine ⟨hworking, fun u hu => ⟨fun θ _ hθμ => ?_⟩⟩
+    obtain ⟨n, hn⟩ := hbelow θ hθμ
+    have hbound : t θ ⊔ g θ ≤ closureBound t g (tower n) := le_closureBound t g (le_of_lt hn)
+    have hstep : closureBound t g (tower n) < μ :=
+      ((le_sup_right.trans ((le_max_left _ _).trans (le_max_left _ _))).trans_lt
+        (hgt n)).trans_le (hle (n + 1))
+    rcases Set.mem_insert_iff.mp hu with rfl | hu
+    · exact (le_sup_left.trans hbound).trans_lt hstep
+    · rw [Set.mem_singleton_iff] at hu
+      subst hu
+      exact (le_sup_right.trans hbound).trans_lt hstep
+  have hls : ls K < μ := by
+    refine (Order.lt_succ (ls K)).trans_le ?_
+    refine le_trans ?_ h0'
+    exact le_trans (Order.succ_le_succ (le_max_left (ls K) ℵ₀)) (le_max_right κ _)
+  have hel : μ ∈ P.eligible := ⟨hclosedFun, hls⟩
+  have hrec : ∀ σ, ℵ₀ ≤ σ → σ < μ → ∀ β₀, β₀ < μ →
+      infra_69_pad_recursion_closed σ b β₀ μ := by
+    intro σ hσinf hσμ β₀ hβ
+    obtain ⟨nσ, hnσ⟩ := hbelow σ hσμ
+    obtain ⟨nβ, hnβ⟩ := hbelow β₀ hβ
+    let N := max nσ nβ
+    have hσN : σ ≤ tower N :=
+      (le_of_lt hnσ).trans ((infra_78_closedTowerT_strictMono P T hunb κ).monotone (le_max_left nσ nβ))
+    have hβN : β₀ ≤ tower N :=
+      (le_of_lt hnβ).trans ((infra_78_closedTowerT_strictMono P T hunb κ).monotone (le_max_right nσ nβ))
+    have hord : (Order.succ σ).ord ≤ (Order.succ (tower N)).ord :=
+      ord_le_ord.mpr (Order.succ_le_succ hσN)
+    have hle' : infra_69_pad_recursion σ b β₀ (Order.succ σ).ord ≤
+        infra_69_pad_recursion (tower N) b (tower N) (Order.succ (tower N)).ord := by
+      refine le_trans (infra_615_pad_mono_arg hσN _) ?_
+      refine le_trans (infra_69_pad_recursion_mono_start hβN _) ?_
+      exact infra_69_pad_recursion_mono _ _ _ hord
+    exact hle'.trans_lt (((le_max_right _ _).trans (le_max_left _ _)).trans_lt
+      ((hgt N).trans_le (hle (N + 1))))
+  have hμT : μ ∈ T :=
+    hsup.sup tower (infra_78_closedTowerT_mem P T hunb κ)
+      (infra_78_closedTowerT_strictMono P T hunb κ)
+  refine ⟨hμge, hμT, ?_, ?_⟩
+  · intro σ hσ hσμ
+    refine ⟨⟨hel, fun β₀ hβ => hrec σ hσ hσμ β₀ hβ⟩, ?_⟩
+    obtain ⟨n, hn⟩ := hbelow σ hσμ
+    have hh : infra_73_h P σ < tower (n + 1) :=
+      ((infra_78_le_hBound P hn.le).trans ((le_max_left _ _).trans (le_max_right _ _))).trans_lt
+        (hgt n)
+    have hσ1 : σ < tower (n + 1) := hn.trans (infra_78_closedTowerT_strictMono P T hunb κ (Nat.lt_succ_self n))
+    have hmax : max σ (infra_73_h P σ) < μ := (max_lt hσ1 hh).trans_le (hle (n + 1))
+    exact Order.succ_le_of_lt hmax
+  · intro θ hθ
+    obtain ⟨n, hn⟩ := hbelow θ hθ
+    exact ⟨tower n, infra_78_closedTowerT_mem P T hunb κ n, hn,
+      (infra_78_closedTowerT_strictMono P T hunb κ (Nat.lt_succ_self n)).trans_le (hle (n + 1))⟩
+
+end AEC

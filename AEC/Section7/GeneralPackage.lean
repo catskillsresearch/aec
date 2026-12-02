@@ -4,6 +4,8 @@ public import AEC.Section5.PackageClauses
 public import AEC.Section7.Results
 public import AEC.Section6.DescentRetractionTied
 public import AEC.Section7.GeneralVocabulary
+public import AEC.Section7.ClosureLevelT
+public import AEC.Section5.EligibleSubclass
 
 @[expose] public section
 
@@ -39,27 +41,45 @@ namespace AEC
 
 variable {K : AbstractElementaryClass.{u}}
 
-/-- The level closure of the Prop 5.6 scheme: the data `P` itself, with the eligible levels closed at
-`σ` being `infra_73_tailSet P σ` (so `(levelClosure_single P).tail = infra_78_closedTail P`). -/
-def levelClosure_single (P : SingleModelData K) : General.LevelClosure P.scheme where
+/-- The level closure of the Prop 5.6 scheme, for the eligible subclass `T = P.eligible`: the data `P`
+itself, with the closure tail `infra_78_closedTail P` (`levelClosure_single_tail`). -/
+def levelClosure_single (P : SingleModelData K) : General.LevelClosure P.scheme P.eligible where
   P := P
-  eligible_sub := fun _ h => h
-  closed_tail := fun σ hσ κ => by
-    obtain ⟨μ, hle, hμ⟩ := (infra_73_tail P σ hσ).2 κ
-    exact ⟨μ, hle, (infra_73_tail P σ hσ).1 hμ, hμ⟩
+  tail_unbounded := fun κ =>
+    ⟨_, (infra_78_closedTower_sup_mem P κ).1, (infra_78_closedTower_sup_mem P κ).2.1⟩
 
 /-- The closure tail of `levelClosure_single` is the Prop 7.8 closure tail. -/
 theorem levelClosure_single_tail (P : SingleModelData K) :
     (levelClosure_single P).tail = infra_78_closedTail P := rfl
 
-/-- **Level closure for every working package.** A working scheme satisfying Definition 5.2 carries a
-level closure. (Paper: "sufficiently closed eligible levels" of Sections 6-7; the stable-diagram
-function `D` of Proposition 4.2 and the placed-testing bound `g` of Proposition 4.8 exist for `K`
-alone, and the closure points of `{D.t, g}` among the eligible levels of `W`, with the profile
-recursion of Lemma 6.9, are a tail by the eligible-subclass hypothesis of Convention 5.3.) -/
-theorem general_levelClosure {S : SystemShape.{u}} (W : WorkingScheme K S)
-    (hW : IsWorkingPackage W) : Nonempty (General.LevelClosure W) := by
-  sorry
+/-- The K-level data of Proposition 4.2 (stable diagram `D`), Theorem 2.6 (order presentation `E`) and
+Proposition 4.8 (placed-testing bound `g`) for a class categorical in unboundedly many cardinals, as
+in the proof of Proposition 5.6. -/
+noncomputable def singleModelData_of_categorical (K : AbstractElementaryClass.{u})
+    [CategoricalUnbounded K] : SingleModelData K :=
+  let D : StableDiagram K := Classical.choice (proposition_4_2 K)
+  let hEx := exists_orderPresentation_of_categoricalUnbounded K
+  let E : OrderPresentation K := Classical.choose hEx
+  let hE := (Classical.choose_spec hEx).1
+  let hg := exists_placedTester E D
+  ⟨D, Classical.choose hg, E, hE, (Classical.choose_spec hg).2.2⟩
+
+/-- **Level closure from Convention 5.3 (`general_levelClosure`).** Paper (Section 7 preamble): "We
+retain the eligible-subclass hypothesis of Convention 5.3; every larger auxiliary sufficiently closed
+level below is chosen in its unbounded refined subclass." Convention 5.3: "The input eligible class S
+must contain a fixed definable unbounded subclass T closed under suprema of strictly increasing
+countable sequences. ... For a fixed definable bound function, choose successive members of T beyond
+all its values on the ordinals below the previous member, and take their countable supremum. This
+gives arbitrarily large members of T strictly closed under that bound. ... For a limit-point
+refinement ... use {µ ∈ T: sup(T ∩ µ) = µ > 0}." Proof: the K-level data `D, g, E`
+(`singleModelData_of_categorical`) and the tower of `infra_78_closedTowerT_sup_mem`, whose successive
+members are chosen in `T`. No claim that all eligible levels are closure points is made. -/
+theorem general_levelClosure [CategoricalUnbounded K] {S : SystemShape.{u}} (W : WorkingScheme K S)
+    (_hW : IsWorkingPackage W) (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    Nonempty (General.LevelClosure W T5) :=
+  ⟨⟨singleModelData_of_categorical K, fun κ =>
+    ⟨_, (infra_78_closedTowerT_sup_mem (singleModelData_of_categorical K) T5 hT5.2.1 hT5.2.2 κ).1,
+      (infra_78_closedTowerT_sup_mem (singleModelData_of_categorical K) T5 hT5.2.1 hT5.2.2 κ).2⟩⟩⟩
 
 /-- **General-scheme port (`fid_67_general_package`).** **Proposition 6.15** (Universality of a fresh strip), `G = F = P.E`.  At a closed level, put
 `A = P.E(J)` and insert into `J` an arbitrary fresh convex strip of size `μ` with countably many
@@ -67,7 +87,8 @@ disjoint convex substrips of size `μ`; call the result `A⁺ = P.E(J⁺)`.  The
 same-level extension of `A` embeds strongly into `A⁺` over `A`.  The terminal specialization
 is `infra_615_terminal`, not this theorem. -/
 theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
-    (hW : IsWorkingPackage W) :
+    (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J : Type u) [LinearOrder J] [Nonempty J],
         #J = μ →
@@ -89,7 +110,8 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
 level, such that each element of `A` is moved only finitely often. `A` is presented on
 `lvlOrder μ ×ₗ (ℕ ×ₗ lvlOrder μ)`; each nonzero block is the fresh middle strip of
 Proposition 6.15, and the exhaustion is postcomposed back onto `A`. -/
-theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
         (incl : SystemArrow K S
@@ -112,7 +134,8 @@ mixed sequence-move into `A'`, the actual type over `A` answers with the type ov
 (the untied `IsFreeLift` is vacuous, `AEC/Audit/FreeFromVacuous.lean`; the old wrapper is
 `lemma_6_17_untied`). Packaging as in Section 6: a tail of closed levels (`infra_615_closed`:
 recursion-closed at every `σ` below the level). Proof: `infra_617_tied_from_retractions`. -/
-theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
         (A : W.Object μ (Tail.mem hT hμ)) (U : W.Object μ (Tail.mem hT hμ))
@@ -158,6 +181,7 @@ through restrictions / Prop 7.3 “extension of `q`”).
 
 Full `IsRelativelyIsolated qB` over `B` needs a tied-free `u`-marginal; see `lemma_7_2_tied`. -/
 theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
@@ -202,6 +226,7 @@ in `AltTwoTied.lean` (`infra_73_alt2_tied`), and the uniform form
 `proposition_7_3_uniform_of_block` is proved there from `Infra73BlockRestriction`
 (open board tip `infra_73_block_restriction`). -/
 theorem general_proposition_7_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
@@ -237,6 +262,7 @@ and freeness, actual coupling `x.ν = µ`, closure at `infra_75_wide P σ`). The
 are the "prescribed bounded tuple match" riders of clauses 1 and 2 (`AllDominated.append`). The
 `SingleModelData` packaging is `fid_67_general_package`. -/
 theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -317,6 +343,7 @@ identification is the amalgam of the shared `u`-marginal. The English form for a
 isolating fragment `W ⊆ B` along a tied-free lift is `lemma_7_6_tied`
 (`AEC/Section7/TiedDescent.lean`). -/
 theorem general_lemma_7_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
@@ -356,7 +383,8 @@ bounded mark b satisfying Definition 7.7, with |b| ≤ θ") is the second conjun
 and cross-level Galois transitivity (`infra_612_galois_trans_cross_level_right_base`).
 Finite-mark continuity (Def 7.7) is `infra_78_finite_continuity`. -/
 theorem general_proposition_7_8 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (Cl : General.LevelClosure W) :
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
         (p : TupleOver K S W (Tail.mem hT hμ) X) (θ : Cardinal.{u}),
@@ -405,7 +433,8 @@ Split (`AEC/Section7/Theorem79.lean`): `infra_79_existence_statement` (open),
 `infra_79_tail` (proved, cycle 71); `infra_79_retraction_pair` (proved, cycle 72,
 `AEC/Section7/RetractionPair.lean`). Sorry-free since cycle 72. -/
 theorem general_theorem_7_9 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (Cl : General.LevelClosure W) :
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
         (p : TupleOver K S W (Tail.mem hT hμ) X),
@@ -476,7 +505,8 @@ proved; cycle 80: tail closed at `infra_75_wide P ℵ₀`) reduces it to
 `tp(bᵢ/Mᵢ)` over `Mᵢ` (`infra_711_succ_product`, proved cycle 83 from `infra_711_succ_pair`
 (level-joint symmetry and associativity, with `b̄ ⊗ bᵢ` read off the chain's freeness) and
 `infra_711_succ_base_change` (level-joint 6.12 base change)). -/
-theorem general_lemma_7_11 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+theorem general_lemma_7_11 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
         (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
@@ -510,7 +540,8 @@ the whole lemma is assembled by `lemma_7_12_of_marks` (`Lemma712Uniqueness.lean`
 Cycle 89: that reduces to the common object `infra_712u_common`, proved by the packed recursion
 of common objects in `Lemma712Common.lean` (`infra_712u_common_short` for `|δ| ≤ μ`,
 `infra_712u_common_long` for longer lists with at most `μ` nonempty entries). Sorry-free. -/
-theorem general_lemma_7_12 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+theorem general_lemma_7_12 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ)),
         (∀ (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
@@ -542,7 +573,8 @@ The base arrow `f : X → B` in (1b) is assumed `permitted` (a class embedding):
 (3) There is an all-dominated object `Y` over `X + b` realizing it, and `Y` embeds over these data
 into an actual ambient containing the given list. -/
 theorem general_theorem_7_13 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (Cl : General.LevelClosure W) :
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
         (L : TupleList W (Tail.mem hT hμ) X) [LinearOrder L.δ] [L.FiniteEach]

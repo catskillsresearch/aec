@@ -816,6 +816,7 @@
   "bound84_lt",
   "infra_84_layout_amalgam_T",
   "general_levelClosure",
-  "infra_84_strip_into_C"
+  "infra_84_strip_into_C",
+  "infra_78_closedTowerT_sup_mem"
  ]
 }

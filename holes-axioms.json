@@ -126,7 +126,6 @@
   ],
   "general_levelClosure": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1062,6 +1061,11 @@
    "Quot.sound"
   ],
   "infra_78_chain_union_kappa": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78_closedTowerT_sup_mem": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3789,7 +3793,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T23:28:23Z",
+ "generated": "2026-12-02T23:43:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -4001,6 +4005,7 @@
   "infra_78_cardinal_closure": "theorem",
   "infra_78_chain_stage_free": "theorem",
   "infra_78_chain_union_kappa": "theorem",
+  "infra_78_closedTowerT_sup_mem": "theorem",
   "infra_78_code_copies_bounded": "theorem",
   "infra_78_coherent_chain_engine": "theorem",
   "infra_78_copies_persist_at_limits": "theorem",

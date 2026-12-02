@@ -1313,3 +1313,23 @@ used only through those fields) with `W.eligible ⊆ P.eligible` and unboundedly
 `infra_73_tailSet P σ`. Statements 7.8, 7.9, 7.13 take `Cl : LevelClosure W` because Definition 7.7 quantifies over
 `T ⊆ Cl.tail` (cycle-94 ruling). FIDELITY NOTE: existence of such `Cl` for an arbitrary `IsWorkingPackage W`
 (`general_levelClosure`) is Convention 5.3; if it does not follow, that is a paper-fidelity decision.
+
+### fid_67 level closure: the paper's Convention 5.3 (cycle 102, revised)
+Section 7 preamble (aec.tex ~2802): "We use the refinements of the eligible levels required in Section 6. ...
+We retain the eligible-subclass hypothesis of Convention 5.3; every larger auxiliary sufficiently closed level
+below is chosen in its unbounded refined subclass." Section 6 preamble (~2555): "For the supply of unbounded
+refinements and larger auxiliary levels, we use the eligible-subclass hypothesis of Convention 5.3: the input
+class contains a fixed definable unbounded subclass closed under suprema of strictly increasing countable
+sequences. This subclass is used only to supply levels; the bounds below depend on fixed scheme data and bounded
+arities." Convention 5.3 (~2130): "The input eligible class S must contain a fixed definable unbounded subclass T
+closed under suprema of strictly increasing countable sequences. ... arbitrary unboundedness of S does not imply
+it." Second paragraph (~2133): "For a fixed definable bound function, choose successive members of T beyond all
+its values on the ordinals below the previous member, and take their countable supremum. This gives arbitrarily
+large members of T strictly closed under that bound. The intersection with the bound-closure class is still closed
+under strictly increasing countable suprema. A threshold only removes an initial segment. For a limit-point
+refinement ... use {µ ∈ T: sup(T ∩ µ) = µ > 0}; ... Repeat for the finite refinement list, including the finitely
+many bound functions then required."
+Lean: `General.LevelClosure W T5` (data P of D, g, E + unboundedness of `General.closureTail P T5` inside T5);
+`general_levelClosure` takes `hT5 : EligibleSubclass W.eligible T5` (Section5/EligibleSubclass.lean) and
+`[CategoricalUnbounded K]` (Prop 4.2's hypothesis); the tower argument is `infra_78_closedTowerT_sup_mem`
+(ClosureLevelT.lean), proved. All 12 `general_*` statements carry `T5`, `hT5`, and 7.8/7.9/7.13 take `Cl : LevelClosure W T5`.
