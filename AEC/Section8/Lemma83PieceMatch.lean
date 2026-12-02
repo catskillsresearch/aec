@@ -258,32 +258,6 @@ end
 
 section
 variable {K : AbstractElementaryClass.{u}}
-
-/-- **Tuple count from a piece-level count (proved).** If at least `ν` retractions send the whole
-piece `h[Y_u]` into `toA[X']` (the form produced by `infra_83_retained_of_match_ret` with
-`onX = toA`, `onY = h`), then at least `ν` send `h(d)` into `toA[X']` for any tuple `d` of `Y_u`:
-the count clause of `infra_83_marked_of_piece_arrows`. -/
-theorem infra_83_tuple_count_of_piece_count (P : SingleModelData K) {ν l : Cardinal.{u}}
-    {hν : ν ∈ P.eligible} {hl : l ∈ P.eligible}
-    {X' Yu : P.scheme.Object ν hν} {A U : P.scheme.Object l hl}
-    (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hl A))
-    (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem hl U))
-    {ι : Type u} (r : ι → SystemArrow K oneVertexShape (P.scheme.asSystem hl U)
-      (P.scheme.asSystem hl A))
-    {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu))
-    (hcount : ν ≤ #{i : ι // ∀ x, ∃ y, toA.onVertex PUnit.unit y =
-      (r i).onVertex PUnit.unit (h.onVertex PUnit.unit x)}) :
-    ν ≤ #{i : ι // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-      (r i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)} := by
-  refine hcount.trans (Cardinal.mk_subtype_mono fun i hi s => ?_)
-  obtain ⟨v, x⟩ := d s
-  cases v
-  exact hi x
-end
-
-
-section
-variable {K : AbstractElementaryClass.{u}}
 open FirstOrder.Language
 
 /-- **The sample identification is a `τ`-isomorphism (proved).** In a sample-like structure
@@ -595,60 +569,6 @@ theorem infra_83_piece_match_arrows (P : SingleModelData K)
 end
 
 
-section
-variable {K : AbstractElementaryClass.{u}}
-open FirstOrder.Language
-
-set_option maxHeartbeats 1600000 in
-/-- **The count clause of one bounded-list match (proved).** For a piece `X' ≤ Y_u` with scheme
-arrows `toA`, `h` into a ret-sample forming the pair square, an `L₀`-embedding `mY` of `Y_u`
-reading `F ∘ h` with `ret` interpreted by the evaluation `G`, and the sort intersection `hmeet`
-on the piece: at least `ν = |X'|` Cor 6.16 indices send `h(d)` into `toA[X']` for every tuple `d`
-of `Y_u` (`infra_83_retained_of_match_ret` + `infra_83_tuple_count_of_piece_count`). -/
-theorem infra_83_piece_count (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme}
-    {J Jplus : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jplus] [Nonempty Jplus]
-    {M : MarkedPair K oneVertexShape P.scheme Pr}
-    (eX : (P.E.obj J).carrier → ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier)
-    (hsurj : Function.Surjective eX) (emb : J ↪o Jplus)
-    (F : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier → (P.E.obj Jplus).carrier)
-    (hF : ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x)
-    (hFi : Function.Injective (fun z => F (M.incl.onVertex PUnit.unit z)))
-    (R : ApproximateRetraction K oneVertexShape P.scheme M.hμ M.X M.Y M.incl)
-    (code : R.index → (P.E.obj J).carrier) (hcode : Function.Bijective code)
-    (G : (P.E.obj Jplus).carrier → (P.E.obj Jplus).carrier → (P.E.obj Jplus).carrier)
-    (heval : ∀ i y, G (P.E.map emb (code i)) (F y) =
-      F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y)))
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {X' Yu : P.scheme.Object ν hν}
-    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
-    (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem M.hμ M.X))
-    (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem M.hμ M.Y))
-    (hsq : SystemArrow.comp inclu h = SystemArrow.comp toA M.incl)
-    {L₀ : FirstOrder.Language.{u, u}} [L₀.Structure ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier]
-    [L₀.Structure (P.E.obj Jplus).carrier]
-    (mY : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier ↪[L₀] (P.E.obj Jplus).carrier)
-    (hmY : ∀ y, mY y = F (h.onVertex PUnit.unit y))
-    (ret : L₀.Functions 2) (hret : ∀ a b, Structure.funMap ret ![a, b] = G a b)
-    (hmeet : ∀ (x' : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-      (z : ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier),
-      F (h.onVertex PUnit.unit x') = F (M.incl.onVertex PUnit.unit z) →
-        ∃ y, x' = inclu.onVertex PUnit.unit y)
-    {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu)) :
-    ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-      (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)} := by
-  have hcomm : ∀ x, h.onVertex PUnit.unit (inclu.onVertex PUnit.unit x) =
-      M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit x) := fun x =>
-    congrArg (fun φ : SystemArrow K oneVertexShape _ _ => φ.onVertex PUnit.unit x) hsq
-  have hFX : Function.Injective
-      (fun x => F (M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit x))) :=
-    hFi.comp (toA.onVertex PUnit.unit).injective
-  have H := infra_83_retained_of_match_ret P eX hsurj emb F hF R code hcode G heval
-    (toA.onVertex PUnit.unit) (h.onVertex PUnit.unit) (inclu.onVertex PUnit.unit) hcomm
-    mY hmY ret hret hmeet hFX hFi
-  have hcard : #((P.scheme.asSystem hν X').obj PUnit.unit).carrier = ν := X'.card
-  rw [hcard] at H
-  exact infra_83_tuple_count_of_piece_count P toA h R.retr d H
-end
 
 
 section
@@ -686,10 +606,14 @@ set_option maxHeartbeats 3200000 in
 (strong bijective `eX : F(J) → X`, strong `F : Y → F(Jp)` with `F ∘ incl ∘ eX = F(emb)`, a Cor 6.16
 family `R` with bijective codes and evaluation `G`), suppose the template piece `X' ≤ Y_u` comes
 with: a strong `ψ : X' → F(J₀)` and `e₀ : J₀ ↪o J`; a strong `gY : Y_u → F(Jp)` inside `F[M.Y]`
-agreeing on `X'` with `F(emb) ∘ F(e₀) ∘ ψ`; an `L₀`-embedding reading `gY` with `ret` read as `G`;
-the sort intersection on the piece (`gY x' = F(incl z) → x' ∈ X'`); and mark positions `m` read as
-the sample marks. Then there are `toA`, `h` and `τ` with the square, the mark clause and the count
-clause of `infra_83_marked_of_piece_arrows` for every tuple `d` whose mark part is `m`. -/
+agreeing on `X'` with `F(emb) ∘ F(e₀) ∘ ψ`; mark positions `m` read as the sample marks; and, for the
+**bounded** tuple `d` only, `ν` evaluation codes `code i` read in `gY[X']` whose `G`-translates of
+every entry `gY (d s)` again lie in `gY[X']` (`hcnt`: the images of the tested tuple under the
+selected retractions, whose representing positions were matched). Paper (Lemma 8.3, "Bounded
+horizontal arity"): "Only images of the tested tuple have been placed in `X_H`; closure of the
+entire small upper object under these retractions is neither claimed nor needed here." Then there
+are `toA`, `h` and `τ` with the square, the mark clause and the count clause of
+`infra_83_marked_of_piece_arrows` for `d`. -/
 theorem infra_83_one_match_of_piece (P : SingleModelData K)
     {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
     {J Jp J0 : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jp] [Nonempty Jp]
@@ -698,10 +622,10 @@ theorem infra_83_one_match_of_piece (P : SingleModelData K)
       ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier)
     (F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
       (P.E.obj Jp).carrier)
-    (hsurj : Function.Surjective eX) (hsX : K.Strong eX) (hsF : K.Strong F)
+    (hsX : K.Strong eX) (hsF : K.Strong F)
     (hF : ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x)
     (R : ApproximateRetraction K oneVertexShape P.scheme M.hμ M.X M.Y M.incl)
-    (code : R.index → (P.E.obj J).carrier) (hcode : Function.Bijective code)
+    (code : R.index → (P.E.obj J).carrier)
     (G : (P.E.obj Jp).carrier → (P.E.obj Jp).carrier → (P.E.obj Jp).carrier)
     (heval : ∀ i y, G (P.E.map emb (code i)) (F y) =
       F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y)))
@@ -713,16 +637,11 @@ theorem infra_83_one_match_of_piece (P : SingleModelData K)
       (P.E.obj Jp).carrier) (hgY : K.Strong gY)
     (hr : ∀ x, gY x ∈ Set.range F)
     (hX : ∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x)))
-    {L₀ : FirstOrder.Language.{u, u}} [L₀.Structure ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier]
-    [L₀.Structure (P.E.obj Jp).carrier]
-    (mY : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier ↪[L₀] (P.E.obj Jp).carrier)
-    (hmY : ∀ y, mY y = gY y)
-    (ret : L₀.Functions 2) (hret : ∀ a b, Structure.funMap ret ![a, b] = G a b)
-    (hmeet : ∀ (x' : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-      (z : ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier),
-      gY x' = F (M.incl.onVertex PUnit.unit z) → ∃ y, x' = inclu.onVertex PUnit.unit y)
     (m : Fin Pr.n → ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-    (hm : ∀ k, gY (m k) = F (markY M k)) :
+    (hm : ∀ k, gY (m k) = F (markY M k))
+    {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu))
+    (hcnt : ν ≤ #{i : R.index // ∀ s, ∃ y, gY (inclu.onVertex PUnit.unit y) =
+      G (P.E.map emb (code i)) (gY (d s).2)}) :
     ∃ (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X')
         (P.scheme.asSystem M.hμ M.X))
       (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu)
@@ -730,291 +649,24 @@ theorem infra_83_one_match_of_piece (P : SingleModelData K)
       (τ : ULift.{u} (Fin Pr.n) ≃ M.bIdx),
       SystemArrow.comp inclu h = SystemArrow.comp toA M.incl ∧
       (∀ a : ULift.{u} (Fin Pr.n), h.mapOcc ⟨PUnit.unit, m a.down⟩ = M.b (τ a)) ∧
-      ∀ {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu)),
-        ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-          (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)} := by
+      ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
+        (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)} := by
   obtain ⟨toA, h, hsq, hh⟩ :=
     infra_83_piece_match_arrows P emb eX F hsX hsF hF ψ hψ e0 inclu gY hgY hr hX
   obtain ⟨τ, hτ⟩ := infra_83_mark_clause P F F.injective h m (fun k => by rw [hh, hm])
   have hFi : Function.Injective (fun z => F (M.incl.onVertex PUnit.unit z)) :=
     F.injective.comp (M.incl.onVertex PUnit.unit).injective
-  refine ⟨toA, h, τ, hsq, hτ, fun d => ?_⟩
-  exact infra_83_piece_count P eX hsurj emb F hF hFi R code hcode G heval inclu toA h hsq mY
-    (fun y => by rw [hmY, hh]) ret hret (fun x' z hxz => hmeet x' z (by rw [← hh]; exact hxz)) d
-end
-
-
-section
-variable {K : AbstractElementaryClass.{u}}
-open FirstOrder.Language
-
-set_option maxHeartbeats 3200000 in
-/-- **One bounded-list match into an admitted ret-sample (proved assembly).** Every ret-admitted
-sample `N` (`RetSampleLike`, verified on the real samples) supplies a marked pair `M` with
-`ℵ₀ ≤ M.μ`, orders `J ↪o Jp`, the strong identifications `eX`, `F`, a Cor 6.16 family `R`, and the
-`ret` evaluation `G a b = g (ret (g⁻¹ a) (g⁻¹ b))` read in `F(Jp)`, such that any template-side
-piece data over it (as in `infra_83_one_match_of_piece`, with `ret` of the template read as `G`)
-yield `toA`, `h`, `τ` with the square, mark and count clauses. -/
-theorem infra_83_one_match_of_retSample (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) {N : Type u}
-    [(LS83.pairLangM3 P.E Pr.n).Structure N] (hN : RetSampleLike P Pr N) :
-    ∃ (M : MarkedPair K oneVertexShape P.scheme Pr) (J Jp : Type u) (_ : LinearOrder J)
-      (_ : Nonempty J) (_ : LinearOrder Jp) (_ : Nonempty Jp) (emb : J ↪o Jp)
-      (F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
-        (P.E.obj Jp).carrier)
-      (R : ApproximateRetraction K oneVertexShape P.scheme M.hμ M.X M.Y M.incl)
-      (G : (P.E.obj Jp).carrier → (P.E.obj Jp).carrier → (P.E.obj Jp).carrier),
-      ℵ₀ ≤ M.μ ∧
-      ∀ {J0 : Type u} [LinearOrder J0] [Nonempty J0]
-        {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {X' Yu : P.scheme.Object ν hν}
-        (ψ : Language.Embedding K.τ ((P.scheme.asSystem hν X').obj PUnit.unit).carrier
-          (P.E.obj J0).carrier) (_ : K.Strong ψ) (e0 : J0 ↪o J)
-        (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
-        (gY : Language.Embedding K.τ ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier
-          (P.E.obj Jp).carrier) (_ : K.Strong gY)
-        (_ : ∀ x, gY x ∈ Set.range F)
-        (_ : ∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x)))
-        {L₀ : FirstOrder.Language.{u, u}}
-        [L₀.Structure ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier]
-        [L₀.Structure (P.E.obj Jp).carrier]
-        (mY : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier ↪[L₀] (P.E.obj Jp).carrier)
-        (_ : ∀ y, mY y = gY y)
-        (ret : L₀.Functions 2) (_ : ∀ a b, Structure.funMap ret ![a, b] = G a b)
-        (_ : ∀ (x' : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-          (z : ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier),
-          gY x' = F (M.incl.onVertex PUnit.unit z) → ∃ y, x' = inclu.onVertex PUnit.unit y)
-        (m : Fin Pr.n → ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-        (_ : ∀ k, gY (m k) = F (markY M k)),
-        ∃ (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X')
-            (P.scheme.asSystem M.hμ M.X))
-          (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu)
-            (P.scheme.asSystem M.hμ M.Y))
-          (τ : ULift.{u} (Fin Pr.n) ≃ M.bIdx),
-          SystemArrow.comp inclu h = SystemArrow.comp toA M.incl ∧
-          (∀ a : ULift.{u} (Fin Pr.n), h.mapOcc ⟨PUnit.unit, m a.down⟩ = M.b (τ a)) ∧
-          ∀ {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu)),
-            ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-              (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)} := by
-  obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, hsurj, -, hsX, hsF, hF, hcode, hμ,
-    -, -, -, hev, -⟩ := hN
-  refine ⟨M, J, Jp, i1, i2, i3, i4, emb, F, R,
-    fun a b => g (Structure.funMap (retM3 P.E Pr.n) ![g.symm a, g.symm b]), hμ, ?_⟩
-  intro J0 _ _ ν hν X' Yu ψ hψ e0 inclu gY hgY hr hX L₀ _ _ mY hmY ret hret hmeet m hm
-  exact infra_83_one_match_of_piece P emb eX F hsurj hsX hsF hF R code hcode _ hev ψ hψ e0
-    inclu gY hgY hr hX mY hmY ret hret hmeet m hm
-end
-
-
-section
-variable {K : AbstractElementaryClass.{u}}
-open FirstOrder.Language
-
-set_option maxHeartbeats 6400000 in
-/-- **Marked from template-side piece data (proved reduction).** As
-`infra_83_marked_of_piece_arrows` (with `bIdx = Fin n`), the per-`c` input now being template-side
-piece data into ret-sample data (`infra_83_one_match_of_piece`): a marked pair `N` at a closed level
-`≥ ν` with strong `eX`, `F`, a Cor 6.16 family with bijective codes and evaluation `G`; a piece
-`X' ≤ Y_u ≤ Y'` holding a preimage `d` of `(b, c)` whose mark part is at positions `m`; a strong
-`ψ : X' → F(J₀)`, `e₀ : J₀ ↪o J`; a strong `gY : Y_u → F(Jp)` inside `F[N.Y]` agreeing on `X'`; an
-`L₀`-reading of `gY` with `ret` read as `G`; the sort intersection; and `gY ∘ m = F ∘ markY`. -/
-theorem infra_83_marked_of_piece_data (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν : Cardinal.{u}}
-    (hνC : ν ∈ infra_615_closed P) (hνT : ν ∈ infra_78_closedTail P)
-    {X' Y' : P.scheme.Object ν hνC.1}
-    (incl' : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 X')
-      (P.scheme.asSystem hνC.1 Y'))
-    (b : ULift.{u} (Fin Pr.n) → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 Y'))
-    (hmatch : ∀ (cIdx : Type u) (c : cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 Y')),
-      #cIdx < ν →
-      ∃ (N : MarkedPair K oneVertexShape P.scheme Pr) (hlC : N.μ ∈ infra_615_closed P)
-        (_ : N.μ ∈ infra_78_closedTail P) (_ : ν ≤ N.μ)
-        (J Jp J0 : Type u) (_ : LinearOrder J) (_ : Nonempty J) (_ : LinearOrder Jp)
-        (_ : Nonempty Jp) (_ : LinearOrder J0) (_ : Nonempty J0) (emb : J ↪o Jp)
-        (eX : Language.Embedding K.τ (P.E.obj J).carrier
-          ((P.scheme.asSystem N.hμ N.X).obj PUnit.unit).carrier)
-        (F : Language.Embedding K.τ ((P.scheme.asSystem N.hμ N.Y).obj PUnit.unit).carrier
-          (P.E.obj Jp).carrier)
-        (R : ApproximateRetraction K oneVertexShape P.scheme N.hμ N.X N.Y N.incl)
-        (code : R.index → (P.E.obj J).carrier)
-        (G : (P.E.obj Jp).carrier → (P.E.obj Jp).carrier → (P.E.obj Jp).carrier)
-        (Yu : P.scheme.Object ν hνC.1)
-        (ψ : Language.Embedding K.τ ((P.scheme.asSystem hνC.1 X').obj PUnit.unit).carrier
-          (P.E.obj J0).carrier) (e0 : J0 ↪o J)
-        (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 X')
-          (P.scheme.asSystem hνC.1 Yu))
-        (j : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 Yu)
-          (P.scheme.asSystem hνC.1 Y'))
-        (gY : Language.Embedding K.τ ((P.scheme.asSystem hνC.1 Yu).obj PUnit.unit).carrier
-          (P.E.obj Jp).carrier)
-        (L₀ : FirstOrder.Language.{u, u})
-        (_ : L₀.Structure ((P.scheme.asSystem hνC.1 Yu).obj PUnit.unit).carrier)
-        (_ : L₀.Structure (P.E.obj Jp).carrier)
-        (mY : ((P.scheme.asSystem hνC.1 Yu).obj PUnit.unit).carrier ↪[L₀] (P.E.obj Jp).carrier)
-        (ret : L₀.Functions 2)
-        (m : Fin Pr.n → ((P.scheme.asSystem hνC.1 Yu).obj PUnit.unit).carrier)
-        (d : ULift.{u} (Fin Pr.n) ⊕ cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 Yu)),
-        Function.Surjective eX ∧ K.Strong eX ∧ K.Strong F ∧
-        (∀ x, F (N.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
-        Function.Bijective code ∧
-        (∀ i y, G (P.E.map emb (code i)) (F y) =
-          F (N.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
-        K.Strong ψ ∧ K.Strong gY ∧ (∀ x, gY x ∈ Set.range F) ∧
-        (∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x))) ∧
-        (∀ y, mY y = gY y) ∧ (∀ a b, Structure.funMap ret ![a, b] = G a b) ∧
-        (∀ (x' : ((P.scheme.asSystem hνC.1 Yu).obj PUnit.unit).carrier)
-          (z : ((P.scheme.asSystem N.hμ N.X).obj PUnit.unit).carrier),
-          gY x' = F (N.incl.onVertex PUnit.unit z) → ∃ y, x' = inclu.onVertex PUnit.unit y) ∧
-        (∀ k, gY (m k) = F (markY N k)) ∧
-        SystemArrow.comp inclu j = incl' ∧
-        (∀ s, j.mapOcc (d s) = seqJoint b c s) ∧
-        (∀ a, d (Sum.inl a) = ⟨PUnit.unit, m a.down⟩)) :
-    (∃ realEq : ULift.{u} (Fin Pr.n) ≃ (Pr.assign hνC.1 X').idx,
-      SameGaloisType (asTuple incl' trivial b) (Pr.assign hνC.1 X') realEq (Equiv.refl _)) ∧
-    AllDominated incl' trivial (ULift.{u} (Fin Pr.n)) b := by
-  refine infra_83_marked_of_piece_arrows P Pr hνC hνT incl' b (fun cIdx c hc => ?_)
-  obtain ⟨N, hlC, hlT, hνl, J, Jp, J0, i1, i2, i3, i4, i5, i6, emb, eX, F, R, code, G, Yu, ψ, e0,
-    inclu, j, gY, L₀, s1, s2, mY, ret, m, d, hsurj, hsX, hsF, hF, hcode, hev, hψ, hgY, hr, hX,
-    hmY, hret, hmeet, hm, hj, hjd, hdm⟩ := hmatch cIdx c hc
-  obtain ⟨toA, h, τ, hsq, hτ, hcount⟩ := infra_83_one_match_of_piece P emb eX F hsurj hsX hsF hF
-    R code hcode G hev ψ hψ e0 inclu gY hgY hr hX mY hmY ret hret hmeet m hm
-  refine ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hsq, hjd, fun a => ?_, hcount d⟩
-  rw [hdm]
-  exact hτ a
-end
-
-
-section
-variable {K : AbstractElementaryClass.{u}}
-open FirstOrder.Language
-
-set_option maxHeartbeats 6400000 in
-/-- **Lemma 8.3 (P.scheme) reduced to template-side piece data (proved reduction).** As
-`infra_83_full_single_of_piece_arrows`, with the per-`(I, c)` input being the template-side piece
-data of `infra_83_marked_of_piece_data` (piece `X_I ≤ Y_u ≤ Y_I` holding a preimage of
-`(mk_I, c)`, strong `ψ : X_I → F(J₀)` and `gY : Y_u → F(Jp)` into ret-sample data, the `L₀`-reading
-with `ret`, the sort intersection, and the mark reading). -/
-theorem infra_83_full_single_of_piece_data (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
-    ∃ (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        P.scheme.Object #I hI)
-      (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
-          (P.scheme.asSystem hI (Y I hI)))
-      (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))),
-      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-          (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P)
-          (cIdx : Type u)
-          (c : cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hI.2.1 (Y I hI.2.1))),
-          #cIdx < #I →
-      ∃ (N : MarkedPair K oneVertexShape P.scheme Pr) (hlC : N.μ ∈ infra_615_closed P)
-        (_ : N.μ ∈ infra_78_closedTail P) (_ : #I ≤ N.μ)
-        (J Jp J0 : Type u) (_ : LinearOrder J) (_ : Nonempty J) (_ : LinearOrder Jp)
-        (_ : Nonempty Jp) (_ : LinearOrder J0) (_ : Nonempty J0) (emb : J ↪o Jp)
-        (eX : Language.Embedding K.τ (P.E.obj J).carrier
-          ((P.scheme.asSystem N.hμ N.X).obj PUnit.unit).carrier)
-        (F : Language.Embedding K.τ ((P.scheme.asSystem N.hμ N.Y).obj PUnit.unit).carrier
-          (P.E.obj Jp).carrier)
-        (R : ApproximateRetraction K oneVertexShape P.scheme N.hμ N.X N.Y N.incl)
-        (code : R.index → (P.E.obj J).carrier)
-        (G : (P.E.obj Jp).carrier → (P.E.obj Jp).carrier → (P.E.obj Jp).carrier)
-        (Yu : P.scheme.Object #I hI.2.1)
-        (ψ : Language.Embedding K.τ ((P.scheme.asSystem hI.2.1 (X I hI.2.1)).obj PUnit.unit).carrier
-          (P.E.obj J0).carrier) (e0 : J0 ↪o J)
-        (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 (X I hI.2.1))
-          (P.scheme.asSystem hI.2.1 Yu))
-        (j : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)
-          (P.scheme.asSystem hI.2.1 (Y I hI.2.1)))
-        (gY : Language.Embedding K.τ ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier
-          (P.E.obj Jp).carrier)
-        (L₀ : FirstOrder.Language.{u, u})
-        (_ : L₀.Structure ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier)
-        (_ : L₀.Structure (P.E.obj Jp).carrier)
-        (mY : ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier ↪[L₀] (P.E.obj Jp).carrier)
-        (ret : L₀.Functions 2)
-        (m : Fin Pr.n → ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier)
-        (d : ULift.{u} (Fin Pr.n) ⊕ cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)),
-        Function.Surjective eX ∧ K.Strong eX ∧ K.Strong F ∧
-        (∀ x, F (N.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
-        Function.Bijective code ∧
-        (∀ i y, G (P.E.map emb (code i)) (F y) =
-          F (N.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
-        K.Strong ψ ∧ K.Strong gY ∧ (∀ x, gY x ∈ Set.range F) ∧
-        (∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x))) ∧
-        (∀ y, mY y = gY y) ∧ (∀ a b, Structure.funMap ret ![a, b] = G a b) ∧
-        (∀ (x' : ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier)
-          (z : ((P.scheme.asSystem N.hμ N.X).obj PUnit.unit).carrier),
-          gY x' = F (N.incl.onVertex PUnit.unit z) → ∃ y, x' = inclu.onVertex PUnit.unit y) ∧
-        (∀ k, gY (m k) = F (markY N k)) ∧
-        SystemArrow.comp inclu j = incl I hI.2.1 ∧
-        (∀ s, j.mapOcc (d s) = seqJoint (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down) c s) ∧
-        (∀ a, d (Sum.inl a) = ⟨PUnit.unit, m a.down⟩)) →
-      Lemma83Conclusion P.scheme Pr := by
-  obtain ⟨X, Y, incl, mk, H⟩ := infra_83_full_single_of_piece_arrows P Pr
-  refine ⟨X, Y, incl, mk, fun hS => H fun I _ _ _ hI cIdx c hc => ?_⟩
-  obtain ⟨N, hlC, hlT, hνl, J, Jp, J0, i1, i2, i3, i4, i5, i6, emb, eX, F, R, code, G, Yu, ψ, e0,
-    inclu, j, gY, L₀, s1, s2, mY, ret, m, d, hsurj, hsX, hsF, hF, hcode, hev, hψ, hgY, hr, hX,
-    hmY, hret, hmeet, hm, hj, hjd, hdm⟩ := hS I hI cIdx c hc
-  obtain ⟨toA, h, τ, hsq, hτ, hcount⟩ := infra_83_one_match_of_piece P emb eX F hsurj hsX hsF hF
-    R code hcode G hev ψ hψ e0 inclu gY hgY hr hX mY hmY ret hret hmeet m hm
-  refine ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hsq, hjd, fun a => ?_, ?_⟩
-  · rw [hdm]
-    exact hτ a
-  · exact hcount d
-end
-
-
-section
-variable {K : AbstractElementaryClass.{u}}
-open FirstOrder.Language
-
-/-- **Sort intersection on the piece from the `X`-sort reading (proved).** Paper (Lemma 8.3:
-"`X_H` is the `X`-sort part of the hull"): if the image of the piece `gY[Y_u]` meets the `X`-copy
-`F(emb)[F(J)]` only inside `gY[X']`, then the sort intersection clause of
-`infra_83_marked_of_piece_data` holds: `gY x' = F(incl z)` forces `x' ∈ X'` (`gY` injective; every
-`F(incl z)` lies in the `X`-copy since `eX` is onto). -/
-theorem infra_83_piece_meet (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
-    {J Jp : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jp] [Nonempty Jp] (emb : J ↪o Jp)
-    (eX : (P.E.obj J).carrier → ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier)
-    (hsurj : Function.Surjective eX)
-    (F : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier → (P.E.obj Jp).carrier)
-    (hF : ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x)
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {X' Yu : P.scheme.Object ν hν}
-    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
-    (gY : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier → (P.E.obj Jp).carrier)
-    (hgi : Function.Injective gY)
-    (hXH : ∀ x', gY x' ∈ Set.range (P.E.map emb) → ∃ y, gY x' = gY (inclu.onVertex PUnit.unit y)) :
-    ∀ (x' : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-      (z : ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier),
-      gY x' = F (M.incl.onVertex PUnit.unit z) → ∃ y, x' = inclu.onVertex PUnit.unit y := by
-  intro x' z hxz
-  obtain ⟨v, rfl⟩ := hsurj z
-  obtain ⟨y, hy⟩ := hXH x' ⟨v, by rw [hxz, hF]⟩
-  exact ⟨y, hgi hy⟩
-end
-
-
-section
-open FirstOrder.Language
-
-/-- **The `L₀`-reading of a piece by transport along the sample identification (proved).** If a
-piece `A` embeds into a sample `N` in the pair language (`mN : A ↪[L] N`, e.g. from the hull
-matches `infra_83_piece_matches_bounded_along`) and `g : N ≃ F(Jp)` is the sample's identification,
-then `F(Jp)` carries the induced `L`-structure, `g ∘ mN` is an `L`-embedding into it, and a binary
-symbol `r` is read there as `g (r (g⁻¹ a) (g⁻¹ b))`: the `mY`/`ret` clauses of
-`infra_83_marked_of_piece_data`, with `G` the evaluation of `infra_83_one_match_of_retSample`. -/
-theorem infra_83_L0_reading_transport {L : FirstOrder.Language.{u, u}} {A N B : Type u}
-    [L.Structure A] [L.Structure N] (g : N ≃ B) (mN : A ↪[L] N) (r : L.Functions 2) :
-    ∃ (_ : L.Structure B) (mY : A ↪[L] B), (∀ y, mY y = g (mN y)) ∧
-      ∀ a b, Structure.funMap r ![a, b] = g (Structure.funMap r ![g.symm a, g.symm b]) := by
-  letI : L.Structure B := g.inducedStructure
-  refine ⟨g.inducedStructure, (g.inducedStructureEquiv.toEmbedding).comp mN, fun y => rfl,
-    fun a b => ?_⟩
-  show g (Structure.funMap r (g.symm ∘ ![a, b])) = _
-  congr 2
-  funext i
-  fin_cases i <;> rfl
+  have hcomm : ∀ x, h.onVertex PUnit.unit (inclu.onVertex PUnit.unit x) =
+      M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit x) := fun x =>
+    congrArg (fun φ : SystemArrow K oneVertexShape _ _ => φ.onVertex PUnit.unit x) hsq
+  refine ⟨toA, h, τ, hsq, hτ, hcnt.trans (Cardinal.mk_subtype_mono fun i hi s => ?_)⟩
+  obtain ⟨y, hy⟩ := hi s
+  refine ⟨y, hFi ?_⟩
+  show F (M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit y)) =
+    F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit
+      (h.onVertex PUnit.unit (d s).2)))
+  exact ((congrArg (fun z => F z) (hcomm y).symm).trans ((hh _).trans hy)).trans
+    ((congrArg (G (P.E.map emb (code i))) (hh (d s).2).symm).trans (heval i _))
 end
 
 
@@ -1025,7 +677,7 @@ open FirstOrder.Language
 constants", `infra_83_hull_emb_const`): if the template mark positions are the interpretations of
 constants `cst k` in the piece `A`, the piece embeds into the sample `N` by an `L`-embedding `mN`,
 the sample reads `cst k` (through `g`) as `F(markY M k)`, and `gY = g ∘ mN`, then
-`gY (m k) = F(markY M k)`: the mark clause of `infra_83_marked_of_piece_data`. -/
+`gY (m k) = F(markY M k)`: the mark clause of `infra_83_one_match_of_piece`. -/
 theorem infra_83_piece_mark_reading {L : FirstOrder.Language.{u, u}} {A N B : Type u}
     [L.Structure A] [L.Structure N] {n : ℕ} (cst : Fin n → L.Constants) (g : N ≃ B)
     (mN : A ↪[L] N) (gY : A → B) (hgY : ∀ y, gY y = g (mN y))
@@ -1123,7 +775,7 @@ section
 /-- **The `X`-sort reading of a piece from its chart (proved).** Paper (Lemma 8.3: "`X_H = F(J_H)`",
 `infra_83_XH_sort_sample`): if the image `gY[Y_u]` meets the `X`-copy `W` exactly in `F` of its own
 `X`-chart (`gY[Y_u] ∩ W = C`) and that chart copy `C` lies in `gY[X']`, then every point of
-`gY[Y_u]` in `W` is the image of a point of `X'`: the hypothesis `hXH` of `infra_83_piece_meet`. -/
+`gY[Y_u]` in `W` is the image of a point of `X'`: the hypothesis `hXH` of the sort intersection. -/
 theorem infra_83_piece_XH_of_chart {Yc Xc B : Type u} (gY : Yc → B) (inclu : Xc → Yc)
     (W C : Set B) (hS : Set.range gY ∩ W = C) (hsub : C ⊆ Set.range (gY ∘ inclu)) :
     ∀ x', gY x' ∈ W → ∃ y, gY x' = gY (inclu y) := by
@@ -1131,85 +783,6 @@ theorem infra_83_piece_XH_of_chart {Yc Xc B : Type u} (gY : Yc → B) (inclu : X
   have : gY x' ∈ C := hS ▸ ⟨⟨x', rfl⟩, hx⟩
   obtain ⟨y, hy⟩ := hsub this
   exact ⟨y, hy.symm⟩
-end
-
-
-section
-variable {K : AbstractElementaryClass.{u}}
-open FirstOrder.Language
-
-set_option maxHeartbeats 3200000 in
-/-- **Piece clauses from one pair-language match of the piece (proved assembly).** Let the
-template piece `X' ≤ Y_u` carry an `L`-structure whose `φ`-reduct is its `τ`-structure, and let
-`mN : Y_u ↪[L] N` match it into a sample with identification `g : N ≃ F(Jp)` respecting the
-`τ`-reduct. If `g ∘ mN = F(e_Z) ∘ ψY` for a strong `ψY : Y_u → F(Z₀)`, the piece is a term hull in
-generators whose images lie in the `g`-preimage of `F[M.Y]` (closed under `L`), and `g ∘ mN` meets
-the `X`-copy exactly in a chart copy lying in `g(mN[X'])`, then the piece data clauses hold: a strong
-`τ`-embedding `gY = g ∘ mN` inside `F[M.Y]` with the sort intersection, and an `L`-reading of `gY`
-with `r` read as `g (r (g⁻¹ a) (g⁻¹ b))`. -/
-theorem infra_83_piece_clauses_of_match (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
-    {J Jp Z0 : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jp] [Nonempty Jp]
-    [LinearOrder Z0] [Nonempty Z0] (emb : J ↪o Jp)
-    (eX : (P.E.obj J).carrier → ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier)
-    (hsurj : Function.Surjective eX)
-    (F : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier → (P.E.obj Jp).carrier)
-    (hF : ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x)
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {X' Yu : P.scheme.Object ν hν}
-    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
-    {L : FirstOrder.Language.{u, u}} {N : Type u}
-    [L.Structure ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier] [L.Structure N]
-    (φ : K.τ →ᴸ L)
-    (hAf : ∀ {k} (f : K.τ.Functions k) (x : Fin k → ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier),
-      Structure.funMap f x = Structure.funMap (φ.onFunction f) x)
-    (hAr : ∀ {k} (r : K.τ.Relations k) (x : Fin k → ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier),
-      Structure.RelMap r x ↔ Structure.RelMap (φ.onRelation r) x)
-    (g : N ≃ (P.E.obj Jp).carrier)
-    (hgf : ∀ {k} (f : K.τ.Functions k) (x : Fin k → N),
-      g (Structure.funMap (φ.onFunction f) x) = Structure.funMap f (g ∘ x))
-    (hgr : ∀ {k} (r : K.τ.Relations k) (x : Fin k → N),
-      Structure.RelMap (φ.onRelation r) x ↔ Structure.RelMap r (g ∘ x))
-    (mN : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier ↪[L] N)
-    (ψY : Language.Embedding K.τ ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier
-      (P.E.obj Z0).carrier) (hψY : K.Strong ψY) (eZ : Z0 ↪o Jp)
-    (hZ : ∀ y, g (mN y) = P.E.map eZ (ψY y))
-    {ι : Type*} (v : ι → ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-    (hgen : ∀ a, ∃ t : L.Term ι, t.realize v = a)
-    (hv : ∀ i, g (mN (v i)) ∈ Set.range F)
-    (hT : ∀ {k} (f : L.Functions k) (x : Fin k → N), (∀ i, g (x i) ∈ Set.range F) →
-      g (Structure.funMap f x) ∈ Set.range F)
-    (C : Set (P.E.obj Jp).carrier)
-    (hS : Set.range (fun y => g (mN y)) ∩ Set.range (P.E.map emb) = C)
-    (hsub : C ⊆ Set.range (fun x => g (mN (inclu.onVertex PUnit.unit x))))
-    (r : L.Functions 2) :
-    ∃ gY : Language.Embedding K.τ ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier
-        (P.E.obj Jp).carrier,
-      (∀ y, gY y = g (mN y)) ∧ K.Strong gY ∧ (∀ x, gY x ∈ Set.range F) ∧
-      (∀ (x' : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-        (z : ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier),
-        gY x' = F (M.incl.onVertex PUnit.unit z) → ∃ y, x' = inclu.onVertex PUnit.unit y) ∧
-      ∃ (_ : L.Structure (P.E.obj Jp).carrier)
-        (mY : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier ↪[L] (P.E.obj Jp).carrier),
-        (∀ y, mY y = gY y) ∧
-        ∀ a b, Structure.funMap r ![a, b] = g (Structure.funMap r ![g.symm a, g.symm b]) := by
-  obtain ⟨gY, hgY⟩ := infra_83_tau_embedding_of_reading φ hAf hAr g hgf hgr mN
-  have hs : K.Strong gY := infra_83_gY_strong_of_FZ P.E ψY hψY eZ gY (fun y => by rw [hgY, hZ])
-  have hr : ∀ x, gY x ∈ Set.range F := by
-    intro x
-    rw [hgY]
-    exact infra_83_hull_image_closed mN v hgen {w | g w ∈ Set.range F} hv
-      (fun f x hx => hT f x hx) x
-  have hXH := infra_83_piece_XH_of_chart gY (inclu.onVertex PUnit.unit) (Set.range (P.E.map emb)) C
-    (by
-      have : (gY : _ → _) = fun y => g (mN y) := funext hgY
-      rw [this]; exact hS)
-    (by
-      intro w hw
-      obtain ⟨x, hx⟩ := hsub hw
-      exact ⟨x, by simp only [Function.comp_apply, hgY]; exact hx⟩)
-  have hmeet := infra_83_piece_meet P emb eX hsurj F hF inclu gY gY.injective hXH
-  obtain ⟨sB, mY, hmY, hret⟩ := infra_83_L0_reading_transport g mN r
-  exact ⟨gY, hgY, hs, hr, hmeet, sB, mY, fun y => by rw [hmY, hgY], hret⟩
 end
 
 
@@ -1316,7 +889,7 @@ variable {K : AbstractElementaryClass.{u}}
 /-- **A template piece holding a preimage of a small tuple (proved).** For `incl' : X' → Y'` at
 level `ν` and a tuple `w` of at most `ν` occurrences of `Y'` (e.g. `seqJoint b c` for the mark `b`
 and a bounded `c`), there are a piece `X' ≤ Y_u ≤ Y'` (`inclu ; j = incl'`) and a tuple `d` of
-`Y_u` with `j(d) = w`: the piece and preimage clauses of `infra_83_marked_of_piece_data`
+`Y_u` with `j(d) = w`: the piece and preimage clauses of `infra_83_one_match_of_piece`
 (`infra_83_piece_object`). -/
 theorem infra_83_piece_with_tuple (P : SingleModelData K) {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
     {X' Y' : P.scheme.Object ν hν}
@@ -1343,7 +916,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- **Mark positions of a piece tuple (proved).** Every tuple `d` of a one-vertex piece indexed by
 `Fin n ⊕ cIdx` has its mark part at positions `m k := (d (inl k)).2`, i.e.
-`d (inl a) = ⟨*, m a⟩`: the clause `hdm` of `infra_83_marked_of_piece_data`. -/
+`d (inl a) = ⟨*, m a⟩`: the clause `hdm` of `infra_83_one_match_of_piece`. -/
 theorem infra_83_mark_positions (P : SingleModelData K) {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
     {Yu : P.scheme.Object ν hν} {n : ℕ} {cIdx : Type u}
     (d : ULift.{u} (Fin n) ⊕ cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu)) :
@@ -1467,7 +1040,7 @@ variable {K : AbstractElementaryClass.{u}}
 /-- **Piece, preimage and mark positions for one bounded list (proved).** For `incl' : X' → Y'` at
 level `ν`, a mark `b` indexed by `Fin n` and a bounded `c` (`#cIdx < ν`), there are a piece
 `X' ≤ Y_u ≤ Y'`, a preimage `d` of `(b, c)` in `Y_u` and mark positions `m` with
-`d (inl a) = ⟨*, m a⟩`: the clauses `hj`, `hjd`, `hdm` of `infra_83_marked_of_piece_data`
+`d (inl a) = ⟨*, m a⟩`: the clauses `hj`, `hjd`, `hdm` of `infra_83_one_match_of_piece`
 (`infra_83_piece_with_tuple`, `infra_83_mark_positions`). -/
 theorem infra_83_piece_for_list (P : SingleModelData K) {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
     {X' Y' : P.scheme.Object ν hν}
@@ -2084,43 +1657,6 @@ theorem infra_83_chart_sub_of_points (E : OrderPresentation K) {J Jp J0 : Type u
   show gY (inclu x) = _
   rw [hX, hx, hfac, E.map_comp, E.map_comp]
   rfl
-end
-
-
-section
-variable {K : AbstractElementaryClass.{u}}
-
-/-- **Sort intersection on a piece from the sample chart and its chart points (proved).** In
-ret-sample data, if the piece image `T = gY[Y_u]` meets the `X`-copy exactly in `F` of its
-`X`-chart (the sample's chart clause, `infra_83_XH_sort_sample`, applied to the closed set `T`),
-`gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ` with `ψ` onto, and every chart point of `T` lies in `e₀[J₀]`,
-then the sort intersection clause of the piece data holds (`infra_83_chart_sub_of_points`,
-`infra_83_piece_XH_of_chart`, `infra_83_piece_meet`). -/
-theorem infra_83_piece_meet_of_chart (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
-    {J Jp J0 : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jp] [Nonempty Jp]
-    [LinearOrder J0] [Nonempty J0] (emb : J ↪o Jp) (e0 : J0 ↪o J)
-    (eX : (P.E.obj J).carrier → ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier)
-    (hsurj : Function.Surjective eX)
-    (F : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier → (P.E.obj Jp).carrier)
-    (hF : ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x)
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {X' Yu : P.scheme.Object ν hν}
-    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
-    (gY : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier → (P.E.obj Jp).carrier)
-    (hgi : Function.Injective gY)
-    (ψ : ((P.scheme.asSystem hν X').obj PUnit.unit).carrier → (P.E.obj J0).carrier)
-    (hψ : Function.Surjective ψ)
-    (hX : ∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x)))
-    [Nonempty (Lab83.chart emb (Set.range gY))]
-    (hchart : Set.range gY ∩ Set.range (P.E.map emb) =
-      Set.range (P.E.map (Lab83.chartEmb emb (Set.range gY))))
-    (hpts : ∀ j ∈ Lab83.chart emb (Set.range gY), j ∈ Set.range e0) :
-    ∀ (x' : ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-      (z : ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier),
-      gY x' = F (M.incl.onVertex PUnit.unit z) → ∃ y, x' = inclu.onVertex PUnit.unit y :=
-  infra_83_piece_meet P emb eX hsurj F hF inclu gY hgi
-    (infra_83_piece_XH_of_chart gY (inclu.onVertex PUnit.unit) _ _ hchart
-      (infra_83_chart_sub_of_points P.E emb e0 (inclu.onVertex PUnit.unit) gY ψ hψ hX _ hpts))
 end
 
 
@@ -4522,8 +4058,13 @@ set_option maxHeartbeats 6400000 in
 The hypothesis of `infra_83_full_single_of_template_list_piece_data`, named: for every template
 bundle, a realization of the template mark at closed tail levels together with, for each piece system
 and nested-list index `n`, a marked sample pair `N` and the template-side piece data of the nested
-list `(mk_I, nestedList n)` (piece `X_I ≤ Y_u ≤ Y_I`, strong maps `ψ`, `gY`, the pair-language
-reading `mY` with `ret` read as `G`, the sort intersection, and the mark reading). -/
+list `(mk_I, nestedList n)`: the piece `X_I ≤ Y_u ≤ Y_I`, the strong maps `ψ` (`X_I ≅ F(J₀)`),
+`e₀ : J₀ ↪o J` and `gY` (agreeing with `F(emb) ∘ F(e₀) ∘ ψ` on `X_I`, inside `F[N.Y]`), the mark
+reading `gY ∘ m = F ∘ markY`, and the **bounded** retraction count `hcnt`: at least `#I` codes of
+the Cor 6.16 family whose evaluation `G` sends every entry `gY(d s)` of the tested list into `gY[X_I]`.
+Paper (Lemma 8.3, "Bounded horizontal arity"): the images of the tested tuple under the selected
+retractions lie in the embedded `X_H`; "closure of the entire small upper object under these
+retractions is neither claimed nor needed here", so no clause quantifies over all of `Y_u`. -/
 def ListPieceData83 (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
@@ -4565,28 +4106,18 @@ def ListPieceData83 (P : SingleModelData K)
                 (P.scheme.asSystem hI.2.1 (Y I hI.2.1)))
               (gY : Language.Embedding K.τ ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier
                 (P.E.obj Jp).carrier)
-              (L₀ : FirstOrder.Language.{u, u})
-              (_ : L₀.Structure ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier)
-              (_ : L₀.Structure (P.E.obj Jp).carrier)
-              (mY : ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier ↪[L₀]
-                (P.E.obj Jp).carrier)
-              (ret : L₀.Functions 2)
               (m : Fin Pr.n → ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier)
               (d : ULift.{u} (Fin Pr.n) ⊕
                   nestedList83 D (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) n →
                 Occurrence K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)),
-              Function.Surjective eX ∧ K.Strong eX ∧ K.Strong F ∧
+              K.Strong eX ∧ K.Strong F ∧
               (∀ x, F (N.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
-              Function.Bijective code ∧
               (∀ i y, G (P.E.map emb (code i)) (F y) =
                 F (N.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
               K.Strong ψ ∧ K.Strong gY ∧ (∀ x, gY x ∈ Set.range F) ∧
               (∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x))) ∧
-              (∀ y, mY y = gY y) ∧ (∀ a b, Structure.funMap ret ![a, b] = G a b) ∧
-              (∀ (x' : ((P.scheme.asSystem hI.2.1 Yu).obj PUnit.unit).carrier)
-                (z : ((P.scheme.asSystem N.hμ N.X).obj PUnit.unit).carrier),
-                gY x' = F (N.incl.onVertex PUnit.unit z) →
-                  ∃ y, x' = inclu.onVertex PUnit.unit y) ∧
+              #I ≤ #{i : R.index // ∀ s, ∃ y, gY (inclu.onVertex PUnit.unit y) =
+                G (P.E.map emb (code i)) (gY (d s).2)} ∧
               (∀ k, gY (m k) = F (markY N k)) ∧
               SystemArrow.comp inclu j = incl I hI.2.1 ∧
               (∀ s, j.mapOcc (d s) = seqJoint
@@ -4597,7 +4128,7 @@ def ListPieceData83 (P : SingleModelData K)
 /-- **`full_single` from realization + template-side piece data for the nested lists (proved
 reduction).** As `infra_83_full_single_of_template_list_piece_arrows`, with each piece arrow
 supplied by `infra_83_one_match_of_piece` from template-side piece data (as in
-`infra_83_marked_of_piece_data`, now for `c = nestedList n`): a marked sample pair `N` at a closed
+`infra_83_one_match_of_piece`, now for `c = nestedList n`): a marked sample pair `N` at a closed
 level `≥ #I` with strong surjective `eX : F(J) → N.X`, strong `F : N.Y → F(Jp)` over `emb`, a
 Cor 6.16 family with bijective codes evaluated by `G`; a piece `X_I ≤ Y_u ≤ Y_I` holding a
 preimage `d` of `(mk_I, nestedList n)` whose mark part is at positions `m`; strong
@@ -4621,11 +4152,11 @@ theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
   refine infra_83_full_single_of_template_list_piece_arrows P Pr X Y incl mk hT (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
   intro D Piece hDm hDc hDk hPm hPk hPS hPc n
   obtain ⟨N, hlC, hlT, hνl, J, Jp, J0, i1, i2, i3, i4, i5, i6, emb, eX, F, R, code, G, Yu, ψ, e0,
-    inclu, j, gY, L₀, s1, s2, mY, ret, m, d, hsurj, hsX, hsF, hF, hcode, hev, hψ, hgY, hr, hX,
-    hmY, hret, hmeet, hm, hj, hjd, hdm⟩ := (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc n
-  obtain ⟨toA, h, τ, hsq, hτ, hcount⟩ := infra_83_one_match_of_piece P emb eX F hsurj hsX hsF hF
-    R code hcode G hev ψ hψ e0 inclu gY hgY hr hX mY hmY ret hret hmeet m hm
-  refine ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hsq, hjd, fun a => ?_, hcount d⟩
+    inclu, j, gY, m, d, hsX, hsF, hF, hev, hψ, hgY, hr, hX, hcnt, hm, hj, hjd, hdm⟩ :=
+    (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc n
+  obtain ⟨toA, h, τ, hsq, hτ, hcount⟩ := infra_83_one_match_of_piece P emb eX F hsX hsF hF
+    R code G hev ψ hψ e0 inclu gY hgY hr hX m hm d hcnt
+  refine ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hsq, hjd, fun a => ?_, hcount⟩
   rw [hdm]
   exact hτ a
 end
@@ -4637,8 +4168,8 @@ variable {K : AbstractElementaryClass.{u}}
 (proof of Lemma 8.3, "Bounded horizontal arity" and "Removing the arity restriction"): for the
 template bundle of `infra_83_pair_template_clauses_small`, the nested lists of a piece system of
 `Y_I` over `X_I` carry template-side piece data matched into a marked sample pair
-(`ListPieceData83`): the piece `X_I ≤ Y_u ≤ Y_I`, the strong maps `ψ`, `gY`, the pair-language
-reading of the piece, the sort intersection and the mark reading. -/
+(`ListPieceData83`): the piece `X_I ≤ Y_u ≤ Y_I`, the strong maps `ψ`, `gY`, the mark reading and
+the bounded retraction count for the tested list. -/
 theorem infra_83_bounded_list_match (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),

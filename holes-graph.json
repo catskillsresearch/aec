@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T16:27:20Z",
+ "updated": "2026-12-02T16:46:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
- "doneCount": 827,
+ "doneCount": 815,
  "counts": {
   "open": 10,
   "blocked": 43,
   "provisional": 2,
-  "done": 827,
+  "done": 815,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 10,
   "blocked": 6,
   "provisional": 0,
-  "done": 753,
+  "done": 741,
   "retired": 0
  },
  "legend": {
@@ -10424,31 +10424,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_L0_reading_transport",
-   "label": "L0 reading of a piece by transport: a pair-language embedding mN of the piece into a sample N and the identification g : N = F(Jp) give the induced structure on F(Jp), the L-embedding g o mN, and r read as g(r(g^-1 a, g^-1 b)) (the mY/ret clauses of the piece data)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 196: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "L0 reading of a piece by transport: a pair-language embedding mN of the piece into a sample N and the identification g : N = F(Jp) give the induced structure on F(Jp), the L-embedding g o mN, and r read as g(r(g^-1 a, g^-1 b)) (the mY/ret clauses of the piece data)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_XH_F_pieces",
    "label": "Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps",
    "section": 8,
@@ -10628,7 +10603,6 @@
    "holes": [],
    "deps": [
     "infra_83_FZ_piece_for_list",
-    "infra_83_L0_reading_transport",
     "infra_83_XH_sort_pieces",
     "infra_83_XH_sort_sample",
     "infra_83_chart_sub_of_points",
@@ -10639,11 +10613,8 @@
     "infra_83_mark_positions",
     "infra_83_pairMS3_joint",
     "infra_83_piece_XH_of_chart",
-    "infra_83_piece_clauses_of_match",
     "infra_83_piece_for_list",
     "infra_83_piece_mark_reading",
-    "infra_83_piece_meet",
-    "infra_83_piece_meet_of_chart",
     "infra_83_piece_object",
     "infra_83_piece_of_suborder",
     "infra_83_piece_of_support",
@@ -11181,7 +11152,7 @@
    "file": "AEC/Section8/Lemma83PieceMatch.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Open (cycle 154 plan). | Target interface fixed (cycle 169): the hmatch hypothesis of infra_83_marked_of_marked_matches. | Cycles 170-172: count clause supplied from a piece match: infra_83_retained_of_match_ret (YI = hull of one bounded list) gives >= #X_I retained indices with r_i(onY x) in onX[X_I]; infra_83_marked_of_marked_matches_card consumes 'nu <= #good'. Remaining for each bounded c: (i) the piece match mY (order map of the positions of u and r_i(u) into the bounded-arity sample, extended by OrderSat83.extend_orderEmbedding_linear), (ii) toA : X' -> N.X as a SystemArrow from the template value's X_H (infra_83_XH_sort at template level), (iii) the Galois-type identification tp(b,c/X') = tp(u*/N.X)|toA from matched hull diagrams, (iv) hmeet on the piece (infra_83_XH_sort_sample). | Cycles 174-181 (Lemma83PieceMatch.lean): bounded-width piece matches along any order map (infra_83_piece_matches_bounded_along); Galois match from an arrow of a piece Y_u (infra_83_sgt_of_piece_arrow) and its assembly (infra_83_marked_of_piece_arrows); tuple count from a piece count (infra_83_tuple_count_of_piece_count); tau-embeddings X_H=F(J0) -> X and F(Z0) -> N forming the pair square (infra_83_sample_X_embedding, infra_83_sample_pair_square); order maps for the square by saturation (infra_83_square_extension). Remaining: (i) promote the tau-embeddings to scheme SystemArrows (strongness via E.map_strong + the tau-iso g; the sample's tau-reduct as the scheme object N.Y), (ii) identify the template piece Y_u with F(Z0) and its mark with the sample mark under F(e) (L-terms beyond E: LS witnesses), (iii) the piece-level count via infra_83_retained_of_match_ret with YI = Y_u. Caveat: range(F(e)) meets range(F(emb)) in range(F(i0;e)) is NOT available in general (no support-uniqueness axiom on E), hence X_H must be the X-sort part of the hull (infra_83_XH_sort). | Cycles 183-190: sample side of one match is done: RetSampleLike strengthened (eX strong tau-iso, F strong tau-embedding; real samples re-verified), toA as a scheme arrow from X' = F(J0) (infra_83_toA_arrow), h : Y_u -> M.Y by factoring a strong gY through F (coherence; infra_83_piece_arrow_factor), the square (infra_83_square_of_F, infra_83_piece_match_arrows), the count clause (infra_83_piece_count) and the mark clause (infra_83_mark_clause). Remaining (template side, per bounded c of bounded horizontal width): a scheme piece X_I <= Y_u <= Y_I containing (mk_I, c) with a strong identification psi : X_I -> F(J_I) (infra_83_XH_sort at template level), a strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing with F(emb) o F(e0) o psi on X_I and reading the marks as markY, its L0-embedding reading (from the hull matches infra_83_piece_matches_bounded_along), and the sort intersection on the piece. General c: infra_83_arity_removal. | 2026-12-02: now a Lean declaration (Lemma83PieceMatch.lean, sorry): the content of ListPieceData83 (piece data for the nested lists, incl. the arity-removal recursion) for every Template83 bundle; infra_83_lemma_8_3_full_single is proved from it via infra_83_full_single_of_template_list_piece_data. infra_83_arity_removal, infra_83_all_dominated, infra_83_bounded_arity_free, infra_83_hull_extraction, infra_83_template_from_colors deleted as obsolete (their content is the nested-list route / the Template83 bundle).",
+   "detail": "Open (cycle 154 plan). | Target interface fixed (cycle 169): the hmatch hypothesis of infra_83_marked_of_marked_matches. | Cycles 170-172: count clause supplied from a piece match: infra_83_retained_of_match_ret (YI = hull of one bounded list) gives >= #X_I retained indices with r_i(onY x) in onX[X_I]; infra_83_marked_of_marked_matches_card consumes 'nu <= #good'. Remaining for each bounded c: (i) the piece match mY (order map of the positions of u and r_i(u) into the bounded-arity sample, extended by OrderSat83.extend_orderEmbedding_linear), (ii) toA : X' -> N.X as a SystemArrow from the template value's X_H (infra_83_XH_sort at template level), (iii) the Galois-type identification tp(b,c/X') = tp(u*/N.X)|toA from matched hull diagrams, (iv) hmeet on the piece (infra_83_XH_sort_sample). | Cycles 174-181 (Lemma83PieceMatch.lean): bounded-width piece matches along any order map (infra_83_piece_matches_bounded_along); Galois match from an arrow of a piece Y_u (infra_83_sgt_of_piece_arrow) and its assembly (infra_83_marked_of_piece_arrows); tuple count from a piece count (infra_83_tuple_count_of_piece_count); tau-embeddings X_H=F(J0) -> X and F(Z0) -> N forming the pair square (infra_83_sample_X_embedding, infra_83_sample_pair_square); order maps for the square by saturation (infra_83_square_extension). Remaining: (i) promote the tau-embeddings to scheme SystemArrows (strongness via E.map_strong + the tau-iso g; the sample's tau-reduct as the scheme object N.Y), (ii) identify the template piece Y_u with F(Z0) and its mark with the sample mark under F(e) (L-terms beyond E: LS witnesses), (iii) the piece-level count via infra_83_retained_of_match_ret with YI = Y_u. Caveat: range(F(e)) meets range(F(emb)) in range(F(i0;e)) is NOT available in general (no support-uniqueness axiom on E), hence X_H must be the X-sort part of the hull (infra_83_XH_sort). | Cycles 183-190: sample side of one match is done: RetSampleLike strengthened (eX strong tau-iso, F strong tau-embedding; real samples re-verified), toA as a scheme arrow from X' = F(J0) (infra_83_toA_arrow), h : Y_u -> M.Y by factoring a strong gY through F (coherence; infra_83_piece_arrow_factor), the square (infra_83_square_of_F, infra_83_piece_match_arrows), the count clause (infra_83_piece_count) and the mark clause (infra_83_mark_clause). Remaining (template side, per bounded c of bounded horizontal width): a scheme piece X_I <= Y_u <= Y_I containing (mk_I, c) with a strong identification psi : X_I -> F(J_I) (infra_83_XH_sort at template level), a strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing with F(emb) o F(e0) o psi on X_I and reading the marks as markY, its L0-embedding reading (from the hull matches infra_83_piece_matches_bounded_along), and the sort intersection on the piece. General c: infra_83_arity_removal. | 2026-12-02: now a Lean declaration (Lemma83PieceMatch.lean, sorry): the content of ListPieceData83 (piece data for the nested lists, incl. the arity-removal recursion) for every Template83 bundle; infra_83_lemma_8_3_full_single is proved from it via infra_83_full_single_of_template_list_piece_data. infra_83_arity_removal, infra_83_all_dominated, infra_83_bounded_arity_free, infra_83_hull_extraction, infra_83_template_from_colors deleted as obsolete (their content is the nested-list route / the Template83 bundle). | 2026-12-02 (stage-interface audit): the stub's piece clauses are now the paper's bounded ones. The old stub asked for an L0-embedding of the whole piece Y_u (which contains all of X_I) with ret read as G, the sort intersection on all of Y_u, and the count over all of Y_u; that is closure of Y_u under the sample retractions, which the paper says is neither claimed nor needed (Lemma 8.3 proof, after (7)). It is replaced by hcnt: >= #I codes whose G-translates of the entries of the tested list d lie in gY[X_I]. Deleted as obsolete: infra_83_piece_count, _piece_meet, _L0_reading_transport, _piece_clauses_of_match, _piece_meet_of_chart, _tuple_count_of_piece_count, _retained_of_match_ret, _images_of_good_codes, _good_codes_of_match_ret, _one_match_of_retSample, _marked_of_piece_data, _full_single_of_piece_data. infra_83_one_match_of_piece now takes the bounded hcnt.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11193,26 +11164,20 @@
    "deps": [
     "infra_83_XH_sort",
     "infra_83_eX_bijective",
-    "infra_83_images_of_good_codes",
     "infra_83_mark_clause",
     "infra_83_marked_of_piece_arrows",
-    "infra_83_marked_of_piece_data",
     "infra_83_one_match_of_piece",
-    "infra_83_one_match_of_retSample",
     "infra_83_order_extend_linear",
     "infra_83_piece_arrow_factor",
-    "infra_83_piece_count",
     "infra_83_piece_match_arrows",
     "infra_83_piece_matches_bounded_along",
     "infra_83_ret_sample_tau",
-    "infra_83_retained_of_match_ret",
     "infra_83_sample_pair_square",
     "infra_83_sample_toA",
     "infra_83_sgt_of_piece_arrow",
     "infra_83_square_extension",
     "infra_83_square_of_F",
-    "infra_83_toA_arrow",
-    "infra_83_tuple_count_of_piece_count"
+    "infra_83_toA_arrow"
    ],
    "blockers": [],
    "difficulty": {
@@ -12670,31 +12635,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_full_single_of_piece_data",
-   "label": "Lemma 8.3 (P.scheme) reduced to template-side piece data: Lemma83Conclusion holds once every (I, bounded c) has piece data X_I <= Y_u <= Y_I (strong psi, strong gY into ret-sample data inside F[N.Y], L0 reading with ret, sort intersection, mark reading) at a closed level >= #I",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 194: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 (P.scheme) reduced to template-side piece data: Lemma83Conclusion holds once every (I, bounded c) has piece data X_I <= Y_u <= Y_I (strong psi, strong gY into ret-sample data inside F[N.Y], L0 reading with ret, sort intersection, mark reading) at a closed level >= #I",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_full_single_of_pieces",
    "label": "Lemma 8.3 (P.scheme) reduced to realization plus isolation on pieces: Lemma83Conclusion holds once, at every closed-tail well-order I, the template mark realizes the prescribed type and every bounded (mk_I, c) type is isolated on some piece X_I <= Y_u <= Y_I holding a preimage",
    "section": 8,
@@ -13119,31 +13059,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_good_codes_of_match_ret",
-   "label": "With the eval law, surjective eX and bijective codes, codes cover every X_I-match, so at least #X_I codes send matched Y_I into matched X_I given only the Y_I-match (with ret) and the sort intersection",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83RetGood.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 152: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "With the eval law, surjective eX and bijective codes, codes cover every X_I-match, so at least #X_I codes send matched Y_I into matched X_I given only the Y_I-match (with ret) and the sort intersection",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_good_of_closure",
    "label": "good evaluation indices from closure of Y_I under ret and the sort intersection Y_I ∩ X = X_I",
    "section": 8,
@@ -13517,30 +13432,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_images_of_good_codes",
-   "label": "Good evaluation codes (ret(code i, F(onY x)) in F[incl[onX[X_I]]]) give retraction images r_i(onY x) in onX[X_I] (eval law + F o incl injective), as a cardinal bound feeding the count clause of marked_of_marked_matches_card",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83TupleDominated.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 171: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Good evaluation codes (ret(code i, F(onY x)) in F[incl[onX[X_I]]]) give retraction images r_i(onY x) in onX[X_I] (eval law + F o incl injective), as a cardinal bound feeding the count clause of marked_of_marked_matches_card",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_isolation_descend_pair",
    "label": "Lemma 8.3 proof (P.scheme): 'the actual sample pair is all-dominated' — Lemma 7.6 applied to (7) along an arrow of pairs: bounded tuples with tied-free lift have tp(b,c/X) isolated relative to b; and all-domination descends when (7) holds for every bounded tuple",
    "section": 8,
@@ -13742,7 +13633,6 @@
     "infra_83_full_single_of_dominated",
     "infra_83_full_single_of_dominated_target",
     "infra_83_full_single_of_piece_arrows",
-    "infra_83_full_single_of_piece_data",
     "infra_83_full_single_of_pieces",
     "infra_83_full_single_of_primeness",
     "infra_83_full_single_of_realization_target",
@@ -14185,31 +14075,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_marked_of_piece_data",
-   "label": "Marked from template-side piece data: as marked_of_piece_arrows (bIdx = Fin n) with the per-c input being template piece data (psi, e0, piece Yu with strong gY inside F[N.Y], L0 reading with ret as G, sort intersection, marks read as markY) into ret-sample data at a closed level >= nu",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 193: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Marked from template-side piece data: as marked_of_piece_arrows (bIdx = Fin n) with the per-c input being template piece data (psi, e0, piece Yu with strong gY inside F[N.Y], L0 reading with ret as G, sort intersection, marks read as markY) into ret-sample data at a closed level >= nu",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_marked_of_pieces",
    "label": "Marked from pieces: X <= Y with mark b is marked once a piece X <= Y0 <= Y holding a preimage of b realizes the prescribed type there (realizes_push) and every bounded c has a piece holding a preimage of (b, c) with relatively isolated type",
    "section": 8,
@@ -14494,7 +14359,7 @@
   },
   {
    "id": "infra_83_one_match_of_piece",
-   "label": "One bounded-list match assembled from template-side piece data: from ret-sample data and a piece X' <= Y_u with strong psi : X' -> F(J0), strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing on X', an L0 reading of gY, the sort intersection and mark positions read as markY, get toA, h, tau with the square, mark and count clauses",
+   "label": "Lemma 8.3 proof (P.scheme): one bounded-list match from template-side piece data (arrows toA, h, tau from gY; count from the bounded retraction clause hcnt for the tested list only)",
    "section": 8,
    "file": "AEC/Section8/Lemma83PieceMatch.lean",
    "status": "done",
@@ -14503,32 +14368,7 @@
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "One bounded-list match assembled from template-side piece data: from ret-sample data and a piece X' <= Y_u with strong psi : X' -> F(J0), strong gY : Y_u -> F(Jp) inside F[M.Y] agreeing on X', an L0 reading of gY, the sort intersection and mark positions read as markY, get toA, h, tau with the square, mark and count clauses",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_one_match_of_retSample",
-   "label": "One bounded-list match into any admitted ret-sample: RetSampleLike N supplies M (aleph0 <= mu), J <-o Jp, strong F, a Cor 6.16 family R and the ret evaluation G read through g, such that template-side piece data over it give toA, h, tau with square, mark and count clauses",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 192: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "One bounded-list match into any admitted ret-sample: RetSampleLike N supplies M (aleph0 <= mu), J <-o Jp, strong F, a Cor 6.16 family R and the ret evaluation G read through g, such that template-side piece data over it give toA, h, tau with square, mark and count clauses",
+   "paper": "Lemma 8.3 proof (P.scheme): one bounded-list match from template-side piece data (arrows toA, h, tau from gY; count from the bounded retraction clause hcnt for the tested list only)",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -15859,56 +15699,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_piece_clauses_of_match",
-   "label": "Piece clauses from one pair-language match of the piece: from mN into a sample (tau-reduct respected by g), g o mN = F(eZ) o psiY with psiY strong, hull generators landing in the F[M.Y] preimage (L-closed), and the X-chart copy lying in g(mN[X']), get the strong tau-embedding gY = g o mN inside F[M.Y] with the sort intersection and the L-reading with ret transported",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 202: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Piece clauses from one pair-language match of the piece: from mN into a sample (tau-reduct respected by g), g o mN = F(eZ) o psiY with psiY strong, hull generators landing in the F[M.Y] preimage (L-closed), and the X-chart copy lying in g(mN[X']), get the strong tau-embedding gY = g o mN inside F[M.Y] with the sort intersection and the L-reading with ret transported",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_piece_count",
-   "label": "Count clause of one bounded-list match: for a piece X' <= Y_u with toA, h into a ret-sample forming the pair square, an L0-embedding of Y_u reading F o h with ret = eval, and the sort intersection on the piece, at least nu = |X'| Cor 6.16 indices send h(d) into toA[X'] for every tuple d",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 189: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Count clause of one bounded-list match: for a piece X' <= Y_u with toA, h into a ret-sample forming the pair square, an L0-embedding of Y_u reading F o h with ret = eval, and the sort intersection on the piece, at least nu = |X'| Cor 6.16 indices send h(d) into toA[X'] for every tuple d",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_piece_for_list",
    "label": "Piece, preimage and mark positions for one bounded list: for incl' : X' -> Y', a mark b indexed by Fin n and a bounded c, a piece X' <= Y_u <= Y', a preimage d of (b, c) and mark positions m with d (inl a) = <*, m a> (hj, hjd, hdm of the piece data)",
    "section": 8,
@@ -16087,56 +15877,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "Compatible matches of template pieces from bundle families with the template colors, indexed by supports of I",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_piece_meet",
-   "label": "Sort intersection on a template piece from its X-sort reading: if gY[Y_u] meets the X-copy F(emb)[F(J)] only inside gY[X'], then gY x' = F(incl z) forces x' in X' (the hmeet clause of the piece data)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 195: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Sort intersection on a template piece from its X-sort reading: if gY[Y_u] meets the X-copy F(emb)[F(J)] only inside gY[X'], then gY x' = F(incl z) forces x' in X' (the hmeet clause of the piece data)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_piece_meet_of_chart",
-   "label": "Sort intersection on a piece from the sample chart and its chart points: if gY[Y_u] meets the X-copy exactly in F of its X-chart, gY o inclu = F(emb) o F(e0) o psi with psi onto, and every chart point lies in e0[J0], then the hmeet clause of the piece data holds",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 226: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Sort intersection on a piece from the sample chart and its chart points: if gY[Y_u] meets the X-copy exactly in F of its X-chart, gY o inclu = F(emb) o F(e0) o psi with psi onto, and every chart point lies in e0[J0], then the hmeet clause of the piece data holds",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -16895,31 +16635,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "Ret-terms ret(c_i, y), y ∈ F(Y), land in the X-copy F(J) under the Cor 6.16 eval law (paper's (7): ret over the J-skeleton lands in X).",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_retained_of_match_ret",
-   "label": "Piece match into a ret-sample (YI may be one bounded list's hull) gives at least #X_I Cor 6.16 indices with r_i(onY x) in onX[X_I] for all x (good_codes_of_match_ret + images_of_good_codes)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83TupleDominated.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 172: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Piece match into a ret-sample (YI may be one bounded list's hull) gives at least #X_I Cor 6.16 indices with r_i(onY x) in onX[X_I] for all x (good_codes_of_match_ret + images_of_good_codes)",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -17839,31 +17554,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "toA as a scheme arrow: a template-side base X' identified with F(J0) by a strong tau-embedding psi and an order map e0 : J0 -> J into a ret-sample give SystemArrow toA : X' -> M.X with F(incl(toA x)) = F(emb)(F(e0)(psi x))",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_tuple_count_of_piece_count",
-   "label": "Count clause for one tuple from a piece-level count: nu retractions sending h[Y_u] into toA[X'] send h(d) into toA[X'] for every tuple d of Y_u (bridges infra_83_retained_of_match_ret to marked_of_piece_arrows)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 178: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Count clause for one tuple from a piece-level count: nu retractions sending h[Y_u] into toA[X'] send h(d) into toA[X'] for every tuple d of Y_u (bridges infra_83_retained_of_match_ret to marked_of_piece_arrows)",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -28198,16 +27888,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_images_of_good_codes",
-   "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_retained_of_match_ret",
-   "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_full_single_of_value_matches",
    "to": "infra_83_lemma_8_3_full_single",
    "kind": "hard"
@@ -28230,11 +27910,6 @@
   {
    "from": "infra_83_full_single_of_piece_arrows",
    "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_tuple_count_of_piece_count",
-   "to": "infra_83_bounded_list_match",
    "kind": "hard"
   },
   {
@@ -28288,11 +27963,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_piece_count",
-   "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_mark_clause",
    "to": "infra_83_bounded_list_match",
    "kind": "hard"
@@ -28300,31 +27970,6 @@
   {
    "from": "infra_83_one_match_of_piece",
    "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_one_match_of_retSample",
-   "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_marked_of_piece_data",
-   "to": "infra_83_bounded_list_match",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_full_single_of_piece_data",
-   "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_piece_meet",
-   "to": "infra_83_XH_sort",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_L0_reading_transport",
-   "to": "infra_83_XH_sort",
    "kind": "hard"
   },
   {
@@ -28349,11 +27994,6 @@
   },
   {
    "from": "infra_83_piece_XH_of_chart",
-   "to": "infra_83_XH_sort",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_piece_clauses_of_match",
    "to": "infra_83_XH_sort",
    "kind": "hard"
   },
@@ -28424,11 +28064,6 @@
   },
   {
    "from": "infra_83_chart_sub_of_points",
-   "to": "infra_83_XH_sort",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_piece_meet_of_chart",
    "to": "infra_83_XH_sort",
    "kind": "hard"
   },

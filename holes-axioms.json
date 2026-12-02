@@ -1567,11 +1567,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_L0_reading_transport": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_XH_F_pieces": [
    "propext",
    "Classical.choice",
@@ -1883,11 +1878,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_full_single_of_piece_data": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_full_single_of_pieces": [
    "propext",
    "Classical.choice",
@@ -1973,11 +1963,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_good_codes_of_match_ret": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_good_of_closure": [],
   "infra_83_good_of_ret_eval": [],
   "infra_83_hull_card_le": [
@@ -2016,10 +2001,6 @@
   "infra_83_hull_mk_realize": [
    "propext",
    "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_images_of_good_codes": [
-   "propext",
    "Quot.sound"
   ],
   "infra_83_isolation_descend_pair": [
@@ -2103,11 +2084,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_marked_of_piece_data": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_marked_of_pieces": [
    "propext",
    "Classical.choice",
@@ -2154,11 +2130,6 @@
    "Quot.sound"
   ],
   "infra_83_one_match_of_piece": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_one_match_of_retSample": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -2304,16 +2275,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_piece_clauses_of_match": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_piece_count": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_piece_for_list": [
    "propext",
    "Classical.choice",
@@ -2343,16 +2304,6 @@
    "Quot.sound"
   ],
   "infra_83_piece_matches_tp": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_piece_meet": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_piece_meet_of_chart": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -2472,11 +2423,6 @@
    "Quot.sound"
   ],
   "infra_83_ret_term_into_X": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_retained_of_match_ret": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -2606,11 +2552,6 @@
    "Quot.sound"
   ],
   "infra_83_toA_arrow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_tuple_count_of_piece_count": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3401,7 +3342,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T16:27:20Z",
+ "generated": "2026-12-02T16:46:31Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3716,7 +3657,6 @@
   "infra_83_FZ_piece_for_list": "theorem",
   "infra_83_JZW_template": "theorem",
   "infra_83_JZ_template": "theorem",
-  "infra_83_L0_reading_transport": "theorem",
   "infra_83_XH_F_pieces": "theorem",
   "infra_83_XH_chart_functor": "theorem",
   "infra_83_XH_chart_natural": "theorem",
@@ -3779,7 +3719,6 @@
   "infra_83_full_single_of_dominated": "theorem",
   "infra_83_full_single_of_dominated_target": "theorem",
   "infra_83_full_single_of_piece_arrows": "theorem",
-  "infra_83_full_single_of_piece_data": "theorem",
   "infra_83_full_single_of_pieces": "theorem",
   "infra_83_full_single_of_primeness": "theorem",
   "infra_83_full_single_of_realization_target": "theorem",
@@ -3797,7 +3736,6 @@
   "infra_83_full_single_reduction": "theorem",
   "infra_83_gY_strong_of_FZ": "theorem",
   "infra_83_good_codes_of_match": "theorem",
-  "infra_83_good_codes_of_match_ret": "theorem",
   "infra_83_good_of_closure": "theorem",
   "infra_83_good_of_ret_eval": "theorem",
   "infra_83_hull_card_le": "theorem",
@@ -3808,7 +3746,6 @@
   "infra_83_hull_image_closed": "theorem",
   "infra_83_hull_match_compat": "theorem",
   "infra_83_hull_mk_realize": "theorem",
-  "infra_83_images_of_good_codes": "theorem",
   "infra_83_isolation_descend_pair": "theorem",
   "infra_83_isolation_of_matched_tuple": "theorem",
   "infra_83_joint_S3_good": "theorem",
@@ -3825,7 +3762,6 @@
   "infra_83_marked_of_marked_matches": "theorem",
   "infra_83_marked_of_marked_matches_card": "theorem",
   "infra_83_marked_of_piece_arrows": "theorem",
-  "infra_83_marked_of_piece_data": "theorem",
   "infra_83_marked_of_pieces": "theorem",
   "infra_83_marked_of_sample_arrow": "theorem",
   "infra_83_marked_of_sample_tuples": "theorem",
@@ -3837,7 +3773,6 @@
   "infra_83_mix_pair_into_saturated_sample": "theorem",
   "infra_83_nested_lists": "theorem",
   "infra_83_one_match_of_piece": "theorem",
-  "infra_83_one_match_of_retSample": "theorem",
   "infra_83_orderEmbOfFin_placeSucc": "theorem",
   "infra_83_padded_dense_exists": "theorem",
   "infra_83_pair2_samples": "theorem",
@@ -3867,8 +3802,6 @@
   "infra_83_pair_values_small": "theorem",
   "infra_83_piece_XH_of_chart": "theorem",
   "infra_83_piece_arrow_factor": "theorem",
-  "infra_83_piece_clauses_of_match": "theorem",
-  "infra_83_piece_count": "theorem",
   "infra_83_piece_for_list": "theorem",
   "infra_83_piece_mark_reading": "theorem",
   "infra_83_piece_match_arrows": "theorem",
@@ -3876,8 +3809,6 @@
   "infra_83_piece_matches_bounded": "theorem",
   "infra_83_piece_matches_bounded_along": "theorem",
   "infra_83_piece_matches_tp": "theorem",
-  "infra_83_piece_meet": "theorem",
-  "infra_83_piece_meet_of_chart": "theorem",
   "infra_83_piece_object": "theorem",
   "infra_83_piece_of_suborder": "theorem",
   "infra_83_piece_of_support": "theorem",
@@ -3902,7 +3833,6 @@
   "infra_83_ret_term_fix_card_mu": "theorem",
   "infra_83_ret_term_fix_finite": "theorem",
   "infra_83_ret_term_into_X": "theorem",
-  "infra_83_retained_of_match_ret": "theorem",
   "infra_83_retr_fix_small": "theorem",
   "infra_83_retr_majority": "theorem",
   "infra_83_retraction_subfamily": "theorem",
@@ -3929,7 +3859,6 @@
   "infra_83_tied_from_marked_retractions": "theorem",
   "infra_83_tied_from_retractions_tuple": "theorem",
   "infra_83_toA_arrow": "theorem",
-  "infra_83_tuple_count_of_piece_count": "theorem",
   "infra_83_tuple_match_of_piece_arrow": "theorem",
   "infra_83_value_arrow": "theorem",
   "infra_83_value_object": "theorem",
