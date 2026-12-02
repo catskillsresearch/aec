@@ -577,14 +577,73 @@ theorem infra_83_ret_hull_eq (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (
       exact infra_83_bundleOf_placeSucc (fun i => sd.base (s2.e i)) hst σ'.2.1 τ.2.1 _ _
         (p.1, p.2.castSucc)
 
+/-- **The sample set of the `Y`-piece hull of a support:** `g[m_τ[Y_τ-hull]]`. -/
+noncomputable def yHullSet83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I) (τ : OCol83.Idx I)
+    (hτ : τ.1.card ≤ n + 2) : Set (P.E.obj sd.Jp).carrier :=
+  Set.range fun z : ((yPieces83 P Pr T.hc T.hcoh T.hY).obj τ.1.card.pred).carrier =>
+    sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ z))
+
+/-- **(3g.13c.1) The hull set is closed under the `X`-language (open).** The `Y`-piece is closed under
+the functions of the `Y`-language, which contains the `X`-language (`pairLangR ⊆ pairLangM2`); the match
+`m_τ` commutes with them (`infra_83_m_yHull_mk`, `xFun_emb`). -/
+theorem infra_83_yHullSet_closed (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I) (τ : OCol83.Idx I)
+    (hτ : τ.1.card ≤ n + 2) :
+    ∀ {k} (f : (LS83.pairLangR P.E).Functions k) (x : Fin k → sd.N),
+      (∀ i, sd.g (x i) ∈ yHullSet83 T n sd I s2 τ hτ) →
+        sd.g (xFun P.E Pr.n f x) ∈ yHullSet83 T n sd I s2 τ hτ := by
+  sorry
+
+/-- **(3g.13c.2) The hull set meets the `X`-chart (open).** A chart-`X` point of the hull: the generator
+`(0, 0)` (`hθ`, `chartXM_emb`, `chart_X`). -/
+theorem infra_83_yHullSet_chart_ne (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I) (τ : OCol83.Idx I)
+    (hτ : τ.1.card ≤ n + 2) :
+    ∃ j : sd.J, P.E.skeleton (sd.emb j) ∈ yHullSet83 T n sd I s2 τ hτ := by
+  sorry
+
+/-- **(3g.13c.3) The chart of the hull set consists of matched positions (open).** Paper: "their
+representing positions were included in the partial matching". A chart-`X` point of the sample lying in
+the hull set is the match of a chart-`X` point of the `Y`-piece, i.e. of `η` of an `X`-piece point
+(`chartXM_emb`, `hullVal_yHull83`, `xSortSet83`, `hηr`, `xcol.facts`), whose position `p` is matched to
+`e₀ (JHinj_τ p)` (`Stage3jData83.hmatch`). -/
+theorem infra_83_yHullSet_chart (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
+    (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
+    (sj : Stage3jData83 T n sd I s2) (τ : OCol83.Idx I) (hτ : τ.1.card ≤ n + 2) (j : sd.J)
+    (hj : P.E.skeleton (sd.emb j) ∈ yHullSet83 T n sd I s2 τ hτ) :
+    ∃ p : ↥(T.xcol.ch τ.1.card.pred).H, sj.e0 (T.JHinj I τ p) = j := by
+  sorry
+
+/-- **(3g.13c.4) Reindexing along an order embedding (proved).** If the set `C ⊆ J` lies in the range of
+`φ : A ↪o J`, every element of `E(C)` is, in `E(J)`, the image of an element of `E(A)`. -/
+theorem infra_83_reindex (E : OrderPresentation K) {A J : Type u} [LinearOrder A] [Nonempty A]
+    [LinearOrder J] [Nonempty J] (φ : A ↪o J) (C : Set J) [Nonempty C]
+    (hC : ∀ j ∈ C, j ∈ Set.range φ) (w : (E.obj C).carrier) :
+    ∃ z : (E.obj A).carrier,
+      E.map (OrderEmbedding.subtype (fun j => j ∈ C)) w = E.map φ z := by
+  classical
+  let r : C ↪o A := OrderEmbedding.ofStrictMono (fun j => (hC j.1 j.2).choose) (by
+    intro j j' hjj
+    by_contra hle
+    have h1 : (hC j'.1 j'.2).choose ≤ (hC j.1 j.2).choose := not_lt.mp hle
+    have h2 := φ.monotone h1
+    rw [(hC j.1 j.2).choose_spec, (hC j'.1 j'.2).choose_spec] at h2
+    exact absurd hjj (not_lt.mpr h2))
+  refine ⟨E.map r w, ?_⟩
+  have h1 := congrArg (fun ψ => ψ w) (E.map_comp r φ)
+  simp only [Language.Embedding.comp_apply] at h1
+  rw [← h1]
+  congr 2
+  ext j
+  exact (hC j.1 j.2).choose_spec.symm
+
 /-- **(3g.13c) A `Y`-piece element matched into the `X`-copy is matched like an `X`-piece element
-(open).** Paper: "belong to the embedded `X_H`, because their representing positions were included in
-the partial matching". If `g (m_τ (yHull w)) ∈ E(emb)[E(J)]` for a support `τ` of at most `n + 2`
-indices, then the sample set `T' = g[m_τ[Y-piece hull]]` is closed under the `X`-language (the hull is
-closed, `xFun_emb`), so `X_inter` (`T' ∩ X = F(chart T')`) puts the value in `E(chart T')`; the chart
-`{j | skeleton (emb j) ∈ T'}` consists of the matched `X`-chart positions `emb`-images of `e₀ ∘ JHinj_τ`
-(chart-`X` points of the `Y`-piece are `η` of `X`-piece points, `chartX_xPt`, and `hmatch`), so the value
-is `F(emb ∘ e₀ ∘ JHinj_τ)(ε x₀)` for an `X`-piece element `x₀`. -/
+(proved from 3g.13c.1-4).** Paper: "belong to the embedded `X_H`, because their representing positions
+were included in the partial matching". The hull set `T' = g[m_τ[Y_τ-hull]]` is closed under the
+`X`-language (3g.13c.1), so `X_inter` puts the value in `E(chart T')`; the chart consists of matched
+positions `e₀ (JHinj_τ p)` (3g.13c.3), so by reindexing (3g.13c.4) the value is
+`F(emb ∘ e₀ ∘ JHinj_τ)(z)` with `z ∈ E(H^X_τ)`, `z = ε x₀`. -/
 theorem infra_83_ret_Xsort (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [Nonempty I] (s2 : Stage2Data83 T n sd I)
     (sj : Stage3jData83 T n sd I s2) (τ : OCol83.Idx I) (hτ : τ.1.card ≤ n + 2)
@@ -594,7 +653,27 @@ theorem infra_83_ret_Xsort (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Or
     ∃ x0 : (T.FX.obj τ.1.card.pred).carrier,
       sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ w)) =
         P.E.map (((T.JHinj I τ).trans sj.e0).trans sd.emb) ((T.xcol.ch _).ε x0) := by
-  sorry
+  classical
+  obtain ⟨j0, hj0⟩ := infra_83_yHullSet_chart_ne T n sd I s2 τ hτ
+  haveI : Nonempty (Lab83.chart sd.emb (yHullSet83 T n sd I s2 τ hτ)) := ⟨⟨j0, hj0⟩⟩
+  have hmem : sd.g (s2.m (smallSup83 n τ hτ) (yHull83 P Pr T.hc T.hcoh T.hY _ w)) ∈
+      yHullSet83 T n sd I s2 τ hτ ∩ Set.range (P.E.map sd.emb) := ⟨⟨w, rfl⟩, hw⟩
+  rw [sd.X_inter _ (infra_83_yHullSet_closed T n sd I s2 τ hτ)] at hmem
+  obtain ⟨w2, hw2⟩ := hmem
+  obtain ⟨z, hz⟩ := infra_83_reindex P.E ((T.JHinj I τ).trans sj.e0)
+    (Lab83.chart sd.emb (yHullSet83 T n sd I s2 τ hτ))
+    (fun j hj => by
+      obtain ⟨p, hp⟩ := infra_83_yHullSet_chart T n sd I s2 sj τ hτ j hj
+      exact ⟨p, hp⟩) w2
+  obtain ⟨x0, rfl⟩ := (T.xcol.ch τ.1.card.pred).bij.2 z
+  refine ⟨x0, ?_⟩
+  rw [← hw2]
+  have h1 := congrArg (fun ψ => ψ w2) (P.E.map_comp (OrderEmbedding.subtype
+    (fun j => j ∈ Lab83.chart sd.emb (yHullSet83 T n sd I s2 τ hτ))) sd.emb)
+  have h2 := congrArg (fun ψ => ψ ((T.xcol.ch τ.1.card.pred).ε x0))
+    (P.E.map_comp ((T.JHinj I τ).trans sj.e0) sd.emb)
+  simp only [Language.Embedding.comp_apply] at h1 h2
+  exact h1.trans ((congrArg (P.E.map sd.emb) hz).trans h2.symm)
 
 /-- **(3g.13) The retained retractions (proved from 3g.13a-c).** Paper: "The images of `u_*` under the
 `λ` selected actual retractions belong to the embedded `X_H`, because their representing positions

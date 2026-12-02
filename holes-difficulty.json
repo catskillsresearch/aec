@@ -1392,10 +1392,46 @@
   }
  },
  "infra_83_ret_Xsort": {
-  "score": 62,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "X_inter with T' gives E(chart T'); chart T' = {j | skeleton(emb j) in T'} is the image of JHinj_tau o e0 on the X-chart of the X-piece (chart-X points of the Y-piece are eta of X-piece points via hηr and xcol.facts, matched by hmatch); build r : chart T' ->o H^X_k inverse of the strictly monotone (JHinj o e0) and take x0 = eps^-1 (E(r) w). About 200 lines; split further if needed (T' closed under xFun; chart T' subset of matched positions; reindexing along r).",
+  "score": 14,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly: X_inter on the hull set, reindex along (JHinj o e0), surjectivity of eps (done modulo the three stubs).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_yHullSet_closed": {
+  "score": 26,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Choose representing terms of the inputs (Quotient.exists_rep), form func (inl f) ts, apply m_yHull_mk, realize_onTerm; funMap of inl f is xFun f. About 50 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_yHullSet_chart_ne": {
+  "score": 12,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "As the generator case of hull_range / ret_code. About 30 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_yHullSet_chart": {
+  "score": 42,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "From j with skeleton(emb j) = g(m(yHull z)): chartXM z (chartXM_emb twice, hullVal_yHull83); z in xSortSet83 (var term) so z = eta x1 (hηr); (xcol.facts).2.1 gives p with eps x1 = skeleton p; hmatch gives the sample value E.map(emb o e0 o JHinj)(skeleton p) = skeleton(emb (e0 (JHinj p))); injectivity of skeleton and emb. About 100 lines.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
