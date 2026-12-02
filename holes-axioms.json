@@ -1718,6 +1718,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_X_to_L_eps": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_YL_hom": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_arrow_of_chain": [
    "propext",
    "Classical.choice",
@@ -3584,7 +3596,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:25:59Z",
+ "generated": "2026-12-02T21:27:41Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3929,6 +3941,8 @@
   "infra_83_XY_incl_transport": "theorem",
   "infra_83_X_to_L_chart": "theorem",
   "infra_83_X_to_L_colimit": "theorem",
+  "infra_83_X_to_L_eps": "theorem",
+  "infra_83_YL_hom": "theorem",
   "infra_83_arrow_of_chain": "theorem",
   "infra_83_arrow_of_chain_seq": "theorem",
   "infra_83_arrow_of_cover": "theorem",

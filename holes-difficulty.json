@@ -1296,10 +1296,10 @@
   }
  },
  "infra_83_stage3_psiY": {
-  "score": 58,
-  "tier": "T5",
-  "tierName": "very hard",
-  "reason": "A new Y-to-L chart embedding and its colimit map (as X_to_L_chart/X_to_L_colimit, but for the Y-pieces, over the X-part), identification of Y_I with F(Col^Y_I) (hYb, heY, a nonconstructive iso heY), composing with F of the colimit map; equation on X_I from the Y-restricts-to-X naturality; strongness from strong maps. About 250 lines.",
+  "score": 34,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Assembly from infra_83_YL_hom (3f.15a) and infra_83_X_to_L_eps (3f.15b): psiY = m^L_I o lim(etaYL) o eY^-1 o j, strong by strong_trans/transport_strong, equation on X_I by hcanon of both colimit data and the canonical images of eta. About 100 lines.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -1336,6 +1336,30 @@
   "tier": "T5",
   "tierName": "very hard",
   "reason": "Choose u_* in M.Y from the matched positions (surjectivity onto M.Y of the F-range, gY_range), prove read and mark_u from the identification of the first part of d with the mark; for the #I selected retractions the images of u_* have X-chart positions among the matched ones (match_cut/kapL_X) hence lie in gY[X_I] by the square. Needs the position data of s1.d (PieceSupport83) and the retraction positions of the Cor 6.16 family. About 300 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_YL_hom": {
+  "score": 44,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Natural by yHull83_map; tau-embedding by hullEmb; strong: Y_k and L_k embed strongly in the common E(Jp) of an S2 witness (hY, hL, YSampleLike/LSampleLike with g) and K.coherence. About 120 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_X_to_L_eps": {
+  "score": 32,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "x = label term in X-chart points (Lab83.exists_label_value, yPieces83_xFun_mem as in Stage2Data83.match_val); yHull of eta x is xFun a of the yHulls of the chart points, equal to lLabFun a there by XLLink0.3 pushed through hullEmb; epsilon_L clause 4 gives labFun a (skeleton (iota p_i)) = F(iota)(labFun a (skeleton p_i)). About 100 lines.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

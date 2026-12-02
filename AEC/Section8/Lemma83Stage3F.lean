@@ -843,5 +843,30 @@ theorem infra_83_stage3j_joint [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #
   exact ⟨yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x), hullVal_yHull83 P Pr T.hc T.hcoh T.hY _ _,
     Stage2Data83.match_val T sd s2 e0 he0 ⟨s, hs⟩ hq x⟩
 
+/-- **(3f.15a) `Y_H ⊆ L_H`: the hull map `Y_k → L_k` is a natural family of strong embeddings (open).**
+Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", "Proposition 6.15 ... puts `Y` over `X` into `L`".
+The `Y`-piece `Y_k` is the sublanguage hull of the `Y`-coordinates, the `L`-piece `L_k` the full-language
+hull (`yHull83`: the `Y`-hull element read in the `L`-hull); `yHull83` is a `τ`-embedding natural in `k`
+(`yHull83_map`), and strong because `Y_k` and `L_k` both embed strongly in the common
+`F(J⁺)` of the `S2` witness (`hY`, `hL`, `YSampleLike`, `LSampleLike`) and `K` is coherent. -/
+theorem infra_83_YL_hom :
+    ∃ ηYL : EM83.PiecesHom (yPieces83 P Pr T.hc T.hcoh T.hY) (LPieces83 P Pr T.hc T.hcoh T.hL),
+      ∀ k z, ηYL.app k z = yHull83 P Pr T.hc T.hcoh T.hY k z := by
+  sorry
+
+/-- **(3f.15b) The `X`-piece in `L_k` through the chart embedding (open).** `X_H = F(J_H) ⊆ L_H =
+F(J_H + W_H)`: the `L`-chart image of the `L`-hull element of `η_k x` is `F(ι_k)` of the `X`-chart image
+of `x`. Both sides are `τ`-embeddings `X_k → F(H^L_k)` which agree on the chart points (`hι`), and `X_k`
+is generated from its chart points by labels (`Lab83.exists_label_value`, as in `Stage2Data83.match_val`),
+on which the two agree by the label clause of `XLLink0` (`xFun = lLabFun` on `X`-chart tuples). -/
+theorem infra_83_X_to_L_eps
+    (ι : ∀ k, ↥(T.xcol.ch k).H ↪o ↥(T.lcol.ch k).H)
+    (hι : ∀ k p, (T.lcol.ch k).ε (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k (T.xPt k p))) =
+      P.E.skeleton (ι k p))
+    (k : ℕ) (x : (T.FX.obj k).carrier) :
+    (T.lcol.ch k).ε (yHull83 P Pr T.hc T.hcoh T.hY k (T.η.app k x)) =
+      P.E.map (ι k) ((T.xcol.ch k).ε x) := by
+  sorry
+
 end Stage3F
 end AEC

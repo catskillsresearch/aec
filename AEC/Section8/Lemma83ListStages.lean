@@ -140,7 +140,8 @@ structure Stage3GData83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order
 /-- **(3f.15) `ψY : Y_u → F(J^L_I)` (open).** Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", `Y` over `X`
 in `L`. The piece `Y_u ≤ Y_I`, `Y_I ≅ F(Col^Y_I)` (`ColimitData83`, `hYb`, `heY`), sits in
 `L_H = F(J^L_I)` by the `Y ⊆ L` chart embedding (`YLLink`, as `infra_83_X_to_L_chart` for `X`); on the
-`X`-part it is `F(ι) ∘ ψ` (the `X ⊆ Y ⊆ L` naturality, `XLLink0`). Strong as `Y_I → L_H` is. -/
+`X`-part it is `F(ι) ∘ ψ` (the `X ⊆ Y ⊆ L` naturality, `XLLink0`). Strong as `Y_I → L_H` is.
+From `infra_83_YL_hom` (3f.15a, `Y_H ⊆ L_H`) and `infra_83_X_to_L_eps` (3f.15b, the `X`-part): `ψY = m^L_I ∘ lim(ηYL) ∘ eY⁻¹ ∘ j`, and on `X_I` the canonical images are matched by `hcanon`. -/
 theorem infra_83_stage3_psiY (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (D : ℕ → Set I)
     (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier)
