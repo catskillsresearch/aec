@@ -1057,7 +1057,7 @@ theorem infra_83_full_single_of_pieces (P : SingleModelData K)
                 seqJoint (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down) c s) ∧
               IsRelativelyIsolated (uIdx := ULift.{u} (Fin Pr.n)) (cIdx := cIdx)
                 (asTuple inclu trivial d) (Equiv.refl _)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -1276,7 +1276,7 @@ theorem infra_83_full_single_of_primeness (P : SingleModelData K)
                 (P.scheme.asSystem hI.2.1 V),
               SystemArrow.comp (incl I hI.2.1) h = inclV ∧
               ∀ a, h.mapOcc (mk I hI.2.1 a.down) = b' a) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -1543,7 +1543,7 @@ theorem infra_83_full_single_of_dominated (P : SingleModelData K)
               (Pr.assign hI.2.1 (X I hI.2.1)) realEq (Equiv.refl _)) ∧
           AllDominated (incl I hI.2.1) trivial (ULift.{u} (Fin Pr.n))
             (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -1614,7 +1614,7 @@ theorem infra_83_full_single_of_dominated_target (P : SingleModelData K)
               (P.scheme.asSystem hI.2.1 V)),
             AllDominated (SystemArrow.comp (incl I hI.2.1) h) trivial (ULift.{u} (Fin Pr.n))
               (fun a : ULift.{u} (Fin Pr.n) => h.mapOcc (mk I hI.2.1 a.down))) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -1655,7 +1655,7 @@ theorem infra_83_full_single_of_realization_target (P : SingleModelData K)
               (Pr.assign hI.2.1 (X I hI.2.1)) realEq (Equiv.refl _) ∧
             AllDominated (SystemArrow.comp (incl I hI.2.1) h) trivial (ULift.{u} (Fin Pr.n))
               (fun a : ULift.{u} (Fin Pr.n) => h.mapOcc (mk I hI.2.1 a.down))) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -1745,7 +1745,7 @@ theorem infra_83_full_single_of_template_arrows (P : SingleModelData K)
               (P.scheme.asSystem hI.2.1 V)),
             SystemArrow.comp (incl I hI.2.1) h = f ∧
             ∀ a : ULift.{u} (Fin Pr.n), h.mapOcc (mk I hI.2.1 a.down) = b' (realEq a)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -2585,7 +2585,7 @@ theorem infra_83_full_single_of_towers (P : SingleModelData K)
                 (seqJoint (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)
                   (fun x => (Y I hI.2.1).occ (j n x))))
               (Equiv.refl (ULift.{u} (Fin Pr.n) ⊕ (M n).carrier))) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -2742,7 +2742,7 @@ theorem infra_83_full_single_of_small_pieces (P : SingleModelData K)
                 (seqJoint (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)
                   (fun x => (Y I hI.2.1).occ (j x))))
               (Equiv.refl (ULift.{u} (Fin Pr.n) ⊕ M.carrier))) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -3196,7 +3196,7 @@ theorem infra_83_full_single_of_bounded_lists (P : SingleModelData K)
                 (seqJoint (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)
                   (fun k => (Y I hI.2.1).occ k.1)))
               (Equiv.refl _)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -3711,7 +3711,7 @@ theorem infra_83_full_single_of_template_lists (P : SingleModelData K)
                 (seqJoint (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down)
                   (fun k => (Y I hI.2.1).occ k.1)))
               (Equiv.refl _)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   intro hS
   refine infra_83_conclusion_of_marked_values_idx P Pr
     (pairTemplate83 T.FX (yPieces83 P Pr T.hc T.hcoh T.hY) T.η) X Y T.eX T.eY incl mk T.hincl T.harr _
@@ -3783,7 +3783,7 @@ theorem infra_83_full_single_of_template_list_matches (P : SingleModelData K)
               IsRelativelyIsolated (uIdx := ULift.{u} (Fin Pr.n))
                 (cIdx := nestedList83 D (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) n)
                 (asTuple inclS hinclS dU) (Equiv.refl _)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   intro hS
   refine infra_83_full_single_of_template_lists P Pr X Y incl mk T (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
   intro D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
@@ -3947,7 +3947,7 @@ theorem infra_83_full_single_of_template_list_piece_arrows (P : SingleModelData 
               (∀ a, u (Sum.inl a) = N.b (τ a)) ∧
               #I ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (u s).1 y =
                 (R.retr i).onVertex (u s).1 (u s).2}) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   intro hS
   refine infra_83_full_single_of_template_list_matches P Pr X Y incl mk T (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
   intro D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
@@ -4080,7 +4080,7 @@ theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
         Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
     (T : Template83Data P Pr X Y incl mk) :
       ListPieceData83 P Pr X Y incl mk T →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   intro hS
   unfold ListPieceData83 at hS
   refine infra_83_full_single_of_template_list_piece_arrows P Pr X Y incl mk T (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)

@@ -302,8 +302,9 @@ theorem infra_83_conclusion_of_marked_values_idx (P : SingleModelData K)
             (fun j => mk I (Tail.mem hT hI) (σ j).down))
           (Pr.assign (Tail.mem hT hI) (X I (Tail.mem hT hI))) realEq (Equiv.refl _) ∧
         AllDominated (incl I (Tail.mem hT hI)) trivial bIdx
-          (fun j => mk I (Tail.mem hT hI) (σ j).down)) :
-    Lemma83Conclusion P.scheme Pr := by
+          (fun j => mk I (Tail.mem hT hI) (σ j).down))
+    (hTR : T ⊆ infra_615_closed P := by exact fun _ h => h.2) :
+    Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   classical
   choose bI σI rEI hr hd using hmark
   let val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
@@ -312,7 +313,7 @@ theorem infra_83_conclusion_of_marked_values_idx (P : SingleModelData K)
       trivial, bI I hI, fun j => mk I (Tail.mem hT hI) (σI I hI j).down, rEI I hI,
       hr I hI, hd I hI⟩
   refine ⟨F, T, hT, val, fun I _ _ _ hI => eX I (Tail.mem hT hI),
-    fun I _ _ _ hI => eY I (Tail.mem hT hI),
+    fun I _ _ _ hI => eY I (Tail.mem hT hI), hTR,
     fun I _ _ _ hI => ⟨rfl, fun v x => hincl I (Tail.mem hT hI) v x,
       fun _ _ h => h.elim, fun _ _ h => h.elim⟩,
     fun I J _ _ _ _ _ _ f hI hJ => ?_,
@@ -357,7 +358,7 @@ theorem infra_83_full_single_of_sample_arrows (P : SingleModelData K)
           (∀ i (x : (Y I hI.1.1).model.carrier), ∃ y : (X I hI.1.1).model.carrier,
             onX.onVertex PUnit.unit y = (r i).onVertex PUnit.unit (onY.onVertex PUnit.unit x)) ∧
           ∀ j, onY.mapOcc (mk I hI.1.1 (σ j).down) = N.b j) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
@@ -421,7 +422,7 @@ theorem infra_83_full_single_of_sample_families (P : SingleModelData K)
           #I ≤ #{i : R.index // ∀ x : (Y I hI.1.1).model.carrier, ∃ y : (X I hI.1.1).model.carrier,
             onX.onVertex PUnit.unit y = (R.retr i).onVertex PUnit.unit (onY.onVertex PUnit.unit x)} ∧
           ∀ j, onY.mapOcc (mk I hI.1.1 (σ j).down) = N.b j) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨X, Y, incl, mk, H⟩ := infra_83_full_single_of_sample_arrows P Pr
   refine ⟨X, Y, incl, mk, fun hS => H fun I _ _ _ hI => ?_⟩
   obtain ⟨N, hlC, hlT, hle, onX, onY, R, σ, hc, hgood, hb⟩ := hS I hI
@@ -482,7 +483,7 @@ theorem infra_83_full_single_of_ret_evals (P : SingleModelData K)
               g (code i) (F (onY.onVertex PUnit.unit x)) =
                 F (N.incl.onVertex PUnit.unit (onX.onVertex PUnit.unit y))} ∧
           ∀ j, onY.mapOcc (mk I hI.1.1 (σ j).down) = N.b j) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨X, Y, incl, mk, H⟩ := infra_83_full_single_of_sample_families P Pr
   refine ⟨X, Y, incl, mk, fun hS => H fun I _ _ _ hI => ?_⟩
   obtain ⟨N, hlC, hlT, hle, onX, onY, R, σ, L, F, g, code, hc, hF, hev, hgood, hb⟩ := hS I hI

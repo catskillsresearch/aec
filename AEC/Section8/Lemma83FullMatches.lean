@@ -59,7 +59,7 @@ theorem infra_83_full_single_of_value_matches (P : SingleModelData K)
               ((asTuple N.incl N.incl_arrow (seqJoint (fun a => N.b (τ a)) cU)).restrict
                 toA htoA)
               (Equiv.refl _) (Equiv.refl _)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   refine ⟨X, Y, incl, mk, fun hS => ?_⟩
   refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _

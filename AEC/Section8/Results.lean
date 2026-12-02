@@ -188,6 +188,59 @@ def Lemma83Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
             (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
             ∀ v, Function.Bijective (arr.onY.onVertex v))
 
+/-- **`Lemma83Conclusion` with the tail recorded inside `R`.** The same statement, together with
+`T ⊆ R`; the single-scheme proofs build the tail inside `infra_615_closed P` (`infra_83_closed_tail`),
+which Lemma 8.4 needs. -/
+def Lemma83ConclusionIn {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u}) : Prop :=
+  ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T,
+    ∃ val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+        #I ∈ T → MarkedPair K S W P,
+    ∃ eX : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+        (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
+          ((W.asSystem (val I hI).hμ (val I hI).X).obj v).carrier,
+    ∃ eY : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+        (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
+          ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
+      -- the tail lies in `R` (the proofs build it inside `infra_78_closedTail ∩ infra_615_closed`)
+      T ⊆ R ∧
+      -- (1) the values are the marked pairs (edge and specified maps carried over)
+      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+        (val I hI).μ = #I ∧
+        (∀ v x, (val I hI).incl.onVertex v (eX I hI v x) =
+          eY I hI v ((F.present I).edge
+            (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x)) ∧
+        (∀ i j (h : S.specified i j) x,
+          (W.asSystem (val I hI).hμ (val I hI).X).edge h (eX I hI i x) =
+            eX I hI j ((F.present I).edge
+              (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x)) ∧
+        (∀ i j (h : S.specified i j) x,
+          (W.asSystem (val I hI).hμ (val I hI).Y).edge h (eY I hI i x) =
+            eY I hI j ((F.present I).edge
+              (show S.doubled.specified (Sum.inr i) (Sum.inr j) from h) x))) ∧
+      -- (2) order embeddings give marked arrows, equal to `F^b(f)` under the presentations
+      (∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+          [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+          (hI : #I ∈ T) (hJ : #J ∈ T),
+        ∃ arr : MarkedArrow K S W P (val I hI) (val J hJ),
+          (∀ v x, arr.onX.onVertex v (eX I hI v x) =
+            eX J hJ v ((F.onOrder f).onVertex (Sum.inl v) x)) ∧
+          (∀ v x, arr.onY.onVertex v (eY I hI v x) =
+            eY J hJ v ((F.onOrder f).onVertex (Sum.inr v) x))) ∧
+      -- (3) every marked pair at a tail level is isomorphic, as a marked pair, to a value
+      (∀ M : MarkedPair K S W P, M.μ ∈ T →
+        ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I)
+          (hI : #I ∈ T), #I = M.μ ∧
+          ∃ arr : MarkedArrow K S W P M (val I hI),
+            (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
+            ∀ v, Function.Bijective (arr.onY.onVertex v))
+
+theorem Lemma83ConclusionIn.toConclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (h : Lemma83ConclusionIn W P R) : Lemma83Conclusion W P := by
+  obtain ⟨F, T, hT, val, eX, eY, -, h1, h2, h3⟩ := h
+  exact ⟨F, T, hT, val, eX, eY, h1, h2, h3⟩
+
 /-- **Lemma 8.3** (The marked-pair template; restated cycle 101 to the English, see
 `Lemma83Conclusion`). English: "There is a fixed set-sized finitary term template F^b such that,
 on a further class of sufficiently closed eligible levels, its values on well-orders are objects of

@@ -1034,12 +1034,19 @@ also between such levels. Every marked pair at a level is isomorphic to a value 
 that size." Proved from the template bundle (`infra_83_pair_template_clauses_small`) and the
 bounded-list piece data (`infra_83_bounded_list_match`) via
 `infra_83_full_single_of_template_list_piece_data`. -/
-theorem infra_83_lemma_8_3_full_single (P : SingleModelData K)
+theorem infra_83_lemma_8_3_full_single_closed (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) :
-    Lemma83Conclusion P.scheme Pr := by
+    Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨X, Y, incl, mk, ⟨T⟩⟩ := infra_83_pair_template_clauses_small P Pr
   exact infra_83_full_single_of_template_list_piece_data P Pr X Y incl mk T
     (infra_83_bounded_list_match P Pr X Y incl mk T)
+
+/-- **Lemma 8.3 for the Prop 5.6 scheme.** `Lemma83Conclusion`, forgetting that the tail lies in
+`infra_615_closed P` (`infra_83_lemma_8_3_full_single_closed`). -/
+theorem infra_83_lemma_8_3_full_single (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    Lemma83Conclusion P.scheme Pr :=
+  (infra_83_lemma_8_3_full_single_closed P Pr).toConclusion
 
 end Stages
 end AEC

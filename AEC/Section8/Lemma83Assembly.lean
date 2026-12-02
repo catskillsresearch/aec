@@ -67,15 +67,16 @@ theorem infra_83_conclusion_of_marked_values (P : SingleModelData K)
             (fun j : ULift.{u} (Fin Pr.n) => mk I (Tail.mem hT hI) j.down))
           (Pr.assign (Tail.mem hT hI) (X I (Tail.mem hT hI))) realEq (Equiv.refl _) ∧
         AllDominated (incl I (Tail.mem hT hI)) trivial (ULift.{u} (Fin Pr.n))
-          (fun j => mk I (Tail.mem hT hI) j.down)) :
-    Lemma83Conclusion P.scheme Pr := by
+          (fun j => mk I (Tail.mem hT hI) j.down))
+    (hTR : T ⊆ infra_615_closed P := by exact fun _ h => h.2) :
+    Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   let val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
       #I ∈ T → MarkedPair K oneVertexShape P.scheme Pr := fun I _ _ _ hI =>
     ⟨#I, Tail.mem hT hI, X I (Tail.mem hT hI), Y I (Tail.mem hT hI), incl I (Tail.mem hT hI),
       trivial, ULift.{u} (Fin Pr.n), fun j => mk I (Tail.mem hT hI) j.down,
       (hmark I hI).choose, (hmark I hI).choose_spec.1, (hmark I hI).choose_spec.2⟩
   refine ⟨F, T, hT, val, fun I _ _ _ hI => eX I (Tail.mem hT hI),
-    fun I _ _ _ hI => eY I (Tail.mem hT hI),
+    fun I _ _ _ hI => eY I (Tail.mem hT hI), hTR,
     fun I _ _ _ hI => ⟨rfl, fun v x => hincl I (Tail.mem hT hI) v x,
       fun _ _ h => h.elim, fun _ _ h => h.elim⟩,
     fun I J _ _ _ _ _ _ f hI hJ => ?_,
@@ -128,8 +129,9 @@ theorem infra_83_conclusion_of_marked_values_assign (P : SingleModelData K)
           (Pr.assign (Tail.mem hT hI) (X I (Tail.mem hT hI))) (Equiv.refl _) (Equiv.refl _) ∧
         AllDominated (incl I (Tail.mem hT hI)) trivial
           (Pr.assign (Tail.mem hT hI) (X I (Tail.mem hT hI))).idx
-          (fun j => mk I (Tail.mem hT hI) (Pr.arity (Tail.mem hT hI) (X I (Tail.mem hT hI)) j))) :
-    Lemma83Conclusion P.scheme Pr := by
+          (fun j => mk I (Tail.mem hT hI) (Pr.arity (Tail.mem hT hI) (X I (Tail.mem hT hI)) j)))
+    (hTR : T ⊆ infra_615_closed P := by exact fun _ h => h.2) :
+    Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   let val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
       #I ∈ T → MarkedPair K oneVertexShape P.scheme Pr := fun I _ _ _ hI =>
     ⟨#I, Tail.mem hT hI, X I (Tail.mem hT hI), Y I (Tail.mem hT hI), incl I (Tail.mem hT hI),
@@ -137,7 +139,7 @@ theorem infra_83_conclusion_of_marked_values_assign (P : SingleModelData K)
       fun j => mk I (Tail.mem hT hI) (Pr.arity (Tail.mem hT hI) (X I (Tail.mem hT hI)) j),
       Equiv.refl _, (hmark I hI).1, (hmark I hI).2⟩
   refine ⟨F, T, hT, val, fun I _ _ _ hI => eX I (Tail.mem hT hI),
-    fun I _ _ _ hI => eY I (Tail.mem hT hI),
+    fun I _ _ _ hI => eY I (Tail.mem hT hI), hTR,
     fun I _ _ _ hI => ⟨rfl, fun v x => hincl I (Tail.mem hT hI) v x,
       fun _ _ h => h.elim, fun _ _ h => h.elim⟩,
     fun I J _ _ _ _ _ _ f hI hJ => ?_,
@@ -246,9 +248,9 @@ theorem infra_83_conclusion_of_realizing_onto_values (P : SingleModelData K)
         SystemArrow.comp incl'' h = incl I (Tail.mem hT hI) →
           (∀ j, h.mapOcc (b'' j) = mk I (Tail.mem hT hI) j.down) →
           ∀ v, Function.Surjective (h.onVertex v)) :
-    Lemma83Conclusion P.scheme Pr := by
+    Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   refine infra_83_conclusion_of_marked_values P Pr F X Y eX eY incl mk hincl harr T hT
-    (fun I _ _ _ hI => ?_)
+    (fun I _ _ _ hI => ?_) (fun _ h => (hT0 h).2)
   obtain ⟨⟨realEq, hr⟩, honto⟩ := hRO I hI
   exact ⟨realEq, hr, infra_83_dominated_of_realizes_onto' P Pr (hT0 hI) (incl I (Tail.mem hT hI))
     (fun j : ULift.{u} (Fin Pr.n) => mk I (Tail.mem hT hI) j.down) realEq hr honto⟩
@@ -332,7 +334,7 @@ theorem infra_83_full_single_reduction (P : SingleModelData K)
           SystemArrow.comp incl'' h = incl I hI.1.1 →
             (∀ j, h.mapOcc (b'' j) = mk I hI.1.1 j.down) →
             ∀ v, Function.Surjective (h.onVertex v)) →
-      Lemma83Conclusion P.scheme Pr := by
+      Lemma83ConclusionIn P.scheme Pr (infra_615_closed P) := by
   obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
   exact ⟨F, X, Y, incl, mk, fun hRO => infra_83_conclusion_of_realizing_onto_values P Pr F X Y
     eX eY incl mk hincl harr _ (infra_83_closed_tail P) subset_rfl hRO⟩
