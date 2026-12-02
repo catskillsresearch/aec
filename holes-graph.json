@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T15:34:36Z",
+ "updated": "2026-12-02T15:35:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 831,
+ "sorryCount": 41,
+ "doneCount": 832,
  "counts": {
   "open": 10,
-  "blocked": 53,
+  "blocked": 52,
   "provisional": 5,
-  "done": 831,
+  "done": 832,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 10,
-  "blocked": 16,
+  "blocked": 15,
   "provisional": 3,
-  "done": 757,
+  "done": 758,
   "retired": 0
  },
  "legend": {
@@ -42,12 +42,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_XH_chart_functor",
+   "id": "infra_83_XH_F_pieces",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "infra_83_XH_chart_natural",
+   "id": "infra_83_XH_chart_functor",
    "from": "open",
    "to": "done"
   }
@@ -10240,7 +10240,7 @@
    "label": "Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 6). Port of infra_83_pairMS2_X_F_pieces_c to X' (orderPieces83, orderPieces83Hom, infra_83_orderPieces_iso_limit).",
    "path": "main",
@@ -10254,9 +10254,7 @@
    "deps": [
     "infra_83_XH_chart_functor"
    ],
-   "blockers": [
-    "infra_83_XH_chart_functor"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -10270,7 +10268,7 @@
    "label": "Lemma 8.3: the chart order embeddings of X' form a functor carrying coordinates to coordinates",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 5). Port of infra_83_pairMS2_X_chart_functor_c to X'.",
    "path": "main",
@@ -10287,7 +10285,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

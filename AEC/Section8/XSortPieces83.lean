@@ -645,7 +645,10 @@ theorem infra_83_XH_chart_natural (FX : EM83.FinPieces K)
 
 /-- **Stub 5 (the chart embeddings form a functor).** The chosen `h_e` satisfy `h_id = id`,
 `h_(e ≫ f) = h_f ∘ h_e` and carry the coordinates `j a` to `j (e a)`. -/
-theorem infra_83_XH_chart_functor (FX : EM83.FinPieces K)
+theorem infra_83_XH_chart_functor
+    (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+      (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
+    (FX : EM83.FinPieces K)
     (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
     (hη : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k)
     (ch : ∀ k, PieceChart P.E (FX.obj k) k) (hbij : ∀ k, Function.Bijective (ch k).ε)
@@ -658,7 +661,40 @@ theorem infra_83_XH_chart_functor (FX : EM83.FinPieces K)
       (∀ k (p : (ch k).H), h (idEmb (α := Fin (k + 1))) p = p) ∧
       ∀ {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (f : Fin (l + 1) ↪o Fin (m + 1))
         (p : (ch k).H), h (e.trans f) p = h f (h e p) := by
-  sorry
+  have hn' := fun (k l : ℕ) (e : Fin (k + 1) ↪o Fin (l + 1)) =>
+    infra_83_XH_chart_natural P Pr hc hcoh hY FX η hη ch hbij hf e
+  choose h hh using hn'
+  have hnat : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
+      η.app l (FX.map e x) = (yPieces83 P Pr hc hcoh hY).map e (η.app k x) :=
+    fun {k l} e x => congrFun (congrArg (⇑) (η.natural e)) x
+  have key : ∀ (k l : ℕ) (e : Fin (k + 1) ↪o Fin (l + 1)) (p : (ch k).H) x,
+      (ch k).ε x = P.E.skeleton p → (ch l).ε (FX.map e x) = P.E.skeleton (h k l e p) := by
+    intro k l e p x hx
+    rw [hh, hx, P.E.skeleton_natural]
+  refine ⟨fun {k l} e => h k l e, fun {k l} e x => hh k l e x, ?_, ?_, ?_⟩
+  · intro k l e a
+    have hmem : (Quotient.mk _ (Term.var (a, (0 : Fin 2))) :
+        ((yPieces83 P Pr hc hcoh hY).obj k).carrier) ∈ xSortSet83 P Pr hc hcoh hY k :=
+      ⟨Term.var ⟨_, (thetaM_zero _ _ _).1 (Hull83.witB_realize hc hθ k a 0)⟩, rfl⟩
+    obtain ⟨x, hx⟩ := (hη k _).2 hmem
+    have hx' : yPieceVal83 P Pr hc hcoh hY k (η.app k x) = (Hull83.witB hc k).v (a, 0) := by
+      rw [hx]; rfl
+    have h1 := (hf k).1 x a hx'
+    have h2 := (hf l).1 (FX.map e x) (e a) (by
+      rw [hnat, hx]
+      exact Hull83.subLangPieces_coord _ _ hc hcoh _ hY e _ a 0 rfl)
+    exact P.E.skeleton.injective ((key k l e _ x h1).symm.trans h2)
+  · intro k p
+    obtain ⟨x, hx⟩ := (hbij k).2 (P.E.skeleton p)
+    have h1 := key k k idEmb p x hx
+    rw [EM83.FinPieces.map_refl, Language.Embedding.refl_apply] at h1
+    exact (P.E.skeleton.injective (hx.symm.trans h1)).symm
+  · intro k l m e f p
+    obtain ⟨x, hx⟩ := (hbij k).2 (P.E.skeleton p)
+    have h1 := key k m (e.trans f) p x hx
+    rw [EM83.FinPieces.map_trans, Language.Embedding.comp_apply] at h1
+    have h2 := key l m f (h k l e p) _ (key k l e p x hx)
+    exact P.E.skeleton.injective (h1.symm.trans h2)
 
 /-- **Stub 6 (`X' ≅ F ∘ H'` as piece functors).** The chart isomorphisms `ε'_k` form a natural
 bijective strong morphism `X' → orderPieces83 E H' h`, with bijective strong limit maps. -/
