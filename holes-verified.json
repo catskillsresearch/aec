@@ -815,6 +815,7 @@
   "infra_84_marked_tuple_isolated",
   "bound84_lt",
   "infra_84_layout_amalgam_T",
-  "general_levelClosure"
+  "general_levelClosure",
+  "infra_84_strip_into_C"
  ]
 }

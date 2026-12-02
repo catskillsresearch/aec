@@ -3204,7 +3204,6 @@
   ],
   "infra_84_strip_into_C": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3790,7 +3789,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T23:25:18Z",
+ "generated": "2026-12-02T23:27:04Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

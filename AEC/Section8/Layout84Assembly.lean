@@ -161,7 +161,28 @@ theorem infra_84_strip_into_C (P : SingleModelData K) {ν μ : Cardinal.{u}}
     (vC : SystemArrow K oneVertexShape (P.scheme.asSystem hν.1 V) (P.scheme.asSystem hμ.1 C)) :
     ∃ sT : SystemArrow K oneVertexShape (P.scheme.asSystem hν.1 B) (P.scheme.asSystem hμ.1 C),
       SystemArrow.comp e sT = vC := by
-  sorry
+  have hνc := infra_84_closedLevel_single P hν.1
+  have hμc := infra_84_closedLevel_single P hμ.1
+  have := P.D.categoricalUnbounded
+  obtain ⟨F, hF, hFe⟩ := exists_strong_embedding_into_larger_base (E := P.E) (D := P.D)
+    (g := P.g) hνc hμc hνμ (P.scheme.asSystem hν.1 V |>.obj PUnit.unit)
+    (P.scheme.asSystem hν.1 B |>.obj PUnit.unit) (P.scheme.asSystem hμ.1 C |>.obj PUnit.unit)
+    (e.onVertex PUnit.unit) (vC.onVertex PUnit.unit)
+    ((P.scheme.asSystem hν.1 V).inK PUnit.unit) ((P.scheme.asSystem hν.1 B).inK PUnit.unit)
+    ((P.scheme.asSystem hμ.1 C).inK PUnit.unit)
+    (e.onVertex_strong PUnit.unit) (vC.onVertex_strong PUnit.unit)
+    (P.scheme.vertex_card hν.1 V PUnit.unit) (P.scheme.vertex_card hν.1 B PUnit.unit)
+    (P.scheme.vertex_card hμ.1 C PUnit.unit)
+  refine ⟨⟨fun _ => F, fun _ => hF, fun h => h.elim⟩, ?_⟩
+  cases e with | mk eo es ec => ?_
+  cases vC with | mk vo vs vc => ?_
+  have h1 : (fun v : oneVertexShape.Vertex => F.comp (eo v)) = vo := by
+    funext v
+    cases v
+    ext a
+    exact hFe a
+  subst h1
+  rfl
 
 /-- **Leaf L3 (isolation of the bounded tuples of `U` with the mark).** English (Lemma 8.4 proof):
 "each bounded tuple of U, together with b, is isolated over A" — this is all-domination of the

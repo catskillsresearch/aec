@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T23:25:18Z",
+ "updated": "2026-12-02T23:27:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 60,
- "doneCount": 858,
+ "sorryCount": 59,
+ "doneCount": 859,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 59,
   "provisional": 22,
-  "done": 858,
+  "done": 859,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 9,
   "provisional": 12,
-  "done": 791,
+  "done": 792,
   "retired": 0
  },
  "legend": {
@@ -45,7 +45,7 @@
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 4,
    "T5": 1
   },
@@ -21469,8 +21469,7 @@
     "infra_84_strip_into_C"
    ],
    "blockers": [
-    "infra_84_strip_extension",
-    "infra_84_strip_into_C"
+    "infra_84_strip_extension"
    ],
    "difficulty": {
     "score": 38,
@@ -22072,7 +22071,7 @@
    "label": "8.4 Cor 6.7 arrow form (L2)",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Paper: \"Corollary 6.7 then embeds A_{H'} into C over this copy of V.\" Arrow form: a level-nu extension B of V embeds into C (level mu>nu closed) over V. Saturation of C at mu; the diagram form infra_84_strip_realize_single is done; the arrow needs the chain construction of a strong embedding of B (nu < mu) over V.",
    "path": "main",
@@ -22080,12 +22079,11 @@
    "paperGoal": false,
    "paper": "8.4 Cor 6.7 arrow form (L2)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

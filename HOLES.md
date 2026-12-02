@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T23:25:18Z  
-**`sorry` tokens in `AEC/`:** 60 · 14 open · 59 blocked · 858 done + 22 provisional · 0 retired · 953 nodes.
+**Updated:** 2026-12-02T23:27:04Z  
+**`sorry` tokens in `AEC/`:** 59 · 13 open · 59 blocked · 859 done + 22 provisional · 0 retired · 953 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -35,7 +35,6 @@ _None._
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) | `AEC/Section8/Layout84Assembly.lean` |  |
-| `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) | `AEC/Section8/Layout84Assembly.lean` |  |
 
 ## Paper results
 
@@ -387,6 +386,19 @@ _None._
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -606,19 +618,6 @@ _None._
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence` |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1080,7 +1079,7 @@ _None._
 | open | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) |  |
 | done | `infra_84_layout_diagrams_of_type` | infra | Layout (8), diagram level: equal types over C give equal bounded joint diagrams with C (overlaps recorded) |  |
 | done | `infra_84_layout_diagrams_single` | infra | Layout (8) for Lemma 8.4 (P.scheme): bounded joint diagrams of U (with mark) and C agree in T and T' (Lemma 7.2 step) |  |
-| blocked | `infra_84_layout_exists` | infra | 8.4 layouts exist on a tail | `infra_84_strip_extension`, `infra_84_strip_into_C` |
+| blocked | `infra_84_layout_exists` | infra | 8.4 layouts exist on a tail | `infra_84_strip_extension` |
 | open | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) |  |
 | done | `infra_84_layout_one_ambient` | infra | Layout (8): equal bounded layout diagrams give T ~= T' moving L to L'; T/T' comparisons become comparisons in one ambient |  |
 | done | `infra_84_layout_testing_presented` | infra | Layout (8) testing over the presented two-segment layout: agreement on parameter sets <= g(sigma)+LS gives agreement on all bounded layout parameters |  |
@@ -1102,7 +1101,7 @@ _None._
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
 | blocked | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `infra_84_joint_tests_single`, `infra_84_layout_exists` |
 | open | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
-| open | `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) |  |
+| done | `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
