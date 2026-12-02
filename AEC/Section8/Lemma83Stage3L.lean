@@ -325,7 +325,52 @@ theorem infra_83_L_chart_natural
     {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) :
     ∃ h : (ch k).H ↪o (ch l).H, ∀ x,
       (ch l).ε ((LPieces83 P Pr hc hcoh hL).map e x) = P.E.map h ((ch k).ε x) := by
-  sorry
+  let F := Hull83.hullMapEmb (L := LS83.pairLangM3 P.E Pr.n) (Prod.map e id)
+    (Hull83.tpPieceB_tp hc hcoh e)
+  have hmap : ∀ x, (LPieces83 P Pr hc hcoh hL).map e x = F x := fun _ => rfl
+  have hcp : ∀ x, chartLM P.E Pr.n (F x) ↔ chartLM P.E Pr.n x := fun x => by
+    have h := F.map_rel (Sum.inr (Sum.inl ⟨⟨2⟩, rfl⟩) : (LS83.pairLangM3 P.E Pr.n).Relations 1) ![x]
+    have e1 : (F ∘ ![x]) = ![F x] := by
+      funext i
+      fin_cases i
+      rfl
+    rw [e1] at h
+    exact h
+  have hlp : ∀ x y, chartLtLM P.E Pr.n (F x) (F y) ↔ chartLtLM P.E Pr.n x y := fun x y => by
+    have h := F.map_rel (Sum.inr (Sum.inr ⟨⟨2⟩, rfl⟩) : (LS83.pairLangM3 P.E Pr.n).Relations 2)
+      ![x, y]
+    have e1 : (F ∘ ![x, y]) = ![F x, F y] := by
+      funext i
+      fin_cases i <;> rfl
+    rw [e1] at h
+    exact h
+  have hx : ∀ p : (ch k).H, ∃ x, (ch k).ε x = P.E.skeleton p := fun p => (hbij k).2 _
+  choose xp hxp using hx
+  have hq : ∀ p : (ch k).H, ∃ q : (ch l).H, (ch l).ε (F (xp p)) = P.E.skeleton q :=
+    fun p => ((hf l).2.1 (F (xp p))).1 ((hcp _).2 (((hf k).2.1 _).2 ⟨p, hxp p⟩))
+  choose q hq using hq
+  have hmono : StrictMono q := fun p p' hpp =>
+    ((hf l).2.2.1 _ _ _ _ (hq p) (hq p')).1 ((hlp _ _).2
+      (((hf k).2.2.1 _ _ p p' (hxp p) (hxp p')).2 hpp))
+  refine ⟨OrderEmbedding.ofStrictMono q hmono, fun x => ?_⟩
+  obtain ⟨m, a, p, hp, hy⟩ := Lab83.exists_label_value (E := P.E) ((ch k).ε x)
+  have hx'' : lLabFun (N := Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB hc k).v) P.E Pr.n a
+      (fun i => xp (p i)) = x := by
+    apply (hbij k).1
+    rw [(hf k).2.2.2 a (fun i => xp (p i)) _ rfl]
+    simp only [hxp]
+    exact hy
+  have hl := (hf l).2.2.2 a (fun i => F (xp (p i))) (F (lLabFun (N := Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB hc k).v) P.E Pr.n a
+      (fun i => xp (p i))))
+    (F.map_fun (show (LS83.pairLangM3 P.E Pr.n).Functions m from Sum.inl (Sum.inr a)) _)
+  rw [hmap, ← hx'', hl]
+  show _ = P.E.map _ ((ch k).ε (lLabFun (N := Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB hc k).v) P.E Pr.n a
+      (fun i => xp (p i))))
+  rw [hx'', ← hy, ← Lab83.labFun_map]
+  congr 1
+  funext i
+  rw [hq, P.E.skeleton_natural]
+  rfl
 
 /-- **The `L`-chart embeddings form a functor (proved from `infra_83_L_chart_natural`).** The
 chosen `h_e` satisfy `h_id = id`, `h_(e ≫ f) = h_f ∘ h_e` and carry the coordinates `j a` to

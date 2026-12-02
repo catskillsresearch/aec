@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T20:04:42Z",
+ "updated": "2026-12-02T20:05:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 811,
+ "sorryCount": 39,
+ "doneCount": 814,
  "counts": {
   "open": 11,
-  "blocked": 49,
+  "blocked": 46,
   "provisional": 24,
-  "done": 811,
+  "done": 814,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 11,
-  "blocked": 11,
+  "blocked": 8,
   "provisional": 14,
-  "done": 745,
+  "done": 748,
   "retired": 0
  },
  "legend": {
@@ -42,35 +42,40 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_L_chart_at",
-   "from": "open",
+   "id": "infra_83_L_chart_functor",
+   "from": "blocked",
    "to": "done"
   },
   {
    "id": "infra_83_L_chart_natural",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   },
   {
-   "id": "infra_83_L_coord",
+   "id": "infra_83_L_colimit_data",
    "from": "blocked",
    "to": "done"
+  },
+  {
+   "id": "infra_83_stage3_matched_piece",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 4,
+   "T3": 3,
    "T4": 1,
-   "T5": 2
+   "T5": 3
   },
   "blocked": {
    "T1": 7,
-   "T2": 7,
+   "T2": 5,
    "T3": 15,
    "T4": 16,
-   "T5": 4
+   "T5": 3
   }
  },
  "nodes": [
@@ -253,7 +258,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 29
   },
   {
    "id": "claim_11_11",
@@ -296,7 +301,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 30
   },
   {
    "id": "claim_11_12",
@@ -341,7 +346,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 31
   },
   {
    "id": "claim_11_13",
@@ -386,7 +391,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 32
   },
   {
    "id": "corollary_10_10",
@@ -430,7 +435,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 26
   },
   {
    "id": "corollary_14_4",
@@ -473,7 +478,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 40
   },
   {
    "id": "corollary_6_16",
@@ -574,7 +579,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 13
   },
   {
    "id": "exists_split",
@@ -631,7 +636,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 20
   },
   {
    "id": "fid_106_freelift",
@@ -663,7 +668,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 21
   },
   {
    "id": "fid_108_clause3",
@@ -695,7 +700,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 26
+   "column": 23
   },
   {
    "id": "fid_46_packaging",
@@ -746,7 +751,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 13
   },
   {
    "id": "fid_52_presentation_clause",
@@ -806,7 +811,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 8
+   "column": 5
   },
   {
    "id": "fid_67_general_package",
@@ -838,7 +843,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 5
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -930,7 +935,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 10
   },
   {
    "id": "fid_91_free_products",
@@ -962,7 +967,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 11
   },
   {
    "id": "fid_93_def91_iterated",
@@ -994,7 +999,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 13
   },
   {
    "id": "infra_10_product_axioms",
@@ -10033,7 +10038,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 6
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -10580,7 +10585,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3d.5: the L-chart embeddings are functorial and fix the coordinates",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3L.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "h_id = id, h_(e;f) = h_f o h_e, h_e (j a) = j (e a).",
    "path": "main",
@@ -10593,7 +10598,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10602,9 +10606,7 @@
     "infra_83_L_chart_natural",
     "infra_83_L_coord"
    ],
-   "blockers": [
-    "infra_83_L_chart_natural"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 8,
     "tier": "T2",
@@ -10624,7 +10626,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3d.4: the L-piece maps are F of order embeddings of the charts",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3L.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Hull maps are embeddings of the full-language hulls: they preserve chart points, chart order and L-labels.",
    "path": "main",
@@ -10637,7 +10639,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10665,7 +10666,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3d: colimit data (charts L_k = F(H^L_k), functorial orders, colimit L(I) = F(J_H + W_H)) for the full-language L-pieces, coordinates (a, 2)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3L.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Paper (Lemma 8.3, proof): 'L_H = F(J_H + W_H)'. Sub-plan (3d) of HOLES-NOTES.md; needs the third chart sort (3c, done).",
    "path": "main",
@@ -10678,7 +10679,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10690,9 +10690,7 @@
     "infra_83_pairMS3_joint",
     "infra_83_stage3e_Y_link"
    ],
-   "blockers": [
-    "infra_83_L_chart_functor"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 10,
     "tier": "T2",
@@ -11636,7 +11634,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6,
+   "column": 3,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14127,7 +14125,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 7
+   "column": 4
   },
   {
    "id": "infra_83_lemma_8_3_single",
@@ -14256,7 +14254,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 2
   },
   {
    "id": "infra_83_list_realizations",
@@ -17825,7 +17823,7 @@
    "label": "Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83)",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "OPEN. Paper (Lemma 8.3, Bounded horizontal arity): extend the partial matches to embeddings of the entire orders J_H, W_H into the sample orders by saturation (recursion of <= lambda steps); the host-order embedding identifies u with u* and embeds X_H into X; the images of u* under the lambda selected actual retractions belong to the embedded X_H because their positions were included in the partial matching. Inputs: sample (stage 0), piece (stage 1), hull match (stage 2), PieceSupport83 (arity). Proof route: Y_u -> Y_I = F(Z_H) through a support set (infra_83_FZ_piece_for_list), positions of d s and r_i(d s) read off the hull match, infra_83_square_extension, infra_83_gY_strong_of_FZ, infra_83_hull_image_closed, X_H = F(J_H) from ColimitData83. Likely needs Template83Data to expose the chart clauses theta/rho of the colors and a Type-level ColimitData83.",
    "path": "main",
@@ -17871,9 +17869,7 @@
     "infra_83_stage3e_Y_link",
     "infra_83_toA_arrow"
    ],
-   "blockers": [
-    "infra_83_L_colimit_data"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -17886,7 +17882,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 1
   },
   {
    "id": "infra_83_stage3b_X_part",
@@ -18811,7 +18807,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 6
   },
   {
    "id": "infra_84_U_tests_single",
@@ -19157,7 +19153,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 5
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -19294,7 +19290,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 7
   },
   {
    "id": "infra_84_layout_testing_single_presented",
@@ -19710,7 +19706,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -20075,7 +20071,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 6
   },
   {
    "id": "infra_9_cube_scheme",
@@ -20431,7 +20427,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 18
   },
   {
    "id": "lemma_10_4",
@@ -20476,7 +20472,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 20
   },
   {
    "id": "lemma_10_8",
@@ -20525,7 +20521,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 24
   },
   {
    "id": "lemma_11_2",
@@ -20647,7 +20643,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 35
   },
   {
    "id": "lemma_12_5",
@@ -20692,7 +20688,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 36
   },
   {
    "id": "lemma_12_6",
@@ -20737,7 +20733,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 37
   },
   {
    "id": "lemma_13_2",
@@ -20864,7 +20860,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 38
   },
   {
    "id": "lemma_2_1",
@@ -21825,7 +21821,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 7
   },
   {
    "id": "lemma_8_3",
@@ -21875,7 +21871,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 8
   },
   {
    "id": "lemma_8_4",
@@ -21922,7 +21918,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 9
   },
   {
    "id": "lemma_8_5",
@@ -21970,7 +21966,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 10
   },
   {
    "id": "lemma_9_5",
@@ -22040,7 +22036,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 16
   },
   {
    "id": "proposition_10_2",
@@ -22085,7 +22081,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 19
   },
   {
    "id": "proposition_10_6",
@@ -22134,7 +22130,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 22
   },
   {
    "id": "proposition_10_7",
@@ -22179,7 +22175,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 23
   },
   {
    "id": "proposition_11_6",
@@ -22227,7 +22223,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 27
   },
   {
    "id": "proposition_11_7",
@@ -22272,7 +22268,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 28
   },
   {
    "id": "proposition_13_1",
@@ -22689,7 +22685,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 9,
+   "column": 6,
    "difficulty": {
     "score": 12,
     "tier": "T1",
@@ -22898,7 +22894,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 12
   },
   {
    "id": "splitRealize_map",
@@ -22998,7 +22994,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 21
   },
   {
    "id": "theorem_10_9",
@@ -23043,7 +23039,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 25
   },
   {
    "id": "theorem_11_9",
@@ -23089,7 +23085,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 33
   },
   {
    "id": "theorem_12_2",
@@ -23134,7 +23130,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 34
   },
   {
    "id": "theorem_13_5",
@@ -23206,7 +23202,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 39
   },
   {
    "id": "theorem_14_5",
@@ -23249,7 +23245,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 41
   },
   {
    "id": "theorem_1_2",
@@ -23293,7 +23289,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 42
   },
   {
    "id": "theorem_1_3",
@@ -23336,7 +23332,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 42
   },
   {
    "id": "theorem_2_6",
@@ -23628,7 +23624,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 11
   },
   {
    "id": "theorem_9_3",
@@ -23679,7 +23675,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 14
   },
   {
    "id": "theorem_9_6",
@@ -23725,7 +23721,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 15
   },
   {
    "id": "theorem_9_8",
@@ -23770,7 +23766,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 17
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -29738,7 +29734,7 @@
   }
  ],
  "frontier": [
-  "infra_83_L_chart_natural"
+  "infra_83_stage3_matched_piece"
  ],
- "columnCount": 45
+ "columnCount": 42
 }
