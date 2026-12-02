@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T12:54:41Z  
-**`sorry` tokens in `AEC/`:** 40 · 17 open · 55 blocked · 794 done + 32 provisional · 12 retired · 910 nodes.
+**Updated:** 2026-12-02T13:00:32Z  
+**`sorry` tokens in `AEC/`:** 40 · 14 open · 53 blocked · 794 done + 32 provisional · 17 retired · 910 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,40 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_711_succ_base_change` | blocked | provisional |
-| `infra_711_succ_product` | blocked | provisional |
-| `infra_712_recursion` | blocked | provisional |
-| `infra_712_succ` | blocked | provisional |
-| `infra_713_realize` | blocked | provisional |
-| `infra_713_realize_finite` | blocked | provisional |
-| `infra_75_eval_product` | blocked | provisional |
-| `infra_75_free_eval_level` | blocked | provisional |
-| `infra_75_product_free_level` | blocked | provisional |
-| `infra_79_descent` | blocked | provisional |
-| `infra_79_existence` | blocked | provisional |
-| `infra_79_existence_of_parts` | blocked | provisional |
-| `infra_79_lift_isolate` | blocked | provisional |
-| `infra_79_primeness_mixed` | blocked | provisional |
-| `infra_79_primeness_same_level` | blocked | provisional |
-| `infra_82_lemma_8_2_single` | blocked | provisional |
-| `infra_82_marked_pair_exists` | blocked | provisional |
-| `infra_83_lemma_8_3_single` | blocked | provisional |
-| `lemma_7_11` | blocked | provisional |
-| `lemma_7_12` | blocked | provisional |
-| `lemma_7_12_bounded` | blocked | provisional |
-| `lemma_7_12_existence` | blocked | provisional |
-| `lemma_7_2` | blocked | provisional |
-| `lemma_7_6` | blocked | provisional |
-| `proposition_5_6` | blocked | provisional |
-| `proposition_5_7` | blocked | provisional |
-| `proposition_7_3` | blocked | provisional |
-| `proposition_7_5` | blocked | provisional |
-| `proposition_7_5_product_free` | blocked | provisional |
-| `proposition_7_8` | blocked | provisional |
-| `theorem_7_13` | blocked | provisional |
-| `theorem_7_9` | blocked | provisional |
+_None._
 
 ## Open now
 
@@ -64,14 +31,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
-| `infra_612_galois_trans_cross_level_both_off` | infra | Galois transitivity through a mu-level middle, BOTH ends above mu | `AEC/Section6/GaloisCrossLevel.lean` |  |
 | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B | `AEC/Section7/Lemma72Mixed.lean` |  |
-| `infra_78_tuple_amalgam_large` | infra | Thm 6.6 clause 2 with a large second host | `AEC/Section7/MixedTiedLift.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation | `AEC/Section8/Lemma83RetGood.lean` |  |
 | `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). | `AEC/Section8/Lemma83TupleDominated.lean` |  |
 | `infra_83_template_from_colors` | infra | Lemma 8.3 proof: EM-limit template F^b from coherent pair colors (analogue of emLimit/emOrderPresentation), with X_H = F(J_H), Y_H ~ F(Z_H), L_H = F(J_H + W_H) | `AEC/Section8/HullExtract83.lean` |  |
-| `infra_84_segment_model_homogeneity` | infra | Lemma 8.4 (P.scheme): two strong copies in a level-mu object B of a model of size < mu (the U_H segment E(I1)) have the same diagram (model homogeneity over small submodels) | `AEC/Section8/TermGen84Single.lean` |  |
 
 ## Paper results
 
@@ -331,8 +295,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_612_exists_level_copy_arrow` | infra | Level-mu copy of a tuple with its arrow into the original host |  |
 | done | `infra_612_finiteLevel_copy` | infra | A level-mu copy of a finite product (partial products mu-types) is one |  |
 | done | `infra_612_finiteLevel_exists` | infra | Level-form finite products exist (soundness of 6.12 (5),(6)) |  |
-| blocked | `infra_612_galois_trans_cross_level` | infra | Galois-type transitivity through a mu-level middle (ends above mu) | `infra_612_galois_trans_cross_level_both_off` |
-| open | `infra_612_galois_trans_cross_level_both_off` | infra | Galois transitivity through a mu-level middle, BOTH ends above mu |  |
+| retired | `infra_612_galois_trans_cross_level` | infra | Galois-type transitivity through a mu-level middle (ends above mu) |  |
+| retired | `infra_612_galois_trans_cross_level_both_off` | infra | Galois transitivity through a mu-level middle, BOTH ends above mu |  |
 | done | `infra_612_galois_trans_cross_level_of_base_end` | infra | Galois transitivity through a mu-level middle, one end at mu |  |
 | done | `infra_612_galois_trans_last_base` | infra | Galois transitivity with the last host at mu (first and middle any level) |  |
 | done | `infra_612_galois_trans_mid_any` | infra | Galois transitivity with ends at mu, middle host at any level |  |
@@ -415,6 +379,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| blocked | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i | `infra_75_product_free_level` |
+| provisional | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i | `infra_75_eval_product` |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| provisional | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i | `infra_711_succ_base_change` |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| provisional | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y | `lemma_7_2` |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | open | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -486,7 +463,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
 | provisional | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y | `infra_75_eval_product` |
-| blocked | `infra_75_product_free` | infra | Prop 7.5(3) tied: product with b over X + all-dominated Y gives tp(x/Y) free from X | `infra_75_product_free_level`, `lemma_7_2` |
+| retired | `infra_75_product_free` | infra | Prop 7.5(3) tied: product with b over X + all-dominated Y gives tp(x/Y) free from X |  |
 | provisional | `infra_75_product_free_level` | infra | Prop 7.5(3) tied, actual coupling, level joints | `infra_75_free_eval_level`, `lemma_7_2` |
 | done | `infra_75_tests_reduction` | infra | Prop 7.5(3) level: testing reduction |  |
 | done | `infra_76_arbitrary_fragment` | infra | Infra 7.6 arbitrary W descent |  |
@@ -594,7 +571,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_78_tied_local_bounded` | infra | Tied local character at bounded arity (part a, bounded) |  |
 | done | `infra_78_tied_restrict` | infra | Tied freeness restricts (part c) |  |
 | done | `infra_78_tied_testing_reduction` | infra | Tied freeness: testing reduction to all arities |  |
-| open | `infra_78_tuple_amalgam_large` | infra | Thm 6.6 clause 2 with a large second host |  |
+| retired | `infra_78_tuple_amalgam_large` | infra | Thm 6.6 clause 2 with a large second host |  |
 | done | `infra_78_tuple_amalgam_large_cat` | infra | Thm 6.6 clause 2, large host of categorical size >= t(mu) |  |
 | done | `infra_78_tuple_amalgam_large_categorical` | infra | Thm 6.6 clause 2, large host of any categorical size |  |
 | done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
@@ -632,19 +609,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | provisional | `proposition_7_8` | goal | Prop 7.8 | `lemma_7_6`, `proposition_7_3` |
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence`, `infra_79_primeness_mixed`, `infra_79_primeness_same_level`, `proposition_7_8` |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| blocked | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i | `infra_75_product_free_level` |
-| provisional | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i | `infra_75_eval_product` |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| provisional | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i | `infra_711_succ_base_change` |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| provisional | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y | `lemma_7_2` |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1077,7 +1041,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
-| open | `infra_84_segment_model_homogeneity` | infra | Lemma 8.4 (P.scheme): two strong copies in a level-mu object B of a model of size < mu (the U_H segment E(I1)) have the same diagram (model homogeneity over small submodels) |  |
+| retired | `infra_84_segment_model_homogeneity` | infra | Lemma 8.4 (P.scheme): two strong copies in a level-mu object B of a model of size < mu (the U_H segment E(I1)) have the same diagram (model homogeneity over small submodels) |  |
 | blocked | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `infra_84_layout_testing_single` |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
