@@ -96,7 +96,7 @@ structure Stage3Data83 (n : ℕ) (sd : SampleData83 P Pr T.c (arity83 n) (Order.
 
 attribute [instance] Stage3Data83.ordJ0 Stage3Data83.neJ0
 
-/-- **(3f.14) `ψ : X_I → F(J_H)` (open).** Paper: "`X_H = F(J_H)`". The strong bijective identification
+/-- **(3f.14) `ψ : X_I → F(J_H)` (proved).** Paper: "`X_H = F(J_H)`". The strong bijective identification
 `m_I : F(I) ≅ F(Col^X_I)` of the `X`-colimit data (`ColimitData83`, `hm`) composed with the template's
 presentation `eX`: it sends the canonical image of `x` at the support `s` to `F(ι_s)(ε_s x)`
 (`hcanon`). -/
@@ -106,7 +106,18 @@ theorem infra_83_stage3_psi (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I �
       K.Strong ψ ∧ ∀ (s : OCol83.Idx I) (x : (T.FX.obj s.1.card.pred).carrier),
         ψ (T.eX I hI PUnit.unit ((T.FX.limit I).canon s x)) =
           P.E.map (T.JHinj I s) ((T.xcol.ch _).ε x) := by
-  sorry
+  have hXmem := (P.scheme.asSystem hI (X I hI)).inK PUnit.unit
+  have hes : K.Strong (T.eX I hI PUnit.unit).symm.toEmbedding :=
+    by
+      have := K.transport_strong (Language.Embedding.refl K.τ _) (T.eX I hI PUnit.unit).symm
+        (K.strong_refl _ hXmem)
+      exact this
+  refine ⟨(T.xcol.cd.m I).comp (T.eX I hI PUnit.unit).symm.toEmbedding,
+    K.strong_trans _ _ hes (T.xcol.cd.hm I).1, fun s x => ?_⟩
+  show T.xcol.cd.m I ((T.eX I hI PUnit.unit).symm (T.eX I hI PUnit.unit _)) = _
+  have h := (T.eX I hI PUnit.unit).symm_apply_apply ((T.FX.limit I).canon s x)
+  rw [h]
+  exact T.xcol.cd.hcanon I s x
 
 /-- **The first half of the matched piece (the `gY` data).** The strong `ψ : X_I → F(J_H)`, the strong
 `gY : Y_u → F(J⁺)` inside `F[M.Y]`, and the square `gY ∘ inclu = F(emb) ∘ F(e₀) ∘ ψ`, for the joint

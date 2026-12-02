@@ -2699,7 +2699,6 @@
   ],
   "infra_83_stage3_psi": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3585,7 +3584,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:24:24Z",
+ "generated": "2026-12-02T21:25:59Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
