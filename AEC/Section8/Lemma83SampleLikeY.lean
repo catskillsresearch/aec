@@ -81,6 +81,20 @@ def LSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
   ∃ (Jp : Type u) (_ : LinearOrder Jp) (_ : Nonempty Jp) (g : N ≃ (E.obj Jp).carrier),
     LLink0 E n g
 
+/-- **`X ⊆ L` naturality of a sample-like structure** (sort `0` inside sort `2`; paper, proof of
+Lemma 8.3: "Proposition 6.15 ... puts `Y` over `X` into `L = F(J + W)`", "`X_H = F(J_H)`,
+`L_H = F(J_H + W_H)`"). The `X`-chart points are `L`-chart points, the `X`-chart order is the
+restriction of the `L`-chart order, and the `X`-labels on `X`-chart points are the `L`-labels. This is
+what makes the `X`-piece `X_H = F(J_H)` the sub-piece `F(J_H) ⊆ F(J_H + W_H)` of `L_H`, naturally in
+the supports. (g-free: the chart predicates, the chart orders and the label functions of the
+language.) -/
+def XLLink0 (E : OrderPresentation K) (n : ℕ) (N : Type u)
+    [(LS83.pairLangM3 E n).Structure N] : Prop :=
+  (∀ x : N, chartXM E n x → chartLM E n x) ∧
+  (∀ x y : N, chartLtXM E n x y → chartLtLM E n x y) ∧
+  ∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N),
+    (∀ i, chartXM E n (y i)) → xFun E n (Sum.inl (Sum.inr a)) y = lLabFun E n a y
+
 /-- **Sample-like structures, `Y`-side data.** -/
 def YSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
     [(LS83.pairLangM3 E n).Structure N] : Prop :=
@@ -104,7 +118,7 @@ def YSampleLike (E : OrderPresentation K) (n : ℕ) (N : Type u)
     (∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N) (z : Fin m → (E.obj Z).carrier),
       (∀ i, g (y i) = e₀ (z i)) →
         g (yFun E n (Sum.inr (Sum.inl (Sum.inl a))) y) = e₀ (Lab83.labFun a z)) ∧
-    LSampleLike E n N
+    LSampleLike E n N ∧ XLLink0 E n N
 
 /-- **`Y_H ≅ F(Z_H)` in a sample-like structure** (set level, through `g`). -/
 theorem yHull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u}
@@ -411,7 +425,17 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
         subst hyz
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
       fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
-      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩⟩, ?_⟩,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩, ⟨fun x hx => by
+        obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = x from hx)
+        exact (show ∃ j, P.E.skeleton j = x from ⟨emb j, hj⟩),
+      fun x y hxy => by
+        obtain ⟨j, j', hjj, h1, h2⟩ :=
+          (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) = x ∧ P.E.skeleton (emb j') = y from hxy)
+        exact (show ∃ j j', j < j' ∧ P.E.skeleton j = x ∧ P.E.skeleton j' = y from
+          ⟨emb j, emb j', emb.strictMono hjj, h1, h2⟩),
+      fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y (fun i => by
+        obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = y i from hy i)
+        exact ⟨P.E.skeleton j, by rw [P.E.skeleton_natural]; exact hj⟩))⟩⟩, ?_⟩,
     hJ ▸ hθ, jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
       (fun j => P.E.skeleton (w j)), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · intro k f x hx
@@ -667,7 +691,17 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         subst hyz
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
       fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
-      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩⟩, hQ.toRet⟩,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩, ⟨fun x hx => by
+        obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = x from hx)
+        exact (show ∃ j, P.E.skeleton j = x from ⟨emb j, hj⟩),
+      fun x y hxy => by
+        obtain ⟨j, j', hjj, h1, h2⟩ :=
+          (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) = x ∧ P.E.skeleton (emb j') = y from hxy)
+        exact (show ∃ j j', j < j' ∧ P.E.skeleton j = x ∧ P.E.skeleton j' = y from
+          ⟨emb j, emb j', emb.strictMono hjj, h1, h2⟩),
+      fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y (fun i => by
+        obtain ⟨j, hj⟩ := (show ∃ j, P.E.skeleton (emb j) = y i from hy i)
+        exact ⟨P.E.skeleton j, by rw [P.E.skeleton_natural]; exact hj⟩))⟩⟩, hQ.toRet⟩,
     (by rw [show #↥H0 = μ from hH0]; exact (le_max_left κ ℵ₀).trans hθ),
     (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
     fun a => jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))

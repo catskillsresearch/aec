@@ -185,7 +185,7 @@ theorem infra_83_L_chart_at
       (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm) (k : ℕ) :
     ∃ ch : PieceChart P.E ((LPieces83 P Pr hc hcoh hL).obj k) k,
       Function.Bijective ch.ε ∧ LChartFactsAt83 P Pr hc hcoh hL k ch := by
-  obtain ⟨Z, Jy, -, -, -, -, e₀, gy, -, -, -, -, -, -, -, -, ⟨Jp, i1, i2, g, hg⟩⟩ :=
+  obtain ⟨Z, Jy, -, -, -, -, e₀, gy, -, -, -, -, -, -, -, -, ⟨⟨Jp, i1, i2, g, hg⟩, -⟩⟩ :=
     (Hull83.witB hc k).mem.2
   have hgτ := hg
   obtain ⟨hchart, hlt, hrep, hlab, hτf, hτr⟩ := hg
