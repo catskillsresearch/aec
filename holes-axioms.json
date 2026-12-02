@@ -1598,7 +1598,6 @@
   ],
   "infra_83_XH_coord": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3431,7 +3430,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T15:25:38Z",
+ "generated": "2026-12-02T15:30:19Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

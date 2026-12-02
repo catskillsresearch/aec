@@ -181,8 +181,16 @@ theorem xSort_package (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
       (∀ y, g (yPieceVal83 P Pr hc hcoh hY k y) ∈ T) ∧
       (∀ z ∈ T, ∃ y, g (yPieceVal83 P Pr hc hcoh hY k y) = z) ∧
       T ∩ Set.range (P.E.map emb) = Set.range (P.E.map (Lab83.chartEmb emb T)) ∧
-      ∀ y, y ∈ xSortSet83 P Pr hc hcoh hY k ↔
-        g (yPieceVal83 P Pr hc hcoh hY k y) ∈ Set.range (P.E.map emb) := by
+      (∀ y, y ∈ xSortSet83 P Pr hc hcoh hY k ↔
+        g (yPieceVal83 P Pr hc hcoh hY k y) ∈ Set.range (P.E.map emb)) ∧
+      (∀ x, chartXM (M := (Hull83.witB hc k).M) P.E Pr.n x ↔
+        ∃ j, P.E.skeleton (emb j) = g x) ∧
+      (∀ x y, chartLtXM (M := (Hull83.witB hc k).M) P.E Pr.n x y ↔
+        ∃ j j', j < j' ∧ P.E.skeleton (emb j) = g x ∧ P.E.skeleton (emb j') = g y) ∧
+      ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → (Hull83.witB hc k).M),
+        (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
+          g (xFun (N := (Hull83.witB hc k).M) P.E Pr.n (Sum.inl (Sum.inr a)) y) =
+            Lab83.labFun a (g ∘ y) := by
   obtain ⟨J, Jp, i1, i2, i3, i4, emb, g, hX, hch, hcx, hτf, hτr, hlt, hlab⟩ :=
     (Hull83.witB hc k).mem.1.2
   obtain ⟨j0, hj0⟩ : ∃ j, P.E.skeleton (emb j) = g ((Hull83.witB hc k).v (0, 0)) :=
@@ -199,7 +207,7 @@ theorem xSort_package (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
   have hsort := @infra_83_XH_sort_sample _ P.E Pr.n _ _ J Jp i1 i2 i3 i4 emb g
     (fun T _ hT => hch T hT) _ _ hne
   refine ⟨J, Jp, i1, i2, i3, i4, emb, g, hτf, hτr, _, hne, fun y => ⟨_, ⟨y, rfl⟩, rfl⟩,
-    fun z ⟨_, ⟨y, rfl⟩, hz⟩ => ⟨y, hz⟩, hsort, fun y => ⟨?_, ?_⟩⟩
+    fun z ⟨_, ⟨y, rfl⟩, hz⟩ => ⟨y, hz⟩, hsort, ⟨fun y => ⟨?_, ?_⟩, hcx, hlt, hlab⟩⟩
   · rintro ⟨t, ht⟩
     have key : ∀ t : (LS83.pairLangR P.E).Term
         {z : ((yPieces83 P Pr hc hcoh hY).obj k).carrier //
@@ -259,7 +267,7 @@ theorem infra_83_XH_sort_sample_iso (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m
       (emb : J ↪o Jp) (g : (Hull83.witB hc k).M ≃ (P.E.obj Jp).carrier),
       ∀ y, y ∈ xSortSet83 P Pr hc hcoh hY k ↔
         g (yPieceVal83 P Pr hc hcoh hY k y) ∈ Set.range (P.E.map emb) := by
-  obtain ⟨J, Jp, i1, i2, i3, i4, emb, g, -, -, T, hne, -, -, -, hiff⟩ :=
+  obtain ⟨J, Jp, i1, i2, i3, i4, emb, g, -, -, T, hne, -, -, -, hiff, -⟩ :=
     xSort_package P Pr hc hcoh hY hθ k
   exact ⟨J, Jp, i1, i2, i3, i4, emb, g, hiff⟩
 
@@ -270,7 +278,7 @@ theorem xSort_lift (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
     ∃ (H : Type u) (_ : LinearOrder H) (_ : Nonempty H)
       (lam : (P.E.obj H).carrier ↪[K.τ] ((yPieces83 P Pr hc hcoh hY).obj k).carrier),
       K.Strong lam ∧ ∀ y, y ∈ Set.range lam ↔ y ∈ xSortSet83 P Pr hc hcoh hY k := by
-  obtain ⟨J, Jp, i1, i2, i3, i4, emb, g, hf, hr, T, hne, hT1, hT2, hsort, hiff⟩ :=
+  obtain ⟨J, Jp, i1, i2, i3, i4, emb, g, hf, hr, T, hne, hT1, hT2, hsort, hiff, -⟩ :=
     xSort_package P Pr hc hcoh hY hθ k
   let G : ((yPieces83 P Pr hc hcoh hY).obj k).carrier ↪[K.τ] (P.E.obj Jp).carrier :=
     (sampleEmb P.E Pr.n g hf hr).comp (Hull83.subHullEmb (psiM P.E Pr.n)
@@ -360,18 +368,17 @@ theorem infra_83_XH_pieces (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fi
           (hlam l) (K.strong_trans _ _ (hlam k) ((yPieces83 P Pr hc hcoh hY).strong e)) }
   exact ⟨FX, { app := lam, strong := hlam, natural := fun {k l} e => hemap e }, hrange⟩
 
-/-- The chart facts of the `X`-pieces `FX` (included in `Y` by `η`): `ε'_k` sends the
+/-- The chart facts of the `X`-piece `FX k` (included in `Y_k` by `η`): `ε'_k` sends the
 coordinates `(a, 0)` to the skeleton points `j a`; its skeleton points are exactly the chart-`X`
 points; the skeleton order is the chart-`X` order; and the label functions of `X` are `F`'s. -/
-def XChartFacts83 (FX : EM83.FinPieces K)
-    (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
-    (ch : ∀ k, PieceChart P.E (FX.obj k) k) : Prop :=
-  ∀ k,
+def XChartFactsAt83 (FX : EM83.FinPieces K)
+    (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY)) (k : ℕ)
+    (ch : PieceChart P.E (FX.obj k) k) : Prop :=
     (∀ x a, yPieceVal83 P Pr hc hcoh hY k (η.app k x) = (Hull83.witB hc k).v (a, 0) →
-      (ch k).ε x = P.E.skeleton ((ch k).j a)) ∧
-    (∀ x, (∃ p, (ch k).ε x = P.E.skeleton p) ↔
+      ch.ε x = P.E.skeleton (ch.j a)) ∧
+    (∀ x, (∃ p, ch.ε x = P.E.skeleton p) ↔
       chartXM (M := (Hull83.witB hc k).M) P.E Pr.n (yPieceVal83 P Pr hc hcoh hY k (η.app k x))) ∧
-    (∀ x x' p p', (ch k).ε x = P.E.skeleton p → (ch k).ε x' = P.E.skeleton p' →
+    (∀ x x' p p', ch.ε x = P.E.skeleton p → ch.ε x' = P.E.skeleton p' →
       (p < p' ↔ chartLtXM (M := (Hull83.witB hc k).M) P.E Pr.n
         (yPieceVal83 P Pr hc hcoh hY k (η.app k x)) (yPieceVal83 P Pr hc hcoh hY k (η.app k x')))) ∧
     ∀ {m} (a : (Lab83.labLang P.E).Functions m) (xs : Fin m → (FX.obj k).carrier)
@@ -379,7 +386,110 @@ def XChartFacts83 (FX : EM83.FinPieces K)
       yPieceVal83 P Pr hc hcoh hY k (η.app k x) =
         xFun (N := (Hull83.witB hc k).M) P.E Pr.n (Sum.inl (Sum.inr a))
           (fun i => yPieceVal83 P Pr hc hcoh hY k (η.app k (xs i))) →
-      (ch k).ε x = Lab83.labFun a (fun i => (ch k).ε (xs i))
+      ch.ε x = Lab83.labFun a (fun i => ch.ε (xs i))
+
+/-- The chart facts of all the `X`-pieces. -/
+def XChartFacts83 (FX : EM83.FinPieces K)
+    (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
+    (ch : ∀ k, PieceChart P.E (FX.obj k) k) : Prop :=
+  ∀ k, XChartFactsAt83 P Pr hc hcoh hY FX η k (ch k)
+
+/-- The chart of one `X`-piece (the content of `infra_83_XH_coord` at one arity). -/
+theorem xSort_chart_at (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+      (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
+    (hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
+      (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm)
+    (FX : EM83.FinPieces K) (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
+    (hη : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k) (k : ℕ) :
+    ∃ ch : PieceChart P.E (FX.obj k) k, XChartFactsAt83 P Pr hc hcoh hY FX η k ch := by
+  obtain ⟨J, Jp, i1, i2, i3, i4, emb, g, hf, hr, T, hne, hT1, hT2, hsort, hiff, hcx, hlt, hlab⟩ :=
+    xSort_package P Pr hc hcoh hY hθ k
+  have := hne
+  let f : (FX.obj k).carrier ↪[K.τ] (P.E.obj Jp).carrier :=
+    ((sampleEmb P.E Pr.n g hf hr).comp (Hull83.subHullEmb (psiM P.E Pr.n)
+      ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
+      ((Hull83.witB hc k).v ∘ Prod.map id (fun i : Fin 2 => i.castSucc)))).comp (η.app k)
+  have hfapp : ∀ x, f x = g (yPieceVal83 P Pr hc hcoh hY k (η.app k x)) := fun x => rfl
+  have hrange : Set.range f = Set.range (P.E.map (Lab83.chartEmb emb T)) := by
+    rw [← hsort]
+    ext z
+    constructor
+    · rintro ⟨x, rfl⟩
+      rw [hfapp]
+      exact ⟨hT1 _, (hiff _).1 ((hη k _).1 ⟨x, rfl⟩)⟩
+    · rintro ⟨hz, hz2⟩
+      obtain ⟨y, rfl⟩ := hT2 _ hz
+      obtain ⟨x, rfl⟩ := (hη k y).2 ((hiff y).2 hz2)
+      exact ⟨x, rfl⟩
+  obtain ⟨eps, hbij, hε⟩ := emb_equiv_of_range f _ hrange
+  have hε' : ∀ x, P.E.map (Lab83.chartEmb emb T) (eps x) =
+      g (yPieceVal83 P Pr hc hcoh hY k (η.app k x)) := fun x => (hε x).trans (hfapp x)
+  have hpt : ∀ a : Fin (k + 1), ∃ j, P.E.skeleton (emb j) = g ((Hull83.witB hc k).v (a, 0)) :=
+    fun a => (hcx _).1 ((thetaM_zero _ _ _).1 (Hull83.witB_realize hc hθ k a 0))
+  choose j hj using hpt
+  have hmem : ∀ a : Fin (k + 1), j a ∈ Lab83.chart emb T := fun a => by
+    show P.E.skeleton (emb (j a)) ∈ T
+    rw [hj a]
+    exact hT1 (Quotient.mk _ (Term.var (a, (0 : Fin 2))))
+  refine ⟨@PieceChart.mk _ P.E (FX.obj k) k J i1 i2 (Lab83.chart emb T) hne eps hbij
+    (fun a => ⟨j a, hmem a⟩) ?_ ?_, ?_, ?_, ?_, ?_⟩
+  · intro a b hab
+    have h2 : j a = j b := congrArg Subtype.val hab
+    have h3 := (hj a).symm.trans ((congrArg (fun z => P.E.skeleton (emb z)) h2).trans (hj b))
+    exact (Hull83.witB hc k).inj 0 (g.injective h3)
+  · intro a b hab
+    obtain ⟨j1, j2, h12, h1, h2⟩ := (hlt _ _).1
+      ((rhoM_zero _ _ _ _).1 (Hull83.witB_realize2 hc hρ k hab 0))
+    have e1 : j1 = j a := emb.injective (P.E.skeleton.injective (h1.trans (hj a).symm))
+    have e2 : j2 = j b := emb.injective (P.E.skeleton.injective (h2.trans (hj b).symm))
+    show j a < j b
+    rw [← e1, ← e2]
+    exact h12
+  · intro x a hx
+    apply (P.E.map (Lab83.chartEmb emb T)).injective
+    rw [hε' x, P.E.skeleton_natural]
+    show g _ = _
+    rw [hx]
+    exact (hj a).symm
+  · intro x
+    constructor
+    · rintro ⟨p, hp⟩
+      have h1 := hε' x
+      rw [hp, P.E.skeleton_natural] at h1
+      exact (hcx _).2 ⟨p.1, h1⟩
+    · intro hx
+      obtain ⟨j0, hj0⟩ := (hcx _).1 hx
+      have h1 : P.E.skeleton (emb j0) ∈ Set.range (P.E.map (Lab83.chartEmb emb T)) := by
+        rw [← hsort, hj0]
+        exact ⟨hT1 _, (hiff _).1 ((hη k _).1 ⟨x, rfl⟩)⟩
+      obtain ⟨y, hy⟩ := Lab83.skeleton_mem_range (E := P.E) (Lab83.chartEmb emb T) h1
+      refine ⟨y, (P.E.map (Lab83.chartEmb emb T)).injective ?_⟩
+      rw [hε' x, P.E.skeleton_natural, hy]
+      exact hj0.symm
+  · intro x x' p p' hp hp'
+    have h1 := hε' x
+    rw [hp, P.E.skeleton_natural] at h1
+    have h2 := hε' x'
+    rw [hp', P.E.skeleton_natural] at h2
+    constructor
+    · intro hpp
+      exact (hlt _ _).2 ⟨p.1, p'.1, hpp, h1, h2⟩
+    · intro hl
+      obtain ⟨j1, j2, h12, e1, e2⟩ := (hlt _ _).1 hl
+      have f1 : j1 = p.1 := emb.injective (P.E.skeleton.injective (e1.trans h1.symm))
+      have f2 : j2 = p'.1 := emb.injective (P.E.skeleton.injective (e2.trans h2.symm))
+      show p.1 < p'.1
+      rw [← f1, ← f2]
+      exact h12
+  · intro m a xs x hx
+    have hmem' : ∀ i, g (yPieceVal83 P Pr hc hcoh hY k (η.app k (xs i))) ∈
+        Set.range (P.E.map emb) := fun i => (hiff _).1 ((hη k _).1 ⟨xs i, rfl⟩)
+    apply (P.E.map (Lab83.chartEmb emb T)).injective
+    rw [hε' x, ← Lab83.labFun_map]
+    simp only [hε']
+    show g _ = _
+    rw [hx]
+    exact hlab a _ hmem'
 
 /-- **Stub 3 (charts of the `X`-pieces).** Each `X'_k ≅ F(H'_k)` with `H'_k` the `X`-chart of
 `Y_k` (nonempty: it contains the coordinates; chart facts `XChartFacts83`), bijective. Sample-level
@@ -392,7 +502,8 @@ theorem infra_83_XH_coord (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin
     (hη : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k) :
     ∃ ch : ∀ k, PieceChart P.E (FX.obj k) k,
       (∀ k, Function.Bijective (ch k).ε) ∧ XChartFacts83 P Pr hc hcoh hY FX η ch := by
-  sorry
+  choose ch hch using fun k => xSort_chart_at P Pr hc hcoh hY hθ hρ FX η hη k
+  exact ⟨ch, fun k => (ch k).bij, hch⟩
 
 /-- **Stub 4 (piece maps are `F` of order embeddings).** With charts `ch` of `X'` carrying the
 chart facts, every `X'`-piece map is `F(h_e)` for an order embedding `h_e : H'_k ↪o H'_l`

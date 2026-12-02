@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T15:25:38Z",
+ "updated": "2026-12-02T15:30:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 829,
+ "sorryCount": 43,
+ "doneCount": 830,
  "counts": {
   "open": 10,
-  "blocked": 55,
+  "blocked": 54,
   "provisional": 5,
-  "done": 829,
+  "done": 830,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 10,
-  "blocked": 18,
+  "blocked": 17,
   "provisional": 3,
-  "done": 755,
+  "done": 756,
   "retired": 0
  },
  "legend": {
@@ -42,12 +42,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_XH_coord",
+   "id": "infra_83_XH_chart_natural",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "infra_83_XH_pieces",
+   "id": "infra_83_XH_coord",
    "from": "open",
    "to": "done"
   }
@@ -10300,7 +10300,7 @@
    "label": "Lemma 8.3: every X'-piece map is F of an order embedding of the X-charts",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 4). Port of infra_83_pairMS2_X_chart_natural_c / _skeleton / _orderEmb to X' with charts XChartFacts83: Y-piece maps preserve chart-X points and the chart-X order (Hull83.subLangPieces_rel) and the label functions.",
    "path": "main",
@@ -10314,9 +10314,7 @@
    "deps": [
     "infra_83_XH_coord"
    ],
-   "blockers": [
-    "infra_83_XH_coord"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -10360,7 +10358,7 @@
    "label": "Lemma 8.3: charts X'_k = F(H'_k) of the X-sort pieces with coordinates, skeleton = chart-X points, order and labels",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 3). Chart eps'_k : X'_k = F(H'_k), H'_k the X-chart of the Y-hull; coordinates (a,0) go to increasing skeleton points; skeleton points are exactly the chart-X points; skeleton order = chart-X order; label functions are F's (XChartFacts83). Port of pairMS2_X_coord_of with the sort piece in place of the X-hull of the J-coordinates; the iso comes from the X-sample iso E.map emb through infra_83_XH_sort_sample_iso.",
    "path": "main",
@@ -10377,7 +10375,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
