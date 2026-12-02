@@ -1020,10 +1020,82 @@
   }
  },
  "infra_83_L_colimit_data": {
-  "score": 72,
+  "score": 10,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly from infra_83_L_coord and infra_83_L_chart_functor with the generic infra_83_XH_F_pieces / colimitDataT83_of_pieces and the card bound (proved, ~25 lines, done in the stub commit). Open only through its stub predecessors.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_L_hull_eq_chart": {
+  "score": 30,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Proved already for a stage-0 sample (sd) in 48 lines: Lab83.inter_eq_chart with e = id, labels closure via LLink0 lab clause and positions via the rep clause (Lab83.repFun_map). Re-state over an abstract g with LLink0 and port: ~50 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_L_coord_pts": {
+  "score": 24,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Satisfaction of the formulas thetaM/rhoM (sort 2) relabelled by the coordinates in the hull, from membership in the colour c m (Hull83 satisfaction lemma as used for the X and Y coordinates in xSort_chart_at / OrderColimit83). ~60 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_L_chart_at": {
+  "score": 48,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Run the Y-chart construction (OrderColimit83 ~950 lines + XSortPieces83 chart/colimit packaging) for the third sort of the full-language hull: chart orders = sort-2 points of the hull, ε : L_k = F(H^L_k) from the labels/positions of E(Jp) (positions of a label are sort-2 points; the full language has the coordinate functions), functoriality from the hull maps, strong bijective limit maps. Expected 700-1200 lines; no new definitions beyond a sort-2 analogue of the Y-chart lemmas.",
+  "reason": "Analogue of xSort_chart_at for sort 2: g from LSampleLike of the witness, hull = closed set (hullVal), infra_83_L_hull_eq_chart, epsilon = g o hullVal pulled back along E.map chartEmb (tau-clause of LLink0 for the embedding), j from the coordinates, mono from coord_pts, the four chart facts. Needs a tau-compatibility clause on LLink0 (added in a refactor commit). ~250 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_L_coord": {
+  "score": 4,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "choose over k of infra_83_L_chart_at (proved, 3 lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_L_chart_natural": {
+  "score": 34,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Copy of infra_83_XH_chart_natural with the sort-2 chart facts: piece maps are full-language embeddings (relations chartLM, chartLtLM preserved by map_rel, labels by map_fun), image of skeleton points is a skeleton point, label values via Lab83.exists_label_value. ~120 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_L_chart_functor": {
+  "score": 8,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Proved from infra_83_L_chart_natural by choice + injectivity of skeleton (45 lines, done in the stub commit).",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

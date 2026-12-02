@@ -1583,7 +1583,43 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_L_chart_at": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_L_chart_functor": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_L_chart_natural": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_L_colimit_data": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_L_coord": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_L_coord_pts": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_L_hull_eq_chart": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -3451,7 +3487,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T19:51:27Z",
+ "generated": "2026-12-02T19:56:19Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3769,7 +3805,13 @@
   "infra_83_FZ_piece_for_list": "theorem",
   "infra_83_JZW_template": "theorem",
   "infra_83_JZ_template": "theorem",
+  "infra_83_L_chart_at": "theorem",
+  "infra_83_L_chart_functor": "theorem",
+  "infra_83_L_chart_natural": "theorem",
   "infra_83_L_colimit_data": "theorem",
+  "infra_83_L_coord": "theorem",
+  "infra_83_L_coord_pts": "theorem",
+  "infra_83_L_hull_eq_chart": "theorem",
   "infra_83_S3_demand_saturated": "theorem",
   "infra_83_XH_F_pieces": "theorem",
   "infra_83_XH_chart_functor": "theorem",
