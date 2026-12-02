@@ -888,6 +888,10 @@ structure Stage3jData83 (n : ℕ) {lam : Cardinal.{u}}
     P.E.map (T.JLinj I s) ((T.lcol.ch s.1.card.pred).ε
       (yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app s.1.card.pred x))) =
     P.E.map ιI (P.E.map (T.JHinj I s) ((T.xcol.ch s.1.card.pred).ε x))
+  /-- **`e_L` agrees with the `L`-match `κ^L_s` on every position of a support of at most `n + 2`
+  indices** (the `hpos` clause of the joint extension): `e_L (JLinj_s p) = κ^L_s p`. -/
+  hposL : ∀ r : RepL83 T n I, eL (T.JLinj I r.1.1 r.2) =
+    Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2
 
 /-- **(3f.13) Stage 3j (proved).** From the joint extension (3f.12), the `X ⊆ L` colimit map (3f.7), the
 `X`-match `κ^L_s ∘ ι = emb ∘ κ_s` (3f.4) and `Stage2Data83.match_val`: `e₀` is read off `e_L` and `ι`
@@ -908,7 +912,7 @@ theorem infra_83_stage3j_joint [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #
     show sd.emb (e0f _) = _
     rw [he0f, hιi, hpos ⟨r.1, ι _ r.2⟩]
     exact infra_83_kapL_X T sd s2 ι hι (smallSup83 n r.1.1 r.1.2) r.2
-  refine ⟨⟨eL, ιI, e0, hιX, fun x => (he0f x).symm, hW, fun s hs hq x => ?_, fun s x => ?_⟩⟩
+  refine ⟨⟨eL, ιI, e0, hιX, fun x => (he0f x).symm, hW, fun s hs hq x => ?_, fun s x => ?_, hpos⟩⟩
   · exact ⟨yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x), hullVal_yHull83 P Pr T.hc T.hcoh T.hY _ _,
       Stage2Data83.match_val T sd s2 e0 he0 ⟨s, hs⟩ hq x⟩
   · rw [infra_83_X_to_L_eps T ι hι _ x]

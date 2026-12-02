@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:05:29Z",
+ "updated": "2026-12-02T22:06:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 838,
+ "doneCount": 839,
  "counts": {
   "open": 11,
   "blocked": 47,
   "provisional": 24,
-  "done": 838,
+  "done": 839,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 9,
   "provisional": 14,
-  "done": 772,
+  "done": 773,
   "retired": 0
  },
  "legend": {
@@ -18601,6 +18601,7 @@
     "infra_83_match_cut",
     "infra_83_sample_mark_clause",
     "infra_83_stage3_G",
+    "infra_83_stage3j_hposL",
     "infra_83_stage3j_joint",
     "infra_83_template_mark_hmk"
    ],
@@ -18803,6 +18804,29 @@
    "declKind": "theorem",
    "deps": [
     "infra_83_stage0_sample"
+   ],
+   "blockers": []
+  },
+  {
+   "id": "infra_83_stage3j_hposL",
+   "label": "Lemma 8.3, 3g.3: Stage3jData83.hposL: e_L(JLinj_s p) = kappa^L_s p for supports of at most n+2 indices",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Stage3F.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: 'The specified positions match those representing an actual tuple'; the joint extension e_L is an extension of the partial matches kappa^L_s (hpos of infra_83_joint_extension), now exposed in Stage3jData83 so that gY on entries of bounded support can be read from the hull match.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.3: Stage3jData83.hposL: e_L(JLinj_s p) = kappa^L_s p for supports of at most n+2 indices",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_stage3j_joint"
    ],
    "blockers": []
   },
@@ -30845,6 +30869,16 @@
   },
   {
    "from": "infra_83_template_mark_hmk",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3j_joint",
+   "to": "infra_83_stage3j_hposL",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3j_hposL",
    "to": "infra_83_stage3_U",
    "kind": "hard"
   },
