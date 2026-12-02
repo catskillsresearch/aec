@@ -1572,6 +1572,42 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_XH_F_pieces": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XH_chart_functor": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XH_chart_natural": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XH_colimit_data": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XH_coord": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XH_pieces": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_XH_sort_pieces": [
    "propext",
    "Classical.choice",
@@ -1579,6 +1615,12 @@
   ],
   "infra_83_XH_sort_sample": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XH_sort_sample_iso": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2219,6 +2261,12 @@
   ],
   "infra_83_pairMS3_coherent_colors": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_pairMS3_joint": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3385,7 +3433,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T14:44:49Z",
+ "generated": "2026-12-02T15:12:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3701,8 +3749,15 @@
   "infra_83_JZW_template": "theorem",
   "infra_83_JZ_template": "theorem",
   "infra_83_L0_reading_transport": "theorem",
+  "infra_83_XH_F_pieces": "theorem",
+  "infra_83_XH_chart_functor": "theorem",
+  "infra_83_XH_chart_natural": "theorem",
+  "infra_83_XH_colimit_data": "theorem",
+  "infra_83_XH_coord": "theorem",
+  "infra_83_XH_pieces": "theorem",
   "infra_83_XH_sort_pieces": "theorem",
   "infra_83_XH_sort_sample": "theorem",
+  "infra_83_XH_sort_sample_iso": "theorem",
   "infra_83_XY_incl_transport": "theorem",
   "infra_83_arrow_of_chain": "theorem",
   "infra_83_arrow_of_chain_seq": "theorem",
@@ -3834,6 +3889,7 @@
   "infra_83_pairMS2_limit_local": "theorem",
   "infra_83_pairMS2_template": "theorem",
   "infra_83_pairMS3_coherent_colors": "theorem",
+  "infra_83_pairMS3_joint": "theorem",
   "infra_83_pairMS_template": "theorem",
   "infra_83_pairM_colors_demand": "theorem",
   "infra_83_pairR_samples": "theorem",
