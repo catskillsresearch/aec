@@ -982,5 +982,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_83_XH_colimit_dataT": {
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled when added: ColimitData83 split into the structure ColimitDataT83 over given charts (+ hcanon), XColimit83 bundles it with the chart facts; infra_83_XH_colimit_data is now derived from it.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

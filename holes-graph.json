@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T18:40:38Z",
+ "updated": "2026-12-02T18:48:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 804,
+ "doneCount": 805,
  "counts": {
   "open": 11,
   "blocked": 46,
   "provisional": 24,
-  "done": 804,
+  "done": 805,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 8,
   "provisional": 14,
-  "done": 738,
+  "done": 739,
   "retired": 0
  },
  "legend": {
@@ -10641,7 +10641,8 @@
    "sorryCount": 1,
    "holes": [],
    "deps": [
-    "infra_83_XH_F_pieces"
+    "infra_83_XH_F_pieces",
+    "infra_83_XH_colimit_dataT"
    ],
    "blockers": [],
    "axioms": [
@@ -10650,6 +10651,33 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_XH_colimit_dataT",
+   "label": "Lemma 8.3, sub-plan 3a: type-level colimit data of the X-pieces (XColimit83: charts, XChartFacts83, functor h, naturality, ColimitDataT83 with m, coordinates and the full form m_I(canon_s x) = F(iota_s)(eps_s x)); ColimitData83 is now Nonempty of ColimitDataT83 over some charts",
+   "section": 8,
+   "file": "AEC/Section8/XSortPieces83.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Done when added. Sub-plan 3a of stage 3 (HOLES-NOTES.md, Stage 3 analysis): a Type-level ColimitData83 so that stage-3 statements can name the charts, the colimit order Col, the colimit injections iota and the identification m. Fidelity: this is the paper's X_H = F(J_H) with J_H the colimit of the X-chart orders.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, sub-plan 3a: type-level colimit data of the X-pieces (XColimit83: charts, XChartFacts83, functor h, naturality, ColimitDataT83 with m, coordinates and the full form m_I(canon_s x) = F(iota_s)(eps_s x)); ColimitData83 is now Nonempty of ColimitDataT83 over some charts",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_XH_F_pieces"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_83_XH_coord",
@@ -29084,6 +29112,16 @@
   {
    "from": "infra_83_eligible_list_data",
    "to": "infra_83_bounded_list_match",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XH_F_pieces",
+   "to": "infra_83_XH_colimit_dataT",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XH_colimit_dataT",
+   "to": "infra_83_XH_colimit_data",
    "kind": "hard"
   },
   {

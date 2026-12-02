@@ -722,45 +722,63 @@ theorem infra_83_XH_F_pieces (FX : EM83.FinPieces K)
 natural strong bijective identifications `m_I : F(I) ≅ F(Col_I)` with the colimit orders `J_I`
 functorial in `I`, coordinate embeddings `g_I : I ↪o J_I` natural in `I`, the canonical images
 of the coordinate-charted elements being the skeleton points of `g_I`, and `#J_I` bounded. -/
+structure ColimitDataT83 (F : EM83.FinPieces K) (d : ∀ k, Fin (k + 1) → (F.obj k).carrier)
+    (ch : ∀ k, PieceChart P.E (F.obj k) k)
+    (h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H)
+    (hid : ∀ k (p : (ch k).H), h (idEmb (α := Fin (k + 1))) p = p)
+    (hcomp : ∀ {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (f : Fin (l + 1) ↪o Fin (m + 1))
+      (p : (ch k).H), h (e.trans f) p = h f (h e p)) : Type (u + 1) where
+  /-- The identification `F(I) ≅ F(Col_I)`. -/
+  m : ∀ (I : Type u) [LinearOrder I] [Nonempty I], (F.limit I).obj.carrier ↪[K.τ]
+    (P.E.obj (OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I))).carrier
+  hv : ∀ k (a : Fin (k + 1)), (ch k).ε (d k a) = P.E.skeleton ((ch k).j a)
+  hm : ∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Strong (m I) ∧ Function.Bijective (m I)
+  hsq : ∀ (I I' : Type u) [LinearOrder I] [Nonempty I] [LinearOrder I'] [Nonempty I']
+      (f : I ↪o I') x,
+      m I' (EM83.gEmMap (F := F) f x) = P.E.map (OCol83.colMap h hid hcomp f) (m I x)
+  colMap_id : ∀ (I : Type u) [LinearOrder I] [Nonempty I],
+      OCol83.colMap h hid hcomp (OrderIso.refl I).toOrderEmbedding =
+        (OrderIso.refl _).toOrderEmbedding
+  colMap_comp : ∀ (I I' I'' : Type u) [LinearOrder I] [Nonempty I] [LinearOrder I'] [Nonempty I']
+      [LinearOrder I''] [Nonempty I''] (f : I ↪o I') (g : I' ↪o I''),
+      OCol83.colMap h hid hcomp (f.trans g) =
+        (OCol83.colMap h hid hcomp f).trans (OCol83.colMap h hid hcomp g)
+  /-- The coordinate embeddings `I ↪o Col_I`. -/
+  g : ∀ (I : Type u) [LinearOrder I],
+        I ↪o OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)
+  hg : ∀ (I : Type u) [LinearOrder I] (s : OCol83.Idx I) (i : I) (hi : i ∈ s.1),
+        g I i = OCol83.iota (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)
+          (OCol83.phiH_id h hid I) s ((ch s.1.card.pred).j (OCol83.pos s i hi))
+  hgnat : ∀ (I I' : Type u) [LinearOrder I] [LinearOrder I'] (f : I ↪o I') (i : I),
+        OCol83.colMap h hid hcomp f (g I i) = g I' (f i)
+  hgsk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (s : OCol83.Idx I) (i : I) (hi : i ∈ s.1)
+        (x : (F.obj s.1.card.pred).carrier),
+        (ch s.1.card.pred).ε x = P.E.skeleton ((ch s.1.card.pred).j (OCol83.pos s i hi)) →
+        m I ((F.limit I).canon s x) = P.E.skeleton (g I i)
+  hcard : ∀ (I : Type u) [LinearOrder I],
+        #(OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)) ≤ #(Finset I) * ls K
+  /-- **The canonical maps are `F` of the colimit injections** (full form, not only on
+  skeleton points): `m_I (canon_s x) = F(ι_s)(ε_s x)`. -/
+  hcanon : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (s : OCol83.Idx I)
+        (x : (F.obj s.1.card.pred).carrier),
+        m I ((F.limit I).canon s x) =
+          P.E.map (OCol83.iota (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)
+            (OCol83.phiH_id h hid I) s) ((ch s.1.card.pred).ε x)
+
+/-- **Colimit data (Prop)**: some charts, functor `h` and `ColimitDataT83` over them. -/
 def ColimitData83 (F : EM83.FinPieces K) (d : ∀ k, Fin (k + 1) → (F.obj k).carrier) : Prop :=
   ∃ (ch : ∀ k, PieceChart P.E (F.obj k) k)
     (h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H)
     (hid : ∀ k (p : (ch k).H), h (idEmb (α := Fin (k + 1))) p = p)
     (hcomp : ∀ {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (f : Fin (l + 1) ↪o Fin (m + 1))
-      (p : (ch k).H), h (e.trans f) p = h f (h e p))
-    (m : ∀ (I : Type u) [LinearOrder I] [Nonempty I], (F.limit I).obj.carrier ↪[K.τ]
-      (P.E.obj (OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I))).carrier),
-    (∀ k (a : Fin (k + 1)), (ch k).ε (d k a) = P.E.skeleton ((ch k).j a)) ∧
-    (∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Strong (m I) ∧ Function.Bijective (m I)) ∧
-    (∀ (I I' : Type u) [LinearOrder I] [Nonempty I] [LinearOrder I'] [Nonempty I']
-      (f : I ↪o I') x,
-      m I' (EM83.gEmMap (F := F) f x) = P.E.map (OCol83.colMap h hid hcomp f) (m I x)) ∧
-    (∀ (I : Type u) [LinearOrder I] [Nonempty I],
-      OCol83.colMap h hid hcomp (OrderIso.refl I).toOrderEmbedding =
-        (OrderIso.refl _).toOrderEmbedding) ∧
-    (∀ (I I' I'' : Type u) [LinearOrder I] [Nonempty I] [LinearOrder I'] [Nonempty I']
-      [LinearOrder I''] [Nonempty I''] (f : I ↪o I') (g : I' ↪o I''),
-      OCol83.colMap h hid hcomp (f.trans g) =
-        (OCol83.colMap h hid hcomp f).trans (OCol83.colMap h hid hcomp g)) ∧
-    ∃ g : ∀ (I : Type u) [LinearOrder I],
-        I ↪o OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I),
-      (∀ (I : Type u) [LinearOrder I] (s : OCol83.Idx I) (i : I) (hi : i ∈ s.1),
-        g I i = OCol83.iota (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)
-          (OCol83.phiH_id h hid I) s ((ch s.1.card.pred).j (OCol83.pos s i hi))) ∧
-      (∀ (I I' : Type u) [LinearOrder I] [LinearOrder I'] (f : I ↪o I') (i : I),
-        OCol83.colMap h hid hcomp f (g I i) = g I' (f i)) ∧
-      (∀ (I : Type u) [LinearOrder I] [Nonempty I] (s : OCol83.Idx I) (i : I) (hi : i ∈ s.1)
-        (x : (F.obj s.1.card.pred).carrier),
-        (ch s.1.card.pred).ε x = P.E.skeleton ((ch s.1.card.pred).j (OCol83.pos s i hi)) →
-        m I ((F.limit I).canon s x) = P.E.skeleton (g I i)) ∧
-      ∀ (I : Type u) [LinearOrder I],
-        #(OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)) ≤ #(Finset I) * ls K
+      (p : (ch k).H), h (e.trans f) p = h f (h e p)),
+    Nonempty (ColimitDataT83 P F d ch h hid hcomp)
 
 /-- **Colimit data from chart pieces.** For a piece functor `FX` with charts `ε_k : FX k ≅ F(H_k)`
 forming a functor of orders `h` whose coordinates `d k a` go to the skeleton points `j a`, and
 with `FX ≅ F ∘ H` as piece functors (strong bijective limit maps), the order colimits `J_I` of the
 chart orders carry the colimit data (the colimit construction). -/
-theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
+theorem colimitDataT83_of_pieces (FX : EM83.FinPieces K)
     (d : ∀ k, Fin (k + 1) → (FX.obj k).carrier)
     (ch : ∀ k, PieceChart P.E (FX.obj k) k)
     (h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H)
@@ -775,8 +793,7 @@ theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
     (hlim : ∀ (I : Type u) [LinearOrder I] [Nonempty I],
       Function.Bijective (η.limMap I) ∧ K.Strong (η.limMap I))
     (hpc : ∀ k, #((ch k).H) ≤ ls K) :
-    ColimitData83 P FX d := by
-  unfold ColimitData83
+    Nonempty (ColimitDataT83 P FX d ch h hid hcomp) := by
   have hco : ∀ (I : Type u) [LinearOrder I] [Nonempty I], ∃ m' : ((orderPieces83 P.E (fun k => (ch k).H) h hid hcomp).limit I).obj.carrier ↪[K.τ]
         (P.E.obj (OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I))).carrier,
       K.Strong m' ∧ Function.Bijective m' ∧ ∀ s, m'.comp
@@ -784,11 +801,6 @@ theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
         P.E.map (OCol83.iota (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I) (OCol83.phiH_id h hid I) s) :=
     fun I _ _ => infra_83_orderPieces_cocone_bij P.E I _ _
       (fun {s t} hst => OCol83.iota_compat _ _ _ hst) (fun y => OCol83.cover _ _ _ P.E y)
-  refine ⟨ch, h, hid, hcomp,
-    fun I _ _ => (Classical.choose (hco I)).comp (η.limMap I),
-    hv,
-    fun I _ _ => ⟨K.strong_trans _ _ (hlim I).2 (Classical.choose_spec (hco I)).1,
-      (Classical.choose_spec (hco I)).2.1.comp (hlim I).1⟩, ?_⟩
   have hsq : ∀ (I I' : Type u) [LinearOrder I] [Nonempty I] [LinearOrder I'] [Nonempty I'] (f : I ↪o I') x,
       (Classical.choose (hco I')).comp (η.limMap I') (EM83.gEmMap (F := FX) f x) =
         P.E.map (OCol83.colMap h hid hcomp f) ((Classical.choose (hco I)).comp (η.limMap I) x) := by
@@ -839,10 +851,14 @@ theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
         show h (placeSucc hst s.2 t.2) _ = _
         rw [hjc, OCol83.pos_place])
       (fun s i i' hi hi' hii' => (ch s.1.card.pred).mono (OCol83.pos_strictMono s i i' hi hi' hii'))
-  refine ⟨hsq, fun I _ _ => ?_, fun I I' I'' _ _ _ _ _ _ f g => ?_,
+  refine ⟨⟨fun I _ _ => (Classical.choose (hco I)).comp (η.limMap I),
+    hv,
+    fun I _ _ => ⟨K.strong_trans _ _ (hlim I).2 (Classical.choose_spec (hco I)).1,
+      (Classical.choose_spec (hco I)).2.1.comp (hlim I).1⟩,
+    hsq, fun I _ _ => ?_, fun I I' I'' _ _ _ _ _ _ f g => ?_,
     fun I _ => Classical.choose (hg I), fun I _ => Classical.choose_spec (hg I), ?_, ?_, fun I _ =>
     (OCol83.card_col_le (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I) (ls K) (fun s => hpc s.1.card.pred)).trans
-      (mul_le_mul_left (Cardinal.mk_subtype_le _) _)⟩
+      (mul_le_mul_left (Cardinal.mk_subtype_le _) _), ?_⟩⟩
   rotate_left 2
   · intro I I' _ _ f i
     let s : OCol83.Idx I := ⟨{i}, Finset.singleton_nonempty i⟩
@@ -855,6 +871,12 @@ theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
     refine (congrArg (fun z => Classical.choose (hco I) z) e2).trans (e3.trans ?_)
     rw [happ, hx]
     exact (P.E.skeleton_natural _ _).trans (congrArg (fun z => P.E.skeleton z) (Classical.choose_spec (hg I) s i hi).symm)
+  · intro I _ _ s x
+    have e2 := congrFun (congrArg (⇑) (η.limMap_canon I s)) x
+    have e3 := congrFun (congrArg (⇑) ((Classical.choose_spec (hco I)).2.2 s)) (η.app _ x)
+    refine (congrArg (fun z => Classical.choose (hco I) z) e2).trans (e3.trans ?_)
+    rw [happ]
+    rfl
   · apply infra_83_map_faithful P.E
     intro y
     obtain ⟨x, rfl⟩ := hsurj I y
@@ -870,10 +892,45 @@ theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
     exact (congrFun (congrArg (⇑) (P.E.map_comp (OCol83.colMap h hid hcomp f)
       (OCol83.colMap h hid hcomp g))) _).symm
 
-/-- **Stub 7 (colimit data for `X'`).** From the charts, the functor `h` and the limit
-bijections of `infra_83_XH_F_pieces` (with `orderPieces_cocone_bij`) the `X'`-side colimit data,
-for coordinates `d k a` the preimages in `X'_k` of the `Y`-coordinates `(a, 0)`. -/
-theorem infra_83_XH_colimit_data (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+/-- **Colimit data from chart pieces (Prop form).** -/
+theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
+    (d : ∀ k, Fin (k + 1) → (FX.obj k).carrier)
+    (ch : ∀ k, PieceChart P.E (FX.obj k) k)
+    (h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H)
+    (hid : ∀ k (p : (ch k).H), h (idEmb (α := Fin (k + 1))) p = p)
+    (hcomp : ∀ {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (f : Fin (l + 1) ↪o Fin (m + 1))
+      (p : (ch k).H), h (e.trans f) p = h f (h e p))
+    (hjc : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (a : Fin (k + 1)),
+      h e ((ch k).j a) = (ch l).j (e a))
+    (η : EM83.PiecesHom FX (orderPieces83 P.E (fun k => (ch k).H) h hid hcomp))
+    (hv : ∀ k (a : Fin (k + 1)), (ch k).ε (d k a) = P.E.skeleton ((ch k).j a))
+    (happ : ∀ k x, η.app k x = (ch k).ε x)
+    (hlim : ∀ (I : Type u) [LinearOrder I] [Nonempty I],
+      Function.Bijective (η.limMap I) ∧ K.Strong (η.limMap I))
+    (hpc : ∀ k, #((ch k).H) ≤ ls K) :
+    ColimitData83 P FX d :=
+  ⟨ch, h, hid, hcomp, colimitDataT83_of_pieces P FX d ch h hid hcomp hjc η hv happ hlim hpc⟩
+
+/-- **Type-level colimit data of the `X`-pieces** (sub-plan 3a): the charts `ε_k : X'_k ≅ F(H_k)`
+with their chart facts (`XChartFacts83`: skeleton points are the chart-`X` points, the skeleton order
+is the chart-`X` order, the label functions of `X` are `F`'s), the functor `h` of chart orders,
+naturality of the charts and the colimit data over them. -/
+structure XColimit83 (FX : EM83.FinPieces K) (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
+    (d : ∀ k, Fin (k + 1) → (FX.obj k).carrier) : Type (u + 1) where
+  ch : ∀ k, PieceChart P.E (FX.obj k) k
+  h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H
+  hid : ∀ k (p : (ch k).H), h (idEmb (α := Fin (k + 1))) p = p
+  hcomp : ∀ {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (f : Fin (l + 1) ↪o Fin (m + 1))
+    (p : (ch k).H), h (e.trans f) p = h f (h e p)
+  facts : XChartFacts83 P Pr hc hcoh hY FX η ch
+  hnat : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
+    (ch l).ε (FX.map e x) = P.E.map (h e) ((ch k).ε x)
+  hjc : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (a : Fin (k + 1)),
+    h e ((ch k).j a) = (ch l).j (e a)
+  cd : ColimitDataT83 P FX d ch h hid hcomp
+
+/-- **Stub 7 (type-level form).** The colimit data of the `X`-pieces, with the chart facts. -/
+theorem infra_83_XH_colimit_dataT (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
       (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
     (hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
       (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm)
@@ -881,13 +938,14 @@ theorem infra_83_XH_colimit_data (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (
     (hη : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k)
     (d : ∀ k, Fin (k + 1) → (FX.obj k).carrier)
     (hd : ∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (d k a)) = (Hull83.witB hc k).v (a, 0)) :
-    ColimitData83 P FX d := by
+    Nonempty (XColimit83 P Pr hc hcoh hY FX η d) := by
   obtain ⟨ch, hbij, hf⟩ := infra_83_XH_coord P Pr hc hcoh hY hθ hρ FX η hη
   obtain ⟨h, hnat, hjc, hid, hcomp⟩ :=
     infra_83_XH_chart_functor P Pr hc hcoh hY hθ FX η hη ch hbij hf
   obtain ⟨η', happ, -, hlim⟩ := infra_83_XH_F_pieces P FX ch h hid hcomp hnat
-  refine colimitData83_of_pieces P FX d ch h hid hcomp hjc η' (fun k a => (hf k).1 _ a (hd k a))
-    happ hlim ?_
+  refine ⟨⟨ch, h, hid, hcomp, hf, hnat, hjc, ?_⟩⟩
+  refine (colimitDataT83_of_pieces P FX d ch h hid hcomp hjc η' (fun k a => (hf k).1 _ a (hd k a))
+    happ hlim ?_).some
   intro k
   have hsurj : Function.Surjective
       (fun t : (LS83.pairLangM2 P.E Pr.n).Term (Fin (k + 1) × Fin 2) =>
@@ -900,6 +958,33 @@ theorem infra_83_XH_colimit_data (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (
     ((Cardinal.mk_le_of_injective (sigma_mk_injective
       (β := fun n => (LS83.pairLangM2 P.E Pr.n).Term (Fin n × Fin 2)) (i := k + 1))).trans
       (Hull83.card_bundle_terms_le 2 (LS83.pairLangM2_functions_le P.E Pr.n)))
+
+/-- **Stub 7 (colimit data for `X'`).** From the charts, the functor `h` and the limit
+bijections of `infra_83_XH_F_pieces` (with `orderPieces_cocone_bij`) the `X'`-side colimit data,
+for coordinates `d k a` the preimages in `X'_k` of the `Y`-coordinates `(a, 0)`. -/
+theorem infra_83_XH_colimit_data (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+      (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
+    (hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
+      (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm)
+    (FX : EM83.FinPieces K) (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
+    (hη : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k)
+    (d : ∀ k, Fin (k + 1) → (FX.obj k).carrier)
+    (hd : ∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (d k a)) = (Hull83.witB hc k).v (a, 0)) :
+    ColimitData83 P FX d := by
+  obtain ⟨X⟩ := infra_83_XH_colimit_dataT P Pr hc hcoh hY hθ hρ FX η hη d hd
+  exact ⟨X.ch, X.h, X.hid, X.hcomp, ⟨X.cd⟩⟩
+
+/-- **Colimit data for the `Y`-pieces** (from `infra_83_pairMS2_Y_hull_natural_c`). -/
+theorem infra_83_Y_colimit_data
+    (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+      (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
+    (hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
+      (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm) :
+    ColimitData83 P (yPieces83 P Pr hc hcoh hY)
+      (fun _ a => Quotient.mk _ (Term.var (a, (1 : Fin 2)))) := by
+  obtain ⟨ch, h, hid, hcomp, m, h1, h2, h3, h4, h5, g, hg1, hg2, hg3, hg4, hcan⟩ :=
+    infra_83_pairMS2_Y_hull_natural_c P Pr c hc hcoh hθ hρ hY
+  exact ⟨ch, h, hid, hcomp, ⟨⟨m, h1, h2, h3, h4, h5, g, hg1, hg2, hg3, hg4, hcan⟩⟩⟩
 
 /-- **Stub 8 (the pair template with `X_H` the `X`-sort of `Y_H`: joint theorem).** One coherent
 choice of colors gives the `Y`-pieces, the `X`-sort pieces `X'` with the strong natural inclusion
@@ -964,7 +1049,7 @@ theorem infra_83_pairMS3_joint :
     fun I _ _ => ⟨η.limMap_strong I, ηYL.limMap_strong I⟩,
     fun f => ⟨η.limMap_natural f, ηYL.limMap_natural f⟩, hdX,
     infra_83_XH_colimit_data P Pr hc hcoh hY hθ hρ FX η hη dX hdX,
-    infra_83_pairMS2_Y_hull_natural_c P Pr c hc hcoh hθ hρ hY, hc3⟩
+    infra_83_Y_colimit_data P Pr hc hcoh hY hθ hρ, hc3⟩
 
 /-- **Lemma 8.3: `X_H` as the `X`-sort part of the `Y_H` term hull (template level).** English
 (Lemma 8.3 proof): "write the resulting chart orders as `J_H` … `X_H = F(J_H)`", both directions of

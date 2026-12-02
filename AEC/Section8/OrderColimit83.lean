@@ -437,8 +437,15 @@ theorem infra_83_pairMS2_Y_hull_natural_c (P : SingleModelData K)
           (ch s.1.card.pred).ε x = P.E.skeleton ((ch s.1.card.pred).j (OCol83.pos s i hi)) →
           m I (((Hull83.subLangPieces (psiM P.E Pr.n)
         ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) hc hcoh (fun i : Fin 2 => i.castSucc) hXs).limit I).canon s x) = P.E.skeleton (g I i)) ∧
-      ∀ (I : Type u) [LinearOrder I],
-        #(OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)) ≤ #(Finset I) * ls K := by
+      (∀ (I : Type u) [LinearOrder I],
+        #(OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)) ≤ #(Finset I) * ls K) ∧
+      ∀ (I : Type u) [LinearOrder I] [Nonempty I] (s : OCol83.Idx I)
+        (x : ((Hull83.subLangPieces (psiM P.E Pr.n)
+        ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) hc hcoh (fun i : Fin 2 => i.castSucc) hXs).obj s.1.card.pred).carrier),
+        m I (((Hull83.subLangPieces (psiM P.E Pr.n)
+        ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) hc hcoh (fun i : Fin 2 => i.castSucc) hXs).limit I).canon s x) =
+          P.E.map (OCol83.iota (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)
+            (OCol83.phiH_id h hid I) s) ((ch s.1.card.pred).ε x) := by
   obtain ⟨ch, h, hid, hcomp, hjc, η, hv, happ, -, hlim⟩ := infra_83_pairMS2_Y_F_pieces_c P Pr c hc hcoh hθ hρ hXs
   have hco : ∀ (I : Type u) [LinearOrder I] [Nonempty I], ∃ m' : ((orderPieces83 P.E (fun k => (ch k).H) h hid hcomp).limit I).obj.carrier ↪[K.τ]
         (P.E.obj (OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I))).carrier,
@@ -525,7 +532,7 @@ theorem infra_83_pairMS2_Y_hull_natural_c (P : SingleModelData K)
   refine ⟨hsq, fun I _ _ => ?_, fun I I' I'' _ _ _ _ _ _ f g => ?_,
     fun I _ => Classical.choose (hg I), fun I _ => Classical.choose_spec (hg I), ?_, ?_, fun I _ =>
     (OCol83.card_col_le (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I) (ls K) (fun s => hpc s.1.card.pred)).trans
-      (mul_le_mul_left (Cardinal.mk_subtype_le _) _)⟩
+      (mul_le_mul_left (Cardinal.mk_subtype_le _) _), ?_⟩
   rotate_left 2
   · intro I I' _ _ f i
     let s : OCol83.Idx I := ⟨{i}, Finset.singleton_nonempty i⟩
@@ -538,6 +545,12 @@ theorem infra_83_pairMS2_Y_hull_natural_c (P : SingleModelData K)
     refine (congrArg (fun z => Classical.choose (hco I) z) e2).trans (e3.trans ?_)
     rw [happ, hx]
     exact (P.E.skeleton_natural _ _).trans (congrArg (fun z => P.E.skeleton z) (Classical.choose_spec (hg I) s i hi).symm)
+  · intro I _ _ s x
+    have e2 := congrFun (congrArg (⇑) (η.limMap_canon I s)) x
+    have e3 := congrFun (congrArg (⇑) ((Classical.choose_spec (hco I)).2.2 s)) (η.app _ x)
+    refine (congrArg (fun z => Classical.choose (hco I) z) e2).trans (e3.trans ?_)
+    rw [happ]
+    rfl
   · apply infra_83_map_faithful P.E
     intro y
     obtain ⟨x, rfl⟩ := hsurj I y
@@ -607,7 +620,11 @@ theorem infra_83_pairMS2_Y_hull_natural (P : SingleModelData K)
       ∀ (I : Type u) [LinearOrder I],
         #(OCol83.Col (OCol83.phiH h I) (OCol83.phiH_comp h hcomp I)) ≤ #(Finset I) * ls K := by
   obtain ⟨c, hc, hcoh, hθ, hρ, -⟩ := infra_83_pairMS2_coherent_colors P Pr
-  exact ⟨c, hc, hcoh, fun M _ hM => pairM_subHullStrongY P.E Pr.n M hM.1.1, infra_83_pairMS2_Y_hull_natural_c P Pr c hc hcoh hθ hρ (fun M _ hM => pairM_subHullStrongY P.E Pr.n M hM.1.1)⟩
+  exact ⟨c, hc, hcoh, fun M _ hM => pairM_subHullStrongY P.E Pr.n M hM.1.1, (by
+    obtain ⟨ch, h, hid, hcomp, m, h1, h2, h3, h4, h5, g, hg1, hg2, hg3, hg4, -⟩ :=
+      infra_83_pairMS2_Y_hull_natural_c P Pr c hc hcoh hθ hρ
+        (fun M _ hM => pairM_subHullStrongY P.E Pr.n M hM.1.1)
+    exact ⟨ch, h, hid, hcomp, m, h1, h2, h3, h4, h5, g, hg1, hg2, hg3, hg4⟩)⟩
 
 /-- A family of piece elements fixed by every piece map has a well-defined image in every limit
 value: all canonical images agree. -/

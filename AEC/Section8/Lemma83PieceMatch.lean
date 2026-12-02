@@ -3640,8 +3640,8 @@ theorem infra_83_pair_values_small (P : SingleModelData K)
   obtain ⟨c, hc, hcoh, hYs, FX, ηXY, FL, ηYL, E, dX, -, -, -, hE, hstr, hnat, -, hXb, hYb, -⟩ :=
     infra_83_pairMS3_joint P Pr
   unfold ColimitData83 at hXb hYb
-  obtain ⟨chX, hX', hidX, hcompX, mX, hvX, hmX, -, -, -, gX, -, -, -, hcX⟩ := hXb
-  obtain ⟨chY, hY', hidY, hcompY, mY, hvY, hmY, -, -, -, gY, -, -, -, hcY⟩ := hYb
+  obtain ⟨chX, hX', hidX, hcompX, ⟨mX, hvX, hmX, -, -, -, gX, -, -, -, hcX, -⟩⟩ := hXb
+  obtain ⟨chY, hY', hidY, hcompY, ⟨mY, hvY, hmY, -, -, -, gY, -, -, -, hcY, -⟩⟩ := hYb
   have key : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible), _ :=
     fun I _ _ hI => infra_83_value_pair (J := OCol83.Col (OCol83.phiH hX' I) (OCol83.phiH_comp hX' hcompX I))
       (Z := OCol83.Col (OCol83.phiH hY' I) (OCol83.phiH_comp hY' hcompY I)) P hI rfl (gX I) (hcX I) (gY I) (hcY I) _ _
@@ -3814,8 +3814,8 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
   have hXb' := hXb
   have hYb' := hYb
   unfold ColimitData83 at hXb hYb
-  obtain ⟨chX, hX', hidX, hcompX, mX, hvX, hmX, -, -, -, gX, -, -, -, hcX⟩ := hXb
-  obtain ⟨chY, hY', hidY, hcompY, mY, hvY, hmY, -, -, -, gY, -, -, -, hcY⟩ := hYb
+  obtain ⟨chX, hX', hidX, hcompX, ⟨mX, hvX, hmX, -, -, -, gX, -, -, -, hcX, -⟩⟩ := hXb
+  obtain ⟨chY, hY', hidY, hcompY, ⟨mY, hvY, hmY, -, -, -, gY, -, -, -, hcY, -⟩⟩ := hYb
   have key : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible), _ :=
     fun I _ _ hI => infra_83_value_pair (J := OCol83.Col (OCol83.phiH hX' I) (OCol83.phiH_comp hX' hcompX I))
       (Z := OCol83.Col (OCol83.phiH hY' I) (OCol83.phiH_comp hY' hcompY I)) P hI rfl (gX I) (hcX I) (gY I) (hcY I) _ _

@@ -1608,6 +1608,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_XH_colimit_dataT": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_XH_coord": [
    "propext",
    "Classical.choice",
@@ -3430,7 +3435,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T18:40:38Z",
+ "generated": "2026-12-02T18:48:21Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3753,6 +3758,7 @@
   "infra_83_XH_chart_functor": "theorem",
   "infra_83_XH_chart_natural": "theorem",
   "infra_83_XH_colimit_data": "theorem",
+  "infra_83_XH_colimit_dataT": "theorem",
   "infra_83_XH_coord": "theorem",
   "infra_83_XH_pieces": "theorem",
   "infra_83_XH_sort": "theorem",

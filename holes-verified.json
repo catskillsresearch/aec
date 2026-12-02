@@ -775,6 +775,7 @@
   "lemma_7_12_uniqueness",
   "infra_711_successor",
   "infra_712_free_step",
-  "infra_712_free_marks"
+  "infra_712_free_marks",
+  "infra_83_XH_colimit_dataT"
  ]
 }
