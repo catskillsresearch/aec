@@ -3835,6 +3835,13 @@ structure Template83Data (P : SingleModelData K) (Pr : StationaryPrescription K 
   /-- The base slots are increasing in the chart orders: `a < b` gives `ρ_i(a, b)`. -/
   hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
       (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm
+  /-- **The template mark is the class of the mark constants** (paper: the mark of the template is
+  the designated term of the mark language): at every support `s` it is the `eY`-value of the
+  canonical image of the mark constant `i` of the `Y`-piece at `s`. -/
+  hmk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) (i : Fin Pr.n)
+      (s : ((yPieces83 P Pr hc hcoh hY).system I).ι),
+      mk I hI i = ⟨PUnit.unit, eY I hI PUnit.unit (((yPieces83 P Pr hc hcoh hY).limit I).canon s
+        (pairMS2_markY P Pr c hc hcoh hY _ i))⟩
 
 /-- **The template bundle of Lemma 8.3 (existence).** At least one `Template83Data` for the values
 `X, Y, incl, mk`. -/
@@ -3902,13 +3909,14 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
       (Z := OCol83.Col (OCol83.phiH hY' I) (OCol83.phiH_comp hY' hcompY I)) P hI rfl (gX I) (hcX I) (gY I) (hcY I) _ _
       (EM83.FinPieces.limit_spec _ I).1 (ηXY.limMap I) (hstr I).1 (mX I) (hmX I).2 (mY I) (hmY I).2
   choose X Y eX eY incl hincl using key
-  obtain ⟨b, -, hb, -⟩ := infra_83_pairMS2_Y_marks_c P Pr c hc hcoh hYs
+  obtain ⟨b, hbc, hb, -⟩ := infra_83_pairMS2_Y_marks_c P Pr c hc hcoh hYs
   refine ⟨X, Y, fun I _ _ hI => oneVertexArrow (incl I hI) (hincl I hI).1,
     fun I _ _ hI i => ⟨PUnit.unit, eY I hI (b I i)⟩, ⟨⟨c, hc, hcoh, hYs, FX, ηXY, dX,
     fun I _ _ hI _ => eX I hI, fun I _ _ hI _ => eY I hI, fun I _ _ hI v x => (hincl I hI).2 x,
     ?_, fun k => (infra_83_subLangPieces_card _ _ hc hcoh _ hYs k).trans
       (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb', hc3,
-    hLs, infra_83_L_colimit_dataT P Pr hc hcoh hLs hθ hρ, hθ, hρ⟩⟩⟩
+    hLs, infra_83_L_colimit_dataT P Pr hc hcoh hLs hθ hρ, hθ, hρ,
+    fun I _ _ hI i s => by rw [hbc I s i]; rfl⟩⟩⟩
   intro I J _ _ _ _ f hI hJ
   obtain ⟨onX, onY, h1, h2, h3, h4, h5⟩ := infra_83_value_arrow (X I hI).mem (Y I hI).mem
     (EM83.FinPieces.limit_spec _ J).1 (EM83.FinPieces.limit_spec _ J).1 (ηXY.limMap I)

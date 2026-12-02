@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:02:27Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 47 blocked · 837 done + 24 provisional · 0 retired · 919 nodes.
+**Updated:** 2026-12-02T22:05:29Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 47 blocked · 838 done + 24 provisional · 0 retired · 920 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -997,6 +997,7 @@ _None._
 | done | `infra_83_template_arrow_of_chain_inv` | infra | Template arrow (full_single_of_template_arrows hypothesis) from nested-list chain data where step realizations are needed only along an invariant Inv that holds for every first-step arrow over X carrying m to b' and is re-established by each Prop 7.5(1) step |  |
 | done | `infra_83_template_arrow_of_dominated` | infra | Converse for full_single_of_template_arrows: an all-dominated mark realizing p gives arrows over X carrying it into every realization (V,b') of p (Theorem 7.9 same-level primeness); so the template-arrow hypothesis is exactly all-domination of the template mark |  |
 | done | `infra_83_template_list_data` | infra | If N ≃ F.limit I for finite pieces of size <= lam, #I = mu >= aleph0, cf mu = aleph0, then N carries an exhaustion D n of I (|D n| < mu) and monotone strong covering finite-support pieces of size <= lam: all data of dominated_of_bounded_lists_at except list isolation |  |
+| done | `infra_83_template_mark_hmk` | infra | Lemma 8.3, 3g.2: the template mark mk is the eY-value of the mark-constant class at every support (Template83Data.hmk) |  |
 | done | `infra_83_template_presents_pair` | infra | Lemma 8.3 audit: F^b(I) must present the marked pair val I itself |  |
 | done | `infra_83_template_strong` | infra | Lemma 8.3 proof (P.scheme): X_H -> Y_H -> L_H componentwise strong, also for maps induced by order embeddings of H incl. mixed sizes (vertex LS witnesses, directed unions) |  |
 | done | `infra_83_tied_from_marked_retractions` | infra | (7) in a marked sample pair: nu distinguished Cor 6.16 retraction indices whose images of a tuple d of N.Y lie in toA[A'] give tp(d/N.X) tied free over its restriction to A' |  |

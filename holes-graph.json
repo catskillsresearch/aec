@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:02:27Z",
+ "updated": "2026-12-02T22:05:29Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 837,
+ "doneCount": 838,
  "counts": {
   "open": 11,
   "blocked": 47,
   "provisional": 24,
-  "done": 837,
+  "done": 838,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 9,
   "provisional": 14,
-  "done": 771,
+  "done": 772,
   "retired": 0
  },
  "legend": {
@@ -18601,7 +18601,8 @@
     "infra_83_match_cut",
     "infra_83_sample_mark_clause",
     "infra_83_stage3_G",
-    "infra_83_stage3j_joint"
+    "infra_83_stage3j_joint",
+    "infra_83_template_mark_hmk"
    ],
    "blockers": [],
    "difficulty": {
@@ -19232,6 +19233,27 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_template_mark_hmk",
+   "label": "Lemma 8.3, 3g.2: the template mark mk is the eY-value of the mark-constant class at every support (Template83Data.hmk)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83PieceMatch.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: the mark of the template is the designated term of the mark language; template marks are b_I = canon_s(markY piece i) for every support s (infra_83_pairMS2_Y_marks_c, first conjunct), so mk I i = eY(canon s (pairMS2_markY i)). Needed by 3g to read the template mark as the hull class of the mark constant, which the sample reads as F(markY M) (3g.1).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.2: the template mark mk is the eY-value of the mark-constant class at every support (Template83Data.hmk)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_83_template_presents_pair",
@@ -30818,6 +30840,11 @@
   },
   {
    "from": "infra_83_sample_mark_clause",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_template_mark_hmk",
    "to": "infra_83_stage3_U",
    "kind": "hard"
   },
