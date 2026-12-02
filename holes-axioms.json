@@ -2239,7 +2239,6 @@
   ],
   "infra_83_match_cut": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3588,7 +3587,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:18:26Z",
+ "generated": "2026-12-02T21:20:15Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

@@ -432,6 +432,23 @@ theorem infra_83_JL_card_lt [Nonempty I] (hI : #I ∈ P.eligible) (hlam : #I < l
   rw [Cardinal.mul_eq_self (P.aleph0_le hI)] at h2
   exact lt_of_le_of_lt (h1.trans h2) hlam
 
+/-- The coordinate `(a, 2)` of the piece `L_k` is an `L`-chart point that is not an `X`-chart point
+(`thetaM 2`, refactor 2b). -/
+theorem Template83Data.coord_not_XL (k : ℕ) (a : Fin (k + 1)) :
+    ¬ T.XL k ((T.lcol.ch k).j a) := by
+  intro hXL
+  have hεq : T.lPt k ((T.lcol.ch k).j a) = lCoordH P Pr T.hc k a :=
+    (T.lcol.ch _).ε.injective ((T.lPt_eps _ _).trans (T.lcol.cd.hv _ _).symm)
+  have hnX : ¬ chartXM P.E Pr.n
+      (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc k).v
+        (lCoordH P Pr T.hc k a)) :=
+    ((thetaM_two _ _ _).1 (Hull83.witB_realize T.hc T.hθ k a 2)).2
+  apply hnX
+  have hX : chartXM P.E Pr.n (lCoordH P Pr T.hc k a) := by
+    rw [← hεq]; exact hXL
+  exact (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n)
+    (Hull83.witB T.hc k).v) _).2 hX
+
 /-- **(3f.9c) `W_H` is nonempty (proved).** For `I` nonempty, the `W`-coordinate `(i, 2)` of a hull is an
 `L`-chart point that is not an `X`-chart point (`thetaM_two`, refactor 2b), so `J^L_I \ J^L_X ≠ ∅`. -/
 theorem infra_83_JLW_nonempty (I : Type u) [LinearOrder I] [Nonempty I] :
@@ -440,21 +457,35 @@ theorem infra_83_JLW_nonempty (I : Type u) [LinearOrder I] [Nonempty I] :
   let s : OCol83.Idx I := ⟨{i}, Finset.singleton_nonempty i⟩
   refine ⟨T.JLinj I s ((T.lcol.ch _).j ⟨0, Nat.succ_pos _⟩), ?_⟩
   rw [Set.mem_compl_iff, infra_83_JLX_mem]
-  intro hXL
-  have hεq : T.lPt s.1.card.pred ((T.lcol.ch _).j ⟨0, Nat.succ_pos _⟩) =
-      lCoordH P Pr T.hc s.1.card.pred ⟨0, Nat.succ_pos _⟩ :=
-    (T.lcol.ch _).ε.injective ((T.lPt_eps _ _).trans (T.lcol.cd.hv _ _).symm)
-  have hnX : ¬ chartXM P.E Pr.n
-      (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.1.card.pred).v
-        (lCoordH P Pr T.hc s.1.card.pred ⟨0, Nat.succ_pos _⟩)) :=
-    ((thetaM_two _ _ _).1 (Hull83.witB_realize T.hc T.hθ s.1.card.pred ⟨0, Nat.succ_pos _⟩ 2)).2
-  apply hnX
-  have hX : chartXM P.E Pr.n (lCoordH P Pr T.hc s.1.card.pred ⟨0, Nat.succ_pos _⟩) := by
-    rw [← hεq]; exact hXL
-  exact (chartXM_emb P Pr (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n)
-    (Hull83.witB T.hc s.1.card.pred).v) _).2 hX
+  exact T.coord_not_XL _ _
 
-/-- **(3f.10) The matched positions respect the cut (open).** Paper: the recorded comparisons. Let
+/-- The sample match of an `L`-chart point is in `emb[J]` exactly for the `X`-chart points: the
+sample's chart-`X` points are the skeleton points of `emb[J]` (`chart_X`) and the match preserves the
+`X`-chart predicate (`chartXM_emb`). -/
+theorem Stage2Data83.kapL_X_iff (s2 : Stage2Data83 T n sd I)
+    (s : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n})
+    (p : ↥(T.lcol.ch s.1.card.pred).H) :
+    T.XL _ p ↔ ∃ j, Stage2Data83.kapL T sd s2 s p = sd.emb j := by
+  have hspec : P.E.skeleton (Stage2Data83.kapL T sd s2 s p) = sd.g (s2.m s (T.lPt _ p)) :=
+    Stage2Data83.kapL_spec T sd s2 s p
+  unfold Template83Data.XL
+  rw [← chartXM_emb P Pr (s2.m s) (T.lPt _ p), sd.chart_X]
+  constructor
+  · rintro ⟨j, hj⟩
+    exact ⟨j, P.E.skeleton.injective (hspec.trans hj.symm)⟩
+  · rintro ⟨j, hj⟩
+    exact ⟨j, by rw [← hj]; exact hspec⟩
+
+/-- The sample match of a non-`X` `L`-chart point lies in the strip `W` (`W_cover`). -/
+theorem Stage2Data83.kapL_W (s2 : Stage2Data83 T n sd I)
+    (s : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n})
+    (p : ↥(T.lcol.ch s.1.card.pred).H) (hp : ¬ T.XL _ p) :
+    Stage2Data83.kapL T sd s2 s p ∈ sd.W := by
+  rcases sd.W_cover (Stage2Data83.kapL T sd s2 s p) with ⟨j, hj⟩ | hW
+  · exact absurd ((Stage2Data83.kapL_X_iff T sd s2 s p).2 ⟨j, hj.symm⟩) hp
+  · exact hW
+
+/-- **(3f.10) The matched positions respect the cut (proved).** Paper: the recorded comparisons. Let
 `(A, Aᶜ)` be the gap of the sample (`W_gap`: `emb[A] < W < emb[Aᶜ]`). A matched `X`-chart position below
 `W_H` goes to `emb[A]`, one above `W_H` to `emb[Aᶜ]`; a matched `W_H` position goes to `W`. Uses the
 `W`-coordinate `(i, 2)`, `i ∈ s`, of the hull of `s` (`thetaM 2`: an `L`-chart point that is not an
@@ -470,7 +501,36 @@ theorem infra_83_match_cut [Nonempty I] (s2 : Stage2Data83 T n sd I) (A : Set sd
         ∃ j, j ∉ A ∧ Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 = sd.emb j)) ∧
     (T.JLinj I r.1.1 r.2 ∉ T.JLX I →
       Stage2Data83.kapL T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 ∈ sd.W) := by
-  sorry
+  rcases r with ⟨⟨s, hs⟩, p⟩
+  -- the `W`-point of the same support
+  let q : ↥(T.lcol.ch s.1.card.pred).H := (T.lcol.ch _).j ⟨0, Nat.succ_pos _⟩
+  have hqW : T.JLinj I s q ∈ (T.JLX I)ᶜ := by
+    rw [Set.mem_compl_iff, infra_83_JLX_mem]
+    exact T.coord_not_XL _ _
+  have hyW : Stage2Data83.kapL T sd s2 (smallSup83 n s hs) q ∈ sd.W :=
+    Stage2Data83.kapL_W T sd s2 (smallSup83 n s hs) q (T.coord_not_XL _ _)
+  have hlt := infra_83_kapL_strictMono T sd s2 (smallSup83 n s hs)
+  refine ⟨fun hmem => ⟨fun hlow => ?_, fun hup => ?_⟩, fun hnm => ?_⟩
+  · obtain ⟨j, hj⟩ := (Stage2Data83.kapL_X_iff T sd s2 (smallSup83 n s hs) p).1
+      ((infra_83_JLX_mem T I s p).1 hmem)
+    have hpq : p < q := (OCol83.iota (OCol83.phiH T.lcol.h I)
+      (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I) (OCol83.phiH_id T.lcol.h T.lcol.hid I) s).lt_iff_lt.1
+      (hlow _ hqW)
+    have h1 := hlt hpq
+    rw [hj] at h1
+    refine ⟨j, ?_, hj⟩
+    by_contra hjA
+    exact lt_asymm h1 ((hAW _ hyW).2 j hjA)
+  · obtain ⟨j, hj⟩ := (Stage2Data83.kapL_X_iff T sd s2 (smallSup83 n s hs) p).1
+      ((infra_83_JLX_mem T I s p).1 hmem)
+    have hqp : q < p := (OCol83.iota (OCol83.phiH T.lcol.h I)
+      (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I) (OCol83.phiH_id T.lcol.h T.lcol.hid I) s).lt_iff_lt.1
+      (hup _ hqW)
+    have h1 := hlt hqp
+    rw [hj] at h1
+    refine ⟨j, fun hjA => ?_, hj⟩
+    exact lt_asymm h1 ((hAW _ hyW).1 j hjA)
+  · exact Stage2Data83.kapL_W T sd s2 (smallSup83 n s hs) p (fun h => hnm ((infra_83_JLX_mem T I s p).2 h))
 
 /-- **(3f.11) The order-theoretic joint extension (proved).** Paper: "Extend the partial matches to
 embeddings of the entire orders `J_H`, `W_H` into the respective sample orders. In a recursion of at
