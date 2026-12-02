@@ -844,7 +844,6 @@
   ],
   "infra_72_mixed_level": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3407,7 +3406,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T14:31:15Z",
+ "generated": "2026-12-02T14:34:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

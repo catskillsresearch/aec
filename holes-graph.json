@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-02T14:31:15Z",
+ "updated": "2026-12-02T14:34:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 795,
+ "sorryCount": 39,
+ "doneCount": 796,
  "counts": {
   "open": 13,
-  "blocked": 55,
+  "blocked": 54,
   "provisional": 32,
-  "done": 795,
+  "done": 796,
   "retired": 0
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 39,
+  "open": 1,
+  "blocked": 38,
   "provisional": 14,
   "done": 60,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 16,
   "provisional": 18,
-  "done": 735,
+  "done": 736,
   "retired": 0
  },
  "legend": {
@@ -43,13 +43,13 @@
  "statusChanges": [
   {
    "id": "infra_72_mixed_level",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_72_mixed_tied_unique",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "lemma_7_2_mixed",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "nodes": [
@@ -637,7 +637,6 @@
     "lemma_7_2_mixed"
    ],
    "blockers": [
-    "infra_72_mixed_level",
     "lemma_7_2_mixed"
    ]
   },
@@ -5390,15 +5389,15 @@
    "label": "Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B",
    "section": 7,
    "file": "AEC/Section7/Lemma72Mixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "AVA-8 (Dec 2): statement fixed for fidelity: conclusion is now IsTiedFreeMixed f q qB eB AND IsIsolatingFragment qB (pushParams f W) (English: \"tp(u,c/B) = q_{B^fr}. Moreover this type is isolated relative to u, using the same isolating fragment\"); hypotheses unchanged (bounds at the level nu of A, mu only eligible). Decomposition: infra_72_mixed_differing_test -> infra_72_mixed_tied_unique -> infra_72_mixed_level (assembly, as infra_72_mixed_level_closed with the uniqueness step replaced) -> lemma_7_2_mixed (Results) -> fid_72_mixed_sentence, lemma_7_2. The former mu-testing caveat is void: infra_73_differing_test uses hrec only through infra_610_closed_level, which ignores it. | History: Statement now in Lean (sorry), cycle 96: infra_72_mixed_level in AEC/Section7/Lemma72Mixed.lean, the mixed-level port of infra_72_over_B_isolation with bounds at the level of A and IsTiedFreeMixed marginal. | Cycle 96 progress: ext_align_mixed, tied_move_mixed, tied_unique_mixed done. Remaining: mixed infra_73_tied_of_isolated (q relatively isolated + hExt + IsTiedFreeMixed marginal => IsTiedFreeMixed f q qB), then the assembly. Caveat: the uniqueness port uses recursion closure at the level mu of B (differing test over B); the English proviso only mentions bounds below the level of A, so either derive mu-testing from nu-bounds or ask for a ruling to add mu in the tail (harmless for 8.2(5) where both levels are in T). | Port analysis (cycle 96): the remaining step, mixed infra_73_tied_answer, cannot be a line-by-line port. The same-level proof uses a structural isomorphism psi : A -> B agreeing with f on the fragment and both approximation families (infra_73_move_iso), and reads qB over A along psi. Across levels no such psi exists; infra_78_move_mixed gives only a joint-diagram copy Z' in A (via saturation at nu plus diagram_iso into the saturating extension). Plan: run the competitor through the saturating extension Zext (level nu) and its iso phi : A = Zext, as in infra_78_move_mixed, i.e. expose the arrow/iso data from that proof as a separate lemma first. Also note the main statement assumes only recursion closure at nu; tied_move_mixed and tied_unique_mixed use the sigma-tail at nu (infra_73_tailSet) and recursion closure at mu. | Step (a) (same u-marginal over A) next: infra_73_differing_test needs both tuples hosted at the base level, but the competitor (q''.restrict f hf) is hosted at mu > nu; first realize its u-marginal at level nu (infra_78_same_level_realization), run the differing test there, and transfer back by Galois-type transitivity (infra_612_galois_trans_last_base / infra_78_trans_via_mixed). | Cycle 97 plan for mixed tied_answer (bounds at nu only): per query Z in B take the level-nu hull B0 (infra_72_level_hull), f = f0 . j; restrict hMargTied along j to a same-level IsTiedFree for f0; realize qB|B0 at level nu (infra_78_same_level_realization); apply same-level infra_73_tied_of_isolated at nu; carry the answer back along j. Uniqueness (tied_unique_mixed) still uses mu recursion-closed: if no nu-only route is found, prove infra_72_mixed_level_closed with mu in the tail and keep the English-exact statement open (ruling 3). | Cycle 97: all steps proved with bounds at nu except uniqueness over B; helper infra_72_mixed_level_closed (extra: nu in sigma-tail, mu recursion closed) is proved. English-exact statement stays open: remaining gap is uniqueness of mixed tied-free extensions over B without closure at mu (testing over B needs mu; a hull-based route still needs the differing test over B). | Cycle 98: the closed helper now differs from the English only by recursion closure at mu (B's level), used solely for testing over B in the uniqueness step. | Main-path triage (Nov 19): OFF the main path. Its hard edge to infra_82_comparison_single was stale (comparison_single is done sorry-free via infra_72_mixed_level_closed; Lean proof does not use this theorem; #print axioms clean) and is removed; edge to lemma_7_2 demoted to soft (lemma_7_2 done; this only tracks the English-complete mixed-level sentence). | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
+   "detail": "DONE (AVA-8, Dec 2): assembly as infra_72_mixed_level_closed with uniqueness by infra_72_mixed_tied_unique and the tied-free conjunct by infra_72_tied_of_isolated_mixed; English-exact (bounds at the level of A only). #print axioms: propext, Classical.choice, Quot.sound. | AVA-8 (Dec 2): statement fixed for fidelity: conclusion is now IsTiedFreeMixed f q qB eB AND IsIsolatingFragment qB (pushParams f W) (English: \"tp(u,c/B) = q_{B^fr}. Moreover this type is isolated relative to u, using the same isolating fragment\"); hypotheses unchanged (bounds at the level nu of A, mu only eligible). Decomposition: infra_72_mixed_differing_test -> infra_72_mixed_tied_unique -> infra_72_mixed_level (assembly, as infra_72_mixed_level_closed with the uniqueness step replaced) -> lemma_7_2_mixed (Results) -> fid_72_mixed_sentence, lemma_7_2. The former mu-testing caveat is void: infra_73_differing_test uses hrec only through infra_610_closed_level, which ignores it. | History: Statement now in Lean (sorry), cycle 96: infra_72_mixed_level in AEC/Section7/Lemma72Mixed.lean, the mixed-level port of infra_72_over_B_isolation with bounds at the level of A and IsTiedFreeMixed marginal. | Cycle 96 progress: ext_align_mixed, tied_move_mixed, tied_unique_mixed done. Remaining: mixed infra_73_tied_of_isolated (q relatively isolated + hExt + IsTiedFreeMixed marginal => IsTiedFreeMixed f q qB), then the assembly. Caveat: the uniqueness port uses recursion closure at the level mu of B (differing test over B); the English proviso only mentions bounds below the level of A, so either derive mu-testing from nu-bounds or ask for a ruling to add mu in the tail (harmless for 8.2(5) where both levels are in T). | Port analysis (cycle 96): the remaining step, mixed infra_73_tied_answer, cannot be a line-by-line port. The same-level proof uses a structural isomorphism psi : A -> B agreeing with f on the fragment and both approximation families (infra_73_move_iso), and reads qB over A along psi. Across levels no such psi exists; infra_78_move_mixed gives only a joint-diagram copy Z' in A (via saturation at nu plus diagram_iso into the saturating extension). Plan: run the competitor through the saturating extension Zext (level nu) and its iso phi : A = Zext, as in infra_78_move_mixed, i.e. expose the arrow/iso data from that proof as a separate lemma first. Also note the main statement assumes only recursion closure at nu; tied_move_mixed and tied_unique_mixed use the sigma-tail at nu (infra_73_tailSet) and recursion closure at mu. | Step (a) (same u-marginal over A) next: infra_73_differing_test needs both tuples hosted at the base level, but the competitor (q''.restrict f hf) is hosted at mu > nu; first realize its u-marginal at level nu (infra_78_same_level_realization), run the differing test there, and transfer back by Galois-type transitivity (infra_612_galois_trans_last_base / infra_78_trans_via_mixed). | Cycle 97 plan for mixed tied_answer (bounds at nu only): per query Z in B take the level-nu hull B0 (infra_72_level_hull), f = f0 . j; restrict hMargTied along j to a same-level IsTiedFree for f0; realize qB|B0 at level nu (infra_78_same_level_realization); apply same-level infra_73_tied_of_isolated at nu; carry the answer back along j. Uniqueness (tied_unique_mixed) still uses mu recursion-closed: if no nu-only route is found, prove infra_72_mixed_level_closed with mu in the tail and keep the English-exact statement open (ruling 3). | Cycle 97: all steps proved with bounds at nu except uniqueness over B; helper infra_72_mixed_level_closed (extra: nu in sigma-tail, mu recursion closed) is proved. English-exact statement stays open: remaining gap is uniqueness of mixed tied-free extensions over B without closure at mu (testing over B needs mu; a hull-based route still needs the differing test over B). | Cycle 98: the closed helper now differs from the English only by recursion closure at mu (B's level), used solely for testing over B in the uniqueness step. | Main-path triage (Nov 19): OFF the main path. Its hard edge to infra_82_comparison_single was stale (comparison_single is done sorry-free via infra_72_mixed_level_closed; Lean proof does not use this theorem; #print axioms clean) and is removed; edge to lemma_7_2 demoted to soft (lemma_7_2 done; this only tracks the English-complete mixed-level sentence). | OFF-PATH (Nov 19): not a hard-edge ancestor of theorem_1_2/theorem_1_3; no further work (ruling: prove only what the goal theorems use).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -5413,7 +5412,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -21161,7 +21159,6 @@
    ],
    "blockers": [
     "fid_72_mixed_sentence",
-    "infra_72_mixed_level",
     "lemma_7_2_mixed"
    ],
    "axioms": [
@@ -21176,7 +21173,7 @@
    "label": "Lem 7.2 last sentence (mixed levels), Results statement",
    "section": 7,
    "file": "AEC/Section7/Results.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "STUB (AVA-8 step 4). Paper-facing statement of the last sentence of Lemma 7.2 in Results.lean: A at level nu <= mu, bounds at nu; conclusion IsTiedFreeMixed f q qB eB and IsIsolatingFragment qB (pushed fragment). Proof = infra_72_mixed_level. Closes fid_72_mixed_sentence.",
    "path": "main",
@@ -21190,9 +21187,7 @@
    "deps": [
     "infra_72_mixed_level"
    ],
-   "blockers": [
-    "infra_72_mixed_level"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
