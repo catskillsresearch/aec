@@ -41,7 +41,7 @@ theorem infra_83_L_hull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u
     ∃ _ : Nonempty (Lab83.chart (OrderIso.refl Jp).toOrderEmbedding (g '' S)),
       g '' S = Set.range (E.map (Lab83.chartEmb (OrderIso.refl Jp).toOrderEmbedding
         (g '' S))) := by
-  obtain ⟨hchart, -, hrep, hlab⟩ := hg
+  obtain ⟨hchart, -, hrep, hlab, -⟩ := hg
   set e : Jp ↪o Jp := (OrderIso.refl Jp).toOrderEmbedding with he
   obtain ⟨x0, hx0S, hx0⟩ := hne
   obtain ⟨j0, hj0⟩ := (hchart x0).1 hx0

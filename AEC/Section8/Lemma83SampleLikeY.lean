@@ -66,8 +66,12 @@ def LLink0 (E : OrderPresentation K) (n : ℕ) {N : Type u} [(LS83.pairLangM3 E 
   (∀ x y, chartLtLM E n x y ↔ ∃ j j', j < j' ∧ E.skeleton j = g x ∧ E.skeleton j' = g y) ∧
   (∀ (i : ℕ) (x : N), g (lRepFun E n i x) =
     Lab83.repFun (OrderIso.refl Jp).toOrderEmbedding i (g x)) ∧
-  ∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N),
-    g (lLabFun E n a y) = Lab83.labFun a (g ∘ y)
+  (∀ {m} (a : (Lab83.labLang E).Functions m) (y : Fin m → N),
+    g (lLabFun E n a y) = Lab83.labFun a (g ∘ y)) ∧
+  (∀ {k} (f : K.τ.Functions k) (x : Fin k → N),
+    g (@Structure.funMap _ _ ((tauRed E n).reduct N) k f x) = Structure.funMap f (g ∘ x)) ∧
+  ∀ {k} (r : K.τ.Relations k) (x : Fin k → N),
+    (@Structure.RelMap _ _ ((tauRed E n).reduct N) k r x ↔ Structure.RelMap r (g ∘ x))
 
 /-- **Sample-like structures, `L`-side data** (sort `2`): some `J⁺` and `g : N ≃ E(J⁺)` with the
 `L`-chart clauses. Paper: the chart of `L = F(J + W)` with its representation and coordinate
@@ -405,7 +409,9 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
       fun x y => Iff.rfl, (fun a y z hy => by
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
-        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩⟩, ?_⟩,
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
+      fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩⟩, ?_⟩,
     hJ ▸ hθ, jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
       (fun j => P.E.skeleton (w j)), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · intro k f x hx
@@ -439,7 +445,9 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩,
-      ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩⟩
+      ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
+      fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩⟩
   · fin_cases i
     · exact P.E.skeleton.injective.comp emb.injective
     · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
@@ -635,7 +643,9 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩,
-      ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩,
+      ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
+      fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩,
       hM ▸ hμcl, hss⟩
   have hμe : μ ∈ P.eligible := hM ▸ M.hμ
   have hcardN : max κ ℵ₀ ≤ #(P.E.obj Jplus).carrier := by
@@ -655,7 +665,9 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
       fun x y => Iff.rfl, (fun a y z hy => by
         have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
         subst hyz
-        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl⟩⟩, hQ.toRet⟩,
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z), ⟨Jplus, i3, i4, Equiv.refl _, fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
+      fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩⟩, hQ.toRet⟩,
     (by rw [show #↥H0 = μ from hH0]; exact (le_max_left κ ℵ₀).trans hθ),
     (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
     fun a => jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
