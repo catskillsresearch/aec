@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T22:43:40Z  
-**`sorry` tokens in `AEC/`:** 38 · 11 open · 42 blocked · 867 done + 22 provisional · 0 retired · 942 nodes.
+**Updated:** 2026-12-02T22:45:32Z  
+**`sorry` tokens in `AEC/`:** 38 · 11 open · 42 blocked · 860 done + 22 provisional · 0 retired · 935 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -767,7 +767,6 @@ _None._
 | done | `infra_83_full_single_of_bounded_lists` | infra | Lemma 8.3 (full_single) reduces to, at each closed well-ordered level: realization of the prescription by the template mark, plus strong monotone covering finite-support pieces of Y_I of size <= lam < #I over an index type with exhaustion D n (|D n| < #I) such that each nested bounded-width list is isolated with the mark relative to it over X_I |  |
 | done | `infra_83_full_single_of_dominated` | infra | Lemma 8.3 from the pair-language templates once, at each closed well-ordered level, the template mark realizes the prescription and is all-dominated over X_I (equivalent to the primeness form) |  |
 | done | `infra_83_full_single_of_dominated_target` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I maps over X_I into some V where the image of the mark is all-dominated (pulled back by dominated_pull) |  |
-| done | `infra_83_full_single_of_piece_arrows` | infra | Lemma83Conclusion for the constructed template from piece arrows of each value: per bounded c, a piece Y_u of Y_I over X_I with a preimage of (mk_I,c), h : Y_u -> N.Y over toA : X_I -> N.X carrying the mark, and >= #I good Cor 6.16 indices |  |
 | done | `infra_83_full_single_of_pieces` | infra | Lemma 8.3 (P.scheme) reduced to realization plus isolation on pieces: Lemma83Conclusion holds once, at every closed-tail well-order I, the template mark realizes the prescribed type and every bounded (mk_I, c) type is isolated on some piece X_I <= Y_u <= Y_I holding a preimage |  |
 | done | `infra_83_full_single_of_primeness` | infra | Lemma 8.3 (P.scheme) reduced to realization plus constructive primeness: Lemma83Conclusion holds once at every closed-tail well-order I the template mark realizes the prescribed type and Y_I maps over X_I (carrying the mark) into every all-dominated realization of the mark's type at level #I; no width bound on dominated tuples |  |
 | done | `infra_83_full_single_of_realization_target` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, Y_I maps over X_I into some V where the image of the template mark realizes the prescription and is all-dominated (both pulled back: realizes_pull, dominated_pull); Theorem 7.9 existence supplies V, the template arrow h remains |  |
@@ -830,7 +829,6 @@ _None._
 | done | `infra_83_ls_system` | infra | Lemma 8.3 proof: coherent finite-subset LS system over an arbitrary index type |  |
 | done | `infra_83_m_yHull_mk` | infra | The hull match of a Y-piece class is the sample value of the Y-term at the bundle |  |
 | done | `infra_83_map_unique_of_surj` | infra | Chart transition order embeddings h_e are unique (F(h₁)∘ε = F(h₂)∘ε, ε surjective ⇒ h₁ = h₂) |  |
-| done | `infra_83_mark_clause` | infra | Mark clause of one bounded-list match: if h reads the template mark positions as the sample mark values (F(h(m k)) = F(markY M k)), then with the sample's position identification tau, h carries the mark part to M.b o tau |  |
 | done | `infra_83_mark_hull_val` | infra | Lemma 8.3, 3g.9: the hull match reads the template mark constant as the sample mark: g(m_s(yHull markY_i)) = F(markY M i) |  |
 | done | `infra_83_mark_language` | infra | Lemma 8.3 proof: the mark as designated terms: n mark constants (n = Pr.n fixed by the prescription), interpretation, closure, countable |  |
 | done | `infra_83_mark_positions` | infra | Mark positions of a piece tuple: every tuple d of a one-vertex piece indexed by Fin n + cIdx has d (inl a) = <*, m a> with m k := (d (inl k)).2 (hdm of the piece data) |  |
@@ -838,7 +836,6 @@ _None._
 | done | `infra_83_marked_iff_pieces` | infra | Marked pairs checked on one piece holding the mark: (X <= Y, b) is marked iff b0 realizes the prescribed type in a piece Y0 holding it and every bounded (b, c) type is isolated on every piece holding a preimage |  |
 | done | `infra_83_marked_of_marked_matches` | infra | Template-side pair X'<=Y' with finite b is marked (b realizes p_X' and Y' all-dominated over X'+b) from per-bounded-tuple matches into marked sample pairs with Cor 6.16 families; no arrow of the whole Y' |  |
 | done | `infra_83_marked_of_marked_matches_card` | infra | Marked from bounded matches where each match only needs at least nu Cor 6.16 indices whose images of u* lie in toA[X'] (retain exactly nu: infra_83_pick_retained) |  |
-| done | `infra_83_marked_of_piece_arrows` | infra | Marked from piece arrows: per bounded c, a piece Y_u of Y' over X' holding a preimage d of (b,c), h : Y_u -> N.Y over toA carrying the mark part to N.b o tau, and >= nu Cor 6.16 indices with retraction images of h(d) in toA[X'] (Galois match via infra_83_sgt_of_piece_arrow) |  |
 | done | `infra_83_marked_of_pieces` | infra | Marked from pieces: X <= Y with mark b is marked once a piece X <= Y0 <= Y holding a preimage of b realizes the prescribed type there (realizes_push) and every bounded c has a piece holding a preimage of (b, c) with relatively isolated type |  |
 | done | `infra_83_marked_of_sample_arrow` | infra | Lemma 8.3 proof (P.scheme): a pair with a mark-preserving pair arrow into a marked sample pair at a closed level >= its own, carrying a retraction family into the image of X, is marked (realizes + all-dominated) |  |
 | done | `infra_83_marked_of_sample_tuples` | infra | A pair with an arrow of pairs into a marked sample pair is marked (realizes p_X, all-dominated over X+b) given only that the nu retractions send each bounded tuple (b,c) into the image of X |  |
@@ -908,11 +905,9 @@ _None._
 | done | `infra_83_pair_values` | infra | Lemma 8.3 clauses (1)-(2) without the mark: values X_I ⊆ Y_I are scheme objects at level |I| (iso to F_X(I) → F_Y(I)), and order embeddings give strong commuting arrows equal to F_X(f), F_Y(f) |  |
 | done | `infra_83_pair_values_small` | infra | infra_83_pair_values plus the uniform piece bound #(FY.obj k) <= ls K for the template's finite pieces (subLangPieces_card + pairLangM2_functions_le); with ls K < mu this is the lam < mu of template_list_data for Y_I ≅ FY.limit I |  |
 | done | `infra_83_piece_XH_of_chart` | infra | X-sort reading of a piece from its chart: if gY[Y_u] meets the X-copy W exactly in the chart copy C and C lies in gY[X'], then every point of gY[Y_u] in W comes from X' (hXH of piece_meet) |  |
-| done | `infra_83_piece_arrow_factor` | infra | Piece arrow h by factoring: a strong tau-embedding gY : Y_u -> F(Jp) with image in F[M.Y] factors as F o h for a scheme arrow h : Y_u -> M.Y (strongness by AEC coherence) |  |
 | done | `infra_83_piece_for_list` | infra | Piece, preimage and mark positions for one bounded list: for incl' : X' -> Y', a mark b indexed by Fin n and a bounded c, a piece X' <= Y_u <= Y', a preimage d of (b, c) and mark positions m with d (inl a) = <*, m a> (hj, hjd, hdm of the piece data) |  |
 | done | `infra_83_piece_into_sample` | infra | Lemma 8.3 proof: template pieces embed in every homogeneous bundled sample at the enumerated bundles (representation equalities hold in actual samples) |  |
 | done | `infra_83_piece_mark_reading` | infra | Mark reading of a piece from mark constants: if template marks are constants of the piece, mN embeds the piece into the sample, the sample reads the constants through g as F(markY M k), and gY = g o mN, then gY (m k) = F(markY M k) |  |
-| done | `infra_83_piece_match_arrows` | infra | Arrow part of one bounded-list match: with X' = F(J0) via strong psi, e0 : J0 -> J, and a piece Y_u >= X' mapping strongly into F(Jp) inside F[M.Y] and agreeing on X' with F(emb) o F(e0) o psi, there are scheme arrows toA : X' -> M.X, h : Y_u -> M.Y forming the pair square with F o h = gY |  |
 | done | `infra_83_piece_matches` | infra | Compatible partial matches of the template pieces into a homogeneous bundled sample |  |
 | done | `infra_83_piece_matches_bounded` | infra | bounded-arity compatible matches of template pieces into a sample homogeneous through n |  |
 | done | `infra_83_piece_matches_bounded_along` | infra | Bounded-width pieces along an arbitrary order map e : D -> S.alpha into a sample homogeneous only through arity n: pieces on supports of size <= n embed compatibly, generators to moved bundles (with infra_83_sample_tp_orderMap_bounded) |  |
@@ -975,13 +970,11 @@ _None._
 | done | `infra_83_saturated_orders_exist` | infra | Lemma 8.3 proof: for every κ, κ-order-saturated padded dense orders at every eligible level above κ |  |
 | done | `infra_83_saturated_strip` | infra | Lemma 8.3 proof: padded dense kappa-saturated strip W of the level size, with countably many disjoint convex level-size substrips and a copy of N x lvlOrder mu inside them (W = Lex(WithTop(N x lvl mu) x J0)) |  |
 | done | `infra_83_saturation_demand` | infra | Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand (TpSampleD), saturation read from the X-chart relations (chartSat) |  |
-| done | `infra_83_sgt_of_piece_arrow` | infra | Galois-type match from an arrow of a piece: a sub-object Y_u of Y_I over X_I containing the tuple d, with h : Y_u -> U over toA, gives tp(j(d)/X_I) = tp(h(d)/A)|toA (Galois transitivity at the base level); no arrow of Y_I |  |
 | done | `infra_83_sgt_of_piece_cospan` | infra | Lemma 8.3, cospan refactor 2: Galois-type match of a piece from a cospan Y_u -> top <- U (replaces the arrow h : Y_u -> N.Y of sgt_of_piece_arrow) |  |
 | done | `infra_83_single_parts` | infra | Lemma 8.3 for P.scheme: template, values, same-size arrows, pairs are values |  |
 | done | `infra_83_small_saturated_order` | infra | Lemma 8.3 proof: for every κ, some κ-order-saturated linear order J0 : Type u exists (lex power, size 2^κ⁺) |  |
 | done | `infra_83_sort_pieces_hom` | infra | Lemma 8.3 proof: sublanguage pieces as FinPieces K with a strong natural PiecesHom into the full pieces (sort maps of the template) |  |
 | done | `infra_83_square_extension` | infra | Order maps for the pair square by saturation: a strictly increasing partial map on matched positions D (containing i0[J0], agreeing with emb o e0) extends to e : Z0 -> Jp with e0;emb = i0;e when Jp is kappa-order-saturated and #Z0 < kappa |  |
-| done | `infra_83_square_of_F` | infra | The pair square inclu;h = toA;incl as scheme arrows from the F(Jp) readings F(h(inclu x)) = F(incl(toA x)) (F injective); supplies hh of infra_83_sgt_of_piece_arrow |  |
 | done | `infra_83_stage0_sample` | infra | Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed |  |
 | done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |

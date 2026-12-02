@@ -92,44 +92,6 @@ theorem infra_83_piece_matches_bounded_along {L : FirstOrder.Language.{u, u}}
 section
 variable {K : AbstractElementaryClass.{u}}
 
-/-- **Galois-type match from an arrow of a piece (proved).** Paper (Lemma 8.3 proof): "F of that
-order map embeds `X_H` into `X`, identifying `u` with `u*`". If a sub-object `Y_u` of the value
-`Y_I` over `X_I` (`inclu ; j = inclI`) contains the tested tuple `d` and maps by `h` into the
-sample's `U` over `toA` (`inclu ; h = toA ; incl`), then `tp(j(d)/X_I)` in `Y_I` equals the
-restriction along `toA` of `tp(h(d)/A)`: the `SameGaloisType` input of
-`infra_83_marked_of_marked_matches` needs only an arrow of the piece `Y_u`, not of `Y_I`. -/
-theorem infra_83_sgt_of_piece_arrow (P : SingleModelData K) {ν l : Cardinal.{u}}
-    {hν : ν ∈ P.eligible} {hl : l ∈ P.eligible}
-    {X Yu YI : P.scheme.Object ν hν} {A U : P.scheme.Object l hl}
-    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hν Yu))
-    (inclI : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hν YI))
-    (j : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem hν YI))
-    (hj : SystemArrow.comp inclu j = inclI)
-    (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hl A))
-    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hl A) (P.scheme.asSystem hl U))
-    (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem hl U))
-    (hh : SystemArrow.comp inclu h = SystemArrow.comp toA incl)
-    {idx : Type u} (d : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν Yu))
-    (hd : #idx < ν) :
-    SameGaloisType (asTuple inclI trivial (fun k => j.mapOcc (d k)))
-      ((asTuple incl trivial (fun k => h.mapOcc (d k))).restrict toA trivial)
-      (Equiv.refl _) (Equiv.refl _) := by
-  have h12 : SameGaloisType (asTuple inclu trivial d)
-      ((asTuple incl trivial (fun k => h.mapOcc (d k))).restrict toA trivial)
-      (Equiv.refl _) (Equiv.refl _) :=
-    ⟨l, hl, U, h, SystemArrow.refl _, trivial, trivial,
-      fun v => congrArg (fun φ : SystemArrow K oneVertexShape _ _ => φ.onVertex v) hh,
-      fun k => rfl⟩
-  have h23 : SameGaloisType (asTuple inclu trivial d) (asTuple inclI trivial (fun k => j.mapOcc (d k)))
-      (Equiv.refl _) (Equiv.refl _) :=
-    ⟨ν, hν, YI, j, SystemArrow.refl _, trivial, trivial,
-      fun v => congrArg (fun φ : SystemArrow K oneVertexShape _ _ => φ.onVertex v) hj,
-      fun k => rfl⟩
-  have hσ : ℵ₀ ≤ max ℵ₀ #idx := le_max_left _ _
-  have hσν : max ℵ₀ #idx < ν := max_lt (P.aleph0_lt hν) hd
-  have T := infra_612_galois_trans_last_base h12.symm h23 (max ℵ₀ #idx) hσ hσν
-    (le_max_right _ _) rfl
-  exact T.symm
 end
 
 
@@ -186,67 +148,6 @@ section
 variable {K : AbstractElementaryClass.{u}}
 
 set_option maxHeartbeats 3200000 in
-/-- **Marked from piece arrows into marked sample pairs (proved).** As
-`infra_83_marked_of_marked_matches_card`, with the Galois-type match supplied by
-`infra_83_sgt_of_piece_arrow`: for each bounded `c` it suffices to give a piece `Y_u` of `Y'` over
-`X'` holding a preimage `d` of `(b, c)`, an arrow `h : Y_u → N.Y` over `toA : X' → N.X` sending the
-mark part of `d` to the sample mark (along `τ`), and at least `ν` Cor 6.16 indices whose
-retractions send `h(d)` into `toA[X']`. -/
-theorem infra_83_marked_of_piece_arrows (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν : Cardinal.{u}}
-    (hνC : ν ∈ infra_615_closed P) (hνT : ν ∈ infra_78_closedTail P)
-    {X' Y' : P.scheme.Object ν hνC.1}
-    (incl' : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 X')
-      (P.scheme.asSystem hνC.1 Y'))
-    {bIdx : Type u} [Finite bIdx]
-    (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 Y'))
-    (hmatch : ∀ (cIdx : Type u) (c : cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 Y')),
-      #cIdx < ν →
-      ∃ (N : MarkedPair K oneVertexShape P.scheme Pr) (hlC : N.μ ∈ infra_615_closed P)
-        (_ : N.μ ∈ infra_78_closedTail P) (_ : ν ≤ N.μ)
-        (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 X')
-          (P.scheme.asSystem hlC.1 N.X))
-        (R : ApproximateRetraction K oneVertexShape P.scheme N.hμ N.X N.Y N.incl)
-        (τ : bIdx ≃ N.bIdx) (Yu : P.scheme.Object ν hνC.1)
-        (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 X')
-          (P.scheme.asSystem hνC.1 Yu))
-        (j : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 Yu)
-          (P.scheme.asSystem hνC.1 Y'))
-        (h : SystemArrow K oneVertexShape (P.scheme.asSystem hνC.1 Yu)
-          (P.scheme.asSystem hlC.1 N.Y))
-        (d : bIdx ⊕ cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hνC.1 Yu)),
-        SystemArrow.comp inclu j = incl' ∧
-        SystemArrow.comp inclu h = SystemArrow.comp toA N.incl ∧
-        (∀ s, j.mapOcc (d s) = seqJoint b c s) ∧
-        (∀ a, h.mapOcc (d (Sum.inl a)) = N.b (τ a)) ∧
-        ν ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-          (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)}) :
-    (∃ realEq : bIdx ≃ (Pr.assign hνC.1 X').idx,
-      SameGaloisType (asTuple incl' trivial b) (Pr.assign hνC.1 X') realEq (Equiv.refl _)) ∧
-    AllDominated incl' trivial bIdx b := by
-  refine infra_83_marked_of_marked_matches_card P Pr hνC hνT incl' trivial b
-    (fun cIdx c hc => ?_)
-  obtain ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hh, hjd, hb, hcount⟩ :=
-    hmatch cIdx c hc
-  let cU : cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hlC.1 N.Y) :=
-    fun k => h.mapOcc (d (Sum.inr k))
-  have hx : seqJoint (fun a => N.b (τ a)) cU = fun s => h.mapOcc (d s) := by
-    funext s
-    rcases s with a | k
-    · exact (hb a).symm
-    · rfl
-  have hy : seqJoint b c = fun s => j.mapOcc (d s) := by
-    funext s
-    exact (hjd s).symm
-  have hd : #(bIdx ⊕ cIdx) < ν := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (P.aleph0_le hνC.1)
-      ((Cardinal.lt_aleph0_of_finite bIdx).trans_le (P.aleph0_le hνC.1)) hc
-  refine ⟨N, hlC, hlT, hνl, toA, trivial, R, τ, cU, ?_, ?_⟩
-  · rw [hx]
-    exact hcount
-  · rw [hx, hy]
-    exact infra_83_sgt_of_piece_arrow P inclu incl' j hj toA N.incl h hh d hd
 end
 
 
@@ -254,57 +155,6 @@ section
 variable {K : AbstractElementaryClass.{u}}
 
 set_option maxHeartbeats 3200000 in
-/-- **Lemma 8.3 (P.scheme) reduced to piece arrows of the template values (proved reduction).**
-For the constructed pair template, `Lemma83Conclusion` holds once, for every value on a well-order
-`I` with `#I` in the closed tail and every bounded tuple `c` of `Y_I`, there are a marked sample
-pair `N` at a closed level `≥ #I`, `toA : X_I → N.X`, a Cor 6.16 family `R`, a piece `Y_u` of
-`Y_I` over `X_I` holding a preimage `d` of `(mk_I, c)`, and `h : Y_u → N.Y` over `toA` carrying the
-mark part of `d` to `N.b ∘ τ`, with at least `#I` indices whose retractions send `h(d)` into
-`toA[X_I]` (`infra_83_marked_of_piece_arrows`). -/
-theorem infra_83_full_single_of_piece_arrows (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
-    ∃ (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        P.scheme.Object #I hI)
-      (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
-          (P.scheme.asSystem hI (Y I hI)))
-      (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))),
-      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-          (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P)
-          (cIdx : Type u)
-          (c : cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hI.2.1 (Y I hI.2.1))),
-          #cIdx < #I →
-          ∃ (N : MarkedPair K oneVertexShape P.scheme Pr) (hlC : N.μ ∈ infra_615_closed P)
-            (_ : N.μ ∈ infra_78_closedTail P) (_ : #I ≤ N.μ)
-            (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 (X I hI.2.1))
-              (P.scheme.asSystem hlC.1 N.X))
-            (R : ApproximateRetraction K oneVertexShape P.scheme N.hμ N.X N.Y N.incl)
-            (τ : ULift.{u} (Fin Pr.n) ≃ N.bIdx) (Yu : P.scheme.Object #I hI.2.1)
-            (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 (X I hI.2.1))
-              (P.scheme.asSystem hI.2.1 Yu))
-            (j : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)
-              (P.scheme.asSystem hI.2.1 (Y I hI.2.1)))
-            (h : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)
-              (P.scheme.asSystem hlC.1 N.Y))
-            (d : ULift.{u} (Fin Pr.n) ⊕ cIdx →
-              Occurrence K oneVertexShape (P.scheme.asSystem hI.2.1 Yu)),
-            SystemArrow.comp inclu j = incl I hI.2.1 ∧
-            SystemArrow.comp inclu h = SystemArrow.comp toA N.incl ∧
-            (∀ s, j.mapOcc (d s) =
-              seqJoint (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down) c s) ∧
-            (∀ a, h.mapOcc (d (Sum.inl a)) = N.b (τ a)) ∧
-            #I ≤ #{i : R.index // ∀ s, ∃ y, toA.onVertex (d s).1 y =
-              (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)}) →
-      Lemma83Conclusion P.scheme Pr := by
-  obtain ⟨F, X, Y, eX, eY, incl, mk, hincl, harr⟩ := infra_83_pair_template_clauses P Pr
-  refine ⟨X, Y, incl, mk, fun hS => ?_⟩
-  refine infra_83_conclusion_of_marked_values_idx P Pr F X Y eX eY incl mk hincl harr _
-    (infra_83_closed_tail P) (fun I _ _ _ hI => ?_)
-  obtain ⟨hR, hD⟩ := infra_83_marked_of_piece_arrows P Pr hI.2 hI.1 (incl I hI.2.1)
-    (fun j : ULift.{u} (Fin Pr.n) => mk I hI.2.1 j.down) (hS I hI)
-  obtain ⟨realEq, hr⟩ := hR
-  exact ⟨ULift.{u} (Fin Pr.n), Equiv.refl _, realEq, hr, hD⟩
 end
 
 
@@ -515,109 +365,18 @@ end
 section
 variable {K : AbstractElementaryClass.{u}}
 
-/-- **The piece arrow `h` by factoring through the sample's `F` (proved).** If the piece `Y_u`
-(a scheme object) maps by a strong `τ`-embedding `gY` into `F(Jp)` with image inside the copy
-`F[M.Y]` of the sample's `Y` (e.g. `gY = F(e) ∘ ψ_Y` from the pair square), then there is a scheme
-arrow `h : Y_u → M.Y` with `F ∘ h = gY`; strongness of `h` is AEC coherence. -/
-theorem infra_83_piece_arrow_factor (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} (Yu : P.scheme.Object ν hν)
-    {Jp : Type u} [LinearOrder Jp] [Nonempty Jp]
-    (F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
-      (P.E.obj Jp).carrier) (hsF : K.Strong F)
-    (gY : Language.Embedding K.τ ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier
-      (P.E.obj Jp).carrier) (hgY : K.Strong gY)
-    (hr : ∀ x, gY x ∈ Set.range F) :
-    ∃ h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem M.hμ M.Y),
-      ∀ x, F (h.onVertex PUnit.unit x) = gY x := by
-  classical
-  choose h0 hh0 using hr
-  let hE : Language.Embedding K.τ ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier
-      ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier :=
-    { toFun := h0
-      inj' := fun a b hab => gY.injective (by rw [← hh0 a, ← hh0 b, hab])
-      map_fun' := fun {n} f x => F.injective (by
-        rw [hh0, gY.map_fun, F.map_fun]
-        congr 1
-        funext i
-        exact (hh0 (x i)).symm)
-      map_rel' := fun {n} r x => by
-        rw [← F.map_rel, ← gY.map_rel]
-        have : (F ∘ (h0 ∘ x)) = gY ∘ x := funext fun i => hh0 (x i)
-        rw [this] }
-  have hcomp : F.comp hE = gY := by
-    ext x
-    exact hh0 x
-  have hsh : K.Strong hE := K.coherence hE gY F hgY hsF hcomp
-  exact ⟨⟨fun _ => hE, fun _ => hsh, fun h => h.elim⟩, fun x => hh0 x⟩
 end
 
 
 section
 variable {K : AbstractElementaryClass.{u}}
 
-/-- **The pair square from the `F(Jp)` readings (proved).** If `toA : X' → M.X`,
-`inclu : X' → Y_u` and `h : Y_u → M.Y` satisfy `F (h (inclu x)) = F (incl (toA x))` for every `x`
-(as produced by `infra_83_toA_arrow`, `infra_83_piece_arrow_factor` and the order square
-`infra_83_sample_pair_square`), then `inclu ; h = toA ; incl` as scheme arrows (`F` injective):
-the hypothesis `hh` of `infra_83_sgt_of_piece_arrow`. -/
-theorem infra_83_square_of_F (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {X' Yu : P.scheme.Object ν hν}
-    {Jp : Type u} [LinearOrder Jp] [Nonempty Jp]
-    (F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
-      (P.E.obj Jp).carrier)
-    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
-    (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem M.hμ M.X))
-    (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem M.hμ M.Y))
-    (hpt : ∀ x, F (h.onVertex PUnit.unit (inclu.onVertex PUnit.unit x)) =
-      F (M.incl.onVertex PUnit.unit (toA.onVertex PUnit.unit x))) :
-    SystemArrow.comp inclu h = SystemArrow.comp toA M.incl := by
-  apply SystemArrow.ext
-  intro v
-  cases v
-  ext x
-  exact F.injective (hpt x)
 end
 
 
 section
 variable {K : AbstractElementaryClass.{u}}
 
-/-- **The arrow part of one bounded-list match from `F(Jp)` readings (proved).** In ret-sample
-data (`infra_83_ret_sample_tau`), let the template-side base `X'` be identified with `F(J₀)` by a
-strong `ψ`, let `e₀ : J₀ ↪o J`, and let the piece `Y_u ⊇ X'` (`inclu`) map by a strong `gY` into
-`F(Jp)` inside `F[M.Y]`, agreeing on `X'` with `F(emb) ∘ F(e₀) ∘ ψ`. Then there are scheme arrows
-`toA : X' → M.X` and `h : Y_u → M.Y` forming the pair square, with `F ∘ h = gY`: the arrow inputs
-of `infra_83_marked_of_piece_arrows`. -/
-theorem infra_83_piece_match_arrows (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {X' Yu : P.scheme.Object ν hν}
-    {J Jp J0 : Type u} [LinearOrder J] [Nonempty J] [LinearOrder Jp] [Nonempty Jp]
-    [LinearOrder J0] [Nonempty J0] (emb : J ↪o Jp)
-    (eX : Language.Embedding K.τ (P.E.obj J).carrier
-      ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier)
-    (F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
-      (P.E.obj Jp).carrier)
-    (hsX : K.Strong eX) (hsF : K.Strong F)
-    (hF : ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x)
-    (ψ : Language.Embedding K.τ ((P.scheme.asSystem hν X').obj PUnit.unit).carrier
-      (P.E.obj J0).carrier) (hψ : K.Strong ψ) (e0 : J0 ↪o J)
-    (inclu : SystemArrow K oneVertexShape (P.scheme.asSystem hν X') (P.scheme.asSystem hν Yu))
-    (gY : Language.Embedding K.τ ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier
-      (P.E.obj Jp).carrier) (hgY : K.Strong gY)
-    (hr : ∀ x, gY x ∈ Set.range F)
-    (hX : ∀ x, gY (inclu.onVertex PUnit.unit x) = P.E.map emb (P.E.map e0 (ψ x))) :
-    ∃ (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν X')
-        (P.scheme.asSystem M.hμ M.X))
-      (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu)
-        (P.scheme.asSystem M.hμ M.Y)),
-      SystemArrow.comp inclu h = SystemArrow.comp toA M.incl ∧
-      ∀ x, F (h.onVertex PUnit.unit x) = gY x := by
-  obtain ⟨toA, htoA⟩ := infra_83_toA_arrow P X' emb eX F hsX hF ψ hψ e0
-  obtain ⟨h, hh⟩ := infra_83_piece_arrow_factor P Yu F hsF gY hgY hr
-  refine ⟨toA, h, infra_83_square_of_F P F inclu toA h fun x => ?_, hh⟩
-  rw [hh, hX, htoA]
 end
 
 
@@ -626,26 +385,6 @@ end
 section
 variable {K : AbstractElementaryClass.{u}}
 
-/-- **The mark clause of one bounded-list match (proved).** If the piece arrow `h` reads the
-template mark positions `m k` as the sample's mark values (`F (h (m k)) = F (markY M k)`, as
-matches carry the mark constants, `infra_83_hull_emb_const`), then with the position
-identification `τ` of the sample mark, `h` carries the mark part to `M.b ∘ τ`: the clause
-`h.mapOcc (d (inl a)) = N.b (τ a)` of `infra_83_marked_of_piece_arrows`. -/
-theorem infra_83_mark_clause (P : SingleModelData K)
-    {Pr : StationaryPrescription K oneVertexShape P.scheme} {M : MarkedPair K oneVertexShape P.scheme Pr}
-    {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {Yu : P.scheme.Object ν hν} {Jp : Type u}
-    [LinearOrder Jp] [Nonempty Jp]
-    (F : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier → (P.E.obj Jp).carrier)
-    (hFi : Function.Injective F)
-    (h : SystemArrow K oneVertexShape (P.scheme.asSystem hν Yu) (P.scheme.asSystem M.hμ M.Y))
-    (m : Fin Pr.n → ((P.scheme.asSystem hν Yu).obj PUnit.unit).carrier)
-    (hm : ∀ k, F (h.onVertex PUnit.unit (m k)) = F (markY M k)) :
-    ∃ τ : ULift.{u} (Fin Pr.n) ≃ M.bIdx, ∀ a : ULift.{u} (Fin Pr.n),
-      h.mapOcc ⟨PUnit.unit, m a.down⟩ = M.b (τ a) := by
-  refine ⟨Equiv.ulift.trans ((Pr.arity M.hμ M.X).symm.trans M.realEq.symm), fun a => ?_⟩
-  apply Sigma.ext
-  · exact Subsingleton.elim _ _
-  · exact heq_of_eq (hFi (hm a.down))
 end
 
 

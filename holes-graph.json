@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:43:40Z",
+ "updated": "2026-12-02T22:45:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
- "doneCount": 867,
+ "doneCount": 860,
  "counts": {
   "open": 11,
   "blocked": 42,
   "provisional": 22,
-  "done": 867,
+  "done": 860,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 4,
   "provisional": 12,
-  "done": 801,
+  "done": 794,
   "retired": 0
  },
  "legend": {
@@ -13444,31 +13444,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_full_single_of_piece_arrows",
-   "label": "Lemma83Conclusion for the constructed template from piece arrows of each value: per bounded c, a piece Y_u of Y_I over X_I with a preimage of (mk_I,c), h : Y_u -> N.Y over toA : X_I -> N.X carrying the mark, and >= #I good Cor 6.16 indices",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 177: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma83Conclusion for the constructed template from piece arrows of each value: per bounded c, a piece Y_u of Y_I over X_I with a preimage of (mk_I,c), h : Y_u -> N.Y over toA : X_I -> N.X carrying the mark, and >= #I good Cor 6.16 indices",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_full_single_of_pieces",
    "label": "Lemma 8.3 (P.scheme) reduced to realization plus isolation on pieces: Lemma83Conclusion holds once, at every closed-tail well-order I, the template mark realizes the prescribed type and every bounded (mk_I, c) type is isolated on some piece X_I <= Y_u <= Y_I holding a preimage",
    "section": 8,
@@ -14784,7 +14759,6 @@
     "infra_83_full_single_of_bounded_lists",
     "infra_83_full_single_of_dominated",
     "infra_83_full_single_of_dominated_target",
-    "infra_83_full_single_of_piece_arrows",
     "infra_83_full_single_of_pieces",
     "infra_83_full_single_of_primeness",
     "infra_83_full_single_of_realization_target",
@@ -15108,31 +15082,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_mark_clause",
-   "label": "Mark clause of one bounded-list match: if h reads the template mark positions as the sample mark values (F(h(m k)) = F(markY M k)), then with the sample's position identification tau, h carries the mark part to M.b o tau",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 190: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Mark clause of one bounded-list match: if h reads the template mark positions as the sample mark values (F(h(m k)) = F(markY M k)), then with the sample's position identification tau, h carries the mark part to M.b o tau",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_mark_hull_val",
    "label": "Lemma 8.3, 3g.9: the hull match reads the template mark constant as the sample mark: g(m_s(yHull markY_i)) = F(markY M i)",
    "section": 8,
@@ -15284,31 +15233,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "Marked from bounded matches where each match only needs at least nu Cor 6.16 indices whose images of u* lie in toA[X'] (retain exactly nu: infra_83_pick_retained)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_marked_of_piece_arrows",
-   "label": "Marked from piece arrows: per bounded c, a piece Y_u of Y' over X' holding a preimage d of (b,c), h : Y_u -> N.Y over toA carrying the mark part to N.b o tau, and >= nu Cor 6.16 indices with retraction images of h(d) in toA[X'] (Galois match via infra_83_sgt_of_piece_arrow)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 176: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Marked from piece arrows: per bounded c, a piece Y_u of Y' over X' holding a preimage d of (b,c), h : Y_u -> N.Y over toA carrying the mark part to N.b o tau, and >= nu Cor 6.16 indices with retraction images of h(d) in toA[X'] (Galois match via infra_83_sgt_of_piece_arrow)",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -16951,31 +16875,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_piece_arrow_factor",
-   "label": "Piece arrow h by factoring: a strong tau-embedding gY : Y_u -> F(Jp) with image in F[M.Y] factors as F o h for a scheme arrow h : Y_u -> M.Y (strongness by AEC coherence)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 186: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Piece arrow h by factoring: a strong tau-embedding gY : Y_u -> F(Jp) with image in F[M.Y] factors as F o h for a scheme arrow h : Y_u -> M.Y (strongness by AEC coherence)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_piece_for_list",
    "label": "Piece, preimage and mark positions for one bounded list: for incl' : X' -> Y', a mark b indexed by Fin n and a bounded c, a piece X' <= Y_u <= Y', a preimage d of (b, c) and mark positions m with d (inl a) = <*, m a> (hj, hjd, hdm of the piece data)",
    "section": 8,
@@ -17038,31 +16937,6 @@
    "deps": [],
    "blockers": [],
    "axioms": [
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_piece_match_arrows",
-   "label": "Arrow part of one bounded-list match: with X' = F(J0) via strong psi, e0 : J0 -> J, and a piece Y_u >= X' mapping strongly into F(Jp) inside F[M.Y] and agreeing on X' with F(emb) o F(e0) o psi, there are scheme arrows toA : X' -> M.X, h : Y_u -> M.Y forming the pair square with F o h = gY",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 188: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Arrow part of one bounded-list match: with X' = F(J0) via strong psi, e0 : J0 -> J, and a piece Y_u >= X' mapping strongly into F(Jp) inside F[M.Y] and agreeing on X' with F(emb) o F(e0) o psi, there are scheme arrows toA : X' -> M.X, h : Y_u -> M.Y forming the pair square with F o h = gY",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem"
@@ -18630,31 +18504,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_sgt_of_piece_arrow",
-   "label": "Galois-type match from an arrow of a piece: a sub-object Y_u of Y_I over X_I containing the tuple d, with h : Y_u -> U over toA, gives tp(j(d)/X_I) = tp(h(d)/A)|toA (Galois transitivity at the base level); no arrow of Y_I",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 175: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Galois-type match from an arrow of a piece: a sub-object Y_u of Y_I over X_I containing the tuple d, with h : Y_u -> U over toA, gives tp(j(d)/X_I) = tp(h(d)/A)|toA (Galois transitivity at the base level); no arrow of Y_I",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_sgt_of_piece_cospan",
    "label": "Lemma 8.3, cospan refactor 2: Galois-type match of a piece from a cospan Y_u -> top <- U (replaces the arrow h : Y_u -> N.Y of sgt_of_piece_arrow)",
    "section": 8,
@@ -18759,31 +18608,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "Order maps for the pair square by saturation: a strictly increasing partial map on matched positions D (containing i0[J0], agreeing with emb o e0) extends to e : Z0 -> Jp with e0;emb = i0;e when Jp is kappa-order-saturated and #Z0 < kappa",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_square_of_F",
-   "label": "The pair square inclu;h = toA;incl as scheme arrows from the F(Jp) readings F(h(inclu x)) = F(incl(toA x)) (F injective); supplies hh of infra_83_sgt_of_piece_arrow",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 187: proved.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "The pair square inclu;h = toA;incl as scheme arrows from the F(Jp) readings F(h(inclu x)) = F(incl(toA x)) (F injective); supplies hh of infra_83_sgt_of_piece_arrow",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -19149,18 +18973,13 @@
     "infra_83_kapL_X",
     "infra_83_kapL_compat",
     "infra_83_kapL_strictMono",
-    "infra_83_mark_clause",
-    "infra_83_marked_of_piece_arrows",
     "infra_83_order_extend_linear",
     "infra_83_piece_XH_of_chart",
-    "infra_83_piece_arrow_factor",
-    "infra_83_piece_match_arrows",
     "infra_83_ret_sample_tau",
     "infra_83_sample_pair_square",
     "infra_83_sample_toA",
     "infra_83_samples_saturated_strip",
     "infra_83_square_extension",
-    "infra_83_square_of_F",
     "infra_83_stage0_sample",
     "infra_83_stage1_piece",
     "infra_83_stage2_hull_match",
@@ -30473,11 +30292,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_full_single_of_piece_arrows",
-   "to": "infra_83_lemma_8_3_full_single",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_sample_X_embedding",
    "to": "infra_83_XH_sort",
    "kind": "hard"
@@ -30921,11 +30735,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_piece_arrow_factor",
-   "to": "infra_83_stage3_matched_piece",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_one_match_of_piece",
    "to": "infra_83_realization_of_tail",
    "kind": "hard"
@@ -30966,11 +30775,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_piece_match_arrows",
-   "to": "infra_83_stage3_matched_piece",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_ret_sample_tau",
    "to": "infra_83_stage3_matched_piece",
    "kind": "hard"
@@ -30981,22 +30785,7 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_marked_of_piece_arrows",
-   "to": "infra_83_stage3_matched_piece",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_square_of_F",
-   "to": "infra_83_stage3_matched_piece",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_sample_toA",
-   "to": "infra_83_stage3_matched_piece",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_mark_clause",
    "to": "infra_83_stage3_matched_piece",
    "kind": "hard"
   },

@@ -1988,11 +1988,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_full_single_of_piece_arrows": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_full_single_of_pieces": [
    "propext",
    "Classical.choice",
@@ -2218,11 +2213,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_mark_clause": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_mark_hull_val": [
    "propext",
    "Classical.choice",
@@ -2244,11 +2234,6 @@
    "Quot.sound"
   ],
   "infra_83_marked_of_marked_matches_card": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_marked_of_piece_arrows": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -2443,22 +2428,12 @@
    "Quot.sound"
   ],
   "infra_83_piece_XH_of_chart": [],
-  "infra_83_piece_arrow_factor": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_piece_for_list": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_piece_mark_reading": [
-   "Quot.sound"
-  ],
-  "infra_83_piece_match_arrows": [
-   "propext",
-   "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_piece_matches": [
@@ -2700,11 +2675,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_83_sgt_of_piece_arrow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_83_sgt_of_piece_cospan": [
    "propext",
    "Classical.choice",
@@ -2716,11 +2686,6 @@
    "Quot.sound"
   ],
   "infra_83_square_extension": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_83_square_of_F": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3691,7 +3656,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T22:43:40Z",
+ "generated": "2026-12-02T22:45:32Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -4090,7 +4055,6 @@
   "infra_83_full_single_of_bounded_lists": "theorem",
   "infra_83_full_single_of_dominated": "theorem",
   "infra_83_full_single_of_dominated_target": "theorem",
-  "infra_83_full_single_of_piece_arrows": "theorem",
   "infra_83_full_single_of_pieces": "theorem",
   "infra_83_full_single_of_primeness": "theorem",
   "infra_83_full_single_of_realization_target": "theorem",
@@ -4138,13 +4102,11 @@
   "infra_83_list_realizations": "theorem",
   "infra_83_ls_expanded_samples": "theorem",
   "infra_83_m_yHull_mk": "theorem",
-  "infra_83_mark_clause": "theorem",
   "infra_83_mark_hull_val": "theorem",
   "infra_83_mark_positions": "theorem",
   "infra_83_marked_iff_pieces": "theorem",
   "infra_83_marked_of_marked_matches": "theorem",
   "infra_83_marked_of_marked_matches_card": "theorem",
-  "infra_83_marked_of_piece_arrows": "theorem",
   "infra_83_marked_of_pieces": "theorem",
   "infra_83_marked_of_sample_arrow": "theorem",
   "infra_83_marked_of_sample_tuples": "theorem",
@@ -4184,10 +4146,8 @@
   "infra_83_pair_values": "theorem",
   "infra_83_pair_values_small": "theorem",
   "infra_83_piece_XH_of_chart": "theorem",
-  "infra_83_piece_arrow_factor": "theorem",
   "infra_83_piece_for_list": "theorem",
   "infra_83_piece_mark_reading": "theorem",
-  "infra_83_piece_match_arrows": "theorem",
   "infra_83_piece_matches": "theorem",
   "infra_83_piece_matches_bounded": "theorem",
   "infra_83_piece_matches_bounded_along": "theorem",
@@ -4236,11 +4196,9 @@
   "infra_83_samples_saturated_strip": "theorem",
   "infra_83_samples_strip": "theorem",
   "infra_83_saturated_strip": "theorem",
-  "infra_83_sgt_of_piece_arrow": "theorem",
   "infra_83_sgt_of_piece_cospan": "theorem",
   "infra_83_single_parts": "theorem",
   "infra_83_square_extension": "theorem",
-  "infra_83_square_of_F": "theorem",
   "infra_83_stage0_sample": "theorem",
   "infra_83_stage1_piece": "theorem",
   "infra_83_stage2_hull_match": "theorem",
