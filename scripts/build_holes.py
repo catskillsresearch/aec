@@ -55,6 +55,7 @@ STATUSES = ("open", "blocked", "provisional", "done", "retired")
 PAPER = ("Eventual categoricity for abstract elementary classes "
          "(Shelah’s eventual categoricity conjecture, formalized in Lean 4)")
 TAG = "TRANSITIVE-BLOCKED"
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def load_verified() -> set[str]:
@@ -104,8 +105,11 @@ def build():
     raw_edges = prev["edges"]
     verified = load_verified()
     axioms: dict[str, list[str]] = {}
+    kinds: dict[str, str] = {}
     if AXIOMS_JSON.exists():
-        axioms = json.loads(AXIOMS_JSON.read_text(encoding="utf-8")).get("axioms", {})
+        _ax = json.loads(AXIOMS_JSON.read_text(encoding="utf-8"))
+        axioms = _ax.get("axioms", {})
+        kinds = _ax.get("kinds", {})
 
     nodes: dict[str, dict] = {}
     for n in raw_nodes:
@@ -122,6 +126,7 @@ def build():
         node["holes"] = node.get("holes") or []
         if i in axioms:
             node["axioms"] = axioms[i]
+            node["declKind"] = kinds.get(i)
         nodes[i] = node
 
     hard_preds: dict[str, set[str]] = defaultdict(set)
@@ -153,7 +158,14 @@ def build():
         # Axiom-checked nodes with no sorryAx are done once deps are done,
         # even if not (yet) in the VERIFIED list.
         ax = nodes[i].get("axioms")
-        axiom_ok = ax is not None and "sorryAx" not in ax
+        # A node whose declaration depends on sorryAx or a non-standard axiom is
+        # never done, even if listed in VERIFIED.
+        if ax is not None and not set(ax) <= STANDARD_AXIOMS:
+            memo_done[i] = False
+            return False
+        # Axiom-clean *theorems* count as verified without a VERIFIED entry; an
+        # axiom-clean def/structure (e.g. a Prop-valued statement) does not.
+        axiom_ok = (ax is not None and nodes[i].get("declKind") in ("theorem", "lemma"))
         if i not in verified and not axiom_ok:
             memo_done[i] = False
             return False
@@ -178,8 +190,10 @@ def build():
 
     # Provisional: listed in VERIFIED (or axiom-clean) but waiting on deps, no own sorry.
     for i, n in nodes.items():
-        if status[i] == "blocked" and n["sorryCount"] == 0 and (
-            i in verified or ("axioms" in n and "sorryAx" not in n["axioms"])
+        ax = n.get("axioms")
+        clean = ax is None or set(ax) <= STANDARD_AXIOMS
+        if status[i] == "blocked" and n["sorryCount"] == 0 and clean and (
+            i in verified or (ax is not None and n.get("declKind") in ("theorem", "lemma"))
         ):
             status[i] = "provisional"
 

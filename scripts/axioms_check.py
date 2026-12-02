@@ -54,7 +54,7 @@ def resolve_nodes():
             continue
         if f not in cache:
             text = path.read_text(encoding="utf-8", errors="replace")
-            cache[f] = {m.group(2) for m in DECL_RE.finditer(text)}
+            cache[f] = {m.group(2): m.group(1) for m in DECL_RE.finditer(text)}
         nid = n["id"]
         # exact id, or last dotted/underscore segment matching a decl
         candidates = [nid]
@@ -66,7 +66,7 @@ def resolve_nodes():
         mod = module_of(f)
         if not mod:
             continue
-        out.append((nid, f"{mod}.{name}", mod))
+        out.append((nid, f"{LIB}.{name}", mod, cache[f][name]))  # decls live in `namespace AEC`
     return out
 
 
@@ -76,9 +76,9 @@ def main():
         print("axioms: no board nodes resolved to Lean declarations; skipped")
         return
     LEAN_FILE.parent.mkdir(parents=True, exist_ok=True)
-    mods = sorted({mod for _, _, mod in resolved})
-    lines = [f"import {m}" for m in mods] + [""]
-    lines += [f"#print axioms {full}" for _, full, _ in resolved]
+    mods = sorted({r[2] for r in resolved})
+    lines = [f"import {m}" for m in mods] + ["", "set_option maxErrors 100000", ""]
+    lines += [f"#print axioms {r[1]}" for r in resolved]
     LEAN_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
     res = subprocess.run(
         ["lake", "env", "lean", str(LEAN_FILE)],
@@ -92,12 +92,14 @@ def main():
         found[m.group(1)] = [a.strip() for a in m.group(2).split(",") if a.strip()]
     for m in NONE_RE.finditer(text):
         found[m.group(1)] = []
-    axioms = {sid: found[full] for sid, full, _ in resolved if full in found}
-    missing = [sid for sid, full, _ in resolved if full not in found]
+    axioms = {r[0]: found[r[1]] for r in resolved if r[1] in found}
+    kinds = {r[0]: r[3] for r in resolved if r[1] in found}
+    missing = [r[0] for r in resolved if r[1] not in found]
     OUT.write_text(
         json.dumps({
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "axioms": axioms,
+            "kinds": kinds,
         }, indent=1, sort_keys=True) + "\n",
         encoding="utf-8",
     )
