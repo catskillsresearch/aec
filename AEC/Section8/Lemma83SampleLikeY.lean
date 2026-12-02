@@ -297,7 +297,9 @@ def RetSampleLike (P : SingleModelData K) (Pr : StationaryPrescription K oneVert
     (∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
       (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
         g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y)) ∧
-    YLink83 P Pr g M F ∧ LLink83 P Pr g
+    YLink83 P Pr g M F ∧ LLink83 P Pr g ∧
+    (∀ i : Fin Pr.n, g (yFun P.E Pr.n (Sum.inr (Sum.inr ⟨⟨i⟩, rfl⟩) :
+      (LS83.pairLangM2 P.E Pr.n).Functions 0) Fin.elim0) = F (markY M i))
 
 /-- `RetSampleLike` together with a predicate `Q` on the index embedding `J ↪o J⁺` of its
 witnesses (the stage-0 demand is `Q = StripSat83 κ`). -/
@@ -336,6 +338,8 @@ def RetSampleLikeQ (P : SingleModelData K) (Pr : StationaryPrescription K oneVer
       (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
         g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y)) ∧
     YLink83 P Pr g M F ∧ LLink83 P Pr g ∧
+    (∀ i : Fin Pr.n, g (yFun P.E Pr.n (Sum.inr (Sum.inr ⟨⟨i⟩, rfl⟩) :
+      (LS83.pairLangM2 P.E Pr.n).Functions 0) Fin.elim0) = F (markY M i)) ∧
     M.μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧ Q emb
 
 /-- A `Q`-demanding ret-sample-like structure is ret-sample-like. -/
@@ -345,9 +349,9 @@ theorem RetSampleLikeQ.toRet {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLike P Pr N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay, al, -, -⟩ := h
+    a10, a11, a12, a13, a14, ay, al, am, -, -⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay, al⟩
+    a10, a11, a12, a13, a14, ay, al, am⟩
 
 /-- **The saturation demand cardinal of a ret sample** (Lemma 8.3: "Choose the sample with order
 saturation above `λ`"): the supremum of the `κ ≤ #N` for which `N` is ret-sample-like with its
@@ -485,7 +489,8 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
         exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩,
       ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
       fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
-      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩⟩
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩,
+      fun i => rfl⟩
   · fin_cases i
     · exact P.E.skeleton.injective.comp emb.injective
     · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
@@ -684,7 +689,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
       ⟨fun x => Iff.rfl, fun x y => Iff.rfl, fun i x => rfl, fun a y => rfl,
       fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
       fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred)⟩,
-      hM ▸ hμcl, hss⟩
+      fun i => rfl, hM ▸ hμcl, hss⟩
   have hμe : μ ∈ P.eligible := hM ▸ M.hμ
   have hcardN : max κ ℵ₀ ≤ #(P.E.obj Jplus).carrier := by
     have h1 : #(P.E.obj J).carrier = μ := SingleModelData.card_obj_eq hμe J hJ
@@ -781,9 +786,9 @@ theorem RetSampleLikeQ.mono {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLikeQ P Pr Q' N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay, al, acl, a15⟩ := h
+    a10, a11, a12, a13, a14, ay, al, am, acl, a15⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ay, al, acl, hQ emb a15⟩
+    a10, a11, a12, a13, a14, ay, al, am, acl, hQ emb a15⟩
 
 /-- **Extracting the stage-0 saturation from the demand** (Lemma 8.3: "Choose the sample with
 order saturation above `λ`"). Under `S3JointDemand`, for every arity `n` and every `λ` there is a

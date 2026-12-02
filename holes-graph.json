@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T21:53:39Z",
+ "updated": "2026-12-02T22:02:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 836,
+ "doneCount": 837,
  "counts": {
   "open": 11,
   "blocked": 47,
   "provisional": 24,
-  "done": 836,
+  "done": 837,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 9,
   "provisional": 14,
-  "done": 770,
+  "done": 771,
   "retired": 0
  },
  "legend": {
@@ -17960,6 +17960,27 @@
    "blockers": []
   },
   {
+   "id": "infra_83_sample_mark_clause",
+   "label": "Lemma 8.3, 3g.1: the sample is expanded by the mark (RetSampleLike/RetSampleLikeQ/SampleData83 carry g(mark constant i) = F(markY M i))",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: 'Expand a sample by sorts for the orders and charts, chart evaluation maps, the inclusions, and the mark.' The sample's mark constants are the marked pair's mark: clause added to RetSampleLike(Q) and exposed as SampleData83.mark_val; proved on the constructed samples by rfl (markStr (F o markY M)). Not a new hypothesis: the paper's sample is by definition expanded by the mark.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.1: the sample is expanded by the mark (RetSampleLike/RetSampleLikeQ/SampleData83 carry g(mark constant i) = F(markY M i))",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_83_sample_pair_square",
    "label": "Pair square into a sample-like structure along order maps: e0 : J0 -> J, e : Z0 -> Jp, i0 : J0 -> Z0 with e0;emb = i0;e give tau-embeddings phiX : F(J0) -> N (into X), phiY : F(Z0) -> N with phiY o F(i0) = phiX",
    "section": 8,
@@ -18578,6 +18599,7 @@
    "deps": [
     "infra_83_hull_image_closed",
     "infra_83_match_cut",
+    "infra_83_sample_mark_clause",
     "infra_83_stage3_G",
     "infra_83_stage3j_joint"
    ],
@@ -30791,6 +30813,11 @@
   },
   {
    "from": "infra_83_hull_image_closed",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_sample_mark_clause",
    "to": "infra_83_stage3_U",
    "kind": "hard"
   },

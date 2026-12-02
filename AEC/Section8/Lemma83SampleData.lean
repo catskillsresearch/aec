@@ -120,6 +120,11 @@ structure SampleData83 (P : SingleModelData K)
   Y_lab : ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N) (z : Fin m → (P.E.obj Z).carrier),
     (∀ i, g (y i) = F (ιY (z i))) →
       g (yFun P.E Pr.n (Sum.inr (Sum.inl (Sum.inl a))) y) = F (ιY (Lab83.labFun a z))
+  /-- **The sample is expanded by the mark** (paper: "Expand a sample by sorts for the orders and
+  charts, chart evaluation maps, the inclusions, and the mark"): the mark constants of `N` are read
+  by `g` as `F ∘ markY M`. -/
+  mark_val : ∀ i : Fin Pr.n, g (yFun P.E Pr.n (Sum.inr (Sum.inr ⟨⟨i⟩, rfl⟩) :
+    (LS83.pairLangM2 P.E Pr.n).Functions 0) Fin.elim0) = F (markY M i)
   /-- The `L`-chart points (sort `2`) of `N` are all skeleton points of `E(J⁺)`. -/
   chart_L : ∀ x, chartLM P.E Pr.n x ↔ ∃ j, P.E.skeleton j = g x
   /-- The `L`-chart order is the order of `J⁺`. -/
@@ -212,9 +217,9 @@ theorem infra_83_stage0_sample (P : SingleModelData K)
     Nonempty (SampleData83 P Pr c q lam) := by
   obtain ⟨S, hhom, hlt, hwf, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ⟨Z, iZ, nZ, ιY, hcY, hcltY, hlabY⟩, ⟨hcL, hcltL, hrepL, hlabL, -⟩, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, ⟨hWq, hWg⟩⟩⟩ := hR
+    a10, a11, a12, a13, a14, ⟨Z, iZ, nZ, ιY, hcY, hcltY, hlabY⟩, ⟨hcL, hcltL, hrepL, hlabL, -⟩, amk, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, ⟨hWq, hWg⟩⟩⟩ := hR
   exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt hwf N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
-    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec hWg Z iZ nZ ιY hcY hcltY hlabY hcL hcltL hrepL hlabL⟩
+    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec hWg Z iZ nZ ιY hcY hcltY hlabY amk hcL hcltL hrepL hlabL⟩
 
 /-- **Sub-plan (3e): the `Y`-chart of the sample lies in `F[M.Y]`** (Lemma 8.3: `Y_H ≃ F(Z_H)`,
 `F(Z_H) ⊆ L_H = F(J_H + W_H)`, with `Y` the copy of the marked pair's upper object inside
