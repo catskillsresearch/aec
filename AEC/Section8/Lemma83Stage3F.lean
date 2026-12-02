@@ -796,67 +796,6 @@ theorem infra_83_joint_extension [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI :
   have := hg ⟨ρ r, ⟨r, rfl⟩⟩
   exact this.trans (hfr ⟨ρ r, ⟨r, rfl⟩⟩ r rfl)
 
-/-- **Stage 3j: the joint extension with its `X`-part.** `e_L : J^L_I ↪o J⁺` (all of `J_H + W_H`),
-the order embedding `ι : J_H ↪o J^L_X` of the `X`-chart orders, and `e₀ : J_H ↪o J` with
-`emb ∘ e₀ = e_L ∘ ι` (the paper's "`e₀` embeds `X_H` into `X`"), matching the hull match of stage 2 on
-all positions of supports of at most `n + 2` indices: for every such support `s` and every element
-`x` of the `X`-piece `X'_{|s|-1}`, the hull element of `x` goes under the sample match `m_s` and `g` to
-`F(emb ∘ e₀ ∘ ι_s)(ε_s x)`. Replaces `Stage3bData83` (an `e₀` extended by `J`-saturation alone need not
-respect the cut of `W_H`). -/
-structure Stage3jData83 (n : ℕ) {lam : Cardinal.{u}}
-    (sd : SampleData83 P Pr T.c (arity83 n) lam) (I : Type u) [LinearOrder I] [Nonempty I]
-    (s2 : Stage2Data83 T n sd I) where
-  eL : T.JL I ↪o sd.Jp
-  ιI : T.JH I ↪o T.JL I
-  e0 : T.JH I ↪o sd.J
-  hιX : ∀ x, ιI x ∈ T.JLX I
-  hsq : ∀ x, eL (ιI x) = sd.emb (e0 x)
-  hW : ∀ x, x ∉ T.JLX I → eL x ∈ sd.W
-  hmatch : ∀ (s : Finset I) (hs : s.Nonempty) (hq : s.card ≤ n + 2)
-      (x : (T.FX.obj s.card.pred).carrier),
-    ∃ hh : Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v,
-      Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v hh =
-        yPieceVal83 P Pr T.hc T.hcoh T.hY s.card.pred (T.η.app s.card.pred x) ∧
-      sd.g (s2.m ⟨s, hs, hq.trans (by unfold arity83; omega)⟩ hh) =
-        P.E.map (((T.JHinj I ⟨s, hs⟩).trans e0).trans sd.emb) ((T.xcol.ch s.card.pred).ε x)
-
-/-- **(3f.13) Stage 3j (proved).** From the joint extension (3f.12), the `X ⊆ L` colimit map (3f.7), the
-`X`-match `κ^L_s ∘ ι = emb ∘ κ_s` (3f.4) and `Stage2Data83.match_val`: `e₀` is read off `e_L` and `ι`
-(`emb` is injective and `e_L[J^L_X] ⊆ emb[J]`). Supersedes `infra_83_stage3b_X_part`. -/
-theorem infra_83_stage3j_joint [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #I ∈ P.eligible)
-    (hlam : #I < lam) : Nonempty (Stage3jData83 T n sd I s2) := by
-  obtain ⟨eL, hpos, hX, hW⟩ := infra_83_joint_extension T sd s2 hI hlam
-  obtain ⟨ι, hι, hιh⟩ := infra_83_X_to_L_chart T
-  obtain ⟨ιI, hιi, hιX⟩ := infra_83_X_to_L_colimit T ι hι hιh I
-  choose e0f he0f using fun x => hX (ιI x) (hιX x)
-  let e0 : T.JH I ↪o sd.J := OrderEmbedding.ofStrictMono e0f (fun a b h =>
-    sd.emb.lt_iff_lt.1 (by
-      rw [he0f a, he0f b]
-      exact eL.lt_iff_lt.2 (ιI.lt_iff_lt.2 h)))
-  have he0 : ∀ r : Rep83 T n I, e0 (T.JHinj I r.1.1 r.2) =
-      Stage2Data83.kap T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 := fun r => by
-    apply sd.emb.injective
-    show sd.emb (e0f _) = _
-    rw [he0f, hιi, hpos ⟨r.1, ι _ r.2⟩]
-    exact infra_83_kapL_X T sd s2 ι hι (smallSup83 n r.1.1 r.1.2) r.2
-  refine ⟨⟨eL, ιI, e0, hιX, fun x => (he0f x).symm, hW, fun s hs hq x => ?_⟩⟩
-  exact ⟨yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x), hullVal_yHull83 P Pr T.hc T.hcoh T.hY _ _,
-    Stage2Data83.match_val T sd s2 e0 he0 ⟨s, hs⟩ hq x⟩
-
-/-- **(3f.15a) `Y_H ⊆ L_H`: the hull map `Y_k → L_k` is a natural family of strong embeddings (proved).**
-Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", "Proposition 6.15 ... puts `Y` over `X` into `L`".
-The `Y`-piece `Y_k` is the sublanguage hull of the `Y`-coordinates, the `L`-piece `L_k` the full-language
-hull (`yHull83`: the `Y`-hull element read in the `L`-hull); `yHull83` is a `τ`-embedding natural in `k`
-(`yHull83_map`), and strong because `Y_k` and `L_k` both embed strongly in the common
-`F(J⁺)` of the `S2` witness (`hY`, `hL`, `YSampleLike`, `LSampleLike`) and `K` is coherent (this is `Hull83.subLangChain`: the sublanguage hull into the `L`-hull of the `Y`-coordinates, then
-into the full `L`-hull, strong by `HullStrong`/`SubHullStrong` and natural by `subBundle_tp`). -/
-theorem infra_83_YL_hom :
-    ∃ ηYL : EM83.PiecesHom (yPieces83 P Pr T.hc T.hcoh T.hY) (LPieces83 P Pr T.hc T.hcoh T.hL),
-      ∀ k z, ηYL.app k z = yHull83 P Pr T.hc T.hcoh T.hY k z :=
-  ⟨Hull83.subLangChain (psiM P.E Pr.n)
-      ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) T.hc T.hcoh
-      (fun i : Fin 2 => i.castSucc) T.hY T.hL, fun k z => rfl⟩
-
 /-- **(3f.15b) The `X`-piece in `L_k` through the chart embedding (proved).** `X_H = F(J_H) ⊆ L_H =
 F(J_H + W_H)`: the `L`-chart image of the `L`-hull element of `η_k x` is `F(ι_k)` of the `X`-chart image
 of `x`. Both sides are `τ`-embeddings `X_k → F(H^L_k)` which agree on the chart points (`hι`), and `X_k`
@@ -917,6 +856,83 @@ theorem infra_83_X_to_L_eps
   funext i
   rw [P.E.skeleton_natural]
   exact hι _ (p i)
+
+
+/-- **Stage 3j: the joint extension with its `X`-part.** `e_L : J^L_I ↪o J⁺` (all of `J_H + W_H`),
+the order embedding `ι : J_H ↪o J^L_X` of the `X`-chart orders, and `e₀ : J_H ↪o J` with
+`emb ∘ e₀ = e_L ∘ ι` (the paper's "`e₀` embeds `X_H` into `X`"), matching the hull match of stage 2 on
+all positions of supports of at most `n + 2` indices: for every such support `s` and every element
+`x` of the `X`-piece `X'_{|s|-1}`, the hull element of `x` goes under the sample match `m_s` and `g` to
+`F(emb ∘ e₀ ∘ ι_s)(ε_s x)`. Replaces `Stage3bData83` (an `e₀` extended by `J`-saturation alone need not
+respect the cut of `W_H`). -/
+structure Stage3jData83 (n : ℕ) {lam : Cardinal.{u}}
+    (sd : SampleData83 P Pr T.c (arity83 n) lam) (I : Type u) [LinearOrder I] [Nonempty I]
+    (s2 : Stage2Data83 T n sd I) where
+  eL : T.JL I ↪o sd.Jp
+  ιI : T.JH I ↪o T.JL I
+  e0 : T.JH I ↪o sd.J
+  hιX : ∀ x, ιI x ∈ T.JLX I
+  hsq : ∀ x, eL (ιI x) = sd.emb (e0 x)
+  hW : ∀ x, x ∉ T.JLX I → eL x ∈ sd.W
+  hmatch : ∀ (s : Finset I) (hs : s.Nonempty) (hq : s.card ≤ n + 2)
+      (x : (T.FX.obj s.card.pred).carrier),
+    ∃ hh : Hull83.Hull (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v,
+      Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) (Hull83.witB T.hc s.card.pred).v hh =
+        yPieceVal83 P Pr T.hc T.hcoh T.hY s.card.pred (T.η.app s.card.pred x) ∧
+      sd.g (s2.m ⟨s, hs, hq.trans (by unfold arity83; omega)⟩ hh) =
+        P.E.map (((T.JHinj I ⟨s, hs⟩).trans e0).trans sd.emb) ((T.xcol.ch s.card.pred).ε x)
+  /-- `ι_I` is compatible with the chart maps: for the support `s`, the `L`-chart image of the `L`-hull element
+  of `η_k x`, moved by `F(JLinj_s)`, is `F(ι_I)` of the `X`-chart image of `x` moved by `F(JHinj_s)`
+  (`infra_83_X_to_L_eps` and `infra_83_X_to_L_colimit`); used for `ψY` on the `X`-part. -/
+  hιε : ∀ (s : OCol83.Idx I) (x : (T.FX.obj s.1.card.pred).carrier),
+    P.E.map (T.JLinj I s) ((T.lcol.ch s.1.card.pred).ε
+      (yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app s.1.card.pred x))) =
+    P.E.map ιI (P.E.map (T.JHinj I s) ((T.xcol.ch s.1.card.pred).ε x))
+
+/-- **(3f.13) Stage 3j (proved).** From the joint extension (3f.12), the `X ⊆ L` colimit map (3f.7), the
+`X`-match `κ^L_s ∘ ι = emb ∘ κ_s` (3f.4) and `Stage2Data83.match_val`: `e₀` is read off `e_L` and `ι`
+(`emb` is injective and `e_L[J^L_X] ⊆ emb[J]`). Supersedes `infra_83_stage3b_X_part`. -/
+theorem infra_83_stage3j_joint [Nonempty I] (s2 : Stage2Data83 T n sd I) (hI : #I ∈ P.eligible)
+    (hlam : #I < lam) : Nonempty (Stage3jData83 T n sd I s2) := by
+  obtain ⟨eL, hpos, hX, hW⟩ := infra_83_joint_extension T sd s2 hI hlam
+  obtain ⟨ι, hι, hιh⟩ := infra_83_X_to_L_chart T
+  obtain ⟨ιI, hιi, hιX⟩ := infra_83_X_to_L_colimit T ι hι hιh I
+  choose e0f he0f using fun x => hX (ιI x) (hιX x)
+  let e0 : T.JH I ↪o sd.J := OrderEmbedding.ofStrictMono e0f (fun a b h =>
+    sd.emb.lt_iff_lt.1 (by
+      rw [he0f a, he0f b]
+      exact eL.lt_iff_lt.2 (ιI.lt_iff_lt.2 h)))
+  have he0 : ∀ r : Rep83 T n I, e0 (T.JHinj I r.1.1 r.2) =
+      Stage2Data83.kap T sd s2 (smallSup83 n r.1.1 r.1.2) r.2 := fun r => by
+    apply sd.emb.injective
+    show sd.emb (e0f _) = _
+    rw [he0f, hιi, hpos ⟨r.1, ι _ r.2⟩]
+    exact infra_83_kapL_X T sd s2 ι hι (smallSup83 n r.1.1 r.1.2) r.2
+  refine ⟨⟨eL, ιI, e0, hιX, fun x => (he0f x).symm, hW, fun s hs hq x => ?_, fun s x => ?_⟩⟩
+  · exact ⟨yHull83 P Pr T.hc T.hcoh T.hY _ (T.η.app _ x), hullVal_yHull83 P Pr T.hc T.hcoh T.hY _ _,
+      Stage2Data83.match_val T sd s2 e0 he0 ⟨s, hs⟩ hq x⟩
+  · rw [infra_83_X_to_L_eps T ι hι _ x]
+    have h1 := congrArg (fun φ => φ ((T.xcol.ch s.1.card.pred).ε x)) (P.E.map_comp (ι _) (T.JLinj I s))
+    have h2 := congrArg (fun φ => φ ((T.xcol.ch s.1.card.pred).ε x)) (P.E.map_comp (T.JHinj I s) ιI)
+    simp only [Language.Embedding.comp_apply] at h1 h2
+    rw [← h1, ← h2]
+    have hs' : (ι s.1.card.pred).trans (T.JLinj I s) = (T.JHinj I s).trans ιI := by
+      ext y; exact (hιi s y).symm
+    rw [hs']
+
+/-- **(3f.15a) `Y_H ⊆ L_H`: the hull map `Y_k → L_k` is a natural family of strong embeddings (proved).**
+Paper: "`Y_H ≃ F(Z_H)`, `L_H = F(J_H + W_H)`", "Proposition 6.15 ... puts `Y` over `X` into `L`".
+The `Y`-piece `Y_k` is the sublanguage hull of the `Y`-coordinates, the `L`-piece `L_k` the full-language
+hull (`yHull83`: the `Y`-hull element read in the `L`-hull); `yHull83` is a `τ`-embedding natural in `k`
+(`yHull83_map`), and strong because `Y_k` and `L_k` both embed strongly in the common
+`F(J⁺)` of the `S2` witness (`hY`, `hL`, `YSampleLike`, `LSampleLike`) and `K` is coherent (this is `Hull83.subLangChain`: the sublanguage hull into the `L`-hull of the `Y`-coordinates, then
+into the full `L`-hull, strong by `HullStrong`/`SubHullStrong` and natural by `subBundle_tp`). -/
+theorem infra_83_YL_hom :
+    ∃ ηYL : EM83.PiecesHom (yPieces83 P Pr T.hc T.hcoh T.hY) (LPieces83 P Pr T.hc T.hcoh T.hL),
+      ∀ k z, ηYL.app k z = yHull83 P Pr T.hc T.hcoh T.hY k z :=
+  ⟨Hull83.subLangChain (psiM P.E Pr.n)
+      ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) T.hc T.hcoh
+      (fun i : Fin 2 => i.castSucc) T.hY T.hL, fun k z => rfl⟩
 
 end Stage3F
 end AEC
