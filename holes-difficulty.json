@@ -1366,5 +1366,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_83_top_of_order": {
+  "score": 12,
+  "tier": "T1",
+  "tierName": "easy",
+  "reason": "Order padding Jp + lvlOrder rho, card_obj_eq and ofModel; about 30 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

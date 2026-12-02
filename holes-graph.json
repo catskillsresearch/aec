@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T21:39:50Z",
+ "updated": "2026-12-02T21:48:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 40,
- "doneCount": 833,
+ "doneCount": 834,
  "counts": {
   "open": 11,
   "blocked": 49,
   "provisional": 24,
-  "done": 833,
+  "done": 834,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 11,
   "provisional": 14,
-  "done": 767,
+  "done": 768,
   "retired": 0
  },
  "legend": {
@@ -19351,6 +19351,31 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_top_of_order",
+   "label": "Lemma 8.3, cospan refactor 1: a scheme object at an eligible level above any presentation F(Jp), with a strong embedding F(Jp) -> top (pad the order Jp by lvlOrder rho)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83TopOrder.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: 'The host-order embedding identifies u with u_*': Y_H and the sample's Y both map strongly into F(J+W); Galois types are compared in a scheme object, so F(Jp) is placed at a level rho >= #Jp (Jp + lvlOrder rho has size rho; card_obj_eq; SMObject.ofModel).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, cospan refactor 1: a scheme object at an eligible level above any presentation F(Jp), with a strong embedding F(Jp) -> top (pad the order Jp by lvlOrder rho)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_83_tuple_match_of_piece_arrow",

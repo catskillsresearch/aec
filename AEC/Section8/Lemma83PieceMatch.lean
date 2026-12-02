@@ -6,6 +6,7 @@ public import AEC.Section8.Lemma83SampleLike
 public import AEC.Section8.Lemma83MarkValues
 public import AEC.Section8.Lemma83SampleData
 public import AEC.Section8.Lemma83Stage3L
+public import AEC.Section8.Lemma83TopOrder
 
 @[expose] public section
 

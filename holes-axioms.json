@@ -2801,6 +2801,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_top_of_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_tuple_match_of_piece_arrow": [
    "propext",
    "Classical.choice",
@@ -3593,7 +3598,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:39:49Z",
+ "generated": "2026-12-02T21:48:04Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -4157,6 +4162,7 @@
   "infra_83_tied_from_marked_retractions": "theorem",
   "infra_83_tied_from_retractions_tuple": "theorem",
   "infra_83_toA_arrow": "theorem",
+  "infra_83_top_of_order": "theorem",
   "infra_83_tuple_match_of_piece_arrow": "theorem",
   "infra_83_value_arrow": "theorem",
   "infra_83_value_object": "theorem",

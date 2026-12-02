@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T21:39:50Z  
-**`sorry` tokens in `AEC/`:** 40 · 11 open · 49 blocked · 833 done + 24 provisional · 0 retired · 917 nodes.
+**Updated:** 2026-12-02T21:48:04Z  
+**`sorry` tokens in `AEC/`:** 40 · 11 open · 49 blocked · 834 done + 24 provisional · 0 retired · 918 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -370,6 +370,19 @@ _None._
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -589,19 +602,6 @@ _None._
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
 | provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence` |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1001,6 +1001,7 @@ _None._
 | done | `infra_83_tied_from_marked_retractions` | infra | (7) in a marked sample pair: nu distinguished Cor 6.16 retraction indices whose images of a tuple d of N.Y lie in toA[A'] give tp(d/N.X) tied free over its restriction to A' |  |
 | done | `infra_83_tied_from_retractions_tuple` | infra | (7) for one tuple: if every retraction image r_i(d) of a tuple d of U lies in toA[A'], tp(d/A) is tied free over its restriction to A' (Lemma 6.11 mixed; no whole-object arrow) |  |
 | done | `infra_83_toA_arrow` | infra | toA as a scheme arrow: a template-side base X' identified with F(J0) by a strong tau-embedding psi and an order map e0 : J0 -> J into a ret-sample give SystemArrow toA : X' -> M.X with F(incl(toA x)) = F(emb)(F(e0)(psi x)) |  |
+| done | `infra_83_top_of_order` | infra | Lemma 8.3, cospan refactor 1: a scheme object at an eligible level above any presentation F(Jp), with a strong embedding F(Jp) -> top (pad the order Jp by lvlOrder rho) |  |
 | done | `infra_83_tuple_match_of_piece_arrow` | infra | For one tuple c (#c < nu), piece-arrow data into a marked sample pair N (piece Y_u over X' with preimage d of (b,c), h : Y_u -> N.Y over toA, marks to N.b∘tau, >= nu good Cor 6.16 indices) give the matched-tuple datum of isolation_of_matched_tuple: retained retractions, images in toA[X'], Galois type along toA, sample isolation |  |
 | done | `infra_83_type_colors` | infra | Lemma 8.3 proof: type colors of samples in an expanded language (thinning-closed, sub-tuple restriction, coherent extraction) |  |
 | done | `infra_83_type_hull_pieces` | infra | Lemma 8.3 proof: term hulls of tuples and the L-level template pieces read off coherent types |  |
