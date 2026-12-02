@@ -1642,5 +1642,29 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_615_realize_in_substrip": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Must redo the Lemma 6.14 colored-support argument of infra_615_realize_at_cut without the lvlOrder copy; saturation of E(S u V) for a dense substrip.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_615_gap_transfer_arbitrary": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Re-run the ~1000-line MTop tower with abstract substrips; end-cut cases; reindexing the order of the tower.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

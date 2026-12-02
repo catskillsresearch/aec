@@ -276,6 +276,53 @@ end Strip
 
 section Arbitrary
 
+/-- **One-substrip realization (arbitrary convex substrip).** Step of the paper's proof of
+Proposition 6.15 for an arbitrary strip: "`G(S ∪ V)` is a level object because `|V| = µ`" and every
+element of `G(S ∪ V)` is a term over positions of `S ∪ V`.  This is `infra_615_realize_at_cut` with the
+standard fiber `lvlOrder μ ↪o Jt` replaced by an arbitrary convex region `Vs` of size `μ` (which need
+not contain a well-ordered copy of `μ`): a bounded tuple of a strong `μ`-extension of `E(I)` lifts to
+`E(Jt)`, `I` embedded by `slotEmb`, every slot lying on one side of `Vs` (`color`). Proof: model
+saturation of `E(S ∪ Vs)` over a bounded support, Lemma 6.14 for the colored supports. -/
+theorem infra_615_realize_in_substrip
+    (P : SingleModelData K)
+    {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
+    {I : Type u} [LinearOrder I] [Nonempty I]
+    (hI : #I = μ)
+    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt]
+    (slotEmb : I ↪o Jt) (Vs : Set Jt) (hVc : IsConvexRegion Vs) (hVcard : #Vs = μ)
+    (color : I → ℕ)
+    (hltF : ∀ i, ∀ a ∈ Vs, slotEmb i < a ↔ color i = 0)
+    (hFlt : ∀ i, ∀ a ∈ Vs, a < slotEmb i ↔ color i = 1)
+    (hJcard : #Jt = μ)
+    {B : Model K.τ}
+    (incl : Language.Embedding K.τ (P.E.obj I).carrier B.carrier)
+    (hB : K.Mem B) (hstrong : K.Strong incl) (hcard : Model.card B = μ)
+    {α : Type u} (d : α → B.carrier) (hα : #α < μ) :
+    ∃ z : α → (P.E.obj Jt).carrier,
+      LiftsTuple P.E P.D hB incl μ slotEmb d z := by
+  sorry
+
+/-- **Proposition 6.15 for an arbitrary strip, at a cut of `J`.** `infra_615_gap_transfer` with the
+hypothesis "`W` contains a copy of the standard fibers `ℕ ×ₗ lvlOrder μ`" replaced by the paper's:
+`W` has size `µ` and countably many pairwise disjoint convex substrips `V n` of size `µ`.  The cut may
+be at an end (`A` any lower set).  Proof: the `ω`-tower of `infra_615_middle_exhaust` with each stage
+realized by `infra_615_realize_in_substrip` in the next substrip `V n`. -/
+theorem infra_615_gap_transfer_arbitrary (P : SingleModelData K)
+    {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
+    (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
+    (A : Set J) (hA : IsLowerSet A)
+    (W : Type u) [LinearOrder W] [Nonempty W] (hW : #W = μ) (V : ℕ → Set W)
+    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ) (hVd : Pairwise (Function.onFun Disjoint V)) :
+    ∃ emb : J ↪o GapSum J A W,
+      (∀ j (h : j ∈ A), emb j = Sum.inlₗ ⟨j, h⟩) ∧
+      (∀ j (h : j ∉ A), emb j = Sum.inrₗ (Sum.inrₗ ⟨j, h⟩)) ∧
+      ∀ (B : Model K.τ)
+        (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
+        K.Mem B → K.Strong f → Model.card B = μ →
+        ∃ g : Language.Embedding K.τ B.carrier (P.E.obj (GapSum J A W)).carrier,
+          K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
+  sorry
+
 /-- **Proposition 6.15 at the paper's strength** (`G = P.E`): insert into `J` an *arbitrary* fresh
 convex strip of size `µ` with countably many disjoint convex substrips, each of size `µ`, and call
 the result `A⁺ = P.E(J⁺)`.  No padding of the substrips is assumed: the paper's proof only uses that

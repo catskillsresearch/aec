@@ -1338,3 +1338,7 @@ Lean: `General.LevelClosure W T5` (data P of D, g, E + unboundedness of `General
 "Below we fix one AEC categorical unboundedly often." The tails of the 12 `general_*` statements lie inside the
 eligible subclass `T5` (`T ⊆ T5`): Section 7 preamble, "every larger auxiliary sufficiently closed level below is
 chosen in its unbounded refined subclass"; Theorem 8.6, "The output class retains the eligible-subclass hypothesis."
+
+## Cycle 103: pre-decomposition of Proposition 6.15 (arbitrary strip)
+
+Paper (aec.tex 2761): "Insert into J a fresh convex strip of size µ with countably many disjoint convex substrips, each of size µ, and denote the resulting object by A⁺. Then every same-level extension of A embeds into A⁺ over A."  The existing `infra_615_gap_transfer` needs the strip to contain the standard fibers `ℕ ×ₗ lvlOrder μ`; the paper's strip is arbitrary.  Stubs (FreshStripGeneral.lean): `infra_615_realize_in_substrip` (one substrip, no well-ordered copy) → `infra_615_gap_transfer_arbitrary` (ω-tower, any cut) → `fid_615_arbitrary_strip` → `general_proposition_6_15` (port of the same argument to `WorkingScheme`).
