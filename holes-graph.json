@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T15:35:49Z",
+ "updated": "2026-12-02T15:36:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 832,
+ "sorryCount": 40,
+ "doneCount": 833,
  "counts": {
   "open": 10,
-  "blocked": 52,
+  "blocked": 51,
   "provisional": 5,
-  "done": 832,
+  "done": 833,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 10,
-  "blocked": 15,
+  "blocked": 14,
   "provisional": 3,
-  "done": 758,
+  "done": 759,
   "retired": 0
  },
  "legend": {
@@ -43,13 +43,13 @@
  "statusChanges": [
   {
    "id": "infra_83_XH_F_pieces",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_83_XH_chart_functor",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_83_XH_colimit_data",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "nodes": [
@@ -10240,7 +10240,7 @@
    "label": "Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 6). Port of infra_83_pairMS2_X_F_pieces_c to X' (orderPieces83, orderPieces83Hom, infra_83_orderPieces_iso_limit).",
    "path": "main",
@@ -10257,7 +10257,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10322,7 +10321,7 @@
    "label": "Lemma 8.3: colimit data F_X'(I) = F(J'_I), natural in I, coordinates g_I : I embeds in J'_I, #J'_I <= |I^<omega| ls K",
    "section": 8,
    "file": "AEC/Section8/XSortPieces83.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "STUB (Dec 2, X_H redesign step 7). ColimitData83 for X' with coordinates the preimages of the Y-coordinates (a,0): port of infra_83_pairMS2_X_hull_natural_c / infra_83_pairMS2_X_hull_eq_FJ with infra_83_orderPieces_cocone_bij, infra_83_pairMS2_X_limit_of_cocone.",
    "path": "main",
@@ -10336,9 +10335,7 @@
    "deps": [
     "infra_83_XH_F_pieces"
    ],
-   "blockers": [
-    "infra_83_XH_F_pieces"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",

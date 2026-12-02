@@ -699,8 +699,7 @@ theorem infra_83_XH_chart_functor
 /-- **Stub 6 (`X' ≅ F ∘ H'` as piece functors).** The chart isomorphisms `ε'_k` form a natural
 bijective strong morphism `X' → orderPieces83 E H' h`, with bijective strong limit maps. -/
 theorem infra_83_XH_F_pieces (FX : EM83.FinPieces K)
-    (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
-    (ch : ∀ k, PieceChart P.E (FX.obj k) k) (hbij : ∀ k, Function.Bijective (ch k).ε)
+    (ch : ∀ k, PieceChart P.E (FX.obj k) k)
     (h : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → (ch k).H ↪o (ch l).H)
     (hid : ∀ k (p : (ch k).H), h (idEmb (α := Fin (k + 1))) p = p)
     (hcomp : ∀ {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (f : Fin (l + 1) ↪o Fin (m + 1))
@@ -711,7 +710,12 @@ theorem infra_83_XH_F_pieces (FX : EM83.FinPieces K)
       (∀ k x, η'.app k x = (ch k).ε x) ∧ (∀ k, Function.Bijective (η'.app k)) ∧
       ∀ (I : Type u) [LinearOrder I] [Nonempty I],
         Function.Bijective (η'.limMap I) ∧ K.Strong (η'.limMap I) := by
-  sorry
+  refine ⟨{ app := fun k => (ch k).ε
+            strong := fun k => strong_of_equiv K
+              (embeddingEquivOfSurjective (ch k).ε (ch k).bij.2) (FX.mem k)
+            natural := fun e => by ext x; exact hnat e x }, fun _ _ => rfl,
+    fun k => (ch k).bij, fun I _ _ => ⟨EM83.PiecesHom.limMap_bijective _ I (fun k => (ch k).bij.2),
+      EM83.PiecesHom.limMap_strong _ I⟩⟩
 
 /-- **Colimit data of a piece functor** (the shape of the `X`- and `Y`-sides of
 `infra_83_pairMS2_joint`): charts `ε_k : F_k ≅ F(H_k)`, a functor of chart orders `h`, and
