@@ -90,6 +90,7 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (J : Type u) [LinearOrder J] [Nonempty J],
         #J = μ →
         ∀ (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
@@ -113,6 +114,7 @@ Proposition 6.15, and the exhaustion is postcomposed back onto `A`. -/
 theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
         (incl : SystemArrow K S
           (W.asSystem (Tail.mem hT hμ) A)
@@ -137,6 +139,7 @@ recursion-closed at every `σ` below the level). Proof: `infra_617_tied_from_ret
 theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
         (A : W.Object μ (Tail.mem hT hμ)) (U : W.Object μ (Tail.mem hT hμ))
         (A' : W.Object ν (Tail.mem hT hν)) (U' : W.Object ν (Tail.mem hT hν))
@@ -184,6 +187,7 @@ theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
         (q : TupleOver K S W (Tail.mem hT hμ) A)
         {uIdx c0Idx c1Idx : Type u}
@@ -229,6 +233,7 @@ theorem general_proposition_7_3 {K : AbstractElementaryClass.{u}} {S : SystemSha
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
         (q : TupleOver K S W (Tail.mem hT hμ) A)
         {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
@@ -265,6 +270,7 @@ theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemSha
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
         (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
         (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
@@ -346,6 +352,7 @@ theorem general_lemma_7_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
         (f : SystemArrow K S (W.asSystem _ A) (W.asSystem _ B))
         (hf : W.permitted (X := A) (Y := B) f)
@@ -386,6 +393,7 @@ theorem general_proposition_7_8 {K : AbstractElementaryClass.{u}} {S : SystemSha
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
         (p : TupleOver K S W (Tail.mem hT hμ) X) (θ : Cardinal.{u}),
         (Finite p.idx → aleph0 ≤ θ → θ < μ →
@@ -436,6 +444,7 @@ theorem general_theorem_7_9 {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
         (p : TupleOver K S W (Tail.mem hT hμ) X),
         (Finite p.idx →
@@ -508,6 +517,7 @@ proved; cycle 80: tail closed at `infra_75_wide P ℵ₀`) reduces it to
 theorem general_lemma_7_11 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
         (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
         (C : General.TiedListWitnessingChain L),
@@ -543,6 +553,7 @@ of common objects in `Lemma712Common.lean` (`infra_712u_common_short` for `|δ| 
 theorem general_lemma_7_12 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ)),
         (∀ (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
           #L.δ ≤ μ → General.ProductIndependentTied L →
@@ -576,6 +587,7 @@ theorem general_theorem_7_13 {K : AbstractElementaryClass.{u}} {S : SystemShape.
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
         (L : TupleList W (Tail.mem hT hμ) X) [LinearOrder L.δ] [L.FiniteEach]
         [WellFoundedLT L.δ],

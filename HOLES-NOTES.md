@@ -1333,3 +1333,8 @@ Lean: `General.LevelClosure W T5` (data P of D, g, E + unboundedness of `General
 `general_levelClosure` takes `hT5 : EligibleSubclass W.eligible T5` (Section5/EligibleSubclass.lean) and
 `[CategoricalUnbounded K]` (Prop 4.2's hypothesis); the tower argument is `infra_78_closedTowerT_sup_mem`
 (ClosureLevelT.lean), proved. All 12 `general_*` statements carry `T5`, `hT5`, and 7.8/7.9/7.13 take `Cl : LevelClosure W T5`.
+
+**Standing hypotheses of the general port (paper, settled).** `[CategoricalUnbounded K]`: Remark 2.4 (aec.tex ~878):
+"Below we fix one AEC categorical unboundedly often." The tails of the 12 `general_*` statements lie inside the
+eligible subclass `T5` (`T ⊆ T5`): Section 7 preamble, "every larger auxiliary sufficiently closed level below is
+chosen in its unbounded refined subclass"; Theorem 8.6, "The output class retains the eligible-subclass hypothesis."
