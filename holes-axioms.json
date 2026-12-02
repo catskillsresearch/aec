@@ -413,7 +413,7 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_615_strip_transfer": [
+  "infra_615_gap_transfer": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -1905,6 +1905,11 @@
    "Quot.sound"
   ],
   "infra_83_embed_of_tower": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_exists_gap": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3500,7 +3505,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T20:22:23Z",
+ "generated": "2026-12-02T20:38:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3583,7 +3588,7 @@
   "infra_612_tied_symm_core": "theorem",
   "infra_612_tied_symm_level_joints": "theorem",
   "infra_613_freeFrom_trans": "theorem",
-  "infra_615_strip_transfer": "theorem",
+  "infra_615_gap_transfer": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",
   "infra_69_chart_iso": "theorem",
@@ -3883,6 +3888,7 @@
   "infra_83_eligible_list_data": "theorem",
   "infra_83_embed_of_lists": "theorem",
   "infra_83_embed_of_tower": "theorem",
+  "infra_83_exists_gap": "theorem",
   "infra_83_expansion_transport": "theorem",
   "infra_83_finPieces_pieces": "theorem",
   "infra_83_finite_support": "theorem",

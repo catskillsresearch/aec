@@ -102,6 +102,10 @@ structure SampleData83 (P : SingleModelData K)
   /-- The strip carries an increasing copy of `J` (the increasing distinguished `W`-sequence). -/
   W_seq : J ↪o Jp
   W_seq_mem : ∀ j, W_seq j ∈ W
+  /-- The strip sits in a genuine gap of `J` (paper: "Insert into `J` a fresh convex strip"): a cut
+  `(A, Aᶜ)` of `J`, `A` without maximum and `Aᶜ` without minimum, with `emb[A] < W < emb[Aᶜ]`. -/
+  W_gap : ∃ A : Set J, OrderSat83.IsGap A ∧
+    ∀ y ∈ W, (∀ a ∈ A, emb a < y) ∧ ∀ b, b ∉ A → y < emb b
   /-- The base order `Z` of the `Y`-chart (`Y_H ≃ F(Z_H)`) and the identification `ι : F(Z) ≅ M.Y`. -/
   Z : Type u
   [ordZ : LinearOrder Z]
@@ -151,7 +155,7 @@ theorem G_eval (sd : SampleData83 P Pr c q lam) (i : sd.R.index)
 
 /-- The saturation demand of the sample in the form of `StripSat83`. -/
 theorem stripSat (sd : SampleData83 P Pr c q lam) : StripSat83 lam sd.emb :=
-  ⟨sd.J_sat, sd.W, sd.W_convex, sd.W_cover, sd.W_disj, sd.W_sat, sd.W_seq, sd.W_seq_mem⟩
+  ⟨sd.J_sat, sd.W, sd.W_convex, sd.W_cover, sd.W_disj, sd.W_sat, ⟨sd.W_seq, sd.W_seq_mem⟩, sd.W_gap⟩
 
 /-- The sample's `X`-copy identification is bijective. -/
 theorem eX_bij (sd : SampleData83 P Pr c q lam) : Function.Bijective sd.eX := by
@@ -208,9 +212,9 @@ theorem infra_83_stage0_sample (P : SingleModelData K)
     Nonempty (SampleData83 P Pr c q lam) := by
   obtain ⟨S, hhom, hlt, hwf, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, ⟨Z, iZ, nZ, ιY, hcY, hcltY, hlabY⟩, ⟨hcL, hcltL, hrepL, hlabL, -⟩, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, hWq⟩⟩ := hR
+    a10, a11, a12, a13, a14, ⟨Z, iZ, nZ, ιY, hcY, hcltY, hlabY⟩, ⟨hcL, hcltL, hrepL, hlabL, -⟩, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, ⟨hWq, hWg⟩⟩⟩ := hR
   exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt hwf N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
-    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec Z iZ nZ ιY hcY hcltY hlabY hcL hcltL hrepL hlabL⟩
+    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec hWg Z iZ nZ ιY hcY hcltY hlabY hcL hcltL hrepL hlabL⟩
 
 /-- **Sub-plan (3e): the `Y`-chart of the sample lies in `F[M.Y]`** (Lemma 8.3: `Y_H ≃ F(Z_H)`,
 `F(Z_H) ⊆ L_H = F(J_H + W_H)`, with `Y` the copy of the marked pair's upper object inside

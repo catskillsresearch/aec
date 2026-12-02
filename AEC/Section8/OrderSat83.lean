@@ -30,6 +30,11 @@ def OrderSaturated (κ : Cardinal.{u}) (J : Type u) [LinearOrder J] : Prop :=
   ∀ A B : Set J, #A < κ → #B < κ → (∀ a ∈ A, ∀ b ∈ B, a < b) →
     ∃ x, (∀ a ∈ A, a < x) ∧ ∀ b ∈ B, x < b
 
+/-- Saturation is monotone in the cardinal. -/
+theorem OrderSaturated.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J : Type u} [LinearOrder J]
+    (h : OrderSaturated κ' J) : OrderSaturated κ J :=
+  fun A B hA hB hAB => h A B (hA.trans_le hle) (hB.trans_le hle) hAB
+
 /-- **Extension through order saturation.**  If `J` is `κ`-order-saturated (`κ` infinite) and
 `H` is a well-order of size `< κ`, every order embedding of a subset of `H` into `J` extends
 to an order embedding of all of `H`: the recursion along `H` realizes, at each new position,
@@ -525,6 +530,50 @@ theorem extend_orderEmbedding_linear {κ : Cardinal.{u}} {J H : Type u} [LinearO
     ∃ g : H ↪o J, ∀ d : D, g d = f d := by
   obtain ⟨g, hg, hgf⟩ := extend_strictMono_linear hJ hH D f f.strictMono
   exact ⟨OrderEmbedding.ofStrictMono g hg, hgf⟩
+
+/-- **A genuine gap** `(A, Aᶜ)` of `J` (a Dedekind cut with neither a greatest element on the left nor
+a least element on the right): `A` is a nonempty lower set with no maximum and nonempty complement
+with no minimum.  Lemma 8.3 inserts the fresh convex strip at such a cut, so that the strip is
+adjacent to no element of `J`. -/
+def IsGap {J : Type u} [LinearOrder J] (A : Set J) : Prop :=
+  IsLowerSet A ∧ A.Nonempty ∧ Aᶜ.Nonempty ∧ (∀ a ∈ A, ∃ a' ∈ A, a < a') ∧
+    ∀ b ∈ Aᶜ, ∃ b' ∈ Aᶜ, b' < b
+
+/-- **A `κ`-order-saturated order with `ℵ₀ < κ` has a genuine gap.**  Take an increasing
+`ω`-sequence `a₀ < a₁ < …` (each step is a one-sided cut over a single point, realized by
+saturation); put `A` = the lower set it generates.  `A` has no maximum since the sequence increases;
+the cut `({aₙ}, ∅)` has size `ℵ₀ < κ` and is realized, so `Aᶜ` is nonempty; and for `b ∉ A` the cut
+`({aₙ}, {b})` is realized by some `x` with `aₙ < x < b` for all `n`, which is again outside `A`, so
+`Aᶜ` has no minimum.  No hypothesis beyond saturation is used. -/
+theorem infra_83_exists_gap {κ : Cardinal.{u}} (hκ : aleph0 < κ) {J : Type u} [LinearOrder J]
+    [Nonempty J] (hJ : OrderSaturated κ J) : ∃ A : Set J, IsGap A := by
+  have hsmall : ∀ S : Set J, #S ≤ aleph0 → #S < κ := fun S hS => hS.trans_lt hκ
+  have hstep : ∀ x : J, ∃ y : J, x < y := fun x => by
+    obtain ⟨y, hy, -⟩ := hJ {x} ∅ (by simpa using one_lt_aleph0.trans hκ) (by simpa using aleph0_pos.trans hκ)
+      (by simp)
+    exact ⟨y, hy x rfl⟩
+  choose nxt hnxt using hstep
+  let a : ℕ → J := fun n => Nat.rec (Classical.arbitrary J) (fun _ x => nxt x) n
+  have ha : ∀ n, a n < a (n + 1) := fun n => hnxt (a n)
+  have hmono : StrictMono a := strictMono_nat_of_lt_succ ha
+  have hrange : #(Set.range a) ≤ aleph0 := by
+    simpa using Cardinal.mk_range_le_lift (f := a)
+  set A : Set J := {x | ∃ n, x ≤ a n} with hA
+  have hAout : ∀ x, x ∉ A ↔ ∀ n, a n < x := fun x => by
+    simp only [hA, Set.mem_ofPred_eq, not_exists, not_le]
+  refine ⟨A, ?_, ⟨a 0, 0, le_rfl⟩, ?_, ?_, ?_⟩
+  · intro x y hxy ⟨n, hy⟩
+    exact ⟨n, hxy.trans hy⟩
+  · obtain ⟨y, hy, -⟩ := hJ (Set.range a) ∅ (hsmall _ hrange) (by simpa using aleph0_pos.trans hκ)
+      (by simp)
+    exact ⟨y, (hAout y).2 fun n => hy _ ⟨n, rfl⟩⟩
+  · rintro x ⟨n, hn⟩
+    exact ⟨a (n + 1), ⟨n + 1, le_rfl⟩, hn.trans_lt (ha n)⟩
+  · intro b hb
+    have hb' := (hAout b).1 hb
+    obtain ⟨x, hx1, hx2⟩ := hJ (Set.range a) {b} (hsmall _ hrange) (by simpa using one_lt_aleph0.trans hκ)
+      (by rintro _ ⟨n, rfl⟩ _ rfl; exact hb' n)
+    exact ⟨x, (hAout x).2 fun n => hx1 _ ⟨n, rfl⟩, hx2 b rfl⟩
 
 end OrderSat83
 end AEC

@@ -767,18 +767,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_615_strip_transfer": {
-  "score": 30,
-  "tier": "T3",
-  "tierName": "moderate",
-  "reason": "Filled: transport of the existing exhaustion along an order embedding; one lemma plus a strict-mono case analysis.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_stripSum_saturated": {
   "score": 25,
   "tier": "T2",
@@ -1144,6 +1132,30 @@
   "tier": "T2",
   "tierName": "easy",
   "reason": "valN s p and valNL s (iota p) are the match of the same hull element (yHull of eta of xPt, versus lPt of iota p, equal by injectivity of epsilon_L); skeleton injectivity gives kapL = emb kap (about 40 lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_615_gap_transfer": {
+  "score": 30,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Filled: transport of the existing exhaustion along an order embedding; one lemma plus a strict-mono case analysis.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_exists_gap": {
+  "score": 25,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Increasing omega-sequence by recursion, lower hull, two saturation applications.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

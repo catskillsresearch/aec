@@ -10,9 +10,10 @@ public import AEC.Section8.Lemma83Samples
 /-!
 # Lemma 8.3: order saturation of the enlargement `J + W`
 
-The sample of Lemma 8.3 lives on `L = F(J + W)`: the strip `W` is inserted into `J` at a cut.  The
-sample orders must be `κ`-order-saturated.  Here the enlargement `J_{≤c} + W + J_{>c}` is shown
-`κ`-saturated whenever `J` and `W` are.
+The sample of Lemma 8.3 lives on `L = F(J + W)`: the strip `W` is inserted into `J` at a genuine gap
+`(A, Aᶜ)` (paper: "Insert into `J` a fresh convex strip"; a gap exists in a `κ`-order-saturated `J`,
+`ℵ₀ < κ`, by `OrderSat83.infra_83_exists_gap`).  The sample orders must be `κ`-order-saturated.  Here the
+enlargement `A + W + Aᶜ` is shown `κ`-saturated whenever `J` and `W` are.
 -/
 
 universe u
@@ -124,28 +125,28 @@ theorem infra_83_stripSum_saturated {κ : Cardinal.{u}}
 end
 
 /-- **Saturation of the enlargement `J + W`** (Lemma 8.3, the sample order `J + W`): if `J` and the
-strip `W` are `κ`-order-saturated, so is `J_{≤c} + W + J_{>c}` for every cut `c`. -/
+strip `W` are `κ`-order-saturated, so is `A + W + Aᶜ` for every cut `(A, Aᶜ)` (lower set `A`). -/
 theorem infra_83_stripSum_of_saturated {κ : Cardinal.{u}} {J W : Type u} [LinearOrder J]
     [LinearOrder W] (hJ : OrderSat83.OrderSaturated κ J) (hW : OrderSat83.OrderSaturated κ W)
-    (c : J) : OrderSat83.OrderSaturated κ (StripSum J c W) := by
+    {A : Set J} (hA : IsLowerSet A) : OrderSat83.OrderSaturated κ (GapSum J A W) := by
   refine infra_83_stripSum_saturated ?_ ?_ hW
-  · intro A B hA hB hBne hAB
+  · intro S B hS hB hBne hSB
     obtain ⟨b0, hb0⟩ := hBne
-    obtain ⟨x, hxA, hxB⟩ := hJ (Subtype.val '' A) (Subtype.val '' B)
-      ((Cardinal.mk_image_le).trans_lt hA) ((Cardinal.mk_image_le).trans_lt hB)
+    obtain ⟨x, hxA, hxB⟩ := hJ (Subtype.val '' S) (Subtype.val '' B)
+      ((Cardinal.mk_image_le).trans_lt hS) ((Cardinal.mk_image_le).trans_lt hB)
       (by
         rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
-        exact hAB a ha b hb)
-    have hxc : x ≤ c := (hxB _ ⟨b0, hb0, rfl⟩).le.trans b0.2
+        exact hSB a ha b hb)
+    have hxc : x ∈ A := hA (hxB _ ⟨b0, hb0, rfl⟩).le b0.2
     exact ⟨⟨x, hxc⟩, fun a ha => hxA _ ⟨a, ha, rfl⟩, fun b hb => hxB _ ⟨b, hb, rfl⟩⟩
-  · intro A B hA hB hAne hAB
-    obtain ⟨a0, ha0⟩ := hAne
-    obtain ⟨x, hxA, hxB⟩ := hJ (Subtype.val '' A) (Subtype.val '' B)
-      ((Cardinal.mk_image_le).trans_lt hA) ((Cardinal.mk_image_le).trans_lt hB)
+  · intro S B hS hB hSne hSB
+    obtain ⟨a0, ha0⟩ := hSne
+    obtain ⟨x, hxA, hxB⟩ := hJ (Subtype.val '' S) (Subtype.val '' B)
+      ((Cardinal.mk_image_le).trans_lt hS) ((Cardinal.mk_image_le).trans_lt hB)
       (by
         rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
-        exact hAB a ha b hb)
-    have hxc : c < x := a0.2.trans (hxA _ ⟨a0, ha0, rfl⟩)
+        exact hSB a ha b hb)
+    have hxc : x ∉ A := fun hx => a0.2 (hA (hxA _ ⟨a0, ha0, rfl⟩).le hx)
     exact ⟨⟨x, hxc⟩, fun a ha => hxA _ ⟨a, ha, rfl⟩, fun b hb => hxB _ ⟨b, hb, rfl⟩⟩
 
 /-- Order saturation transfers along an order isomorphism. -/
@@ -169,13 +170,21 @@ respective sample orders"): the base order `J` and the strip `W = J⁺ ∖ J` of
 `J⁺ = J + W` are `κ`-order-saturated, where `W` is the convex complement of `emb[J]`, and the strip
 carries an increasing copy `w : J ↪o J⁺` of `J` (Lemma 8.3: "take a long ordinal-indexed sequence
 bundling an increasing sequence in each order sort"; the sorts are `J`, `Z` and `W`, so `W` must
-contain increasing sequences indexed like those of `J`). -/
+contain increasing sequences indexed like those of `J`). The strip sits in a genuine gap of `J`
+(paper: "Insert into `J` a fresh convex strip"): there is a cut `(A, Aᶜ)` of `J`, `A` with no
+maximum and `Aᶜ` with no minimum, with `emb[A] < W < emb[Aᶜ]`. -/
 def StripSat83 (κ : Cardinal.{u}) {J Jp : Type u} [LinearOrder J] [LinearOrder Jp]
     (emb : J ↪o Jp) : Prop :=
   OrderSat83.OrderSaturated κ J ∧ ∃ W : Set Jp, IsConvexRegion W ∧
     (∀ y, y ∈ Set.range emb ∨ y ∈ W) ∧ Disjoint (Set.range emb) W ∧
-    OrderSat83.OrderSaturated κ W ∧ ∃ w : J ↪o Jp, ∀ j, w j ∈ W
+    OrderSat83.OrderSaturated κ W ∧ (∃ w : J ↪o Jp, ∀ j, w j ∈ W) ∧
+    ∃ A : Set J, OrderSat83.IsGap A ∧ ∀ y ∈ W, (∀ a ∈ A, emb a < y) ∧ ∀ b, b ∉ A → y < emb b
 
+
+theorem StripSat83.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J Jp : Type u} [LinearOrder J]
+    [LinearOrder Jp] {emb : J ↪o Jp} (h : StripSat83 κ' emb) : StripSat83 κ emb := by
+  obtain ⟨hJ, W, hW, hcov, hdisj, hsat, hw⟩ := h
+  exact ⟨hJ.mono hle, W, hW, hcov, hdisj, hsat.mono hle, hw⟩
 
 section Strip
 
@@ -286,16 +295,16 @@ end Strip
 
 section Sample
 
-/-- The strip inside the enlargement `J_{≤c} + W + J_{>c}`. -/
-def stripMid (J : Type u) [LinearOrder J] (c : J) (W : Type u) [LinearOrder W] :
-    W → StripSum J c W := fun w => Sum.inrₗ (Sum.inlₗ w)
+/-- The strip inside the enlargement `A + W + Aᶜ`. -/
+def stripMid (J : Type u) [LinearOrder J] (A : Set J) (W : Type u) [LinearOrder W] :
+    W → GapSum J A W := fun w => Sum.inrₗ (Sum.inlₗ w)
 
-theorem stripMid_injective (J : Type u) [LinearOrder J] (c : J) (W : Type u) [LinearOrder W] :
-    Function.Injective (stripMid J c W) := fun a b h => by
+theorem stripMid_injective (J : Type u) [LinearOrder J] (A : Set J) (W : Type u) [LinearOrder W] :
+    Function.Injective (stripMid J A W) := fun a b h => by
   simpa [stripMid] using h
 
-theorem stripMid_convex (J : Type u) [LinearOrder J] (c : J) (W : Type u) [LinearOrder W]
-    {S : Set W} (hS : IsConvexRegion S) : IsConvexRegion (stripMid J c W '' S) := by
+theorem stripMid_convex (J : Type u) [LinearOrder J] (A : Set J) (W : Type u) [LinearOrder W]
+    {S : Set W} (hS : IsConvexRegion S) : IsConvexRegion (stripMid J A W '' S) := by
   rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ z hxz hzy
   rcases stripSum_cases z with ⟨l, rfl⟩ | ⟨w, rfl⟩ | ⟨r, rfl⟩
   · exact absurd hxz Sum.Lex.not_inr_le_inl
@@ -304,26 +313,27 @@ theorem stripMid_convex (J : Type u) [LinearOrder J] (c : J) (W : Type u) [Linea
     · exact (Sum.Lex.inl_le_inl_iff).mp ((Sum.Lex.inr_le_inr_iff).mp hzy)
   · exact absurd ((Sum.Lex.inr_le_inr_iff).mp hzy) Sum.Lex.not_inr_le_inl
 
-theorem stripSum_card {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (J : Type u) [LinearOrder J] (c : J)
-    (hJ : #J = μ) (W : Type u) [LinearOrder W] (hW : #W = μ) : #(StripSum J c W) = μ := by
+theorem stripSum_card {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (J : Type u) [LinearOrder J] (A : Set J)
+    (hJ : #J = μ) (W : Type u) [LinearOrder W] (hW : #W = μ) : #(GapSum J A W) = μ := by
   apply le_antisymm
-  · show #(CutLeft J c ⊕ (W ⊕ CutRight J c)) ≤ μ
+  · show #(GapLeft J A ⊕ (W ⊕ GapRight J A)) ≤ μ
     rw [Cardinal.mk_sum, Cardinal.mk_sum]
     simp only [Cardinal.lift_id]
-    have hL : #(CutLeft J c) ≤ μ := hJ ▸ Cardinal.mk_subtype_le _
-    have hR : #(CutRight J c) ≤ μ := hJ ▸ Cardinal.mk_subtype_le _
+    have hL : #(GapLeft J A) ≤ μ := hJ ▸ Cardinal.mk_subtype_le _
+    have hR : #(GapRight J A) ≤ μ := hJ ▸ Cardinal.mk_subtype_le _
     calc _ ≤ μ + (μ + μ) := by gcongr; exact hW.le
       _ = μ := by rw [add_eq_self hμ, add_eq_self hμ]
-  · exact hW ▸ Cardinal.mk_le_of_injective (stripMid_injective J c W)
+  · exact hW ▸ Cardinal.mk_le_of_injective (stripMid_injective J A W)
 
 /-- **The saturated sample of Lemma 8.3** (`infra_83_samples_strip` with a prescribed saturated
 strip): over a `κ`-saturated `J` of the level size, a marked pair whose extension embeds strongly,
-over the base, into `P.E(J_{≤c} + W + J_{>c})`, where `W` is the padded dense saturated strip of
-`infra_83_saturated_strip` (Proposition 6.15 in its presentation-invariant form).  The enlarged
-order is `κ`-order-saturated, as is `W`. -/
+over the base, into `P.E(A + W + Aᶜ)`, where `(A, Aᶜ)` is a genuine gap of `J` (`OrderSat83.infra_83_exists_gap`,
+from the saturation of `J`; paper: "Insert into `J` a fresh convex strip") and `W` is the padded dense
+saturated strip of `infra_83_saturated_strip` (Proposition 6.15 in its presentation-invariant form).
+The enlarged order is `κ`-order-saturated, as is `W`. -/
 theorem infra_83_samples_saturated_strip (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {κ μ : Cardinal.{u}}
-    (hκ : ℵ₀ ≤ κ) (hκμ : κ < μ) (hμ : μ ∈ infra_78_closedTail P ∩ infra_615_closed P)
+    (hκ : ℵ₀ < κ) (hκμ : κ < μ) (hμ : μ ∈ infra_78_closedTail P ∩ infra_615_closed P)
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
     (hsat : OrderSat83.OrderSaturated κ J)
     (W : Type u) [LinearOrder W] [Nonempty W] (hWsat : OrderSat83.OrderSaturated κ W)
@@ -338,16 +348,17 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
         (∀ (Z : Type u) [LinearOrder Z] [Nonempty Z], #Z = μ →
           Nonempty ((P.E.obj Z).carrier ≃[K.τ]
             ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier)) ∧
-        ∃ (c : J) (W : Type u) (_ : LinearOrder W) (_ : Nonempty W)
-          (emb : J ↪o StripSum J c W),
+        ∃ (A : Set J) (W : Type u) (_ : LinearOrder W) (_ : Nonempty W)
+          (emb : J ↪o GapSum J A W),
+          OrderSat83.IsGap A ∧
           OrderSat83.OrderSaturated κ W ∧ DenselyOrdered W ∧ #W = μ ∧
           (∃ S : Set W, #S = μ ∧ S.WellFoundedOn (· < ·)) ∧
-          OrderSat83.OrderSaturated κ (StripSum J c W) ∧ #(StripSum J c W) = μ ∧
+          OrderSat83.OrderSaturated κ (GapSum J A W) ∧ #(GapSum J A W) = μ ∧
           (∃ (V : ℕ → Set W), (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ) ∧
             Pairwise (Function.onFun Disjoint V)) ∧
           StripSat83 κ emb ∧
           ∃ F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
-              (P.E.obj (StripSum J c W)).carrier,
+              (P.E.obj (GapSum J A W)).carrier,
             K.Strong F ∧ ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x := by
   classical
   have htail := infra_79_tail P
@@ -364,34 +375,43 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
   let φ := SMObject.ofModelEquiv (P.E.obj J) (P.hE J) hcJ
   have hsX : K.Strong φ.toEmbedding := strong_of_equiv K φ (P.hE J)
   have hcY : Model.card ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit) = μ := SMObject.card Y
-  obtain ⟨c, r, hcr, emb, hembl, hembr, hemb⟩ := infra_615_strip_transfer P hμ.2 J hJ W ι
+  obtain ⟨A, hAgap⟩ := OrderSat83.infra_83_exists_gap hκ hsat
+  obtain ⟨hAl, hAn, hBn, hAmax, hBmin⟩ := hAgap
+  obtain ⟨emb, hembl, hembr, hemb⟩ := infra_615_gap_transfer P hμ.2 J hJ A hAl hAn hBn W ι
   obtain ⟨F, hF, hFi⟩ := hemb _ ((M.incl.onVertex PUnit.unit).comp φ.toEmbedding)
     ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
     (K.strong_trans _ _ hsX (M.incl.onVertex_strong PUnit.unit)) hcY
   have hSS : StripSat83 κ emb := by
-    refine ⟨hsat, Set.range (stripMid J c W), ?_, fun y => ?_, ?_, ?_⟩
+    refine ⟨hsat, Set.range (stripMid J A W), ?_, fun y => ?_, ?_, ?_⟩
     · rw [← Set.image_univ]
-      exact stripMid_convex J c W (fun _ _ _ _ _ _ _ => Set.mem_univ _)
+      exact stripMid_convex J A W (fun _ _ _ _ _ _ _ => Set.mem_univ _)
     · rcases stripSum_cases y with ⟨l, rfl⟩ | ⟨w, rfl⟩ | ⟨r, rfl⟩
       · exact Or.inl ⟨l.1, hembl l.1 l.2⟩
       · exact Or.inr ⟨w, rfl⟩
       · exact Or.inl ⟨r.1, hembr r.1 r.2⟩
     · rw [Set.disjoint_left]
       rintro _ ⟨j, rfl⟩ ⟨w, hw⟩
-      by_cases hj : j ≤ c
+      by_cases hj : j ∈ A
       · rw [hembl j hj] at hw
         simp [stripMid] at hw
-      · rw [hembr j (not_le.1 hj)] at hw
+      · rw [hembr j hj] at hw
         simp [stripMid] at hw
-    · refine ⟨OrderSat83_of_orderIso (StrictMono.orderIso (stripMid J c W)
-        (fun a b h => (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr h))) hWsat, ?_⟩
-      refine ⟨OrderEmbedding.ofStrictMono (fun j => stripMid J c W (eJW j)) (fun a b h => ?_),
-        fun j => ⟨eJW j, rfl⟩⟩
-      exact (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr (eJW.strictMono h))
+    · refine ⟨OrderSat83_of_orderIso (StrictMono.orderIso (stripMid J A W)
+        (fun a b h => (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr h))) hWsat, ?_, ?_⟩
+      · refine ⟨OrderEmbedding.ofStrictMono (fun j => stripMid J A W (eJW j)) (fun a b h => ?_),
+          fun j => ⟨eJW j, rfl⟩⟩
+        exact (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr (eJW.strictMono h))
+      · refine ⟨A, ⟨hAl, hAn, hBn, hAmax, hBmin⟩, ?_⟩
+        rintro _ ⟨w, rfl⟩
+        refine ⟨fun a ha => ?_, fun b hb => ?_⟩
+        · rw [hembl a ha]
+          exact Sum.Lex.inl_lt_inr _ _
+        · rw [hembr b hb]
+          exact (Sum.Lex.inr_lt_inr_iff).mpr (Sum.Lex.inl_lt_inr _ _)
   refine ⟨M, rfl, φ.toEmbedding, φ.bijective, hsX, fun Z _ _ hZ => ?_,
-    c, W, inferInstance, inferInstance, emb, hWsat, hWd, hWc, hWp,
-    infra_83_stripSum_of_saturated hsat hWsat c,
-    stripSum_card (hκ.trans hκμ.le) J c hJ W hWc, ⟨V, hV, hVd⟩, hSS, F, hF, hFi⟩
+    A, W, inferInstance, inferInstance, emb, ⟨hAl, hAn, hBn, hAmax, hBmin⟩, hWsat, hWd, hWc, hWp,
+    infra_83_stripSum_of_saturated hsat hWsat hAl,
+    stripSum_card (hκ.le.trans hκμ.le) J A hJ W hWc, ⟨V, hV, hVd⟩, hSS, F, hF, hFi⟩
   have hcat' := SingleModelData.categorical (P := P) hμe
   exact hcat'.unique_model (P.E.obj Z) _ (P.hE Z) ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
     (SingleModelData.card_obj_eq hμe Z hZ) hcY
@@ -439,26 +459,34 @@ theorem infra_83_large_saturated_samples (P : SingleModelData K)
               (P.E.obj Jplus).carrier,
             K.Strong F ∧ (∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
             StripSat83 κ emb := by
+  -- the saturation used is `max κ ℵ₁ ≥ ℵ₁`, so that a genuine gap of `J` exists (`infra_83_exists_gap`)
+  set κ₁ : Cardinal.{u} := max κ (Order.succ ℵ₀) with hκ₁
+  have hκκ₁ : κ ≤ κ₁ := le_max_left _ _
+  have hκ₁0 : ℵ₀ < κ₁ := (Order.lt_succ_of_not_isMax (not_isMax ℵ₀)).trans_le (le_max_right _ _)
   obtain ⟨hle, h1, h2⟩ := infra_78_closedTower_sup_mem P (max θ (Order.succ κ))
   set μ := ⨆ n, infra_78_closedTower P (max θ (Order.succ κ)) n
   have hκμ : κ < μ :=
     (Order.lt_succ_of_not_isMax (not_isMax κ)).trans_le ((le_max_right _ _).trans hle)
+  have hsl : μ.IsStrongLimit := h1.1.1.working.strongLimit
+  have hκ₁μ : κ₁ < μ :=
+    max_lt hκμ (hsl.isSuccLimit.succ_lt ((hκ.trans_lt hκμ)))
   obtain ⟨J, _, hne, hsat, hdense, hJ, hS, ι, V, hV, hVd, hVι⟩ :=
-    infra_83_saturated_strip hκ h1.1.1.working.strongLimit hκμ
-  obtain ⟨M, hMμ, eX, hb, hs, hZ, c, W, _, _, emb, -, -, hWc, -, -, hJpc, ⟨V, hV, hVd⟩, hSS, F, hF,
-    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ hκμ ⟨h1, h2⟩ J hJ hsat J hsat hdense hJ hS ι V hV hVd hVι
+    infra_83_saturated_strip hκ₁0.le hsl hκ₁μ
+  obtain ⟨M, hMμ, eX, hb, hs, hZ, A, W, _, _, emb, -, -, -, hWc, -, -, hJpc, ⟨V, hV, hVd⟩, hSS, F, hF,
+    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ₁0 hκ₁μ ⟨h1, h2⟩ J hJ hsat J hsat hdense hJ hS ι V hV hVd hVι
       (OrderIso.refl J).toOrderEmbedding
-  refine ⟨μ, (le_max_left _ _).trans hle, hκμ, ⟨h1, h2⟩, J, inferInstance, hne, hsat, hdense, hJ,
-    hS, M, hMμ, eX, hb, hs, hZ, StripSum J c W, inferInstance, inferInstance, emb,
-    stripMid J c W '' Set.univ, fun n => stripMid J c W '' V n, hJpc,
-    stripMid_convex J c W (fun _ _ _ _ _ _ _ => Set.mem_univ _), ?_, fun n => ⟨?_, ?_, ?_⟩, ?_,
-    F, hF, hFi, hSS⟩
-  · rw [Cardinal.mk_image_eq (stripMid_injective J c W), Cardinal.mk_univ]; exact hWc
-  · exact stripMid_convex J c W (hV n).1
-  · rw [Cardinal.mk_image_eq (stripMid_injective J c W)]; exact (hV n).2
+  refine ⟨μ, (le_max_left _ _).trans hle, hκμ, ⟨h1, h2⟩, J, inferInstance, hne,
+    hsat.mono hκκ₁, hdense, hJ,
+    hS, M, hMμ, eX, hb, hs, hZ, GapSum J A W, inferInstance, inferInstance, emb,
+    stripMid J A W '' Set.univ, fun n => stripMid J A W '' V n, hJpc,
+    stripMid_convex J A W (fun _ _ _ _ _ _ _ => Set.mem_univ _), ?_, fun n => ⟨?_, ?_, ?_⟩, ?_,
+    F, hF, hFi, hSS.mono hκκ₁⟩
+  · rw [Cardinal.mk_image_eq (stripMid_injective J A W), Cardinal.mk_univ]; exact hWc
+  · exact stripMid_convex J A W (hV n).1
+  · rw [Cardinal.mk_image_eq (stripMid_injective J A W)]; exact (hV n).2
   · exact Set.image_mono (Set.subset_univ _)
   · intro m n hmn
-    exact Set.disjoint_image_iff (stripMid_injective J c W) |>.mpr (hVd hmn)
+    exact Set.disjoint_image_iff (stripMid_injective J A W) |>.mpr (hVd hmn)
 
 end Sample
 

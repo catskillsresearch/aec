@@ -170,7 +170,7 @@ theorem infra_83_pairMS_coherent_colors (P : SingleModelData K)
   obtain ⟨μ, hθ, -, -, J, i1, i2, -, hJ, -, M, -, eX, -, -, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, -, -, s₀, hcl, hred, hX, hchX, -, -, -, -, hlabX, -, -, -, -, hss⟩ :=
     infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
-  obtain ⟨-, -, -, -, -, -, w, -⟩ := hss
+  obtain ⟨-, -, -, -, -, -, ⟨w, -⟩, -⟩ := hss
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
       (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _

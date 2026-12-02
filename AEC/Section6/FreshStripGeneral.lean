@@ -21,13 +21,68 @@ namespace AEC
 
 variable {K : AbstractElementaryClass.{u}}
 
-/-- The enlargement of `J` by a strip order `W` at the cut `c`: left side, `W`, right side. -/
-abbrev StripSum (J : Type u) [LinearOrder J] (c : J) (W : Type u) [LinearOrder W] :=
-  CutLeft J c ⊕ₗ (W ⊕ₗ CutRight J c)
+/-- The left side `A` of a cut of `J` (a lower set), as a suborder. -/
+abbrev GapLeft (J : Type u) [LinearOrder J] (A : Set J) := {j : J // j ∈ A}
 
-instance StripSum.instNonempty {J : Type u} [LinearOrder J] {c : J} {W : Type u} [LinearOrder W]
-    [Nonempty W] : Nonempty (StripSum J c W) :=
+/-- The right side `Aᶜ` of a cut of `J`, as a suborder. -/
+abbrev GapRight (J : Type u) [LinearOrder J] (A : Set J) := {j : J // j ∉ A}
+
+/-- The enlargement of `J` by a strip order `W` at the cut `(A, Aᶜ)`: left side, `W`, right side. For
+a genuine gap (`A` without maximum, `Aᶜ` without minimum) the strip is adjacent to no element of
+`J`: paper, Proposition 6.15 / Lemma 8.3, "Insert into `J` a fresh convex strip". -/
+abbrev GapSum (J : Type u) [LinearOrder J] (A : Set J) (W : Type u) [LinearOrder W] :=
+  GapLeft J A ⊕ₗ (W ⊕ₗ GapRight J A)
+
+instance GapSum.instNonempty {J : Type u} [LinearOrder J] {A : Set J} {W : Type u} [LinearOrder W]
+    [Nonempty W] : Nonempty (GapSum J A W) :=
   ⟨Sum.inrₗ (Sum.inlₗ (Classical.arbitrary W))⟩
+
+open Classical in
+/-- The splitting of `J` along a lower set. -/
+noncomputable def gapSplit {J : Type u} [LinearOrder J] (A : Set J) (j : J) :
+    GapLeft J A ⊕ₗ GapRight J A :=
+  if h : j ∈ A then Sum.inlₗ ⟨j, h⟩ else Sum.inrₗ ⟨j, h⟩
+
+theorem gapSplit_strict {J : Type u} [LinearOrder J] {A : Set J} (hA : IsLowerSet A) :
+    StrictMono (gapSplit A) := by
+  intro a b hab
+  by_cases ha : a ∈ A <;> by_cases hb : b ∈ A
+  · rw [gapSplit, gapSplit, dite_eq_left ha, dite_eq_left hb]
+    exact (Sum.Lex.inl_lt_inl_iff).mpr (Subtype.mk_lt_mk.mpr hab)
+  · rw [gapSplit, gapSplit, dite_eq_left ha, dite_eq_right hb]
+    exact Sum.Lex.inl_lt_inr _ _
+  · exact (ha (hA hab.le hb)).elim
+  · rw [gapSplit, gapSplit, dite_eq_right ha, dite_eq_right hb]
+    exact (Sum.Lex.inr_lt_inr_iff).mpr (Subtype.mk_lt_mk.mpr hab)
+
+theorem gapSplit_surj {J : Type u} [LinearOrder J] (A : Set J) :
+    Function.Surjective (gapSplit A) := by
+  intro x
+  cases hx : ofLex x with
+  | inl l =>
+    refine ⟨l.1, ?_⟩
+    rw [eq_inlₗ hx, gapSplit, dite_eq_left l.2]
+  | inr r =>
+    refine ⟨r.1, ?_⟩
+    rw [eq_inrₗ hx, gapSplit, dite_eq_right r.2]
+
+/-- `J` is the sum of the two sides of a cut. -/
+noncomputable def gapIso {J : Type u} [LinearOrder J] {A : Set J} (hA : IsLowerSet A) :
+    J ≃o (GapLeft J A ⊕ₗ GapRight J A) :=
+  OrderIso.ofRelIsoLT (RelIso.ofSurjective
+    (OrderEmbedding.ofStrictMono (gapSplit A) (gapSplit_strict hA)).ltEmbedding
+    (gapSplit_surj A))
+
+theorem gapIso_apply {J : Type u} [LinearOrder J] {A : Set J} (hA : IsLowerSet A) (j : J) :
+    gapIso hA j = gapSplit A j := rfl
+
+theorem gapSplit_mem {J : Type u} [LinearOrder J] (A : Set J) (j : J) (h : j ∈ A) :
+    gapSplit A j = Sum.inlₗ ⟨j, h⟩ := by
+  simp [gapSplit, h]
+
+theorem gapSplit_nmem {J : Type u} [LinearOrder J] (A : Set J) (j : J) (h : j ∉ A) :
+    gapSplit A j = Sum.inrₗ ⟨j, h⟩ := by
+  simp [gapSplit, h]
 
 
 section Transfer
@@ -122,27 +177,29 @@ theorem stripSwap_base (μ : Cardinal.{u}) {W : Type u} [LinearOrder W]
   | inl l => simp [baseIntoFun, hx]; rfl
   | inr r => simp [baseIntoFun, hx]; rfl
 
-/-- The exhaustion of `infra_615_two_sided` at an explicit cut, exposing the standard enlargement. -/
-theorem infra_615_cut_exhaust (P : SingleModelData K)
+/-- The exhaustion of `infra_615_two_sided` at an explicit cut `(A, Aᶜ)` of `J`, exposing the
+standard enlargement.  Only the sum decomposition `J ≃o A ⊕ₗ Aᶜ` of `gapIso` is used. -/
+theorem infra_615_gap_exhaust (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
-    (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ) (c r : J) (hr : c < r)
+    (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ) (A : Set J) (hA : IsLowerSet A)
+    (hAn : A.Nonempty) (hBn : Aᶜ.Nonempty)
     {B : Model K.τ} (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier)
     (hB : K.Mem B) (hf : K.Strong f) (hc : Model.card B = μ) :
-    haveI : Nonempty (CutLeft J c) := ⟨⟨c, le_rfl⟩⟩
-    haveI : Nonempty (CutRight J c) := ⟨⟨r, hr⟩⟩
+    haveI : Nonempty (GapLeft J A) := ⟨⟨hAn.some, hAn.some_mem⟩⟩
+    haveI : Nonempty (GapRight J A) := ⟨⟨hBn.some, hBn.some_mem⟩⟩
     ∃ g : Language.Embedding K.τ B.carrier
-        (P.E.obj (MTop (L := CutLeft J c) (R := CutRight J c) μ)).carrier,
+        (P.E.obj (MTop (L := GapLeft J A) (R := GapRight J A) μ)).carrier,
       K.Strong g ∧ ∀ a, g (f a) = P.E.map
-        ((cutIso c).toOrderEmbedding.trans (baseInto (L := CutLeft J c) (R := CutRight J c) μ)) a := by
-  haveI : Nonempty (CutLeft J c) := ⟨⟨c, le_rfl⟩⟩
-  haveI : Nonempty (CutRight J c) := ⟨⟨r, hr⟩⟩
+        ((gapIso hA).toOrderEmbedding.trans (baseInto (L := GapLeft J A) (R := GapRight J A) μ)) a := by
+  haveI : Nonempty (GapLeft J A) := ⟨⟨hAn.some, hAn.some_mem⟩⟩
+  haveI : Nonempty (GapRight J A) := ⟨⟨hBn.some, hBn.some_mem⟩⟩
   have hμel : μ ∈ P.eligible := hμ.1
   have hμinf : ℵ₀ ≤ μ := P.aleph0_le hμel
-  let L := CutLeft J c
-  let R := CutRight J c
+  let L := GapLeft J A
+  let R := GapRight J A
   have h0 : #(L ⊕ₗ R) = μ :=
-    (Cardinal.mk_congr (cutIso c).toEquiv).symm.trans hJ
-  let iso := cutIso c
+    (Cardinal.mk_congr (gapIso hA).toEquiv).symm.trans hJ
+  let iso := gapIso hA
   let fBase : Language.Embedding K.τ (P.E.obj (L ⊕ₗ R)).carrier B.carrier :=
     f.comp (P.E.map iso.symm.toOrderEmbedding)
   have hfBase : K.Strong fBase :=
@@ -172,51 +229,44 @@ end Transfer
 
 section Strip
 
-/-- **Proposition 6.15 for a prescribed strip order** (`G = P.E`).  If a level-size order `W` with
-countably many disjoint convex level-size substrips `V n` carries a copy `ι` of the fibers
-`ℕ ×ₗ lvlOrder μ` with the `n`-th block in `V n`, then at a cut `c < r` of `J` every same-level
-extension of `P.E(J)` embeds strongly over `P.E(J)` into `P.E(J_{≤c} + W + J_{>c})`.  The
-paper's strip is arbitrary; this form covers every strip containing the standard fibers
-(in particular the padded saturated strips of Lemma 8.3), and is deduced from
-`infra_615_middle_exhaust` by transport along `ι`. -/
-theorem infra_615_strip_transfer (P : SingleModelData K)
+/-- **Proposition 6.15 for a prescribed strip order** (`G = P.E`), at a cut of `J`.  If a level-size
+order `W` with countably many disjoint convex level-size substrips `V n` carries a copy `ι` of the
+fibers `ℕ ×ₗ lvlOrder μ` with the `n`-th block in `V n`, then at any cut `(A, Aᶜ)` of `J` (a nonempty
+lower set with nonempty complement; in Lemma 8.3 a genuine gap) every same-level extension of
+`P.E(J)` embeds strongly over `P.E(J)` into `P.E(A + W + Aᶜ)`.  The paper's strip is arbitrary; this
+form covers every strip containing the standard fibers (in particular the padded saturated strips of
+Lemma 8.3), and is deduced from `infra_615_middle_exhaust` by transport along `ι`. -/
+theorem infra_615_gap_transfer (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
+    (A : Set J) (hA : IsLowerSet A) (hAn : A.Nonempty) (hBn : Aᶜ.Nonempty)
     (W : Type u) [LinearOrder W] [Nonempty W] (ι : (ℕ ×ₗ lvlOrder μ) ↪o W) :
-    ∃ (c r : J), c < r ∧
-      ∃ emb : J ↪o StripSum J c W,
-        (∀ j (h : j ≤ c), emb j = Sum.inlₗ ⟨j, h⟩) ∧
-        (∀ j (h : c < j), emb j = Sum.inrₗ (Sum.inrₗ ⟨j, h⟩)) ∧
-        ∀ (B : Model K.τ)
-          (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
-          K.Mem B → K.Strong f → Model.card B = μ →
-          ∃ g : Language.Embedding K.τ B.carrier (P.E.obj (StripSum J c W)).carrier,
-            K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
-  have hμel : μ ∈ P.eligible := hμ.1
-  have hμinf : ℵ₀ ≤ μ := P.aleph0_le hμel
-  let w := infra_615_cutWitness hμinf hJ
-  let c : J := w.1
-  obtain ⟨r, hr⟩ := w.2
-  let L := CutLeft J c
-  let R := CutRight J c
-  haveI : Nonempty L := ⟨⟨c, le_rfl⟩⟩
-  haveI : Nonempty R := ⟨⟨r, hr⟩⟩
-  have h0 : #(L ⊕ₗ R) = μ :=
-    (Cardinal.mk_congr (cutIso c).toEquiv).symm.trans hJ
+    ∃ emb : J ↪o GapSum J A W,
+      (∀ j (h : j ∈ A), emb j = Sum.inlₗ ⟨j, h⟩) ∧
+      (∀ j (h : j ∉ A), emb j = Sum.inrₗ (Sum.inrₗ ⟨j, h⟩)) ∧
+      ∀ (B : Model K.τ)
+        (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
+        K.Mem B → K.Strong f → Model.card B = μ →
+        ∃ g : Language.Embedding K.τ B.carrier (P.E.obj (GapSum J A W)).carrier,
+          K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
+  haveI : Nonempty (GapLeft J A) := ⟨⟨hAn.some, hAn.some_mem⟩⟩
+  haveI : Nonempty (GapRight J A) := ⟨⟨hBn.some, hBn.some_mem⟩⟩
+  let L := GapLeft J A
+  let R := GapRight J A
   let emb0 : J ↪o MTop (L := L) (R := R) μ :=
-    (cutIso c).toOrderEmbedding.trans (baseInto (L := L) (R := R) μ)
-  let emb : J ↪o StripSum J c W := emb0.trans (stripSwap (L := L) (R := R) μ ι)
-  refine ⟨c, r, hr, emb, ?_, ?_, ?_⟩
+    (gapIso hA).toOrderEmbedding.trans (baseInto (L := L) (R := R) μ)
+  let emb : J ↪o GapSum J A W := emb0.trans (stripSwap (L := L) (R := R) μ ι)
+  refine ⟨emb, ?_, ?_, ?_⟩
   · intro j h
-    show stripSwap (L := L) (R := R) μ ι (baseInto (L := L) (R := R) μ (cutIso c j)) = _
-    rw [cutIso_apply, splitFun_le _ _ h, stripSwap_base]
+    show stripSwap (L := L) (R := R) μ ι (baseInto (L := L) (R := R) μ (gapIso hA j)) = _
+    rw [gapIso_apply, gapSplit_mem _ _ h, stripSwap_base]
     rfl
   · intro j h
-    show stripSwap (L := L) (R := R) μ ι (baseInto (L := L) (R := R) μ (cutIso c j)) = _
-    rw [cutIso_apply, splitFun_gt _ _ h, stripSwap_base]
+    show stripSwap (L := L) (R := R) μ ι (baseInto (L := L) (R := R) μ (gapIso hA j)) = _
+    rw [gapIso_apply, gapSplit_nmem _ _ h, stripSwap_base]
     rfl
   · intro B f hB hf hc
-    obtain ⟨g, hg, hfix⟩ := infra_615_cut_exhaust P hμ J hJ c r hr f hB hf hc
+    obtain ⟨g, hg, hfix⟩ := infra_615_gap_exhaust P hμ J hJ A hA hAn hBn f hB hf hc
     refine ⟨(P.E.map (stripSwap (L := L) (R := R) μ ι)).comp g,
       K.strong_trans _ _ hg (P.E.map_strong _), fun a => ?_⟩
     rw [Language.Embedding.comp_apply, hfix a]

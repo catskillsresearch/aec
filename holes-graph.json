@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T20:22:23Z",
+ "updated": "2026-12-02T20:38:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 818,
+ "doneCount": 819,
  "counts": {
   "open": 11,
   "blocked": 46,
   "provisional": 24,
-  "done": 818,
+  "done": 819,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 8,
   "provisional": 14,
-  "done": 752,
+  "done": 753,
   "retired": 0
  },
  "legend": {
@@ -40,18 +40,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_83_kapL_X",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_stage3_matched_piece",
-   "from": "blocked",
-   "to": "open"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 1,
@@ -2889,17 +2878,17 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_615_strip_transfer",
-   "label": "Proposition 6.15 for a prescribed strip order W (G = P.E): every same-level extension of P.E(J) embeds over P.E(J) into P.E(J<=c + W + J>c) for any level-size W carrying the standard fibers N x lvlOrder mu (transport of infra_615_middle_exhaust along the fiber copy)",
+   "id": "infra_615_gap_transfer",
+   "label": "Proposition 6.15 for a prescribed strip order W (G = P.E) at a cut (A, A^c) of J: every same-level extension of P.E(J) embeds over P.E(J) into P.E(A + W + A^c) for any level-size W carrying the standard fibers N x lvlOrder mu (transport of infra_615_middle_exhaust along the fiber copy and the cut isomorphism J = A + A^c)",
    "section": 6,
    "file": "AEC/Section6/FreshStripGeneral.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Filled in the cycle it was added (Dec 2 2026): infra_615_cut_exhaust exposes the exhaustion of infra_615_two_sided at an explicit cut; stripSwap replaces the standard strip of MTop by W along iota; strong maps compose. The paper's 6.15 allows arbitrary strips; this covers every strip containing the standard fibers (all strips of Lemma 8.3, which chooses W). The arbitrary-arrangement version is NOT yet in Lean.",
+   "detail": "Dec 2 2026 refactor (genuine gap): the cut is now an arbitrary nonempty lower set A with nonempty complement (previously the cut at an element c, J<=c + W + J>c, which put the strip next to the maximum c of the left side). Lemma 8.3 instantiates A at a genuine gap of J (infra_83_exists_gap). infra_615_gap_exhaust exposes the exhaustion of infra_615_two_sided at the cut; stripSwap replaces the standard strip of MTop by W along iota. The arbitrary-arrangement version is NOT yet in Lean.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Proposition 6.15 for a prescribed strip order W (G = P.E): every same-level extension of P.E(J) embeds over P.E(J) into P.E(J<=c + W + J>c) for any level-size W carrying the standard fibers N x lvlOrder mu (transport of infra_615_middle_exhaust along the fiber copy)",
+   "paper": "Proposition 6.15 for a prescribed strip order W (G = P.E) at a cut (A, A^c) of J: every same-level extension of P.E(J) embeds over P.E(J) into P.E(A + W + A^c) for any level-size W carrying the standard fibers N x lvlOrder mu (transport of infra_615_middle_exhaust along the fiber copy and the cut isomorphism J = A + A^c)",
    "sectionTitle": "Section 6",
    "verified": false,
    "sorryCount": 0,
@@ -12933,6 +12922,31 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_exists_gap",
+   "label": "A kappa-order-saturated order J (aleph0 < kappa) has a genuine gap: a cut (A, A^c) with A nonempty without maximum and A^c nonempty without minimum (increasing omega-sequence, its lower hull, and saturation of the cuts (range, {}) and (range, {b})); the cut where Lemma 8.3 inserts the fresh convex strip",
+   "section": 8,
+   "file": "AEC/Section8/OrderSat83.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Dec 2 2026: proved from OrderSaturated alone (no new hypothesis). Paper: Proposition 6.15 / Lemma 8.3 'Insert into J a fresh convex strip' (the strip is adjacent to no element of J); ordering of the sample J+ = A + W + A^c.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "A kappa-order-saturated order J (aleph0 < kappa) has a genuine gap: a cut (A, A^c) with A nonempty without maximum and A^c nonempty without minimum (increasing omega-sequence, its lower hull, and saturation of the cuts (range, {}) and (range, {b})); the cut where Lemma 8.3 inserts the fresh convex strip",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_83_expansion_transport",
    "label": "Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values)",
    "section": 8,
@@ -17625,22 +17639,23 @@
   },
   {
    "id": "infra_83_samples_saturated_strip",
-   "label": "Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(J<=c + W + J>c) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated",
+   "label": "Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(A + W + A^c) with (A, A^c) a genuine gap of J (infra_83_exists_gap) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated",
    "section": 8,
    "file": "AEC/Section8/Lemma83StripSat.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Filled when added: infra_83_samples_strip with infra_615_two_sided replaced by infra_615_strip_transfer and the strip of infra_83_saturated_strip. Feeds stage 0 of infra_83_bounded_list_match. Colors (S3 joint demand) are still to be produced on top of it.",
+   "detail": "Filled when added: infra_83_samples_strip with infra_615_two_sided replaced by infra_615_strip_transfer and the strip of infra_83_saturated_strip. Feeds stage 0 of infra_83_bounded_list_match. Colors (S3 joint demand) are still to be produced on top of it. Dec 2 2026: the strip is inserted at a genuine gap (infra_615_gap_transfer, infra_83_exists_gap); StripSat83 gains the gap conjunct.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(J<=c + W + J>c) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated",
+   "paper": "Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(A + W + A^c) with (A, A^c) a genuine gap of J (infra_83_exists_gap) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_615_strip_transfer",
+    "infra_615_gap_transfer",
+    "infra_83_exists_gap",
     "infra_83_saturated_strip",
     "infra_83_stripSum_of_saturated"
    ],
@@ -29393,7 +29408,7 @@
    "kind": "hard"
   },
   {
-   "from": "infra_615_strip_transfer",
+   "from": "infra_615_gap_transfer",
    "to": "infra_83_samples_saturated_strip",
    "kind": "hard"
   },
@@ -29800,6 +29815,11 @@
   {
    "from": "infra_83_kapL_X",
    "to": "infra_83_stage3_matched_piece",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_exists_gap",
+   "to": "infra_83_samples_saturated_strip",
    "kind": "hard"
   },
   {

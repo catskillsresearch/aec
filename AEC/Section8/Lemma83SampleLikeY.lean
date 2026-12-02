@@ -396,7 +396,7 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
   obtain ⟨w⟩ : Nonempty (J ↪o Jplus) := by
-    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, w, -⟩ := hret
+    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, ⟨w, -⟩, -⟩ := hret
     exact ⟨w⟩
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -637,7 +637,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := max κ ℵ₀) (le_max_right _ _) (max κ ℵ₀)
   obtain ⟨w⟩ : Nonempty (J ↪o Jplus) := by
-    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, w, -⟩ := hret
+    obtain ⟨R, code, hcode, hev, -, W, -, -, -, -, ⟨w, -⟩, -⟩ := hret
     exact ⟨w⟩
   let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
     @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
@@ -744,12 +744,6 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         ⟨a.1, b.1, hab, rfl, rfl⟩)
     · exact (rhoM_two _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton j = P.E.skeleton (w a.1) ∧
         P.E.skeleton j' = P.E.skeleton (w b.1) from ⟨w a.1, w b.1, w.strictMono hab, rfl, rfl⟩)
-
-theorem StripSat83.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J Jp : Type u} [LinearOrder J]
-    [LinearOrder Jp] {emb : J ↪o Jp} (h : StripSat83 κ' emb) : StripSat83 κ emb := by
-  obtain ⟨hJ, W, hW, hcov, hdisj, hsat, hw⟩ := h
-  exact ⟨fun A B hA hB hAB => hJ A B (hA.trans_le hle) (hB.trans_le hle) hAB, W, hW, hcov, hdisj,
-    fun A B hA hB hAB => hsat A B (hA.trans_le hle) (hB.trans_le hle) hAB, hw⟩
 
 /-- The demand predicate is monotone. -/
 theorem RetSampleLikeQ.mono {P : SingleModelData K}
