@@ -1267,3 +1267,27 @@ Why (3f)/(3g) were not stubbed: writing their statements honestly needs two data
 **Why `infra_83_stage3_gY_range` cannot be filled as stated.** It asks `F(e_L)(ψY x) ∈ range sd.F` for *every* `x ∈ Y_u`. `Y_u` comes from `infra_83_stage1_piece` / `infra_83_piece_for_list`, i.e. Löwenheim–Skolem at exact cardinality `#I` with coherence: it is a strong sub-object of `Y_I` containing `X_I` and the entries of the tested list, and nothing else is recorded (`Stage1Data83` has no generation clause). Its other elements have arbitrary finite supports `s ⊆ I`, with no bound `|s| ≤ n+2`; `PieceSupport83` bounds the supports only of the elements of `Piece J` (the tested entries). The hull match `m_s` and `e_L` agree only on supports `|s| ≤ arity83 n`; at larger supports `e_L` is an arbitrary saturation extension, and `F(e_L)(ψY x)` has `W`-positions that need not lie in `F[M.Y]` (`M.Y` is closed only under the `Y`-language, `Y_closed`). The range of `F` is not forced to contain `F(W)`. Neither can `Y_u` be shrunk to a bounded-support strong piece by `LS`, and `{x | gY x ∈ range F}` is a `τ`-substructure of `Y_u` that is not known to be strong in `Y_u` (the strongness of the factor `Y_u' → M.Y` is what `infra_83_piece_arrow_factor` derives *from* the range clause). The paper does not claim this clause. Its text (Bounded horizontal arity): "The specified positions match those representing an actual tuple `u_* ∈ Y` and its images under the corresponding actual retractions. ... Extend the partial matches to embeddings of the entire orders `J_H, W_H` ... We are not extending a map of the entire expanded term hull. The host-order embedding identifies `u` with `u_*` and embeds `X_H` into `X`." So the paper matches `u` and `X_H` only. The formalization's whole-`Y_u` factoring through `F[M.Y]` (consumed by `infra_83_piece_match_arrows` / `infra_83_one_match_of_piece`) is stronger than the paper and not derivable from the data present. This is the stop condition "needs a paper-unstated assumption", so nothing was added or guessed.
 
 **Options for the owner (a design decision, not made here).** (a) Weaken the consumer chain `infra_83_piece_match_arrows` → `infra_83_one_match_of_piece` → `Stage3Data83.gY_range` to what the paper uses: a strong `gY` on a *sub-piece* `Y_u' ≤ Y_u` that contains `X_I` and the tested entries `d`, with `gY[Y_u'] ⊆ F[M.Y]`, where `Y_u'` is built from the matched supports (this needs a strong-closure lemma for the bounded-support hull inside `Y_I`, not currently stated); (b) route `Y_H ≃ F(Z_H)` through the sample's `Y`-chart order `Z` (`ιY : F(Z) ≅ M.Y`), so that the range clause is automatic; this needs a field `J ↪o Z` compatible with `F_incl` in `SampleData83`, which the paper's sample does provide but the formalization does not record. (3g) `infra_83_stage3_U` needs the same range fact for the entries `d s` (those *do* have bounded support, from `PieceSupport83`, and would follow from a new `Stage3jData83` field recording `e_L(JLinj_s p) = κ^L_s p` for `|s| ≤ n+2`, which `infra_83_joint_extension` already proves as `hpos`), plus the identification of the template mark `mk` with `markY sd.M` through slot 1 of the base bundles; it was not started, and is not decomposed further until (3f.16) is settled.
+
+## Lemma 8.3 stage 3: cospan refactor and 3g (Dec 2 2026)
+
+**Decision (3f.16).** The paper matches only `u_*` and `X_H` ("The host-order embedding identifies u with u_*
+and embeds X_H into X"; "closure of the entire small upper object under these retractions is neither claimed
+nor needed here"). The whole-`Y_u` factoring through `F[M.Y]` (`gY_range`) was over-strong Lean and is deleted.
+Option (b) (`J ↪o Z` compatible with `F_incl`) is NOT provided by the paper's sample (only "Y ≃ F(Z)" and
+`Y` into `L = F(J+W)`), so option (a) was taken: `SameGaloisType` is used through a cospan
+(`infra_83_sgt_of_piece_cospan`, `one_match_of_piece`, `ListPieceTail83` asks `gY (d s).2 ∈ range F` only for
+the tested entries `d`). The h-based chain (`sgt_of_piece_arrow`, `piece_match_arrows`, `piece_arrow_factor`,
+`square_of_F`, `mark_clause`, `marked_of_piece_arrows`, `full_single_of_piece_arrows`) was deleted.
+
+**Paper-driven additions (no new hypotheses on the theorem, only sample/template fields the paper states).**
+`SampleData83.mark_val` ("Expand a sample by sorts for the orders and charts, chart evaluation maps, the
+inclusions, and the mark"), `Template83Data.hmk` (template mark = class of the mark constant),
+`Stage3jData83.hposL` (`e_L` agrees with `κ^L_s` on supports ≤ n+2), `Stage3GData83.{ψY, gY_eq, ψY_canon, ψ_canon}`.
+
+**3g decomposition (all proved).** `gY_hull` (gY on bounded support is the hull match), `entry_support` /
+`d_support` (supports ≤ n+1: entries lie in `Piece J`, |J| ≤ n), `mark_support`/`mark_hull_val`/`mark_read`
+(mk = markY), `hull_range` (Y-hull image in `F[M.Y]`, from the paper's `Y_closed` and chart-Y/X generators),
+retained retractions: `ret_code` (codes at X-chart positions of `base (e a) 0`), `ret_hull_eq` (the image is a
+Y-piece hull match on σ ∪ {a}, |σ ∪ {a}| ≤ n+2 ⊆ matched supports), `ret_Xsort` (X_inter on the hull set;
+chart positions are matched, "their representing positions were included in the partial matching"),
+`ret_avoid` (cardinals), `ret_core`, `ret_X`, `stage3_U`.
