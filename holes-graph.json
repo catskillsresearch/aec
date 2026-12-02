@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T22:17:27Z",
+ "updated": "2026-12-02T22:18:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 40,
- "doneCount": 841,
+ "doneCount": 848,
  "counts": {
-  "open": 11,
-  "blocked": 47,
+  "open": 12,
+  "blocked": 49,
   "provisional": 24,
-  "done": 841,
+  "done": 848,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 11,
-  "blocked": 9,
+  "open": 12,
+  "blocked": 11,
   "provisional": 14,
-  "done": 775,
+  "done": 782,
   "retired": 0
  },
  "legend": {
@@ -46,12 +46,12 @@
    "T1": 1,
    "T2": 3,
    "T3": 3,
-   "T4": 1,
+   "T4": 2,
    "T5": 3
   },
   "blocked": {
    "T1": 7,
-   "T2": 5,
+   "T2": 7,
    "T3": 15,
    "T4": 16,
    "T5": 4
@@ -237,7 +237,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 32
   },
   {
    "id": "claim_11_11",
@@ -280,7 +280,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 33
   },
   {
    "id": "claim_11_12",
@@ -325,7 +325,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 34
   },
   {
    "id": "claim_11_13",
@@ -370,7 +370,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 35
   },
   {
    "id": "corollary_10_10",
@@ -414,7 +414,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 29
   },
   {
    "id": "corollary_14_4",
@@ -457,7 +457,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 43
   },
   {
    "id": "corollary_6_16",
@@ -558,7 +558,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 16
   },
   {
    "id": "exists_split",
@@ -615,7 +615,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 23
   },
   {
    "id": "fid_106_freelift",
@@ -647,7 +647,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22
+   "column": 24
   },
   {
    "id": "fid_108_clause3",
@@ -679,7 +679,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 26
   },
   {
    "id": "fid_46_packaging",
@@ -730,7 +730,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 16
   },
   {
    "id": "fid_52_presentation_clause",
@@ -790,7 +790,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "fid_67_general_package",
@@ -822,7 +822,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -914,7 +914,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "fid_91_free_products",
@@ -946,7 +946,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 14
   },
   {
    "id": "fid_93_def91_iterated",
@@ -978,7 +978,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 16
   },
   {
    "id": "infra_10_product_axioms",
@@ -10017,7 +10017,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -11979,7 +11979,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4,
+   "column": 6,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14225,6 +14225,48 @@
    "blockers": []
   },
   {
+   "id": "infra_83_hull_range",
+   "label": "Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper: Y_H = F(Z_H) inside L_H. Y-coordinates are Y-chart points (hθ, chart_Y) hence in F[M.Y]; Y_closed. Plan: generalize infra_83_hull_image_closed to a map with only map_fun (or build the pairLangM2-embedding m o yHull from hullVal_yHull83/hullVal_subToHull/hullEmb.map_fun), generators (a,1) via gen, hθ, chartYM_emb.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_hull_image_closed",
+    "infra_83_stage3e_Y_link"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": "46",
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Induction on Y-language terms of the Y-piece: the generators m(gen (a,1)) are chart-Y points of N (hθ + chart_Y), and F[M.Y] is closed under Y-functions (Y_closed). Needs the pairLangM2-compatibility of m o yHull83 (hullVal injectivity, hullVal_subToHull, hullEmb.map_fun). About 120 lines.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
+  },
+  {
    "id": "infra_83_hullstrong_substructures",
    "label": "Lemma 8.3 proof: vertex LS witnesses — strong closed substructures give HullStrong",
    "section": 8,
@@ -14769,7 +14811,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_83_lemma_8_3_single",
@@ -14898,7 +14940,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_83_list_realizations",
@@ -15050,6 +15092,33 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_mark_hull_val",
+   "label": "Lemma 8.3, 3g.9: the hull match reads the template mark constant as the sample mark: g(m_s(yHull markY_i)) = F(markY M i)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: 'The mixed stationary prescription first shows that the mark in Y_H realizes p_{X_H}': hull class of the constant is the constant of the L-hull (yHull_mark), m_s preserves constants, sample mark_val (Expand a sample by ... the mark).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.9: the hull match reads the template mark constant as the sample mark: g(m_s(yHull markY_i)) = F(markY M i)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_sample_mark_clause"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_83_mark_language",
@@ -17584,6 +17653,73 @@
    "blockers": []
   },
   {
+   "id": "infra_83_ret_avoid",
+   "label": "Lemma 8.3, 3g.14: fewer than #I finite supports leave #I free indices",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Cardinal arithmetic (mk_iUnion_le, mk_compl_of_infinite).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.14: fewer than #I finite supports leave #I free indices",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_83_ret_core",
+   "label": "Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I]",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper: 'The images of u_* under the lambda selected actual retractions belong to the embedded X_H, because their representing positions were included in the partial matching.' i_a = code at base(e a) slot 0; F(incl(retr u)) = g(m_{sigma+a}(ret(x_a, yHull x'))) (ret_eval, kapL_val); representing positions lie in JLX (L_rep, X_inter/X_lab), hence gY of a point of X_I (psiY_canon, hiota_eps, X_square).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.13 (open): the retained retractions i_a (a not in sigma) send u_* into gY[X_I]",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_kapL_val",
+    "infra_83_stage3_gY_hull"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": "72",
+    "tier": "T5",
+    "tierName": "very hard",
+    "reason": "Define i_a through code_bij at the X-chart position of base(e a) 0; show the L-hull element ret(x_a, yHull x') of the support sigma+a (size <= arity83 n) has representing positions in the X-part of the L-chart (a template-side ret/closure property of the hull, derived from the S3 colors and L_rep), so its g-image is F(e_L)(F(iota)(psi x)); then X_square. Split further into: (i) code/position choice and injectivity, (ii) hull element ret(x_a, yHull x') and its sample position, (iii) X-part of the positions. About 300 lines.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_83_ret_good_card_mu",
    "label": "For infinite μ and finite A ⊆ J, exactly μ codes fix F(A) pointwise and send F(Y) into F(J).",
    "section": 8,
@@ -18603,7 +18739,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3g: the actual tuple u_* read by gY (mark, read), and the retained retractions whose images of u_* lie in the embedded X_H",
    "section": 8,
    "file": "AEC/Section8/Lemma83ListStages.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "Paper: the specified positions match those representing an actual tuple u_* and its images under the actual retractions; the images belong to the embedded X_H because their positions were included in the partial matching.",
    "path": "main",
@@ -18623,21 +18759,29 @@
    "declKind": "theorem",
    "deps": [
     "infra_83_hull_image_closed",
+    "infra_83_hull_range",
     "infra_83_kapL_val",
     "infra_83_match_cut",
     "infra_83_sample_mark_clause",
     "infra_83_stage3_G",
+    "infra_83_stage3_d_support",
+    "infra_83_stage3_gY_hull",
+    "infra_83_stage3_mark_read",
     "infra_83_stage3_psiY_canon",
+    "infra_83_stage3_ret_X",
     "infra_83_stage3j_hposL",
     "infra_83_stage3j_joint",
     "infra_83_template_mark_hmk"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_hull_range",
+    "infra_83_stage3_ret_X"
+   ],
    "difficulty": {
-    "score": 70,
-    "tier": "T5",
-    "tierName": "very hard",
-    "reason": "Choose u_* in M.Y from the matched positions (surjectivity onto M.Y of the F-range, gY_range), prove read and mark_u from the identification of the first part of d with the mark; for the #I selected retractions the images of u_* have X-chart positions among the matched ones (match_cut/kapL_X) hence lie in gY[X_I] by the square. Needs the position data of s1.d (PieceSupport83) and the retraction positions of the Cor 6.16 family. About 300 lines.",
+    "score": 18,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Assembly (proved modulo infra_83_hull_range and infra_83_ret_core): range of the entries from d_support + gY_hull + hull_range, mark clause from mark_read and F-injectivity, retained retractions from ret_X.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -18645,7 +18789,145 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 3
+  },
+  {
+   "id": "infra_83_stage3_d_support",
+   "label": "Lemma 8.3, 3g.11: every tested entry d s has a support of at most n+2 indices",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Mark part via hmk, list entries via PieceSupport83.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.11: every tested entry d s has a support of at most n+2 indices",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_stage3_entry_support",
+    "infra_83_stage3_mark_support"
+   ],
+   "blockers": []
+  },
+  {
+   "id": "infra_83_stage3_entry_support",
+   "label": "Lemma 8.3, 3g.7: every nested-list entry has a support of at most n+2 indices (PieceSupport83)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper (Bounded horizontal arity): at each step every entry uses at most a fixed finite number of horizontal indices. Entry in Piece J, |J|<=n, so support <= |J|+1.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.7: every nested-list entry has a support of at most n+2 indices (PieceSupport83)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_83_stage3_gY_hull",
+   "label": "Lemma 8.3, 3g.6: gY on an element of bounded support is the hull match: gY y = g(m_s(yHull x')) when j y = eY(canon_s x'), |s| <= n+2",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper: the specified positions match those representing an actual tuple. gY = F(e_L) o psiY, psiY_canon, hposL (e_L = kappa^L_s on supports <= n+2), kapL_val.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.6: gY on an element of bounded support is the hull match: gY y = g(m_s(yHull x')) when j y = eY(canon_s x'), |s| <= n+2",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_kapL_val",
+    "infra_83_stage3_psiY_canon",
+    "infra_83_stage3j_hposL"
+   ],
+   "blockers": []
+  },
+  {
+   "id": "infra_83_stage3_mark_read",
+   "label": "Lemma 8.3, 3g.10: gY reads the mark part of d as the sample mark: gY(m a) = F(markY a)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "gY_hull at the support {i0}, mark_support, mark_hull_val.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.10: gY reads the mark part of d as the sample mark: gY(m a) = F(markY a)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_mark_hull_val",
+    "infra_83_stage3_gY_hull",
+    "infra_83_stage3_mark_support"
+   ],
+   "blockers": []
+  },
+  {
+   "id": "infra_83_stage3_mark_support",
+   "label": "Lemma 8.3, 3g.8: the mark part of d is the template mark = eY(canon_s mark-constant class) (Template83Data.hmk)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "j(m a) is the template mark (hjd, hdm), which is eY(canon_s (markY piece i)) at every support (hmk).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.8: the mark part of d is the template mark = eY(canon_s mark-constant class) (Template83Data.hmk)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_template_mark_hmk"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_83_stage3_matched_piece",
@@ -18719,7 +19001,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_83_stage3_psi",
@@ -18829,6 +19111,51 @@
     "infra_83_stage3_psiY"
    ],
    "blockers": []
+  },
+  {
+   "id": "infra_83_stage3_ret_X",
+   "label": "Lemma 8.3, 3g.15: the retained retractions of u_* land in X_I (assembled from 3g.11, 3g.13, 3g.14)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83ListStages.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Choose #I indices avoiding the supports of all tested entries and apply the core to each entry.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, 3g.15: the retained retractions of u_* land in X_I (assembled from 3g.11, 3g.13, 3g.14)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_ret_avoid",
+    "infra_83_ret_core",
+    "infra_83_stage3_d_support"
+   ],
+   "blockers": [
+    "infra_83_ret_core"
+   ],
+   "difficulty": {
+    "score": "20",
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Assembly: supports of the entries (d_support), #I free indices (ret_avoid), core at each entry. About 25 lines (done, modulo infra_83_ret_core).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
   },
   {
    "id": "infra_83_stage3e_Y_link",
@@ -19822,7 +20149,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_84_U_tests_single",
@@ -20168,7 +20495,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -20305,7 +20632,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_84_layout_testing_single_presented",
@@ -20721,7 +21048,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -21086,7 +21413,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_9_cube_scheme",
@@ -21442,7 +21769,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 21
   },
   {
    "id": "lemma_10_4",
@@ -21487,7 +21814,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 23
   },
   {
    "id": "lemma_10_8",
@@ -21536,7 +21863,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 27
   },
   {
    "id": "lemma_11_2",
@@ -21658,7 +21985,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 38
   },
   {
    "id": "lemma_12_5",
@@ -21703,7 +22030,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 39
   },
   {
    "id": "lemma_12_6",
@@ -21748,7 +22075,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 40
   },
   {
    "id": "lemma_13_2",
@@ -21875,7 +22202,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 41
   },
   {
    "id": "lemma_2_1",
@@ -22836,7 +23163,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "lemma_8_3",
@@ -22886,7 +23213,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "lemma_8_4",
@@ -22933,7 +23260,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "lemma_8_5",
@@ -22981,7 +23308,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "lemma_9_5",
@@ -23051,7 +23378,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 19
   },
   {
    "id": "proposition_10_2",
@@ -23096,7 +23423,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 22
   },
   {
    "id": "proposition_10_6",
@@ -23145,7 +23472,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 25
   },
   {
    "id": "proposition_10_7",
@@ -23190,7 +23517,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 26
   },
   {
    "id": "proposition_11_6",
@@ -23238,7 +23565,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 30
   },
   {
    "id": "proposition_11_7",
@@ -23283,7 +23610,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 31
   },
   {
    "id": "proposition_13_1",
@@ -23700,7 +24027,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "score": 12,
     "tier": "T1",
@@ -23909,7 +24236,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "splitRealize_map",
@@ -24009,7 +24336,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 24
   },
   {
    "id": "theorem_10_9",
@@ -24054,7 +24381,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 28
   },
   {
    "id": "theorem_11_9",
@@ -24100,7 +24427,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 36
   },
   {
    "id": "theorem_12_2",
@@ -24145,7 +24472,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 37
   },
   {
    "id": "theorem_13_5",
@@ -24217,7 +24544,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 42
   },
   {
    "id": "theorem_14_5",
@@ -24260,7 +24587,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 44
   },
   {
    "id": "theorem_1_2",
@@ -24304,7 +24631,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 45
   },
   {
    "id": "theorem_1_3",
@@ -24347,7 +24674,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 45
   },
   {
    "id": "theorem_2_6",
@@ -24639,7 +24966,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 14
   },
   {
    "id": "theorem_9_3",
@@ -24690,7 +25017,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 17
   },
   {
    "id": "theorem_9_6",
@@ -24736,7 +25063,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 18
   },
   {
    "id": "theorem_9_8",
@@ -24781,7 +25108,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 20
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -30948,6 +31275,116 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_stage3_psiY_canon",
+   "to": "infra_83_stage3_gY_hull",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3j_hposL",
+   "to": "infra_83_stage3_gY_hull",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_kapL_val",
+   "to": "infra_83_stage3_gY_hull",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_gY_hull",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_entry_support",
+   "to": "infra_83_stage3_d_support",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_template_mark_hmk",
+   "to": "infra_83_stage3_mark_support",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_mark_support",
+   "to": "infra_83_stage3_d_support",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_sample_mark_clause",
+   "to": "infra_83_mark_hull_val",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_mark_hull_val",
+   "to": "infra_83_stage3_mark_read",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_gY_hull",
+   "to": "infra_83_stage3_mark_read",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_mark_support",
+   "to": "infra_83_stage3_mark_read",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_mark_read",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_d_support",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_d_support",
+   "to": "infra_83_stage3_ret_X",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_hull_image_closed",
+   "to": "infra_83_hull_range",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3e_Y_link",
+   "to": "infra_83_hull_range",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_hull_range",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_kapL_val",
+   "to": "infra_83_ret_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_gY_hull",
+   "to": "infra_83_ret_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_ret_core",
+   "to": "infra_83_stage3_ret_X",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_ret_avoid",
+   "to": "infra_83_stage3_ret_X",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3_ret_X",
+   "to": "infra_83_stage3_U",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -31079,7 +31516,7 @@
   }
  ],
  "frontier": [
-  "infra_83_stage3_U"
+  "infra_83_ret_core"
  ],
- "columnCount": 43
+ "columnCount": 45
 }

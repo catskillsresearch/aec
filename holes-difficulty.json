@@ -1320,10 +1320,10 @@
   }
  },
  "infra_83_stage3_U": {
-  "score": 70,
-  "tier": "T5",
-  "tierName": "very hard",
-  "reason": "Choose u_* in M.Y from the matched positions (surjectivity onto M.Y of the F-range, gY_range), prove read and mark_u from the identification of the first part of d with the mark; for the #I selected retractions the images of u_* have X-chart positions among the matched ones (match_cut/kapL_X) hence lie in gY[X_I] by the square. Needs the position data of s1.d (PieceSupport83) and the retraction positions of the Cor 6.16 family. About 300 lines.",
+  "score": 18,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly (proved modulo infra_83_hull_range and infra_83_ret_core): range of the entries from d_support + gY_hull + hull_range, mark clause from mark_read and F-injectivity, retained retractions from ret_X.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -1360,6 +1360,42 @@
   "tier": "T1",
   "tierName": "easy",
   "reason": "Order padding Jp + lvlOrder rho, card_obj_eq and ofModel; about 30 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_hull_range": {
+  "score": "46",
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Induction on Y-language terms of the Y-piece: the generators m(gen (a,1)) are chart-Y points of N (hθ + chart_Y), and F[M.Y] is closed under Y-functions (Y_closed). Needs the pairLangM2-compatibility of m o yHull83 (hullVal injectivity, hullVal_subToHull, hullEmb.map_fun). About 120 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_ret_core": {
+  "score": "72",
+  "tier": "T5",
+  "tierName": "very hard",
+  "reason": "Define i_a through code_bij at the X-chart position of base(e a) 0; show the L-hull element ret(x_a, yHull x') of the support sigma+a (size <= arity83 n) has representing positions in the X-part of the L-chart (a template-side ret/closure property of the hull, derived from the S3 colors and L_rep), so its g-image is F(e_L)(F(iota)(psi x)); then X_square. Split further into: (i) code/position choice and injectivity, (ii) hull element ret(x_a, yHull x') and its sample position, (iii) X-part of the positions. About 300 lines.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3_ret_X": {
+  "score": "20",
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly: supports of the entries (d_support), #I free indices (ret_avoid), core at each entry. About 25 lines (done, modulo infra_83_ret_core).",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

@@ -2114,6 +2114,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_hull_range": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_isolation_descend_pair": [
    "propext",
    "Classical.choice",
@@ -2207,6 +2213,11 @@
    "Quot.sound"
   ],
   "infra_83_mark_clause": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_mark_hull_val": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -2543,6 +2554,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_ret_avoid": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ret_core": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_ret_good_card_mu": [
    "propext",
    "Classical.choice",
@@ -2704,6 +2726,31 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_stage3_d_support": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_entry_support": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_gY_hull": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_mark_read": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_mark_support": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_stage3_matched_piece": [
    "propext",
    "sorryAx",
@@ -2717,6 +2764,12 @@
   ],
   "infra_83_stage3_psiY": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_ret_X": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3601,7 +3654,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T22:17:26Z",
+ "generated": "2026-12-02T22:18:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -4027,6 +4080,7 @@
   "infra_83_hull_image_closed": "theorem",
   "infra_83_hull_match_compat": "theorem",
   "infra_83_hull_mk_realize": "theorem",
+  "infra_83_hull_range": "theorem",
   "infra_83_isolation_descend_pair": "theorem",
   "infra_83_isolation_of_matched_tuple": "theorem",
   "infra_83_joint_S3_good": "theorem",
@@ -4046,6 +4100,7 @@
   "infra_83_list_realizations": "theorem",
   "infra_83_ls_expanded_samples": "theorem",
   "infra_83_mark_clause": "theorem",
+  "infra_83_mark_hull_val": "theorem",
   "infra_83_mark_positions": "theorem",
   "infra_83_marked_iff_pieces": "theorem",
   "infra_83_marked_of_marked_matches": "theorem",
@@ -4114,6 +4169,8 @@
   "infra_83_relIso_piece_iff": "theorem",
   "infra_83_retSampleLike_good": "theorem",
   "infra_83_retSample_Y_link": "theorem",
+  "infra_83_ret_avoid": "theorem",
+  "infra_83_ret_core": "theorem",
   "infra_83_ret_good_card_mu": "theorem",
   "infra_83_ret_good_in": "theorem",
   "infra_83_ret_image_into_X": "theorem",
@@ -4146,9 +4203,15 @@
   "infra_83_stage2_hull_match": "theorem",
   "infra_83_stage3_G": "theorem",
   "infra_83_stage3_U": "theorem",
+  "infra_83_stage3_d_support": "theorem",
+  "infra_83_stage3_entry_support": "theorem",
+  "infra_83_stage3_gY_hull": "theorem",
+  "infra_83_stage3_mark_read": "theorem",
+  "infra_83_stage3_mark_support": "theorem",
   "infra_83_stage3_matched_piece": "theorem",
   "infra_83_stage3_psi": "theorem",
   "infra_83_stage3_psiY": "theorem",
+  "infra_83_stage3_ret_X": "theorem",
   "infra_83_stage3e_Y_link": "theorem",
   "infra_83_stage3j_joint": "theorem",
   "infra_83_stage4_hcnt": "theorem",
