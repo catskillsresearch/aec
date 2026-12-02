@@ -5,6 +5,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "SingleModelData.hasTermPresentations": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "TermTemplate.FiniteSupport.withFixedSupport": [
    "propext",
    "Classical.choice",
@@ -2527,6 +2532,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_stage0_sample": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_stripSum_of_saturated": [
    "propext",
    "Classical.choice",
@@ -3376,11 +3386,17 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "tpB_coherent_colors_formula2_demand": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
- "generated": "2026-12-02T17:37:38Z",
+ "generated": "2026-12-02T17:52:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
+  "SingleModelData.hasTermPresentations": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
   "WorkingScheme.isWorkingPackageCore_withTemplate": "theorem",
   "claim_11_10": "theorem",
@@ -3888,6 +3904,7 @@
   "infra_83_single_parts": "theorem",
   "infra_83_square_extension": "theorem",
   "infra_83_square_of_F": "theorem",
+  "infra_83_stage0_sample": "theorem",
   "infra_83_stripSum_of_saturated": "theorem",
   "infra_83_stripSum_saturated": "theorem",
   "infra_83_subLangPieces_card": "theorem",
@@ -4051,6 +4068,7 @@
   "theorem_8_6": "theorem",
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
-  "theorem_9_8": "theorem"
+  "theorem_9_8": "theorem",
+  "tpB_coherent_colors_formula2_demand": "theorem"
  }
 }

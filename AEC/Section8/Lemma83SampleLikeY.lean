@@ -216,7 +216,7 @@ def RetSampleLikeQ (P : SingleModelData K) (Pr : StationaryPrescription K oneVer
         F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
     (∀ {k} (f : (LS83.pairLangM2 P.E Pr.n).Functions k) (x : Fin k → N),
       (∀ i, g (x i) ∈ Set.range F) → g (yFun P.E Pr.n f x) ∈ Set.range F) ∧
-    Q emb
+    M.μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧ Q emb
 
 /-- A `Q`-demanding ret-sample-like structure is ret-sample-like. -/
 theorem RetSampleLikeQ.toRet {P : SingleModelData K}
@@ -225,7 +225,7 @@ theorem RetSampleLikeQ.toRet {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLike P Pr N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, -⟩ := h
+    a10, a11, a12, -, -⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
     a10, a11, a12⟩
 
@@ -276,7 +276,7 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
       ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
         (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm := by
   refine Hull83.tpB_coherent_colors_formula2 (thetaM P.E Pr.n) (rhoM P.E Pr.n) fun κ => ?_
-  obtain ⟨μ, hθ, hμ, J, i1, i2, -, hJ, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
+  obtain ⟨μ, hθ, hμ, -, J, i1, i2, -, hJ, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := ℵ₀) le_rfl κ
   obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
@@ -491,7 +491,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm := by
   refine Hull83.tpB_coherent_colors_formula2_demand (fun N _ => retSatS3 P Pr N)
     (thetaM P.E Pr.n) (rhoM P.E Pr.n) fun κ => ?_
-  obtain ⟨μ, hθ, hμ, J, i1, i2, -, hJ, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
+  obtain ⟨μ, hθ, hμ, hμcl, J, i1, i2, -, hJ, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
     F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
     infra_83_pairR_samples P Pr (κ := max κ ℵ₀) (le_max_right _ _) (max κ ℵ₀)
   obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
@@ -517,7 +517,7 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         · exact hY (Sum.inl f) x hx
         · exact hY (Sum.inr f) x hx
         · exact Mark83.mark_mem (fun i => F (markY M i)) (S := Set.range F)
-            (fun i => Set.mem_range_self _) f x, hss⟩
+            (fun i => Set.mem_range_self _) f x, hM ▸ hμcl, hss⟩
   have hμe : μ ∈ P.eligible := hM ▸ M.hμ
   have hcardN : max κ ℵ₀ ≤ #(P.E.obj Jplus).carrier := by
     have h1 : #(P.E.obj J).carrier = μ := SingleModelData.card_obj_eq hμe J hJ
@@ -588,9 +588,9 @@ theorem RetSampleLikeQ.mono {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLikeQ P Pr Q' N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13⟩ := h
+    a10, a11, a12, acl, a13⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, hQ emb a13⟩
+    a10, a11, a12, acl, hQ emb a13⟩
 
 /-- **Extracting the stage-0 saturation from the demand** (Lemma 8.3: "Choose the sample with
 order saturation above `λ`"). Under `S3JointDemand`, for every arity `n` and every `λ` there is a

@@ -43,6 +43,45 @@ def module_of(file: str) -> str | None:
     return ".".join((LIB,) + p.with_suffix("").parts[1:])
 
 
+NS_RE = re.compile(r"^\s*namespace\s+([^\s]+)", re.M)
+
+
+def decl_table(text: str) -> dict[str, tuple[str, str]]:
+    """decl name -> (kind, enclosing namespace), tracking `namespace X` / `section` / `end`.
+
+    The enclosing namespace (e.g. `AEC.Hull83`) is needed because a board id names the
+    declaration as written (`tpB_coherent_colors_formula2_demand`), not its full name.
+    """
+    stack: list[tuple[str, str]] = []  # ("ns", segment) or ("sec", "")
+    table: dict[str, tuple[str, str]] = {}
+    for line in text.split("\n"):
+        m = re.match(r"\s*namespace\s+(\S+)", line)
+        if m:
+            for seg in m.group(1).split("."):
+                stack.append(("ns", seg))
+            continue
+        m = re.match(r"\s*section(\s+\S+)?\s*$", line)
+        if m:
+            stack.append(("sec", (m.group(1) or "").strip()))
+            continue
+        m = re.match(r"\s*end(\s+(\S+))?\s*$", line)
+        if m:
+            name = m.group(2)
+            if name is None:
+                if stack:
+                    stack.pop()
+            else:
+                for _ in name.split("."):
+                    if stack:
+                        stack.pop()
+            continue
+        m = DECL_RE.match(line)
+        if m:
+            ns = ".".join(seg for kind, seg in stack if kind == "ns")
+            table.setdefault(m.group(2), (m.group(1), ns))
+    return table
+
+
 def resolve_nodes():
     G = json.loads(GRAPH.read_text(encoding="utf-8"))
     cache: dict[str, set[str]] = {}
@@ -54,7 +93,7 @@ def resolve_nodes():
             continue
         if f not in cache:
             text = path.read_text(encoding="utf-8", errors="replace")
-            cache[f] = {m.group(2): m.group(1) for m in DECL_RE.finditer(text)}
+            cache[f] = decl_table(text)
         nid = n["id"]
         # exact id, or last dotted/underscore segment matching a decl
         candidates = [nid]
@@ -66,7 +105,8 @@ def resolve_nodes():
         mod = module_of(f)
         if not mod:
             continue
-        out.append((nid, f"{LIB}.{name}", mod, cache[f][name]))  # decls live in `namespace AEC`
+        kind, ns = cache[f][name]
+        out.append((nid, f"{ns}.{name}" if ns else f"{LIB}.{name}", mod, kind))
     return out
 
 

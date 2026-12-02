@@ -1,0 +1,162 @@
+module
+
+public import AEC.Section8.Lemma83SampleLikeY
+
+@[expose] public section
+
+/-!
+# Lemma 8.3, stage 0: the sample as explicit data
+
+Paper (proof of Lemma 8.3, "Bounded horizontal arity"): "Take an actual sample homogeneous at these
+arities, with a horizontal index set containing an order copy of H. ... Choose the sample with order
+saturation above λ." The sample is chosen before, and independently of, the template piece that
+is matched into it (the arity `q` bounds the width of the tested list; `lam` is the size of the
+input level), so every later stage needs its data as explicit arguments. `RetSampleLikeQ` hides
+that data in an existential; `SampleData83` names it, together with the homogeneity of the
+horizontal index set, the order saturation of `J` and of the strip `W`, and the closedness of the
+sample's level.
+-/
+
+universe u
+
+open Cardinal FirstOrder FirstOrder.Language
+
+namespace AEC
+
+variable {K : AbstractElementaryClass.{u}}
+
+/-- **The stage-0 sample of Lemma 8.3, as data.** A homogeneous sample `S` (size above `lam`,
+colors `c` through arity `q`) of the template colors, realized by a ret-admitted structure `N`
+(`pairMAdmittedS3`) with base bundles `base`, whose ret-sample-like witnesses are exposed:
+the marked pair `M` at a closed tail level, the base order `J ↪o Jp`, the identification
+`g : N ≃ F(Jp)`, the `X`-copy `eX : F(J) ≅ M.X`, the embedding `F : M.Y → F(Jp)`, the Cor 6.16
+retraction family `R` with bijective codes into `J`, and the saturation of `J` and of the strip
+`W = Jp ∖ emb[J]` above `lam`. -/
+structure SampleData83 (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m) (q : ℕ)
+    (lam : Cardinal.{u}) : Type (u + 1) where
+  S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3)
+  hom : Hull83.Homog S q c
+  size : lam < #S.α
+  N : Type u
+  [str : (LS83.pairLangM3 P.E Pr.n).Structure N]
+  adm : pairMAdmittedS3 P Pr N
+  base : S.α → Fin 3 → N
+  base_inj : ∀ i, Function.Injective fun a => base a i
+  col_eq : ∀ (m : ℕ) (s : Finset S.α) (hs : s.card = m),
+    S.col m s = Hull83.tpCode (Hull83.bundleOf base s hs)
+  M : MarkedPair K oneVertexShape P.scheme Pr
+  J : Type u
+  Jp : Type u
+  [ordJ : LinearOrder J]
+  [neJ : Nonempty J]
+  [ordJp : LinearOrder Jp]
+  [neJp : Nonempty Jp]
+  emb : J ↪o Jp
+  g : N ≃ (P.E.obj Jp).carrier
+  eX : Language.Embedding K.τ (P.E.obj J).carrier
+    ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier
+  F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
+    (P.E.obj Jp).carrier
+  R : ApproximateRetraction K oneVertexShape P.scheme M.hμ M.X M.Y M.incl
+  code : R.index → (P.E.obj J).carrier
+  eX_surj : Function.Surjective eX
+  F_inj : Function.Injective F
+  eX_strong : K.Strong eX
+  F_strong : K.Strong F
+  F_incl : ∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x
+  code_bij : Function.Bijective code
+  mu_aleph0 : ℵ₀ ≤ M.μ
+  chart_X : ∀ x, chartXM P.E Pr.n x ↔ ∃ j, P.E.skeleton (emb j) = g x
+  X_closed : ∀ {k} (f : (LS83.pairLangR P.E).Functions k) (x : Fin k → N),
+    (∀ i, g (x i) ∈ Set.range (P.E.map emb)) →
+      g (xFun P.E Pr.n f x) ∈ Set.range (P.E.map emb)
+  X_inter : ∀ (T : Set (P.E.obj Jp).carrier) [Nonempty (Lab83.chart emb T)],
+    (∀ {k} (f : (LS83.pairLangR P.E).Functions k) (x : Fin k → N), (∀ i, g (x i) ∈ T) →
+      g (xFun P.E Pr.n f x) ∈ T) →
+    T ∩ Set.range (P.E.map emb) = Set.range (P.E.map (Lab83.chartEmb emb T))
+  ret_eval : ∀ (i : R.index) (y : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
+    g (Structure.funMap (retM3 P.E Pr.n) ![g.symm (P.E.map emb (code i)), g.symm (F y)]) =
+      F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))
+  Y_closed : ∀ {k} (f : (LS83.pairLangM2 P.E Pr.n).Functions k) (x : Fin k → N),
+    (∀ i, g (x i) ∈ Set.range F) → g (yFun P.E Pr.n f x) ∈ Set.range F
+  mu_closed : M.μ ∈ infra_78_closedTail P ∩ infra_615_closed P
+  /-- The strip `W`, the convex complement of `emb[J]` in `Jp`. -/
+  W : Set Jp
+  W_convex : IsConvexRegion W
+  W_cover : ∀ y, y ∈ Set.range emb ∨ y ∈ W
+  W_disj : Disjoint (Set.range emb) W
+  J_sat : OrderSat83.OrderSaturated lam J
+  W_sat : OrderSat83.OrderSaturated lam W
+
+attribute [instance] SampleData83.str SampleData83.ordJ SampleData83.neJ SampleData83.ordJp
+  SampleData83.neJp
+
+namespace SampleData83
+
+variable {P : SingleModelData K} {Pr : StationaryPrescription K oneVertexShape P.scheme}
+  {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m} {q : ℕ}
+  {lam : Cardinal.{u}}
+
+/-- The evaluation function `G` of the sample's retraction family: `ret` read through `g`. -/
+noncomputable def G (sd : SampleData83 P Pr c q lam) :
+    (P.E.obj sd.Jp).carrier → (P.E.obj sd.Jp).carrier → (P.E.obj sd.Jp).carrier :=
+  fun a b => sd.g (Structure.funMap (retM3 P.E Pr.n) ![sd.g.symm a, sd.g.symm b])
+
+/-- The evaluation law of the Cor 6.16 family, read through `G`. -/
+theorem G_eval (sd : SampleData83 P Pr c q lam) (i : sd.R.index)
+    (y : ((P.scheme.asSystem sd.M.hμ sd.M.Y).obj PUnit.unit).carrier) :
+    sd.G (P.E.map sd.emb (sd.code i)) (sd.F y) =
+      sd.F (sd.M.incl.onVertex PUnit.unit ((sd.R.retr i).onVertex PUnit.unit y)) := by
+  exact sd.ret_eval i y
+
+/-- The saturation demand of the sample in the form of `StripSat83`. -/
+theorem stripSat (sd : SampleData83 P Pr c q lam) : StripSat83 lam sd.emb :=
+  ⟨sd.J_sat, sd.W, sd.W_convex, sd.W_cover, sd.W_disj, sd.W_sat⟩
+
+/-- The sample's `X`-copy identification is bijective. -/
+theorem eX_bij (sd : SampleData83 P Pr c q lam) : Function.Bijective sd.eX := by
+  refine ⟨sd.eX.injective, sd.eX_surj⟩
+
+/-- **The sample's level is at least the demanded saturation** `lam ≤ M.μ`: `J` is
+`lam`-order-saturated, hence of size at least `lam`, and `M.X ≅ F(J)` has size `M.μ`. -/
+theorem lam_le_mu (sd : SampleData83 P Pr c q lam) : lam ≤ sd.M.μ := by
+  have h1 : lam ≤ #sd.J := by
+    by_contra hlt
+    rw [not_le] at hlt
+    have hA : #(↑(Set.univ : Set sd.J)) < lam := by rwa [Cardinal.mk_univ]
+    have hB : #(↑(∅ : Set sd.J)) < lam := by
+      have h0 : #(↑(∅ : Set sd.J)) = 0 := by simp
+      rw [h0]
+      exact lt_of_le_of_lt zero_le hlt
+    obtain ⟨x, hx, -⟩ := sd.J_sat (Set.univ : Set sd.J) ∅ hA hB (by simp)
+    exact lt_irrefl x (hx x (Set.mem_univ x))
+  have h2 : #sd.J ≤ #(P.E.obj sd.J).carrier :=
+    Cardinal.mk_le_of_injective P.E.skeleton.injective
+  have h3 : #(P.E.obj sd.J).carrier ≤ sd.M.μ := by
+    have := P.scheme.vertex_card sd.M.hμ sd.M.X PUnit.unit
+    rw [← this]
+    exact Cardinal.mk_le_of_injective sd.eX.injective
+  exact h1.trans (h2.trans h3)
+
+end SampleData83
+
+/-- **Stage 0 of `infra_83_bounded_list_match` (proved from the stage-0 demand).** Paper (Lemma 8.3,
+"Bounded horizontal arity"): "Take an actual sample homogeneous at these arities ... Choose the
+sample with order saturation above λ." Under the joint demand on the template colors, for every
+arity `q` and every `lam` there is a stage-0 sample: homogeneous through arity `q`, of size above
+`lam`, with the ret-sample-like data of its ambient structure exposed and `J`, `W` both
+`lam`-order-saturated. It does not depend on the template piece. -/
+theorem infra_83_stage0_sample (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m}
+    (h : S3JointDemand P Pr c) (q : ℕ) (lam : Cardinal.{u}) :
+    Nonempty (SampleData83 P Pr c q lam) := by
+  obtain ⟨S, hhom, hlt, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
+  obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
+    a10, a11, a12, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs⟩⟩ := hR
+  exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
+    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 acl W hWc hWcov hWdisj hJ hWs⟩
+
+end AEC

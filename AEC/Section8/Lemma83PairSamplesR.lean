@@ -25,7 +25,7 @@ variable {K : AbstractElementaryClass.{u}}
 theorem infra_83_pairR_samples (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     (θ : Cardinal.{u}) :
-    ∃ μ : Cardinal.{u}, θ ≤ μ ∧ κ < μ ∧
+    ∃ μ : Cardinal.{u}, θ ≤ μ ∧ κ < μ ∧ μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧
     ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J), OrderSat83.OrderSaturated κ J ∧ #J = μ ∧
     ∃ M : MarkedPair K oneVertexShape P.scheme Pr, M.μ = μ ∧
       ∃ eX : Language.Embedding K.τ (P.E.obj J).carrier
@@ -80,12 +80,12 @@ theorem infra_83_pairR_samples (P : SingleModelData K)
               F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
           StripSat83 κ emb := by
   classical
-  obtain ⟨μ, h1, h2, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, ι, Jplus, i3, i4, emb, strip, hs, hc,
+  obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, ι, Jplus, i3, i4, emb, strip, hs, hc,
     F, sF, hF, s₀, hcl, hred, hX, -, hY, hYlab, hfull, hlabR, hret⟩ := infra_83_pair3_samples P Pr hκ θ
   have hXF : Set.range (P.E.map emb) ⊆ Set.range F := by
     rintro _ ⟨z, rfl⟩
     exact ⟨_, hF z⟩
-  refine ⟨μ, h1, h2, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, ι, Jplus, i3, i4, emb, strip, hs, hc,
+  refine ⟨μ, h1, h2, h3, J, i1, i2, h4, hJ, M, h8, eX, h9, sX, ι, Jplus, i3, i4, emb, strip, hs, hc,
     F, sF, hF, @Language.sumStructure _ _ _ s₀ (Lab83.repStr emb), hcl, hred, ?_, ?_, ?_, ?_,
     fun t => hYlab t, fun t => hfull t, fun a x => hlabR a x, hret⟩
   · intro n f x hx

@@ -4,6 +4,7 @@ public import AEC.Section8.Lemma83Isolation
 public import AEC.Section8.Lemma83TupleDominated
 public import AEC.Section8.Lemma83SampleLike
 public import AEC.Section8.Lemma83MarkValues
+public import AEC.Section8.Lemma83SampleData
 
 @[expose] public section
 

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T17:38:19Z",
+ "updated": "2026-12-02T17:52:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 800,
+ "doneCount": 801,
  "counts": {
   "open": 11,
   "blocked": 44,
   "provisional": 22,
-  "done": 800,
+  "done": 801,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 6,
   "provisional": 12,
-  "done": 734,
+  "done": 735,
   "retired": 0
  },
  "legend": {
@@ -98,7 +98,13 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [],
-   "blockers": []
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "TermTemplate.FiniteSupport.withFixedSupport",
@@ -11276,7 +11282,6 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_83_S3_demand_saturated",
     "infra_83_XH_sort",
     "infra_83_eX_bijective",
     "infra_83_mark_clause",
@@ -11293,6 +11298,7 @@
     "infra_83_sgt_of_piece_arrow",
     "infra_83_square_extension",
     "infra_83_square_of_F",
+    "infra_83_stage0_sample",
     "infra_83_toA_arrow"
    ],
    "blockers": [],
@@ -17329,6 +17335,33 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_stage0_sample",
+   "label": "Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83SampleData.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Done when added (SampleData83 structure; proved from S3JointDemand via infra_83_S3_demand_saturated). Paper (Lemma 8.3, Bounded horizontal arity): take an actual sample homogeneous at these arities; choose the sample with order saturation above lambda. Independent of the template piece.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_S3_demand_saturated"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_83_stripSum_of_saturated",
@@ -28687,6 +28720,11 @@
   },
   {
    "from": "infra_83_S3_demand_saturated",
+   "to": "infra_83_stage0_sample",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage0_sample",
    "to": "infra_83_bounded_list_match",
    "kind": "hard"
   },

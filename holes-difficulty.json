@@ -886,5 +886,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_83_stage0_sample": {
+  "score": 12,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Done: proved from S3JointDemand; structure plus extraction.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }
