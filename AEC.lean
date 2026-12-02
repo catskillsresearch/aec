@@ -217,6 +217,7 @@ public import AEC.Section8.ComparisonSingle
 public import AEC.Section8.ReflectSingle
 public import AEC.Section8.Layout84Single
 public import AEC.Section8.TermGen84Single
+public import AEC.Section8.Layout84Assembly
 public import AEC.Section8.Lemma83Samples
 public import AEC.Section8.Lemma83StripSat
 public import AEC.Section8.HullExtract83

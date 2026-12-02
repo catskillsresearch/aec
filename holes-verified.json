@@ -645,7 +645,6 @@
   "infra_83_wellOrder_into_saturated",
   "infra_83_witness_strong",
   "infra_84_C_tests_single",
-  "infra_84_UA_tests_single",
   "infra_84_U_tests_single",
   "infra_84_U_tests_single'",
   "infra_84_agreeOn_of_generator_tests",
@@ -654,7 +653,6 @@
   "infra_84_closedLevel_single",
   "infra_84_diagonal_tail",
   "infra_84_generator_transfer_iff",
-  "infra_84_joint_C_extension_single",
   "infra_84_layout_agree_presented",
   "infra_84_layout_agree_single",
   "infra_84_layout_diagrams_of_type",
@@ -678,8 +676,6 @@
   "infra_84_segment_chart_of_diagramEq",
   "infra_84_strip_realize_single",
   "infra_84_term_generation_single",
-  "infra_84_testing_of_common_base",
-  "infra_84_testing_of_small_common_base",
   "infra_84_tests_of_sameGaloisType",
   "infra_84_transfer_of_agreeOn",
   "infra_84_transfer_of_agreeOn_values",
@@ -815,6 +811,8 @@
   "infra_83_ret_Xsort",
   "infra_83_ret_core",
   "infra_83_stage3_ret_X",
-  "infra_83_stage3_U"
+  "infra_83_stage3_U",
+  "infra_84_marked_tuple_isolated",
+  "bound84_lt"
  ]
 }

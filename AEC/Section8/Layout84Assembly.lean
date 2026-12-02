@@ -1,0 +1,376 @@
+module
+
+public import AEC.Section8.TermGen84Single
+public import AEC.Section8.Results
+public import AEC.Section8.Lemma83ListStages
+
+@[expose] public section
+
+/-!
+# Lemma 8.4 for the Prop 5.6 scheme: assembly of the layout argument (cycle 102)
+
+English (Lemma 8.4): "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds. Suppose
+A ≤ U, A ≤ C, C ≤ T, T′ are underlying arrows, A, U are at level ν, and C, T, T′ are at level µ.
+Suppose (A, U, b) is a small marked pair inside T, its specified image (A, U′, b′) is inside T′, and
+the map U ≃ U′ fixes A. Suppose further that b/C and b′/C are the prescribed free extensions and
+corresponding bounded tuples of U, U′, jointly with the marks, have equal types over C. For each
+σ < ν there is a bound k(σ) < ν, uniform in these objects, with the following property. If v ∈ T
+and v′ ∈ T′ have length at most σ, their comparisons on joint tests from U and C of total size at
+most k(σ) determine their comparisons on all such tests of total size < ν. Tests in U′ are read by
+the specified map."
+
+Proof (paper). "Present (A, U, b) as F^b(H) on a well-order of size ν. Given a questioned bounded
+tuple from C, include it over A in a level-ν subobject V ≤ C. Append a universal strip to H,
+retaining size ν, to obtain H′. The base presentation of the pair template is a natural term
+presentation into the already working scheme C. The presentation-invariant universal-strip result
+embeds V over A into A_{H′}. Corollary 6.7 then embeds A_{H′} into C over this copy of V. The joint
+bounded diagrams of U and A_{H′} inside T are the diagrams of the natural layout U_H ∪ A_{H′} inside
+U_{H′}. (8) Indeed, each bounded tuple of U, together with b, is isolated over A, whereas the
+marginal of b over A_{H′} is the prescribed free extension. Lemma 7.2 determines its joint type. The
+argument applies both to (8) and to the specified image inside T′. It includes equalities between
+the two parts of the layout; an additional actual overlap is not ignored. For a bounded candidate
+tuple in either ambient, each bounded test over the layout has a local realization in U_{H′}, by
+mixed diagram saturation in C. Apply Lemma 6.4 to lift its comparisons to a placed comparison over
+(8). The layout has two well-ordered horizontal segments with designated term parts. Proposition 6.3
+gives a bound depending on the candidate arity and the fixed template, not on H, H′ or V. If the
+two candidates disagree on the questioned test, their placed comparisons disagree and yield a
+witness within that bound. Its second-part parameters lie in A_{H′}, already embedded into C; its
+first-part parameters lie in the original U. This is the required small witness."
+
+Fidelity note (cycle 102). The paper never builds a *common object* `D` below `T` and `T′`: it only
+matches *bounded joint diagrams* of the layout `U_H ∪ A_{H′}` inside `U_{H′}` with those inside `T`
+and inside `T′` ((8)). So the old node wording "common object D" was over-strong; the diagram-level
+statement is `infra_84_layout_amalgam` below. The structures `Layout84Setup` / `Layout84Layout` record
+the objects of the paper's proof.
+-/
+
+universe u
+
+open Cardinal FirstOrder
+
+namespace AEC
+
+variable {K : AbstractElementaryClass.{u}}
+
+/-- **The configuration of Lemma 8.4 for the Prop 5.6 scheme** (hypotheses of
+`Lemma84Conclusion P.scheme Pr`, for fixed levels `ν < μ`, before the candidates and tests). -/
+structure Layout84Setup (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (ν μ : Cardinal.{u}) (hμ : μ ∈ P.eligible) where
+  M : MarkedPair K oneVertexShape P.scheme Pr
+  M' : MarkedPair K oneVertexShape P.scheme Pr
+  hM : M.μ = ν
+  hM' : M'.μ = ν
+  iso : MarkedArrow K oneVertexShape P.scheme Pr M M'
+  iso_X : ∀ v, Function.Bijective (iso.onX.onVertex v)
+  iso_Y : ∀ v, Function.Bijective (iso.onY.onVertex v)
+  C : P.scheme.Object μ hμ
+  Tt : P.scheme.Object μ hμ
+  Tt' : P.scheme.Object μ hμ
+  aC : SystemArrow K oneVertexShape (P.scheme.asSystem M.hμ M.X) (P.scheme.asSystem hμ C)
+  aC' : SystemArrow K oneVertexShape (P.scheme.asSystem M'.hμ M'.X) (P.scheme.asSystem hμ C)
+  cT : SystemArrow K oneVertexShape (P.scheme.asSystem hμ C) (P.scheme.asSystem hμ Tt)
+  cT' : SystemArrow K oneVertexShape (P.scheme.asSystem hμ C) (P.scheme.asSystem hμ Tt')
+  uT : SystemArrow K oneVertexShape (P.scheme.asSystem M.hμ M.Y) (P.scheme.asSystem hμ Tt)
+  uT' : SystemArrow K oneVertexShape (P.scheme.asSystem M'.hμ M'.Y) (P.scheme.asSystem hμ Tt')
+  haC : P.scheme.permitted (X := M.X) (Y := C) aC
+  haC' : P.scheme.permitted (X := M'.X) (Y := C) aC'
+  hcT : P.scheme.permitted (X := C) (Y := Tt) cT
+  hcT' : P.scheme.permitted (X := C) (Y := Tt') cT'
+  huT : P.scheme.permitted (X := M.Y) (Y := Tt) uT
+  huT' : P.scheme.permitted (X := M'.Y) (Y := Tt') uT'
+  iso_fix : SystemArrow.comp iso.onX aC' = aC
+  comm : SystemArrow.comp M.incl uT = SystemArrow.comp aC cT
+  comm' : SystemArrow.comp M'.incl uT' = SystemArrow.comp aC' cT'
+  /-- `b/C` is the prescribed free extension. -/
+  hb : ∃ e, SameGaloisType
+    (⟨μ, hμ, Tt, cT, hcT, M.bIdx, fun j => uT.mapOcc (M.b j)⟩ :
+      TupleOver K oneVertexShape P.scheme hμ C) (Pr.assign hμ C) e (Equiv.refl _)
+  /-- `b′/C` is the prescribed free extension. -/
+  hb' : ∃ e, SameGaloisType
+    (⟨μ, hμ, Tt', cT', hcT', M.bIdx, fun j => uT'.mapOcc (iso.onY.mapOcc (M.b j))⟩ :
+      TupleOver K oneVertexShape P.scheme hμ C) (Pr.assign hμ C) e (Equiv.refl _)
+  /-- Corresponding bounded tuples of `U`, `U′`, jointly with the marks, have equal types over `C`. -/
+  htypes : ∀ {ι : Type u} (t : ι → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y)),
+    #ι < ν →
+    SameGaloisType
+      (⟨μ, hμ, Tt, cT, hcT, ι ⊕ M.bIdx,
+        Sum.elim (fun i => uT.mapOcc (t i)) (fun j => uT.mapOcc (M.b j))⟩ :
+        TupleOver K oneVertexShape P.scheme hμ C)
+      (⟨μ, hμ, Tt', cT', hcT', ι ⊕ M.bIdx,
+        Sum.elim (fun i => uT'.mapOcc (iso.onY.mapOcc (t i)))
+          (fun j => uT'.mapOcc (iso.onY.mapOcc (M.b j)))⟩ :
+        TupleOver K oneVertexShape P.scheme hμ C)
+      (Equiv.refl _) (Equiv.refl _)
+
+
+/-- **The layout objects of the paper's proof** (the natural layout `U_H ∪ A_{H′}` inside `U_{H′}`).
+`VH = F^b(H)` and `VH′ = F^b(H′)` are marked pairs at level `ν` (Lemma 8.3), `φ′ : M′ ≅ VH` is the
+presentation of the specified image `(A, U′, b′)` as `F^b(H)` (clause (3) of Lemma 8.3; `φ := iso ≫ φ′`
+is the presentation of `(A, U, b)`), `arr : VH → VH′` is the marked arrow `F^b(H ↪ H′)` adding the
+universal strip, and `sT : A_{H′} → C` is the embedding of `A_{H′}` into `C` (Corollary 6.7) over the
+copy of `V ≤ C`, so that `sT ∘ arr.onX ∘ φ′.onX = aC′` (the strip embedding is over `A`). -/
+structure Layout84Layout (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    {ν μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} (S : Layout84Setup P Pr ν μ hμ) where
+  VH : MarkedPair K oneVertexShape P.scheme Pr
+  VH' : MarkedPair K oneVertexShape P.scheme Pr
+  hVH : VH.μ = ν
+  hVH' : VH'.μ = ν
+  φ' : MarkedArrow K oneVertexShape P.scheme Pr S.M' VH
+  φ'_X : ∀ v, Function.Bijective (φ'.onX.onVertex v)
+  φ'_Y : ∀ v, Function.Bijective (φ'.onY.onVertex v)
+  arr : MarkedArrow K oneVertexShape P.scheme Pr VH VH'
+  sT : SystemArrow K oneVertexShape (P.scheme.asSystem VH'.hμ VH'.X) (P.scheme.asSystem hμ S.C)
+  sT_comm : SystemArrow.comp (SystemArrow.comp φ'.onX arr.onX) sT = S.aC'
+
+/-- The cut-off `k(σ)` of Lemma 8.4 for the Prop 5.6 scheme: the template-only bound `g` of
+Proposition 6.3 at the candidate arity `max σ ℵ₀`, plus `LS(K)`. It is `< ν` for eligible `ν > σ`
+(`infra_84_C_tests_single`), and it does not depend on `H`, `H′`, `V`, or the objects. -/
+noncomputable def bound84 (P : SingleModelData K) (σ : Cardinal.{u}) : Cardinal.{u} :=
+  P.g (max σ ℵ₀) + ls K
+
+/-! ## Leaves of `infra_84_layout_amalgam` -/
+
+/-- **Leaf L1 (universal strip, presentation-invariant).** English (Lemma 8.4 proof): "Append a
+universal strip to H, retaining size ν, to obtain H′. ... The presentation-invariant universal-strip
+result embeds V over A into A_{H′}." For the marked pair `VH = F^b(H)` at a closed level `ν` and a
+level-`ν` object `V` over `A = VH.X`, there is a marked pair `VH′ = F^b(H′)` at level `ν`, a marked
+arrow `arr = F^b(H ↪ H′)`, and an embedding of `V` into `A_{H′} = VH′.X` over `A`. -/
+theorem infra_84_strip_extension (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (VH : MarkedPair K oneVertexShape P.scheme Pr)
+    (hVH : VH.μ = ν) (V : P.scheme.Object VH.μ VH.hμ)
+    (aV : SystemArrow K oneVertexShape (P.scheme.asSystem VH.hμ VH.X)
+      (P.scheme.asSystem VH.hμ V)) :
+    ∃ (VH' : MarkedPair K oneVertexShape P.scheme Pr) (_ : VH'.μ = ν)
+      (arr : MarkedArrow K oneVertexShape P.scheme Pr VH VH')
+      (e : SystemArrow K oneVertexShape (P.scheme.asSystem VH.hμ V)
+        (P.scheme.asSystem VH'.hμ VH'.X)),
+      SystemArrow.comp aV e = arr.onX := by
+  sorry
+
+/-- **Leaf L2 (Corollary 6.7, arrow form).** English (Lemma 8.4 proof): "Corollary 6.7 then embeds
+A_{H′} into C over this copy of V." For a level-`ν` object `B = A_{H′}` extending `V ≤ C` (level
+`μ > ν`, closed), there is an arrow `B → C` over `V`. (The diagram-level form is
+`infra_84_strip_realize_single`.) -/
+theorem infra_84_strip_into_C (P : SingleModelData K) {ν μ : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hνμ : ν < μ)
+    (V B : P.scheme.Object ν hν.1) (C : P.scheme.Object μ hμ.1)
+    (e : SystemArrow K oneVertexShape (P.scheme.asSystem hν.1 V) (P.scheme.asSystem hν.1 B))
+    (vC : SystemArrow K oneVertexShape (P.scheme.asSystem hν.1 V) (P.scheme.asSystem hμ.1 C)) :
+    ∃ sT : SystemArrow K oneVertexShape (P.scheme.asSystem hν.1 B) (P.scheme.asSystem hμ.1 C),
+      SystemArrow.comp e sT = vC := by
+  sorry
+
+/-- **Leaf L3 (isolation of the bounded tuples of `U` with the mark).** English (Lemma 8.4 proof):
+"each bounded tuple of U, together with b, is isolated over A" — this is all-domination of the
+small marked pair (`MarkedPair.dominated`), repackaged as an isolating fragment for the tuple
+`(b, t)` with `u`-part the mark and `c`-part `t`. -/
+theorem infra_84_marked_tuple_isolated (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (M : MarkedPair K oneVertexShape P.scheme Pr) {ι : Type u}
+    (t : ι → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y)) (ht : #ι < M.μ) :
+    ∃ (wι : Type u) (W : wι → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.X)),
+      IsIsolatingFragment
+        (asTuple M.incl M.incl_arrow (seqJoint M.b t)) (Equiv.refl (M.bIdx ⊕ ι)) W := by
+  obtain ⟨wι, W, h1, h2⟩ := M.dominated ι t ht
+  exact ⟨wι, W, h1, h2⟩
+
+/-- **Leaf L4 (free amalgam of the layout over the strip).** English (Lemma 8.4 proof): "the
+marginal of b over A_{H′} is the prescribed free extension." For the marked pair `VH′` at level `ν`
+and `sT : A_{H′} → C` (level `μ > ν`): there is an object `T₃` at level `μ` with arrows `c₃ : C → T₃`
+and `g : U_{H′} → T₃` amalgamating `C` and `U_{H′}` over `A_{H′}`, such that the marginal of the mark
+over `C` in `T₃` is the prescribed free extension `P.assign C`. -/
+theorem infra_84_layout_free_amalgam (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {μ : Cardinal.{u}}
+    (hμ : μ ∈ infra_615_closed P) (VH' : MarkedPair K oneVertexShape P.scheme Pr)
+    (hVH' : VH'.μ < μ) (C : P.scheme.Object μ hμ.1)
+    (sT : SystemArrow K oneVertexShape (P.scheme.asSystem VH'.hμ VH'.X)
+      (P.scheme.asSystem hμ.1 C)) :
+    ∃ (T₃ : P.scheme.Object μ hμ.1)
+      (c₃ : SystemArrow K oneVertexShape (P.scheme.asSystem hμ.1 C) (P.scheme.asSystem hμ.1 T₃))
+      (hc₃ : P.scheme.permitted (X := C) (Y := T₃) c₃)
+      (g : SystemArrow K oneVertexShape (P.scheme.asSystem VH'.hμ VH'.Y)
+        (P.scheme.asSystem hμ.1 T₃)),
+      SystemArrow.comp sT c₃ = SystemArrow.comp VH'.incl g ∧
+      ∃ e, SameGaloisType
+        (⟨μ, hμ.1, T₃, c₃, hc₃, VH'.bIdx, fun j => g.mapOcc (VH'.b j)⟩ :
+          TupleOver K oneVertexShape P.scheme hμ.1 C) (Pr.assign hμ.1 C) e (Equiv.refl _) := by
+  sorry
+
+
+/-- The left segment of a two-segment order. -/
+def lexInl (I₁ I₂ : Type u) [LinearOrder I₁] [LinearOrder I₂] : I₁ ↪o Lex (I₁ ⊕ I₂) :=
+  OrderEmbedding.ofStrictMono (fun i => toLex (Sum.inl i)) Sum.Lex.inl_strictMono
+
+/-- The right segment of a two-segment order. -/
+def lexInr (I₁ I₂ : Type u) [LinearOrder I₁] [LinearOrder I₂] : I₂ ↪o Lex (I₁ ⊕ I₂) :=
+  OrderEmbedding.ofStrictMono (fun i => toLex (Sum.inr i)) Sum.Lex.inr_strictMono
+
+/-- `bound84 P σ < ν` for an eligible `ν > σ` (Prop 6.3's `g` is below every eligible level above
+its argument). -/
+theorem bound84_lt (P : SingleModelData K) {ν σ : Cardinal.{u}} (hν : ν ∈ P.eligible)
+    (hσ : σ < ν) : bound84 P σ < ν := by
+  have hσ' : max σ ℵ₀ < ν := max_lt hσ (P.aleph0_lt hν)
+  have hg : P.g (max σ ℵ₀) < ν :=
+    (hν.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below (max σ ℵ₀) (le_max_right _ _) hσ'
+  exact add_lt_of_lt (P.aleph0_le hν) hg hν.2
+
+/-- **Layout (8), `T′` side (the layout amalgam, diagram level).** English (Lemma 8.4 proof): "The
+joint bounded diagrams of U and A_{H′} inside T are the diagrams of the natural layout
+U_H ∪ A_{H′} inside U_{H′}. (8) Indeed, each bounded tuple of U, together with b, is isolated over
+A, whereas the marginal of b over A_{H′} is the prescribed free extension. Lemma 7.2 determines its
+joint type. The argument applies both to (8) and to the specified image inside T′. It includes
+equalities between the two parts of the layout; an additional actual overlap is not ignored."
+Lean: for bounded `ZU` from `U′` (which may contain the marks) and bounded `ZS` from `A_{H′}`, the
+joint list `φ′ ≫ arr (ZU) ⌢ incl (ZS)` of `U_{H′}` has the same diagram as the joint list
+`uT′ (ZU) ⌢ cT′ (sT (ZS))` of `T′`. Inputs: `infra_84_marked_tuple_isolated` (isolation),
+`infra_84_layout_free_amalgam` (the amalgam `T₃` with `b/C` prescribed), the hypothesis `hb'` for the
+`T′` side, `infra_84_layout_type_determined` (Lemma 7.2) and `infra_84_tests_of_sameGaloisType`. -/
+theorem infra_84_layout_amalgam (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hνμ : ν < μ)
+    (S : Layout84Setup P Pr ν μ hμ.1) (L : Layout84Layout P Pr S)
+    {ι κ : Type u} (ZU : ι → Occurrence K oneVertexShape (P.scheme.asSystem S.M'.hμ S.M'.Y))
+    (ZS : κ → Occurrence K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.X))
+    (hι : #ι < ν) (hκ : #κ < ν) :
+    P.scheme.DiagramEq (X := L.VH'.Y) (Y := S.Tt')
+      (Sum.elim (fun i => (SystemArrow.comp L.φ'.onY L.arr.onY).mapOcc (ZU i))
+        (fun j => L.VH'.incl.mapOcc (ZS j)))
+      (Sum.elim (fun i => S.uT'.mapOcc (ZU i)) (fun j => S.cT'.mapOcc (L.sT.mapOcc (ZS j)))) := by
+  sorry
+
+/-- **Layout (8), `T` side.** The `T`-side reading follows from the `T′`-side (8) and the hypothesis
+that corresponding bounded tuples of `U`, `U′` with the marks have equal types over `C`
+(`infra_84_layout_diagrams_single`, Theorem 6.6) by transitivity of diagram equality. -/
+theorem infra_84_layout_amalgam_T (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hνμ : ν < μ)
+    (S : Layout84Setup P Pr ν μ hμ.1) (L : Layout84Layout P Pr S)
+    {ι κ : Type u} (ZU : ι → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
+    (ZS : κ → Occurrence K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.X))
+    (hι : #ι < ν) (hκ : #κ < ν) :
+    P.scheme.DiagramEq (X := L.VH'.Y) (Y := S.Tt)
+      (Sum.elim (fun i => (SystemArrow.comp (SystemArrow.comp S.iso.onY L.φ'.onY)
+          L.arr.onY).mapOcc (ZU i)) (fun j => L.VH'.incl.mapOcc (ZS j)))
+      (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun j => S.cT.mapOcc (L.sT.mapOcc (ZS j)))) := by
+  sorry
+
+/-- **Leaf L5 (two-segment chart carrying the layout).** English (Lemma 8.4 proof): "The layout has
+two well-ordered horizontal segments with designated term parts." There are well-orders `I₁`, `I₂`
+with `#(I₁ +lex I₂) = ν` and a chart `c : P.E(I₁ +lex I₂) ≅ U_{H′}` that carries the `U_H` segment
+`E(I₁)` onto the copy of `U` (`arr ∘ φ′` image) and the `A_{H′}` segment `E(I₂)` onto the image of
+`A_{H′}` in `U_{H′}`. Presentation of the pair (`infra_83_template_presents_pair`) plus
+`infra_84_segment_chart_of_diagramEq`. -/
+theorem infra_84_layout_chart (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P)
+    (S : Layout84Setup P Pr ν μ hμ.1) (L : Layout84Layout P Pr S) :
+    ∃ (I₁ I₂ : Type u) (_ : LinearOrder I₁) (_ : WellFoundedLT I₁) (_ : LinearOrder I₂)
+      (_ : WellFoundedLT I₂) (_ : Nonempty I₁) (_ : Nonempty I₂) (_ : #(Lex (I₁ ⊕ I₂)) = ν)
+      (c : (P.E.obj (Lex (I₁ ⊕ I₂))).carrier ≃[K.τ]
+        ((P.scheme.asSystem L.VH'.hμ L.VH'.Y).obj PUnit.unit).carrier),
+      (∀ y, ∃ x, c (P.E.map (lexInl I₁ I₂) x) =
+        (SystemArrow.comp L.φ'.onY L.arr.onY).onVertex PUnit.unit y) ∧
+      (∀ y, ∃ x, c (P.E.map (lexInr I₁ I₂) x) =
+        L.VH'.incl.onVertex PUnit.unit y) := by
+  sorry
+
+/-- **Leaf L6 (the layout maps into `T′`, `T`).** The bounded joint diagrams (8) of the term-generated
+layout `U_{H′}` over `U_H ∪ A_{H′}` match those of the corresponding lists in `T′`; since `U_{H′}` is
+the union of an `ω`-chain of term-generated pieces of size `< ν` (`cf ν = ω`), the generator
+assignment `uT′ ∪ cT′ ∘ sT` extends along the chain to an arrow `g′ : U_{H′} → T′` (each stage by
+`diagram_iso`/saturation at level `μ > ν`, unions of chains of strong arrows are strong). -/
+theorem infra_84_layout_arrow (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hνμ : ν < μ)
+    (S : Layout84Setup P Pr ν μ hμ.1) (L : Layout84Layout P Pr S) :
+    ∃ g' : SystemArrow K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.Y)
+        (P.scheme.asSystem hμ.1 S.Tt'),
+      SystemArrow.comp (SystemArrow.comp L.φ'.onY L.arr.onY) g' = S.uT' ∧
+      SystemArrow.comp L.VH'.incl g' = SystemArrow.comp L.sT S.cT' := by
+  sorry
+
+/-- **Leaf L6 (`T` side).** As `infra_84_layout_arrow` with `T`, `uT` and `φ := iso ≫ φ′`. -/
+theorem infra_84_layout_arrow_T (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hνμ : ν < μ)
+    (S : Layout84Setup P Pr ν μ hμ.1) (L : Layout84Layout P Pr S) :
+    ∃ g : SystemArrow K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.Y)
+        (P.scheme.asSystem hμ.1 S.Tt),
+      SystemArrow.comp (SystemArrow.comp (SystemArrow.comp S.iso.onY L.φ'.onY) L.arr.onY) g =
+        S.uT ∧
+      SystemArrow.comp L.VH'.incl g = SystemArrow.comp L.sT S.cT := by
+  sorry
+
+/-- **Layout existence (S1).** English (Lemma 8.4 proof): "Present (A, U, b) as F^b(H) on a
+well-order of size ν. Given a questioned bounded tuple from C, include it over A in a level-ν
+subobject V ≤ C. Append a universal strip to H, retaining size ν, to obtain H′. ... Corollary 6.7
+then embeds A_{H′} into C over this copy of V." On a tail `T` inside the closed levels where
+Lemma 8.3 holds: every setup and every bounded list `ZC` from `C` has a layout whose strip embedding
+`sT` contains `ZC` in its image. Assembled from Lemma 8.3(3) (`φ′`), `infra_84_local_realization_single`
+(`V`), `infra_84_strip_extension` (L1) and `infra_84_strip_into_C` (L2). -/
+theorem infra_84_layout_exists (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    ∃ T, ∃ _ : Tail P.eligible T, T ⊆ infra_615_closed P ∧
+      ∀ ν ∈ T, ∀ μ (hμ : μ ∈ T), ν < μ →
+      ∀ (S : Layout84Setup P Pr ν μ (Tail.mem ‹_› hμ)) {κ : Type u}
+        (ZC : κ → Occurrence K oneVertexShape (P.scheme.asSystem (Tail.mem ‹_› hμ) S.C)),
+        #κ < ν → ∃ L : Layout84Layout P Pr S, ∀ i, ∃ y, ZC i = L.sT.mapOcc y := by
+  sorry
+
+
+/-- **Joint tests, given the layouts (S4).** English (Lemma 8.4): "If v ∈ T and v′ ∈ T′ have length at
+most σ, their comparisons on joint tests from U and C of total size at most k(σ) determine their
+comparisons on all such tests of total size < ν. Tests in U′ are read by the specified map." Lean:
+for the setup `S` and candidates `v`, `v′` of length at most `σ < ν`, if for every bounded list `ZC`
+from `C` a layout containing `ZC` exists (`infra_84_layout_exists`), agreement on joint tests of total
+size at most `k(σ) = bound84 P σ` gives agreement on all joint tests of total size `< ν`. Proof: the
+arrows `infra_84_layout_arrow(_T)` make `U_{H′}` a level-`ν` base over which `v`, `v′` have hulls
+`B₀ ⊆ T`, `B₁ ⊆ T′` (`infra_72_level_hull`); the chart `infra_84_layout_chart` and
+`infra_84_pair_generator_tests_agree` (Lemma 6.4/6.5, Prop 6.3) reduce parameters from `U_{H′}` to
+generators in `U_H` and `A_{H′}`, and `infra_84_object_witness_single` returns the small witness whose
+second-part parameters lie in `A_{H′} ↪ C` and first-part parameters in `U`. -/
+theorem infra_84_joint_tests_single (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ σ : Cardinal.{u}}
+    (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hσ : σ < ν) (hνμ : ν < μ)
+    (S : Layout84Setup P Pr ν μ hμ.1)
+    (hlayout : ∀ {κ : Type u}
+      (ZC : κ → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.C)), #κ < ν →
+      ∃ L : Layout84Layout P Pr S, ∀ i, ∃ y, ZC i = L.sT.mapOcc y)
+    {α : Type u} (v : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.Tt))
+    (v' : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.Tt')) (hα : #α ≤ σ)
+    (hsmall : ∀ {ιU ιC : Type u}
+      (ZU : ιU → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
+      (ZC : ιC → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.C)),
+      #ιU + #ιC ≤ bound84 P σ →
+      P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
+        (Sum.elim v (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun i => S.cT.mapOcc (ZC i))))
+        (Sum.elim v' (Sum.elim (fun i => S.uT'.mapOcc (S.iso.onY.mapOcc (ZU i)))
+          (fun i => S.cT'.mapOcc (ZC i)))))
+    {ιU ιC : Type u} (ZU : ιU → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
+    (ZC : ιC → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.C)) (hZ : #ιU + #ιC < ν) :
+    P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
+      (Sum.elim v (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun i => S.cT.mapOcc (ZC i))))
+      (Sum.elim v' (Sum.elim (fun i => S.uT'.mapOcc (S.iso.onY.mapOcc (ZU i)))
+        (fun i => S.cT'.mapOcc (ZC i)))) := by
+  sorry
+
+/-- **Lemma 8.4 for the Prop 5.6 scheme (the single-scheme tip).** `Lemma84Conclusion P.scheme Pr`
+with the uniform bound `k(σ) = bound84 P σ`, on the tail of `infra_84_layout_exists`. Assembled from
+`infra_84_layout_exists` (layouts), `infra_84_joint_tests_single` (testing) and `bound84_lt`. -/
+theorem infra_84_single (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    Lemma84Conclusion P.scheme Pr := by
+  obtain ⟨T, hT, hTc, hlay⟩ := infra_84_layout_exists P Pr
+  refine ⟨T, hT, fun _ σ => bound84 P σ, fun ν hνT σ hσ => ⟨bound84_lt P (Tail.mem hT hνT) hσ, ?_⟩⟩
+  intro μ hμT hνμ M M' hM hM' iso iso_X iso_Y C Tt Tt' aC aC' cT cT' uT uT' haC haC' hcT hcT'
+    huT huT' iso_fix comm comm' hb hb' htypes α v v' hα hsmall ιU ιC ZU ZC hZ
+  subst hM
+  exact infra_84_joint_tests_single P Pr (hTc hνT) (hTc hμT) hσ hνμ
+    ⟨M, M', rfl, hM', iso, iso_X, iso_Y, C, Tt, Tt', aC, aC', cT, cT', uT, uT', haC, haC', hcT, hcT',
+      huT, huT', iso_fix, comm, comm', hb, hb', htypes⟩
+    (fun {κ} ZC hκ => hlay M.μ hνT μ hμT hνμ _ ZC hκ) v v' hα hsmall ZU ZC hZ
+
+end AEC

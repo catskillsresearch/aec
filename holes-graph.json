@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-02T22:45:32Z",
+ "updated": "2026-12-02T23:04:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 38,
- "doneCount": 860,
+ "sorryCount": 48,
+ "doneCount": 858,
  "counts": {
-  "open": 11,
-  "blocked": 42,
+  "open": 14,
+  "blocked": 46,
   "provisional": 22,
-  "done": 860,
+  "done": 858,
   "retired": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 38,
   "provisional": 10,
-  "done": 66,
+  "done": 67,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 11,
-  "blocked": 4,
+  "open": 14,
+  "blocked": 8,
   "provisional": 12,
-  "done": 794,
+  "done": 791,
   "retired": 0
  },
  "legend": {
@@ -43,17 +43,17 @@
  "statusChanges": [],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 3,
-   "T3": 3,
-   "T4": 1,
+   "T3": 5,
+   "T4": 3,
    "T5": 2
   },
   "blocked": {
-   "T1": 6,
-   "T2": 3,
-   "T3": 14,
-   "T4": 16,
+   "T1": 3,
+   "T2": 5,
+   "T3": 17,
+   "T4": 18,
    "T5": 3
   }
  },
@@ -195,6 +195,31 @@
    "blockers": []
   },
   {
+   "id": "bound84_lt",
+   "label": "8.4 bound84 < nu",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "k(sigma)=g(max sigma aleph0)+LS(K) is below every eligible level above sigma.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "8.4 bound84 < nu",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "claim_11_10",
    "label": "Clm 11.10",
    "section": 11,
@@ -237,7 +262,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 27
   },
   {
    "id": "claim_11_11",
@@ -280,7 +305,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 28
   },
   {
    "id": "claim_11_12",
@@ -325,7 +350,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 29
   },
   {
    "id": "claim_11_13",
@@ -370,7 +395,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 30
   },
   {
    "id": "corollary_10_10",
@@ -414,7 +439,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 24
   },
   {
    "id": "corollary_14_4",
@@ -457,7 +482,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 38
   },
   {
    "id": "corollary_6_16",
@@ -558,7 +583,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "exists_split",
@@ -615,7 +640,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 18
   },
   {
    "id": "fid_106_freelift",
@@ -647,7 +672,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 19
   },
   {
    "id": "fid_108_clause3",
@@ -679,7 +704,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 21
   },
   {
    "id": "fid_46_packaging",
@@ -730,7 +755,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "fid_52_presentation_clause",
@@ -790,7 +815,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "fid_67_general_package",
@@ -822,7 +847,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -914,7 +939,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "fid_91_free_products",
@@ -946,7 +971,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "fid_93_def91_iterated",
@@ -978,7 +1003,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_10_product_axioms",
@@ -10017,7 +10042,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -20199,71 +20224,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_84_UA_tests_single",
-   "label": "Lemma 8.4 (P.scheme): joint tests whose C-part lies in A, uniform bound",
-   "section": 8,
-   "file": "AEC/Section8/Layout84Single.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 100: A-part of C read through U (uT o incl = cT o aC, iso fixes A), then infra_84_U_tests_single'. Axioms clean. Remaining joint case: C-parts outside A (infra_84_layout_amalgam).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.4 (P.scheme): joint tests whose C-part lies in A, uniform bound",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_84_U_part_bound",
-   "label": "Lemma 8.4 (P.scheme): uniform bound on the U-part of joint tests (natural layout (8))",
-   "section": 8,
-   "file": "AEC/Section8/Lemma84Single.lean",
-   "status": "blocked",
-   "blocker": null,
-   "detail": "Cycle 99 split of infra_84_layout_testing_single. Remaining: show agreement on joint tests of total size <= k(sigma) implies agreement for U-parts of every size < nu (with C-parts then handled by infra_84_joint_C_extension_single). Paper: present (A,U,b) as F^b(H); universal strip H' embedded in C (Cor 6.7); joint diagrams of U and AH' are those of the natural layout UH cup AH' inside UH' (Lemma 7.2, b/AH' prescribed free extension); mixed saturation; Lemma 6.4 placed comparisons; Prop 6.3 bound depending on arity and template only. Lean gap: no common base object containing U and C mapped into both T and T' (the layout amalgam). | Cycle 99: split into infra_84_testing_of_common_base (done) and infra_84_layout_amalgam (open).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.4 (P.scheme): uniform bound on the U-part of joint tests (natural layout (8))",
-   "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_84_UA_tests_single",
-    "infra_84_U_tests_single",
-    "infra_84_U_tests_single'",
-    "infra_84_layout_amalgam",
-    "infra_84_testing_of_common_base"
-   ],
-   "blockers": [
-    "infra_84_layout_amalgam"
-   ],
-   "difficulty": {
-    "score": 10,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry; waits on layout_amalgam.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 5,
-     "unfinishedBlockers": 1,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 2
-  },
-  {
    "id": "infra_84_U_tests_single",
    "label": "Lemma 8.4 (P.scheme): tests from U alone, uniform bound g(sigma)+LS (C-free part)",
    "section": 8,
@@ -20464,29 +20424,56 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_84_joint_C_extension_single",
-   "label": "Lemma 8.4 (P.scheme): joint tests with a fixed bounded U-part extend from C-parts of size <= g(s)+LS to C-parts < mu",
+   "id": "infra_84_joint_tests_single",
+   "label": "8.4 joint tests over the layout",
    "section": 8,
-   "file": "AEC/Section8/Lemma84Single.lean",
-   "status": "done",
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Cycle 99: proved via infra_84_C_tests_single on v^w (sumAssoc reindex). Axioms: propext, Classical.choice, Quot.sound.",
+   "detail": "Paper: local realization over the layout, Lemma 6.4 placed comparison, Proposition 6.3 bound, witness with second-part parameters in A_{H'} (embedded in C) and first-part in U. Lean: layout arrows give level-nu base U_{H'}; hulls B0 in T, B1 in T'; chart + infra_84_pair_generator_tests_agree reduce to generator tests; infra_84_object_witness_single returns the witness of size <= bound84 P sigma.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 8.4 (P.scheme): joint tests with a fixed bounded U-part extend from C-parts of size <= g(s)+LS to C-parts < mu",
+   "paper": "8.4 joint tests over the layout",
    "sectionTitle": "Section 8",
-   "verified": true,
+   "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "deps": [],
-   "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "declKind": "theorem"
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_layout_amalgam_T",
+    "infra_84_layout_arrow",
+    "infra_84_layout_arrow_T",
+    "infra_84_layout_chart",
+    "infra_84_object_testing_single",
+    "infra_84_object_witness_single",
+    "infra_84_pair_generator_tests_agree"
+   ],
+   "blockers": [
+    "infra_84_layout_amalgam_T",
+    "infra_84_layout_arrow",
+    "infra_84_layout_arrow_T",
+    "infra_84_layout_chart"
+   ],
+   "difficulty": {
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Assembly over a base U_{H'} with arrows into T, T' of two segment generators; bookkeeping of term parameters vs joint tests (mixed terms) and of the bound k(sigma)=g+LS; combines about eight done lemmas.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 5
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -20542,10 +20529,10 @@
    "id": "infra_84_layout_amalgam",
    "label": "Lemma 8.4 (P.scheme): natural layout (8) - a common object D generated by U and C inside T and T' (or the strip replacement)",
    "section": 8,
-   "file": "AEC/Section8/Lemma84Single.lean",
-   "status": "open",
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Cycle 99 split of infra_84_U_part_bound. Needed input for infra_84_testing_of_common_base: D at level mu with dT : D -> T, dT' : D -> T', j jointly surjective from U-and-C occurrences, uT = dT o j and uT' o iso = dT' o j. Paper: (A,U,b) = F^b(H), universal strip H' in C (Cor 6.7), joint diagrams of U and AH' equal those of the natural layout UH cup AH' inside UH' (Lemma 7.2 with b isolated over A, b/AH' prescribed free), Lemma 6.4 / Prop 6.3. Caveat: T and T' need not literally share D; the paper only matches bounded joint diagrams, so the realistic Lean target is a diagram-level version (bounded tests of U,C in T and in T' agree with those of a fixed layout). | Cycle 100: retargeted to the diagram-level version (English layout (8): 'The joint bounded diagrams of U and A_{H'} inside T are the diagrams of the natural layout U_H cup A_{H'} inside U_{H'}.'). Proved pieces: infra_84_layout_diagrams_of_type / infra_84_layout_diagrams_single (bounded joint diagrams of U+b and C agree in T, T'), infra_84_layout_type_determined (Lemma 7.2 step), infra_84_strip_realize_single (Cor 6.7 strip, diagram level), infra_84_local_realization_single (local realization at level nu), infra_84_layout_one_ambient, infra_84_two_segment_tester (Prop 6.3), infra_84_two_segment_placement (Lemma 6.4), infra_84_two_segment_placed_comparison (Lemma 6.5), infra_84_two_segment_witness. Remaining assembly: (i) present U_{H'} = E(I1 +lex I2) at level nu via lemma_8_3 for P.scheme with A_{H'} as the second segment (P.scheme objects vs E-presented models bridge); (ii) realize a questioned candidate test over the layout inside a level-nu strong extension B0 of E(I1 +lex I2) with the same diagram as in T (strip_realize + local_realization + layout_diagrams); (iii) Lemma 6.5 iff in both directions to transfer the g(sigma)+LS agreement to all bounded parameters; (iv) read the witness parts back into U and C (two_segment_witness, strip). infra_84_testing_of_common_base kept as is (valid reduction; the diagram route goes through Lemma 6.5 at level nu, not through a shared D). | Cycle 100 end: proved U-only (infra_84_U_tests_single') and C-only (infra_84_C_tests_single) uniform testing, and level-nu base testing (infra_84_object_testing_single / _witness). Precise remaining gap for joint U-and-C tests: a level-nu base X with arrows into T and T' extending uT, uT' o iso on U and cT, cT' on a level-nu V <= C (or on A_{H'}) such that X-parameter tests reduce to tests from U and C. In the paper X = U_{H'} is term-generated over U_H cup A_{H'} by the pair template F (designated term parts), so X-tests reduce to generator tests; Lean lacks (a) the F^b(H) presentation of the small pair as a P.scheme object with term-generation, (b) the diagram transfer from generator parameters to term parameters. A hull of U cup V is not enough (its parameters are not joint tests), and matching all of U in T vs T' needs types of nu-length tuples, which the hypothesis only gives below nu. | Cycle 101 (TermGen84Single.lean): term generation + transfer done: infra_84_term_generation_single, infra_84_pair_bounded_generation, infra_84_two_segment_generated, infra_84_range_map_subset, infra_84_transfer_of_agreeOn(_values), infra_84_agreeOn_of_generator_tests, infra_84_generator_transfer_iff, infra_84_pair_generator_tests_agree (generator tests on bounded segment parts -> full placed agreement over E(I1 +lex I2)). Remaining: (a) the generator tests include mixed terms (positions in both segments), which the 8.4 hypothesis (tests from U and from C separately) does not supply directly; the paper gets them from layout (8) / Lemma 7.2 (type of the candidate over U_{H'} determined by its parts over U_H and A_{H'}): realize both candidates over a level-nu strong extension of E(I1 +lex I2) with the T/T' diagrams (strip_realize + local_realization + layout_type_determined), then read off mixed-term tests; (b) honest F^b(H) presentation of the pair (infra_83_template_presents_pair). | Cycle 101 end: the layout side is now proved end-to-end once the candidates are given as Lemma 7.2 extensions over the layout object: infra_84_tests_of_sameGaloisType, infra_84_layout_tests_determined (all bounded tests over B, incl. mixed terms), infra_84_layout_agree_single / _presented (same placed comparison through a two-segment chart). Remaining for the 8.4 assembly: (ii) from candidates in T, T' (hypothesis: equal bounded tests from U and from C) build TupleOver extensions qB1, qB2 over the level-nu layout object with hExt (restriction to A has q's type) and hMarg (tied-free mixed marginal over A_{H'}) - needs strip (Cor 6.7) + local realization at nu + a chart compatible with the U_H segment (the honest F^b(H) presentation, infra_83_template_presents_pair); (iv) read the agreement back to bounded tests in T, T' (two_segment_witness, strip).",
+   "detail": "Cycle 102: re-checked against Lemma 8.4. The paper builds NO common object D below T and T': it matches only the bounded joint diagrams of the layout U_H u A_{H'} inside U_{H'} with those in T and in T' (layout (8)). The old 'common object D' target (infra_84_testing_of_common_base / infra_84_testing_of_small_common_base) was over-strong and is deleted. Now a real Lean statement (diagram level, T' side): bounded lists from U' (with marks) and from A_{H'} have the same diagram in U_{H'} as uT'(ZU) u cT'(sT ZS) in T'. Proof (Lemma 7.2): isolation of (b,t) over A (infra_84_marked_tuple_isolated, done), free amalgam T3 with b/C prescribed (infra_84_layout_free_amalgam, leaf), hb' for T', infra_84_layout_type_determined + infra_84_tests_of_sameGaloisType (done). The T side follows by infra_84_layout_amalgam_T (htypes + layout_diagrams_single).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20565,6 +20552,7 @@
     "infra_84_layout_agree_single",
     "infra_84_layout_diagrams_of_type",
     "infra_84_layout_diagrams_single",
+    "infra_84_layout_free_amalgam",
     "infra_84_layout_one_ambient",
     "infra_84_layout_testing_presented",
     "infra_84_layout_testing_single_presented",
@@ -20572,6 +20560,7 @@
     "infra_84_layout_type_determined",
     "infra_84_local_realization_sameD",
     "infra_84_local_realization_single",
+    "infra_84_marked_tuple_isolated",
     "infra_84_mixed_tests_of_amalgam",
     "infra_84_object_testing_single",
     "infra_84_object_witness_single",
@@ -20582,7 +20571,6 @@
     "infra_84_segment_chart_of_diagramEq",
     "infra_84_strip_realize_single",
     "infra_84_term_generation_single",
-    "infra_84_testing_of_small_common_base",
     "infra_84_tests_of_sameGaloisType",
     "infra_84_transfer_of_agreeOn",
     "infra_84_transfer_of_agreeOn_values",
@@ -20592,20 +20580,205 @@
     "infra_84_two_segment_tester",
     "infra_84_two_segment_witness"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_84_layout_free_amalgam"
+   ],
    "difficulty": {
-    "score": 12,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry (Lemma84Single.lean); 36 deps; waits on 8.3 full single.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Diagram-level layout (8): Lemma 7.2 step with the amalgam T3; own statement is a short use of infra_84_layout_type_determined once L4 and isolation are given.",
     "features": {
      "statementTokens": null,
-     "hardDeclaredDeps": 36,
-     "unfinishedBlockers": 1,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_layout_amalgam_T",
+   "label": "8.4 layout (8), T side",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "T-side layout (8): from the T'-side infra_84_layout_amalgam and htypes (infra_84_layout_diagrams_single, Theorem 6.6) by transitivity/symmetry of diagram equality.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout (8), T side",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_layout_amalgam",
+    "infra_84_layout_diagrams_single"
+   ],
+   "blockers": [
+    "infra_84_layout_amalgam"
+   ],
+   "difficulty": {
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Glue: diagram_trans of the T' reading with layout_diagrams_single through sT and iso.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_84_layout_arrow",
+   "label": "8.4 layout maps into T' (L6)",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "The (8) diagrams of the term-generated U_{H'} over U_H u A_{H'} match those in T'; an omega-chain of term-generated pieces of size < nu (cf nu = omega) extends the generator assignment to an arrow U_{H'} -> T' (each stage by diagram_iso/saturation at mu, strongness of chain unions). Needs infra_84_term_generation_single, infra_84_transfer_of_agreeOn_values.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout maps into T' (L6)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_layout_amalgam",
+    "infra_84_term_generation_single",
+    "infra_84_transfer_of_agreeOn_values"
+   ],
+   "blockers": [
+    "infra_84_layout_amalgam"
+   ],
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Diagram-to-arrow extension along a countable chain of term-generated pieces with strongness; no existing lemma turns bounded diagram agreement of a level-nu list into an arrow at a larger level.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 3
+  },
+  {
+   "id": "infra_84_layout_arrow_T",
+   "label": "8.4 layout maps into T (L6, T side)",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "As infra_84_layout_arrow for T, uT and phi = iso then phi'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout maps into T (L6, T side)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_layout_amalgam_T",
+    "infra_84_layout_arrow"
+   ],
+   "blockers": [
+    "infra_84_layout_amalgam_T",
+    "infra_84_layout_arrow"
+   ],
+   "difficulty": {
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Same construction as infra_84_layout_arrow with the T data; once that is proved this is a parameter change (and the iso composition).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 4
+  },
+  {
+   "id": "infra_84_layout_chart",
+   "label": "8.4 two-segment chart (L5)",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper: \"The layout has two well-ordered horizontal segments with designated term parts.\" A chart P.E(I1 +lex I2) = U_{H'} carrying E(I1) onto the copy of U_H and E(I2) onto A_{H'} (term presentation of the pair, infra_83_template_presents_pair; infra_84_segment_chart_of_diagramEq).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 two-segment chart (L5)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_template_presents_pair",
+    "infra_84_segment_chart_of_diagramEq"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Two-segment compatible chart from the pair template presentation; segment compatibility needs the diagram of the two segments in U_{H'} to be the natural one (two separate chart adjustments with infra_84_segment_chart_of_diagramEq).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 4
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -20658,6 +20831,92 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_layout_exists",
+   "label": "8.4 layouts exist on a tail",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Paper: present (A,U,b)=F^b(H), include the questioned C-tuple over A in V <= C (infra_84_local_realization_single), append a universal strip (L1), Corollary 6.7 embeds A_{H'} into C (L2). On a tail inside the closed levels: every setup and every bounded list ZC from C has a layout (VH, VH', phi', arr, sT) with ZC inside the image of sT.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layouts exist on a tail",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_lemma_8_3_full_single",
+    "infra_84_local_realization_single",
+    "infra_84_strip_extension",
+    "infra_84_strip_into_C"
+   ],
+   "blockers": [
+    "infra_84_strip_extension",
+    "infra_84_strip_into_C"
+   ],
+   "difficulty": {
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Assembly of Lemma 8.3(3), local realization, L1 and L2; the tail must be Lemma 8.3's tail inside infra_615_closed (check that tail of infra_83_lemma_8_3_full_single is inside it).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 5
+  },
+  {
+   "id": "infra_84_layout_free_amalgam",
+   "label": "8.4 free amalgam of the layout over the strip (L4)",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper: \"the marginal of b over A_{H'} is the prescribed free extension.\" Amalgam T3 of C and U_{H'} over A_{H'} (level mu) with b/C the prescribed free extension P.assign C; needed to apply Lemma 7.2 (layout_type_determined) with both extensions free over C.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 free amalgam of the layout over the strip (L4)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Needs the free-lift/amalgam existence for marked pairs along an arrow A_{H'} -> C with the prescribed marginal; Section 6/7 gives free lifting for types, here it must be assembled with the pair U_{H'}.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_84_layout_one_ambient",
    "label": "Layout (8): equal bounded layout diagrams give T ~= T' moving L to L'; T/T' comparisons become comparisons in one ambient",
    "section": 8,
@@ -20706,43 +20965,6 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
-  },
-  {
-   "id": "infra_84_layout_testing_single",
-   "label": "Lemma 8.4 for P.scheme: joint tests with U (natural layout (8))",
-   "section": 8,
-   "file": "AEC/Section8/Lemma84Single.lean",
-   "status": "blocked",
-   "blocker": null,
-   "detail": "Cycle 96. Remaining content of infra_84_single: tests mixing U and C. Paper proof: present (A,U,b) as F^b(H); include questioned C-tuples in V <= C at level nu; universal strip H' (presentation-invariant), Corollary 6.7 embeds AH' into C; joint diagrams of U and AH' in T are those of the natural layout UH cup AH' inside UH' (Lemma 7.2: U-tuples with b isolated over A, b/AH' prescribed free extension); mixed saturation; Lemma 6.4 lifts to placed comparisons; Proposition 6.3 bound depending on arity and template only. Needs: universal-strip embedding for the pair template, Lemma 6.4/Prop 6.3 for the two-segment layout. | Cycle 99: split into infra_84_joint_C_extension_single (done) and infra_84_U_part_bound (open).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.4 for P.scheme: joint tests with U (natural layout (8))",
-   "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [
-    "infra_84_U_part_bound",
-    "infra_84_joint_C_extension_single"
-   ],
-   "blockers": [
-    "infra_84_U_part_bound"
-   ],
-   "difficulty": {
-    "score": 9,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry; waits on U_part_bound.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 2,
-     "unfinishedBlockers": 1,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 3
   },
   {
    "id": "infra_84_layout_testing_single_presented",
@@ -20868,6 +21090,31 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_marked_tuple_isolated",
+   "label": "8.4 isolation of bounded U-tuples with the mark",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Each bounded tuple of U together with b is isolated over A (all-domination of the small marked pair, repackaged as an isolating fragment). Paper: \"each bounded tuple of U, together with b, is isolated over A\".",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 isolation of bounded U-tuples with the mark",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_84_mixed_tests_of_amalgam",
@@ -21125,10 +21372,10 @@
    "id": "infra_84_single",
    "label": "Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr)",
    "section": 8,
-   "file": "AEC/Section8/Results.lean",
+   "file": "AEC/Section8/Layout84Assembly.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Cycle 96. lemma_8_4's conclusion factored into def Lemma84Conclusion W P (statement unchanged); the P.scheme tip is Lemma84Conclusion P.scheme Pr. All hosts (C, T, T') sit at the level mu, so no both_off comparison is involved; the open content is the uniform testing bound k(sigma) (Prop 7.3 / Thm 6.6 machinery) for P.scheme. DiagramEq for P.scheme is SameD in the big presentations (not finitary), so no locality shortcut. | Cycle 96: U-free part proved (infra_84_C_tests_single, infra_84_base_testing_single, infra_84_diagonal_tail); joint U-C tests tracked as infra_84_layout_testing_single.",
+   "detail": "Cycle 102: real Lean theorem Lemma84Conclusion P.scheme Pr with k(sigma)=bound84 P sigma (Prop 6.3 bound g(max sigma aleph0)+LS), assembled (sorry-free modulo leaves) from infra_84_layout_exists (tail + layouts), infra_84_joint_tests_single (testing over the layout) and bound84_lt. Old conceptual intermediates infra_84_U_part_bound, infra_84_layout_testing_single deleted.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -21138,23 +21385,115 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
+    "bound84_lt",
     "infra_84_C_tests_single",
     "infra_84_base_testing_single",
     "infra_84_diagonal_tail",
-    "infra_84_layout_testing_single"
+    "infra_84_joint_tests_single",
+    "infra_84_layout_exists"
    ],
    "blockers": [
-    "infra_84_layout_testing_single"
+    "infra_84_joint_tests_single",
+    "infra_84_layout_exists"
    ],
    "difficulty": {
-    "score": 9,
-    "tier": "T1",
-    "tierName": "trivial",
-    "reason": "No own sorry; waits on layout_testing_single.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Assembly done: sorry-free modulo infra_84_layout_exists and infra_84_joint_tests_single.",
     "features": {
      "statementTokens": null,
-     "hardDeclaredDeps": 4,
-     "unfinishedBlockers": 1,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 6,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_strip_extension",
+   "label": "8.4 universal strip (L1)",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper: \"Append a universal strip to H, retaining size nu, to obtain H'. ... The presentation-invariant universal-strip result embeds V over A into A_{H'}.\" For VH=F^b(H) at a closed level and a level-nu object V over A: a marked pair VH'=F^b(H') at level nu, a marked arrow arr=F^b(H into H') and V into A_{H'} over A. Uses Lemma 8.3(2) (order embeddings give marked arrows) and the strip-saturation machinery of Lemma 8.3 (infra_83_saturated_strip, infra_83_samples_saturated_strip); needs a presentation-invariant free amalgam of V with the pair over A as marked pairs.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 universal strip (L1)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_lemma_8_3_full_single"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Marked-pair free amalgam over A with the prescribed mark, at the paper's presentation-invariant universal strip; reuses Lemma 8.3 strip saturation but must produce a MarkedPair and MarkedArrow (alldominated, realizes) not just a model.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 4
+  },
+  {
+   "id": "infra_84_strip_into_C",
+   "label": "8.4 Cor 6.7 arrow form (L2)",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper: \"Corollary 6.7 then embeds A_{H'} into C over this copy of V.\" Arrow form: a level-nu extension B of V embeds into C (level mu>nu closed) over V. Saturation of C at mu; the diagram form infra_84_strip_realize_single is done; the arrow needs the chain construction of a strong embedding of B (nu < mu) over V.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 Cor 6.7 arrow form (L2)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_strip_realize_single"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Standard saturation/injective-embedding argument at a closed level; diagram-level realization (infra_84_strip_realize_single) done; the arrow needs an enumeration/chain of length nu.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
    },
@@ -21197,56 +21536,6 @@
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_84_testing_of_common_base",
-   "label": "Lemma 8.4 (P.scheme): joint testing when U and C readings factor through one generated object D",
-   "section": 8,
-   "file": "AEC/Section8/Lemma84Single.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 99: proved from infra_84_C_tests_single (choice of preimages under the jointly surjective j). Bound g(sigma+aleph0)+LS < nu; conclusion for total size < mu. Axioms: propext, Classical.choice, Quot.sound.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.4 (P.scheme): joint testing when U and C readings factor through one generated object D",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_84_testing_of_small_common_base",
-   "label": "Lemma 8.4 (P.scheme): joint testing through a common generated base at the small level nu",
-   "section": 8,
-   "file": "AEC/Section8/Layout84Single.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 100: level-nu restatement of infra_84_testing_of_common_base as consumed by the diagram-level layout; from infra_84_U_tests_single'. Bound g(sigma)+LS, conclusion for total size < nu. Axioms clean.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.4 (P.scheme): joint testing through a common generated base at the small level nu",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -21523,7 +21812,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_9_cube_scheme",
@@ -21879,7 +22168,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 16
   },
   {
    "id": "lemma_10_4",
@@ -21924,7 +22213,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 18
   },
   {
    "id": "lemma_10_8",
@@ -21973,7 +22262,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 22
   },
   {
    "id": "lemma_11_2",
@@ -22095,7 +22384,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 33
   },
   {
    "id": "lemma_12_5",
@@ -22140,7 +22429,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 34
   },
   {
    "id": "lemma_12_6",
@@ -22185,7 +22474,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 35
   },
   {
    "id": "lemma_13_2",
@@ -22312,7 +22601,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 36
   },
   {
    "id": "lemma_2_1",
@@ -23273,7 +23562,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "lemma_8_3",
@@ -23323,7 +23612,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "lemma_8_4",
@@ -23370,7 +23659,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "lemma_8_5",
@@ -23418,7 +23707,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "lemma_9_5",
@@ -23488,7 +23777,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 14
   },
   {
    "id": "proposition_10_2",
@@ -23533,7 +23822,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 17
   },
   {
    "id": "proposition_10_6",
@@ -23582,7 +23871,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 20
   },
   {
    "id": "proposition_10_7",
@@ -23627,7 +23916,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 21
   },
   {
    "id": "proposition_11_6",
@@ -23675,7 +23964,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 25
   },
   {
    "id": "proposition_11_7",
@@ -23720,7 +24009,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 26
   },
   {
    "id": "proposition_13_1",
@@ -24137,7 +24426,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 4,
    "difficulty": {
     "score": 12,
     "tier": "T1",
@@ -24346,7 +24635,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "splitRealize_map",
@@ -24446,7 +24735,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 19
   },
   {
    "id": "theorem_10_9",
@@ -24491,7 +24780,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 23
   },
   {
    "id": "theorem_11_9",
@@ -24537,7 +24826,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 31
   },
   {
    "id": "theorem_12_2",
@@ -24582,7 +24871,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 32
   },
   {
    "id": "theorem_13_5",
@@ -24654,7 +24943,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 37
   },
   {
    "id": "theorem_14_5",
@@ -24697,7 +24986,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 39
   },
   {
    "id": "theorem_1_2",
@@ -24741,7 +25030,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 40
   },
   {
    "id": "theorem_1_3",
@@ -24784,7 +25073,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 40
   },
   {
    "id": "theorem_2_6",
@@ -25076,7 +25365,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "theorem_9_3",
@@ -25127,7 +25416,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "theorem_9_6",
@@ -25173,7 +25462,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "theorem_9_8",
@@ -25218,7 +25507,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -29137,11 +29426,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_84_layout_testing_single",
-   "to": "infra_84_single",
-   "kind": "hard"
-  },
-  {
    "from": "infra_82_comparison_single",
    "to": "lemma_8_2",
    "kind": "hard"
@@ -29262,26 +29546,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_84_joint_C_extension_single",
-   "to": "infra_84_layout_testing_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_U_part_bound",
-   "to": "infra_84_layout_testing_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_testing_of_common_base",
-   "to": "infra_84_U_part_bound",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_layout_amalgam",
-   "to": "infra_84_U_part_bound",
-   "kind": "hard"
-  },
-  {
    "from": "infra_84_layout_diagrams_of_type",
    "to": "infra_84_layout_amalgam",
    "kind": "hard"
@@ -29374,26 +29638,6 @@
   {
    "from": "infra_84_object_witness_single",
    "to": "infra_84_layout_amalgam",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_U_tests_single",
-   "to": "infra_84_U_part_bound",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_U_tests_single'",
-   "to": "infra_84_U_part_bound",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_testing_of_small_common_base",
-   "to": "infra_84_layout_amalgam",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_UA_tests_single",
-   "to": "infra_84_U_part_bound",
    "kind": "hard"
   },
   {
@@ -31530,6 +31774,141 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_marked_tuple_isolated",
+   "to": "infra_84_layout_amalgam",
+   "kind": "hard"
+  },
+  {
+   "from": "bound84_lt",
+   "to": "infra_84_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_lemma_8_3_full_single",
+   "to": "infra_84_strip_extension",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_extension",
+   "to": "infra_84_layout_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_realize_single",
+   "to": "infra_84_strip_into_C",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_into_C",
+   "to": "infra_84_layout_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_free_amalgam",
+   "to": "infra_84_layout_amalgam",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_amalgam",
+   "to": "infra_84_layout_amalgam_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_diagrams_single",
+   "to": "infra_84_layout_amalgam_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_amalgam_T",
+   "to": "infra_84_layout_arrow_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_segment_chart_of_diagramEq",
+   "to": "infra_84_layout_chart",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_template_presents_pair",
+   "to": "infra_84_layout_chart",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_chart",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_amalgam",
+   "to": "infra_84_layout_arrow",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_term_generation_single",
+   "to": "infra_84_layout_arrow",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_transfer_of_agreeOn_values",
+   "to": "infra_84_layout_arrow",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_arrow",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_arrow",
+   "to": "infra_84_layout_arrow_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_arrow_T",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_lemma_8_3_full_single",
+   "to": "infra_84_layout_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_local_realization_single",
+   "to": "infra_84_layout_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_exists",
+   "to": "infra_84_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_object_testing_single",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_object_witness_single",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_pair_generator_tests_agree",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_amalgam_T",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_tests_single",
+   "to": "infra_84_single",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -31661,9 +32040,7 @@
   }
  ],
  "frontier": [
-  "fid_615_arbitrary_strip",
-  "fid_67_general_package",
-  "infra_84_layout_amalgam"
+  "infra_84_layout_free_amalgam"
  ],
- "columnCount": 38
+ "columnCount": 40
 }

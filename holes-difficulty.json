@@ -191,51 +191,27 @@
    "sorryAxInAxioms": true
   }
  },
- "infra_84_layout_testing_single": {
-  "score": 9,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry; waits on U_part_bound.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 2,
-   "unfinishedBlockers": 1,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_84_single": {
-  "score": 9,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry; waits on layout_testing_single.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly done: sorry-free modulo infra_84_layout_exists and infra_84_joint_tests_single.",
   "features": {
    "statementTokens": null,
-   "hardDeclaredDeps": 4,
-   "unfinishedBlockers": 1,
-   "sorryAxInAxioms": false
-  }
- },
- "infra_84_U_part_bound": {
-  "score": 10,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry; waits on layout_amalgam.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 5,
-   "unfinishedBlockers": 1,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
  },
  "infra_84_layout_amalgam": {
-  "score": 12,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry (Lemma84Single.lean); 36 deps; waits on 8.3 full single.",
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Diagram-level layout (8): Lemma 7.2 step with the amalgam T3; own statement is a short use of infra_84_layout_type_determined once L4 and isolation are given.",
   "features": {
    "statementTokens": null,
-   "hardDeclaredDeps": 36,
-   "unfinishedBlockers": 1,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
  },
@@ -1396,6 +1372,114 @@
   "tier": "T2",
   "tierName": "easy",
   "reason": "Assembly: X_inter on the hull set, reindex along (JHinj o e0), surjectivity of eps (done modulo the three stubs).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_strip_extension": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Marked-pair free amalgam over A with the prescribed mark, at the paper's presentation-invariant universal strip; reuses Lemma 8.3 strip saturation but must produce a MarkedPair and MarkedArrow (alldominated, realizes) not just a model.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_strip_into_C": {
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Standard saturation/injective-embedding argument at a closed level; diagram-level realization (infra_84_strip_realize_single) done; the arrow needs an enumeration/chain of length nu.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_layout_free_amalgam": {
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Needs the free-lift/amalgam existence for marked pairs along an arrow A_{H'} -> C with the prescribed marginal; Section 6/7 gives free lifting for types, here it must be assembled with the pair U_{H'}.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_layout_amalgam_T": {
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Glue: diagram_trans of the T' reading with layout_diagrams_single through sT and iso.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_layout_chart": {
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Two-segment compatible chart from the pair template presentation; segment compatibility needs the diagram of the two segments in U_{H'} to be the natural one (two separate chart adjustments with infra_84_segment_chart_of_diagramEq).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_layout_arrow": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Diagram-to-arrow extension along a countable chain of term-generated pieces with strongness; no existing lemma turns bounded diagram agreement of a level-nu list into an arrow at a larger level.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_layout_arrow_T": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Same construction as infra_84_layout_arrow with the T data; once that is proved this is a parameter change (and the iso composition).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_layout_exists": {
+  "score": 38,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Assembly of Lemma 8.3(3), local realization, L1 and L2; the tail must be Lemma 8.3's tail inside infra_615_closed (check that tail of infra_83_lemma_8_3_full_single is inside it).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_joint_tests_single": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Assembly over a base U_{H'} with arrows into T, T' of two segment generators; bookkeeping of term parameters vs joint tests (mixed terms) and of the bound k(sigma)=g+LS; combines about eight done lemmas.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
