@@ -27,8 +27,8 @@ Stubs (`sorry`), to be filled left to right:
 * `infra_83_XH_chart_natural` — the piece maps are `F(h_e)`;
 * `infra_83_XH_chart_functor` — `h` is a functor, coordinates are carried to coordinates;
 * `infra_83_XH_F_pieces` — `X' ≅ F ∘ H'` as piece functors (strong bijective limit maps);
-* `infra_83_XH_joint` — the `X`-side of the joint theorem for `X'` (replaces
-  `infra_83_pairMS2_X_hull_natural_c`).
+* `infra_83_XH_colimit_data`, `infra_83_pairMS3_joint`, `infra_83_XH_sort` — the colimit data and
+  the joint theorem for `X'`.
 -/
 
 universe u
@@ -718,7 +718,7 @@ theorem infra_83_XH_F_pieces (FX : EM83.FinPieces K)
       EM83.PiecesHom.limMap_strong _ I⟩⟩
 
 /-- **Colimit data of a piece functor** (the shape of the `X`- and `Y`-sides of
-`infra_83_pairMS2_joint`): charts `ε_k : F_k ≅ F(H_k)`, a functor of chart orders `h`, and
+`infra_83_pairMS3_joint`): charts `ε_k : F_k ≅ F(H_k)`, a functor of chart orders `h`, and
 natural strong bijective identifications `m_I : F(I) ≅ F(Col_I)` with the colimit orders `J_I`
 functorial in `I`, coordinate embeddings `g_I : I ↪o J_I` natural in `I`, the canonical images
 of the coordinate-charted elements being the skeleton points of `g_I`, and `#J_I` bounded. -/
@@ -759,7 +759,7 @@ def ColimitData83 (F : EM83.FinPieces K) (d : ∀ k, Fin (k + 1) → (F.obj k).c
 /-- **Colimit data from chart pieces.** For a piece functor `FX` with charts `ε_k : FX k ≅ F(H_k)`
 forming a functor of orders `h` whose coordinates `d k a` go to the skeleton points `j a`, and
 with `FX ≅ F ∘ H` as piece functors (strong bijective limit maps), the order colimits `J_I` of the
-chart orders carry the colimit data (generic part of `infra_83_pairMS2_X_hull_natural_c`). -/
+chart orders carry the colimit data (the colimit construction). -/
 theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
     (d : ∀ k, Fin (k + 1) → (FX.obj k).carrier)
     (ch : ∀ k, PieceChart P.E (FX.obj k) k)
@@ -872,8 +872,7 @@ theorem colimitData83_of_pieces (FX : EM83.FinPieces K)
 
 /-- **Stub 7 (colimit data for `X'`).** From the charts, the functor `h` and the limit
 bijections of `infra_83_XH_F_pieces` (with `orderPieces_cocone_bij`) the `X'`-side colimit data,
-for coordinates `d k a` the preimages in `X'_k` of the `Y`-coordinates `(a, 0)`; as
-`infra_83_pairMS2_X_hull_natural_c` for the `X`-hull, with `FX := X'`. -/
+for coordinates `d k a` the preimages in `X'_k` of the `Y`-coordinates `(a, 0)`. -/
 theorem infra_83_XH_colimit_data (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
       (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm)
     (hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
@@ -905,8 +904,7 @@ theorem infra_83_XH_colimit_data (hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (
 /-- **Stub 8 (the pair template with `X_H` the `X`-sort of `Y_H`: joint theorem).** One coherent
 choice of colors gives the `Y`-pieces, the `X`-sort pieces `X'` with the strong natural inclusion
 `η : X' → Y`, the `L`-pieces with `Y → L`, and colimit data (`ColimitData83`) for both `X'` and
-`Y`, with the same naturality and strength facts as `infra_83_pairMS2_joint`. Replaces
-`infra_83_pairMS2_joint` (whose `X` was the hull of the `J`-coordinates only). -/
+`Y`, with naturality and strength facts for the maps `X' → Y → L`. -/
 theorem infra_83_pairMS3_joint :
     ∃ (c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m)
       (hc : ∀ (n : ℕ) (κ : Cardinal.{u}),

@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T15:49:57Z  
-**`sorry` tokens in `AEC/`:** 38 · 12 open · 46 blocked · 839 done + 2 provisional · 0 retired · 899 nodes.
+**Updated:** 2026-12-02T15:55:28Z  
+**`sorry` tokens in `AEC/`:** 38 · 12 open · 46 blocked · 827 done + 2 provisional · 0 retired · 887 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -848,17 +848,6 @@ _None._
 | done | `infra_83_pair3_samples` | infra | Lemma 8.3 proof: three-copy pair samples (pairLang3: X-restricted labels, Y-labels transported along ι : F(J) ≅ Y via F, full labels); X, Y closed in their languages; Y-labels on the ι-skeleton realize F∘ι of support terms |  |
 | done | `infra_83_pair3_template` | infra | Lemma 8.3 proof: three-language template (X_H in pairLang, Y_H in pairLang2, L_H in pairLang3): coherent colors of the J/Z/W skeleton bundles, strong natural X→Y→L, order presentation with values F_L(I) |  |
 | done | `infra_83_pair3_template_strong` | infra | Lemma 8.3 proof: pair3 template strongness: sort maps X_H → Y_H → L_H strong (and their composite), maps induced by any order embedding (mixed sizes) strong on each sort and commuting with the sort maps |  |
-| done | `infra_83_pairMS2_X_F_pieces` | infra | F_X ≅ F∘H: X-pieces naturally iso to k ↦ F(H_k), e ↦ F(h_e); F_X(I) ≅ (F∘H)(I) strong bijective |  |
-| done | `infra_83_pairMS2_X_chart_functor` | infra | X-chart order embeddings h_e form a functor (h_id = id, h_(e≫f) = h_f ∘ h_e) |  |
-| done | `infra_83_pairMS2_X_chart_maps` | infra | Lemma 8.3 proof: transported X-piece maps θ_e = ε_l ∘ F_X(e) ∘ ε_k⁻¹ : F(H_k) → F(H_l) are injective, send skeleton(j_k a) to skeleton(j_l(e a)), and form a functor (θ_id = id, θ_{e≫f} = θ_f ∘ θ_e) |  |
-| done | `infra_83_pairMS2_X_chart_natural` | infra | X-chart pieces natural: ε_l ∘ F_X(e) = E.map h_e ∘ ε_k for an order embedding h_e |  |
-| done | `infra_83_pairMS2_X_chart_orderEmb` | infra | Lemma 8.3 proof: each X-piece map e induces an order embedding h_e : H_k ↪o H_l with θ_e(skeleton p) = skeleton(h_e p) |  |
-| done | `infra_83_pairMS2_X_chart_pieces` | infra | Lemma 8.3 proof: X-pieces naturally isomorphic (strong natural PiecesHom, bijective in each arity) to chart pieces k ↦ F(H_k) with transported maps θ_e |  |
-| done | `infra_83_pairMS2_X_chart_skeleton` | infra | Lemma 8.3 proof: X-piece maps send chart skeleton points to chart skeleton points, preserving and reflecting the chart order (intrinsic characterization of chart points and chart order through ε_k; transport via subLangPieces_rel) |  |
-| done | `infra_83_pairMS2_X_charts_coherent` | infra | Lemma 8.3 proof: coherent coordinate charts of the X-pieces (PieceChart family ε_k : X_k ≅ F(H_k), coordinate a ↦ skeleton j_k a, and the piece map of e sends coordinate a to the point charted by j_l(e a)) |  |
-| done | `infra_83_pairMS2_X_hull_eq_FJ` | infra | F_X(I) ≅ F(J_I) (strong bijective) with J_I the directed colimit of the X-chart orders |  |
-| done | `infra_83_pairMS2_X_limit_of_cocone` | infra | F_X(I) ≅ F(J) (strong bijective) from any covering cocone of the X-chart orders |  |
-| done | `infra_83_pairMS2_X_pieces_coord` | infra | Lemma 8.3 proof: X_k ≅ F(J_k) sends the a-th J-coordinate of the piece to the skeleton point of j a, with j : Fin (k+1) → J_k injective |  |
 | done | `infra_83_pairMS2_Y_F_pieces` | infra | F_Y ≅ F∘H: Y-pieces naturally iso to k ↦ F(H_k), e ↦ F(h_e); F_Y(I) ≅ (F∘H)(I) strong bijective |  |
 | done | `infra_83_pairMS2_Y_chart_functor` | infra | Y-chart order embeddings h_e form a functor (h_id = id, h_(e≫f) = h_f ∘ h_e) |  |
 | done | `infra_83_pairMS2_Y_chart_maps` | infra | Lemma 8.3 proof: transported Y-piece maps on F(H_k) (Z-charts) form a functor moving skeleton coordinates, as for X |  |
@@ -873,7 +862,6 @@ _None._
 | done | `infra_83_pairMS2_c_parametric` | infra | Lemma 8.3 proof: X/Y chart chain parametric in the coherent colors c (chart_natural_c, chart_functor_c, F_pieces_c, hull_natural_c) |  |
 | done | `infra_83_pairMS2_chart_limits` | infra | Lemma 8.3 proof: EM values of the X- and Y-pieces are strongly and bijectively mapped onto the EM values of the chart pieces (F_X(I) ≅ F_X^c(I), F_Y(I) ≅ F_Y^c(I)); generic PiecesHom.limMap_bijective |  |
 | done | `infra_83_pairMS2_hull_natural` | infra | F_X(I) ≅ F(J_I) and F_Y(I) ≅ F(Z_I) naturally in I: m_I' ∘ F_X(f) = F(J_f) ∘ m_I |  |
-| done | `infra_83_pairMS2_joint` | infra | Lemma 8.3 proof: one color family c for X, Y, L: template F_X → F_Y → F_L + presentation, with F_X(I) ≅ F(J_I) and F_Y(I) ≅ F(Z_I) for the same pieces |  |
 | done | `infra_83_pairMS2_limit_local` | infra | Lemma 8.3 proof: local form of the limit pieces - every element of F_X(I), F_Y(I) comes from a finite piece, each finite piece ≅ F(J_k), F(Z_k) |  |
 | done | `infra_83_pairMS2_template` | infra | Lemma 8.3 proof: pair template over X- and Y-sample-like structures with X_k ≅ F(J_k) and Y_k ≅ F(Z_k) (bijective τ-embeddings) for every finite piece |  |
 | done | `infra_83_pairMS3_coherent_colors` | infra | coherent colors over ret-admitted samples (pairMAdmittedS3) |  |

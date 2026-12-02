@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T15:49:57Z",
+ "updated": "2026-12-02T15:55:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 38,
- "doneCount": 839,
+ "doneCount": 827,
  "counts": {
   "open": 12,
   "blocked": 46,
   "provisional": 2,
-  "done": 839,
+  "done": 827,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 12,
   "blocked": 9,
   "provisional": 0,
-  "done": 765,
+  "done": 753,
   "retired": 0
  },
  "legend": {
@@ -10795,17 +10795,6 @@
     "infra_83_orderPieces_iso_limit",
     "infra_83_order_colimit",
     "infra_83_order_colimit_natural",
-    "infra_83_pairMS2_X_F_pieces",
-    "infra_83_pairMS2_X_chart_functor",
-    "infra_83_pairMS2_X_chart_maps",
-    "infra_83_pairMS2_X_chart_natural",
-    "infra_83_pairMS2_X_chart_orderEmb",
-    "infra_83_pairMS2_X_chart_pieces",
-    "infra_83_pairMS2_X_chart_skeleton",
-    "infra_83_pairMS2_X_charts_coherent",
-    "infra_83_pairMS2_X_hull_eq_FJ",
-    "infra_83_pairMS2_X_limit_of_cocone",
-    "infra_83_pairMS2_X_pieces_coord",
     "infra_83_pairMS2_chart_limits",
     "infra_83_pairMS2_hull_natural",
     "infra_83_pairMS2_limit_local",
@@ -15172,251 +15161,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_83_pairMS2_X_F_pieces",
-   "label": "F_X ≅ F∘H: X-pieces naturally iso to k ↦ F(H_k), e ↦ F(h_e); F_X(I) ≅ (F∘H)(I) strong bijective",
-   "section": 8,
-   "file": "Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 107: orderPieces83 (F along a functor of orders) and the natural iso from the X-pieces; remaining for X_hull_eq_FJ: (F∘H)(I) ≅ F(J_I) with J_I the direct limit of the H_k.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "F_X ≅ F∘H: X-pieces naturally iso to k ↦ F(H_k), e ↦ F(h_e); F_X(I) ≅ (F∘H)(I) strong bijective",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
-   "id": "infra_83_pairMS2_X_chart_functor",
-   "label": "X-chart order embeddings h_e form a functor (h_id = id, h_(e≫f) = h_f ∘ h_e)",
-   "section": 8,
-   "file": "Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 107: chosen h_e with ε_l ∘ F_X(e) = F(h_e) ∘ ε_k are functorial (uniqueness via skeleton injectivity).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "X-chart order embeddings h_e form a functor (h_id = id, h_(e≫f) = h_f ∘ h_e)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
-   "id": "infra_83_pairMS2_X_chart_maps",
-   "label": "Lemma 8.3 proof: transported X-piece maps θ_e = ε_l ∘ F_X(e) ∘ ε_k⁻¹ : F(H_k) → F(H_l) are injective, send skeleton(j_k a) to skeleton(j_l(e a)), and form a functor (θ_id = id, θ_{e≫f} = θ_f ∘ θ_e)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 106: infra_83_pairMS2_X_chart_maps. Remaining for F_X(I) ≅ F(J_I): θ_e = E.map of an order embedding H_k → H_l (needs the order of chart points recorded by the colors and the term structure matched), then the limit. | Cycle 106: strengthened - each θ_e is a τ-embedding F(H_k) ↪ F(H_l). | Cycle 106: θ_e strong in K (via strong_of_equiv on the charts).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: transported X-piece maps θ_e = ε_l ∘ F_X(e) ∘ ε_k⁻¹ : F(H_k) → F(H_l) are injective, send skeleton(j_k a) to skeleton(j_l(e a)), and form a functor (θ_id = id, θ_{e≫f} = θ_f ∘ θ_e)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_pairMS2_X_chart_natural",
-   "label": "X-chart pieces natural: ε_l ∘ F_X(e) = E.map h_e ∘ ε_k for an order embedding h_e",
-   "section": 8,
-   "file": "Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Transition maps of X-hull pieces are F-images of order embeddings of chart index sets (labels commute)",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "X-chart pieces natural: ε_l ∘ F_X(e) = E.map h_e ∘ ε_k for an order embedding h_e",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
-   "id": "infra_83_pairMS2_X_chart_orderEmb",
-   "label": "Lemma 8.3 proof: each X-piece map e induces an order embedding h_e : H_k ↪o H_l with θ_e(skeleton p) = skeleton(h_e p)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 107: infra_83_pairMS2_X_chart_orderEmb. Remaining for θ_e = E.map h_e: θ_e commutes with the labels (needs a label clause in XSampleLike: labels act as Lab83.labFun through g, exported from infra_83_pair3_samples' hlabR, plus labFun naturality under E.map), then closure_skeleton_eq.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: each X-piece map e induces an order embedding h_e : H_k ↪o H_l with θ_e(skeleton p) = skeleton(h_e p)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_pairMS2_X_chart_pieces",
-   "label": "Lemma 8.3 proof: X-pieces naturally isomorphic (strong natural PiecesHom, bijective in each arity) to chart pieces k ↦ F(H_k) with transported maps θ_e",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 106: infra_83_pairMS2_X_chart_pieces (θ_e natural: θ_e ∘ ε_k = ε_l ∘ F_X(e), added to infra_83_pairMS2_X_chart_maps). Remaining for F_X(I) ≅ F(J_I): θ_e = E.map of an order embedding H_k → H_l, then limits.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: X-pieces naturally isomorphic (strong natural PiecesHom, bijective in each arity) to chart pieces k ↦ F(H_k) with transported maps θ_e",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_pairMS2_X_chart_skeleton",
-   "label": "Lemma 8.3 proof: X-piece maps send chart skeleton points to chart skeleton points, preserving and reflecting the chart order (intrinsic characterization of chart points and chart order through ε_k; transport via subLangPieces_rel)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 107: pairMS2_X_coord_of extended (skeleton points ↔ chartX, order ↔ chartLt); infra_83_pairMS2_X_chart_skeleton. | Cycle 107: pairMS2_X_coord_of also gives ε(label-element) = labFun a (ε ∘ xs) (labels commute with the X-charts).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: X-piece maps send chart skeleton points to chart skeleton points, preserving and reflecting the chart order (intrinsic characterization of chart points and chart order through ε_k; transport via subLangPieces_rel)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_pairMS2_X_charts_coherent",
-   "label": "Lemma 8.3 proof: coherent coordinate charts of the X-pieces (PieceChart family ε_k : X_k ≅ F(H_k), coordinate a ↦ skeleton j_k a, and the piece map of e sends coordinate a to the point charted by j_l(e a))",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 106: PieceChart, pairMS2_X_coord_of, infra_83_pairMS2_X_charts_coherent. Not yet: the charts of non-coordinate elements (terms) along piece maps, and the monotonicity of j_k (not recorded by the colors; needs an order relation on chart points).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: coherent coordinate charts of the X-pieces (PieceChart family ε_k : X_k ≅ F(H_k), coordinate a ↦ skeleton j_k a, and the piece map of e sends coordinate a to the point charted by j_l(e a))",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_pairMS2_X_hull_eq_FJ",
-   "label": "F_X(I) ≅ F(J_I) (strong bijective) with J_I the directed colimit of the X-chart orders",
-   "section": 8,
-   "file": "OrderColimit83.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 107: pointwise-in-I identification. Remaining for the tip: naturality in I (J_I functorial, squares commute), skeleton correspondence, compatibility with X ⊆ Y.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "F_X(I) ≅ F(J_I) (strong bijective) with J_I the directed colimit of the X-chart orders",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
-   "id": "infra_83_pairMS2_X_limit_of_cocone",
-   "label": "F_X(I) ≅ F(J) (strong bijective) from any covering cocone of the X-chart orders",
-   "section": 8,
-   "file": "Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 107: reduces infra_83_X_hull_eq_FJ to constructing J_I with a covering cocone (directed colimit of the H_k).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "F_X(I) ≅ F(J) (strong bijective) from any covering cocone of the X-chart orders",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
-   "id": "infra_83_pairMS2_X_pieces_coord",
-   "label": "Lemma 8.3 proof: X_k ≅ F(J_k) sends the a-th J-coordinate of the piece to the skeleton point of j a, with j : Fin (k+1) → J_k injective",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 106: infra_83_pairMS2_X_pieces_coord (first ingredient for coherence of the piece isos along piece maps).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: X_k ≅ F(J_k) sends the a-th J-coordinate of the piece to the skeleton point of j a, with j : Fin (k+1) → J_k injective",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_83_pairMS2_Y_F_pieces",
    "label": "F_Y ≅ F∘H: Y-pieces naturally iso to k ↦ F(H_k), e ↦ F(h_e); F_Y(I) ≅ (F∘H)(I) strong bijective",
    "section": 8,
@@ -15705,31 +15449,6 @@
    "holes": [],
    "deps": [],
    "blockers": []
-  },
-  {
-   "id": "infra_83_pairMS2_joint",
-   "label": "Lemma 8.3 proof: one color family c for X, Y, L: template F_X → F_Y → F_L + presentation, with F_X(I) ≅ F(J_I) and F_Y(I) ≅ F(Z_I) for the same pieces",
-   "section": 8,
-   "file": "AEC/Section8/OrderColimit83.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 108: infra_83_pairMS2_joint (single c; uses the c-parametric chain).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: one color family c for X, Y, L: template F_X → F_Y → F_L + presentation, with F_X(I) ≅ F(J_I) and F_Y(I) ≅ F(Z_I) for the same pieces",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
   },
   {
    "id": "infra_83_pairMS2_limit_local",
@@ -16076,7 +15795,6 @@
     "infra_83_pair3_template",
     "infra_83_pairMS2_Y_marks",
     "infra_83_pairMS2_c_parametric",
-    "infra_83_pairMS2_joint",
     "infra_83_pairMS_template",
     "infra_83_pairM_template",
     "infra_83_pairR_template",
@@ -18234,7 +17952,6 @@
     "infra_83_order_colimit_card",
     "infra_83_pair2_template",
     "infra_83_pair3_template",
-    "infra_83_pairMS2_joint",
     "infra_83_pairMS_template",
     "infra_83_pairM_template",
     "infra_83_pairR_template",
@@ -28486,11 +28203,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_pairMS2_X_pieces_coord",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_pairMS2_Y_pieces_coord",
    "to": "infra_83_Y_hull_eq_FZ",
    "kind": "hard"
@@ -28506,28 +28218,13 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_pairMS2_X_charts_coherent",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_pairMS2_Y_charts_coherent",
    "to": "infra_83_Y_hull_eq_FZ",
    "kind": "hard"
   },
   {
-   "from": "infra_83_pairMS2_X_chart_maps",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_pairMS2_Y_chart_maps",
    "to": "infra_83_Y_hull_eq_FZ",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS2_X_chart_pieces",
-   "to": "infra_83_X_hull_eq_FJ",
    "kind": "hard"
   },
   {
@@ -28576,27 +28273,12 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_pairMS2_X_chart_skeleton",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS2_X_chart_orderEmb",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_labFun_natural",
    "to": "infra_83_X_hull_eq_FJ",
    "kind": "hard"
   },
   {
    "from": "infra_83_X_label_clause",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS2_X_chart_natural",
    "to": "infra_83_X_hull_eq_FJ",
    "kind": "hard"
   },
@@ -28616,18 +28298,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_pairMS2_X_chart_functor",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_pairMS2_Y_chart_functor",
    "to": "infra_83_Y_hull_eq_FZ",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS2_X_F_pieces",
-   "to": "infra_83_X_hull_eq_FJ",
    "kind": "hard"
   },
   {
@@ -28686,11 +28358,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_pairMS2_X_limit_of_cocone",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_pairMS2_Y_limit_of_cocone",
    "to": "infra_83_Y_hull_eq_FZ",
    "kind": "hard"
@@ -28703,11 +28370,6 @@
   {
    "from": "infra_83_order_colimit",
    "to": "infra_83_Y_hull_eq_FZ",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS2_X_hull_eq_FJ",
-   "to": "infra_83_X_hull_eq_FJ",
    "kind": "hard"
   },
   {
@@ -28773,16 +28435,6 @@
   {
    "from": "infra_83_pairMS2_c_parametric",
    "to": "infra_83_pair_pieces",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS2_joint",
-   "to": "infra_83_pair_pieces",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_pairMS2_joint",
-   "to": "infra_83_template_from_colors",
    "kind": "hard"
   },
   {

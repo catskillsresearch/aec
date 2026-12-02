@@ -953,40 +953,29 @@ Lean: imports `Section5.Results` and `Section6.Results`. Soft paper chain after 
 | `infra_83_Y_samplelike` | Lemma 8.3 proof: Y-side sample-like data, Y-hull = e₀(F(Z_H)), colors over S2 | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pairMS2_template` | Lemma 8.3 proof: pair template with X_k ≅ F(J_k), Y_k ≅ F(Z_k) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pairMS2_limit_local` | Lemma 8.3 proof: local form of the limit pieces F_X(I), F_Y(I) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_pieces_coord` | Lemma 8.3 proof: X_k ≅ F(J_k) maps coordinates to skeleton points j a (j injective) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pairMS2_Y_pieces_coord` | Lemma 8.3 proof: Y_k ≅ F(Z_k) maps coordinates to skeleton points z a (z injective) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pieces_coord_natural` | Lemma 8.3 proof: piece maps move coordinates to coordinates | [`HullSubBundle83.lean`](AEC/Section8/HullSubBundle83.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_charts_coherent` | Lemma 8.3 proof: coherent coordinate charts of the X-pieces | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pairMS2_Y_charts_coherent` | Lemma 8.3 proof: coherent coordinate charts of the Y-pieces | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_chart_maps` | Lemma 8.3 proof: transported X-piece maps on F(H_k) form a functor moving skeleton coordinates | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pairMS2_Y_chart_maps` | Lemma 8.3 proof: transported Y-piece maps on F(H_k) form a functor moving skeleton coordinates | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
-| `infra_83_pairMS2_X_chart_pieces` | Lemma 8.3 proof: X-pieces naturally ≅ chart pieces k ↦ F(H_k) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pairMS2_Y_chart_pieces` | Lemma 8.3 proof: Y-pieces naturally ≅ chart pieces k ↦ F(H_k) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_pairMS2_chart_limits` | Lemma 8.3 proof: F_X(I) ≅ F_X^c(I), F_Y(I) ≅ F_Y^c(I) (strong bijective) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 106) |
 | `infra_83_chart_order_colors` | Lemma 8.3 proof: chart-order clauses + colors recording two-variable formulas on increasing pairs | [`HullColorsFormula83.lean`](AEC/Section8/HullColorsFormula83.lean) (**done**, cycle 107) |
 | `infra_83_chart_coords_increasing` | Lemma 8.3 proof: chart coordinate maps j_k, z_k strictly increasing | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_pieces_rel_natural` | Lemma 8.3 proof: piece maps preserve and reflect full-language relations of hull elements | [`HullSubBundle83.lean`](AEC/Section8/HullSubBundle83.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_skeleton` | Lemma 8.3 proof: X-piece maps send chart skeleton points to skeleton points, in order | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_orderEmb` | Lemma 8.3 proof: X-piece maps induce chart order embeddings h_e with θ_e(skel p) = skel(h_e p) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_labFun_natural` | Lemma 8.3 proof: label functions natural under E(f) | [`LabLang83.lean`](AEC/Section8/LabLang83.lean) (**done**, cycle 107) |
 | `infra_83_X_label_clause` | Lemma 8.3 proof: X-labels act as labFun in X-sample-like structures | [`Lemma83SampleLike.lean`](AEC/Section8/Lemma83SampleLike.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_natural` | X-chart naturality: ε_l ∘ F_X(e) = E.map h_e ∘ ε_k | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_Y_label_clause` | Lemma 8.3 proof: Y-labels act as e₀ ∘ labFun in Y-sample-like structures | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_Y_coord_charts` | Lemma 8.3 proof: Y-piece charts characterize skeleton points, chart order and labels | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_Y_chart_natural` | Y-chart naturality: ε_l ∘ F_Y(e) = E.map h_e ∘ ε_k | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_chart_functor` | X-chart order embeddings h_e form a functor | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_Y_chart_functor` | Y-chart order embeddings h_e form a functor | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_F_pieces` | X-pieces naturally iso to F∘H (k ↦ F(H_k), e ↦ F(h_e)); limit values identified | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_Y_F_pieces` | Y-pieces naturally iso to F∘H (k ↦ F(H_k), e ↦ F(h_e)); limit values identified | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_orderPieces_hom` | Natural order embeddings induce strong PiecesHom between F-along-order functors | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_orderPieces_iso_limit` | F faithful on order embeddings; natural order isos identify EM values of F-along-order functors | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_map_unique_of_surj` | Chart transition order embeddings are unique | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_orderPieces_cocone` | Order cocones induce strong maps (F∘H)(I) → F(J) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_orderPieces_cocone_bij` | Covering order cocones identify (F∘H)(I) with F(J) | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_limit_of_cocone` | F_X(I) ≅ F(J) from a covering cocone of the X-chart orders | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_Y_limit_of_cocone` | F_Y(I) ≅ F(J) from a covering cocone of the Y-chart orders | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
 | `infra_83_order_colimit` | Directed colimit J_I of chart orders: linear order, compatible ι_s, F(ι_s) cover F(J_I) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
-| `infra_83_pairMS2_X_hull_eq_FJ` | F_X(I) ≅ F(J_I), J_I the colimit of the X-chart orders (pointwise in I) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_Y_hull_eq_FZ` | F_Y(I) ≅ F(Z_I), Z_I the colimit of the Y-chart orders (pointwise in I) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
 | `infra_83_order_colimit_card` | Size bounds for J_I: upper bound via supports, I ↪o J_I from coherent coordinates | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
 | `infra_83_chart_coord_natural` | Chart transition order embeddings move coordinates: h_e ∘ j_k = j_l ∘ e | [`Lemma83SampleLikeY.lean`](AEC/Section8/Lemma83SampleLikeY.lean) (**done**, cycle 107) |
@@ -995,7 +984,6 @@ Lean: imports `Section5.Results` and `Section6.Results`. Soft paper chain after 
 | `infra_83_order_colimit_natural` | J_I universal property and naturality in I (J_f : J_I ↪o J_I') | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_hull_natural` | F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) naturally in I (squares with F(J_f) commute) | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 107) |
 | `infra_83_pairMS2_c_parametric` | Lemma 8.3 proof: X/Y chart chain parametric in the colors c | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
-| `infra_83_pairMS2_joint` | Lemma 8.3 proof: one color family for X, Y, L with both identifications | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
 | `infra_83_pairMS2_Y_marks` | Lemma 8.3 proof: marks as designated terms of the Y-template | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
 | `infra_83_XY_incl_transport` | Lemma 8.3 proof: X ⊆ Y transported to F(J_I) → F(Z_I), natural | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
 | `infra_83_colim_card_eq` | Lemma 8.3 proof: colimit orders have size \|I\| at tail levels | [`OrderColimit83.lean`](AEC/Section8/OrderColimit83.lean) (**done**, cycle 108) |
