@@ -59,7 +59,7 @@ theorem infra_83_ls_expanded_samples (P : SingleModelData K)
               (∀ {n} (f : (LS83.lsLang K).Functions n) (x : Fin n → (P.E.obj Jplus).carrier),
                 (∀ i, x i ∈ Set.range F) →
                   @Language.Structure.funMap _ _ str n f x ∈ Set.range F) ∧
-              OrderSat83.OrderSaturated κ Jplus := by
+              StripSat83 κ emb := by
   obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, h5, h6, h7, M, h8, eX, h9, sX, h10, Jplus, i3, i4, emb,
     strip, V, h11, h12, h13, h14, h15, F, sF, hF, hJpsat⟩ := infra_83_large_saturated_samples P Pr hκ θ
   have hL : K.Mem (P.E.obj Jplus) := P.hE Jplus

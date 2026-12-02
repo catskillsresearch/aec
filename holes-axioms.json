@@ -1578,6 +1578,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_S3_demand_saturated": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_XH_F_pieces": [
    "propext",
    "Classical.choice",
@@ -2205,6 +2210,11 @@
    "Quot.sound"
   ],
   "infra_83_pairMS3_coherent_colors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_pairMS3_coherent_colors_demand": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3368,7 +3378,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T17:21:00Z",
+ "generated": "2026-12-02T17:37:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3685,6 +3695,7 @@
   "infra_83_FZ_piece_for_list": "theorem",
   "infra_83_JZW_template": "theorem",
   "infra_83_JZ_template": "theorem",
+  "infra_83_S3_demand_saturated": "theorem",
   "infra_83_XH_F_pieces": "theorem",
   "infra_83_XH_chart_functor": "theorem",
   "infra_83_XH_chart_natural": "theorem",
@@ -3813,6 +3824,7 @@
   "infra_83_pairMS2_limit_local": "theorem",
   "infra_83_pairMS2_template": "theorem",
   "infra_83_pairMS3_coherent_colors": "theorem",
+  "infra_83_pairMS3_coherent_colors_demand": "theorem",
   "infra_83_pairMS3_joint": "theorem",
   "infra_83_pairMS_template": "theorem",
   "infra_83_pairM_colors_demand": "theorem",

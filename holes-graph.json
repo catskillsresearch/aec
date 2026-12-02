@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-02T17:21:00Z",
+ "updated": "2026-12-02T17:37:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 797,
+ "doneCount": 800,
  "counts": {
   "open": 11,
   "blocked": 44,
   "provisional": 22,
-  "done": 797,
+  "done": 800,
   "retired": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 38,
   "provisional": 10,
-  "done": 65,
+  "done": 66,
   "retired": 0
  },
  "subgoalCounts": {
   "open": 11,
   "blocked": 6,
   "provisional": 12,
-  "done": 732,
+  "done": 734,
   "retired": 0
  },
  "legend": {
@@ -10513,6 +10513,31 @@
    "blockers": []
   },
   {
+   "id": "infra_83_S3_demand_saturated",
+   "label": "Lemma 8.3: from the stage-0 demand, a sample above lambda whose J and strip W are lambda-order-saturated",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Filled when added: take the sample of size above lambda, pick kappa above lambda in the sup, and weaken StripSat83 kappa to lambda.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3: from the stage-0 demand, a sample above lambda whose J and strip W are lambda-order-saturated",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
    "id": "infra_83_XH_F_pieces",
    "label": "Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps",
    "section": 8,
@@ -11251,6 +11276,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
+    "infra_83_S3_demand_saturated",
     "infra_83_XH_sort",
     "infra_83_eX_bijective",
     "infra_83_mark_clause",
@@ -15201,6 +15227,34 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_pairMS3_coherent_colors_demand",
+   "label": "Lemma 8.3: coherent colors over ret-admitted samples with the saturation demand retSatS3 (J and the strip W kappa-saturated)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83SampleLikeY.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Filled when added: the pairR samples at kappa := max kappa aleph0; the RetSampleLikeQ witness carries StripSat83 from the chain; demand cardinal retSatS3 = sup of the kappa <= #N with a StripSat83 kappa witness.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3: coherent colors over ret-admitted samples with the saturation demand retSatS3 (J and the strip W kappa-saturated)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "infra_83_pairR_samples",
+    "tpB_coherent_colors_formula2_demand"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
    "id": "infra_83_pairMS3_joint",
    "label": "Lemma 8.3: joint theorem for the pair template with X_H the X-sort part of Y_H",
    "section": 8,
@@ -15217,7 +15271,8 @@
    "sorryCount": 1,
    "holes": [],
    "deps": [
-    "infra_83_XH_colimit_data"
+    "infra_83_XH_colimit_data",
+    "infra_83_pairMS3_coherent_colors_demand"
    ],
    "blockers": [],
    "axioms": [
@@ -23030,6 +23085,31 @@
     }
    },
    "column": 15
+  },
+  {
+   "id": "tpB_coherent_colors_formula2_demand",
+   "label": "Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand",
+   "section": 8,
+   "file": "AEC/Section8/HullColorsFormula83.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Filled when added: tpB_coherent_colors_formula2 with the TpSampleD demand (restrictions keep the bound #H <= #S.alpha).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   }
  ],
  "edges": [
@@ -28588,6 +28668,26 @@
   {
    "from": "infra_83_samples_saturated_strip",
    "to": "infra_83_large_saturated_samples",
+   "kind": "hard"
+  },
+  {
+   "from": "tpB_coherent_colors_formula2_demand",
+   "to": "infra_83_pairMS3_coherent_colors_demand",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_pairR_samples",
+   "to": "infra_83_pairMS3_coherent_colors_demand",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_pairMS3_coherent_colors_demand",
+   "to": "infra_83_pairMS3_joint",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_S3_demand_saturated",
+   "to": "infra_83_bounded_list_match",
    "kind": "hard"
   },
   {

@@ -185,6 +185,70 @@ def RetSampleLike (P : SingleModelData K) (Pr : StationaryPrescription K oneVert
     ∀ {k} (f : (LS83.pairLangM2 P.E Pr.n).Functions k) (x : Fin k → N),
       (∀ i, g (x i) ∈ Set.range F) → g (yFun P.E Pr.n f x) ∈ Set.range F
 
+/-- `RetSampleLike` together with a predicate `Q` on the index embedding `J ↪o J⁺` of its
+witnesses (the stage-0 demand is `Q = StripSat83 κ`). -/
+def RetSampleLikeQ (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (Q : ∀ {J Jp : Type u} [LinearOrder J] [LinearOrder Jp], (J ↪o Jp) → Prop)
+    (N : Type u) [(LS83.pairLangM3 P.E Pr.n).Structure N] : Prop :=
+  ∃ (M : MarkedPair K oneVertexShape P.scheme Pr) (J Jp : Type u) (_ : LinearOrder J)
+    (_ : Nonempty J) (_ : LinearOrder Jp) (_ : Nonempty Jp) (emb : J ↪o Jp)
+    (g : N ≃ (P.E.obj Jp).carrier)
+    (eX : Language.Embedding K.τ (P.E.obj J).carrier
+      ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier)
+    (F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
+      (P.E.obj Jp).carrier)
+    (R : ApproximateRetraction K oneVertexShape P.scheme M.hμ M.X M.Y M.incl)
+    (code : R.index → (P.E.obj J).carrier),
+    Function.Surjective eX ∧ Function.Injective F ∧ K.Strong eX ∧ K.Strong F ∧
+    (∀ x, F (M.incl.onVertex PUnit.unit (eX x)) = P.E.map emb x) ∧
+    Function.Bijective code ∧ ℵ₀ ≤ M.μ ∧
+    (∀ x, chartXM P.E Pr.n x ↔ ∃ j, P.E.skeleton (emb j) = g x) ∧
+    (∀ {k} (f : (LS83.pairLangR P.E).Functions k) (x : Fin k → N),
+      (∀ i, g (x i) ∈ Set.range (P.E.map emb)) →
+        g (xFun P.E Pr.n f x) ∈ Set.range (P.E.map emb)) ∧
+    (∀ (T : Set (P.E.obj Jp).carrier) [Nonempty (Lab83.chart emb T)],
+      (∀ {k} (f : (LS83.pairLangR P.E).Functions k) (x : Fin k → N), (∀ i, g (x i) ∈ T) →
+        g (xFun P.E Pr.n f x) ∈ T) →
+      T ∩ Set.range (P.E.map emb) = Set.range (P.E.map (Lab83.chartEmb emb T))) ∧
+    (∀ (i : R.index) (y : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
+      g (Structure.funMap (retM3 P.E Pr.n)
+        ![g.symm (P.E.map emb (code i)), g.symm (F y)]) =
+        F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
+    (∀ {k} (f : (LS83.pairLangM2 P.E Pr.n).Functions k) (x : Fin k → N),
+      (∀ i, g (x i) ∈ Set.range F) → g (yFun P.E Pr.n f x) ∈ Set.range F) ∧
+    Q emb
+
+/-- A `Q`-demanding ret-sample-like structure is ret-sample-like. -/
+theorem RetSampleLikeQ.toRet {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme}
+    {Q : ∀ {J Jp : Type u} [LinearOrder J] [LinearOrder Jp], (J ↪o Jp) → Prop}
+    {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
+    RetSampleLike P Pr N := by
+  obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
+    a10, a11, a12, -⟩ := h
+  exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
+    a10, a11, a12⟩
+
+/-- **The saturation demand cardinal of a ret sample** (Lemma 8.3: "Choose the sample with order
+saturation above `λ`"): the supremum of the `κ ≤ #N` for which `N` is ret-sample-like with its
+base order `J` and strip `W` both `κ`-order-saturated (`StripSat83`). -/
+noncomputable def retSatS3 (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) (N : Type u)
+    [(LS83.pairLangM3 P.E Pr.n).Structure N] : Cardinal.{u} :=
+  sSup {κ : Cardinal.{u} | κ ≤ #N ∧ RetSampleLikeQ P Pr (StripSat83 κ) N}
+
+theorem retSatS3_le (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) (N : Type u)
+    [(LS83.pairLangM3 P.E Pr.n).Structure N] : retSatS3 P Pr N ≤ #N :=
+  csSup_le' fun _ h => h.1
+
+theorem le_retSatS3 {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme} {N : Type u}
+    [(LS83.pairLangM3 P.E Pr.n).Structure N] {κ : Cardinal.{u}} (h1 : κ ≤ #N)
+    (h2 : RetSampleLikeQ P Pr (StripSat83 κ) N) : κ ≤ retSatS3 P Pr N :=
+  le_csSup ⟨#N, fun _ h => h.1⟩ ⟨h1, h2⟩
+
+
 /-- The admitted class with `X`-, `Y`-side sample data and the ret evaluation law. -/
 abbrev pairMAdmittedS3 (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) (N : Type u)
@@ -397,6 +461,165 @@ theorem infra_83_ret_good_in (P : SingleModelData K)
   by_contra hne
   exact hi.2 ⟨x, hx, hne⟩
 
+/-- The stage-0 joint demand on the colors `c`: for every size, a sample of that size, admitted
+by `pairMAdmittedS3`, whose size is at most its saturation demand `retSatS3`, on which `c` is
+homogeneous at every arity. -/
+def S3JointDemand (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m) : Prop :=
+  ∀ (n : ℕ) (κ : Cardinal.{u}),
+    ∃ S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3),
+      Hull83.TpSampleD (fun N _ => pairMAdmittedS3 P Pr N) (fun N _ => retSatS3 P Pr N) 3 S ∧
+        κ ≤ #S.α ∧ Hull83.Homog S n c
+
+/-- **Coherent colors over ret-admitted samples, with the stage-0 saturation demand.**
+As `infra_83_pairMS3_coherent_colors`, with the samples additionally meeting the demand `retSatS3`
+at least their size, i.e. their base order `J` and strip `W` are order-saturated above any
+prescribed bound (Lemma 8.3: "Choose the sample with order saturation above `λ`"). -/
+theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    ∃ c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m,
+      (∀ (n : ℕ) (κ : Cardinal.{u}), ∃ S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3),
+        Hull83.TpSampleD (fun N _ => pairMAdmittedS3 P Pr N) (fun N _ => retSatS3 P Pr N) 3 S ∧
+          κ ≤ #S.α ∧ Hull83.Homog S n c) ∧
+      (∀ (n : ℕ) (κ : Cardinal.{u}),
+        Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ) ∧
+      (∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
+        c m' hm' = Hull83.tpResB 3 f (c m hm)) ∧
+      (∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin 3),
+        (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm) ∧
+      ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
+        (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm := by
+  refine Hull83.tpB_coherent_colors_formula2_demand (fun N _ => retSatS3 P Pr N)
+    (thetaM P.E Pr.n) (rhoM P.E Pr.n) fun κ => ?_
+  obtain ⟨μ, hθ, hμ, J, i1, i2, -, hJ, M, hM, eX, hbij, hsX, ι, Jplus, i3, i4, emb, strip, hstrip, -,
+    F, hsF, hF, s₀, hcl, hred, hX, hchX, hY, hchY, -, -, hlabX, hret⟩ :=
+    infra_83_pairR_samples P Pr (κ := max κ ℵ₀) (le_max_right _ _) (max κ ℵ₀)
+  obtain ⟨e⟩ : Nonempty (J ≃ strip) := Cardinal.eq.mp (hJ.trans hstrip.symm)
+  let str : (LS83.pairLangM3 P.E Pr.n).Structure (P.E.obj Jplus).carrier :=
+    @Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
+      (@Language.sumStructure _ _ _ s₀ (@Language.sumStructure _ _ _ (@Language.sumStructure _ _ _
+        (Lab83.labTStr (fun y => F (ι y))) (Lab83.repTStr (fun y => F (ι y))))
+        (Mark83.markStr fun i => F (markY M i)))) Lab83.labStr)
+      (Lab83.chartStr emb (fun y => F (ι y)))
+  letI := str
+  let e₀ : (P.E.obj J).carrier ↪[K.τ] (P.E.obj Jplus).carrier := F.comp ι.toEmbedding
+  have he₀ : ∀ y, e₀ y = F (ι y) := fun _ => rfl
+  have hrF : Set.range F ⊆ Set.range e₀ := by
+    rintro _ ⟨y, rfl⟩
+    exact ⟨ι.symm y, by rw [he₀]; exact congrArg F (ι.apply_symm_apply y)⟩
+  have hre : Set.range e₀ = Set.range (fun y => F (ι y)) := rfl
+  obtain ⟨R, code, hcode, hev, hss⟩ := hret
+  have hQ : RetSampleLikeQ P Pr (StripSat83 (max κ ℵ₀)) (P.E.obj Jplus).carrier :=
+    ⟨M, J, Jplus, i1, i2, i3, i4, emb, Equiv.refl _, eX, F, R, code, hbij.2, F.injective, hsX,
+      hsF, hF, hcode, by rw [hM]; exact (le_max_right κ ℵ₀).trans hμ.le, fun x => Iff.rfl, fun f x hx => hX f x hx,
+      fun T _ hT => hchX T hT, fun i y => hev i y, fun {k} f x hx => by
+        rcases f with f | (f | f)
+        · exact hY (Sum.inl f) x hx
+        · exact hY (Sum.inr f) x hx
+        · exact Mark83.mark_mem (fun i => F (markY M i)) (S := Set.range F)
+            (fun i => Set.mem_range_self _) f x, hss⟩
+  have hμe : μ ∈ P.eligible := hM ▸ M.hμ
+  have hcardN : max κ ℵ₀ ≤ #(P.E.obj Jplus).carrier := by
+    have h1 : #(P.E.obj J).carrier = μ := SingleModelData.card_obj_eq hμe J hJ
+    exact hθ.trans (h1 ▸ Cardinal.mk_le_of_injective e₀.injective)
+  refine ⟨J, i1, (P.E.obj Jplus).carrier, str,
+    ⟨⟨⟨hcl, J, Jplus, i1, i2, i3, i4, emb, Equiv.refl _, fun f x hx => hX f x hx,
+      fun T _ hT => hchX T hT, fun x => Iff.rfl,
+      fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred),
+      fun x y => Iff.rfl, fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y hy)⟩,
+     J, Jplus, i1, i2, i3, i4, e₀, Equiv.refl _, ?_, ?_, fun x => Iff.rfl, ?_,
+      fun f x => congrArg (fun s' => @Structure.funMap _ _ s' _ f x) hred,
+      fun r x => Iff.of_eq (congrArg (fun s' => @Structure.RelMap _ _ s' _ r x) hred),
+      fun x y => Iff.rfl, fun a y z hy => by
+        have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
+        subst hyz
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩, hQ.toRet⟩,
+    (hJ ▸ (le_max_left κ ℵ₀).trans hθ), (le_max_left κ ℵ₀).trans (le_retSatS3 hcardN hQ),
+    jzwBundle (fun j => P.E.skeleton (emb j)) (fun j => F (ι (P.E.skeleton j)))
+      (fun j => P.E.skeleton (e j).1), fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
+  · intro k f x hx
+    have hx' : ∀ i, x i ∈ Set.range F := fun i => by
+      obtain ⟨y, hy⟩ := hx i
+      exact ⟨ι y, hy⟩
+    rcases f with f | (f | f)
+    · exact hrF (hY (Sum.inl f) x hx')
+    · exact hrF (hY (Sum.inr f) x hx')
+    · exact hrF (Mark83.mark_mem (fun i => F (markY M i)) (S := Set.range F)
+        (fun i => Set.mem_range_self _) f x)
+  · intro T hTne hT
+    exact @hchY T hTne fun f x hx => by
+      rcases f with f | f
+      · exact hT (Sum.inl f) x hx
+      · exact hT (Sum.inr (Sum.inl f)) x hx
+  · intro x hx
+    obtain ⟨j, rfl⟩ : ∃ j, P.E.skeleton (emb j) = x := hx
+    exact hrF ⟨_, (hF (P.E.skeleton j)).trans (P.E.skeleton_natural emb j)⟩
+  · fin_cases i
+    · exact P.E.skeleton.injective.comp emb.injective
+    · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
+    · exact P.E.skeleton.injective.comp (Subtype.val_injective.comp e.injective)
+  · fin_cases i
+    · exact (thetaM_zero _ _ _).2
+        (show ∃ j, P.E.skeleton (emb j) = P.E.skeleton (emb a) from ⟨a, rfl⟩)
+    · exact (thetaM_one _ _ _).2
+        (show ∃ z, F (ι (P.E.skeleton z)) = F (ι (P.E.skeleton a)) from ⟨a, rfl⟩)
+    · simp [thetaM]
+  · fin_cases i
+    · exact (rhoM_zero _ _ _ _).2 (show ∃ j j', j < j' ∧ P.E.skeleton (emb j) =
+        P.E.skeleton (emb a) ∧ P.E.skeleton (emb j') = P.E.skeleton (emb b) from
+        ⟨a, b, hab, rfl, rfl⟩)
+    · exact (rhoM_one _ _ _ _).2 (show ∃ z z', z < z' ∧ F (ι (P.E.skeleton z)) =
+        F (ι (P.E.skeleton a)) ∧ F (ι (P.E.skeleton z')) = F (ι (P.E.skeleton b)) from
+        ⟨a, b, hab, rfl, rfl⟩)
+    · simp [rhoM]
+
+theorem StripSat83.mono {κ κ' : Cardinal.{u}} (hle : κ ≤ κ') {J Jp : Type u} [LinearOrder J]
+    [LinearOrder Jp] {emb : J ↪o Jp} (h : StripSat83 κ' emb) : StripSat83 κ emb := by
+  obtain ⟨hJ, W, hW, hcov, hdisj, hsat⟩ := h
+  exact ⟨fun A B hA hB hAB => hJ A B (hA.trans_le hle) (hB.trans_le hle) hAB, W, hW, hcov, hdisj,
+    fun A B hA hB hAB => hsat A B (hA.trans_le hle) (hB.trans_le hle) hAB⟩
+
+/-- The demand predicate is monotone. -/
+theorem RetSampleLikeQ.mono {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme}
+    {Q Q' : ∀ {J Jp : Type u} [LinearOrder J] [LinearOrder Jp], (J ↪o Jp) → Prop}
+    (hQ : ∀ {J Jp : Type u} [LinearOrder J] [LinearOrder Jp] (emb : J ↪o Jp), Q emb → Q' emb)
+    {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
+    RetSampleLikeQ P Pr Q' N := by
+  obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
+    a10, a11, a12, a13⟩ := h
+  exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
+    a10, a11, a12, hQ emb a13⟩
+
+/-- **Extracting the stage-0 saturation from the demand** (Lemma 8.3: "Choose the sample with
+order saturation above `λ`"). Under `S3JointDemand`, for every arity `n` and every `λ` there is a
+sample of size above `λ`, homogeneous for the colors at arity `n`, whose ambient structure is
+ret-sample-like with its base order `J` and strip `W` both `λ`-order-saturated. -/
+theorem infra_83_S3_demand_saturated {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme}
+    {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m}
+    (h : S3JointDemand P Pr c) (n : ℕ) (lam : Cardinal.{u}) :
+    ∃ S : Hull83.ColorSample (Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3),
+      Hull83.Homog S n c ∧ lam < #S.α ∧
+      ∃ (N : Type u) (inst : (LS83.pairLangM3 P.E Pr.n).Structure N), pairMAdmittedS3 P Pr N ∧
+        ∃ base : S.α → Fin 3 → N, (∀ i, Function.Injective fun a => base a i) ∧
+          (∀ (m : ℕ) (s : Finset S.α) (hs : s.card = m),
+            S.col m s = Hull83.tpCode (Hull83.bundleOf base s hs)) ∧
+          RetSampleLikeQ P Pr (StripSat83 lam) N := by
+  obtain ⟨S, ⟨N, inst, ⟨hP, hsat⟩, base, hinj, hcol⟩, hκ, hhom⟩ := h n (Order.succ lam)
+  have hlt : lam < #S.α := (Order.lt_succ_of_not_isMax (not_isMax lam)).trans_le hκ
+  have hlt' : lam < retSatS3 P Pr N := hlt.trans_le hsat
+  unfold retSatS3 at hlt'
+  rcases Set.eq_empty_or_nonempty
+    {κ : Cardinal.{u} | κ ≤ #N ∧ RetSampleLikeQ P Pr (StripSat83 κ) N} with he | hne
+  · rw [he, csSup_empty] at hlt'
+    exact absurd hlt' not_lt_bot
+  · obtain ⟨κ', ⟨_, hR⟩, hlk⟩ := exists_lt_of_lt_csSup hne hlt'
+    exact ⟨S, hhom, hlt, N, inst, hP, base, hinj, hcol,
+      hR.mono fun emb he => he.mono hlk.le⟩
+
+
 /-- Joint samples are monotone in the admitted class. -/
 theorem joint_tpSampleB_mono {L : FirstOrder.Language.{u, u}} {r : ℕ}
     {P Q : ∀ (M : Type u) [L.Structure M], Prop} (hPQ : ∀ (M : Type u) [L.Structure M], P M → Q M)
@@ -418,10 +641,11 @@ theorem infra_83_pairMS2_coherent_colors (P : SingleModelData K)
         (thetaM P.E Pr.n i).relabel (fun _ => (a, i)) ∈ c m hm) ∧
       (∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin 3,
         (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm) ∧
-      ∀ (n : ℕ) (κ : Cardinal.{u}),
-        Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ := by
-  obtain ⟨c, hc, hcoh, hθ, hρ⟩ := infra_83_pairMS3_coherent_colors P Pr
-  exact ⟨c, fun n κ => joint_tpSampleB_mono (fun _ _ h => h.1) (hc n κ), hcoh, hθ, hρ, hc⟩
+      (∀ (n : ℕ) (κ : Cardinal.{u}),
+        Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ) ∧
+      S3JointDemand P Pr c := by
+  obtain ⟨c, hD, hc, hcoh, hθ, hρ⟩ := infra_83_pairMS3_coherent_colors_demand P Pr
+  exact ⟨c, fun n κ => joint_tpSampleB_mono (fun _ _ h => h.1) (hc n κ), hcoh, hθ, hρ, hc, hD⟩
 
 /-- **`X_k ≅ F(J_k)` and `Y_k ≅ F(Z_k)`** for the template pieces over `X`- and
 `Y`-sample-like structures: bijective `τ`-embeddings onto `F` of the charts. -/

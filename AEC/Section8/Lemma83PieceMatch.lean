@@ -3716,8 +3716,9 @@ def Template83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexS
     ColimitData83 P FX dX ∧
     ColimitData83 P (yPieces83 P Pr hc hcoh hY)
       (fun _ a => Quotient.mk _ (FirstOrder.Language.Term.var (a, (1 : Fin 2)))) ∧
-    (∀ (n : ℕ) (κ : Cardinal.{u}),
-      Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ)
+    ((∀ (n : ℕ) (κ : Cardinal.{u}),
+      Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ) ∧
+      S3JointDemand P Pr c)
 
 set_option maxHeartbeats 1600000 in
 /-- **Template bundle with small pieces (proved).** `infra_83_pair_template_clauses` plus finite

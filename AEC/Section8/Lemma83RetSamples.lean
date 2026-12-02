@@ -57,7 +57,7 @@ theorem infra_83_ret_samples (P : SingleModelData K)
         (∀ (i : R.index) (y : ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
           g (P.E.map emb (code i)) (F y) =
             F (M.incl.onVertex PUnit.unit ((R.retr i).onVertex PUnit.unit y))) ∧
-        OrderSat83.OrderSaturated κ Jplus := by
+        StripSat83 κ emb := by
   classical
   obtain ⟨μ, h1, h2, h3, J, i1, i2, h4, -, hJ, -, M, h8, eX, h9, sX, hZ, Jplus, i3, i4, emb,
     strip, -, -, hconv, hstrip, -, -, F, sF, hF, str, hred, hcl, hX, hY, hJpsat⟩ :=

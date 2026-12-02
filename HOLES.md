@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T17:21:00Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 44 blocked · 797 done + 22 provisional · 0 retired · 874 nodes.
+**Updated:** 2026-12-02T17:37:39Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 44 blocked · 800 done + 22 provisional · 0 retired · 877 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -151,6 +151,7 @@ _None._
 | blocked | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `corollary_9_2`, `fid_93_def91_iterated`, `proposition_5_6`, `proposition_5_7` |
 | blocked | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` | `theorem_9_3` |
 | blocked | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` | `lemma_9_7` |
+| done | `tpB_coherent_colors_formula2_demand` | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand | `AEC/Section8/HullColorsFormula83.lean` |  |
 
 ## All nodes by section
 
@@ -658,6 +659,7 @@ _None._
 | done | `infra_83_JZ_colors` | infra | Lemma 8.3 proof: coherent type colors of two-sort skeleton bundles (J-skeleton in X, Z-skeleton copy in Y) in LS-expanded samples |  |
 | done | `infra_83_JZ_template` | infra | Lemma 8.3 proof: X → Y template from the two-sort skeleton colors (F_X = hulls of J-coordinates, F_Y = hulls of J,Z-coordinates; presentation of K with values F_Y(I); strong natural F_X(I) → F_Y(I)) |  |
 | done | `infra_83_J_colors` | infra | Lemma 8.3 proof: coherent type colors of the J-skeleton sequences in LS-expanded samples (one-sort bundles, arbitrarily large homogeneous LS-closed samples) |  |
+| done | `infra_83_S3_demand_saturated` | infra | Lemma 8.3: from the stage-0 demand, a sample above lambda whose J and strip W are lambda-order-saturated |  |
 | done | `infra_83_XH_F_pieces` | infra | Lemma 8.3: X' = F o H' as piece functors, with bijective strong limit maps |  |
 | done | `infra_83_XH_chart_functor` | infra | Lemma 8.3: the chart order embeddings of X' form a functor carrying coordinates to coordinates |  |
 | done | `infra_83_XH_chart_natural` | infra | Lemma 8.3: every X'-piece map is F of an order embedding of the X-charts |  |
@@ -854,6 +856,7 @@ _None._
 | done | `infra_83_pairMS2_limit_local` | infra | Lemma 8.3 proof: local form of the limit pieces - every element of F_X(I), F_Y(I) comes from a finite piece, each finite piece ≅ F(J_k), F(Z_k) |  |
 | done | `infra_83_pairMS2_template` | infra | Lemma 8.3 proof: pair template over X- and Y-sample-like structures with X_k ≅ F(J_k) and Y_k ≅ F(Z_k) (bijective τ-embeddings) for every finite piece |  |
 | done | `infra_83_pairMS3_coherent_colors` | infra | coherent colors over ret-admitted samples (pairMAdmittedS3) |  |
+| done | `infra_83_pairMS3_coherent_colors_demand` | infra | Lemma 8.3: coherent colors over ret-admitted samples with the saturation demand retSatS3 (J and the strip W kappa-saturated) |  |
 | done | `infra_83_pairMS3_joint` | infra | Lemma 8.3: joint theorem for the pair template with X_H the X-sort part of Y_H |  |
 | done | `infra_83_pairMS_template` | infra | Lemma 8.3 proof: marked template over sample-like structures: strong natural X→Y→L, presentation, order-embedding maps, and every X-piece τ-isomorphic to F of its chart |  |
 | done | `infra_83_pairM_colors_demand` | infra | Lemma 8.3 proof: coherent colors of the marked expansion under the joint size / order-saturation demand |  |
@@ -1024,6 +1027,7 @@ _None._
 | blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
 | blocked | `lemma_8_5` | goal | Lem 8.5 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
 | blocked | `theorem_8_6` | goal | Thm 8.6 | `fid_86_marked_arrows`, `lemma_8_5` |
+| done | `tpB_coherent_colors_formula2_demand` | goal | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand |  |
 
 ### Section 9
 

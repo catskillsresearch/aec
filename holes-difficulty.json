@@ -850,5 +850,41 @@
    "unfinishedBlockers": 1,
    "sorryAxInAxioms": true
   }
+ },
+ "tpB_coherent_colors_formula2_demand": {
+  "score": 35,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_pairMS3_coherent_colors_demand": {
+  "score": 35,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_S3_demand_saturated": {
+  "score": 35,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

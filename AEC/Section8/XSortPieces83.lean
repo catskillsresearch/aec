@@ -929,8 +929,9 @@ theorem infra_83_pairMS3_joint :
       (∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (dX k a)) = (Hull83.witB hc k).v (a, 0)) ∧
       ColimitData83 P FX dX ∧
       ColimitData83 P (yPieces83 P Pr hc hcoh hY) (fun _ a => Quotient.mk _ (Term.var (a, (1 : Fin 2)))) ∧
-      ∀ (n : ℕ) (κ : Cardinal.{u}),
-        Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ := by
+      (∀ (n : ℕ) (κ : Cardinal.{u}),
+        Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ) ∧
+      S3JointDemand P Pr c := by
   obtain ⟨c, hc, hcoh, hθ, hρ, hc3⟩ := infra_83_pairMS2_coherent_colors P Pr
   have hY : Hull83.SubHullStrong (psiM P.E Pr.n)
       ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
