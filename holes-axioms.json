@@ -2065,6 +2065,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_list_piece_tail_of_stages": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_list_realizations": [
    "propext",
    "Classical.choice",
@@ -2367,6 +2373,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_realization_of_tail": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_realizes_descend": [
    "propext",
    "Classical.choice",
@@ -2533,6 +2544,32 @@
    "Quot.sound"
   ],
   "infra_83_stage0_sample": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage1_piece": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage2_hull_match": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage3_matched_piece": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage4_hcnt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_stage5_mark_reading": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3393,7 +3430,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T17:59:12Z",
+ "generated": "2026-12-02T18:21:11Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3809,6 +3846,7 @@
   "infra_83_lemma_8_3_single": "theorem",
   "infra_83_lemma_8_3_weak_single": "theorem",
   "infra_83_limit_into_sample": "theorem",
+  "infra_83_list_piece_tail_of_stages": "theorem",
   "infra_83_list_realizations": "theorem",
   "infra_83_ls_expanded_samples": "theorem",
   "infra_83_mark_clause": "theorem",
@@ -3871,6 +3909,7 @@
   "infra_83_range_closed": "theorem",
   "infra_83_range_closed_binary": "theorem",
   "infra_83_range_pieces": "theorem",
+  "infra_83_realization_of_tail": "theorem",
   "infra_83_realizes_descend": "theorem",
   "infra_83_realizes_of_match": "theorem",
   "infra_83_realizes_piece_iff": "theorem",
@@ -3905,6 +3944,11 @@
   "infra_83_square_extension": "theorem",
   "infra_83_square_of_F": "theorem",
   "infra_83_stage0_sample": "theorem",
+  "infra_83_stage1_piece": "theorem",
+  "infra_83_stage2_hull_match": "theorem",
+  "infra_83_stage3_matched_piece": "theorem",
+  "infra_83_stage4_hcnt": "theorem",
+  "infra_83_stage5_mark_reading": "theorem",
   "infra_83_stripSum_of_saturated": "theorem",
   "infra_83_stripSum_saturated": "theorem",
   "infra_83_subLangPieces_card": "theorem",

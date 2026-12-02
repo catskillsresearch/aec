@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T17:59:12Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 44 blocked · 801 done + 22 provisional · 0 retired · 878 nodes.
+**Updated:** 2026-12-02T18:21:31Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 46 blocked · 804 done + 24 provisional · 0 retired · 885 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,7 +32,7 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* | `AEC/Section8/Lemma83PieceMatch.lean` |  |
+| `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `AEC/Section8/Lemma83ListStages.lean` |  |
 
 ## Paper results
 
@@ -686,7 +686,7 @@ _None._
 | done | `infra_83_arrow_of_model_chain` | infra | Abstract-chain form of arrow_of_chain for scheme pieces given as arrows: strong pieces A n with strong steps and strong e n : A n -> M covering M; one-step extensions of strong arrows into N give a strong f : M -> N extending g0 (reduced via ranges of e n) |  |
 | done | `infra_83_arrow_of_model_chain_seq` | infra | Sequence form of arrow_of_model_chain: compatible strong G n : A n -> N (G(n+1) o s n = G n) on an exhausting chain of strong pieces glue to a strong f : M -> N with f o e n = G n for all n |  |
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
-| open | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* |  |
+| blocked | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* | `infra_83_list_piece_tail_of_stages` |
 | done | `infra_83_bundleOf_orderMap` | infra | Bundles along an order embedding are the bundles of the image support |  |
 | done | `infra_83_bundleOf_placeSucc` | infra | Sample bundles enumerated by s ⊆ t agree along the position map |  |
 | done | `infra_83_bundled_finpieces` | infra | Lemma 8.3 proof: FinPieces K from bundled samples (hull maps along Prod.map e id) |  |
@@ -795,6 +795,7 @@ _None._
 | provisional | `infra_83_lemma_8_3_single` | infra | Lean lemma_8_3 statement for the Prop 5.6 scheme | `infra_82_marked_pair_exists` |
 | done | `infra_83_lemma_8_3_weak_single` | infra | Weaker cycle-95 form of Lemma 8.3 for P.scheme (doubled template; vertexwise isos unrelated to the pair edge/marks; some marked arrow per order embedding) |  |
 | done | `infra_83_limit_into_sample` | infra | The bundled-piece EM value F(I) embeds strongly into a homogeneous sample, generators to bundles |  |
+| blocked | `infra_83_list_piece_tail_of_stages` | infra | Lemma 8.3: the tail of ListPieceData83 (the piece data of one nested list) assembled from stages 0-5 | `infra_83_stage3_matched_piece`, `infra_83_stage4_hcnt`, `infra_83_stage5_mark_reading` |
 | done | `infra_83_list_realizations` | infra | List-based tower, realizations: for small lists s n of Y with each (b, s n) isolated relative to b over X and N realizing tp(b/X), there are realizations s' n in N matching (b, s n) over X for every n and consistent along entries repeated in s (n+1) (iterated infra_75_place; no strong-submodel stages) |  |
 | done | `infra_83_ls_expanded_samples` | infra | Lemma 8.3 proof: large order-saturated samples X = F(J) ≤ Y ≤ L = F(J⁺) with L expanded by vertex LS witnesses (reduct L, nonempty closed sets strong, X and Y closed) |  |
 | done | `infra_83_ls_pair_lang` | infra | Lemma 8.3 proof: LS-closedness passes to further expansions of lsLang K (HullStrong for the pair language) and hulls of tuples from closed sorts stay in the sort |  |
@@ -898,6 +899,7 @@ _None._
 | done | `infra_83_range_closed` | infra | images of L-embeddings (template matches) are closed under the function symbols |  |
 | done | `infra_83_range_closed_binary` | infra | matched Y-images are closed under g(code, -) for codes in the image (hclosed of good_of_closure) |  |
 | done | `infra_83_range_pieces` | infra | Strong embeddings e J : A J -> M from members of size <= lam, indexed by finite sets, with increasing ranges covering M give monotone strong covering pieces Piece J := range (e J) of size <= lam (the piece data of dominated_of_bounded_lists_at) |  |
+| done | `infra_83_realization_of_tail` | infra | Lemma 8.3: the mark in Y_H realizes p_{X_H}, from the piece data of one nested list (match into the marked sample pair, Pr.along) |  |
 | done | `infra_83_realizes_descend` | infra | Lemma 8.3 proof (P.scheme): the prescribed-type clause descends along arrows of pairs carrying the mark, also across eligible levels (restriction + stationarity Pr.along) |  |
 | done | `infra_83_realizes_of_match` | infra | The mark realizes p_X from a match over the base only: b has the Galois type over X of the restriction along onX of a tuple b' realizing p_X' (Pr.along); no arrow of the upper objects |  |
 | done | `infra_83_realizes_piece_iff` | infra | Prescribed-type clause is local to pieces: for a piece X <= Y0 <= Y holding a preimage b0 of the mark b, b realizes the prescribed type over X in Y iff b0 does in Y0 (realizes_push / realizes_pull) |  |
@@ -943,6 +945,11 @@ _None._
 | done | `infra_83_square_extension` | infra | Order maps for the pair square by saturation: a strictly increasing partial map on matched positions D (containing i0[J0], agreeing with emb o e0) extends to e : Z0 -> Jp with e0;emb = i0;e when Jp is kappa-order-saturated and #Z0 < kappa |  |
 | done | `infra_83_square_of_F` | infra | The pair square inclu;h = toA;incl as scheme arrows from the F(Jp) readings F(h(inclu x)) = F(incl(toA x)) (F injective); supplies hh of infra_83_sgt_of_piece_arrow |  |
 | done | `infra_83_stage0_sample` | infra | Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed |  |
+| done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
+| done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
+| open | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) |  |
+| provisional | `infra_83_stage4_hcnt` | infra | Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law | `infra_83_stage3_matched_piece` |
+| provisional | `infra_83_stage5_mark_reading` | infra | Lemma 8.3, stage 5 of bounded_list_match: the mark reading gY o m = F o markY from stage 3 (the mark is the first part of u*) and stage 1 (hdm) | `infra_83_stage3_matched_piece` |
 | done | `infra_83_stripSum_of_saturated` | infra | Lemma 8.3 proof: J<=c + W + J>c is kappa-order-saturated when J and the strip W are |  |
 | done | `infra_83_stripSum_saturated` | infra | Lemma 8.3 proof: the sum X + W + Y is kappa-order-saturated when W is and X, Y realize the cuts with a nonempty upper (resp. lower) side |  |
 | done | `infra_83_subLangPieces_card` | infra | Every piece of the sublanguage hull pieces subLangPieces (finite pieces of the template X/Y values) has at most max aleph0 #(Σ L0.Functions) elements: the uniform lam for template_list_data |  |

@@ -252,14 +252,14 @@
   }
  },
  "infra_83_bounded_list_match": {
-  "score": 15,
-  "tier": "T1",
-  "tierName": "trivial",
-  "reason": "No own sorry; re-check after XH_sort rewiring.",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembled from the six stages (realization from one list, tail from the stages); open only through stage 3.",
   "features": {
    "statementTokens": null,
-   "hardDeclaredDeps": 22,
-   "unfinishedBlockers": 1,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
  },
@@ -892,6 +892,90 @@
   "tier": "T1",
   "tierName": "trivial",
   "reason": "Done: proved from S3JointDemand; structure plus extraction.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage1_piece": {
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled when added: proved from infra_83_piece_for_list; one cardinal bound from infra_83_nested_lists.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage2_hull_match": {
+  "score": 28,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled when added: SampleData83.orderCopy (order types) plus infra_83_piece_matches_bounded_along.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage3_matched_piece": {
+  "score": 86,
+  "tier": "T5",
+  "tierName": "very hard",
+  "reason": "Positions of the tested list and of r_i(u) read off the hull match through the colimit charts of Y_H = F(Z_H), the partial order map extended by saturation of J and W, gY = F(e_Z) o psi_Y with the range and square clauses; needs the chart clauses of the colors exposed in Template83Data and a Type-level ColimitData83.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage4_hcnt": {
+  "score": 24,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled when added: from the retained set of stage 3 and the evaluation law G_eval.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_stage5_mark_reading": {
+  "score": 22,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled when added: stage 1 (hdm) and stage 3 (read, mark_u).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_realization_of_tail": {
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Filled when added: reindexed Galois match of the marks (infra_83_sgt_of_piece_arrow) and infra_83_realizes_of_match.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_list_piece_tail_of_stages": {
+  "score": 32,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly of the stages; sorry-free except through stage 3.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

@@ -3413,7 +3413,7 @@ theorem infra_83_range_pieces {M : Model K.τ} {Z : Type u} {lam : Cardinal.{u}}
     ∃ Piece : Finset Z → K.τ.Substructure M.carrier,
       Monotone Piece ∧ (∀ J, #(Piece J) ≤ lam) ∧
       (∀ J, K.Strong (M := subM83 (Piece J)) (N := M) (Piece J).subtype) ∧
-      ∀ y, ∃ J, y ∈ Piece J := by
+      (∀ y, ∃ J, y ∈ Piece J) ∧ ∀ J y, y ∈ Piece J → ∃ y', e J y' = y := by
   let R : Finset Z → K.τ.Substructure M.carrier := fun J => (e J).toHom.range
   have hmemR : ∀ J, K.Mem (subM83 (R J)) := fun J =>
     K.iso_closed (M := A J) (N := subM83 (R J)) ⟨(e J).equivRange⟩ (hA J)
@@ -3423,7 +3423,7 @@ theorem infra_83_range_pieces {M : Model K.τ} {Z : Type u} {lam : Cardinal.{u}}
     simp only [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding]
     rw [infra_83_equivRange_symm_self (e J) _ y rfl]
     rfl
-  refine ⟨R, fun J J' h => ?_, fun J => ?_, fun J => ?_, fun x => ?_⟩
+  refine ⟨R, fun J J' h => ?_, fun J => ?_, fun J => ?_, fun x => ?_, fun J y hy => ?_⟩
   · rintro _ ⟨y, rfl⟩
     obtain ⟨y', hy'⟩ := hmono h y
     exact ⟨y', hy'⟩
@@ -3434,6 +3434,8 @@ theorem infra_83_range_pieces {M : Model K.τ} {Z : Type u} {lam : Cardinal.{u}}
       (strong_of_equiv K (M := subM83 (R J)) (N := A J) (e J).equivRange.symm (hmemR J)) (he J)
   · obtain ⟨J, y, rfl⟩ := hcov x
     exact ⟨J, y, rfl⟩
+  · obtain ⟨y', hy'⟩ := hy
+    exact ⟨y', hy'⟩
 end
 
 
@@ -3449,11 +3451,21 @@ theorem infra_83_finPieces_pieces (F : EM83.FinPieces K) (I : Type u) [LinearOrd
     ∃ Piece : Finset I → K.τ.Substructure (F.limit I).obj.carrier,
       Monotone Piece ∧ (∀ J, #(Piece J) ≤ lam) ∧
       (∀ J, K.Strong (M := subM83 (Piece J)) (N := (F.limit I).obj) (Piece J).subtype) ∧
-      ∀ y, ∃ J, y ∈ Piece J := by
+      (∀ y, ∃ J, y ∈ Piece J) ∧
+      ∀ J y, y ∈ Piece J → ∃ s : (F.system I).ι, s.1.card ≤ J.card + 1 ∧
+        ∃ x, (F.limit I).canon s x = y := by
   classical
   let i0 : I := Classical.choice ‹Nonempty I›
   let sJ : Finset I → (F.system I).ι := fun J => ⟨insert i0 J, Finset.insert_nonempty _ _⟩
   have hL := F.limit_spec I
+  suffices H : ∃ Piece : Finset I → K.τ.Substructure (F.limit I).obj.carrier,
+      Monotone Piece ∧ (∀ J, #(Piece J) ≤ lam) ∧
+      (∀ J, K.Strong (M := subM83 (Piece J)) (N := (F.limit I).obj) (Piece J).subtype) ∧
+      (∀ y, ∃ J, y ∈ Piece J) ∧ ∀ J y, y ∈ Piece J → ∃ y', (F.limit I).canon (sJ J) y' = y by
+    obtain ⟨Piece, h1, h2, h3, h4, h5⟩ := H
+    exact ⟨Piece, h1, h2, h3, h4, fun J y hy => by
+      obtain ⟨y', hy'⟩ := h5 J y hy
+      exact ⟨sJ J, Finset.card_insert_le _ _, y', hy'⟩⟩
   refine infra_83_range_pieces (fun J => (F.system I).obj (sJ J)) (fun J => F.mem _)
     (fun J => (F.limit I).canon (sJ J)) (fun J => hL.2.1 _) (fun J => hF _) ?_ ?_
   · intro J J' h y
@@ -3483,10 +3495,21 @@ theorem infra_83_pieces_transport {M N : Model K.τ} {Z : Type u} {lam : Cardina
     ∃ Piece' : Finset Z → K.τ.Substructure N.carrier,
       Monotone Piece' ∧ (∀ J, #(Piece' J) ≤ lam) ∧
       (∀ J, K.Strong (M := subM83 (Piece' J)) (N := N) (Piece' J).subtype) ∧
-      ∀ y, ∃ J, y ∈ Piece' J := by
+      (∀ y, ∃ J, y ∈ Piece' J) ∧ ∀ J y, y ∈ Piece' J → eq.symm y ∈ Piece J := by
   classical
   obtain ⟨J0⟩ : Nonempty (Finset Z) := ⟨∅⟩
   have hMm : K.Mem M := K.strong_mem_cod _ (hPS J0)
+  suffices H : ∃ Piece' : Finset Z → K.τ.Substructure N.carrier,
+      Monotone Piece' ∧ (∀ J, #(Piece' J) ≤ lam) ∧
+      (∀ J, K.Strong (M := subM83 (Piece' J)) (N := N) (Piece' J).subtype) ∧
+      (∀ y, ∃ J, y ∈ Piece' J) ∧ ∀ J y, y ∈ Piece' J → ∃ y' : ↥(Piece J),
+        (eq.toEmbedding.comp (Piece J).subtype) y' = y by
+    obtain ⟨Piece', h1, h2, h3, h4, h5⟩ := H
+    refine ⟨Piece', h1, h2, h3, h4, fun J y hy => ?_⟩
+    obtain ⟨y', hy'⟩ := h5 J y hy
+    have : eq y'.1 = y := hy'
+    rw [← this, Language.Equiv.symm_apply_apply]
+    exact y'.2
   refine infra_83_range_pieces (fun J => subM83 (Piece J))
     (fun J => K.strong_mem_dom _ (hPS J))
     (fun J => eq.toEmbedding.comp (Piece J).subtype)
@@ -3516,11 +3539,15 @@ theorem infra_83_template_list_data (F : EM83.FinPieces K) (I : Type u) [LinearO
       Monotone D ∧ (∀ z, ∃ n, z ∈ D n) ∧ (∀ n, #(D n) < μ) ∧
       Monotone Piece ∧ (∀ J, #(Piece J) ≤ lam) ∧
       (∀ J, K.Strong (M := subM83 (Piece J)) (N := N) (Piece J).subtype) ∧
-      ∀ y, ∃ J, y ∈ Piece J := by
+      (∀ y, ∃ J, y ∈ Piece J) ∧
+      ∀ J y, y ∈ Piece J → ∃ s : (F.system I).ι, s.1.card ≤ J.card + 1 ∧
+        ∃ x, eq ((F.limit I).canon s x) = y := by
   obtain ⟨D, hDk, hDs, hDc⟩ := exists_countable_set_exhaustion (X := I) hI hμ hcof
-  obtain ⟨P0, hm, hk, hs, hc⟩ := infra_83_finPieces_pieces F I hF
-  obtain ⟨P1, hm', hk', hs', hc'⟩ := infra_83_pieces_transport eq P0 hm hk hs hc
-  exact ⟨D, P1, monotone_nat_of_le_succ hDs, hDc, hDk, hm', hk', hs', hc'⟩
+  obtain ⟨P0, hm, hk, hs, hc, hsup⟩ := infra_83_finPieces_pieces F I hF
+  obtain ⟨P1, hm', hk', hs', hc', hsup'⟩ := infra_83_pieces_transport eq P0 hm hk hs hc
+  refine ⟨D, P1, monotone_nat_of_le_succ hDs, hDc, hDk, hm', hk', hs', hc', fun J y hy => ?_⟩
+  obtain ⟨s, hs, x, hx⟩ := hsup J _ (hsup' J y hy)
+  exact ⟨s, hs, x, by rw [hx, Language.Equiv.apply_symm_apply]⟩
 end
 
 
@@ -3650,10 +3677,12 @@ theorem infra_83_eligible_list_data (P : SingleModelData K) (F : EM83.FinPieces 
       ls K < #I ∧ Monotone D ∧ (∀ z, ∃ n, z ∈ D n) ∧ (∀ n, #(D n) < #I) ∧
       Monotone Piece ∧ (∀ J, #(Piece J) ≤ ls K) ∧
       (∀ J, K.Strong (M := subM83 (Piece J)) (N := N) (Piece J).subtype) ∧
-      ∀ y, ∃ J, y ∈ Piece J := by
-  obtain ⟨D, Piece, h1, h2, h3, h4, h5, h6, h7⟩ := infra_83_template_list_data F I eq rfl
+      (∀ y, ∃ J, y ∈ Piece J) ∧
+      ∀ J y, y ∈ Piece J → ∃ s : (F.system I).ι, s.1.card ≤ J.card + 1 ∧
+        ∃ x, eq ((F.limit I).canon s x) = y := by
+  obtain ⟨D, Piece, h1, h2, h3, h4, h5, h6, h7, h8⟩ := infra_83_template_list_data F I eq rfl
     (P.aleph0_le hI) hI.1.working.countableCof hF
-  exact ⟨D, Piece, P.ls_lt hI, h1, h2, h3, h4, h5, h6, h7⟩
+  exact ⟨D, Piece, P.ls_lt hI, h1, h2, h3, h4, h5, h6, h7, h8⟩
 end
 
 
@@ -3667,35 +3696,36 @@ size `≤ ls K`, `Y_I ≅ F_Y.limit I`), `F_X` the `X`-sort pieces with the stro
 image is the `X`-sort set, and the colimit data of `F_X` and `F_Y`. The bundle exposes the
 construction (not only the clauses of Definition 8.1) so that template-side facts about pieces of
 `Y_I` can be proved for these values. -/
-def Template83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+structure Template83Data (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
       P.scheme.Object #I hI)
     (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
       SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
         (P.scheme.asSystem hI (Y I hI)))
     (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-      Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))) : Prop :=
-  ∃ (c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m)
-    (hc : ∀ (n : ℕ) (κ : Cardinal.{u}),
-      Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS2 P.E Pr.n N) 3) n c κ)
-    (hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
-      c m' hm' = Hull83.tpResB 3 f (c m hm))
-    (hY : Hull83.SubHullStrong (psiM P.E Pr.n)
+      Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))) : Type (u + 1) where
+  c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m
+  hc : ∀ (n : ℕ) (κ : Cardinal.{u}),
+      Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS2 P.E Pr.n N) 3) n c κ
+  hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
+      c m' hm' = Hull83.tpResB 3 f (c m hm)
+  hY : Hull83.SubHullStrong (psiM P.E Pr.n)
       ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K)))
-      (fun N _ => pairMAdmittedS2 P.E Pr.n N))
-    (FX : EM83.FinPieces K) (η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY))
-    (dX : ∀ k, Fin (k + 1) → (FX.obj k).carrier)
-    (eX : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v,
+      (fun N _ => pairMAdmittedS2 P.E Pr.n N)
+  FX : EM83.FinPieces K
+  η : EM83.PiecesHom FX (yPieces83 P Pr hc hcoh hY)
+  dX : ∀ k, Fin (k + 1) → (FX.obj k).carrier
+  eX : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v,
       (((pairTemplate83 FX (yPieces83 P Pr hc hcoh hY) η).present I).obj (Sum.inl v)).carrier ≃[K.τ]
-        ((P.scheme.asSystem hI (X I hI)).obj v).carrier)
-    (eY : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v,
+        ((P.scheme.asSystem hI (X I hI)).obj v).carrier
+  eY : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v,
       (((pairTemplate83 FX (yPieces83 P Pr hc hcoh hY) η).present I).obj (Sum.inr v)).carrier ≃[K.τ]
-        ((P.scheme.asSystem hI (Y I hI)).obj v).carrier),
-    (∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v x,
+        ((P.scheme.asSystem hI (Y I hI)).obj v).carrier
+  hincl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible) v x,
       (incl I hI).onVertex v (eX I hI v x) =
         eY I hI v (((pairTemplate83 FX (yPieces83 P Pr hc hcoh hY) η).present I).edge
-          (show (oneVertexShape.{u}).doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x)) ∧
-    (∀ (I J : Type u) [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (f : I ↪o J)
+          (show (oneVertexShape.{u}).doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x)
+  harr : ∀ (I J : Type u) [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (f : I ↪o J)
       (hI : #I ∈ P.eligible) (hJ : #J ∈ P.eligible),
       ∃ (onX : SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
           (P.scheme.asSystem hJ (X J hJ)))
@@ -3707,19 +3737,55 @@ def Template83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexS
         (∀ v x, onY.onVertex v (eY I hI v x) = eY J hJ v
           (((pairTemplate83 FX (yPieces83 P Pr hc hcoh hY) η).onOrder f).onVertex (Sum.inr v) x)) ∧
         ∀ i, (⟨(mk I hI i).1, onY.onVertex (mk I hI i).1 (mk I hI i).2⟩ :
-          Occurrence K oneVertexShape (P.scheme.asSystem hJ (Y J hJ))) = mk J hJ i) ∧
-    (∀ k, #((yPieces83 P Pr hc hcoh hY).obj k).carrier ≤ ls K) ∧
-    (∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+          Occurrence K oneVertexShape (P.scheme.asSystem hJ (Y J hJ))) = mk J hJ i
+  hsm : ∀ k, #((yPieces83 P Pr hc hcoh hY).obj k).carrier ≤ ls K
+  heY : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
       Nonempty (((yPieces83 P Pr hc hcoh hY).limit I).obj.carrier ≃[K.τ]
-        (Y I hI).model.carrier)) ∧
-    (∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k) ∧
-    (∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (dX k a)) = (Hull83.witB hc k).v (a, 0)) ∧
-    ColimitData83 P FX dX ∧
-    ColimitData83 P (yPieces83 P Pr hc hcoh hY)
-      (fun _ a => Quotient.mk _ (FirstOrder.Language.Term.var (a, (1 : Fin 2)))) ∧
-    ((∀ (n : ℕ) (κ : Cardinal.{u}),
+        (Y I hI).model.carrier)
+  hηr : ∀ k y, y ∈ Set.range (η.app k) ↔ y ∈ xSortSet83 P Pr hc hcoh hY k
+  hvals : ∀ k a, yPieceVal83 P Pr hc hcoh hY k (η.app k (dX k a)) = (Hull83.witB hc k).v (a, 0)
+  hXb : ColimitData83 P FX dX
+  hYb : ColimitData83 P (yPieces83 P Pr hc hcoh hY)
+      (fun _ a => Quotient.mk _ (FirstOrder.Language.Term.var (a, (1 : Fin 2))))
+  hc3 : (∀ (n : ℕ) (κ : Cardinal.{u}),
       Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS3 P Pr N) 3) n c κ) ∧
-      S3JointDemand P Pr c)
+      S3JointDemand P Pr c
+
+/-- **The template bundle of Lemma 8.3 (existence).** At least one `Template83Data` for the values
+`X, Y, incl, mk`. -/
+def Template83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      P.scheme.Object #I hI)
+    (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
+        (P.scheme.asSystem hI (Y I hI)))
+    (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))) : Prop :=
+  Nonempty (Template83Data P Pr X Y incl mk)
+
+/-- **The pieces of a nested list have bounded horizontal arity.** Paper (proof of Lemma 8.3,
+"Bounded horizontal arity" and "Removing the arity restriction"): the nested bounded lists are
+chosen so that "at each step every entry uses at most a fixed finite number of horizontal indices":
+every element of `Piece J` is the value, under the template identification `eY` of `Y_I` with
+`F_Y.limit I`, of an element of the finite-support copy of some `s ⊆ I` with
+`|s| ≤ |J| + 1` (`J` and the base point of `infra_83_finPieces_pieces`). Without this clause the
+width of the entries of `nestedList83 D Piece n` is not bounded by a function of `n`, and the
+sample of the matching argument cannot be chosen at a fixed arity. -/
+def PieceSupport83 {P : SingleModelData K} {Pr : StationaryPrescription K oneVertexShape P.scheme}
+    {X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      P.scheme.Object #I hI}
+    {incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
+        (P.scheme.asSystem hI (Y I hI))}
+    {mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+      Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))}
+    (T : Template83Data P Pr X Y incl mk) (I : Type u) [LinearOrder I] [Nonempty I]
+    (hI : #I ∈ P.eligible) (Piece : Finset I → K.τ.Substructure (Y I hI).model.carrier) : Prop :=
+  ∀ (J : Finset I) (y : (Y I hI).model.carrier), y ∈ Piece J →
+    ∃ s : ((yPieces83 P Pr T.hc T.hcoh T.hY).system I).ι, s.1.card ≤ J.card + 1 ∧
+      ∃ x, (T.eY I hI PUnit.unit : _ ≃[K.τ] (Y I hI).model.carrier)
+        (((yPieces83 P Pr T.hc T.hcoh T.hY).limit I).canon s x) = y
+
 
 set_option maxHeartbeats 1600000 in
 /-- **Template bundle with small pieces (proved).** `infra_83_pair_template_clauses` plus finite
@@ -3750,10 +3816,10 @@ theorem infra_83_pair_template_clauses_small (P : SingleModelData K)
   choose X Y eX eY incl hincl using key
   obtain ⟨b, -, hb, -⟩ := infra_83_pairMS2_Y_marks_c P Pr c hc hcoh hYs
   refine ⟨X, Y, fun I _ _ hI => oneVertexArrow (incl I hI) (hincl I hI).1,
-    fun I _ _ hI i => ⟨PUnit.unit, eY I hI (b I i)⟩, c, hc, hcoh, hYs, FX, ηXY, dX,
+    fun I _ _ hI i => ⟨PUnit.unit, eY I hI (b I i)⟩, ⟨⟨c, hc, hcoh, hYs, FX, ηXY, dX,
     fun I _ _ hI _ => eX I hI, fun I _ _ hI _ => eY I hI, fun I _ _ hI v x => (hincl I hI).2 x,
     ?_, fun k => (infra_83_subLangPieces_card _ _ hc hcoh _ hYs k).trans
-      (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb', hc3⟩
+      (LS83.pairLangM2_functions_le P.E Pr.n), fun I _ _ hI => ⟨eY I hI⟩, hηr, hvals, hXb', hYb', hc3⟩⟩⟩
   intro I J _ _ _ _ f hI hJ
   obtain ⟨onX, onY, h1, h2, h3, h4, h5⟩ := infra_83_value_arrow (X I hI).mem (Y I hI).mem
     (EM83.FinPieces.limit_spec _ J).1 (EM83.FinPieces.limit_spec _ J).1 (ηXY.limMap I)
@@ -3791,7 +3857,7 @@ theorem infra_83_full_single_of_template_lists (P : SingleModelData K)
           (P.scheme.asSystem hI (Y I hI)))
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
-    (hT : Template83 P Pr X Y incl mk) :
+    (T : Template83Data P Pr X Y incl mk) :
       (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
           (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P),
           (∃ realEq : ULift.{u} (Fin Pr.n) ≃ (Pr.assign hI.2.1 (X I hI.2.1)).idx,
@@ -3802,7 +3868,7 @@ theorem infra_83_full_single_of_template_lists (P : SingleModelData K)
             Monotone D → (∀ z, ∃ n, z ∈ D n) → (∀ n, #(D n) < #I) →
             Monotone Piece → (∀ J, #(Piece J) ≤ ls K) →
             (∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI.2.1).model) (Piece J).subtype) →
-            (∀ y, ∃ J, y ∈ Piece J) →
+            (∀ y, ∃ J, y ∈ Piece J) → PieceSupport83 T I hI.2.1 Piece →
             ∀ n, IsRelativelyIsolated (uIdx := ULift.{u} (Fin Pr.n))
               (cIdx := nestedList83 D (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) n)
               (asTuple (incl I hI.2.1) trivial
@@ -3811,17 +3877,16 @@ theorem infra_83_full_single_of_template_lists (P : SingleModelData K)
               (Equiv.refl _)) →
       Lemma83Conclusion P.scheme Pr := by
   intro hS
-  obtain ⟨c, hc, hcoh, hY, FX, η, dX, eX, eY, hincl, harr, hsm, heY, -⟩ := hT
   refine infra_83_conclusion_of_marked_values_idx P Pr
-    (pairTemplate83 FX (yPieces83 P Pr hc hcoh hY) η) X Y eX eY incl mk hincl harr _
+    (pairTemplate83 T.FX (yPieces83 P Pr T.hc T.hcoh T.hY) T.η) X Y T.eX T.eY incl mk T.hincl T.harr _
     (infra_83_closed_tail P) (fun I _ _ _ hI => ?_)
   obtain ⟨⟨realEq, hr⟩, hIso⟩ := hS I hI
-  obtain ⟨e⟩ := heY I hI.2.1
-  obtain ⟨D, Piece, hlam, hDm, hDc, hDk, hPm, hPk, hPS, hPc⟩ :=
-    infra_83_eligible_list_data P (yPieces83 P Pr hc hcoh hY) I hI.2.1 e hsm
+  obtain ⟨D, Piece, hlam, hDm, hDc, hDk, hPm, hPk, hPS, hPc, hPsup⟩ :=
+    infra_83_eligible_list_data P (yPieces83 P Pr T.hc T.hcoh T.hY) I hI.2.1
+      (T.eY I hI.2.1 PUnit.unit) T.hsm
   exact ⟨ULift.{u} (Fin Pr.n), Equiv.refl _, realEq, hr,
     infra_83_dominated_of_bounded_lists_at P hI (incl I hI.2.1) _ hlam D hDm hDc hDk Piece hPm
-      hPk hPS hPc (hIso D Piece hDm hDc hDk hPm hPk hPS hPc)⟩
+      hPk hPS hPc (hIso D Piece hDm hDc hDk hPm hPk hPS hPc hPsup)⟩
 end
 
 
@@ -3846,7 +3911,7 @@ theorem infra_83_full_single_of_template_list_matches (P : SingleModelData K)
           (P.scheme.asSystem hI (Y I hI)))
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
-    (hT : Template83 P Pr X Y incl mk) :
+    (T : Template83Data P Pr X Y incl mk) :
       (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
           (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P),
           (∃ realEq : ULift.{u} (Fin Pr.n) ≃ (Pr.assign hI.2.1 (X I hI.2.1)).idx,
@@ -3857,7 +3922,7 @@ theorem infra_83_full_single_of_template_list_matches (P : SingleModelData K)
             Monotone D → (∀ z, ∃ n, z ∈ D n) → (∀ n, #(D n) < #I) →
             Monotone Piece → (∀ J, #(Piece J) ≤ ls K) →
             (∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI.2.1).model) (Piece J).subtype) →
-            (∀ y, ∃ J, y ∈ Piece J) →
+            (∀ y, ∃ J, y ∈ Piece J) → PieceSupport83 T I hI.2.1 Piece →
             ∀ n, ∃ (l : Cardinal.{u}) (hlC : l ∈ infra_615_closed P) (_ : l ∈ infra_78_closedTail P)
               (_ : #I ≤ l) (A U : P.scheme.Object l hlC.1)
               (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 (X I hI.2.1))
@@ -3884,10 +3949,10 @@ theorem infra_83_full_single_of_template_list_matches (P : SingleModelData K)
                 (asTuple inclS hinclS dU) (Equiv.refl _)) →
       Lemma83Conclusion P.scheme Pr := by
   intro hS
-  refine infra_83_full_single_of_template_lists P Pr X Y incl mk hT (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
-  intro D Piece hDm hDc hDk hPm hPk hPS hPc n
+  refine infra_83_full_single_of_template_lists P Pr X Y incl mk T (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
+  intro D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
   obtain ⟨l, hlC, hlT, hνl, A, U, toA, htoA, inclS, hinclS, ι, r, hιcard, halmost, dU, himg,
-    hExt, hIso⟩ := (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc n
+    hExt, hIso⟩ := (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
   have hν0 : ℵ₀ ≤ #I := P.aleph0_le hI.2.1
   obtain ⟨hcard, -, -⟩ := infra_83_nested_lists (P.aleph0_lt hI.2.1) (P.ls_lt hI.2.1) D hDm hDc
     hDk (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) hPk
@@ -4001,7 +4066,7 @@ theorem infra_83_full_single_of_template_list_piece_arrows (P : SingleModelData 
           (P.scheme.asSystem hI (Y I hI)))
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
-    (hT : Template83 P Pr X Y incl mk) :
+    (T : Template83Data P Pr X Y incl mk) :
       (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
           (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P),
           (∃ realEq : ULift.{u} (Fin Pr.n) ≃ (Pr.assign hI.2.1 (X I hI.2.1)).idx,
@@ -4012,7 +4077,7 @@ theorem infra_83_full_single_of_template_list_piece_arrows (P : SingleModelData 
             Monotone D → (∀ z, ∃ n, z ∈ D n) → (∀ n, #(D n) < #I) →
             Monotone Piece → (∀ J, #(Piece J) ≤ ls K) →
             (∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI.2.1).model) (Piece J).subtype) →
-            (∀ y, ∃ J, y ∈ Piece J) →
+            (∀ y, ∃ J, y ∈ Piece J) → PieceSupport83 T I hI.2.1 Piece →
             ∀ n, ∃ (N : MarkedPair K oneVertexShape P.scheme Pr) (hlC : N.μ ∈ infra_615_closed P)
               (_ : N.μ ∈ infra_78_closedTail P) (_ : #I ≤ N.μ)
               (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hI.2.1 (X I hI.2.1))
@@ -4038,10 +4103,10 @@ theorem infra_83_full_single_of_template_list_piece_arrows (P : SingleModelData 
                 (R.retr i).onVertex (d s).1 (h.onVertex (d s).1 (d s).2)}) →
       Lemma83Conclusion P.scheme Pr := by
   intro hS
-  refine infra_83_full_single_of_template_list_matches P Pr X Y incl mk hT (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
-  intro D Piece hDm hDc hDk hPm hPk hPS hPc n
+  refine infra_83_full_single_of_template_list_matches P Pr X Y incl mk T (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
+  intro D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
   obtain ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hh, hjd, hb, hcount⟩ :=
-    (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc n
+    (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
   obtain ⟨hcard, -, -⟩ := infra_83_nested_lists (P.aleph0_lt hI.2.1) (P.ls_lt hI.2.1) D hDm hDc
     hDk (fun J => (Piece J : Set (Y I hI.2.1).model.carrier)) hPk
   obtain ⟨ι, r, hι, hal, dU, himg, hExt, hIso⟩ := infra_83_tuple_match_of_piece_arrow P Pr hI.2
@@ -4058,18 +4123,10 @@ variable {K : AbstractElementaryClass.{u}}
 open FirstOrder.Language
 
 set_option maxHeartbeats 6400000 in
-/-- **Template-side piece data for the nested lists (the content of `infra_83_bounded_list_match`).**
-The hypothesis of `infra_83_full_single_of_template_list_piece_data`, named: for every template
-bundle, a realization of the template mark at closed tail levels together with, for each piece system
-and nested-list index `n`, a marked sample pair `N` and the template-side piece data of the nested
-list `(mk_I, nestedList n)`: the piece `X_I ≤ Y_u ≤ Y_I`, the strong maps `ψ` (`X_I ≅ F(J₀)`),
-`e₀ : J₀ ↪o J` and `gY` (agreeing with `F(emb) ∘ F(e₀) ∘ ψ` on `X_I`, inside `F[N.Y]`), the mark
-reading `gY ∘ m = F ∘ markY`, and the **bounded** retraction count `hcnt`: at least `#I` codes of
-the Cor 6.16 family whose evaluation `G` sends every entry `gY(d s)` of the tested list into `gY[X_I]`.
-Paper (Lemma 8.3, "Bounded horizontal arity"): the images of the tested tuple under the selected
-retractions lie in the embedded `X_H`; "closure of the entire small upper object under these
-retractions is neither claimed nor needed here", so no clause quantifies over all of `Y_u`. -/
-def ListPieceData83 (P : SingleModelData K)
+/-- **The template-side piece data of one nested list.** For a closed well-ordered level `I`, an
+exhaustion `D`, pieces `Piece` and `n`: a marked sample pair `N` and the template-side piece data
+of the nested list `(mk_I, nestedList n)` (see `ListPieceData83`). -/
+def ListPieceTail83 (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         P.scheme.Object #I hI)
@@ -4077,19 +4134,11 @@ def ListPieceData83 (P : SingleModelData K)
         SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
           (P.scheme.asSystem hI (Y I hI)))
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI))) : Prop :=
-      ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-          (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P),
-          (∃ realEq : ULift.{u} (Fin Pr.n) ≃ (Pr.assign hI.2.1 (X I hI.2.1)).idx,
-            SameGaloisType (asTuple (incl I hI.2.1) trivial
-              (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down))
-              (Pr.assign hI.2.1 (X I hI.2.1)) realEq (Equiv.refl _)) ∧
-          ∀ (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI.2.1).model.carrier),
-            Monotone D → (∀ z, ∃ n, z ∈ D n) → (∀ n, #(D n) < #I) →
-            Monotone Piece → (∀ J, #(Piece J) ≤ ls K) →
-            (∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI.2.1).model) (Piece J).subtype) →
-            (∀ y, ∃ J, y ∈ Piece J) →
-            ∀ n, ∃ (N : MarkedPair K oneVertexShape P.scheme Pr) (hlC : N.μ ∈ infra_615_closed P)
+        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
+    (I : Type u) [LinearOrder I] [Nonempty I]
+    (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P) (D : ℕ → Set I)
+    (Piece : Finset I → K.τ.Substructure (Y I hI.2.1).model.carrier) (n : ℕ) : Prop :=
+              ∃ (N : MarkedPair K oneVertexShape P.scheme Pr) (hlC : N.μ ∈ infra_615_closed P)
               (_ : N.μ ∈ infra_78_closedTail P) (_ : #I ≤ N.μ)
               (J Jp J0 : Type u) (_ : LinearOrder J) (_ : Nonempty J) (_ : LinearOrder Jp)
               (_ : Nonempty Jp) (_ : LinearOrder J0) (_ : Nonempty J0) (emb : J ↪o Jp)
@@ -4129,6 +4178,41 @@ def ListPieceData83 (P : SingleModelData K)
                 (fun k => (Y I hI.2.1).occ k.1) s) ∧
               (∀ a, d (Sum.inl a) = ⟨PUnit.unit, m a.down⟩)
 
+set_option maxHeartbeats 6400000 in
+/-- **Template-side piece data for the nested lists (the content of `infra_83_bounded_list_match`).**
+The hypothesis of `infra_83_full_single_of_template_list_piece_data`, named: for every template
+bundle, a realization of the template mark at closed tail levels together with, for each piece system
+and nested-list index `n`, a marked sample pair `N` and the template-side piece data of the nested
+list `(mk_I, nestedList n)`: the piece `X_I ≤ Y_u ≤ Y_I`, the strong maps `ψ` (`X_I ≅ F(J₀)`),
+`e₀ : J₀ ↪o J` and `gY` (agreeing with `F(emb) ∘ F(e₀) ∘ ψ` on `X_I`, inside `F[N.Y]`), the mark
+reading `gY ∘ m = F ∘ markY`, and the **bounded** retraction count `hcnt`: at least `#I` codes of
+the Cor 6.16 family whose evaluation `G` sends every entry `gY(d s)` of the tested list into `gY[X_I]`.
+Paper (Lemma 8.3, "Bounded horizontal arity"): the images of the tested tuple under the selected
+retractions lie in the embedded `X_H`; "closure of the entire small upper object under these
+retractions is neither claimed nor needed here", so no clause quantifies over all of `Y_u`. -/
+def ListPieceData83 (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        P.scheme.Object #I hI)
+      (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
+          (P.scheme.asSystem hI (Y I hI)))
+      (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
+        Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
+      (T : Template83Data P Pr X Y incl mk) : Prop :=
+      ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+          (hI : #I ∈ infra_78_closedTail P ∩ infra_615_closed P),
+          (∃ realEq : ULift.{u} (Fin Pr.n) ≃ (Pr.assign hI.2.1 (X I hI.2.1)).idx,
+            SameGaloisType (asTuple (incl I hI.2.1) trivial
+              (fun a : ULift.{u} (Fin Pr.n) => mk I hI.2.1 a.down))
+              (Pr.assign hI.2.1 (X I hI.2.1)) realEq (Equiv.refl _)) ∧
+          ∀ (D : ℕ → Set I) (Piece : Finset I → K.τ.Substructure (Y I hI.2.1).model.carrier),
+            Monotone D → (∀ z, ∃ n, z ∈ D n) → (∀ n, #(D n) < #I) →
+            Monotone Piece → (∀ J, #(Piece J) ≤ ls K) →
+            (∀ J, K.Strong (M := subM83 (Piece J)) (N := (Y I hI.2.1).model) (Piece J).subtype) →
+            (∀ y, ∃ J, y ∈ Piece J) → PieceSupport83 T I hI.2.1 Piece →
+            ∀ n, ListPieceTail83 P Pr X Y incl mk I hI D Piece n
+
 /-- **`full_single` from realization + template-side piece data for the nested lists (proved
 reduction).** As `infra_83_full_single_of_template_list_piece_arrows`, with each piece arrow
 supplied by `infra_83_one_match_of_piece` from template-side piece data (as in
@@ -4148,60 +4232,21 @@ theorem infra_83_full_single_of_template_list_piece_data (P : SingleModelData K)
           (P.scheme.asSystem hI (Y I hI)))
       (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
         Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
-    (hT : Template83 P Pr X Y incl mk) :
-      ListPieceData83 P Pr X Y incl mk →
+    (T : Template83Data P Pr X Y incl mk) :
+      ListPieceData83 P Pr X Y incl mk T →
       Lemma83Conclusion P.scheme Pr := by
   intro hS
   unfold ListPieceData83 at hS
-  refine infra_83_full_single_of_template_list_piece_arrows P Pr X Y incl mk hT (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
-  intro D Piece hDm hDc hDk hPm hPk hPS hPc n
+  refine infra_83_full_single_of_template_list_piece_arrows P Pr X Y incl mk T (fun I _ _ _ hI => ⟨(hS I hI).1, ?_⟩)
+  intro D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
   obtain ⟨N, hlC, hlT, hνl, J, Jp, J0, i1, i2, i3, i4, i5, i6, emb, eX, F, R, code, G, Yu, ψ, e0,
     inclu, j, gY, m, d, hsX, hsF, hF, hev, hψ, hgY, hr, hX, hcnt, hm, hj, hjd, hdm⟩ :=
-    (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc n
+    (hS I hI).2 D Piece hDm hDc hDk hPm hPk hPS hPc hPsup n
   obtain ⟨toA, h, τ, hsq, hτ, hcount⟩ := infra_83_one_match_of_piece P emb eX F hsX hsF hF
     R code G hev ψ hψ e0 inclu gY hgY hr hX m hm d hcnt
   refine ⟨N, hlC, hlT, hνl, toA, R, τ, Yu, inclu, j, h, d, hj, hsq, hjd, fun a => ?_, hcount⟩
   rw [hdm]
   exact hτ a
-end
-
-section
-variable {K : AbstractElementaryClass.{u}}
-
-/-- **Lemma 8.3, bounded lists (open; the only remaining sorry of the Lemma 8.3 chain).** Paper
-(proof of Lemma 8.3, "Bounded horizontal arity" and "Removing the arity restriction"): for the
-template bundle of `infra_83_pair_template_clauses_small`, the nested lists of a piece system of
-`Y_I` over `X_I` carry template-side piece data matched into a marked sample pair
-(`ListPieceData83`): the piece `X_I ≤ Y_u ≤ Y_I`, the strong maps `ψ`, `gY`, the mark reading and
-the bounded retraction count for the tested list. -/
-theorem infra_83_bounded_list_match (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme)
-    (X Y : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-        P.scheme.Object #I hI)
-    (incl : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-      SystemArrow K oneVertexShape (P.scheme.asSystem hI (X I hI))
-        (P.scheme.asSystem hI (Y I hI)))
-    (mk : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I ∈ P.eligible),
-      Fin Pr.n → Occurrence K oneVertexShape (P.scheme.asSystem hI (Y I hI)))
-    (hT : Template83 P Pr X Y incl mk) : ListPieceData83 P Pr X Y incl mk := by
-  sorry
-
-/-- **Lemma 8.3 for the Prop 5.6 scheme, faithful form.** The restated `Lemma83Conclusion`
-(matching the English: the template values are the marked pairs, edge and marks included; order
-embeddings give the marked arrows `F^b(f)`; every marked pair is isomorphic as a marked pair to the
-value of its size) for `W := P.scheme`. English (Lemma 8.3): "There is a fixed set-sized finitary
-term template F^b such that, on a further class of sufficiently closed eligible levels, its values
-on well-orders are objects of C^b. Order embeddings give the componentwise arrows of Definition 8.1,
-also between such levels. Every marked pair at a level is isomorphic to a value of this template of
-that size." Proved from the template bundle (`infra_83_pair_template_clauses_small`) and the
-bounded-list piece data (`infra_83_bounded_list_match`) via
-`infra_83_full_single_of_template_list_piece_data`. -/
-theorem infra_83_lemma_8_3_full_single (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
-    Lemma83Conclusion P.scheme Pr := by
-  obtain ⟨X, Y, incl, mk, hT⟩ := infra_83_pair_template_clauses_small P Pr
-  exact infra_83_full_single_of_template_list_piece_data P Pr X Y incl mk hT
-    (infra_83_bounded_list_match P Pr X Y incl mk hT)
 end
 
 end AEC
