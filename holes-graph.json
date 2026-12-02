@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T20:20:35Z",
+ "updated": "2026-12-02T20:21:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 815,
+ "sorryCount": 41,
+ "doneCount": 816,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 47,
   "provisional": 24,
-  "done": 815,
+  "done": 816,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 9,
   "provisional": 14,
-  "done": 749,
+  "done": 750,
   "retired": 0
  },
  "legend": {
@@ -42,20 +42,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_X_to_L_chart",
+   "id": "infra_83_kapL_strictMono",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_83_kapL_X",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 6,
+   "T2": 5,
    "T3": 3,
    "T4": 1,
    "T5": 2
@@ -14085,7 +14080,7 @@
    "label": "Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone",
    "section": 8,
    "file": "AEC/Section8/Lemma83Stage3F.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Sort-2 analogue of Stage2Data83.kap_strictMono: L-chart order of the hull, preserved by the full-language match, read through chart_ltL.",
    "path": "main",
@@ -14098,7 +14093,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18029,8 +18023,7 @@
    ],
    "blockers": [
     "infra_83_kapL_X",
-    "infra_83_kapL_compat",
-    "infra_83_kapL_strictMono"
+    "infra_83_kapL_compat"
    ],
    "difficulty": {
     "score": 92,
@@ -29942,8 +29935,7 @@
  ],
  "frontier": [
   "infra_83_kapL_X",
-  "infra_83_kapL_compat",
-  "infra_83_kapL_strictMono"
+  "infra_83_kapL_compat"
  ],
  "columnCount": 43
 }

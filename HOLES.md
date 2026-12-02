@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T20:20:35Z  
-**`sorry` tokens in `AEC/`:** 42 · 13 open · 47 blocked · 815 done + 24 provisional · 0 retired · 899 nodes.
+**Updated:** 2026-12-02T20:21:06Z  
+**`sorry` tokens in `AEC/`:** 41 · 12 open · 47 blocked · 816 done + 24 provisional · 0 retired · 899 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_X_to_L_chart` | open | done |
-| `infra_83_kapL_X` | blocked | open |
+| `infra_83_kapL_strictMono` | open | done |
 
 ## Open now
 
@@ -37,7 +36,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_83_kapL_X` | infra | Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s) | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_kapL_compat` | infra | Lemma 8.3, stage 3, sub-plan 3f.3: kappa^L_s is compatible along s subset t | `AEC/Section8/Lemma83Stage3F.lean` |  |
-| `infra_83_kapL_strictMono` | infra | Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone | `AEC/Section8/Lemma83Stage3F.lean` |  |
 
 ## Paper results
 
@@ -803,7 +801,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_joint_demand` | infra | Lemma 8.3 proof: coherent color extraction retaining size and order saturation as one cardinal demand |  |
 | open | `infra_83_kapL_X` | infra | Lemma 8.3, stage 3, sub-plan 3f.4: kappa^L_s extends the X-match (kappa^L_s o iota = emb o kappa_s) |  |
 | open | `infra_83_kapL_compat` | infra | Lemma 8.3, stage 3, sub-plan 3f.3: kappa^L_s is compatible along s subset t |  |
-| open | `infra_83_kapL_strictMono` | infra | Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone |  |
+| done | `infra_83_kapL_strictMono` | infra | Lemma 8.3, stage 3, sub-plan 3f.2: the sort-2 match kappa^L_s is strictly monotone |  |
 | done | `infra_83_labFun_natural` | infra | Lemma 8.3 proof: labels are natural under E(f): labFun a (E(f) ∘ x) = E(f) (labFun a x) |  |
 | done | `infra_83_label_symbols` | infra | Lemma 8.3 proof: old template labels as function symbols (labLang E) interpreted on E(I); labels realize support terms on the skeleton, so the skeleton generates E(I) |  |
 | done | `infra_83_label_transport` | infra | Lemma 8.3 proof: labels transported along an injection e : E(I) → N (for the Y-sort, Y ≅ F(Z)); range e closed, transported skeleton generates range e |  |
@@ -964,7 +962,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_83_stage0_sample` | infra | Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed |  |
 | done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
-| blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_kapL_X`, `infra_83_kapL_compat`, `infra_83_kapL_strictMono` |
+| blocked | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) | `infra_83_kapL_X`, `infra_83_kapL_compat` |
 | done | `infra_83_stage3b_X_part` | infra | Lemma 8.3, stage 3, sub-plan 3b: the X-part e0 : J_H ↪o J (J_H = colimit of the template's X-chart orders) matching the stage-2 hull match on all positions of supports of at most n+2 indices, extended by saturation of J (Stage3bData83) |  |
 | done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |
 | provisional | `infra_83_stage4_hcnt` | infra | Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law | `infra_83_stage3_matched_piece` |

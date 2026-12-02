@@ -145,7 +145,16 @@ the full-language match and read as the order of `J⁺` by `chart_ltL`. -/
 theorem infra_83_kapL_strictMono (s2 : Stage2Data83 T n sd I)
     (s : {s : Finset I // s.Nonempty ∧ s.card ≤ arity83 n}) :
     StrictMono (Stage2Data83.kapL T sd s2 s) := by
-  sorry
+  intro p p' hpp
+  have h1 := ((T.lcol.facts _).2.2.1 (T.lPt _ p) (T.lPt _ p') p p' (T.lPt_eps _ p)
+    (T.lPt_eps _ p')).2 hpp
+  have h2 : chartLtLM P.E Pr.n (Stage2Data83.valNL T sd s2 s p)
+      (Stage2Data83.valNL T sd s2 s p') := (chartLtLM_emb (s2.m s) _ _).2 h1
+  obtain ⟨j, j', hjj, hj, hj'⟩ := (sd.chart_ltL _ _).1 h2
+  have e1 := P.E.skeleton.injective (hj.trans (Stage2Data83.kapL_spec T sd s2 s p).symm)
+  have e2 := P.E.skeleton.injective (hj'.trans (Stage2Data83.kapL_spec T sd s2 s p').symm)
+  rw [← e1, ← e2]
+  exact hjj
 
 /-- **(3f.3) `κ^L_s` is compatible along `s ⊆ t` (open).** From the stage-2 `compat` and the
 naturality `T.lcol.hnat` of the `L`-charts. -/
