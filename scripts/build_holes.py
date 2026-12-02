@@ -261,6 +261,24 @@ def build():
     if not any("2026-12-02" in str(x) and "Ananova" in str(x) for x in notes):
         notes = [port_note] + notes
 
+    # Difficulty scores (holes-difficulty.json: id -> {score, tier, tierName, reason, features}).
+    DIFF_JSON = ROOT / "holes-difficulty.json"
+    difficulty_counts = {}
+    if DIFF_JSON.exists():
+        dd = json.loads(DIFF_JSON.read_text(encoding="utf-8"))
+        for i, n in nodes.items():
+            if n["status"] in ("open", "blocked"):
+                if i in dd:
+                    n["difficulty"] = dd[i]
+                else:
+                    print("warning: no difficulty entry for", n["status"], i)
+        tiers = ("T1", "T2", "T3", "T4", "T5")
+        difficulty_counts = {
+            s: {t: sum(1 for n in nodes.values()
+                       if n["status"] == s and n.get("difficulty", {}).get("tier") == t)
+                for t in tiers}
+            for s in ("open", "blocked")}
+
     return {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "paper": PAPER,
@@ -278,6 +296,7 @@ def build():
         },
         "notes": notes,
         "statusChanges": flipped,
+        "difficultyCounts": difficulty_counts,
         "nodes": [nodes[i] for i in sorted(nodes)],
         "edges": edges_out,
     }

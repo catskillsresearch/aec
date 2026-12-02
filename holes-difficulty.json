@@ -1,0 +1,830 @@
+{
+ "fid_105_clause2": {
+  "score": 14,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Statement-only: add the strong-map preservation conjunct to theorem_10_5 (paper Thm 10.5(2) first sentence). One conjunct; proof belongs to theorem_10_5. Better bundled with the MinimalData fix (see alignment table).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "fid_108_clause3": {
+  "score": 22,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Statement-only: add Lemma 10.8(3) (prescription occurs at arbitrarily large eligible single-model levels). Needs a small def of eligible single-model levels; proof deferred to lemma_10_8.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "fid_106_freelift": {
+  "score": 27,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Statement-only: add Prop 10.6 clauses (p^B is the free lift; family lifts freely along pointed/mixed arrows; naming bounded data does not change types). Reuses IsFreeLift; moderate statement work.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_XH_chart_natural": {
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "In-flight stub 4 of 8 of the X_H redesign (XSortPieces83.lean, 642 lines). Statement 14 lines; previous fills (coord, pieces) were one commit each; proof = chart-X points preserved by Y-piece maps (Hull83.subLangPieces_rel) + label functions.",
+  "features": {
+   "statementTokens": 130,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_82_mixed_reflection": {
+  "score": 33,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Notes (HOLES-NOTES main-path assessment): paper proof uses only package clauses (large pair iso, mixed saturation, small-level homogeneity); restated generic over W it is directly provable. 37 infra_82_* nodes already exist as scaffolding.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "fid_91_free_products": {
+  "score": 38,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Statement: define witnessed free products and iso-commutation for Prop 9.1 over SchemeProjection (new defs, no proof yet). Paper 9.1 proof is 79 lines citing 6.1, 6.4, 6.9, 7.12.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "fid_86_marked_arrows": {
+  "score": 42,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Statement: correspondence of W-prime permitted arrows with MarkedArrow (fixed template F^b, mixed arrows between output levels) for theorem_8_6; needs the arrow side of Def 8.1 in the output scheme; touches the 8.3 template statement.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "fid_523_natural_term_diagrams": {
+  "score": 47,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Add naturality conjunct to HasTermPresentations (Def 5.2(3) last sentence) and re-prove for P.scheme (amalgamate I,J over matched positions into K, push along E-arrows, diagram_preserved + trans) and the named scheme. Section 5 = 4,980 lines, 4 files touch SingleModelData. Unlocks provisional prop_5_6/5_7 at no extra cost.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "fid_93_def91_iterated": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Define the n-fold iterated marked increment (Def 9.1 / 8.1 over the axes) as a canonical construction so that C_n is THE marked increment (needs theorem_8_6 as data, not an existential) and tie CubeScheme to it. Definition-level but pulls in the whole Section 8 output.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "fid_67_general_package": {
+  "score": 96,
+  "tier": "T5",
+  "tierName": "major theorem",
+  "reason": "Generalize 12 results (6.15, 6.16, 6.17, 7.2, 7.3, 7.5, 7.6, 7.8, 7.9, 7.11, 7.12, 7.13) from SingleModelData/P.scheme to any working scheme W + template F. Sections 6-7 = 47.8k Lean lines; 620 declarations take SingleModelData in their signature; 8,224 P.E/P.D/P.g/P.tester/P.scheme/SingleModelData mentions. Notes call it the largest single job (6-8k lines).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_pair_template_clauses": {
+  "score": 3,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
+  "features": {
+   "statementTokens": 596,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_pair_values": {
+  "score": 3,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
+  "features": {
+   "statementTokens": 578,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_pair_values_small": {
+  "score": 3,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
+  "features": {
+   "statementTokens": 594,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "proposition_5_6": {
+  "score": 3,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Already proved and axiom-clean; only waiting on fid_523 (cascade).",
+  "features": {
+   "statementTokens": 101,
+   "hardDeclaredDeps": 8,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "proposition_5_7": {
+  "score": 3,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Already proved and axiom-clean; only waiting on fid_523 (cascade).",
+  "features": {
+   "statementTokens": 256,
+   "hardDeclaredDeps": 6,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "theorem_1_3": {
+  "score": 8,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Same statement as theorem_14_5 (Lean identical); alias.",
+  "features": {
+   "statementTokens": 16,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_84_layout_testing_single": {
+  "score": 9,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry; waits on U_part_bound.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_single": {
+  "score": 9,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry; waits on layout_testing_single.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 4,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_U_part_bound": {
+  "score": 10,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry; waits on layout_amalgam.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 5,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_all_dominated": {
+  "score": 12,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry; waits on arity_removal.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 10,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_hull_extraction": {
+  "score": 12,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry; waits on template_from_colors.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_84_layout_amalgam": {
+  "score": 12,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry (Lemma84Single.lean); 36 deps; waits on 8.3 full single.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 36,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_arity_removal": {
+  "score": 14,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry (Lemma83TupleDominated.lean, 548 lines); waits on pair_values_small.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 45,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_bounded_arity_free": {
+  "score": 14,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry; waits on bounded_list_match.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 42,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "theorem_1_2": {
+  "score": 14,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Uniformity reduction Prop 2.3 is done; one assembly from 14.5/1.3.",
+  "features": {
+   "statementTokens": 18,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_83_bounded_list_match": {
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry; re-check after XH_sort rewiring.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 22,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_template_from_colors": {
+  "score": 15,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry (HullExtract83.lean); re-check against pairMS3 interface after the redesign.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 26,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_83_XH_sort": {
+  "score": 18,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "No own sorry (Lemma83RetGood.lean, 253 lines); 25 deps. Likely needs re-wiring to the new X-prime definition (infra_83_XH_sort_pieces still states the old X_H); then a short check.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 25,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ },
+ "corollary_14_4": {
+  "score": 24,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Paper proof 7 lines citing 14.3 style gluing; short; statement has an extra ProductAxioms hypothesis.",
+  "features": {
+   "statementTokens": 77,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_83_XH_chart_functor": {
+  "score": 26,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Stub 5: functor laws h_id, h_(e;f), coordinates; follows from stub 4 by injectivity of the chart eps; short (statement 15 lines).",
+  "features": {
+   "statementTokens": 315,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "corollary_9_2": {
+  "score": 32,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Paper proof 20 lines citing 7.2, 8.2 (and 9.1); short once 9.1 exists.",
+  "features": {
+   "statementTokens": 251,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_10_1": {
+  "score": 34,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Paper proof 13 lines citing 6.10 (evaluation rule); statement already refers to IsFreeLift; Lean statement has an extra hypothesis hsingle/hp shape (see alignment).",
+  "features": {
+   "statementTokens": 241,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "corollary_10_10": {
+  "score": 36,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 35 lines; rank/no-growth from 10.9; short.",
+  "features": {
+   "statementTokens": 125,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_10_4": {
+  "score": 36,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 13 lines citing 10.1, 10.2, 6.12, 7.5, 7.9; mostly citation, once concrete P(M) and product exist.",
+  "features": {
+   "statementTokens": 120,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "claim_11_11": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 43 lines (11.12, 11.13, 13.5); freshness of free lifts.",
+  "features": {
+   "statementTokens": 1398,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "claim_11_13": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 40 lines (11.11); primeness of the all-dominated object.",
+  "features": {
+   "statementTokens": 394,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_83_XH_F_pieces": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Stub 6: X-prime iso F o H-prime as piece functors, bijective strong limit maps (uses orderPieces_cocone_bij); mirrors the old X-hull version, several facts to assemble.",
+  "features": {
+   "statementTokens": 344,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_8_4": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 45 lines, 5 citations, no new construction; single version exists (infra_84_*, 48 nodes); general-W port mostly signature change.",
+  "features": {
+   "statementTokens": 54,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 3,
+   "sorryAxInAxioms": true
+  }
+ },
+ "claim_11_10": {
+  "score": 42,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 49 lines (10.10, 10.7, 11.6, 6.1).",
+  "features": {
+   "statementTokens": 219,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "proposition_10_7": {
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 47 lines citing 10.1, 10.5, 6.12; successive free realizations; moderate.",
+  "features": {
+   "statementTokens": 136,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_83_lemma_8_3_full_single": {
+  "score": 46,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "The one remaining sorry of the chain (Lemma83Single.lean:293): final assembly of Lemma83Conclusion for P.scheme from all_dominated, bounded_arity_free, hull_extraction (37 deps). Medium assembly.",
+  "features": {
+   "statementTokens": 20,
+   "hardDeclaredDeps": 37,
+   "unfinishedBlockers": 3,
+   "sorryAxInAxioms": true
+  }
+ },
+ "claim_11_12": {
+  "score": 48,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 50 lines (6.12, 6.13, 7.13, 7.5); bounded rank cost and coordinates.",
+  "features": {
+   "statementTokens": 479,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_9_8": {
+  "score": 48,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof ~50 lines, back-and-forth using 9.6/9.7; countable-cofinality exhaustion; short once 9.6/9.7 exist.",
+  "features": {
+   "statementTokens": 161,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_10_9": {
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 61 lines citing 10.8, 13.5, 9.8; countable-cofinality exhaustion chain.",
+  "features": {
+   "statementTokens": 102,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_14_5": {
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 113 lines, 6 citations (10.6, 14.4, 2.3, 2.6); reduction of unbounded categoricity to tail; same statement as theorem_1_3.",
+  "features": {
+   "statementTokens": 16,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_8_2": {
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "General-W restatement of 5 clauses; single-scheme proofs of clauses 1-4 exist (infra_82_*; 37 nodes). Port over W after fid_67; paper proof 55 lines citing 6.6, 7.2, 7.5, 7.9. Medium.",
+  "features": {
+   "statementTokens": 920,
+   "hardDeclaredDeps": 10,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_11_9": {
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof 27 lines + back-and-forth; relies on claims 11.10-11.13.",
+  "features": {
+   "statementTokens": 454,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_9_3": {
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Paper proof ~80 lines; real content is the iterated marked increment (fid_93); the Lean statement currently captures only properness.",
+  "features": {
+   "statementTokens": 78,
+   "hardDeclaredDeps": 5,
+   "unfinishedBlockers": 4,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_83_pairMS3_joint": {
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Stub 8: coherent colour choice joint theorem (Y, X-prime, L pieces, ColimitData83 for X-prime and Y, Joint for pairMAdmittedS3); replaces pairMS2_joint; assembly of stubs 1-7 plus the old joint construction.",
+  "features": {
+   "statementTokens": 527,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_9_7": {
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 62 lines (2 citations: 6.1, 9.6); bounded test-function fixing; new combinatorics on boundary occurrences.",
+  "features": {
+   "statementTokens": 271,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "proposition_10_6": {
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 22 lines; needs pointed working scheme (Prop 5.7-style reservation) + uniqueness of p^B via bounded testing; new scheme definition.",
+  "features": {
+   "statementTokens": 414,
+   "hardDeclaredDeps": 4,
+   "unfinishedBlockers": 3,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_83_XH_colimit_data": {
+  "score": 56,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Stub 7: ColimitData83 for X-prime (charts, h, m_I bijections, coordinate embeddings g_I, cardinality bound); the longest conjunction in the chain (about 35 lines); mirrors infra_83_pairMS2_X_hull_natural_c.",
+  "features": {
+   "statementTokens": 224,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_10_8": {
+  "score": 58,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 42 lines citing 9.3; approximation lists from Thm 6.10; descriptor-size bound; includes missing clause 3.",
+  "features": {
+   "statementTokens": 515,
+   "hardDeclaredDeps": 4,
+   "unfinishedBlockers": 3,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_8_5": {
+  "score": 58,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 169 lines, 9 citations; chain-union statement is long; single version proved (infra_85_lemma_8_5_single) but only the weaker family-upper-bound form.",
+  "features": {
+   "statementTokens": 456,
+   "hardDeclaredDeps": 4,
+   "unfinishedBlockers": 3,
+   "sorryAxInAxioms": true
+  }
+ },
+ "proposition_9_1": {
+  "score": 58,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Projection P: C->D; paper proof 79 lines citing 6.1, 6.4, 6.9, 7.12; SchemeProjection and Comparison defined (Projection.lean). Needs generic W calculus.",
+  "features": {
+   "statementTokens": 365,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_10_5": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 69 lines; pregeometry axioms + cardinality bounds; Lean already has pointClosure/Forces/PointSet (575 Section 10 lines); medium-large, no deep new construction.",
+  "features": {
+   "statementTokens": 382,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_14_3": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 89 lines citing 12.2, 14.2; induction on cardinals.",
+  "features": {
+   "statementTokens": 219,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_8_6": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Assembly (paper proof is 5 lines citing 8.2, 8.3, 8.5) but the Lean statement needs the arrow correspondence (fid_86) and a canonical construction of C^b (not an existential) so Section 9 can iterate it.",
+  "features": {
+   "statementTokens": 352,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_12_3": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Joint boundary comparisons by induction hypothesis; paper proof ~100 lines; needs 12.5/12.6.",
+  "features": {
+   "statementTokens": 302,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_12_5": {
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 85 lines, 3 citations (4.7, 4.8, 6.3); Lean notes StableDiagram lacks restriction/arity-monotonicity clauses the proof needs.",
+  "features": {
+   "statementTokens": 408,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_14_2": {
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 89 lines; cardinal-assignment subcube choice; long Lean statement (about 55 lines) with 4 nested conclusions.",
+  "features": {
+   "statementTokens": 1087,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "proposition_10_2": {
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 62 lines: existence of a minimal type by a 2^eps branching tree of amalgams; needs Theorem 4.11(3) type counting; and MinimalData currently abstract (needs concrete definition).",
+  "features": {
+   "statementTokens": 24,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_12_6": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 108 lines, 6 citations (6.14, 12.5, ...); strip realization; pointedness of E not represented in the Lean statement.",
+  "features": {
+   "statementTokens": 293,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "proposition_11_6": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 92 lines (tiled presentations; template E, tiles, buffers, 13.5); tiled details are absent from the Lean conclusion, so a faithful statement itself needs new definitions.",
+  "features": {
+   "statementTokens": 106,
+   "hardDeclaredDeps": 4,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": true
+  }
+ },
+ "proposition_11_7": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 105 lines, 10 citations; conditional working package for G_L; needs all of Def 5.2 verified for geometric systems (4 clauses).",
+  "features": {
+   "statementTokens": 370,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_12_2": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Paper proof 107 lines by induction on axes; Lean has ExactBoundaryLiftingAt; Section 12 Lean is 187 lines.",
+  "features": {
+   "statementTokens": 85,
+   "hardDeclaredDeps": 2,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "theorem_9_6": {
+  "score": 76,
+  "tier": "T5",
+  "tierName": "major theorem",
+  "reason": "Paper proof 157 lines, 8 citations (6.1, 6.10, 6.3, 6.4, 7.2, 8.2, 9.3, 9.5); amalgamation over n-axis boundaries; Section 9 Lean is only 443 lines, so almost everything is new.",
+  "features": {
+   "statementTokens": 216,
+   "hardDeclaredDeps": 3,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": true
+  }
+ },
+ "lemma_8_3": {
+  "score": 78,
+  "tier": "T5",
+  "tierName": "major theorem",
+  "reason": "General-W port of Lemma 8.3: single machinery is 343 infra_83 nodes / 39 files / 19.3k lines touching SingleModelData; notes estimate 30-50% of those files touched, mostly signatures. Paper proof 148 lines, 7 citations.",
+  "features": {
+   "statementTokens": 54,
+   "hardDeclaredDeps": 6,
+   "unfinishedBlockers": 2,
+   "sorryAxInAxioms": true
+  }
+ },
+ "infra_8_general_calculus": {
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major theorem",
+  "reason": "Same work as fid_67 (HOLES-NOTES: \"Same work as infra_8_general_calculus\"). Its own node is the aggregation; effort counted at fid_67.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 1,
+   "unfinishedBlockers": 1,
+   "sorryAxInAxioms": false
+  }
+ }
+}
