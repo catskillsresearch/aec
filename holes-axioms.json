@@ -1593,7 +1593,6 @@
   ],
   "infra_83_JLX_mem": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3596,7 +3595,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T21:06:17Z",
+ "generated": "2026-12-02T21:08:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

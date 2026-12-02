@@ -245,16 +245,41 @@ noncomputable abbrev Template83Data.JLinj (I : Type u) [LinearOrder I] (s : OCol
 def Template83Data.XL (k : ℕ) (p : ↥(T.lcol.ch k).H) : Prop :=
   chartXM P.E Pr.n (T.lPt k p)
 
+/-- `XL` is invariant along the `L`-chart maps: `h e` is induced by an `L`-embedding of the hulls
+(`lPt_map`), which preserves and reflects the `X`-chart predicate (`chartXM_emb`). -/
+theorem Template83Data.XL_h (k l : ℕ) (e : Fin (k + 1) ↪o Fin (l + 1)) (p : ↥(T.lcol.ch k).H) :
+    T.XL l (T.lcol.h e p) ↔ T.XL k p := by
+  unfold Template83Data.XL
+  rw [T.lPt_map]
+  exact chartXM_emb P Pr (Hull83.hullMapEmb (L := LS83.pairLangM3 P.E Pr.n) (Prod.map e id)
+    (Hull83.tpPieceB_tp T.hc T.hcoh e)) _
+
+theorem Template83Data.XL_phiH (I : Type u) [LinearOrder I] {s t : OCol83.Idx I} (hst : s.1 ⊆ t.1)
+    (p : ↥(T.lcol.ch s.1.card.pred).H) :
+    T.XL _ (OCol83.phiH T.lcol.h I hst p) ↔ T.XL _ p :=
+  T.XL_h _ _ _ p
+
 /-- **`J^L_X`: the `X`-chart part of `J^L_I`** (the paper's `J_H`). -/
 def Template83Data.JLX (I : Type u) [LinearOrder I] : Set (T.JL I) :=
   {x | ∃ (s : OCol83.Idx I) (p : ↥(T.lcol.ch s.1.card.pred).H), T.XL _ p ∧ x = T.JLinj I s p}
 
-/-- **(3f.5) The `X`-part of `J^L_I` is well defined (open).** Along `e`, the hull element of
+/-- **(3f.5) The `X`-part of `J^L_I` is well defined (proved).** Along `e`, the hull element of
 `h e p` is the image of that of `p` under an `L`-embedding (`lPt_map`), which preserves the `X`-chart
 predicate both ways (`chartXM_emb`); two representatives of one point meet at a common support. -/
 theorem infra_83_JLX_mem (I : Type u) [LinearOrder I] (s : OCol83.Idx I)
     (p : ↥(T.lcol.ch s.1.card.pred).H) : T.JLinj I s p ∈ T.JLX I ↔ T.XL _ p := by
-  sorry
+  constructor
+  · rintro ⟨t, q, hq, he⟩
+    have h2 : OCol83.eqS (OCol83.phiH T.lcol.h I) ⟨s, p⟩ ⟨t, q⟩ :=
+      Quotient.exact (s := OCol83.setoid (OCol83.phiH T.lcol.h I)
+        (OCol83.phiH_comp T.lcol.h T.lcol.hcomp I)) he
+    have h3 : OCol83.phiH T.lcol.h I (s := s) (t := OCol83.up s t) Finset.subset_union_left p =
+        OCol83.phiH T.lcol.h I (s := t) (t := OCol83.up s t) Finset.subset_union_right q := h2
+    have e1 := T.XL_phiH I (s := s) (t := OCol83.up s t) Finset.subset_union_left p
+    have e2 := T.XL_phiH I (s := t) (t := OCol83.up s t) Finset.subset_union_right q
+    exact e1.mp (by rw [h3]; exact e2.mpr hq)
+  · intro h
+    exact ⟨s, p, h, rfl⟩
 
 /-- **(3f.6) `W_H` is convex in `J^L_I` (open).** Paper: "Insert into `J` a fresh convex strip".
 From the `XLLink0` clause of the `S2` class (the non-`X` chart points of a hull form a convex
@@ -290,7 +315,7 @@ theorem infra_83_JLX_cut (I : Type u) [LinearOrder I] {x : T.JL I} (hx : x ∈ T
     have hxw' : x ≤ w' := not_lt.mp hle
     exact hx' ((infra_83_JLW_convex T I) w hw w' hw' x hwx.le hxw')
   · left
-    push_neg at h
+    simp only [not_exists, not_and, not_lt] at h
     intro w hw
     exact lt_of_le_of_ne (h w hw) (fun e => hx' (e ▸ hw))
 

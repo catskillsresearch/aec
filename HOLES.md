@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T21:06:17Z  
-**`sorry` tokens in `AEC/`:** 53 · 16 open · 57 blocked · 818 done + 24 provisional · 0 retired · 915 nodes.
+**Updated:** 2026-12-02T21:08:17Z  
+**`sorry` tokens in `AEC/`:** 52 · 17 open · 55 blocked · 819 done + 24 provisional · 0 retired · 915 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -32,7 +32,8 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
-| `infra_83_JLX_mem` | infra | Lemma 8.3, stage 3, sub-plan 3f.5: the X-chart part J^L_X of the L-colimit J^L_I is well defined (membership of a colimit point is the X-chart predicate of any representative) | `AEC/Section8/Lemma83Stage3F.lean` |  |
+| `infra_83_JLW_convex` | infra | Lemma 8.3, stage 3, sub-plan 3f.6: W_H = J^L_I minus J^L_X is convex in the colimit order J^L_I (paper: insert into J a fresh convex strip) | `AEC/Section8/Lemma83Stage3F.lean` |  |
+| `infra_83_JLW_nonempty` | infra | Lemma 8.3, stage 3, sub-plan 3f.9c: W_H is nonempty (the W-coordinate (i,2) of a hull is not an X-chart point) | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_JL_card_lt` | infra | Lemma 8.3, stage 3, sub-plan 3f.9b: #J^L_I < lam | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_X_to_L_colimit` | infra | Lemma 8.3, stage 3, sub-plan 3f.7: colimit of the X-to-L chart embeddings, J_H embeds in J^L_I with image J^L_X | `AEC/Section8/Lemma83Stage3F.lean` |  |
 | `infra_83_joint_extension_abstract` | infra | Lemma 8.3, stage 3, sub-plan 3f.11: order-theoretic joint extension of a partial map Q -> emb[A] + W + emb[A^c] with Q = Low + W_H + Up (extend into the three saturated pieces and glue) | `AEC/Section8/Lemma83Stage3F.lean` |  |
@@ -660,10 +661,10 @@ _None._
 | done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |
 | done | `infra_82_tiedFreeMixed_base_equiv` | infra | Mixed tied freeness under a reindexed change of base tuple |  |
 | done | `infra_83_FZ_piece_for_list` | infra | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w |  |
-| blocked | `infra_83_JLW_convex` | infra | Lemma 8.3, stage 3, sub-plan 3f.6: W_H = J^L_I minus J^L_X is convex in the colimit order J^L_I (paper: insert into J a fresh convex strip) | `infra_83_JLX_mem` |
-| blocked | `infra_83_JLW_nonempty` | infra | Lemma 8.3, stage 3, sub-plan 3f.9c: W_H is nonempty (the W-coordinate (i,2) of a hull is not an X-chart point) | `infra_83_JLX_mem` |
-| blocked | `infra_83_JLX_cut` | infra | Lemma 8.3, stage 3, sub-plan 3f.8: a point of J^L_X lies below all of W_H or above all of W_H | `infra_83_JLW_convex`, `infra_83_JLX_mem` |
-| open | `infra_83_JLX_mem` | infra | Lemma 8.3, stage 3, sub-plan 3f.5: the X-chart part J^L_X of the L-colimit J^L_I is well defined (membership of a colimit point is the X-chart predicate of any representative) |  |
+| open | `infra_83_JLW_convex` | infra | Lemma 8.3, stage 3, sub-plan 3f.6: W_H = J^L_I minus J^L_X is convex in the colimit order J^L_I (paper: insert into J a fresh convex strip) |  |
+| open | `infra_83_JLW_nonempty` | infra | Lemma 8.3, stage 3, sub-plan 3f.9c: W_H is nonempty (the W-coordinate (i,2) of a hull is not an X-chart point) |  |
+| blocked | `infra_83_JLX_cut` | infra | Lemma 8.3, stage 3, sub-plan 3f.8: a point of J^L_X lies below all of W_H or above all of W_H | `infra_83_JLW_convex` |
+| done | `infra_83_JLX_mem` | infra | Lemma 8.3, stage 3, sub-plan 3f.5: the X-chart part J^L_X of the L-colimit J^L_I is well defined (membership of a colimit point is the X-chart predicate of any representative) |  |
 | open | `infra_83_JL_card_lt` | infra | Lemma 8.3, stage 3, sub-plan 3f.9b: #J^L_I < lam |  |
 | done | `infra_83_JZW_template` | infra | Lemma 8.3 proof: X → Y → L template from three-sort skeleton colors (J in X, Z in Y, W in the fresh strip of L), strong natural induced maps F_X(I) → F_Y(I) → F_L(I), presentation with values F_L(I) |  |
 | done | `infra_83_JZ_colors` | infra | Lemma 8.3 proof: coherent type colors of two-sort skeleton bundles (J-skeleton in X, Z-skeleton copy in Y) in LS-expanded samples |  |
@@ -842,7 +843,7 @@ _None._
 | done | `infra_83_marked_of_sample_tuples` | infra | A pair with an arrow of pairs into a marked sample pair is marked (realizes p_X, all-dominated over X+b) given only that the nu retractions send each bounded tuple (b,c) into the image of X |  |
 | done | `infra_83_marked_pair_transport` | infra | Lemma 8.3 proof (P.scheme): marked pairs are invariant under an onto arrow of the upper object (realizes with the same realEq, all-domination), MarkedPair.pushY |  |
 | done | `infra_83_marked_sub_pair` | infra | Lemma 8.3 proof (P.scheme): a sub-pair X <= Y of a marked pair over X containing the mark is marked (realizes with the same realEq + all-dominated), MarkedPair.pullY |  |
-| blocked | `infra_83_match_cut` | infra | Lemma 8.3, stage 3, sub-plan 3f.10: the matched positions respect the cut of W_H (X-chart positions below W_H go into emb[A], above into emb[A^c], W_H positions into the strip W) | `infra_83_JLW_nonempty`, `infra_83_JLX_cut`, `infra_83_JLX_mem` |
+| blocked | `infra_83_match_cut` | infra | Lemma 8.3, stage 3, sub-plan 3f.10: the matched positions respect the cut of W_H (X-chart positions below W_H go into emb[A], above into emb[A^c], W_H positions into the strip W) | `infra_83_JLW_nonempty`, `infra_83_JLX_cut` |
 | done | `infra_83_mix_hullVal_match` | infra | Matches of the X and Y sublanguage pieces into a sample commute with the mixed sort map (template ηXY) |  |
 | done | `infra_83_mix_pair_into_sample` | infra | The mixed sublanguage template pair X_I ≤ Y_I (subLangMixHom) maps strongly into a homogeneous sample, commuting with the inclusion |  |
 | done | `infra_83_mix_pair_into_sample_along` | infra | Mixed sublanguage template pair into a homogeneous sample along I ↪o S.α |  |
