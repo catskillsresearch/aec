@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T18:30:21Z",
+ "updated": "2026-12-02T18:31:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
  "doneCount": 804,
@@ -17535,10 +17535,10 @@
    ],
    "blockers": [],
    "difficulty": {
-    "score": 86,
+    "score": 92,
     "tier": "T5",
     "tierName": "very hard",
-    "reason": "Positions of the tested list and of r_i(u) read off the hull match through the colimit charts of Y_H = F(Z_H), the partial order map extended by saturation of J and W, gY = F(e_Z) o psi_Y with the range and square clauses; needs the chart clauses of the colors exposed in Template83Data and a Type-level ColimitData83.",
+    "reason": "Needs a refactor of the colored language before it can be filled. Paper: the matched positions live in J_H + W_H with L_H = F(J_H + W_H), and 'extend the partial matches to embeddings of the entire orders J_H, W_H'. The Lean colors record only the X-chart (J) and Y-chart (Z) orders (Lab83.chartLang has two sorts; slot 2 of the bundle is the W-sequence skeleton(e j) with thetaM 2 = rhoM 2 = top), so comparisons of W-positions are not in the diagram, and the template has no ColimitData83 for the L-pieces FL (Y_H -> L_H). Also YSampleLike (Z, e0, g') and RetSampleLike (J, Jp, g, F) are separate existentials: the Y-chart points are only known to lie in the Y-sort via g', not in F[M.Y]. Planned sub-stubs (left to right): (3a) Type-level ColimitData83; (3b) X-part J0, psi, e0 with e0 matching the stage-2 hull match on chart-X positions of support <= q/2 (J-saturation, square_extension); (3c) W chart: third chart sort with predicate and order in chartLang, thetaM/rhoM slot 2, samples and colors; (3d) L-hull charts and ColimitData for FL with Y_H -> L_H and X_H = F(J_H) as F of an order inclusion; (3e) link of the Y-chart to F[M.Y] in SampleData83; (3f) e_L : J_H + W_H -> Jp by strip saturation, gY = F(e_L) o (Y_H -> L_H), the square and gY_range; (3g) u* read by gY and the #I retractions into the embedded X_H (positions of r_i(u*) have support <= n+2).",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,

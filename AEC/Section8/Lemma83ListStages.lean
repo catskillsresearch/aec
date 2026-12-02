@@ -185,7 +185,12 @@ were included in the partial matching." Content: `Y_u ↪ Y_I ≅ F(Z_H)` throug
 read off the hull match of stage 2 (arity `q`: `PieceSupport83`), the partial order map extended by
 `infra_83_square_extension` (saturation of `J` and `W`, `StripSat83`), then `gY = F(e_Z) ∘ ψY`
 (`infra_83_gY_strong_of_FZ`), the range clause by `infra_83_hull_image_closed` (`Y` closed under the
-`Y`-language), and `X_H = F(J_H)` from `ColimitData83` for `ψ`. -/
+`Y`-language), and `X_H = F(J_H)` from `ColimitData83` for `ψ`.
+
+**Not fillable in the present colors.** The paper's positions live in `J_H + W_H` with
+`L_H = F(J_H + W_H)`; the Lean colors record the orders of the `J`- and `Z`-charts only, and the
+template has no chart data for the `L`-pieces. See `HOLES-NOTES.md` ("Stage 3 analysis") for the
+gaps and the sub-stub plan (3a)-(3g). -/
 theorem infra_83_stage3_matched_piece (n : ℕ)
     (sd : SampleData83 P Pr T.c (arity83 n) (Order.succ #I))
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ P.eligible)
