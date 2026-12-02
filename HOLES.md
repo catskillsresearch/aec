@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T19:20:13Z  
-**`sorry` tokens in `AEC/`:** 39 · 11 open · 46 blocked · 806 done + 24 provisional · 0 retired · 887 nodes.
+**Updated:** 2026-12-02T19:27:57Z  
+**`sorry` tokens in `AEC/`:** 39 · 11 open · 46 blocked · 807 done + 24 provisional · 0 retired · 888 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -950,6 +950,7 @@ _None._
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
 | open | `infra_83_stage3_matched_piece` | infra | Lemma 8.3, stage 3 of bounded_list_match: J0, psi, e0, gY with the square gY o inclu = F(emb) o F(e0) o psi, the actual tuple u* read by gY, and #I retractions sending u* into the embedded X_H (Stage3Data83) |  |
 | done | `infra_83_stage3b_X_part` | infra | Lemma 8.3, stage 3, sub-plan 3b: the X-part e0 : J_H ↪o J (J_H = colimit of the template's X-chart orders) matching the stage-2 hull match on all positions of supports of at most n+2 indices, extended by saturation of J (Stage3bData83) |  |
+| done | `infra_83_stage3e_Y_link` | infra | Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side |  |
 | provisional | `infra_83_stage4_hcnt` | infra | Lemma 8.3, stage 4 of bounded_list_match: the retraction count hcnt (#I codes whose G-translates of the tested entries lie in gY[X_I]) from stage 3 and the evaluation law | `infra_83_stage3_matched_piece` |
 | provisional | `infra_83_stage5_mark_reading` | infra | Lemma 8.3, stage 5 of bounded_list_match: the mark reading gY o m = F o markY from stage 3 (the mark is the first part of u*) and stage 1 (hdm) | `infra_83_stage3_matched_piece` |
 | done | `infra_83_stripSum_of_saturated` | infra | Lemma 8.3 proof: J<=c + W + J>c is kappa-order-saturated when J and the strip W are |  |

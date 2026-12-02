@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T19:20:13Z",
+ "updated": "2026-12-02T19:27:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 39,
- "doneCount": 806,
+ "doneCount": 807,
  "counts": {
   "open": 11,
   "blocked": 46,
   "provisional": 24,
-  "done": 806,
+  "done": 807,
   "retired": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 8,
   "provisional": 14,
-  "done": 740,
+  "done": 741,
   "retired": 0
  },
  "legend": {
@@ -17560,6 +17560,7 @@
     "infra_83_stage1_piece",
     "infra_83_stage2_hull_match",
     "infra_83_stage3b_X_part",
+    "infra_83_stage3e_Y_link",
     "infra_83_toA_arrow"
    ],
    "blockers": [],
@@ -17619,6 +17620,33 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_83_stage3e_Y_link",
+   "label": "Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83SampleData.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Paper (Lemma 8.3 proof, samples and their language): Y_H = F(Z_H), L = F(J+W) contains Y. Sub-plan (3e) of HOLES-NOTES.md.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3, stage 3, sub-plan 3e: the Y-chart of the sample lies in F[M.Y]; SampleData83 exposes Z, iota : F(Z) = M.Y and chart_Y/chart_ltY/Y_lab with the same J+, g and F as the X-side",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_83_stage0_sample"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_83_stage4_hcnt",
@@ -29190,6 +29218,16 @@
   },
   {
    "from": "infra_83_stage3b_X_part",
+   "to": "infra_83_stage3_matched_piece",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage0_sample",
+   "to": "infra_83_stage3e_Y_link",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_stage3e_Y_link",
    "to": "infra_83_stage3_matched_piece",
    "kind": "hard"
   },

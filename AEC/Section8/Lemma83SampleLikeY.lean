@@ -164,6 +164,26 @@ abbrev pairMAdmittedS2 (E : OrderPresentation K) (n : ℕ) (N : Type u)
 abbrev retM3 (E : OrderPresentation K) (n : ℕ) : (LS83.pairLangM3 E n).Functions 2 :=
   Sum.inl (Sum.inl (Sum.inl (Sum.inl (Sum.inl (Sum.inr PUnit.unit)))))
 
+/-- **The `Y`-chart link of a ret-sample (Lemma 8.3: `Y_H ≃ F(Z_H)` inside `L_H = F(J_H + W_H)`).**
+The chart points of the `Y`-sort of `N` are the points `F(ι(skeleton z))` of the copy of the `Y`
+of the marked pair inside `E(J⁺)`: so the `Y`-chart points lie in `F[M.Y]` (the range of `F`),
+their chart order is the order of `Z`, and the `Y`-language labels act on them as the labels of
+`E(Z)`. This ties the `Y`-sample data (`YSampleLike`, chart `e₀ = F ∘ ι`) to the *same* `J⁺`, `g`
+and `F` as the `X`-side and the retraction family. -/
+def YLink83 (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] {Jp : Type u} [LinearOrder Jp]
+    [Nonempty Jp] (g : N ≃ (P.E.obj Jp).carrier) (M : MarkedPair K oneVertexShape P.scheme Pr)
+    (F : Language.Embedding K.τ ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
+      (P.E.obj Jp).carrier) : Prop :=
+  ∃ (Z : Type u) (_ : LinearOrder Z) (_ : Nonempty Z)
+    (ι : (P.E.obj Z).carrier ≃[K.τ] ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier),
+    (∀ x, chartYM P.E Pr.n x ↔ ∃ z, F (ι (P.E.skeleton z)) = g x) ∧
+    (∀ x y, chartLtYM P.E Pr.n x y ↔
+      ∃ z z', z < z' ∧ F (ι (P.E.skeleton z)) = g x ∧ F (ι (P.E.skeleton z')) = g y) ∧
+    ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N) (z : Fin m → (P.E.obj Z).carrier),
+      (∀ i, g (y i) = F (ι (z i))) →
+        g (yFun P.E Pr.n (Sum.inr (Sum.inl (Sum.inl a))) y) = F (ι (Lab83.labFun a z))
+
 /-- **Ret-sample-like structures**: `ret` evaluates a Cor 6.16 retraction family of a marked
 pair whose `X`-copy is `F(J)` inside `N ≃ E(J⁺)`; this `X`-copy is the `X`-sort of `N` (its
 chart points are the `X`-chart, it is closed under the `X`-language, and `X`-closed sets meet it
@@ -200,7 +220,8 @@ def RetSampleLike (P : SingleModelData K) (Pr : StationaryPrescription K oneVert
       ∃ j j', j < j' ∧ P.E.skeleton (emb j) = g x ∧ P.E.skeleton (emb j') = g y) ∧
     (∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
       (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
-        g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y))
+        g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y)) ∧
+    YLink83 P Pr g M F
 
 /-- `RetSampleLike` together with a predicate `Q` on the index embedding `J ↪o J⁺` of its
 witnesses (the stage-0 demand is `Q = StripSat83 κ`). -/
@@ -238,6 +259,7 @@ def RetSampleLikeQ (P : SingleModelData K) (Pr : StationaryPrescription K oneVer
     (∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N),
       (∀ i, g (y i) ∈ Set.range (P.E.map emb)) →
         g (xFun P.E Pr.n (Sum.inl (Sum.inr a)) y) = Lab83.labFun a (g ∘ y)) ∧
+    YLink83 P Pr g M F ∧
     M.μ ∈ infra_78_closedTail P ∩ infra_615_closed P ∧ Q emb
 
 /-- A `Q`-demanding ret-sample-like structure is ret-sample-like. -/
@@ -247,9 +269,9 @@ theorem RetSampleLikeQ.toRet {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLike P Pr N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, -, -⟩ := h
+    a10, a11, a12, a13, a14, ay, -, -⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14⟩
+    a10, a11, a12, a13, a14, ay⟩
 
 /-- **The saturation demand cardinal of a ret sample** (Lemma 8.3: "Choose the sample with order
 saturation above `λ`"): the supremum of the `κ ≤ #N` for which `N` is ret-sample-like with its
@@ -358,7 +380,11 @@ theorem infra_83_pairMS3_coherent_colors (P : SingleModelData K)
         · exact hY (Sum.inr f) x hx
         · exact Mark83.mark_mem (fun i => F (markY M i)) (S := Set.range F)
             (fun i => Set.mem_range_self _) f x,
-      fun x y => Iff.rfl, fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y hy)⟩
+      fun x y => Iff.rfl, fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y hy),
+      ⟨J, i1, i2, ι, fun x => Iff.rfl, fun x y => Iff.rfl, fun {m} a y z hy => by
+        have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
+        subst hyz
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩⟩
   · fin_cases i
     · exact P.E.skeleton.injective.comp emb.injective
     · exact F.injective.comp (ι.injective.comp P.E.skeleton.injective)
@@ -550,6 +576,10 @@ theorem infra_83_pairMS3_coherent_colors_demand (P : SingleModelData K)
         · exact Mark83.mark_mem (fun i => F (markY M i)) (S := Set.range F)
             (fun i => Set.mem_range_self _) f x,
       fun x y => Iff.rfl, fun a y hy => (hlabX a y).trans (Lab83.labR_of_mem a y hy),
+      ⟨J, i1, i2, ι, fun x => Iff.rfl, fun x y => Iff.rfl, fun {m} a y z hy => by
+        have hyz : y = fun i => F (ι (z i)) := funext fun i => hy i
+        subst hyz
+        exact Lab83.labT_apply (fun y => F (ι y)) (F.injective.comp ι.injective) a z⟩,
       hM ▸ hμcl, hss⟩
   have hμe : μ ∈ P.eligible := hM ▸ M.hμ
   have hcardN : max κ ℵ₀ ≤ #(P.E.obj Jplus).carrier := by
@@ -627,9 +657,9 @@ theorem RetSampleLikeQ.mono {P : SingleModelData K}
     {N : Type u} [(LS83.pairLangM3 P.E Pr.n).Structure N] (h : RetSampleLikeQ P Pr Q N) :
     RetSampleLikeQ P Pr Q' N := by
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, acl, a15⟩ := h
+    a10, a11, a12, a13, a14, ay, acl, a15⟩ := h
   exact ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, acl, hQ emb a15⟩
+    a10, a11, a12, a13, a14, ay, acl, hQ emb a15⟩
 
 /-- **Extracting the stage-0 saturation from the demand** (Lemma 8.3: "Choose the sample with
 order saturation above `λ`"). Under `S3JointDemand`, for every arity `n` and every `λ` there is a

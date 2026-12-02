@@ -2574,6 +2574,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_stage3e_Y_link": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_stage4_hcnt": [
    "propext",
    "Classical.choice",
@@ -3440,7 +3445,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T19:20:13Z",
+ "generated": "2026-12-02T19:27:57Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3959,6 +3964,7 @@
   "infra_83_stage2_hull_match": "theorem",
   "infra_83_stage3_matched_piece": "theorem",
   "infra_83_stage3b_X_part": "theorem",
+  "infra_83_stage3e_Y_link": "theorem",
   "infra_83_stage4_hcnt": "theorem",
   "infra_83_stage5_mark_reading": "theorem",
   "infra_83_stripSum_of_saturated": "theorem",

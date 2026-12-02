@@ -1006,5 +1006,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_83_stage3e_Y_link": {
+  "score": 22,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Packaging: YLink83 conjunct added to RetSampleLike(Q); the colors theorems already built YSampleLike with e0 = F o iota on the same Jplus and g, so the three clauses are rfl / labT_apply.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

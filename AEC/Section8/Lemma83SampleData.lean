@@ -102,9 +102,23 @@ structure SampleData83 (P : SingleModelData K)
   /-- The strip carries an increasing copy of `J` (the increasing distinguished `W`-sequence). -/
   W_seq : J ↪o Jp
   W_seq_mem : ∀ j, W_seq j ∈ W
+  /-- The base order `Z` of the `Y`-chart (`Y_H ≃ F(Z_H)`) and the identification `ι : F(Z) ≅ M.Y`. -/
+  Z : Type u
+  [ordZ : LinearOrder Z]
+  [neZ : Nonempty Z]
+  ιY : (P.E.obj Z).carrier ≃[K.τ] ((P.scheme.asSystem M.hμ M.Y).obj PUnit.unit).carrier
+  /-- The `Y`-chart points of `N` are the points `F(ι(skeleton z))` (in `F[M.Y]`). -/
+  chart_Y : ∀ x, chartYM P.E Pr.n x ↔ ∃ z, F (ιY (P.E.skeleton z)) = g x
+  /-- The `Y`-chart order is the order of `Z` read through `ι` and `F`. -/
+  chart_ltY : ∀ x y, chartLtYM P.E Pr.n x y ↔
+    ∃ z z', z < z' ∧ F (ιY (P.E.skeleton z)) = g x ∧ F (ιY (P.E.skeleton z')) = g y
+  /-- The `Y`-language labels of `N` act on `Y`-chart-valued tuples as the labels of `E(Z)`. -/
+  Y_lab : ∀ {m} (a : (Lab83.labLang P.E).Functions m) (y : Fin m → N) (z : Fin m → (P.E.obj Z).carrier),
+    (∀ i, g (y i) = F (ιY (z i))) →
+      g (yFun P.E Pr.n (Sum.inr (Sum.inl (Sum.inl a))) y) = F (ιY (Lab83.labFun a z))
 
 attribute [instance] SampleData83.str SampleData83.ordJ SampleData83.neJ SampleData83.ordJp
-  SampleData83.neJp
+  SampleData83.neJp SampleData83.ordZ SampleData83.neZ
 
 namespace SampleData83
 
@@ -183,8 +197,20 @@ theorem infra_83_stage0_sample (P : SingleModelData K)
     Nonempty (SampleData83 P Pr c q lam) := by
   obtain ⟨S, hhom, hlt, hwf, N, inst, hadm, base, hinj, hcol, hR⟩ := infra_83_S3_demand_saturated h q lam
   obtain ⟨M, J, Jp, i1, i2, i3, i4, emb, g, eX, F, R, code, a1, a2, a3, a4, a5, a6, a7, a8, a9,
-    a10, a11, a12, a13, a14, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, hWq⟩⟩ := hR
+    a10, a11, a12, a13, a14, ⟨Z, iZ, nZ, ιY, hcY, hcltY, hlabY⟩, acl, ⟨hJ, W, hWc, hWcov, hWdisj, hWs, hWq⟩⟩ := hR
   exact ⟨@SampleData83.mk _ _ _ _ _ _ S hhom hlt hwf N inst hadm base hinj hcol M J Jp i1 i2 i3 i4 emb g eX F R
-    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec⟩
+    code a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 acl W hWc hWcov hWdisj hJ hWs hWq.choose hWq.choose_spec Z iZ nZ ιY hcY hcltY hlabY⟩
+
+/-- **Sub-plan (3e): the `Y`-chart of the sample lies in `F[M.Y]`** (Lemma 8.3: `Y_H ≃ F(Z_H)`,
+`F(Z_H) ⊆ L_H = F(J_H + W_H)`, with `Y` the copy of the marked pair's upper object inside
+`E(J⁺)`). Every `Y`-chart point of `N`, read through `g`, is `F(ι(skeleton z))`, hence in the range
+of `F`; this is what `gY_range` of stage 3 needs. -/
+theorem infra_83_stage3e_Y_link (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    {c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m} {q : ℕ}
+    {lam : Cardinal.{u}} (sd : SampleData83 P Pr c q lam) :
+    ∀ x, chartYM P.E Pr.n x → sd.g x ∈ Set.range sd.F := fun x hx => by
+  obtain ⟨z, hz⟩ := (sd.chart_Y x).1 hx
+  exact ⟨sd.ιY (P.E.skeleton z), hz⟩
 
 end AEC
