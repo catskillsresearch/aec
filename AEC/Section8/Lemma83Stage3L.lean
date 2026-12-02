@@ -185,7 +185,123 @@ theorem infra_83_L_chart_at
       (rhoM P.E Pr.n i).relabel ![(a, i), (b, i)] ∈ c m hm) (k : ℕ) :
     ∃ ch : PieceChart P.E ((LPieces83 P Pr hc hcoh hL).obj k) k,
       Function.Bijective ch.ε ∧ LChartFactsAt83 P Pr hc hcoh hL k ch := by
-  sorry
+  obtain ⟨Z, Jy, -, -, -, -, e₀, gy, -, -, -, -, -, -, -, -, ⟨Jp, i1, i2, g, hg⟩⟩ :=
+    (Hull83.witB hc k).mem.2
+  have hgτ := hg
+  obtain ⟨hchart, hlt, hrep, hlab, hτf, hτr⟩ := hg
+  set v := (Hull83.witB hc k).v with hv
+  let S : Set (Hull83.witB hc k).M := Set.range (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v)
+  have hS : ∀ {m} (f : (LS83.pairLangM3 P.E Pr.n).Functions m) (x : Fin m → (Hull83.witB hc k).M),
+      (∀ i, x i ∈ S) → Structure.funMap (L := LS83.pairLangM3 P.E Pr.n) f x ∈ S := by
+    intro m f x hx
+    choose y hy using hx
+    refine ⟨Structure.funMap (L := LS83.pairLangM3 P.E Pr.n) f y, ?_⟩
+    refine ((Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) v).map_fun f y).trans ?_
+    congr 1
+    funext i
+    exact hy i
+  have hne : ∃ x ∈ S, chartLM P.E Pr.n x :=
+    ⟨Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v (lCoordH P Pr hc k 0), ⟨_, rfl⟩,
+      (chartLM_hull _ _ _ _).1 ((infra_83_L_coord_pts P Pr hc hθ hρ k).1 0)⟩
+  obtain ⟨hne', hrange⟩ := infra_83_L_hull_eq_chart P.E Pr.n g hgτ S hS hne
+  letI := hne'
+  set e : Jp ↪o Jp := (OrderIso.refl Jp).toOrderEmbedding with he
+  set T := g '' S with hT
+  let f : ((LPieces83 P Pr hc hcoh hL).obj k).carrier ↪[K.τ] (P.E.obj Jp).carrier :=
+    (sampleEmb P.E Pr.n g hτf hτr).comp
+      (Hull83.redEmb (tauRed P.E Pr.n) (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) v))
+  have hfapp : ∀ x, f x = g (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v x) := fun x => rfl
+  have hrange2 : Set.range f = Set.range (P.E.map (Lab83.chartEmb e T)) := by
+    rw [← hrange]
+    ext z
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨_, ⟨x, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
+      exact ⟨x, rfl⟩
+  obtain ⟨eps, hbij, hε⟩ := emb_equiv_of_range f _ hrange2
+  have hε' : ∀ x, P.E.map (Lab83.chartEmb e T) (eps x) =
+      g (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v x) := fun x => (hε x).trans (hfapp x)
+  have hcv : ∀ a : Fin (k + 1), Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v (lCoordH P Pr hc k a)
+      = v (a, 2) := fun a => rfl
+  have hpt : ∀ a : Fin (k + 1), ∃ j, P.E.skeleton j =
+      g (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v (lCoordH P Pr hc k a)) :=
+    fun a => (hchart _).1 ((chartLM_hull _ _ _ _).1
+      ((infra_83_L_coord_pts P Pr hc hθ hρ k).1 a))
+  choose j hj using hpt
+  have hmem : ∀ a : Fin (k + 1), j a ∈ Lab83.chart e T := fun a => by
+    show P.E.skeleton (e (j a)) ∈ T
+    have : e (j a) = j a := rfl
+    rw [this, hj a]
+    exact ⟨_, ⟨_, rfl⟩, rfl⟩
+  refine ⟨@PieceChart.mk _ P.E ((LPieces83 P Pr hc hcoh hL).obj k) k Jp i1 i2 (Lab83.chart e T) hne'
+    eps hbij (fun a => ⟨j a, hmem a⟩) ?_ ?_, hbij, ?_, ?_, ?_, ?_⟩
+  · intro a b hab
+    have h2 : j a = j b := congrArg Subtype.val hab
+    have h3 := (hj a).symm.trans ((congrArg (fun z => P.E.skeleton z) h2).trans (hj b))
+    exact (Hull83.witB hc k).inj 2 (g.injective h3)
+  · intro a b hab
+    obtain ⟨j1, j2, h12, h1, h2⟩ := (hlt _ _).1 ((chartLtLM_hull _ _ _ _ _).1
+      ((infra_83_L_coord_pts P Pr hc hθ hρ k).2 a b hab))
+    have e1 : j1 = j a := P.E.skeleton.injective (h1.trans (hj a).symm)
+    have e2 : j2 = j b := P.E.skeleton.injective (h2.trans (hj b).symm)
+    show j a < j b
+    rw [← e1, ← e2]
+    exact h12
+  · -- coordinates
+    intro a
+    apply (P.E.map (Lab83.chartEmb e T)).injective
+    rw [hε', P.E.skeleton_natural]
+    exact (hj a).symm
+  · -- chart points
+    intro x
+    constructor
+    · intro hx
+      obtain ⟨j0, hj0⟩ := (hchart _).1 ((chartLM_hull _ _ _ _).1 hx)
+      have h1 : P.E.skeleton j0 ∈ Set.range (P.E.map (Lab83.chartEmb e T)) := by
+        rw [← hrange, hj0]
+        exact ⟨_, ⟨x, rfl⟩, rfl⟩
+      obtain ⟨y, hy⟩ := Lab83.skeleton_mem_range (E := P.E) (Lab83.chartEmb e T) h1
+      refine ⟨y, (P.E.map (Lab83.chartEmb e T)).injective ?_⟩
+      refine (hε' x).trans ?_
+      rw [P.E.skeleton_natural, hy]
+      exact hj0.symm
+    · rintro ⟨p, hp⟩
+      have h1 := hε' x
+      rw [hp, P.E.skeleton_natural] at h1
+      exact (chartLM_hull _ _ _ _).2 ((hchart _).2 ⟨p.1, h1⟩)
+  · -- chart order
+    intro x x' p p' hp hp'
+    have h1 := hε' x
+    rw [hp, P.E.skeleton_natural] at h1
+    have h2 := hε' x'
+    rw [hp', P.E.skeleton_natural] at h2
+    refine (chartLtLM_hull _ _ _ _ _).trans ?_
+    constructor
+    · intro hl
+      obtain ⟨j1, j2, h12, e1, e2⟩ := (hlt _ _).1 hl
+      have f1 : j1 = p.1 := P.E.skeleton.injective (e1.trans h1.symm)
+      have f2 : j2 = p'.1 := P.E.skeleton.injective (e2.trans h2.symm)
+      show p.1 < p'.1
+      rw [← f1, ← f2]
+      exact h12
+    · intro hpp
+      exact (hlt _ _).2 ⟨p.1, p'.1, hpp, h1, h2⟩
+  · -- labels
+    intro m a xs x hx
+    apply (P.E.map (Lab83.chartEmb e T)).injective
+    show P.E.map (Lab83.chartEmb e T) (eps x) =
+      P.E.map (Lab83.chartEmb e T) (Lab83.labFun a fun i => eps (xs i))
+    refine (hε' x).trans ?_
+    rw [← Lab83.labFun_map, show (fun i => P.E.map (Lab83.chartEmb e T) (eps (xs i))) =
+      fun i => g (Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v (xs i)) from
+        funext fun i => hε' (xs i)]
+    have hm : Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v (lLabFun P.E Pr.n a xs) =
+        lLabFun P.E Pr.n a (fun i => Hull83.hullVal (L := LS83.pairLangM3 P.E Pr.n) v (xs i)) :=
+      (Hull83.hullEmb (L := LS83.pairLangM3 P.E Pr.n) v).map_fun
+        (show (LS83.pairLangM3 P.E Pr.n).Functions m from Sum.inl (Sum.inr a)) xs
+    rw [hx, hm]
+    exact hlab a _
 
 /-- **(3d.3) Charts of the `L`-pieces (proved from `infra_83_L_chart_at`).** Paper: "`L_H =
 F(J_H + W_H)`". -/

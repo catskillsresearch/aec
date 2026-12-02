@@ -1585,7 +1585,6 @@
   ],
   "infra_83_L_chart_at": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1609,7 +1608,6 @@
   ],
   "infra_83_L_coord": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3485,7 +3483,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T20:01:11Z",
+ "generated": "2026-12-02T20:04:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
