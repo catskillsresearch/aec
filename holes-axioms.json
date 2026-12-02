@@ -88,6 +88,84 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_corollary_6_16": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_6_17": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_7_11": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_7_12": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_7_2": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_7_6": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_levelClosure": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_proposition_6_15": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_proposition_7_3": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_proposition_7_5": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_proposition_7_8": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_theorem_7_13": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_theorem_7_9": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_55_enumerate_added": [
    "propext",
    "Classical.choice",
@@ -3712,7 +3790,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T23:05:50Z",
+ "generated": "2026-12-02T23:25:18Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3730,6 +3808,19 @@
   "corollary_9_2": "theorem",
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
+  "general_corollary_6_16": "theorem",
+  "general_lemma_6_17": "theorem",
+  "general_lemma_7_11": "theorem",
+  "general_lemma_7_12": "theorem",
+  "general_lemma_7_2": "theorem",
+  "general_lemma_7_6": "theorem",
+  "general_levelClosure": "theorem",
+  "general_proposition_6_15": "theorem",
+  "general_proposition_7_3": "theorem",
+  "general_proposition_7_5": "theorem",
+  "general_proposition_7_8": "theorem",
+  "general_theorem_7_13": "theorem",
+  "general_theorem_7_9": "theorem",
   "infra_55_enumerate_added": "theorem",
   "infra_55_one_point_cut": "theorem",
   "infra_55_pattern_realize": "theorem",

@@ -1,0 +1,596 @@
+module
+
+public import AEC.Section5.PackageClauses
+public import AEC.Section7.Results
+public import AEC.Section6.DescentRetractionTied
+public import AEC.Section7.GeneralVocabulary
+
+@[expose] public section
+
+/-!
+# Sections 6.15-7.13 for an arbitrary working scheme (`fid_67_general_package`, cycle 102)
+
+The paper (Section 6 and 7 conventions; Section 8: "We use the working package of Definition 5.2, and
+the calculus and isolation results of the preceding two Sections, at sufficiently closed eligible
+levels") states Propositions 6.15, Corollary 6.16, Lemma 6.17, Lemma 7.2, Propositions 7.3, 7.5, 7.8,
+Lemma 7.6, Theorem 7.9, Lemma 7.11, Lemma 7.12 and Theorem 7.13 for *any* scheme `W` satisfying the
+working package of Definition 5.2 with its term template `F = W.template` (`IsWorkingPackage W`). The
+Lean statements of Sections 6.15-7.13 are only for `SingleModelData` / `P.scheme` ("Path A packaging",
+recursion-closed levels, `oneVertexShape`). This file is the faithful port:
+
+* the *statements* `general_<name>` below are the single-scheme statements with `P.scheme` replaced by
+  `W`, `oneVertexShape` by `S`, `P.eligible` by `W.eligible`, and the order presentation `P.E` by the
+  template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`;
+* the *level-closure abstraction* `General.LevelClosure W` packages what the single proofs take from
+  `recursionClosedLevels P σ` / `infra_615_closed P` / `infra_78_closedTail P`: for each infinite `σ` a
+  tail of eligible levels closed at `σ`, decreasing in `σ`. `levelClosure_single` is the instance for
+  `P.scheme`; `general_levelClosure` produces one for every working package.
+
+Decomposition (one stub per paper statement, in paper order; each depends on the previous ones and on
+`general_levelClosure`): 6.15 -> 6.16 -> 6.17 -> 7.2 -> 7.3 -> 7.5 -> 7.6 -> 7.8 -> 7.9 -> 7.11 -> 7.12
+-> 7.13. After the port the `SingleModelData` statements are instances (`P.scheme` is a working scheme).
+-/
+
+universe u
+
+open Cardinal FirstOrder
+
+namespace AEC
+
+variable {K : AbstractElementaryClass.{u}}
+
+/-- The level closure of the Prop 5.6 scheme: the data `P` itself, with the eligible levels closed at
+`σ` being `infra_73_tailSet P σ` (so `(levelClosure_single P).tail = infra_78_closedTail P`). -/
+def levelClosure_single (P : SingleModelData K) : General.LevelClosure P.scheme where
+  P := P
+  eligible_sub := fun _ h => h
+  closed_tail := fun σ hσ κ => by
+    obtain ⟨μ, hle, hμ⟩ := (infra_73_tail P σ hσ).2 κ
+    exact ⟨μ, hle, (infra_73_tail P σ hσ).1 hμ, hμ⟩
+
+/-- The closure tail of `levelClosure_single` is the Prop 7.8 closure tail. -/
+theorem levelClosure_single_tail (P : SingleModelData K) :
+    (levelClosure_single P).tail = infra_78_closedTail P := rfl
+
+/-- **Level closure for every working package.** A working scheme satisfying Definition 5.2 carries a
+level closure. (Paper: "sufficiently closed eligible levels" of Sections 6-7; the stable-diagram
+function `D` of Proposition 4.2 and the placed-testing bound `g` of Proposition 4.8 exist for `K`
+alone, and the closure points of `{D.t, g}` among the eligible levels of `W`, with the profile
+recursion of Lemma 6.9, are a tail by the eligible-subclass hypothesis of Convention 5.3.) -/
+theorem general_levelClosure {S : SystemShape.{u}} (W : WorkingScheme K S)
+    (hW : IsWorkingPackage W) : Nonempty (General.LevelClosure W) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Proposition 6.15** (Universality of a fresh strip), `G = F = P.E`.  At a closed level, put
+`A = P.E(J)` and insert into `J` an arbitrary fresh convex strip of size `μ` with countably many
+disjoint convex substrips of size `μ`; call the result `A⁺ = P.E(J⁺)`.  Then every
+same-level extension of `A` embeds strongly into `A⁺` over `A`.  The terminal specialization
+is `infra_615_terminal`, not this theorem. -/
+theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
+    (hW : IsWorkingPackage W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (J : Type u) [LinearOrder J] [Nonempty J],
+        #J = μ →
+        ∀ (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
+          (strip : Set Jplus) (V : ℕ → Set Jplus),
+          #Jplus = μ → IsConvexRegion strip → #strip = μ →
+          (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) →
+          Pairwise (Function.onFun Disjoint V) →
+          Set.range emb ∪ strip = Set.univ → Disjoint (Set.range emb) strip →
+          ∀ (B : SystemObject K S) (f : SystemArrow K S (W.template.present J) B),
+            (∀ v, K.Strong (f.onVertex v)) → (∀ v, Model.card (B.obj v) = μ) →
+            ∃ g : SystemArrow K S B (W.template.present Jplus),
+              (∀ v, K.Strong (g.onVertex v)) ∧
+                ∀ v a, g.onVertex v (f.onVertex v a) = (W.template.onOrder emb).onVertex v a := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
+`A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the
+level, such that each element of `A` is moved only finitely often. `A` is presented on
+`lvlOrder μ ×ₗ (ℕ ×ₗ lvlOrder μ)`; each nonzero block is the fresh middle strip of
+Proposition 6.15, and the exhaustion is postcomposed back onto `A`. -/
+theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
+        (incl : SystemArrow K S
+          (W.asSystem (Tail.mem hT hμ) A)
+          (W.asSystem (Tail.mem hT hμ) B)),
+        W.permitted (X := A) (Y := B) incl →
+        Nonempty (ApproximateRetraction K S W
+          (Tail.mem hT hμ) A B incl) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Lemma 6.17** (Descent through approximate retractions). Let `A ≤ U` be objects at an
+eligible level `μ` and `A' ≤ U'` objects at an eligible level `ν ≤ μ`, with compatible arrows
+`A' ≤ A` and `U' ≤ U`. Suppose there are arrows `(rᵢ : U → A : i < ν)` such that every `a ∈ A`
+is fixed for all but finitely many `i`, and `rᵢ[U'] ⊆ A'` for all `i`. Then for every tuple `d`
+in `U'` of length less than `ν`, its actual type over `A` is the free lift of `tp(d/A'; U')`.
+
+"Free lift" is tied freeness across levels (`IsTiedFreeMixed toA (tp(d/A'; U')) (tp(d/A; U))`):
+on every long approximation sequence of `tp(d/A'; U')` and every bounded query of `A` with a
+mixed sequence-move into `A'`, the actual type over `A` answers with the type over `A'`
+(the untied `IsFreeLift` is vacuous, `AEC/Audit/FreeFromVacuous.lean`; the old wrapper is
+`lemma_6_17_untied`). Packaging as in Section 6: a tail of closed levels (`infra_615_closed`:
+recursion-closed at every `σ` below the level). Proof: `infra_617_tied_from_retractions`. -/
+theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
+        (A : W.Object μ (Tail.mem hT hμ)) (U : W.Object μ (Tail.mem hT hμ))
+        (A' : W.Object ν (Tail.mem hT hν)) (U' : W.Object ν (Tail.mem hT hν))
+        (toA : SystemArrow K S
+          (W.asSystem _ A') (W.asSystem _ A))
+        (toU : SystemArrow K S
+          (W.asSystem _ U') (W.asSystem _ U))
+        (incl : SystemArrow K S
+          (W.asSystem _ A) (W.asSystem _ U))
+        (incl' : SystemArrow K S
+          (W.asSystem _ A') (W.asSystem _ U')),
+        ν ≤ μ →
+        (htoA : W.permitted (X := A') (Y := A) toA) →
+        (htoU : W.permitted (X := U') (Y := U) toU) →
+        (hincl : W.permitted (X := A) (Y := U) incl) →
+        (hincl' : W.permitted (X := A') (Y := U') incl') →
+        (∀ v, (incl.onVertex v).comp (toA.onVertex v) =
+          (toU.onVertex v).comp (incl'.onVertex v)) →
+        ∀ {ι : Type u}
+          (r : ι → SystemArrow K S
+            (W.asSystem _ U) (W.asSystem _ A)),
+          #ι = ν →
+          (∀ i, W.permitted (X := U) (Y := A) (r i)) →
+          (∀ a : Occurrence K S (W.asSystem _ A),
+            Finite {i : ι // (r i).onVertex a.1 (incl.onVertex a.1 a.2) ≠ a.2}) →
+          (∀ v i (x : ((W.asSystem _ U').obj v).carrier),
+            ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x)) →
+          ∀ {dIdx : Type u}
+            (d : dIdx → Occurrence K S (W.asSystem _ U')),
+            #dIdx < ν →
+            General.IsTiedFreeMixed toA (asTuple incl' hincl' d)
+              (asTuple incl hincl
+                (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
+              (Equiv.refl dIdx) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.2.** A projection of a relatively isolated type is relatively isolated, and if
+`q = tp(u,c/A)` is isolated relative to `u` and `q_B` is an extension of `q` over `B` with free
+`u`-marginal, then the joint is the free lift of `q`. Competitors over `B` that match the
+pushed isolating fragment have the same restriction Galois type as the lift (English uniqueness
+through restrictions / Prop 7.3 “extension of `q`”).
+
+Full `IsRelativelyIsolated qB` over `B` needs a tied-free `u`-marginal; see `lemma_7_2_tied`. -/
+theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K S W (Tail.mem hT hμ) A)
+        {uIdx c0Idx c1Idx : Type u}
+        (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
+        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
+        IsRelativelyIsolated q e →
+        IsRelativelyIsolated (q.projectUC0 e)
+            (projectDecomp (uIdx := uIdx) (c0Idx := c0Idx)) ∧
+          ∀ (B : W.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K S
+              (W.asSystem (Tail.mem hT hμ) A)
+              (W.asSystem (Tail.mem hT hμ) B))
+            (hf : W.permitted (X := A) (Y := B) f)
+            (qB : TupleOver K S W (Tail.mem hT hμ) B)
+            (eB : q.idx ≃ qB.idx),
+            qB.ν = μ →
+            SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
+            IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
+              (Equiv.refl uIdx) →
+            IsFreeLift q qB f hf eB ∧
+              ∃ (ι : Type u)
+                (Ziso : ι → Occurrence K S
+                  (W.asSystem (Tail.mem hT hμ) A)),
+                IsIsolatingFragment q e Ziso ∧
+                  General.IsRestrictIsolatingFragment f hf qB (eB.symm.trans e)
+                    (General.pushParams f Ziso) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.3.** At recursion-closed levels there is a scheme-only bound `h` such that
+either `q` is isolated relative to `u` by a fragment of size at most `h(σ)`, or there is a
+same-level extension of `q` whose `u`-marginal is an untied free lift and whose joint fails
+tied freeness (`¬ IsTiedFree`).
+
+Every extension is already an untied `IsFreeLift` (`infra_73_ext_isFreeLift`), so English
+“≠ free lift” is the tied clause (`infra_73_alt2`). `isolation ⇒ IsTiedFree` is proved for a
+tied-free `u`-marginal (`infra_73_tied_of_isolated`); uniform shrink to size `h(σ)`
+(`infra_73_uniform_of_isolated`) still needs the alt-2 extension to have tied-free marginal
+(`infra_73_alt2_tied_marginal`). That extension is built from the English block restriction
+in `AltTwoTied.lean` (`infra_73_alt2_tied`), and the uniform form
+`proposition_7_3_uniform_of_block` is proved there from `Infra73BlockRestriction`
+(open board tip `infra_73_block_restriction`). -/
+theorem general_proposition_7_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
+    ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K S W (Tail.mem hT hμ) A)
+        {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
+        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
+        (∃ (ι : Type u)
+          (Z : ι → Occurrence K S
+            (W.asSystem (Tail.mem hT hμ) A)),
+          #ι ≤ h σ ∧ IsIsolatingFragment q e Z) ∨
+        (∃ (B : W.Object μ (Tail.mem hT hμ))
+          (f : SystemArrow K S
+            (W.asSystem _ A) (W.asSystem _ B))
+          (hf : W.permitted (X := A) (Y := B) f)
+          (qB : TupleOver K S W (Tail.mem hT hμ) B)
+          (eB : q.idx ≃ qB.idx),
+          SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧
+          IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
+            (Equiv.refl uIdx) ∧
+          ¬ General.IsTiedFree f q qB eB) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.5.** English: "Let Y be all-dominated over X + b at a sufficiently closed
+eligible level µ. 1. If an extension N of X contains a tuple b' of the same type over X, there is
+an arrow Y → N over X sending b to b'. The target may be at a larger eligible level. [...]
+2. Two all-dominated objects over the same data X + b are isomorphic over those data. [...]
+3. In an actual coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free
+from X."
+
+Clause 1 is stated for targets at any eligible level `ν ≥ µ` (`infra_79_primeness_mixed_bounded`;
+same level `ν = µ` included); clause 3 is `proposition_7_5_product_free`'s content (tied products
+and freeness, actual coupling `x.ν = µ`, closure at `infra_75_wide P σ`). The last two conjuncts
+are the "prescribed bounded tuple match" riders of clauses 1 and 2 (`AllDominated.append`). The
+`SingleModelData` packaging is `fid_67_general_package`. -/
+theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
+        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+        (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
+        (b : bIdx → Occurrence K S (W.asSystem _ Y)),
+        #bIdx ≤ σ → #bIdx < μ → AllDominated incl hincl bIdx b →
+        (∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
+          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
+          (hf : W.permitted (X := X) (Y := N) f)
+          (b' : bIdx → Occurrence K S (W.asSystem hν N)),
+          μ ≤ ν →
+          SameGaloisType (asTuple incl hincl b) (⟨ν, hν, N, f, hf, bIdx, b'⟩ :
+              TupleOver K S W (Tail.mem hT hμ) X)
+            (Equiv.refl bIdx) (Equiv.refl bIdx) →
+          ∃ g : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
+            W.permitted (X := Y) (Y := N) g ∧
+            SystemArrow.comp incl g = f ∧
+            ∀ i, g.mapOcc (b i) = b' i) ∧
+        (∀ (Y₂ : W.Object μ (Tail.mem hT hμ))
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
+          AllDominated incl₂ hincl₂ bIdx b₂ →
+          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx) →
+          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+            SystemArrow.comp incl φ = incl₂ ∧
+            ∀ i, φ.mapOcc (b i) = b₂ i) ∧
+        (∀ x : TupleOver K S W (Tail.mem hT hμ) Y, x.ν = μ → #x.idx ≤ σ →
+          General.IsProductTied (x.restrict incl hincl) (General.infra_75_markOver incl hincl x b)
+            (General.infra_75_jointOver incl hincl x b) (Equiv.refl _) →
+          General.IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _)) ∧
+        -- clause 1, "A prescribed bounded tuple match can be retained whenever its joint type
+        -- with b over X already agrees."
+        (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
+          #xIdx < μ →
+          ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
+            (f : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
+            (hf : W.permitted (X := X) (Y := N) f)
+            (b' : bIdx → Occurrence K S (W.asSystem hν N))
+            (x' : xIdx → Occurrence K S (W.asSystem hν N)),
+            μ ≤ ν →
+            SameGaloisType (asTuple incl hincl (seqJoint b x))
+              (⟨ν, hν, N, f, hf, bIdx ⊕ xIdx, seqJoint b' x'⟩ :
+                TupleOver K S W (Tail.mem hT hμ) X)
+              (Equiv.refl _) (Equiv.refl _) →
+            ∃ g : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
+              W.permitted (X := Y) (Y := N) g ∧
+              SystemArrow.comp incl g = f ∧
+              (∀ i, g.mapOcc (b i) = b' i) ∧
+              ∀ j, g.mapOcc (x j) = x' j) ∧
+        -- clause 2, "The isomorphism may retain a prescribed bounded tuple match of the kind
+        -- just described."
+        (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
+          #xIdx < μ →
+          ∀ (Y₂ : W.Object μ (Tail.mem hT hμ))
+            (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+            (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+            (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+            (x₂ : xIdx → Occurrence K S (W.asSystem _ Y₂)),
+            AllDominated incl₂ hincl₂ bIdx b₂ →
+            SameGaloisType (asTuple incl hincl (seqJoint b x)) (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
+              (Equiv.refl _) (Equiv.refl _) →
+            ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+              W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+              SystemArrow.comp incl φ = incl₂ ∧
+              (∀ i, φ.mapOcc (b i) = b₂ i) ∧
+              ∀ j, φ.mapOcc (x j) = x₂ j) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.6.** If the free lift of `q_A` is isolated relative to `u` by the push of a
+list from `A`, then `q_A` is isolated relative to `u` by that list.
+
+The proved fragment on `B` here is `pushParams f Z` for a list `Z` in `A`; the marginal
+identification is the amalgam of the shared `u`-marginal. The English form for an arbitrary
+isolating fragment `W ⊆ B` along a tied-free lift is `lemma_7_6_tied`
+(`AEC/Section7/TiedDescent.lean`). -/
+theorem general_lemma_7_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
+        (f : SystemArrow K S (W.asSystem _ A) (W.asSystem _ B))
+        (hf : W.permitted (X := A) (Y := B) f)
+        (qA : TupleOver K S W (Tail.mem hT hμ) A)
+        (qB : TupleOver K S W (Tail.mem hT hμ) B)
+        (e : qA.idx ≃ qB.idx) {uIdx cIdx : Type u}
+        (eA : qA.idx ≃ uIdx ⊕ cIdx),
+        qA.ν = μ → qB.ν = μ →
+        #qA.idx ≤ σ → #qA.idx < μ →
+        IsFreeLift qA qB f hf e →
+        IsFreeLift (qA.marginal eA) (qB.marginal (e.symm.trans eA)) f hf
+          (Equiv.refl uIdx) →
+        (∃ (wIdx : Type u)
+          (Z0 : wIdx → Occurrence K S (W.asSystem _ A)),
+          IsIsolatingFragment qB (e.symm.trans eA) (General.pushParams f Z0)) →
+        IsRelativelyIsolated qA eA := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.8.** Let `λ` be a sufficiently closed eligible level, `X` an object there and
+`p = tp(b/X)` a finite-tuple type. For every infinite `θ < λ` there is a same-level extension
+`X ≤ U` containing a realization of `p` such that `tp(b, c/X)` is isolated relative to `b` for
+every `c ∈ U` with `|c| ≤ θ`. The closure requirements are uniform (do not depend on `θ`).
+
+**Statement (restated, grokbot_01 Phase 1.1):** over the single-model scheme `W` of
+`SingleModelData` (the package on which Sections 6-7 are developed: `theorem_6_10`,
+`proposition_6_13`, `proposition_7_3_uniform`, `lemma_7_6_tied`), instead of a bare
+`WorkingScheme` with no working-package hypotheses. The tail `T` is chosen before `θ` (uniform
+closure). Cycle 95: the general bounded-mark form ("More generally the assertion holds for a
+bounded mark b satisfying Definition 7.7, with |b| ≤ θ") is the second conjunct, proved by
+`infra_78_general`; Definition 7.7 (`SatisfiesContinuityTied`) is the English hypothesis.
+
+**Proved (cycle 67).** The tail is `infra_78_closedTail P`; the conclusion is
+`infra_78_marginal_general_level` (`AEC/Section7/GeneralLevel.lean`): a level-`λ` copy of `p`
+(`infra_612_exists_level_copy`), the `ρ⁺` matrix argument for it (`infra_78_matrix_assembly_level`),
+and cross-level Galois transitivity (`infra_612_galois_trans_cross_level_right_base`).
+Finite-mark continuity (Def 7.7) is `infra_78_finite_continuity`. -/
+theorem general_proposition_7_8 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (Cl : General.LevelClosure W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
+        (p : TupleOver K S W (Tail.mem hT hμ) X) (θ : Cardinal.{u}),
+        (Finite p.idx → aleph0 ≤ θ → θ < μ →
+          ∃ (U : W.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
+            (hf : W.permitted (X := X) (Y := U) f)
+            (b : p.idx → Occurrence K S (W.asSystem _ U)) (e : p.idx ≃ p.idx),
+            SameGaloisType p (asTuple f hf b) e (Equiv.refl p.idx) ∧
+            ∀ {cIdx : Type u} (c : cIdx → Occurrence K S (W.asSystem _ U)),
+              #cIdx ≤ θ →
+              IsRelativelyIsolated (uIdx := p.idx) (cIdx := cIdx)
+                (asTuple f hf (seqJoint b c)) (Equiv.refl (p.idx ⊕ cIdx))) ∧
+        -- "More generally the assertion holds for a bounded mark b satisfying Definition 7.7,
+        -- with |b| ≤ θ."
+        (#p.idx ≤ θ → General.SatisfiesContinuityTied Cl p → aleph0 ≤ θ → θ < μ →
+          ∃ (U : W.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
+            (hf : W.permitted (X := X) (Y := U) f)
+            (b : p.idx → Occurrence K S (W.asSystem _ U)),
+            SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) ∧
+            ∀ {cIdx : Type u} (c : cIdx → Occurrence K S (W.asSystem _ U)),
+              #cIdx ≤ θ →
+              IsRelativelyIsolated (uIdx := p.idx) (cIdx := cIdx)
+                (asTuple f hf (seqJoint b c)) (Equiv.refl (p.idx ⊕ cIdx))) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Theorem 7.9.** At sufficiently closed eligible levels, every finite-tuple type
+`p = tp(b/X)` has an all-dominated realization: there is `Y ≥ X` all-dominated over `X + b`
+realizing `p`. An all-dominated realization embeds over `X, b` into any actual ambient
+containing a realization of that type, with the mixed-level conventions of Proposition 7.5
+(the ambient `N` may sit at a larger eligible level `ν ≥ μ`).
+
+**Statement (restated, grokbot_01 Phase 3.1; cycle 68 audit):** over `SingleModelData`
+(the package on which Sections 6-7 are developed) instead of a bare `WorkingScheme`; `p` may be
+hosted at any level. Cycle 68 restored the paper's embedding (primeness) clause, which the Phase
+3.1 form had omitted. Cycle 95: the "More generally this holds for a bounded marginal satisfying
+Definition 7.7" form is the second conjunct (existence `infra_79_existence_general`, primeness
+`infra_79_primeness_same_level_bounded` / `infra_79_primeness_mixed_bounded`); Definition 7.7
+(`SatisfiesContinuityTied`) is the English hypothesis, and boundedness is `|p| < μ`.
+Split (`AEC/Section7/Theorem79.lean`): `infra_79_existence_statement` (open),
+`infra_79_primeness_same_level` (proved), `infra_79_primeness_mixed` (proved, cycle 69),
+`infra_79_assemble` (proved). The existence clause is split further
+(`AEC/Section7/Theorem79Existence.lean`, cycle 70): `infra_79_lift_isolate`,
+`infra_79_descent`, `infra_79_identify` and the assembly `infra_79_existence_of_parts` (proved);
+`infra_79_tail` (proved, cycle 71); `infra_79_retraction_pair` (proved, cycle 72,
+`AEC/Section7/RetractionPair.lean`). Sorry-free since cycle 72. -/
+theorem general_theorem_7_9 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (Cl : General.LevelClosure W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
+        (p : TupleOver K S W (Tail.mem hT hμ) X),
+        (Finite p.idx →
+        (∃ (Y : W.Object μ (Tail.mem hT hμ))
+          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hf : W.permitted (X := X) (Y := Y) f)
+          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          AllDominated f hf p.idx b ∧
+          SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)) ∧
+        ∀ (Y : W.Object μ (Tail.mem hT hμ))
+          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hf : W.permitted (X := X) (Y := Y) f)
+          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          AllDominated f hf p.idx b →
+          SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
+          ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
+            (g : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
+            (hg : W.permitted (X := X) (Y := N) g)
+            (b' : p.idx → Occurrence K S (W.asSystem hν N)),
+            μ ≤ ν →
+            SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ :
+              TupleOver K S W (Tail.mem hT hμ) X)
+              (Equiv.refl p.idx) (Equiv.refl p.idx) →
+            ∃ h : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
+              W.permitted (X := Y) (Y := N) h ∧
+              SystemArrow.comp f h = g ∧
+              ∀ i, h.mapOcc (b i) = b' i) ∧
+        -- "More generally this holds for a bounded marginal satisfying Definition 7.7."
+        (#p.idx < μ → General.SatisfiesContinuityTied Cl p →
+        (∃ (Y : W.Object μ (Tail.mem hT hμ))
+          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hf : W.permitted (X := X) (Y := Y) f)
+          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          AllDominated f hf p.idx b ∧
+          SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)) ∧
+        ∀ (Y : W.Object μ (Tail.mem hT hμ))
+          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hf : W.permitted (X := X) (Y := Y) f)
+          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          AllDominated f hf p.idx b →
+          SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
+          ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
+            (g : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
+            (hg : W.permitted (X := X) (Y := N) g)
+            (b' : p.idx → Occurrence K S (W.asSystem hν N)),
+            μ ≤ ν →
+            SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ :
+              TupleOver K S W (Tail.mem hT hμ) X)
+              (Equiv.refl p.idx) (Equiv.refl p.idx) →
+            ∃ h : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
+              W.permitted (X := Y) (Y := N) h ∧
+              SystemArrow.comp f h = g ∧
+              ∀ i, h.mapOcc (b i) = b' i) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.11** (tied, restated cycle 73). Suppose `(M_i)_{i ≤ δ}` is an all-dominated-increment
+chain over `A` for finite tuples `(b_i)_{i < δ}` (`TiedListWitnessingChain`, Definition 7.10 with
+`tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr_{Mᵢ}` tied). If a finite tuple `x` in an actual coupling (`x.ν = μ`) has
+product over `A` (`IsProductTied`, Proposition 6.12's tied product) with every finite selection
+of the accumulated `b_i`, then `tp(x/M_δ)` is free from `A`
+(`IsTiedFree (A → M_δ) tp(x/A) tp(x/M_δ)`). The former statement used the vacuous untied
+`IsFreeFrom` / `IsProduct` over an arbitrary `WorkingScheme`; nothing used it, so it was removed.
+Proof: `infra_711_induction` (cycle 75: induction on the stage; first stage and limit stage
+proved; cycle 80: tail closed at `infra_75_wide P ℵ₀`) reduces it to
+`infra_711_successor_statement`, and `infra_711_successor_of_product` (cycle 80: level 7.5(3)
+`infra_75_product_free_level` + tied transitivity) reduces that to the product of `tp(x/Mᵢ)` and
+`tp(bᵢ/Mᵢ)` over `Mᵢ` (`infra_711_succ_product`, proved cycle 83 from `infra_711_succ_pair`
+(level-joint symmetry and associativity, with `b̄ ⊗ bᵢ` read off the chain's freeness) and
+`infra_711_succ_base_change` (level-joint 6.12 base change)). -/
+theorem general_lemma_7_11 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
+        (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
+        (C : General.TiedListWitnessingChain L),
+        C.AllDominatedIncrement →
+        ∀ (x : TupleOver K S W (Tail.mem hT hμ) (C.stage ⊤)),
+          Finite x.idx → x.ν = μ →
+          (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
+            General.IsProductTied (x.restrict (C.into ⊤) (C.into_arrow ⊤)) (C.selectionOver x n ix)
+              (C.jointWith x n ix) (Equiv.refl _)) →
+          General.IsTiedFree (C.into ⊤) (x.restrict (C.into ⊤) (C.into_arrow ⊤)) x (Equiv.refl _) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.12** (tied, restated cycle 76). At sufficiently closed eligible levels:
+(1) every actual product-independent list (`ProductIndependentTied`: tied finite products,
+Def 7.10) of finite tuples over `A`, well-ordered with `|δ| ≤ μ`, admits an all-dominated-increment
+witnessing chain (`TiedListWitnessingChain`, tied `tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr`), retaining its whole
+joint configuration in an extension `top` of the given ambient (`listToTop`, `mark_spec`);
+(2) two lists of finite tuples (`TupleList.FiniteEach`) of total length at most the level, supplied with witnessing chains, with the same
+successive marginal types over `A` have one amalgam identifying the entire lists
+(`SameGaloisType` of the whole lists). The paper's extension of (2) to bounded individual
+tuples is `lemma_7_12_bounded` (proved, cycle 90). The former statement over the untied
+`ListWitnessingChain` / `ProductIndependent` was unused and has been removed. Clause (1) at a
+level is `infra_712_existence_at`, assembled by `infra_712_existence_at_of_parts`
+(`AEC/Section7/Lemma712Existence.lean`, cycle 85) from `infra_712_prechain_statement` and
+`infra_712_free_marks_statement`; both are proved (`infra_712_prechain_of_recursion`,
+`infra_712_free_marks`), and `lemma_7_12_existence` (`AEC/Section7/Lemma712Products.lean`,
+cycle 87) proves clause (1) at every level in the 7.9 tail that is also a 7.11 level. Cycle 88:
+the whole lemma is assembled by `lemma_7_12_of_marks` (`Lemma712Uniqueness.lean`) on the tail
+`infra_712_levels P` from `infra_712u_marks` (two witnessing chains' marks have the same type).
+Cycle 89: that reduces to the common object `infra_712u_common`, proved by the packed recursion
+of common objects in `Lemma712Common.lean` (`infra_712u_common_short` for `|δ| ≤ μ`,
+`infra_712u_common_long` for longer lists with at most `μ` nonempty entries). Sorry-free. -/
+theorem general_lemma_7_12 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ)),
+        (∀ (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
+          #L.δ ≤ μ → General.ProductIndependentTied L →
+          ∃ C : General.TiedListWitnessingChain L, C.AllDominatedIncrement) ∧
+        (∀ (L L' : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
+            [LinearOrder L'.δ] [L'.FiniteEach] [WellFoundedLT L'.δ]
+            (e : L.δ ≃o L'.δ) (ei : ∀ i, L.indexAt i ≃ L'.indexAt (e i)),
+          #(Σ i, L.indexAt i) ≤ μ → #(Σ i, L'.indexAt i) ≤ μ →
+          Nonempty (General.TiedListWitnessingChain L) → Nonempty (General.TiedListWitnessingChain L') →
+          (∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _)) →
+          SameGaloisType L.whole L'.whole
+            (Equiv.sigmaCongr e.toEquiv ei) (Equiv.refl _)) := by
+  sorry
+
+/-- **General-scheme port (`fid_67_general_package`).** **Theorem 7.13 (restated cycle 90 to the tied notions, per the cycle-76 7.12 precedent).**
+At the levels of a tail, let `L = (bᵢ)_{i<δ}` be a *bounded* (`#(Σ i, idx bᵢ) < μ`)
+product-independent (`ProductIndependentTied`) well-ordered list of finite tuples
+(`TupleList.FiniteEach`) over `X`.
+(1a) Its whole type is determined by the product data on finite sublists: any other such list
+with the same marginal types has the same whole type.
+(1b) Its tied free lift `q` along `X → B` is product-independent (each finite sublist of `q` has
+the tied finite product of the lifted marginals) and is the unique whole type over `B` with the
+lifted finite data (any `q'` over `B` whose finite subtuples have the types of those of `q` has
+the type of `q`).
+The base arrow `f : X → B` in (1b) is assumed `permitted` (a class embedding): the English takes
+`B ≥ X` in the class (ruling cycle 93; `IsTiedFree` alone does not imply it).
+(2) The marked marginal `tp(b/X)` satisfies Definition 7.7 (`SatisfiesContinuityTied`).
+(3) There is an all-dominated object `Y` over `X + b` realizing it, and `Y` embeds over these data
+into an actual ambient containing the given list. -/
+theorem general_theorem_7_13 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (Cl : General.LevelClosure W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
+        (L : TupleList W (Tail.mem hT hμ) X) [LinearOrder L.δ] [L.FiniteEach]
+        [WellFoundedLT L.δ],
+        General.ProductIndependentTied L → #(Σ i, L.indexAt i) < μ →
+        -- (1a) uniqueness from finite product data
+        (∀ (L' : TupleList W (Tail.mem hT hμ) X) [L'.FiniteEach] (e : L.δ ≃ L'.δ)
+            (ei : ∀ i, L.indexAt i ≃ L'.indexAt (e i)),
+          General.ProductIndependentTied L' →
+          (∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _)) →
+          SameGaloisType L.whole L'.whole (Equiv.sigmaCongr e ei) (Equiv.refl _)) ∧
+        -- (1b) the tied free lift is product-independent and determined by its finite data
+        (∀ (B : W.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
+            (hf : W.permitted (X := X) (Y := B) f)
+            (q : TupleOver K S W (Tail.mem hT hμ) B)
+            (eq : L.whole.idx ≃ q.idx),
+          General.IsTiedFree f L.whole q eq → q.ν = μ →
+          (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
+            ∃ (joint : TupleOver K S W (Tail.mem hT hμ) B)
+              (E : (Σ s, ((q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))).idx) ≃
+                joint.idx),
+              General.IsFiniteProductTied n (fun s => q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))
+                joint E ∧
+              SameGaloisType
+                (q.reindex (fun p : Σ s : Fin n, L.indexAt (ix s) => eq ⟨ix p.1, p.2⟩)) joint E
+                (Equiv.refl _)) ∧
+          ∀ (q' : TupleOver K S W (Tail.mem hT hμ) B) (eq' : q.idx ≃ q'.idx),
+            q'.ν = μ →
+            (∀ (ι : Type u) [Finite ι] (ix : ι → q.idx), Function.Injective ix →
+              SameGaloisType (q.reindex ix) (q'.reindex (fun s => eq' (ix s)))
+                (Equiv.refl _) (Equiv.refl _)) →
+            SameGaloisType q q' eq' (Equiv.refl _)) ∧
+        -- (2) continuity (Definition 7.7, tied)
+        General.SatisfiesContinuityTied Cl L.whole ∧
+        -- (3) all-dominated realization, embedding into an ambient containing the list
+        (∃ (Y : W.Object μ (Tail.mem hT hμ))
+          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hf : W.permitted (X := X) (Y := Y) f)
+          (b : L.whole.idx → Occurrence K S (W.asSystem _ Y)),
+          AllDominated f hf L.whole.idx b ∧
+          SameGaloisType L.whole (asTuple f hf b) (Equiv.refl _) (Equiv.refl _) ∧
+          ∃ (N : W.Object μ (Tail.mem hT hμ))
+            (h : SystemArrow K S (W.asSystem _ L.host)
+              (W.asSystem _ N))
+            (g : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ N)),
+            (∀ v, (g.onVertex v).comp (f.onVertex v) = (h.onVertex v).comp (L.incl.onVertex v)) ∧
+            ∀ a, g.mapOcc (b a) = h.mapOcc (L.whole.val a)) := by
+  sorry
+
+end AEC

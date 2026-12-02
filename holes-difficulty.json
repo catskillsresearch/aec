@@ -1486,5 +1486,161 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "general_levelClosure": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Existence of the K-level data (D, g, E, tester) with eligible levels among its closure points and an unbounded recursion-closed tail inside the eligible levels of an arbitrary working scheme.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_proposition_6_15": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_corollary_6_16": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_6_17": {
+  "score": 78,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_7_2": {
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_proposition_7_3": {
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_proposition_7_5": {
+  "score": 88,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_7_6": {
+  "score": 80,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_proposition_7_8": {
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_theorem_7_9": {
+  "score": 92,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_7_11": {
+  "score": 86,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_7_12": {
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_theorem_7_13": {
+  "score": 92,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

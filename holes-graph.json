@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-02T23:05:50Z",
+ "updated": "2026-12-02T23:25:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
+ "sorryCount": 60,
  "doneCount": 858,
  "counts": {
   "open": 14,
-  "blocked": 46,
+  "blocked": 59,
   "provisional": 22,
   "done": 858,
   "retired": 0
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 38,
+  "open": 1,
+  "blocked": 50,
   "provisional": 10,
   "done": 67,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 14,
-  "blocked": 8,
+  "open": 13,
+  "blocked": 9,
   "provisional": 12,
   "done": 791,
   "retired": 0
@@ -46,15 +46,15 @@
    "T1": 1,
    "T2": 3,
    "T3": 5,
-   "T4": 3,
-   "T5": 2
+   "T4": 4,
+   "T5": 1
   },
   "blocked": {
    "T1": 3,
    "T2": 5,
    "T3": 17,
-   "T4": 18,
-   "T5": 3
+   "T4": 23,
+   "T5": 11
   }
  },
  "nodes": [
@@ -262,7 +262,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 38
   },
   {
    "id": "claim_11_11",
@@ -305,7 +305,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 39
   },
   {
    "id": "claim_11_12",
@@ -350,7 +350,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 40
   },
   {
    "id": "claim_11_13",
@@ -395,7 +395,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 41
   },
   {
    "id": "corollary_10_10",
@@ -439,7 +439,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 35
   },
   {
    "id": "corollary_14_4",
@@ -482,7 +482,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 49
   },
   {
    "id": "corollary_6_16",
@@ -583,7 +583,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 22
   },
   {
    "id": "exists_split",
@@ -640,7 +640,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 29
   },
   {
    "id": "fid_106_freelift",
@@ -672,7 +672,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 30
   },
   {
    "id": "fid_108_clause3",
@@ -704,7 +704,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 32
   },
   {
    "id": "fid_46_packaging",
@@ -755,7 +755,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 22
   },
   {
    "id": "fid_52_presentation_clause",
@@ -815,14 +815,14 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 3
+   "column": 14
   },
   {
    "id": "fid_67_general_package",
    "label": "fid_67_general_package",
    "section": 6,
    "file": "AEC/Section7/Results.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "FIDELITY GAP (audit Nov 19): Sections 6.15-7.13 stated only for SingleModelData / P.scheme (Path A packaging: recursion-closed levels, same-level hosts) where the paper's Sections 6-7 are for any scheme with the working package and template F: corollary_6_16, proposition_6_15 (G = P.E), lemma_6_17, lemma_7_2, proposition_7_3, proposition_7_5, lemma_7_6, proposition_7_8, theorem_7_9, lemma_7_11, lemma_7_12, theorem_7_13. Same work as infra_8_general_calculus.",
    "path": "main",
@@ -833,8 +833,36 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "general_corollary_6_16",
+    "general_lemma_6_17",
+    "general_lemma_7_11",
+    "general_lemma_7_12",
+    "general_lemma_7_2",
+    "general_lemma_7_6",
+    "general_levelClosure",
+    "general_proposition_6_15",
+    "general_proposition_7_3",
+    "general_proposition_7_5",
+    "general_proposition_7_8",
+    "general_theorem_7_13",
+    "general_theorem_7_9"
+   ],
+   "blockers": [
+    "general_corollary_6_16",
+    "general_lemma_6_17",
+    "general_lemma_7_11",
+    "general_lemma_7_12",
+    "general_lemma_7_2",
+    "general_lemma_7_6",
+    "general_levelClosure",
+    "general_proposition_6_15",
+    "general_proposition_7_3",
+    "general_proposition_7_5",
+    "general_proposition_7_8",
+    "general_theorem_7_13",
+    "general_theorem_7_9"
+   ],
    "difficulty": {
     "score": 96,
     "tier": "T5",
@@ -847,7 +875,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 14
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -939,7 +967,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 19
   },
   {
    "id": "fid_91_free_products",
@@ -971,7 +999,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 20
   },
   {
    "id": "fid_93_def91_iterated",
@@ -1003,7 +1031,588 @@
      "sorryAxInAxioms": false
     }
    },
+   "column": 22
+  },
+  {
+   "id": "general_corollary_6_16",
+   "label": "general Cor 6.16",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Corollary 6.16 for an arbitrary working scheme (stationary free extension, tail). Port of corollary_6_16. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Cor 6.16",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_levelClosure",
+    "general_proposition_6_15"
+   ],
+   "blockers": [
+    "general_levelClosure",
+    "general_proposition_6_15"
+   ],
+   "difficulty": {
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 3
+  },
+  {
+   "id": "general_lemma_6_17",
+   "label": "general Lemma 6.17",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Lemma 6.17 for an arbitrary working scheme: free lift (tied freeness across levels General.IsTiedFreeMixed), descent along retractions; vertex-typed (PUnit vertex replaced by every vertex). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Lemma 6.17",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_corollary_6_16",
+    "general_levelClosure"
+   ],
+   "blockers": [
+    "general_corollary_6_16",
+    "general_levelClosure"
+   ],
+   "difficulty": {
+    "score": 78,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 4
+  },
+  {
+   "id": "general_lemma_7_11",
+   "label": "general Lemma 7.11",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Lemma 7.11 for an arbitrary working scheme: tied product-independent list over a witnessing chain is tied-free over M_delta (General.TiedListWitnessingChain). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Lemma 7.11",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_levelClosure",
+    "general_theorem_7_9"
+   ],
+   "blockers": [
+    "general_levelClosure",
+    "general_theorem_7_9"
+   ],
+   "difficulty": {
+    "score": 86,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
    "column": 11
+  },
+  {
+   "id": "general_lemma_7_12",
+   "label": "general Lemma 7.12",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Lemma 7.12 for an arbitrary working scheme: existence and uniqueness of witnessing chains. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Lemma 7.12",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_11",
+    "general_levelClosure"
+   ],
+   "blockers": [
+    "general_lemma_7_11",
+    "general_levelClosure"
+   ],
+   "difficulty": {
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 12
+  },
+  {
+   "id": "general_lemma_7_2",
+   "label": "general Lemma 7.2",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Lemma 7.2 for an arbitrary working scheme: restrictions isolate (General.IsRestrictIsolatingFragment, General.pushParams). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Lemma 7.2",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_6_17",
+    "general_levelClosure"
+   ],
+   "blockers": [
+    "general_lemma_6_17",
+    "general_levelClosure"
+   ],
+   "difficulty": {
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 5
+  },
+  {
+   "id": "general_lemma_7_6",
+   "label": "general Lemma 7.6",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Lemma 7.6 for an arbitrary working scheme: descent of isolation to the fragment pushed along f. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Lemma 7.6",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_levelClosure",
+    "general_proposition_7_5"
+   ],
+   "blockers": [
+    "general_levelClosure",
+    "general_proposition_7_5"
+   ],
+   "difficulty": {
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 8
+  },
+  {
+   "id": "general_levelClosure",
+   "label": "general level closure",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "LevelClosure W (AEC/Section7/GeneralVocabulary.lean): data P : SingleModelData K (stable-diagram function D of Prop 4.2, placed-testing bound g of Prop 4.8, order presentation of Thm 2.6) whose closure points contain every eligible level of W (Convention 5.3), with unboundedly many eligible levels closed at each infinite sigma (infra_73_tailSet). The paper says only \"sufficiently closed eligible levels\". levelClosure_single P is the instance for P.scheme (done). FIDELITY NOTE: whether D,g,E with W.eligible inside their closure points exist for every IsWorkingPackage W is Convention 5.3 / the eligible-subclass clause; if it does not follow from IsWorkingPackage W the statement needs a paper-fidelity decision.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general level closure",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Existence of the K-level data (D, g, E, tester) with eligible levels among its closure points and an unbounded recursion-closed tail inside the eligible levels of an arbitrary working scheme.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "general_proposition_6_15",
+   "label": "general Prop 6.15 (template G=W.template)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Proposition 6.15 for an arbitrary working scheme: embedding of a template presentation extends along a strong arrow to B of size mu (g(f a)=emb a). Port of proposition_6_15 with P.E replaced by W.template. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Prop 6.15 (template G=W.template)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_levelClosure"
+   ],
+   "blockers": [
+    "general_levelClosure"
+   ],
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "general_proposition_7_3",
+   "label": "general Prop 7.3",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Proposition 7.3 for an arbitrary working scheme: isolation, uniform bound h(sigma), non-isolation iff not tied-free (General.IsTiedFree). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Prop 7.3",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_2",
+    "general_levelClosure"
+   ],
+   "blockers": [
+    "general_lemma_7_2",
+    "general_levelClosure"
+   ],
+   "difficulty": {
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 6
+  },
+  {
+   "id": "general_proposition_7_5",
+   "label": "general Prop 7.5",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Proposition 7.5 for an arbitrary working scheme: primeness (clauses 1-2) and product freeness (clause 3, General.IsProductTied). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Prop 7.5",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_levelClosure",
+    "general_proposition_7_3"
+   ],
+   "blockers": [
+    "general_levelClosure",
+    "general_proposition_7_3"
+   ],
+   "difficulty": {
+    "score": 88,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 7
+  },
+  {
+   "id": "general_proposition_7_8",
+   "label": "general Prop 7.8",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Proposition 7.8 for an arbitrary working scheme: marginal at sufficiently closed levels, hypothesis Definition 7.7 (General.SatisfiesContinuityTied for a General.LevelClosure). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Prop 7.8",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_6",
+    "general_levelClosure",
+    "general_proposition_7_3"
+   ],
+   "blockers": [
+    "general_lemma_7_6",
+    "general_levelClosure",
+    "general_proposition_7_3"
+   ],
+   "difficulty": {
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 9
+  },
+  {
+   "id": "general_theorem_7_13",
+   "label": "general Thm 7.13",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Theorem 7.13 for an arbitrary working scheme: lifting of product-independent lists, continuity (Def 7.7 for the level closure) and all-dominated realization. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Thm 7.13",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_12",
+    "general_levelClosure"
+   ],
+   "blockers": [
+    "general_lemma_7_12",
+    "general_levelClosure"
+   ],
+   "difficulty": {
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 13
+  },
+  {
+   "id": "general_theorem_7_9",
+   "label": "general Thm 7.9",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Theorem 7.9 for an arbitrary working scheme: existence and primeness of tied-free extensions of bounded marginals satisfying Def 7.7. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general Thm 7.9",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_6_17",
+    "general_levelClosure",
+    "general_proposition_7_8"
+   ],
+   "blockers": [
+    "general_lemma_6_17",
+    "general_levelClosure",
+    "general_proposition_7_8"
+   ],
+   "difficulty": {
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 10
   },
   {
    "id": "infra_10_product_axioms",
@@ -10042,7 +10651,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 15
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -20473,7 +21082,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 16
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -20595,7 +21204,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2,
+   "column": 13,
    "axioms": [
     "propext",
     "sorryAx",
@@ -20646,7 +21255,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 14
   },
   {
    "id": "infra_84_layout_arrow",
@@ -20691,7 +21300,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 14
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -20736,7 +21345,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 15
   },
   {
    "id": "infra_84_layout_chart",
@@ -20778,7 +21387,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 15
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -20875,7 +21484,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 16
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -20914,7 +21523,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 12
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -21408,7 +22017,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6,
+   "column": 17,
    "axioms": [
     "propext",
     "sorryAx",
@@ -21456,7 +22065,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 15
   },
   {
    "id": "infra_84_strip_into_C",
@@ -21497,7 +22106,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 15
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -21812,7 +22421,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 15
   },
   {
    "id": "infra_9_cube_scheme",
@@ -22168,7 +22777,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 27
   },
   {
    "id": "lemma_10_4",
@@ -22213,7 +22822,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 29
   },
   {
    "id": "lemma_10_8",
@@ -22262,7 +22871,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 33
   },
   {
    "id": "lemma_11_2",
@@ -22384,7 +22993,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 44
   },
   {
    "id": "lemma_12_5",
@@ -22429,7 +23038,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 45
   },
   {
    "id": "lemma_12_6",
@@ -22474,7 +23083,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 46
   },
   {
    "id": "lemma_13_2",
@@ -22601,7 +23210,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 47
   },
   {
    "id": "lemma_2_1",
@@ -23562,7 +24171,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 5
+   "column": 16
   },
   {
    "id": "lemma_8_3",
@@ -23612,7 +24221,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 6
+   "column": 17
   },
   {
    "id": "lemma_8_4",
@@ -23659,7 +24268,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 7
+   "column": 18
   },
   {
    "id": "lemma_8_5",
@@ -23707,7 +24316,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 8
+   "column": 19
   },
   {
    "id": "lemma_9_5",
@@ -23777,7 +24386,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 25
   },
   {
    "id": "proposition_10_2",
@@ -23822,7 +24431,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 28
   },
   {
    "id": "proposition_10_6",
@@ -23871,7 +24480,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 31
   },
   {
    "id": "proposition_10_7",
@@ -23916,7 +24525,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 32
   },
   {
    "id": "proposition_11_6",
@@ -23964,7 +24573,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 36
   },
   {
    "id": "proposition_11_7",
@@ -24009,7 +24618,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 37
   },
   {
    "id": "proposition_13_1",
@@ -24426,7 +25035,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 4,
+   "column": 15,
    "difficulty": {
     "score": 12,
     "tier": "T1",
@@ -24635,7 +25244,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 21
   },
   {
    "id": "splitRealize_map",
@@ -24735,7 +25344,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 30
   },
   {
    "id": "theorem_10_9",
@@ -24780,7 +25389,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 34
   },
   {
    "id": "theorem_11_9",
@@ -24826,7 +25435,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 42
   },
   {
    "id": "theorem_12_2",
@@ -24871,7 +25480,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 43
   },
   {
    "id": "theorem_13_5",
@@ -24943,7 +25552,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 48
   },
   {
    "id": "theorem_14_5",
@@ -24986,7 +25595,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 50
   },
   {
    "id": "theorem_1_2",
@@ -25030,7 +25639,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 51
   },
   {
    "id": "theorem_1_3",
@@ -25073,7 +25682,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 51
   },
   {
    "id": "theorem_2_6",
@@ -25365,7 +25974,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 9
+   "column": 20
   },
   {
    "id": "theorem_9_3",
@@ -25416,7 +26025,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 23
   },
   {
    "id": "theorem_9_6",
@@ -25462,7 +26071,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 24
   },
   {
    "id": "theorem_9_8",
@@ -25507,7 +26116,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 26
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -31909,6 +32518,196 @@
    "kind": "hard"
   },
   {
+   "from": "general_levelClosure",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_proposition_6_15",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_6_15",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_corollary_6_16",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_6_15",
+   "to": "general_corollary_6_16",
+   "kind": "hard"
+  },
+  {
+   "from": "general_corollary_6_16",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_lemma_6_17",
+   "kind": "hard"
+  },
+  {
+   "from": "general_corollary_6_16",
+   "to": "general_lemma_6_17",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_6_17",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_lemma_7_2",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_6_17",
+   "to": "general_lemma_7_2",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_2",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_proposition_7_3",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_2",
+   "to": "general_proposition_7_3",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_3",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_proposition_7_5",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_3",
+   "to": "general_proposition_7_5",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_5",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_lemma_7_6",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_5",
+   "to": "general_lemma_7_6",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_6",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_proposition_7_8",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_6",
+   "to": "general_proposition_7_8",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_3",
+   "to": "general_proposition_7_8",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_8",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_theorem_7_9",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_8",
+   "to": "general_theorem_7_9",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_6_17",
+   "to": "general_theorem_7_9",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_9",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_lemma_7_11",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_9",
+   "to": "general_lemma_7_11",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_11",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_lemma_7_12",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_11",
+   "to": "general_lemma_7_12",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_12",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_theorem_7_13",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_12",
+   "to": "general_theorem_7_13",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_13",
+   "to": "fid_67_general_package",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -32040,7 +32839,7 @@
   }
  ],
  "frontier": [
-  "infra_84_layout_free_amalgam"
+  "general_levelClosure"
  ],
- "columnCount": 40
+ "columnCount": 51
 }

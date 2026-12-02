@@ -1291,3 +1291,25 @@ retained retractions: `ret_code` (codes at X-chart positions of `base (e a) 0`),
 Y-piece hull match on σ ∪ {a}, |σ ∪ {a}| ≤ n+2 ⊆ matched supports), `ret_Xsort` (X_inter on the hull set;
 chart positions are matched, "their representing positions were included in the partial matching"),
 `ret_avoid` (cardinals), `ret_core`, `ret_X`, `stage3_U`.
+
+## Cycle 102: Lemma 8.4 layout assembly and the fid_67 general port
+
+**Lemma 8.4.** `AEC/Section8/Layout84Assembly.lean`: `Layout84Setup` / `Layout84Layout`, `infra_84_single`
+assembled sorry-free modulo the leaves L1 `infra_84_strip_extension`, L2 `infra_84_strip_into_C`, L4
+`infra_84_layout_free_amalgam`, `infra_84_layout_amalgam` ((8) for T'), L5 `infra_84_layout_chart`,
+L6 `infra_84_layout_arrow(_T)`, `infra_84_layout_exists`, `infra_84_joint_tests_single`. The earlier
+"common D" nodes were over-strong against the paper ("The joint bounded diagrams of U and A_{H'} inside T are the
+diagrams of the natural layout U_H ∪ A_{H'} inside U_{H'}") and were deleted.
+
+**fid_67 port (file-level stubs).** `AEC/Section7/GeneralVocabulary.lean` ports the single-scheme-only vocabulary
+(`IsTiedFree`, `IsTiedFreeMixed`, `pushParams`, `IsRestrictIsolatingFragment`, `IsProductTied`,
+`IsFiniteProductTied`, `SameLevelChain`, `TiedListWitnessingChain`, `SatisfiesContinuityTied`, ...) to
+`WorkingScheme K S` in namespace `AEC.General` (bodies unchanged: `P.scheme ↦ W`, `oneVertexShape ↦ S`).
+`AEC/Section7/GeneralPackage.lean` has the 12 statements `general_*` (`IsWorkingPackage W`; 6.15 stated for
+`W.template`; vertex equalities `g (b i) = b' i` are `g.mapOcc`), `general_levelClosure`, and the instance
+`levelClosure_single` (done, `(levelClosure_single P).tail = infra_78_closedTail P` by `rfl`).
+Level closure abstraction (`General.LevelClosure W`): K-level data `P : SingleModelData K` (D, g, E, tester,
+used only through those fields) with `W.eligible ⊆ P.eligible` and unboundedly many eligible levels in each
+`infra_73_tailSet P σ`. Statements 7.8, 7.9, 7.13 take `Cl : LevelClosure W` because Definition 7.7 quantifies over
+`T ⊆ Cl.tail` (cycle-94 ruling). FIDELITY NOTE: existence of such `Cl` for an arbitrary `IsWorkingPackage W`
+(`general_levelClosure`) is Convention 5.3; if it does not follow, that is a paper-fidelity decision.
