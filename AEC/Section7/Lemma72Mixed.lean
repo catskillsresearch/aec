@@ -682,7 +682,55 @@ theorem infra_72_mixed_level_closed
   rw [he''] at hU'
   exact hU'
 
-/-- **English Lemma 7.2, clause 2 at mixed levels (open).** -/
+/-- **Testing over `B` at an eligible level (stub; step 1 of `infra_72_mixed_level`).** The
+differing test of `infra_73_differing_test` at any eligible level `μ` with `σ⁺ ≤ μ`: two bounded
+tuples over `A` with different Galois types already differ on a parameter query of size at most
+`g(σ) + LS(K)`. English Theorem 6.6 holds at every eligible level (`ClosedLevel.of_closurePoint`);
+the recursion-closure hypothesis of `infra_73_differing_test` is not used by its proof. This is
+the "testing theorem identifies the types over B" step of the English proof, run at the level of
+`B` with the test bound `g(σ)` below the level of `A`. -/
+theorem infra_72_mixed_differing_test
+    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
+    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hσSucc : Order.succ σ ≤ μ)
+    {A : P.scheme.Object μ hμ}
+    (q q' : TupleOver K oneVertexShape P.scheme hμ A) {ι : Type u}
+    (e : q.idx ≃ ι) (e' : q'.idx ≃ ι)
+    (hqν : q.ν = μ) (hq'ν : q'.ν = μ)
+    (hidx : #q.idx ≤ σ) (hidxμ : #q.idx < μ)
+    (hneq : ¬ SameGaloisType q q' e e') :
+    ∃ (β : Type u) (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
+      #β ≤ P.g σ + ls K ∧
+      ¬ P.scheme.DiagramEq (X := q.host) (Y := q'.host)
+        (alignJoint e (typeJoint (p := q) Z))
+        (alignJoint e' (typeJoint (p := q') Z)) := by
+  sorry
+
+/-- **Mixed-level uniqueness of tied-free extensions, bounds at the level of `A` (stub; step 2
+of `infra_72_mixed_level`).** As `infra_72_tied_unique_mixed_rec`, without recursion closure at
+the level `μ` of `B`: testing over `B` uses `infra_72_mixed_differing_test`. English: "a competing
+type over `B` ... The argument just given identifies it with `q_{B^fr}`." -/
+theorem infra_72_mixed_tied_unique
+    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
+    {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hrec : ν ∈ recursionClosedLevels P σ)
+    (hσSuccν : Order.succ σ ≤ ν)
+    (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
+    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
+    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
+    (hf : P.scheme.permitted (X := A) (Y := B) f)
+    (p : TupleOver K oneVertexShape P.scheme hν A) (hpν : p.ν = ν) (hidx : #p.idx ≤ σ)
+    (pB1 pB2 : TupleOver K oneVertexShape P.scheme hμ B)
+    (eB1 : p.idx ≃ pB1.idx) (eB2 : p.idx ≃ pB2.idx)
+    (h1ν : pB1.ν = μ) (h2ν : pB2.ν = μ)
+    (hT1 : IsTiedFreeMixed f p pB1 eB1) (hT2 : IsTiedFreeMixed f p pB2 eB2) :
+    SameGaloisType pB1 pB2 eB1.symm eB2.symm := by
+  sorry
+
+/-- **English Lemma 7.2, clause 2 at mixed levels (open; step 3, assembly).** English: "The
+second assertion also holds when `A` is at a smaller eligible level than `B`, provided `(u, c)`
+and the required uniform bounds are below the level of `A`." The second assertion: `qB` is the
+free extension of `q` (`IsTiedFreeMixed`), and it is isolated relative to `u` by the same
+isolating fragment (`pushParams f W`). Bounds at the level `ν` of `A` only (`recursionClosedLevels`
+at `ν`, `σ⁺ ≤ ν`, `|q| ≤ σ`); the level `μ` of `B` is only eligible. -/
 theorem infra_72_mixed_level
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
@@ -701,7 +749,8 @@ theorem infra_72_mixed_level
     (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
     (hMargTied : IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))
       (Equiv.refl uIdx)) :
-    IsIsolatingFragment qB (eB.symm.trans e) (pushParams f W) := by
+    IsTiedFreeMixed f q qB eB ∧
+      IsIsolatingFragment qB (eB.symm.trans e) (pushParams f W) := by
   sorry
 
 end

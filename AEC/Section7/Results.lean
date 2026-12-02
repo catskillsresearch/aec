@@ -28,6 +28,7 @@ public import AEC.Section7.MixedDescent
 public import AEC.Section6.Results
 public import AEC.Section7.Theorem713
 public import AEC.Section7.Prop78General
+public import AEC.Section7.Lemma72Mixed
 
 @[expose] public section
 
@@ -108,6 +109,33 @@ theorem lemma_7_2_tied {K : AbstractElementaryClass.{u}} (P : SingleModelData K)
             IsTiedFree f (q.marginal e) (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
             IsTiedFree f q qB eB ∧ IsRelativelyIsolated qB (eB.symm.trans e) :=
   infra_72_lemma_tied P σ hσ
+
+/-- **Lemma 7.2, last sentence (mixed levels).** English: "The second assertion also holds when
+`A` is at a smaller eligible level than `B`, provided `(u, c)` and the required uniform bounds are
+below the level of `A`." `A` at level `ν ≤ μ`, `B` at level `μ`, the bounds (recursion closure at
+`ν`, `σ⁺ ≤ ν`, `|q| ≤ σ < ν`) at the level of `A`. Conclusion: `qB` is the (mixed tied) free
+extension of `q`, isolated relative to `u` by the pushed isolating fragment of `q`. -/
+theorem lemma_7_2_mixed {K : AbstractElementaryClass.{u}}
+    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
+    {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) (hμ : μ ∈ P.eligible) (hνμ : ν ≤ μ)
+    (hrec : ν ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ ν)
+    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
+    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
+    (hf : P.scheme.permitted (X := A) (Y := B) f)
+    (q : TupleOver K oneVertexShape P.scheme hν A)
+    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (eB : q.idx ≃ qB.idx)
+    {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
+    (hqν : q.ν = ν) (hBν : qB.ν = μ)
+    (hidx : #q.idx ≤ σ) (hidxν : #q.idx < ν)
+    {wι : Type u} (W : wι → Occurrence K oneVertexShape (P.scheme.asSystem hν A))
+    (hW : IsIsolatingFragment q e W)
+    (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
+    (hMargTied : IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))
+      (Equiv.refl uIdx)) :
+    IsTiedFreeMixed f q qB eB ∧
+      IsIsolatingFragment qB (eB.symm.trans e) (pushParams f W) := by
+  sorry
 
 /-- **Proposition 7.3.** At recursion-closed levels there is a scheme-only bound `h` such that
 either `q` is isolated relative to `u` by a fragment of size at most `h(σ)`, or there is a

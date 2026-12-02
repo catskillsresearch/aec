@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T13:16:59Z  
-**`sorry` tokens in `AEC/`:** 39 · 14 open · 53 blocked · 793 done + 32 provisional · 0 retired · 892 nodes.
+**Updated:** 2026-12-02T14:20:41Z  
+**`sorry` tokens in `AEC/`:** 42 · 13 open · 57 blocked · 793 done + 32 provisional · 0 retired · 895 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -27,11 +27,10 @@ _None._
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
 | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams | `AEC/Section5/PresentationClause.lean` |  |
 | `fid_67_general_package` | fid | fid_67_general_package | `AEC/Section7/Results.lean` |  |
-| `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence | `AEC/Section7/Results.lean` |  |
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
-| `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B | `AEC/Section7/Lemma72Mixed.lean` |  |
+| `infra_72_mixed_differing_test` | infra | Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B) | `AEC/Section7/Lemma72Mixed.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_83_XH_sort` | infra | Lemma 8.3 (P.scheme): take X_H as the X-sort part of the Y_H term hull (paper: chart sorts of the whole evaluated term data); X_H = F(J_H) with J_H its X-chart, both directions of generation | `AEC/Section8/Lemma83RetGood.lean` |  |
 | `infra_83_arity_removal` | infra | Prop 7.5 arity removal for Lemma 8.3: bounded-arity homogeneity only matches lists whose entries have bounded horizontal width (<= q indices); a general bounded c of Y_I has entries of unbounded width. Exhaust Y_I by countably many nested bounded-width lists with small vertex witness models, and use Prop 7.5 constructive primeness to get an arrow Y_I -> V over X_I + b into a pair V all-dominated over X_I + b'; pull all-domination back (infra_83_dominated_pull). | `AEC/Section8/Lemma83TupleDominated.lean` |  |
@@ -97,7 +96,8 @@ _None._
 | provisional | `lemma_7_12_bounded` | Lemma 7.12(2) for bounded individual tuples | `AEC/Section7/Results.lean` | `lemma_7_12_uniqueness` |
 | provisional | `lemma_7_12_existence` | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `AEC/Section7/Lemma712Products.lean` | `infra_712_free_marks`, `infra_712_prechain`, `lemma_7_11`, `theorem_7_9` |
 | blocked | `lemma_7_12_uniqueness` | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `AEC/Section7/Lemma712Uniqueness.lean` | `theorem_7_9` |
-| provisional | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` | `fid_72_mixed_sentence` |
+| provisional | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` | `fid_72_mixed_sentence`, `infra_72_mixed_level`, `lemma_7_2_mixed` |
+| blocked | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` | `infra_72_mixed_level` |
 | provisional | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` | `proposition_7_5` |
 | blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_marked_pair_exists`, `infra_82_mixed_reflection`, `infra_8_general_calculus`, `theorem_7_13` |
 | blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_83_lemma_8_3_single`, `infra_8_general_calculus`, `lemma_8_2` |
@@ -370,7 +370,7 @@ _None._
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
-| open | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
+| blocked | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence | `infra_72_mixed_level`, `lemma_7_2_mixed` |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
 | done | `fid_79_clauses` | fid | fid_79_clauses |  |
 | done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
@@ -435,6 +435,9 @@ _None._
 | done | `infra_713_tied_move_mixed` | infra | Mixed tied move (query copy over an approximation sequence, mu -> mu') |  |
 | done | `infra_713_unique_long` | infra | Thm 7.13 (1a) for |delta| > mu (bounded total) |  |
 | done | `infra_713_unique_short` | infra | Thm 7.13 (1a) for |delta| <= mu |  |
+| open | `infra_72_mixed_differing_test` | infra | Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B) |  |
+| blocked | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B | `infra_72_mixed_tied_unique` |
+| blocked | `infra_72_mixed_tied_unique` | infra | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions over B, bounds at the level of A | `infra_72_mixed_differing_test` |
 | done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
@@ -576,7 +579,8 @@ _None._
 | provisional | `lemma_7_12_bounded` | goal | Lemma 7.12(2) for bounded individual tuples | `lemma_7_12_uniqueness` |
 | provisional | `lemma_7_12_existence` | goal | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `infra_712_free_marks`, `infra_712_prechain`, `lemma_7_11`, `theorem_7_9` |
 | blocked | `lemma_7_12_uniqueness` | goal | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `theorem_7_9` |
-| provisional | `lemma_7_2` | goal | Lem 7.2 | `fid_72_mixed_sentence` |
+| provisional | `lemma_7_2` | goal | Lem 7.2 | `fid_72_mixed_sentence`, `infra_72_mixed_level`, `lemma_7_2_mixed` |
+| blocked | `lemma_7_2_mixed` | goal | Lem 7.2 last sentence (mixed levels), Results statement | `infra_72_mixed_level` |
 | provisional | `lemma_7_6` | goal | Lem 7.6 | `proposition_7_5` |
 | provisional | `proposition_7_3` | goal | Prop 7.3 | `lemma_7_2` |
 | provisional | `proposition_7_5` | goal | Prop 7.5 | `infra_75_product_free_level`, `proposition_7_3` |
@@ -608,7 +612,6 @@ _None._
 | done | `infra_72_ext_align_mixed` | infra | Lemma 7.2 mixed, step (b): hExt alignment across levels |  |
 | done | `infra_72_level_hull` | infra | Level-nu hull between A and B containing a small list |  |
 | done | `infra_72_marginal_over_A_mixed` | infra | Lemma 7.2 mixed, step (a): same u-marginal over A |  |
-| open | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B |  |
 | done | `infra_72_mixed_level_closed` | infra | Lemma 7.2 clause 2 at mixed levels with B's level closed (helper, ruling 3) |  |
 | done | `infra_72_tiedFreeMixed_of_sameGalois` | infra | Lemma 7.2 mixed, step (d): mixed tied freeness transfers along equal types over B |  |
 | done | `infra_72_tiedFree_restrict_factor` | infra | Mixed tied freeness restricts to a level-nu factor A -> B0 -> B |  |

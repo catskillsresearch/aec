@@ -837,6 +837,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_72_mixed_differing_test": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_72_mixed_level": [
    "propext",
    "sorryAx",
@@ -845,6 +851,12 @@
   ],
   "infra_72_mixed_level_closed": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_72_mixed_tied_unique": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3092,6 +3104,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "lemma_7_2_mixed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "lemma_7_6": [
    "propext",
    "Classical.choice",
@@ -3391,7 +3409,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T13:16:59Z",
+ "generated": "2026-12-02T14:20:20Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3560,8 +3578,10 @@
   "infra_72_ext_align_mixed": "theorem",
   "infra_72_level_hull": "theorem",
   "infra_72_marginal_over_A_mixed": "theorem",
+  "infra_72_mixed_differing_test": "theorem",
   "infra_72_mixed_level": "theorem",
   "infra_72_mixed_level_closed": "theorem",
+  "infra_72_mixed_tied_unique": "theorem",
   "infra_72_over_B_isolation": "theorem",
   "infra_72_tiedFreeMixed_of_sameGalois": "theorem",
   "infra_72_tiedFree_restrict_factor": "theorem",
@@ -4014,6 +4034,7 @@
   "lemma_7_12_bounded": "theorem",
   "lemma_7_12_existence": "theorem",
   "lemma_7_2": "theorem",
+  "lemma_7_2_mixed": "theorem",
   "lemma_7_6": "theorem",
   "lemma_8_2": "theorem",
   "lemma_8_3": "theorem",

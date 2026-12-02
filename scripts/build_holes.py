@@ -198,6 +198,7 @@ def build():
             status[i] = "provisional"
 
     prev_status = {n["id"]: n.get("status") for n in raw_nodes}
+    PROV_TAG = "PROVISIONAL (verified or axiom-clean; waiting on dependencies). "
 
     for i, n in nodes.items():
         n["status"] = status[i]
@@ -207,13 +208,15 @@ def build():
             sorted(d for d in hard_preds[i] if d in nodes and status[d] not in ("done", "retired"))
         )
         detail = strip_status_tag(n.get("detail") or "")
+        while detail.startswith(PROV_TAG):
+            detail = detail[len(PROV_TAG):]
         if status[i] == "blocked" and n["blockers"] and prev_status.get(i) == "open":
             n["detail"] = (
                 f"{TAG} on {', '.join(n['blockers'])}. " + detail
             )
         elif status[i] == "provisional":
             n["detail"] = (
-                "PROVISIONAL (verified or axiom-clean; waiting on dependencies). " + detail
+                PROV_TAG + detail
             )
         else:
             n["detail"] = detail
