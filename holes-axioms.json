@@ -85,7 +85,6 @@
   ],
   "PlacementRel.of_along_eq": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4045,7 +4044,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:38:53Z",
+ "generated": "2026-12-03T04:40:31Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

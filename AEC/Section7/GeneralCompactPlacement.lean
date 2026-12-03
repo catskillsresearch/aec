@@ -59,7 +59,12 @@ variable {lab : Type u} {arity : lab → ℕ} (N : PlacementRel lab arity)
 theorem of_along_eq {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I₂] {γ : Type u}
     (e : I₂ ↪o I₁) (t : γ → SupportTerm lab arity I₁) (t' : γ → SupportTerm lab arity I₂)
     (h : ∀ c, SupportTerm.along e (t' c) = t c) : N.R t t' := by
-  sorry
+  refine N.of_along t t' (OrderIso.refl I₁).toOrderEmbedding e ?_
+  have e1 : (fun c => SupportTerm.along (OrderIso.refl I₁).toOrderEmbedding (t c)) = t :=
+    funext fun c => SupportTerm.along_refl _
+  have e2 : (fun c => SupportTerm.along e (t' c)) = t := funext h
+  rw [e1, e2]
+  exact N.refl t
 
 /-! ## The no-event comparison -/
 
