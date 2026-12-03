@@ -1443,3 +1443,18 @@ Prop 6.15 speaks of "the order enlargements and padded orders used", so `general
 (`general_lemma_6_5` + `general_615_shift_to_substrip`, filled). `general_615_tower_step` now cites
 `general_theorem_6_6`. `TestingBound`, `hclosed` (levels closed under `g`) and `Padded` are new hypotheses
 of the step statements; each is the paper's own ("closed under the bounds", "padded orders used").
+
+
+## Cycle 106 — the open question on in-object saturation is settled by the paper
+
+Aec.tex, right after Definition 5.2: "The empty list is included in the third condition, and has one diagram.
+Consequently all objects at any one eligible level are isomorphic." So `IsSaturated` (realization in an
+extension `Z`) gives realization in `X` itself: `diagram_preserved` makes `xs` and `f xs` diagram-equal, and
+`diagram_iso` gives a structural isomorphism `θ : X → Z` with `θ xs = f xs`; pull `zs` back along the bijection
+`θ`. `general_615_saturated_in_object` is filled with no new hypothesis. The same sentence answers the
+earlier "relate W-objects to presentations" problem: every W-object at level `µ` is isomorphic to `G(J)`,
+and Def 5.2(2) ("every object isomorphic to a well-ordered presentation") records the presentation form.
+Also found in Def 5.2(3): "The number of diagrams at a fixed arity has a set-sized bound independent of the
+level" — this clause is NOT in the Lean `WorkingScheme` (no diagram-count field); it is what
+`general_proposition_6_3` (uniform testing `g`) needs, so that node cannot be proved until the clause is added
+(the paper states it, so adding it is paper-faithful, not a new hypothesis).

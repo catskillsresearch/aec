@@ -95,7 +95,6 @@
   ],
   "general_615_saturated_in_object": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3875,7 +3874,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T01:24:34Z",
+ "generated": "2026-12-03T01:29:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

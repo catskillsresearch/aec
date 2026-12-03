@@ -1752,10 +1752,10 @@
   }
  },
  "general_615_saturated_in_object": {
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Pull the realization back from the IsSaturated extension Z into X (needs homogeneity/categoricity of level objects), or a strengthened clause.",
+  "score": 22,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Done from IsSaturated + diagram_preserved + diagram_iso: the paper says all objects at one level are isomorphic (after Def 5.2), so pull the realization in the extension back along the isomorphism carrying xs to f xs.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
