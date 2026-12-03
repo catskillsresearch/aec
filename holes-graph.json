@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:29:57Z",
+ "updated": "2026-12-03T04:30:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 900,
+ "sorryCount": 66,
+ "doneCount": 901,
  "counts": {
-  "open": 17,
+  "open": 16,
   "blocked": 69,
   "provisional": 3,
-  "done": 900,
+  "done": 901,
   "retired": 0
  },
  "goalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 60,
   "provisional": 3,
-  "done": 89,
+  "done": 90,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,24 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.natDiag_of_along",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_reindex",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_transfer",
+   "id": "NaturalPresentation.natDiag_along",
    "from": "open",
    "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 4,
    "T3": 5,
    "T4": 3,
@@ -166,7 +156,7 @@
    "label": "NatDiag preserved along order embeddings",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Compose embeddings (along_trans).",
    "path": "main",
@@ -181,7 +171,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2516,7 +2505,6 @@
     "general_levelClosure"
    ],
    "blockers": [
-    "NaturalPresentation.natDiag_along",
     "NaturalPresentation.natDiag_of_along",
     "NaturalPresentation.natDiag_reindex"
    ],
@@ -34483,7 +34471,6 @@
   }
  ],
  "frontier": [
-  "NaturalPresentation.natDiag_along",
   "NaturalPresentation.natDiag_of_along",
   "NaturalPresentation.natDiag_reindex",
   "general_lemma_6_4"

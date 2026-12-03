@@ -249,7 +249,8 @@ theorem natDiag_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [Lin
     (s : γ → SupportTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
     (h : N.NatDiag t s) :
     N.NatDiag (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a)) := by
-  sorry
+  intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
+  exact h hκ hκ' M M' hM hM' h1 h2 (e.trans f) (e'.trans f')
 
 theorem natDiag_of_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
     [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) X)
