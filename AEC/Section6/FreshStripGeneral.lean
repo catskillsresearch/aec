@@ -44,7 +44,7 @@ section Arbitrary
 /-- **The `ω`-tower of a fresh strip.** The order-theoretic content of Proposition 6.15: an enlargement
 `Jplus = range emb ⊔ strip` with a convex strip of size `μ` carrying countably many disjoint convex
 substrips of size `μ` gives a `StripTower` over `emb` (stage `n` is `range emb ∪ V 0 ∪ … ∪ V (n-1)`). -/
-theorem stripTower_of_strip {μ : Cardinal.{u}}
+theorem infra_615_stripTower_of_strip {μ : Cardinal.{u}}
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
     (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
     (strip : Set Jplus) (V : ℕ → Set Jplus)
@@ -135,7 +135,7 @@ theorem fid_615_arbitrary_strip (P : SingleModelData K)
       ∃ g : Language.Embedding K.τ B.carrier (P.E.obj Jplus).carrier,
         K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
   intro B f hB hf hcard
-  obtain ⟨T, hT⟩ := stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
+  obtain ⟨T, hT⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
   subst hT
   exact infra_615_tower_exhaust P hμ T f hB hf hcard
 

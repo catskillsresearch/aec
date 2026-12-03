@@ -95,7 +95,7 @@ size `µ` with countably many disjoint convex substrips, each of size `µ`, and 
 hypotheses are `General.PresentationData W fs µ` (`G`); the extension is `f : A → B` permitted, and the
 embedding `g : B → A⁺` is permitted with `g ∘ f = G(emb)` (through the identifications `G.e`). Definition 5.2(2)
 supplies these hypotheses only for well-orders (for `G = F` and padded orders by Lemma 5.4); the Lean
-`IsWorkingPackage` does not, so they are carried as `G`. Proof: the `ω`-tower `stripTower_of_strip` and
+`IsWorkingPackage` does not, so they are carried as `G`. Proof: the `ω`-tower `infra_615_stripTower_of_strip` and
 `general_615_tower_exhaust` (steps `general_615_realize_in_substrip`, `general_615_tower_step`). -/
 theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     (hW : IsWorkingPackage W)
@@ -124,7 +124,7 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
   obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
   refine ⟨C.tail, ⟨fun μ hμ => hT5.1 hμ.1, C.tail_unbounded⟩, fun μ hμ => hμ.1, ?_⟩
   intro μ hμ hlab G J _ _ hJ Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj B f hf
-  obtain ⟨T, hT⟩ := stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
+  obtain ⟨T, hT⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
   subst hT
   exact General.general_615_tower_exhaust hW C hμ hlab G T hJplus f hf
 

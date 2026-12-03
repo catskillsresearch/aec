@@ -522,6 +522,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_615_stripTower_of_strip": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_615_strip_enlargement": [
    "propext",
    "Classical.choice",
@@ -3824,7 +3829,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T00:55:40Z",
+ "generated": "2026-12-03T01:04:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3926,6 +3931,7 @@
   "infra_613_freeFrom_trans": "theorem",
   "infra_615_gap_transfer_arbitrary": "theorem",
   "infra_615_realize_in_substrip": "theorem",
+  "infra_615_stripTower_of_strip": "theorem",
   "infra_615_strip_enlargement": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",

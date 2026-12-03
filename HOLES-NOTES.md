@@ -1390,5 +1390,5 @@ Corollary 6.16 needs that instance as a separate step (to do under `general_coro
 **Decomposition.** `general_615_realize_in_substrip` (T5; Lifts of a bounded tuple into a substrip),
 `general_615_tower_step` (T4), `general_615_tower_exhaust` (T4; edge commutation by naturality; permitted by
 `SatisfiesExhaustion`) and the assembly `general_proposition_6_15` (T3, filled): the assembly uses the
-closure tail of `general_levelClosure`, the new `stripTower_of_strip` (split out of
+closure tail of `general_levelClosure`, the new `infra_615_stripTower_of_strip` (split out of
 `fid_615_arbitrary_strip`) and the exhaust step.
