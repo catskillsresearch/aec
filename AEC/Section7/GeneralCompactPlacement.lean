@@ -77,7 +77,17 @@ theorem normalForm (P : Placement lab arity I α) {S S' : Set I}
     (hP : P.NoEvent S S') (par : β → SupportTerm lab arity I)
     (hpar : ∀ b, termSupport (par b) ⊆ S') :
     N.R (P.joint par) (P.normalForm hP par hpar) := by
-  sorry
+  have step1 : N.R (P.joint par)
+      (Sum.elim (fun a => (P.z a).restrict (P.joinSet S') (P.termSupport_z_subset S' a))
+        (fun b => (SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+          (P.termSupport_par_subset hpar b))) :=
+    N.of_along_eq (OrderEmbedding.subtype (· ∈ P.joinSet S')) _ _ (by rintro (a | b) <;> rfl)
+  have step2 := N.block
+    (fun a => (P.z a).restrict (P.joinSet S') (P.termSupport_z_subset S' a))
+    (fun b => (SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+      (P.termSupport_par_subset hpar b))
+    (P.regions S S' hP.2) (P.z_notMem_second hP) (P.par_notMem_first hP hpar)
+  exact N.trans _ _ _ step1 step2
 
 /-- **No-event comparison** (aec.tex 1854). -/
 theorem noEvent (P P' : Placement lab arity I α) {S S' : Set I}
