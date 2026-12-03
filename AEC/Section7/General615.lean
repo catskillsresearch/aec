@@ -225,7 +225,25 @@ theorem natDiag_transfer {I : Type u} [LinearOrder I] {γ : Type u}
     W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ₂ M₂ hM₂)
       (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
       (fun a => N.occ hκ₂ M₂ hM₂ (SupportTerm.along e₂ (t a))) := by
-  sorry
+  classical
+  let ρ : ↥(Set.range e) ↪o M₂ :=
+    (OrderEmbedding.orderIso (f := e)).symm.toOrderEmbedding.trans e₂
+  have hρ : ∀ x : I, ρ ⟨e x, Set.mem_range_self x⟩ = e₂ x := by
+    intro x
+    show e₂ ((OrderEmbedding.orderIso (f := e)).symm ⟨e x, Set.mem_range_self x⟩) = e₂ x
+    congr 1
+    rw [OrderIso.symm_apply_eq, OrderEmbedding.orderIso_apply]
+  have h := N.natural hκ hκ₂ M M₂ hM hM₂ hγ hγ₂ (fun a => (t a).label.1)
+    (fun a => sigTerm (SupportTerm.along e (t a))) (Set.range e)
+    (fun a k => Set.mem_range_self _) ρ
+  have heq : ∀ a, (⟨(sigTerm (SupportTerm.along e (t a))).label,
+      fun k => ρ ⟨(sigTerm (SupportTerm.along e (t a))).pos k, Set.mem_range_self _⟩,
+      ρ.strictMono.comp ((sigTerm (SupportTerm.along e (t a))).increasing.codRestrict
+        (fun k => Set.mem_range_self _))⟩ : SupportTerm (fs.Lab (t a).label.1)
+          (fs.arity (t a).label.1) M₂) = sigTerm (SupportTerm.along e₂ (t a)) :=
+    fun a => SupportTerm.ext_of_label_eq rfl fun k => hρ _
+  simp only [heq] at h
+  exact h
 
 theorem natDiag_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
     [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) X)
