@@ -35,7 +35,6 @@
   ],
   "NaturalPresentation.natDiag_transfer": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3984,7 +3983,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:29:38Z",
+ "generated": "2026-12-03T04:29:57Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
