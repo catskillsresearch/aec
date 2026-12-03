@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section7.GeneralVocabulary
+public import AEC.Section7.ClosureLevelT
 public import AEC.Section6.FreshStripAbstract
 public import AEC.Section5.PresentationClause
 
@@ -178,7 +179,10 @@ theorem general_tail_closed_under {T5 : Set Cardinal.{u}} (hT5 : EligibleSubclas
     (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u}) :
     ∃ T, Tail W.eligible T ∧ T ⊆ C.tail ∧
       ∀ μ ∈ T, ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ := by
-  sorry
+  refine ⟨{μ | μ ∈ C.tail ∧ ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ},
+    ⟨fun μ hμ => hT5.1 hμ.1.1, fun κ => ?_⟩, fun μ hμ => hμ.1, fun μ hμ => hμ.2⟩
+  obtain ⟨μ, hκ, hcl, h0, hg⟩ := general_closedTail_under C.P T5 hT5.2.1 hT5.2.2 g κ
+  exact ⟨μ, hκ, hcl, h0, hg⟩
 
 /-- **Lemma 6.4 for a scheme (`general_lemma_6_4`).** Paper (aec.tex 2625): "Let P be any chosen
 parameter set in a well-ordered presentation, with one fixed term representation for each parameter. Let

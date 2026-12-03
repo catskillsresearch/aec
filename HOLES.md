@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T01:16:00Z  
-**`sorry` tokens in `AEC/`:** 65 · 14 open · 65 blocked · 888 done + 2 provisional · 0 retired · 969 nodes.
+**Updated:** 2026-12-03T01:22:44Z  
+**`sorry` tokens in `AEC/`:** 64 · 14 open · 64 blocked · 889 done + 2 provisional · 0 retired · 969 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -71,12 +71,12 @@ _None._
 | blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_proposition_6_15` | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` | `general_615_tower_exhaust`, `general_tail_closed_under` |
+| blocked | `general_proposition_6_15` | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` | `general_615_tower_exhaust` |
 | open | `general_proposition_6_3` | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
 | blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2` |
 | blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_proposition_7_3` |
-| blocked | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` | `general_proposition_6_3` |
+| done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section7/General615.lean` | `general_lemma_6_5`, `general_proposition_6_3` |
 | blocked | `general_theorem_7_13` | general Thm 7.13 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_12` |
 | blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17`, `general_proposition_7_8` |
@@ -653,12 +653,12 @@ _None._
 | blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
 | done | `general_levelClosure` | goal | general level closure |  |
-| blocked | `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) | `general_615_tower_exhaust`, `general_tail_closed_under` |
+| blocked | `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) | `general_615_tower_exhaust` |
 | open | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template |  |
 | blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2` |
 | blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6`, `general_proposition_7_3` |
-| blocked | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) | `general_proposition_6_3` |
+| done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
 | blocked | `general_theorem_6_6` | goal | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `general_lemma_6_5`, `general_proposition_6_3` |
 | blocked | `general_theorem_7_13` | goal | general Thm 7.13 | `general_lemma_7_12` |
 | blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_lemma_6_17`, `general_proposition_7_8` |

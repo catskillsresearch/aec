@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T01:16:00Z",
+ "updated": "2026-12-03T01:22:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 888,
+ "sorryCount": 64,
+ "doneCount": 889,
  "counts": {
   "open": 14,
-  "blocked": 65,
+  "blocked": 64,
   "provisional": 2,
-  "done": 888,
+  "done": 889,
   "retired": 0
  },
  "goalCounts": {
   "open": 3,
-  "blocked": 56,
+  "blocked": 55,
   "provisional": 2,
-  "done": 78,
+  "done": 79,
   "retired": 0
  },
  "subgoalCounts": {
@@ -52,7 +52,7 @@
   "blocked": {
    "T1": 2,
    "T2": 6,
-   "T3": 19,
+   "T3": 18,
    "T4": 26,
    "T5": 12
   }
@@ -1700,8 +1700,7 @@
     "infra_615_stripTower_of_strip"
    ],
    "blockers": [
-    "general_615_tower_exhaust",
-    "general_tail_closed_under"
+    "general_615_tower_exhaust"
    ],
    "difficulty": {
     "score": 38,
@@ -1897,31 +1896,27 @@
    "label": "general: closure tail closed under a bound g (Convention 5.3)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "Convention 5.3 (aec.tex 2132): 'For a fixed definable bound function, choose successive members of T beyond all its values on the ordinals below the previous member, and take their countable supremum. This gives arbitrarily large members of T strictly closed under that bound. The intersection with the bound-closure class is still closed under strictly increasing countable suprema.' Gives the tail of Prop 6.15 'closed under the bounds below'.",
+   "detail": "Convention 5.3 (aec.tex 2132): 'For a fixed definable bound function, choose successive members of T beyond all its values on the ordinals below the previous member, and take their countable supremum. This gives arbitrarily large members of T strictly closed under that bound. The intersection with the bound-closure class is still closed under strictly increasing countable suprema.' Gives the tail of Prop 6.15 'closed under the bounds below'. Proof: general_closedTail_under (ClosureLevelT.lean): the tower general_closedTowerG with steps beyond gBelow g prev; its supremum lies in closureTail via infra_78_towerT_sup_mem_of (the old infra_78_closedTowerT_sup_mem proof, generalized to any tower dominating the closure step).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "general: closure tail closed under a bound g (Convention 5.3)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
    "deps": [
-    "general_levelClosure",
-    "general_proposition_6_3"
+    "general_levelClosure"
    ],
-   "blockers": [
-    "general_proposition_6_3"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 60,
     "tier": "T3",
@@ -33336,11 +33331,6 @@
   },
   {
    "from": "general_levelClosure",
-   "to": "general_tail_closed_under",
-   "kind": "hard"
-  },
-  {
-   "from": "general_proposition_6_3",
    "to": "general_tail_closed_under",
    "kind": "hard"
   },

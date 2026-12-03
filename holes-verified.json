@@ -825,6 +825,7 @@
   "fid_615_arbitrary_strip",
   "infra_615_strip_enlargement",
   "infra_615_stripTower_of_strip",
-  "general_615_supports"
+  "general_615_supports",
+  "general_tail_closed_under"
  ]
 }

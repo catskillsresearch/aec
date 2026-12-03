@@ -207,7 +207,6 @@
   ],
   "general_tail_closed_under": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3876,7 +3875,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T01:16:00Z",
+ "generated": "2026-12-03T01:22:44Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
