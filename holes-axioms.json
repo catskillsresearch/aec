@@ -237,7 +237,6 @@
   ],
   "general_615_realize_in_substrip": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -285,7 +284,6 @@
   ],
   "general_64_padded": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -318,13 +316,11 @@
   ],
   "general_lemma_6_4": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "general_lemma_6_5": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4077,7 +4073,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:19:42Z",
+ "generated": "2026-12-03T05:20:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

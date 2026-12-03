@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:19:42Z",
+ "updated": "2026-12-03T05:20:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
- "doneCount": 927,
+ "sorryCount": 61,
+ "doneCount": 931,
  "counts": {
   "open": 13,
-  "blocked": 67,
+  "blocked": 63,
   "provisional": 2,
-  "done": 927,
+  "done": 931,
   "retired": 0
  },
  "goalCounts": {
   "open": 2,
-  "blocked": 58,
+  "blocked": 54,
   "provisional": 2,
-  "done": 116,
+  "done": 120,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,12 +42,27 @@
  ],
  "statusChanges": [
   {
-   "id": "PlacementRel.padded_compact_placement",
-   "from": "open",
+   "id": "general_615_realize_in_substrip",
+   "from": "blocked",
    "to": "done"
   },
   {
    "id": "general_64_padded",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "general_lemma_6_4",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "general_lemma_6_5",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "general_theorem_6_6",
    "from": "blocked",
    "to": "open"
   }
@@ -56,16 +71,16 @@
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 3,
-   "T5": 1
+   "T5": 2
   },
   "blocked": {
    "T1": 2,
-   "T2": 6,
-   "T3": 19,
+   "T2": 5,
+   "T3": 18,
    "T4": 27,
-   "T5": 13
+   "T5": 11
   }
  },
  "nodes": [
@@ -1158,7 +1173,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 40
   },
   {
    "id": "claim_11_11",
@@ -1201,7 +1216,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 41
   },
   {
    "id": "claim_11_12",
@@ -1246,7 +1261,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 42
   },
   {
    "id": "claim_11_13",
@@ -1291,7 +1306,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 43
   },
   {
    "id": "corollary_10_10",
@@ -1335,7 +1350,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 37
   },
   {
    "id": "corollary_14_4",
@@ -1378,7 +1393,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 53
+   "column": 51
   },
   {
    "id": "corollary_6_16",
@@ -1478,7 +1493,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 24
   },
   {
    "id": "exists_split",
@@ -1535,7 +1550,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 33
+   "column": 31
   },
   {
    "id": "fid_106_freelift",
@@ -1567,7 +1582,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 34
+   "column": 32
   },
   {
    "id": "fid_108_clause3",
@@ -1599,7 +1614,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 36
+   "column": 34
   },
   {
    "id": "fid_46_packaging",
@@ -1650,7 +1665,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 26
+   "column": 24
   },
   {
    "id": "fid_52_presentation_clause",
@@ -1770,7 +1785,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 16
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -1862,7 +1877,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 21
   },
   {
    "id": "fid_91_free_products",
@@ -1894,7 +1909,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 22
   },
   {
    "id": "fid_93_def91_iterated",
@@ -1926,7 +1941,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 26
+   "column": 24
   },
   {
    "id": "general_54_directed_union",
@@ -1965,7 +1980,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 1
   },
   {
    "id": "general_54_padded_arrow",
@@ -2047,7 +2062,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 3
   },
   {
    "id": "general_54_padded_object",
@@ -2091,7 +2106,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 2
   },
   {
    "id": "general_54_wellOrdered_directed",
@@ -2176,7 +2191,7 @@
    "label": "general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Assembly of step 1 for G = W.template: the placed comparison z* of d in an enlargement J* (general_lemma_6_5: Def 5.2(2)/Lemma 6.5 relate an arbitrary extension B to the presentation) is shifted into G(Jt) (general_615_shift_to_substrip = Lemma 12.6 analog) and the diagrams compose by diagram_trans.",
    "path": "main",
@@ -2189,7 +2204,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2198,9 +2212,7 @@
     "general_615_shift_to_substrip",
     "general_lemma_6_5"
    ],
-   "blockers": [
-    "general_lemma_6_5"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 25,
     "tier": "T2",
@@ -2446,7 +2458,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 3
   },
   {
    "id": "general_615_tower_step",
@@ -2476,7 +2488,6 @@
     "general_theorem_6_6"
    ],
    "blockers": [
-    "general_615_realize_in_substrip",
     "general_theorem_6_6"
    ],
    "difficulty": {
@@ -2491,7 +2502,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 2
   },
   {
    "id": "general_64_local",
@@ -2538,7 +2549,7 @@
    "label": "general Lemma 6.4, padded clause (base not well-ordered)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on PlacementRel.padded_compact_placement. Restated per aec.tex 2630 (cycle 118): prescriptions on every bounded list (#beta < mu), coherent; hypothesis hclosed = infra_69_pad_recursion_closed sigma b kappa mu ('closure under the profile-count growth used in the proof'); conclusion for lists of size <= kappa ('at any one specified bounded test size'). Proof: general_64_wellOrdered's route with PlacementRel.padded_compact_placement.",
    "path": "main",
@@ -2564,7 +2575,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2754,7 +2764,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 5
   },
   {
    "id": "general_lemma_6_17",
@@ -2798,14 +2808,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 6
   },
   {
    "id": "general_lemma_6_4",
    "label": "general Lemma 6.4: compact placement for the template G",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Paper Lemma 6.4 (aec.tex 2630) as the pair of its clauses (cycle 118): type_of% general_64_wellOrdered AND type_of% general_64_padded. The former combined statement (padded case with the well-ordered hypotheses and conclusion) claimed more than the paper and was replaced.",
    "path": "main",
@@ -2818,7 +2828,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2828,9 +2837,7 @@
     "general_64_wellOrdered",
     "general_levelClosure"
    ],
-   "blockers": [
-    "general_64_padded"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -2850,7 +2857,7 @@
    "label": "general Lemma 6.5: placed comparison of a bounded tuple in an enlargement",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Paper Lemma 6.5 (aec.tex 2634): 'Suppose A -> N is an arrow between same-level objects and v is a bounded tuple in N. Its diagrams over bounded subsets of A have a placed comparison over a well-ordered presentation of A. This comparison is unique as a diagram over all of A ...' This is how the paper relates an arbitrary W-object B to the presentation G (Def 5.2(2): 'Every object at a level is isomorphic to a well-ordered presentation'): B's tuple is realized by terms z* of G(J*) for an order enlargement J* of I. Proof: Lemma 6.4 with host B, chi above g(sigma), then Prop 6.3 for all bounded lists. | Cycle 118: existence by cases per aec.tex 4850: well-ordered I by general_64_wellOrdered; otherwise the padded clause at test size kappa = g sigma + sigma + b + max (ls K) aleph0, closure from C.tail (general_tail_pad_closed), then the testing bound gives the full Lifts.",
    "path": "main",
@@ -2863,7 +2870,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2874,9 +2880,7 @@
     "general_lemma_6_5_testing",
     "general_tail_pad_closed"
    ],
-   "blockers": [
-    "general_64_padded"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 38,
     "tier": "T3",
@@ -2975,7 +2979,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15
+   "column": 13
   },
   {
    "id": "general_lemma_7_12",
@@ -3019,7 +3023,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 14
   },
   {
    "id": "general_lemma_7_2",
@@ -3063,7 +3067,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "general_lemma_7_6",
@@ -3107,7 +3111,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 10
   },
   {
    "id": "general_levelClosure",
@@ -3196,7 +3200,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 4
   },
   {
    "id": "general_proposition_6_15",
@@ -3243,7 +3247,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 4
   },
   {
    "id": "general_proposition_6_3",
@@ -3331,7 +3335,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 8
   },
   {
    "id": "general_proposition_7_5",
@@ -3375,7 +3379,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 9
   },
   {
    "id": "general_proposition_7_8",
@@ -3421,7 +3425,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 11
   },
   {
    "id": "general_tail_closed_under",
@@ -3508,7 +3512,7 @@
    "label": "general Theorem 6.6: amalgamation and types for a scheme (over G(I))",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Paper Thm 6.6 (aec.tex 2643): 'At sufficiently closed levels, C has amalgamation. If A -> B0, B1 are arrows and v_i are equally indexed bounded tuples in B_i, then an amalgam over A identifying v0 and v1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + aleph0).' Single-model form theorem_6_6 exists only for ClosedLevel/OrderPresentation (scheme-level SameGaloisType form deferred). Used by general_615_tower_step (exists_tuple_amalgam analog).",
    "path": "main",
@@ -3530,9 +3534,7 @@
     "general_lemma_6_5",
     "general_lemma_6_5_testing"
    ],
-   "blockers": [
-    "general_lemma_6_5"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -3545,7 +3547,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 1
   },
   {
    "id": "general_theorem_7_13",
@@ -3589,7 +3591,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 15
   },
   {
    "id": "general_theorem_7_9",
@@ -3635,7 +3637,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 12
   },
   {
    "id": "infra_10_product_axioms",
@@ -12807,7 +12809,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 17
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -23263,7 +23265,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 20
+   "column": 18
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -23385,7 +23387,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17,
+   "column": 15,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23436,7 +23438,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 16
   },
   {
    "id": "infra_84_layout_arrow",
@@ -23481,7 +23483,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 16
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -23526,7 +23528,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 17
   },
   {
    "id": "infra_84_layout_chart",
@@ -23568,7 +23570,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 17
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -23665,7 +23667,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 20
+   "column": 18
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -23704,7 +23706,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -24198,7 +24200,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21,
+   "column": 19,
    "axioms": [
     "propext",
     "sorryAx",
@@ -24246,7 +24248,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 17
   },
   {
    "id": "infra_84_strip_into_C",
@@ -24601,7 +24603,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 17
   },
   {
    "id": "infra_9_cube_scheme",
@@ -24957,7 +24959,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 29
   },
   {
    "id": "lemma_10_4",
@@ -25002,7 +25004,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 31
   },
   {
    "id": "lemma_10_8",
@@ -25051,7 +25053,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 35
   },
   {
    "id": "lemma_11_2",
@@ -25173,7 +25175,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 48
+   "column": 46
   },
   {
    "id": "lemma_12_5",
@@ -25218,7 +25220,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 49
+   "column": 47
   },
   {
    "id": "lemma_12_6",
@@ -25263,7 +25265,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 50
+   "column": 48
   },
   {
    "id": "lemma_13_2",
@@ -25390,7 +25392,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 51
+   "column": 49
   },
   {
    "id": "lemma_2_1",
@@ -26333,7 +26335,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 18
   },
   {
    "id": "lemma_8_3",
@@ -26382,7 +26384,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 19
   },
   {
    "id": "lemma_8_4",
@@ -26429,7 +26431,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 20
   },
   {
    "id": "lemma_8_5",
@@ -26477,7 +26479,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 21
   },
   {
    "id": "lemma_9_5",
@@ -26547,7 +26549,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 27
   },
   {
    "id": "proposition_10_2",
@@ -26592,7 +26594,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 30
   },
   {
    "id": "proposition_10_6",
@@ -26641,7 +26643,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 33
   },
   {
    "id": "proposition_10_7",
@@ -26686,7 +26688,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 34
   },
   {
    "id": "proposition_11_6",
@@ -26734,7 +26736,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 38
   },
   {
    "id": "proposition_11_7",
@@ -26779,7 +26781,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 39
   },
   {
    "id": "proposition_13_1",
@@ -27402,7 +27404,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 23
   },
   {
    "id": "splitRealize_map",
@@ -27502,7 +27504,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 32
   },
   {
    "id": "theorem_10_9",
@@ -27547,7 +27549,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 36
   },
   {
    "id": "theorem_11_9",
@@ -27593,7 +27595,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 46
+   "column": 44
   },
   {
    "id": "theorem_12_2",
@@ -27638,7 +27640,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 45
   },
   {
    "id": "theorem_13_5",
@@ -27710,7 +27712,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 52
+   "column": 50
   },
   {
    "id": "theorem_14_5",
@@ -27753,7 +27755,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 54
+   "column": 52
   },
   {
    "id": "theorem_1_2",
@@ -27797,7 +27799,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 55
+   "column": 53
   },
   {
    "id": "theorem_1_3",
@@ -27840,7 +27842,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 55
+   "column": 53
   },
   {
    "id": "theorem_2_6",
@@ -28127,7 +28129,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 22
   },
   {
    "id": "theorem_9_3",
@@ -28178,7 +28180,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 25
   },
   {
    "id": "theorem_9_6",
@@ -28224,7 +28226,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 26
   },
   {
    "id": "theorem_9_8",
@@ -28269,7 +28271,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 28
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -35498,7 +35500,8 @@
   }
  ],
  "frontier": [
-  "general_64_padded"
+  "general_54_directed_union",
+  "general_theorem_6_6"
  ],
- "columnCount": 55
+ "columnCount": 53
 }
