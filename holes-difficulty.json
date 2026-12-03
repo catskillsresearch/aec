@@ -1788,10 +1788,10 @@
   }
  },
  "general_615_move_tests": {
-  "score": 40,
+  "score": 30,
   "tier": "T2",
   "tierName": "easy",
-  "reason": "Instance of lemma_6_14 with a four-valued colour (outside Jt, below Vs, above Vs, other); the moved list is pulled back along the embedding by the colour.",
+  "reason": "Done: lemma_6_14 with a four-valued colour; moved list pulled back along the embedding by the colour.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

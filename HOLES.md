@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T01:41:28Z  
-**`sorry` tokens in `AEC/`:** 65 · 15 open · 65 blocked · 891 done + 2 provisional · 0 retired · 973 nodes.
+**Updated:** 2026-12-03T01:55:47Z  
+**`sorry` tokens in `AEC/`:** 64 · 14 open · 65 blocked · 892 done + 2 provisional · 0 retired · 973 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -29,7 +29,6 @@ _None._
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
-| `general_615_move_tests` | goal | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section7/General615.lean` |  |
 | `general_615_realize_over_S` | goal | general 6.15: saturation in E(S u V) realizes z* over all terms on S | `AEC/Section7/General615.lean` |  |
 | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
@@ -57,11 +56,11 @@ _None._
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
 | blocked | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `proposition_9_1` |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
-| open | `general_615_move_tests` | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section7/General615.lean` |  |
+| done | `general_615_move_tests` | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_615_realize_in_substrip` | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `AEC/Section7/General615.lean` | `general_615_shift_to_substrip`, `general_lemma_6_5` |
 | open | `general_615_realize_over_S` | general 6.15: saturation in E(S u V) realizes z* over all terms on S | `AEC/Section7/General615.lean` |  |
 | done | `general_615_saturated_in_object` | general 6.15: bounded saturation realized inside the object | `AEC/Section7/General615.lean` |  |
-| blocked | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` | `general_615_move_tests`, `general_615_realize_over_S` |
+| blocked | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` | `general_615_realize_over_S` |
 | blocked | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section7/General615.lean` | `general_615_shift_to_star`, `general_proposition_6_3` |
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step`, `general_proposition_6_3` |
@@ -642,11 +641,11 @@ _None._
 | done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |
 | open | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
-| open | `general_615_move_tests` | goal | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) |  |
+| done | `general_615_move_tests` | goal | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) |  |
 | blocked | `general_615_realize_in_substrip` | goal | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `general_615_shift_to_substrip`, `general_lemma_6_5` |
 | open | `general_615_realize_over_S` | goal | general 6.15: saturation in E(S u V) realizes z* over all terms on S |  |
 | done | `general_615_saturated_in_object` | goal | general 6.15: bounded saturation realized inside the object |  |
-| blocked | `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `general_615_move_tests`, `general_615_realize_over_S` |
+| blocked | `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `general_615_realize_over_S` |
 | blocked | `general_615_shift_to_substrip` | goal | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `general_615_shift_to_star`, `general_proposition_6_3` |
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
 | blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step`, `general_proposition_6_3` |

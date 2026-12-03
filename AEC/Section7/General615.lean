@@ -455,7 +455,49 @@ theorem general_615_move_tests {Jt Js : Type u} [LinearOrder Jt] [LinearOrder Js
               (Sum.elim (Sum.elim p Tstar) (fun i => ι (q' i))) ∧
             ∀ i, ((∀ a ∈ Vs, q i < a) ↔ ∀ a ∈ Vs, q' i < a) ∧
               ((∀ a ∈ Vs, a < q i) ↔ ∀ a ∈ Vs, a < q' i) := by
-  sorry
+  classical
+  -- the colour: outside `ι(Jt)` (3), below `Vs` (0), above `Vs` (1), other (2)
+  let color : Js → ℕ := fun x =>
+    if h : ∃ y, ι y = x then
+      (if ∀ a ∈ Vs, h.choose < a then 0 else if ∀ a ∈ Vs, a < h.choose then 1 else 2)
+    else 3
+  have hcol : ∀ y, color (ι y) =
+      if ∀ a ∈ Vs, y < a then 0 else if ∀ a ∈ Vs, a < y then 1 else 2 := by
+    intro y
+    have h : ∃ y', ι y' = ι y := ⟨y, rfl⟩
+    have hc : h.choose = y := ι.injective h.choose_spec
+    simp only [color, dif_pos h, hc]
+  have hcol3 : ∀ x, (∃ y, ι y = x) ↔ color x ≠ 3 := by
+    intro x
+    by_cases h : ∃ y, ι y = x
+    · refine ⟨fun _ => ?_, fun _ => h⟩
+      obtain ⟨y, rfl⟩ := h
+      rw [hcol]
+      split_ifs <;> decide
+    · simp only [color, dif_neg h, ne_eq, not_true_eq_false, iff_false]
+      exact h
+  obtain ⟨S, -, hT, hS, hmain⟩ := lemma_6_14 color χ χ hχ le_rfl Tstar hτ (∅ : Set Js)
+    (by simp)
+  refine ⟨S, hS, hT, fun {κ} hκ p hp {ρ} hρ q => ?_⟩
+  obtain ⟨q'', hq''S, hq''ord, hq''col⟩ := hmain hκ p hp hρ (fun i => ι (q i))
+  have hex : ∀ i, ∃ y, ι y = q'' i := fun i =>
+    (hcol3 _).2 (by rw [← hq''col i, hcol]; split_ifs <;> decide)
+  choose q' hq' using hex
+  refine ⟨q', fun i => by rw [hq']; exact hq''S i, ?_, fun i => ?_⟩
+  · have e : (fun i => ι (q' i)) = q'' := funext hq'
+    rw [e]; exact hq''ord
+  · have h := hq''col i
+    rw [← hq' i, hcol, hcol] at h
+    by_cases hV : Vs.Nonempty
+    · obtain ⟨a0, ha0⟩ := hV
+      have hAB : ∀ y : Jt, (∀ a ∈ Vs, y < a) → ¬ ∀ a ∈ Vs, a < y := fun y h1 h2 =>
+        lt_asymm (h1 a0 ha0) (h2 a0 ha0)
+      have h1 := hAB (q i)
+      have h2 := hAB (q' i)
+      split_ifs at h <;> first | omega | tauto
+    · have hV' : Vs = ∅ := Set.not_nonempty_iff_eq_empty.mp hV
+      subst hV'
+      simp
 
 /-- **Realization over the support closure (`general_615_realize_over_S`).** Paper, Lemma 12.6: "The
 subpresentation E(S ∪ V) is a strong submodel of E(J) and has cardinality µ. The complete list of elements

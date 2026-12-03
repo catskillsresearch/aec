@@ -828,6 +828,7 @@
   "general_615_supports",
   "general_tail_closed_under",
   "general_615_saturated_in_object",
-  "infra_615_order_amalgam"
+  "infra_615_order_amalgam",
+  "general_615_move_tests"
  ]
 }

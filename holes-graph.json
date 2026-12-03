@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T01:41:28Z",
+ "updated": "2026-12-03T01:55:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 891,
+ "sorryCount": 64,
+ "doneCount": 892,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 65,
   "provisional": 2,
-  "done": 891,
+  "done": 892,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 56,
   "provisional": 2,
-  "done": 80,
+  "done": 81,
   "retired": 0
  },
  "subgoalCounts": {
@@ -44,7 +44,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 5,
    "T4": 3,
    "T5": 2
@@ -1037,7 +1037,7 @@
    "label": "general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 12.6 proof (aec.tex 4826): 'By Lemma 6.14, there is a bounded S subset J minus V containing the supports ... Given a list Q of at most chi positions in J minus V and at most chi positions R in S, one can move Q to a list in S, preserving all order comparisons and equalities relative to R and T*, as well as its side of V.' Lean: lemma_6_14 on the amalgam order Js with the colour recording membership in the image of Jt and the side of Vs.",
    "path": "main",
@@ -1045,12 +1045,11 @@
    "paperGoal": true,
    "paper": "general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -1228,7 +1227,6 @@
     "general_615_supports"
    ],
    "blockers": [
-    "general_615_move_tests",
     "general_615_realize_over_S"
    ],
    "difficulty": {
@@ -33712,7 +33710,6 @@
   }
  ],
  "frontier": [
-  "general_615_move_tests",
   "general_615_realize_over_S"
  ],
  "columnCount": 56
