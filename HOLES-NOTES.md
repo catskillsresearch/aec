@@ -1727,3 +1727,26 @@ that query; their equality proves that the fixed output also has the prescribed 
   So the existing LevelClosure already provides it (general_tail_pad_closed).
 - New stubs: PlacementRel.padded_compact_placement (port of infra_69_pad_obstruction: down-set codes,
   infra_69_pad_count, infra_69_pad_stage_card; no WellFoundedLT), general_tail_pad_closed.
+
+## Cycle 119 — 6.4 padded filled; 6.6 decomposed; route for 6.6 / tower (Dec 3, 2026)
+
+Filled: general_tail_pad_closed (b63c00e), PlacementRel.padded_compact_placement (ef68c1f, port of
+infra_69_pad_obstruction to PlacementRel), general_64_padded (13da2dd, the well-ordered route with the
+padded engine). general_lemma_6_4, general_lemma_6_5 and general_615_realize_in_substrip became done.
+general_theorem_6_6 split into general_66_amalgamation, general_66_necessity (filled, 9567686:
+diagram_preserved along both arrows) and general_66_sufficiency.
+
+The paper gives no separate proof of 6.6 (2643 is the statement; 4448: "the amalgamation used below is the
+conclusion of the working package and Theorem 6.6"). The single-model proof (ClosedLevelAmalgam.lean) embeds
+B into E(J) at a larger categoricity cardinal and does not transfer: the scheme's saturation clause
+(IsSaturated) realizes in an extension at the same level, and exhaustion is at one level.
+Proposed route (no statement changes), using 2630 "The same assertion holds with bounded frozen data, after
+adding its size to σ" and 4905 (Lemma 12.6) "Any specified bounded old entries of z* are retained as actual
+entries of z":
+1. general_64_frozen: 6.4 with bounded frozen data (prev in G(X_{n+1})); local placements by in-object
+   saturation in G(X_{n+1}) over (push c, prev) ≅ (f c, jl) (hlift).
+2. general_615_tower_step from 1 + realize_in_substrip with retention; drop the edge
+   general_theorem_6_6 → general_615_tower_step (the Lean would not use 6.6).
+3. tower_exhaust → general_proposition_6_15; then general_66_amalgamation (B₀, B₁ both embed into A⁺ over
+   A) and general_66_sufficiency (start both towers at one realization z of the common placed comparison:
+   d₀, d₁ agree at g, so by the testing bound both lift to z).
