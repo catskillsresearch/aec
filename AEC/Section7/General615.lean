@@ -371,6 +371,69 @@ theorem natDiag_pattern {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I�
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   exact N.natDiag_of_along t t' F H H0 hκ hκ' M M' hM hM' h1 h2 f f'
 
+/-- The cut of a position `p` of a well-order over a set `S`: the least point `m` of `S` above `p`, tagged
+`inl` when `p = m` and `inr` when `p < m`; `none` when `p` lies above all of `S`. In a well-order this
+determines all comparisons of `p` with `S` (`wellOrderCut_cmp`). -/
+noncomputable def wellOrderCut {W' : Type u} [LinearOrder W'] [WellFoundedLT W'] (S : Set W') (p : W') :
+    Option (↥S ⊕ ↥S) :=
+  open Classical in
+  if h : ∃ s ∈ S, p ≤ s then
+    if p = wellFounded_lt.min {s | s ∈ S ∧ p ≤ s} (let ⟨s, hs, hps⟩ := h; ⟨s, hs, hps⟩) then
+      some (Sum.inl ⟨_, (wellFounded_lt.min_mem {s | s ∈ S ∧ p ≤ s}
+        (let ⟨s, hs, hps⟩ := h; ⟨s, hs, hps⟩)).1⟩)
+    else
+      some (Sum.inr ⟨_, (wellFounded_lt.min_mem {s | s ∈ S ∧ p ≤ s}
+        (let ⟨s, hs, hps⟩ := h; ⟨s, hs, hps⟩)).1⟩)
+  else none
+
+theorem wellOrderCut_spec {W' : Type u} [LinearOrder W'] [WellFoundedLT W'] (S : Set W') (p : W') :
+    (wellOrderCut S p = none ∧ ∀ s ∈ S, s < p) ∨
+    (∃ m : ↥S, wellOrderCut S p = some (Sum.inl m) ∧ p = m) ∨
+    (∃ m : ↥S, wellOrderCut S p = some (Sum.inr m) ∧ p < m ∧ ∀ s ∈ S, p ≤ s → (m : W') ≤ s) := by
+  classical
+  unfold wellOrderCut
+  by_cases h : ∃ s ∈ S, p ≤ s
+  · rw [dite_cond_eq_true (eq_true h)]
+    have hne : ({s | s ∈ S ∧ p ≤ s} : Set W').Nonempty := let ⟨s, hs, hps⟩ := h; ⟨s, hs, hps⟩
+    have hmem := wellFounded_lt.min_mem {s | s ∈ S ∧ p ≤ s} hne
+    have hmin : ∀ s ∈ S, p ≤ s → wellFounded_lt.min {s | s ∈ S ∧ p ≤ s} hne ≤ s := fun s hs hps =>
+      not_lt.mp (wellFounded_lt.not_lt_min {s | s ∈ S ∧ p ≤ s}
+        (show s ∈ {s | s ∈ S ∧ p ≤ s} from ⟨hs, hps⟩))
+    by_cases hp : p = wellFounded_lt.min {s | s ∈ S ∧ p ≤ s} hne
+    · rw [if_pos hp]
+      exact Or.inr (Or.inl ⟨_, rfl, hp⟩)
+    · rw [if_neg hp]
+      exact Or.inr (Or.inr ⟨_, rfl, lt_of_le_of_ne hmem.2 hp, hmin⟩)
+  · rw [dite_cond_eq_false (eq_false h)]
+    refine Or.inl ⟨rfl, fun s hs => ?_⟩
+    exact lt_of_not_ge fun hps => h ⟨s, hs, hps⟩
+
+/-- In a well-order, positions with the same cut over `S` compare in the same way with every point of
+`S`. -/
+theorem wellOrderCut_cmp {W' : Type u} [LinearOrder W'] [WellFoundedLT W'] (S : Set W') {p p' : W'}
+    (h : wellOrderCut S p = wellOrderCut S p') {s : W'} (hs : s ∈ S) :
+    (p < s ↔ p' < s) ∧ (s < p ↔ s < p') := by
+  -- comparisons with `S` through an `inr` cut `m`
+  have key : ∀ (q : W') (m : ↥S), q < m → (∀ s ∈ S, q ≤ s → (m : W') ≤ s) →
+      (q < s ↔ (m : W') ≤ s) ∧ (s < q ↔ s < m) := by
+    intro q m hqm hmin
+    refine ⟨⟨fun hqs => hmin s hs hqs.le, fun hms => hqm.trans_le hms⟩,
+      ⟨fun hsq => hsq.trans hqm, fun hsm => lt_of_not_ge fun hqs => ?_⟩⟩
+    exact absurd (hmin s hs hqs) (not_le.mpr hsm)
+  rcases wellOrderCut_spec S p with ⟨hp, hpS⟩ | ⟨m, hp, hpm⟩ | ⟨m, hp, hpm, hpmin⟩ <;>
+  rcases wellOrderCut_spec S p' with ⟨hp', hpS'⟩ | ⟨m', hp', hpm'⟩ | ⟨m', hp', hpm', hpmin'⟩ <;>
+  rw [hp, hp'] at h <;> simp only [reduceCtorEq, Option.some.injEq, Sum.inl.injEq,
+    Sum.inr.injEq] at h
+  · exact ⟨⟨fun h1 => absurd (hpS s hs) (not_lt.mpr h1.le),
+      fun h1 => absurd (hpS' s hs) (not_lt.mpr h1.le)⟩, ⟨fun _ => hpS' s hs, fun _ => hpS s hs⟩⟩
+  · subst h
+    rw [hpm, hpm']
+    exact ⟨Iff.rfl, Iff.rfl⟩
+  · subst h
+    rw [(key p m hpm hpmin).1, (key p' m hpm' hpmin').1, (key p m hpm hpmin).2,
+      (key p' m hpm' hpmin').2]
+    exact ⟨Iff.rfl, Iff.rfl⟩
+
 /-- **Parameter patterns over a well-order** (first sentence of Lemma 6.1, aec.tex 2578, in the presentation
 `N`): over a well-ordered index set a list of terms has at most `χ` order patterns over a fixed list of at most
 `χ` parameter terms, so among more than `χ` lists two have the same natural diagram over the parameters
@@ -382,7 +445,80 @@ theorem natDiag_param_count_wo {W' : Type u} [LinearOrder W'] [WellFoundedLT W']
     (P : ι → SupportTerm (SigLab fs) (sigArity fs) W')
     (x : Jx → α → SupportTerm (SigLab fs) (sigArity fs) W') (hJx : χ < #Jx) :
     ∃ j j', j ≠ j' ∧ N.NatDiag (Sum.elim (x j) P) (Sum.elim (x j') P) := by
-  sorry
+  classical
+  have hχinf : ℵ₀ ≤ χ := hσ.trans hσχ
+  have hχ0 : χ ≠ 0 := (aleph0_pos.trans_le hχinf).ne'
+  -- the parameter support has at most `χ` points
+  set S : Set W' := tupleSupport P with hSdef
+  have hS : #S ≤ χ := by
+    refine mk_iUnion_le_sum_mk.trans ?_
+    refine (sum_le_sum _ (fun _ => ℵ₀) fun i => (Set.finite_range _).lt_aleph0.le).trans ?_
+    rw [sum_const']
+    exact (mul_le_mul' hι hχinf).trans (mul_eq_self hχinf).le
+  have harrow : ∀ {β γ : Type u}, #β ≤ σ → #γ ≤ χ → #(β → γ) ≤ χ := by
+    intro β γ hβ hγ
+    rw [mk_arrow, lift_id, lift_id]
+    calc #γ ^ #β ≤ χ ^ #β := power_le_power_right hγ
+      _ ≤ χ ^ σ := power_le_power_left hχ0 hβ
+      _ = χ := hpow
+  have hαℕ : #(α × ℕ) ≤ σ := by
+    simp only [mk_prod, lift_id, lift_uzero, mk_nat, lift_aleph0]
+    exact (mul_le_mul' hα hσ).trans (mul_eq_self hσ).le
+  have hαℕ2 : #((α × ℕ) × (α × ℕ)) ≤ σ := by
+    rw [mk_prod, lift_id]
+    exact (mul_le_mul' hαℕ hαℕ).trans (mul_eq_self hσ).le
+  have hcut : #(Option (↥S ⊕ ↥S)) ≤ χ := by
+    simp only [mk_option, mk_sum, lift_id]
+    calc #S + #S + 1 ≤ χ + χ + χ :=
+          add_le_add (add_le_add hS hS) (one_le_aleph0.trans hχinf)
+      _ = χ := by rw [add_eq_self hχinf, add_eq_self hχinf]
+  have hset : #(Set ((α × ℕ) × (α × ℕ))) ≤ χ := by
+    rw [mk_set]
+    calc (2 : Cardinal.{u}) ^ #((α × ℕ) × (α × ℕ)) ≤ χ ^ #((α × ℕ) × (α × ℕ)) :=
+          power_le_power_right ((by exact_mod_cast (Cardinal.natCast_lt_aleph0 (n := 2)).le : (2 : Cardinal.{u}) ≤ ℵ₀).trans hχinf)
+      _ ≤ χ ^ σ := power_le_power_left hχ0 hαℕ2
+      _ = χ := hpow
+  -- the pattern code of a list over the parameters
+  let C : Type u := (α → SigLab fs) × (α × ℕ → Option (↥S ⊕ ↥S)) × Set ((α × ℕ) × (α × ℕ))
+  let code : (α → SupportTerm (SigLab fs) (sigArity fs) W') → C := fun y =>
+    (fun a => (y a).label,
+     fun q => if h : q.2 < sigArity fs (y q.1).label then wellOrderCut S ((y q.1).pos ⟨q.2, h⟩)
+       else none,
+     {r | ∃ h1 h2, (y r.1.1).pos ⟨r.1.2, h1⟩ < (y r.2.1).pos ⟨r.2.2, h2⟩})
+  have hC : #C ≤ χ := by
+    simp only [C, mk_prod, lift_id]
+    calc #(α → SigLab fs) * (#(α × ℕ → Option (↥S ⊕ ↥S)) * #(Set ((α × ℕ) × (α × ℕ))))
+        ≤ χ * (χ * χ) := mul_le_mul' (harrow hα hlab) (mul_le_mul' (harrow hαℕ hcut) hset)
+      _ = χ := by rw [mul_eq_self hχinf, mul_eq_self hχinf]
+  -- more than `χ` lists: two have the same code
+  obtain ⟨j, j', hne, hcode⟩ : ∃ j j', j ≠ j' ∧ code (x j) = code (x j') := by
+    by_contra hcon
+    push Not at hcon
+    have hinj : Function.Injective (fun j => code (x j)) := fun j j' h => by
+      by_contra hjj; exact hcon j j' hjj h
+    exact absurd ((mk_le_of_injective hinj).trans hC) (not_le.mpr hJx)
+  have hlab' : ∀ a, (x j a).label = (x j' a).label := fun a => congrFun (congrArg Prod.fst hcode) a
+  refine ⟨j, j', hne, N.natDiag_pattern _ _ (fun c => ?_) ?_⟩
+  · rcases c with a | i
+    · exact hlab' a
+    · rfl
+  · intro c d k l hk hl hk' hl'
+    have hmem : ∀ i (l : Fin (sigArity fs (P i).label)), (P i).pos l ∈ S := fun i l =>
+      termSupport_subset_tupleSupport P i (Set.mem_range_self l)
+    have hcutEq : ∀ a k (hk : k < sigArity fs (x j a).label) (hk' : k < sigArity fs (x j' a).label),
+        wellOrderCut S ((x j a).pos ⟨k, hk⟩) = wellOrderCut S ((x j' a).pos ⟨k, hk'⟩) := by
+      intro a k hk hk'
+      have h2 := congrFun (congrArg (fun c : C => c.2.1) hcode) (a, k)
+      simp only [code, hk, hk', ↓reduceDIte] at h2
+      exact h2
+    rcases c with a | i <;> rcases d with b | i'
+    · have h3 := congrArg (fun c : C => ((a, k), (b, l)) ∈ c.2.2) hcode
+      simp only [code, Set.mem_ofPred_eq, eq_iff_iff] at h3
+      exact ⟨fun h => let ⟨_, _, h'⟩ := h3.mp ⟨hk, hl, h⟩; h',
+        fun h => let ⟨_, _, h'⟩ := h3.mpr ⟨hk', hl', h⟩; h'⟩
+    · exact (wellOrderCut_cmp S (hcutEq a k hk hk') (hmem i' _)).1
+    · exact (wellOrderCut_cmp S (hcutEq b l hl hl') (hmem i _)).2
+    · exact Iff.rfl
 
 /-- **Lemma 6.1, first sentence, for `N`** (aec.tex 2578): "If `χ > b + σ` and `χ^σ = χ`, then, at every
 sufficiently closed level greater than `χ`, there are at most `χ` diagrams of `σ`-tuples over a fixed

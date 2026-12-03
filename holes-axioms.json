@@ -22,7 +22,6 @@
   ],
   "NaturalPresentation.natDiag_block": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -33,13 +32,11 @@
   ],
   "NaturalPresentation.natDiag_of_repeatsAlong": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "NaturalPresentation.natDiag_param_count_wo": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -75,7 +72,6 @@
   ],
   "NaturalPresentation.param_count": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4055,7 +4051,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:52:16Z",
+ "generated": "2026-12-03T04:55:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
