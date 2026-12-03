@@ -398,7 +398,57 @@ theorem param_count {κ : Cardinal.{u}} (hκ : κ ∈ W.eligible) (M : Type u) [
     (x : Jx → α → Occurrence K S (W.asSystem hκ (N.pres hκ M hM))) (hJx : χ < #Jx) :
     ∃ j j', j ≠ j' ∧ W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ M hM)
       (Sum.elim (x j) P) (Sum.elim (x j') P) := by
-  sorry
+  classical
+  have hχinf : ℵ₀ ≤ χ := hσ.trans hσχ
+  have hκinf : ℵ₀ ≤ κ := hχinf.trans hχκ.le
+  -- the well-ordered presentation at level `κ`
+  let W0 : Type u := κ.ord.ToType
+  haveI : Nonempty W0 := Cardinal.mk_ne_zero_iff.mp (by
+    rw [Cardinal.mk_ord_toType]; exact (aleph0_pos.trans_le hκinf).ne')
+  have hW0 : #W0 = κ := Cardinal.mk_ord_toType κ
+  have hpad : IsPadded W0 := ⟨⟨Set.univ, by rw [Cardinal.mk_univ],
+    subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
+  haveI : Fact (Adm W0) := ⟨N.adm_padded W0 hpad⟩
+  -- "Consequently all objects at any one eligible level are isomorphic" (Definition 5.2)
+  have h0 : #PEmpty.{u + 1} < κ := by
+    rw [Cardinal.mk_eq_zero]; exact aleph0_pos.trans_le hκinf
+  obtain ⟨θ, hθ, -⟩ := (W.diagram_iso (N.pres hκ M hM) (N.pres hκ W0 hW0) _ _ h0).1
+    (W.diagram_empty (N.pres hκ M hM) (N.pres hκ W0 hW0))
+  -- terms over `W0` representing the images under `θ`
+  choose T hT using fun o : Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) =>
+    fs.realize_surjective (I := W0) o.1 ((N.e hκ W0 hW0 o.1).symm (θ.onVertex o.1 o.2))
+  let rep : Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) →
+      SupportTerm (SigLab fs) (sigArity fs) W0 :=
+    fun o => ⟨⟨o.1, (T o).label⟩, (T o).pos, (T o).increasing⟩
+  have hrep : ∀ o, N.occ hκ W0 hW0 (rep o) = ⟨o.1, θ.onVertex o.1 o.2⟩ := by
+    intro o
+    refine Sigma.ext rfl (heq_of_eq ?_)
+    show N.e hκ W0 hW0 o.1 (fs.realize o.1 (T o)) = θ.onVertex o.1 o.2
+    rw [hT o]
+    exact (N.e hκ W0 hW0 o.1).apply_symm_apply _
+  obtain ⟨j, j', hne, hD⟩ := N.natDiag_param_count_wo hσ hσχ hpow hlab hα hι (fun i => rep (P i))
+    (fun j a => rep (x j a)) hJx
+  have hlen : #(α ⊕ ι) < κ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact (add_le_add (hα.trans hσχ) hι).trans_lt ((add_eq_self hχinf).le.trans_lt hχκ)
+  have H := hD hκ hκ W0 W0 hW0 hW0 hlen hlen (OrderIso.refl W0).toOrderEmbedding
+    (OrderIso.refl W0).toOrderEmbedding
+  have himg : ∀ j, (fun c => N.occ hκ W0 hW0 (SupportTerm.along (OrderIso.refl W0).toOrderEmbedding
+      (Sum.elim (fun a => rep (x j a)) (fun i => rep (P i)) c))) =
+      fun c => ⟨(Sum.elim (x j) P c).1, θ.onVertex (Sum.elim (x j) P c).1 (Sum.elim (x j) P c).2⟩ := by
+    intro j
+    funext c
+    rw [SupportTerm.along_refl]
+    rcases c with a | i
+    · exact hrep (x j a)
+    · exact hrep (P i)
+  rw [himg j, himg j'] at H
+  refine ⟨j, j', hne, ?_⟩
+  have D1 := (W.diagram_iso (N.pres hκ M hM) (N.pres hκ W0 hW0) (Sum.elim (x j) P) _ hlen).2
+    ⟨θ, hθ, fun c => rfl⟩
+  have D3 := (W.diagram_iso (N.pres hκ M hM) (N.pres hκ W0 hW0) (Sum.elim (x j') P) _ hlen).2
+    ⟨θ, hθ, fun c => rfl⟩
+  exact W.diagram_trans _ _ _ _ _ _ D1 (W.diagram_trans _ _ _ _ _ _ H (W.diagram_symm _ _ _ _ D3))
 
 /-- **The orbit argument of Lemma 4.6 for a scheme** (aec.tex 1826): if the block pairs of a joint
 configuration repeat along the binary-tree order with dividers, the original and the modified configurations
