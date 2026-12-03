@@ -1500,3 +1500,42 @@ Quotes:
   is `adm_mono` (both done, `GeneralPresentationF.lean`). The remaining fields are the stub
   `general_presentationData_F` (Lemma 5.4).
 `infra_615_stripTower_of_strip` now also returns `T.X (n+1) \ T.X n = V n` (it already proved it).
+
+## Cycle 108 — where the paper gets a testing bound for G (Prop 6.15); Def 5.2(3) naturality missing
+
+**Search.** aec.tex has no separate proof of Proposition 6.15 (grep "fresh strip": only 2761). The Lean port
+follows Lemma 12.6 (4820-4836), whose setting is a fixed order template, not an arbitrary per-level G:
+- 4820: "Lemma 12.6 (Realization using an unoccupied strip). Let E(J) be a pointed K-presentation of
+  cardinality µ at a sufficiently closed uniform level. Let V ⊆ J be a convex substrip of cardinality µ. Let
+  B ⊆ E(J) be a permitted parameter layout ..."
+- 4818: "A permitted parameter layout means either a natural layout covered by Proposition 6.3 or a rationally
+  tiled designated-part layout covered by Lemma 12.5. ... A testing bound for a permitted layout will always
+  mean the bound supplied by the corresponding one of these two results."
+- 4834: "Both tuples have placed comparisons over the original permitted layout, so its testing bound gives
+  equality on every bounded test, as asserted."
+- 4794 (Lemma 12.5): "Fix the finite-support order template E and its natural stabilized K-diagrams."
+- 4814 (proof of 12.5): "Diagrams on any particular set-sized query can be evaluated in a sufficiently large
+  eligible padded presentation, as in Proposition 4.8."
+- 2606 (Prop 6.3): "For each fixed natural layout there is a monotone cardinal function g(σ) ... The bound is
+  independent of the eligible level."
+- 2761 (Prop 6.15): G's diagrams are natural "including in the order enlargements and padded orders used" and µ
+  is "closed under the bounds below with that cardinal included in their fixed input data". No clause across
+  levels for G, and no passage evaluates G's diagrams in an F presentation.
+- 3345, the only application: "Proposition 6.15, in its presentation-invariant form, puts Y over X into
+  L = F (J + W)." i.e. G = F.
+
+**Finding.** The paper takes G's testing bound from Prop 6.3 / Lemma 12.5 applied to G as a *fixed* natural
+template (the "evaluated in a sufficiently large eligible padded presentation" step is for that template
+itself, across levels). It does not derive G's bound from F's bound by evaluating G's diagrams in an F
+presentation. For a per-level `PresentationData` G (no naturality across levels) the paper supplies no
+level-independent bound. Proposed restatement of `general_proposition_6_15`: either for G = F (the only use,
+3345 and Cor 6.16), or for G a single cross-level presentation natural across eligible levels as F is by
+Def 5.2(3). Statement left unchanged for now.
+
+**Def 5.2(3) naturality is missing from the Lean package.** aec.tex 2387: "On term lists diagrams are natural:
+they depend only on labels and the order and equality pattern of all positions used, including in comparisons
+between eligible levels." Neither `WorkingScheme`, `HasTermPresentations` nor `IsWorkingPackage` states it
+(grep "natural" in Section5/PackageClauses, WorkingScheme, PresentationClause: none). Prop 6.3 for F (Prop 4.8's
+"Natural diagrams respect these embeddings", 1844) needs exactly this clause; it must be added (paper's own
+clause) and proved at `SingleModelData.scheme` (D.same is invariant under the strong maps E(f), amalgamate the
+two orders over the support pattern) and at the named schemes (names are terms on the fixed support I0).
