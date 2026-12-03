@@ -135,6 +135,7 @@ public import AEC.Section6.AverageDescent
 public import AEC.Section6.BoundedProducts
 public import AEC.Section6.LocalCharacter
 public import AEC.Section6.FreshStrip
+public import AEC.Section6.FreshStripAbstract
 public import AEC.Section6.FreshStripGeneral
 public import AEC.Section6.ApproxRetractionProof
 public import AEC.Section6.DescentRetraction

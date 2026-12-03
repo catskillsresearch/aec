@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section6.FreshStrip
+public import AEC.Section6.FreshStripAbstract
 
 @[expose] public section
 
@@ -276,37 +276,136 @@ end Strip
 
 section Arbitrary
 
-/-- **One-substrip realization (arbitrary convex substrip).** Step of the paper's proof of
-Proposition 6.15 for an arbitrary strip: "`G(S ∪ V)` is a level object because `|V| = µ`" and every
-element of `G(S ∪ V)` is a term over positions of `S ∪ V`.  This is `infra_615_realize_at_cut` with the
-standard fiber `lvlOrder μ ↪o Jt` replaced by an arbitrary convex region `Vs` of size `μ` (which need
-not contain a well-ordered copy of `μ`): a bounded tuple of a strong `μ`-extension of `E(I)` lifts to
-`E(Jt)`, `I` embedded by `slotEmb`, every slot lying on one side of `Vs` (`color`). Proof: model
-saturation of `E(S ∪ Vs)` over a bounded support, Lemma 6.14 for the colored supports. -/
-theorem infra_615_realize_in_substrip
-    (P : SingleModelData K)
+/-- **Proposition 6.15 at the paper's strength** (`G = P.E`): insert into `J` an *arbitrary* fresh
+convex strip of size `µ` with countably many disjoint convex substrips, each of size `µ`, and call
+the result `A⁺ = P.E(J⁺)`.  No padding of the substrips is assumed: the paper's proof only uses that
+`G(S ∪ V)` is a level object "because `|V| = µ`" (p. 49).  Then every same-level extension of `A = P.E(J)`
+embeds strongly into `A⁺` over `A`.  `J⁺` is `J ⊔ strip`, with `J` order-embedded by `emb` and the
+strip a convex region disjoint from the image.  The proof is the `ω`-tower of `infra_615_tower_exhaust`
+(`FreshStripAbstract.lean`) over `X n = range emb ∪ V 0 ∪ … ∪ V (n-1)`, each stage realized in the next
+substrip by `infra_615_realize_in_substrip`: by model saturation of `G(S ∪ V)`, which is a level object
+"because `|V| = µ`", no placement lemma is needed. -/
+theorem fid_615_arbitrary_strip (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
-    {I : Type u} [LinearOrder I] [Nonempty I]
-    (hI : #I = μ)
-    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt]
-    (slotEmb : I ↪o Jt) (Vs : Set Jt) (hVc : IsConvexRegion Vs) (hVcard : #Vs = μ)
-    (color : I → ℕ)
-    (hltF : ∀ i, ∀ a ∈ Vs, slotEmb i < a ↔ color i = 0)
-    (hFlt : ∀ i, ∀ a ∈ Vs, a < slotEmb i ↔ color i = 1)
-    (hJcard : #Jt = μ)
-    {B : Model K.τ}
-    (incl : Language.Embedding K.τ (P.E.obj I).carrier B.carrier)
-    (hB : K.Mem B) (hstrong : K.Strong incl) (hcard : Model.card B = μ)
-    {α : Type u} (d : α → B.carrier) (hα : #α < μ) :
-    ∃ z : α → (P.E.obj Jt).carrier,
-      LiftsTuple P.E P.D hB incl μ slotEmb d z := by
-  sorry
+    (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
+    (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
+    (strip : Set Jplus) (V : ℕ → Set Jplus)
+    (hJplus : #Jplus = μ) (hstrip : IsConvexRegion strip) (hscard : #strip = μ)
+    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip)
+    (hVd : Pairwise (Function.onFun Disjoint V))
+    (hcover : Set.range emb ∪ strip = Set.univ) (hdisj : Disjoint (Set.range emb) strip) :
+    ∀ (B : Model K.τ) (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
+      K.Mem B → K.Strong f → Model.card B = μ →
+      ∃ g : Language.Embedding K.τ B.carrier (P.E.obj Jplus).carrier,
+        K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
+  intro B f hB hf hcard
+  classical
+  have hVne : ∀ n, V n ∩ Set.range emb = ∅ := fun n =>
+    Set.eq_empty_of_forall_notMem fun x hx =>
+      Set.disjoint_left.mp hdisj hx.2 ((hV n).2.2 hx.1)
+  have hside : ∀ {C : Set Jplus}, IsConvexRegion C → ∀ x, x ∉ C →
+      (∀ a ∈ C, x < a) ∨ (∀ a ∈ C, a < x) := by
+    intro C hC x hx
+    by_contra h
+    push Not at h
+    obtain ⟨⟨a1, ha1, h1⟩, ⟨a2, ha2, h2⟩⟩ := h
+    exact hx (hC a1 ha1 a2 ha2 x h1 h2)
+  let Xs : ℕ → Set Jplus := fun n => Set.range emb ∪ ⋃ m, ⋃ (_ : m < n), V m
+  have hX0 : ∀ n, Set.range emb ⊆ Xs n := fun n => Set.subset_union_left
+  have hXV : ∀ n m, m < n → V m ⊆ Xs n := fun n m hm x hx =>
+    Or.inr (Set.mem_iUnion.mpr ⟨m, Set.mem_iUnion.mpr ⟨hm, hx⟩⟩)
+  have hnot : ∀ n, ∀ x ∈ Xs n, x ∉ V n := by
+    intro n x hx hxV
+    rcases hx with hx | hx
+    · exact Set.disjoint_left.mp hdisj hx ((hV n).2.2 hxV)
+    · obtain ⟨m, hx⟩ := Set.mem_iUnion.mp hx
+      obtain ⟨hm, hx⟩ := Set.mem_iUnion.mp hx
+      exact Set.disjoint_left.mp (hVd (Nat.ne_of_lt hm)) hx hxV
+  have hdiff : ∀ n, Xs (n + 1) \ Xs n = V n := by
+    intro n
+    ext x
+    constructor
+    · rintro ⟨hx, hxn⟩
+      rcases hx with hx | hx
+      · exact (hxn (hX0 n hx)).elim
+      · obtain ⟨m, hx⟩ := Set.mem_iUnion.mp hx
+        obtain ⟨hm, hx⟩ := Set.mem_iUnion.mp hx
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hm with hm | hm
+        · exact (hxn (hXV n m hm hx)).elim
+        · exact hm ▸ hx
+    · intro hx
+      exact ⟨hXV (n + 1) n (Nat.lt_succ_self n) hx, fun h => hnot n x h hx⟩
+  have hmono : ∀ n, Xs n ⊆ Xs (n + 1) := by
+    intro n x hx
+    rcases hx with hx | hx
+    · exact Or.inl hx
+    · obtain ⟨m, hx⟩ := Set.mem_iUnion.mp hx
+      obtain ⟨hm, hx⟩ := Set.mem_iUnion.mp hx
+      exact Or.inr (Set.mem_iUnion.mpr ⟨m, Set.mem_iUnion.mpr ⟨hm.trans (Nat.lt_succ_self n), hx⟩⟩)
+  have hrange : #(Set.range emb) = μ := by rw [mk_range_eq emb emb.injective, hJ]
+  let T : StripTower Jplus J μ :=
+    { X := Xs
+      emb := emb
+      mono := hmono
+      base := fun j => hX0 0 ⟨j, rfl⟩
+      card_base := hJ
+      card := fun n => le_antisymm ((mk_set_le _).trans_eq hJplus)
+        (hrange.symm.le.trans (mk_le_mk_of_subset (hX0 n)))
+      fresh_cardX := fun n => by rw [hdiff n]; exact (hV n).2.1
+      side := fun n x hx => by
+        rw [hdiff n]
+        exact hside (hV n).1 x (hnot n x hx) }
+  exact infra_615_tower_exhaust P hμ T f hB hf hcard
+
+
+open Classical in
+/-- The embedding of `J` into the enlargement `GapSum J A W` (left of the strip on `A`, right of it
+off `A`). -/
+noncomputable def gapEmbFun {J : Type u} [LinearOrder J] (A : Set J) (W : Type u) [LinearOrder W]
+    (j : J) : GapSum J A W :=
+  if h : j ∈ A then Sum.inlₗ ⟨j, h⟩ else Sum.inrₗ (Sum.inrₗ ⟨j, h⟩)
+
+theorem gapEmbFun_strict {J : Type u} [LinearOrder J] {A : Set J} (hA : IsLowerSet A)
+    (W : Type u) [LinearOrder W] : StrictMono (gapEmbFun A W) := by
+  intro a b hab
+  by_cases ha : a ∈ A <;> by_cases hb : b ∈ A
+  · simp only [gapEmbFun, dif_pos ha, dif_pos hb]
+    exact (Sum.Lex.inl_lt_inl_iff).mpr (Subtype.mk_lt_mk.mpr hab)
+  · simp only [gapEmbFun, dif_pos ha, dif_neg hb]
+    exact Sum.Lex.inl_lt_inr _ _
+  · exact (ha (hA hab.le hb)).elim
+  · simp only [gapEmbFun, dif_neg ha, dif_neg hb]
+    exact (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inr_lt_inr_iff).mpr (Subtype.mk_lt_mk.mpr hab))
+
+/-- The strip summand of the enlargement. -/
+def gapStripIn {J : Type u} [LinearOrder J] (A : Set J) (W : Type u) [LinearOrder W] :
+    W ↪o GapSum J A W :=
+  OrderEmbedding.ofStrictMono (fun w => Sum.inrₗ (Sum.inlₗ w)) (fun a b h =>
+    (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inl_lt_inl_iff).mpr h))
+
+theorem gapStripIn_convex {J : Type u} [LinearOrder J] (A : Set J) {W : Type u} [LinearOrder W]
+    {C : Set W} (hC : IsConvexRegion C) : IsConvexRegion (gapStripIn A W '' C) := by
+  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ c hac hcb
+  rcases h : ofLex c with x | y
+  · have hc : c = Sum.inlₗ x := eq_inlₗ h
+    subst hc
+    exact absurd hac (not_le.mpr (Sum.Lex.inl_lt_inr _ _))
+  · have hc : c = Sum.inrₗ y := eq_inrₗ h
+    subst hc
+    rcases h2 : ofLex y with w | r
+    · have hy : y = Sum.inlₗ w := eq_inlₗ h2
+      subst hy
+      refine ⟨w, hC a ha b hb w ?_ ?_, rfl⟩
+      · exact (gapStripIn A W).le_iff_le.mp hac
+      · exact (gapStripIn A W).le_iff_le.mp hcb
+    · have hy : y = Sum.inrₗ r := eq_inrₗ h2
+      subst hy
+      exact absurd hcb (not_le.mpr ((Sum.Lex.inr_lt_inr_iff).mpr (Sum.Lex.inl_lt_inr _ _)))
 
 /-- **Proposition 6.15 for an arbitrary strip, at a cut of `J`.** `infra_615_gap_transfer` with the
 hypothesis "`W` contains a copy of the standard fibers `ℕ ×ₗ lvlOrder μ`" replaced by the paper's:
 `W` has size `µ` and countably many pairwise disjoint convex substrips `V n` of size `µ`.  The cut may
-be at an end (`A` any lower set).  Proof: the `ω`-tower of `infra_615_middle_exhaust` with each stage
-realized by `infra_615_realize_in_substrip` in the next substrip `V n`. -/
+be at an end (`A` any lower set).  Deduced from `fid_615_arbitrary_strip` with `J⁺ = GapSum J A W`. -/
 theorem infra_615_gap_transfer_arbitrary (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
@@ -321,32 +420,52 @@ theorem infra_615_gap_transfer_arbitrary (P : SingleModelData K)
         K.Mem B → K.Strong f → Model.card B = μ →
         ∃ g : Language.Embedding K.τ B.carrier (P.E.obj (GapSum J A W)).carrier,
           K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
-  sorry
-
-/-- **Proposition 6.15 at the paper's strength** (`G = P.E`): insert into `J` an *arbitrary* fresh
-convex strip of size `µ` with countably many disjoint convex substrips, each of size `µ`, and call
-the result `A⁺ = P.E(J⁺)`.  No padding of the substrips is assumed: the paper's proof only uses that
-`G(S ∪ V)` is a level object "because `|V| = µ`" (p. 49).  Then every same-level extension of `A = P.E(J)`
-embeds strongly into `A⁺` over `A`.  `J⁺` is `J ⊔ strip`, with `J` order-embedded by `emb` and the
-strip a convex region disjoint from the image.  Open: needs the `MSeg` tower of `FreshStrip.lean`
-over an abstract strip.  `infra_615_realize_at_cut` is abstract in the base but asks for a copy of
-`lvlOrder μ` inside the fiber; for an arbitrary substrip the one-substrip step has to be redone as
-in the paper, by model saturation of `G(S ∪ V)` (every element of `G(S ∪ V)` is a term over positions
-of `S ∪ V`, so no placement lemma is needed). -/
-theorem fid_615_arbitrary_strip (P : SingleModelData K)
-    {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
-    (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
-    (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
-    (strip : Set Jplus) (V : ℕ → Set Jplus)
-    (hJplus : #Jplus = μ) (hstrip : IsConvexRegion strip) (hscard : #strip = μ)
-    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip)
-    (hVd : Pairwise (Function.onFun Disjoint V))
-    (hcover : Set.range emb ∪ strip = Set.univ) (hdisj : Disjoint (Set.range emb) strip) :
-    ∀ (B : Model K.τ) (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
-      K.Mem B → K.Strong f → Model.card B = μ →
-      ∃ g : Language.Embedding K.τ B.carrier (P.E.obj Jplus).carrier,
-        K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
-  sorry
+  have hμinf : ℵ₀ ≤ μ := P.aleph0_le hμ.1
+  let emb : J ↪o GapSum J A W := OrderEmbedding.ofStrictMono (gapEmbFun A W) (gapEmbFun_strict hA W)
+  refine ⟨emb, fun j h => by simp [emb, gapEmbFun, h], fun j h => by simp [emb, gapEmbFun, h], ?_⟩
+  have hcard : #(GapSum J A W) = μ := by
+    apply le_antisymm
+    · change #(GapLeft J A ⊕ (W ⊕ GapRight J A)) ≤ μ
+      rw [mk_sum, mk_sum, lift_id, lift_id, lift_id, lift_id, hW]
+      have hL : #(GapLeft J A) ≤ μ := hJ ▸ mk_subtype_le _
+      have hR : #(GapRight J A) ≤ μ := hJ ▸ mk_subtype_le _
+      calc #(GapLeft J A) + (μ + #(GapRight J A)) ≤ μ + (μ + μ) := add_le_add hL (add_le_add le_rfl hR)
+        _ = μ := by rw [add_eq_self hμinf, add_eq_self hμinf]
+    · rw [← hW]
+      exact mk_le_of_injective (gapStripIn A W).injective
+  have hstrip : #(Set.range (gapStripIn A W)) = μ := by
+    rw [mk_range_eq _ (gapStripIn A W).injective, hW]
+  intro B f hB hf hc
+  exact (fid_615_arbitrary_strip P hμ J hJ (GapSum J A W) emb (Set.range (gapStripIn A W))
+    (fun n => gapStripIn A W '' V n) hcard
+    (by
+      have := gapStripIn_convex (J := J) A (W := W) (C := Set.univ) (fun a _ b _ c _ _ => Set.mem_univ c)
+      rwa [Set.image_univ] at this) hstrip
+    (fun n => ⟨gapStripIn_convex (J := J) A (W := W) (hV n).1, by rw [mk_image_eq (gapStripIn A W).injective]; exact (hV n).2,
+      Set.image_subset_range _ _⟩)
+    (fun m n hmn => (Set.disjoint_image_iff (gapStripIn A W).injective).mpr (hVd hmn))
+    (by
+      ext x
+      simp only [Set.mem_union, Set.mem_range, Set.mem_univ, iff_true]
+      rcases h : ofLex x with l | y
+      · have hx : x = Sum.inlₗ l := eq_inlₗ h
+        exact Or.inl ⟨l.1, by subst hx; simp [emb, gapEmbFun, l.2]⟩
+      · have hx : x = Sum.inrₗ y := eq_inrₗ h
+        rcases h2 : ofLex y with w | r
+        · have hy : y = Sum.inlₗ w := eq_inlₗ h2
+          exact Or.inr ⟨w, by subst hx; subst hy; rfl⟩
+        · have hy : y = Sum.inrₗ r := eq_inrₗ h2
+          exact Or.inl ⟨r.1, by subst hx; subst hy; simp [emb, gapEmbFun, r.2]⟩)
+    (by
+      rw [Set.disjoint_left]
+      rintro _ ⟨j, rfl⟩ ⟨w, hw⟩
+      by_cases h : j ∈ A
+      · have : emb j = Sum.inlₗ ⟨j, h⟩ := by simp [emb, gapEmbFun, h]
+        rw [this] at hw
+        exact (Sum.Lex.inl_lt_inr _ _).ne' hw
+      · have : emb j = Sum.inrₗ (Sum.inrₗ ⟨j, h⟩) := by simp [emb, gapEmbFun, h]
+        rw [this] at hw
+        exact ((Sum.Lex.inr_lt_inr_iff).mpr (Sum.Lex.inl_lt_inr _ _)).ne hw)) B f hB hf hc
 
 end Arbitrary
 

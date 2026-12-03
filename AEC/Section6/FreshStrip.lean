@@ -253,23 +253,23 @@ theorem infra_615_strip {J : Type u} [LinearOrder J] [WellFoundedLT J] [Nonempty
 
 /-! ## Realizing one bounded tuple in the next fiber -/
 
-/-- **Infra `infra_615_realize_at_cut`.** A bounded tuple in a strong `μ`-extension of
-`E(I)` lifts in `E(Jt)`. The order embedding `slotEmb` inserts one fresh fiber
-`fiberEmb : lvlOrder μ ↪o Jt`. `color i = 0` means `slotEmb i` is strictly left of the
-fiber, and `color i = 1` means it is strictly right. Lemma 6.14 is applied to this
-color, and the color conjunct is used when a support of the realized tuple sits in
-the fiber. -/
-theorem infra_615_realize_at_cut
+/-- **Infra `infra_615_realize_in_substrip`.** A bounded tuple in a strong `μ`-extension of
+`E(I)` lifts in `E(Jt)`. The enlargement `Jt` contains `I` (via `slotEmb`) and an arbitrary region
+`Vs` of size `μ` (a substrip of the paper's Proposition 6.15; no well-ordered copy of `μ` is
+needed). `color i = 0` means `slotEmb i` is strictly left of `Vs`, and `color i = 1` means it is
+strictly right. Lemma 6.14 is applied to this color, and the color conjunct is used when a support
+of the realized tuple sits in `Vs`. -/
+theorem infra_615_realize_in_substrip
     (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
     {I : Type u} [LinearOrder I] [Nonempty I]
     (hI : #I = μ)
     {Jt : Type u} [LinearOrder Jt] [Nonempty Jt]
     (slotEmb : I ↪o Jt)
-    (fiberEmb : lvlOrder μ ↪o Jt)
+    (Vs : Set Jt) (hVcard : #Vs = μ)
     (color : I → ℕ)
-    (hltF : ∀ i a, slotEmb i < fiberEmb a ↔ color i = 0)
-    (hFlt : ∀ i a, fiberEmb a < slotEmb i ↔ color i = 1)
+    (hltF : ∀ i, ∀ a ∈ Vs, slotEmb i < a ↔ color i = 0)
+    (hFlt : ∀ i, ∀ a ∈ Vs, a < slotEmb i ↔ color i = 1)
     (hJcard : #Jt = μ)
     {B : Model K.τ}
     (incl : Language.Embedding K.τ (P.E.obj I).carrier B.carrier)
@@ -395,18 +395,21 @@ theorem infra_615_realize_at_cut
         (Sum.elim baseS (fun i => eB (d i))) hES hα (fun _ => rfl) hEq
     -- `S` together with the fresh fiber, inside the enlargement `Jt`.
     let inU : Jt → Prop := fun x =>
-      (∃ i : ↥S, x = slotEmb i.1) ∨ ∃ a : lvlOrder μ, x = fiberEmb a
+      (∃ i : ↥S, x = slotEmb i.1) ∨ x ∈ Vs
+    have hVne : Vs.Nonempty :=
+      Set.nonempty_coe_sort.mp (mk_ne_zero_iff.mp
+        (by rw [hVcard]; exact (aleph0_pos.trans_le (P.aleph0_le hμel)).ne'))
     have hUne : Nonempty {x // inU x} :=
-      ⟨⟨fiberEmb (Classical.arbitrary (lvlOrder μ)), Or.inr ⟨_, rfl⟩⟩⟩
+      ⟨⟨hVne.some, Or.inr hVne.some_mem⟩⟩
     letI : Nonempty {x // inU x} := hUne
     have hUcard : #{x // inU x} = μ := by
-      let f : lvlOrder μ → {x // inU x} := fun a => ⟨fiberEmb a, Or.inr ⟨a, rfl⟩⟩
+      let f : Vs → {x // inU x} := fun a => ⟨a.1, Or.inr a.2⟩
       have hinj : Injective f := by
         intro a b h
-        exact fiberEmb.injective (congrArg Subtype.val h)
+        exact Subtype.ext (congrArg (fun x : {x // inU x} => x.1) h)
       apply le_antisymm
       · exact (mk_le_of_injective (Subtype.val_injective (p := inU))).trans_eq hJcard
-      · exact (mk_lvlOrder (P.aleph0_le hμel)).symm.trans_le (mk_le_of_injective hinj)
+      · exact hVcard.symm.trans_le (mk_le_of_injective hinj)
     let U : Type u := {x // inU x}
     have hUE : Model.card (P.E.obj U) = μ := P.card_obj_eq hμel U hUcard
     obtain ⟨eZU⟩ := (P.categorical hμel).unique_model Z.model (P.E.obj U) Z.mem (P.hE U)
@@ -811,7 +814,7 @@ theorem infra_615_realize_at_cut
               uIncl ((w0Term i).pos k) < emb ((tq' b).pos l) := by
           intro i b k l
           let x := (w0Term i).pos k
-          rcases x.2 with ⟨s, hs⟩ | ⟨a, ha⟩
+          rcases x.2 with ⟨s, hs⟩ | ha
           · have hxs : x = sU s := Subtype.ext hs
             let r : rIdx := ⟨i, ⟨k, ⟨s, hxs⟩⟩⟩
             have hr : rPos r = s :=
@@ -824,28 +827,22 @@ theorem infra_615_realize_at_cut
             exact hiff
           · refine Iff.intro ?_ ?_
             · intro hlt
-              have hx : uIncl x = fiberEmb a := ha
-              rw [hx] at hlt
-              have hc : color ((tq b).pos l) = 1 := (hFlt _ a).mp hlt
+              have hc : color ((tq b).pos l) = 1 := (hFlt _ _ ha).mp hlt
               have hceq : color ((tq b).pos l) = color ((tq' b).pos l) := by
                 simpa [qPos, tq'] using hcol ⟨b, l⟩
-              rw [hx]
-              exact (hFlt _ a).mpr (hceq ▸ hc)
+              exact (hFlt _ _ ha).mpr (hceq ▸ hc)
             · intro hlt
-              have hx : uIncl x = fiberEmb a := ha
-              rw [hx] at hlt
-              have hc : color ((tq' b).pos l) = 1 := (hFlt _ a).mp hlt
+              have hc : color ((tq' b).pos l) = 1 := (hFlt _ _ ha).mp hlt
               have hceq : color ((tq b).pos l) = color ((tq' b).pos l) := by
                 simpa [qPos, tq'] using hcol ⟨b, l⟩
-              rw [hx]
-              exact (hFlt _ a).mpr (hceq.symm ▸ hc)
+              exact (hFlt _ _ ha).mpr (hceq.symm ▸ hc)
         have hlz : ∀ (i : α) (b : β) (k : Fin (P.E.arity (w0Term i).label))
             (l : Fin (P.E.arity (tq b).label)),
             emb ((tq b).pos l) < uIncl ((w0Term i).pos k) ↔
               emb ((tq' b).pos l) < uIncl ((w0Term i).pos k) := by
           intro i b k l
           let x := (w0Term i).pos k
-          rcases x.2 with ⟨s, hs⟩ | ⟨a, ha⟩
+          rcases x.2 with ⟨s, hs⟩ | ha
           · have hxs : x = sU s := Subtype.ext hs
             let r : rIdx := ⟨i, ⟨k, ⟨s, hxs⟩⟩⟩
             have hr : rPos r = s :=
@@ -858,21 +855,15 @@ theorem infra_615_realize_at_cut
             exact hiff
           · refine Iff.intro ?_ ?_
             · intro hlt
-              have hx : uIncl x = fiberEmb a := ha
-              rw [hx] at hlt
-              have hc : color ((tq b).pos l) = 0 := (hltF _ a).mp hlt
+              have hc : color ((tq b).pos l) = 0 := (hltF _ _ ha).mp hlt
               have hceq : color ((tq b).pos l) = color ((tq' b).pos l) := by
                 simpa [qPos, tq'] using hcol ⟨b, l⟩
-              rw [hx]
-              exact (hltF _ a).mpr (hceq ▸ hc)
+              exact (hltF _ _ ha).mpr (hceq ▸ hc)
             · intro hlt
-              have hx : uIncl x = fiberEmb a := ha
-              rw [hx] at hlt
-              have hc : color ((tq' b).pos l) = 0 := (hltF _ a).mp hlt
+              have hc : color ((tq' b).pos l) = 0 := (hltF _ _ ha).mp hlt
               have hceq : color ((tq b).pos l) = color ((tq' b).pos l) := by
                 simpa [qPos, tq'] using hcol ⟨b, l⟩
-              rw [hx]
-              exact (hltF _ a).mpr (hceq.symm ▸ hc)
+              exact (hltF _ _ ha).mpr (hceq.symm ▸ hc)
         have hqq : ∀ (b b' : β) (k : Fin (P.E.arity (tq b).label))
             (l : Fin (P.E.arity (tq b').label)),
             emb ((tq b).pos k) < emb ((tq b').pos l) ↔
@@ -1151,6 +1142,31 @@ theorem infra_615_realize_at_cut
         · exact hbase (p b))
       hρinf hj hBc hJc
 
+
+/-- **Infra `infra_615_realize_at_cut`.** The case of `infra_615_realize_in_substrip` where the
+substrip is the image of the standard fiber `fiberEmb : lvlOrder μ ↪o Jt`. -/
+theorem infra_615_realize_at_cut
+    (P : SingleModelData K)
+    {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
+    {I : Type u} [LinearOrder I] [Nonempty I]
+    (hI : #I = μ)
+    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt]
+    (slotEmb : I ↪o Jt)
+    (fiberEmb : lvlOrder μ ↪o Jt)
+    (color : I → ℕ)
+    (hltF : ∀ i a, slotEmb i < fiberEmb a ↔ color i = 0)
+    (hFlt : ∀ i a, fiberEmb a < slotEmb i ↔ color i = 1)
+    (hJcard : #Jt = μ)
+    {B : Model K.τ}
+    (incl : Language.Embedding K.τ (P.E.obj I).carrier B.carrier)
+    (hB : K.Mem B) (hstrong : K.Strong incl) (hcard : Model.card B = μ)
+    {α : Type u} (d : α → B.carrier) (hα : #α < μ) :
+    ∃ z : α → (P.E.obj Jt).carrier,
+      LiftsTuple P.E P.D hB incl μ slotEmb d z :=
+  infra_615_realize_in_substrip P hμ hI slotEmb (Set.range fiberEmb)
+    (by rw [mk_range_eq _ fiberEmb.injective, mk_lvlOrder (P.aleph0_le hμ.1)]) color
+    (by rintro i _ ⟨a, rfl⟩; exact hltF i a) (by rintro i _ ⟨a, rfl⟩; exact hFlt i a)
+    hJcard incl hB hstrong hcard d hα
 
 /-- **Infra `infra_615_realize_in_fiber`.** Terminal special case of
 `infra_615_realize_at_cut`: the fiber is the right summand of `I ⊕ₗ lvlOrder μ`, so

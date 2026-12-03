@@ -84,7 +84,6 @@
   ],
   "fid_615_arbitrary_strip": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -502,13 +501,11 @@
   ],
   "infra_615_gap_transfer_arbitrary": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_615_realize_in_substrip": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3642,7 +3639,6 @@
   ],
   "proposition_6_15": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3810,7 +3806,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-02T23:58:16Z",
+ "generated": "2026-12-03T00:13:43Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

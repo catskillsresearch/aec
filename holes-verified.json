@@ -820,6 +820,9 @@
   "infra_78_closedTowerT_sup_mem",
   "infra_83_lemma_8_3_full_single_closed",
   "infra_83_lemma_8_3_full_single",
-  "infra_615_gap_transfer"
+  "infra_615_gap_transfer",
+  "infra_615_realize_in_substrip",
+  "infra_615_gap_transfer_arbitrary",
+  "fid_615_arbitrary_strip"
  ]
 }

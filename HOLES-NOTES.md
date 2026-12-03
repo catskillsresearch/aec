@@ -1342,3 +1342,7 @@ chosen in its unbounded refined subclass"; Theorem 8.6, "The output class retain
 ## Cycle 103: pre-decomposition of Proposition 6.15 (arbitrary strip)
 
 Paper (aec.tex 2761): "Insert into J a fresh convex strip of size µ with countably many disjoint convex substrips, each of size µ, and denote the resulting object by A⁺. Then every same-level extension of A embeds into A⁺ over A."  The existing `infra_615_gap_transfer` needs the strip to contain the standard fibers `ℕ ×ₗ lvlOrder μ`; the paper's strip is arbitrary.  Stubs (FreshStripGeneral.lean): `infra_615_realize_in_substrip` (one substrip, no well-ordered copy) → `infra_615_gap_transfer_arbitrary` (ω-tower, any cut) → `fid_615_arbitrary_strip` → `general_proposition_6_15` (port of the same argument to `WorkingScheme`).
+
+### Cycle 103 fills: 6.15 for an arbitrary strip
+
+`infra_615_realize_at_cut` is now the special case (`Set.range fiberEmb`) of `infra_615_realize_in_substrip`, whose proof is the old one with the fiber replaced by an arbitrary region `Vs` of size µ (Lemma 6.14 colors replaced by the side condition). `FreshStripAbstract.lean` carries the ω-tower over an abstract ambient order (`StripTower`, `infra_615_tower_exhaust`). `fid_615_arbitrary_strip` is the paper's Proposition 6.15 (arbitrary strip, no padding) proved from it, and `infra_615_gap_transfer_arbitrary` its form at a cut of `J` (any lower set).

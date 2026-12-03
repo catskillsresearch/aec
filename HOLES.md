@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-02T23:58:17Z  
-**`sorry` tokens in `AEC/`:** 60 · 12 open · 61 blocked · 862 done + 22 provisional · 0 retired · 957 nodes.
+**Updated:** 2026-12-03T00:13:43Z  
+**`sorry` tokens in `AEC/`:** 57 · 12 open · 57 blocked · 886 done + 2 provisional · 0 retired · 957 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -29,7 +29,7 @@ _None._
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
-| `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) | `AEC/Section6/FreshStripGeneral.lean` |  |
+| `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -50,7 +50,7 @@ _None._
 | blocked | `claim_11_13` | Clm 11.13 | `AEC/Section11/Results.lean` | `claim_11_12` |
 | blocked | `corollary_10_10` | Cor 10.10 | `AEC/Section10/Results.lean` | `theorem_10_9` |
 | blocked | `corollary_14_4` | Cor 14.4 | `AEC/Section14/Results.lean` | `theorem_14_3` |
-| provisional | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` | `proposition_6_15` |
+| done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
 | blocked | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `proposition_9_1` |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
@@ -61,7 +61,7 @@ _None._
 | blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_proposition_6_15` | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` | `fid_615_arbitrary_strip` |
+| open | `general_proposition_6_15` | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2` |
 | blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_proposition_7_3` |
@@ -104,16 +104,16 @@ _None._
 | done | `lemma_6_4` | Lem 6.4 | `AEC/Section6/Results.lean` |  |
 | done | `lemma_6_5` | Lem 6.5 | `AEC/Section6/Results.lean` |  |
 | done | `lemma_6_9` | Lem 6.9 | `AEC/Section6/Results.lean` |  |
-| provisional | `lemma_7_11` | Lem 7.11 | `AEC/Section7/Results.lean` | `theorem_7_9` |
-| provisional | `lemma_7_12` | Lem 7.12 | `AEC/Section7/Results.lean` | `lemma_7_11`, `lemma_7_12_bounded`, `lemma_7_12_existence`, `lemma_7_12_uniqueness` |
-| provisional | `lemma_7_12_bounded` | Lemma 7.12(2) for bounded individual tuples | `AEC/Section7/Results.lean` | `lemma_7_12_uniqueness` |
-| provisional | `lemma_7_12_existence` | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `AEC/Section7/Lemma712Products.lean` | `infra_712_free_marks`, `infra_712_prechain`, `lemma_7_11`, `theorem_7_9` |
-| provisional | `lemma_7_12_uniqueness` | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `AEC/Section7/Lemma712Uniqueness.lean` | `theorem_7_9` |
+| done | `lemma_7_11` | Lem 7.11 | `AEC/Section7/Results.lean` |  |
+| done | `lemma_7_12` | Lem 7.12 | `AEC/Section7/Results.lean` |  |
+| done | `lemma_7_12_bounded` | Lemma 7.12(2) for bounded individual tuples | `AEC/Section7/Results.lean` |  |
+| done | `lemma_7_12_existence` | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `AEC/Section7/Lemma712Products.lean` |  |
+| done | `lemma_7_12_uniqueness` | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `AEC/Section7/Lemma712Uniqueness.lean` |  |
 | done | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
-| blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_marked_pair_exists`, `infra_82_mixed_reflection`, `infra_8_general_calculus`, `theorem_7_13` |
-| blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_83_lemma_8_3_single`, `infra_8_general_calculus`, `lemma_8_2` |
+| blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_mixed_reflection`, `infra_8_general_calculus` |
+| blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_8_general_calculus`, `lemma_8_2` |
 | blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
 | blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
 | done | `lemma_9_5` | Lem 9.5 | `AEC/Section9/Results.lean` |  |
@@ -136,7 +136,7 @@ _None._
 | done | `proposition_5_9` | Prop 5.9 | `AEC/Section5/Results.lean` |  |
 | done | `proposition_6_12` | Prop 6.12 | `AEC/Section6/ProductTied.lean` |  |
 | done | `proposition_6_13` | Prop 6.13 | `AEC/Section6/LocalCharacterTied.lean` |  |
-| blocked | `proposition_6_15` | Prop 6.15 | `AEC/Section6/Results.lean` | `fid_615_arbitrary_strip` |
+| done | `proposition_6_15` | Prop 6.15 | `AEC/Section6/Results.lean` |  |
 | done | `proposition_6_3` | Prop 6.3 | `AEC/Section6/Results.lean` |  |
 | done | `proposition_7_3` | Prop 7.3 | `AEC/Section7/Results.lean` |  |
 | done | `proposition_7_5` | Prop 7.5 | `AEC/Section7/Results.lean` |  |
@@ -160,8 +160,8 @@ _None._
 | done | `theorem_4_11` | Thm 4.11 | `AEC/Section4/Results.lean` |  |
 | done | `theorem_6_10` | Thm 6.10 | `AEC/Section6/Results.lean` |  |
 | done | `theorem_6_6` | Thm 6.6 | `AEC/Section6/Results.lean` |  |
-| provisional | `theorem_7_13` | Thm 7.13 | `AEC/Section7/Results.lean` | `infra_713_realize`, `lemma_7_12` |
-| provisional | `theorem_7_9` | Thm 7.9 | `AEC/Section7/Results.lean` | `infra_79_existence` |
+| done | `theorem_7_13` | Thm 7.13 | `AEC/Section7/Results.lean` |  |
+| done | `theorem_7_9` | Thm 7.9 | `AEC/Section7/Results.lean` |  |
 | blocked | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `fid_86_marked_arrows`, `lemma_8_5` |
 | blocked | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `corollary_9_2`, `fid_93_def91_iterated`, `proposition_5_6`, `proposition_5_7` |
 | blocked | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` | `theorem_9_3` |
@@ -258,9 +258,9 @@ _None._
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | done | `audit_free_from_vacuous` | audit | Audit: untied IsFreeFrom vacuous |  |
-| provisional | `corollary_6_16` | goal | Cor 6.16 | `proposition_6_15` |
+| done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
-| blocked | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) | `infra_615_gap_transfer_arbitrary` |
+| done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
 | blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_corollary_6_16`, `general_lemma_6_17`, `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_2`, `general_lemma_7_6`, `general_proposition_6_15`, `general_proposition_7_3`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
@@ -375,7 +375,7 @@ _None._
 | done | `lemma_6_9` | goal | Lem 6.9 |  |
 | done | `proposition_6_12` | goal | Prop 6.12 |  |
 | done | `proposition_6_13` | goal | Prop 6.13 |  |
-| blocked | `proposition_6_15` | goal | Prop 6.15 | `fid_615_arbitrary_strip` |
+| done | `proposition_6_15` | goal | Prop 6.15 |  |
 | done | `proposition_6_3` | goal | Prop 6.3 |  |
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
@@ -393,16 +393,16 @@ _None._
 | done | `infra_711_limit` | infra | Lemma 7.11 limit step |  |
 | done | `infra_711_successor` | infra | Lemma 7.11 successor step |  |
 | done | `infra_711_tied_chain` | infra | Def 7.10 tied list-linked witnessing chain |  |
-| provisional | `infra_712_free_marks` | infra | 7.12(1) freeness of marks | `infra_712_free_step` |
-| provisional | `infra_712_free_step` | infra | 7.12(1) one freeness step | `lemma_7_11` |
+| done | `infra_712_free_marks` | infra | 7.12(1) freeness of marks |  |
+| done | `infra_712_free_step` | infra | 7.12(1) one freeness step |  |
 | done | `infra_712_limit` | infra | 7.12(1) limit step |  |
-| provisional | `infra_712_prechain` | infra | 7.12(1) pre-chain construction | `infra_712_recursion`, `theorem_7_9` |
+| done | `infra_712_prechain` | infra | 7.12(1) pre-chain construction |  |
 | done | `infra_712_products` | infra | 7.12(1) products of b_i with earlier marks |  |
 | done | `infra_712_products_L` | infra | 7.12(1) products in the list: b_i tied-product with finite earlier selections |  |
 | done | `infra_712_products_level` | infra | 7.12: plain finite tied products -> level products |  |
 | done | `infra_712_products_transfer` | infra | Tied products transfer along level Galois identifications + chain-to-list glue |  |
-| provisional | `infra_712_recursion` | infra | 7.12(1) recursion assembly | `infra_712_succ` |
-| provisional | `infra_712_succ` | infra | 7.12(1) successor step | `theorem_7_9` |
+| done | `infra_712_recursion` | infra | 7.12(1) recursion assembly |  |
+| done | `infra_712_succ` | infra | 7.12(1) successor step |  |
 | done | `infra_712_trans_level` | infra | Galois transitivity, all hosts at the level, any index size |  |
 | done | `infra_712b_chain_succ` | infra | 7.12(2) bounded: successor step of the common-object recursion for bounded entries |  |
 | done | `infra_712b_free_pull` | infra | 7.12(2) bounded: free_pull for a bounded entry |  |
@@ -439,8 +439,8 @@ _None._
 | done | `infra_713_productTied_base_change` | infra | Binary tied product under tied free base change (level) |  |
 | done | `infra_713_productTied_base_change_mixed` | infra | Binary tied product under mixed tied free base change |  |
 | done | `infra_713_productTied_congr_joint` | infra | Tied product: replace joint by a same-Galois level joint |  |
-| provisional | `infra_713_realize` | infra | Thm 7.13 (3) level-wise | `infra_713_realize_finite` |
-| provisional | `infra_713_realize_finite` | infra | Thm 7.13 (3) for a finite list | `infra_79_existence` |
+| done | `infra_713_realize` | infra | Thm 7.13 (3) level-wise |  |
+| done | `infra_713_realize_finite` | infra | Thm 7.13 (3) for a finite list |  |
 | done | `infra_713_realize_infinite` | infra | Thm 7.13 (3) for an infinite list (bounded marks) |  |
 | done | `infra_713_realize_of_general` | infra | Thm 7.13 (3) from general Thm 7.9 |  |
 | done | `infra_713_tiedFreeMixed_base_sameGalois` | infra | Source transfer of mixed tied freeness along SameGaloisType |  |
@@ -571,7 +571,7 @@ _None._
 | done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
 | done | `infra_79_descent` | infra | Thm 7.9 descent: isolation over A descends to A' (Lemma 6.17 + mixed Lemma 7.6) |  |
 | done | `infra_79_descent_bounded` | infra | Thm 7.9 descent step for a bounded mark |  |
-| provisional | `infra_79_existence` | infra | Thm 7.9 existence: all-dominated realization of a finite p | `infra_79_retraction_pair` |
+| done | `infra_79_existence` | infra | Thm 7.9 existence: all-dominated realization of a finite p |  |
 | done | `infra_79_existence_at_bounded` | infra | Thm 7.9 existence clause for a bounded mark with Def 7.7, at one level |  |
 | done | `infra_79_existence_general` | infra | Thm 7.9 general existence, any host level |  |
 | done | `infra_79_existence_of_parts` | infra | Thm 7.9 existence clause from its parts |  |
@@ -585,16 +585,16 @@ _None._
 | done | `infra_79_primeness_mixed_bounded` | infra | Thm 7.9 mixed-level primeness for a bounded mark |  |
 | done | `infra_79_primeness_same_level` | infra | Thm 7.9 embedding clause, ambient at the level of X |  |
 | done | `infra_79_primeness_same_level_bounded` | infra | Thm 7.9 same-level primeness for a bounded mark |  |
-| provisional | `infra_79_retraction_pair` | infra | Thm 7.9 retraction-closed level-nu pair A' <= U' inside B <= U | `corollary_6_16` |
+| done | `infra_79_retraction_pair` | infra | Thm 7.9 retraction-closed level-nu pair A' <= U' inside B <= U |  |
 | done | `infra_79_retraction_pair_bounded` | infra | Thm 7.9 retraction pair for a bounded mark |  |
 | done | `infra_79_tail` | infra | Thm 7.9 tail: closedTail of 7.8 meets the Section 6 closed levels unboundedly |  |
 | done | `infra_79_tiedFreeMixed_right_congr` | infra | Mixed tied freeness transported along a Galois type of the upper tuple |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
-| provisional | `lemma_7_11` | goal | Lem 7.11 | `theorem_7_9` |
-| provisional | `lemma_7_12` | goal | Lem 7.12 | `lemma_7_11`, `lemma_7_12_bounded`, `lemma_7_12_existence`, `lemma_7_12_uniqueness` |
-| provisional | `lemma_7_12_bounded` | goal | Lemma 7.12(2) for bounded individual tuples | `lemma_7_12_uniqueness` |
-| provisional | `lemma_7_12_existence` | goal | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains | `infra_712_free_marks`, `infra_712_prechain`, `lemma_7_11`, `theorem_7_9` |
-| provisional | `lemma_7_12_uniqueness` | goal | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam | `theorem_7_9` |
+| done | `lemma_7_11` | goal | Lem 7.11 |  |
+| done | `lemma_7_12` | goal | Lem 7.12 |  |
+| done | `lemma_7_12_bounded` | goal | Lemma 7.12(2) for bounded individual tuples |  |
+| done | `lemma_7_12_existence` | goal | Lemma 7.12(1): product-independent lists have all-dominated-increment tied chains |  |
+| done | `lemma_7_12_uniqueness` | goal | Lemma 7.12(2): lists with tied chains and equal marginals have one whole amalgam |  |
 | done | `lemma_7_2` | goal | Lem 7.2 |  |
 | done | `lemma_7_2_mixed` | goal | Lem 7.2 last sentence (mixed levels), Results statement |  |
 | done | `lemma_7_6` | goal | Lem 7.6 |  |
@@ -602,8 +602,8 @@ _None._
 | done | `proposition_7_5` | goal | Prop 7.5 |  |
 | done | `proposition_7_5_product_free` | goal | Prop 7.5(3) (paper clause, tail form) |  |
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
-| provisional | `theorem_7_13` | goal | Thm 7.13 | `infra_713_realize`, `lemma_7_12` |
-| provisional | `theorem_7_9` | goal | Thm 7.9 | `infra_79_existence` |
+| done | `theorem_7_13` | goal | Thm 7.13 |  |
+| done | `theorem_7_9` | goal | Thm 7.9 |  |
 
 ### Section 7
 
@@ -633,14 +633,14 @@ _None._
 | blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
 | done | `general_levelClosure` | goal | general level closure |  |
-| blocked | `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) | `fid_615_arbitrary_strip` |
+| open | `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) |  |
 | blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2` |
 | blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6`, `general_proposition_7_3` |
 | blocked | `general_theorem_7_13` | goal | general Thm 7.13 | `general_lemma_7_12` |
 | blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_lemma_6_17`, `general_proposition_7_8` |
-| blocked | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip | `infra_615_realize_in_substrip` |
-| open | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |
+| done | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip |  |
+| done | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |
 | done | `infra_72_ext_align_mixed` | infra | Lemma 7.2 mixed, step (b): hExt alignment across levels |  |
 | done | `infra_72_level_hull` | infra | Level-nu hull between A and B containing a small list |  |
 | done | `infra_72_marginal_over_A_mixed` | infra | Lemma 7.2 mixed, step (a): same u-marginal over A |  |
@@ -659,7 +659,7 @@ _None._
 | done | `infra_82_iso_any` | infra | Lemma 8.2(2) for P.scheme at every eligible level |  |
 | done | `infra_82_iso_single` | infra | Lemma 8.2(2) pair iso for P.scheme |  |
 | done | `infra_82_isolated_fixing_iso` | infra | Isolated types are invariant under base self-arrows fixing the fragment |  |
-| provisional | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme | `infra_82_marked_pair_exists` |
+| done | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme |  |
 | done | `infra_82_mark_positional_mixed` | infra | Mark map of a marked arrow is positional up to type (P.scheme, mixed levels) |  |
 | done | `infra_82_mark_reflect_single` | infra | Lemma 8.2(5) reflection, mark marginal (P.scheme) |  |
 | done | `infra_82_mark_tied_along_mixed` | infra | Tied freeness of the mark along marked arrows, mixed levels (P.scheme) |  |
@@ -668,7 +668,7 @@ _None._
 | done | `infra_82_mark_type_auto_single` | infra | Lemma 8.2(4) for P.scheme: base automorphisms keep tp(b/X) positionwise |  |
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
-| provisional | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair | `theorem_7_9` |
+| done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
 | open | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
 | done | `infra_82_orbit_base_auto_single` | infra | Lemma 8.2(4) for P.scheme: the base automorphism |  |
 | done | `infra_82_orbit_criterion_single` | infra | Lemma 8.2(4) reduction for P.scheme: base automorphism criterion |  |
@@ -851,7 +851,7 @@ _None._
 | done | `infra_83_large_saturated_samples` | infra | Lemma 8.3 proof: arbitrarily large κ-order-saturated pair samples on the tail (samples_strip over a saturated padded dense J) |  |
 | done | `infra_83_lemma_8_3_full_single` | infra | Lemma 8.3 for P.scheme, faithful form: Lemma83Conclusion P.scheme Pr (template values are the marked pairs incl. edge and marks; arrows of (2) are F^b(f) as marked arrows; every pair isomorphic as marked pair to a value) |  |
 | done | `infra_83_lemma_8_3_full_single_closed` | infra | Lemma 8.3 with tail inside infra_615_closed |  |
-| provisional | `infra_83_lemma_8_3_single` | infra | Lean lemma_8_3 statement for the Prop 5.6 scheme | `infra_82_marked_pair_exists` |
+| done | `infra_83_lemma_8_3_single` | infra | Lean lemma_8_3 statement for the Prop 5.6 scheme |  |
 | done | `infra_83_lemma_8_3_weak_single` | infra | Weaker cycle-95 form of Lemma 8.3 for P.scheme (doubled template; vertexwise isos unrelated to the pair edge/marks; some marked arrow per order embedding) |  |
 | done | `infra_83_limit_into_sample` | infra | The bundled-piece EM value F(I) embeds strongly into a homogeneous sample, generators to bundles |  |
 | done | `infra_83_list_piece_tail_of_stages` | infra | Lemma 8.3: the tail of ListPieceData83 (the piece data of one nested list) assembled from stages 0-5 |  |
@@ -1117,8 +1117,8 @@ _None._
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
 | blocked | `infra_8_general_calculus` | infra | Sections 6-7 calculus/isolation for a general working scheme | `fid_67_general_package` |
-| blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_82_marked_pair_exists`, `infra_82_mixed_reflection`, `infra_8_general_calculus`, `theorem_7_13` |
-| blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_83_lemma_8_3_single`, `infra_8_general_calculus`, `lemma_8_2` |
+| blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_82_mixed_reflection`, `infra_8_general_calculus` |
+| blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_8_general_calculus`, `lemma_8_2` |
 | blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
 | blocked | `lemma_8_5` | goal | Lem 8.5 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
 | blocked | `theorem_8_6` | goal | Thm 8.6 | `fid_86_marked_arrows`, `lemma_8_5` |
