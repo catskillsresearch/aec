@@ -257,7 +257,13 @@ theorem natDiag_of_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [
     (s : γ → SupportTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
     (h : N.NatDiag (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a))) :
     N.NatDiag t s := by
-  sorry
+  intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
+  obtain ⟨κ₂, hκ₂, M₂, _, _, _, hM₂, g, hlt⟩ := N.exists_ext I #γ
+  obtain ⟨κ₂', hκ₂', M₂', _, _, _, hM₂', g', hlt'⟩ := N.exists_ext I' #γ
+  have H := h hκ₂ hκ₂' M₂ M₂' hM₂ hM₂' hlt hlt' g g'
+  have T1 := N.natDiag_transfer t hκ hκ₂ M M₂ hM hM₂ h1 hlt f (e.trans g)
+  have T2 := N.natDiag_transfer s hκ₂' hκ' M₂' M' hM₂' hM' hlt' h2 (e'.trans g') f'
+  exact W.diagram_trans _ _ _ _ _ _ T1 (W.diagram_trans _ _ _ _ _ _ H T2)
 
 theorem natDiag_reindex {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ γ' : Type u}
     (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)

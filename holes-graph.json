@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:30:16Z",
+ "updated": "2026-12-03T04:31:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 901,
+ "sorryCount": 65,
+ "doneCount": 902,
  "counts": {
-  "open": 16,
+  "open": 15,
   "blocked": 69,
   "provisional": 3,
-  "done": 901,
+  "done": 902,
   "retired": 0
  },
  "goalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 60,
   "provisional": 3,
-  "done": 90,
+  "done": 91,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.natDiag_along",
+   "id": "NaturalPresentation.natDiag_of_along",
    "from": "open",
    "to": "done"
   }
@@ -50,7 +50,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 5,
    "T4": 3,
    "T5": 3
@@ -194,7 +194,7 @@
    "label": "NatDiag reflected along order embeddings",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.exists_ext, NaturalPresentation.natDiag_transfer. Extend I to an admissible M2 (exists_ext), apply hypothesis, transfer back (natDiag_transfer).",
    "path": "main",
@@ -212,7 +212,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2505,7 +2504,6 @@
     "general_levelClosure"
    ],
    "blockers": [
-    "NaturalPresentation.natDiag_of_along",
     "NaturalPresentation.natDiag_reindex"
    ],
    "difficulty": {
@@ -34471,7 +34469,6 @@
   }
  ],
  "frontier": [
-  "NaturalPresentation.natDiag_of_along",
   "NaturalPresentation.natDiag_reindex",
   "general_lemma_6_4"
  ],
