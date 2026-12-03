@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:29:43Z",
+ "updated": "2026-12-03T05:30:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 932,
+ "sorryCount": 64,
+ "doneCount": 933,
  "counts": {
-  "open": 16,
+  "open": 15,
   "blocked": 65,
   "provisional": 2,
-  "done": 932,
+  "done": 933,
   "retired": 0
  },
  "goalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 56,
   "provisional": 2,
-  "done": 121,
+  "done": 122,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,14 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "general_64_frozen",
+   "id": "diagEq_entry_eq",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 4,
    "T3": 4,
    "T4": 3,
@@ -1480,7 +1480,7 @@
    "label": "diagram equality transports entry equalities (diagram_iso)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "diagram_iso gives a structural iso f with ys = f xs; equal entries map to equal entries.",
    "path": "main",
@@ -1495,7 +1495,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2532,7 +2531,7 @@
    "file": "AEC/Section7/General615.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on diagEq_entry_eq, general_64_frozen_local. 'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
+   "detail": "'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2552,7 +2551,6 @@
     "general_tail_pad_closed"
    ],
    "blockers": [
-    "diagEq_entry_eq",
     "general_64_frozen_local"
    ],
    "axioms": [
@@ -35801,7 +35799,6 @@
   }
  ],
  "frontier": [
-  "diagEq_entry_eq",
   "general_64_frozen_local",
   "general_66_amalgamation",
   "general_66_sufficiency"

@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T05:29:43Z  
-**`sorry` tokens in `AEC/`:** 65 · 16 open · 65 blocked · 932 done + 2 provisional · 0 retired · 1015 nodes.
+**Updated:** 2026-12-03T05:30:33Z  
+**`sorry` tokens in `AEC/`:** 64 · 15 open · 65 blocked · 933 done + 2 provisional · 0 retired · 1015 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_64_frozen` | open | blocked |
+| `diagEq_entry_eq` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `diagEq_entry_eq` | goal | diagram equality transports entry equalities (diagram_iso) | `AEC/Section7/General615.lean` |  |
 | `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
@@ -82,7 +81,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
 | blocked | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `proposition_9_1` |
-| open | `diagEq_entry_eq` | diagram equality transports entry equalities (diagram_iso) | `AEC/Section7/General615.lean` |  |
+| done | `diagEq_entry_eq` | diagram equality transports entry equalities (diagram_iso) | `AEC/Section7/General615.lean` |  |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | open | `general_54_directed_union` | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_padded_arrow` | Lemma 5.4 arrows between padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
@@ -98,7 +97,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step` |
 | blocked | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` | `general_64_frozen`, `general_theorem_6_6` |
-| blocked | `general_64_frozen` | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `AEC/Section7/General615.lean` | `diagEq_entry_eq`, `general_64_frozen_local` |
+| blocked | `general_64_frozen` | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `AEC/Section7/General615.lean` | `general_64_frozen_local` |
 | open | `general_64_frozen_local` | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple | `AEC/Section7/General615.lean` |  |
 | done | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
 | done | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
@@ -709,7 +708,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |
 | done | `SingleModelData.term_natural` | goal | Def 5.2(3) term-list naturality across levels, single-model scheme |  |
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |
-| open | `diagEq_entry_eq` | goal | diagram equality transports entry equalities (diagram_iso) |  |
+| done | `diagEq_entry_eq` | goal | diagram equality transports entry equalities (diagram_iso) |  |
 | open | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
 | open | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) |  |
 | done | `general_54_padded_arrow` | goal | Lemma 5.4 arrows between padded orders |  |
@@ -725,7 +724,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
 | blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step` |
 | blocked | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists | `general_64_frozen`, `general_theorem_6_6` |
-| blocked | `general_64_frozen` | goal | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `diagEq_entry_eq`, `general_64_frozen_local` |
+| blocked | `general_64_frozen` | goal | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `general_64_frozen_local` |
 | open | `general_64_frozen_local` | goal | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple |  |
 | done | `general_64_local` | goal | Lemma 6.4 local placements by saturation in X (3640) |  |
 | done | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) |  |

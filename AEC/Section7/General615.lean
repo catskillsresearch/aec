@@ -1535,7 +1535,8 @@ theorem diagEq_entry_eq {X Y : W.Object μ hμ} {α : Type u}
     (xs : α → Occurrence K S (W.asSystem hμ X)) (ys : α → Occurrence K S (W.asSystem hμ Y))
     (hα : #α < μ) (h : W.DiagramEq (X := X) (Y := Y) xs ys) {i j : α} (hij : xs i = xs j) :
     ys i = ys j := by
-  sorry
+  obtain ⟨θ, -, hθ⟩ := (W.diagram_iso X Y xs ys hα).1 h
+  rw [hθ i, hθ j, hij]
 
 /-- **Local diagrams with frozen data (`general_64_frozen_local`).** If `prev` in `G(K)` lifts `jl` in `B`
 over `f : G(I) → B` along `s : I ↪o K`, then every bounded list of parameters drawn from `G(I)` (moved by

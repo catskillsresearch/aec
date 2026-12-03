@@ -194,7 +194,6 @@
   ],
   "diagEq_entry_eq": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4108,7 +4107,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:29:43Z",
+ "generated": "2026-12-03T05:30:33Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
