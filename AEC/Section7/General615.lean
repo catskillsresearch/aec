@@ -286,7 +286,8 @@ theorem natDiag_refl {I : Type u} [LinearOrder I] {γ : Type u}
 theorem natDiag_symm {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
     (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
     (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') (h : N.NatDiag t s) : N.NatDiag s t := by
-  sorry
+  intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
+  exact W.diagram_symm _ _ _ _ (h hκ' hκ M' M hM' hM h2 h1 f' f)
 
 theorem natDiag_trans {I I' I'' : Type u} [LinearOrder I] [LinearOrder I'] [LinearOrder I'']
     {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)

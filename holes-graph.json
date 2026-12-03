@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:42:33Z",
+ "updated": "2026-12-03T04:42:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 905,
+ "sorryCount": 68,
+ "doneCount": 906,
  "counts": {
-  "open": 17,
+  "open": 16,
   "blocked": 75,
   "provisional": 3,
-  "done": 905,
+  "done": 906,
   "retired": 0
  },
  "goalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 66,
   "provisional": 3,
-  "done": 94,
+  "done": 95,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,44 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.natDiag_of_along",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_pattern",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_refl",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_reindex",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_trans",
+   "id": "NaturalPresentation.natDiag_symm",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_transfer",
-   "from": "done",
-   "to": "open"
-  },
-  {
-   "id": "general_proposition_6_3",
-   "from": "done",
-   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 2,
+   "T1": 1,
    "T2": 4,
    "T3": 4,
    "T4": 3,
@@ -437,7 +407,7 @@
    "label": "NatDiag symmetric",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "diagram_symm.",
    "path": "main",
@@ -452,7 +422,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2319,8 +2288,7 @@
    "blockers": [
     "NaturalPresentation.natDiag_block",
     "NaturalPresentation.natDiag_pattern",
-    "NaturalPresentation.natDiag_refl",
-    "NaturalPresentation.natDiag_symm"
+    "NaturalPresentation.natDiag_refl"
    ],
    "axioms": [
     "propext",

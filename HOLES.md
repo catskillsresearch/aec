@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T04:42:33Z  
-**`sorry` tokens in `AEC/`:** 69 · 17 open · 75 blocked · 905 done + 3 provisional · 0 retired · 1000 nodes.
+**Updated:** 2026-12-03T04:42:52Z  
+**`sorry` tokens in `AEC/`:** 68 · 16 open · 75 blocked · 906 done + 3 provisional · 0 retired · 1000 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,20 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `NaturalPresentation.natDiag_of_along` | done | blocked |
-| `NaturalPresentation.natDiag_pattern` | open | blocked |
-| `NaturalPresentation.natDiag_refl` | open | blocked |
-| `NaturalPresentation.natDiag_reindex` | done | blocked |
-| `NaturalPresentation.natDiag_trans` | open | done |
-| `NaturalPresentation.natDiag_transfer` | done | open |
-| `general_proposition_6_3` | done | blocked |
+| `NaturalPresentation.natDiag_symm` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `NaturalPresentation.natDiag_block` | goal | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) | `AEC/Section7/General615.lean` |  |
-| `NaturalPresentation.natDiag_symm` | goal | NatDiag symmetric | `AEC/Section7/General615.lean` |  |
 | `NaturalPresentation.natDiag_transfer` | goal | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section7/General615.lean` |  |
 | `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
@@ -61,7 +54,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `NaturalPresentation.natDiag_pattern` | NatDiag depends only on the order pattern (Def 5.2(3), 2387) | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_transfer` |
 | blocked | `NaturalPresentation.natDiag_refl` | NatDiag reflexive | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_transfer` |
 | blocked | `NaturalPresentation.natDiag_reindex` | NatDiag passes to reindexed sublists | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_transfer` |
-| open | `NaturalPresentation.natDiag_symm` | NatDiag symmetric | `AEC/Section7/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_symm` | NatDiag symmetric | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_trans` | NatDiag transitive | `AEC/Section7/General615.lean` |  |
 | open | `NaturalPresentation.natDiag_transfer` | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section7/General615.lean` |  |
 | done | `PlacementRel.compact_placement` | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
@@ -98,7 +91,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step`, `general_lemma_6_5_testing` |
 | blocked | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` | `general_615_realize_in_substrip`, `general_theorem_6_6` |
 | open | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
-| blocked | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_block`, `NaturalPresentation.natDiag_pattern`, `NaturalPresentation.natDiag_refl`, `NaturalPresentation.natDiag_symm` |
+| blocked | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_block`, `NaturalPresentation.natDiag_pattern`, `NaturalPresentation.natDiag_refl` |
 | open | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
 | blocked | `general_65_testing_wellOrdered` | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section7/General615.lean` | `general_lemma_6_4` |
 | blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_presentationData_F`, `general_proposition_6_15` |
@@ -684,7 +677,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `NaturalPresentation.natDiag_pattern` | goal | NatDiag depends only on the order pattern (Def 5.2(3), 2387) | `NaturalPresentation.natDiag_transfer` |
 | blocked | `NaturalPresentation.natDiag_refl` | goal | NatDiag reflexive | `NaturalPresentation.natDiag_transfer` |
 | blocked | `NaturalPresentation.natDiag_reindex` | goal | NatDiag passes to reindexed sublists | `NaturalPresentation.natDiag_transfer` |
-| open | `NaturalPresentation.natDiag_symm` | goal | NatDiag symmetric |  |
+| done | `NaturalPresentation.natDiag_symm` | goal | NatDiag symmetric |  |
 | done | `NaturalPresentation.natDiag_trans` | goal | NatDiag transitive |  |
 | open | `NaturalPresentation.natDiag_transfer` | goal | Natural diagram independent of the admissible presentation used (from N.natural) |  |
 | done | `PlacementRel.compact_placement` | goal | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) |  |
@@ -710,7 +703,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step`, `general_lemma_6_5_testing` |
 | blocked | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists | `general_615_realize_in_substrip`, `general_theorem_6_6` |
 | open | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) |  |
-| blocked | `general_64_wellOrdered` | goal | general Lemma 6.4, well-ordered base | `NaturalPresentation.natDiag_block`, `NaturalPresentation.natDiag_pattern`, `NaturalPresentation.natDiag_refl`, `NaturalPresentation.natDiag_symm` |
+| blocked | `general_64_wellOrdered` | goal | general Lemma 6.4, well-ordered base | `NaturalPresentation.natDiag_block`, `NaturalPresentation.natDiag_pattern`, `NaturalPresentation.natDiag_refl` |
 | open | `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases |  |
 | blocked | `general_65_testing_wellOrdered` | goal | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `general_lemma_6_4` |
 | blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_presentationData_F`, `general_proposition_6_15` |
