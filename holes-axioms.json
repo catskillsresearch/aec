@@ -28,6 +28,7 @@
   ],
   "NaturalPresentation.natDiag_of_along": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -45,6 +46,7 @@
   ],
   "NaturalPresentation.natDiag_reindex": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -56,12 +58,12 @@
   ],
   "NaturalPresentation.natDiag_trans": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "NaturalPresentation.natDiag_transfer": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -345,6 +347,7 @@
   ],
   "general_proposition_6_3": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4041,7 +4044,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:41:29Z",
+ "generated": "2026-12-03T04:42:33Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

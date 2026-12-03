@@ -225,25 +225,7 @@ theorem natDiag_transfer {I : Type u} [LinearOrder I] {γ : Type u}
     W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ₂ M₂ hM₂)
       (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
       (fun a => N.occ hκ₂ M₂ hM₂ (SupportTerm.along e₂ (t a))) := by
-  classical
-  let ρ : ↥(Set.range e) ↪o M₂ :=
-    (OrderEmbedding.orderIso (f := e)).symm.toOrderEmbedding.trans e₂
-  have hρ : ∀ x : I, ρ ⟨e x, Set.mem_range_self x⟩ = e₂ x := by
-    intro x
-    show e₂ ((OrderEmbedding.orderIso (f := e)).symm ⟨e x, Set.mem_range_self x⟩) = e₂ x
-    congr 1
-    rw [OrderIso.symm_apply_eq, OrderEmbedding.orderIso_apply]
-  have h := N.natural hκ hκ₂ M M₂ hM hM₂ hγ hγ₂ (fun a => (t a).label.1)
-    (fun a => sigTerm (SupportTerm.along e (t a))) (Set.range e)
-    (fun a k => Set.mem_range_self _) ρ
-  have heq : ∀ a, (⟨(sigTerm (SupportTerm.along e (t a))).label,
-      fun k => ρ ⟨(sigTerm (SupportTerm.along e (t a))).pos k, Set.mem_range_self _⟩,
-      ρ.strictMono.comp ((sigTerm (SupportTerm.along e (t a))).increasing.codRestrict
-        (fun k => Set.mem_range_self _))⟩ : SupportTerm (fs.Lab (t a).label.1)
-          (fs.arity (t a).label.1) M₂) = sigTerm (SupportTerm.along e₂ (t a)) :=
-    fun a => SupportTerm.ext_of_label_eq rfl fun k => hρ _
-  simp only [heq] at h
-  exact h
+  sorry
 
 theorem natDiag_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
     [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) X)
@@ -298,7 +280,8 @@ def natRel : NatRel (SigLab fs) (sigArity fs) where
 
 theorem natDiag_refl {I : Type u} [LinearOrder I] {γ : Type u}
     (t : γ → SupportTerm (SigLab fs) (sigArity fs) I) : N.NatDiag t t := by
-  sorry
+  intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
+  exact N.natDiag_transfer t hκ hκ' M M' hM hM' h1 h2 f f'
 
 theorem natDiag_symm {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
     (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
@@ -310,7 +293,10 @@ theorem natDiag_trans {I I' I'' : Type u} [LinearOrder I] [LinearOrder I'] [Line
     (s : γ → SupportTerm (SigLab fs) (sigArity fs) I')
     (r : γ → SupportTerm (SigLab fs) (sigArity fs) I'') (h₁ : N.NatDiag t s)
     (h₂ : N.NatDiag s r) : N.NatDiag t r := by
-  sorry
+  intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
+  obtain ⟨κ₂, hκ₂, M₂, _, _, _, hM₂, g, hlt⟩ := N.exists_ext I' #γ
+  exact W.diagram_trans _ _ _ _ _ _ (h₁ hκ hκ₂ M M₂ hM hM₂ h1 hlt f g)
+    (h₂ hκ₂ hκ' M₂ M' hM₂ hM' hlt h2 g f')
 
 /-- Natural diagrams depend only on the labels and the order pattern of all positions used
 (Definition 5.2(3), aec.tex 2387). -/

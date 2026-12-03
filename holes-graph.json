@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:41:29Z",
+ "updated": "2026-12-03T04:42:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
- "doneCount": 908,
+ "sorryCount": 69,
+ "doneCount": 905,
  "counts": {
-  "open": 19,
-  "blocked": 70,
+  "open": 17,
+  "blocked": 75,
   "provisional": 3,
-  "done": 908,
+  "done": 905,
   "retired": 0
  },
  "goalCounts": {
-  "open": 8,
-  "blocked": 61,
+  "open": 6,
+  "blocked": 66,
   "provisional": 3,
-  "done": 97,
+  "done": 94,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,25 +42,55 @@
  ],
  "statusChanges": [
   {
-   "id": "PlacementRel.compact_placement",
+   "id": "NaturalPresentation.natDiag_of_along",
+   "from": "done",
+   "to": "blocked"
+  },
+  {
+   "id": "NaturalPresentation.natDiag_pattern",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "NaturalPresentation.natDiag_refl",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "NaturalPresentation.natDiag_reindex",
+   "from": "done",
+   "to": "blocked"
+  },
+  {
+   "id": "NaturalPresentation.natDiag_trans",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "NaturalPresentation.natDiag_transfer",
+   "from": "done",
+   "to": "open"
+  },
+  {
+   "id": "general_proposition_6_3",
+   "from": "done",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 3,
+   "T1": 2,
    "T2": 4,
-   "T3": 5,
+   "T3": 4,
    "T4": 3,
    "T5": 4
   },
   "blocked": {
-   "T1": 3,
-   "T2": 6,
-   "T3": 19,
+   "T1": 4,
+   "T2": 7,
+   "T3": 21,
    "T4": 29,
-   "T5": 13
+   "T5": 14
   }
  },
  "nodes": [
@@ -226,14 +256,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "NaturalPresentation.natDiag_of_along",
    "label": "NatDiag reflected along order embeddings",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.exists_ext, NaturalPresentation.natDiag_transfer. Extend I to an admissible M2 (exists_ext), apply hypothesis, transfer back (natDiag_transfer).",
    "path": "main",
@@ -248,9 +278,12 @@
     "NaturalPresentation.exists_ext",
     "NaturalPresentation.natDiag_transfer"
    ],
-   "blockers": [],
+   "blockers": [
+    "NaturalPresentation.natDiag_transfer"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -267,16 +300,16 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 4
   },
   {
    "id": "NaturalPresentation.natDiag_pattern",
    "label": "NatDiag depends only on the order pattern (Def 5.2(3), 2387)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Port of sameNaturalDiagram_of_pattern: support order iso, N.natural.",
+   "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.natDiag_transfer. Port of sameNaturalDiagram_of_pattern: support order iso, N.natural.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -288,7 +321,9 @@
    "deps": [
     "NaturalPresentation.natDiag_transfer"
    ],
-   "blockers": [],
+   "blockers": [
+    "NaturalPresentation.natDiag_transfer"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -308,16 +343,16 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "NaturalPresentation.natDiag_refl",
    "label": "NatDiag reflexive",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "natDiag_transfer.",
+   "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.natDiag_transfer. natDiag_transfer.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -329,7 +364,9 @@
    "deps": [
     "NaturalPresentation.natDiag_transfer"
    ],
-   "blockers": [],
+   "blockers": [
+    "NaturalPresentation.natDiag_transfer"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -349,14 +386,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "NaturalPresentation.natDiag_reindex",
    "label": "NatDiag passes to reindexed sublists",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.exists_ext, NaturalPresentation.natDiag_transfer. Evaluate at one level above #gamma (exists_ext), diagEq_comp_map (diagram_iso), transfer (natDiag_transfer).",
    "path": "main",
@@ -371,9 +408,12 @@
     "NaturalPresentation.exists_ext",
     "NaturalPresentation.natDiag_transfer"
    ],
-   "blockers": [],
+   "blockers": [
+    "NaturalPresentation.natDiag_transfer"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -390,7 +430,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 4
   },
   {
    "id": "NaturalPresentation.natDiag_symm",
@@ -429,14 +469,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "NaturalPresentation.natDiag_trans",
    "label": "NatDiag transitive",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "exists_ext for the middle order + diagram_trans.",
    "path": "main",
@@ -453,7 +493,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -477,7 +516,7 @@
    "label": "Natural diagram independent of the admissible presentation used (from N.natural)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "done",
+   "status": "open",
    "blocker": null,
    "detail": "Def 4.4 / Def 5.2(3) (2387): N.natural with U = range e, rho = e2 o e^-1.",
    "path": "main",
@@ -492,6 +531,7 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -874,7 +914,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 46
+   "column": 47
   },
   {
    "id": "claim_11_11",
@@ -917,7 +957,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 48
   },
   {
    "id": "claim_11_12",
@@ -962,7 +1002,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 48
+   "column": 49
   },
   {
    "id": "claim_11_13",
@@ -1007,7 +1047,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 49
+   "column": 50
   },
   {
    "id": "corollary_10_10",
@@ -1051,7 +1091,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 44
   },
   {
    "id": "corollary_14_4",
@@ -1094,7 +1134,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 57
+   "column": 58
   },
   {
    "id": "corollary_6_16",
@@ -1194,7 +1234,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 31
   },
   {
    "id": "exists_split",
@@ -1251,7 +1291,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 37
+   "column": 38
   },
   {
    "id": "fid_106_freelift",
@@ -1283,7 +1323,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 38
+   "column": 39
   },
   {
    "id": "fid_108_clause3",
@@ -1315,7 +1355,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 40
+   "column": 41
   },
   {
    "id": "fid_46_packaging",
@@ -1366,7 +1406,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 30
+   "column": 31
   },
   {
    "id": "fid_52_presentation_clause",
@@ -1486,7 +1526,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22
+   "column": 23
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -1578,7 +1618,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 27
+   "column": 28
   },
   {
    "id": "fid_91_free_products",
@@ -1610,7 +1650,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 28
+   "column": 29
   },
   {
    "id": "fid_93_def91_iterated",
@@ -1642,7 +1682,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 30
+   "column": 31
   },
   {
    "id": "general_54_directed_union",
@@ -1681,7 +1721,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "general_54_padded_arrow",
@@ -1763,7 +1803,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "general_54_padded_object",
@@ -1807,7 +1847,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "general_54_wellOrdered_directed",
@@ -1930,7 +1970,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "general_615_realize_over_S",
@@ -2166,7 +2206,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "general_615_tower_step",
@@ -2211,7 +2251,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "general_64_padded",
@@ -2250,7 +2290,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "general_64_wellOrdered",
@@ -2280,8 +2320,7 @@
     "NaturalPresentation.natDiag_block",
     "NaturalPresentation.natDiag_pattern",
     "NaturalPresentation.natDiag_refl",
-    "NaturalPresentation.natDiag_symm",
-    "NaturalPresentation.natDiag_trans"
+    "NaturalPresentation.natDiag_symm"
    ],
    "axioms": [
     "propext",
@@ -2302,7 +2341,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "general_65_testing_padded",
@@ -2341,7 +2380,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "general_65_testing_wellOrdered",
@@ -2384,7 +2423,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "general_corollary_6_16",
@@ -2430,7 +2469,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "general_lemma_6_17",
@@ -2474,7 +2513,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 13
   },
   {
    "id": "general_lemma_6_4",
@@ -2520,7 +2559,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "general_lemma_6_5",
@@ -2565,7 +2604,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "general_lemma_6_5_testing",
@@ -2590,7 +2629,8 @@
    ],
    "blockers": [
     "general_65_testing_padded",
-    "general_65_testing_wellOrdered"
+    "general_65_testing_wellOrdered",
+    "general_proposition_6_3"
    ],
    "axioms": [
     "propext",
@@ -2611,7 +2651,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 6
   },
   {
    "id": "general_lemma_7_11",
@@ -2655,7 +2695,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 20
   },
   {
    "id": "general_lemma_7_12",
@@ -2699,7 +2739,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 20
+   "column": 21
   },
   {
    "id": "general_lemma_7_2",
@@ -2743,7 +2783,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "general_lemma_7_6",
@@ -2787,7 +2827,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "general_levelClosure",
@@ -2876,7 +2916,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "general_proposition_6_15",
@@ -2924,14 +2964,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "general_proposition_6_3",
    "label": "general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.natDiag_along, NaturalPresentation.natDiag_of_along, NaturalPresentation.natDiag_reindex. Cycle 114: placed-term form (2606) over well-ordered bases (Def 6.2, 2592): exists g monotone, sigma <= g sigma, N.natRel.PlacedTester g; proof from NatRel.exists_placedTester. The actual-tuple statement moved to general_lemma_6_5_testing (2634).",
    "path": "main",
@@ -2944,6 +2984,7 @@
    "holes": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2955,7 +2996,10 @@
     "NaturalPresentation.natDiag_reindex",
     "general_levelClosure"
    ],
-   "blockers": [],
+   "blockers": [
+    "NaturalPresentation.natDiag_of_along",
+    "NaturalPresentation.natDiag_reindex"
+   ],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -2968,7 +3012,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 5
   },
   {
    "id": "general_proposition_7_3",
@@ -3012,7 +3056,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "general_proposition_7_5",
@@ -3056,7 +3100,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "general_proposition_7_8",
@@ -3102,7 +3146,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "general_tail_closed_under",
@@ -3187,7 +3231,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "general_theorem_7_13",
@@ -3231,7 +3275,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 22
   },
   {
    "id": "general_theorem_7_9",
@@ -3277,7 +3321,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "infra_10_product_axioms",
@@ -12449,7 +12493,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 24
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -22905,7 +22949,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 25
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -23027,7 +23071,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21,
+   "column": 22,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23078,7 +23122,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22
+   "column": 23
   },
   {
    "id": "infra_84_layout_arrow",
@@ -23123,7 +23167,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22
+   "column": 23
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -23168,7 +23212,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 24
   },
   {
    "id": "infra_84_layout_chart",
@@ -23210,7 +23254,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 24
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -23307,7 +23351,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 25
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -23346,7 +23390,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 20
+   "column": 21
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -23840,7 +23884,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 25,
+   "column": 26,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23888,7 +23932,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 24
   },
   {
    "id": "infra_84_strip_into_C",
@@ -24243,7 +24287,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 24
   },
   {
    "id": "infra_9_cube_scheme",
@@ -24599,7 +24643,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 36
   },
   {
    "id": "lemma_10_4",
@@ -24644,7 +24688,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 38
   },
   {
    "id": "lemma_10_8",
@@ -24693,7 +24737,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 42
   },
   {
    "id": "lemma_11_2",
@@ -24815,7 +24859,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 52
+   "column": 53
   },
   {
    "id": "lemma_12_5",
@@ -24860,7 +24904,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 53
+   "column": 54
   },
   {
    "id": "lemma_12_6",
@@ -24905,7 +24949,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 54
+   "column": 55
   },
   {
    "id": "lemma_13_2",
@@ -25032,7 +25076,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 55
+   "column": 56
   },
   {
    "id": "lemma_2_1",
@@ -25975,7 +26019,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 25
   },
   {
    "id": "lemma_8_3",
@@ -26024,7 +26068,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 26
   },
   {
    "id": "lemma_8_4",
@@ -26071,7 +26115,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 27
   },
   {
    "id": "lemma_8_5",
@@ -26119,7 +26163,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 28
   },
   {
    "id": "lemma_9_5",
@@ -26189,7 +26233,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 34
   },
   {
    "id": "proposition_10_2",
@@ -26234,7 +26278,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 37
   },
   {
    "id": "proposition_10_6",
@@ -26283,7 +26327,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 40
   },
   {
    "id": "proposition_10_7",
@@ -26328,7 +26372,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 41
   },
   {
    "id": "proposition_11_6",
@@ -26376,7 +26420,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 45
   },
   {
    "id": "proposition_11_7",
@@ -26421,7 +26465,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 46
   },
   {
    "id": "proposition_13_1",
@@ -27044,7 +27088,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 30
   },
   {
    "id": "splitRealize_map",
@@ -27144,7 +27188,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 39
   },
   {
    "id": "theorem_10_9",
@@ -27189,7 +27233,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 43
   },
   {
    "id": "theorem_11_9",
@@ -27235,7 +27279,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 50
+   "column": 51
   },
   {
    "id": "theorem_12_2",
@@ -27280,7 +27324,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 51
+   "column": 52
   },
   {
    "id": "theorem_13_5",
@@ -27352,7 +27396,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 56
+   "column": 57
   },
   {
    "id": "theorem_14_5",
@@ -27395,7 +27439,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 58
+   "column": 59
   },
   {
    "id": "theorem_1_2",
@@ -27439,7 +27483,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 59
+   "column": 60
   },
   {
    "id": "theorem_1_3",
@@ -27482,7 +27526,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 59
+   "column": 60
   },
   {
    "id": "theorem_2_6",
@@ -27769,7 +27813,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 29
   },
   {
    "id": "theorem_9_3",
@@ -27820,7 +27864,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 32
   },
   {
    "id": "theorem_9_6",
@@ -27866,7 +27910,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 33
   },
   {
    "id": "theorem_9_8",
@@ -27911,7 +27955,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 35
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -34989,11 +35033,7 @@
   }
  ],
  "frontier": [
-  "NaturalPresentation.natDiag_block",
-  "NaturalPresentation.natDiag_pattern",
-  "NaturalPresentation.natDiag_refl",
-  "NaturalPresentation.natDiag_symm",
-  "NaturalPresentation.natDiag_trans"
+  "NaturalPresentation.natDiag_transfer"
  ],
- "columnCount": 59
+ "columnCount": 60
 }
