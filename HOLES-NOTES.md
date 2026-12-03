@@ -1621,3 +1621,13 @@ proposed field `adm_padded : ∀ J [LinearOrder J], IsPadded J → Adm J` (trivi
 needs a well-ordered base (slot lengths are ordinals). Lean `TestingBoundAt` quantifies over every admissible
 (padded, not necessarily well-ordered) base I. The paper's 6.15 proof applies the test over A = G(J) with J
 padded; the Lean statement must say which base the testing bound is over.
+
+## Cycle 114 — decisions (a) and (b) (Dec 2, 2026)
+
+(a) `NaturalPresentation.adm_padded : ∀ J, IsPadded J → Adm J` added. Paper hypothesis on G: aec.tex 2761
+"the diagrams of its term lists are natural, including in the order enlargements and padded orders used";
+aec.tex 4814 "Diagrams on any particular set-sized query can be evaluated in a sufficiently large eligible
+padded presentation, as in Proposition 4.8." Trivial for F (`Adm = IsPadded`).
+(b) Prop 6.3 restricted to well-ordered bases (Def 6.2, 2592: "finitely many well-ordered segments"), in the
+placed-term form (2606), from `NatRel.exists_placedTester`. The actual-tuple statement `TestingBoundAt` moves
+to Lemma 6.5's last sentence (2634).

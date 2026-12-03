@@ -4,6 +4,8 @@ public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section6.FreshStripAbstract
 public import AEC.Section5.PresentationClause
+public import AEC.Section5.PaddedOrder
+public import AEC.Section7.GeneralPlacedTesting
 
 @[expose] public section
 
@@ -86,10 +88,16 @@ C at level µ; order embeddings give C-arrows; and the diagrams of its term list
 pattern of all positions used, including in comparisons between eligible levels." A permitted layout is "a
 natural layout covered by Proposition 6.3" (aec.tex 4818), and Proposition 6.3's bound "is independent of the
 eligible level" (aec.tex 2606), so `G` is one presentation at every eligible level, with arrows and naturality
-also between levels, exactly as `F` in `HasTermPresentations`. `atLevel` is its restriction to one level. -/
+also between levels, exactly as `F` in `HasTermPresentations`. `atLevel` is its restriction to one level.
+
+`adm_padded`: padded orders are among the orders used. Paper, Proposition 6.15 (aec.tex 2761): "the diagrams
+of its term lists are natural, including in the order enlargements and padded orders used"; Lemma 12.5 proof
+(aec.tex 4814), as in Proposition 4.8: "Diagrams on any particular set-sized query can be evaluated in a
+sufficiently large eligible padded presentation". For `F` (`Adm = IsPadded`) it is trivial. -/
 structure NaturalPresentation (W : WorkingScheme K S) (fs : W.template.FiniteSupport)
     (Adm : ∀ (J : Type u) [LinearOrder J], Prop) where
   adm_mono : ∀ (I J : Type u) [LinearOrder I] [LinearOrder J], Adm I → (I ↪o J) → #J = #I → Adm J
+  adm_padded : ∀ (J : Type u) [LinearOrder J], IsPadded J → Adm J
   pres : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
     [Fact (Adm I)], #I = μ → W.Object μ hμ
   e : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]

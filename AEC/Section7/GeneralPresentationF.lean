@@ -311,6 +311,7 @@ theorem general_presentationData_F (W : WorkingScheme K S) (hW : IsWorkingPackag
       [Fact (IsPadded I)] (hI : #I = μ) => Classical.choice (hA hμ I hI)
   refine ⟨P.fs, ⟨{
     adm_mono := fun I J _ _ hI f h => isPadded_of_embedding hI f h
+    adm_padded := fun _ _ h => h
     pres := fun hμ I _ _ _ hI => (A hμ I hI).X
     e := fun hμ I _ _ _ hI v => (A hμ I hI).e v
     e_edge := fun hμ I _ _ _ hI _ _ h x => (A hμ I hI).e_edge h x
