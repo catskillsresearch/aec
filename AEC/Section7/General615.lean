@@ -914,7 +914,11 @@ theorem NaturalPresentation.exists_termRep (N : NaturalPresentation W fs Adm) {�
     (hκ : κ ∈ W.eligible) (M : Type u) [LinearOrder M] [Nonempty M] [Fact (Adm M)] (hM : #M = κ)
     (o : Occurrence K S (W.asSystem hκ (N.pres hκ M hM))) :
     ∃ t : SupportTerm (SigLab fs) (sigArity fs) M, N.occ hκ M hM t = o := by
-  sorry
+  obtain ⟨t, ht⟩ := fs.realize_surjective (I := M) o.1 ((N.e hκ M hM o.1).symm o.2)
+  refine ⟨⟨⟨o.1, t.label⟩, t.pos, t.increasing⟩, Sigma.ext rfl (heq_of_eq ?_)⟩
+  show N.e hκ M hM o.1 (fs.realize o.1 t) = o.2
+  rw [ht]
+  exact (N.e hκ M hM o.1).apply_symm_apply _
 
 /-- **An admissible enlargement of size `μ` carrying a bounded placement**: the old positions together with
 the supports of a bounded list of terms form an order of size `μ` containing `I`, admissible by

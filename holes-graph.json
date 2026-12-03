@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:59:32Z",
+ "updated": "2026-12-03T04:59:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 68,
- "doneCount": 917,
+ "sorryCount": 67,
+ "doneCount": 918,
  "counts": {
-  "open": 17,
+  "open": 16,
   "blocked": 70,
   "provisional": 3,
-  "done": 917,
+  "done": 918,
   "retired": 0
  },
  "goalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 61,
   "provisional": 3,
-  "done": 106,
+  "done": 107,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.natDiag_of_diagramEq",
+   "id": "NaturalPresentation.exists_termRep",
    "from": "open",
    "to": "done"
   }
@@ -50,7 +50,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 5,
+   "T2": 4,
    "T3": 5,
    "T4": 3,
    "T5": 3
@@ -195,7 +195,7 @@
    "label": "Every occurrence of N(M) is a realized term (Def 5.2(2), realize_surjective)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "e.symm + fs.realize_surjective; tag the label with its vertex.",
    "path": "main",
@@ -210,7 +210,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2562,7 +2561,6 @@
    ],
    "blockers": [
     "NaturalPresentation.exists_adm_hull",
-    "NaturalPresentation.exists_termRep",
     "general_64_local"
    ],
    "axioms": [
@@ -35342,7 +35340,6 @@
  ],
  "frontier": [
   "NaturalPresentation.exists_adm_hull",
-  "NaturalPresentation.exists_termRep",
   "general_64_local"
  ],
  "columnCount": 59
