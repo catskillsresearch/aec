@@ -423,8 +423,8 @@ theorem natDiag_block {I : Type u} [LinearOrder I] {α β : Type u}
     (ht : ∀ a k, (t a).pos k ∉ Rg.second) (hs : ∀ b k, (s b).pos k ∉ Rg.first) :
     N.NatDiag (Sum.elim t s)
       (Sum.elim (fun a => Rg.interchange.move (t a) (Or.inl (ht a)))
-        (fun b => Rg.interchange.move (s b) (Or.inr (hs b)))) := by
-  sorry
+        (fun b => Rg.interchange.move (s b) (Or.inr (hs b)))) :=
+  N.natDiag_of_repeatsAlong t s _ _ (Rg.interchange.repeatsAlong t s ht hs _)
 
 /-- The natural diagram relation of `N` with the properties used by compact placement. -/
 def placementRel : PlacementRel (SigLab fs) (sigArity fs) where
