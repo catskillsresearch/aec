@@ -2124,10 +2124,10 @@
   }
  },
  "general_64_wellOrdered": {
-  "score": 65,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Saturation for local placements, term representations of parameters, NatDiag/DiagramEq bridge.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Assembly: term representatives (exists_termRep), host objects moved to G(I) by structural isos, compact_placement for N.placementRel with local placements from general_64_local, adm hull, NatDiag evaluated in G(J') and G(I).",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -2176,6 +2176,54 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "Port of sameNaturalDiagram_of_repeatsAlong: divider tuples as <= chi parameters, param_count on branch tuples, divider between branches, natDiag_transfer.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_of_diagramEq": {
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "natDiag_transfer on both sides.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.exists_termRep": {
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "e.symm + fs.realize_surjective; tag the label with its vertex.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.exists_adm_hull": {
+  "score": 35,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Subtype of P.J: range of P.f union the supports of z; size mu; Adm by adm_mono.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_64_local": {
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "diagram_preserved for p, general_615_saturated_in_object, diagEq_sumComm.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

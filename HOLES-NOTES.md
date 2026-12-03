@@ -1676,3 +1676,17 @@ level are isomorphic"). Stubs:
   realize_surjective);
 - natDiag_of_repeatsAlong: the orbit argument of 1826 (port of sameNaturalDiagram_of_repeatsAlong);
 - natDiag_block: assembly with the generic BlockRegions.interchange.repeatsAlong.
+
+## Cycle 117 — general_64_wellOrdered decomposition (Dec 2, 2026)
+
+Lemma 4.6 for N is done (Cycle 116 route), so N.placementRel is sorry-free. 6.4 over a well-ordered I follows
+the paper (2625): "Suppose that coherent diagrams for (v, X) are prescribed for every X ⊆ P of size at most
+χ, and that each individual prescription has a placement. ... one order enlargement realizes all these
+prescriptions simultaneously." In Lean, A is the occurrences of G(I), each named by a term over I
+(exists_termRep). The prescription q p is the host tuple (d p, f p) moved to G(I) by a structural iso (all
+objects at a level are isomorphic, 2112) and named by terms over I. Coherence is moved the same way and
+becomes NatDiag (natDiag_of_diagramEq). Each individual prescription has a placement by saturation in G(I)
+(general_64_local, 3640). compact_placement gives one placement P. Its support hull is an admissible J' of
+size μ (exists_adm_hull, adm_mono). Evaluating NatDiag in G(J') and G(I) gives the conclusion. Moved
+diagEq_sumComm, general_615_saturated_in_object, diagEq_comp_map and PresentationData.pushOcc_term above
+6.4 (no statement changes).
