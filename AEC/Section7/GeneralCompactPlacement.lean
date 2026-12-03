@@ -292,7 +292,110 @@ theorem padded_compact_placement {L : Type u} [LinearOrder L]
       ∀ {β : Type u} (hβ : #β ≤ κ) (p : β → A),
         N.R (P.joint (fun b => rep (p b)))
           (q (hβ.trans (infra_69_pad_recursion_ge_start σ b κ _)) p) := by
-  sorry
+  classical
+  have hκγ : κ ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord) := infra_69_pad_recursion_ge_start σ b κ _
+  have hrestr : ∀ (P : Placement lab arity I α) {β β' : Type u} (hβ : #β ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord))
+      (hβ' : #β' ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord)) (p : β → A) (ι : β' → β),
+      N.R (P.joint (fun b => rep (p b))) (q hβ p) →
+      N.R (P.joint (fun b => rep (p (ι b)))) (q hβ' (fun b => p (ι b))) := by
+    intro P β β' hβ hβ' p ι h
+    have h1 := N.reindex _ _ (Sum.map id ι) h
+    have heq : (fun c => P.joint (fun b => rep (p b)) (Sum.map id ι c)) =
+        P.joint (fun b => rep (p (ι b))) := by
+      funext c
+      rcases c with a | b <;> rfl
+    rw [heq] at h1
+    exact N.trans _ _ _ h1 (hcoh hβ hβ' p ι)
+  by_contra hno
+  push Not at hno
+  have hbad : ∀ P : Placement lab arity I α, ∃ Y : Set A, ∃ hY : #Y ≤ κ,
+      ¬N.R (P.joint (fun b : ↥Y => rep b.1)) (q (hY.trans hκγ) (Subtype.val : ↥Y → A)) := by
+    intro P
+    obtain ⟨β, hβ, p, hfail⟩ := hno P
+    refine ⟨Set.range p, mk_range_le.trans hβ, fun hsol => hfail ?_⟩
+    exact hrestr P ((mk_range_le.trans hβ).trans hκγ) (hβ.trans hκγ) Subtype.val
+      (Set.rangeFactorization p) hsol
+  choose bad hbadcard hbadfail using hbad
+  let G : Set A → Set A := fun X =>
+    X ∪ ⋃ k : infra_69_pad_downsetCode lab α (paramSupport rep X),
+      if h : ∃ P : Placement lab arity I α,
+          P.downSetCode (paramSupport rep X) = k ∧ P.NoEvent (paramSupport rep X) Set.univ
+        then bad (Classical.choose h) else ∅
+  have hGsub : ∀ X, X ⊆ G X := fun X => Set.subset_union_left
+  have hGbound : ∀ (i : Below (Order.succ σ)) (X : Set A),
+      #X ≤ infra_69_pad_recursion σ b κ (i : Ordinal) →
+      #(G X) ≤ (2 : Cardinal.{u}) ^ infra_69_pad_recursion σ b κ (i : Ordinal) := by
+    intro i X hX
+    set δ : Cardinal.{u} := infra_69_pad_recursion σ b κ (i : Ordinal)
+    have hδκ : κ ≤ δ := infra_69_pad_recursion_ge_start σ b κ _
+    have hδσ : σ ≤ δ := hσκ.trans hδκ
+    have hδinf : aleph0 ≤ δ := hσinf.trans hδσ
+    have hS : #(paramSupport rep X) ≤ δ := mk_paramSupport_le rep hδinf hX
+    have hcode : #(infra_69_pad_downsetCode lab α (paramSupport rep X)) ≤ (2 : Cardinal.{u}) ^ δ := by
+      refine (infra_69_pad_count hσinf (hσinf.trans hσκ) hσ hlab (paramSupport rep X)).trans ?_
+      exact power_le_power_left two_ne_zero (add_le_of_le hδinf (add_le_of_le hδinf hS hδσ) hδκ)
+    have h2inf : aleph0 ≤ (2 : Cardinal.{u}) ^ δ :=
+      le_of_lt ((cantor aleph0).trans_le (power_le_power_left two_ne_zero hδinf))
+    refine (mk_union_le _ _).trans (add_le_of_le h2inf (hX.trans (le_of_lt (cantor δ))) ?_)
+    have hself : (2 : Cardinal.{u}) ^ δ * δ = (2 : Cardinal.{u}) ^ δ :=
+      mul_eq_left h2inf (le_of_lt (cantor δ)) (ne_of_gt (aleph0_pos.trans_le hδinf))
+    refine (mk_iUnion_le _).trans ((mul_le_mul' hcode (ciSup_le' fun _ => ?_)).trans hself.le)
+    split_ifs with h
+    · exact (hbadcard _).trans hδκ
+    · simp
+  obtain ⟨hXcard, hUnion⟩ := infra_69_pad_stage_card hσinf hσκ hb hbκ G hGbound
+  let X : Below (Order.succ σ) → Set A := stageSet G
+  have hXs : #(⋃ i, G (X i)) ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord) := hUnion
+  obtain ⟨Ps, hPs⟩ := hloc hXs (Subtype.val : ↥(⋃ i, G (X i)) → A)
+  have hGspec : ∀ (P₀ : Placement lab arity I α) (X0 : Set A),
+      ∃ P' : Placement lab arity I α, SameProfile (paramSupport rep X0) P₀ P' ∧
+        P'.NoEvent (paramSupport rep X0) Set.univ ∧ bad P' ⊆ G X0 := by
+    intro P₀ X0
+    obtain ⟨P₁, hprof, hne⟩ := exists_inert_continuation P₀ (paramSupport rep X0)
+    have hex : ∃ P : Placement lab arity I α,
+        P.downSetCode (paramSupport rep X0) = P₁.downSetCode (paramSupport rep X0) ∧
+          P.NoEvent (paramSupport rep X0) Set.univ := ⟨P₁, rfl, hne⟩
+    refine ⟨Classical.choose hex,
+      hprof.trans (infra_69_pad_downset (Classical.choose_spec hex).1).symm,
+      (Classical.choose_spec hex).2, fun y hy => ?_⟩
+    refine Or.inr (Set.mem_iUnion.mpr ⟨P₁.downSetCode (paramSupport rep X0), ?_⟩)
+    rw [dite_eq_left hex]
+    exact hy
+  have hevent : ∀ i, ¬Ps.NoEvent (paramSupport rep (X i)) (paramSupport rep (G (X i))) := by
+    intro i hNE
+    obtain ⟨P', hprof, hP'ne, hbadsub⟩ := hGspec Ps (X i)
+    have hsubs : G (X i) ⊆ ⋃ i, G (X i) := Set.subset_iUnion (fun i => G (X i)) i
+    have hGc : #(G (X i)) ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord) := by
+      have hlt : Order.succ (i : Ordinal) ≤ (Order.succ σ).ord :=
+        ((Cardinal.isSuccLimit_ord (hσinf.trans (Order.le_succ σ))).succ_lt
+          (Ordinal.ToType.toOrd i).2).le
+      exact (hGbound i _ (hXcard i)).trans ((infra_69_pad_recursion_two_le σ b κ (i : Ordinal)).trans
+        (infra_69_pad_recursion_mono σ b κ hlt))
+    have h1 : N.R (Ps.joint (fun b : ↥(G (X i)) => rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      hrestr Ps hXs hGc Subtype.val (Set.inclusion hsubs) hPs
+    have h2 : N.R (Ps.joint (fun x : ↥(G (X i)) => rep x.1))
+        (P'.joint (fun x : ↥(G (X i)) => rep x.1)) :=
+      N.noEvent Ps P' (paramSupport_mono rep (hGsub (X i))) hprof hNE
+        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport rep x.2)
+    have h3 : N.R (P'.joint (fun b : ↥(G (X i)) => rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      N.trans _ _ _ (N.symm _ _ h2) h1
+    exact hbadfail P' (hrestr P' hGc ((hbadcard P').trans hκγ) Subtype.val (Set.inclusion hbadsub) h3)
+  choose ev hev using fun i => Ps.exists_event_of_not_noEvent (hevent i)
+  have hlater : ∀ i j, i < j → ev i ≠ ev j := by
+    intro i j hij heq
+    have hj := hev j
+    rw [← heq] at hj
+    exact (hev i).not_later (paramSupport_mono rep (step_subset_stageSet G hij)) hj
+  have hinj : Function.Injective ev := by
+    intro i j hij
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hlt
+    · exact hlater i j hlt hij
+    · exact hlater j i hlt hij.symm
+  have hΘ : #(Below (Order.succ σ)) = Order.succ σ := mk_ord_toType _
+  have hle : Order.succ σ ≤ σ :=
+    hΘ.symm.le.trans ((mk_le_of_injective hinj).trans (mk_eventCode_le hσinf hσ))
+  exact absurd hle (not_le.mpr (Order.lt_succ σ))
 
 end Compact
 

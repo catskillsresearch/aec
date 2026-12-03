@@ -112,7 +112,6 @@
   ],
   "PlacementRel.padded_compact_placement": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4078,7 +4077,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:18:24Z",
+ "generated": "2026-12-03T05:19:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
