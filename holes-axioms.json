@@ -100,7 +100,6 @@
   ],
   "general_615_realize_over_S": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3896,7 +3895,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T01:55:46Z",
+ "generated": "2026-12-03T01:59:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

@@ -1800,10 +1800,10 @@
   }
  },
  "general_615_realize_over_S": {
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium",
-  "reason": "Index the list of all terms over S (bounded), apply in-object saturation in G(S u V), push along the presentation arrow, restrict to the requested sublist.",
+  "score": 38,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Done: in-object saturation in G(S u V) over the bounded list of all terms on S, then diagram_iso-based reindexing (diagEq_comp_map) to any requested family.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
