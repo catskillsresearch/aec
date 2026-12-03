@@ -1585,3 +1585,13 @@ linear order, arrows only for i ≤ j (identity, composition), "union has total 
 occurrences representing all occurrences up to the chain maps, the union covered by the inclusions, and the
 upper-bound clause for cocones (i ≤ j). Re-proved: single-model (`exists_directed_union_cover`, Lemma 2.1 direct
 limit), named transfer, emptied scheme. `SystemArrow.ext` moved to Section5/SystemArrow.lean.
+
+## Cycle 112 — eligible levels are infinite (Convention 5.1)
+aec.tex 2088, Convention 5.1: "An eligible level is an infinite cardinal belonging to the class of cardinals on which
+the particular construction under consideration has been established." `WorkingScheme` lacked this; added field
+`eligible_infinite : ∀ μ ∈ eligible, ℵ₀ ≤ μ`. Instances: single-model (`aleph0_le`), named (`hinf`), emptied (new
+hypothesis; Audit counterexample now uses `{μ | ℵ₀ ≤ μ}`). This removes the finite-µ case split from padded_object.
+Board edges (owner item 1): `general_proposition_6_3` is stated for an arbitrary `NaturalPresentation N` (any `Adm`), so
+its Lean proof can only use N's own presentations (and `adm_mono` for same-size enlargements such as order amalgams);
+Lemma 5.4 is about F and cannot be invoked for a general N. No edge from the general_54 stubs to 6.3 is added; Lemma
+5.4 enters only through `general_presentationData_F` (G = F for Cor 6.16).

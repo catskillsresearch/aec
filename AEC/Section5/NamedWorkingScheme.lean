@@ -445,6 +445,7 @@ noncomputable def namedWorkingScheme
     WorkingScheme K S where
   eligible := T
   eligible_unbounded := hT.2.1
+  eligible_infinite := hinf
   Object := fun μ hμ => NamedObject W X0 c μ (EligibleSubclass.mem_source hT hμ)
   asSystem := fun {μ} hμ X => X.system
   vertex_card := fun {μ} hμ X v =>

@@ -590,6 +590,7 @@ strong maps. Structural isomorphisms: the bijective ones. Diagrams: `D.same`. -/
 noncomputable def scheme : WorkingScheme K oneVertexShape where
   eligible := P.eligible
   eligible_unbounded := P.exists_ge
+  eligible_infinite := fun _ h => aleph0_le h
   Object := fun μ _ => SMObject K μ
   asSystem := fun _ X => X.system
   vertex_card := fun _ X _ => X.card

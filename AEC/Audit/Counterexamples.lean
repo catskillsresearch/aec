@@ -390,8 +390,9 @@ theorem claim_11_13_false :
             FactorsThrough g f h ∧ ∀ i, h.onVertex (label i) (b i) = c i  := by
   intro H
   obtain ⟨T, hT, hmain⟩ := H tinyAEC.{u} (SystemShape.discrete PUnit.{u + 1})
-    (WorkingScheme.emptied emptyTemplate Set.univ (fun κ => ⟨κ, le_rfl, trivial⟩))
-    (WorkingScheme.emptied_isWorkingPackageCore _ _ _) (n := 0) (L := L0)
+    (WorkingScheme.emptied emptyTemplate {μ | ℵ₀ ≤ μ}
+      (fun κ => ⟨max κ ℵ₀, le_max_left _ _, show ℵ₀ ≤ max κ ℵ₀ from le_max_right _ _⟩) (fun _ h => h))
+    (WorkingScheme.emptied_isWorkingPackageCore _ _ _ _) (n := 0) (L := L0)
   obtain ⟨μ, hμ1, hμT⟩ := hT.2 1
   have hι : #PEmpty.{u + 1} < μ := by
     rw [Cardinal.mk_eq_zero]

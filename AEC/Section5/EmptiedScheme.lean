@@ -26,9 +26,10 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- A scheme with no objects at the levels `E`, carrying the template `F`. -/
 def WorkingScheme.emptied (F : TermTemplate K S) (E : Set Cardinal.{u})
-    (hE : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ E) : WorkingScheme K S where
+    (hE : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ E) (hEinf : ∀ μ ∈ E, ℵ₀ ≤ μ) : WorkingScheme K S where
   eligible := E
   eligible_unbounded := hE
+  eligible_infinite := hEinf
   Object _ _ := PEmpty.{u + 1}
   asSystem _ X := X.elim
   vertex_card _ X := X.elim
@@ -56,8 +57,8 @@ def WorkingScheme.emptied (F : TermTemplate K S) (E : Set Cardinal.{u})
 /-- The emptied scheme vacuously satisfies every working-package clause except the
 presentation clause of Definition 5.2(2) (which needs objects `F(I)`). -/
 theorem WorkingScheme.emptied_isWorkingPackageCore (F : TermTemplate K S) (E : Set Cardinal.{u})
-    (hE : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ E) :
-    IsWorkingPackageCore (WorkingScheme.emptied F E hE) :=
+    (hE : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ E) (hEinf : ∀ μ ∈ E, ℵ₀ ≤ μ) :
+    IsWorkingPackageCore (WorkingScheme.emptied F E hE hEinf) :=
   ⟨⟨fun _ _ _ _ obj => (obj (Classical.arbitrary _)).elim⟩,
     ⟨fun _ _ X => X.elim⟩, ⟨fun X => X.elim⟩, ⟨fun X => X.elim⟩⟩
 

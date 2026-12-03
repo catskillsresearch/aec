@@ -27,6 +27,8 @@ requires that the arrow preserve the fixed names. -/
 structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) where
   eligible : Set Cardinal.{u}
   eligible_unbounded : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ eligible
+  /-- Convention 5.1 (aec.tex 2088): "An eligible level is an infinite cardinal". -/
+  eligible_infinite : ∀ μ ∈ eligible, ℵ₀ ≤ μ
   Object : ∀ μ : Cardinal.{u}, μ ∈ eligible → Type u
   asSystem : ∀ {μ} (h : μ ∈ eligible), Object μ h → SystemObject K S
   vertex_card : ∀ {μ} (h : μ ∈ eligible) (X : Object μ h) (v : S.Vertex),
