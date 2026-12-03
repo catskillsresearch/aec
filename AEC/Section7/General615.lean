@@ -186,12 +186,33 @@ def NatDiag {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
         (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
         (fun a => N.occ hκ' M' hM' (SupportTerm.along e' (s a)))
 
+include N in
 /-- **Admissible extensions exist** (`adm_padded`; Lemma 5.4 proof, aec.tex 2164: "Append a well-order of
 sufficiently large eligible cardinality to make the amalgam padded"). -/
 theorem exists_ext (I : Type u) [LinearOrder I] (κ₀ : Cardinal.{u}) :
     ∃ (κ : Cardinal.{u}) (hκ : κ ∈ W.eligible) (M : Type u) (_ : LinearOrder M) (_ : Nonempty M)
       (_ : Fact (Adm M)) (hM : #M = κ) (e : I ↪o M), κ₀ < κ := by
-  sorry
+  classical
+  obtain ⟨κ, hκ, hκel⟩ := W.eligible_unbounded (max (max #I ℵ₀) (Order.succ κ₀))
+  have hinf : ℵ₀ ≤ κ := ((le_max_right _ _).trans (le_max_left _ _)).trans hκ
+  have hIκ : #I ≤ κ := ((le_max_left _ _).trans (le_max_left _ _)).trans hκ
+  haveI : Nonempty κ.ord.ToType := Cardinal.mk_ne_zero_iff.mp (by
+    rw [Cardinal.mk_ord_toType]; exact (aleph0_pos.trans_le hinf).ne')
+  let M : Type u := I ⊕ₗ κ.ord.ToType
+  haveI : Nonempty M := ⟨toLex (Sum.inr (Classical.arbitrary _))⟩
+  have hM : #M = κ := by
+    change #(I ⊕ κ.ord.ToType) = κ
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mk_ord_toType]
+    exact Cardinal.add_eq_right hinf hIκ
+  let inr : κ.ord.ToType ↪o M := OrderEmbedding.ofStrictMono (fun x => toLex (Sum.inr x))
+    (fun _ _ h => Sum.Lex.inr_lt_inr_iff.mpr h)
+  let inl : I ↪o M := OrderEmbedding.ofStrictMono (fun x => toLex (Sum.inl x))
+    (fun _ _ h => Sum.Lex.inl_lt_inl_iff.mpr h)
+  have hpad : IsPadded M := ⟨⟨inr '' Set.univ, by
+      rw [Cardinal.mk_image_eq inr.injective, Cardinal.mk_univ, Cardinal.mk_ord_toType, hM],
+    wellFounded_image_orderEmbed inr (subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt))⟩⟩
+  exact ⟨κ, hκel, M, inferInstance, inferInstance, ⟨N.adm_padded M hpad⟩, hM, inl,
+    (Order.lt_succ κ₀).trans_le ((le_max_right _ _).trans hκ)⟩
 
 /-- **Independence of the presentation used** (Definition 4.4, from `N.natural`): a list of terms over `I`
 has the same diagram in any two admissible presentations into which `I` embeds. -/

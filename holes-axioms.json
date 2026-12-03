@@ -12,7 +12,6 @@
   ],
   "NaturalPresentation.exists_ext": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3985,7 +3984,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:27:12Z",
+ "generated": "2026-12-03T04:29:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

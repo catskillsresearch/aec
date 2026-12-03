@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:27:12Z",
+ "updated": "2026-12-03T04:29:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 898,
+ "sorryCount": 68,
+ "doneCount": 899,
  "counts": {
-  "open": 17,
+  "open": 16,
   "blocked": 71,
   "provisional": 3,
-  "done": 898,
+  "done": 899,
   "retired": 0
  },
  "goalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 62,
   "provisional": 3,
-  "done": 87,
+  "done": 88,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,35 +42,15 @@
  ],
  "statusChanges": [
   {
-   "id": "general_proposition_6_3",
+   "id": "NaturalPresentation.exists_ext",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_of_along",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_reindex",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "general_65_testing_wellOrdered",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "general_lemma_6_5_testing",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 2,
-   "T2": 5,
+   "T2": 4,
    "T3": 4,
    "T4": 3,
    "T5": 3
@@ -138,7 +118,7 @@
    "label": "Admissible extension of any order (adm_padded: append a well-order of eligible size)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 5.4 proof (2164) 'Append a well-order of sufficiently large eligible cardinality to make the amalgam padded'; adm_padded (2761, 4814).",
    "path": "main",
@@ -153,7 +133,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -232,7 +211,6 @@
     "NaturalPresentation.natDiag_transfer"
    ],
    "blockers": [
-    "NaturalPresentation.exists_ext",
     "NaturalPresentation.natDiag_transfer"
    ],
    "axioms": [
@@ -277,7 +255,6 @@
     "NaturalPresentation.natDiag_transfer"
    ],
    "blockers": [
-    "NaturalPresentation.exists_ext",
     "NaturalPresentation.natDiag_transfer"
    ],
    "axioms": [
@@ -1931,7 +1908,7 @@
    "file": "AEC/Section7/General615.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_lemma_6_4. aec.tex 2634. Proof: chi = 2^(g sigma + sigma + b + |c|); 6.4 lifts d0,d1 to z0,z1; agreement on <= g sigma passes to z; PlacedTester gives all queries; back to d.",
+   "detail": "aec.tex 2634. Proof: chi = 2^(g sigma + sigma + b + |c|); 6.4 lifts d0,d1 to z0,z1; agreement on <= g sigma passes to z; PlacedTester gives all queries; back to d.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2150,7 +2127,7 @@
    "file": "AEC/Section7/General615.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_65_testing_padded, general_65_testing_wellOrdered, general_proposition_6_3. aec.tex 2634. Assembled from general_proposition_6_3, general_65_testing_wellOrdered, general_65_testing_padded.",
+   "detail": "aec.tex 2634. Assembled from general_proposition_6_3, general_65_testing_wellOrdered, general_65_testing_padded.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -34501,7 +34478,6 @@
   }
  ],
  "frontier": [
-  "NaturalPresentation.exists_ext",
   "NaturalPresentation.natDiag_transfer"
  ],
  "columnCount": 58
