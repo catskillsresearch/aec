@@ -327,7 +327,49 @@ theorem natDiag_pattern {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I�
       (hk' : k < sigArity fs (t' c).label) (hl' : l < sigArity fs (t' d).label),
       (t c).pos ⟨k, hk⟩ < (t d).pos ⟨l, hl⟩ ↔ (t' c).pos ⟨k, hk'⟩ < (t' d).pos ⟨l, hl'⟩) :
     N.NatDiag t t' := by
-  sorry
+  classical
+  have hex : ∀ x : ↥(tupleSupport t), ∃ c, ∃ k : Fin (sigArity fs (t c).label),
+      (t c).pos k = x.1 := by
+    rintro ⟨x, hx⟩
+    obtain ⟨c, k, hk⟩ := Set.mem_iUnion.mp hx
+    exact ⟨c, k, hk⟩
+  choose cc kk hck using hex
+  let g₀ : ↥(tupleSupport t) → I₂ := fun x =>
+    (t' (cc x)).pos (Fin.cast (congrArg (sigArity fs) (hlab (cc x))) (kk x))
+  have hg₀ : StrictMono g₀ := by
+    intro x y hxy
+    have h : (t (cc x)).pos (kk x) < (t (cc y)).pos (kk y) := by
+      rw [hck x, hck y]; exact hxy
+    exact (hpat (cc x) (cc y) (kk x) (kk y) (kk x).isLt (kk y).isLt
+      (by rw [← hlab]; exact (kk x).isLt) (by rw [← hlab]; exact (kk y).isLt)).mp h
+  have hg₀val : ∀ c (k : Fin (sigArity fs (t c).label)),
+      g₀ ⟨(t c).pos k, termSupport_subset_tupleSupport t c (Set.mem_range_self k)⟩ =
+        (t' c).pos (Fin.cast (congrArg (sigArity fs) (hlab c)) k) := by
+    intro c k
+    set x : ↥(tupleSupport t) :=
+      ⟨(t c).pos k, termSupport_subset_tupleSupport t c (Set.mem_range_self k)⟩ with hx
+    have h : (t (cc x)).pos (kk x) = (t c).pos k := hck x
+    have h1 := hpat (cc x) c (kk x) k (kk x).isLt k.isLt
+      (by rw [← hlab]; exact (kk x).isLt) (by rw [← hlab]; exact k.isLt)
+    have h2 := hpat c (cc x) k (kk x) k.isLt (kk x).isLt
+      (by rw [← hlab]; exact k.isLt) (by rw [← hlab]; exact (kk x).isLt)
+    refine le_antisymm (not_lt.mp fun hlt => ?_) (not_lt.mp fun hlt => ?_)
+    · exact absurd (h2.mpr hlt) (by rw [h]; exact lt_irrefl _)
+    · exact absurd (h1.mpr hlt) (by rw [h]; exact lt_irrefl _)
+  obtain ⟨L₀, linL₀, F, H, hFH⟩ := exists_linearOrder_amalgam
+    (OrderEmbedding.subtype (· ∈ tupleSupport t)) (OrderEmbedding.ofStrictMono g₀ hg₀)
+  have key : ∀ c, SupportTerm.along F (t c) = SupportTerm.along H (t' c) := by
+    intro c
+    refine SupportTerm.ext_of_label_eq (hlab c) fun k => ?_
+    have h := hFH ⟨(t c).pos k, termSupport_subset_tupleSupport t c (Set.mem_range_self k)⟩
+    simp only [OrderEmbedding.coe_ofStrictMono] at h
+    rw [hg₀val c k] at h
+    exact h
+  have H0 : N.NatDiag (fun c => SupportTerm.along F (t c)) (fun c => SupportTerm.along H (t' c)) := by
+    simp only [key]
+    exact N.natDiag_refl _
+  intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
+  exact N.natDiag_of_along t t' F H H0 hκ hκ' M M' hM hM' h1 h2 f f'
 
 /-- **Lemma 4.6 for a scheme** (disjoint block transpositions, aec.tex 1818), for the natural
 diagrams of `N`; the proof of Lemma 4.6 uses the diagram counting bound

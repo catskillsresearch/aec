@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:43:11Z",
+ "updated": "2026-12-03T04:44:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 911,
+ "sorryCount": 66,
+ "doneCount": 912,
  "counts": {
-  "open": 16,
+  "open": 15,
   "blocked": 70,
   "provisional": 3,
-  "done": 911,
+  "done": 912,
   "retired": 0
  },
  "goalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 61,
   "provisional": 3,
-  "done": 100,
+  "done": 101,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,33 +42,8 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.natDiag_of_along",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
    "id": "NaturalPresentation.natDiag_pattern",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_refl",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_reindex",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "NaturalPresentation.natDiag_transfer",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "general_proposition_6_3",
-   "from": "blocked",
    "to": "done"
   }
  ],
@@ -76,7 +51,7 @@
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 3,
    "T5": 4
   },
@@ -299,7 +274,7 @@
    "label": "NatDiag depends only on the order pattern (Def 5.2(3), 2387)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.natDiag_transfer. Port of sameNaturalDiagram_of_pattern: support order iso, N.natural.",
    "path": "main",
@@ -311,12 +286,13 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
+    "NaturalPresentation.natDiag_of_along",
+    "NaturalPresentation.natDiag_refl",
     "NaturalPresentation.natDiag_transfer"
    ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2299,8 +2275,7 @@
     "PlacementRel.compact_placement"
    ],
    "blockers": [
-    "NaturalPresentation.natDiag_block",
-    "NaturalPresentation.natDiag_pattern"
+    "NaturalPresentation.natDiag_block"
    ],
    "axioms": [
     "propext",
@@ -34877,6 +34852,16 @@
    "kind": "hard"
   },
   {
+   "from": "NaturalPresentation.natDiag_of_along",
+   "to": "NaturalPresentation.natDiag_pattern",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_refl",
+   "to": "NaturalPresentation.natDiag_pattern",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -35008,8 +34993,7 @@
   }
  ],
  "frontier": [
-  "NaturalPresentation.natDiag_block",
-  "NaturalPresentation.natDiag_pattern"
+  "NaturalPresentation.natDiag_block"
  ],
  "columnCount": 59
 }
