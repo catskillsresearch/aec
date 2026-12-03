@@ -180,7 +180,95 @@ theorem compact_placement [WellFoundedLT I] {L : Type u} [LinearOrder L]
       ∃ P : Placement lab arity I α, N.R (P.joint (fun b => rep (p b))) (q hβ p)) :
     ∃ P : Placement lab arity I α,
       ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → A), N.R (P.joint (fun b => rep (p b))) (q hβ p) := by
-  sorry
+  classical
+  have hχinf : aleph0 ≤ χ := hσinf.trans hσχ.le
+  have hrestr : ∀ (P : Placement lab arity I α) {β β' : Type u} (hβ : #β ≤ χ)
+      (hβ' : #β' ≤ χ) (p : β → A) (ι : β' → β),
+      N.R (P.joint (fun b => rep (p b))) (q hβ p) →
+      N.R (P.joint (fun b => rep (p (ι b)))) (q hβ' (fun b => p (ι b))) := by
+    intro P β β' hβ hβ' p ι h
+    have h1 := N.reindex _ _ (Sum.map id ι) h
+    have heq : (fun c => P.joint (fun b => rep (p b)) (Sum.map id ι c)) =
+        P.joint (fun b => rep (p (ι b))) := by
+      funext c
+      rcases c with a | b <;> rfl
+    rw [heq] at h1
+    exact N.trans _ _ _ h1 (hcoh hβ hβ' p ι)
+  by_contra hno
+  push Not at hno
+  have hbad : ∀ P : Placement lab arity I α, ∃ Y : Set A, ∃ hY : #Y ≤ χ,
+      ¬N.R (P.joint (fun b : ↥Y => rep b.1)) (q hY (Subtype.val : ↥Y → A)) := by
+    intro P
+    obtain ⟨β, hβ, p, hfail⟩ := hno P
+    refine ⟨Set.range p, mk_range_le.trans hβ, fun hsol => hfail ?_⟩
+    exact hrestr P (mk_range_le.trans hβ) hβ Subtype.val (Set.rangeFactorization p) hsol
+  choose bad hbadcard hbadfail using hbad
+  let G : Set A → Set A := fun X =>
+    X ∪ ⋃ k : ProfileCode lab α (paramSupport rep X),
+      if h : ∃ P : Placement lab arity I α,
+          P.code (paramSupport rep X) = k ∧ P.NoEvent (paramSupport rep X) Set.univ
+        then bad (Classical.choose h) else ∅
+  have hGsub : ∀ X, X ⊆ G X := fun X => Set.subset_union_left
+  have hGcard : ∀ X : Set A, #X ≤ χ → #(G X) ≤ χ := by
+    intro X hX
+    refine (mk_union_le _ _).trans (add_le_of_le hχinf hX ?_)
+    refine (mk_iUnion_le _).trans ?_
+    refine (mul_le_mul' (mk_profileCode_le hσinf hσ hlab hχinf hpow _
+      (mk_paramSupport_le rep hχinf hX)) (ciSup_le' fun k => ?_)).trans (mul_eq_self hχinf).le
+    split_ifs with h
+    · exact hbadcard _
+    · simp
+  have hGspec : ∀ (P₀ : Placement lab arity I α) (X : Set A),
+      ∃ P' : Placement lab arity I α, SameProfile (paramSupport rep X) P₀ P' ∧
+        P'.NoEvent (paramSupport rep X) Set.univ ∧ bad P' ⊆ G X := by
+    intro P₀ X
+    obtain ⟨P₁, hprof, hne⟩ := exists_inert_continuation P₀ (paramSupport rep X)
+    have hex : ∃ P : Placement lab arity I α,
+        P.code (paramSupport rep X) = P₁.code (paramSupport rep X) ∧
+          P.NoEvent (paramSupport rep X) Set.univ := ⟨P₁, rfl, hne⟩
+    refine ⟨Classical.choose hex,
+      hprof.trans (sameProfile_of_code_eq (Classical.choose_spec hex).1).symm,
+      (Classical.choose_spec hex).2, fun y hy => ?_⟩
+    refine Or.inr (Set.mem_iUnion.mpr ⟨P₁.code (paramSupport rep X), ?_⟩)
+    rw [dite_eq_left hex]
+    exact hy
+  have hΘ : #(Below (Order.succ σ)) = Order.succ σ := mk_ord_toType _
+  have hΘχ : #(Below (Order.succ σ)) ≤ χ := hΘ.le.trans (Order.succ_le_of_lt hσχ)
+  let X : Below (Order.succ σ) → Set A := stageSet G
+  have hXcard : ∀ i, #(X i) ≤ χ := mk_stageSet_le hχinf hΘχ G hGcard
+  have hXs : #(⋃ i, G (X i)) ≤ χ :=
+    (mk_iUnion_le _).trans ((mul_le_mul' hΘχ
+      (ciSup_le' fun i => hGcard _ (hXcard i))).trans (mul_eq_self hχinf).le)
+  obtain ⟨Ps, hPs⟩ := hloc hXs (Subtype.val : ↥(⋃ i, G (X i)) → A)
+  have hevent : ∀ i, ¬Ps.NoEvent (paramSupport rep (X i)) (paramSupport rep (G (X i))) := by
+    intro i hNE
+    obtain ⟨P', hprof, hP'ne, hbadsub⟩ := hGspec Ps (X i)
+    have hsubs : G (X i) ⊆ ⋃ i, G (X i) := Set.subset_iUnion (fun i => G (X i)) i
+    have hGc : #(G (X i)) ≤ χ := hGcard _ (hXcard i)
+    have h1 : N.R (Ps.joint (fun b : ↥(G (X i)) => rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      hrestr Ps hXs hGc Subtype.val (Set.inclusion hsubs) hPs
+    have h2 : N.R (Ps.joint (fun x : ↥(G (X i)) => rep x.1))
+        (P'.joint (fun x : ↥(G (X i)) => rep x.1)) :=
+      N.noEvent Ps P' (paramSupport_mono rep (hGsub (X i))) hprof hNE
+        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport rep x.2)
+    have h3 : N.R (P'.joint (fun b : ↥(G (X i)) => rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      N.trans _ _ _ (N.symm _ _ h2) h1
+    exact hbadfail P' (hrestr P' hGc (hbadcard P') Subtype.val (Set.inclusion hbadsub) h3)
+  choose ev hev using fun i => Ps.exists_event_of_not_noEvent (hevent i)
+  have hlater : ∀ i j, i < j → ev i ≠ ev j := by
+    intro i j hij heq
+    have hj := hev j
+    rw [← heq] at hj
+    exact (hev i).not_later (paramSupport_mono rep (step_subset_stageSet G hij)) hj
+  have hinj : Function.Injective ev := by
+    intro i j hij
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hlt
+    · exact hlater i j hlt hij
+    · exact hlater j i hlt hij.symm
+  have hle : Order.succ σ ≤ σ :=
+    hΘ.symm.le.trans ((mk_le_of_injective hinj).trans (mk_eventCode_le hσinf hσ))
+  exact absurd hle (not_le.mpr (Order.lt_succ σ))
 
 end Compact
 

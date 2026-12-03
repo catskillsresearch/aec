@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:41:10Z",
+ "updated": "2026-12-03T04:41:29Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
- "doneCount": 907,
+ "sorryCount": 70,
+ "doneCount": 908,
  "counts": {
-  "open": 20,
+  "open": 19,
   "blocked": 70,
   "provisional": 3,
-  "done": 907,
+  "done": 908,
   "retired": 0
  },
  "goalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 61,
   "provisional": 3,
-  "done": 96,
+  "done": 97,
   "retired": 0
  },
  "subgoalCounts": {
@@ -43,11 +43,6 @@
  "statusChanges": [
   {
    "id": "PlacementRel.compact_placement",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "PlacementRel.noEvent",
    "from": "open",
    "to": "done"
   }
@@ -56,7 +51,7 @@
   "open": {
    "T1": 3,
    "T2": 4,
-   "T3": 6,
+   "T3": 5,
    "T4": 3,
    "T5": 4
   },
@@ -520,7 +515,7 @@
    "label": "PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument)",
    "section": 8,
    "file": "AEC/Section7/GeneralCompactPlacement.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on PlacementRel.noEvent. Port of compact_placement (CompactPlacement.lean 1232): profiles, inert continuations, sigma+ stages; local placements as hypothesis hloc.",
    "path": "main",
@@ -537,7 +532,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2287,8 +2281,7 @@
     "NaturalPresentation.natDiag_pattern",
     "NaturalPresentation.natDiag_refl",
     "NaturalPresentation.natDiag_symm",
-    "NaturalPresentation.natDiag_trans",
-    "PlacementRel.compact_placement"
+    "NaturalPresentation.natDiag_trans"
    ],
    "axioms": [
     "propext",
@@ -35000,8 +34993,7 @@
   "NaturalPresentation.natDiag_pattern",
   "NaturalPresentation.natDiag_refl",
   "NaturalPresentation.natDiag_symm",
-  "NaturalPresentation.natDiag_trans",
-  "PlacementRel.compact_placement"
+  "NaturalPresentation.natDiag_trans"
  ],
  "columnCount": 59
 }
