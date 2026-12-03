@@ -1728,10 +1728,10 @@
   }
  },
  "general_lemma_6_5": {
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Apply 6.4 with coherent host-B prescriptions (hcoh by reflexivity/restrict) and upgrade chi-bounded agreement to all bounded lists by the testing bound.",
+  "score": 38,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Assembly (filled modulo 6.3/6.4): chi = 2^(g sigma + sigma + b), host B for every parameter list, testing bound upgrades chi-bounded to all bounded lists.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

@@ -221,6 +221,33 @@ theorem general_lemma_6_4 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
           (Sum.elim z (fun b => G.pushOcc slot hI hJ' (p b))) := by
   sorry
 
+theorem diagEq_sumComm {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {X : W.Object μ hμ} {Y : W.Object ν hν} {α β : Type u}
+    (xs : α → Occurrence K S (W.asSystem hμ X)) (xs' : β → Occurrence K S (W.asSystem hμ X))
+    (ys : α → Occurrence K S (W.asSystem hν Y)) (ys' : β → Occurrence K S (W.asSystem hν Y)) :
+    W.DiagramEq (X := X) (Y := Y) (Sum.elim xs xs') (Sum.elim ys ys') ↔
+      W.DiagramEq (X := X) (Y := Y) (Sum.elim xs' xs) (Sum.elim ys' ys) := by
+  refine (W.diagram_reindex X Y (Equiv.sumComm α β) _ _).trans ?_
+  have h1 : (fun b => Sum.elim xs xs' ((Equiv.sumComm α β).symm b)) = Sum.elim xs' xs := by
+    funext b; cases b <;> rfl
+  have h2 : (fun b => Sum.elim ys ys' ((Equiv.sumComm α β).symm b)) = Sum.elim ys' ys := by
+    funext b; cases b <;> rfl
+  rw [h1, h2]
+
+/-- `pushOcc` is the image under the arrow of `PresentationData.arrow`. -/
+theorem PresentationData.occMap_arrow_eq_pushOcc (G : PresentationData W fs μ hμ) {I J : Type u}
+    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (slot : I ↪o J) (hI : #I = μ)
+    (hJ : #J = μ)
+    (arr : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ (G.pres J hJ)))
+    (hspec : ∀ v x, arr.onVertex v (G.e I hI v x) = G.e J hJ v ((W.template.onOrder slot).onVertex v x))
+    (c : Occurrence K S (W.asSystem hμ (G.pres I hI))) :
+    occMap arr c = G.pushOcc slot hI hJ c := by
+  obtain ⟨v, y⟩ := c
+  have h := hspec v ((G.e I hI v).symm y)
+  rw [Language.Equiv.apply_symm_apply] at h
+  simp only [occMap, PresentationData.pushOcc]
+  rw [h]
+
 /-- **Lemma 6.5 for a scheme (`general_lemma_6_5`), existence of the placed comparison.** Paper
 (aec.tex 2634): "Suppose A → N is an arrow between same-level objects and v is a bounded tuple in N. Its
 diagrams over bounded subsets of A have a placed comparison over a well-ordered presentation of A. This
@@ -243,7 +270,47 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (d : α → Occurrence K S (W.asSystem hμ B)) :
     ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (hJ' : #J' = μ) (slot : I ↪o J')
       (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))), G.Lifts slot hI hJ' f d z := by
-  sorry
+  have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
+  have hsl := hel.1.working.strongLimit
+  -- the label bound `b`
+  obtain ⟨b, hbμ, hb⟩ : ∃ b : Cardinal.{u}, b < μ ∧ ∀ v, #(fs.Lab v) ≤ b := by
+    rcases isEmpty_or_nonempty S.Vertex with hv | hv
+    · exact ⟨0, lt_trans aleph0_pos hμ0, fun v => (hv.false v).elim⟩
+    · haveI := S.vertexFinite
+      obtain ⟨v0, hv0⟩ := exists_eq_ciSup_of_finite (f := fun v => #(fs.Lab v))
+      exact ⟨_, hlab v0, fun v => hv0 ▸ le_ciSup (f := fun v => #(fs.Lab v)) (Set.finite_range _).bddAbove v⟩
+  let lam : Cardinal.{u} := g σ + σ + b
+  have hlamμ : lam < μ := add_lt_of_lt hμ0.le (add_lt_of_lt hμ0.le (hclosed σ hσ hσμ) hσμ) hbμ
+  have hσlam : σ ≤ lam := (le_add_left le_rfl).trans (le_add_right le_rfl)
+  have hglam : g σ ≤ lam := (le_add_right le_rfl).trans (le_add_right le_rfl)
+  have hblam : b ≤ lam := le_add_left le_rfl
+  let χ : Cardinal.{u} := (2 : Cardinal.{u}) ^ lam
+  have hχμ : χ < μ := hsl.isStrongPrelimit hlamμ
+  have hlamχ : lam < χ := cantor lam
+  have hpow : χ ^ σ = χ := by
+    rw [← power_mul, mul_eq_left (hσ.trans hσlam) hσlam (ne_of_gt (aleph0_pos.trans_le hσ))]
+  obtain ⟨J', _, _, hJ', slot, z, hz⟩ := general_lemma_6_4 hW C hμC hμ0 hlab G hI hpad σ χ hσ
+    (hσlam.trans_lt hlamχ) hχμ hpow (fun v => ((hb v).trans hblam).trans_lt hlamχ) hα
+    (fun _ _ => B) (fun _ _ => f) (fun _ _ => hf) (fun _ _ => d)
+    (fun {β β'} hβ hβ' p ι => by
+      have heq : (fun i => Sum.elim d (fun b => occMap f (p b)) (Sum.map id ι i)) =
+          Sum.elim d (fun b => occMap f (p (ι b))) := by
+        funext i; cases i <;> rfl
+      rw [heq]
+      exact W.diagram_refl B _)
+  obtain ⟨arr, harr, hspec⟩ := G.arrow I J' slot hI hJ'
+  refine ⟨J', inferInstance, inferInstance, hJ', slot, z, fun {β} c hc => ?_⟩
+  have key := (hg.2.2 hμ hμC hμ0 hlab G hI hpad f arr hf harr hσ (hclosed σ hσ hσμ) hα d z).mpr
+    (fun {β} c hcβ => (diagEq_sumComm _ _ _ _).mp (by
+      have := hz (le_trans hcβ (hglam.trans hlamχ.le)) c
+      have e1 : (fun b => G.pushOcc slot hI hJ' (c b)) = fun b => occMap arr (c b) :=
+        funext fun b => (PresentationData.occMap_arrow_eq_pushOcc G slot hI hJ' arr hspec (c b)).symm
+      rw [e1] at this
+      exact this)) c hc
+  have e1 : (fun b => occMap arr (c b)) = fun b => G.pushOcc slot hI hJ' (c b) :=
+    funext fun b => PresentationData.occMap_arrow_eq_pushOcc G slot hI hJ' arr hspec (c b)
+  rw [e1] at key
+  exact key
 
 /-- **Theorem 6.6 for a scheme (`general_theorem_6_6`).** Paper (aec.tex 2643): "At sufficiently closed
 levels, C has amalgamation. If A → B₀, B₁ are arrows and v_i are equally indexed bounded tuples in B_i,

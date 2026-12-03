@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-03T01:22:44Z",
+ "updated": "2026-12-03T01:24:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
+ "sorryCount": 63,
  "doneCount": 889,
  "counts": {
   "open": 14,
@@ -52,8 +52,8 @@
   "blocked": {
    "T1": 2,
    "T2": 6,
-   "T3": 18,
-   "T4": 26,
+   "T3": 19,
+   "T4": 25,
    "T5": 12
   }
  },
@@ -1441,10 +1441,10 @@
     "general_proposition_6_3"
    ],
    "difficulty": {
-    "score": 72,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Apply 6.4 with coherent host-B prescriptions (hcoh by reflexivity/restrict) and upgrade chi-bounded agreement to all bounded lists by the testing bound.",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Assembly (filled modulo 6.3/6.4): chi = 2^(g sigma + sigma + b), host B for every parameter list, testing bound upgrades chi-bounded to all bounded lists.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
