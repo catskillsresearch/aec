@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T03:54:04Z  
-**`sorry` tokens in `AEC/`:** 64 · 15 open · 65 blocked · 897 done + 3 provisional · 0 retired · 980 nodes.
+**Updated:** 2026-12-03T03:56:05Z  
+**`sorry` tokens in `AEC/`:** 63 · 14 open · 66 blocked · 897 done + 3 provisional · 0 retired · 980 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_54_padded_arrow` | open | done |
+| `general_54_padded_natural` | open | blocked |
 
 ## Open now
 
@@ -32,7 +32,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
-| `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
@@ -62,7 +61,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | open | `general_54_directed_union` | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_padded_arrow` | Lemma 5.4 arrows between padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
-| open | `general_54_padded_natural` | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
+| blocked | `general_54_padded_natural` | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` | `general_54_padded_object` |
 | blocked | `general_54_padded_object` | Lemma 5.4 padded F(I) is an object | `AEC/Section7/GeneralPresentationF.lean` | `general_54_directed_union` |
 | done | `general_54_wellOrdered_directed` | Lemma 5.4 well-ordered subsets directed | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_615_move_tests` | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section7/General615.lean` |  |
@@ -654,7 +653,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | open | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
 | open | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) |  |
 | done | `general_54_padded_arrow` | goal | Lemma 5.4 arrows between padded orders |  |
-| open | `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders |  |
+| blocked | `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders | `general_54_padded_object` |
 | blocked | `general_54_padded_object` | goal | Lemma 5.4 padded F(I) is an object | `general_54_directed_union` |
 | done | `general_54_wellOrdered_directed` | goal | Lemma 5.4 well-ordered subsets directed |  |
 | done | `general_615_move_tests` | goal | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) |  |

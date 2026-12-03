@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-03T03:54:04Z",
+ "updated": "2026-12-03T03:56:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
+ "sorryCount": 63,
  "doneCount": 897,
  "counts": {
-  "open": 15,
-  "blocked": 65,
+  "open": 14,
+  "blocked": 66,
   "provisional": 3,
   "done": 897,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
-  "blocked": 56,
+  "open": 3,
+  "blocked": 57,
   "provisional": 3,
   "done": 86,
   "retired": 0
@@ -42,9 +42,9 @@
  ],
  "statusChanges": [
   {
-   "id": "general_54_padded_arrow",
+   "id": "general_54_padded_natural",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -52,14 +52,14 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 4,
+   "T4": 3,
    "T5": 3
   },
   "blocked": {
    "T1": 2,
    "T2": 6,
    "T3": 19,
-   "T4": 26,
+   "T4": 27,
    "T5": 12
   }
  },
@@ -1101,7 +1101,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "general_54_padded_arrow",
@@ -1146,9 +1146,9 @@
    "label": "Lemma 5.4 naturality on padded orders",
    "section": 8,
    "file": "AEC/Section7/GeneralPresentationF.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Lemma 5.4 (2152, 2164): term-list diagrams in padded orders natural across levels: amalgam over the support, append a well-order, the two arrows, diagram preservation.",
+   "detail": "TRANSITIVE-BLOCKED on general_54_padded_object. Lemma 5.4 (2152, 2164): term-list diagrams in padded orders natural across levels: amalgam over the support, append a well-order, the two arrows, diagram preservation. | Cycle 111: proof written (amalgam, appended well-order of eligible size kappa, two padded arrows, diagram_preserved); waits only on general_54_padded_object.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -1164,8 +1164,13 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "general_54_padded_arrow",
+    "general_54_padded_object"
+   ],
+   "blockers": [
+    "general_54_padded_object"
+   ],
    "difficulty": {
     "score": 50,
     "tier": "T4",
@@ -1222,7 +1227,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "general_54_wellOrdered_directed",
@@ -33896,6 +33901,16 @@
   {
    "from": "general_54_wellOrdered_directed",
    "to": "general_54_padded_object",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_padded_object",
+   "to": "general_54_padded_natural",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_padded_arrow",
+   "to": "general_54_padded_natural",
    "kind": "hard"
   },
   {

@@ -243,7 +243,58 @@ theorem general_54_padded_natural (W : WorkingScheme K S) (hW : IsWorkingPackage
       (fun i => ⟨v i, B.e (v i) (P.fs.realize (v i)
         ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
           ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩)⟩) := by
-  sorry
+  classical
+  -- amalgamate `I` and `J` over the positions `U` (identified by `ρ`)
+  obtain ⟨L0, _, F0, H0, hFH⟩ := exists_linearOrder_amalgam
+    (OrderEmbedding.subtype (fun x : I => x ∈ U)) ρ
+  let L : Set L0 := Set.range F0 ∪ Set.range H0
+  let F : I ↪o ↥L :=
+    OrderEmbedding.ofStrictMono (fun x => ⟨F0 x, Or.inl ⟨x, rfl⟩⟩) (fun _ _ h => F0.strictMono h)
+  let H : J ↪o ↥L :=
+    OrderEmbedding.ofStrictMono (fun x => ⟨H0 x, Or.inr ⟨x, rfl⟩⟩) (fun _ _ h => H0.strictMono h)
+  -- "Append a well-order of sufficiently large eligible cardinality to make the amalgam padded."
+  obtain ⟨κ, hκ, hκel⟩ := W.eligible_unbounded (max #↥L ℵ₀)
+  let M : Type u := ↥L ⊕ₗ κ.ord.ToType
+  haveI : Nonempty M := ⟨toLex (Sum.inl (F (Classical.arbitrary I)))⟩
+  have hM : #M = κ := by
+    change #(↥L ⊕ κ.ord.ToType) = κ
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mk_ord_toType]
+    exact Cardinal.add_eq_right ((le_max_right _ _).trans hκ) ((le_max_left _ _).trans hκ)
+  let inr : κ.ord.ToType ↪o M := OrderEmbedding.ofStrictMono (fun x => toLex (Sum.inr x))
+    (fun _ _ h => Sum.Lex.inr_lt_inr_iff.mpr h)
+  let inl : ↥L ↪o M := OrderEmbedding.ofStrictMono (fun x => toLex (Sum.inl x))
+    (fun _ _ h => Sum.Lex.inl_lt_inl_iff.mpr h)
+  haveI : IsPadded M := ⟨⟨inr '' Set.univ, by
+      rw [Cardinal.mk_image_eq inr.injective, Cardinal.mk_univ, Cardinal.mk_ord_toType, hM],
+    wellFounded_image_orderEmbed inr (subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt))⟩⟩
+  obtain ⟨C⟩ := general_54_padded_object W hW P hκel M hM
+  let fI : I ↪o M := F.trans inl
+  let fJ : J ↪o M := H.trans inl
+  have hμκ : μ ≤ κ := by rw [← hI, ← hM]; exact Cardinal.mk_le_of_injective fI.injective
+  have hνκ : ν ≤ κ := by rw [← hJ, ← hM]; exact Cardinal.mk_le_of_injective fJ.injective
+  obtain ⟨a1, ha1, hs1⟩ := general_54_padded_arrow W hW P hμ hκel I M hI hM A C fI
+  obtain ⟨a2, ha2, hs2⟩ := general_54_padded_arrow W hW P hν hκel J M hJ hM B C fJ
+  have d1 := W.diagram_preserved A.X C.X a1 ha1
+    (fun i => (⟨v i, A.e (v i) (P.fs.realize (v i) (t i))⟩ : Occurrence K S _)) hαμ (hαμ.trans_le hμκ)
+  have d2 := W.diagram_preserved B.X C.X a2 ha2
+    (fun i => (⟨v i, B.e (v i) (P.fs.realize (v i)
+        ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
+          ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩)⟩ : Occurrence K S _))
+    hαν (hαν.trans_le hνκ)
+  have hmid : (fun i => (⟨v i, a1.onVertex (v i) (A.e (v i) (P.fs.realize (v i) (t i)))⟩ :
+        Occurrence K S (W.asSystem hκel C.X))) =
+      fun i => ⟨v i, a2.onVertex (v i) (B.e (v i) (P.fs.realize (v i)
+        ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
+          ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩))⟩ := by
+    funext i
+    rw [hs1, hs2, P.fs.realize_map, P.fs.realize_map]
+    congr 3
+    refine SupportTerm.ext_of_label_eq rfl (fun a => ?_)
+    show toLex (Sum.inl (F ((t i).pos a))) = toLex (Sum.inl (H (ρ ⟨(t i).pos a, hU i a⟩)))
+    congr 2
+    exact Subtype.ext (hFH ⟨(t i).pos a, hU i a⟩)
+  rw [hmid] at d1
+  exact W.diagram_trans _ _ _ _ _ _ d1 (W.diagram_symm _ _ _ _ d2)
 
 /-- **The presentation data for `G = F` (`general_presentationData_F`).** For a working package `W`, across
 the eligible levels (`NaturalPresentation`), the template `F = W.template` with its finite-support labels is presentation data in
