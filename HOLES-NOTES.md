@@ -1539,3 +1539,16 @@ between eligible levels." Neither `WorkingScheme`, `HasTermPresentations` nor `I
 "Natural diagrams respect these embeddings", 1844) needs exactly this clause; it must be added (paper's own
 clause) and proved at `SingleModelData.scheme` (D.same is invariant under the strong maps E(f), amalgamate the
 two orders over the support pattern) and at the named schemes (names are terms on the fixed support I0).
+
+### Cycle 108b — prerequisite for restating Prop 6.3 for F
+Def 5.2(3) naturality is now in `HasTermPresentations` (commit e46d94c), but only for well-ordered `I`, `J` (the orders
+5.2(2) gives objects for). Prop 6.3 (2606) also says: "The extra tuple supports may lie in a non-well-ordered extension
+of the layout", and placed comparisons are defined by Def 4.4 (1798): "Extend the order to size at least the threshold
+for the list and compute its diagram there." For a scheme, 4814 says: "Diagrams on any particular set-sized query can be
+evaluated in a sufficiently large eligible padded presentation, as in Proposition 4.8." A tuple support can have any
+order type of size σ (e.g. η), which embeds in no well-order, so the placed comparisons in 6.3 for F need F(L) for
+padded L with naturality across levels (Lemma 5.4, 2152: padded presentations; its naturality sentence). That is
+`general_presentationData_F` plus cross-level naturality, so it must come before 6.3-for-F, not after.
+Reusable from Section4/PlacedTesting.lean unchanged with lab := Σ v, fs.Lab v: FrozenData, Layout, exists_embedding,
+exists_frozenData (order-theoretic). The E/D-specific parts to port: AgreeOn, badVector, exists_frozenBound (Lemma 4.7),
+exists_small_disagreement_of_frozen, exists_placedTester.
