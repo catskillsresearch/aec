@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:23:43Z",
+ "updated": "2026-12-03T05:24:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 931,
+ "sorryCount": 62,
+ "doneCount": 932,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 64,
   "provisional": 2,
-  "done": 931,
+  "done": 932,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 55,
   "provisional": 2,
-  "done": 120,
+  "done": 121,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,15 +42,15 @@
  ],
  "statusChanges": [
   {
-   "id": "general_theorem_6_6",
+   "id": "general_66_necessity",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 4,
    "T4": 3,
    "T5": 3
@@ -2746,7 +2746,7 @@
    "label": "Theorem 6.6, types: identification implies agreement (2643)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "diagram_preserved along g0 and g1; the images of (f c, d) coincide in Z.",
    "path": "main",
@@ -2761,7 +2761,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3616,7 +3615,7 @@
    "file": "AEC/Section7/General615.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_66_amalgamation, general_66_necessity, general_66_sufficiency. Paper Thm 6.6 (aec.tex 2643): 'At sufficiently closed levels, C has amalgamation. If A -> B0, B1 are arrows and v_i are equally indexed bounded tuples in B_i, then an amalgam over A identifying v0 and v1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + aleph0).' Single-model form theorem_6_6 exists only for ClosedLevel/OrderPresentation (scheme-level SameGaloisType form deferred). Used by general_615_tower_step (exists_tuple_amalgam analog).",
+   "detail": "Paper Thm 6.6 (aec.tex 2643): 'At sufficiently closed levels, C has amalgamation. If A -> B0, B1 are arrows and v_i are equally indexed bounded tuples in B_i, then an amalgam over A identifying v0 and v1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + aleph0).' Single-model form theorem_6_6 exists only for ClosedLevel/OrderPresentation (scheme-level SameGaloisType form deferred). Used by general_615_tower_step (exists_tuple_amalgam analog).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3639,7 +3638,6 @@
    ],
    "blockers": [
     "general_66_amalgamation",
-    "general_66_necessity",
     "general_66_sufficiency"
    ],
    "difficulty": {
@@ -35628,7 +35626,6 @@
  ],
  "frontier": [
   "general_66_amalgamation",
-  "general_66_necessity",
   "general_66_sufficiency"
  ],
  "columnCount": 54

@@ -1661,7 +1661,26 @@ theorem general_66_necessity (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
         ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
           W.DiagramEq (X := B₀) (Y := B₁)
             (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁) := by
-  sorry
+  intro σ hσ hσμ α hα d₀ d₁ hZ β c hc
+  obtain ⟨Z, g₀, g₁, hg₀, hg₁, hbase, hd⟩ := hZ
+  have hlen : #(β ⊕ α) < μ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt hμ0.le (hc.trans_lt (hclosed σ hσ hσμ)) (hα.trans_lt hσμ)
+  have h0 := W.diagram_preserved B₀ Z g₀ hg₀
+    (Sum.elim (fun i => occMap f₀ (c i)) d₀) hlen hlen
+  have h1 := W.diagram_preserved B₁ Z g₁ hg₁
+    (Sum.elim (fun i => occMap f₁ (c i)) d₁) hlen hlen
+  have heq : (fun i => (⟨(Sum.elim (fun i => occMap f₀ (c i)) d₀ i).1,
+        g₀.onVertex _ (Sum.elim (fun i => occMap f₀ (c i)) d₀ i).2⟩ : Occurrence K S (W.asSystem hμ Z))) =
+      fun i => ⟨(Sum.elim (fun i => occMap f₁ (c i)) d₁ i).1,
+        g₁.onVertex _ (Sum.elim (fun i => occMap f₁ (c i)) d₁ i).2⟩ := by
+    funext i
+    rcases i with i | i
+    · show occMap g₀ (occMap f₀ (c i)) = occMap g₁ (occMap f₁ (c i))
+      exact congrArg (fun y => (⟨(c i).1, y⟩ : Occurrence K S (W.asSystem hμ Z))) (hbase (c i).1 (c i).2)
+    · exact hd i
+  rw [heq] at h0
+  exact W.diagram_trans _ _ _ _ _ _ h0 (W.diagram_symm _ _ _ _ h1)
 
 /-- **Theorem 6.6, sufficiency (`general_66_sufficiency`).** Paper (aec.tex 2643): if the diagrams of `v₀`, `v₁`
 "agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)", an amalgam over `A` identifying them

@@ -310,7 +310,6 @@
   ],
   "general_66_necessity": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4091,7 +4090,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:23:43Z",
+ "generated": "2026-12-03T05:24:39Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
