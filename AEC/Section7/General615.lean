@@ -6,6 +6,7 @@ public import AEC.Section6.FreshStripAbstract
 public import AEC.Section5.PresentationClause
 public import AEC.Section5.PaddedOrder
 public import AEC.Section7.GeneralPlacedTesting
+public import AEC.Section7.GeneralCompactPlacement
 
 @[expose] public section
 
@@ -294,6 +295,56 @@ def natRel : NatRel (SigLab fs) (sigArity fs) where
   along := fun t s e e' h => N.natDiag_along t s e e' h
   reindex := fun t s ι h => N.natDiag_reindex t s ι h
 
+
+theorem natDiag_refl {I : Type u} [LinearOrder I] {γ : Type u}
+    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I) : N.NatDiag t t := by
+  sorry
+
+theorem natDiag_symm {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
+    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') (h : N.NatDiag t s) : N.NatDiag s t := by
+  sorry
+
+theorem natDiag_trans {I I' I'' : Type u} [LinearOrder I] [LinearOrder I'] [LinearOrder I'']
+    {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I')
+    (r : γ → SupportTerm (SigLab fs) (sigArity fs) I'') (h₁ : N.NatDiag t s)
+    (h₂ : N.NatDiag s r) : N.NatDiag t r := by
+  sorry
+
+/-- Natural diagrams depend only on the labels and the order pattern of all positions used
+(Definition 5.2(3), aec.tex 2387). -/
+theorem natDiag_pattern {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I₂] {γ : Type u}
+    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I₁)
+    (t' : γ → SupportTerm (SigLab fs) (sigArity fs) I₂)
+    (hlab : ∀ c, (t c).label = (t' c).label)
+    (hpat : ∀ c d k l (hk : k < sigArity fs (t c).label) (hl : l < sigArity fs (t d).label)
+      (hk' : k < sigArity fs (t' c).label) (hl' : l < sigArity fs (t' d).label),
+      (t c).pos ⟨k, hk⟩ < (t d).pos ⟨l, hl⟩ ↔ (t' c).pos ⟨k, hk'⟩ < (t' d).pos ⟨l, hl'⟩) :
+    N.NatDiag t t' := by
+  sorry
+
+/-- **Lemma 4.6 for a scheme** (disjoint block transpositions, aec.tex 1818), for the natural
+diagrams of `N`; the proof of Lemma 4.6 uses the diagram counting bound
+(`WorkingScheme.diagram_count_bound`, Definition 5.2(3)) in place of the stability of `K`. -/
+theorem natDiag_block {I : Type u} [LinearOrder I] {α β : Type u}
+    (t : α → SupportTerm (SigLab fs) (sigArity fs) I)
+    (s : β → SupportTerm (SigLab fs) (sigArity fs) I) (Rg : BlockRegions I)
+    (ht : ∀ a k, (t a).pos k ∉ Rg.second) (hs : ∀ b k, (s b).pos k ∉ Rg.first) :
+    N.NatDiag (Sum.elim t s)
+      (Sum.elim (fun a => Rg.interchange.move (t a) (Or.inl (ht a)))
+        (fun b => Rg.interchange.move (s b) (Or.inr (hs b)))) := by
+  sorry
+
+/-- The natural diagram relation of `N` with the properties used by compact placement. -/
+def placementRel : PlacementRel (SigLab fs) (sigArity fs) where
+  toNatRel := N.natRel
+  refl := fun t => N.natDiag_refl t
+  symm := fun t s h => N.natDiag_symm t s h
+  trans := fun t s r h₁ h₂ => N.natDiag_trans t s r h₁ h₂
+  pattern := fun t t' hlab hpat => N.natDiag_pattern t t' hlab hpat
+  block := fun t s Rg ht hs => N.natDiag_block t s Rg ht hs
+
 end NaturalPresentation
 
 /-- Move an occurrence of `G(I)` along an order embedding `I ↪o Jt` into `G(Jt)`. -/
@@ -407,6 +458,69 @@ theorem general_tail_closed_under {T5 : Set Cardinal.{u}} (hT5 : EligibleSubclas
   obtain ⟨μ, hκ, hcl, h0, hg⟩ := general_closedTail_under C.P T5 hT5.2.1 hT5.2.2 g κ
   exact ⟨μ, hκ, hcl, h0, hg⟩
 
+/-- **Lemma 6.4, well-ordered parameter base (`general_64_wellOrdered`).** Paper (aec.tex 2630): "Let P be
+any chosen parameter set in a well-ordered presentation ... one order enlargement realizes all these
+prescriptions simultaneously." Proof: local placements by saturation in `G(I)` (aec.tex 3640) and
+`PlacementRel.compact_placement` for `N.placementRel` (profiles, inert continuations, the `σ⁺`-stage
+obstruction of Proposition 4.9). -/
+theorem general_64_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] [WellFoundedLT I] (hI : #I = μ)
+    (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
+    (hpow : χ ^ σ = χ) (hb : ∀ v, #(fs.Lab v) < χ) {α : Type u} (hα : #α ≤ σ)
+    (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) →
+      W.Object μ hμ)
+    (f : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ (host hβ p)))
+    (hf : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      W.permitted (X := (N.atLevel hμ).pres I hI) (Y := host hβ p) (f hβ p))
+    (d : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      α → Occurrence K S (W.asSystem hμ (host hβ p)))
+    (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
+      (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) (ι : β' → β),
+      W.DiagramEq (X := host hβ p) (Y := host hβ' (fun b => p (ι b)))
+        (fun i => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)) (Sum.map id ι i))
+        (Sum.elim (d hβ' (fun b => p (ι b)))
+          (fun b => occMap (f hβ' (fun b => p (ι b))) (p (ι b))))) :
+    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
+      (z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
+      ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+        W.DiagramEq (X := host hβ p) (Y := (N.atLevel hμ).pres J' hJ')
+          (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
+          (Sum.elim z (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (p b))) := by
+  sorry
+
+/-- **Lemma 6.4, padded clause (`general_64_padded`).** Paper (aec.tex 2630): "For a padded order that need
+not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded
+subset and closure under the profile-count growth used in the proof. The conclusion then holds
+simultaneously at any one specified bounded test size." (Used at aec.tex 4850.) -/
+theorem general_64_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
+    (hpow : χ ^ σ = χ) (hb : ∀ v, #(fs.Lab v) < χ) {α : Type u} (hα : #α ≤ σ)
+    (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) →
+      W.Object μ hμ)
+    (f : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ (host hβ p)))
+    (hf : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      W.permitted (X := (N.atLevel hμ).pres I hI) (Y := host hβ p) (f hβ p))
+    (d : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      α → Occurrence K S (W.asSystem hμ (host hβ p)))
+    (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
+      (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) (ι : β' → β),
+      W.DiagramEq (X := host hβ p) (Y := host hβ' (fun b => p (ι b)))
+        (fun i => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)) (Sum.map id ι i))
+        (Sum.elim (d hβ' (fun b => p (ι b)))
+          (fun b => occMap (f hβ' (fun b => p (ι b))) (p (ι b))))) :
+    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
+      (z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
+      ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+        W.DiagramEq (X := host hβ p) (Y := (N.atLevel hμ).pres J' hJ')
+          (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
+          (Sum.elim z (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (p b))) := by
+  sorry
+
 /-- **Lemma 6.4 for a scheme (`general_lemma_6_4`).** Paper (aec.tex 2625): "Let P be any chosen
 parameter set in a well-ordered presentation, with one fixed term representation for each parameter. Let
 v have length at most σ, and let χ > b + σ, χ^σ = χ. Suppose that coherent diagrams for (v, X) are
@@ -419,30 +533,32 @@ growth used in the proof." A prescription for the parameter list `p` is a tuple 
 diagrams along sublists. The enlargement is `slot : I ↪o J*`. -/
 theorem general_lemma_6_4 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    (N : NaturalPresentation W fs Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
     (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
     (hpow : χ ^ σ = χ) (hb : ∀ v, #(fs.Lab v) < χ) {α : Type u} (hα : #α ≤ σ)
-    (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ (G.pres I hI))) →
+    (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) →
       W.Object μ hμ)
-    (f : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
-      SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ (host hβ p)))
-    (hf : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
-      W.permitted (X := G.pres I hI) (Y := host hβ p) (f hβ p))
-    (d : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
+    (f : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ (host hβ p)))
+    (hf : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      W.permitted (X := (N.atLevel hμ).pres I hI) (Y := host hβ p) (f hβ p))
+    (d : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
       α → Occurrence K S (W.asSystem hμ (host hβ p)))
     (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
-      (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))) (ι : β' → β),
+      (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) (ι : β' → β),
       W.DiagramEq (X := host hβ p) (Y := host hβ' (fun b => p (ι b)))
         (fun i => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)) (Sum.map id ι i))
         (Sum.elim (d hβ' (fun b => p (ι b)))
           (fun b => occMap (f hβ' (fun b => p (ι b))) (p (ι b))))) :
     ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
-      (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))),
-      ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
-        W.DiagramEq (X := host hβ p) (Y := G.pres J' hJ')
+      (z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
+      ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+        W.DiagramEq (X := host hβ p) (Y := (N.atLevel hμ).pres J' hJ')
           (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
-          (Sum.elim z (fun b => G.pushOcc slot hI hJ' (p b))) := by
-  sorry
+          (Sum.elim z (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (p b))) := by
+  by_cases hwf : WellFoundedLT I
+  · exact general_64_wellOrdered hW C hμC hμ0 hlab N hI σ χ hσ hσχ hχμ hpow hb hα host f hf d hcoh
+  · exact general_64_padded hW C hμC hμ0 hlab N hI σ χ hσ hσχ hχμ hpow hb hα host f hf d hcoh
 
 /-- **Lemma 6.5's testing sentence over a well-ordered base (`general_65_testing_wellOrdered`).** Paper
 (aec.tex 2634): "Its diagrams over bounded subsets of A have a placed comparison over a well-ordered
@@ -528,16 +644,16 @@ and the testing clause are `TestingBound`. Proof: Lemma 6.4 with the host `B` fo
 (coherence is trivial), at `χ` above `g σ`, then Proposition 6.3 for all bounded lists. -/
 theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (G : PresentationData W fs μ hμ Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
     (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
  {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
-    (hf : W.permitted (X := G.pres I hI) (Y := B) f)
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B) f)
     {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) {α : Type u} (hα : #α ≤ σ)
     (d : α → Occurrence K S (W.asSystem hμ B)) :
     ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
-      (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))), G.Lifts slot hI hJ' f d z := by
+      (z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))), (N.atLevel hμ).Lifts slot hI hJ' f d z := by
   have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
   have hsl := hel.1.working.strongLimit
   -- the label bound `b`
@@ -557,7 +673,7 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
   have hlamχ : lam < χ := cantor lam
   have hpow : χ ^ σ = χ := by
     rw [← power_mul, mul_eq_left (hσ.trans hσlam) hσlam (ne_of_gt (aleph0_pos.trans_le hσ))]
-  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := general_lemma_6_4 hW C hμC hμ0 hlab G hI σ χ hσ
+  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := general_lemma_6_4 hW C hμC hμ0 hlab N hI σ χ hσ
     (hσlam.trans_lt hlamχ) hχμ hpow (fun v => ((hb v).trans hblam).trans_lt hlamχ) hα
     (fun _ _ => B) (fun _ _ => f) (fun _ _ => hf) (fun _ _ => d)
     (fun {β β'} hβ hβ' p ι => by
@@ -566,17 +682,17 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
         funext i; cases i <;> rfl
       rw [heq]
       exact W.diagram_refl B _)
-  obtain ⟨arr, harr, hspec⟩ := G.arrow I J' slot hI hJ'
+  obtain ⟨arr, harr, hspec⟩ := (N.atLevel hμ).arrow I J' slot hI hJ'
   refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot, z, fun {β} c hc => ?_⟩
   have key := (hg.2.2 hμC hμ0 hlab hI f arr hf harr hσ (hclosed σ hσ hσμ) hα d z).mpr
     (fun {β} c hcβ => (diagEq_sumComm _ _ _ _).mp (by
       have := hz (le_trans hcβ (hglam.trans hlamχ.le)) c
-      have e1 : (fun b => G.pushOcc slot hI hJ' (c b)) = fun b => occMap arr (c b) :=
-        funext fun b => (PresentationData.occMap_arrow_eq_pushOcc G slot hI hJ' arr hspec (c b)).symm
+      have e1 : (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (c b)) = fun b => occMap arr (c b) :=
+        funext fun b => (PresentationData.occMap_arrow_eq_pushOcc (N.atLevel hμ) slot hI hJ' arr hspec (c b)).symm
       rw [e1] at this
       exact this)) c hc
-  have e1 : (fun b => occMap arr (c b)) = fun b => G.pushOcc slot hI hJ' (c b) :=
-    funext fun b => PresentationData.occMap_arrow_eq_pushOcc G slot hI hJ' arr hspec (c b)
+  have e1 : (fun b => occMap arr (c b)) = fun b => (N.atLevel hμ).pushOcc slot hI hJ' (c b) :=
+    funext fun b => PresentationData.occMap_arrow_eq_pushOcc (N.atLevel hμ) slot hI hJ' arr hspec (c b)
   rw [e1] at key
   exact key
 
@@ -587,14 +703,14 @@ queries in A of size at most g(|v_i| + ℵ₀)." Here `A = G(I)`, padded; the am
 permitted arrows from `B₀`, `B₁`, commuting over `A`. -/
 theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (G : PresentationData W fs μ hμ Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
     (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
  {B₀ B₁ : W.Object μ hμ}
-    (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
-    (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁))
-    (hf₀ : W.permitted (X := G.pres I hI) (Y := B₀) f₀)
-    (hf₁ : W.permitted (X := G.pres I hI) (Y := B₁) f₁) :
+    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
     (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
         (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
         W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
@@ -606,7 +722,7 @@ theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
             W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
             (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
             ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) ↔
-        ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β ≤ g σ →
+        ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
           W.DiagramEq (X := B₀) (Y := B₁)
             (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁) := by
   sorry
@@ -1272,20 +1388,20 @@ comparison `z*` of `d` in an enlargement `J*` (`general_lemma_6_5`) is moved int
 (`general_615_shift_to_substrip`), and the diagrams compose (`diagram_trans`). -/
 theorem general_615_realize_in_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
-    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ)) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
     {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
     {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (hJt : #Jt = μ) (slot : I ↪o Jt)
     (Vs : Set Jt) (hVs : #Vs = μ) (hVadm : Adm ↥Vs)
     (hside : ∀ i, (∀ a ∈ Vs, slot i < a) ∨ (∀ a ∈ Vs, a < slot i))
     {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
-    (hf : W.permitted (X := G.pres I hI) (Y := B) f)
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B) f)
     {α : Type u} (d : α → Occurrence K S (W.asSystem hμ B)) (hα : #α < μ) :
-    ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)), G.Lifts slot hI hJt f d z := by
-  obtain ⟨J', _, _, _, hJ', slot', z', hz'⟩ := general_lemma_6_5 hW C hμC hμ0 hlab G hg hclosed hI
+    ∃ z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres Jt hJt)), (N.atLevel hμ).Lifts slot hI hJt f d z := by
+  obtain ⟨J', _, _, _, hJ', slot', z', hz'⟩ := general_lemma_6_5 hW C hμC hμ0 hlab N hg hclosed hI
     f hf (σ := max #α ℵ₀) (le_max_right _ _) (max_lt hα hμ0) (le_max_left _ _) d
-  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab G hg hclosed hI hJt slot Vs
+  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab (N.atLevel hμ) hg hclosed hI hJt slot Vs
     hVs hVadm hside hJ' slot' hα z'
   exact ⟨z, fun {β} c hc => W.diagram_trans _ _ _ _ _ _ (hz' c hc) (hz c hc)⟩
 
@@ -1298,21 +1414,21 @@ variable {Γ : Type u} [LinearOrder Γ] [Nonempty Γ] [Fact (Adm Γ)] {J : Type 
 `G(X (n+2))` compatible with the stage inclusion (analog of `infra_615_tower_step`). -/
 theorem general_615_tower_step (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
-    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ)) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
     (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
     (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))
-    (hf : W.permitted (X := G.pres J T.card_base) (Y := B) f)
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres J T.card_base)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres J T.card_base) (Y := B) f)
     {n : ℕ} {β β' : Type u} (hβ : #β < μ) (hβ' : #β' < μ)
     (jl : β → Occurrence K S (W.asSystem hμ B))
     (jl' : β' → Occurrence K S (W.asSystem hμ B))
     (ι : β → β') (hι : ∀ x, jl' (ι x) = jl x)
-    (prev : β → Occurrence K S (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))))
-    (hlift : G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f jl prev) :
-    ∃ step : β' → Occurrence K S (W.asSystem hμ (G.pres ↥(T.X (n + 2)) (T.card (n + 2)))),
-      G.Lifts (T.bse (n + 2)) T.card_base (T.card (n + 2)) f jl' step ∧
-      ∀ x, step (ι x) = G.pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (prev x) := by
+    (prev : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 1)) (T.card (n + 1)))))
+    (hlift : (N.atLevel hμ).Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f jl prev) :
+    ∃ step : β' → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 2)) (T.card (n + 2)))),
+      (N.atLevel hμ).Lifts (T.bse (n + 2)) T.card_base (T.card (n + 2)) f jl' step ∧
+      ∀ x, step (ι x) = (N.atLevel hμ).pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (prev x) := by
   sorry
 
 /-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** Every same-level extension `f : G(J) → B`
@@ -1322,16 +1438,16 @@ naturality of the diagrams of term lists (`pattern_edge`, `PresentationData.natu
 by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhaust`). -/
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
-    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ)) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
     (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
     (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) (hΓ : #Γ = μ) {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))
-    (hf : W.permitted (X := G.pres J T.card_base) (Y := B) f) :
-    ∃ g : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ (G.pres Γ hΓ)),
-      W.permitted (X := B) (Y := G.pres Γ hΓ) g ∧
-      ∀ v x, g.onVertex v (f.onVertex v (G.e J T.card_base v x)) =
-        G.e Γ hΓ v ((W.template.onOrder T.emb).onVertex v x) := by
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres J T.card_base)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres J T.card_base) (Y := B) f) :
+    ∃ g : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ ((N.atLevel hμ).pres Γ hΓ)),
+      W.permitted (X := B) (Y := (N.atLevel hμ).pres Γ hΓ) g ∧
+      ∀ v x, g.onVertex v (f.onVertex v ((N.atLevel hμ).e J T.card_base v x)) =
+        (N.atLevel hμ).e Γ hΓ v ((W.template.onOrder T.emb).onVertex v x) := by
   sorry
 
 end Tower

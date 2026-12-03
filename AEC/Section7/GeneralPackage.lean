@@ -155,7 +155,7 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     · simp
   haveI : Fact (Adm Jplus) := ⟨G.adm_mono J Jplus Fact.out Tw.emb (hJplus.trans hJ.symm)⟩
   exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab
-    (G.atLevel (Tail.mem hT hμ)) (hg (Tail.mem hT hμ)) (hTg μ hμ).2 Tw hfresh hJplus f hf
+    G (hg (Tail.mem hT hμ)) (hTg μ hμ).2 Tw hfresh hJplus f hf
 
 /-- **General-scheme port (`fid_67_general_package`).** **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
 `A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the

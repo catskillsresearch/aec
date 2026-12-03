@@ -2014,5 +2014,137 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "PlacementRel.of_along_eq": {
+  "score": 5,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "refl + of_along + along_refl.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "PlacementRel.normalForm": {
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Port of Placement.sameNaturalDiagram_normalForm (CompactPlacement.lean 958).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "PlacementRel.noEvent": {
+  "score": 30,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Port of sameNaturalDiagram_of_sameProfile_noEvent (CompactPlacement.lean 983).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "PlacementRel.compact_placement": {
+  "score": 35,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Port of compact_placement (CompactPlacement.lean 1232): profiles, inert continuations, sigma+ stages; local placements as hypothesis hloc.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_refl": {
+  "score": 5,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "natDiag_transfer.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_symm": {
+  "score": 5,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "diagram_symm.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_trans": {
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "exists_ext for the middle order + diagram_trans.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_pattern": {
+  "score": 35,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Port of sameNaturalDiagram_of_pattern: support order iso, N.natural.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_block": {
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Port of lemma_4_6 (BlockInterchange.lean) with WorkingScheme.diagram_count_bound replacing stability.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_64_wellOrdered": {
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Saturation for local placements, term representations of parameters, NatDiag/DiagramEq bridge.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_64_padded": {
+  "score": 88,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Profile counts over non-well-ordered cuts grow (2^chi); iterate the closure below the strong limit level.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

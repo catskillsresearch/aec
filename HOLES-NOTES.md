@@ -1639,3 +1639,21 @@ well-ordered bases, proved from the natRel stubs + `NatRel.exists_placedTester`)
 padded to well-ordered bases; 6.4's padded clause, 2625, realizes prescriptions but the paper's testing
 argument over a non-well-ordered base is not yet located). 6.15 now uses `general_lemma_6_5_testing`.
 Consumer edges (6.5 existence, 6.6, shift_to_substrip, tower_exhaust) now come from 6.5 testing.
+
+## Cycle 115 — Lemma 6.4 decomposition; padded testing route (Dec 2, 2026)
+
+general_65_testing_padded, route one (owner decision) works without comparing G with F: aec.tex 2112 "The
+empty list is included in the third condition, and has one diagram. Consequently all objects at any one
+eligible level are isomorphic." In Lean: `diagram_empty` + `diagram_iso` give a structural isomorphism
+G(I0) → G(I) for I0 = μ.ord.ToType (well-ordered, padded, admissible by adm_padded); structural isos are
+permitted, composites of permitted arrows are permitted (`WorkingScheme.comp`), so the testing clause over
+G(I0) transfers to G(I) (queries pulled back along the bijection).
+
+Lemma 6.4 restated for a NaturalPresentation N (G = N.atLevel hμ); cascade: 6.5 existence, 6.6,
+realize_in_substrip, tower_step, tower_exhaust now take N (6.15 passes its G). Decomposition:
+- generic `PlacementRel` (NatRel + refl/symm/trans + pattern + block = Lemma 4.6) and the port of
+  CompactPlacement.lean's no-event comparison and compact_placement (GeneralCompactPlacement.lean);
+- `N.placementRel` from natDiag_{refl,symm,trans,pattern,block}; natDiag_block = Lemma 4.6 for a scheme
+  (aec.tex 1818), whose proof counts diagrams (`diagram_count_bound` in place of stability);
+- general_64_wellOrdered (2630; local placements by saturation, 3640) and general_64_padded (2630 padded
+  clause, used at 4850), assembled by cases on WellFoundedLT I.

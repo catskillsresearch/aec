@@ -222,6 +222,7 @@ public import AEC.Section8.Layout84Assembly
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section7.GeneralPlacedTesting
+public import AEC.Section7.GeneralCompactPlacement
 public import AEC.Section7.General615
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.GeneralPresentationF

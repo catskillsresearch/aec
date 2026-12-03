@@ -20,8 +20,26 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "NaturalPresentation.natDiag_block": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "NaturalPresentation.natDiag_of_along": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NaturalPresentation.natDiag_pattern": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NaturalPresentation.natDiag_refl": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -30,8 +48,44 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "NaturalPresentation.natDiag_symm": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NaturalPresentation.natDiag_trans": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "NaturalPresentation.natDiag_transfer": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PlacementRel.compact_placement": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PlacementRel.noEvent": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PlacementRel.normalForm": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PlacementRel.of_along_eq": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -193,6 +247,18 @@
    "Quot.sound"
   ],
   "general_615_tower_step": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_64_padded": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_64_wellOrdered": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -3979,15 +4045,24 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:31:44Z",
+ "generated": "2026-12-03T04:38:53Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
   "NaturalPresentation.exists_ext": "theorem",
   "NaturalPresentation.natDiag_along": "theorem",
+  "NaturalPresentation.natDiag_block": "theorem",
   "NaturalPresentation.natDiag_of_along": "theorem",
+  "NaturalPresentation.natDiag_pattern": "theorem",
+  "NaturalPresentation.natDiag_refl": "theorem",
   "NaturalPresentation.natDiag_reindex": "theorem",
+  "NaturalPresentation.natDiag_symm": "theorem",
+  "NaturalPresentation.natDiag_trans": "theorem",
   "NaturalPresentation.natDiag_transfer": "theorem",
+  "PlacementRel.compact_placement": "theorem",
+  "PlacementRel.noEvent": "theorem",
+  "PlacementRel.normalForm": "theorem",
+  "PlacementRel.of_along_eq": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
   "SingleModelData.term_natural": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -4018,6 +4093,8 @@
   "general_615_supports": "theorem",
   "general_615_tower_exhaust": "theorem",
   "general_615_tower_step": "theorem",
+  "general_64_padded": "theorem",
+  "general_64_wellOrdered": "theorem",
   "general_65_testing_padded": "theorem",
   "general_65_testing_wellOrdered": "theorem",
   "general_corollary_6_16": "theorem",
