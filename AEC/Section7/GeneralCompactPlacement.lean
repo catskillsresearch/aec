@@ -95,7 +95,50 @@ theorem noEvent (P P' : Placement lab arity I α) {S S' : Set I}
     (hP : P.NoEvent S S') (hP' : P'.NoEvent S S')
     (par : β → SupportTerm lab arity I) (hpar : ∀ b, termSupport (par b) ⊆ S') :
     N.R (P.joint par) (P'.joint par) := by
-  sorry
+  have n1 := N.normalForm P hP par hpar
+  have n2 := N.normalForm P' hP' par hpar
+  have mid : N.R (P.normalForm hP par hpar) (P'.normalForm hP' par hpar) := by
+    refine N.pattern _ _ ?_ ?_
+    · rintro (a | b)
+      · exact hprof.1 a
+      · rfl
+    · rintro (a | b) (a' | b') k l hk hl hk' hl'
+      · exact (P.interchange_lt_iff hP.2 ⟨_, P.pos_mem_joinSet S' a ⟨k, hk⟩⟩
+            ⟨_, P.pos_mem_joinSet S' a' ⟨l, hl⟩⟩).trans
+          ((Placement.normLt_congr (hprof.slot_eq a k hk hk') (hprof.slot_eq a' l hl hl')
+            (hprof.mem_old_iff hSS' hP.1 hP'.1 a k hk hk')
+            (hprof.mem_old_iff hSS' hP.1 hP'.1 a' l hl hl')
+            (fun _ => hprof.2.1 a a' k l hk hl hk' hl')).trans
+          (P'.interchange_lt_iff hP'.2 ⟨_, P'.pos_mem_joinSet S' a ⟨k, hk'⟩⟩
+            ⟨_, P'.pos_mem_joinSet S' a' ⟨l, hl'⟩⟩).symm)
+      · have hi : (par b').pos ⟨l, hl⟩ ∈ S' := hpar b' (Set.mem_range_self _)
+        exact (P.interchange_lt_iff hP.2 ⟨_, P.pos_mem_joinSet S' a ⟨k, hk⟩⟩
+            ⟨_, P.old_mem_joinSet hi⟩).trans
+          ((Placement.normLt_congr (hprof.slot_eq a k hk hk') (P.slot_old_eq P' S _)
+            (hprof.mem_old_iff hSS' hP.1 hP'.1 a k hk hk')
+            (iff_of_true ⟨_, hi, rfl⟩ ⟨_, hi, rfl⟩)
+            (fun hiff => (hprof.lt_old_iff hP.1 a k hk hk' (hiff.mpr ⟨_, hi, rfl⟩) _).1)).trans
+          (P'.interchange_lt_iff hP'.2 ⟨_, P'.pos_mem_joinSet S' a ⟨k, hk'⟩⟩
+            ⟨_, P'.old_mem_joinSet hi⟩).symm)
+      · have hi : (par b).pos ⟨k, hk⟩ ∈ S' := hpar b (Set.mem_range_self _)
+        exact (P.interchange_lt_iff hP.2 ⟨_, P.old_mem_joinSet hi⟩
+            ⟨_, P.pos_mem_joinSet S' a' ⟨l, hl⟩⟩).trans
+          ((Placement.normLt_congr (P.slot_old_eq P' S _) (hprof.slot_eq a' l hl hl')
+            (iff_of_true ⟨_, hi, rfl⟩ ⟨_, hi, rfl⟩)
+            (hprof.mem_old_iff hSS' hP.1 hP'.1 a' l hl hl')
+            (fun hiff => (hprof.lt_old_iff hP.1 a' l hl hl' (hiff.mp ⟨_, hi, rfl⟩) _).2)).trans
+          (P'.interchange_lt_iff hP'.2 ⟨_, P'.old_mem_joinSet hi⟩
+            ⟨_, P'.pos_mem_joinSet S' a' ⟨l, hl'⟩⟩).symm)
+      · have hi : (par b).pos ⟨k, hk⟩ ∈ S' := hpar b (Set.mem_range_self _)
+        have hi' : (par b').pos ⟨l, hl⟩ ∈ S' := hpar b' (Set.mem_range_self _)
+        exact (P.interchange_lt_iff hP.2 ⟨_, P.old_mem_joinSet hi⟩
+            ⟨_, P.old_mem_joinSet hi'⟩).trans
+          ((Placement.normLt_congr (P.slot_old_eq P' S _) (P.slot_old_eq P' S _)
+            (iff_of_true ⟨_, hi, rfl⟩ ⟨_, hi, rfl⟩) (iff_of_true ⟨_, hi', rfl⟩ ⟨_, hi', rfl⟩)
+            (fun _ => by rw [P.f.lt_iff_lt, P'.f.lt_iff_lt])).trans
+          (P'.interchange_lt_iff hP'.2 ⟨_, P'.old_mem_joinSet hi⟩
+            ⟨_, P'.old_mem_joinSet hi'⟩).symm)
+  exact N.trans _ _ _ (N.trans _ _ _ n1 mid) (N.symm _ _ n2)
 
 end NoEvent
 

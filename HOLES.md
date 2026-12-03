@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T04:40:50Z  
-**`sorry` tokens in `AEC/`:** 72 · 20 open · 71 blocked · 906 done + 3 provisional · 0 retired · 1000 nodes.
+**Updated:** 2026-12-03T04:41:10Z  
+**`sorry` tokens in `AEC/`:** 71 · 20 open · 70 blocked · 907 done + 3 provisional · 0 retired · 1000 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `PlacementRel.noEvent` | blocked | open |
-| `PlacementRel.normalForm` | open | done |
+| `PlacementRel.compact_placement` | blocked | open |
+| `PlacementRel.noEvent` | open | done |
 
 ## Open now
 
@@ -30,7 +30,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `NaturalPresentation.natDiag_refl` | goal | NatDiag reflexive | `AEC/Section7/General615.lean` |  |
 | `NaturalPresentation.natDiag_symm` | goal | NatDiag symmetric | `AEC/Section7/General615.lean` |  |
 | `NaturalPresentation.natDiag_trans` | goal | NatDiag transitive | `AEC/Section7/General615.lean` |  |
-| `PlacementRel.noEvent` | goal | PlacementRel: no-event comparison (aec.tex 1854) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
+| `PlacementRel.compact_placement` | goal | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
@@ -62,8 +62,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | open | `NaturalPresentation.natDiag_symm` | NatDiag symmetric | `AEC/Section7/General615.lean` |  |
 | open | `NaturalPresentation.natDiag_trans` | NatDiag transitive | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_transfer` | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section7/General615.lean` |  |
-| blocked | `PlacementRel.compact_placement` | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `AEC/Section7/GeneralCompactPlacement.lean` | `PlacementRel.noEvent` |
-| open | `PlacementRel.noEvent` | PlacementRel: no-event comparison (aec.tex 1854) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
+| open | `PlacementRel.compact_placement` | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
+| done | `PlacementRel.noEvent` | PlacementRel: no-event comparison (aec.tex 1854) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.normalForm` | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.of_along_eq` | PlacementRel: lists equal after an embedding are related | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
@@ -685,8 +685,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | open | `NaturalPresentation.natDiag_symm` | goal | NatDiag symmetric |  |
 | open | `NaturalPresentation.natDiag_trans` | goal | NatDiag transitive |  |
 | done | `NaturalPresentation.natDiag_transfer` | goal | Natural diagram independent of the admissible presentation used (from N.natural) |  |
-| blocked | `PlacementRel.compact_placement` | goal | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `PlacementRel.noEvent` |
-| open | `PlacementRel.noEvent` | goal | PlacementRel: no-event comparison (aec.tex 1854) |  |
+| open | `PlacementRel.compact_placement` | goal | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) |  |
+| done | `PlacementRel.noEvent` | goal | PlacementRel: no-event comparison (aec.tex 1854) |  |
 | done | `PlacementRel.normalForm` | goal | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) |  |
 | done | `PlacementRel.of_along_eq` | goal | PlacementRel: lists equal after an embedding are related |  |
 | done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |

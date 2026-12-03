@@ -73,7 +73,6 @@
   ],
   "PlacementRel.noEvent": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4043,7 +4042,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:40:50Z",
+ "generated": "2026-12-03T04:41:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

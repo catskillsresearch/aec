@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:40:50Z",
+ "updated": "2026-12-03T04:41:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 72,
- "doneCount": 906,
+ "sorryCount": 71,
+ "doneCount": 907,
  "counts": {
   "open": 20,
-  "blocked": 71,
+  "blocked": 70,
   "provisional": 3,
-  "done": 906,
+  "done": 907,
   "retired": 0
  },
  "goalCounts": {
   "open": 9,
-  "blocked": 62,
+  "blocked": 61,
   "provisional": 3,
-  "done": 95,
+  "done": 96,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,12 +42,12 @@
  ],
  "statusChanges": [
   {
-   "id": "PlacementRel.noEvent",
+   "id": "PlacementRel.compact_placement",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "PlacementRel.normalForm",
+   "id": "PlacementRel.noEvent",
    "from": "open",
    "to": "done"
   }
@@ -63,7 +63,7 @@
   "blocked": {
    "T1": 3,
    "T2": 6,
-   "T3": 20,
+   "T3": 19,
    "T4": 29,
    "T5": 13
   }
@@ -231,7 +231,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "NaturalPresentation.natDiag_of_along",
@@ -313,7 +313,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "NaturalPresentation.natDiag_refl",
@@ -354,7 +354,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "NaturalPresentation.natDiag_reindex",
@@ -434,7 +434,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "NaturalPresentation.natDiag_trans",
@@ -475,7 +475,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "NaturalPresentation.natDiag_transfer",
@@ -520,7 +520,7 @@
    "label": "PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument)",
    "section": 8,
    "file": "AEC/Section7/GeneralCompactPlacement.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on PlacementRel.noEvent. Port of compact_placement (CompactPlacement.lean 1232): profiles, inert continuations, sigma+ stages; local placements as hypothesis hloc.",
    "path": "main",
@@ -534,9 +534,7 @@
    "deps": [
     "PlacementRel.noEvent"
    ],
-   "blockers": [
-    "PlacementRel.noEvent"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -556,14 +554,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "PlacementRel.noEvent",
    "label": "PlacementRel: no-event comparison (aec.tex 1854)",
    "section": 8,
    "file": "AEC/Section7/GeneralCompactPlacement.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on PlacementRel.normalForm. Port of sameNaturalDiagram_of_sameProfile_noEvent (CompactPlacement.lean 983).",
    "path": "main",
@@ -580,7 +578,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -883,7 +880,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 46
   },
   {
    "id": "claim_11_11",
@@ -926,7 +923,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 48
+   "column": 47
   },
   {
    "id": "claim_11_12",
@@ -971,7 +968,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 49
+   "column": 48
   },
   {
    "id": "claim_11_13",
@@ -1016,7 +1013,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 50
+   "column": 49
   },
   {
    "id": "corollary_10_10",
@@ -1060,7 +1057,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 43
   },
   {
    "id": "corollary_14_4",
@@ -1103,7 +1100,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 58
+   "column": 57
   },
   {
    "id": "corollary_6_16",
@@ -1203,7 +1200,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 30
   },
   {
    "id": "exists_split",
@@ -1260,7 +1257,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 38
+   "column": 37
   },
   {
    "id": "fid_106_freelift",
@@ -1292,7 +1289,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 39
+   "column": 38
   },
   {
    "id": "fid_108_clause3",
@@ -1324,7 +1321,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 41
+   "column": 40
   },
   {
    "id": "fid_46_packaging",
@@ -1375,7 +1372,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 31
+   "column": 30
   },
   {
    "id": "fid_52_presentation_clause",
@@ -1495,7 +1492,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 22
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -1587,7 +1584,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 28
+   "column": 27
   },
   {
    "id": "fid_91_free_products",
@@ -1619,7 +1616,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 29
+   "column": 28
   },
   {
    "id": "fid_93_def91_iterated",
@@ -1651,7 +1648,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 31
+   "column": 30
   },
   {
    "id": "general_54_directed_union",
@@ -1690,7 +1687,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "general_54_padded_arrow",
@@ -1772,7 +1769,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "general_54_padded_object",
@@ -1816,7 +1813,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "general_54_wellOrdered_directed",
@@ -1939,7 +1936,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "general_615_realize_over_S",
@@ -2175,7 +2172,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "general_615_tower_step",
@@ -2220,7 +2217,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "general_64_padded",
@@ -2259,7 +2256,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "general_64_wellOrdered",
@@ -2312,7 +2309,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "general_65_testing_padded",
@@ -2351,7 +2348,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "general_65_testing_wellOrdered",
@@ -2394,7 +2391,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "general_corollary_6_16",
@@ -2440,7 +2437,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "general_lemma_6_17",
@@ -2484,7 +2481,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "general_lemma_6_4",
@@ -2530,7 +2527,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "general_lemma_6_5",
@@ -2575,7 +2572,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "general_lemma_6_5_testing",
@@ -2621,7 +2618,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "general_lemma_7_11",
@@ -2665,7 +2662,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 20
+   "column": 19
   },
   {
    "id": "general_lemma_7_12",
@@ -2709,7 +2706,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 20
   },
   {
    "id": "general_lemma_7_2",
@@ -2753,7 +2750,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "general_lemma_7_6",
@@ -2797,7 +2794,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 16
   },
   {
    "id": "general_levelClosure",
@@ -2886,7 +2883,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "general_proposition_6_15",
@@ -2934,7 +2931,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "general_proposition_6_3",
@@ -3022,7 +3019,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "general_proposition_7_5",
@@ -3066,7 +3063,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 15
   },
   {
    "id": "general_proposition_7_8",
@@ -3112,7 +3109,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "general_tail_closed_under",
@@ -3197,7 +3194,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "general_theorem_7_13",
@@ -3241,7 +3238,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22
+   "column": 21
   },
   {
    "id": "general_theorem_7_9",
@@ -3287,7 +3284,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 18
   },
   {
    "id": "infra_10_product_axioms",
@@ -12459,7 +12456,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -22915,7 +22912,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 25
+   "column": 24
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -23037,7 +23034,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22,
+   "column": 21,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23088,7 +23085,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 22
   },
   {
    "id": "infra_84_layout_arrow",
@@ -23133,7 +23130,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 23
+   "column": 22
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -23178,7 +23175,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "infra_84_layout_chart",
@@ -23220,7 +23217,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -23317,7 +23314,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 25
+   "column": 24
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -23356,7 +23353,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 20
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -23850,7 +23847,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 26,
+   "column": 25,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23898,7 +23895,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "infra_84_strip_into_C",
@@ -24253,7 +24250,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "infra_9_cube_scheme",
@@ -24609,7 +24606,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 35
   },
   {
    "id": "lemma_10_4",
@@ -24654,7 +24651,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 37
   },
   {
    "id": "lemma_10_8",
@@ -24703,7 +24700,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 41
   },
   {
    "id": "lemma_11_2",
@@ -24825,7 +24822,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 53
+   "column": 52
   },
   {
    "id": "lemma_12_5",
@@ -24870,7 +24867,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 54
+   "column": 53
   },
   {
    "id": "lemma_12_6",
@@ -24915,7 +24912,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 55
+   "column": 54
   },
   {
    "id": "lemma_13_2",
@@ -25042,7 +25039,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 56
+   "column": 55
   },
   {
    "id": "lemma_2_1",
@@ -25985,7 +25982,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 24
   },
   {
    "id": "lemma_8_3",
@@ -26034,7 +26031,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 25
   },
   {
    "id": "lemma_8_4",
@@ -26081,7 +26078,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 26
   },
   {
    "id": "lemma_8_5",
@@ -26129,7 +26126,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 27
   },
   {
    "id": "lemma_9_5",
@@ -26199,7 +26196,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 33
   },
   {
    "id": "proposition_10_2",
@@ -26244,7 +26241,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 36
   },
   {
    "id": "proposition_10_6",
@@ -26293,7 +26290,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 39
   },
   {
    "id": "proposition_10_7",
@@ -26338,7 +26335,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 40
   },
   {
    "id": "proposition_11_6",
@@ -26386,7 +26383,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 44
   },
   {
    "id": "proposition_11_7",
@@ -26431,7 +26428,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 46
+   "column": 45
   },
   {
    "id": "proposition_13_1",
@@ -27054,7 +27051,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 29
   },
   {
    "id": "splitRealize_map",
@@ -27154,7 +27151,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 38
   },
   {
    "id": "theorem_10_9",
@@ -27199,7 +27196,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 42
   },
   {
    "id": "theorem_11_9",
@@ -27245,7 +27242,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 51
+   "column": 50
   },
   {
    "id": "theorem_12_2",
@@ -27290,7 +27287,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 52
+   "column": 51
   },
   {
    "id": "theorem_13_5",
@@ -27362,7 +27359,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 57
+   "column": 56
   },
   {
    "id": "theorem_14_5",
@@ -27405,7 +27402,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 59
+   "column": 58
   },
   {
    "id": "theorem_1_2",
@@ -27449,7 +27446,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 60
+   "column": 59
   },
   {
    "id": "theorem_1_3",
@@ -27492,7 +27489,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 60
+   "column": 59
   },
   {
    "id": "theorem_2_6",
@@ -27779,7 +27776,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 28
   },
   {
    "id": "theorem_9_3",
@@ -27830,7 +27827,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 31
   },
   {
    "id": "theorem_9_6",
@@ -27876,7 +27873,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 32
   },
   {
    "id": "theorem_9_8",
@@ -27921,7 +27918,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 34
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -34999,7 +34996,12 @@
   }
  ],
  "frontier": [
-  "PlacementRel.noEvent"
+  "NaturalPresentation.natDiag_block",
+  "NaturalPresentation.natDiag_pattern",
+  "NaturalPresentation.natDiag_refl",
+  "NaturalPresentation.natDiag_symm",
+  "NaturalPresentation.natDiag_trans",
+  "PlacementRel.compact_placement"
  ],
- "columnCount": 60
+ "columnCount": 59
 }
