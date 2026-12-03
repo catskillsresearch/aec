@@ -2254,5 +2254,41 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "general_66_amalgamation": {
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): the common lift of the empty tuple; needs the scheme forms of exists_lift_extension (saturation at a larger eligible level), exists_strong_embedding_over (chain unions + exhaustion) and exists_amalgam_of_common_lift (mixed downward closure + coherent).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_66_necessity": {
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "diagram_preserved along g0 and g1; the images of (f c, d) coincide in Z.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_66_sufficiency": {
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0, z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

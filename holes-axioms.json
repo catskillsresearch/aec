@@ -302,6 +302,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_66_amalgamation": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_66_necessity": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_66_sufficiency": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_corollary_6_16": [
    "propext",
    "sorryAx",
@@ -4073,7 +4091,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:20:48Z",
+ "generated": "2026-12-03T05:23:43Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -4133,6 +4151,9 @@
   "general_64_wellOrdered": "theorem",
   "general_65_testing_padded": "theorem",
   "general_65_testing_wellOrdered": "theorem",
+  "general_66_amalgamation": "theorem",
+  "general_66_necessity": "theorem",
+  "general_66_sufficiency": "theorem",
   "general_corollary_6_16": "theorem",
   "general_lemma_6_17": "theorem",
   "general_lemma_6_4": "theorem",

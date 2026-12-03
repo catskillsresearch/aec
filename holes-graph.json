@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-03T05:20:48Z",
+ "updated": "2026-12-03T05:23:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 61,
+ "sorryCount": 63,
  "doneCount": 931,
  "counts": {
-  "open": 13,
-  "blocked": 63,
+  "open": 15,
+  "blocked": 64,
   "provisional": 2,
   "done": 931,
   "retired": 0
  },
  "goalCounts": {
-  "open": 2,
-  "blocked": 54,
+  "open": 4,
+  "blocked": 55,
   "provisional": 2,
   "done": 120,
   "retired": 0
@@ -42,45 +42,25 @@
  ],
  "statusChanges": [
   {
-   "id": "general_615_realize_in_substrip",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "general_64_padded",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "general_lemma_6_4",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "general_lemma_6_5",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
    "id": "general_theorem_6_6",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 3,
+   "T2": 4,
    "T3": 4,
    "T4": 3,
-   "T5": 2
+   "T5": 3
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
    "T3": 18,
    "T4": 27,
-   "T5": 11
+   "T5": 12
   }
  },
  "nodes": [
@@ -1173,7 +1153,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 41
   },
   {
    "id": "claim_11_11",
@@ -1216,7 +1196,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 42
   },
   {
    "id": "claim_11_12",
@@ -1261,7 +1241,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 43
   },
   {
    "id": "claim_11_13",
@@ -1306,7 +1286,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 44
   },
   {
    "id": "corollary_10_10",
@@ -1350,7 +1330,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 38
   },
   {
    "id": "corollary_14_4",
@@ -1393,7 +1373,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 51
+   "column": 52
   },
   {
    "id": "corollary_6_16",
@@ -1493,7 +1473,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 25
   },
   {
    "id": "exists_split",
@@ -1550,7 +1530,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 31
+   "column": 32
   },
   {
    "id": "fid_106_freelift",
@@ -1582,7 +1562,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 32
+   "column": 33
   },
   {
    "id": "fid_108_clause3",
@@ -1614,7 +1594,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 34
+   "column": 35
   },
   {
    "id": "fid_46_packaging",
@@ -1665,7 +1645,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 25
   },
   {
    "id": "fid_52_presentation_clause",
@@ -1785,7 +1765,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -1877,7 +1857,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 22
   },
   {
    "id": "fid_91_free_products",
@@ -1909,7 +1889,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 22
+   "column": 23
   },
   {
    "id": "fid_93_def91_iterated",
@@ -1941,7 +1921,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 24
+   "column": 25
   },
   {
    "id": "general_54_directed_union",
@@ -1980,7 +1960,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "general_54_padded_arrow",
@@ -2062,7 +2042,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "general_54_padded_object",
@@ -2106,7 +2086,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "general_54_wellOrdered_directed",
@@ -2458,7 +2438,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "general_615_tower_step",
@@ -2502,7 +2482,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "general_64_local",
@@ -2721,6 +2701,128 @@
    "column": 1
   },
   {
+   "id": "general_66_amalgamation",
+   "label": "Theorem 6.6, amalgamation clause for a scheme (2643)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): the common lift of the empty tuple; needs the scheme forms of exists_lift_extension (saturation at a larger eligible level), exists_strong_embedding_over (chain unions + exhaustion) and exists_amalgam_of_common_lift (mixed downward closure + coherent).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Theorem 6.6, amalgamation clause for a scheme (2643)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "general_lemma_6_5"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): the common lift of the empty tuple; needs the scheme forms of exists_lift_extension (saturation at a larger eligible level), exists_strong_embedding_over (chain unions + exhaustion) and exists_amalgam_of_common_lift (mixed downward closure + coherent).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "general_66_necessity",
+   "label": "Theorem 6.6, types: identification implies agreement (2643)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "diagram_preserved along g0 and g1; the images of (f c, d) coincide in Z.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Theorem 6.6, types: identification implies agreement (2643)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "diagram_preserved along g0 and g1; the images of (f c, d) coincide in Z.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "general_66_sufficiency",
+   "label": "Theorem 6.6, types: agreement at g implies an identifying amalgam (2643)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0, z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Theorem 6.6, types: agreement at g implies an identifying amalgam (2643)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "general_lemma_6_5",
+    "general_lemma_6_5_testing"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0, z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "general_corollary_6_16",
    "label": "general Cor 6.16",
    "section": 8,
@@ -2764,7 +2866,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 6
   },
   {
    "id": "general_lemma_6_17",
@@ -2808,7 +2910,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "general_lemma_6_4",
@@ -2979,7 +3081,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "general_lemma_7_12",
@@ -3023,7 +3125,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "general_lemma_7_2",
@@ -3067,7 +3169,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "general_lemma_7_6",
@@ -3111,7 +3213,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "general_levelClosure",
@@ -3200,7 +3302,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "general_proposition_6_15",
@@ -3247,7 +3349,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "general_proposition_6_3",
@@ -3335,7 +3437,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "general_proposition_7_5",
@@ -3379,7 +3481,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "general_proposition_7_8",
@@ -3425,7 +3527,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "general_tail_closed_under",
@@ -3512,9 +3614,9 @@
    "label": "general Theorem 6.6: amalgamation and types for a scheme (over G(I))",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Paper Thm 6.6 (aec.tex 2643): 'At sufficiently closed levels, C has amalgamation. If A -> B0, B1 are arrows and v_i are equally indexed bounded tuples in B_i, then an amalgam over A identifying v0 and v1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + aleph0).' Single-model form theorem_6_6 exists only for ClosedLevel/OrderPresentation (scheme-level SameGaloisType form deferred). Used by general_615_tower_step (exists_tuple_amalgam analog).",
+   "detail": "TRANSITIVE-BLOCKED on general_66_amalgamation, general_66_necessity, general_66_sufficiency. Paper Thm 6.6 (aec.tex 2643): 'At sufficiently closed levels, C has amalgamation. If A -> B0, B1 are arrows and v_i are equally indexed bounded tuples in B_i, then an amalgam over A identifying v0 and v1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + aleph0).' Single-model form theorem_6_6 exists only for ClosedLevel/OrderPresentation (scheme-level SameGaloisType form deferred). Used by general_615_tower_step (exists_tuple_amalgam analog).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3531,10 +3633,15 @@
    ],
    "declKind": "theorem",
    "deps": [
-    "general_lemma_6_5",
-    "general_lemma_6_5_testing"
+    "general_66_amalgamation",
+    "general_66_necessity",
+    "general_66_sufficiency"
    ],
-   "blockers": [],
+   "blockers": [
+    "general_66_amalgamation",
+    "general_66_necessity",
+    "general_66_sufficiency"
+   ],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -3547,7 +3654,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "general_theorem_7_13",
@@ -3591,7 +3698,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "general_theorem_7_9",
@@ -3637,7 +3744,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_10_product_axioms",
@@ -12809,7 +12916,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -23265,7 +23372,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -23387,7 +23494,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15,
+   "column": 16,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23438,7 +23545,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_84_layout_arrow",
@@ -23483,7 +23590,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -23528,7 +23635,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_84_layout_chart",
@@ -23570,7 +23677,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -23667,7 +23774,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -23706,7 +23813,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -24200,7 +24307,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19,
+   "column": 20,
    "axioms": [
     "propext",
     "sorryAx",
@@ -24248,7 +24355,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_84_strip_into_C",
@@ -24603,7 +24710,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_9_cube_scheme",
@@ -24959,7 +25066,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 30
   },
   {
    "id": "lemma_10_4",
@@ -25004,7 +25111,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 32
   },
   {
    "id": "lemma_10_8",
@@ -25053,7 +25160,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 36
   },
   {
    "id": "lemma_11_2",
@@ -25175,7 +25282,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 46
+   "column": 47
   },
   {
    "id": "lemma_12_5",
@@ -25220,7 +25327,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 48
   },
   {
    "id": "lemma_12_6",
@@ -25265,7 +25372,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 48
+   "column": 49
   },
   {
    "id": "lemma_13_2",
@@ -25392,7 +25499,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 49
+   "column": 50
   },
   {
    "id": "lemma_2_1",
@@ -26335,7 +26442,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "lemma_8_3",
@@ -26384,7 +26491,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 20
   },
   {
    "id": "lemma_8_4",
@@ -26431,7 +26538,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 21
   },
   {
    "id": "lemma_8_5",
@@ -26479,7 +26586,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 22
   },
   {
    "id": "lemma_9_5",
@@ -26549,7 +26656,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 28
   },
   {
    "id": "proposition_10_2",
@@ -26594,7 +26701,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 31
   },
   {
    "id": "proposition_10_6",
@@ -26643,7 +26750,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 34
   },
   {
    "id": "proposition_10_7",
@@ -26688,7 +26795,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 35
   },
   {
    "id": "proposition_11_6",
@@ -26736,7 +26843,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 39
   },
   {
    "id": "proposition_11_7",
@@ -26781,7 +26888,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 40
   },
   {
    "id": "proposition_13_1",
@@ -27404,7 +27511,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 24
   },
   {
    "id": "splitRealize_map",
@@ -27504,7 +27611,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 33
   },
   {
    "id": "theorem_10_9",
@@ -27549,7 +27656,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 37
   },
   {
    "id": "theorem_11_9",
@@ -27595,7 +27702,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 45
   },
   {
    "id": "theorem_12_2",
@@ -27640,7 +27747,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 46
   },
   {
    "id": "theorem_13_5",
@@ -27712,7 +27819,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 50
+   "column": 51
   },
   {
    "id": "theorem_14_5",
@@ -27755,7 +27862,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 52
+   "column": 53
   },
   {
    "id": "theorem_1_2",
@@ -27799,7 +27906,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 53
+   "column": 54
   },
   {
    "id": "theorem_1_3",
@@ -27842,7 +27949,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 53
+   "column": 54
   },
   {
    "id": "theorem_2_6",
@@ -28129,7 +28236,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 23
   },
   {
    "id": "theorem_9_3",
@@ -28180,7 +28287,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 26
   },
   {
    "id": "theorem_9_6",
@@ -28226,7 +28333,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 27
   },
   {
    "id": "theorem_9_8",
@@ -28271,7 +28378,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 29
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -34953,16 +35060,6 @@
    "kind": "hard"
   },
   {
-   "from": "general_lemma_6_5_testing",
-   "to": "general_theorem_6_6",
-   "kind": "hard"
-  },
-  {
-   "from": "general_lemma_6_5",
-   "to": "general_theorem_6_6",
-   "kind": "hard"
-  },
-  {
    "from": "general_theorem_6_6",
    "to": "general_615_tower_step",
    "kind": "hard"
@@ -35369,6 +35466,36 @@
    "kind": "hard"
   },
   {
+   "from": "general_66_amalgamation",
+   "to": "general_theorem_6_6",
+   "kind": "hard"
+  },
+  {
+   "from": "general_66_necessity",
+   "to": "general_theorem_6_6",
+   "kind": "hard"
+  },
+  {
+   "from": "general_66_sufficiency",
+   "to": "general_theorem_6_6",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_6_5",
+   "to": "general_66_sufficiency",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_6_5_testing",
+   "to": "general_66_sufficiency",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_6_5",
+   "to": "general_66_amalgamation",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -35500,8 +35627,9 @@
   }
  ],
  "frontier": [
-  "general_54_directed_union",
-  "general_theorem_6_6"
+  "general_66_amalgamation",
+  "general_66_necessity",
+  "general_66_sufficiency"
  ],
- "columnCount": 53
+ "columnCount": 54
 }

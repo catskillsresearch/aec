@@ -1620,6 +1620,74 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
   rw [e1] at key
   exact key
 
+/-- **Theorem 6.6, amalgamation (`general_66_amalgamation`).** Paper (aec.tex 2643): "At sufficiently closed
+levels, C has amalgamation." -/
+theorem general_66_amalgamation (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
+    (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+        (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+        W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+        ∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) := by
+  sorry
+
+/-- **Theorem 6.6, necessity (`general_66_necessity`).** Paper (aec.tex 2643): an amalgam over `A` identifying
+`v₀` and `v₁` makes "their diagrams agree on all parameter queries in A": permitted arrows preserve diagrams
+(`diagram_preserved`) and the two images coincide. -/
+theorem general_66_necessity (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
+    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → σ < μ → ∀ {α : Type u}, #α ≤ σ →
+      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
+        (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+            (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+            W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+            (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
+            ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) →
+        ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
+          W.DiagramEq (X := B₀) (Y := B₁)
+            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁) := by
+  sorry
+
+/-- **Theorem 6.6, sufficiency (`general_66_sufficiency`).** Paper (aec.tex 2643): if the diagrams of `v₀`, `v₁`
+"agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)", an amalgam over `A` identifying them
+exists. -/
+theorem general_66_sufficiency (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
+    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → σ < μ → ∀ {α : Type u}, #α ≤ σ →
+      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
+        (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
+          W.DiagramEq (X := B₀) (Y := B₁)
+            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)) →
+        (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+            (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+            W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+            (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
+            ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) := by
+  sorry
+
 /-- **Theorem 6.6 for a scheme (`general_theorem_6_6`).** Paper (aec.tex 2643): "At sufficiently closed
 levels, C has amalgamation. If A → B₀, B₁ are arrows and v_i are equally indexed bounded tuples in B_i,
 then an amalgam over A identifying v₀ and v₁ exists if and only if their diagrams agree on all parameter
@@ -1649,7 +1717,9 @@ theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
         ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
           W.DiagramEq (X := B₀) (Y := B₁)
             (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁) := by
-  sorry
+  refine ⟨general_66_amalgamation hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁,
+    fun {σ} hσ hσμ {α} hα d₀ d₁ => ⟨general_66_necessity hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁ hσ hσμ hα d₀ d₁,
+      general_66_sufficiency hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁ hσ hσμ hα d₀ d₁⟩⟩
 
 /-- **Lemma 6.14 step (`general_615_supports`).** Paper, Lemma 12.6 proof: "Let T* be the chosen supporting
 positions of z* in J*." "Assume also that these labels represent every element of G(J)" (Prop 6.15), i.e.
