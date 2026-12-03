@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:30:53Z",
+ "updated": "2026-12-03T05:33:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 934,
+ "sorryCount": 62,
+ "doneCount": 935,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 64,
   "provisional": 2,
-  "done": 934,
+  "done": 935,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 55,
   "provisional": 2,
-  "done": 123,
+  "done": 124,
   "retired": 0
  },
  "subgoalCounts": {
@@ -43,11 +43,6 @@
  "statusChanges": [
   {
    "id": "general_64_frozen",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "general_64_frozen_local",
    "from": "open",
    "to": "done"
   }
@@ -57,7 +52,7 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 4,
+   "T4": 3,
    "T5": 3
   },
   "blocked": {
@@ -2512,7 +2507,6 @@
     "general_theorem_6_6"
    ],
    "blockers": [
-    "general_64_frozen",
     "general_theorem_6_6"
    ],
    "difficulty": {
@@ -2534,7 +2528,7 @@
    "label": "Lemma 6.4 with bounded frozen data, with retention (2630, 4905)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
    "path": "main",
@@ -2558,7 +2552,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

@@ -1529,6 +1529,21 @@ theorem PresentationData.occMap_arrow_eq_pushOcc (G : PresentationData W fs μ h
   simp only [occMap, PresentationData.pushOcc]
   rw [h]
 
+/-- Moving along `s` and then `t` is moving along `s.trans t`. -/
+theorem PresentationData.pushOcc_comp (G : PresentationData W fs μ hμ Adm) {I J P : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder J] [Nonempty J] [Fact (Adm J)] [LinearOrder P] [Nonempty P] [Fact (Adm P)]
+    (s : I ↪o J) (t : J ↪o P) (hI : #I = μ) (hJ : #J = μ) (hP : #P = μ)
+    (c : Occurrence K S (W.asSystem hμ (G.pres I hI))) :
+    G.pushOcc t hJ hP (G.pushOcc s hI hJ c) = G.pushOcc (s.trans t) hI hP c := by
+  obtain ⟨v, y⟩ := c
+  have h1 := Language.Equiv.symm_apply_apply (G.e J hJ v)
+    (((W.template.onOrder s).onVertex v) ((G.e I hI v).symm y))
+  have h2 := W.template.onOrder_comp s t v ((G.e I hI v).symm y)
+  simp only [PresentationData.pushOcc]
+  refine congrArg (Sigma.mk v) ?_
+  erw [h1, h2]
+  rfl
+
 /-- **Diagram equality transports equalities of entries (`diagEq_entry_eq`).** At one level, equal diagrams
 are carried by a structural isomorphism (`diagram_iso`), which is a map of the lists. -/
 theorem diagEq_entry_eq {X Y : W.Object μ hμ} {α : Type u}
@@ -1610,7 +1625,166 @@ theorem general_64_frozen (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
       (slot : Kp ↪o J') (z : β' → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
       (N.atLevel hμ).Lifts (s.trans slot) hI hJ' f jl' z ∧
         ∀ x, z (ι x) = (N.atLevel hμ).pushOcc slot hK hJ' (prev x) := by
-  sorry
+  classical
+  let G := N.atLevel hμ
+  have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
+  -- the label bound `b`
+  obtain ⟨b, hbμ, hb⟩ : ∃ b : Cardinal.{u}, b < μ ∧ ∀ v, #(fs.Lab v) ≤ b := by
+    rcases isEmpty_or_nonempty S.Vertex with hv | hv
+    · exact ⟨0, lt_trans aleph0_pos hμ0, fun v => (hv.false v).elim⟩
+    · haveI := S.vertexFinite
+      obtain ⟨v0, hv0⟩ := exists_eq_ciSup_of_finite (f := fun v => #(fs.Lab v))
+      exact ⟨_, hlab v0, fun v => hv0 ▸ le_ciSup (f := fun v => #(fs.Lab v)) (Set.finite_range _).bddAbove v⟩
+  let σ : Cardinal.{u} := max #β' ℵ₀
+  have hσ : ℵ₀ ≤ σ := le_max_right _ _
+  have hσμ : σ < μ := max_lt hβ' hμ0
+  have hβ'σ : #β' ≤ σ := le_max_left _ _
+  let bK : Cardinal.{u} := max (ls K) ℵ₀
+  obtain ⟨hbK, -⟩ := general_tail_pad_closed C hμC hσ hσμ hσμ
+  let κ : Cardinal.{u} := g σ + σ + b + bK
+  have hgσ : g σ < μ := hclosed σ hσ hσμ
+  have hκμ : κ < μ :=
+    add_lt_of_lt hμ0.le (add_lt_of_lt hμ0.le (add_lt_of_lt hμ0.le hgσ hσμ) hbμ) hbK
+  have hgκ : g σ ≤ κ := (le_self_add.trans le_self_add).trans le_self_add
+  have hσκ : σ ≤ κ := ((le_add_self : σ ≤ g σ + σ).trans le_self_add).trans le_self_add
+  have hbκ' : b ≤ κ := (le_add_self : b ≤ g σ + σ + b).trans le_self_add
+  have hbKκ : bK ≤ κ := le_add_self
+  have hκinf : ℵ₀ ≤ κ := hσ.trans hσκ
+  have hγμ : infra_69_pad_recursion σ bK κ (Order.succ σ).ord < μ :=
+    (general_tail_pad_closed C hμC hσ hσμ hκμ).2
+  have hγκ : κ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord :=
+    infra_69_pad_recursion_ge_start σ bK κ _
+  have hG : ∀ {γ : Type u}, #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord → #γ < μ :=
+    fun hγ => hγ.trans_lt hγμ
+  have hlen : ∀ {γ : Type u}, #γ < μ → #(β' ⊕ γ) < μ := fun {γ} hγ => by
+    rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le hβ' hγ
+  have hlab' : #(SigLab fs) ≤ κ := by
+    haveI := S.vertexFinite
+    rw [mk_sigma]
+    refine (sum_le_sum _ (fun _ => κ) fun v => (hb v).trans hbκ').trans ?_
+    rw [sum_const']
+    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hκinf) le_rfl).trans
+      (mul_eq_self hκinf).le
+  -- parameters: `G(I)` and the frozen entries
+  let A : Type u := Occurrence K S (W.asSystem hμ (G.pres I hI)) ⊕ β
+  let val : A → Occurrence K S (W.asSystem hμ (G.pres Kp hK)) :=
+    Sum.elim (fun c => G.pushOcc s hI hK c) prev
+  let hv : A → Occurrence K S (W.asSystem hμ B) := Sum.elim (fun c => occMap f c) jl
+  have hloc0 : ∀ {γ : Type u} (hγ : #γ < μ) (p : γ → A),
+      W.DiagramEq (X := B) (Y := G.pres Kp hK) (fun i => hv (p i)) (fun i => val (p i)) :=
+    fun hγ p => general_64_frozen_local G s hI hK f hβ jl prev hlift hμ0 hγ p
+  choose rep hrep using N.exists_termRep hμ Kp hK
+  let repA : A → SupportTerm (SigLab fs) (sigArity fs) Kp := fun a => rep (val a)
+  have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans hμ0
+  obtain ⟨θ, hθ, -⟩ := (W.diagram_iso B (N.pres hμ Kp hK) _ _ h0).1
+    (W.diagram_empty B (N.pres hμ Kp hK))
+  let Lp : ∀ {γ : Type u}, (γ → A) → β' ⊕ γ → Occurrence K S (W.asSystem hμ B) :=
+    fun p => Sum.elim jl' (fun i => hv (p i))
+  let q : ∀ {γ : Type u}, #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord → (γ → A) →
+      β' ⊕ γ → SupportTerm (SigLab fs) (sigArity fs) Kp :=
+    fun _ p c => rep (occMap θ (Lp p c))
+  have hθL : ∀ {γ : Type u} (hγ : #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord) (p : γ → A),
+      W.DiagramEq (X := B) (Y := N.pres hμ Kp hK) (Lp p) (fun c => N.occ hμ Kp hK (q hγ p c)) :=
+    fun hγ p => (W.diagram_iso _ _ _ _ (hlen (hG hγ))).2 ⟨θ, hθ, fun c => hrep _⟩
+  let refl : Kp ↪o Kp := (OrderIso.refl Kp).toOrderEmbedding
+  have hcoh' : ∀ {γ γ' : Type u} (hγ : #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord)
+      (hγ' : #γ' ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord) (p : γ → A) (ι' : γ' → γ),
+      N.placementRel.R (fun i => q hγ p (Sum.map id ι' i)) (q hγ' (fun b => p (ι' b))) := by
+    intro γ γ' hγ hγ' p ι'
+    show N.NatDiag _ _
+    refine N.natDiag_of_diagramEq _ _ hμ hμ Kp Kp hK hK (hlen (hG hγ')) (hlen (hG hγ')) refl refl ?_
+    simp only [refl, SupportTerm.along_refl]
+    have h1 := diagEq_comp_map (Sum.map id ι') _ _ (hlen (hG hγ)) (hlen (hG hγ')) (hθL hγ p)
+    have e : (fun i => Lp p (Sum.map id ι' i)) = Lp (fun b => p (ι' b)) := by
+      funext i; cases i <;> rfl
+    rw [e] at h1
+    exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ h1) (hθL hγ' (fun b => p (ι' b)))
+  have hloc : ∀ {γ : Type u} (hγ : #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord) (p : γ → A),
+      ∃ P : Placement (SigLab fs) (sigArity fs) Kp β',
+        N.placementRel.R (P.joint (fun b => repA (p b))) (q hγ p) := by
+    intro γ hγ p
+    obtain ⟨zs, hzs1, hzs2⟩ := general_615_saturated_in_object hW C hμC hμ0 (N.pres hμ Kp hK) B
+      (fun i => val (p i)) (fun i => hv (p i)) (Sum.elim (fun i => hv (p i)) jl') (hG hγ) hβ'
+      (fun _ => rfl) (W.diagram_symm _ _ _ _ (hloc0 (hG hγ) p))
+    let z0 : β' → Occurrence K S (W.asSystem hμ (N.pres hμ Kp hK)) := fun a => zs (Sum.inr a)
+    have hzs : zs = Sum.elim (fun i => val (p i)) z0 := by
+      funext c; rcases c with i | a
+      · exact hzs1 i
+      · rfl
+    rw [hzs] at hzs2
+    have hz0 : W.DiagramEq (X := N.pres hμ Kp hK) (Y := B) (Sum.elim z0 (fun i => val (p i))) (Lp p) :=
+      (diagEq_sumComm _ _ _ _).1 hzs2
+    refine ⟨{ J := Kp, f := refl, z := fun a => rep (z0 a) }, ?_⟩
+    show N.NatDiag _ _
+    refine N.natDiag_of_diagramEq _ _ hμ hμ Kp Kp hK hK (hlen (hG hγ)) (hlen (hG hγ)) refl refl ?_
+    have hj : (fun c => N.occ hμ Kp hK (SupportTerm.along refl
+        (Placement.joint { J := Kp, f := refl, z := fun a => rep (z0 a) }
+          (fun b => repA (p b)) c))) = Sum.elim z0 (fun i => val (p i)) := by
+      funext c
+      rcases c with a | i
+      · show N.occ hμ Kp hK (SupportTerm.along refl (rep (z0 a))) = z0 a
+        rw [SupportTerm.along_refl]; exact hrep _
+      · show N.occ hμ Kp hK (SupportTerm.along refl (SupportTerm.along refl (rep (val (p i))))) = val (p i)
+        rw [SupportTerm.along_refl, SupportTerm.along_refl]; exact hrep _
+    rw [hj]
+    simp only [refl, SupportTerm.along_refl]
+    exact W.diagram_trans _ _ _ _ _ _ hz0 (hθL hγ p)
+  obtain ⟨P, hP⟩ := N.placementRel.padded_compact_placement repA σ bK κ hσ hβ'σ (le_max_right _ _)
+    hσκ hbKκ hlab' q hcoh' hloc
+  obtain ⟨J', _, _, _, hJ', slot, incl, z', hslot, hz'⟩ := N.exists_adm_hull hK hμ0 P.f hβ' P.z
+  -- all prescriptions through the test size `κ`
+  have hmain : ∀ {γ : Type u} (hγk : #γ ≤ κ) (p : γ → A),
+      W.DiagramEq (X := B) (Y := G.pres J' hJ') (Lp p)
+        (Sum.elim (fun a => N.occ hμ J' hJ' (z' a)) (fun i => G.pushOcc slot hK hJ' (val (p i)))) := by
+    intro γ hγk p
+    have hγ : #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord := hγk.trans hγκ
+    have hPβ : N.NatDiag (P.joint (fun b => repA (p b))) (q hγ p) := hP hγk p
+    let jt : β' ⊕ γ → SupportTerm (SigLab fs) (sigArity fs) J' :=
+      Sum.elim z' (fun b => SupportTerm.along slot (repA (p b)))
+    have hjt : P.joint (fun b => repA (p b)) = fun c => SupportTerm.along incl (jt c) := by
+      funext c
+      rcases c with a | b
+      · exact (hz' a).symm
+      · exact SupportTerm.ext_of_label_eq rfl fun k => (hslot _).symm
+    have hq : q hγ p = fun c => SupportTerm.along refl (q hγ p c) := by
+      funext c; exact (SupportTerm.along_refl _).symm
+    rw [hjt, hq] at hPβ
+    have H := N.natDiag_of_along jt (q hγ p) incl refl hPβ hμ hμ J' Kp hJ' hK (hlen (hG hγ))
+      (hlen (hG hγ)) (OrderIso.refl J').toOrderEmbedding refl
+    simp only [refl, SupportTerm.along_refl] at H
+    have hjtocc : (fun c => (N.occ hμ J' hJ' (jt c) :
+          Occurrence K S (W.asSystem hμ (G.pres J' hJ')))) =
+        Sum.elim (fun a => (N.occ hμ J' hJ' (z' a) : Occurrence K S (W.asSystem hμ (G.pres J' hJ'))))
+          (fun i => G.pushOcc slot hK hJ' (val (p i))) := by
+      funext c
+      rcases c with a | i
+      · rfl
+      · exact (G.pushOcc_term slot hK hJ' _ _).symm.trans
+          (congrArg (fun o => G.pushOcc slot hK hJ' o) (hrep (val (p i))))
+    rw [hjtocc] at H
+    exact W.diagram_trans _ _ _ _ _ _ (hθL hγ p) (W.diagram_symm _ _ _ _ H)
+  let z : β' → Occurrence K S (W.asSystem hμ (G.pres J' hJ')) := fun a => N.occ hμ J' hJ' (z' a)
+  refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot, z, ?_, ?_⟩
+  · obtain ⟨arr, harr, hspec⟩ := G.arrow I J' (s.trans slot) hI hJ'
+    intro γ₀ c₀ hc₀
+    have H0 := (hg.2.2 hμC hμ0 hlab hI f arr hf harr hσ hgσ hβ'σ jl' z).mpr (fun {γ} c hcγ => by
+      have H := hmain (hcγ.trans hgκ) (fun i => Sum.inl (c i))
+      have e1 : (fun i => G.pushOcc slot hK hJ' (val (Sum.inl (c i)))) = fun i => occMap arr (c i) := by
+        funext i
+        show G.pushOcc slot hK hJ' (G.pushOcc s hI hK (c i)) = _
+        rw [PresentationData.pushOcc_comp,
+          PresentationData.occMap_arrow_eq_pushOcc G (s.trans slot) hI hJ' arr hspec]
+      rw [e1] at H
+      exact (diagEq_sumComm _ _ _ _).1 H) c₀ hc₀
+    have e2 : (fun i => occMap arr (c₀ i)) = fun i => G.pushOcc (s.trans slot) hI hJ' (c₀ i) :=
+      funext fun i => PresentationData.occMap_arrow_eq_pushOcc G (s.trans slot) hI hJ' arr hspec (c₀ i)
+    rw [e2] at H0
+    exact H0
+  · intro x
+    have H := hmain (γ := PUnit.{u + 1}) (by rw [mk_punit]; exact one_le_aleph0.trans hκinf)
+      (fun _ => Sum.inr x)
+    have hlen1 : #(β' ⊕ PUnit.{u + 1}) < μ := hlen (by rw [mk_punit]; exact one_lt_aleph0.trans hμ0)
+    exact diagEq_entry_eq _ _ hlen1 H (i := Sum.inl (ι x)) (j := Sum.inr PUnit.unit) (hι x)
 
 /-- **Lemma 6.5 for a scheme (`general_lemma_6_5`), existence of the placed comparison.** Paper
 (aec.tex 2634): "Suppose A → N is an arrow between same-level objects and v is a bounded tuple in N. Its
@@ -2312,21 +2486,6 @@ theorem general_615_shift_to_star (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
     exact W.diagram_symm _ _ _ _ key
   exact W.diagram_trans (G.pres Jt hJt) (G.pres Js hJs) (G.pres Js hJs) _ _ _
     (W.diagram_trans (G.pres Jt hJt) (G.pres Jt hJt) (G.pres Js hJs) _ _ _ stepA stepB) stepC
-
-/-- Moving along `s` and then `t` is moving along `s.trans t`. -/
-theorem PresentationData.pushOcc_comp (G : PresentationData W fs μ hμ Adm) {I J P : Type u}
-    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder J] [Nonempty J] [Fact (Adm J)] [LinearOrder P] [Nonempty P] [Fact (Adm P)]
-    (s : I ↪o J) (t : J ↪o P) (hI : #I = μ) (hJ : #J = μ) (hP : #P = μ)
-    (c : Occurrence K S (W.asSystem hμ (G.pres I hI))) :
-    G.pushOcc t hJ hP (G.pushOcc s hI hJ c) = G.pushOcc (s.trans t) hI hP c := by
-  obtain ⟨v, y⟩ := c
-  have h1 := Language.Equiv.symm_apply_apply (G.e J hJ v)
-    (((W.template.onOrder s).onVertex v) ((G.e I hI v).symm y))
-  have h2 := W.template.onOrder_comp s t v ((G.e I hI v).symm y)
-  simp only [PresentationData.pushOcc]
-  refine congrArg (Sigma.mk v) ?_
-  erw [h1, h2]
-  rfl
 
 /-- **Step 1b (`general_615_shift_to_substrip`): the analog of Lemma 12.6.** Paper, Lemma 12.6: "Suppose a
 bounded tuple z* in a presentation E(J*), where J ⊆ J*, has a placed comparison over B. Then a tuple z of

@@ -284,7 +284,6 @@
   ],
   "general_64_frozen": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4106,7 +4105,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:30:53Z",
+ "generated": "2026-12-03T05:33:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
