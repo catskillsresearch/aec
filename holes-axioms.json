@@ -188,6 +188,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_presentationData_F": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_proposition_6_15": [
    "propext",
    "sorryAx",
@@ -3893,7 +3899,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T02:21:20Z",
+ "generated": "2026-12-03T03:10:30Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3929,6 +3935,7 @@
   "general_lemma_7_2": "theorem",
   "general_lemma_7_6": "theorem",
   "general_levelClosure": "theorem",
+  "general_presentationData_F": "theorem",
   "general_proposition_6_15": "theorem",
   "general_proposition_6_3": "theorem",
   "general_proposition_7_3": "theorem",

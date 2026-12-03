@@ -1822,5 +1822,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "general_presentationData_F": {
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Package Lemma 5.4 (lemma_5_4: padded F(I) objects and arrows) into the PresentationData fields, plus naturality on padded orders (5.4's last sentence).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

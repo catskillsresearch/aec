@@ -29,7 +29,7 @@ when the source and target levels differ. Every object at a level is isomorphic 
 presentation."  Definition 5.2(3): "On term lists diagrams are natural: they depend only on labels and the
 order and equality pattern of all positions used, including in comparisons between eligible levels."
 
-`PresentationData W fs μ hμ` packages these hypotheses for `G = W.template` at one eligible level `μ`. It
+`PresentationData W fs μ hμ Adm` packages these hypotheses for `G = W.template` at one eligible level `μ`. It
 has the *shape* of the existential in `HasTermPresentations.present` (`pres`, `e`, edge compatibility,
 arrows) but for every order of size `μ`, not only well-orders; `HasPresentations W F` does not match
 exactly (vertexwise language equivalence without edges; arrows only for well-orders) and is not reused.
@@ -51,21 +51,25 @@ size `μ`: (a) `G(J)` is an object of `C` at level `μ` (`pres`, `e`, `e_edge`);
 (d) the diagrams of term lists are natural (`natural`): they are unchanged when the positions used are
 moved along an order embedding of the set of positions used. -/
 structure PresentationData (W : WorkingScheme K S) (fs : W.template.FiniteSupport)
-    (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) where
-  pres : ∀ (I : Type u) [LinearOrder I] [Nonempty I], #I = μ → W.Object μ hμ
-  e : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I = μ) (v : S.Vertex),
+    (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (Adm : ∀ (J : Type u) [LinearOrder J], Prop) where
+  /-- The orders used are closed under same-size enlargement: an order of the same cardinality
+  containing an order at which `G` is an object is again one (the enlargements `J*`, the order amalgams,
+  the tower stages, `J⁺ ⊇ J` and `S ∪ V ⊇ V` of the proof of Proposition 6.15). -/
+  adm_mono : ∀ (I J : Type u) [LinearOrder I] [LinearOrder J], Adm I → (I ↪o J) → #J = #I → Adm J
+  pres : ∀ (I : Type u) [LinearOrder I] [Nonempty I] [Fact (Adm I)], #I = μ → W.Object μ hμ
+  e : ∀ (I : Type u) [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ) (v : S.Vertex),
     ((W.template.present I).obj v).carrier ≃[K.τ] ((W.asSystem hμ (pres I hI)).obj v).carrier
-  e_edge : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I = μ) {i j : S.Vertex}
+  e_edge : ∀ (I : Type u) [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ) {i j : S.Vertex}
     (h : S.specified i j) (x : ((W.template.present I).obj i).carrier),
     (W.asSystem hμ (pres I hI)).edge h (e I hI i x) =
       e I hI j ((W.template.present I).edge h x)
   arrow : ∀ (I J : Type u) [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-    (f : I ↪o J) (hI : #I = μ) (hJ : #J = μ),
+    [Fact (Adm I)] [Fact (Adm J)] (f : I ↪o J) (hI : #I = μ) (hJ : #J = μ),
     ∃ arr : SystemArrow K S (W.asSystem hμ (pres I hI)) (W.asSystem hμ (pres J hJ)),
       W.permitted (X := pres I hI) (Y := pres J hJ) arr ∧
       ∀ v x, arr.onVertex v (e I hI v x) = e J hJ v ((W.template.onOrder f).onVertex v x)
   natural : ∀ (J J' : Type u) [LinearOrder J] [LinearOrder J'] [Nonempty J] [Nonempty J']
-    (hJ : #J = μ) (hJ' : #J' = μ) {α : Type u} (_hα : #α < μ) (v : α → S.Vertex)
+    [Fact (Adm J)] [Fact (Adm J')] (hJ : #J = μ) (hJ' : #J' = μ) {α : Type u} (_hα : #α < μ) (v : α → S.Vertex)
     (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) J) (U : Set J)
     (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J'),
     W.DiagramEq (X := pres J hJ) (Y := pres J' hJ')
@@ -75,11 +79,11 @@ structure PresentationData (W : WorkingScheme K S) (fs : W.template.FiniteSuppor
           ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩)⟩)
 
 variable {W : WorkingScheme K S} {fs : W.template.FiniteSupport} {μ : Cardinal.{u}}
-  {hμ : μ ∈ W.eligible}
+  {hμ : μ ∈ W.eligible} {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
 
 /-- Move an occurrence of `G(I)` along an order embedding `I ↪o Jt` into `G(Jt)`. -/
-def PresentationData.pushOcc (G : PresentationData W fs μ hμ) {I Jt : Type u}
-    [LinearOrder I] [Nonempty I] [LinearOrder Jt] [Nonempty Jt] (slot : I ↪o Jt)
+def PresentationData.pushOcc (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (slot : I ↪o Jt)
     (hI : #I = μ) (hJt : #Jt = μ) (c : Occurrence K S (W.asSystem hμ (G.pres I hI))) :
     Occurrence K S (W.asSystem hμ (G.pres Jt hJt)) :=
   ⟨c.1, G.e Jt hJt c.1 ((W.template.onOrder slot).onVertex c.1 ((G.e I hI c.1).symm c.2))⟩
@@ -92,8 +96,8 @@ def occMap {X Y : SystemObject K S} (f : SystemArrow K S X Y) (c : Occurrence K 
 /-- `z` lifts `d` over `f` along `slot`: the tuple `z` in `G(Jt)` has, over every bounded list `c` of
 `G(I)`, the diagram that `d` has over `f c` in `B` (the general-scheme form of `LiftsTuple`, "realizes
 the type of `d` over `G(I)`"). -/
-def PresentationData.Lifts (G : PresentationData W fs μ hμ) {I Jt : Type u}
-    [LinearOrder I] [Nonempty I] [LinearOrder Jt] [Nonempty Jt] (slot : I ↪o Jt)
+def PresentationData.Lifts (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (slot : I ↪o Jt)
     (hI : #I = μ) (hJt : #Jt = μ) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
     {α : Type u} (d : α → Occurrence K S (W.asSystem hμ B))
@@ -114,16 +118,10 @@ and Theorem 6.6 exist only for `OrderPresentation K` / `ClosedLevel` (the docstr
 (`lemma_6_14`). The `general_*` statements below are the scheme-level forms, for the presentation
 `G = W.template` and arrows of `W`. -/
 
-/-- An order is padded when it has a well-ordered subset of its own cardinality (aec.tex 3345: "Padding
-means that the order has a well-ordered subset of its own cardinality"; Lemma 5.4). Every well-order
-is padded. -/
-def Padded (J : Type u) [LinearOrder J] : Prop :=
-  ∃ S : Set J, #S = #J ∧ WellFoundedLT ↥S
-
 /-- The two lists `z` in `G(J)` and `z'` in `G(J')` have the same diagram over every bounded list of
 `G(I)` (moved along `slot`, `slot'`). -/
-def PresentationData.Same (G : PresentationData W fs μ hμ) {I J J' : Type u}
-    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] [LinearOrder J'] [Nonempty J']
+def PresentationData.Same (G : PresentationData W fs μ hμ Adm) {I J J' : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder J] [Nonempty J] [Fact (Adm J)] [LinearOrder J'] [Nonempty J'] [Fact (Adm J')]
     (slot : I ↪o J) (slot' : I ↪o J') (hI : #I = μ) (hJ : #J = μ) (hJ' : #J' = μ)
     {α : Type u} (z : α → Occurrence K S (W.asSystem hμ (G.pres J hJ)))
     (z' : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) : Prop :=
@@ -142,8 +140,8 @@ def TestingBound {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (g : Cardinal.{
     Prop :=
   Monotone g ∧ (∀ σ, σ ≤ g σ) ∧
   ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible), μ ∈ C.tail → ℵ₀ < μ → (∀ v, #(fs.Lab v) < μ) →
-    ∀ (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ),
-      Padded I → ∀ {B₀ B₁ : W.Object μ hμ}
+    ∀ {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ),
+      ∀ {B₀ B₁ : W.Object μ hμ}
         (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
         (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁)),
         W.permitted (X := G.pres I hI) (Y := B₀) f₀ → W.permitted (X := G.pres I hI) (Y := B₁) f₁ →
@@ -196,8 +194,8 @@ growth used in the proof." A prescription for the parameter list `p` is a tuple 
 diagrams along sublists. The enlargement is `slot : I ↪o J*`. -/
 theorem general_lemma_6_4 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
-    (hpad : Padded I) (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
+    (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
     (hpow : χ ^ σ = χ) (hb : ∀ v, #(fs.Lab v) < χ) {α : Type u} (hα : #α ≤ σ)
     (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ (G.pres I hI))) →
       W.Object μ hμ)
@@ -213,7 +211,7 @@ theorem general_lemma_6_4 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
         (fun i => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)) (Sum.map id ι i))
         (Sum.elim (d hβ' (fun b => p (ι b)))
           (fun b => occMap (f hβ' (fun b => p (ι b))) (p (ι b))))) :
-    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (hJ' : #J' = μ) (slot : I ↪o J')
+    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
       (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))),
       ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
         W.DiagramEq (X := host hβ p) (Y := G.pres J' hJ')
@@ -235,8 +233,8 @@ theorem diagEq_sumComm {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : �
   rw [h1, h2]
 
 /-- `pushOcc` is the image under the arrow of `PresentationData.arrow`. -/
-theorem PresentationData.occMap_arrow_eq_pushOcc (G : PresentationData W fs μ hμ) {I J : Type u}
-    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] (slot : I ↪o J) (hI : #I = μ)
+theorem PresentationData.occMap_arrow_eq_pushOcc (G : PresentationData W fs μ hμ Adm) {I J : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder J] [Nonempty J] [Fact (Adm J)] (slot : I ↪o J) (hI : #I = μ)
     (hJ : #J = μ)
     (arr : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ (G.pres J hJ)))
     (hspec : ∀ v x, arr.onVertex v (G.e I hI v x) = G.e J hJ v ((W.template.onOrder slot).onVertex v x))
@@ -262,13 +260,13 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
     (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
-    (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
-    (hpad : Padded I) {B : W.Object μ hμ}
+    (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
     (hf : W.permitted (X := G.pres I hI) (Y := B) f)
     {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) {α : Type u} (hα : #α ≤ σ)
     (d : α → Occurrence K S (W.asSystem hμ B)) :
-    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (hJ' : #J' = μ) (slot : I ↪o J')
+    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
       (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))), G.Lifts slot hI hJ' f d z := by
   have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
   have hsl := hel.1.working.strongLimit
@@ -289,7 +287,7 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
   have hlamχ : lam < χ := cantor lam
   have hpow : χ ^ σ = χ := by
     rw [← power_mul, mul_eq_left (hσ.trans hσlam) hσlam (ne_of_gt (aleph0_pos.trans_le hσ))]
-  obtain ⟨J', _, _, hJ', slot, z, hz⟩ := general_lemma_6_4 hW C hμC hμ0 hlab G hI hpad σ χ hσ
+  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := general_lemma_6_4 hW C hμC hμ0 hlab G hI σ χ hσ
     (hσlam.trans_lt hlamχ) hχμ hpow (fun v => ((hb v).trans hblam).trans_lt hlamχ) hα
     (fun _ _ => B) (fun _ _ => f) (fun _ _ => hf) (fun _ _ => d)
     (fun {β β'} hβ hβ' p ι => by
@@ -299,8 +297,8 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
       rw [heq]
       exact W.diagram_refl B _)
   obtain ⟨arr, harr, hspec⟩ := G.arrow I J' slot hI hJ'
-  refine ⟨J', inferInstance, inferInstance, hJ', slot, z, fun {β} c hc => ?_⟩
-  have key := (hg.2.2 hμ hμC hμ0 hlab G hI hpad f arr hf harr hσ (hclosed σ hσ hσμ) hα d z).mpr
+  refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot, z, fun {β} c hc => ?_⟩
+  have key := (hg.2.2 hμ hμC hμ0 hlab G hI f arr hf harr hσ (hclosed σ hσ hσμ) hα d z).mpr
     (fun {β} c hcβ => (diagEq_sumComm _ _ _ _).mp (by
       have := hz (le_trans hcβ (hglam.trans hlamχ.le)) c
       have e1 : (fun b => G.pushOcc slot hI hJ' (c b)) = fun b => occMap arr (c b) :=
@@ -321,8 +319,8 @@ theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
     (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
-    (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
-    (hpad : Padded I) {B₀ B₁ : W.Object μ hμ}
+    (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B₀ B₁ : W.Object μ hμ}
     (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
     (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁))
     (hf₀ : W.permitted (X := G.pres I hI) (Y := B₀) f₀)
@@ -347,8 +345,8 @@ theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
 positions of z* in J*." "Assume also that these labels represent every element of G(J)" (Prop 6.15), i.e.
 `fs.realize_surjective`: every bounded tuple of `G(J')` is a list of terms with at most
 `max(#α, ℵ₀)` supporting positions. -/
-theorem general_615_supports (G : PresentationData W fs μ hμ) {J' : Type u} [LinearOrder J']
-    [Nonempty J'] (hJ' : #J' = μ) {α : Type u}
+theorem general_615_supports (G : PresentationData W fs μ hμ Adm) {J' : Type u} [LinearOrder J']
+    [Nonempty J'] [Fact (Adm J')] (hJ' : #J' = μ) {α : Type u}
     (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) :
     ∃ (T : Set J') (t : ∀ i, SupportTerm (fs.Lab (z i).1) (fs.arity (z i).1) J'),
       #T ≤ max #α ℵ₀ ∧ (∀ i a, (t i).pos a ∈ T) ∧
@@ -510,8 +508,8 @@ theorem diagEq_comp_map {X Y : W.Object μ hμ} {α β : Type u}
 
 /-- `pushOcc` of a term-represented occurrence is the term moved along the embedding
 (`FiniteSupport.realize_map`). -/
-theorem PresentationData.pushOcc_term (G : PresentationData W fs μ hμ) {I Jt : Type u}
-    [LinearOrder I] [Nonempty I] [LinearOrder Jt] [Nonempty Jt] (slot : I ↪o Jt)
+theorem PresentationData.pushOcc_term (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (slot : I ↪o Jt)
     (hI : #I = μ) (hJt : #Jt = μ) (v : S.Vertex)
     (t : SupportTerm (fs.Lab v) (fs.arity v) I) :
     G.pushOcc slot hI hJt ⟨v, G.e I hI v (fs.realize v t)⟩ =
@@ -531,9 +529,9 @@ bounded family of terms with positions in `S`; moreover `z` is represented by te
 `max(#α, ℵ₀)` supporting positions inside `S ∪ V` ("Choose representations of z using positions T ⊆ S ∪ V"). -/
 theorem general_615_realize_over_S (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (G : PresentationData W fs μ hμ) {Jt Js : Type u} [LinearOrder Jt] [Nonempty Jt]
-    [LinearOrder Js] [Nonempty Js] (hJt : #Jt = μ) (hJs : #Js = μ) (ι : Jt ↪o Js)
-    (SU : Set Jt) (hSU : #SU = μ) (Sc : Set Jt) (hS : #Sc < μ) (hSsub : Sc ⊆ SU)
+    (G : PresentationData W fs μ hμ Adm) {Jt Js : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)]
+    [LinearOrder Js] [Nonempty Js] [Fact (Adm Js)] (hJt : #Jt = μ) (hJs : #Js = μ) (ι : Jt ↪o Js)
+    (SU : Set Jt) (hSU : #SU = μ) [Fact (Adm ↥SU)] (Sc : Set Jt) (hS : #Sc < μ) (hSsub : Sc ⊆ SU)
     {α : Type u} (hα : #α < μ) (zs : α → Occurrence K S (W.asSystem hμ (G.pres Js hJs))) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)),
       (∃ (T : Set Jt) (tz : ∀ i, SupportTerm (fs.Lab (z i).1) (fs.arity (z i).1) Jt),
@@ -657,8 +655,8 @@ theorem orderEmb_of_same {ι A B : Type u} [LinearOrder A] [LinearOrder B] (xs :
 
 /-- Naturality of diagrams (Definition 5.2(3)) for a family of terms moved along an order embedding of the
 positions used, with the target terms given by their labels and positions. -/
-theorem PresentationData.natural_swap (G : PresentationData W fs μ hμ) {J J' : Type u}
-    [LinearOrder J] [LinearOrder J'] [Nonempty J] [Nonempty J'] (hJ : #J = μ) (hJ' : #J' = μ)
+theorem PresentationData.natural_swap (G : PresentationData W fs μ hμ Adm) {J J' : Type u}
+    [LinearOrder J] [LinearOrder J'] [Nonempty J] [Fact (Adm J)] [Nonempty J'] [Fact (Adm J')] (hJ : #J = μ) (hJ' : #J' = μ)
     {Γ : Type u} (hΓ : #Γ < μ) (v : Γ → S.Vertex)
     (t : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) J)
     (t' : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) J') (U : Set J)
@@ -689,11 +687,11 @@ enlargement `J*` and the target `Jt`, and the conclusion compares `z ∈ G(Jt)` 
 list `c` of at most `χ` entries of `G(I)`. -/
 theorem general_615_shift_to_star (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
-    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] (hJt : #Jt = μ) (slot : I ↪o Jt)
-    (Vs : Set Jt) (hVs : #Vs = μ)
+    (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (hJt : #Jt = μ) (slot : I ↪o Jt)
+    (Vs : Set Jt) (hVs : #Vs = μ) (hVadm : Adm ↥Vs)
     (hside : ∀ i, (∀ a ∈ Vs, slot i < a) ∨ (∀ a ∈ Vs, a < slot i))
-    {Js : Type u} [LinearOrder Js] [Nonempty Js] (hJs : #Js = μ) (ι : Jt ↪o Js)
+    {Js : Type u} [LinearOrder Js] [Nonempty Js] [Fact (Adm Js)] (hJs : #Js = μ) (ι : Jt ↪o Js)
     (χ : Cardinal.{u}) (hχ : ℵ₀ ≤ χ) (hχμ : (2 : Cardinal.{u}) ^ χ < μ)
     {α : Type u} (hα : #α ≤ χ) (zs : α → Occurrence K S (W.asSystem hμ (G.pres Js hJs))) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)),
@@ -719,6 +717,10 @@ theorem general_615_shift_to_star (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
     refine le_antisymm ?_ (hVs ▸ mk_le_mk_of_subset Set.subset_union_right)
     refine (mk_union_le _ _).trans ?_
     rw [hVs]; exact (add_eq_right hμ0.le hSc.le).le
+  -- `G(S ∪ V)` is an object (aec.tex 4828): `S ∪ V` contains `V` and has its cardinality
+  haveI : Fact (Adm ↥SU) := ⟨G.adm_mono ↥Vs ↥SU hVadm
+    (OrderEmbedding.ofStrictMono (fun x => ⟨x.1, Set.subset_union_right x.2⟩) (fun _ _ h => h))
+    (hSU.trans hVs.symm)⟩
   obtain ⟨z, ⟨T, tz, hTc, hTSU, hTpos, hTreal⟩, hz⟩ := general_615_realize_over_S hW C hμC hμ0
     hlab G hJt hJs ι SU hSU Sc hSc Set.subset_union_left (α := α) (hα.trans_lt hχμ') zs
   refine ⟨z, fun {β} c hβ => ?_⟩
@@ -899,8 +901,8 @@ theorem general_615_shift_to_star (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
     (W.diagram_trans (G.pres Jt hJt) (G.pres Jt hJt) (G.pres Js hJs) _ _ _ stepA stepB) stepC
 
 /-- Moving along `s` and then `t` is moving along `s.trans t`. -/
-theorem PresentationData.pushOcc_comp (G : PresentationData W fs μ hμ) {I J P : Type u}
-    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] [LinearOrder P] [Nonempty P]
+theorem PresentationData.pushOcc_comp (G : PresentationData W fs μ hμ Adm) {I J P : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder J] [Nonempty J] [Fact (Adm J)] [LinearOrder P] [Nonempty P] [Fact (Adm P)]
     (s : I ↪o J) (t : J ↪o P) (hI : #I = μ) (hJ : #J = μ) (hP : #P = μ)
     (c : Occurrence K S (W.asSystem hμ (G.pres I hI))) :
     G.pushOcc t hJ hP (G.pushOcc s hI hJ c) = G.pushOcc (s.trans t) hI hP c := by
@@ -929,12 +931,12 @@ Here `Jt ⊇ slot(I)` carries the substrip `Vs` of size `µ` and `J*` is any enl
 theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
-    {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ) (hpad : Padded I)
-    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] (hJt : #Jt = μ) (slot : I ↪o Jt)
-    (Vs : Set Jt) (hVs : #Vs = μ)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (hJt : #Jt = μ) (slot : I ↪o Jt)
+    (Vs : Set Jt) (hVs : #Vs = μ) (hVadm : Adm ↥Vs)
     (hside : ∀ i, (∀ a ∈ Vs, slot i < a) ∨ (∀ a ∈ Vs, a < slot i))
-    {J' : Type u} [LinearOrder J'] [Nonempty J'] (hJ' : #J' = μ) (slot' : I ↪o J')
+    {J' : Type u} [LinearOrder J'] [Nonempty J'] [Fact (Adm J')] (hJ' : #J' = μ) (slot' : I ↪o J')
     {α : Type u} (hα : #α < μ) (z' : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)),
       G.Same slot' slot hI hJ' hJt z' z := by
@@ -952,16 +954,17 @@ theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardin
   have hJs : #Js = μ := by
     refine le_antisymm (hcard.trans ?_) (hJt ▸ mk_le_of_injective ι.injective)
     rw [hJt, hJ']; exact (add_eq_self hμ0.le).le
+  haveI : Fact (Adm Js) := ⟨G.adm_mono Jt Js Fact.out ι (hJs.trans hJt.symm)⟩
   obtain ⟨arr', harr', hspec'⟩ := G.arrow I J' slot' hI hJ'
   obtain ⟨arr, harr, hspec⟩ := G.arrow I Jt slot hI hJt
   obtain ⟨arr2, harr2, hspec2⟩ := G.arrow J' Js ι2 hJ' hJs
   let zs : α → Occurrence K S (W.asSystem hμ (G.pres Js hJs)) := fun i => G.pushOcc ι2 hJ' hJs (z' i)
-  obtain ⟨z, hz⟩ := general_615_shift_to_star hW C hμC hμ0 hlab G hI hJt slot Vs hVs hside hJs ι
+  obtain ⟨z, hz⟩ := general_615_shift_to_star hW C hμC hμ0 hlab G hI hJt slot Vs hVs hVadm hside hJs ι
     (g (max #α ℵ₀)) hχ h2χ (α := α) ((le_max_left _ _).trans hgle) zs
   refine ⟨z, fun {β} c hc => ?_⟩
   have hcomp : slot'.trans ι2 = slot.trans ι := by
     ext i; exact (hagree i).symm
-  have key := (hg.2.2 hμ hμC hμ0 hlab G hI hpad arr' arr harr' harr hσ hgσ (le_max_left _ _) z' z).mpr
+  have key := (hg.2.2 hμ hμC hμ0 hlab G hI arr' arr harr' harr hσ hgσ (le_max_left _ _) z' z).mpr
     (fun {β} c hcβ => by
       have hsum : #(β ⊕ α) < μ := by
         rw [mk_sum, lift_id, lift_id]
@@ -1000,25 +1003,25 @@ comparison `z*` of `d` in an enlargement `J*` (`general_lemma_6_5`) is moved int
 theorem general_615_realize_in_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
-    {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ) (hpad : Padded I)
-    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] (hJt : #Jt = μ) (slot : I ↪o Jt)
-    (Vs : Set Jt) (hVs : #Vs = μ)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (hJt : #Jt = μ) (slot : I ↪o Jt)
+    (Vs : Set Jt) (hVs : #Vs = μ) (hVadm : Adm ↥Vs)
     (hside : ∀ i, (∀ a ∈ Vs, slot i < a) ∨ (∀ a ∈ Vs, a < slot i))
     {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
     (hf : W.permitted (X := G.pres I hI) (Y := B) f)
     {α : Type u} (d : α → Occurrence K S (W.asSystem hμ B)) (hα : #α < μ) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)), G.Lifts slot hI hJt f d z := by
-  obtain ⟨J', _, _, hJ', slot', z', hz'⟩ := general_lemma_6_5 hW C hμC hμ0 hlab hg hclosed G hI hpad
+  obtain ⟨J', _, _, _, hJ', slot', z', hz'⟩ := general_lemma_6_5 hW C hμC hμ0 hlab hg hclosed G hI
     f hf (σ := max #α ℵ₀) (le_max_right _ _) (max_lt hα hμ0) (le_max_left _ _) d
-  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab hg hclosed G hI hpad hJt slot Vs
-    hVs hside hJ' slot' hα z'
+  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab hg hclosed G hI hJt slot Vs
+    hVs hVadm hside hJ' slot' hα z'
   exact ⟨z, fun {β} c hc => W.diagram_trans _ _ _ _ _ _ (hz' c hc) (hz c hc)⟩
 
 section Tower
 
-variable {Γ : Type u} [LinearOrder Γ] [Nonempty Γ] {J : Type u} [LinearOrder J] [Nonempty J]
+variable {Γ : Type u} [LinearOrder Γ] [Nonempty Γ] [Fact (Adm Γ)] {J : Type u} [LinearOrder J] [Nonempty J] [Fact (Adm J)]
 
 /-- **Step 2 (`general_615_tower_step`).** One stage of the `ω`-tower: a lift `prev` of the bounded list
 `jl` into `G(X (n+1))` extends, along a bounded enlargement `jl' ∘ ι = jl`, to a lift into
@@ -1026,8 +1029,9 @@ variable {Γ : Type u} [LinearOrder Γ] [Nonempty Γ] {J : Type u} [LinearOrder 
 theorem general_615_tower_step (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
-    (hpad : Padded J) (T : StripTower Γ J μ) {B : W.Object μ hμ}
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
+    (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))
     (hf : W.permitted (X := G.pres J T.card_base) (Y := B) f)
     {n : ℕ} {β β' : Type u} (hβ : #β < μ) (hβ' : #β' < μ)
@@ -1049,8 +1053,9 @@ by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhau
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
-    (hpad : Padded J) (T : StripTower Γ J μ) (hΓ : #Γ = μ) {B : W.Object μ hμ}
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
+    (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) (hΓ : #Γ = μ) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))
     (hf : W.permitted (X := G.pres J T.card_base) (Y := B) f) :
     ∃ g : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ (G.pres Γ hΓ)),

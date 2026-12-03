@@ -1468,3 +1468,35 @@ Nodes: `general_615_move_tests` (Lemma 6.14 with colour = membership in `ι(Jt)`
 `general_615_shift_to_star` (the display `D(z,q) = D(z,q') = D(z*,q') = D(z*,q)` at one test size) and the final
 assembly (`general_615_shift_to_substrip`), which uses `TestingBound` ("its testing bound gives equality on
 every bounded test"). Convexity of `V` in the paper is only used to read off sides; the colour does that here.
+
+## Cycle 107 — Def 5.2(3) diagram count; presentation data on the orders 6.15 uses
+
+**Def 5.2(3) added (d8ebf2a).** "The number of diagrams at a fixed arity has a set-sized bound independent of
+the level." `WorkingScheme.diagram_count_bound`; proved at `WorkingScheme.emptied`, `SingleModelData.scheme`
+(`count_bound`: distinct diagrams are distinct strong-map classes of `E(ρ)` at one large level,
+`mk_strongClassQuotient_le` generalised to every arity) and `namedWorkingScheme` (arity `ι ⊕ α` of `W`).
+
+**`PresentationData W fs µ hµ Adm`.** The old data assumed `G(J)` an object at *every* order of size `µ`; then
+`G = F` cannot instantiate it (Lemma 5.4: `F(I)` is an object for padded `I`), so `general_corollary_6_16`
+(which needs `G = F`) was unprovable. The data now carries the class `Adm` of orders at which `G` is an object;
+`pres`, `e`, `e_edge`, `arrow`, `natural` require `Fact (Adm J)`; `adm_mono` closes `Adm` under same-size
+enlargement (the enlargements `J*`, amalgams, tower stages, `J⁺ ⊇ J`, `S ∪ V ⊇ V` the proof forms). The old
+`Padded` hypotheses of the general chain are gone; `Fact (Adm J)` appears only where `G(J)` is formed.
+Quotes:
+- aec.tex 2761 (Prop 6.15): "every presentation G(J) used below, for an order of size µ, is an object of C at
+  level µ; order embeddings give C-arrows; and the diagrams of its term lists are natural, including in the
+  order enlargements and padded orders used."
+- aec.tex 4828 (Lemma 12.6 proof): "The subpresentation E(S ∪ V) is a strong submodel of E(J) and has
+  cardinality µ ... Saturation for bounded K-diagrams in E(S ∪ V) therefore realizes the joint diagram of z*
+  with this entire list, producing z." So `G(S ∪ V)` is an order used: `general_proposition_6_15` takes
+  `∀ n S0, #S0 < µ → Adm ↥(S0 ∪ V n)` (the orders used), `general_615_realize_over_S` takes `Fact (Adm ↥SU)`,
+  and the shift lemmas take `Adm ↥Vs`; the tower lemmas take the stage instances and `Adm` of the fresh parts.
+- aec.tex 2152 (Lemma 5.4): "Consequently F (I) is an object whenever I has eligible cardinality µ and contains
+  a well-ordered subset of cardinality µ. We call such an order padded."
+- aec.tex 3345 (where 6.15 is applied to F): "We may take J, Z, and a further order W, to be padded dense orders.
+  Padding means that the order has a well-ordered subset of its own cardinality. In addition, W has many
+  disjoint convex substrips, each of the level size." For `G = F`, `Adm` = padding and the strips are built
+  with padded substrips; `isPadded_union_bounded` then gives every `S ∪ V` padded, and `isPadded_of_embedding`
+  is `adm_mono` (both done, `GeneralPresentationF.lean`). The remaining fields are the stub
+  `general_presentationData_F` (Lemma 5.4).
+`infra_615_stripTower_of_strip` now also returns `T.X (n+1) \ T.X n = V n` (it already proved it).

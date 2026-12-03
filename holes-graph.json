@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-03T02:21:20Z",
+ "updated": "2026-12-03T03:10:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 61,
+ "sorryCount": 62,
  "doneCount": 894,
  "counts": {
-  "open": 13,
+  "open": 14,
   "blocked": 63,
   "provisional": 3,
   "done": 894,
   "retired": 0
  },
  "goalCounts": {
-  "open": 2,
+  "open": 3,
   "blocked": 54,
   "provisional": 3,
   "done": 83,
@@ -46,7 +46,7 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 3,
+   "T4": 4,
    "T5": 2
   },
   "blocked": {
@@ -1423,9 +1423,11 @@
    "declKind": "theorem",
    "deps": [
     "general_levelClosure",
+    "general_presentationData_F",
     "general_proposition_6_15"
    ],
    "blockers": [
+    "general_presentationData_F",
     "general_proposition_6_15"
    ],
    "difficulty": {
@@ -1789,13 +1791,52 @@
    "column": 1
   },
   {
+   "id": "general_presentationData_F",
+   "label": "G = F presentation data (Lemma 5.4)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPresentationF.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The instance G = F of Prop 6.15's presentation data with Adm = padding: F(J) an object for padded J of size mu, order embeddings of padded orders give arrows, naturality on padded orders (Lemma 5.4, aec.tex 2152). adm_mono is isPadded_of_embedding (done); strips built with padded substrips (aec.tex 3345) satisfy 6.15's S u V hypothesis by isPadded_union_bounded (done).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "G = F presentation data (Lemma 5.4)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Package Lemma 5.4 (lemma_5_4: padded F(I) objects and arrows) into the PresentationData fields, plus naturality on padded orders (5.4's last sentence).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 6
+  },
+  {
    "id": "general_proposition_6_15",
    "label": "general Prop 6.15 (template G=W.template)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Proposition 6.15 for a presentation G = W.template with the paper's hypotheses (aec.tex 2761; Def 5.2(2),(3)): fixed finite-support labels fs, mu above their cardinality, General.PresentationData W fs mu (G(J) an object at level mu for every order of size mu, order embeddings give permitted arrows, naturality of term-list diagrams), A = G(J), same-level extension f : A -> B permitted; then a permitted g : B -> G(Jplus) with g f = G(emb). Assembly (J padded, per 'padded orders used'): general_proposition_6_3 (g), general_tail_closed_under, general_levelClosure tail + infra_615_stripTower_of_strip + general_615_tower_exhaust. Definition 5.2(2) gives the G-hypotheses only for well-orders (G = F padded: Lemma 5.4), IsWorkingPackage W does not, so they are carried as G.",
+   "detail": "Proposition 6.15 for a presentation G = W.template with the paper's hypotheses (aec.tex 2761): fixed finite-support labels fs, mu above their cardinality, General.PresentationData W fs mu Adm (G(J) an object at the orders used, Adm closed under same-size enlargement; arrows; naturality), A = G(J) with Adm J, the orders S u V n used at aec.tex 4828 admissible; same-level extension f : A -> B permitted; then a permitted g : B -> G(Jplus) with g f = G(emb). Assembly: general_proposition_6_3 (g), general_tail_closed_under, general_levelClosure tail + infra_615_stripTower_of_strip + general_615_tower_exhaust. No padding hypothesis: for G = F, Adm = padding (general_presentationData_F).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -33570,6 +33611,11 @@
   {
    "from": "general_615_shift_to_star",
    "to": "general_615_shift_to_substrip",
+   "kind": "hard"
+  },
+  {
+   "from": "general_presentationData_F",
+   "to": "general_corollary_6_16",
    "kind": "hard"
   },
   {

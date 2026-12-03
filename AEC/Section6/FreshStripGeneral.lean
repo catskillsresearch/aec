@@ -52,7 +52,7 @@ theorem infra_615_stripTower_of_strip {μ : Cardinal.{u}}
     (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip)
     (hVd : Pairwise (Function.onFun Disjoint V))
     (hcover : Set.range emb ∪ strip = Set.univ) (hdisj : Disjoint (Set.range emb) strip) :
-    ∃ T : StripTower Jplus J μ, T.emb = emb := by
+    ∃ T : StripTower Jplus J μ, T.emb = emb ∧ ∀ n, T.X (n + 1) \ T.X n = V n := by
   classical
   have hVne : ∀ n, V n ∩ Set.range emb = ∅ := fun n =>
     Set.eq_empty_of_forall_notMem fun x hx =>
@@ -109,7 +109,7 @@ theorem infra_615_stripTower_of_strip {μ : Cardinal.{u}}
       side := fun n x hx => by
         rw [hdiff n]
         exact hside (hV n).1 x (hnot n x hx) }
-  exact ⟨T, rfl⟩
+  exact ⟨T, rfl, hdiff⟩
 
 
 /-- **Proposition 6.15 at the paper's strength** (`G = P.E`): insert into `J` an *arbitrary* fresh
@@ -135,7 +135,7 @@ theorem fid_615_arbitrary_strip (P : SingleModelData K)
       ∃ g : Language.Embedding K.τ B.carrier (P.E.obj Jplus).carrier,
         K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
   intro B f hB hf hcard
-  obtain ⟨T, hT⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
+  obtain ⟨T, hT, -⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
   subst hT
   exact infra_615_tower_exhaust P hμ T f hB hf hcard
 

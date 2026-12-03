@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T02:21:20Z  
-**`sorry` tokens in `AEC/`:** 61 · 13 open · 63 blocked · 894 done + 3 provisional · 0 retired · 973 nodes.
+**Updated:** 2026-12-03T03:10:30Z  
+**`sorry` tokens in `AEC/`:** 62 · 14 open · 63 blocked · 894 done + 3 provisional · 0 retired · 974 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -30,6 +30,7 @@ _None._
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
+| `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -64,7 +65,7 @@ _None._
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step`, `general_proposition_6_3` |
 | blocked | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` | `general_615_realize_in_substrip`, `general_theorem_6_6` |
-| blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_6_15` |
+| blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16` |
 | open | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | blocked | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` | `general_lemma_6_4`, `general_proposition_6_3` |
@@ -73,6 +74,7 @@ _None._
 | blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
+| open | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | blocked | `general_proposition_6_15` | general Prop 6.15 (template G=W.template) | `AEC/Section7/GeneralPackage.lean` | `general_615_tower_exhaust` |
 | open | `general_proposition_6_3` | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
 | blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2` |
@@ -649,7 +651,7 @@ _None._
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
 | blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step`, `general_proposition_6_3` |
 | blocked | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists | `general_615_realize_in_substrip`, `general_theorem_6_6` |
-| blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_proposition_6_15` |
+| blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16` |
 | open | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
 | blocked | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `general_lemma_6_4`, `general_proposition_6_3` |
@@ -658,6 +660,7 @@ _None._
 | blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
 | done | `general_levelClosure` | goal | general level closure |  |
+| open | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
 | blocked | `general_proposition_6_15` | goal | general Prop 6.15 (template G=W.template) | `general_615_tower_exhaust` |
 | open | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template |  |
 | blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2` |

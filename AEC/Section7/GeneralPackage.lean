@@ -95,7 +95,14 @@ size `µ` with countably many disjoint convex substrips, each of size `µ`, and 
 hypotheses are `General.PresentationData W fs µ` (`G`); the extension is `f : A → B` permitted, and the
 embedding `g : B → A⁺` is permitted with `g ∘ f = G(emb)` (through the identifications `G.e`). Definition 5.2(2)
 supplies these hypotheses only for well-orders (for `G = F` and padded orders by Lemma 5.4); the Lean
-`IsWorkingPackage` does not, so they are carried as `G`. `J` is padded ("the order enlargements and padded orders used"; aec.tex 3345: "Padding means that the order has a well-ordered subset of its own cardinality"), as Lemmas 6.4 and 6.5 require. Proof: the `ω`-tower `infra_615_stripTower_of_strip` and
+`IsWorkingPackage` does not, so they are carried as `G`. "every presentation G(J) used below, for an order
+of size µ, is an object" is `G.Adm`: `G` is an object at the orders `J` with `Adm J`, a class closed under
+same-size enlargement (`adm_mono`: the enlargements `J*`, amalgams, tower stages and `J⁺ ⊇ J` used below).
+The orders used are `J` (`Fact (Adm J)`: "Put A = G(J)") and, in the proof (aec.tex 4828: "The subpresentation
+E(S ∪ V) is a strong submodel of E(J) and has cardinality µ ... Saturation for bounded K-diagrams in E(S ∪ V)
+therefore realizes the joint diagram"), `S ∪ V` for bounded `S` and each substrip `V` (`hVadm`). For `G = F`,
+`Adm` is padding (Lemma 5.4: "We call such an order padded"), and aec.tex 3345 constructs the strips with padded
+orders ("We may take J, Z, and a further order W, to be padded dense orders"). Proof: the `ω`-tower `infra_615_stripTower_of_strip` and
 `general_615_tower_exhaust` (steps `general_615_realize_in_substrip`, `general_615_tower_step`). -/
 theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     (hW : IsWorkingPackage W)
@@ -104,14 +111,17 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T), (∀ v, #(fs.Lab v) < μ) →
-        ∀ (G : General.PresentationData W fs μ (Tail.mem hT hμ))
-          (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ) (hpad : General.Padded J)
+        ∀ {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
+          (G : General.PresentationData W fs μ (Tail.mem hT hμ) Adm)
+          (J : Type u) [LinearOrder J] [Nonempty J] [Fact (Adm J)] (hJ : #J = μ)
           (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (hJplus : #Jplus = μ)
           (emb : J ↪o Jplus) (strip : Set Jplus) (V : ℕ → Set Jplus),
           IsConvexRegion strip → #strip = μ →
           (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) →
           Pairwise (Function.onFun Disjoint V) →
           Set.range emb ∪ strip = Set.univ → Disjoint (Set.range emb) strip →
+          (∀ n (S0 : Set Jplus), #S0 < μ → Adm ↥(S0 ∪ V n)) →
+          haveI : Fact (Adm Jplus) := ⟨G.adm_mono J Jplus Fact.out emb (hJplus.trans hJ.symm)⟩
           ∀ (B : W.Object μ (Tail.mem hT hμ))
             (f : SystemArrow K S (W.asSystem (Tail.mem hT hμ) (G.pres J hJ))
               (W.asSystem (Tail.mem hT hμ) B)),
@@ -125,12 +135,24 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
   obtain ⟨g, hg⟩ := General.general_proposition_6_3 hW C fs
   obtain ⟨T, hT, hTC, hTg⟩ := General.general_tail_closed_under hT5 C g
   refine ⟨T, hT, fun μ hμ => (hTC hμ).1, ?_⟩
-  intro μ hμ hlab G J _ _ hJ hpad Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj B f hf
-  obtain ⟨Tw, hTw⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd
-    hcover hdisj
+  intro μ hμ hlab Adm G J _ _ _ hJ Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj
+    hVadm B f hf
+  obtain ⟨Tw, hTw, hfr⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV
+    hVd hcover hdisj
   subst hTw
-  exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab hg (hTg μ hμ).2 G hpad Tw
-    hJplus f hf
+  -- the tower stages contain `J` and have its cardinality
+  haveI : ∀ n, Fact (Adm ↥(Tw.X n)) := fun n =>
+    ⟨G.adm_mono J _ Fact.out (Tw.bse n) ((Tw.card n).trans Tw.card_base.symm)⟩
+  -- each substrip `V n` is an order used: `G(∅ ∪ V n)` (aec.tex 4828) and `adm_mono`
+  have hfresh : ∀ n, Adm ↥(Tw.X (n + 1) \ Tw.X n) := fun n => by
+    rw [hfr n]
+    refine G.adm_mono ↥(∅ ∪ V n) ↥(V n) (hVadm n ∅ (by
+      rw [← hJ]; simpa using pos_iff_ne_zero.mpr (Cardinal.mk_ne_zero J))) ?_ ?_
+    · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.1, by simpa using x.2⟩) (fun _ _ h => h)
+    · simp
+  haveI : Fact (Adm Jplus) := ⟨G.adm_mono J Jplus Fact.out Tw.emb (hJplus.trans hJ.symm)⟩
+  exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab hg (hTg μ hμ).2 G Tw
+    hfresh hJplus f hf
 
 /-- **General-scheme port (`fid_67_general_package`).** **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
 `A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the

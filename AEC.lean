@@ -223,6 +223,7 @@ public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section7.General615
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.GeneralPresentationF
 public import AEC.Section8.Lemma83Samples
 public import AEC.Section8.Lemma83StripSat
 public import AEC.Section8.HullExtract83
