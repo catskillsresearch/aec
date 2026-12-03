@@ -1750,3 +1750,24 @@ entries of z":
 3. tower_exhaust → general_proposition_6_15; then general_66_amalgamation (B₀, B₁ both embed into A⁺ over
    A) and general_66_sufficiency (start both towers at one realization z of the common placed comparison:
    d₀, d₁ agree at g, so by the testing bound both lift to z).
+
+## Cycle 120 — frozen 6.4 and tower_step filled; exhaustion clause fidelity question (Dec 3, 2026)
+
+Filled: diagEq_entry_eq, general_64_frozen_local, general_64_frozen (2630 "The same assertion holds with
+bounded frozen data"; retention per 4905), general_615_tower_step (frozen 6.4, then
+general_615_shift_to_substrip with retention through diagEq_entry_eq). The edge
+general_theorem_6_6 → general_615_tower_step is dropped (the Lean no longer uses 6.6 there). The
+ancestors of general_proposition_6_15 contain no 6.6 node.
+
+Blocker for general_615_tower_exhaust: Definition 5.2(4) in Lean (SatisfiesExhaustion) concludes
+`permitted` only from DiagramEq on EVERY list of size < μ. Paper 2389: "Suppose a map is obtained from
+compatible diagram matches on increasing bounded lists which exhaust its domain object. Include in these
+lists, for every vertex V, nested enumerations of strong submodels V_n ≤_K V of sizes below the source
+level, with union V. The image of each such enumeration must enumerate a strong submodel of the
+corresponding target vertex. Under these conditions the map is an arrow." At a level of countable
+cofinality a bounded (even countable) list can meet every stage of the countable exhaustion, so the tower
+map gives no diagram match for it; the Lean hypothesis is strictly stronger than the paper's. Proposed fix:
+restate SatisfiesExhaustion per 2389 (an increasing ℕ-chain of bounded lists exhausting X, containing
+enumerations of strong vertex submodels whose images enumerate strong submodels, with compatible diagram
+matches) and re-check its producers (Prop 5.6 single-model package; 2214/2228: "The AEC union axioms give
+the asserted componentwise exhaustion condition") and consumers.
