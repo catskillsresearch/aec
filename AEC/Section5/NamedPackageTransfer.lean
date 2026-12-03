@@ -177,13 +177,13 @@ theorem hasChainUnions_namedWorkingScheme
     (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T)
     (hι : #ι < μ0) (hTail : ∀ μ ∈ T, μ0 ≤ μ) (hinf : ∀ μ ∈ T, aleph0 ≤ μ) :
     HasChainUnions (namedWorkingScheme W X0 c T hT hι hTail hinf) where
-  union := fun {μ} hμ index _inst obj le le_arrow hcomp hidx => by
+  union := fun {μ} hμ index _ _inst obj le le_arrow hid hcomp hcov => by
     classical
     have hμT : μ ∈ T := hμ
     let hμW : μ ∈ W.eligible := EligibleSubclass.mem_source hT hμT
-    obtain ⟨U0, incl0, hincl0, hnat, hub⟩ :=
+    obtain ⟨U0, incl0, hincl0, hnat, hcover, hub⟩ :=
       hU.union (hμ := hμW) (index := index) (obj := fun i => (obj i).base)
-        (le := fun i j => le i j) (fun i j => (le_arrow i j).1) hcomp hidx
+        (le := fun i j h => le i j h) (fun i j h => (le_arrow i j h).1) hid hcomp hcov
     obtain ⟨i0⟩ : Nonempty index := _inst
     let namesU : ι → Occurrence K S (W.asSystem hμW U0) :=
       fun j => (incl0 i0).mapOcc ((obj i0).names j)
@@ -192,24 +192,29 @@ theorem hasChainUnions_namedWorkingScheme
         (W.diagram_preserved (obj i0).base U0 (incl0 i0) (hincl0 i0) (obj i0).names
           (named_index_lt_of_tail hι hTail hμT) (named_index_lt_of_tail hι hTail hμT))
     let U : NamedObject W X0 c μ hμW := ⟨U0, namesU, hreal⟩
+    -- the names of a member pushed into the union, through a common upper member
+    have hnames : ∀ i j, (incl0 i).mapOcc ((obj i).names j) = namesU j := by
+      intro i j
+      have key : ∀ a (h : a ≤ max i i0), (incl0 a).mapOcc ((obj a).names j) =
+          (incl0 (max i i0)).mapOcc ((obj (max i i0)).names j) := by
+        intro a h
+        have hn := (le_arrow a (max i i0) h).2 j
+        calc (incl0 a).mapOcc ((obj a).names j)
+            = (SystemArrow.comp (le a (max i i0) h) (incl0 (max i i0))).mapOcc ((obj a).names j) :=
+              (congrArg (fun f => f.mapOcc ((obj a).names j)) (hnat a (max i i0) h)).symm
+          _ = (incl0 (max i i0)).mapOcc ((le a (max i i0) h).mapOcc ((obj a).names j)) :=
+              SystemArrow.mapOcc_comp _ _ _
+          _ = (incl0 (max i i0)).mapOcc ((obj (max i i0)).names j) :=
+              congrArg (fun x => (incl0 (max i i0)).mapOcc x) hn.symm
+      exact (key i (le_max_left _ _)).trans (key i0 (le_max_right _ _)).symm
     have hinclNamed : ∀ i, NamedPermitted (obj i) U (incl0 i) := by
       intro i
       refine ⟨hincl0 i, ?_⟩
       intro j
-      change namesU j = (incl0 i).mapOcc ((obj i).names j)
-      have hpath : SystemArrow.comp (le i i0) (incl0 i0) = incl0 i := hnat i i0
-      have hn := (le_arrow i i0).2 j
-      calc
-        namesU j = (incl0 i0).mapOcc ((obj i0).names j) := rfl
-        _ = (incl0 i0).mapOcc ((le i i0).mapOcc ((obj i).names j)) :=
-          congrArg (fun x => (incl0 i0).mapOcc x) hn
-        _ = (SystemArrow.comp (le i i0) (incl0 i0)).mapOcc ((obj i).names j) :=
-          (SystemArrow.mapOcc_comp (le i i0) (incl0 i0) ((obj i).names j)).symm
-        _ = (incl0 i).mapOcc ((obj i).names j) :=
-          congrArg (fun f => f.mapOcc ((obj i).names j)) hpath
-    refine ⟨U, incl0, hinclNamed, ?_, ?_⟩
-    · intro i j
-      exact hnat i j
+      exact (hnames i j).symm
+    refine ⟨U, incl0, hinclNamed, ?_, hcover, ?_⟩
+    · intro i j h
+      exact hnat i j h
     · intro ν hν Z toZ htoZ hcocone hμν
       have hνT : ν ∈ T := hν
       let hνW : ν ∈ W.eligible := EligibleSubclass.mem_source hT hνT

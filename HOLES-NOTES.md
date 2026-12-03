@@ -1573,3 +1573,15 @@ levels μ, ν); `atLevel` restricts to `PresentationData`. `TestingBound` became
 `general_proposition_6_3 : ∀ N, ∃ g, ∀ hμ, TestingBoundAt C g (N.atLevel hμ)`; `general_proposition_6_15` takes
 `G : NaturalPresentation` before `∃ T` (T closed under G's g); `general_presentationData_F : ∃ fs,
 Nonempty (NaturalPresentation W fs IsPadded)` (Lemma 5.4 across levels).
+
+## Cycle 110 — Def 5.2(1) unions clause made faithful (needed for Lemma 5.4 / general_presentationData_F)
+Paper 2383: "For an increasing nonempty chain of objects at level µ, whose union has total cardinality µ, the union is
+an object at that level and the inclusions into it are arrows. If all members of the chain map by the inclusions into
+one object Z at an eligible level ν ≥ µ, then the inclusion of the union into Z is an arrow."
+The old `HasChainUnions.union` had an arrow `le i j` for *every* pair (so the members were mutually isomorphic and the
+single-model proof just took a member) and `#index ≤ µ`; it could not be applied to a genuine chain such as the
+F(J), J ⊆ I well-ordered, of Lemma 5.4 (2160: "⋃ F (I) = ⋃_{J∈J} F (J)", J of size 2^µ). New clause: index a nonempty
+linear order, arrows only for i ≤ j (identity, composition), "union has total cardinality µ" as a set of ≤ µ
+occurrences representing all occurrences up to the chain maps, the union covered by the inclusions, and the
+upper-bound clause for cocones (i ≤ j). Re-proved: single-model (`exists_directed_union_cover`, Lemma 2.1 direct
+limit), named transfer, emptied scheme. `SystemArrow.ext` moved to Section5/SystemArrow.lean.

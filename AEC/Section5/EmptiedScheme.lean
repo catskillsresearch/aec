@@ -58,7 +58,7 @@ presentation clause of Definition 5.2(2) (which needs objects `F(I)`). -/
 theorem WorkingScheme.emptied_isWorkingPackageCore (F : TermTemplate K S) (E : Set Cardinal.{u})
     (hE : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ E) :
     IsWorkingPackageCore (WorkingScheme.emptied F E hE) :=
-  ⟨⟨fun _ _ _ obj => (obj (Classical.arbitrary _)).elim⟩,
+  ⟨⟨fun _ _ _ _ obj => (obj (Classical.arbitrary _)).elim⟩,
     ⟨fun _ _ X => X.elim⟩, ⟨fun X => X.elim⟩, ⟨fun X => X.elim⟩⟩
 
 /-- A constant term template. -/

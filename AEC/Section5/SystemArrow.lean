@@ -42,6 +42,16 @@ def SystemArrow.comp {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     rw [hf]
     exact hg
 
+/-- Two system arrows with the same vertex maps are equal. -/
+theorem SystemArrow.ext {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {X Y : SystemObject K S}
+    {f g : SystemArrow K S X Y} (h : ∀ v, f.onVertex v = g.onVertex v) : f = g := by
+  cases f
+  cases g
+  rename_i fV fS fC gV gS gC
+  have hV : fV = gV := funext h
+  subst hV
+  congr
+
 /-- The identity system arrow. -/
 def SystemArrow.refl {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (X : SystemObject K S) : SystemArrow K S X X where

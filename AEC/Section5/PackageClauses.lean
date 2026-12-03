@@ -36,31 +36,39 @@ class HasPresentations {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ∃ arr : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y),
       W.permitted (X := X) (Y := Y) arr
 
-/-- Definition 5.2(1), unions. A nonempty increasing chain of objects at one eligible level, whose
-union has cardinality that level, is an object; inclusions are a cocone for the chain arrows; and a
-chain that maps into an object at a larger eligible level has its union arrow into that object.
+/-- Definition 5.2(1), unions. Paper (aec.tex 2383): "For an increasing nonempty chain of objects at level
+`µ`, whose union has total cardinality `µ`, the union is an object at that level and the inclusions into it are
+arrows. If all members of the chain map by the inclusions into one object `Z` at an eligible level `ν ≥ µ`,
+then the inclusion of the union into `Z` is an arrow."
 
-"All members of the chain map by the inclusions into one object `Z`": the family `toZ` is a
-cocone over the chain arrows (`le i j ≫ toZ j = toZ i`). Without this hypothesis the clause,
-applied to a two-element index with identity transition maps, would identify any two permitted
-arrows `X → Z`. -/
+The chain is indexed by a nonempty linear order, with arrows `le i j` only for `i ≤ j` (identity at `i = i`,
+composing along `i ≤ j ≤ k`). "whose union has total cardinality `µ`": a set `A` of at most `µ` occurrences of
+the members represents every occurrence up to the chain identifications. The union `U` receives permitted
+arrows `incl i` forming a cocone that jointly covers `U` (it is the union, not a larger object); a cocone of
+permitted arrows into `Z` at `ν ≥ µ` factors through `U` by a permitted arrow. -/
 class HasChainUnions {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) : Prop where
-  union : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (index : Type u) [Nonempty index]
-    (obj : index → W.Object μ hμ)
-    (le : (i j : index) → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ (obj j)))
-    (_le_arrow : ∀ i j, W.permitted (X := obj i) (Y := obj j) (le i j)),
-    (∀ i j k, SystemArrow.comp (le i j) (le j k) = le i k) →
-    #index ≤ μ →
+  union : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (index : Type u) [LinearOrder index]
+    [Nonempty index] (obj : index → W.Object μ hμ)
+    (le : ∀ i j : index, i ≤ j → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ (obj j)))
+    (_le_arrow : ∀ i j h, W.permitted (X := obj i) (Y := obj j) (le i j h)),
+    (∀ i, le i i le_rfl = SystemArrow.refl _) →
+    (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
+      SystemArrow.comp (le i j hij) (le j k hjk) = le i k (hij.trans hjk)) →
+    (∃ A : Set (Σ i, Occurrence K S (W.asSystem hμ (obj i))), #A ≤ μ ∧
+      ∀ i (x : Occurrence K S (W.asSystem hμ (obj i))), ∃ p, p ∈ A ∧ ∃ (k : index) (hik : i ≤ k) (hpk : p.1 ≤ k),
+        (⟨x.1, (le i k hik).onVertex x.1 x.2⟩ : Occurrence K S (W.asSystem hμ (obj k))) =
+          ⟨p.2.1, (le p.1 k hpk).onVertex p.2.1 p.2.2⟩) →
     ∃ U : W.Object μ hμ,
       ∃ incl : (i : index) → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ U),
         (∀ i, W.permitted (X := obj i) (Y := U) (incl i)) ∧
-        (∀ i j, SystemArrow.comp (le i j) (incl j) = incl i) ∧
+        (∀ i j (h : i ≤ j), SystemArrow.comp (le i j h) (incl j) = incl i) ∧
+        (∀ v (x : ((W.asSystem hμ U).obj v).carrier), ∃ i y, (incl i).onVertex v y = x) ∧
         ∀ {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (Z : W.Object ν hν)
           (toZ : (i : index) →
             SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hν Z)),
           (∀ i, W.permitted (X := obj i) (Y := Z) (toZ i)) →
-          (∀ i j, SystemArrow.comp (le i j) (toZ j) = toZ i) →
+          (∀ i j (h : i ≤ j), SystemArrow.comp (le i j h) (toZ j) = toZ i) →
           μ ≤ ν →
           ∃ toU : SystemArrow K S (W.asSystem hμ U) (W.asSystem hν Z),
             W.permitted (X := U) (Y := Z) toU ∧

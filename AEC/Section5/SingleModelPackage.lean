@@ -191,19 +191,6 @@ theorem satisfiesExhaustion : SatisfiesExhaustion P.scheme where
 
 /-! ## Chain unions -/
 
-variable (P) in
-/-- The chain-union clause of `HasChainUnions`. The clause is stated for a family with an
-arrow `le i j` for *every* ordered pair of indices, composing strictly; such a family consists
-of mutually inverse isomorphisms, and any member is its union: the inclusions are the given
-arrows into it, and a cocone `toZ` factors through its own component. The union of a family
-with arrows only along a directed preorder is `exists_directed_union` below. -/
-theorem hasChainUnions : HasChainUnions P.scheme where
-  union := fun {μ} hμ index hne obj le _ hcomp _ => by
-    obtain ⟨i₀⟩ := hne
-    refine ⟨obj i₀, fun i => le i i₀, fun _ => trivial, fun i j => hcomp i j i₀, ?_⟩
-    intro ν hν Z toZ _ hcocone _
-    exact ⟨toZ i₀, trivial, fun i => hcocone i i₀⟩
-
 /-- **Directed unions of objects** (Definition 5.2(1) for single models). A directed system of
 `K`-models of cardinality `μ` with strong transition maps, indexed by at most `μ` indices, has
 a union which is an object at `μ`: the inclusions are strong, cohere with the transition maps
@@ -271,6 +258,118 @@ theorem exists_directed_union (hμ : μ ∈ P.eligible) (S : DirectedSystem K.τ
     simp only [Language.Embedding.comp_apply] at h ⊢
     change f (φ.symm (φ (L.canon i x))) = g i x
     rw [φ.symm_apply_apply, h]
+
+/-- **Directed unions with a bounded cover** (Definition 5.2(1), "whose union has total cardinality `µ`"). As
+`exists_directed_union`, with the index bound replaced by a set `A` of at most `µ` elements of the members
+representing every element up to the transition maps. -/
+theorem exists_directed_union_cover (hμ : μ ∈ P.eligible) (S : DirectedSystem K.τ)
+    (hmem : ∀ i, K.Mem (S.obj i)) (hcard : ∀ i, Model.card (S.obj i) = μ)
+    (hstrong : ∀ {i j} (hij : S.rel i j), K.Strong (S.map hij))
+    (hcov : ∃ A : Set (Σ i, (S.obj i).carrier), #A ≤ μ ∧ ∀ i (x : (S.obj i).carrier),
+      ∃ p, p ∈ A ∧ ∃ (k : S.ι) (hik : S.rel i k) (hpk : S.rel p.1 k), S.map hik x = S.map hpk p.2) :
+    ∃ (U : SMObject K μ)
+      (incl : ∀ i, Language.Embedding K.τ (S.obj i).carrier U.model.carrier),
+      (∀ i, K.Strong (incl i)) ∧
+      (∀ {i j} (hij : S.rel i j), (incl j).comp (S.map hij) = incl i) ∧
+      (∀ x, ∃ i y, incl i y = x) ∧
+      ∀ (N : Model K.τ) (g : ∀ i, Language.Embedding K.τ (S.obj i).carrier N.carrier),
+        K.Mem N → (∀ i, K.Strong (g i)) →
+        (∀ {i j} (hij : S.rel i j), (g j).comp (S.map hij) = g i) →
+        ∃ f : Language.Embedding K.τ U.model.carrier N.carrier,
+          K.Strong f ∧ ∀ i, f.comp (incl i) = g i := by
+  obtain ⟨L, hL, hcanon, huniv⟩ := directLimit_in_class K S hmem hstrong
+  obtain ⟨i₀⟩ := S.nonempty
+  obtain ⟨A, hA, hcovA⟩ := hcov
+  have hge : μ ≤ Model.card L.obj :=
+    (hcard i₀).symm.le.trans (Cardinal.mk_le_of_injective (L.canon i₀).injective)
+  have hle : Model.card L.obj ≤ μ := by
+    have hsurj : Function.Surjective (fun p : A => L.canon p.1.1 p.1.2) := by
+      intro x
+      obtain ⟨i, y, rfl⟩ := L.joint x
+      obtain ⟨p, hp, k, hik, hpk, h⟩ := hcovA i y
+      refine ⟨⟨p, hp⟩, ?_⟩
+      have h1 := DFunLike.congr_fun (L.compat hik) y
+      have h2 := DFunLike.congr_fun (L.compat hpk) p.2
+      simp only [Language.Embedding.comp_apply] at h1 h2
+      change L.canon p.1 p.2 = L.canon i y
+      rw [← h1, ← h2, h]
+    exact (Cardinal.mk_le_of_surjective hsurj).trans hA
+  have hcL : Model.card L.obj = μ := le_antisymm hle hge
+  let φ := SMObject.ofModelEquiv L.obj hL hcL
+  have hφ : K.Strong φ.toEmbedding := strong_of_equiv K φ hL
+  have hφs : K.Strong φ.symm.toEmbedding :=
+    strong_of_equiv K φ.symm (SMObject.ofModel L.obj hL hcL).mem
+  refine ⟨SMObject.ofModel L.obj hL hcL, fun i => φ.toEmbedding.comp (L.canon i),
+    fun i => K.strong_trans _ _ (hcanon i) hφ, ?_, ?_, ?_⟩
+  · intro i j hij
+    ext x
+    have h := DFunLike.congr_fun (L.compat hij) x
+    simp only [Language.Embedding.comp_apply] at h ⊢
+    rw [h]
+  · intro x
+    obtain ⟨i, y, h⟩ := L.joint (φ.symm x)
+    refine ⟨i, y, ?_⟩
+    change φ (L.canon i y) = x
+    rw [h, φ.apply_symm_apply]
+  · intro N g hN hg hcomp
+    obtain ⟨f, hf, hfg⟩ := huniv N g hN hg hcomp
+    refine ⟨f.comp φ.symm.toEmbedding, K.strong_trans _ _ hφs hf, fun i => ?_⟩
+    ext x
+    have h := DFunLike.congr_fun (hfg i) x
+    simp only [Language.Embedding.comp_apply] at h ⊢
+    change f (φ.symm (φ (L.canon i x))) = g i x
+    rw [φ.symm_apply_apply, h]
+
+variable (P) in
+/-- **Definition 5.2(1) for the single-model scheme.** A chain of objects (indexed by a nonempty linear
+order, arrows along `≤`) whose union has total cardinality `µ` is a directed system of `K`-models with strong
+maps; its union `exists_directed_union_cover` is an object at `µ`, the inclusions cohere and cover it, and a
+cocone of strong maps into an object at `ν ≥ µ` factors through it (Lemma 2.1). -/
+theorem hasChainUnions : HasChainUnions P.scheme where
+  union := fun {μ} hμ index _ hne obj le _ hid hcomp hcov => by
+    let DS : DirectedSystem K.τ :=
+      { ι := index
+        nonempty := hne
+        rel := (· ≤ ·)
+        refl := fun i => le_refl i
+        trans := fun h₁ h₂ => h₁.trans h₂
+        directed := fun i j => ⟨max i j, le_max_left _ _, le_max_right _ _⟩
+        obj := fun i => (obj i).model
+        map := fun {i j} h => (le i j h).onVertex PUnit.unit
+        map_refl := fun i => by rw [hid i]; rfl
+        map_trans := fun {i j k} hij hjk => by rw [← hcomp i j k hij hjk]; rfl }
+    obtain ⟨A, hA, hcovA⟩ := hcov
+    have hcovDS : ∃ A' : Set (Σ i, (DS.obj i).carrier), #A' ≤ μ ∧ ∀ i (x : (DS.obj i).carrier),
+        ∃ p, p ∈ A' ∧ ∃ (k : DS.ι) (hik : DS.rel i k) (hpk : DS.rel p.1 k), DS.map hik x = DS.map hpk p.2 := by
+      refine ⟨(fun p => (⟨p.1, p.2.2⟩ : Σ i, (DS.obj i).carrier)) '' A, Cardinal.mk_image_le.trans hA, ?_⟩
+      intro i x
+      obtain ⟨p, hp, k, hik, hpk, h⟩ := hcovA i ⟨PUnit.unit, x⟩
+      refine ⟨⟨p.1, p.2.2⟩, ⟨p, hp, rfl⟩, k, hik, hpk, ?_⟩
+      cases p with
+      | mk pi px =>
+        cases px with
+        | mk pv py =>
+          cases pv
+          exact eq_of_heq (Sigma.mk.inj h).2
+    obtain ⟨U, incl, hincl, hcoh, hcover, huniv⟩ :=
+      exists_directed_union_cover hμ DS (fun i => (obj i).mem) (fun i => SMObject.card _)
+        (fun {i j} h => (le i j h).onVertex_strong PUnit.unit) hcovDS
+    refine ⟨U, fun i => oneVertexArrow (incl i) (hincl i), fun _ => trivial, ?_, ?_, ?_⟩
+    · intro i j h
+      apply SystemArrow.ext
+      intro v
+      exact hcoh h
+    · intro v x
+      obtain ⟨i, y, hy⟩ := hcover x
+      exact ⟨i, y, hy⟩
+    · intro ν hν Z toZ _ hcocone _
+      obtain ⟨f, hf, hfg⟩ := huniv Z.model (fun i => (toZ i).onVertex PUnit.unit) Z.mem
+        (fun i => (toZ i).onVertex_strong PUnit.unit)
+        (fun {i j} h => congrArg (fun a => SystemArrow.onVertex a PUnit.unit) (hcocone i j h))
+      refine ⟨oneVertexArrow f hf, trivial, fun i => ?_⟩
+      apply SystemArrow.ext
+      intro v
+      exact hfg i
 
 /-! ## The package -/
 

@@ -32,15 +32,6 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-! ## Arrows and restrictions -/
 
-theorem SystemArrow.ext {S : SystemShape.{u}} {X Y : SystemObject K S}
-    {f g : SystemArrow K S X Y} (h : ∀ v, f.onVertex v = g.onVertex v) : f = g := by
-  cases f
-  cases g
-  rename_i fV fS fC gV gS gC
-  have hV : fV = gV := funext h
-  subst hV
-  congr
-
 theorem SystemArrow.comp_assoc {S : SystemShape.{u}}
     {W X Y Z : SystemObject K S}
     (f : SystemArrow K S W X) (g : SystemArrow K S X Y) (h : SystemArrow K S Y Z) :
