@@ -100,7 +100,6 @@
   ],
   "general_54_padded_arrow": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3933,7 +3932,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T03:48:19Z",
+ "generated": "2026-12-03T03:54:04Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

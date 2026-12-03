@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T03:48:19Z",
+ "updated": "2026-12-03T03:54:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 896,
+ "sorryCount": 64,
+ "doneCount": 897,
  "counts": {
-  "open": 16,
+  "open": 15,
   "blocked": 65,
   "provisional": 3,
-  "done": 896,
+  "done": 897,
   "retired": 0
  },
  "goalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 56,
   "provisional": 3,
-  "done": 85,
+  "done": 86,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "general_54_wellOrdered_directed",
+   "id": "general_54_padded_arrow",
    "from": "open",
    "to": "done"
   }
@@ -52,7 +52,7 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 5,
+   "T4": 4,
    "T5": 3
   },
   "blocked": {
@@ -1108,7 +1108,7 @@
    "label": "Lemma 5.4 arrows between padded orders",
    "section": 8,
    "file": "AEC/Section7/GeneralPresentationF.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 5.4 (2152, 2162): order embeddings of padded orders induce permitted arrows commuting with substitution, across levels (factor property).",
    "path": "main",
@@ -1121,7 +1121,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2053,7 +2052,6 @@
    ],
    "blockers": [
     "general_54_directed_union",
-    "general_54_padded_arrow",
     "general_54_padded_natural",
     "general_54_padded_object"
    ],

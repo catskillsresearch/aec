@@ -159,7 +159,71 @@ theorem general_54_padded_arrow (W : WorkingScheme K S) (hW : IsWorkingPackage W
     ∃ arr : SystemArrow K S (W.asSystem hμ A.X) (W.asSystem hν B.X),
       W.permitted (X := A.X) (Y := B.X) arr ∧
       ∀ v x, arr.onVertex v (A.e v x) = B.e v ((W.template.onOrder f).onVertex v x) := by
-  sorry
+  classical
+  have hμν : μ ≤ ν := by
+    rw [← hI, ← hJ]; exact Cardinal.mk_le_of_injective f.injective
+  obtain ⟨T, hTc, hTwf⟩ := IsPadded.padded (I := J)
+  -- the well-ordered target of a well-ordered `J0 ⊆ I`: its image, padded by `T`
+  let J1 : Set I → Set J := fun J0 => (f '' J0) ∪ T
+  have inst1 : ∀ (J0 : Set I) [WellFoundedLT ↥J0], WellFoundedLT ↥(J1 J0) := fun J0 _ =>
+    (wellFounded_union_subtype (wellFounded_image_orderEmbed f (wellFounded_lt (α := ↥J0))) hTwf :)
+  have hJ1 : ∀ J0 : Set I, #(J1 J0) = ν := fun J0 =>
+    le_antisymm (hJ ▸ mk_set_le _) (hJ ▸ hTc ▸ mk_le_mk_of_subset Set.subset_union_right)
+  have inst2 : ∀ J0 : Set I, Nonempty ↥(J1 J0) := fun J0 => by
+    rw [← Cardinal.mk_ne_zero_iff, hJ1 J0, ← hJ]; exact Cardinal.mk_ne_zero J
+  let fJ : ∀ J0 : Set I, ↥J0 ↪o ↥(J1 J0) := fun J0 =>
+    OrderEmbedding.ofStrictMono (fun x => ⟨f x, Or.inl ⟨x, x.2, rfl⟩⟩) (fun _ _ h => f.strictMono h)
+  have harr : ∀ (J0 : Set I) [WellFoundedLT ↥J0] [Nonempty ↥J0] (hJ0 : #J0 = μ), ∃ arr :
+      SystemArrow K S (W.asSystem hμ (P.pres hμ ↥J0 hJ0))
+        (W.asSystem hν (@TermPresentationData.pres _ _ W P ν hν ↥(J1 J0) _ (inst1 J0) (inst2 J0)
+          (hJ1 J0))),
+      W.permitted (X := P.pres hμ ↥J0 hJ0)
+        (Y := @TermPresentationData.pres _ _ W P ν hν ↥(J1 J0) _ (inst1 J0) (inst2 J0) (hJ1 J0)) arr ∧
+      ∀ v x, arr.onVertex v (P.e hμ ↥J0 hJ0 v x) =
+        @TermPresentationData.e _ _ W P ν hν ↥(J1 J0) _ (inst1 J0) (inst2 J0) (hJ1 J0) v
+          ((W.template.onOrder (fJ J0)).onVertex v x) := fun J0 _ _ hJ0 => by
+    haveI := inst1 J0; haveI := inst2 J0
+    exact P.arrow hμ hν ↥J0 ↥(J1 J0) hJ0 (hJ1 J0) (fJ J0)
+  let toZ : ∀ (J0 : Set I) [WellFoundedLT ↥J0] [Nonempty ↥J0] (hJ0 : #J0 = μ),
+      SystemArrow K S (W.asSystem hμ (P.pres hμ ↥J0 hJ0)) (W.asSystem hν B.X) :=
+    fun J0 _ _ hJ0 => SystemArrow.comp (Classical.choose (harr J0 hJ0))
+      (@PaddedPresentation.sub _ _ W P ν hν J _ _ hJ B (J1 J0) (inst1 J0) (inst2 J0) (hJ1 J0))
+  have hspec : ∀ (J0 : Set I) [WellFoundedLT ↥J0] [Nonempty ↥J0] (hJ0 : #J0 = μ) v x,
+      (toZ J0 hJ0).onVertex v (P.e hμ ↥J0 hJ0 v x) =
+        B.e v ((W.template.onOrder f).onVertex v
+          ((W.template.onOrder (OrderEmbedding.subtype (· ∈ J0))).onVertex v x)) := by
+    intro J0 _ _ hJ0 v x
+    haveI := inst1 J0; haveI := inst2 J0
+    show (B.sub (J1 J0) (hJ1 J0)).onVertex v ((Classical.choose (harr J0 hJ0)).onVertex v _) = _
+    rw [(Classical.choose_spec (harr J0 hJ0)).2, B.sub_e, ← W.template.onOrder_comp,
+      ← W.template.onOrder_comp]
+    rfl
+  obtain ⟨toU, htoU, hfac⟩ := A.factor hν B.X toZ
+    (fun J0 _ _ hJ0 => by
+      haveI := inst1 J0; haveI := inst2 J0
+      exact W.comp _ _ (Classical.choose_spec (harr J0 hJ0)).1 (B.sub_permitted _ _))
+    (fun J0 J0' _ _ _ _ hJ0 hJ0' h v x => by
+      rw [hspec, hspec, ← W.template.onOrder_comp (setInclusionOrderEmbed h)]
+      rfl)
+    hμν
+  refine ⟨toU, htoU, fun v x => ?_⟩
+  obtain ⟨t, rfl⟩ := P.fs.realize_surjective v x
+  obtain ⟨Tp, hTpc, hTpwf⟩ := IsPadded.padded (I := I)
+  let J0 : Set I := Tp ∪ Set.range t.pos
+  haveI : WellFoundedLT ↥J0 :=
+    (wellFounded_union_subtype hTpwf (subtype_wf_of_isWF (Set.finite_range t.pos).isWF) :)
+  have hJ0 : #J0 = μ :=
+    le_antisymm (hI ▸ mk_set_le _) (hI ▸ hTpc ▸ mk_le_mk_of_subset Set.subset_union_left)
+  haveI : Nonempty ↥J0 := by
+    rw [← Cardinal.mk_ne_zero_iff, hJ0, ← hI]; exact Cardinal.mk_ne_zero I
+  let t0 : SupportTerm (P.fs.Lab v) (P.fs.arity v) ↥J0 :=
+    ⟨t.label, fun a => ⟨t.pos a, Or.inr ⟨a, rfl⟩⟩, fun _ _ h => t.increasing h⟩
+  have hx : (W.template.onOrder (OrderEmbedding.subtype (· ∈ J0))).onVertex v (P.fs.realize v t0) =
+      P.fs.realize v t := by
+    rw [P.fs.realize_map]
+    rfl
+  rw [← hx, ← A.sub_e J0 hJ0, ← hspec J0 hJ0, ← hfac J0 hJ0]
+  rfl
 
 /-- **Naturality on padded orders (`general_54_padded_natural`).** Lemma 5.4 (aec.tex 2152): "If the diagram
 conditions of the package hold, diagrams on bounded term lists in padded orders are natural as well." Proof (2164):
