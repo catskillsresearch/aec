@@ -69,11 +69,9 @@ theorem general_54_directed_union (W : WorkingScheme K S) (hW : IsWorkingPackage
     (hid : ∀ i, le i i le_rfl = SystemArrow.refl _)
     (hcomp : ∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
       SystemArrow.comp (le i j hij) (le j k hjk) = le i k (hij.trans hjk))
-    (hcov : ∃ A : Set (Σ i, Occurrence K S (W.asSystem hμ (obj i))), #A ≤ μ ∧
-      ∀ i (x : Occurrence K S (W.asSystem hμ (obj i))), ∃ p, p ∈ A ∧ ∃ (k : index) (hik : i ≤ k)
-        (hpk : p.1 ≤ k),
-        (⟨x.1, (le i k hik).onVertex x.1 x.2⟩ : Occurrence K S (W.asSystem hμ (obj k))) =
-          ⟨p.2.1, (le p.1 k hpk).onVertex p.2.1 p.2.2⟩) :
+    (hcov : ∀ v, ∃ A : Set (Σ i, ((W.asSystem hμ (obj i)).obj v).carrier), #A ≤ μ ∧
+      ∀ i (x : ((W.asSystem hμ (obj i)).obj v).carrier), ∃ p, p ∈ A ∧ ∃ (k : index) (hik : i ≤ k)
+        (hpk : p.1 ≤ k), (le i k hik).onVertex v x = (le p.1 k hpk).onVertex v p.2) :
     ∃ U : W.Object μ hμ,
       ∃ incl : (i : index) → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ U),
         (∀ i, W.permitted (X := obj i) (Y := U) (incl i)) ∧

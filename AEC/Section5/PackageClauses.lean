@@ -42,8 +42,8 @@ arrows. If all members of the chain map by the inclusions into one object `Z` at
 then the inclusion of the union into `Z` is an arrow."
 
 The chain is indexed by a nonempty linear order, with arrows `le i j` only for `i ≤ j` (identity at `i = i`,
-composing along `i ≤ j ≤ k`). "whose union has total cardinality `µ`": a set `A` of at most `µ` occurrences of
-the members represents every occurrence up to the chain identifications. The union `U` receives permitted
+composing along `i ≤ j ≤ k`). "whose union has total cardinality `µ`": at each vertex a set `A` of at most `µ` elements
+of the members represents every element up to the chain identifications. The union `U` receives permitted
 arrows `incl i` forming a cocone that jointly covers `U` (it is the union, not a larger object); a cocone of
 permitted arrows into `Z` at `ν ≥ µ` factors through `U` by a permitted arrow. -/
 class HasChainUnions {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -55,10 +55,9 @@ class HasChainUnions {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (∀ i, le i i le_rfl = SystemArrow.refl _) →
     (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
       SystemArrow.comp (le i j hij) (le j k hjk) = le i k (hij.trans hjk)) →
-    (∃ A : Set (Σ i, Occurrence K S (W.asSystem hμ (obj i))), #A ≤ μ ∧
-      ∀ i (x : Occurrence K S (W.asSystem hμ (obj i))), ∃ p, p ∈ A ∧ ∃ (k : index) (hik : i ≤ k) (hpk : p.1 ≤ k),
-        (⟨x.1, (le i k hik).onVertex x.1 x.2⟩ : Occurrence K S (W.asSystem hμ (obj k))) =
-          ⟨p.2.1, (le p.1 k hpk).onVertex p.2.1 p.2.2⟩) →
+    (∀ v, ∃ A : Set (Σ i, ((W.asSystem hμ (obj i)).obj v).carrier), #A ≤ μ ∧
+      ∀ i (x : ((W.asSystem hμ (obj i)).obj v).carrier), ∃ p, p ∈ A ∧ ∃ (k : index) (hik : i ≤ k)
+        (hpk : p.1 ≤ k), (le i k hik).onVertex v x = (le p.1 k hpk).onVertex v p.2) →
     ∃ U : W.Object μ hμ,
       ∃ incl : (i : index) → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ U),
         (∀ i, W.permitted (X := obj i) (Y := U) (incl i)) ∧

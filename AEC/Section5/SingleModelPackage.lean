@@ -338,19 +338,11 @@ theorem hasChainUnions : HasChainUnions P.scheme where
         map := fun {i j} h => (le i j h).onVertex PUnit.unit
         map_refl := fun i => by rw [hid i]; rfl
         map_trans := fun {i j k} hij hjk => by rw [← hcomp i j k hij hjk]; rfl }
-    obtain ⟨A, hA, hcovA⟩ := hcov
+    obtain ⟨A, hA, hcovA⟩ := hcov PUnit.unit
     have hcovDS : ∃ A' : Set (Σ i, (DS.obj i).carrier), #A' ≤ μ ∧ ∀ i (x : (DS.obj i).carrier),
-        ∃ p, p ∈ A' ∧ ∃ (k : DS.ι) (hik : DS.rel i k) (hpk : DS.rel p.1 k), DS.map hik x = DS.map hpk p.2 := by
-      refine ⟨(fun p => (⟨p.1, p.2.2⟩ : Σ i, (DS.obj i).carrier)) '' A, Cardinal.mk_image_le.trans hA, ?_⟩
-      intro i x
-      obtain ⟨p, hp, k, hik, hpk, h⟩ := hcovA i ⟨PUnit.unit, x⟩
-      refine ⟨⟨p.1, p.2.2⟩, ⟨p, hp, rfl⟩, k, hik, hpk, ?_⟩
-      cases p with
-      | mk pi px =>
-        cases px with
-        | mk pv py =>
-          cases pv
-          exact eq_of_heq (Sigma.mk.inj h).2
+        ∃ p, p ∈ A' ∧ ∃ (k : DS.ι) (hik : DS.rel i k) (hpk : DS.rel p.1 k),
+          DS.map hik x = DS.map hpk p.2 :=
+      ⟨A, hA, hcovA⟩
     obtain ⟨U, incl, hincl, hcoh, hcover, huniv⟩ :=
       exists_directed_union_cover hμ DS (fun i => (obj i).mem) (fun i => SMObject.card _)
         (fun {i j} h => (le i j h).onVertex_strong PUnit.unit) hcovDS
