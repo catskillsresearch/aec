@@ -6,6 +6,8 @@ public import AEC.Section6.DescentRetractionTied
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section5.EligibleSubclass
+public import AEC.Section7.General615
+public import AEC.Section6.FreshStripGeneral
 
 @[expose] public section
 
@@ -81,30 +83,50 @@ theorem general_levelClosure [CategoricalUnbounded K] {S : SystemShape.{u}} (W :
     ⟨_, (infra_78_closedTowerT_sup_mem (singleModelData_of_categorical K) T5 hT5.2.1 hT5.2.2 κ).1,
       (infra_78_closedTowerT_sup_mem (singleModelData_of_categorical K) T5 hT5.2.1 hT5.2.2 κ).2⟩⟩⟩
 
-/-- **General-scheme port (`fid_67_general_package`).** **Proposition 6.15** (Universality of a fresh strip), `G = F = P.E`.  At a closed level, put
-`A = P.E(J)` and insert into `J` an arbitrary fresh convex strip of size `μ` with countably many
-disjoint convex substrips of size `μ`; call the result `A⁺ = P.E(J⁺)`.  Then every
-same-level extension of `A` embeds strongly into `A⁺` over `A`.  The terminal specialization
-is `infra_615_terminal`, not this theorem. -/
+/-- **General-scheme port (`fid_67_general_package`).** **Proposition 6.15** (Universality of a fresh strip),
+for a presentation `G = W.template` with the paper's hypotheses (aec.tex 2761): "one may use a presentation
+`G` with the following properties: it has a fixed set of finite-support labels (`fs`); every presentation
+`G(J)` used below, for an order of size `µ`, is an object of `C` at level `µ`; order embeddings give
+`C`-arrows; and the diagrams of its term lists are natural ... Assume also that these labels represent every
+element of `G(J)` (`fs.realize_surjective`). Require `µ` to exceed the cardinality of the label set of `G`
+(`hlab`) and to be closed under the bounds below ... Put `A = G(J)`. Insert into `J` a fresh convex strip of
+size `µ` with countably many disjoint convex substrips, each of size `µ`, and denote the resulting object by
+`A⁺`. Then every same-level extension of `A` embeds into `A⁺` over `A`." The object, arrow and naturality
+hypotheses are `General.PresentationData W fs µ` (`G`); the extension is `f : A → B` permitted, and the
+embedding `g : B → A⁺` is permitted with `g ∘ f = G(emb)` (through the identifications `G.e`). Definition 5.2(2)
+supplies these hypotheses only for well-orders (for `G = F` and padded orders by Lemma 5.4); the Lean
+`IsWorkingPackage` does not, so they are carried as `G`. Proof: the `ω`-tower `stripTower_of_strip` and
+`general_615_tower_exhaust` (steps `general_615_realize_in_substrip`, `general_615_tower_step`). -/
 theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (fs : W.template.FiniteSupport) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
-      ∀ μ (hμ : μ ∈ T) (J : Type u) [LinearOrder J] [Nonempty J],
-        #J = μ →
-        ∀ (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
-          (strip : Set Jplus) (V : ℕ → Set Jplus),
-          #Jplus = μ → IsConvexRegion strip → #strip = μ →
+      ∀ μ (hμ : μ ∈ T), (∀ v, #(fs.Lab v) < μ) →
+        ∀ (G : General.PresentationData W fs μ (Tail.mem hT hμ))
+          (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
+          (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (hJplus : #Jplus = μ)
+          (emb : J ↪o Jplus) (strip : Set Jplus) (V : ℕ → Set Jplus),
+          IsConvexRegion strip → #strip = μ →
           (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) →
           Pairwise (Function.onFun Disjoint V) →
           Set.range emb ∪ strip = Set.univ → Disjoint (Set.range emb) strip →
-          ∀ (B : SystemObject K S) (f : SystemArrow K S (W.template.present J) B),
-            (∀ v, K.Strong (f.onVertex v)) → (∀ v, Model.card (B.obj v) = μ) →
-            ∃ g : SystemArrow K S B (W.template.present Jplus),
-              (∀ v, K.Strong (g.onVertex v)) ∧
-                ∀ v a, g.onVertex v (f.onVertex v a) = (W.template.onOrder emb).onVertex v a := by
-  sorry
+          ∀ (B : W.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K S (W.asSystem (Tail.mem hT hμ) (G.pres J hJ))
+              (W.asSystem (Tail.mem hT hμ) B)),
+            W.permitted (X := G.pres J hJ) (Y := B) f →
+            ∃ g : SystemArrow K S (W.asSystem (Tail.mem hT hμ) B)
+                (W.asSystem (Tail.mem hT hμ) (G.pres Jplus hJplus)),
+              W.permitted (X := B) (Y := G.pres Jplus hJplus) g ∧
+              ∀ v x, g.onVertex v (f.onVertex v (G.e J hJ v x)) =
+                G.e Jplus hJplus v ((W.template.onOrder emb).onVertex v x) := by
+  obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
+  refine ⟨C.tail, ⟨fun μ hμ => hT5.1 hμ.1, C.tail_unbounded⟩, fun μ hμ => hμ.1, ?_⟩
+  intro μ hμ hlab G J _ _ hJ Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj B f hf
+  obtain ⟨T, hT⟩ := stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
+  subst hT
+  exact General.general_615_tower_exhaust hW C hμ hlab G T hJplus f hf
 
 /-- **General-scheme port (`fid_67_general_package`).** **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
 `A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the

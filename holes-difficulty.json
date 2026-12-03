@@ -1488,10 +1488,10 @@
   }
  },
  "general_proposition_6_15": {
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "score": 38,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Assembly only: closure tail from general_levelClosure, StripTower from the strip data, then general_615_tower_exhaust.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -1648,6 +1648,42 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "Re-run the ~1000-line MTop tower with abstract substrips; end-cut cases; reindexing the order of the tower.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_realize_in_substrip": {
+  "score": 92,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Re-derive Lemma 6.14 colored supports, testing (6.6) and saturation for an abstract working scheme from IsSaturated, FiniteSupport and PresentationData.natural; the single proof (~900 lines) uses SingleModelData and LiftsTuple internals.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_tower_step": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Amalgam of a bounded list over G(X(n+1)) with the previous lift (exists_tuple_amalgam analog) from IsSaturated and DiagramEq transport; list form of the single step.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_tower_exhaust": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Union of the stage lifts into one vertexwise strong map with edge commutation and the exhaustion criterion on all bounded lists; new edge-naturality part has no single-scheme analog.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

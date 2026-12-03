@@ -823,6 +823,7 @@
   "infra_615_realize_in_substrip",
   "infra_615_gap_transfer_arbitrary",
   "fid_615_arbitrary_strip",
-  "infra_615_strip_enlargement"
+  "infra_615_strip_enlargement",
+  "infra_615_stripTower_of_strip"
  ]
 }

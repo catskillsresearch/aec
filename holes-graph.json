@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-03T00:46:26Z",
+ "updated": "2026-12-03T00:55:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
- "doneCount": 886,
+ "sorryCount": 59,
+ "doneCount": 887,
  "counts": {
   "open": 12,
-  "blocked": 57,
+  "blocked": 60,
   "provisional": 2,
-  "done": 886,
+  "done": 887,
   "retired": 0
  },
  "goalCounts": {
   "open": 1,
-  "blocked": 48,
+  "blocked": 51,
   "provisional": 2,
   "done": 77,
   "retired": 0
@@ -21,7 +21,7 @@
   "open": 11,
   "blocked": 9,
   "provisional": 0,
-  "done": 809,
+  "done": 810,
   "retired": 0
  },
  "legend": {
@@ -46,14 +46,14 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 4,
-   "T5": 0
+   "T4": 3,
+   "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
-   "T3": 17,
-   "T4": 22,
+   "T3": 18,
+   "T4": 24,
    "T5": 11
   }
  },
@@ -262,7 +262,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 40
   },
   {
    "id": "claim_11_11",
@@ -305,7 +305,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 41
   },
   {
    "id": "claim_11_12",
@@ -350,7 +350,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 42
   },
   {
    "id": "claim_11_13",
@@ -395,7 +395,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 43
   },
   {
    "id": "corollary_10_10",
@@ -439,7 +439,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 37
   },
   {
    "id": "corollary_14_4",
@@ -482,7 +482,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 48
+   "column": 51
   },
   {
    "id": "corollary_6_16",
@@ -582,7 +582,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 24
   },
   {
    "id": "exists_split",
@@ -639,7 +639,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 28
+   "column": 31
   },
   {
    "id": "fid_106_freelift",
@@ -671,7 +671,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 29
+   "column": 32
   },
   {
    "id": "fid_108_clause3",
@@ -703,7 +703,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 31
+   "column": 34
   },
   {
    "id": "fid_46_packaging",
@@ -754,7 +754,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 24
   },
   {
    "id": "fid_52_presentation_clause",
@@ -874,7 +874,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 16
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -966,7 +966,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 21
   },
   {
    "id": "fid_91_free_products",
@@ -998,7 +998,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 19
+   "column": 22
   },
   {
    "id": "fid_93_def91_iterated",
@@ -1030,7 +1030,134 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 21
+   "column": 24
+  },
+  {
+   "id": "general_615_realize_in_substrip",
+   "label": "general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Paper Prop 6.15 (aec.tex 2761) for G = W.template with General.PresentationData (objects, arrows, naturality of term-list diagrams per Def 5.2(2)/(3)): every bounded tuple of a same-level extension B of G(I) is realized in G(Jt) over G(I) (Lifts), for an arbitrary substrip of size mu beside I. Port of infra_615_realize_in_substrip: closure of supports (Lemma 6.14), saturation of G(S u V) (IsSaturated) and naturality; no P.D/P.E in the statement.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_levelClosure"
+   ],
+   "blockers": [],
+   "difficulty": {
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Re-derive Lemma 6.14 colored supports, testing (6.6) and saturation for an abstract working scheme from IsSaturated, FiniteSupport and PresentationData.natural; the single proof (~900 lines) uses SingleModelData and LiftsTuple internals.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "general_615_tower_exhaust",
+   "label": "general 6.15 step 3: tower exhaustion with edge naturality",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "omega-tower exhaustion for G = W.template: B covered by bounded lists M n, the stage lifts of general_615_tower_step glue to a SystemArrow B -> G(Gamma); commutation with the specified maps by pattern_edge / PresentationData.natural; permitted by SatisfiesExhaustion; g (f (e x)) = e (onOrder emb x). Analog of infra_615_tower_exhaust.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general 6.15 step 3: tower exhaustion with edge naturality",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_615_tower_step"
+   ],
+   "blockers": [
+    "general_615_tower_step"
+   ],
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Union of the stage lifts into one vertexwise strong map with edge commutation and the exhaustion criterion on all bounded lists; new edge-naturality part has no single-scheme analog.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 3
+  },
+  {
+   "id": "general_615_tower_step",
+   "label": "general 6.15 step 2: omega-tower step on bounded lists",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "One stage of the omega-tower for G = W.template: a lift of a bounded list into G(X(n+1)) extends to a bounded enlargement and to G(X(n+2)) compatibly with the stage inclusion (analog of infra_615_tower_step), via general_615_realize_in_substrip and IsSaturated (Lifts over G(slot) along T.bse).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "general 6.15 step 2: omega-tower step on bounded lists",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_615_realize_in_substrip"
+   ],
+   "blockers": [
+    "general_615_realize_in_substrip"
+   ],
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Amalgam of a bounded list over G(X(n+1)) with the previous lift (exists_tuple_amalgam analog) from IsSaturated and DiagramEq transport; list form of the single step.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
   },
   {
    "id": "general_corollary_6_16",
@@ -1074,7 +1201,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 5
   },
   {
    "id": "general_lemma_6_17",
@@ -1118,7 +1245,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 6
   },
   {
    "id": "general_lemma_7_11",
@@ -1162,7 +1289,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 13
   },
   {
    "id": "general_lemma_7_12",
@@ -1206,7 +1333,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 14
   },
   {
    "id": "general_lemma_7_2",
@@ -1250,7 +1377,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 7
   },
   {
    "id": "general_lemma_7_6",
@@ -1294,7 +1421,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 10
   },
   {
    "id": "general_levelClosure",
@@ -1341,9 +1468,9 @@
    "label": "general Prop 6.15 (template G=W.template)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Proposition 6.15 for an arbitrary working scheme: embedding of a template presentation extends along a strong arrow to B of size mu (g(f a)=emb a). Port of proposition_6_15 with P.E replaced by W.template. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "detail": "Proposition 6.15 for a presentation G = W.template with the paper's hypotheses (aec.tex 2761; Def 5.2(2),(3)): fixed finite-support labels fs, mu above their cardinality, General.PresentationData W fs mu (G(J) an object at level mu for every order of size mu, order embeddings give permitted arrows, naturality of term-list diagrams), A = G(J), same-level extension f : A -> B permitted; then a permitted g : B -> G(Jplus) with g f = G(emb). Assembly: general_levelClosure tail + infra_615_stripTower_of_strip + general_615_tower_exhaust. Definition 5.2(2) gives the G-hypotheses only for well-orders (G = F padded: Lemma 5.4), IsWorkingPackage W does not, so they are carried as G.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -1360,15 +1487,18 @@
    ],
    "declKind": "theorem",
    "deps": [
-    "fid_615_arbitrary_strip",
-    "general_levelClosure"
+    "general_615_tower_exhaust",
+    "general_levelClosure",
+    "infra_615_stripTower_of_strip"
    ],
-   "blockers": [],
+   "blockers": [
+    "general_615_tower_exhaust"
+   ],
    "difficulty": {
-    "score": 72,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Assembly only: closure tail from general_levelClosure, StripTower from the strip data, then general_615_tower_exhaust.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -1376,7 +1506,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 4
   },
   {
    "id": "general_proposition_7_3",
@@ -1420,7 +1550,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 8
   },
   {
    "id": "general_proposition_7_5",
@@ -1464,7 +1594,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 9
   },
   {
    "id": "general_proposition_7_8",
@@ -1510,7 +1640,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 11
   },
   {
    "id": "general_theorem_7_13",
@@ -1554,7 +1684,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 15
   },
   {
    "id": "general_theorem_7_9",
@@ -1600,7 +1730,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 12
   },
   {
    "id": "infra_10_product_axioms",
@@ -3577,6 +3707,27 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_615_stripTower_of_strip",
+   "label": "6.15 omega-tower of a fresh strip (StripTower)",
+   "section": 8,
+   "file": "AEC/Section6/FreshStripGeneral.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Order-theoretic content of Prop 6.15 split out of fid_615_arbitrary_strip: Jplus = range emb + strip with countably many disjoint convex substrips V n of size mu gives a StripTower over emb (stage n = range emb u V 0 u ... u V (n-1)). Shared by the single-scheme and general (general_proposition_6_15) assemblies.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "6.15 omega-tower of a fresh strip (StripTower)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_615_strip_enlargement",
@@ -10722,7 +10873,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 17
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -21178,7 +21329,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15
+   "column": 18
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -21300,7 +21451,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12,
+   "column": 15,
    "axioms": [
     "propext",
     "sorryAx",
@@ -21351,7 +21502,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 16
   },
   {
    "id": "infra_84_layout_arrow",
@@ -21396,7 +21547,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13
+   "column": 16
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -21441,7 +21592,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 17
   },
   {
    "id": "infra_84_layout_chart",
@@ -21483,7 +21634,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 17
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -21580,7 +21731,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 15
+   "column": 18
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -21619,7 +21770,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 14
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -22113,7 +22264,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16,
+   "column": 19,
    "axioms": [
     "propext",
     "sorryAx",
@@ -22161,7 +22312,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 17
   },
   {
    "id": "infra_84_strip_into_C",
@@ -22516,7 +22667,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 14
+   "column": 17
   },
   {
    "id": "infra_9_cube_scheme",
@@ -22872,7 +23023,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 29
   },
   {
    "id": "lemma_10_4",
@@ -22917,7 +23068,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 31
   },
   {
    "id": "lemma_10_8",
@@ -22966,7 +23117,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 35
   },
   {
    "id": "lemma_11_2",
@@ -23088,7 +23239,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 46
   },
   {
    "id": "lemma_12_5",
@@ -23133,7 +23284,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 47
   },
   {
    "id": "lemma_12_6",
@@ -23178,7 +23329,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 48
   },
   {
    "id": "lemma_13_2",
@@ -23305,7 +23456,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 46
+   "column": 49
   },
   {
    "id": "lemma_2_1",
@@ -24248,7 +24399,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 18
   },
   {
    "id": "lemma_8_3",
@@ -24297,7 +24448,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 19
   },
   {
    "id": "lemma_8_4",
@@ -24344,7 +24495,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 20
   },
   {
    "id": "lemma_8_5",
@@ -24392,7 +24543,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 21
   },
   {
    "id": "lemma_9_5",
@@ -24462,7 +24613,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 27
   },
   {
    "id": "proposition_10_2",
@@ -24507,7 +24658,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 30
   },
   {
    "id": "proposition_10_6",
@@ -24556,7 +24707,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 33
   },
   {
    "id": "proposition_10_7",
@@ -24601,7 +24752,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 34
   },
   {
    "id": "proposition_11_6",
@@ -24649,7 +24800,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 38
   },
   {
    "id": "proposition_11_7",
@@ -24694,7 +24845,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 39
   },
   {
    "id": "proposition_13_1",
@@ -25317,7 +25468,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 23
   },
   {
    "id": "splitRealize_map",
@@ -25417,7 +25568,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 32
   },
   {
    "id": "theorem_10_9",
@@ -25462,7 +25613,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 36
   },
   {
    "id": "theorem_11_9",
@@ -25508,7 +25659,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 44
   },
   {
    "id": "theorem_12_2",
@@ -25553,7 +25704,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 45
   },
   {
    "id": "theorem_13_5",
@@ -25625,7 +25776,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 50
   },
   {
    "id": "theorem_14_5",
@@ -25668,7 +25819,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 49
+   "column": 52
   },
   {
    "id": "theorem_1_2",
@@ -25712,7 +25863,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 50
+   "column": 53
   },
   {
    "id": "theorem_1_3",
@@ -25755,7 +25906,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 50
+   "column": 53
   },
   {
    "id": "theorem_2_6",
@@ -26042,7 +26193,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 22
   },
   {
    "id": "theorem_9_3",
@@ -26093,7 +26244,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 25
   },
   {
    "id": "theorem_9_6",
@@ -26139,7 +26290,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 26
   },
   {
    "id": "theorem_9_8",
@@ -26184,7 +26335,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 28
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -32786,11 +32937,6 @@
    "kind": "hard"
   },
   {
-   "from": "fid_615_arbitrary_strip",
-   "to": "general_proposition_6_15",
-   "kind": "hard"
-  },
-  {
    "from": "infra_615_realize_in_substrip",
    "to": "fid_615_arbitrary_strip",
    "kind": "hard"
@@ -32818,6 +32964,31 @@
   {
    "from": "fid_615_arbitrary_strip",
    "to": "corollary_6_16",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_615_stripTower_of_strip",
+   "to": "general_proposition_6_15",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_615_realize_in_substrip",
+   "kind": "hard"
+  },
+  {
+   "from": "general_615_realize_in_substrip",
+   "to": "general_615_tower_step",
+   "kind": "hard"
+  },
+  {
+   "from": "general_615_tower_step",
+   "to": "general_615_tower_exhaust",
+   "kind": "hard"
+  },
+  {
+   "from": "general_615_tower_exhaust",
+   "to": "general_proposition_6_15",
    "kind": "hard"
   },
   {
@@ -32952,7 +33123,7 @@
   }
  ],
  "frontier": [
-  "general_proposition_6_15"
+  "general_615_realize_in_substrip"
  ],
- "columnCount": 50
+ "columnCount": 53
 }

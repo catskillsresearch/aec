@@ -41,17 +41,10 @@ instance GapSum.instNonempty {J : Type u} [LinearOrder J] {A : Set J} {W : Type 
 
 section Arbitrary
 
-/-- **Proposition 6.15 at the paper's strength** (`G = P.E`): insert into `J` an *arbitrary* fresh
-convex strip of size `µ` with countably many disjoint convex substrips, each of size `µ`, and call
-the result `A⁺ = P.E(J⁺)`.  No padding of the substrips is assumed: the paper's proof only uses that
-`G(S ∪ V)` is a level object "because `|V| = µ`" (p. 49).  Then every same-level extension of `A = P.E(J)`
-embeds strongly into `A⁺` over `A`.  `J⁺` is `J ⊔ strip`, with `J` order-embedded by `emb` and the
-strip a convex region disjoint from the image.  The proof is the `ω`-tower of `infra_615_tower_exhaust`
-(`FreshStripAbstract.lean`) over `X n = range emb ∪ V 0 ∪ … ∪ V (n-1)`, each stage realized in the next
-substrip by `infra_615_realize_in_substrip`: by model saturation of `G(S ∪ V)`, which is a level object
-"because `|V| = µ`", no placement lemma is needed. -/
-theorem fid_615_arbitrary_strip (P : SingleModelData K)
-    {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
+/-- **The `ω`-tower of a fresh strip.** The order-theoretic content of Proposition 6.15: an enlargement
+`Jplus = range emb ⊔ strip` with a convex strip of size `μ` carrying countably many disjoint convex
+substrips of size `μ` gives a `StripTower` over `emb` (stage `n` is `range emb ∪ V 0 ∪ … ∪ V (n-1)`). -/
+theorem stripTower_of_strip {μ : Cardinal.{u}}
     (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
     (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
     (strip : Set Jplus) (V : ℕ → Set Jplus)
@@ -59,11 +52,7 @@ theorem fid_615_arbitrary_strip (P : SingleModelData K)
     (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip)
     (hVd : Pairwise (Function.onFun Disjoint V))
     (hcover : Set.range emb ∪ strip = Set.univ) (hdisj : Disjoint (Set.range emb) strip) :
-    ∀ (B : Model K.τ) (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
-      K.Mem B → K.Strong f → Model.card B = μ →
-      ∃ g : Language.Embedding K.τ B.carrier (P.E.obj Jplus).carrier,
-        K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
-  intro B f hB hf hcard
+    ∃ T : StripTower Jplus J μ, T.emb = emb := by
   classical
   have hVne : ∀ n, V n ∩ Set.range emb = ∅ := fun n =>
     Set.eq_empty_of_forall_notMem fun x hx =>
@@ -120,6 +109,34 @@ theorem fid_615_arbitrary_strip (P : SingleModelData K)
       side := fun n x hx => by
         rw [hdiff n]
         exact hside (hV n).1 x (hnot n x hx) }
+  exact ⟨T, rfl⟩
+
+
+/-- **Proposition 6.15 at the paper's strength** (`G = P.E`): insert into `J` an *arbitrary* fresh
+convex strip of size `µ` with countably many disjoint convex substrips, each of size `µ`, and call
+the result `A⁺ = P.E(J⁺)`.  No padding of the substrips is assumed: the paper's proof only uses that
+`G(S ∪ V)` is a level object "because `|V| = µ`" (p. 49).  Then every same-level extension of `A = P.E(J)`
+embeds strongly into `A⁺` over `A`.  `J⁺` is `J ⊔ strip`, with `J` order-embedded by `emb` and the
+strip a convex region disjoint from the image.  The proof is the `ω`-tower of `infra_615_tower_exhaust`
+(`FreshStripAbstract.lean`) over `X n = range emb ∪ V 0 ∪ … ∪ V (n-1)`, each stage realized in the next
+substrip by `infra_615_realize_in_substrip`: by model saturation of `G(S ∪ V)`, which is a level object
+"because `|V| = µ`", no placement lemma is needed. -/
+theorem fid_615_arbitrary_strip (P : SingleModelData K)
+    {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
+    (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
+    (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (emb : J ↪o Jplus)
+    (strip : Set Jplus) (V : ℕ → Set Jplus)
+    (hJplus : #Jplus = μ) (hstrip : IsConvexRegion strip) (hscard : #strip = μ)
+    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip)
+    (hVd : Pairwise (Function.onFun Disjoint V))
+    (hcover : Set.range emb ∪ strip = Set.univ) (hdisj : Disjoint (Set.range emb) strip) :
+    ∀ (B : Model K.τ) (f : Language.Embedding K.τ (P.E.obj J).carrier B.carrier),
+      K.Mem B → K.Strong f → Model.card B = μ →
+      ∃ g : Language.Embedding K.τ B.carrier (P.E.obj Jplus).carrier,
+        K.Strong g ∧ ∀ a, g (f a) = P.E.map emb a := by
+  intro B f hB hf hcard
+  obtain ⟨T, hT⟩ := stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
+  subst hT
   exact infra_615_tower_exhaust P hμ T f hB hf hcard
 
 

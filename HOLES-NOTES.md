@@ -1356,3 +1356,39 @@ Re-pointed: `infra_83_samples_strip` now uses `infra_615_strip_enlargement` (fro
 **Finding (paper search, aec.tex 2096-2111 and 2761).** The Lean statement `general_proposition_6_15` quantifies over *arbitrary* linear orders `J`, `Jplus` and arbitrary `B : SystemObject`, with `W.template.present Jplus` only a `SystemObject`.  But Definition 5.2(2) grants objects only for well-orders: "For every well-order I of eligible cardinality µ, F (I) is an object of $ C_{µ}.$ ... Substitution of positions along an order embedding induces an arrow, including when the source and target levels differ."  Proposition 6.15 itself lists the extra hypotheses on the presentation `G`: "it has a fixed set of finite-support labels; every presentation G(J) used below, for an order of size µ, is an object of C at level µ; order embeddings give C-arrows; and the diagrams of its term lists are natural, including in the order enlargements and padded orders used. Assume also that these labels represent every element of G(J)."  So the general statement needs, for `G = F = W.template`, exactly these paper hypotheses (objects at level µ for the orders used, order embeddings give permitted arrows); `IsWorkingPackage W` alone supplies them only for well-orders (`HasTermPresentations`).  The class `HasPresentations W F` (`Section5/PackageClauses.lean`) states the all-orders version.  Decision from the paper: restate with the paper's hypotheses on `G` (not a new hypothesis).
 
 **Plan (single-scheme proof ported vertexwise; each a labelled stub once the hypothesis is stated).** (1) `general_615_realize_in_substrip` (T5): tuple of occurrences of a strong µ-extension lifts into `F(J_t)` using `IsSaturated W` (the saturation clause, in place of `SingleModelData.exists_saturation`) and Lemma 6.14 colours; (2) `general_615_tower_step` (T4); (3) `general_615_tower_exhaust` (T4): ω-union of the vertexwise strong maps, with `comm` (naturality with the specified maps) from the term-list naturality of diagrams, and the arrow from `SatisfiesExhaustion W`; (4) assembly with the closure tail of `general_levelClosure` (T3).  The single-scheme counterparts are `infra_615_realize_in_substrip`, `infra_615_tower_step`, `infra_615_tower_exhaust` (`FreshStripAbstract.lean`).
+
+## Cycle 104: `general_proposition_6_15` restated with the paper's G hypotheses, four-step decomposition
+
+**Paper, Prop 6.15 (aec.tex 2761).** "Let C already satisfy the working package. In addition to its fixed
+template F, one may use a presentation G with the following properties: it has a fixed set of
+finite-support labels; every presentation G(J) used below, for an order of size µ, is an object of C at
+level µ; order embeddings give C-arrows; and the diagrams of its term lists are natural, including in the
+order enlargements and padded orders used. Assume also that these labels represent every element of G(J).
+Require µ to exceed the cardinality of the label set of G and to be closed under the bounds below ...
+Then every same-level extension of A embeds into A⁺ over A. In particular this applies to G = F and to
+well-ordered presentations."
+
+**Paper, Def 5.2(2) (aec.tex ~2096).** "For every well-order I of eligible cardinality µ, F(I) is an object
+of C_µ. ... Substitution of positions along an order embedding induces an arrow, including when the
+source and target levels differ. Every object at a level is isomorphic to a well-ordered presentation."
+Def 5.2(3): "On term lists diagrams are natural: they depend only on labels and the order and equality
+pattern of all positions used, including in comparisons between eligible levels."
+
+**Restatement.** `general_proposition_6_15` now takes `fs : W.template.FiniteSupport` (fixed labels;
+`fs.realize_surjective` is "labels represent every element"), the hypothesis `∀ v, #(fs.Lab v) < μ`, and
+`G : General.PresentationData W fs μ hμ` (`AEC/Section7/General615.lean`): (a) `pres`, `e`, `e_edge`:
+`G(J)` is an object at level µ for every order `J` of size µ, vertexwise identified with `F(J)` commuting
+with the specified maps; (b) `arrow`: order embeddings give permitted arrows; (d) `natural`: `DiagramEq` of
+term lists is unchanged when the positions used move along an order embedding of the position set. `B` is
+now a `W.Object` and `f : G(J) → B` is permitted. **Reuse:** the shape of `HasTermPresentations.present`
+(`pres`, `e`, edge clause, arrow clause) is reused, but `HasPresentations W F` does not match exactly
+(`present_equiv` is only vertexwise language equivalence with no edges, and `wellOrder_arrow` is only for
+well-orders), so it is not used. **Not discharged for `G = F`:** Def 5.2(2) supplies the object/arrow
+clauses only for well-orders (padded orders by Lemma 5.4); applying the general statement to `F` for
+Corollary 6.16 needs that instance as a separate step (to do under `general_corollary_6_16`).
+
+**Decomposition.** `general_615_realize_in_substrip` (T5; Lifts of a bounded tuple into a substrip),
+`general_615_tower_step` (T4), `general_615_tower_exhaust` (T4; edge commutation by naturality; permitted by
+`SatisfiesExhaustion`) and the assembly `general_proposition_6_15` (T3, filled): the assembly uses the
+closure tail of `general_levelClosure`, the new `stripTower_of_strip` (split out of
+`fid_615_arbitrary_strip`) and the exhaust step.

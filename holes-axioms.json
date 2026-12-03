@@ -87,6 +87,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_615_realize_in_substrip": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_615_tower_exhaust": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_615_tower_step": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_corollary_6_16": [
    "propext",
    "sorryAx",
@@ -3806,7 +3824,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T00:46:25Z",
+ "generated": "2026-12-03T00:55:40Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3824,6 +3842,9 @@
   "corollary_9_2": "theorem",
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
+  "general_615_realize_in_substrip": "theorem",
+  "general_615_tower_exhaust": "theorem",
+  "general_615_tower_step": "theorem",
   "general_corollary_6_16": "theorem",
   "general_lemma_6_17": "theorem",
   "general_lemma_7_11": "theorem",
