@@ -118,7 +118,7 @@
   ],
   "general_54_wellOrdered_directed": [
    "propext",
-   "sorryAx",
+   "Classical.choice",
    "Quot.sound"
   ],
   "general_615_move_tests": [
@@ -3933,7 +3933,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T03:47:38Z",
+ "generated": "2026-12-03T03:48:19Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

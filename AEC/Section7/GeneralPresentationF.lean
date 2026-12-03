@@ -94,10 +94,14 @@ well-ordered subsets is well-ordered ... Thus J is directed under inclusion. Eve
 in a member, namely its union with J₀." -/
 theorem general_54_wellOrdered_directed {I : Type u} [LinearOrder I] [IsPadded I] (F0 : Set I) (hF0 : F0.Finite)
     (J₁ J₂ : Set I) (h₁ : #J₁ = #I ∧ WellFounded ((· < ·) : J₁ → J₁ → Prop))
-    (h₂ : #J₂ = #I ∧ WellFounded ((· < ·) : J₂ → J₂ → Prop)) (hI : ℵ₀ ≤ #I) :
+    (h₂ : #J₂ = #I ∧ WellFounded ((· < ·) : J₂ → J₂ → Prop)) :
     (∃ J : Set I, #J = #I ∧ WellFounded ((· < ·) : J → J → Prop) ∧ F0 ⊆ J) ∧
     (#↥(J₁ ∪ J₂) = #I ∧ WellFounded ((· < ·) : ↥(J₁ ∪ J₂) → ↥(J₁ ∪ J₂) → Prop)) := by
-  sorry
+  refine ⟨?_, le_antisymm (mk_set_le _) (h₁.1 ▸ mk_le_mk_of_subset Set.subset_union_left),
+    wellFounded_union_subtype h₁.2 h₂.2⟩
+  obtain ⟨J₀, hc, hwf⟩ := IsPadded.padded (I := I)
+  refine ⟨J₀ ∪ F0, le_antisymm (mk_set_le _) (hc ▸ mk_le_mk_of_subset Set.subset_union_left),
+    wellFounded_union_subtype hwf (subtype_wf_of_isWF hF0.isWF), Set.subset_union_right⟩
 
 /-- The presentation of a padded order `I` of eligible size `µ` (Lemma 5.4): an object `X` identified with
 `F(I)` (`e`, compatible with the specified maps), receiving the presentations `P.pres J` of the well-ordered
