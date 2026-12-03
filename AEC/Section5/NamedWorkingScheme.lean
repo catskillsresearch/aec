@@ -503,6 +503,14 @@ noncomputable def namedWorkingScheme
   diagram_iso := fun {α μ} {hμ} X Y xs ys hα => by
     simpa [SystemArrow.mapOcc] using namedDiagramEq_iff_iso X Y xs ys
       (sum_mk_lt_of_lt (hinf μ hμ) (named_index_lt_of_tail hι hTail hμ) hα)
+  diagram_count_bound := fun α => by
+    obtain ⟨B, hB⟩ := W.diagram_count_bound (ι ⊕ α)
+    exact ⟨B, fun {κ} μ' hμ' X xs hα hne =>
+      hB μ' (fun i => EligibleSubclass.mem_source hT (hμ' i)) (fun i => (X i).base)
+        (fun i => Sum.elim (X i).names (xs i))
+        (fun i => sum_mk_lt_of_lt (hinf _ (hμ' i)) (named_index_lt_of_tail hι hTail (hμ' i))
+          (hα i))
+        hne⟩
 
 end WorkingScheme
 

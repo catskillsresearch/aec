@@ -567,13 +567,11 @@ theorem mk_strongClassQuotient_le (K : AbstractElementaryClass.{u})
     (hσ : aleph0 ≤ σ) (hcat : Categorical K κ)
     (hle : max (ls K) (Order.succ σ) ≤ κ)
     (hrev : ReversalProperty K σ κ)
+    {α : Type u} (hα : #α ≤ σ)
     {M : Model K.τ} (hM : K.Mem M) (hcM : Model.card M = κ) :
-    #(Quotient (strongClassSetoid K κ σ hcat hrev hM hcM
-        (show #(Below σ) ≤ σ by simp [Below, mk_ord_toType]))) ≤
+    #(Quotient (strongClassSetoid K κ σ hcat hrev hM hcM hα)) ≤
       orbitRecordBound (ls K) σ := by
   classical
-  let α := Below σ
-  have hα : #α ≤ σ := by simp [α, Below, mk_ord_toType]
   let s := strongClassSetoid K κ σ hcat hrev hM hcM hα
   let N := elimOrbitNaming K E σ hσ
   let f : Quotient s → OrbitName K σ := fun q =>
@@ -615,6 +613,7 @@ theorem numStrongClasses_le_B (K : AbstractElementaryClass.{u})
   classical
   dsimp [numStrongClasses]
   exact mk_strongClassQuotient_le K E σ κ hσ hcat hle hrev
+    (show #(Below σ) ≤ σ by simp [Below, mk_ord_toType])
     (Classical.choose_spec hcat.exists_model).1
     (Classical.choose_spec hcat.exists_model).2
 

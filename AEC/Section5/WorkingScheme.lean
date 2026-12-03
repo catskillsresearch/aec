@@ -128,6 +128,16 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       ∃ f : SystemArrow K S (asSystem hμ X) (asSystem hμ Y),
         IsStructIso (X := X) (Y := Y) f ∧
         ∀ i, ys i = ⟨(xs i).1, f.onVertex (xs i).1 (xs i).2⟩)
+  /-- Definition 5.2(3): "The number of diagrams at a fixed arity has a set-sized bound
+  independent of the level." For each arity `α` there is a cardinal `B` such that every family
+  of lists of arity `α`, in objects of eligible levels `μ i > #α`, whose members have pairwise
+  distinct `D`-diagrams, has at most `B` members. -/
+  diagram_count_bound : ∀ (α : Type u), ∃ B : Cardinal.{u},
+    ∀ {ι : Type u} (μ : ι → Cardinal.{u}) (hμ : ∀ i, μ i ∈ eligible)
+      (X : ∀ i, Object (μ i) (hμ i))
+      (xs : ∀ i, α → Occurrence K S (asSystem (hμ i) (X i))),
+      (∀ i, #α < μ i) →
+      (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
 
 /-- Ordinary schemes: structural isomorphism is vertexwise bijectivity. -/
 abbrev bijectiveStructIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

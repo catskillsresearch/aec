@@ -7,6 +7,7 @@ public import AEC.Section4.Prop43BAF
 public import AEC.Section4.BoundedDiagramLift
 public import AEC.Section4.StableDiagramConstruction
 public import AEC.Section4.CountableClosure
+public import AEC.Section4.Results
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.Order.InitialSeg
 
@@ -540,6 +541,49 @@ variable (P) in
 def template : TermTemplate K oneVertexShape := orderPresentationTemplate P.E P.hE
 
 variable (P) in
+/-! ### The number of diagrams (Definition 5.2(3)) -/
+
+/-- Definition 5.2(3): the number of `D`-diagrams of lists of a fixed arity has a set-sized bound
+independent of the level. Distinct diagrams of a family are separated at one large enough level
+`ρ` (`DiagramEq.of_level`); there they are distinct strong-map classes of `E(ρ)`, whose number is
+at most `B(ℓ, σ)` (`mk_strongClassQuotient_le`, Proposition 4.2). -/
+theorem count_bound (α : Type u) : ∃ B : Cardinal.{u},
+    ∀ {ι : Type u} (μ : ι → Cardinal.{u}) (hμ : ∀ i, μ i ∈ P.eligible)
+      (X : ∀ i, SMObject K (μ i)) (xs : ∀ i, α → (X i).model.carrier),
+      (∀ i, #α < μ i) →
+      (∀ i j, i ≠ j → ¬ DiagramEq (hμ i) (hμ j) (X i) (X j) (xs i) (xs j)) → #ι ≤ B := by
+  classical
+  haveI := P.D.categoricalUnbounded
+  set σ : Cardinal.{u} := max #α ℵ₀ with hσdef
+  refine ⟨orbitRecordBound (ls K) σ, fun {ι} μ hμ X xs hα hne => ?_⟩
+  obtain ⟨ρ, hκρ, hρ⟩ := P.exists_ge
+    (max (max (⨆ i, μ i) (Order.succ σ)) (stableThreshold K σ))
+  have hbdd : BddAbove (Set.range μ) := bddAbove_of_small
+  have hμρ : ∀ i, μ i ≤ ρ := fun i =>
+    ((le_ciSup hbdd i).trans (le_max_left _ _)).trans ((le_max_left _ _).trans hκρ)
+  have hσρ : σ < ρ := Order.succ_le_iff.mp
+    ((le_max_right _ _).trans ((le_max_left _ _).trans hκρ))
+  have hαρ : #α < ρ := lt_of_le_of_lt (le_max_left _ _) hσρ
+  have hrev : ReversalProperty K σ ρ :=
+    reversal_at_stableThreshold K σ ρ ((le_max_right _ _).trans hκρ) (P.categorical hρ)
+  have hα' : #α ≤ σ := le_max_left _ _
+  have hle : max (ls K) (Order.succ σ) ≤ ρ :=
+    max_le (ls_lt hρ).le (Order.succ_le_iff.mpr hσρ)
+  have hσ0 : ℵ₀ ≤ σ := le_max_right _ _
+  let s := strongClassSetoid K ρ σ (P.categorical hρ) hrev (P.mem_G ρ) (card_G hρ) hα'
+  let f : ι → Quotient s := fun i =>
+    Quotient.mk s (fun a => push (hμ i) (hμρ i) (X i) (xs i a))
+  have hf : Function.Injective f := by
+    intro i j hij
+    by_contra hij'
+    refine hne i j hij' (DiagramEq.of_level (hμ i) (hμ j) (X i) (X j) hρ (hμρ i) (hμρ j)
+      hαρ ?_)
+    obtain ⟨e, he, hxe⟩ := Quotient.exact hij
+    exact sameD_of_strong hρ hρ (card_G hρ) (card_G hρ) e he _ _ hxe hαρ hαρ
+  calc #ι ≤ #(Quotient s) := mk_le_of_injective hf
+    _ ≤ _ := mk_strongClassQuotient_le K P.E σ ρ hσ0 (P.categorical hρ) hle hrev hα'
+      (P.mem_G ρ) (card_G hρ)
+
 /-- **The single-model working scheme** (Proposition 5.6). Levels: the closure points of
 `{D.t, g}` above `ℓ`. Objects at `μ`: the `K`-models coded on `μ.ord.ToType`. Arrows: all
 strong maps. Structural isomorphisms: the bijective ones. Diagrams: `D.same`. -/
@@ -592,6 +636,10 @@ noncomputable def scheme : WorkingScheme K oneVertexShape where
         funext fun i => congrArg Y.val (hf i)
       rw [he]
       exact h
+  diagram_count_bound := fun α => by
+    obtain ⟨B, hB⟩ := count_bound (P := P) α
+    exact ⟨B, fun {ι} μ hμ X xs hα hne =>
+      hB μ hμ X (fun i a => (X i).val (xs i a)) hα hne⟩
 
 end SingleModelData
 

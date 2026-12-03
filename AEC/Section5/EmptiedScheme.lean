@@ -49,6 +49,9 @@ def WorkingScheme.emptied (F : TermTemplate K S) (E : Set Cardinal.{u})
   diagram_reindex X := X.elim
   diagram_restrict X := X.elim
   diagram_iso X := X.elim
+  diagram_count_bound _ := ⟨0, fun {ι} _ _ X _ _ _ => by
+    have : IsEmpty ι := ⟨fun i => (X i).elim⟩
+    simp⟩
 
 /-- The emptied scheme vacuously satisfies every working-package clause except the
 presentation clause of Definition 5.2(2) (which needs objects `F(I)`). -/
