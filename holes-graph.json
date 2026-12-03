@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:58:42Z",
+ "updated": "2026-12-03T04:59:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 916,
+ "sorryCount": 68,
+ "doneCount": 917,
  "counts": {
-  "open": 18,
+  "open": 17,
   "blocked": 70,
   "provisional": 3,
-  "done": 916,
+  "done": 917,
   "retired": 0
  },
  "goalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 61,
   "provisional": 3,
-  "done": 105,
+  "done": 106,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,15 +42,15 @@
  ],
  "statusChanges": [
   {
-   "id": "general_64_wellOrdered",
+   "id": "NaturalPresentation.natDiag_of_diagramEq",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 6,
+   "T2": 5,
    "T3": 5,
    "T4": 3,
    "T5": 3
@@ -353,7 +353,7 @@
    "label": "Diagram equality in one admissible presentation gives NatDiag",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "natDiag_transfer on both sides.",
    "path": "main",
@@ -370,7 +370,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2564,7 +2563,6 @@
    "blockers": [
     "NaturalPresentation.exists_adm_hull",
     "NaturalPresentation.exists_termRep",
-    "NaturalPresentation.natDiag_of_diagramEq",
     "general_64_local"
    ],
    "axioms": [
@@ -35345,7 +35343,6 @@
  "frontier": [
   "NaturalPresentation.exists_adm_hull",
   "NaturalPresentation.exists_termRep",
-  "NaturalPresentation.natDiag_of_diagramEq",
   "general_64_local"
  ],
  "columnCount": 59

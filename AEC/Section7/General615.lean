@@ -903,7 +903,10 @@ theorem NaturalPresentation.natDiag_of_diagramEq (N : NaturalPresentation W fs A
         (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
         (fun a => N.occ hκ' M' hM' (SupportTerm.along e' (s a)))) :
     N.NatDiag t s := by
-  sorry
+  intro κ₁ κ₁' hκ₁ hκ₁' M₁ M₁' _ _ _ _ _ _ hM₁ hM₁' g₁ g₂ f₁ f₁'
+  have T1 := N.natDiag_transfer t hκ₁ hκ M₁ M hM₁ hM g₁ h1 f₁ e
+  have T2 := N.natDiag_transfer s hκ' hκ₁' M' M₁' hM' hM₁' h2 g₂ e' f₁'
+  exact W.diagram_trans _ _ _ _ _ _ T1 (W.diagram_trans _ _ _ _ _ _ h T2)
 
 /-- Every occurrence of `N(M)` is named by a vertex-tagged term (Definition 5.2(2): "Its elements are
 represented by labels applied to finite increasing lists from I"; `fs.realize_surjective`). -/

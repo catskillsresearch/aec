@@ -44,7 +44,6 @@
   ],
   "NaturalPresentation.natDiag_of_diagramEq": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4075,7 +4074,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:58:42Z",
+ "generated": "2026-12-03T04:59:32Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
