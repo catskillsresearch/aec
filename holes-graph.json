@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:17:47Z",
+ "updated": "2026-12-03T05:18:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 925,
+ "sorryCount": 63,
+ "doneCount": 926,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 68,
   "provisional": 2,
-  "done": 925,
+  "done": 926,
   "retired": 0
  },
  "goalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 59,
   "provisional": 2,
-  "done": 114,
+  "done": 115,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,15 +42,15 @@
  ],
  "statusChanges": [
   {
-   "id": "general_64_padded",
+   "id": "general_tail_pad_closed",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 4,
    "T4": 4,
    "T5": 1
@@ -2873,8 +2873,7 @@
     "general_tail_pad_closed"
    ],
    "blockers": [
-    "general_64_padded",
-    "general_tail_pad_closed"
+    "general_64_padded"
    ],
    "difficulty": {
     "score": 38,
@@ -3467,7 +3466,7 @@
    "label": "tail levels are closed under the profile-count recursion (2761, Conv 5.3)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "mu in C.tail gives mu in infra_73_tailSet C.P sigma, hence recursionClosedLevels: infra_69_pad_recursion_closed sigma (max (ls K) aleph0) kappa mu for every kappa < mu; and max (ls K) aleph0 <= infra_73_h < mu.",
    "path": "main",
@@ -3484,7 +3483,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

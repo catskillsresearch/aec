@@ -405,7 +405,6 @@
   ],
   "general_tail_pad_closed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4079,7 +4078,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:17:47Z",
+ "generated": "2026-12-03T05:18:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

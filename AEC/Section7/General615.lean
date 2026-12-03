@@ -1118,7 +1118,13 @@ used in the proof") from every test size below `µ` stays below `µ`, with `b = 
 theorem general_tail_pad_closed {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (hμC : μ ∈ C.tail)
     {σ κ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hκμ : κ < μ) :
     max (ls K) ℵ₀ < μ ∧ infra_69_pad_recursion_closed σ (max (ls K) ℵ₀) κ μ := by
-  sorry
+  have ht : μ ∈ infra_73_tailSet C.P σ := hμC.2.1 σ hσ hσμ
+  refine ⟨?_, ht.1.2 κ hκμ⟩
+  have h1 : max (ls K) ℵ₀ ≤ infra_73_chi C.P σ :=
+    (le_add_self : max (ls K) ℵ₀ ≤ C.P.g σ + max (ls K) ℵ₀).trans (le_max_right _ _)
+  have h2 : infra_73_chi C.P σ ≤ infra_73_h C.P σ :=
+    (le_max_right σ _).trans (Order.le_succ _)
+  exact (h1.trans h2).trans_lt (infra_73_h_lt ht.1.1 ht)
 
 /-- **Lemma 6.4, padded clause (`general_64_padded`).** Paper (aec.tex 2630): "For a padded order that need
 not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded
