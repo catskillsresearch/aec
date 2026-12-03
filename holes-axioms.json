@@ -5,6 +5,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "NatRel.exists_placedTester": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "SingleModelData.hasTermPresentations": [
    "propext",
    "Classical.choice",
@@ -3932,9 +3937,10 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:10:26Z",
+ "generated": "2026-12-03T04:20:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
+  "NatRel.exists_placedTester": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
   "SingleModelData.term_natural": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",

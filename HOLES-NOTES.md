@@ -1595,3 +1595,29 @@ Board edges (owner item 1): `general_proposition_6_3` is stated for an arbitrary
 its Lean proof can only use N's own presentations (and `adm_mono` for same-size enlargements such as order amalgams);
 Lemma 5.4 is about F and cannot be invoked for a general N. No edge from the general_54 stubs to 6.3 is added; Lemma
 5.4 enters only through `general_presentationData_F` (G = F for Cor 6.16).
+
+## Cycle 113 — Prop 6.3 decomposition; abstract placed tester (Dec 2, 2026)
+
+Finding: Lean `TestingBoundAt` (actual tuples d₀ ∈ B₀, d₁ ∈ B₁ over A = G(I)) is the last sentence of the
+paper's Lemma 6.5 (aec.tex 2634: "Two such actual tuples have equal comparisons if and only if their diagrams
+agree over queries in A of size at most g(|v| + ℵ₀)"), not Prop 6.3 itself. Prop 6.3 (2606) is about placed
+comparison types of *term tuples* over a natural layout. Faithful decomposition:
+1. placed 6.3 = Prop 4.8 argument for the natural diagram relation of a NaturalPresentation;
+2. actual-tuple testing (Lemma 6.5's sentence) = placed 6.3 + Lemma 6.4 (lift d over all ≤ χ lists, χ^σ = χ).
+So Lean 6.4 is a genuine prerequisite of the current Lean `general_proposition_6_3` statement; the edge is
+added only when the Lean proof uses it.
+
+Done this cycle: `AEC/Section7/GeneralPlacedTesting.lean` — `NatRel` (relation on term lists over linear
+orders: reflected/preserved along order embeddings, closed under reindexing) and `NatRel.exists_placedTester`
+(frozen data, layouts, Lemma 4.7). `exists_frozenData` (Section4) generalized to arbitrary labels.
+
+Open fidelity questions before the NatRel instance for a NaturalPresentation can be built:
+(a) Natural diagrams of term lists over an arbitrary order L (layouts of Prop 4.8 have arbitrary base sizes) are
+evaluated in "a sufficiently large eligible padded presentation" (4814; Lemma 5.4 proof 2164: "Append a well-order
+of sufficiently large eligible cardinality to make the amalgam padded"). For a general NaturalPresentation this
+needs padded orders to be admissible (2761: "including in the order enlargements and padded orders used"):
+proposed field `adm_padded : ∀ J [LinearOrder J], IsPadded J → Adm J` (trivial for F, Adm = IsPadded).
+(b) Def 6.2 (2592): a natural layout "consists of finitely many well-ordered segments"; the Prop 4.8 argument
+needs a well-ordered base (slot lengths are ordinals). Lean `TestingBoundAt` quantifies over every admissible
+(padded, not necessarily well-ordered) base I. The paper's 6.15 proof applies the test over A = G(J) with J
+padded; the Lean statement must say which base the testing bound is over.

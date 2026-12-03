@@ -500,9 +500,9 @@ theorem nonempty_orderIso_toType (W : Type u) [LinearOrder W] [WellFoundedLT W] 
 /-- **The frozen data of two placements.** The union of the supports of two tuples of length
 at most `σ` has size at most `σ`; relabel it, and the index set, on the fixed set of size
 `σ`. -/
-theorem exists_frozenData (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ) (e : I ↪o L)
-    (z z' : α → SupportTerm E.lab E.arity L) :
-    ∃ (F : FrozenData E.lab E.arity σ) (ιT : ↥F.T ↪o L) (ε : α ≃ ↥F.A),
+theorem exists_frozenData {lab : Type u} {arity : lab → ℕ} (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ)
+    (e : I ↪o L) (z z' : α → SupportTerm lab arity L) :
+    ∃ (F : FrozenData lab arity σ) (ιT : ↥F.T ↪o L) (ε : α ≃ ↥F.A),
       (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.base) ∧
       (∀ a, SupportTerm.along ιT (F.z (ε a)) = z a) ∧
       (∀ a, SupportTerm.along ιT (F.z' (ε a)) = z' a) := by

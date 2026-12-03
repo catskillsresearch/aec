@@ -1906,5 +1906,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "NatRel.exists_placedTester": {
+  "score": 35,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Mechanical port of Section4/PlacedTesting with the natural diagram relation abstracted.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }
