@@ -412,7 +412,80 @@ theorem natDiag_of_repeatsAlong {I I' : Type u} [LinearOrder I] [LinearOrder I']
     (hrep : RepeatsAlong t s t' s'
       (LexTree.Point (LexTree.chi #(SigLab fs) (#(α ⊕ β) ⊔ ℵ₀)))) :
     N.NatDiag (Sum.elim t s) (Sum.elim t' s') := by
-  sorry
+  classical
+  set σ : Cardinal.{u} := #(α ⊕ β) ⊔ ℵ₀ with hσdef
+  set χ : Cardinal.{u} := LexTree.chi #(SigLab fs) σ with hχdef
+  have hσ : ℵ₀ ≤ σ := le_sup_right
+  have hpow : χ ^ σ = χ := LexTree.chi_pow _ σ hσ
+  have hχinf : ℵ₀ ≤ χ := LexTree.aleph0_le_chi _ σ hσ
+  have hσχ : σ ≤ χ := LexTree.sigma_le_chi _ σ
+  have hlab : #(SigLab fs) ≤ χ := le_self_add.trans (LexTree.le_chi _ σ)
+  have hαβ : #(α ⊕ β) ≤ σ := le_sup_left
+  have hα : #α ≤ σ := (mk_le_of_injective Sum.inl_injective).trans hαβ
+  have hβ : #β ≤ σ := (mk_le_of_injective Sum.inr_injective).trans hαβ
+  obtain ⟨J, linJ, d, e, hlt, hgt⟩ := hrep
+  obtain ⟨κ, hκ, M, _, _, _, hM, pad, hχκ⟩ := N.exists_ext J χ
+  let occM : SupportTerm (SigLab fs) (sigArity fs) J →
+      Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) :=
+    fun r => N.occ hκ M hM (SupportTerm.along pad r)
+  let par : LexTree.Node χ × β → Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) :=
+    fun q => occM (e (LexTree.divider q.1) q.2)
+  have hι : #(LexTree.Node χ × β) ≤ χ := by
+    rw [mk_prod, lift_id, lift_id]
+    exact (mul_le_mul' (LexTree.mk_node_le hχinf) (hβ.trans hσχ)).trans (mul_eq_self hχinf).le
+  have hlenαβ : #(α ⊕ β) < κ := (hαβ.trans hσχ).trans_lt hχκ
+  have hlen : #(α ⊕ (LexTree.Node χ × β)) < κ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact (add_le_add (hα.trans hσχ) hι).trans_lt ((add_eq_self hχinf).le.trans_lt hχκ)
+  -- a divider between two branch tuples with one diagram over the dividers identifies the diagrams
+  have core : ∀ (i i' : LexTree.Point χ) (n : LexTree.Node χ),
+      i < LexTree.divider n → LexTree.divider n < i' →
+      W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ M hM)
+        (Sum.elim (fun a => occM (d i a)) par) (Sum.elim (fun a => occM (d i' a)) par) →
+      N.NatDiag (Sum.elim t s) (Sum.elim t' s') := by
+    intro i i' n hin hni' H
+    obtain ⟨φ, hφt, hφs⟩ := hlt i (LexTree.divider n) hin
+    obtain ⟨φ', hφ't, hφ's⟩ := hgt i' (LexTree.divider n) hni'
+    let ι : α ⊕ β → α ⊕ (LexTree.Node χ × β) := Sum.map id (fun b => (n, b))
+    obtain ⟨f, hf, hy⟩ := (W.diagram_iso _ _ _ _ hlen).1 H
+    have H' := (W.diagram_iso (N.pres hκ M hM) (N.pres hκ M hM)
+      (fun c => Sum.elim (fun a => occM (d i a)) par (ι c))
+      (fun c => Sum.elim (fun a => occM (d i' a)) par (ι c)) hlenαβ).2
+      ⟨f, hf, fun c => hy (ι c)⟩
+    have e1 : (fun c => Sum.elim (fun a => occM (d i a)) par (ι c)) =
+        fun c => N.occ hκ M hM (SupportTerm.along (φ.trans pad) (Sum.elim t s c)) := by
+      funext c
+      rcases c with a | b
+      · show N.occ hκ M hM (SupportTerm.along pad (d i a)) =
+          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ (t a)))
+        rw [hφt a]
+      · show N.occ hκ M hM (SupportTerm.along pad (e (LexTree.divider n) b)) =
+          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ (s b)))
+        rw [hφs b]
+    have e2 : (fun c => Sum.elim (fun a => occM (d i' a)) par (ι c)) =
+        fun c => N.occ hκ M hM (SupportTerm.along (φ'.trans pad) (Sum.elim t' s' c)) := by
+      funext c
+      rcases c with a | b
+      · show N.occ hκ M hM (SupportTerm.along pad (d i' a)) =
+          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ' (t' a)))
+        rw [hφ't a]
+      · show N.occ hκ M hM (SupportTerm.along pad (e (LexTree.divider n) b)) =
+          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ' (s' b)))
+        rw [hφ's b]
+    rw [e1, e2] at H'
+    intro κ₁ κ₁' hκ₁ hκ₁' M₁ M₁' _ _ _ _ _ _ hM₁ hM₁' h₁ h₂ f₁ f₁'
+    have T1 := N.natDiag_transfer (Sum.elim t s) hκ₁ hκ M₁ M hM₁ hM h₁ hlenαβ f₁ (φ.trans pad)
+    have T2 := N.natDiag_transfer (Sum.elim t' s') hκ hκ₁' M M₁' hM hM₁' hlenαβ h₂
+      (φ'.trans pad) f₁'
+    exact W.diagram_trans _ _ _ _ _ _ T1 (W.diagram_trans _ _ _ _ _ _ H' T2)
+  -- Lemma 6.1: two of the more than `χ` branch tuples have one diagram over the dividers
+  obtain ⟨b, b', hne, hD⟩ := N.param_count hκ M hM hσ hσχ hpow hlab hχκ hα hι par
+    (fun (b : LexTree.Level χ → Bool) a => occM (d (LexTree.branch b) a)) (LexTree.lt_mk_branches χ)
+  obtain ⟨n, hn | hn⟩ := LexTree.exists_divider_between hne
+  · intro κ₁ κ₁'
+    exact core _ _ n hn.1 hn.2 hD
+  · intro κ₁ κ₁'
+    exact core _ _ n hn.1 hn.2 (W.diagram_symm _ _ _ _ hD)
 
 /-- **Lemma 4.6 for a scheme** (disjoint block transpositions, aec.tex 1818), for the natural
 diagrams of `N`; the proof of Lemma 4.6 uses the diagram counting bound
