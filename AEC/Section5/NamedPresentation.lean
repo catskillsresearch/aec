@@ -44,8 +44,7 @@ theorem WorkingScheme.hasTermPresentations_named (W : WorkingScheme K S)
       HasTermPresentations ((W.namedWorkingScheme X0 c T hT hι hTail hinf).withTemplate
         (W.template.withFixedSupport I0)) := by
   classical
-  obtain ⟨pres, e, hedge, harr, honto⟩ := hpack.presentations.present
-  obtain ⟨Φ⟩ := hpack.presentations.finiteSupport
+  obtain ⟨Φ, pres, e, hedge, harr, honto, hnat⟩ := hpack.presentations.present
   obtain ⟨I0, _, _, _, hI0, φ, hφ⟩ := honto hμ0 X0
   have hbij := W.isStructIso_bijective _ _ φ hφ
   choose x hx using fun i => (hbij (c i).1).2 (c i).2
@@ -77,9 +76,9 @@ theorem WorkingScheme.hasTermPresentations_named (W : WorkingScheme K S)
           (W.diagram_symm _ _ c' c hc')
           (W.diagram_preserved _ _ (inclArr hμ H hH) (inclSpec hμ H hH).1 c' hι (hιT hμ)) }
   refine ⟨I0, inferInstance, inferInstance, ⟨⟨Φ.withFixedSupport I0⟩, ?_⟩⟩
-  refine ⟨fun {μ} hμ H _ _ _ hH => presN hμ H hH,
+  refine ⟨Φ.withFixedSupport I0, fun {μ} hμ H _ _ _ hH => presN hμ H hH,
     fun {μ} hμ H _ _ _ hH v => e (EligibleSubclass.mem_source hT hμ) (I0 ⊕ₗ H) (hsz hμ H hH) v,
-    ?_, ?_, ?_⟩
+    ?_, ?_, ?_, ?_⟩
   · intro μ hμ H _ _ _ hH i j h x
     exact hedge (EligibleSubclass.mem_source hT hμ) (I0 ⊕ₗ H) (hsz hμ H hH) h x
   · intro μ ν hμ hν H H' _ _ _ _ _ _ hH hH' f
@@ -109,6 +108,68 @@ theorem WorkingScheme.hasTermPresentations_named (W : WorkingScheme K S)
         (W.diagram_symm _ _ c _ (presN hμ μ.ord.ToType hH).realizes) X.realizes
     obtain ⟨g, hg, hgn⟩ := (W.diagram_iso _ _ _ _ (hιT hμ)).1 hd
     exact ⟨μ.ord.ToType, inferInstance, inferInstance, inferInstance, hH, g, hg, hgn⟩
+  · -- Definition 5.2(3) for the named scheme: names are terms on the fixed support `I0`, so a list of
+    -- split terms together with the names is a list of `W`-terms on `I0 ⊕ₗ H`; apply `W`'s naturality.
+    intro μ ν hμ hν H H' _ _ _ _ _ _ hH hH' α hαμ hαν v t U hU ρ
+    have hμ' := EligibleSubclass.mem_source hT hμ
+    have hν' := EligibleSubclass.mem_source hT hν
+    -- the chart preimages of the names are realized terms on `I0`
+    have hs : ∀ j, ∃ s : SupportTerm (Φ.Lab (c j).1) (Φ.arity (c j).1) I0,
+        e hμ0 I0 hI0 (c j).1 (Φ.realize (c j).1 s) = x j := by
+      intro j
+      obtain ⟨y, hy⟩ := (e hμ0 I0 hI0 (c j).1).surjective (x j)
+      obtain ⟨s, rfl⟩ := Φ.realize_surjective (c j).1 y
+      exact ⟨s, hy⟩
+    choose s hs using hs
+    let I' : Type u := I0 ⊕ₗ ↥U
+    let g : I' ↪o I0 ⊕ₗ H := sumLexEmbedRight (J := I0) (OrderEmbedding.subtype (· ∈ U))
+    let f : I' ↪o I0 ⊕ₗ H' := sumLexEmbedRight (J := I0) ρ
+    let vv : ι ⊕ α → S.Vertex := Sum.elim (fun j => (c j).1) v
+    let qU : ∀ i, Fin (t i).label.arity' → ↥U := fun i a => ⟨(t i).pos a, hU i a⟩
+    let tt : ∀ k, SupportTerm (Φ.Lab (vv k)) (Φ.arity (vv k)) I' := fun k =>
+      match k with
+      | Sum.inl j => ⟨(s j).label, fun a => toLex (Sum.inl ((s j).pos a)),
+          fun _ _ h => Sum.Lex.inl_lt_inl_iff.mpr ((s j).increasing h)⟩
+      | Sum.inr i => ⟨(t i).label.label, splitPos (t i).label (qU i),
+          splitPos_strictMono (t i).label (fun _ _ h => (t i).increasing h)⟩
+    let gi := StrictMono.orderIso g g.strictMono
+    let ρ' : ↥(Set.range g) ↪o I0 ⊕ₗ H' := gi.symm.toOrderEmbedding.trans f
+    have hρ' : ∀ p (h : g p ∈ Set.range g), ρ' ⟨g p, h⟩ = f p := by
+      intro p h
+      show f (gi.symm ⟨g p, h⟩) = f p
+      congr 1
+      exact (OrderIso.symm_apply_eq _).2 (Subtype.ext rfl)
+    have hsum : ∀ {κ : Cardinal.{u}}, κ ∈ T → #α < κ → #(ι ⊕ α) < κ :=
+      fun hκ hα => sum_mk_lt_of_lt (hinf _ hκ) (hιT hκ) hα
+    have key := hnat hμ' hν' (I0 ⊕ₗ H) (I0 ⊕ₗ H') (hsz hμ H hH) (hsz hν H' hH')
+      (hsum hμ hαμ) (hsum hν hαν) vv
+      (fun k => ⟨(tt k).label, g ∘ (tt k).pos, g.strictMono.comp (tt k).increasing⟩)
+      (Set.range g) (fun k a => ⟨_, rfl⟩) ρ'
+    simp only [Function.comp_apply, hρ'] at key
+    refine (congrArg₂ (fun A B => W.DiagramEq _ _ A B) ?_ ?_).mp key
+    · funext k
+      rcases k with j | i
+      · show (⟨(c j).1, _⟩ : Occurrence K S _) = ⟨(c j).1, (inclArr hμ H hH).onVertex (c j).1 (x j)⟩
+        rw [← hs j, (inclSpec hμ H hH).2, Φ.realize_map]
+        rfl
+      · show (⟨v i, _⟩ : Occurrence K S _) = ⟨v i, _⟩
+        congr 2
+        show Φ.realize _ _ = Φ.realize _ _
+        congr 1
+        exact SupportTerm.ext_of_label_eq rfl
+          (fun a => congrFun (sumLexEmbedRight_splitPos _ (t i).label (qU i)) a)
+    · funext k
+      rcases k with j | i
+      · show (⟨(c j).1, _⟩ : Occurrence K S _) =
+          ⟨(c j).1, (inclArr hν H' hH').onVertex (c j).1 (x j)⟩
+        rw [← hs j, (inclSpec hν H' hH').2, Φ.realize_map]
+        rfl
+      · show (⟨v i, _⟩ : Occurrence K S _) = ⟨v i, _⟩
+        congr 2
+        show Φ.realize _ _ = Φ.realize _ _
+        congr 1
+        exact SupportTerm.ext_of_label_eq rfl
+          (fun a => congrFun (sumLexEmbedRight_splitPos ρ (t i).label (qU i)) a)
 
 end
 end AEC

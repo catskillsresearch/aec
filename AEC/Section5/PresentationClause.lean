@@ -88,11 +88,12 @@ structure TermTemplate.FiniteSupport {K : AbstractElementaryClass.{u}} {S : Syst
 cardinality `µ`, `F(I)` is an object of `C_µ` (an object `pres I` with vertexwise identifications
 commuting with the specified maps); substitution along an order embedding of such well-orders
 induces an arrow, also between different eligible levels; and every object at a level is
-isomorphic (by a structural isomorphism) to a well-ordered presentation. -/
+isomorphic (by a structural isomorphism) to a well-ordered presentation; and (Definition 5.2(3)) diagrams of
+term lists are natural, also between eligible levels. -/
 class HasTermPresentations {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) : Prop where
   finiteSupport : Nonempty W.template.FiniteSupport
-  present : ∃ (pres : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+  present : ∃ (fs : W.template.FiniteSupport) (pres : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
         [WellFoundedLT I] [Nonempty I], #I = μ → W.Object μ hμ)
       (e : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
         [WellFoundedLT I] [Nonempty I] (hI : #I = μ) (v : S.Vertex),
@@ -115,7 +116,22 @@ class HasTermPresentations {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I)
             (hI : #I = μ)
             (φ : SystemArrow K S (W.asSystem hμ (pres hμ I hI)) (W.asSystem hμ X)),
-            W.IsStructIso (X := pres hμ I hI) (Y := X) φ)
+            W.IsStructIso (X := pres hμ I hI) (Y := X) φ) ∧
+      -- Definition 5.2(3): "On term lists diagrams are natural: they depend only on labels and the
+      -- order and equality pattern of all positions used, including in comparisons between eligible
+      -- levels." Terms `t` on `I` and the same labels on positions moved by an order embedding `ρ` of a
+      -- set `U ⊇` all positions used into `J` (same order and equality pattern) have equal diagrams.
+      (∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+          (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+          [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν)
+          {α : Type u} (_hαμ : #α < μ) (_hαν : #α < ν) (v : α → S.Vertex)
+          (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
+          (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J),
+          W.DiagramEq (X := pres hμ I hI) (Y := pres hν J hJ)
+            (fun i => ⟨v i, e hμ I hI (v i) (fs.realize (v i) (t i))⟩)
+            (fun i => ⟨v i, e hν J hJ (v i) (fs.realize (v i)
+              ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
+                fun _ _ h => ρ.strictMono ((t i).increasing h)⟩)⟩))
 
 end
 end AEC

@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T03:10:30Z",
+ "updated": "2026-12-03T03:27:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 62,
- "doneCount": 894,
+ "doneCount": 895,
  "counts": {
   "open": 14,
   "blocked": 63,
   "provisional": 3,
-  "done": 894,
+  "done": 895,
   "retired": 0
  },
  "goalCounts": {
   "open": 3,
   "blocked": 54,
   "provisional": 3,
-  "done": 83,
+  "done": 84,
   "retired": 0
  },
  "subgoalCounts": {
@@ -89,12 +89,38 @@
    "file": "AEC/Section5/SingleModelPresentation.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Cycle 555: proved.",
+   "detail": "Cycle 555: proved. | Cycle 108: present now includes Def 5.2(3) naturality of term lists across levels (aec.tex 2387), proved via SingleModelData.term_natural.",
    "kind": "goal",
    "paperGoal": true,
    "paper": "Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme",
    "sectionTitle": "Section 8",
    "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "SingleModelData.term_natural"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
+  },
+  {
+   "id": "SingleModelData.term_natural",
+   "label": "Def 5.2(3) term-list naturality across levels, single-model scheme",
+   "section": 8,
+   "file": "AEC/Section5/SingleModelPresentation.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Cycle 108: clause added to HasTermPresentations (it was missing). Proved by order amalgam over the support + Prop 4.2 (strong maps E(F), E(H) into E(L), |L| = max mu nu).",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Def 5.2(3) term-list naturality across levels, single-model scheme",
+   "sectionTitle": "Section 8",
+   "verified": false,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -2351,7 +2377,7 @@
    "file": "AEC/Section5/Results.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Def 5.2(2) for the named package of Prop 5.7: needs the paper's template H ↦ F(J+H) (J = union of finite supports of c's representations; terms with fixed J positions become labels). The four other clauses are isWorkingPackageCore_namedWorkingScheme. Opened Nov 26 when IsWorkingPackage gained HasTermPresentations. | DONE Nov 26 (cycle 561): WorkingScheme.hasTermPresentations_named (NamedPresentation.lean): chart X0 as pres I0, template H ↦ F(I0 ⊕ₗ H) with split labels, names = F(inl) of chart preimages of c; arrows from F(id ⊕ f) preserve names; onto by diagram_iso.",
+   "detail": "Def 5.2(2) for the named package of Prop 5.7: needs the paper's template H ↦ F(J+H) (J = union of finite supports of c's representations; terms with fixed J positions become labels). The four other clauses are isWorkingPackageCore_namedWorkingScheme. Opened Nov 26 when IsWorkingPackage gained HasTermPresentations. | DONE Nov 26 (cycle 561): WorkingScheme.hasTermPresentations_named (NamedPresentation.lean): chart X0 as pres I0, template H ↦ F(I0 ⊕ₗ H) with split labels, names = F(inl) of chart preimages of c; arrows from F(id ⊕ f) preserve names; onto by diagram_iso. | Cycle 108: Def 5.2(3) naturality for the named scheme proved from W's (names are terms on I0; split terms unsplit; W-naturality on I0 ++ H with the embedding id + rho).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33616,6 +33642,11 @@
   {
    "from": "general_presentationData_F",
    "to": "general_corollary_6_16",
+   "kind": "hard"
+  },
+  {
+   "from": "SingleModelData.term_natural",
+   "to": "SingleModelData.hasTermPresentations",
    "kind": "hard"
   },
   {

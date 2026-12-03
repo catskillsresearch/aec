@@ -10,6 +10,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "SingleModelData.term_natural": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "TermTemplate.FiniteSupport.withFixedSupport": [
    "propext",
    "Classical.choice",
@@ -3899,10 +3904,11 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T03:10:30Z",
+ "generated": "2026-12-03T03:26:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
+  "SingleModelData.term_natural": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
   "WorkingScheme.isWorkingPackageCore_withTemplate": "theorem",
   "bound84_lt": "theorem",

@@ -1834,5 +1834,17 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "SingleModelData.term_natural": {
+  "score": 30,
+  "tier": "T2",
+  "tierName": "moderate",
+  "reason": "Order amalgam over the support (exists_linearOrder_amalgam) and Prop 4.2 strong-map invariance of D-diagrams; named scheme via W's clause on I0 ++ H.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }
