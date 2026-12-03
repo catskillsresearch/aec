@@ -1109,24 +1109,40 @@ theorem general_64_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
   rw [hjtocc] at H
   exact W.diagram_trans _ _ _ _ _ _ (hθL hβ p) (W.diagram_symm _ _ _ _ H)
 
+/-- **Closure of a tail level under the profile-count recursion (`general_tail_pad_closed`).** Paper
+(aec.tex 2761): "Require µ to exceed the cardinality of the label set of G and to be closed under the
+bounds below with that cardinal included in their fixed input data"; Convention 5.3's refined subclass is
+`C.tail` (`closureTail`), whose members lie in `infra_73_tailSet C.P σ ⊆ recursionClosedLevels C.P σ` for
+every infinite `σ < µ`: the `σ⁺` profile recursion (aec.tex 2630: "closure under the profile-count growth
+used in the proof") from every test size below `µ` stays below `µ`, with `b = max (ls K) ℵ₀`. -/
+theorem general_tail_pad_closed {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (hμC : μ ∈ C.tail)
+    {σ κ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hκμ : κ < μ) :
+    max (ls K) ℵ₀ < μ ∧ infra_69_pad_recursion_closed σ (max (ls K) ℵ₀) κ μ := by
+  sorry
+
 /-- **Lemma 6.4, padded clause (`general_64_padded`).** Paper (aec.tex 2630): "For a padded order that need
 not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded
 subset and closure under the profile-count growth used in the proof. The conclusion then holds
-simultaneously at any one specified bounded test size." (Used at aec.tex 4850.) -/
+simultaneously at any one specified bounded test size." Used at aec.tex 4850: "For each bounded desired
+test size, closure under the full profile-count recursion in that lemma supplies a placement in an
+enlargement of this E-order realizing all prescriptions through that size." Lean: prescriptions (host
+tuples over `G(I)`, the "locally possible" diagrams) on every bounded list (`#β < µ`), coherent; the closure
+hypothesis `hclosed` is the `σ⁺` profile recursion from the test size `κ` staying below `µ`
+(`infra_69_pad_recursion_closed`); the conclusion holds for all lists of size at most `κ`. -/
 theorem general_64_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (N : NaturalPresentation W fs Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
-    (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
-    (hpow : χ ^ σ = χ) (hb : ∀ v, #(fs.Lab v) < χ) {α : Type u} (hα : #α ≤ σ)
-    (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) →
-      W.Object μ hμ)
-    (f : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+    (σ b κ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hb : ℵ₀ ≤ b) (hσκ : σ ≤ κ) (hbκ : b ≤ κ)
+    (hlabκ : ∀ v, #(fs.Lab v) ≤ κ) (hclosed : infra_69_pad_recursion_closed σ b κ μ)
+    {α : Type u} (hα : #α ≤ σ)
+    (host : ∀ {β : Type u}, #β < μ → (β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) → W.Object μ hμ)
+    (f : ∀ {β : Type u} (hβ : #β < μ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
       SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ (host hβ p)))
-    (hf : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+    (hf : ∀ {β : Type u} (hβ : #β < μ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
       W.permitted (X := (N.atLevel hμ).pres I hI) (Y := host hβ p) (f hβ p))
-    (d : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+    (d : ∀ {β : Type u} (hβ : #β < μ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
       α → Occurrence K S (W.asSystem hμ (host hβ p)))
-    (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
+    (hcoh : ∀ {β β' : Type u} (hβ : #β < μ) (hβ' : #β' < μ)
       (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) (ι : β' → β),
       W.DiagramEq (X := host hβ p) (Y := host hβ' (fun b => p (ι b)))
         (fun i => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)) (Sum.map id ι i))
@@ -1134,50 +1150,25 @@ theorem general_64_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
           (fun b => occMap (f hβ' (fun b => p (ι b))) (p (ι b))))) :
     ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
       (z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
-      ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+      ∀ {β : Type u} (hβ : #β < μ), #β ≤ κ → ∀ (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
         W.DiagramEq (X := host hβ p) (Y := (N.atLevel hμ).pres J' hJ')
           (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
           (Sum.elim z (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (p b))) := by
   sorry
 
-/-- **Lemma 6.4 for a scheme (`general_lemma_6_4`).** Paper (aec.tex 2625): "Let P be any chosen
+/-- **Lemma 6.4 for a scheme (`general_lemma_6_4`).** Paper (aec.tex 2630): "Let P be any chosen
 parameter set in a well-ordered presentation, with one fixed term representation for each parameter. Let
 v have length at most σ, and let χ > b + σ, χ^σ = χ. Suppose that coherent diagrams for (v, X) are
 prescribed for every X ⊆ P of size at most χ, and that each individual prescription has a placement. At a
 sufficiently closed eligible level containing the data, one order enlargement realizes all these
 prescriptions simultaneously. ... For a padded order that need not be well-ordered, it suffices instead to
 have locally possible coherent prescriptions on every bounded subset and closure under the profile-count
-growth used in the proof." A prescription for the parameter list `p` is a tuple `d p` in a host object
-`host p` over `G(I)` (the "locally possible" diagram: it is witnessed there); coherence is equality of the
-diagrams along sublists. The enlargement is `slot : I ↪o J*`. -/
-theorem general_lemma_6_4 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (N : NaturalPresentation W fs Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
-    (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
-    (hpow : χ ^ σ = χ) (hb : ∀ v, #(fs.Lab v) < χ) {α : Type u} (hα : #α ≤ σ)
-    (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) →
-      W.Object μ hμ)
-    (f : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
-      SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ (host hβ p)))
-    (hf : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
-      W.permitted (X := (N.atLevel hμ).pres I hI) (Y := host hβ p) (f hβ p))
-    (d : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
-      α → Occurrence K S (W.asSystem hμ (host hβ p)))
-    (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
-      (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) (ι : β' → β),
-      W.DiagramEq (X := host hβ p) (Y := host hβ' (fun b => p (ι b)))
-        (fun i => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)) (Sum.map id ι i))
-        (Sum.elim (d hβ' (fun b => p (ι b)))
-          (fun b => occMap (f hβ' (fun b => p (ι b))) (p (ι b))))) :
-    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
-      (z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
-      ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
-        W.DiagramEq (X := host hβ p) (Y := (N.atLevel hμ).pres J' hJ')
-          (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
-          (Sum.elim z (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (p b))) := by
-  by_cases hwf : WellFoundedLT I
-  · exact general_64_wellOrdered hW C hμC hμ0 hlab N hI σ χ hσ hσχ hχμ hpow hb hα host f hf d hcoh
-  · exact general_64_padded hW C hμC hμ0 hlab N hI σ χ hσ hσχ hχμ hpow hb hα host f hf d hcoh
+growth used in the proof. The conclusion then holds simultaneously at any one specified bounded test
+size." The lemma is the pair of its two clauses: the well-ordered case (`general_64_wellOrdered`) and the
+padded clause (`general_64_padded`). -/
+theorem general_lemma_6_4 :
+    type_of% @general_64_wellOrdered ∧ type_of% @general_64_padded :=
+  ⟨@general_64_wellOrdered, @general_64_padded⟩
 
 /-- **Lemma 6.5's testing sentence over a well-ordered base (`general_65_testing_wellOrdered`).** Paper
 (aec.tex 2634): "Its diagrams over bounded subsets of A have a placed comparison over a well-ordered
@@ -1466,20 +1457,47 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
   have hlamχ : lam < χ := cantor lam
   have hpow : χ ^ σ = χ := by
     rw [← power_mul, mul_eq_left (hσ.trans hσlam) hσlam (ne_of_gt (aleph0_pos.trans_le hσ))]
-  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := general_lemma_6_4 hW C hμC hμ0 hlab N hI σ χ hσ
-    (hσlam.trans_lt hlamχ) hχμ hpow (fun v => ((hb v).trans hblam).trans_lt hlamχ) hα
-    (fun _ _ => B) (fun _ _ => f) (fun _ _ => hf) (fun _ _ => d)
-    (fun {β β'} hβ hβ' p ι => by
-      have heq : (fun i => Sum.elim d (fun b => occMap f (p b)) (Sum.map id ι i)) =
-          Sum.elim d (fun b => occMap f (p (ι b))) := by
-        funext i; cases i <;> rfl
-      rw [heq]
-      exact W.diagram_refl B _)
+  -- Lemma 6.4: the well-ordered case, or (aec.tex 4850) the padded clause at a test size `κ ≥ g σ`
+  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ : ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J')
+      (_ : Fact (Adm J')) (hJ' : #J' = μ) (slot : I ↪o J')
+      (z : α → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
+      ∀ {β : Type u}, #β ≤ g σ → ∀ (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))),
+        W.DiagramEq (X := B) (Y := (N.atLevel hμ).pres J' hJ')
+          (Sum.elim d (fun b => occMap f (c b)))
+          (Sum.elim z (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (c b))) := by
+    by_cases hwf : WellFoundedLT I
+    · obtain ⟨J', i1, i2, i3, hJ', slot, z, hz⟩ := general_64_wellOrdered hW C hμC hμ0 hlab N hI σ χ hσ
+        (hσlam.trans_lt hlamχ) hχμ hpow (fun v => ((hb v).trans hblam).trans_lt hlamχ) hα
+        (fun _ _ => B) (fun _ _ => f) (fun _ _ => hf) (fun _ _ => d)
+        (fun {β β'} hβ hβ' p ι => by
+          have heq : (fun i => Sum.elim d (fun b => occMap f (p b)) (Sum.map id ι i)) =
+              Sum.elim d (fun b => occMap f (p (ι b))) := by
+            funext i; cases i <;> rfl
+          rw [heq]
+          exact W.diagram_refl B _)
+      exact ⟨J', i1, i2, i3, hJ', slot, z, fun hβ c => hz (hβ.trans (hglam.trans hlamχ.le)) c⟩
+    · let κ : Cardinal.{u} := lam + max (ls K) ℵ₀
+      obtain ⟨hbK, -⟩ := general_tail_pad_closed C hμC hσ hσμ hlamμ
+      have hκμ : κ < μ := add_lt_of_lt hμ0.le hlamμ hbK
+      have hcl := (general_tail_pad_closed C hμC hσ hσμ hκμ).2
+      have hlamκ : lam ≤ κ := le_self_add
+      obtain ⟨J', i1, i2, i3, hJ', slot, z, hz⟩ := general_64_padded hW C hμC hμ0 hlab N hI σ
+        (max (ls K) ℵ₀) κ hσ (le_max_right _ _) (hσlam.trans hlamκ) (le_add_self)
+        (fun v => (hb v).trans (hblam.trans hlamκ)) hcl hα
+        (fun _ _ => B) (fun _ _ => f) (fun _ _ => hf) (fun _ _ => d)
+        (fun {β β'} hβ hβ' p ι => by
+          have heq : (fun i => Sum.elim d (fun b => occMap f (p b)) (Sum.map id ι i)) =
+              Sum.elim d (fun b => occMap f (p (ι b))) := by
+            funext i; cases i <;> rfl
+          rw [heq]
+          exact W.diagram_refl B _)
+      exact ⟨J', i1, i2, i3, hJ', slot, z, fun {β} hβ c =>
+        hz (hβ.trans_lt (hglam.trans_lt hlamμ)) (hβ.trans (hglam.trans hlamκ)) c⟩
   obtain ⟨arr, harr, hspec⟩ := (N.atLevel hμ).arrow I J' slot hI hJ'
   refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot, z, fun {β} c hc => ?_⟩
   have key := (hg.2.2 hμC hμ0 hlab hI f arr hf harr hσ (hclosed σ hσ hσμ) hα d z).mpr
     (fun {β} c hcβ => (diagEq_sumComm _ _ _ _).mp (by
-      have := hz (le_trans hcβ (hglam.trans hlamχ.le)) c
+      have := hz hcβ c
       have e1 : (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (c b)) = fun b => occMap arr (c b) :=
         funext fun b => (PresentationData.occMap_arrow_eq_pushOcc (N.atLevel hμ) slot hI hJ' arr hspec (c b)).symm
       rw [e1] at this

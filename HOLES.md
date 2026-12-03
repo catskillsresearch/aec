@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T05:10:47Z  
-**`sorry` tokens in `AEC/`:** 62 · 13 open · 67 blocked · 925 done + 2 provisional · 0 retired · 1007 nodes.
+**Updated:** 2026-12-03T05:17:47Z  
+**`sorry` tokens in `AEC/`:** 64 · 14 open · 68 blocked · 925 done + 2 provisional · 0 retired · 1009 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_615_shift_to_substrip` | provisional | done |
-| `general_65_testing_wellOrdered` | open | done |
-| `general_lemma_6_5_testing` | blocked | done |
+| `general_64_padded` | open | blocked |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
+| `PlacementRel.padded_compact_placement` | goal | Lemma 6.4 padded clause for an abstract natural diagram relation (2630) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
@@ -34,7 +33,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
-| `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
+| `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -66,6 +65,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `PlacementRel.noEvent` | PlacementRel: no-event comparison (aec.tex 1854) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.normalForm` | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.of_along_eq` | PlacementRel: lists equal after an embedding are related | `AEC/Section7/GeneralCompactPlacement.lean` |  |
+| open | `PlacementRel.padded_compact_placement` | Lemma 6.4 padded clause for an abstract natural diagram relation (2630) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
 | done | `SingleModelData.term_natural` | Def 5.2(3) term-list naturality across levels, single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
 | done | `TermTemplate.FiniteSupport.withFixedSupport` | Prop 5.7 proof: split labels over J make H ↦ F(J ⊕ₗ H) a finite-support term template (Def 5.2(2) term data for the named template; splitPattern, splitPos_pair) | `AEC/Section5/FixedSupportTerms.lean` |  |
@@ -96,14 +96,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step` |
 | blocked | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` | `general_615_realize_in_substrip`, `general_theorem_6_6` |
 | done | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
-| open | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
+| blocked | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` | `PlacementRel.padded_compact_placement` |
 | done | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` |  |
 | done | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
 | done | `general_65_testing_wellOrdered` | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16` |
 | blocked | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` | `general_64_padded` |
-| blocked | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` | `general_lemma_6_4` |
+| blocked | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` | `general_64_padded`, `general_tail_pad_closed` |
 | done | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` |  |
 | blocked | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
@@ -117,6 +117,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_proposition_7_3` |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
+| open | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section7/General615.lean` | `general_lemma_6_5` |
 | blocked | `general_theorem_7_13` | general Thm 7.13 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_12` |
 | blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17`, `general_proposition_7_8` |
@@ -696,6 +697,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `PlacementRel.noEvent` | goal | PlacementRel: no-event comparison (aec.tex 1854) |  |
 | done | `PlacementRel.normalForm` | goal | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) |  |
 | done | `PlacementRel.of_along_eq` | goal | PlacementRel: lists equal after an embedding are related |  |
+| open | `PlacementRel.padded_compact_placement` | goal | Lemma 6.4 padded clause for an abstract natural diagram relation (2630) |  |
 | done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |
 | done | `SingleModelData.term_natural` | goal | Def 5.2(3) term-list naturality across levels, single-model scheme |  |
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |
@@ -715,14 +717,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step` |
 | blocked | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists | `general_615_realize_in_substrip`, `general_theorem_6_6` |
 | done | `general_64_local` | goal | Lemma 6.4 local placements by saturation in X (3640) |  |
-| open | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) |  |
+| blocked | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) | `PlacementRel.padded_compact_placement` |
 | done | `general_64_wellOrdered` | goal | general Lemma 6.4, well-ordered base |  |
 | done | `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases |  |
 | done | `general_65_testing_wellOrdered` | goal | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) |  |
 | blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16` |
 | blocked | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G | `general_64_padded` |
-| blocked | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `general_lemma_6_4` |
+| blocked | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `general_64_padded`, `general_tail_pad_closed` |
 | done | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels |  |
 | blocked | `general_lemma_7_11` | goal | general Lemma 7.11 | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11` |
@@ -736,6 +738,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6`, `general_proposition_7_3` |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
+| open | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |
 | blocked | `general_theorem_6_6` | goal | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `general_lemma_6_5` |
 | blocked | `general_theorem_7_13` | goal | general Thm 7.13 | `general_lemma_7_12` |
 | blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_lemma_6_17`, `general_proposition_7_8` |

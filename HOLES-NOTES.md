@@ -1690,3 +1690,40 @@ becomes NatDiag (natDiag_of_diagramEq). Each individual prescription has a place
 size μ (exists_adm_hull, adm_mono). Evaluating NatDiag in G(J') and G(I) gives the conclusion. Moved
 diagEq_sumComm, general_615_saturated_in_object, diagEq_comp_map and PresentationData.pushOcc_term above
 6.4 (no statement changes).
+
+## Cycle 118 — 6.5 testing filled; Lemma 6.4 restated as the paper's pair (Dec 3, 2026)
+
+213e4db filled general_65_testing_wellOrdered (2634: "Two such actual tuples have equal comparisons if and
+only if their diagrams agree over queries in A of size at most g(|v| + ℵ₀)"): for a bounded query c,
+χ = 2^(gσ + σ + b + |c|); general_64_wellOrdered lifts d₀, d₁ to term tuples over every list of size ≤ χ;
+agreement at gσ passes to them; N.natRel.PlacedTester (Prop 6.3) gives agreement on c, which passes back.
+general_65_testing_padded (4bcc576) moves the bound along a structural iso to a well-ordered presentation
+(2761: "In particular this applies to G = F and to well-ordered presentations"; 2112: "Consequently all
+objects at any one eligible level are isomorphic"). general_lemma_6_5_testing became done.
+
+Fidelity fix (approved). The old general_64_padded had the well-ordered hypotheses and conclusion, which
+claims more than the paper. Paper 2630: "For a padded order that need not be well-ordered, it suffices
+instead to have locally possible coherent prescriptions on every bounded subset and closure under the
+profile-count growth used in the proof. The conclusion then holds simultaneously at any one specified
+bounded test size." Paper 4850: "For each bounded desired test size, closure under the full profile-count
+recursion in that lemma supplies a placement in an enlargement of this E-order realizing all prescriptions
+through that size. ... Fix one output. For any bounded query choose another output at a test size including
+that query; their equality proves that the fixed output also has the prescribed value there."
+- general_64_padded restated: prescriptions on every bounded list (#β < μ), coherent; hypothesis
+  hclosed : infra_69_pad_recursion_closed σ b κ μ (the σ⁺ profile recursion β ↦ 2^β + σ + b from the test
+  size κ stays below μ: "closure under the profile-count growth used in the proof"); conclusion for every
+  list of size ≤ κ.
+- general_lemma_6_4 := type_of% general_64_wellOrdered ∧ type_of% general_64_padded (the paper's two
+  clauses). The combined over-strong statement no longer exists.
+- general_lemma_6_5 existence by cases (4850): well-ordered I by general_64_wellOrdered; otherwise the
+  padded clause at κ = gσ + σ + b + max(ls K, ℵ₀) ≥ gσ, then the testing bound (hg) gives the full Lifts.
+  The existing proof already used the 6.4 output only on lists of size ≤ gσ.
+- The closure comes from μ's closure, no new hypothesis on 6.5/6.6/6.15. Paper 2761: "Require µ to exceed
+  the cardinality of the label set of G and to be closed under the bounds below with that cardinal included
+  in their fixed input data." Convention 5.3's refined subclass is C.tail = closureTail C.P T: every
+  μ ∈ C.tail lies in infra_73_tailSet C.P σ ⊆ recursionClosedLevels C.P σ for every infinite σ < μ, i.e.
+  ∀ β₀ < μ, infra_69_pad_recursion_closed σ (max (ls K) ℵ₀) β₀ μ (UniformApproximations.lean
+  recursionClosedLevels: "Eligible levels on which every smaller test size is profile-recursion closed").
+  So the existing LevelClosure already provides it (general_tail_pad_closed).
+- New stubs: PlacementRel.padded_compact_placement (port of infra_69_pad_obstruction: down-set codes,
+  infra_69_pad_count, infra_69_pad_stage_card; no WellFoundedLT), general_tail_pad_closed.

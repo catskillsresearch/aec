@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-03T05:10:47Z",
+ "updated": "2026-12-03T05:17:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
+ "sorryCount": 64,
  "doneCount": 925,
  "counts": {
-  "open": 13,
-  "blocked": 67,
+  "open": 14,
+  "blocked": 68,
   "provisional": 2,
   "done": 925,
   "retired": 0
  },
  "goalCounts": {
-  "open": 2,
-  "blocked": 58,
+  "open": 3,
+  "blocked": 59,
   "provisional": 2,
   "done": 114,
   "retired": 0
@@ -42,33 +42,23 @@
  ],
  "statusChanges": [
   {
-   "id": "general_615_shift_to_substrip",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_65_testing_wellOrdered",
+   "id": "general_64_padded",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "general_lemma_6_5_testing",
-   "from": "blocked",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 3,
+   "T2": 4,
    "T3": 4,
-   "T4": 3,
-   "T5": 2
+   "T4": 4,
+   "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 6,
-   "T3": 19,
+   "T3": 20,
    "T4": 27,
    "T5": 13
   }
@@ -906,6 +896,49 @@
     "tier": "T1",
     "tierName": "trivial",
     "reason": "refl + of_along + along_refl.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "PlacementRel.padded_compact_placement",
+   "label": "Lemma 6.4 padded clause for an abstract natural diagram relation (2630)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralCompactPlacement.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Port of infra_69_pad_obstruction to PlacementRel: down-set profile codes (infra_69_pad_downset, infra_69_pad_count), sigma-plus stages along infra_69_pad_recursion (infra_69_pad_stage_card), inert continuations, no-event comparison, event-code obstruction. No WellFoundedLT; conclusion at the test size kappa.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 6.4 padded clause for an abstract natural diagram relation (2630)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "infra_69_pad_count",
+    "infra_69_pad_downset",
+    "infra_69_pad_stage_card"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Port of infra_69_pad_obstruction to PlacementRel: down-set profile codes (infra_69_pad_downset, infra_69_pad_count), sigma-plus stages along infra_69_pad_recursion (infra_69_pad_stage_card), inert continuations, no-event comparison, event-code obstruction. No WellFoundedLT; conclusion at the test size kappa.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -2501,9 +2534,9 @@
    "label": "general Lemma 6.4, padded clause (base not well-ordered)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2630 padded clause, used at 4850: closure under the profile-count growth; conclusion at one bounded test size.",
+   "detail": "TRANSITIVE-BLOCKED on PlacementRel.padded_compact_placement. Restated per aec.tex 2630 (cycle 118): prescriptions on every bounded list (#beta < mu), coherent; hypothesis hclosed = infra_69_pad_recursion_closed sigma b kappa mu ('closure under the profile-count growth used in the proof'); conclusion for lists of size <= kappa ('at any one specified bounded test size'). Proof: general_64_wellOrdered's route with PlacementRel.padded_compact_placement.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2512,8 +2545,21 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "NaturalPresentation.exists_adm_hull",
+    "NaturalPresentation.exists_termRep",
+    "NaturalPresentation.natDiag_block",
+    "NaturalPresentation.natDiag_of_diagramEq",
+    "NaturalPresentation.natDiag_pattern",
+    "NaturalPresentation.natDiag_refl",
+    "NaturalPresentation.natDiag_symm",
+    "NaturalPresentation.natDiag_trans",
+    "PlacementRel.padded_compact_placement",
+    "general_64_local"
+   ],
+   "blockers": [
+    "PlacementRel.padded_compact_placement"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -2522,10 +2568,10 @@
    ],
    "declKind": "theorem",
    "difficulty": {
-    "score": 88,
-    "tier": "T5",
-    "tierName": "major",
-    "reason": "Profile counts over non-well-ordered cuts grow (2^chi); iterate the closure below the strong limit level.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "moderate",
+    "reason": "Restated per aec.tex 2630 (cycle 118): prescriptions on every bounded list (#beta < mu), coherent; hypothesis hclosed = infra_69_pad_recursion_closed sigma b kappa mu ('closure under the profile-count growth used in the proof'); conclusion for lists of size <= kappa ('at any one specified bounded test size'). Proof: general_64_wellOrdered's route with PlacementRel.padded_compact_placement.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -2533,7 +2579,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "general_64_wellOrdered",
@@ -2759,7 +2805,7 @@
    "file": "AEC/Section7/General615.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Paper Lemma 6.4 (aec.tex 2625): 'Let P be any chosen parameter set in a well-ordered presentation ... chi > b + sigma, chi^sigma = chi. Suppose that coherent diagrams for (v, X) are prescribed for every X subset P of size at most chi, and that each individual prescription has a placement. At a sufficiently closed eligible level containing the data, one order enlargement realizes all these prescriptions simultaneously ... For a padded order that need not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset and closure under the profile-count growth used in the proof.' Lean: prescriptions are tuples in host objects over G(I); single-model form lemma_6_4 is at OrderPresentation. | Cycle 115: restated for a NaturalPresentation N (G = N.atLevel); assembled from general_64_wellOrdered and general_64_padded.",
+   "detail": "Paper Lemma 6.4 (aec.tex 2630) as the pair of its clauses (cycle 118): type_of% general_64_wellOrdered AND type_of% general_64_padded. The former combined statement (padded case with the well-ordered hypotheses and conclusion) claimed more than the paper and was replaced.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2795,7 +2841,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "general_lemma_6_5",
@@ -2804,7 +2850,7 @@
    "file": "AEC/Section7/General615.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Paper Lemma 6.5 (aec.tex 2634): 'Suppose A -> N is an arrow between same-level objects and v is a bounded tuple in N. Its diagrams over bounded subsets of A have a placed comparison over a well-ordered presentation of A. This comparison is unique as a diagram over all of A ...' This is how the paper relates an arbitrary W-object B to the presentation G (Def 5.2(2): 'Every object at a level is isomorphic to a well-ordered presentation'): B's tuple is realized by terms z* of G(J*) for an order enlargement J* of I. Proof: Lemma 6.4 with host B, chi above g(sigma), then Prop 6.3 for all bounded lists.",
+   "detail": "Paper Lemma 6.5 (aec.tex 2634): 'Suppose A -> N is an arrow between same-level objects and v is a bounded tuple in N. Its diagrams over bounded subsets of A have a placed comparison over a well-ordered presentation of A. This comparison is unique as a diagram over all of A ...' This is how the paper relates an arbitrary W-object B to the presentation G (Def 5.2(2): 'Every object at a level is isomorphic to a well-ordered presentation'): B's tuple is realized by terms z* of G(J*) for an order enlargement J* of I. Proof: Lemma 6.4 with host B, chi above g(sigma), then Prop 6.3 for all bounded lists. | Cycle 118: existence by cases per aec.tex 4850: well-ordered I by general_64_wellOrdered; otherwise the padded clause at test size kappa = g sigma + sigma + b + max (ls K) aleph0, closure from C.tail (general_tail_pad_closed), then the testing bound gives the full Lifts.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2821,11 +2867,14 @@
    ],
    "declKind": "theorem",
    "deps": [
-    "general_lemma_6_4",
-    "general_lemma_6_5_testing"
+    "general_64_padded",
+    "general_64_wellOrdered",
+    "general_lemma_6_5_testing",
+    "general_tail_pad_closed"
    ],
    "blockers": [
-    "general_lemma_6_4"
+    "general_64_padded",
+    "general_tail_pad_closed"
    ],
    "difficulty": {
     "score": 38,
@@ -3412,6 +3461,47 @@
     }
    },
    "column": 5
+  },
+  {
+   "id": "general_tail_pad_closed",
+   "label": "tail levels are closed under the profile-count recursion (2761, Conv 5.3)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "mu in C.tail gives mu in infra_73_tailSet C.P sigma, hence recursionClosedLevels: infra_69_pad_recursion_closed sigma (max (ls K) aleph0) kappa mu for every kappa < mu; and max (ls K) aleph0 <= infra_73_h < mu.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "tail levels are closed under the profile-count recursion (2761, Conv 5.3)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "general_levelClosure"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 18,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "mu in C.tail gives mu in infra_73_tailSet C.P sigma, hence recursionClosedLevels: infra_69_pad_recursion_closed sigma (max (ls K) aleph0) kappa mu for every kappa < mu; and max (ls K) aleph0 <= infra_73_h < mu.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
   },
   {
    "id": "general_theorem_6_6",
@@ -34851,11 +34941,6 @@
    "kind": "hard"
   },
   {
-   "from": "general_lemma_6_4",
-   "to": "general_lemma_6_5",
-   "kind": "hard"
-  },
-  {
    "from": "general_lemma_6_5_testing",
    "to": "general_lemma_6_5",
    "kind": "hard"
@@ -35197,6 +35282,91 @@
    "note": "The well-ordered testing sentence uses only the well-ordered clause of Lemma 6.4."
   },
   {
+   "from": "PlacementRel.padded_compact_placement",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69_pad_count",
+   "to": "PlacementRel.padded_compact_placement",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69_pad_stage_card",
+   "to": "PlacementRel.padded_compact_placement",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69_pad_downset",
+   "to": "PlacementRel.padded_compact_placement",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_refl",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_symm",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_trans",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_pattern",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_block",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_of_diagramEq",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.exists_termRep",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.exists_adm_hull",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_local",
+   "to": "general_64_padded",
+   "kind": "hard"
+  },
+  {
+   "from": "general_levelClosure",
+   "to": "general_tail_pad_closed",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_wellOrdered",
+   "to": "general_lemma_6_5",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_padded",
+   "to": "general_lemma_6_5",
+   "kind": "hard"
+  },
+  {
+   "from": "general_tail_pad_closed",
+   "to": "general_lemma_6_5",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -35328,7 +35498,7 @@
   }
  ],
  "frontier": [
-  "general_64_padded"
+  "PlacementRel.padded_compact_placement"
  ],
  "columnCount": 56
 }

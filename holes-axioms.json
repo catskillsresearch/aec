@@ -110,6 +110,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PlacementRel.padded_compact_placement": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "SingleModelData.hasTermPresentations": [
    "propext",
    "Classical.choice",
@@ -394,6 +400,12 @@
   ],
   "general_tail_closed_under": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_tail_pad_closed": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4067,7 +4079,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:10:47Z",
+ "generated": "2026-12-03T05:17:47Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -4091,6 +4103,7 @@
   "PlacementRel.noEvent": "theorem",
   "PlacementRel.normalForm": "theorem",
   "PlacementRel.of_along_eq": "theorem",
+  "PlacementRel.padded_compact_placement": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
   "SingleModelData.term_natural": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -4143,6 +4156,7 @@
   "general_proposition_7_5": "theorem",
   "general_proposition_7_8": "theorem",
   "general_tail_closed_under": "theorem",
+  "general_tail_pad_closed": "theorem",
   "general_theorem_6_6": "theorem",
   "general_theorem_7_13": "theorem",
   "general_theorem_7_9": "theorem",

@@ -2,6 +2,7 @@ module
 
 public import AEC.Section7.GeneralPlacedTesting
 public import AEC.Section4.BlockInterchange
+public import AEC.Section6.PaddedPlacement
 
 @[expose] public section
 
@@ -269,6 +270,29 @@ theorem compact_placement [WellFoundedLT I] {L : Type u} [LinearOrder L]
   have hle : Order.succ σ ≤ σ :=
     hΘ.symm.le.trans ((mk_le_of_injective hinj).trans (mk_eventCode_le hσinf hσ))
   exact absurd hle (not_le.mpr (Order.lt_succ σ))
+
+/-- **Lemma 6.4, padded clause, for `N`** (aec.tex 2630: "For a padded order that need not be
+well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset
+and closure under the profile-count growth used in the proof. The conclusion then holds simultaneously at
+any one specified bounded test size."). No `WellFoundedLT I`: profiles are down-set codes
+(`infra_69_pad_downset`, at most `2^{|S|+σ+κ}` of them, `infra_69_pad_count`), the stages grow along the
+`σ⁺` profile recursion from the test size `κ` (`infra_69_pad_stage_card`), and the prescriptions are
+given up to the recursion's `σ⁺` value. The conclusion is at the test size `κ`. -/
+theorem padded_compact_placement {L : Type u} [LinearOrder L]
+    (σ b κ : Cardinal.{u}) (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ) (hb : aleph0 ≤ b)
+    (hσκ : σ ≤ κ) (hbκ : b ≤ κ) (hlab : #lab ≤ κ)
+    (q : ∀ {β : Type u}, #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord → (β → A) →
+      α ⊕ β → SupportTerm lab arity L)
+    (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord)
+      (hβ' : #β' ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord) (p : β → A) (ι : β' → β),
+      N.R (fun i => q hβ p (Sum.map id ι i)) (q hβ' (fun b => p (ι b))))
+    (hloc : ∀ {β : Type u} (hβ : #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord) (p : β → A),
+      ∃ P : Placement lab arity I α, N.R (P.joint (fun b => rep (p b))) (q hβ p)) :
+    ∃ P : Placement lab arity I α,
+      ∀ {β : Type u} (hβ : #β ≤ κ) (p : β → A),
+        N.R (P.joint (fun b => rep (p b)))
+          (q (hβ.trans (infra_69_pad_recursion_ge_start σ b κ _)) p) := by
+  sorry
 
 end Compact
 

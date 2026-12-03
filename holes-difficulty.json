@@ -2136,10 +2136,10 @@
   }
  },
  "general_64_padded": {
-  "score": 88,
-  "tier": "T5",
-  "tierName": "major",
-  "reason": "Profile counts over non-well-ordered cuts grow (2^chi); iterate the closure below the strong limit level.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "moderate",
+  "reason": "Restated per aec.tex 2630 (cycle 118): prescriptions on every bounded list (#beta < mu), coherent; hypothesis hclosed = infra_69_pad_recursion_closed sigma b kappa mu ('closure under the profile-count growth used in the proof'); conclusion for lists of size <= kappa ('at any one specified bounded test size'). Proof: general_64_wellOrdered's route with PlacementRel.padded_compact_placement.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -2224,6 +2224,30 @@
   "tier": "T2",
   "tierName": "easy",
   "reason": "diagram_preserved for p, general_615_saturated_in_object, diagEq_sumComm.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "PlacementRel.padded_compact_placement": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Port of infra_69_pad_obstruction to PlacementRel: down-set profile codes (infra_69_pad_downset, infra_69_pad_count), sigma-plus stages along infra_69_pad_recursion (infra_69_pad_stage_card), inert continuations, no-event comparison, event-code obstruction. No WellFoundedLT; conclusion at the test size kappa.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_tail_pad_closed": {
+  "score": 18,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "mu in C.tail gives mu in infra_73_tailSet C.P sigma, hence recursionClosedLevels: infra_69_pad_recursion_closed sigma (max (ls K) aleph0) kappa mu for every kappa < mu; and max (ls K) aleph0 <= infra_73_h < mu.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
