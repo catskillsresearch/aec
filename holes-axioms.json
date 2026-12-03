@@ -10,6 +10,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "NaturalPresentation.exists_ext": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NaturalPresentation.natDiag_along": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NaturalPresentation.natDiag_of_along": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NaturalPresentation.natDiag_reindex": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "NaturalPresentation.natDiag_transfer": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "SingleModelData.hasTermPresentations": [
    "propext",
    "Classical.choice",
@@ -173,6 +203,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_65_testing_padded": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_65_testing_wellOrdered": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_corollary_6_16": [
    "propext",
    "sorryAx",
@@ -192,6 +234,12 @@
    "Quot.sound"
   ],
   "general_lemma_6_5": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_6_5_testing": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -3937,10 +3985,15 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T04:23:17Z",
+ "generated": "2026-12-03T04:27:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
+  "NaturalPresentation.exists_ext": "theorem",
+  "NaturalPresentation.natDiag_along": "theorem",
+  "NaturalPresentation.natDiag_of_along": "theorem",
+  "NaturalPresentation.natDiag_reindex": "theorem",
+  "NaturalPresentation.natDiag_transfer": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
   "SingleModelData.term_natural": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
@@ -3971,10 +4024,13 @@
   "general_615_supports": "theorem",
   "general_615_tower_exhaust": "theorem",
   "general_615_tower_step": "theorem",
+  "general_65_testing_padded": "theorem",
+  "general_65_testing_wellOrdered": "theorem",
   "general_corollary_6_16": "theorem",
   "general_lemma_6_17": "theorem",
   "general_lemma_6_4": "theorem",
   "general_lemma_6_5": "theorem",
+  "general_lemma_6_5_testing": "theorem",
   "general_lemma_7_11": "theorem",
   "general_lemma_7_12": "theorem",
   "general_lemma_7_2": "theorem",

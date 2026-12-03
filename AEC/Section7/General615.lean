@@ -140,6 +140,100 @@ def NaturalPresentation.atLevel {W : WorkingScheme K S} {fs : W.template.FiniteS
 variable {W : WorkingScheme K S} {fs : W.template.FiniteSupport} {μ : Cardinal.{u}}
   {hμ : μ ∈ W.eligible} {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
 
+/-! ## Natural diagrams of term lists over arbitrary orders (Proposition 6.3)
+
+Proposition 4.8, which Proposition 6.3 ports (aec.tex 2606), compares lists of terms over orders of any
+size: "Diagrams on any particular set-sized query can be evaluated in a sufficiently large eligible padded
+presentation, as in Proposition 4.8" (aec.tex 4814). For a natural presentation `N` the diagram of a list of
+terms over an order `I` is computed in `N(M)` for any admissible `M ⊇ I` of eligible size above the length of
+the list; by `N.natural` it does not depend on `M` (`natDiag_transfer`), and such `M` exist by `adm_padded`
+(append a well-order, `exists_ext`). The labels are tagged with their vertex (`SigLab`). -/
+
+/-- The finite-support labels of `fs` over all vertices; a label carries its vertex. -/
+abbrev SigLab (fs : W.template.FiniteSupport) : Type u := Σ v : S.Vertex, fs.Lab v
+
+/-- The arity of a vertex-tagged label. -/
+abbrev sigArity (fs : W.template.FiniteSupport) : SigLab fs → ℕ := fun l => fs.arity l.1 l.2
+
+/-- A term over the vertex-tagged labels, read at its vertex. -/
+def sigTerm {I : Type u} [LinearOrder I] (t : SupportTerm (SigLab fs) (sigArity fs) I) :
+    SupportTerm (fs.Lab t.label.1) (fs.arity t.label.1) I :=
+  ⟨t.label.2, t.pos, t.increasing⟩
+
+/-- A bound on the label sets of `fs` (finitely many vertices). -/
+def labelSup (fs : W.template.FiniteSupport) : Cardinal.{u} := ⨆ v, #(fs.Lab v)
+
+namespace NaturalPresentation
+
+variable (N : NaturalPresentation W fs Adm)
+
+/-- The occurrence of `N(M)` named by a vertex-tagged term over `M`. -/
+def occ {κ : Cardinal.{u}} (hκ : κ ∈ W.eligible) (M : Type u) [LinearOrder M] [Nonempty M]
+    [Fact (Adm M)] (hM : #M = κ) (t : SupportTerm (SigLab fs) (sigArity fs) M) :
+    Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) :=
+  ⟨t.label.1, N.e hκ M hM t.label.1 (fs.realize t.label.1 (sigTerm t))⟩
+
+/-- **Natural diagram equality of two lists of terms** over arbitrary orders `I`, `I'`: in every pair of
+admissible presentations `N(M)`, `N(M')` of eligible sizes above the length of the lists, into which the
+orders embed, the two realized lists have the same diagram (aec.tex 4814, Definition 4.4). -/
+def NatDiag {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
+    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') : Prop :=
+  ∀ {κ κ' : Cardinal.{u}} (hκ : κ ∈ W.eligible) (hκ' : κ' ∈ W.eligible) (M M' : Type u)
+    [LinearOrder M] [LinearOrder M'] [Nonempty M] [Nonempty M'] [Fact (Adm M)] [Fact (Adm M')]
+    (hM : #M = κ) (hM' : #M' = κ'), #γ < κ → #γ < κ' → ∀ (e : I ↪o M) (e' : I' ↪o M'),
+      W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ' M' hM')
+        (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
+        (fun a => N.occ hκ' M' hM' (SupportTerm.along e' (s a)))
+
+/-- **Admissible extensions exist** (`adm_padded`; Lemma 5.4 proof, aec.tex 2164: "Append a well-order of
+sufficiently large eligible cardinality to make the amalgam padded"). -/
+theorem exists_ext (I : Type u) [LinearOrder I] (κ₀ : Cardinal.{u}) :
+    ∃ (κ : Cardinal.{u}) (hκ : κ ∈ W.eligible) (M : Type u) (_ : LinearOrder M) (_ : Nonempty M)
+      (_ : Fact (Adm M)) (hM : #M = κ) (e : I ↪o M), κ₀ < κ := by
+  sorry
+
+/-- **Independence of the presentation used** (Definition 4.4, from `N.natural`): a list of terms over `I`
+has the same diagram in any two admissible presentations into which `I` embeds. -/
+theorem natDiag_transfer {I : Type u} [LinearOrder I] {γ : Type u}
+    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I) {κ κ₂ : Cardinal.{u}} (hκ : κ ∈ W.eligible)
+    (hκ₂ : κ₂ ∈ W.eligible) (M M₂ : Type u) [LinearOrder M] [LinearOrder M₂] [Nonempty M]
+    [Nonempty M₂] [Fact (Adm M)] [Fact (Adm M₂)] (hM : #M = κ) (hM₂ : #M₂ = κ₂)
+    (hγ : #γ < κ) (hγ₂ : #γ < κ₂) (e : I ↪o M) (e₂ : I ↪o M₂) :
+    W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ₂ M₂ hM₂)
+      (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
+      (fun a => N.occ hκ₂ M₂ hM₂ (SupportTerm.along e₂ (t a))) := by
+  sorry
+
+theorem natDiag_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
+    [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) X)
+    (s : γ → SupportTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
+    (h : N.NatDiag t s) :
+    N.NatDiag (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a)) := by
+  sorry
+
+theorem natDiag_of_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
+    [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) X)
+    (s : γ → SupportTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
+    (h : N.NatDiag (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a))) :
+    N.NatDiag t s := by
+  sorry
+
+theorem natDiag_reindex {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ γ' : Type u}
+    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') (ι : γ' → γ) (h : N.NatDiag t s) :
+    N.NatDiag (fun c => t (ι c)) (fun c => s (ι c)) := by
+  sorry
+
+/-- The natural diagram relation of `N`, in the form used by the Proposition 4.8 argument. -/
+def natRel : NatRel (SigLab fs) (sigArity fs) where
+  R := fun t s => N.NatDiag t s
+  of_along := fun t s e e' h => N.natDiag_of_along t s e e' h
+  along := fun t s e e' h => N.natDiag_along t s e e' h
+  reindex := fun t s ι h => N.natDiag_reindex t s ι h
+
+end NaturalPresentation
+
 /-- Move an occurrence of `G(I)` along an order embedding `I ↪o Jt` into `G(Jt)`. -/
 def PresentationData.pushOcc (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
     [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (slot : I ↪o Jt)
@@ -189,46 +283,51 @@ def PresentationData.Same (G : PresentationData W fs μ hμ Adm) {I J J' : Type 
       (Sum.elim (fun i => G.pushOcc slot hI hJ (c i)) z)
       (Sum.elim (fun i => G.pushOcc slot' hI hJ' (c i)) z')
 
+/-- **The testing clause of Lemma 6.5 over one base** (aec.tex 2634: "Two such actual tuples have equal
+comparisons if and only if their diagrams agree over queries in A of size at most g(|v| + ℵ₀)"). Over
+`A = G(I)`, the comparison of `d` in an extension `f : A → B` is its family of diagrams over bounded lists of
+`A`; `g σ < μ` is the closure of the level under the bound. -/
+abbrev TestingClause (g : Cardinal.{u} → Cardinal.{u}) (G : PresentationData W fs μ hμ Adm)
+    {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ) : Prop :=
+  ∀ {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁)),
+    W.permitted (X := G.pres I hI) (Y := B₀) f₀ → W.permitted (X := G.pres I hI) (Y := B₁) f₁ →
+    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → g σ < μ → ∀ {α : Type u}, #α ≤ σ →
+      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀))
+        (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
+        (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β < μ →
+          W.DiagramEq (X := B₀) (Y := B₁)
+            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)) ↔
+        (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β ≤ g σ →
+          W.DiagramEq (X := B₀) (Y := B₁)
+            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁))
+
 variable (W) (fs) in
-/-- **Proposition 6.3 as a property of a bound `g`** (uniform testing). "Two placed comparison types of
-tuples of length at most `σ` over that layout are equal if and only if they agree on parameter queries of
-size at most `g(σ)`. The bound is independent of the eligible level." For the layout `G`, over a padded
-`G(I)`, the comparison of `d` over `A = G(I)` in an extension `f : A → B` is its family of diagrams over
-bounded lists of `A`; `g σ < μ` is the closure of the level under the bound. -/
+/-- **Lemma 6.5's testing sentence as a property of a bound `g`** (aec.tex 2634), at one level, over every
+admissible base: `g` is monotone, `σ ≤ g σ`, and at closed levels the testing clause holds. -/
 def TestingBoundAt {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u})
     (G : PresentationData W fs μ hμ Adm) : Prop :=
   Monotone g ∧ (∀ σ, σ ≤ g σ) ∧
   (μ ∈ C.tail → ℵ₀ < μ → (∀ v, #(fs.Lab v) < μ) →
-    ∀ {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ),
-      ∀ {B₀ B₁ : W.Object μ hμ}
-        (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
-        (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁)),
-        W.permitted (X := G.pres I hI) (Y := B₀) f₀ → W.permitted (X := G.pres I hI) (Y := B₁) f₁ →
-        ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → g σ < μ → ∀ {α : Type u}, #α ≤ σ →
-          ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀))
-            (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
-            (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β < μ →
-              W.DiagramEq (X := B₀) (Y := B₁)
-                (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)) ↔
-            (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β ≤ g σ →
-              W.DiagramEq (X := B₀) (Y := B₁)
-                (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)))
+    ∀ {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ), TestingClause g G hI)
 
-/-- **Proposition 6.3 for a scheme (`general_proposition_6_3`).** Paper (aec.tex 2610): "For each fixed
+/-- **Proposition 6.3 for a scheme (`general_proposition_6_3`).** Paper (aec.tex 2606): "For each fixed
 natural layout there is a monotone cardinal function g(σ) with the following property. Two placed
 comparison types of tuples of length at most σ over that layout are equal if and only if they agree on
 parameter queries of size at most g(σ). The bound is independent of the eligible level. The extra tuple
-supports may lie in a non-well-ordered extension of the layout." Here the layout is the template `G`
-with its fixed labels `fs`, a single presentation natural across the eligible levels
-(`NaturalPresentation`, Definition 5.2(3)); the same `g` serves every level. It applies to `F` and to the
-presentation `G` of Proposition 6.15 ("A testing bound for a permitted layout will always mean the bound
-supplied by the corresponding one of these two results", aec.tex 4818). -/
-theorem general_proposition_6_3 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (fs : W.template.FiniteSupport)
+supports may lie in a non-well-ordered extension of the layout." Natural layouts consist of "finitely many
+well-ordered segments" (Definition 6.2, aec.tex 2592), so the base is a well-order (`NatRel.PlacedTester`
+quantifies over `WellFoundedLT` bases); the placed tuples are terms over an arbitrary extension; the
+comparison is the natural diagram of `N` (`natRel`), which does not mention a level. Proof: the Proposition
+4.8 argument for `N.natRel` (`NatRel.exists_placedTester`), increased to `σ ≤ g σ`. -/
+theorem general_proposition_6_3 (hW : IsWorkingPackage W) (fs : W.template.FiniteSupport)
     {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (N : NaturalPresentation W fs Adm) :
-    ∃ g : Cardinal.{u} → Cardinal.{u}, ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible),
-      TestingBoundAt W fs C g (N.atLevel hμ) := by
-  sorry
+    ∃ g : Cardinal.{u} → Cardinal.{u}, Monotone g ∧ (∀ σ, σ ≤ g σ) ∧ (∀ σ, ℵ₀ ≤ g σ) ∧
+      N.natRel.PlacedTester g := by
+  obtain ⟨g, hmono, hinf, ht⟩ := N.natRel.exists_placedTester
+  refine ⟨fun σ => g σ ⊔ σ, fun a b h => sup_le_sup (hmono a b h) h, fun σ => le_sup_right,
+    fun σ => (hinf σ).trans le_sup_left, ht.mono fun σ => le_sup_left⟩
 
 /-- **Closure under a bound (`general_tail_closed_under`).** Convention 5.3 (aec.tex 2132): "For a fixed
 definable bound function, choose successive members of T beyond all its values on the ordinals below the
@@ -282,6 +381,51 @@ theorem general_lemma_6_4 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
           (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
           (Sum.elim z (fun b => G.pushOcc slot hI hJ' (p b))) := by
   sorry
+
+/-- **Lemma 6.5's testing sentence over a well-ordered base (`general_65_testing_wellOrdered`).** Paper
+(aec.tex 2634): "Its diagrams over bounded subsets of A have a placed comparison over a well-ordered
+presentation of A ... Two such actual tuples have equal comparisons if and only if their diagrams agree over
+queries in A of size at most g(|v| + ℵ₀)." Proof: for a bounded query `c`, choose `χ = 2^(gσ + σ + b + |c|)`;
+Lemma 6.4 lifts `d₀`, `d₁` to term tuples `z₀`, `z₁` of enlargements over all lists of size at most `χ`;
+the agreement of `d₀`, `d₁` on queries of size at most `g σ` (the terms over at most `g₀ σ` positions)
+passes to `z₀`, `z₁`; Proposition 6.3 (`N.natRel.PlacedTester`) gives agreement of the placed comparisons
+on all queries, in particular on `c`, and this passes back to `d₀`, `d₁`. -/
+theorem general_65_testing_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (N : NaturalPresentation W fs Adm) {g : Cardinal.{u} → Cardinal.{u}}
+    (hg : N.natRel.PlacedTester g) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)]
+    [WellFoundedLT I] (hI : #I = μ) :
+    TestingClause (fun σ => g σ ⊔ σ ⊔ labelSup fs) (N.atLevel hμ) hI := by
+  sorry
+
+/-- **Lemma 6.5's testing sentence over an admissible base that need not be well-ordered
+(`general_65_testing_padded`).** Lemma 6.4 (aec.tex 2625): "For a padded order that need not be
+well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset
+and closure under the profile-count growth used in the proof. The conclusion then holds simultaneously at
+any one specified bounded test size." Reduction of the testing clause over an admissible base to the
+well-ordered bases. OPEN: the paper's argument for this reduction is to be located (HOLES-NOTES Cycle 114). -/
+theorem general_65_testing_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (N : NaturalPresentation W fs Adm) {g : Cardinal.{u} → Cardinal.{u}}
+    (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (hWO : ∀ {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] [WellFoundedLT I] (hI : #I = μ),
+      TestingClause g (N.atLevel hμ) hI)
+    {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ) :
+    TestingClause g (N.atLevel hμ) hI := by
+  sorry
+
+/-- **Lemma 6.5, testing sentence (`general_lemma_6_5_testing`)** (aec.tex 2634), for a natural
+presentation `N`, with one bound `g` for every level: from Proposition 6.3 and Lemma 6.4. -/
+theorem general_lemma_6_5_testing (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (fs : W.template.FiniteSupport)
+    {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (N : NaturalPresentation W fs Adm) :
+    ∃ g : Cardinal.{u} → Cardinal.{u}, ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible),
+      TestingBoundAt W fs C g (N.atLevel hμ) := by
+  obtain ⟨g, hmono, hle, -, hg⟩ := general_proposition_6_3 hW fs N
+  refine ⟨fun σ => g σ ⊔ σ ⊔ labelSup fs, fun {μ} hμ => ⟨fun a b h => sup_le_sup_right
+    (sup_le_sup (hmono h) h) _, fun σ => le_sup_right.trans le_sup_left, ?_⟩⟩
+  intro hμC hμ0 hlab I _ _ _ hI
+  exact general_65_testing_padded hW C N hμC hμ0 hlab
+    (fun hI' => general_65_testing_wellOrdered hW C N hg hμC hμ0 hlab hI') hI
 
 theorem diagEq_sumComm {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     {X : W.Object μ hμ} {Y : W.Object ν hν} {α β : Type u}

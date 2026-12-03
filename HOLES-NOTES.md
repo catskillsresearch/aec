@@ -1631,3 +1631,11 @@ padded presentation, as in Proposition 4.8." Trivial for F (`Adm = IsPadded`).
 (b) Prop 6.3 restricted to well-ordered bases (Def 6.2, 2592: "finitely many well-ordered segments"), in the
 placed-term form (2606), from `NatRel.exists_placedTester`. The actual-tuple statement `TestingBoundAt` moves
 to Lemma 6.5's last sentence (2634).
+Cycle 114 stubs: `NaturalPresentation.{occ, NatDiag, exists_ext, natDiag_transfer, natDiag_along,
+natDiag_of_along, natDiag_reindex, natRel}`; `general_proposition_6_3` restated (placed tester over
+well-ordered bases, proved from the natRel stubs + `NatRel.exists_placedTester`); `TestingClause` /
+`TestingBoundAt` documented as Lemma 6.5's testing sentence; `general_lemma_6_5_testing` assembled from
+`general_65_testing_wellOrdered` (placed 6.3 + 6.4) and `general_65_testing_padded` (OPEN: reduction from
+padded to well-ordered bases; 6.4's padded clause, 2625, realizes prescriptions but the paper's testing
+argument over a non-well-ordered base is not yet located). 6.15 now uses `general_lemma_6_5_testing`.
+Consumer edges (6.5 existence, 6.6, shift_to_substrip, tower_exhaust) now come from 6.5 testing.

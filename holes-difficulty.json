@@ -1918,5 +1918,101 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "NaturalPresentation.exists_ext": {
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Copy of the padded-sum construction in general_54_padded_natural.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_transfer": {
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "One application of N.natural plus term extensionality.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_along": {
+  "score": 5,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "along_trans is rfl.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_of_along": {
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "exists_ext + natDiag_transfer + diagram_trans/symm.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_reindex": {
+  "score": 30,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Two extensions to a common level, diagEq_comp_map, transfers.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_65_testing_wellOrdered": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Bridge between NatDiag agreement of term placements and DiagramEq of actual tuples; two applications of 6.4; term counting over <= g sigma positions.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_65_testing_padded": {
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "No paper argument located yet for testing over a non-well-ordered base.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_6_5_testing": {
+  "score": 10,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Assembly.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }
