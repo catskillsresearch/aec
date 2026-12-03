@@ -831,6 +831,7 @@
   "infra_615_order_amalgam",
   "general_615_move_tests",
   "general_615_realize_over_S",
-  "general_615_shift_to_star"
+  "general_615_shift_to_star",
+  "general_615_shift_to_substrip"
  ]
 }

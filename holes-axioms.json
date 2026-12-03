@@ -115,7 +115,6 @@
   ],
   "general_615_shift_to_substrip": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3894,7 +3893,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T02:11:20Z",
+ "generated": "2026-12-03T02:21:20Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",

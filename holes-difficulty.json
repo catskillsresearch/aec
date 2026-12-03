@@ -1764,10 +1764,10 @@
   }
  },
  "general_615_shift_to_substrip": {
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Natural-diagram bookkeeping for terms over S u V and the moved list q' with the side-of-V color; closure bounds.",
+  "score": 35,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Done: amalgam Js of J' and Jt over I, shift_to_star at test size g(sigma), and TestingBound to pass to all bounded lists.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

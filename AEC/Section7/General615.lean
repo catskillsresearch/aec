@@ -898,6 +898,21 @@ theorem general_615_shift_to_star (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
   exact W.diagram_trans (G.pres Jt hJt) (G.pres Js hJs) (G.pres Js hJs) _ _ _
     (W.diagram_trans (G.pres Jt hJt) (G.pres Jt hJt) (G.pres Js hJs) _ _ _ stepA stepB) stepC
 
+/-- Moving along `s` and then `t` is moving along `s.trans t`. -/
+theorem PresentationData.pushOcc_comp (G : PresentationData W fs μ hμ) {I J P : Type u}
+    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] [LinearOrder P] [Nonempty P]
+    (s : I ↪o J) (t : J ↪o P) (hI : #I = μ) (hJ : #J = μ) (hP : #P = μ)
+    (c : Occurrence K S (W.asSystem hμ (G.pres I hI))) :
+    G.pushOcc t hJ hP (G.pushOcc s hI hJ c) = G.pushOcc (s.trans t) hI hP c := by
+  obtain ⟨v, y⟩ := c
+  have h1 := Language.Equiv.symm_apply_apply (G.e J hJ v)
+    (((W.template.onOrder s).onVertex v) ((G.e I hI v).symm y))
+  have h2 := W.template.onOrder_comp s t v ((G.e I hI v).symm y)
+  simp only [PresentationData.pushOcc]
+  refine congrArg (Sigma.mk v) ?_
+  erw [h1, h2]
+  rfl
+
 /-- **Step 1b (`general_615_shift_to_substrip`): the analog of Lemma 12.6.** Paper, Lemma 12.6: "Suppose a
 bounded tuple z* in a presentation E(J*), where J ⊆ J*, has a placed comparison over B. Then a tuple z of
 E(J) has the same comparison over every bounded list from B." Proof, sentence by sentence: "Shrink J* to J
@@ -923,7 +938,61 @@ theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardin
     {α : Type u} (hα : #α < μ) (z' : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)),
       G.Same slot' slot hI hJ' hJt z' z := by
-  sorry
+  classical
+  have hσ : ℵ₀ ≤ max #α ℵ₀ := le_max_right _ _
+  have hσμ : max #α ℵ₀ < μ := max_lt hα hμ0
+  have hgσ : g (max #α ℵ₀) < μ := hclosed _ hσ hσμ
+  have hgle : max #α ℵ₀ ≤ g (max #α ℵ₀) := hg.2.1 _
+  have hχ : ℵ₀ ≤ g (max #α ℵ₀) := hσ.trans hgle
+  have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
+  have hsl := hel.1.working.strongLimit
+  have h2χ : (2 : Cardinal.{u}) ^ g (max #α ℵ₀) < μ := hsl.isStrongPrelimit hgσ
+  -- the amalgam `Js` of `Jt` and `J'` over `I` (aec.tex 2870)
+  obtain ⟨Js, _, _, ι, ι2, hagree, hcard⟩ := infra_615_order_amalgam slot slot'
+  have hJs : #Js = μ := by
+    refine le_antisymm (hcard.trans ?_) (hJt ▸ mk_le_of_injective ι.injective)
+    rw [hJt, hJ']; exact (add_eq_self hμ0.le).le
+  obtain ⟨arr', harr', hspec'⟩ := G.arrow I J' slot' hI hJ'
+  obtain ⟨arr, harr, hspec⟩ := G.arrow I Jt slot hI hJt
+  obtain ⟨arr2, harr2, hspec2⟩ := G.arrow J' Js ι2 hJ' hJs
+  let zs : α → Occurrence K S (W.asSystem hμ (G.pres Js hJs)) := fun i => G.pushOcc ι2 hJ' hJs (z' i)
+  obtain ⟨z, hz⟩ := general_615_shift_to_star hW C hμC hμ0 hlab G hI hJt slot Vs hVs hside hJs ι
+    (g (max #α ℵ₀)) hχ h2χ (α := α) ((le_max_left _ _).trans hgle) zs
+  refine ⟨z, fun {β} c hc => ?_⟩
+  have hcomp : slot'.trans ι2 = slot.trans ι := by
+    ext i; exact (hagree i).symm
+  have key := (hg.2.2 hμ hμC hμ0 hlab G hI hpad arr' arr harr' harr hσ hgσ (le_max_left _ _) z' z).mpr
+    (fun {β} c hcβ => by
+      have hsum : #(β ⊕ α) < μ := by
+        rw [mk_sum, lift_id, lift_id]
+        exact add_lt_of_lt hμ0.le (hcβ.trans_lt hgσ) hα
+      -- `D_{J'→Js}`: the list `(c, z')` has the same diagram as its image under `ι2`
+      have hA := W.diagram_preserved (G.pres J' hJ') (G.pres Js hJs) arr2 harr2
+        (Sum.elim (fun i => occMap arr' (c i)) z') hsum hsum
+      have e1 : (fun k => occMap arr2 (Sum.elim (fun i => occMap arr' (c i)) z' k)) =
+          Sum.elim (fun i => G.pushOcc (slot.trans ι) hI hJs (c i)) zs := by
+        funext k
+        cases k with
+        | inl i =>
+          show occMap arr2 (occMap arr' (c i)) = _
+          rw [← hcomp, PresentationData.occMap_arrow_eq_pushOcc G slot' hI hJ' arr' hspec',
+            PresentationData.occMap_arrow_eq_pushOcc G ι2 hJ' hJs arr2 hspec2,
+            PresentationData.pushOcc_comp]
+          rfl
+        | inr i =>
+          exact PresentationData.occMap_arrow_eq_pushOcc G ι2 hJ' hJs arr2 hspec2 (z' i)
+      have hB := hz c hcβ
+      have e2 : (fun i => occMap arr (c i)) = fun i => G.pushOcc slot hI hJt (c i) :=
+        funext fun i => PresentationData.occMap_arrow_eq_pushOcc G slot hI hJt arr hspec (c i)
+      rw [e2]
+      exact W.diagram_trans (G.pres J' hJ') (G.pres Js hJs) (G.pres Jt hJt) _ _ _
+        (e1 ▸ hA) (W.diagram_symm _ _ _ _ hB)) c hc
+  have e3 : (fun i => occMap arr' (c i)) = fun i => G.pushOcc slot' hI hJ' (c i) :=
+    funext fun i => PresentationData.occMap_arrow_eq_pushOcc G slot' hI hJ' arr' hspec' (c i)
+  have e4 : (fun i => occMap arr (c i)) = fun i => G.pushOcc slot hI hJt (c i) :=
+    funext fun i => PresentationData.occMap_arrow_eq_pushOcc G slot hI hJt arr hspec (c i)
+  rw [e3, e4] at key
+  exact key
 
 /-- **Step 1 of Proposition 6.15 for `G` (`general_615_realize_in_substrip`).** Assembly: the placed
 comparison `z*` of `d` in an enlargement `J*` (`general_lemma_6_5`) is moved into `G(Jt)`
