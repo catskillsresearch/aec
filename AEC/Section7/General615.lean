@@ -1193,7 +1193,148 @@ theorem general_65_testing_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardi
     (hlab : ∀ v, #(fs.Lab v) < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)]
     [WellFoundedLT I] (hI : #I = μ) :
     TestingClause (fun σ => g σ ⊔ σ ⊔ labelSup fs) (N.atLevel hμ) hI := by
-  sorry
+  classical
+  intro B₀ B₁ f₀ f₁ hf₀ hf₁ σ hσ hgσ α hα d₀ d₁
+  refine ⟨fun h β c hc => h c (hc.trans_lt hgσ), fun h => ?_⟩
+  intro β c hc
+  set Gσ : Cardinal.{u} := g σ ⊔ σ ⊔ labelSup fs with hGσ
+  have hσG : σ ≤ Gσ := le_sup_right.trans le_sup_left
+  have hgG : g σ ≤ Gσ := le_sup_left.trans le_sup_left
+  have hLG : labelSup fs ≤ Gσ := le_sup_right
+  haveI := S.vertexFinite
+  have hlabv : ∀ v, #(fs.Lab v) ≤ labelSup fs := fun v =>
+    le_ciSup (f := fun v => #(fs.Lab v)) (Set.finite_range _).bddAbove v
+  have hGinf : ℵ₀ ≤ Gσ := hσ.trans hσG
+  have hsig : #(SigLab fs) ≤ Gσ := by
+    rw [mk_sigma]
+    refine (sum_le_sum _ (fun _ => Gσ) fun v => (hlabv v).trans hLG).trans ?_
+    rw [sum_const']
+    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hGinf) le_rfl).trans
+      (mul_eq_self hGinf).le
+  -- the test cardinal `χ = 2 ^ (|c| + g σ + σ + b)`
+  have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
+  have hsl := hel.1.working.strongLimit
+  let lam : Cardinal.{u} := #β + Gσ
+  have hlamμ : lam < μ := add_lt_of_lt hμ0.le hc hgσ
+  have hGlam : Gσ ≤ lam := le_add_left le_rfl
+  have hσlam : σ ≤ lam := hσG.trans hGlam
+  have hβlam : #β ≤ lam := le_add_right le_rfl
+  let χ : Cardinal.{u} := (2 : Cardinal.{u}) ^ lam
+  have hχμ : χ < μ := hsl.isStrongPrelimit hlamμ
+  have hlamχ : lam < χ := cantor lam
+  have hpow : χ ^ σ = χ := by
+    rw [← power_mul, mul_eq_left (hσ.trans hσlam) hσlam (ne_of_gt (aleph0_pos.trans_le hσ))]
+  have hbχ : ∀ v, #(fs.Lab v) < χ := fun v => (((hlabv v).trans hLG).trans hGlam).trans_lt hlamχ
+  have hlenG : ∀ {γ : Type u}, #γ ≤ Gσ → #(α ⊕ γ) < μ := fun {γ} hγ => by
+    rw [mk_sum, lift_id, lift_id]
+    exact (add_le_add (hα.trans hσG) hγ).trans_lt ((add_eq_self hGinf).le.trans_lt hgσ)
+  -- Lemma 6.4 for the constant prescriptions `d₀` over `f₀` and `d₁` over `f₁`
+  have hcohc : ∀ {B : W.Object μ hμ}
+      (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B))
+      (d : α → Occurrence K S (W.asSystem hμ B)) {β β' : Type u} (p : β →
+        Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))) (ι : β' → β),
+      W.DiagramEq (X := B) (Y := B)
+        (fun i => Sum.elim d (fun b => occMap f (p b)) (Sum.map id ι i))
+        (Sum.elim d (fun b => occMap f (p (ι b)))) := by
+    intro B f d β β' p ι
+    have heq : (fun i => Sum.elim d (fun b => occMap f (p b)) (Sum.map id ι i)) =
+        Sum.elim d (fun b => occMap f (p (ι b))) := by
+      funext i; cases i <;> rfl
+    rw [heq]
+    exact W.diagram_refl B _
+  obtain ⟨J₀, _, _, _, hJ₀, slot₀, z₀, hz₀⟩ := general_64_wellOrdered hW C hμC hμ0 hlab N hI σ χ hσ
+    (hσlam.trans_lt hlamχ) hχμ hpow hbχ hα (fun _ _ => B₀) (fun _ _ => f₀) (fun _ _ => hf₀)
+    (fun _ _ => d₀) (fun {β β'} _ _ p ι => hcohc f₀ d₀ p ι)
+  obtain ⟨J₁, _, _, _, hJ₁, slot₁, z₁, hz₁⟩ := general_64_wellOrdered hW C hμC hμ0 hlab N hI σ χ hσ
+    (hσlam.trans_lt hlamχ) hχμ hpow hbχ hα (fun _ _ => B₁) (fun _ _ => f₁) (fun _ _ => hf₁)
+    (fun _ _ => d₁) (fun {β β'} _ _ p ι => hcohc f₁ d₁ p ι)
+  -- the outputs as placements over `I`
+  choose rep₀ hrep₀ using N.exists_termRep hμ J₀ hJ₀
+  choose rep₁ hrep₁ using N.exists_termRep hμ J₁ hJ₁
+  choose repI hrepI using N.exists_termRep hμ I hI
+  let P₀ : Placement (SigLab fs) (sigArity fs) I α := { J := J₀, f := slot₀, z := fun a => rep₀ (z₀ a) }
+  let P₁ : Placement (SigLab fs) (sigArity fs) I α := { J := J₁, f := slot₁, z := fun a => rep₁ (z₁ a) }
+  have ev₀ : ∀ {γ : Type u} (par : γ → SupportTerm (SigLab fs) (sigArity fs) I),
+      (fun c => (N.occ hμ J₀ hJ₀ (SupportTerm.along (OrderIso.refl J₀).toOrderEmbedding (P₀.joint par c)) :
+        Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J₀ hJ₀)))) =
+      Sum.elim z₀ (fun b => (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (N.occ hμ I hI (par b))) := by
+    intro γ par
+    funext c
+    rw [SupportTerm.along_refl]
+    rcases c with a | b
+    · exact hrep₀ (z₀ a)
+    · show N.occ hμ J₀ hJ₀ (SupportTerm.along slot₀ (par b)) =
+        (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (N.occ hμ I hI (par b))
+      exact ((N.atLevel hμ).pushOcc_term slot₀ hI hJ₀ (par b).label.1 (sigTerm (par b))).symm
+  have ev₁ : ∀ {γ : Type u} (par : γ → SupportTerm (SigLab fs) (sigArity fs) I),
+      (fun c => (N.occ hμ J₁ hJ₁ (SupportTerm.along (OrderIso.refl J₁).toOrderEmbedding (P₁.joint par c)) :
+        Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J₁ hJ₁)))) =
+      Sum.elim z₁ (fun b => (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (N.occ hμ I hI (par b))) := by
+    intro γ par
+    funext c
+    rw [SupportTerm.along_refl]
+    rcases c with a | b
+    · exact hrep₁ (z₁ a)
+    · show N.occ hμ J₁ hJ₁ (SupportTerm.along slot₁ (par b)) =
+        (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (N.occ hμ I hI (par b))
+      exact ((N.atLevel hμ).pushOcc_term slot₁ hI hJ₁ (par b).label.1 (sigTerm (par b))).symm
+  -- the outputs of Lemma 6.4 agree over every set of at most `g σ` positions
+  have hagree : ∀ X : Set I, #X ≤ g σ → N.natRel.AgreeOn P₀ P₁ X := by
+    intro X hX
+    let T : Type u := Σ l : SigLab fs, {pos : Fin (sigArity fs l) → ↥X // StrictMono pos}
+    let tm : T → SupportTerm (SigLab fs) (sigArity fs) I := fun t =>
+      ⟨t.1, fun k => (t.2.1 k).1, fun _ _ h => t.2.2 h⟩
+    have hT : #T ≤ Gσ := by
+      rw [mk_sigma]
+      refine (sum_le_sum _ (fun _ => Gσ) fun l => ?_).trans ?_
+      · refine (mk_subtype_le _).trans ?_
+        simp only [mk_arrow, lift_uzero, mk_fin, lift_natCast]
+        exact (power_le_power_right (hX.trans hgG)).trans (power_nat_le hGinf)
+      · rw [sum_const']
+        exact (mul_le_mul' hsig le_rfl).trans (mul_eq_self hGinf).le
+    let c' : T → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) :=
+      fun t => N.occ hμ I hI (tm t)
+    have hTχ : #T ≤ χ := (hT.trans hGlam).trans hlamχ.le
+    have H0 := W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ (hz₀ hTχ c'))
+      (W.diagram_trans _ _ _ _ _ _ ((diagEq_sumComm _ _ _ _).1 (h c' hT)) (hz₁ hTχ c'))
+    rw [← ev₀ tm, ← ev₁ tm] at H0
+    have hND : N.NatDiag (P₀.joint tm) (P₁.joint tm) :=
+      N.natDiag_of_diagramEq (P₀.joint tm) (P₁.joint tm) hμ hμ J₀ J₁ hJ₀ hJ₁
+      (hlenG hT) (hlenG hT) (OrderIso.refl J₀).toOrderEmbedding (OrderIso.refl J₁).toOrderEmbedding H0
+    intro γ par hpar
+    let ι : γ → T := fun b => ⟨(par b).label, ⟨fun k => ⟨(par b).pos k, hpar b ⟨k, rfl⟩⟩,
+      fun _ _ h => (par b).increasing h⟩⟩
+    have hι : ∀ (P : Placement (SigLab fs) (sigArity fs) I α),
+        P.joint par = fun x => P.joint tm (Sum.map id ι x) := by
+      intro P
+      funext x
+      rcases x with a | b
+      · rfl
+      · exact congrArg (SupportTerm.along P.f) (SupportTerm.ext_of_label_eq rfl fun k => rfl)
+    show N.NatDiag _ _
+    rw [hι P₀, hι P₁]
+    exact N.natDiag_reindex _ _ (Sum.map id ι) hND
+  -- Proposition 6.3: they agree over all of `I`
+  have hall := hg σ hσ hα P₀ P₁ hagree
+  have hND : N.NatDiag (P₀.joint (fun b => repI (c b))) (P₁.joint (fun b => repI (c b))) :=
+    hall (fun b => repI (c b)) (fun _ => Set.subset_univ _)
+  have hlenβ : #(α ⊕ β) < μ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact (add_le_add (hα.trans hσlam) hβlam).trans_lt
+      ((add_eq_self (hσ.trans hσlam)).le.trans_lt hlamμ)
+  have H := hND hμ hμ J₀ J₁ hJ₀ hJ₁ hlenβ hlenβ (OrderIso.refl J₀).toOrderEmbedding
+    (OrderIso.refl J₁).toOrderEmbedding
+  rw [ev₀, ev₁] at H
+  have e₀ : (fun b => (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (N.occ hμ I hI (repI (c b)))) =
+      fun b => (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (c b) :=
+    funext fun b => congrArg (fun o => (N.atLevel hμ).pushOcc slot₀ hI hJ₀ o) (hrepI (c b))
+  have e₁ : (fun b => (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (N.occ hμ I hI (repI (c b)))) =
+      fun b => (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (c b) :=
+    funext fun b => congrArg (fun o => (N.atLevel hμ).pushOcc slot₁ hI hJ₁ o) (hrepI (c b))
+  rw [e₀, e₁] at H
+  have hβχ : #β ≤ χ := hβlam.trans hlamχ.le
+  exact (diagEq_sumComm _ _ _ _).2 (W.diagram_trans _ _ _ _ _ _ (hz₀ hβχ c)
+    (W.diagram_trans _ _ _ _ _ _ H (W.diagram_symm _ _ _ _ (hz₁ hβχ c))))
 
 /-- **Lemma 6.5's testing sentence over an admissible base that need not be well-ordered
 (`general_65_testing_padded`).** Lemma 6.4 (aec.tex 2625): "For a padded order that need not be

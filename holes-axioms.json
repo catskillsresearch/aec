@@ -296,7 +296,6 @@
   ],
   "general_65_testing_wellOrdered": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -326,7 +325,6 @@
   ],
   "general_lemma_6_5_testing": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4069,7 +4067,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:07:15Z",
+ "generated": "2026-12-03T05:10:47Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

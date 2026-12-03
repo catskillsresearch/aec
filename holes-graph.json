@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:07:15Z",
+ "updated": "2026-12-03T05:10:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 922,
+ "sorryCount": 62,
+ "doneCount": 925,
  "counts": {
-  "open": 14,
-  "blocked": 68,
-  "provisional": 3,
-  "done": 922,
+  "open": 13,
+  "blocked": 67,
+  "provisional": 2,
+  "done": 925,
   "retired": 0
  },
  "goalCounts": {
-  "open": 3,
-  "blocked": 59,
-  "provisional": 3,
-  "done": 111,
+  "open": 2,
+  "blocked": 58,
+  "provisional": 2,
+  "done": 114,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,8 +42,18 @@
  ],
  "statusChanges": [
   {
-   "id": "general_65_testing_padded",
+   "id": "general_615_shift_to_substrip",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_65_testing_wellOrdered",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "general_lemma_6_5_testing",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -52,11 +62,11 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 4,
+   "T4": 3,
    "T5": 2
   },
   "blocked": {
-   "T1": 3,
+   "T1": 2,
    "T2": 6,
    "T3": 19,
    "T4": 27,
@@ -2152,7 +2162,6 @@
     "general_lemma_6_5"
    ],
    "blockers": [
-    "general_615_shift_to_substrip",
     "general_lemma_6_5"
    ],
    "difficulty": {
@@ -2296,9 +2305,9 @@
    "label": "general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Lemma 12.6 (aec.tex 4820) proof, sentence by sentence: supports (general_615_supports); test cardinal chi (TestingBound); Lemma 6.14 colored support closure S with the side of V (lemma_6_14); saturation in E(S u V) (general_615_saturated_in_object); 'Naturality and the diagram chosen in E(S u V) give D(z,q) = D(z,q') = D(z*,q') = D(z*,q)' (PresentationData.natural); 'its testing bound gives equality on every bounded test' (TestingBound). Decomposed: infra_615_order_amalgam (J* amalgam of J' and Jt over I, as in aec.tex 2870), general_615_shift_to_star (the chain at one test size, from general_615_move_tests and general_615_realize_over_S) and TestingBound to pass from tests of size chi to all bounded tests.",
+   "detail": "Lemma 12.6 (aec.tex 4820) proof, sentence by sentence: supports (general_615_supports); test cardinal chi (TestingBound); Lemma 6.14 colored support closure S with the side of V (lemma_6_14); saturation in E(S u V) (general_615_saturated_in_object); 'Naturality and the diagram chosen in E(S u V) give D(z,q) = D(z,q') = D(z*,q') = D(z*,q)' (PresentationData.natural); 'its testing bound gives equality on every bounded test' (TestingBound). Decomposed: infra_615_order_amalgam (J* amalgam of J' and Jt over I, as in aec.tex 2870), general_615_shift_to_star (the chain at one test size, from general_615_move_tests and general_615_realize_over_S) and TestingBound to pass from tests of size chi to all bounded tests.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2318,9 +2327,7 @@
     "general_lemma_6_5_testing",
     "infra_615_order_amalgam"
    ],
-   "blockers": [
-    "general_lemma_6_5_testing"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 72,
     "tier": "T4",
@@ -2388,8 +2395,7 @@
     "general_lemma_6_5_testing"
    ],
    "blockers": [
-    "general_615_tower_step",
-    "general_lemma_6_5_testing"
+    "general_615_tower_step"
    ],
    "difficulty": {
     "score": 72,
@@ -2621,7 +2627,7 @@
    "label": "Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2634. Proof: chi = 2^(g sigma + sigma + b + |c|); 6.4 lifts d0,d1 to z0,z1; agreement on <= g sigma passes to z; PlacedTester gives all queries; back to d.",
    "path": "main",
@@ -2638,7 +2644,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2820,8 +2825,7 @@
     "general_lemma_6_5_testing"
    ],
    "blockers": [
-    "general_lemma_6_4",
-    "general_lemma_6_5_testing"
+    "general_lemma_6_4"
    ],
    "difficulty": {
     "score": 38,
@@ -2842,7 +2846,7 @@
    "label": "general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2634. Assembled from general_proposition_6_3, general_65_testing_wellOrdered, general_65_testing_padded.",
    "path": "main",
@@ -2858,12 +2862,9 @@
     "general_65_testing_wellOrdered",
     "general_proposition_6_3"
    ],
-   "blockers": [
-    "general_65_testing_wellOrdered"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3178,8 +3179,7 @@
     "infra_615_stripTower_of_strip"
    ],
    "blockers": [
-    "general_615_tower_exhaust",
-    "general_lemma_6_5_testing"
+    "general_615_tower_exhaust"
    ],
    "difficulty": {
     "score": 38,
@@ -3441,8 +3441,7 @@
     "general_lemma_6_5_testing"
    ],
    "blockers": [
-    "general_lemma_6_5",
-    "general_lemma_6_5_testing"
+    "general_lemma_6_5"
    ],
    "difficulty": {
     "score": 92,
@@ -35329,8 +35328,7 @@
   }
  ],
  "frontier": [
-  "general_64_padded",
-  "general_65_testing_wellOrdered"
+  "general_64_padded"
  ],
  "columnCount": 56
 }
