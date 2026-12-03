@@ -942,7 +942,17 @@ theorem general_64_local (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (p : β → Occurrence K S (W.asSystem hμ X)) :
     ∃ z0 : α → Occurrence K S (W.asSystem hμ X),
       W.DiagramEq (X := B) (Y := X) (Sum.elim d (fun b => occMap f (p b))) (Sum.elim z0 p) := by
-  sorry
+  classical
+  have hd := W.diagram_preserved X B f hf p hβ hβ
+  obtain ⟨zs, hzs1, hzs2⟩ := general_615_saturated_in_object hW C hμC hμ0 X B p
+    (fun b => occMap f (p b)) (Sum.elim (fun b => occMap f (p b)) d) hβ hα (fun _ => rfl) hd
+  refine ⟨fun a => zs (Sum.inr a), ?_⟩
+  have hzs : zs = Sum.elim p (fun a => zs (Sum.inr a)) := by
+    funext c; rcases c with b | a
+    · exact hzs1 b
+    · rfl
+  rw [hzs] at hzs2
+  exact W.diagram_symm _ _ _ _ ((diagEq_sumComm _ _ _ _).1 hzs2)
 
 /-- **Lemma 6.4, well-ordered parameter base (`general_64_wellOrdered`).** Paper (aec.tex 2630): "Let P be
 any chosen parameter set in a well-ordered presentation ... one order enlargement realizes all these

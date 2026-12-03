@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T04:59:52Z  
-**`sorry` tokens in `AEC/`:** 67 · 16 open · 70 blocked · 918 done + 3 provisional · 0 retired · 1007 nodes.
+**Updated:** 2026-12-03T05:00:11Z  
+**`sorry` tokens in `AEC/`:** 66 · 15 open · 70 blocked · 919 done + 3 provisional · 0 retired · 1007 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `NaturalPresentation.exists_termRep` | open | done |
+| `general_64_local` | open | done |
 
 ## Open now
 
@@ -33,7 +33,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
-| `general_64_local` | goal | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
 | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
 | `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
@@ -96,9 +95,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step`, `general_lemma_6_5_testing` |
 | blocked | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` | `general_615_realize_in_substrip`, `general_theorem_6_6` |
-| open | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
+| done | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
 | open | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
-| blocked | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` | `NaturalPresentation.exists_adm_hull`, `general_64_local` |
+| blocked | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` | `NaturalPresentation.exists_adm_hull` |
 | open | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
 | blocked | `general_65_testing_wellOrdered` | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section7/General615.lean` | `general_lemma_6_4` |
 | blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_presentationData_F`, `general_proposition_6_15` |
@@ -715,9 +714,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
 | blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step`, `general_lemma_6_5_testing` |
 | blocked | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists | `general_615_realize_in_substrip`, `general_theorem_6_6` |
-| open | `general_64_local` | goal | Lemma 6.4 local placements by saturation in X (3640) |  |
+| done | `general_64_local` | goal | Lemma 6.4 local placements by saturation in X (3640) |  |
 | open | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) |  |
-| blocked | `general_64_wellOrdered` | goal | general Lemma 6.4, well-ordered base | `NaturalPresentation.exists_adm_hull`, `general_64_local` |
+| blocked | `general_64_wellOrdered` | goal | general Lemma 6.4, well-ordered base | `NaturalPresentation.exists_adm_hull` |
 | open | `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases |  |
 | blocked | `general_65_testing_wellOrdered` | goal | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `general_lemma_6_4` |
 | blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_presentationData_F`, `general_proposition_6_15` |

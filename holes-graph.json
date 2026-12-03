@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:59:52Z",
+ "updated": "2026-12-03T05:00:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 918,
+ "sorryCount": 66,
+ "doneCount": 919,
  "counts": {
-  "open": 16,
+  "open": 15,
   "blocked": 70,
   "provisional": 3,
-  "done": 918,
+  "done": 919,
   "retired": 0
  },
  "goalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 61,
   "provisional": 3,
-  "done": 107,
+  "done": 108,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.exists_termRep",
+   "id": "general_64_local",
    "from": "open",
    "to": "done"
   }
@@ -50,7 +50,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 5,
    "T4": 3,
    "T5": 3
@@ -2456,7 +2456,7 @@
    "label": "Lemma 6.4 local placements by saturation in X (3640)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "diagram_preserved for p, general_615_saturated_in_object, diagEq_sumComm.",
    "path": "main",
@@ -2473,7 +2473,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2560,8 +2559,7 @@
     "general_64_local"
    ],
    "blockers": [
-    "NaturalPresentation.exists_adm_hull",
-    "general_64_local"
+    "NaturalPresentation.exists_adm_hull"
    ],
    "axioms": [
     "propext",
@@ -35339,8 +35337,7 @@
   }
  ],
  "frontier": [
-  "NaturalPresentation.exists_adm_hull",
-  "general_64_local"
+  "NaturalPresentation.exists_adm_hull"
  ],
  "columnCount": 59
 }
