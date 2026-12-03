@@ -2615,7 +2615,38 @@ theorem general_615_tower_step (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     ∃ step : β' → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 2)) (T.card (n + 2)))),
       (N.atLevel hμ).Lifts (T.bse (n + 2)) T.card_base (T.card (n + 2)) f jl' step ∧
       ∀ x, step (ι x) = (N.atLevel hμ).pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (prev x) := by
-  sorry
+  classical
+  let G := N.atLevel hμ
+  -- Lemma 6.4 with the frozen data `prev` (aec.tex 2630), retaining it
+  obtain ⟨J', _, _, _, hJ', slot', z', hz', hret⟩ := general_64_frozen hW C hμC hμ0 hlab N hg hclosed
+    T.card_base (T.card (n + 1)) (T.bse (n + 1)) f hf hβ hβ' jl jl' ι hι prev hlift
+  -- the fresh substrip is admissible
+  have hVadm : Adm ↥(T.fresh (n + 1)) := by
+    let e : ↥(T.X (n + 1 + 1) \ T.X (n + 1)) ↪o ↥(T.fresh (n + 1)) :=
+      OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.1, a.2.1⟩, a.2.2⟩) (fun _ _ h => h)
+    exact G.adm_mono _ _ (hfresh (n + 1)) e ((T.fresh_card (n + 1)).trans (T.fresh_cardX (n + 1)).symm)
+  -- Lemma 12.6: move `z'` into the fresh substrip of stage `n + 2` (aec.tex 4905)
+  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab G hg hclosed (T.card (n + 1))
+    (T.card (n + 2)) (T.inc (n + 1)) (T.fresh (n + 1)) (T.fresh_card (n + 1)) hVadm
+    (T.fresh_side (n + 1)) hJ' slot' hβ' z'
+  refine ⟨z, fun {γ} c hc => ?_, fun x => ?_⟩
+  · have h1 := hz' c hc
+    have h2 := hz (fun i => G.pushOcc (T.bse (n + 1)) T.card_base (T.card (n + 1)) (c i)) hc
+    have e1 : (fun i => G.pushOcc slot' (T.card (n + 1)) hJ'
+        (G.pushOcc (T.bse (n + 1)) T.card_base (T.card (n + 1)) (c i))) =
+        fun i => G.pushOcc ((T.bse (n + 1)).trans slot') T.card_base hJ' (c i) :=
+      funext fun i => PresentationData.pushOcc_comp G _ _ _ _ _ _
+    have e2 : (fun i => G.pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2))
+        (G.pushOcc (T.bse (n + 1)) T.card_base (T.card (n + 1)) (c i))) =
+        fun i => G.pushOcc (T.bse (n + 2)) T.card_base (T.card (n + 2)) (c i) := by
+      funext i
+      rw [PresentationData.pushOcc_comp, T.bse_inc (n + 1)]
+    rw [e1, e2] at h2
+    exact W.diagram_trans _ _ _ _ _ _ h1 h2
+  · have h3 := hz prev hβ
+    have hlen : #(β ⊕ β') < μ := by
+      rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le hβ hβ'
+    exact (diagEq_entry_eq _ _ hlen h3 (i := Sum.inl x) (j := Sum.inr (ι x)) (hret x).symm).symm
 
 /-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** Every same-level extension `f : G(J) → B`
 embeds into `G(Γ)` over `G(J)` along the tower `T` by a permitted arrow. The arrow is built on the

@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T05:33:10Z  
-**`sorry` tokens in `AEC/`:** 62 · 14 open · 64 blocked · 935 done + 2 provisional · 0 retired · 1015 nodes.
+**Updated:** 2026-12-03T05:34:28Z  
+**`sorry` tokens in `AEC/`:** 61 · 15 open · 62 blocked · 936 done + 2 provisional · 0 retired · 1015 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_64_frozen` | open | done |
+| `general_615_tower_exhaust` | blocked | open |
+| `general_615_tower_step` | blocked | done |
 
 ## Open now
 
@@ -32,6 +33,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
+| `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` |  |
 | `general_66_amalgamation` | goal | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section7/General615.lean` |  |
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
@@ -94,8 +96,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` |  |
 | done | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section7/General615.lean` |  |
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
-| blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step` |
-| blocked | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` | `general_theorem_6_6` |
+| open | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` |  |
+| done | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` |  |
 | done | `general_64_frozen` | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `AEC/Section7/General615.lean` |  |
 | done | `general_64_frozen_local` | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple | `AEC/Section7/General615.lean` |  |
 | done | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
@@ -444,6 +446,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -664,19 +679,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -721,8 +723,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size |  |
 | done | `general_615_shift_to_substrip` | goal | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) |  |
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
-| blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step` |
-| blocked | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists | `general_theorem_6_6` |
+| open | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality |  |
+| done | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists |  |
 | done | `general_64_frozen` | goal | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) |  |
 | done | `general_64_frozen_local` | goal | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple |  |
 | done | `general_64_local` | goal | Lemma 6.4 local placements by saturation in X (3640) |  |
