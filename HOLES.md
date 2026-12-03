@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T04:31:25Z  
-**`sorry` tokens in `AEC/`:** 65 · 15 open · 69 blocked · 902 done + 3 provisional · 0 retired · 989 nodes.
+**Updated:** 2026-12-03T04:31:44Z  
+**`sorry` tokens in `AEC/`:** 64 · 14 open · 68 blocked · 904 done + 3 provisional · 0 retired · 989 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `NaturalPresentation.natDiag_of_along` | open | done |
+| `NaturalPresentation.natDiag_reindex` | open | done |
+| `general_proposition_6_3` | blocked | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `NaturalPresentation.natDiag_reindex` | goal | NatDiag passes to reindexed sublists | `AEC/Section7/General615.lean` |  |
 | `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
@@ -49,7 +49,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `NaturalPresentation.exists_ext` | Admissible extension of any order (adm_padded: append a well-order of eligible size) | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_along` | NatDiag preserved along order embeddings | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_of_along` | NatDiag reflected along order embeddings | `AEC/Section7/General615.lean` |  |
-| open | `NaturalPresentation.natDiag_reindex` | NatDiag passes to reindexed sublists | `AEC/Section7/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_reindex` | NatDiag passes to reindexed sublists | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_transfer` | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section7/General615.lean` |  |
 | done | `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
 | done | `SingleModelData.term_natural` | Def 5.2(3) term-list naturality across levels, single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
@@ -86,7 +86,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16` |
 | open | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | blocked | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` | `general_lemma_6_4`, `general_lemma_6_5_testing` |
-| blocked | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` | `general_65_testing_padded`, `general_65_testing_wellOrdered`, `general_proposition_6_3` |
+| blocked | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` | `general_65_testing_padded`, `general_65_testing_wellOrdered` |
 | blocked | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
 | blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
@@ -94,7 +94,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` | `general_54_directed_union`, `general_54_padded_natural`, `general_54_padded_object` |
 | blocked | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` | `general_615_tower_exhaust`, `general_lemma_6_5_testing` |
-| blocked | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_reindex` |
+| done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2` |
 | blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_proposition_7_3` |
@@ -661,7 +661,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `NaturalPresentation.exists_ext` | goal | Admissible extension of any order (adm_padded: append a well-order of eligible size) |  |
 | done | `NaturalPresentation.natDiag_along` | goal | NatDiag preserved along order embeddings |  |
 | done | `NaturalPresentation.natDiag_of_along` | goal | NatDiag reflected along order embeddings |  |
-| open | `NaturalPresentation.natDiag_reindex` | goal | NatDiag passes to reindexed sublists |  |
+| done | `NaturalPresentation.natDiag_reindex` | goal | NatDiag passes to reindexed sublists |  |
 | done | `NaturalPresentation.natDiag_transfer` | goal | Natural diagram independent of the admissible presentation used (from N.natural) |  |
 | done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |
 | done | `SingleModelData.term_natural` | goal | Def 5.2(3) term-list naturality across levels, single-model scheme |  |
@@ -687,7 +687,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16` |
 | open | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
 | blocked | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `general_lemma_6_4`, `general_lemma_6_5_testing` |
-| blocked | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `general_65_testing_padded`, `general_65_testing_wellOrdered`, `general_proposition_6_3` |
+| blocked | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `general_65_testing_padded`, `general_65_testing_wellOrdered` |
 | blocked | `general_lemma_7_11` | goal | general Lemma 7.11 | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11` |
 | blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
@@ -695,7 +695,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_levelClosure` | goal | general level closure |  |
 | blocked | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) | `general_54_directed_union`, `general_54_padded_natural`, `general_54_padded_object` |
 | blocked | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) | `general_615_tower_exhaust`, `general_lemma_6_5_testing` |
-| blocked | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `NaturalPresentation.natDiag_reindex` |
+| done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
 | blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2` |
 | blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_proposition_7_3` |
 | blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6`, `general_proposition_7_3` |

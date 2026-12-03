@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T04:31:25Z",
+ "updated": "2026-12-03T04:31:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 902,
+ "sorryCount": 64,
+ "doneCount": 904,
  "counts": {
-  "open": 15,
-  "blocked": 69,
+  "open": 14,
+  "blocked": 68,
   "provisional": 3,
-  "done": 902,
+  "done": 904,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
-  "blocked": 60,
+  "open": 3,
+  "blocked": 59,
   "provisional": 3,
-  "done": 91,
+  "done": 93,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,8 +42,13 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.natDiag_of_along",
+   "id": "NaturalPresentation.natDiag_reindex",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "general_proposition_6_3",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -51,7 +56,7 @@
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 3,
    "T5": 3
   },
@@ -60,7 +65,7 @@
    "T2": 6,
    "T3": 19,
    "T4": 28,
-   "T5": 13
+   "T5": 12
   }
  },
  "nodes": [
@@ -235,7 +240,7 @@
    "label": "NatDiag passes to reindexed sublists",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.exists_ext, NaturalPresentation.natDiag_transfer. Evaluate at one level above #gamma (exists_ext), diagEq_comp_map (diagram_iso), transfer (natDiag_transfer).",
    "path": "main",
@@ -253,7 +258,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2136,8 +2140,7 @@
    ],
    "blockers": [
     "general_65_testing_padded",
-    "general_65_testing_wellOrdered",
-    "general_proposition_6_3"
+    "general_65_testing_wellOrdered"
    ],
    "axioms": [
     "propext",
@@ -2478,7 +2481,7 @@
    "label": "general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.natDiag_along, NaturalPresentation.natDiag_of_along, NaturalPresentation.natDiag_reindex. Cycle 114: placed-term form (2606) over well-ordered bases (Def 6.2, 2592): exists g monotone, sigma <= g sigma, N.natRel.PlacedTester g; proof from NatRel.exists_placedTester. The actual-tuple statement moved to general_lemma_6_5_testing (2634).",
    "path": "main",
@@ -2491,7 +2494,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2503,9 +2505,7 @@
     "NaturalPresentation.natDiag_reindex",
     "general_levelClosure"
    ],
-   "blockers": [
-    "NaturalPresentation.natDiag_reindex"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -34469,7 +34469,6 @@
   }
  ],
  "frontier": [
-  "NaturalPresentation.natDiag_reindex",
   "general_lemma_6_4"
  ],
  "columnCount": 57

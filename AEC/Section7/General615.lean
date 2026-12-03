@@ -269,7 +269,23 @@ theorem natDiag_reindex {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ γ'
     (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
     (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') (ι : γ' → γ) (h : N.NatDiag t s) :
     N.NatDiag (fun c => t (ι c)) (fun c => s (ι c)) := by
-  sorry
+  intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
+  obtain ⟨ρ, hρ, M₂, _, _, _, hM₂, g, hlt⟩ := N.exists_ext (I ⊕ₗ I') (max #γ #γ')
+  let inl : I ↪o I ⊕ₗ I' := OrderEmbedding.ofStrictMono (fun x => toLex (Sum.inl x))
+    (fun _ _ h => Sum.Lex.inl_lt_inl_iff.mpr h)
+  let inr : I' ↪o I ⊕ₗ I' := OrderEmbedding.ofStrictMono (fun x => toLex (Sum.inr x))
+    (fun _ _ h => Sum.Lex.inr_lt_inr_iff.mpr h)
+  have hγ : #γ < ρ := (le_max_left _ _).trans_lt hlt
+  have hγ' : #γ' < ρ := (le_max_right _ _).trans_lt hlt
+  have H := h hρ hρ M₂ M₂ hM₂ hM₂ hγ hγ (inl.trans g) (inr.trans g)
+  obtain ⟨φ, hφ, hy⟩ := (W.diagram_iso _ _ _ _ hγ).1 H
+  have H' := (W.diagram_iso (N.pres hρ M₂ hM₂) (N.pres hρ M₂ hM₂)
+    (fun c => N.occ hρ M₂ hM₂ (SupportTerm.along (inl.trans g) (t (ι c))))
+    (fun c => N.occ hρ M₂ hM₂ (SupportTerm.along (inr.trans g) (s (ι c)))) hγ').2
+    ⟨φ, hφ, fun c => hy (ι c)⟩
+  have T1 := N.natDiag_transfer (fun c => t (ι c)) hκ hρ M M₂ hM hM₂ h1 hγ' f (inl.trans g)
+  have T2 := N.natDiag_transfer (fun c => s (ι c)) hρ hκ' M₂ M' hM₂ hM' hγ' h2 (inr.trans g) f'
+  exact W.diagram_trans _ _ _ _ _ _ T1 (W.diagram_trans _ _ _ _ _ _ H' T2)
 
 /-- The natural diagram relation of `N`, in the form used by the Proposition 4.8 argument. -/
 def natRel : NatRel (SigLab fs) (sigArity fs) where
