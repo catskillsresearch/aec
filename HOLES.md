@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T04:44:55Z  
-**`sorry` tokens in `AEC/`:** 66 · 15 open · 70 blocked · 912 done + 3 provisional · 0 retired · 1000 nodes.
+**Updated:** 2026-12-03T04:49:03Z  
+**`sorry` tokens in `AEC/`:** 69 · 15 open · 73 blocked · 912 done + 3 provisional · 0 retired · 1003 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `NaturalPresentation.natDiag_pattern` | open | done |
+| `NaturalPresentation.natDiag_block` | open | blocked |
+| `NaturalPresentation.param_count` | open | blocked |
+| `NaturalPresentation.natDiag_of_repeatsAlong` | open | blocked |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `NaturalPresentation.natDiag_block` | goal | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) | `AEC/Section7/General615.lean` |  |
+| `NaturalPresentation.natDiag_param_count_wo` | goal | Lemma 6.1 (first sentence) over a well-order: <= chi parameter patterns, pigeonhole via natDiag_pattern (2578) | `AEC/Section7/General615.lean` |  |
 | `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
@@ -48,14 +50,17 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `NatRel.exists_placedTester` | Prop 4.8/6.3 placed tester for an abstract natural diagram relation (port of PlacedTesting) | `AEC/Section7/GeneralPlacedTesting.lean` |  |
 | done | `NaturalPresentation.exists_ext` | Admissible extension of any order (adm_padded: append a well-order of eligible size) | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_along` | NatDiag preserved along order embeddings | `AEC/Section7/General615.lean` |  |
-| open | `NaturalPresentation.natDiag_block` | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) | `AEC/Section7/General615.lean` |  |
+| blocked | `NaturalPresentation.natDiag_block` | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_of_repeatsAlong` |
 | done | `NaturalPresentation.natDiag_of_along` | NatDiag reflected along order embeddings | `AEC/Section7/General615.lean` |  |
+| blocked | `NaturalPresentation.natDiag_of_repeatsAlong` | Lemma 4.6 orbit argument for N (1826) | `AEC/Section7/General615.lean` | `NaturalPresentation.param_count` |
+| open | `NaturalPresentation.natDiag_param_count_wo` | Lemma 6.1 (first sentence) over a well-order: <= chi parameter patterns, pigeonhole via natDiag_pattern (2578) | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_pattern` | NatDiag depends only on the order pattern (Def 5.2(3), 2387) | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_refl` | NatDiag reflexive | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_reindex` | NatDiag passes to reindexed sublists | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_symm` | NatDiag symmetric | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_trans` | NatDiag transitive | `AEC/Section7/General615.lean` |  |
 | done | `NaturalPresentation.natDiag_transfer` | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section7/General615.lean` |  |
+| blocked | `NaturalPresentation.param_count` | Lemma 6.1 (first sentence) for N: two of > chi tuples have one diagram over <= chi parameters (2578) | `AEC/Section7/General615.lean` | `NaturalPresentation.natDiag_param_count_wo` |
 | done | `PlacementRel.compact_placement` | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.noEvent` | PlacementRel: no-event comparison (aec.tex 1854) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.normalForm` | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
@@ -671,14 +676,17 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `NatRel.exists_placedTester` | goal | Prop 4.8/6.3 placed tester for an abstract natural diagram relation (port of PlacedTesting) |  |
 | done | `NaturalPresentation.exists_ext` | goal | Admissible extension of any order (adm_padded: append a well-order of eligible size) |  |
 | done | `NaturalPresentation.natDiag_along` | goal | NatDiag preserved along order embeddings |  |
-| open | `NaturalPresentation.natDiag_block` | goal | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) |  |
+| blocked | `NaturalPresentation.natDiag_block` | goal | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) | `NaturalPresentation.natDiag_of_repeatsAlong` |
 | done | `NaturalPresentation.natDiag_of_along` | goal | NatDiag reflected along order embeddings |  |
+| blocked | `NaturalPresentation.natDiag_of_repeatsAlong` | goal | Lemma 4.6 orbit argument for N (1826) | `NaturalPresentation.param_count` |
+| open | `NaturalPresentation.natDiag_param_count_wo` | goal | Lemma 6.1 (first sentence) over a well-order: <= chi parameter patterns, pigeonhole via natDiag_pattern (2578) |  |
 | done | `NaturalPresentation.natDiag_pattern` | goal | NatDiag depends only on the order pattern (Def 5.2(3), 2387) |  |
 | done | `NaturalPresentation.natDiag_refl` | goal | NatDiag reflexive |  |
 | done | `NaturalPresentation.natDiag_reindex` | goal | NatDiag passes to reindexed sublists |  |
 | done | `NaturalPresentation.natDiag_symm` | goal | NatDiag symmetric |  |
 | done | `NaturalPresentation.natDiag_trans` | goal | NatDiag transitive |  |
 | done | `NaturalPresentation.natDiag_transfer` | goal | Natural diagram independent of the admissible presentation used (from N.natural) |  |
+| blocked | `NaturalPresentation.param_count` | goal | Lemma 6.1 (first sentence) for N: two of > chi tuples have one diagram over <= chi parameters (2578) | `NaturalPresentation.natDiag_param_count_wo` |
 | done | `PlacementRel.compact_placement` | goal | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) |  |
 | done | `PlacementRel.noEvent` | goal | PlacementRel: no-event comparison (aec.tex 1854) |  |
 | done | `PlacementRel.normalForm` | goal | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) |  |

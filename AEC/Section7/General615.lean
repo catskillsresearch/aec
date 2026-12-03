@@ -371,6 +371,49 @@ theorem natDiag_pattern {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I�
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   exact N.natDiag_of_along t t' F H H0 hκ hκ' M M' hM hM' h1 h2 f f'
 
+/-- **Parameter patterns over a well-order** (first sentence of Lemma 6.1, aec.tex 2578, in the presentation
+`N`): over a well-ordered index set a list of terms has at most `χ` order patterns over a fixed list of at most
+`χ` parameter terms, so among more than `χ` lists two have the same natural diagram over the parameters
+(`natDiag_pattern`, Definition 5.2(3): "On term lists diagrams are natural: they depend only on labels and the
+order and equality pattern of all positions used"). -/
+theorem natDiag_param_count_wo {W' : Type u} [LinearOrder W'] [WellFoundedLT W']
+    {χ σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσχ : σ ≤ χ) (hpow : χ ^ σ = χ)
+    (hlab : #(SigLab fs) ≤ χ) {α ι Jx : Type u} (hα : #α ≤ σ) (hι : #ι ≤ χ)
+    (P : ι → SupportTerm (SigLab fs) (sigArity fs) W')
+    (x : Jx → α → SupportTerm (SigLab fs) (sigArity fs) W') (hJx : χ < #Jx) :
+    ∃ j j', j ≠ j' ∧ N.NatDiag (Sum.elim (x j) P) (Sum.elim (x j') P) := by
+  sorry
+
+/-- **Lemma 6.1, first sentence, for `N`** (aec.tex 2578): "If `χ > b + σ` and `χ^σ = χ`, then, at every
+sufficiently closed level greater than `χ`, there are at most `χ` diagrams of `σ`-tuples over a fixed
+parameter tuple of length at most `χ`." Stated as the pigeonhole form used in Lemma 4.6: among more than `χ`
+`σ`-tuples of an object `N(M)` of level `κ > χ`, two have the same diagram over the parameters. The object is
+identified with a well-ordered presentation ("Consequently all objects at any one eligible level are
+isomorphic", Definition 5.2) and `natDiag_param_count_wo` applies there. -/
+theorem param_count {κ : Cardinal.{u}} (hκ : κ ∈ W.eligible) (M : Type u) [LinearOrder M]
+    [Nonempty M] [Fact (Adm M)] (hM : #M = κ)
+    {χ σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσχ : σ ≤ χ) (hpow : χ ^ σ = χ)
+    (hlab : #(SigLab fs) ≤ χ) (hχκ : χ < κ) {α ι Jx : Type u} (hα : #α ≤ σ) (hι : #ι ≤ χ)
+    (P : ι → Occurrence K S (W.asSystem hκ (N.pres hκ M hM)))
+    (x : Jx → α → Occurrence K S (W.asSystem hκ (N.pres hκ M hM))) (hJx : χ < #Jx) :
+    ∃ j j', j ≠ j' ∧ W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ M hM)
+      (Sum.elim (x j) P) (Sum.elim (x j') P) := by
+  sorry
+
+/-- **The orbit argument of Lemma 4.6 for a scheme** (aec.tex 1826): if the block pairs of a joint
+configuration repeat along the binary-tree order with dividers, the original and the modified configurations
+have the same natural diagram. The divider tuples are at most `χ` parameters; by `param_count` (Lemma 6.1)
+two branch tuples have the same diagram over them, and a divider between the two branches identifies the
+original and the modified diagrams. -/
+theorem natDiag_of_repeatsAlong {I I' : Type u} [LinearOrder I] [LinearOrder I'] {α β : Type u}
+    (t : α → SupportTerm (SigLab fs) (sigArity fs) I) (s : β → SupportTerm (SigLab fs) (sigArity fs) I)
+    (t' : α → SupportTerm (SigLab fs) (sigArity fs) I')
+    (s' : β → SupportTerm (SigLab fs) (sigArity fs) I')
+    (hrep : RepeatsAlong t s t' s'
+      (LexTree.Point (LexTree.chi #(SigLab fs) (#(α ⊕ β) ⊔ ℵ₀)))) :
+    N.NatDiag (Sum.elim t s) (Sum.elim t' s') := by
+  sorry
+
 /-- **Lemma 4.6 for a scheme** (disjoint block transpositions, aec.tex 1818), for the natural
 diagrams of `N`; the proof of Lemma 4.6 uses the diagram counting bound
 (`WorkingScheme.diagram_count_bound`, Definition 5.2(3)) in place of the stability of `K`. -/

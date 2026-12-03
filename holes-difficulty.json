@@ -2112,10 +2112,10 @@
   }
  },
  "NaturalPresentation.natDiag_block": {
-  "score": 90,
-  "tier": "T5",
-  "tierName": "major",
-  "reason": "Port of lemma_4_6 (BlockInterchange.lean) with WorkingScheme.diagram_count_bound replacing stability.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly: BlockRegions.interchange.repeatsAlong (generic) + natDiag_of_repeatsAlong.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -2140,6 +2140,42 @@
   "tier": "T5",
   "tierName": "major",
   "reason": "Profile counts over non-well-ordered cuts grow (2^chi); iterate the closure below the strong limit level.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_param_count_wo": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Code each list by labels, the cut of each position over the parameter support (least support point above, well-order) and the internal order pattern; at most chi^sigma = chi codes; equal codes give NatDiag by natDiag_pattern.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.param_count": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "All objects at a level are isomorphic (diagram_empty + diagram_iso, Def 5.2): move to N(kappa.ord.ToType), represent occurrences by terms (realize_surjective), natDiag_param_count_wo, pull back.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "NaturalPresentation.natDiag_of_repeatsAlong": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Port of sameNaturalDiagram_of_repeatsAlong: divider tuples as <= chi parameters, param_count on branch tuples, divider between branches, natDiag_transfer.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
