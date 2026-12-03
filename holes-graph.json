@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:30:33Z",
+ "updated": "2026-12-03T05:30:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 933,
+ "sorryCount": 63,
+ "doneCount": 934,
  "counts": {
   "open": 15,
-  "blocked": 65,
+  "blocked": 64,
   "provisional": 2,
-  "done": 933,
+  "done": 934,
   "retired": 0
  },
  "goalCounts": {
   "open": 4,
-  "blocked": 56,
+  "blocked": 55,
   "provisional": 2,
-  "done": 122,
+  "done": 123,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,7 +42,12 @@
  ],
  "statusChanges": [
   {
-   "id": "diagEq_entry_eq",
+   "id": "general_64_frozen",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "general_64_frozen_local",
    "from": "open",
    "to": "done"
   }
@@ -50,16 +55,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 4,
+   "T2": 3,
    "T3": 4,
-   "T4": 3,
+   "T4": 4,
    "T5": 3
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
    "T3": 18,
-   "T4": 28,
+   "T4": 27,
    "T5": 12
   }
  },
@@ -2529,7 +2534,7 @@
    "label": "Lemma 6.4 with bounded frozen data, with retention (2630, 4905)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
    "path": "main",
@@ -2550,9 +2555,7 @@
     "general_64_local",
     "general_tail_pad_closed"
    ],
-   "blockers": [
-    "general_64_frozen_local"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -2579,7 +2582,7 @@
    "label": "Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Split the parameter list into its G(I) part (a subtype) and frozen part; hlift on that list, then diagEq_comp_map along the reindexing.",
    "path": "main",
@@ -2594,7 +2597,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -35799,7 +35801,6 @@
   }
  ],
  "frontier": [
-  "general_64_frozen_local",
   "general_66_amalgamation",
   "general_66_sufficiency"
  ],

@@ -1553,7 +1553,35 @@ theorem general_64_frozen_local (G : PresentationData W fs μ hμ Adm) {I Kp : T
     W.DiagramEq (X := B) (Y := G.pres Kp hK)
       (fun i => Sum.elim (fun c => occMap f c) jl (p i))
       (fun i => Sum.elim (fun c => G.pushOcc s hI hK c) prev (p i)) := by
-  sorry
+  classical
+  let δ : Type u := {q : γ × Occurrence K S (W.asSystem hμ (G.pres I hI)) // p q.1 = Sum.inl q.2}
+  let c : δ → Occurrence K S (W.asSystem hμ (G.pres I hI)) := fun q => q.1.2
+  have hδ : #δ < μ := by
+    refine lt_of_le_of_lt (mk_le_of_injective (f := fun q : δ => q.1.1) ?_) hγ
+    rintro ⟨⟨i, x⟩, hx⟩ ⟨⟨i', x'⟩, hx'⟩ (h : i = i')
+    subst h
+    have : x = x' := Sum.inl_injective (hx.symm.trans hx')
+    subst this
+    rfl
+  let φ : γ → δ ⊕ β := fun i =>
+    match hpi : p i with
+    | Sum.inl x => Sum.inl ⟨(i, x), hpi⟩
+    | Sum.inr y => Sum.inr y
+  have hsum : #(δ ⊕ β) < μ := by
+    rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le hδ hβ
+  have H := diagEq_comp_map φ _ _ hsum hγ (hlift c hδ)
+  have e1 : (fun i => Sum.elim (fun i => occMap f (c i)) jl (φ i)) =
+      fun i => Sum.elim (fun c => occMap f c) jl (p i) := by
+    funext i
+    simp only [φ]
+    split <;> simp_all [c]
+  have e2 : (fun i => Sum.elim (fun i => G.pushOcc s hI hK (c i)) prev (φ i)) =
+      fun i => Sum.elim (fun c => G.pushOcc s hI hK c) prev (p i) := by
+    funext i
+    simp only [φ]
+    split <;> simp_all [c]
+  rw [e1, e2] at H
+  exact H
 
 /-- **Lemma 6.4 with bounded frozen data (`general_64_frozen`).** Paper (aec.tex 2630): "The same assertion
 holds with bounded frozen data, after adding its size to σ." With Lemma 12.6's retention (aec.tex 4905: "Any
