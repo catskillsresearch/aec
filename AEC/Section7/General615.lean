@@ -930,7 +930,29 @@ theorem NaturalPresentation.exists_adm_hull (N : NaturalPresentation W fs Adm) {
     ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (_ : #J' = μ)
       (slot : I ↪o J') (incl : J' ↪o Jp) (z' : α → SupportTerm (SigLab fs) (sigArity fs) J'),
       (∀ i, incl (slot i) = fP i) ∧ ∀ a, SupportTerm.along incl (z' a) = z a := by
-  sorry
+  classical
+  have hμinf : ℵ₀ ≤ μ := hμ0.le
+  let U : Set Jp := Set.range fP ∪ tupleSupport z
+  have hzU : ∀ a k, (z a).pos k ∈ U := fun a k =>
+    Or.inr (termSupport_subset_tupleSupport z a (Set.mem_range_self k))
+  let slot : I ↪o ↥U := OrderEmbedding.ofStrictMono (fun i => ⟨fP i, Or.inl ⟨i, rfl⟩⟩)
+    (fun _ _ h => fP.strictMono h)
+  let incl : ↥U ↪o Jp := OrderEmbedding.subtype _
+  have hcard : #↥U = μ := by
+    refine le_antisymm ?_ (hI ▸ mk_le_of_injective slot.injective)
+    refine (mk_union_le _ _).trans ?_
+    have h1 : #(Set.range fP) ≤ μ := mk_range_le.trans hI.le
+    have h2 : #(tupleSupport z) ≤ μ := by
+      refine mk_iUnion_le_sum_mk.trans ?_
+      refine (sum_le_sum _ (fun _ => ℵ₀) fun a => (Set.finite_range _).lt_aleph0.le).trans ?_
+      rw [sum_const']
+      exact (mul_le_mul' hα.le hμinf).trans (mul_eq_self hμinf).le
+    exact (add_le_add h1 h2).trans (add_eq_self hμinf).le
+  haveI : Nonempty ↥U := ⟨slot (Classical.arbitrary I)⟩
+  haveI : Fact (Adm ↥U) := ⟨N.adm_mono I ↥U Fact.out slot (hcard.trans hI.symm)⟩
+  refine ⟨↥U, inferInstance, inferInstance, inferInstance, hcard, slot, incl,
+    fun a => ⟨(z a).label, fun k => ⟨(z a).pos k, hzU a k⟩, fun _ _ h => (z a).increasing h⟩,
+    fun i => rfl, fun a => SupportTerm.ext_of_label_eq rfl fun k => rfl⟩
 
 /-- **Local placements by saturation (`general_64_local`)**: a bounded prescription `d` over `f p`, witnessed
 in an object `B` reached by an arrow from `X`, is realized over `p` in `X` itself (Definition 5.2(3)
