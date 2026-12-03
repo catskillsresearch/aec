@@ -1656,10 +1656,10 @@
   }
  },
  "general_615_realize_in_substrip": {
-  "score": 92,
-  "tier": "T5",
-  "tierName": "major",
-  "reason": "Re-derive Lemma 6.14 colored supports, testing (6.6) and saturation for an abstract working scheme from IsSaturated, FiniteSupport and PresentationData.natural; the single proof (~900 lines) uses SingleModelData and LiftsTuple internals.",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembly of general_lemma_6_5 and general_615_shift_to_substrip by diagram_trans (filled).",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -1684,6 +1684,90 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "Union of the stage lifts into one vertexwise strong map with edge commutation and the exhaustion criterion on all bounded lists; new edge-naturality part has no single-scheme analog.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_proposition_6_3": {
+  "score": 92,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Placed tester of Prop 4.8 re-derived for an abstract scheme from FiniteSupport, natural diagrams and diagram_iso.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_tail_closed_under": {
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Tower of members of T above g-values, supremum in T and in closureTail P T (re-run of infra_78_closedTowerT_sup_mem with g added to the step).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_6_4": {
+  "score": 92,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Profiles, inert continuations and the sigma-plus obstruction (Prop 4.9) for an abstract scheme with natural term diagrams.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_lemma_6_5": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Apply 6.4 with coherent host-B prescriptions (hcoh by reflexivity/restrict) and upgrade chi-bounded agreement to all bounded lists by the testing bound.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_theorem_6_6": {
+  "score": 92,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "omega-tower amalgamation of Theorem 4.11(2) for an abstract scheme, with the saturation and union clauses of Def 5.2.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_saturated_in_object": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Pull the realization back from the IsSaturated extension Z into X (needs homogeneity/categoricity of level objects), or a strengthened clause.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_shift_to_substrip": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Natural-diagram bookkeeping for terms over S u V and the moved list q' with the side-of-V color; closure bounds.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

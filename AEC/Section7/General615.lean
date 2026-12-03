@@ -102,15 +102,259 @@ def PresentationData.Lifts (G : PresentationData W fs μ hμ) {I Jt : Type u}
       (Sum.elim (fun i => occMap f (c i)) d)
       (Sum.elim (fun i => G.pushOcc slot hI hJt (c i)) z)
 
-/-- **Step 1 of Proposition 6.15 for `G` (`general_615_realize_in_substrip`).** Paper: Prop 6.15, "every
-same-level extension of A embeds into A⁺ over A", proof by saturation of `G(S ∪ V)`, a level object
-"because |V| = µ". At a closed level `µ`, `G(I) ≤ G(Jt)` with an arbitrary substrip `Vs ⊆ Jt` of size
-`µ` convex-adjacent to `I` (every position of `I` lies on one side of all of `Vs`), and a same-level
-extension `f : G(I) → B`, every bounded tuple `d` of `B` is realized in `G(Jt)` over `G(I)`. -/
+/-! ## The Section 6 calculus for a working scheme, as used by Proposition 6.15
+
+The paper states Section 6 for a general scheme: "Throughout this Section, C is a scheme satisfying
+the working package of Definition 5.2. Its fixed presentation is denoted by F, and b is an infinite
+cardinal bounding the set of labels and the finite amount of structural data in the scheme ... A level
+is an eligible strong limit cardinal of countable cofinality." In Lean Propositions 6.3, Lemmas 6.4, 6.5
+and Theorem 6.6 exist only for `OrderPresentation K` / `ClosedLevel` (the docstrings of
+`AEC/Section6/Results.lean` say "The scheme-level form is deferred"); Lemma 6.14 is pure order theory
+(`lemma_6_14`). The `general_*` statements below are the scheme-level forms, for the presentation
+`G = W.template` and arrows of `W`. -/
+
+/-- An order is padded when it has a well-ordered subset of its own cardinality (aec.tex 3345: "Padding
+means that the order has a well-ordered subset of its own cardinality"; Lemma 5.4). Every well-order
+is padded. -/
+def Padded (J : Type u) [LinearOrder J] : Prop :=
+  ∃ S : Set J, #S = #J ∧ WellFoundedLT ↥S
+
+/-- The two lists `z` in `G(J)` and `z'` in `G(J')` have the same diagram over every bounded list of
+`G(I)` (moved along `slot`, `slot'`). -/
+def PresentationData.Same (G : PresentationData W fs μ hμ) {I J J' : Type u}
+    [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J] [LinearOrder J'] [Nonempty J']
+    (slot : I ↪o J) (slot' : I ↪o J') (hI : #I = μ) (hJ : #J = μ) (hJ' : #J' = μ)
+    {α : Type u} (z : α → Occurrence K S (W.asSystem hμ (G.pres J hJ)))
+    (z' : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) : Prop :=
+  ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β < μ →
+    W.DiagramEq (X := G.pres J hJ) (Y := G.pres J' hJ')
+      (Sum.elim (fun i => G.pushOcc slot hI hJ (c i)) z)
+      (Sum.elim (fun i => G.pushOcc slot' hI hJ' (c i)) z')
+
+variable (W) (fs) in
+/-- **Proposition 6.3 as a property of a bound `g`** (uniform testing). "Two placed comparison types of
+tuples of length at most `σ` over that layout are equal if and only if they agree on parameter queries of
+size at most `g(σ)`. The bound is independent of the eligible level." For the layout `G`, over a padded
+`G(I)`, the comparison of `d` over `A = G(I)` in an extension `f : A → B` is its family of diagrams over
+bounded lists of `A`; `g σ < μ` is the closure of the level under the bound. -/
+def TestingBound {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u}) :
+    Prop :=
+  Monotone g ∧ (∀ σ, σ ≤ g σ) ∧
+  ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible), μ ∈ C.tail → ℵ₀ < μ → (∀ v, #(fs.Lab v) < μ) →
+    ∀ (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ),
+      Padded I → ∀ {B₀ B₁ : W.Object μ hμ}
+        (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
+        (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁)),
+        W.permitted (X := G.pres I hI) (Y := B₀) f₀ → W.permitted (X := G.pres I hI) (Y := B₁) f₁ →
+        ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → g σ < μ → ∀ {α : Type u}, #α ≤ σ →
+          ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀))
+            (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
+            (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β < μ →
+              W.DiagramEq (X := B₀) (Y := B₁)
+                (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)) ↔
+            (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β ≤ g σ →
+              W.DiagramEq (X := B₀) (Y := B₁)
+                (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁))
+
+/-- **Proposition 6.3 for a scheme (`general_proposition_6_3`).** Paper (aec.tex 2610): "For each fixed
+natural layout there is a monotone cardinal function g(σ) with the following property. Two placed
+comparison types of tuples of length at most σ over that layout are equal if and only if they agree on
+parameter queries of size at most g(σ). The bound is independent of the eligible level. The extra tuple
+supports may lie in a non-well-ordered extension of the layout." Here the layout is the template `G`
+with its fixed labels `fs`. -/
+theorem general_proposition_6_3 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (fs : W.template.FiniteSupport) :
+    ∃ g : Cardinal.{u} → Cardinal.{u}, TestingBound W fs C g := by
+  sorry
+
+/-- **Closure under a bound (`general_tail_closed_under`).** Convention 5.3 (aec.tex 2132): "For a fixed
+definable bound function, choose successive members of T beyond all its values on the ordinals below the
+previous member, and take their countable supremum. This gives arbitrarily large members of T strictly
+closed under that bound. The intersection with the bound-closure class is still closed under strictly
+increasing countable suprema." The paper's "closed under the bounds below with that cardinal included in
+their fixed input data" (Prop 6.15): a sub-tail of the closure tail `C.tail` of levels above `ℵ₀` closed under
+`g` (the testing function of Proposition 6.3). -/
+theorem general_tail_closed_under {T5 : Set Cardinal.{u}} (hT5 : EligibleSubclass W.eligible T5)
+    (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u}) :
+    ∃ T, Tail W.eligible T ∧ T ⊆ C.tail ∧
+      ∀ μ ∈ T, ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ := by
+  sorry
+
+/-- **Lemma 6.4 for a scheme (`general_lemma_6_4`).** Paper (aec.tex 2625): "Let P be any chosen
+parameter set in a well-ordered presentation, with one fixed term representation for each parameter. Let
+v have length at most σ, and let χ > b + σ, χ^σ = χ. Suppose that coherent diagrams for (v, X) are
+prescribed for every X ⊆ P of size at most χ, and that each individual prescription has a placement. At a
+sufficiently closed eligible level containing the data, one order enlargement realizes all these
+prescriptions simultaneously. ... For a padded order that need not be well-ordered, it suffices instead to
+have locally possible coherent prescriptions on every bounded subset and closure under the profile-count
+growth used in the proof." A prescription for the parameter list `p` is a tuple `d p` in a host object
+`host p` over `G(I)` (the "locally possible" diagram: it is witnessed there); coherence is equality of the
+diagrams along sublists. The enlargement is `slot : I ↪o J*`. -/
+theorem general_lemma_6_4 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
+    (hpad : Padded I) (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
+    (hpow : χ ^ σ = χ) (hb : ∀ v, #(fs.Lab v) < χ) {α : Type u} (hα : #α ≤ σ)
+    (host : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ (G.pres I hI))) →
+      W.Object μ hμ)
+    (f : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
+      SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ (host hβ p)))
+    (hf : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
+      W.permitted (X := G.pres I hI) (Y := host hβ p) (f hβ p))
+    (d : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
+      α → Occurrence K S (W.asSystem hμ (host hβ p)))
+    (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
+      (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))) (ι : β' → β),
+      W.DiagramEq (X := host hβ p) (Y := host hβ' (fun b => p (ι b)))
+        (fun i => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)) (Sum.map id ι i))
+        (Sum.elim (d hβ' (fun b => p (ι b)))
+          (fun b => occMap (f hβ' (fun b => p (ι b))) (p (ι b))))) :
+    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (hJ' : #J' = μ) (slot : I ↪o J')
+      (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))),
+      ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (G.pres I hI))),
+        W.DiagramEq (X := host hβ p) (Y := G.pres J' hJ')
+          (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
+          (Sum.elim z (fun b => G.pushOcc slot hI hJ' (p b))) := by
+  sorry
+
+/-- **Lemma 6.5 for a scheme (`general_lemma_6_5`), existence of the placed comparison.** Paper
+(aec.tex 2634): "Suppose A → N is an arrow between same-level objects and v is a bounded tuple in N. Its
+diagrams over bounded subsets of A have a placed comparison over a well-ordered presentation of A. This
+comparison is unique as a diagram over all of A. Two such actual tuples have equal comparisons if and
+only if their diagrams agree over queries in A of size at most g(|v| + ℵ₀). The conclusion also holds over
+any natural parameter layout for which the same coherent local diagrams are given." Existence: a bounded
+tuple `d` of a same-level extension `f : G(I) → B` is realized, with the same diagrams over every bounded
+list of `G(I)`, by a tuple `z*` of `G(J*)` for an order enlargement `J*` of `I` (`G.Lifts`). Uniqueness
+and the testing clause are `TestingBound`. Proof: Lemma 6.4 with the host `B` for every parameter list
+(coherence is trivial), at `χ` above `g σ`, then Proposition 6.3 for all bounded lists. -/
+theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
+    (hpad : Padded I) {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
+    (hf : W.permitted (X := G.pres I hI) (Y := B) f)
+    {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) {α : Type u} (hα : #α ≤ σ)
+    (d : α → Occurrence K S (W.asSystem hμ B)) :
+    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (hJ' : #J' = μ) (slot : I ↪o J')
+      (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))), G.Lifts slot hI hJ' f d z := by
+  sorry
+
+/-- **Theorem 6.6 for a scheme (`general_theorem_6_6`).** Paper (aec.tex 2643): "At sufficiently closed
+levels, C has amalgamation. If A → B₀, B₁ are arrows and v_i are equally indexed bounded tuples in B_i,
+then an amalgam over A identifying v₀ and v₁ exists if and only if their diagrams agree on all parameter
+queries in A of size at most g(|v_i| + ℵ₀)." Here `A = G(I)`, padded; the amalgam is an object `Z` with
+permitted arrows from `B₀`, `B₁`, commuting over `A`. -/
+theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (G : PresentationData W fs μ hμ) {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
+    (hpad : Padded I) {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := G.pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := G.pres I hI) (Y := B₁) f₁) :
+    (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+        (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+        W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+        ∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
+    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → σ < μ → ∀ {α : Type u}, #α ≤ σ →
+      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
+        (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+            (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+            W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+            (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
+            ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) ↔
+        ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β ≤ g σ →
+          W.DiagramEq (X := B₀) (Y := B₁)
+            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁) := by
+  sorry
+
+/-- **Lemma 6.14 step (`general_615_supports`).** Paper, Lemma 12.6 proof: "Let T* be the chosen supporting
+positions of z* in J*." "Assume also that these labels represent every element of G(J)" (Prop 6.15), i.e.
+`fs.realize_surjective`: every bounded tuple of `G(J')` is a list of terms with at most
+`max(#α, ℵ₀)` supporting positions. -/
+theorem general_615_supports (G : PresentationData W fs μ hμ) {J' : Type u} [LinearOrder J']
+    [Nonempty J'] (hJ' : #J' = μ) {α : Type u}
+    (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) :
+    ∃ (T : Set J') (t : ∀ i, SupportTerm (fs.Lab (z i).1) (fs.arity (z i).1) J'),
+      #T ≤ max #α ℵ₀ ∧ (∀ i a, (t i).pos a ∈ T) ∧
+      ∀ i, G.e J' hJ' (z i).1 (fs.realize (z i).1 (t i)) = (z i).2 := by
+  classical
+  have hsurj := fun i => fs.realize_surjective (I := J') (z i).1
+    ((G.e J' hJ' (z i).1).symm (z i).2)
+  choose t ht using hsurj
+  refine ⟨Set.range (fun p : (Σ i, Fin (fs.arity (z i).1 (t i).label)) => (t p.1).pos p.2), t,
+    ?_, fun i a => ⟨⟨i, a⟩, rfl⟩, fun i => by rw [ht i]; simp⟩
+  refine mk_range_le.trans ?_
+  have hinj : Function.Injective
+      (fun p : (Σ i, Fin (fs.arity (z i).1 (t i).label)) => ((p.1, ULift.up p.2.val) : α × ULift.{u} ℕ)) := by
+    rintro ⟨i, a⟩ ⟨j, b⟩ h
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨rfl, hab⟩ := h
+    have : a = b := Fin.ext (congrArg ULift.down hab)
+    subst this
+    rfl
+  refine (mk_le_of_injective hinj).trans ?_
+  rw [mk_prod, lift_id, lift_id, mk_uLift, mk_nat, lift_aleph0]
+  exact (mul_le_max _ _).trans (by simp)
+
+/-- **Saturation in the object (`general_615_saturated_in_object`).** Paper, Lemma 12.6 proof: "The
+subpresentation E(S ∪ V) is a strong submodel of E(J) and has cardinality µ. The complete list of elements
+generated by S is bounded, since the number of labels and |S| are below µ. Saturation for bounded
+K-diagrams in E(S ∪ V) therefore realizes the joint diagram of z* with this entire list, producing z."
+Def 5.2(3): "A possible joint diagram of bounded length extending the diagram of an actual bounded list is
+realized over that list at its level." `IsSaturated W` realizes the diagram in an *extension* `Z` of `X`;
+Lemma 12.6 realizes it *in* `E(S ∪ V)`. **Open question for the user:** whether Definition 5.2(3) means
+realization inside the object `X` (a strengthening of `IsSaturated`) or in an extension; the statement here
+is the in-object reading, as used by the paper's proof. -/
+theorem general_615_saturated_in_object (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) {ν : Cardinal.{u}} {hν : ν ∈ W.eligible}
+    (X : W.Object μ hμ) (Y : W.Object ν hν) {α β : Type u}
+    (xs : α → Occurrence K S (W.asSystem hμ X)) (base : α → Occurrence K S (W.asSystem hν Y))
+    (ext : α ⊕ β → Occurrence K S (W.asSystem hν Y)) (hα : #α < μ) (hβ : #β < μ)
+    (hext : ∀ i, ext (Sum.inl i) = base i) (hdiag : W.DiagramEq (X := X) (Y := Y) xs base) :
+    ∃ zs : α ⊕ β → Occurrence K S (W.asSystem hμ X),
+      (∀ i, zs (Sum.inl i) = xs i) ∧ W.DiagramEq (X := X) (Y := Y) zs ext := by
+  sorry
+
+/-- **Step 1b (`general_615_shift_to_substrip`): the analog of Lemma 12.6.** Paper, Lemma 12.6: "Suppose a
+bounded tuple z* in a presentation E(J*), where J ⊆ J*, has a placed comparison over B. Then a tuple z of
+E(J) has the same comparison over every bounded list from B." Proof, sentence by sentence: "Shrink J* to J
+together with supports for z*" (`general_615_supports`); "Choose a bounded test cardinal χ < µ at least the
+tuple length and the testing bound" (`TestingBound`); "By Lemma 6.14, there is a bounded S ⊆ J ∖ V
+containing the supports ... one can move Q to a list in S, preserving all order comparisons and equalities
+relative to R and T*, as well as its side of V" (`lemma_6_14`, color = side of `Vs`); "Saturation for bounded
+K-diagrams in E(S ∪ V) therefore realizes the joint diagram of z* with this entire list, producing z. The
+diagram on that parameter list is the same in both presentations by naturalness"
+(`general_615_saturated_in_object`, `PresentationData.natural`); "Naturality and the diagram chosen in
+E(S ∪ V) give D(z, q) = D(z, q') = D(z*, q') = D(z*, q)"; "Both tuples have placed comparisons over the
+original permitted layout, so its testing bound gives equality on every bounded test" (`TestingBound`).
+Here `Jt ⊇ slot(I)` carries the substrip `Vs` of size `µ` and `J*` is any enlargement of `I`. -/
+theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
+    {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ) (hpad : Padded I)
+    {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] (hJt : #Jt = μ) (slot : I ↪o Jt)
+    (Vs : Set Jt) (hVs : #Vs = μ)
+    (hside : ∀ i, (∀ a ∈ Vs, slot i < a) ∨ (∀ a ∈ Vs, a < slot i))
+    {J' : Type u} [LinearOrder J'] [Nonempty J'] (hJ' : #J' = μ) (slot' : I ↪o J')
+    {α : Type u} (hα : #α < μ) (z' : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) :
+    ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)),
+      G.Same slot' slot hI hJ' hJt z' z := by
+  sorry
+
+/-- **Step 1 of Proposition 6.15 for `G` (`general_615_realize_in_substrip`).** Assembly: the placed
+comparison `z*` of `d` in an enlargement `J*` (`general_lemma_6_5`) is moved into `G(Jt)`
+(`general_615_shift_to_substrip`), and the diagrams compose (`diagram_trans`). -/
 theorem general_615_realize_in_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (hμC : μ ∈ C.tail)
-    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ)
-    {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
+    {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ) (hpad : Padded I)
     {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] (hJt : #Jt = μ) (slot : I ↪o Jt)
     (Vs : Set Jt) (hVs : #Vs = μ)
     (hside : ∀ i, (∀ a ∈ Vs, slot i < a) ∨ (∀ a ∈ Vs, a < slot i))
@@ -119,7 +363,11 @@ theorem general_615_realize_in_substrip (hW : IsWorkingPackage W) {T5 : Set Card
     (hf : W.permitted (X := G.pres I hI) (Y := B) f)
     {α : Type u} (d : α → Occurrence K S (W.asSystem hμ B)) (hα : #α < μ) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)), G.Lifts slot hI hJt f d z := by
-  sorry
+  obtain ⟨J', _, _, hJ', slot', z', hz'⟩ := general_lemma_6_5 hW C hμC hμ0 hlab hg hclosed G hI hpad
+    f hf (σ := max #α ℵ₀) (le_max_right _ _) (max_lt hα hμ0) (le_max_left _ _) d
+  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab hg hclosed G hI hpad hJt slot Vs
+    hVs hside hJ' slot' hα z'
+  exact ⟨z, fun {β} c hc => W.diagram_trans _ _ _ _ _ _ (hz' c hc) (hz c hc)⟩
 
 section Tower
 
@@ -129,9 +377,10 @@ variable {Γ : Type u} [LinearOrder Γ] [Nonempty Γ] {J : Type u} [LinearOrder 
 `jl` into `G(X (n+1))` extends, along a bounded enlargement `jl' ∘ ι = jl`, to a lift into
 `G(X (n+2))` compatible with the stage inclusion (analog of `infra_615_tower_step`). -/
 theorem general_615_tower_step (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (hμC : μ ∈ C.tail)
-    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ)
-    (T : StripTower Γ J μ) {B : W.Object μ hμ}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
+    (hpad : Padded J) (T : StripTower Γ J μ) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))
     (hf : W.permitted (X := G.pres J T.card_base) (Y := B) f)
     {n : ℕ} {β β' : Type u} (hβ : #β < μ) (hβ' : #β' < μ)
@@ -151,9 +400,10 @@ vertices from the stage lifts of `general_615_tower_step`; it commutes with the 
 naturality of the diagrams of term lists (`pattern_edge`, `PresentationData.natural`), and it is permitted
 by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhaust`). -/
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (hμC : μ ∈ C.tail)
-    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ)
-    (T : StripTower Γ J μ) (hΓ : #Γ = μ) {B : W.Object μ hμ}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ)
+    (hpad : Padded J) (T : StripTower Γ J μ) (hΓ : #Γ = μ) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))
     (hf : W.permitted (X := G.pres J T.card_base) (Y := B) f) :
     ∃ g : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ (G.pres Γ hΓ)),

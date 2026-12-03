@@ -93,6 +93,23 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_615_saturated_in_object": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_615_shift_to_substrip": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_615_supports": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_615_tower_exhaust": [
    "propext",
    "sorryAx",
@@ -112,6 +129,18 @@
    "Quot.sound"
   ],
   "general_lemma_6_17": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_6_4": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_lemma_6_5": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -152,6 +181,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_proposition_6_3": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_proposition_7_3": [
    "propext",
    "sorryAx",
@@ -165,6 +200,18 @@
    "Quot.sound"
   ],
   "general_proposition_7_8": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_tail_closed_under": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_theorem_6_6": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -3829,7 +3876,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T01:04:42Z",
+ "generated": "2026-12-03T01:16:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3848,19 +3895,27 @@
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
   "general_615_realize_in_substrip": "theorem",
+  "general_615_saturated_in_object": "theorem",
+  "general_615_shift_to_substrip": "theorem",
+  "general_615_supports": "theorem",
   "general_615_tower_exhaust": "theorem",
   "general_615_tower_step": "theorem",
   "general_corollary_6_16": "theorem",
   "general_lemma_6_17": "theorem",
+  "general_lemma_6_4": "theorem",
+  "general_lemma_6_5": "theorem",
   "general_lemma_7_11": "theorem",
   "general_lemma_7_12": "theorem",
   "general_lemma_7_2": "theorem",
   "general_lemma_7_6": "theorem",
   "general_levelClosure": "theorem",
   "general_proposition_6_15": "theorem",
+  "general_proposition_6_3": "theorem",
   "general_proposition_7_3": "theorem",
   "general_proposition_7_5": "theorem",
   "general_proposition_7_8": "theorem",
+  "general_tail_closed_under": "theorem",
+  "general_theorem_6_6": "theorem",
   "general_theorem_7_13": "theorem",
   "general_theorem_7_9": "theorem",
   "infra_55_enumerate_added": "theorem",

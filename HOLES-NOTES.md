@@ -1392,3 +1392,54 @@ Corollary 6.16 needs that instance as a separate step (to do under `general_coro
 `SatisfiesExhaustion`) and the assembly `general_proposition_6_15` (T3, filled): the assembly uses the
 closure tail of `general_levelClosure`, the new `infra_615_stripTower_of_strip` (split out of
 `fid_615_arbitrary_strip`) and the exhaust step.
+
+## Cycle 105: decomposition of `general_615_realize_in_substrip` along the paper's proof
+
+**The paper has no proof text for Prop 6.15.** In aec.tex, after the statement (line 2761) comes Corollary 6.16
+directly. The argument the paper does write down for the same step is the proof of Lemma 12.6 (aec.tex 4820,
+"Realization using an unoccupied strip"), which the single-model Lean proof also follows. The decomposition
+below follows that proof sentence by sentence.
+
+**Section 6 preamble (aec.tex 2552).** "Throughout this Section, C is a scheme satisfying the working package
+of Definition 5.2. Its fixed presentation is denoted by F, and b is an infinite cardinal bounding the set of
+labels and the finite amount of structural data in the scheme. ... A level is an eligible strong limit
+cardinal of countable cofinality." So Lemma 6.1, Prop 6.3, Lemmas 6.4, 6.5 and Thm 6.6 are stated for a scheme.
+In Lean 6.3-6.6 exist only for `OrderPresentation`/`ClosedLevel` ("The scheme-level form is deferred",
+`Section6/Results.lean`); `lemma_6_1` has extra hypotheses; `lemma_6_14` is pure order theory (general).
+
+**Open problem 1: B's elements are not terms of G(Jt).** The paper's answer is placed comparisons.
+Lemma 6.5: "Suppose A → N is an arrow between same-level objects and v is a bounded tuple in N. Its diagrams
+over bounded subsets of A have a placed comparison over a well-ordered presentation of A. This comparison is
+unique as a diagram over all of A." and Lemma 6.4: "one order enlargement realizes all these prescriptions
+simultaneously ... For a padded order that need not be well-ordered, it suffices instead to have locally
+possible coherent prescriptions on every bounded subset". So `d ∈ B` is first realized by terms `z*` of `G(J*)`
+for an enlargement `J*` of `I` (`general_lemma_6_5`, from `general_lemma_6_4` and `general_proposition_6_3`);
+only then does Lemma 12.6's argument move `z*` into the substrip (`general_615_shift_to_substrip`).
+
+**Open problem 2: relating W-objects to presentations.** Def 5.2(2): "Its elements are represented by labels
+applied to finite increasing lists from I ... Every object at a level is isomorphic to a well-ordered
+presentation." and Prop 6.15: "Assume also that these labels represent every element of G(J)" (= `fs.realize_surjective`,
+used by `general_615_supports`). Lemma 6.5 relates a tuple of an arbitrary object to `G` through the placed
+comparison above, not through an isomorphism of `B` with a presentation.
+
+**Lemma 12.6 proof, mapped to nodes.** "Let T* be the chosen supporting positions of z* in J*"
+(`general_615_supports`, done); "Choose a bounded test cardinal χ < µ at least the tuple length and the
+testing bound" (`TestingBound`); "By Lemma 6.14, there is a bounded S ⊆ J ∖ V ... moving Q to a list in S,
+preserving all order comparisons and equalities relative to R and T*, as well as its side of V" (`lemma_6_14`,
+colour = side of `Vs`); "Saturation for bounded K-diagrams in E(S ∪ V) therefore realizes the joint diagram
+of z* with this entire list" (`general_615_saturated_in_object`); "Naturality and the diagram chosen in
+E(S ∪ V) give D(z,q) = D(z,q') = D(z*,q') = D(z*,q)" (`PresentationData.natural`, in
+`general_615_shift_to_substrip`); "its testing bound gives equality on every bounded test"
+(`general_proposition_6_3`).
+
+**Fidelity points found.** (1) `IsSaturated W` realizes a diagram in an extension `Z` of `X`; Lemma 12.6's
+proof uses saturation of `E(S ∪ V)` itself. Def 5.2(3) says "realized over that list at its level"; it does not
+say whether the realization lies in `X` itself. `general_615_saturated_in_object` states the in-object
+reading; whether Def 5.2(3) means it is a question for the author. (2) Lemmas 6.4/6.5 need `J` padded; the paper's
+Prop 6.15 speaks of "the order enlargements and padded orders used", so `general_proposition_6_15` now has
+`Padded J`. (3) "closed under the bounds below" is `general_tail_closed_under` (Convention 5.3, aec.tex 2132).
+
+**Replaced.** The Cycle 104 stub `general_615_realize_in_substrip` (one big T5 step) is now an assembly
+(`general_lemma_6_5` + `general_615_shift_to_substrip`, filled). `general_615_tower_step` now cites
+`general_theorem_6_6`. `TestingBound`, `hclosed` (levels closed under `g`) and `Padded` are new hypotheses
+of the step statements; each is the paper's own ("closed under the bounds", "padded orders used").

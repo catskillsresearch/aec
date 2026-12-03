@@ -95,7 +95,7 @@ size `µ` with countably many disjoint convex substrips, each of size `µ`, and 
 hypotheses are `General.PresentationData W fs µ` (`G`); the extension is `f : A → B` permitted, and the
 embedding `g : B → A⁺` is permitted with `g ∘ f = G(emb)` (through the identifications `G.e`). Definition 5.2(2)
 supplies these hypotheses only for well-orders (for `G = F` and padded orders by Lemma 5.4); the Lean
-`IsWorkingPackage` does not, so they are carried as `G`. Proof: the `ω`-tower `infra_615_stripTower_of_strip` and
+`IsWorkingPackage` does not, so they are carried as `G`. `J` is padded ("the order enlargements and padded orders used"; aec.tex 3345: "Padding means that the order has a well-ordered subset of its own cardinality"), as Lemmas 6.4 and 6.5 require. Proof: the `ω`-tower `infra_615_stripTower_of_strip` and
 `general_615_tower_exhaust` (steps `general_615_realize_in_substrip`, `general_615_tower_step`). -/
 theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     (hW : IsWorkingPackage W)
@@ -105,7 +105,7 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T), (∀ v, #(fs.Lab v) < μ) →
         ∀ (G : General.PresentationData W fs μ (Tail.mem hT hμ))
-          (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ)
+          (J : Type u) [LinearOrder J] [Nonempty J] (hJ : #J = μ) (hpad : General.Padded J)
           (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (hJplus : #Jplus = μ)
           (emb : J ↪o Jplus) (strip : Set Jplus) (V : ℕ → Set Jplus),
           IsConvexRegion strip → #strip = μ →
@@ -122,11 +122,15 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
               ∀ v x, g.onVertex v (f.onVertex v (G.e J hJ v x)) =
                 G.e Jplus hJplus v ((W.template.onOrder emb).onVertex v x) := by
   obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
-  refine ⟨C.tail, ⟨fun μ hμ => hT5.1 hμ.1, C.tail_unbounded⟩, fun μ hμ => hμ.1, ?_⟩
-  intro μ hμ hlab G J _ _ hJ Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj B f hf
-  obtain ⟨T, hT⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd hcover hdisj
-  subst hT
-  exact General.general_615_tower_exhaust hW C hμ hlab G T hJplus f hf
+  obtain ⟨g, hg⟩ := General.general_proposition_6_3 hW C fs
+  obtain ⟨T, hT, hTC, hTg⟩ := General.general_tail_closed_under hT5 C g
+  refine ⟨T, hT, fun μ hμ => (hTC hμ).1, ?_⟩
+  intro μ hμ hlab G J _ _ hJ hpad Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj B f hf
+  obtain ⟨Tw, hTw⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV hVd
+    hcover hdisj
+  subst hTw
+  exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab hg (hTg μ hμ).2 G hpad Tw
+    hJplus f hf
 
 /-- **General-scheme port (`fid_67_general_package`).** **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
 `A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the
