@@ -1552,3 +1552,24 @@ padded L with naturality across levels (Lemma 5.4, 2152: padded presentations; i
 Reusable from Section4/PlacedTesting.lean unchanged with lab := Σ v, fs.Lab v: FrozenData, Layout, exists_embedding,
 exists_frozenData (order-theoretic). The E/D-specific parts to port: AgreeOn, badVector, exists_frozenBound (Lemma 4.7),
 exists_small_disagreement_of_frozen, exists_placedTester.
+
+## Cycle 109 — Prop 6.15 restated for one presentation G natural across levels; 6.3 for any such G
+Decision (owner, Dec 2): G is a single presentation across eligible levels, natural in the sense of Def 5.2(3).
+- 2761: "In addition to its fixed template F, one may use a presentation G with the following properties: it has a
+  fixed set of finite-support labels; every presentation G(J) used below, for an order of size µ, is an object of C at
+  level µ; order embeddings give C-arrows; and the diagrams of its term lists are natural, including in the order
+  enlargements and padded orders used. ... In particular this applies to G = F and to well-ordered presentations."
+- 4818: "A permitted parameter layout means either a natural layout covered by Proposition 6.3 or a rationally tiled
+  designated-part layout covered by Lemma 12.5. ... A testing bound for a permitted layout will always mean the bound
+  supplied by the corresponding one of these two results."
+- 2606: "For each fixed natural layout there is a monotone cardinal function g(σ) with the following property. Two
+  placed comparison types of tuples of length at most σ over that layout are equal if and only if they agree on
+  parameter queries of size at most g(σ). The bound is independent of the eligible level."
+- 2387 (Def 5.2(3)): "On term lists diagrams are natural: they depend only on labels and the order and equality pattern
+  of all positions used, including in comparisons between eligible levels."
+- Test cardinal paragraph after 6.3: "For a different fixed natural layout, use its testing function in the same formula."
+Lean: `General.NaturalPresentation W fs Adm` (pres/e/e_edge at every eligible level, arrows and naturality between
+levels μ, ν); `atLevel` restricts to `PresentationData`. `TestingBound` became `TestingBoundAt C g G` (one level's G);
+`general_proposition_6_3 : ∀ N, ∃ g, ∀ hμ, TestingBoundAt C g (N.atLevel hμ)`; `general_proposition_6_15` takes
+`G : NaturalPresentation` before `∃ T` (T closed under G's g); `general_presentationData_F : ∃ fs,
+Nonempty (NaturalPresentation W fs IsPadded)` (Lemma 5.4 across levels).

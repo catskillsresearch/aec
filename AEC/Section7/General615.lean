@@ -78,6 +78,57 @@ structure PresentationData (W : WorkingScheme K S) (fs : W.template.FiniteSuppor
         ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
           ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩)⟩)
 
+/-- **A single presentation `G` across the eligible levels** (Proposition 6.15 with Definition 5.2(3)).
+Paper, Proposition 6.15 (aec.tex 2761): "one may use a presentation G with the following properties: it has a
+fixed set of finite-support labels; every presentation G(J) used below, for an order of size µ, is an object of
+C at level µ; order embeddings give C-arrows; and the diagrams of its term lists are natural". Definition 5.2(3)
+(aec.tex 2387): "On term lists diagrams are natural: they depend only on labels and the order and equality
+pattern of all positions used, including in comparisons between eligible levels." A permitted layout is "a
+natural layout covered by Proposition 6.3" (aec.tex 4818), and Proposition 6.3's bound "is independent of the
+eligible level" (aec.tex 2606), so `G` is one presentation at every eligible level, with arrows and naturality
+also between levels, exactly as `F` in `HasTermPresentations`. `atLevel` is its restriction to one level. -/
+structure NaturalPresentation (W : WorkingScheme K S) (fs : W.template.FiniteSupport)
+    (Adm : ∀ (J : Type u) [LinearOrder J], Prop) where
+  adm_mono : ∀ (I J : Type u) [LinearOrder I] [LinearOrder J], Adm I → (I ↪o J) → #J = #I → Adm J
+  pres : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
+    [Fact (Adm I)], #I = μ → W.Object μ hμ
+  e : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
+    [Fact (Adm I)] (hI : #I = μ) (v : S.Vertex),
+    ((W.template.present I).obj v).carrier ≃[K.τ] ((W.asSystem hμ (pres hμ I hI)).obj v).carrier
+  e_edge : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
+    [Fact (Adm I)] (hI : #I = μ) {i j : S.Vertex}
+    (h : S.specified i j) (x : ((W.template.present I).obj i).carrier),
+    (W.asSystem hμ (pres hμ I hI)).edge h (e hμ I hI i x) =
+      e hμ I hI j ((W.template.present I).edge h x)
+  arrow : ∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    (I J : Type u) [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
+    [Fact (Adm I)] [Fact (Adm J)] (f : I ↪o J) (hI : #I = μ) (hJ : #J = ν),
+    ∃ arr : SystemArrow K S (W.asSystem hμ (pres hμ I hI)) (W.asSystem hν (pres hν J hJ)),
+      W.permitted (X := pres hμ I hI) (Y := pres hν J hJ) arr ∧
+      ∀ v x, arr.onVertex v (e hμ I hI v x) = e hν J hJ v ((W.template.onOrder f).onVertex v x)
+  natural : ∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    (J J' : Type u) [LinearOrder J] [LinearOrder J'] [Nonempty J] [Nonempty J']
+    [Fact (Adm J)] [Fact (Adm J')] (hJ : #J = μ) (hJ' : #J' = ν) {α : Type u} (_hαμ : #α < μ)
+    (_hαν : #α < ν) (v : α → S.Vertex)
+    (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) J) (U : Set J)
+    (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J'),
+    W.DiagramEq (X := pres hμ J hJ) (Y := pres hν J' hJ')
+      (fun i => ⟨v i, e hμ J hJ (v i) (fs.realize (v i) (t i))⟩)
+      (fun i => ⟨v i, e hν J' hJ' (v i) (fs.realize (v i)
+        ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
+          ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩)⟩)
+
+/-- The restriction of a cross-level natural presentation to one eligible level. -/
+def NaturalPresentation.atLevel {W : WorkingScheme K S} {fs : W.template.FiniteSupport}
+    {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (N : NaturalPresentation W fs Adm)
+    {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) : PresentationData W fs μ hμ Adm where
+  adm_mono := N.adm_mono
+  pres I _ _ _ hI := N.pres hμ I hI
+  e I _ _ _ hI v := N.e hμ I hI v
+  e_edge I _ _ _ hI _ _ h x := N.e_edge hμ I hI h x
+  arrow I J _ _ _ _ _ _ f hI hJ := N.arrow hμ hμ I J f hI hJ
+  natural J J' _ _ _ _ _ _ hJ hJ' _ hα v t U hU ρ := N.natural hμ hμ J J' hJ hJ' hα hα v t U hU ρ
+
 variable {W : WorkingScheme K S} {fs : W.template.FiniteSupport} {μ : Cardinal.{u}}
   {hμ : μ ∈ W.eligible} {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
 
@@ -136,11 +187,11 @@ tuples of length at most `σ` over that layout are equal if and only if they agr
 size at most `g(σ)`. The bound is independent of the eligible level." For the layout `G`, over a padded
 `G(I)`, the comparison of `d` over `A = G(I)` in an extension `f : A → B` is its family of diagrams over
 bounded lists of `A`; `g σ < μ` is the closure of the level under the bound. -/
-def TestingBound {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u}) :
-    Prop :=
+def TestingBoundAt {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u})
+    (G : PresentationData W fs μ hμ Adm) : Prop :=
   Monotone g ∧ (∀ σ, σ ≤ g σ) ∧
-  ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible), μ ∈ C.tail → ℵ₀ < μ → (∀ v, #(fs.Lab v) < μ) →
-    ∀ {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ),
+  (μ ∈ C.tail → ℵ₀ < μ → (∀ v, #(fs.Lab v) < μ) →
+    ∀ {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ),
       ∀ {B₀ B₁ : W.Object μ hμ}
         (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
         (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁)),
@@ -153,17 +204,22 @@ def TestingBound {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (g : Cardinal.{
                 (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)) ↔
             (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ (G.pres I hI))), #β ≤ g σ →
               W.DiagramEq (X := B₀) (Y := B₁)
-                (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁))
+                (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)))
 
 /-- **Proposition 6.3 for a scheme (`general_proposition_6_3`).** Paper (aec.tex 2610): "For each fixed
 natural layout there is a monotone cardinal function g(σ) with the following property. Two placed
 comparison types of tuples of length at most σ over that layout are equal if and only if they agree on
 parameter queries of size at most g(σ). The bound is independent of the eligible level. The extra tuple
 supports may lie in a non-well-ordered extension of the layout." Here the layout is the template `G`
-with its fixed labels `fs`. -/
+with its fixed labels `fs`, a single presentation natural across the eligible levels
+(`NaturalPresentation`, Definition 5.2(3)); the same `g` serves every level. It applies to `F` and to the
+presentation `G` of Proposition 6.15 ("A testing bound for a permitted layout will always mean the bound
+supplied by the corresponding one of these two results", aec.tex 4818). -/
 theorem general_proposition_6_3 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (fs : W.template.FiniteSupport) :
-    ∃ g : Cardinal.{u} → Cardinal.{u}, TestingBound W fs C g := by
+    (C : LevelClosure W T5) (fs : W.template.FiniteSupport)
+    {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (N : NaturalPresentation W fs Adm) :
+    ∃ g : Cardinal.{u} → Cardinal.{u}, ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible),
+      TestingBoundAt W fs C g (N.atLevel hμ) := by
   sorry
 
 /-- **Closure under a bound (`general_tail_closed_under`).** Convention 5.3 (aec.tex 2132): "For a fixed
@@ -258,9 +314,9 @@ and the testing clause are `TestingBound`. Proof: Lemma 6.4 with the host `B` fo
 (coherence is trivial), at `χ` above `g σ`, then Proposition 6.3 for all bounded lists. -/
 theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
-    (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    (G : PresentationData W fs μ hμ Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
  {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
     (hf : W.permitted (X := G.pres I hI) (Y := B) f)
@@ -298,7 +354,7 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
       exact W.diagram_refl B _)
   obtain ⟨arr, harr, hspec⟩ := G.arrow I J' slot hI hJ'
   refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot, z, fun {β} c hc => ?_⟩
-  have key := (hg.2.2 hμ hμC hμ0 hlab G hI f arr hf harr hσ (hclosed σ hσ hσμ) hα d z).mpr
+  have key := (hg.2.2 hμC hμ0 hlab hI f arr hf harr hσ (hclosed σ hσ hσμ) hα d z).mpr
     (fun {β} c hcβ => (diagEq_sumComm _ _ _ _).mp (by
       have := hz (le_trans hcβ (hglam.trans hlamχ.le)) c
       have e1 : (fun b => G.pushOcc slot hI hJ' (c b)) = fun b => occMap arr (c b) :=
@@ -317,9 +373,9 @@ queries in A of size at most g(|v_i| + ℵ₀)." Here `A = G(I)`, padded; the am
 permitted arrows from `B₀`, `B₁`, commuting over `A`. -/
 theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
-    (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    (G : PresentationData W fs μ hμ Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G)
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
  {B₀ B₁ : W.Object μ hμ}
     (f₀ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₀))
     (f₁ : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B₁))
@@ -930,8 +986,8 @@ original permitted layout, so its testing bound gives equality on every bounded 
 Here `Jt ⊇ slot(I)` carries the substrip `Vs` of size `µ` and `J*` is any enlargement of `I`. -/
 theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    (G : PresentationData W fs μ hμ Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
     {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
     {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (hJt : #Jt = μ) (slot : I ↪o Jt)
     (Vs : Set Jt) (hVs : #Vs = μ) (hVadm : Adm ↥Vs)
@@ -964,7 +1020,7 @@ theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardin
   refine ⟨z, fun {β} c hc => ?_⟩
   have hcomp : slot'.trans ι2 = slot.trans ι := by
     ext i; exact (hagree i).symm
-  have key := (hg.2.2 hμ hμC hμ0 hlab G hI arr' arr harr' harr hσ hgσ (le_max_left _ _) z' z).mpr
+  have key := (hg.2.2 hμC hμ0 hlab hI arr' arr harr' harr hσ hgσ (le_max_left _ _) z' z).mpr
     (fun {β} c hcβ => by
       have hsum : #(β ⊕ α) < μ := by
         rw [mk_sum, lift_id, lift_id]
@@ -1002,8 +1058,8 @@ comparison `z*` of `d` in an enlargement `J*` (`general_lemma_6_5`) is moved int
 (`general_615_shift_to_substrip`), and the diagrams compose (`diagram_trans`). -/
 theorem general_615_realize_in_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
-    (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
     {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
     {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (hJt : #Jt = μ) (slot : I ↪o Jt)
     (Vs : Set Jt) (hVs : #Vs = μ) (hVadm : Adm ↥Vs)
@@ -1013,9 +1069,9 @@ theorem general_615_realize_in_substrip (hW : IsWorkingPackage W) {T5 : Set Card
     (hf : W.permitted (X := G.pres I hI) (Y := B) f)
     {α : Type u} (d : α → Occurrence K S (W.asSystem hμ B)) (hα : #α < μ) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)), G.Lifts slot hI hJt f d z := by
-  obtain ⟨J', _, _, _, hJ', slot', z', hz'⟩ := general_lemma_6_5 hW C hμC hμ0 hlab hg hclosed G hI
+  obtain ⟨J', _, _, _, hJ', slot', z', hz'⟩ := general_lemma_6_5 hW C hμC hμ0 hlab G hg hclosed hI
     f hf (σ := max #α ℵ₀) (le_max_right _ _) (max_lt hα hμ0) (le_max_left _ _) d
-  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab hg hclosed G hI hJt slot Vs
+  obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab G hg hclosed hI hJt slot Vs
     hVs hVadm hside hJ' slot' hα z'
   exact ⟨z, fun {β} c hc => W.diagram_trans _ _ _ _ _ _ (hz' c hc) (hz c hc)⟩
 
@@ -1028,8 +1084,8 @@ variable {Γ : Type u} [LinearOrder Γ] [Nonempty Γ] [Fact (Adm Γ)] {J : Type 
 `G(X (n+2))` compatible with the stage inclusion (analog of `infra_615_tower_step`). -/
 theorem general_615_tower_step (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
-    (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
     (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
     (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))
@@ -1052,8 +1108,8 @@ naturality of the diagrams of term lists (`pattern_edge`, `PresentationData.natu
 by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhaust`). -/
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
-    (hlab : ∀ v, #(fs.Lab v) < μ) {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBound W fs C g)
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) (G : PresentationData W fs μ hμ Adm)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (G : PresentationData W fs μ hμ Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
     (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
     (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) (hΓ : #Γ = μ) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ (G.pres J T.card_base)) (W.asSystem hμ B))

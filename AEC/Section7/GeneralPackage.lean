@@ -92,7 +92,11 @@ element of `G(J)` (`fs.realize_surjective`). Require `µ` to exceed the cardinal
 (`hlab`) and to be closed under the bounds below ... Put `A = G(J)`. Insert into `J` a fresh convex strip of
 size `µ` with countably many disjoint convex substrips, each of size `µ`, and denote the resulting object by
 `A⁺`. Then every same-level extension of `A` embeds into `A⁺` over `A`." The object, arrow and naturality
-hypotheses are `General.PresentationData W fs µ` (`G`); the extension is `f : A → B` permitted, and the
+hypotheses are `General.NaturalPresentation W fs Adm` (`G`), one presentation across the eligible levels,
+natural also between levels as in Definition 5.2(3) (aec.tex 2387); a permitted layout is "a natural layout
+covered by Proposition 6.3" (aec.tex 4818), whose bound "is independent of the eligible level" (aec.tex 2606),
+and `T` is closed under `G`'s testing function ("For a different fixed natural layout, use its testing
+function in the same formula"); the extension is `f : A → B` permitted, and the
 embedding `g : B → A⁺` is permitted with `g ∘ f = G(emb)` (through the identifications `G.e`). Definition 5.2(2)
 supplies these hypotheses only for well-orders (for `G = F` and padded orders by Lemma 5.4); the Lean
 `IsWorkingPackage` does not, so they are carried as `G`. "every presentation G(J) used below, for an order
@@ -107,13 +111,12 @@ orders ("We may take J, Z, and a further order W, to be padded dense orders"). P
 theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (fs : W.template.FiniteSupport) :
+    (fs : W.template.FiniteSupport) {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
+    (G : General.NaturalPresentation W fs Adm) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T), (∀ v, #(fs.Lab v) < μ) →
-        ∀ {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
-          (G : General.PresentationData W fs μ (Tail.mem hT hμ) Adm)
-          (J : Type u) [LinearOrder J] [Nonempty J] [Fact (Adm J)] (hJ : #J = μ)
+          ∀ (J : Type u) [LinearOrder J] [Nonempty J] [Fact (Adm J)] (hJ : #J = μ)
           (Jplus : Type u) [LinearOrder Jplus] [Nonempty Jplus] (hJplus : #Jplus = μ)
           (emb : J ↪o Jplus) (strip : Set Jplus) (V : ℕ → Set Jplus),
           IsConvexRegion strip → #strip = μ →
@@ -123,19 +126,19 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
           (∀ n (S0 : Set Jplus), #S0 < μ → Adm ↥(S0 ∪ V n)) →
           haveI : Fact (Adm Jplus) := ⟨G.adm_mono J Jplus Fact.out emb (hJplus.trans hJ.symm)⟩
           ∀ (B : W.Object μ (Tail.mem hT hμ))
-            (f : SystemArrow K S (W.asSystem (Tail.mem hT hμ) (G.pres J hJ))
+            (f : SystemArrow K S (W.asSystem (Tail.mem hT hμ) (G.pres (Tail.mem hT hμ) J hJ))
               (W.asSystem (Tail.mem hT hμ) B)),
-            W.permitted (X := G.pres J hJ) (Y := B) f →
+            W.permitted (X := G.pres (Tail.mem hT hμ) J hJ) (Y := B) f →
             ∃ g : SystemArrow K S (W.asSystem (Tail.mem hT hμ) B)
-                (W.asSystem (Tail.mem hT hμ) (G.pres Jplus hJplus)),
-              W.permitted (X := B) (Y := G.pres Jplus hJplus) g ∧
-              ∀ v x, g.onVertex v (f.onVertex v (G.e J hJ v x)) =
-                G.e Jplus hJplus v ((W.template.onOrder emb).onVertex v x) := by
+                (W.asSystem (Tail.mem hT hμ) (G.pres (Tail.mem hT hμ) Jplus hJplus)),
+              W.permitted (X := B) (Y := G.pres (Tail.mem hT hμ) Jplus hJplus) g ∧
+              ∀ v x, g.onVertex v (f.onVertex v (G.e (Tail.mem hT hμ) J hJ v x)) =
+                G.e (Tail.mem hT hμ) Jplus hJplus v ((W.template.onOrder emb).onVertex v x) := by
   obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
-  obtain ⟨g, hg⟩ := General.general_proposition_6_3 hW C fs
+  obtain ⟨g, hg⟩ := General.general_proposition_6_3 hW C fs G
   obtain ⟨T, hT, hTC, hTg⟩ := General.general_tail_closed_under hT5 C g
   refine ⟨T, hT, fun μ hμ => (hTC hμ).1, ?_⟩
-  intro μ hμ hlab Adm G J _ _ _ hJ Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj
+  intro μ hμ hlab J _ _ _ hJ Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj
     hVadm B f hf
   obtain ⟨Tw, hTw, hfr⟩ := infra_615_stripTower_of_strip J hJ Jplus emb strip V hJplus hstrip hscard hV
     hVd hcover hdisj
@@ -151,8 +154,8 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.1, by simpa using x.2⟩) (fun _ _ h => h)
     · simp
   haveI : Fact (Adm Jplus) := ⟨G.adm_mono J Jplus Fact.out Tw.emb (hJplus.trans hJ.symm)⟩
-  exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab hg (hTg μ hμ).2 G Tw
-    hfresh hJplus f hf
+  exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab
+    (G.atLevel (Tail.mem hT hμ)) (hg (Tail.mem hT hμ)) (hTg μ hμ).2 Tw hfresh hJplus f hf
 
 /-- **General-scheme port (`fid_67_general_package`).** **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
 `A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the

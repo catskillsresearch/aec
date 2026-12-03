@@ -55,14 +55,13 @@ theorem isPadded_union_bounded {Γ : Type u} [LinearOrder Γ] {μ : Cardinal.{u}
   refine le_antisymm ((mk_union_le _ _).trans ?_) (hVc ▸ mk_le_mk_of_subset Set.subset_union_right)
   rw [hVc]; exact (add_eq_right hμ hS0.le).le
 
-/-- **The presentation data for `G = F` (`general_presentationData_F`).** For a working package `W`, at an
-eligible level `µ`, the template `F = W.template` with its finite-support labels is presentation data in
+/-- **The presentation data for `G = F` (`general_presentationData_F`).** For a working package `W`, across
+the eligible levels (`NaturalPresentation`), the template `F = W.template` with its finite-support labels is presentation data in
 the sense of Proposition 6.15 with `Adm` = padding: `F(J)` is an object for padded `J` of size `µ`, order
-embeddings of padded orders give arrows, and diagrams of term lists in padded orders are natural (Lemma 5.4,
+embeddings of padded orders give arrows (also between eligible levels), and diagrams of term lists in padded orders are natural (Lemma 5.4,
 aec.tex 2152). `adm_mono` is `isPadded_of_embedding`. -/
-theorem general_presentationData_F (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (fs : W.template.FiniteSupport) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) :
-    Nonempty (PresentationData W fs μ hμ (fun J _ => IsPadded J)) := by
+theorem general_presentationData_F (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
+    ∃ fs : W.template.FiniteSupport, Nonempty (NaturalPresentation W fs (fun J _ => IsPadded J)) := by
   sorry
 
 end AEC.General
