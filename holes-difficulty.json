@@ -1846,5 +1846,65 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "general_54_directed_union": {
+  "score": 75,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Lemma 5.4 (2150): nonempty directed family with union of cardinality mu has a union object, arrow inclusions, common upper bound incl. larger level. Induction on index cardinality from the Def 5.2(1) chain clause.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_54_wellOrdered_directed": {
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Lemma 5.4 (2160): well-ordered subsets of size |I| of a padded I are closed under binary union and every finite set lies in one.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_54_padded_object": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Lemma 5.4 (2152, 2160): F(I) = union of F(J), J well-ordered of size mu; directed union gives PaddedPresentation (X, e, sub arrows, factor).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_54_padded_arrow": {
+  "score": 45,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Lemma 5.4 (2152, 2162): order embeddings of padded orders induce permitted arrows commuting with substitution, across levels (factor property).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_54_padded_natural": {
+  "score": 50,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Lemma 5.4 (2152, 2164): term-list diagrams in padded orders natural across levels: amalgam over the support, append a well-order, the two arrows, diagram preservation.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

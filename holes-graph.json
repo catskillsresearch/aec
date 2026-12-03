@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-03T03:42:56Z",
+ "updated": "2026-12-03T03:47:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
+ "sorryCount": 66,
  "doneCount": 895,
  "counts": {
-  "open": 14,
-  "blocked": 63,
+  "open": 17,
+  "blocked": 65,
   "provisional": 3,
   "done": 895,
   "retired": 0
  },
  "goalCounts": {
-  "open": 3,
-  "blocked": 54,
+  "open": 6,
+  "blocked": 56,
   "provisional": 3,
   "done": 84,
   "retired": 0
@@ -44,16 +44,16 @@
  "difficultyCounts": {
   "open": {
    "T1": 1,
-   "T2": 3,
+   "T2": 4,
    "T3": 4,
-   "T4": 4,
-   "T5": 2
+   "T4": 5,
+   "T5": 3
   },
   "blocked": {
    "T1": 2,
    "T2": 6,
    "T3": 19,
-   "T4": 24,
+   "T4": 26,
    "T5": 12
   }
  },
@@ -1059,6 +1059,206 @@
    "column": 26
   },
   {
+   "id": "general_54_directed_union",
+   "label": "Lemma 5.4 directed unions (scheme)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPresentationF.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 5.4 (2150): nonempty directed family with union of cardinality mu has a union object, arrow inclusions, common upper bound incl. larger level. Induction on index cardinality from the Def 5.2(1) chain clause.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 5.4 directed unions (scheme)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 75,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Lemma 5.4 (2150): nonempty directed family with union of cardinality mu has a union object, arrow inclusions, common upper bound incl. larger level. Induction on index cardinality from the Def 5.2(1) chain clause.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 4
+  },
+  {
+   "id": "general_54_padded_arrow",
+   "label": "Lemma 5.4 arrows between padded orders",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPresentationF.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 5.4 (2152, 2162): order embeddings of padded orders induce permitted arrows commuting with substitution, across levels (factor property).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 5.4 arrows between padded orders",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 45,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Lemma 5.4 (2152, 2162): order embeddings of padded orders induce permitted arrows commuting with substitution, across levels (factor property).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 5
+  },
+  {
+   "id": "general_54_padded_natural",
+   "label": "Lemma 5.4 naturality on padded orders",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPresentationF.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 5.4 (2152, 2164): term-list diagrams in padded orders natural across levels: amalgam over the support, append a well-order, the two arrows, diagram preservation.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 5.4 naturality on padded orders",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 50,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Lemma 5.4 (2152, 2164): term-list diagrams in padded orders natural across levels: amalgam over the support, append a well-order, the two arrows, diagram preservation.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 5
+  },
+  {
+   "id": "general_54_padded_object",
+   "label": "Lemma 5.4 padded F(I) is an object",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPresentationF.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "Lemma 5.4 (2152, 2160): F(I) = union of F(J), J well-ordered of size mu; directed union gives PaddedPresentation (X, e, sub arrows, factor).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 5.4 padded F(I) is an object",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_54_directed_union",
+    "general_54_wellOrdered_directed"
+   ],
+   "blockers": [
+    "general_54_directed_union",
+    "general_54_wellOrdered_directed"
+   ],
+   "difficulty": {
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Lemma 5.4 (2152, 2160): F(I) = union of F(J), J well-ordered of size mu; directed union gives PaddedPresentation (X, e, sub arrows, factor).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 5
+  },
+  {
+   "id": "general_54_wellOrdered_directed",
+   "label": "Lemma 5.4 well-ordered subsets directed",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPresentationF.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 5.4 (2160): well-ordered subsets of size |I| of a padded I are closed under binary union and every finite set lies in one.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 5.4 well-ordered subsets directed",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Lemma 5.4 (2160): well-ordered subsets of size |I| of a padded I are closed under binary union and every finite set lies in one.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 4
+  },
+  {
    "id": "general_615_move_tests",
    "label": "general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14)",
    "section": 8,
@@ -1821,9 +2021,9 @@
    "label": "G = F presentation data (Lemma 5.4)",
    "section": 8,
    "file": "AEC/Section7/GeneralPresentationF.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Cycle 109: exists fs, Nonempty (NaturalPresentation W fs IsPadded): F(J) objects for padded J at every eligible level, arrows between padded orders also across levels, naturality on padded orders (Lemma 5.4, aec.tex 2152). adm_mono = isPadded_of_embedding (done). Next column-1 target per owner order.",
+   "detail": "Cycle 109: exists fs, Nonempty (NaturalPresentation W fs IsPadded): F(J) objects for padded J at every eligible level, arrows between padded orders also across levels, naturality on padded orders (Lemma 5.4, aec.tex 2152). adm_mono = isPadded_of_embedding (done). Next column-1 target per owner order. | Cycle 111: decomposed into general_54_directed_union, general_54_wellOrdered_directed, general_54_padded_object, general_54_padded_arrow, general_54_padded_natural (PaddedPresentation structure); assembly proved from them.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -1839,8 +2039,20 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "general_54_directed_union",
+    "general_54_padded_arrow",
+    "general_54_padded_natural",
+    "general_54_padded_object",
+    "general_54_wellOrdered_directed"
+   ],
+   "blockers": [
+    "general_54_directed_union",
+    "general_54_padded_arrow",
+    "general_54_padded_natural",
+    "general_54_padded_object",
+    "general_54_wellOrdered_directed"
+   ],
    "difficulty": {
     "score": 55,
     "tier": "T4",
@@ -33647,6 +33859,41 @@
   {
    "from": "SingleModelData.term_natural",
    "to": "SingleModelData.hasTermPresentations",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_directed_union",
+   "to": "general_presentationData_F",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_wellOrdered_directed",
+   "to": "general_presentationData_F",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_padded_object",
+   "to": "general_presentationData_F",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_padded_arrow",
+   "to": "general_presentationData_F",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_padded_natural",
+   "to": "general_presentationData_F",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_directed_union",
+   "to": "general_54_padded_object",
+   "kind": "hard"
+  },
+  {
+   "from": "general_54_wellOrdered_directed",
+   "to": "general_54_padded_object",
    "kind": "hard"
   },
   {

@@ -133,5 +133,48 @@ class HasTermPresentations {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
               ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
                 fun _ _ h => ρ.strictMono ((t i).increasing h)⟩)⟩))
 
+
+/-- The data of Definition 5.2(2)–(3) for `W`, bundled: finite supports `fs`, the presentations `pres` of
+well-orders of eligible size with identifications `e`, substitution arrows across levels, every object a
+presentation, and naturality of term lists across levels. `HasTermPresentations.exists_data` extracts it. -/
+structure TermPresentationData {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) where
+  fs : W.template.FiniteSupport
+  pres : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+    [WellFoundedLT I] [Nonempty I], #I = μ → W.Object μ hμ
+  e : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+    [WellFoundedLT I] [Nonempty I] (hI : #I = μ) (v : S.Vertex),
+    ((W.template.present I).obj v).carrier ≃[K.τ] ((W.asSystem hμ (pres hμ I hI)).obj v).carrier
+  e_edge : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+    [WellFoundedLT I] [Nonempty I] (hI : #I = μ) {i j : S.Vertex}
+    (h : S.specified i j) (x : ((W.template.present I).obj i).carrier),
+    (W.asSystem hμ (pres hμ I hI)).edge h (e hμ I hI i x) = e hμ I hI j ((W.template.present I).edge h x)
+  arrow : ∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν) (f : I ↪o J),
+    ∃ arr : SystemArrow K S (W.asSystem hμ (pres hμ I hI)) (W.asSystem hν (pres hν J hJ)),
+      W.permitted (X := pres hμ I hI) (Y := pres hν J hJ) arr ∧
+      ∀ v x, arr.onVertex v (e hμ I hI v x) = e hν J hJ v ((W.template.onOrder f).onVertex v x)
+  onto : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
+    ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I) (hI : #I = μ)
+      (φ : SystemArrow K S (W.asSystem hμ (pres hμ I hI)) (W.asSystem hμ X)),
+      W.IsStructIso (X := pres hμ I hI) (Y := X) φ
+  natural : ∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν)
+    {α : Type u} (_hαμ : #α < μ) (_hαν : #α < ν) (v : α → S.Vertex)
+    (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
+    (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J),
+    W.DiagramEq (X := pres hμ I hI) (Y := pres hν J hJ)
+      (fun i => ⟨v i, e hμ I hI (v i) (fs.realize (v i) (t i))⟩)
+      (fun i => ⟨v i, e hν J hJ (v i) (fs.realize (v i)
+        ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
+          fun _ _ h => ρ.strictMono ((t i).increasing h)⟩)⟩)
+
+/-- The bundled presentation data of a scheme with term presentations. -/
+theorem HasTermPresentations.exists_data {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (h : HasTermPresentations W) : Nonempty (TermPresentationData W) := by
+  obtain ⟨fs, pres, e, hedge, harr, honto, hnat⟩ := h.present
+  exact ⟨⟨fs, pres, e, hedge, harr, honto, hnat⟩⟩
 end
 end AEC

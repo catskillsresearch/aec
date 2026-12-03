@@ -92,6 +92,35 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_54_directed_union": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_padded_arrow": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_padded_natural": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_padded_object": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_54_wellOrdered_directed": [
+   "propext",
+   "sorryAx",
+   "Quot.sound"
+  ],
   "general_615_move_tests": [
    "propext",
    "Classical.choice",
@@ -3904,7 +3933,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T03:42:35Z",
+ "generated": "2026-12-03T03:47:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3923,6 +3952,11 @@
   "corollary_9_2": "theorem",
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
+  "general_54_directed_union": "theorem",
+  "general_54_padded_arrow": "theorem",
+  "general_54_padded_natural": "theorem",
+  "general_54_padded_object": "theorem",
+  "general_54_wellOrdered_directed": "theorem",
   "general_615_move_tests": "theorem",
   "general_615_realize_in_substrip": "theorem",
   "general_615_realize_over_S": "theorem",

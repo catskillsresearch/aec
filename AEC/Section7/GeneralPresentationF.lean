@@ -55,6 +55,128 @@ theorem isPadded_union_bounded {Γ : Type u} [LinearOrder Γ] {μ : Cardinal.{u}
   refine le_antisymm ((mk_union_le _ _).trans ?_) (hVc ▸ mk_le_mk_of_subset Set.subset_union_right)
   rw [hVc]; exact (add_eq_right hμ hS0.le).le
 
+/-- **Directed unions (`general_54_directed_union`).** Lemma 5.4 (aec.tex 2150): "Every nonempty directed family of
+inclusion subobjects at that level, whose union has total cardinality µ, has an object as its union, with arrow
+inclusions and the common-upper-bound conclusion, including into an eligible larger level." Proof (2154): induction
+on the cardinality of the index set; finite and countable families reduce to a member or a cofinal sequence;
+uncountable `τ`: a continuous increasing union of directed subfamilies of size `< τ`, a chain of arrows by the
+common-upper-bound part, and the chain clause of Definition 5.2(1). -/
+theorem general_54_directed_union (W : WorkingScheme K S) (hW : IsWorkingPackage W) {μ : Cardinal.{u}}
+    (hμ : μ ∈ W.eligible) (index : Type u) [Preorder index] [IsDirected index (· ≤ ·)] [Nonempty index]
+    (obj : index → W.Object μ hμ)
+    (le : ∀ i j : index, i ≤ j → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ (obj j)))
+    (le_arrow : ∀ i j h, W.permitted (X := obj i) (Y := obj j) (le i j h))
+    (hid : ∀ i, le i i le_rfl = SystemArrow.refl _)
+    (hcomp : ∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
+      SystemArrow.comp (le i j hij) (le j k hjk) = le i k (hij.trans hjk))
+    (hcov : ∃ A : Set (Σ i, Occurrence K S (W.asSystem hμ (obj i))), #A ≤ μ ∧
+      ∀ i (x : Occurrence K S (W.asSystem hμ (obj i))), ∃ p, p ∈ A ∧ ∃ (k : index) (hik : i ≤ k)
+        (hpk : p.1 ≤ k),
+        (⟨x.1, (le i k hik).onVertex x.1 x.2⟩ : Occurrence K S (W.asSystem hμ (obj k))) =
+          ⟨p.2.1, (le p.1 k hpk).onVertex p.2.1 p.2.2⟩) :
+    ∃ U : W.Object μ hμ,
+      ∃ incl : (i : index) → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ U),
+        (∀ i, W.permitted (X := obj i) (Y := U) (incl i)) ∧
+        (∀ i j (h : i ≤ j), SystemArrow.comp (le i j h) (incl j) = incl i) ∧
+        (∀ v (x : ((W.asSystem hμ U).obj v).carrier), ∃ i y, (incl i).onVertex v y = x) ∧
+        ∀ {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (Z : W.Object ν hν)
+          (toZ : (i : index) → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hν Z)),
+          (∀ i, W.permitted (X := obj i) (Y := Z) (toZ i)) →
+          (∀ i j (h : i ≤ j), SystemArrow.comp (le i j h) (toZ j) = toZ i) →
+          μ ≤ ν →
+          ∃ toU : SystemArrow K S (W.asSystem hμ U) (W.asSystem hν Z),
+            W.permitted (X := U) (Y := Z) toU ∧ ∀ i, SystemArrow.comp (incl i) toU = toZ i := by
+  sorry
+
+/-- **Well-ordered subsets of a padded order (`general_54_wellOrdered_directed`).** Lemma 5.4 (aec.tex 2160): "Fix a
+well-ordered subset J₀ ⊆ I of size µ. Let J consist of all well-ordered subsets of I of size µ. A union of two
+well-ordered subsets is well-ordered ... Thus J is directed under inclusion. Every finite subset of I is contained
+in a member, namely its union with J₀." -/
+theorem general_54_wellOrdered_directed {I : Type u} [LinearOrder I] [IsPadded I] (F0 : Set I) (hF0 : F0.Finite)
+    (J₁ J₂ : Set I) (h₁ : #J₁ = #I ∧ WellFounded ((· < ·) : J₁ → J₁ → Prop))
+    (h₂ : #J₂ = #I ∧ WellFounded ((· < ·) : J₂ → J₂ → Prop)) (hI : ℵ₀ ≤ #I) :
+    (∃ J : Set I, #J = #I ∧ WellFounded ((· < ·) : J → J → Prop) ∧ F0 ⊆ J) ∧
+    (#↥(J₁ ∪ J₂) = #I ∧ WellFounded ((· < ·) : ↥(J₁ ∪ J₂) → ↥(J₁ ∪ J₂) → Prop)) := by
+  sorry
+
+/-- The presentation of a padded order `I` of eligible size `µ` (Lemma 5.4): an object `X` identified with
+`F(I)` (`e`, compatible with the specified maps), receiving the presentations `P.pres J` of the well-ordered
+subsets `J ⊆ I` of size `µ` by permitted arrows that are substitution along `J ⊆ I` (`sub`), with the
+common-upper-bound property (`factor`): coherent permitted arrows from all `P.pres J` into an object at an
+eligible level `ν ≥ µ` factor through `X` by a permitted arrow. -/
+structure PaddedPresentation {W : WorkingScheme K S} (P : TermPresentationData W) {μ : Cardinal.{u}}
+    (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I] (hI : #I = μ) where
+  X : W.Object μ hμ
+  e : ∀ v, ((W.template.present I).obj v).carrier ≃[K.τ] ((W.asSystem hμ X).obj v).carrier
+  e_edge : ∀ {i j : S.Vertex} (h : S.specified i j) (x : ((W.template.present I).obj i).carrier),
+    (W.asSystem hμ X).edge h (e i x) = e j ((W.template.present I).edge h x)
+  sub : ∀ (J : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] (hJ : #J = μ),
+    SystemArrow K S (W.asSystem hμ (P.pres hμ ↥J hJ)) (W.asSystem hμ X)
+  sub_permitted : ∀ (J : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] (hJ : #J = μ),
+    W.permitted (X := P.pres hμ ↥J hJ) (Y := X) (sub J hJ)
+  sub_e : ∀ (J : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] (hJ : #J = μ) v x,
+    (sub J hJ).onVertex v (P.e hμ ↥J hJ v x) =
+      e v ((W.template.onOrder (OrderEmbedding.subtype (· ∈ J))).onVertex v x)
+  factor : ∀ {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (Z : W.Object ν hν)
+    (toZ : ∀ (J : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] (hJ : #J = μ),
+      SystemArrow K S (W.asSystem hμ (P.pres hμ ↥J hJ)) (W.asSystem hν Z)),
+    (∀ (J : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] (hJ : #J = μ),
+      W.permitted (X := P.pres hμ ↥J hJ) (Y := Z) (toZ J hJ)) →
+    (∀ (J J' : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] [WellFoundedLT ↥J'] [Nonempty ↥J'] (hJ : #J = μ)
+      (hJ' : #J' = μ) (h : J ⊆ J') v x,
+      (toZ J hJ).onVertex v (P.e hμ ↥J hJ v x) =
+        (toZ J' hJ').onVertex v (P.e hμ ↥J' hJ' v
+          ((W.template.onOrder (setInclusionOrderEmbed h)).onVertex v x))) →
+    μ ≤ ν →
+    ∃ toU : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Z),
+      W.permitted (X := X) (Y := Z) toU ∧
+      ∀ (J : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] (hJ : #J = μ),
+        SystemArrow.comp (sub J hJ) toU = toZ J hJ
+
+/-- **Padded presentations are objects (`general_54_padded_object`).** Lemma 5.4 (aec.tex 2152): "Consequently F (I)
+is an object whenever I has eligible cardinality µ and contains a well-ordered subset of cardinality µ." Proof (2160):
+"The finite-support description of the template identifies ⋃ F (I) = ⋃_{J∈J} F (J). The union has cardinality µ,
+and the directed assertion applies." -/
+theorem general_54_padded_object (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (P : TermPresentationData W) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+    [Nonempty I] [IsPadded I] (hI : #I = μ) : Nonempty (PaddedPresentation P hμ I hI) := by
+  sorry
+
+/-- **Arrows between padded orders (`general_54_padded_arrow`).** Lemma 5.4 (aec.tex 2152): "Order embeddings
+between padded orders induce arrows, also between different eligible levels." Proof (2162): "For an order embedding
+I → I', first restrict to well-ordered suborders of the source. Their images are well-ordered; if necessary, enlarge
+each image by a padding subset in the target. The known order arrows and the common-upper-bound assertion give the
+induced map on the total union as an arrow." -/
+theorem general_54_padded_arrow (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (P : TermPresentationData W) {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    (I J : Type u) [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J] [IsPadded I] [IsPadded J]
+    (hI : #I = μ) (hJ : #J = ν)
+    (A : PaddedPresentation P hμ I hI) (B : PaddedPresentation P hν J hJ) (f : I ↪o J) :
+    ∃ arr : SystemArrow K S (W.asSystem hμ A.X) (W.asSystem hν B.X),
+      W.permitted (X := A.X) (Y := B.X) arr ∧
+      ∀ v x, arr.onVertex v (A.e v x) = B.e v ((W.template.onOrder f).onVertex v x) := by
+  sorry
+
+/-- **Naturality on padded orders (`general_54_padded_natural`).** Lemma 5.4 (aec.tex 2152): "If the diagram
+conditions of the package hold, diagrams on bounded term lists in padded orders are natural as well." Proof (2164):
+"two occurrences of the same bounded support pattern in orders can be identified by amalgamating the orders over that
+suborder ... Append a well-order of sufficiently large eligible cardinality to make the amalgam padded. The two order
+arrows identify the term lists there. Diagram preservation proves their naturalness." -/
+theorem general_54_padded_natural (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (P : TermPresentationData W) {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    (I J : Type u) [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J] [IsPadded I] [IsPadded J]
+    (hI : #I = μ) (hJ : #J = ν)
+    (A : PaddedPresentation P hμ I hI) (B : PaddedPresentation P hν J hJ)
+    {α : Type u} (hαμ : #α < μ) (hαν : #α < ν) (v : α → S.Vertex)
+    (t : ∀ i, SupportTerm (P.fs.Lab (v i)) (P.fs.arity (v i)) I) (U : Set I)
+    (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J) :
+    W.DiagramEq (X := A.X) (Y := B.X)
+      (fun i => ⟨v i, A.e (v i) (P.fs.realize (v i) (t i))⟩)
+      (fun i => ⟨v i, B.e (v i) (P.fs.realize (v i)
+        ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
+          ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩)⟩) := by
+  sorry
+
 /-- **The presentation data for `G = F` (`general_presentationData_F`).** For a working package `W`, across
 the eligible levels (`NaturalPresentation`), the template `F = W.template` with its finite-support labels is presentation data in
 the sense of Proposition 6.15 with `Adm` = padding: `F(J)` is an object for padded `J` of size `µ`, order
@@ -62,6 +184,26 @@ embeddings of padded orders give arrows (also between eligible levels), and diag
 aec.tex 2152). `adm_mono` is `isPadded_of_embedding`. -/
 theorem general_presentationData_F (W : WorkingScheme K S) (hW : IsWorkingPackage W) :
     ∃ fs : W.template.FiniteSupport, Nonempty (NaturalPresentation W fs (fun J _ => IsPadded J)) := by
-  sorry
+  obtain ⟨P⟩ := hW.presentations.exists_data
+  have hA : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
+      [Fact (IsPadded I)] (hI : #I = μ), Nonempty (PaddedPresentation P hμ I hI) := by
+    intro μ hμ I _ _ h hI
+    haveI : IsPadded I := h.out
+    exact general_54_padded_object W hW P hμ I hI
+  let A := fun {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
+      [Fact (IsPadded I)] (hI : #I = μ) => Classical.choice (hA hμ I hI)
+  refine ⟨P.fs, ⟨{
+    adm_mono := fun I J _ _ hI f h => isPadded_of_embedding hI f h
+    pres := fun hμ I _ _ _ hI => (A hμ I hI).X
+    e := fun hμ I _ _ _ hI v => (A hμ I hI).e v
+    e_edge := fun hμ I _ _ _ hI _ _ h x => (A hμ I hI).e_edge h x
+    arrow := fun hμ hν I J _ _ _ _ hI' hJ' f hI hJ => by
+      haveI : IsPadded I := hI'.out
+      haveI : IsPadded J := hJ'.out
+      exact general_54_padded_arrow W hW P hμ hν I J hI hJ (A hμ I hI) (A hν J hJ) f
+    natural := fun hμ hν J J' _ _ _ _ hJa hJa' hJ hJ' α hαμ hαν v t U hU ρ => by
+      haveI : IsPadded J := hJa.out
+      haveI : IsPadded J' := hJa'.out
+      exact general_54_padded_natural W hW P hμ hν J J' hJ hJ' (A hμ J hJ) (A hν J' hJ') hαμ hαν v t U hU ρ }⟩⟩
 
 end AEC.General

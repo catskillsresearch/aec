@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T03:42:56Z  
-**`sorry` tokens in `AEC/`:** 62 · 14 open · 63 blocked · 895 done + 3 provisional · 0 retired · 975 nodes.
+**Updated:** 2026-12-03T03:47:43Z  
+**`sorry` tokens in `AEC/`:** 66 · 17 open · 65 blocked · 895 done + 3 provisional · 0 retired · 980 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -29,8 +29,11 @@ _None._
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
+| `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
+| `general_54_padded_arrow` | goal | Lemma 5.4 arrows between padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
+| `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
+| `general_54_wellOrdered_directed` | goal | Lemma 5.4 well-ordered subsets directed | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
-| `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -57,6 +60,11 @@ _None._
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
 | blocked | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `proposition_9_1` |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
+| open | `general_54_directed_union` | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
+| open | `general_54_padded_arrow` | Lemma 5.4 arrows between padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
+| open | `general_54_padded_natural` | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
+| blocked | `general_54_padded_object` | Lemma 5.4 padded F(I) is an object | `AEC/Section7/GeneralPresentationF.lean` | `general_54_directed_union`, `general_54_wellOrdered_directed` |
+| open | `general_54_wellOrdered_directed` | Lemma 5.4 well-ordered subsets directed | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_615_move_tests` | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_615_realize_in_substrip` | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `AEC/Section7/General615.lean` | `general_615_shift_to_substrip`, `general_lemma_6_5` |
 | done | `general_615_realize_over_S` | general 6.15: saturation in E(S u V) realizes z* over all terms on S | `AEC/Section7/General615.lean` |  |
@@ -75,7 +83,7 @@ _None._
 | blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
-| open | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
+| blocked | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` | `general_54_directed_union`, `general_54_padded_arrow`, `general_54_padded_natural`, `general_54_padded_object`, `general_54_wellOrdered_directed` |
 | blocked | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` | `general_615_tower_exhaust` |
 | open | `general_proposition_6_3` | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
 | blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2` |
@@ -644,6 +652,11 @@ _None._
 | done | `SingleModelData.term_natural` | goal | Def 5.2(3) term-list naturality across levels, single-model scheme |  |
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |
 | open | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
+| open | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) |  |
+| open | `general_54_padded_arrow` | goal | Lemma 5.4 arrows between padded orders |  |
+| open | `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders |  |
+| blocked | `general_54_padded_object` | goal | Lemma 5.4 padded F(I) is an object | `general_54_directed_union`, `general_54_wellOrdered_directed` |
+| open | `general_54_wellOrdered_directed` | goal | Lemma 5.4 well-ordered subsets directed |  |
 | done | `general_615_move_tests` | goal | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) |  |
 | blocked | `general_615_realize_in_substrip` | goal | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `general_615_shift_to_substrip`, `general_lemma_6_5` |
 | done | `general_615_realize_over_S` | goal | general 6.15: saturation in E(S u V) realizes z* over all terms on S |  |
@@ -662,7 +675,7 @@ _None._
 | blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
 | done | `general_levelClosure` | goal | general level closure |  |
-| open | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
+| blocked | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) | `general_54_directed_union`, `general_54_padded_arrow`, `general_54_padded_natural`, `general_54_padded_object`, `general_54_wellOrdered_directed` |
 | blocked | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) | `general_615_tower_exhaust` |
 | open | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template |  |
 | blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2` |
