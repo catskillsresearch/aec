@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:05:32Z",
+ "updated": "2026-12-03T05:07:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 921,
+ "sorryCount": 63,
+ "doneCount": 922,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 68,
   "provisional": 3,
-  "done": 921,
+  "done": 922,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 59,
   "provisional": 3,
-  "done": 110,
+  "done": 111,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,9 +42,9 @@
  ],
  "statusChanges": [
   {
-   "id": "general_65_testing_wellOrdered",
-   "from": "blocked",
-   "to": "open"
+   "id": "general_65_testing_padded",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -53,7 +53,7 @@
    "T2": 3,
    "T3": 4,
    "T4": 4,
-   "T5": 3
+   "T5": 2
   },
   "blocked": {
    "T1": 3,
@@ -2583,7 +2583,7 @@
    "label": "Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Cycle 115: route one (owner decision): A = G(I) is structurally isomorphic to G(I0), I0 = mu.ord.ToType (well-ordered, padded): 'Consequently all objects at any one eligible level are isomorphic' (2112) via diagram_empty + diagram_iso; struct isos are permitted; testing clause transfers along the iso (queries and arrows composed). Needs nothing about F.",
    "path": "main",
@@ -2598,7 +2598,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2860,7 +2859,6 @@
     "general_proposition_6_3"
    ],
    "blockers": [
-    "general_65_testing_padded",
     "general_65_testing_wellOrdered"
    ],
    "axioms": [
@@ -35332,7 +35330,6 @@
  ],
  "frontier": [
   "general_64_padded",
-  "general_65_testing_padded",
   "general_65_testing_wellOrdered"
  ],
  "columnCount": 56

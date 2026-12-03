@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T05:05:32Z  
-**`sorry` tokens in `AEC/`:** 64 · 15 open · 68 blocked · 921 done + 3 provisional · 0 retired · 1007 nodes.
+**Updated:** 2026-12-03T05:07:15Z  
+**`sorry` tokens in `AEC/`:** 63 · 14 open · 68 blocked · 922 done + 3 provisional · 0 retired · 1007 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_65_testing_wellOrdered` | blocked | open |
+| `general_65_testing_padded` | open | done |
 
 ## Open now
 
@@ -33,7 +33,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
-| `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
 | `general_65_testing_wellOrdered` | goal | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -98,13 +97,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
 | open | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
 | done | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` |  |
-| open | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
+| done | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
 | open | `general_65_testing_wellOrdered` | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16` |
 | blocked | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` | `general_64_padded` |
 | blocked | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` | `general_lemma_6_4`, `general_lemma_6_5_testing` |
-| blocked | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` | `general_65_testing_padded`, `general_65_testing_wellOrdered` |
+| blocked | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` | `general_65_testing_wellOrdered` |
 | blocked | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
 | blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
@@ -717,13 +716,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_64_local` | goal | Lemma 6.4 local placements by saturation in X (3640) |  |
 | open | `general_64_padded` | goal | general Lemma 6.4, padded clause (base not well-ordered) |  |
 | done | `general_64_wellOrdered` | goal | general Lemma 6.4, well-ordered base |  |
-| open | `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases |  |
+| done | `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases |  |
 | open | `general_65_testing_wellOrdered` | goal | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) |  |
 | blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16` |
 | blocked | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G | `general_64_padded` |
 | blocked | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `general_lemma_6_4`, `general_lemma_6_5_testing` |
-| blocked | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `general_65_testing_padded`, `general_65_testing_wellOrdered` |
+| blocked | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `general_65_testing_wellOrdered` |
 | blocked | `general_lemma_7_11` | goal | general Lemma 7.11 | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11` |
 | blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |

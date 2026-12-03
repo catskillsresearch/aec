@@ -291,7 +291,6 @@
   ],
   "general_65_testing_padded": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4070,7 +4069,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:03:10Z",
+ "generated": "2026-12-03T05:07:15Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

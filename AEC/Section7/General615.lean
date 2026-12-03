@@ -1200,7 +1200,12 @@ theorem general_65_testing_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardi
 well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded subset
 and closure under the profile-count growth used in the proof. The conclusion then holds simultaneously at
 any one specified bounded test size." Reduction of the testing clause over an admissible base to the
-well-ordered bases. OPEN: the paper's argument for this reduction is to be located (HOLES-NOTES Cycle 114). -/
+well-ordered bases (owner decision, route one; Proposition 6.15, aec.tex 2761, allows any `J`). Definition 5.2
+(aec.tex 2112): "The empty list is included in the third condition, and has one diagram. Consequently all
+objects at any one eligible level are isomorphic." A structural isomorphism `θ : G(W₀) → G(I)` from a
+well-ordered admissible `W₀` of size `μ` is permitted, so `f ∘ θ` are arrows (Definition 5.2(1): "Arrows
+include all structural isomorphisms, compose"); the clause over `W₀` for `f₀ ∘ θ`, `f₁ ∘ θ` gives the clause
+over `I`, queries being moved along the bijection `θ`. -/
 theorem general_65_testing_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (N : NaturalPresentation W fs Adm) {g : Cardinal.{u} → Cardinal.{u}}
     (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
@@ -1208,7 +1213,48 @@ theorem general_65_testing_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
       TestingClause g (N.atLevel hμ) hI)
     {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ) :
     TestingClause g (N.atLevel hμ) hI := by
-  sorry
+  classical
+  intro B₀ B₁ f₀ f₁ hf₀ hf₁ σ hσ hgσ α hα d₀ d₁
+  refine ⟨fun h β c hc => h c (hc.trans_lt hgσ), fun h => ?_⟩
+  -- a well-ordered admissible base of size `μ`
+  let W0 : Type u := μ.ord.ToType
+  haveI : Nonempty W0 := Cardinal.mk_ne_zero_iff.mp (by
+    rw [Cardinal.mk_ord_toType]; exact (aleph0_pos.trans hμ0).ne')
+  have hW0 : #W0 = μ := Cardinal.mk_ord_toType μ
+  have hpad : IsPadded W0 := ⟨⟨Set.univ, by rw [Cardinal.mk_univ],
+    subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
+  haveI : Fact (Adm W0) := ⟨N.adm_padded W0 hpad⟩
+  -- "Consequently all objects at any one eligible level are isomorphic" (Definition 5.2)
+  have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans hμ0
+  obtain ⟨θ, hθ, -⟩ := (W.diagram_iso ((N.atLevel hμ).pres W0 hW0) ((N.atLevel hμ).pres I hI) _ _ h0).1
+    (W.diagram_empty _ _)
+  have hθp := W.structural_iso _ _ θ hθ
+  have hbij := W.isStructIso_bijective _ _ θ hθ
+  -- the testing clause over the well-ordered base, for the composite arrows
+  intro β c hc
+  choose x hx using fun i => (hbij (c i).1).2 (c i).2
+  have H := (hWO hW0 (SystemArrow.comp θ f₀) (SystemArrow.comp θ f₁) (W.comp θ f₀ hθp hf₀)
+    (W.comp θ f₁ hθp hf₁) hσ hgσ hα d₀ d₁).mpr
+    (fun {β'} c' hc' => h (fun i => occMap θ (c' i)) hc')
+    (fun i => (⟨(c i).1, x i⟩ : Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres W0 hW0)))) hc
+  have e0 : ∀ (f' : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀)),
+      (fun i => occMap (SystemArrow.comp θ f') (⟨(c i).1, x i⟩ :
+        Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres W0 hW0)))) = fun i => occMap f' (c i) := by
+    intro f'
+    funext i
+    refine Sigma.ext rfl (heq_of_eq ?_)
+    show f'.onVertex (c i).1 (θ.onVertex (c i).1 (x i)) = f'.onVertex (c i).1 (c i).2
+    rw [hx i]
+  have e1 : ∀ (f' : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁)),
+      (fun i => occMap (SystemArrow.comp θ f') (⟨(c i).1, x i⟩ :
+        Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres W0 hW0)))) = fun i => occMap f' (c i) := by
+    intro f'
+    funext i
+    refine Sigma.ext rfl (heq_of_eq ?_)
+    show f'.onVertex (c i).1 (θ.onVertex (c i).1 (x i)) = f'.onVertex (c i).1 (c i).2
+    rw [hx i]
+  rw [e0 f₀, e1 f₁] at H
+  exact H
 
 /-- **Lemma 6.5, testing sentence (`general_lemma_6_5_testing`)** (aec.tex 2634), for a natural
 presentation `N`, with one bound `g` for every level: from Proposition 6.3 and Lemma 6.4. -/
