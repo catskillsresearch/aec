@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T01:59:25Z",
+ "updated": "2026-12-03T02:11:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 893,
+ "sorryCount": 62,
+ "doneCount": 894,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 64,
   "provisional": 2,
-  "done": 893,
+  "done": 894,
   "retired": 0
  },
  "goalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 55,
   "provisional": 2,
-  "done": 82,
+  "done": 83,
   "retired": 0
  },
  "subgoalCounts": {
@@ -46,7 +46,7 @@
    "T1": 1,
    "T2": 3,
    "T3": 4,
-   "T4": 4,
+   "T4": 3,
    "T5": 2
   },
   "blocked": {
@@ -1202,7 +1202,7 @@
    "label": "general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 12.6 proof (aec.tex 4832): 'Choose representations of z using positions T in S u V. Let q be a test of at most chi parameters ... Apply support closure with R = T cap S ... The joint order pattern of the supports of (z,q) agrees with that of (z,q'): comparisons to T cap S are retained, and comparisons to T cap V are forced by the retained side of the convex strip. The pattern of (z*,q) likewise agrees with that of (z*,q') ... Naturality and the diagram chosen in E(S u V) give D(z,q) = D(z,q') = D(z*,q') = D(z*,q).' Lean: general_615_supports for T* and T, general_615_move_tests, general_615_realize_over_S, PresentationData.natural twice (Jt and Js).",
    "path": "main",
@@ -1210,12 +1210,11 @@
    "paperGoal": true,
    "paper": "general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -1269,7 +1268,6 @@
     "infra_615_order_amalgam"
    ],
    "blockers": [
-    "general_615_shift_to_star",
     "general_proposition_6_3"
    ],
    "difficulty": {
@@ -33707,7 +33705,6 @@
   }
  ],
  "frontier": [
-  "general_615_shift_to_star",
   "general_lemma_6_4",
   "general_proposition_6_3"
  ],

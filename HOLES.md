@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T01:59:25Z  
-**`sorry` tokens in `AEC/`:** 63 · 14 open · 64 blocked · 893 done + 2 provisional · 0 retired · 973 nodes.
+**Updated:** 2026-12-03T02:11:20Z  
+**`sorry` tokens in `AEC/`:** 62 · 13 open · 64 blocked · 894 done + 2 provisional · 0 retired · 973 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -29,7 +29,6 @@ _None._
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
-| `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` |  |
 | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | `general_proposition_6_3` | goal | general Prop 6.3: uniform testing bound g for the layout G = W.template | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
@@ -60,8 +59,8 @@ _None._
 | blocked | `general_615_realize_in_substrip` | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `AEC/Section7/General615.lean` | `general_615_shift_to_substrip`, `general_lemma_6_5` |
 | done | `general_615_realize_over_S` | general 6.15: saturation in E(S u V) realizes z* over all terms on S | `AEC/Section7/General615.lean` |  |
 | done | `general_615_saturated_in_object` | general 6.15: bounded saturation realized inside the object | `AEC/Section7/General615.lean` |  |
-| open | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` |  |
-| blocked | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section7/General615.lean` | `general_615_shift_to_star`, `general_proposition_6_3` |
+| done | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` |  |
+| blocked | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section7/General615.lean` | `general_proposition_6_3` |
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `general_615_tower_step`, `general_proposition_6_3` |
 | blocked | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` | `general_615_realize_in_substrip`, `general_theorem_6_6` |
@@ -645,8 +644,8 @@ _None._
 | blocked | `general_615_realize_in_substrip` | goal | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `general_615_shift_to_substrip`, `general_lemma_6_5` |
 | done | `general_615_realize_over_S` | goal | general 6.15: saturation in E(S u V) realizes z* over all terms on S |  |
 | done | `general_615_saturated_in_object` | goal | general 6.15: bounded saturation realized inside the object |  |
-| open | `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size |  |
-| blocked | `general_615_shift_to_substrip` | goal | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `general_615_shift_to_star`, `general_proposition_6_3` |
+| done | `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size |  |
+| blocked | `general_615_shift_to_substrip` | goal | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `general_proposition_6_3` |
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
 | blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `general_615_tower_step`, `general_proposition_6_3` |
 | blocked | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists | `general_615_realize_in_substrip`, `general_theorem_6_6` |

@@ -1812,10 +1812,10 @@
   }
  },
  "general_615_shift_to_star": {
-  "score": 75,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "Term bookkeeping: realize_map to write pushOcc of a G(I) entry as a moved term, order embeddings built from SameOrderDiagram, three applications of natural with dependent term families.",
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Done: supports, move_tests, realize_over_S and natural_swap (twice) with order embeddings from SameOrderDiagram; the side-of-V cases come from hside and the colour.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
