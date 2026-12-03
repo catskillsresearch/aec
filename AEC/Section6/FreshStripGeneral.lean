@@ -294,6 +294,45 @@ theorem infra_615_strip_enlargement
     rintro _ ⟨j, rfl⟩ ⟨h, hh⟩
     exact (Sum.Lex.inl_lt_inr _ _).ne' hh
 
+/-- **Proposition 6.15 for the standard two-sided strip.** Every same-level strong extension of
+`E(L ⊕ₗ R)` embeds into `E(MTop)` over the inclusion that keeps `L` on the left of the strip and `R`
+on the right.  This is `fid_615_arbitrary_strip` for `MTop = L ⊕ₗ (ℕ ×ₗ lvlOrder μ) ⊕ₗ R`. -/
+theorem infra_615_middle_exhaust {L R : Type u} [LinearOrder L] [Nonempty L] [LinearOrder R]
+    [Nonempty R]
+    (P : SingleModelData K)
+    {μ : Cardinal.{u}} (hμ : μ ∈ infra_615_closed P)
+    (h0 : #(L ⊕ₗ R) = μ)
+    {B : Model K.τ}
+    (f : Language.Embedding K.τ (P.E.obj (L ⊕ₗ R)).carrier B.carrier)
+    (hB : K.Mem B) (hf : K.Strong f) (hcard : Model.card B = μ) :
+    ∃ g : Language.Embedding K.τ B.carrier
+        (P.E.obj (MTop (L := L) (R := R) μ)).carrier,
+      K.Strong g ∧ ∀ a, g (f a) = P.E.map (baseInto (L := L) (R := R) μ) a := by
+  have hμinf : ℵ₀ ≤ μ := P.aleph0_le hμ.1
+  haveI : Nonempty (L ⊕ₗ R) := ⟨Sum.inlₗ (Classical.arbitrary L)⟩
+  haveI : Nonempty (MTop (L := L) (R := R) μ) := ⟨Sum.inlₗ (Classical.arbitrary L)⟩
+  refine (fid_615_arbitrary_strip P hμ (L ⊕ₗ R) h0 (MTop (L := L) (R := R) μ)
+    (baseInto (L := L) (R := R) μ) (midStrip (L := L) (R := R) μ)
+    (midV (L := L) (R := R) μ) (mtop_card hμinf h0) (midStrip_convex μ)
+    (midStrip_card hμinf)
+    (fun n => ⟨midV_convex μ n, midV_card hμinf n, midV_subset μ n⟩)
+    (midV_disjoint μ) ?_ ?_ B f hB hf hcard)
+  · ext x
+    simp only [Set.mem_union, Set.mem_range, Set.mem_univ, iff_true]
+    rcases h : ofLex x with l | y
+    · exact Or.inl ⟨Sum.inlₗ l, by rw [eq_inlₗ h]; rfl⟩
+    · rcases h2 : ofLex y with p | r
+      · exact Or.inr ⟨toLex (ofLex p), by
+          rw [eq_inrₗ h, eq_inlₗ h2]; rfl⟩
+      · exact Or.inl ⟨Sum.inrₗ r, by rw [eq_inrₗ h, eq_inrₗ h2]; rfl⟩
+  · rw [Set.disjoint_left]
+    rintro _ ⟨z, rfl⟩ ⟨h, hh⟩
+    rcases hz : ofLex z with l | r
+    · rw [eq_inlₗ hz] at hh
+      exact (Sum.Lex.inl_lt_inr _ _).ne' hh
+    · rw [eq_inrₗ hz] at hh
+      exact ((Sum.Lex.inr_lt_inr_iff).mpr (Sum.Lex.inl_lt_inr _ _)).ne hh
+
 end Arbitrary
 
 end AEC

@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section6.FreshStrip
+public import AEC.Section6.FreshStripGeneral
 public import AEC.Section6.ApproximateRetraction
 public import AEC.Section4.UniformTesting
 public import Mathlib.SetTheory.Ordinal.Basic

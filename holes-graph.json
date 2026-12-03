@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T00:26:51Z",
+ "updated": "2026-12-03T00:35:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
  "doneCount": 886,
@@ -501,6 +501,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
+    "fid_615_arbitrary_strip",
     "proposition_6_15"
    ],
    "blockers": [],
@@ -32812,6 +32813,11 @@
   {
    "from": "infra_615_gap_transfer_arbitrary",
    "to": "infra_83_samples_saturated_strip",
+   "kind": "hard"
+  },
+  {
+   "from": "fid_615_arbitrary_strip",
+   "to": "corollary_6_16",
    "kind": "hard"
   },
   {
