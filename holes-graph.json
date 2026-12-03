@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T00:13:43Z",
+ "updated": "2026-12-03T00:26:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
  "doneCount": 886,
@@ -3499,31 +3499,6 @@
    "declKind": "theorem"
   },
   {
-   "id": "infra_615_gap_transfer",
-   "label": "Proposition 6.15 for a prescribed strip order W (G = P.E) at a cut (A, A^c) of J: every same-level extension of P.E(J) embeds over P.E(J) into P.E(A + W + A^c) for any level-size W carrying the standard fibers N x lvlOrder mu (transport of infra_615_middle_exhaust along the fiber copy and the cut isomorphism J = A + A^c)",
-   "section": 6,
-   "file": "AEC/Section6/FreshStripGeneral.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Dec 2 2026 refactor (genuine gap): the cut is now an arbitrary nonempty lower set A with nonempty complement (previously the cut at an element c, J<=c + W + J>c, which put the strip next to the maximum c of the left side). Lemma 8.3 instantiates A at a genuine gap of J (infra_83_exists_gap). infra_615_gap_exhaust exposes the exhaustion of infra_615_two_sided at the cut; stripSwap replaces the standard strip of MTop by W along iota. The arbitrary-arrangement version is NOT yet in Lean.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Proposition 6.15 for a prescribed strip order W (G = P.E) at a cut (A, A^c) of J: every same-level extension of P.E(J) embeds over P.E(J) into P.E(A + W + A^c) for any level-size W carrying the standard fibers N x lvlOrder mu (transport of infra_615_middle_exhaust along the fiber copy and the cut isomorphism J = A + A^c)",
-   "sectionTitle": "Section 6",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "declKind": "theorem"
-  },
-  {
    "id": "infra_615_gap_transfer_arbitrary",
    "label": "6.15 gap transfer for an arbitrary strip",
    "section": 8,
@@ -3586,9 +3561,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "deps": [
-    "infra_615_gap_transfer"
-   ],
+   "deps": [],
    "blockers": [],
    "difficulty": {
     "score": 70,
@@ -3603,6 +3576,33 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_615_strip_enlargement",
+   "label": "6.15 standard enlargement J + (N x lvlOrder mu) with its extension embedding",
+   "section": 8,
+   "file": "AEC/Section6/FreshStripGeneral.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "fid_615_arbitrary_strip for the standard terminal strip; supplies a concrete J-plus for infra_83_samples_strip, replacing infra_615_two_sided (deleted).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "6.15 standard enlargement J + (N x lvlOrder mu) with its extension embedding",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "fid_615_arbitrary_strip"
+   ],
+   "blockers": []
   },
   {
    "id": "infra_615_terminal",
@@ -19126,7 +19126,7 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_615_gap_transfer",
+    "infra_615_gap_transfer_arbitrary",
     "infra_83_exists_gap",
     "infra_83_saturated_strip",
     "infra_83_stripSum_of_saturated"
@@ -19155,7 +19155,9 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_615_strip_enlargement"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -31603,11 +31605,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_615_gap_transfer",
-   "to": "infra_83_samples_saturated_strip",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_stripSum_saturated",
    "to": "infra_83_stripSum_of_saturated",
    "kind": "hard"
@@ -32783,11 +32780,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_615_gap_transfer",
-   "to": "infra_615_realize_in_substrip",
-   "kind": "hard"
-  },
-  {
    "from": "infra_615_realize_in_substrip",
    "to": "infra_615_gap_transfer_arbitrary",
    "kind": "hard"
@@ -32805,6 +32797,21 @@
   {
    "from": "fid_615_arbitrary_strip",
    "to": "infra_615_gap_transfer_arbitrary",
+   "kind": "hard"
+  },
+  {
+   "from": "fid_615_arbitrary_strip",
+   "to": "infra_615_strip_enlargement",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_615_strip_enlargement",
+   "to": "infra_83_samples_strip",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_615_gap_transfer_arbitrary",
+   "to": "infra_83_samples_saturated_strip",
    "kind": "hard"
   },
   {

@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.Layout84Single
 public import AEC.Section8.OrderSat83
+public import AEC.Section6.FreshStripGeneral
 
 @[expose] public section
 
@@ -201,8 +202,8 @@ theorem infra_83_samples_strip (P : SingleModelData K)
   · have hcat' := SingleModelData.categorical (P := P) hμe
     exact hcat'.unique_model (P.E.obj Z) _ (P.hE Z) ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
       (SingleModelData.card_obj_eq hμe Z hZ) hcY
-  · obtain ⟨Jplus, l, n, emb, strip, V, h1, h2, h3, h4, h5, -, hemb⟩ :=
-      infra_615_two_sided P hμ.2 J hJ
+  · obtain ⟨Jplus, l, n, emb, strip, V, h1, h2, h3, h4, h5, hemb⟩ :=
+      infra_615_strip_enlargement P hμ.2 J hJ
     obtain ⟨F, hF, hFi⟩ := hemb _ ((M.incl.onVertex PUnit.unit).comp φ.toEmbedding)
       ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
       (K.strong_trans _ _ hsX (M.incl.onVertex_strong PUnit.unit)) hcY

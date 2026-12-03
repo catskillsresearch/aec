@@ -1103,18 +1103,6 @@
    "sorryAxInAxioms": false
   }
  },
- "infra_615_gap_transfer": {
-  "score": 30,
-  "tier": "T3",
-  "tierName": "moderate",
-  "reason": "Filled: transport of the existing exhaustion along an order embedding; one lemma plus a strict-mono case analysis.",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_exists_gap": {
   "score": 25,
   "tier": "T3",

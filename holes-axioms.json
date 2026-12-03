@@ -494,17 +494,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_615_gap_transfer": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_615_gap_transfer_arbitrary": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_615_realize_in_substrip": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615_strip_enlargement": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3806,7 +3806,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T00:13:43Z",
+ "generated": "2026-12-03T00:26:51Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3903,9 +3903,9 @@
   "infra_612_tied_symm_core": "theorem",
   "infra_612_tied_symm_level_joints": "theorem",
   "infra_613_freeFrom_trans": "theorem",
-  "infra_615_gap_transfer": "theorem",
   "infra_615_gap_transfer_arbitrary": "theorem",
   "infra_615_realize_in_substrip": "theorem",
+  "infra_615_strip_enlargement": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",
   "infra_69_chart_iso": "theorem",

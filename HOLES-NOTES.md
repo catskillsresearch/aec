@@ -1346,3 +1346,5 @@ Paper (aec.tex 2761): "Insert into J a fresh convex strip of size µ with counta
 ### Cycle 103 fills: 6.15 for an arbitrary strip
 
 `infra_615_realize_at_cut` is now the special case (`Set.range fiberEmb`) of `infra_615_realize_in_substrip`, whose proof is the old one with the fiber replaced by an arbitrary region `Vs` of size µ (Lemma 6.14 colors replaced by the side condition). `FreshStripAbstract.lean` carries the ω-tower over an abstract ambient order (`StripTower`, `infra_615_tower_exhaust`). `fid_615_arbitrary_strip` is the paper's Proposition 6.15 (arbitrary strip, no padding) proved from it, and `infra_615_gap_transfer_arbitrary` its form at a cut of `J` (any lower set).
+
+Re-pointed: `infra_83_samples_strip` now uses `infra_615_strip_enlargement` (from `fid_615_arbitrary_strip`), and the colors chain (`infra_83_samples_saturated_strip`) uses `infra_615_gap_transfer_arbitrary`, dropping the standard-fiber copy `ι` and the cut-nonemptiness hypotheses. `infra_615_two_sided`, `infra_615_cutWitness`, `infra_615_gap_exhaust`, `infra_615_gap_transfer` and the `stripSwap`/`gapIso` helpers are deleted.

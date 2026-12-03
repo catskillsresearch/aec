@@ -340,9 +340,9 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
     (hsat2 : OrderSat83.OrderSaturated (Order.succ (Order.succ κ)) J)
     (W : Type u) [LinearOrder W] [Nonempty W] (hWsat : OrderSat83.OrderSaturated κ W)
     (hWd : DenselyOrdered W) (hWc : #W = μ) (hWp : ∃ S : Set W, #S = μ ∧ S.WellFoundedOn (· < ·))
-    (ι : (ℕ ×ₗ lvlOrder μ) ↪o W) (V : ℕ → Set W)
+    (V : ℕ → Set W)
     (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ) (hVd : Pairwise (Function.onFun Disjoint V))
-    (hVι : ∀ n a, ι (toLex (n, a)) ∈ V n) (eJW : J ↪o W) :
+    (eJW : J ↪o W) :
     ∃ M : MarkedPair K oneVertexShape P.scheme Pr, M.μ = μ ∧
       ∃ eX : Language.Embedding K.τ (P.E.obj J).carrier
           ((P.scheme.asSystem M.hμ M.X).obj PUnit.unit).carrier,
@@ -381,11 +381,8 @@ theorem infra_83_samples_saturated_strip (P : SingleModelData K)
     hsat2.mono ((Order.le_succ κ).trans (Order.le_succ _))
   obtain ⟨A, hAgap'⟩ := OrderSat83.infra_83_exists_gap (Cardinal.isRegular_succ hκ) hsat2
   have hAgap : OrderSat83.IsGap κ A := hAgap'.mono (Order.le_succ κ)
-  have hκ0 : (0 : Cardinal) < Order.succ κ := (aleph0_pos.trans_le hκ).trans (Order.lt_succ_of_not_isMax (not_isMax κ))
   have hAl : IsLowerSet A := hAgap.1
-  have hAn : A.Nonempty := hAgap'.nonempty hκ0
-  have hBn : Aᶜ.Nonempty := hAgap'.compl_nonempty hκ0
-  obtain ⟨emb, hembl, hembr, hemb⟩ := infra_615_gap_transfer P hμ.2 J hJ A hAl hAn hBn W ι
+  obtain ⟨emb, hembl, hembr, hemb⟩ := infra_615_gap_transfer_arbitrary P hμ.2 J hJ A hAl W hWc V hV hVd
   obtain ⟨F, hF, hFi⟩ := hemb _ ((M.incl.onVertex PUnit.unit).comp φ.toEmbedding)
     ((P.scheme.asSystem M.hμ M.Y).inK PUnit.unit)
     (K.strong_trans _ _ hsX (M.incl.onVertex_strong PUnit.unit)) hcY
@@ -478,10 +475,10 @@ theorem infra_83_large_saturated_samples (P : SingleModelData K)
   have hsl : μ.IsStrongLimit := h1.1.1.working.strongLimit
   have hκ₁μ : κ₁ < μ :=
     hsl.isSuccLimit.succ_lt (hsl.isSuccLimit.succ_lt hκμ)
-  obtain ⟨J, _, hne, hsat, hdense, hJ, hS, ι, V, hV, hVd, hVι⟩ :=
+  obtain ⟨J, _, hne, hsat, hdense, hJ, hS, -, V, hV, hVd, -⟩ :=
     infra_83_saturated_strip hκ₁0 hsl hκ₁μ
   obtain ⟨M, hMμ, eX, hb, hs, hZ, A, W, _, _, emb, -, -, -, hWc, -, -, hJpc, ⟨V, hV, hVd⟩, hSS, F, hF,
-    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ hκμ ⟨h1, h2⟩ J hJ hsat J (hsat.mono hκκ₁) hdense hJ hS ι V hV hVd hVι
+    hFi⟩ := infra_83_samples_saturated_strip P Pr hκ hκμ ⟨h1, h2⟩ J hJ hsat J (hsat.mono hκκ₁) hdense hJ hS V hV hVd
       (OrderIso.refl J).toOrderEmbedding
   refine ⟨μ, (le_max_left _ _).trans hle, hκμ, ⟨h1, h2⟩, J, inferInstance, hne,
     hsat.mono hκκ₁, hdense, hJ,
