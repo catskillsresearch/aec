@@ -1006,7 +1006,108 @@ theorem general_64_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
         W.DiagramEq (X := host hβ p) (Y := (N.atLevel hμ).pres J' hJ')
           (Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b)))
           (Sum.elim z (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (p b))) := by
-  sorry
+  classical
+  have hχinf : ℵ₀ ≤ χ := hσ.trans hσχ.le
+  have hlen : ∀ {β : Type u}, #β ≤ χ → #(α ⊕ β) < μ := fun {β} hβ => by
+    rw [mk_sum, lift_id, lift_id]
+    exact (add_le_add (hα.trans hσχ.le) hβ).trans_lt ((add_eq_self hχinf).le.trans_lt hχμ)
+  have hαμ : #α < μ := (hα.trans hσχ.le).trans_lt hχμ
+  have hlab' : #(SigLab fs) ≤ χ := by
+    haveI := S.vertexFinite
+    rw [mk_sigma]
+    refine (sum_le_sum _ (fun _ => χ) fun v => (hb v).le).trans ?_
+    rw [sum_const']
+    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hχinf) le_rfl).trans
+      (mul_eq_self hχinf).le
+  -- term representatives of the occurrences of `G(I)`
+  choose rep hrep using N.exists_termRep hμ I hI
+  -- every host object is isomorphic to `G(I)` (Definition 5.2: "Consequently all objects at any one
+  -- eligible level are isomorphic")
+  have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans hμ0
+  have hiso : ∀ B : W.Object μ hμ, ∃ θ : SystemArrow K S (W.asSystem hμ B)
+      (W.asSystem hμ (N.pres hμ I hI)), W.IsStructIso (X := B) (Y := N.pres hμ I hI) θ := by
+    intro B
+    obtain ⟨θ, hθ, -⟩ := (W.diagram_iso B (N.pres hμ I hI) _ _ h0).1
+      (W.diagram_empty B (N.pres hμ I hI))
+    exact ⟨θ, hθ⟩
+  choose θ hθ using hiso
+  -- the prescriptions as term lists over `I`
+  let Lp : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))),
+      α ⊕ β → Occurrence K S (W.asSystem hμ (host hβ p)) :=
+    fun hβ p => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b))
+  let q : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))) →
+      α ⊕ β → SupportTerm (SigLab fs) (sigArity fs) I :=
+    fun hβ p c => rep (occMap (θ (host hβ p)) (Lp hβ p c))
+  have hθL : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))),
+      W.DiagramEq (X := host hβ p) (Y := N.pres hμ I hI) (Lp hβ p)
+        (fun c => N.occ hμ I hI (q hβ p c)) := fun hβ p =>
+    (W.diagram_iso _ _ _ _ (hlen hβ)).2 ⟨θ (host hβ p), hθ _, fun c => hrep _⟩
+  let refl : I ↪o I := (OrderIso.refl I).toOrderEmbedding
+  -- coherence of the term prescriptions
+  have hcoh' : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
+      (p : β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))) (ι : β' → β),
+      N.placementRel.R (fun i => q hβ p (Sum.map id ι i)) (q hβ' (fun b => p (ι b))) := by
+    intro β β' hβ hβ' p ι
+    show N.NatDiag _ _
+    refine N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen hβ') (hlen hβ') refl refl ?_
+    simp only [refl, SupportTerm.along_refl]
+    have h1 := diagEq_comp_map (Sum.map id ι) _ _ (hlen hβ) (hlen hβ') (hθL hβ p)
+    exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ h1)
+      (W.diagram_trans _ _ _ _ _ _ (hcoh hβ hβ' p ι) (hθL hβ' (fun b => p (ι b))))
+  -- each individual prescription has a placement (saturation in `G(I)`)
+  have hloc : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))),
+      ∃ P : Placement (SigLab fs) (sigArity fs) I α,
+        N.placementRel.R (P.joint (fun b => rep (p b))) (q hβ p) := by
+    intro β hβ p
+    obtain ⟨z0, hz0⟩ := general_64_local hW C hμC hμ0 (N.pres hμ I hI) (host hβ p) (f hβ p) (hf hβ p)
+      hαμ ((hβ.trans_lt hχμ)) (d hβ p) p
+    refine ⟨{ J := I, f := refl, z := fun a => rep (z0 a) }, ?_⟩
+    show N.NatDiag _ _
+    refine N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen hβ) (hlen hβ) refl refl ?_
+    have hj : (fun c => N.occ hμ I hI (SupportTerm.along refl
+        (Placement.joint { J := I, f := refl, z := fun a => rep (z0 a) }
+          (fun b => rep (p b)) c))) = Sum.elim z0 p := by
+      funext c
+      rcases c with a | b
+      · show N.occ hμ I hI (SupportTerm.along refl (rep (z0 a))) = z0 a
+        rw [SupportTerm.along_refl]; exact hrep _
+      · show N.occ hμ I hI (SupportTerm.along refl (SupportTerm.along refl (rep (p b)))) = p b
+        rw [SupportTerm.along_refl, SupportTerm.along_refl]; exact hrep _
+    rw [hj]
+    simp only [refl, SupportTerm.along_refl]
+    exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hz0) (hθL hβ p)
+  -- compact placement (Proposition 4.9 / Lemma 6.4 for `N`)
+  obtain ⟨P, hP⟩ := N.placementRel.compact_placement rep σ χ hσ hα hσχ hlab' hpow q hcoh' hloc
+  -- an admissible enlargement of size `μ`
+  obtain ⟨J', _, _, _, hJ', slot, incl, z', hslot, hz'⟩ := N.exists_adm_hull hI hμ0 P.f hαμ P.z
+  refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot,
+    fun a => N.occ hμ J' hJ' (z' a), fun {β} hβ p => ?_⟩
+  have hPβ : N.NatDiag (P.joint (fun b => rep (p b))) (q hβ p) := hP hβ p
+  let jt : α ⊕ β → SupportTerm (SigLab fs) (sigArity fs) J' :=
+    Sum.elim z' (fun b => SupportTerm.along slot (rep (p b)))
+  have hjt : P.joint (fun b => rep (p b)) = fun c => SupportTerm.along incl (jt c) := by
+    funext c
+    rcases c with a | b
+    · exact (hz' a).symm
+    · exact SupportTerm.ext_of_label_eq rfl fun k => (hslot _).symm
+  have hq : q hβ p = fun c => SupportTerm.along refl (q hβ p c) := by
+    funext c; exact (SupportTerm.along_refl _).symm
+  rw [hjt, hq] at hPβ
+  have H := N.natDiag_of_along jt (q hβ p) incl refl hPβ hμ hμ J' I hJ' hI (hlen hβ) (hlen hβ)
+    (OrderIso.refl J').toOrderEmbedding refl
+  simp only [refl, SupportTerm.along_refl] at H
+  have hjtocc : (fun c => (N.occ hμ J' hJ' (jt c) :
+        Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ')))) =
+      Sum.elim (fun a => (N.occ hμ J' hJ' (z' a) :
+          Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))))
+        (fun b => (N.atLevel hμ).pushOcc slot hI hJ' (p b)) := by
+    funext c
+    rcases c with a | b
+    · rfl
+    · exact ((N.atLevel hμ).pushOcc_term slot hI hJ' _ _).symm.trans
+        (congrArg (fun o => (N.atLevel hμ).pushOcc slot hI hJ' o) (hrep (p b)))
+  rw [hjtocc] at H
+  exact W.diagram_trans _ _ _ _ _ _ (hθL hβ p) (W.diagram_symm _ _ _ _ H)
 
 /-- **Lemma 6.4, padded clause (`general_64_padded`).** Paper (aec.tex 2630): "For a padded order that need
 not be well-ordered, it suffices instead to have locally possible coherent prescriptions on every bounded

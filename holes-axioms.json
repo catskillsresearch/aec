@@ -286,7 +286,6 @@
   ],
   "general_64_wellOrdered": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4071,7 +4070,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:00:56Z",
+ "generated": "2026-12-03T05:03:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-03T05:00:56Z",
+ "updated": "2026-12-03T05:03:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 920,
+ "sorryCount": 64,
+ "doneCount": 921,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 69,
   "provisional": 3,
-  "done": 920,
+  "done": 921,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 60,
   "provisional": 3,
-  "done": 109,
+  "done": 110,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,21 +42,16 @@
  ],
  "statusChanges": [
   {
-   "id": "NaturalPresentation.exists_adm_hull",
+   "id": "general_64_wellOrdered",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "general_64_wellOrdered",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 3,
    "T5": 3
   },
@@ -2539,7 +2534,7 @@
    "label": "general Lemma 6.4, well-ordered base",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "TRANSITIVE-BLOCKED on NaturalPresentation.exists_adm_hull, NaturalPresentation.exists_termRep, NaturalPresentation.natDiag_of_diagramEq, general_64_local. TRANSITIVE-BLOCKED on NaturalPresentation.natDiag_block, NaturalPresentation.natDiag_pattern, NaturalPresentation.natDiag_refl, NaturalPresentation.natDiag_symm, NaturalPresentation.natDiag_trans, PlacementRel.compact_placement. aec.tex 2630. Local placements by saturation in G(I) (3640) + PlacementRel.compact_placement for N.placementRel; bridge NatDiag <-> DiagramEq in hosts.",
    "path": "main",
@@ -2565,7 +2560,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2785,8 +2779,7 @@
     "general_levelClosure"
    ],
    "blockers": [
-    "general_64_padded",
-    "general_64_wellOrdered"
+    "general_64_padded"
    ],
    "difficulty": {
     "score": 92,
@@ -35339,8 +35332,7 @@
   }
  ],
  "frontier": [
-  "general_64_padded",
-  "general_64_wellOrdered"
+  "general_64_padded"
  ],
  "columnCount": 58
 }
