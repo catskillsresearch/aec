@@ -192,6 +192,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "diagEq_entry_eq": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "exists_split": [
    "propext",
    "Classical.choice",
@@ -272,6 +278,18 @@
    "Quot.sound"
   ],
   "general_615_tower_step": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_64_frozen": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_64_frozen_local": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -4090,7 +4108,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:24:39Z",
+ "generated": "2026-12-03T05:29:43Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -4129,6 +4147,7 @@
   "corollary_6_16": "theorem",
   "corollary_6_7": "theorem",
   "corollary_9_2": "theorem",
+  "diagEq_entry_eq": "theorem",
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
   "general_54_directed_union": "theorem",
@@ -4145,6 +4164,8 @@
   "general_615_supports": "theorem",
   "general_615_tower_exhaust": "theorem",
   "general_615_tower_step": "theorem",
+  "general_64_frozen": "theorem",
+  "general_64_frozen_local": "theorem",
   "general_64_local": "theorem",
   "general_64_padded": "theorem",
   "general_64_wellOrdered": "theorem",

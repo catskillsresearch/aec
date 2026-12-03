@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-03T05:24:39Z",
+ "updated": "2026-12-03T05:29:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
+ "sorryCount": 65,
  "doneCount": 932,
  "counts": {
-  "open": 14,
-  "blocked": 64,
+  "open": 16,
+  "blocked": 65,
   "provisional": 2,
   "done": 932,
   "retired": 0
  },
  "goalCounts": {
-  "open": 3,
-  "blocked": 55,
+  "open": 5,
+  "blocked": 56,
   "provisional": 2,
   "done": 121,
   "retired": 0
@@ -42,15 +42,15 @@
  ],
  "statusChanges": [
   {
-   "id": "general_66_necessity",
+   "id": "general_64_frozen",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
-   "T2": 3,
+   "T1": 2,
+   "T2": 4,
    "T3": 4,
    "T4": 3,
    "T5": 3
@@ -59,7 +59,7 @@
    "T1": 2,
    "T2": 5,
    "T3": 18,
-   "T4": 27,
+   "T4": 28,
    "T5": 12
   }
  },
@@ -1476,6 +1476,45 @@
    "column": 25
   },
   {
+   "id": "diagEq_entry_eq",
+   "label": "diagram equality transports entry equalities (diagram_iso)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "diagram_iso gives a structural iso f with ys = f xs; equal entries map to equal entries.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "diagram equality transports entry equalities (diagram_iso)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 8,
+    "tier": "T1",
+    "tierName": "trivial",
+    "reason": "diagram_iso gives a structural iso f with ys = f xs; equal entries map to equal entries.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "exists_split",
    "label": "Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H)",
    "section": 5,
@@ -2465,9 +2504,11 @@
    "declKind": "theorem",
    "deps": [
     "general_615_realize_in_substrip",
+    "general_64_frozen",
     "general_theorem_6_6"
    ],
    "blockers": [
+    "general_64_frozen",
     "general_theorem_6_6"
    ],
    "difficulty": {
@@ -2483,6 +2524,96 @@
     }
    },
    "column": 3
+  },
+  {
+   "id": "general_64_frozen",
+   "label": "Lemma 6.4 with bounded frozen data, with retention (2630, 4905)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on diagEq_entry_eq, general_64_frozen_local. 'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 6.4 with bounded frozen data, with retention (2630, 4905)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "NaturalPresentation.exists_adm_hull",
+    "NaturalPresentation.exists_termRep",
+    "NaturalPresentation.natDiag_of_diagramEq",
+    "PlacementRel.padded_compact_placement",
+    "diagEq_entry_eq",
+    "general_64_frozen_local",
+    "general_64_local",
+    "general_tail_pad_closed"
+   ],
+   "blockers": [
+    "diagEq_entry_eq",
+    "general_64_frozen_local"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "general_64_frozen_local",
+   "label": "Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Split the parameter list into its G(I) part (a subtype) and frozen part; hlift on that list, then diagEq_comp_map along the reindexing.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Split the parameter list into its G(I) part (a subtype) and frozen part; hlift on that list, then diagEq_comp_map along the reindexing.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "column": 1
   },
   {
    "id": "general_64_local",
@@ -35494,6 +35625,51 @@
    "kind": "hard"
   },
   {
+   "from": "diagEq_entry_eq",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_frozen_local",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "PlacementRel.padded_compact_placement",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "general_tail_pad_closed",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_local",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.natDiag_of_diagramEq",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.exists_termRep",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "NaturalPresentation.exists_adm_hull",
+   "to": "general_64_frozen",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_frozen",
+   "to": "general_615_tower_step",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -35625,6 +35801,8 @@
   }
  ],
  "frontier": [
+  "diagEq_entry_eq",
+  "general_64_frozen_local",
   "general_66_amalgamation",
   "general_66_sufficiency"
  ],

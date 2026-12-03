@@ -1529,6 +1529,60 @@ theorem PresentationData.occMap_arrow_eq_pushOcc (G : PresentationData W fs μ h
   simp only [occMap, PresentationData.pushOcc]
   rw [h]
 
+/-- **Diagram equality transports equalities of entries (`diagEq_entry_eq`).** At one level, equal diagrams
+are carried by a structural isomorphism (`diagram_iso`), which is a map of the lists. -/
+theorem diagEq_entry_eq {X Y : W.Object μ hμ} {α : Type u}
+    (xs : α → Occurrence K S (W.asSystem hμ X)) (ys : α → Occurrence K S (W.asSystem hμ Y))
+    (hα : #α < μ) (h : W.DiagramEq (X := X) (Y := Y) xs ys) {i j : α} (hij : xs i = xs j) :
+    ys i = ys j := by
+  sorry
+
+/-- **Local diagrams with frozen data (`general_64_frozen_local`).** If `prev` in `G(K)` lifts `jl` in `B`
+over `f : G(I) → B` along `s : I ↪o K`, then every bounded list of parameters drawn from `G(I)` (moved by
+`f`, resp. pushed along `s`) and from the frozen entries (`jl`, resp. `prev`) has the same diagram in `B` and
+in `G(K)`. -/
+theorem general_64_frozen_local (G : PresentationData W fs μ hμ Adm) {I Kp : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder Kp] [Nonempty Kp] [Fact (Adm Kp)]
+    (s : I ↪o Kp) (hI : #I = μ) (hK : #Kp = μ) {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
+    {β : Type u} (hβ : #β < μ) (jl : β → Occurrence K S (W.asSystem hμ B))
+    (prev : β → Occurrence K S (W.asSystem hμ (G.pres Kp hK)))
+    (hlift : G.Lifts s hI hK f jl prev) (hμ0 : ℵ₀ < μ) {γ : Type u} (hγ : #γ < μ)
+    (p : γ → Occurrence K S (W.asSystem hμ (G.pres I hI)) ⊕ β) :
+    W.DiagramEq (X := B) (Y := G.pres Kp hK)
+      (fun i => Sum.elim (fun c => occMap f c) jl (p i))
+      (fun i => Sum.elim (fun c => G.pushOcc s hI hK c) prev (p i)) := by
+  sorry
+
+/-- **Lemma 6.4 with bounded frozen data (`general_64_frozen`).** Paper (aec.tex 2630): "The same assertion
+holds with bounded frozen data, after adding its size to σ." With Lemma 12.6's retention (aec.tex 4905: "Any
+specified bounded old entries of z* are retained as actual entries of z"). Here the frozen data is a tuple
+`prev` of `G(K)` lifting `jl` over `f : G(I) → B` along `s : I ↪o K`; a longer tuple `jl'` extending `jl`
+(along `ι`) is lifted by a tuple `z` of an order enlargement `J'` of `K`, retaining `prev` as actual entries.
+Proof: local placements by saturation in `G(K)` over the frozen data (`general_64_frozen_local`), the padded
+compact placement (`PlacementRel.padded_compact_placement`, no well-order on `K`) at a test size `κ ≥ g σ`
+with the closure of `C.tail` (`general_tail_pad_closed`), then the testing bound for all bounded lists. -/
+theorem general_64_frozen (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+    {Kp : Type u} [LinearOrder Kp] [Nonempty Kp] [Fact (Adm Kp)] (hK : #Kp = μ) (s : I ↪o Kp)
+    {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B) f)
+    {β β' : Type u} (hβ : #β < μ) (hβ' : #β' < μ)
+    (jl : β → Occurrence K S (W.asSystem hμ B)) (jl' : β' → Occurrence K S (W.asSystem hμ B))
+    (ι : β → β') (hι : ∀ x, jl' (ι x) = jl x)
+    (prev : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres Kp hK)))
+    (hlift : (N.atLevel hμ).Lifts s hI hK f jl prev) :
+    ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (hJ' : #J' = μ)
+      (slot : Kp ↪o J') (z : β' → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ'))),
+      (N.atLevel hμ).Lifts (s.trans slot) hI hJ' f jl' z ∧
+        ∀ x, z (ι x) = (N.atLevel hμ).pushOcc slot hK hJ' (prev x) := by
+  sorry
+
 /-- **Lemma 6.5 for a scheme (`general_lemma_6_5`), existence of the placed comparison.** Paper
 (aec.tex 2634): "Suppose A → N is an arrow between same-level objects and v is a bounded tuple in N. Its
 diagrams over bounded subsets of A have a placed comparison over a well-ordered presentation of A. This

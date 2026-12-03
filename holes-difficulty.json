@@ -2290,5 +2290,41 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "diagEq_entry_eq": {
+  "score": 8,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "diagram_iso gives a structural iso f with ys = f xs; equal entries map to equal entries.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_64_frozen_local": {
+  "score": 25,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Split the parameter list into its G(I) part (a subtype) and frozen part; hlift on that list, then diagEq_comp_map along the reindexing.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_64_frozen": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }
