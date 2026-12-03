@@ -87,7 +87,19 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_615_move_tests": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_615_realize_in_substrip": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_615_realize_over_S": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -95,6 +107,12 @@
   ],
   "general_615_saturated_in_object": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_615_shift_to_star": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -558,6 +576,11 @@
    "Quot.sound"
   ],
   "infra_615_gap_transfer_arbitrary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615_order_amalgam": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3874,7 +3897,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-03T01:29:49Z",
+ "generated": "2026-12-03T01:41:28Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
@@ -3892,8 +3915,11 @@
   "corollary_9_2": "theorem",
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
+  "general_615_move_tests": "theorem",
   "general_615_realize_in_substrip": "theorem",
+  "general_615_realize_over_S": "theorem",
   "general_615_saturated_in_object": "theorem",
+  "general_615_shift_to_star": "theorem",
   "general_615_shift_to_substrip": "theorem",
   "general_615_supports": "theorem",
   "general_615_tower_exhaust": "theorem",
@@ -3983,6 +4009,7 @@
   "infra_612_tied_symm_level_joints": "theorem",
   "infra_613_freeFrom_trans": "theorem",
   "infra_615_gap_transfer_arbitrary": "theorem",
+  "infra_615_order_amalgam": "theorem",
   "infra_615_realize_in_substrip": "theorem",
   "infra_615_stripTower_of_strip": "theorem",
   "infra_615_strip_enlargement": "theorem",

@@ -1458,3 +1458,13 @@ Also found in Def 5.2(3): "The number of diagrams at a fixed arity has a set-siz
 level" — this clause is NOT in the Lean `WorkingScheme` (no diagram-count field); it is what
 `general_proposition_6_3` (uniform testing `g`) needs, so that node cannot be proved until the clause is added
 (the paper states it, so adding it is paper-faithful, not a new hypothesis).
+
+### Cycle 106b — decomposition of `general_615_shift_to_substrip` (Lemma 12.6, sentence by sentence)
+Paper (aec.tex 4820-4836, quoted in the node docstrings). Lean setting: `z'` in `G(J')`, `Jt` with `slot : I ↪o Jt`
+and strip `Vs`. The paper has `J ⊆ J*`; here `J'` and `Jt` only share `I`, so the paper's own device is used
+(aec.tex 2870, "amalgamate their support orders over I"): `infra_615_order_amalgam` (done) gives `Js ⊇ Jt, J'`.
+Nodes: `general_615_move_tests` (Lemma 6.14 with colour = membership in `ι(Jt)` and side of `Vs`; no convexity of
+`Vs` needed because the side is read off the colour), `general_615_realize_over_S` ("Saturation ... in E(S ∪ V)"),
+`general_615_shift_to_star` (the display `D(z,q) = D(z,q') = D(z*,q') = D(z*,q)` at one test size) and the final
+assembly (`general_615_shift_to_substrip`), which uses `TestingBound` ("its testing bound gives equality on
+every bounded test"). Convexity of `V` in the paper is only used to read off sides; the colour does that here.

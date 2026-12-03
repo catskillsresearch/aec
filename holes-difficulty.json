@@ -1774,5 +1774,53 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "infra_615_order_amalgam": {
+  "score": 18,
+  "tier": "T1",
+  "tierName": "trivial",
+  "reason": "Wrapper around exists_linearOrder_amalgam: restrict to the union of the images; cardinality by mk_union_le.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_move_tests": {
+  "score": 40,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Instance of lemma_6_14 with a four-valued colour (outside Jt, below Vs, above Vs, other); the moved list is pulled back along the embedding by the colour.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_realize_over_S": {
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Index the list of all terms over S (bounded), apply in-object saturation in G(S u V), push along the presentation arrow, restrict to the requested sublist.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "general_615_shift_to_star": {
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Term bookkeeping: realize_map to write pushOcc of a G(I) entry as a moved term, order embeddings built from SameOrderDiagram, three applications of natural with dependent term families.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

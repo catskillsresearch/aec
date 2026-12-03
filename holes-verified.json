@@ -827,6 +827,7 @@
   "infra_615_stripTower_of_strip",
   "general_615_supports",
   "general_tail_closed_under",
-  "general_615_saturated_in_object"
+  "general_615_saturated_in_object",
+  "infra_615_order_amalgam"
  ]
 }
