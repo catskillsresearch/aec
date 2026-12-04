@@ -53,23 +53,23 @@ theorem amalgRight_inj {A N1 N2 : Type u} (g1 : A → N1) (g2 : A → N2) (a1 : 
   unfold amalgRight at h
   by_cases hy : y = a2 <;> by_cases hy' : y' = a2
   · rw [hy, hy']
-  · rw [dif_pos hy, dif_neg hy'] at h
+  · rw [dite_eq_left hy, dite_eq_right hy'] at h
     by_cases hx' : ∃ x, g2 x = y'
-    · rw [dif_pos hx'] at h
+    · rw [dite_eq_left hx'] at h
       exact absurd (Sum.inl_injective h).symm (hn1 _)
-    · rw [dif_neg hx'] at h; cases h
-  · rw [dif_neg hy, dif_pos hy'] at h
+    · rw [dite_eq_right hx'] at h; cases h
+  · rw [dite_eq_right hy, dite_eq_left hy'] at h
     by_cases hx : ∃ x, g2 x = y
-    · rw [dif_pos hx] at h
+    · rw [dite_eq_left hx] at h
       exact absurd (Sum.inl_injective h) (hn1 _)
-    · rw [dif_neg hx] at h; cases h
-  · rw [dif_neg hy, dif_neg hy'] at h
+    · rw [dite_eq_right hx] at h; cases h
+  · rw [dite_eq_right hy, dite_eq_right hy'] at h
     by_cases hx : ∃ x, g2 x = y <;> by_cases hx' : ∃ x, g2 x = y'
-    · rw [dif_pos hx, dif_pos hx'] at h
+    · rw [dite_eq_left hx, dite_eq_left hx'] at h
       rw [← Classical.choose_spec hx, ← Classical.choose_spec hx', hg1 (Sum.inl_injective h)]
-    · rw [dif_pos hx, dif_neg hx'] at h; cases h
-    · rw [dif_neg hx, dif_pos hx'] at h; cases h
-    · rw [dif_neg hx, dif_neg hx'] at h
+    · rw [dite_eq_left hx, dite_eq_right hx'] at h; cases h
+    · rw [dite_eq_right hx, dite_eq_left hx'] at h; cases h
+    · rw [dite_eq_right hx, dite_eq_right hx'] at h
       exact congrArg Subtype.val (Sum.inr_injective h)
 
 /-- Minimal data on `allSetsAEC`. -/
@@ -107,7 +107,7 @@ noncomputable abbrev setsMinimal : MinimalData allSetsAEC.{u} where
     · show Sum.inl (g1 x) = amalgRight g1 g2 a1 a2 (g2 x)
       have hx : ∃ x', g2 x' = g2 x := ⟨x, rfl⟩
       unfold amalgRight
-      rw [dif_neg (hn2 x), dif_pos hx, g2.injective (Classical.choose_spec hx)]
+      rw [dite_eq_right (hn2 x), dite_eq_left hx, g2.injective (Classical.choose_spec hx)]
   Delta _ _ := True
   Delta_base := trivial
 

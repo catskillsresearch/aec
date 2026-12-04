@@ -66,7 +66,7 @@ theorem infra_83_L_hull_eq_chart (E : OrderPresentation K) (n : ℕ) {N : Type u
     (fun x hx k => by
       obtain ⟨w, hwS, hw⟩ := hx
       have h2 := hrep k.1 w
-      rw [hw, Lab83.repFun_map, dif_pos k.2] at h2
+      rw [hw, Lab83.repFun_map, dite_eq_left k.2] at h2
       exact ⟨_, hS (show (LS83.pairLangM3 E n).Functions 1 from Sum.inr ⟨⟨k.1⟩, rfl⟩) ![w]
         (fun i => by simpa using hwS), h2⟩)
   rw [hX, Set.inter_univ] at h1

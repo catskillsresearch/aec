@@ -677,12 +677,12 @@ theorem infra_83_joint_extension_abstract {κ : Cardinal.{u}} {J Jp Q : Type u} 
   have hgL : ∀ x (h : x ∈ Low), g x = emb (gA ⟨x, h⟩).1 := fun x h => by simp [g, h]
   have hgW' : ∀ x (h : x ∈ (Xsᶜ : Set Q)), g x = (gW ⟨x, h⟩).1 := fun x h => by
     have : x ∉ Low := fun hl => h hl.1
-    simp only [g, dite_cond_eq_false (eq_false this), dite_cond_eq_true (eq_true h)]
+    simp only [g, dite_eq_right_of_eq_false (eq_false this), dite_eq_left_of_eq_true (eq_true h)]
   have hgU' : ∀ x (h : x ∈ Up), g x = emb (gU ⟨x, h⟩).1 := fun x h => by
     have h1 : x ∉ Low := fun hl => lt_asymm (hl.2 w0 hw0) (h.2 w0 hw0)
     have h2 : x ∉ (Xsᶜ : Set Q) := fun hx => hx h.1
-    simp only [g, dite_cond_eq_false (eq_false h1), dite_cond_eq_false (eq_false h2),
-      dite_cond_eq_true (eq_true h)]
+    simp only [g, dite_eq_right_of_eq_false (eq_false h1), dite_eq_right_of_eq_false (eq_false h2),
+      dite_eq_left_of_eq_true (eq_true h)]
   have hlowW : ∀ x ∈ Low, ∀ y ∈ (Xsᶜ : Set Q), x < y := fun x hx y hy => hx.2 y hy
   have hWup : ∀ x ∈ Up, ∀ y ∈ (Xsᶜ : Set Q), y < x := fun x hx y hy => hx.2 y hy
   have hAemb : ∀ (a : A) (b : (Aᶜ : Set J)), emb a.1 < emb b.1 := fun a b =>

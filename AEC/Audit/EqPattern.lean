@@ -80,7 +80,7 @@ theorem eqPat_extend {α M N : Type u} (xs : α → M) (ys : α → N) (hp : EqP
     if h : m ∈ Set.range xs then ys (Classical.choose h) else (e ⟨m, h⟩).1
   have hF1 : ∀ i, F (xs i) = ys i := fun i => by
     have h : xs i ∈ Set.range xs := ⟨i, rfl⟩
-    simp only [F, dif_pos h]
+    simp only [F, dite_eq_left h]
     exact (hp _ _).mp (Classical.choose_spec h)
   refine ⟨F, fun m m' hmm => ?_, hF1⟩
   by_cases h : m ∈ Set.range xs <;> by_cases h' : m' ∈ Set.range xs
@@ -90,13 +90,13 @@ theorem eqPat_extend {α M N : Type u} (xs : α → M) (ys : α → N) (hp : EqP
     exact (hp i j).mpr hmm
   · obtain ⟨i, rfl⟩ := h
     rw [hF1] at hmm
-    simp only [F, dif_neg h'] at hmm
+    simp only [F, dite_eq_right h'] at hmm
     exact absurd ⟨i, hmm⟩ (e ⟨m', h'⟩).2
   · obtain ⟨j, rfl⟩ := h'
     rw [hF1] at hmm
-    simp only [F, dif_neg h] at hmm
+    simp only [F, dite_eq_right h] at hmm
     exact absurd ⟨j, hmm.symm⟩ (e ⟨m, h⟩).2
-  · simp only [F, dif_neg h, dif_neg h'] at hmm
+  · simp only [F, dite_eq_right h, dite_eq_right h'] at hmm
     exact congrArg Subtype.val (e.injective (Subtype.ext hmm))
 
 theorem eqPat_joint {α γ M N : Type u} (ac : α ⊕ γ → M) (a : α → N)
@@ -107,7 +107,7 @@ theorem eqPat_joint {α γ M N : Type u} (ac : α ⊕ γ → M) (a : α → N)
     if h : ∃ i, ac (Sum.inl i) = m then Sum.inl (a (Classical.choose h)) else Sum.inr m
   have hφ1 : ∀ i, φ (ac (Sum.inl i)) = Sum.inl (a i) := fun i => by
     have h : ∃ j, ac (Sum.inl j) = ac (Sum.inl i) := ⟨i, rfl⟩
-    simp only [φ, dif_pos h]
+    simp only [φ, dite_eq_left h]
     exact congrArg Sum.inl ((hp _ _).mp (Classical.choose_spec h))
   have hinj : Function.Injective φ := by
     intro m m' hmm
@@ -118,13 +118,13 @@ theorem eqPat_joint {α γ M N : Type u} (ac : α ⊕ γ → M) (a : α → N)
       exact (hp i j).mpr (Sum.inl_injective hmm)
     · obtain ⟨i, rfl⟩ := h
       rw [hφ1] at hmm
-      simp only [φ, dif_neg h'] at hmm
+      simp only [φ, dite_eq_right h'] at hmm
       cases hmm
     · obtain ⟨j, rfl⟩ := h'
       rw [hφ1] at hmm
-      simp only [φ, dif_neg h] at hmm
+      simp only [φ, dite_eq_right h] at hmm
       cases hmm
-    · simp only [φ, dif_neg h, dif_neg h'] at hmm
+    · simp only [φ, dite_eq_right h, dite_eq_right h'] at hmm
       exact Sum.inr_injective hmm
   refine ⟨fun g => φ (ac (Sum.inr g)), fun p q => ?_⟩
   have hel : ∀ p, Sum.elim (fun i => (Sum.inl (a i) : N ⊕ M)) (fun g => φ (ac (Sum.inr g))) p =

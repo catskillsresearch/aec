@@ -151,12 +151,12 @@ theorem gapEmbFun_strict {J : Type u} [LinearOrder J] {A : Set J} (hA : IsLowerS
     (W : Type u) [LinearOrder W] : StrictMono (gapEmbFun A W) := by
   intro a b hab
   by_cases ha : a ∈ A <;> by_cases hb : b ∈ A
-  · simp only [gapEmbFun, dif_pos ha, dif_pos hb]
+  · simp only [gapEmbFun, dite_eq_left ha, dite_eq_left hb]
     exact (Sum.Lex.inl_lt_inl_iff).mpr (Subtype.mk_lt_mk.mpr hab)
-  · simp only [gapEmbFun, dif_pos ha, dif_neg hb]
+  · simp only [gapEmbFun, dite_eq_left ha, dite_eq_right hb]
     exact Sum.Lex.inl_lt_inr _ _
   · exact (ha (hA hab.le hb)).elim
-  · simp only [gapEmbFun, dif_neg ha, dif_neg hb]
+  · simp only [gapEmbFun, dite_eq_right ha, dite_eq_right hb]
     exact (Sum.Lex.inr_lt_inr_iff).mpr ((Sum.Lex.inr_lt_inr_iff).mpr (Subtype.mk_lt_mk.mpr hab))
 
 /-- The strip summand of the enlargement. -/

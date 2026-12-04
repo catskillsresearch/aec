@@ -196,7 +196,7 @@ theorem lemma_9_7_false :
         fun h => absurd h.1 (by decide)
       have hd : (1 : Fin 2) ∈ ({1} : Set (Fin 2)) ∧ (0 : Fin 2) ∉ ({1} : Set (Fin 2)) :=
         ⟨rfl, by decide⟩
-      simp only [faceMap, if_neg hc, if_pos hd]
+      simp only [faceMap, ite_eq_right hc, ite_eq_left hd]
       exact Equiv.swap_apply_of_ne_of_ne (hne 2) (hne 1)
     · have hm : (a i).1 ∈ VG.{u} {0} := Or.inl ⟨h2, rfl⟩
       have hp : IsProper ({0} : Set (Fin 2)) := fun h => by
@@ -206,7 +206,7 @@ theorem lemma_9_7_false :
       show faceMap (p 0) (p 1) (p 2) {0} (a i).1 = (a i).1
       have hc : (0 : Fin 2) ∈ ({0} : Set (Fin 2)) ∧ (1 : Fin 2) ∉ ({0} : Set (Fin 2)) :=
         ⟨rfl, by decide⟩
-      simp only [faceMap, if_pos hc]
+      simp only [faceMap, ite_eq_left hc]
       exact Equiv.swap_apply_of_ne_of_ne (hne 0) (hne 1)
   have hp0 : IsProper ({0} : Set (Fin 2)) := fun h => by
     have : (1 : Fin 2) ∈ ({0} : Set (Fin 2)) := h ▸ Set.mem_univ _
@@ -241,7 +241,7 @@ theorem lemma_9_7_false :
         · exact h
         · exact absurd rfl h
       have hc : (0 : Fin 2) ∈ s ∧ (1 : Fin 2) ∉ s := ⟨h0, fun h1 => hnb ⟨h0, h1⟩⟩
-      simp only [faceMap, if_pos hc]
+      simp only [faceMap, ite_eq_left hc]
       rw [hyv]
       exact Equiv.swap_apply_left _ _
     · have h1 : (1 : Fin 2) ∈ s := by
@@ -250,7 +250,7 @@ theorem lemma_9_7_false :
         · exact h
       have hc : ¬ ((0 : Fin 2) ∈ s ∧ (1 : Fin 2) ∉ s) := fun h => h.2 h1
       have hd : (1 : Fin 2) ∈ s ∧ (0 : Fin 2) ∉ s := ⟨h1, fun h0 => hnb ⟨h0, h1⟩⟩
-      simp only [faceMap, if_neg hc, if_pos hd]
+      simp only [faceMap, ite_eq_right hc, ite_eq_left hd]
       rw [hyv]
       exact Equiv.swap_apply_left _ _
   have hσ : #(PEmpty.{u + 1} ⊕ ULift.{u} Bool) ≤ ℵ₀ + #PEmpty.{u + 1} :=

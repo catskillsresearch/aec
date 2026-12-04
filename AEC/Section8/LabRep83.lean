@@ -107,7 +107,7 @@ theorem repFun_map (i : ℕ) (x : (E.obj J).carrier) :
   have h : ∃ x', E.map emb x' = E.map emb x := ⟨x, rfl⟩
   have hc : h.choose = x := (E.map emb).injective h.choose_spec
   unfold repFun
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   revert hc
   generalize h.choose = x'
   rintro rfl

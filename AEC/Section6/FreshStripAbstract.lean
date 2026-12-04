@@ -128,16 +128,16 @@ theorem infra_615_realize_in_substrip_side
     (fun i => if ∀ a ∈ Vs, slotEmb i < a then 0 else 1) ?_ ?_ hJcard incl hB hstrong hcard d hα
   · intro i a ha
     by_cases h : ∀ a ∈ Vs, slotEmb i < a
-    · rw [if_pos h]; exact ⟨fun _ => rfl, fun _ => h a ha⟩
+    · rw [ite_eq_left h]; exact ⟨fun _ => rfl, fun _ => h a ha⟩
     · rcases hside i with h' | h'
       · exact (h h').elim
-      · rw [if_neg h]; simp [not_lt.mpr (h' a ha).le]
+      · rw [ite_eq_right h]; simp [not_lt.mpr (h' a ha).le]
   · intro i a ha
     by_cases h : ∀ a ∈ Vs, slotEmb i < a
-    · rw [if_pos h]; simp [not_lt.mpr (h a ha).le]
+    · rw [ite_eq_left h]; simp [not_lt.mpr (h a ha).le]
     · rcases hside i with h' | h'
       · exact (h h').elim
-      · rw [if_neg h]; simp [h' a ha]
+      · rw [ite_eq_right h]; simp [h' a ha]
 
 section Tower
 

@@ -345,17 +345,17 @@ noncomputable abbrev predMinimal : MinimalData predAEC.{u} where
       rw [Pm_pModel]
       unfold amalgRight
       by_cases hy : y = a2
-      · rw [dif_pos hy, hy]
+      · rw [dite_eq_left hy, hy]
         exact iff_of_false hr1.2 hr2.2
-      · rw [dif_neg hy]
+      · rw [dite_eq_right hy]
         by_cases hx : ∃ x, g2 x = y
-        · rw [dif_pos hx]
+        · rw [dite_eq_left hx]
           show Pm N1 (g1 _) ↔ _
           rw [Pm_emb]
           have h := Pm_emb g2 (Classical.choose hx)
           rw [Classical.choose_spec hx] at h
           exact h.symm
-        · rw [dif_neg hx]
+        · rw [dite_eq_right hx]
           exact Iff.rfl
     refine ⟨N, embP (M := N1) (N := N) Sum.inl Sum.inl_injective
       (fun a => by rw [Pm_pModel]; exact Iff.rfl),
@@ -367,7 +367,7 @@ noncomputable abbrev predMinimal : MinimalData predAEC.{u} where
     · show Sum.inl (g1 x) = amalgRight g1 g2 a1 a2 (g2 x)
       have hx : ∃ x', g2 x' = g2 x := ⟨x, rfl⟩
       unfold amalgRight
-      rw [dif_neg (hn2 x), dif_pos hx, g2.injective (Classical.choose_spec hx)]
+      rw [dite_eq_right (hn2 x), dite_eq_left hx, g2.injective (Classical.choose_spec hx)]
   Delta _ _ := True
   Delta_base := trivial
 

@@ -393,18 +393,18 @@ theorem wellOrderCut_spec {W' : Type u} [LinearOrder W'] [WellFoundedLT W'] (S :
   classical
   unfold wellOrderCut
   by_cases h : ∃ s ∈ S, p ≤ s
-  · rw [dite_cond_eq_true (eq_true h)]
+  · rw [dite_eq_left_of_eq_true (eq_true h)]
     have hne : ({s | s ∈ S ∧ p ≤ s} : Set W').Nonempty := let ⟨s, hs, hps⟩ := h; ⟨s, hs, hps⟩
     have hmem := wellFounded_lt.min_mem {s | s ∈ S ∧ p ≤ s} hne
     have hmin : ∀ s ∈ S, p ≤ s → wellFounded_lt.min {s | s ∈ S ∧ p ≤ s} hne ≤ s := fun s hs hps =>
       not_lt.mp (wellFounded_lt.not_lt_min {s | s ∈ S ∧ p ≤ s}
         (show s ∈ {s | s ∈ S ∧ p ≤ s} from ⟨hs, hps⟩))
     by_cases hp : p = wellFounded_lt.min {s | s ∈ S ∧ p ≤ s} hne
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       exact Or.inr (Or.inl ⟨_, rfl, hp⟩)
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       exact Or.inr (Or.inr ⟨_, rfl, lt_of_le_of_ne hmem.2 hp, hmin⟩)
-  · rw [dite_cond_eq_false (eq_false h)]
+  · rw [dite_eq_right_of_eq_false (eq_false h)]
     refine Or.inl ⟨rfl, fun s hs => ?_⟩
     exact lt_of_not_ge fun hps => h ⟨s, hs, hps⟩
 
@@ -2073,7 +2073,7 @@ theorem general_615_move_tests {Jt Js : Type u} [LinearOrder Jt] [LinearOrder Js
     intro y
     have h : ∃ y', ι y' = ι y := ⟨y, rfl⟩
     have hc : h.choose = y := ι.injective h.choose_spec
-    simp only [color, dif_pos h, hc]
+    simp only [color, dite_eq_left h, hc]
   have hcol3 : ∀ x, (∃ y, ι y = x) ↔ color x ≠ 3 := by
     intro x
     by_cases h : ∃ y, ι y = x
@@ -2081,7 +2081,7 @@ theorem general_615_move_tests {Jt Js : Type u} [LinearOrder Jt] [LinearOrder Js
       obtain ⟨y, rfl⟩ := h
       rw [hcol]
       split_ifs <;> decide
-    · simp only [color, dif_neg h, ne_eq, not_true_eq_false, iff_false]
+    · simp only [color, dite_eq_right h, ne_eq, not_true_eq_false, iff_false]
       exact h
   obtain ⟨S, -, hT, hS, hmain⟩ := lemma_6_14 color χ χ hχ le_rfl Tstar hτ (∅ : Set Js)
     (by simp)
