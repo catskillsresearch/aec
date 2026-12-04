@@ -2648,11 +2648,73 @@ theorem general_615_tower_step (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
       rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le hβ hβ'
     exact (diagEq_entry_eq _ _ hlen h3 (i := Sum.inl x) (j := Sum.inr (ι x)) (hret x).symm).symm
 
+/-- **`infra_615_scheme_vertex_tower`.** Vertexwise countable strong towers of `B`, combined into an
+increasing `ℕ`-chain of occurrence lists of size `< μ` that exhaust every occurrence of `B`.
+
+At a closure-tail level `μ ∈ C.tail` (so `μ` is a working level of `C.P`: countable cofinality,
+`ls K < μ`), apply `exists_strong_tower` at each vertex of the finite shape `S`, then take the
+sigma of stage carriers. Supplies the covering lists for `infra_615_scheme_stage_lifts` /
+`SatisfiesExhaustion`. -/
+theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) {B : W.Object μ hμ} :
+    ∃ (α : ℕ → Type u) (xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B)),
+      (∀ n, #(α n) < μ) ∧
+      (∀ n, ∃ e : α n → α (n + 1), ∀ i, xs (n + 1) (e i) = xs n i) ∧
+      ∀ o : Occurrence K S (W.asSystem hμ B), ∃ n i, xs n i = o := by
+  classical
+  have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
+  have hμinf : ℵ₀ ≤ μ := C.P.aleph0_le hel
+  have hcof : Ordinal.cof μ.ord = ℵ₀ := hel.1.working.countableCof
+  have hls : ls K < μ := C.P.ls_lt hel
+  haveI := S.vertexFinite
+  -- one countable strong tower per vertex
+  have htw : ∀ v : S.Vertex,
+      ∃ (M : ℕ → Model K.τ) (j : ∀ n, Language.Embedding K.τ (M n).carrier
+          ((W.asSystem hμ B).obj v).carrier),
+        (∀ n, K.Strong (j n)) ∧ (∀ n, Model.card (M n) < μ) ∧
+        (∀ n x, ∃ y, j (n + 1) y = j n x) ∧
+        (∀ b, ∃ n x, j n x = b) ∧
+        ∀ a : PEmpty.{u + 1}, ∃ x, j 0 x = (fun e : PEmpty.{u + 1} => e.elim) a := fun v =>
+    exists_strong_tower ((W.asSystem hμ B).inK v) hμinf hcof hls (W.vertex_card hμ B v)
+      (fun e : PEmpty.{u + 1} => e.elim)
+      (by rw [mk_pempty]; exact aleph0_pos.trans_le hμinf)
+  choose M j _hj hMc hmono hcov _h0 using htw
+  choose ι hι using hmono
+  let α : ℕ → Type u := fun n => Σ v : S.Vertex, (M v n).carrier
+  let xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B) := fun n p => ⟨p.1, j p.1 n p.2⟩
+  refine ⟨α, xs, fun n => ?_, fun n => ⟨fun p => ⟨p.1, ι p.1 n p.2⟩, fun p => ?_⟩, fun o => ?_⟩
+  · -- joint stage cardinality < μ: finite sum of cards < μ
+    let κ : Cardinal.{u} := ⨆ v : S.Vertex, #(M v n).carrier
+    have hsup : κ < μ := by
+      rcases isEmpty_or_nonempty S.Vertex with hv | hv
+      · simpa [κ, ciSup_of_empty, hv] using (aleph0_pos.trans hμ0)
+      · obtain ⟨v0, hv0⟩ := exists_eq_ciSup_of_finite (f := fun v : S.Vertex => #(M v n).carrier)
+        exact (show κ = #(M v0 n).carrier from hv0.symm) ▸ hMc v0 n
+    have hsum : #(α n) ≤ #S.Vertex * κ := by
+      change #(Σ v : S.Vertex, (M v n).carrier) ≤ _
+      rw [mk_sigma]
+      refine (sum_le_sum (fun v : S.Vertex => #(M v n).carrier) (fun _ => κ)
+          (fun v => le_ciSup (f := fun w : S.Vertex => #(M w n).carrier)
+            (Set.finite_range _).bddAbove v)).trans ?_
+      exact (sum_const' (ι := S.Vertex) κ).le
+    exact hsum.trans_lt (mul_lt_of_lt hμinf ((lt_aleph0_of_finite _).trans_le hμinf) hsup)
+  · -- mono: stage inclusions retain the embedded value
+    exact congrArg (fun x => (⟨p.1, x⟩ : Occurrence K S (W.asSystem hμ B))) (hι p.1 n p.2)
+  · obtain ⟨n, x, hx⟩ := hcov o.1 o.2
+    exact ⟨n, ⟨o.1, x⟩,
+      congrArg (fun x => (⟨o.1, x⟩ : Occurrence K S (W.asSystem hμ B))) hx⟩
+
 /-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** Every same-level extension `f : G(J) → B`
 embeds into `G(Γ)` over `G(J)` along the tower `T` by a permitted arrow. The arrow is built on the
 vertices from the stage lifts of `general_615_tower_step`; it commutes with the specified maps by the
 naturality of the diagrams of term lists (`pattern_edge`, `PresentationData.natural`), and it is permitted
-by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhaust`). -/
+by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhaust`).
+
+`SatisfiesExhaustion` was restated to the paper ℕ-chain form (`PackageClauses.lean`, aec.tex 2389 /
+`text.md` §5.1(4)), so the tower stages can discharge `permitted`. Remaining work: stage lifts via
+`general_615_tower_step` (`infra_615_scheme_stage_lifts`), glue by `exists_strong_of_nat_exhaustion`
+and assemble `SystemArrow` (`infra_615_scheme_arrow_glue`), using the covering lists from
+`infra_615_scheme_vertex_tower`. -/
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)

@@ -187,7 +187,7 @@ variable (P) in
 /-- Arrows of the single-model scheme have only componentwise strongness as content, which a
 `SystemArrow` carries. -/
 theorem satisfiesExhaustion : SatisfiesExhaustion P.scheme where
-  exhaustion := fun _ _ _ _ => trivial
+  exhaustion := fun _ _ _ _ _ _ _ _ _ => trivial
 
 /-! ## Chain unions -/
 

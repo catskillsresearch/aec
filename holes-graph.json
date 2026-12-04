@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-03T05:34:28Z",
+ "updated": "2026-12-04T23:41:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 61,
- "doneCount": 936,
+ "doneCount": 938,
  "counts": {
-  "open": 15,
-  "blocked": 62,
+  "open": 13,
+  "blocked": 66,
   "provisional": 2,
-  "done": 936,
+  "done": 938,
   "retired": 0
  },
  "goalCounts": {
-  "open": 4,
-  "blocked": 53,
+  "open": 1,
+  "blocked": 56,
   "provisional": 2,
   "done": 125,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 11,
-  "blocked": 9,
+  "open": 12,
+  "blocked": 10,
   "provisional": 0,
-  "done": 811,
+  "done": 813,
   "retired": 0
  },
  "legend": {
@@ -42,13 +42,13 @@
  ],
  "statusChanges": [
   {
-   "id": "general_615_tower_exhaust",
+   "id": "infra_615_scheme_stage_lifts",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "general_615_tower_step",
-   "from": "blocked",
+   "id": "infra_615_scheme_vertex_tower",
+   "from": "open",
    "to": "done"
   }
  ],
@@ -58,14 +58,14 @@
    "T2": 3,
    "T3": 4,
    "T4": 4,
-   "T5": 3
+   "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
    "T3": 18,
-   "T4": 25,
-   "T5": 12
+   "T4": 27,
+   "T5": 14
   }
  },
  "nodes": [
@@ -1691,6 +1691,37 @@
    "column": 24
   },
   {
+   "blocker": null,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "verified": true,
+   "id": "fid_52_exhaustion_chain",
+   "label": "Def 5.2(4) exhaustion: ℕ-chain form (paper 2389)",
+   "section": 5,
+   "file": "AEC/Section5/PackageClauses.lean",
+   "status": "done",
+   "detail": "FIDELITY: SatisfiesExhaustion restated from “DiagramEq on every #ι < μ list” to the paper ℕ-chain form (aec.tex 2389 / Section5/text.md §5.1(4)): compatible DiagramEq matches on an increasing bounded covering chain. Producers: SingleModelPackage (trivial), EmptiedScheme, NamedPresentation, NamedPackageTransfer. Unblocks discharging permitted in general_615_tower_exhaust.",
+   "difficulty": {
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Def 5.2 fidelity restatement + producer updates; no new sorry.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "kind": "fid",
+   "paperGoal": false,
+   "paper": "Def 5.2(4) exhaustion: ℕ-chain form (paper 2389)",
+   "sectionTitle": "Section 5"
+  },
+  {
    "id": "fid_52_presentation_clause",
    "label": "fid_52_presentation_clause",
    "section": 5,
@@ -2444,9 +2475,9 @@
    "label": "general 6.15 step 3: tower exhaustion with edge naturality",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "omega-tower exhaustion for G = W.template: B covered by bounded lists M n, the stage lifts of general_615_tower_step glue to a SystemArrow B -> G(Gamma); commutation with the specified maps by pattern_edge / PresentationData.natural; permitted by SatisfiesExhaustion; g (f (e x)) = e (onOrder emb x). Analog of infra_615_tower_exhaust.",
+   "detail": "omega-tower exhaustion for G = W.template: assemble B → G(Γ) over emb. Split into board tips: fid_52_exhaustion_chain (Def 5.2(4) ℕ-chain; done), infra_615_scheme_vertex_tower, infra_615_scheme_stage_lifts, infra_615_scheme_arrow_glue. Analog of infra_615_tower_exhaust.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2463,10 +2494,17 @@
    ],
    "declKind": "theorem",
    "deps": [
+    "fid_52_exhaustion_chain",
     "general_615_tower_step",
-    "general_lemma_6_5_testing"
+    "general_lemma_6_5_testing",
+    "infra_615_scheme_arrow_glue",
+    "infra_615_scheme_stage_lifts",
+    "infra_615_scheme_vertex_tower"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_615_scheme_arrow_glue",
+    "infra_615_scheme_stage_lifts"
+   ],
    "difficulty": {
     "score": 72,
     "tier": "T4",
@@ -2829,9 +2867,9 @@
    "label": "Theorem 6.6, amalgamation clause for a scheme (2643)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): the common lift of the empty tuple; needs the scheme forms of exists_lift_extension (saturation at a larger eligible level), exists_strong_embedding_over (chain unions + exhaustion) and exists_amalgam_of_common_lift (mixed downward closure + coherent).",
+   "detail": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): empty-tuple common lift. English route (HOLES-NOTES cycle 119): general_615_tower_exhaust → general_proposition_6_15 (embed B0,B1 into A+ over A), then scheme exists_amalgam_of_common_lift (mixed downward + coherent). Not ready while Prop 6.15 is blocked on tower_exhaust / SatisfiesExhaustion fidelity.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2841,9 +2879,12 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "general_lemma_6_5"
+    "general_lemma_6_5",
+    "general_proposition_6_15"
    ],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_6_15"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -2863,7 +2904,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 5
   },
   {
    "id": "general_66_necessity",
@@ -2908,9 +2949,9 @@
    "label": "Theorem 6.6, types: agreement at g implies an identifying amalgam (2643)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0, z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation).",
+   "detail": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0,z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation / Prop 6.15). Blocked with amalgamation on unfinished Prop 6.15.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -2921,9 +2962,12 @@
    "holes": [],
    "deps": [
     "general_lemma_6_5",
-    "general_lemma_6_5_testing"
+    "general_lemma_6_5_testing",
+    "general_proposition_6_15"
    ],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_6_15"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -2943,7 +2987,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 5
   },
   {
    "id": "general_corollary_6_16",
@@ -3776,7 +3820,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 6
   },
   {
    "id": "general_theorem_7_13",
@@ -5867,6 +5911,111 @@
      "sorryAxInAxioms": false
     }
    },
+   "column": 1
+  },
+  {
+   "blocker": null,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "fid_52_exhaustion_chain",
+    "infra_615_scheme_stage_lifts"
+   ],
+   "blockers": [
+    "infra_615_scheme_stage_lifts"
+   ],
+   "verified": false,
+   "id": "infra_615_scheme_arrow_glue",
+   "label": "Scheme tower exhaust: glue stage maps to SystemArrow + permitted",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "blocked",
+   "detail": "From coherent stage lifts: postcompose into G(Γ), glue vertexwise by exists_strong_of_nat_exhaustion, assemble SystemArrow (onVertex_strong + edge comm via diagram_iso / presentation arrows), discharge W.permitted by SatisfiesExhaustion on the covering chain (fid_52_exhaustion_chain), and prove base commutation g(f(e x)) = e(onOrder emb x).",
+   "difficulty": {
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Multi-vertex glue + edge naturality; no single-scheme SystemArrow analog.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Scheme tower exhaust: glue stage maps to SystemArrow + permitted",
+   "sectionTitle": "Section 8",
+   "column": 2
+  },
+  {
+   "blocker": null,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "general_615_realize_in_substrip",
+    "general_615_tower_step",
+    "infra_615_scheme_vertex_tower"
+   ],
+   "blockers": [],
+   "verified": false,
+   "id": "infra_615_scheme_stage_lifts",
+   "label": "Scheme tower exhaust: stage lifts of covering lists into G(X n)",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "open",
+   "detail": "Given the covering lists from infra_615_scheme_vertex_tower, realize stage 0 via general_615_realize_in_substrip / Lifts, then recursively extend by general_615_tower_step to lifts into G(T.X (n+1)) with retention along stage inclusions. Supplies the DiagramEq matches for the ℕ-chain exhaustion criterion.",
+   "difficulty": {
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Nat.rec over general_615_tower_step with joint vertex lists; retention bookkeeping.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Scheme tower exhaust: stage lifts of covering lists into G(X n)",
+   "sectionTitle": "Section 8",
+   "column": 1
+  },
+  {
+   "blocker": null,
+   "path": "main",
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "verified": true,
+   "id": "infra_615_scheme_vertex_tower",
+   "label": "Scheme tower exhaust: vertexwise strong towers covering B",
+   "section": 8,
+   "file": "AEC/Section7/General615.lean",
+   "status": "done",
+   "detail": "For general_615_tower_exhaust: for each vertex v of B, build exists_strong_tower of B.obj v (countable cofinality) into an increasing sequence of strong submodels of size < μ that cover the vertex; combine across the finite SystemShape.Vertex into stage index types α n. No scheme API yet — ports ClosedLevelAmalgam.exists_strong_tower vertexwise.",
+   "difficulty": {
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < μ.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": false
+    }
+   },
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Scheme tower exhaust: vertexwise strong towers covering B",
+   "sectionTitle": "Section 8",
    "column": 1
   },
   {
@@ -35663,6 +35812,72 @@
    "kind": "hard"
   },
   {
+   "from": "general_proposition_6_15",
+   "to": "general_66_amalgamation",
+   "kind": "hard",
+   "note": "Cycle 119: B0,B1 both embed into A+ over A via Prop 6.15; then common-lift amalgam."
+  },
+  {
+   "from": "general_proposition_6_15",
+   "to": "general_66_sufficiency",
+   "kind": "hard",
+   "note": "Cycle 119: same A+ embedding / common-lift amalgam infrastructure as amalgamation; lifts via 6.5."
+  },
+  {
+   "from": "general_615_tower_step",
+   "to": "infra_615_scheme_stage_lifts",
+   "kind": "hard",
+   "note": "Stage extension uses general_615_tower_step."
+  },
+  {
+   "from": "general_615_realize_in_substrip",
+   "to": "infra_615_scheme_stage_lifts",
+   "kind": "hard",
+   "note": "Initial stage realization in a fresh substrip."
+  },
+  {
+   "from": "infra_615_scheme_vertex_tower",
+   "to": "infra_615_scheme_stage_lifts",
+   "kind": "hard",
+   "note": "Covering lists are the domains of the stage lifts."
+  },
+  {
+   "from": "infra_615_scheme_stage_lifts",
+   "to": "infra_615_scheme_arrow_glue",
+   "kind": "hard",
+   "note": "Glue needs coherent stage lifts into G(X n) / G(Γ)."
+  },
+  {
+   "from": "fid_52_exhaustion_chain",
+   "to": "infra_615_scheme_arrow_glue",
+   "kind": "hard",
+   "note": "permitted from ℕ-chain SatisfiesExhaustion."
+  },
+  {
+   "from": "infra_615_scheme_vertex_tower",
+   "to": "general_615_tower_exhaust",
+   "kind": "hard",
+   "note": "Vertex towers are step 1 of the exhaust proof."
+  },
+  {
+   "from": "infra_615_scheme_stage_lifts",
+   "to": "general_615_tower_exhaust",
+   "kind": "hard",
+   "note": "Stage lifts are step 2 of the exhaust proof."
+  },
+  {
+   "from": "infra_615_scheme_arrow_glue",
+   "to": "general_615_tower_exhaust",
+   "kind": "hard",
+   "note": "Arrow glue + permitted + commutation close the tip."
+  },
+  {
+   "from": "fid_52_exhaustion_chain",
+   "to": "general_615_tower_exhaust",
+   "kind": "hard",
+   "note": "Paper exhaustion clause required to conclude permitted."
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -35795,8 +36010,7 @@
  ],
  "frontier": [
   "general_54_directed_union",
-  "general_66_amalgamation",
-  "general_66_sufficiency"
+  "infra_615_scheme_stage_lifts"
  ],
  "columnCount": 53
 }

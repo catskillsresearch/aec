@@ -2326,5 +2326,53 @@
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
+ },
+ "fid_52_exhaustion_chain": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Def 5.2 fidelity restatement + producer updates; no new sorry.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_615_scheme_vertex_tower": {
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < μ.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_615_scheme_stage_lifts": {
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Nat.rec over general_615_tower_step with joint vertex lists; retention bookkeeping.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_615_scheme_arrow_glue": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Multi-vertex glue + edge naturality; no single-scheme SystemArrow analog.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
  }
 }

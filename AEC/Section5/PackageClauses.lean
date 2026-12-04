@@ -111,18 +111,28 @@ class IsSaturated {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (∀ i, zs (Sum.inl i) = ⟨(xs i).1, f.onVertex (xs i).1 (xs i).2⟩) ∧
       W.DiagramEq (X := Z) (Y := Y) zs ext
 
-/-- Definition 5.2(4). A commuting family of strong vertex maps at one level is an arrow when it
-preserves the `D`-diagram of every list bounded at that level. Component strongness is the
-`onVertex_strong` field; an additional scheme condition is included by concluding `permitted`. -/
+/-- Definition 5.2(4), paper form (`AEC/Section5/text.md` clause 4 / aec.tex 2389).
+
+A `SystemArrow` (strong vertex maps + edge commutation) is `permitted` when it arises from
+compatible `DiagramEq` matches on an **increasing `ℕ`-chain of bounded lists that exhaust the
+domain**. Component strongness is already the `onVertex_strong` field; concluding `permitted` is
+the additional scheme condition.
+
+The previous Lean form (DiagramEq on **every** list of size `< μ`) was strictly stronger than the
+paper and blocked `general_615_tower_exhaust`: at `cf μ = ω`, a countable list can meet every stage
+of a countable exhaustion, so the tower supplies no match for that list. -/
 class SatisfiesExhaustion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) : Prop where
   exhaustion : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     (X Y : W.Object μ hμ)
-    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)),
-    (∀ {ι : Type u} (xs : ι → Occurrence K S (W.asSystem hμ X)),
-      #ι < μ →
-      W.DiagramEq (X := X) (Y := Y) xs
-        (fun i => ⟨(xs i).1, f.onVertex (xs i).1 (xs i).2⟩)) →
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    {α : ℕ → Type u}
+    (xs : ∀ n, α n → Occurrence K S (W.asSystem hμ X))
+    (_hα : ∀ n, #(α n) < μ)
+    (_hmono : ∀ n, ∃ e : α n → α (n + 1), ∀ i, xs (n + 1) (e i) = xs n i)
+    (_hcov : ∀ o : Occurrence K S (W.asSystem hμ X), ∃ n i, xs n i = o)
+    (_hdiag : ∀ n, W.DiagramEq (X := X) (Y := Y) (xs n)
+      (fun i => ⟨(xs n i).1, f.onVertex (xs n i).1 (xs n i).2⟩)),
     W.permitted (X := X) (Y := Y) f
 
 /-- The working-package clauses of Definition 5.2 other than the presentation clause of

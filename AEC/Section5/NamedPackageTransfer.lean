@@ -133,8 +133,9 @@ theorem hasMixedDownward_namedWorkingScheme
       obtain ⟨y, hy⟩ := hocc (Sum.inr i)
       exact ⟨y, hy⟩
 
-/-- Exhaustion transfer at one level: recover name preservation by the double-name
-`diagram_iso` match, then cancel the name prefix by `diagram_restrict`. -/
+/-- Exhaustion transfer at one level (paper ℕ-chain form). Name preservation: the names are a
+bounded list, hence appear in some stage of the covering chain; a double-name `diagram_iso` at that
+stage identifies them. The base arrow is permitted by the underlying chain exhaustion. -/
 theorem satisfiesExhaustion_namedWorkingScheme
     (W : WorkingScheme K S) (hEx : SatisfiesExhaustion W)
     {μ0 : Cardinal.{u}} {hμ0 : μ0 ∈ W.eligible} (X0 : W.Object μ0 hμ0)
@@ -142,32 +143,29 @@ theorem satisfiesExhaustion_namedWorkingScheme
     (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T)
     (hι : #ι < μ0) (hTail : ∀ μ ∈ T, μ0 ≤ μ) (hinf : ∀ μ ∈ T, aleph0 ≤ μ) :
     SatisfiesExhaustion (namedWorkingScheme W X0 c T hT hι hTail hinf) where
-  exhaustion := fun {μ} {hμ} X Y f hdiag => by
+  exhaustion := fun {μ} {hμ} X Y f {α} xs hα hmono hcov hdiag => by
     have hμT : μ ∈ T := hμ
     have hιμ : #ι < μ := named_index_lt_of_tail hι hTail hμT
+    classical
     have hn : PreservesNames X Y f := by
-      have hN := hdiag (xs := X.names) hιμ
-      obtain ⟨ψ, _, hψ⟩ := (W.diagram_iso X.base Y.base
-          (Sum.elim X.names X.names)
-          (Sum.elim Y.names (fun j => f.mapOcc (X.names j)))
-          (sum_mk_lt_of_lt (hinf μ hμT) hιμ hιμ)).mp hN
       intro j
-      exact (hψ (Sum.inl j)).trans (hψ (Sum.inr j)).symm
+      obtain ⟨n, i, hi⟩ := hcov (X.names j)
+      have hb : #(ι ⊕ α n) < μ := by
+        rw [mk_sum, lift_id, lift_id]
+        exact add_lt_of_lt (hinf μ hμT) hιμ (hα n)
+      obtain ⟨ψ, ⟨_, hψnames⟩, hψxs⟩ :=
+        (namedDiagramEq_iff_iso X Y (xs n)
+          (fun k => f.mapOcc (xs n k)) hb).mp (hdiag n)
+      -- `hψnames`: Y.names = ψ '' X.names; `hψxs`: f agrees with ψ on `xs n`.
+      have h1 : Y.names j = ψ.mapOcc (X.names j) := hψnames j
+      have h2 : ψ.mapOcc (X.names j) = ψ.mapOcc (xs n i) := by rw [hi]
+      have h3 : ψ.mapOcc (xs n i) = f.mapOcc (xs n i) := (hψxs i).symm
+      have h4 : f.mapOcc (xs n i) = f.mapOcc (X.names j) := by rw [hi]
+      exact h1.trans (h2.trans (h3.trans h4))
     refine ⟨?_, hn⟩
-    refine hEx.exhaustion X.base Y.base f ?_
-    intro γ zs hγ
-    have hN := hdiag (xs := zs) hγ
-    have hN' : W.DiagramEq X.base Y.base (Sum.elim X.names zs)
-        (Sum.elim Y.names (fun i => f.mapOcc (zs i))) := hN
-    have hN'' : W.DiagramEq X.base Y.base (Sum.elim X.names zs)
-        (Sum.elim (fun j => f.mapOcc (X.names j)) (fun i => f.mapOcc (zs i))) := by
-      convert hN' using 1
-      funext i
-      cases i with
-      | inl j => exact (hn j).symm
-      | inr j => rfl
-    exact (W.diagram_restrict X.base Y.base X.names
-      (fun j => f.mapOcc (X.names j)) zs (fun i => f.mapOcc (zs i)) hN'').2
+    refine hEx.exhaustion X.base Y.base f (α := α) xs hα hmono hcov ?_
+    intro n
+    exact NamedDiagramEq.diagramEq (hdiag n)
 
 /-- Chain-union transfer for nonempty chains, using cocone naturality from `W`. -/
 theorem hasChainUnions_namedWorkingScheme

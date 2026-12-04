@@ -1771,3 +1771,14 @@ restate SatisfiesExhaustion per 2389 (an increasing ℕ-chain of bounded lists e
 enumerations of strong vertex submodels whose images enumerate strong submodels, with compatible diagram
 matches) and re-check its producers (Prop 5.6 single-model package; 2214/2228: "The AEC union axioms give
 the asserted componentwise exhaustion condition") and consumers.
+
+## Cycle — SatisfiesExhaustion restated to paper ℕ-chain (Dec 4, 2026)
+
+Restated `SatisfiesExhaustion` in `PackageClauses.lean` from “DiagramEq on every list of size < μ”
+to the paper form (aec.tex 2389 / `Section5/text.md` §5.1(4)): compatible DiagramEq matches on an
+increasing ℕ-chain of bounded lists that exhaust the domain. Producers updated:
+`SingleModelPackage.satisfiesExhaustion` (still trivial), `EmptiedScheme`, `NamedPresentation`,
+`NamedPackageTransfer` (name preservation via `namedDiagramEq_iff_iso` at a covering stage).
+
+`general_615_tower_exhaust` remains open: the clause fidelity blocker is removed, but the
+SystemArrow construction (vertexwise strong towers + stage lifts + glue) is still unproved.

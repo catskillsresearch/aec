@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-03T05:34:28Z  
-**`sorry` tokens in `AEC/`:** 61 · 15 open · 62 blocked · 936 done + 2 provisional · 0 retired · 1015 nodes.
+**Updated:** 2026-12-04T23:41:47Z  
+**`sorry` tokens in `AEC/`:** 61 · 13 open · 66 blocked · 938 done + 2 provisional · 0 retired · 1019 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_615_tower_exhaust` | blocked | open |
-| `general_615_tower_step` | blocked | done |
+| `infra_615_scheme_stage_lifts` | blocked | open |
+| `infra_615_scheme_vertex_tower` | open | done |
 
 ## Open now
 
@@ -33,9 +33,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
-| `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` |  |
-| `general_66_amalgamation` | goal | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section7/General615.lean` |  |
-| `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
+| `infra_615_scheme_stage_lifts` | infra | Scheme tower exhaust: stage lifts of covering lists into G(X n) | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -96,7 +94,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` |  |
 | done | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section7/General615.lean` |  |
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
-| open | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` |  |
+| blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `infra_615_scheme_arrow_glue`, `infra_615_scheme_stage_lifts` |
 | done | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` |  |
 | done | `general_64_frozen` | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `AEC/Section7/General615.lean` |  |
 | done | `general_64_frozen_local` | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple | `AEC/Section7/General615.lean` |  |
@@ -105,9 +103,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` |  |
 | done | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
 | done | `general_65_testing_wellOrdered` | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section7/General615.lean` |  |
-| open | `general_66_amalgamation` | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section7/General615.lean` |  |
+| blocked | `general_66_amalgamation` | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section7/General615.lean` | `general_proposition_6_15` |
 | done | `general_66_necessity` | Theorem 6.6, types: identification implies agreement (2643) | `AEC/Section7/General615.lean` |  |
-| open | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
+| blocked | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` | `general_proposition_6_15` |
 | blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16` |
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
@@ -296,6 +294,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `WorkingScheme.isWorkingPackageCore_withTemplate` | goal | Prop 5.7 proof: replacing the template (withTemplate) keeps the four non-presentation clauses; the named scheme gets template F.withFixedSupport I0 |  |
 | done | `exists_split` | goal | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) |  |
 | open | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams |  |
+| done | `fid_52_exhaustion_chain` | fid | Def 5.2(4) exhaustion: ℕ-chain form (paper 2389) |  |
 | done | `fid_52_presentation_clause` | fid | fid_52_presentation_clause |  |
 | done | `infra_55_enumerate_added` | infra | Infra: enumerate added |  |
 | done | `infra_55_one_point_cut` | infra | Infra: one-point cut |  |
@@ -441,19 +440,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -679,6 +665,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -723,7 +722,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size |  |
 | done | `general_615_shift_to_substrip` | goal | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) |  |
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
-| open | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality |  |
+| blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `infra_615_scheme_arrow_glue`, `infra_615_scheme_stage_lifts` |
 | done | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists |  |
 | done | `general_64_frozen` | goal | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) |  |
 | done | `general_64_frozen_local` | goal | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple |  |
@@ -732,9 +731,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_64_wellOrdered` | goal | general Lemma 6.4, well-ordered base |  |
 | done | `general_65_testing_padded` | goal | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases |  |
 | done | `general_65_testing_wellOrdered` | goal | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) |  |
-| open | `general_66_amalgamation` | goal | Theorem 6.6, amalgamation clause for a scheme (2643) |  |
+| blocked | `general_66_amalgamation` | goal | Theorem 6.6, amalgamation clause for a scheme (2643) | `general_proposition_6_15` |
 | done | `general_66_necessity` | goal | Theorem 6.6, types: identification implies agreement (2643) |  |
-| open | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) |  |
+| blocked | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `general_proposition_6_15` |
 | blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_presentationData_F`, `general_proposition_6_15` |
 | blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16` |
 | done | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
@@ -759,6 +758,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip |  |
 | done | `infra_615_order_amalgam` | infra | infra 6.15: amalgam of two orders over a common suborder, of bounded size |  |
 | done | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |
+| blocked | `infra_615_scheme_arrow_glue` | infra | Scheme tower exhaust: glue stage maps to SystemArrow + permitted | `infra_615_scheme_stage_lifts` |
+| open | `infra_615_scheme_stage_lifts` | infra | Scheme tower exhaust: stage lifts of covering lists into G(X n) |  |
+| done | `infra_615_scheme_vertex_tower` | infra | Scheme tower exhaust: vertexwise strong towers covering B |  |
 | done | `infra_615_stripTower_of_strip` | infra | 6.15 omega-tower of a fresh strip (StripTower) |  |
 | done | `infra_615_strip_enlargement` | infra | 6.15 standard enlargement J + (N x lvlOrder mu) with its extension embedding |  |
 | done | `infra_72_ext_align_mixed` | infra | Lemma 7.2 mixed, step (b): hExt alignment across levels |  |
