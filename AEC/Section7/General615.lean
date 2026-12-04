@@ -2704,6 +2704,67 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
     exact ⟨n, ⟨o.1, x⟩,
       congrArg (fun x => (⟨o.1, x⟩ : Occurrence K S (W.asSystem hμ B))) hx⟩
 
+/-- **`infra_615_scheme_stage_lifts`.** Covering lists from `infra_615_scheme_vertex_tower`, realized
+stagewise into `G(T.X (n+1))` by `general_615_realize_in_substrip` at stage 0 and
+`general_615_tower_step` thereafter, with retention along stage inclusions. Supplies the `Lifts` /
+DiagramEq matches for the ℕ-chain exhaustion criterion. -/
+theorem infra_615_scheme_stage_lifts (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
+    (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres J T.card_base)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres J T.card_base) (Y := B) f) :
+    ∃ (α : ℕ → Type u) (xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B))
+      (zs : ∀ n, α n → Occurrence K S
+        (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 1)) (T.card (n + 1))))),
+      (∀ n, #(α n) < μ) ∧
+      (∀ n, ∃ e : α n → α (n + 1),
+        (∀ i, xs (n + 1) (e i) = xs n i) ∧
+        ∀ i, zs (n + 1) (e i) =
+          (N.atLevel hμ).pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (zs n i)) ∧
+      (∀ o : Occurrence K S (W.asSystem hμ B), ∃ n i, xs n i = o) ∧
+      ∀ n, (N.atLevel hμ).Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) (zs n) := by
+  classical
+  let G := N.atLevel hμ
+  obtain ⟨α, xs, hα, hmono, hcov⟩ := infra_615_scheme_vertex_tower (C := C) hμC hμ0 (B := B)
+  choose e he using hmono
+  -- stage 0: realize `xs 0` into the fresh substrip of `T.X 1`
+  have hVadm0 : Adm ↥(T.fresh 0) := by
+    let emb : ↥(T.X (0 + 1) \ T.X 0) ↪o ↥(T.fresh 0) :=
+      OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.1, a.2.1⟩, a.2.2⟩) (fun _ _ h => h)
+    exact G.adm_mono _ _ (hfresh 0) emb ((T.fresh_card 0).trans (T.fresh_cardX 0).symm)
+  obtain ⟨z0, hz0⟩ := general_615_realize_in_substrip hW C hμC hμ0 hlab N hg hclosed
+    T.card_base (T.card 1) (T.bse 1) (T.fresh 0) (T.fresh_card 0) hVadm0
+    (fun j => by
+      simpa [← T.bse_inc 0] using T.fresh_side 0 (T.bse 0 j)) f hf (xs 0) (hα 0)
+  -- one tower step from stage `n` to `n + 1`
+  have hstep : ∀ n
+      (prev : α n → Occurrence K S (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1))))),
+      G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) prev →
+      ∃ step : α (n + 1) → Occurrence K S
+          (W.asSystem hμ (G.pres ↥(T.X (n + 2)) (T.card (n + 2)))),
+        G.Lifts (T.bse (n + 2)) T.card_base (T.card (n + 2)) f (xs (n + 1)) step ∧
+        ∀ i, step (e n i) =
+          G.pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (prev i) :=
+    fun n prev hl => general_615_tower_step hW C hμC hμ0 hlab N hg hclosed T hfresh f hf
+      (hα n) (hα (n + 1)) (xs n) (xs (n + 1)) (e n) (he n) prev hl
+  let S : ∀ n, {z : α n → Occurrence K S
+      (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))) //
+      G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) z} :=
+    fun n => Nat.rec
+      (motive := fun n => {z : α n → Occurrence K S
+          (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))) //
+          G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) z})
+      ⟨z0, hz0⟩
+      (fun n P =>
+        let st := hstep n P.1 P.2
+        ⟨Classical.choose st, (Classical.choose_spec st).1⟩) n
+  refine ⟨α, xs, fun n => (S n).1, hα, fun n => ⟨e n, he n, fun i =>
+    (Classical.choose_spec (hstep n (S n).1 (S n).2)).2 i⟩, hcov, fun n => (S n).2⟩
+
 /-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** Every same-level extension `f : G(J) → B`
 embeds into `G(Γ)` over `G(J)` along the tower `T` by a permitted arrow. The arrow is built on the
 vertices from the stage lifts of `general_615_tower_step`; it commutes with the specified maps by the
@@ -2711,10 +2772,10 @@ naturality of the diagrams of term lists (`pattern_edge`, `PresentationData.natu
 by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhaust`).
 
 `SatisfiesExhaustion` was restated to the paper ℕ-chain form (`PackageClauses.lean`, aec.tex 2389 /
-`text.md` §5.1(4)), so the tower stages can discharge `permitted`. Remaining work: stage lifts via
-`general_615_tower_step` (`infra_615_scheme_stage_lifts`), glue by `exists_strong_of_nat_exhaustion`
-and assemble `SystemArrow` (`infra_615_scheme_arrow_glue`), using the covering lists from
-`infra_615_scheme_vertex_tower`. -/
+`text.md` §5.1(4)), so the tower stages can discharge `permitted`. Remaining work: glue by
+`exists_strong_of_nat_exhaustion` and assemble `SystemArrow` (`infra_615_scheme_arrow_glue`), using
+the covering lists and stage lifts from `infra_615_scheme_vertex_tower` /
+`infra_615_scheme_stage_lifts`. -/
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
