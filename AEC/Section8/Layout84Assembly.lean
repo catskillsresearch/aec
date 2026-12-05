@@ -678,40 +678,149 @@ theorem infra_84_joint_tests_single (P : SingleModelData K)
     · exact R.list' i
     · exact congrArg (fun f => f.mapOcc (ZS j)) R.strip')
 
-/-- **Lemma 8.4 for the Prop 5.6 scheme (the single-scheme tip).** `Lemma84Conclusion P.scheme Pr`
-with the uniform bound `k(σ) = bound84 P σ`, on the tail of `infra_84_layout_exists`. The full
-statement still requires a small witness in the designated parts, not just in the layout host. -/
+/-- **Designated testing when one leg has bounded arity.** Freeze that leg alongside the
+candidate and apply one-object testing on the other leg. Both lists in every small test are
+actual parameters in `U` and `C`; neither is read back from an arbitrary layout-host list. -/
+theorem infra_84_one_small_leg {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme} {ν μ σ τ : Cardinal.{u}}
+    {hμ : μ ∈ P.eligible} (hνμ : ν < μ) (hσ : σ < ν) (hτ : τ < ν)
+    (S : Layout84Setup P Pr ν μ hμ) {α : Type u}
+    (v : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ S.Tt))
+    (v' : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ S.Tt')) (hα : #α ≤ σ)
+    (hsmall : ∀ {ι κ : Type u} (U : ι → _) (Z : κ → _),
+      #ι + #κ ≤ τ + bound84 P (max σ τ) → S.JointAgrees v v' U Z)
+    {ι κ : Type u} (U : ι → _) (Z : κ → _) (hsum : #ι + #κ < ν)
+    (hleg : #ι ≤ τ ∨ #κ ≤ τ) : S.JointAgrees v v' U Z := by
+  let θ := max (max σ τ) ℵ₀
+  have hν : ν ∈ P.eligible := S.hM ▸ S.M.hμ
+  have hθ : θ < ν := max_lt (max_lt hσ hτ) (P.aleph0_lt hν)
+  have hi : ℵ₀ ≤ θ := le_max_right _ _
+  have joint {β : Type u} (hβ : #β ≤ τ) : #(α ⊕ β) ≤ θ := by
+    simpa only [mk_sum, lift_id] using add_le_of_le hi
+      (hα.trans ((le_max_left _ _).trans (le_max_left _ _)))
+      (hβ.trans ((le_max_right _ _).trans (le_max_left _ _)))
+  rcases hleg with hu | hc
+  · -- Regard (candidate, U-list) as the candidate over C.
+    let e := Equiv.sumAssoc α ι κ
+    have d := infra_84_U_tests_single' P hμ hμ le_rfl S.C S.Tt S.Tt' S.cT S.cT' hi
+      (hθ.trans hνμ) (joint hu) (Sum.elim v (fun i => S.uT.mapOcc (U i)))
+      (Sum.elim v' (fun i => S.uT'.mapOcc (S.iso.onY.mapOcc (U i)))) (fun {β} Y hy => by
+        have t := infra_73_scheme_comp (hsmall U Y (add_le_add hu hy)) (Equiv.sumAssoc α ι β)
+        exact infra_73_diagramEq_of_eq t (fun k => by rcases k with (a | i) | j <;> rfl)
+          (fun k => by rcases k with (a | i) | j <;> rfl)) Z (by
+            simpa only [mk_sum, lift_id] using add_lt_of_lt (P.aleph0_le hμ)
+              ((joint hu).trans_lt (hθ.trans hνμ))
+              (((self_le_add_left _ _).trans_lt hsum).trans hνμ))
+    exact infra_73_diagramEq_of_eq (infra_73_scheme_comp d e.symm)
+      (fun k => by rcases k with a | i | j <;> rfl) (fun k => by rcases k with a | i | j <;> rfl)
+  · -- Regard (candidate, C-list) as the candidate over the original U.
+    let perm (β : Type u) := (Equiv.sumAssoc α κ β).trans
+      (Equiv.sumCongr (Equiv.refl α) (Equiv.sumComm κ β))
+    have d := infra_84_U_tests_single' P S.M.hμ hμ (S.hM.trans_le hνμ.le)
+      S.M.Y S.Tt S.Tt' S.uT (S.iso.onY.comp S.uT') hi (hθ.trans_eq S.hM.symm)
+      (joint hc) (Sum.elim v (fun j => S.cT.mapOcc (Z j)))
+      (Sum.elim v' (fun j => S.cT'.mapOcc (Z j))) (fun {β} Y hy => by
+        have t := infra_73_scheme_comp (hsmall Y Z (by rw [add_comm]; exact add_le_add hc hy))
+          (perm β)
+        exact infra_73_diagramEq_of_eq t (fun k => by rcases k with (a | j) | i <;> rfl)
+          (fun k => by rcases k with (a | j) | i <;> rfl)) U (by
+            rw [S.hM]
+            simpa only [mk_sum, lift_id] using add_lt_of_lt (P.aleph0_le hν)
+              ((joint hc).trans_lt hθ) ((self_le_add_right _ _).trans_lt hsum))
+    exact infra_73_diagramEq_of_eq (infra_73_scheme_comp d (perm ι).symm)
+      (fun k => by rcases k with a | i | j <;> rfl) (fun k => by rcases k with a | i | j <;> rfl)
+
+/-- **Single-model witness theorem for Lemma 8.4 (bounded designated-leg form).** For every
+questioned disagreement there is a layout containing the actual `C`-list, a reading matching
+the actual `U`-list and a small separating *host* list. The lifts work in every chart, hence
+also the common two-segment chart of `infra_84_layout_chart`. If either questioned leg has
+size at most `τ`, we also get a small separating test in the designated parts themselves.
+The costs precede the choice of objects, candidates, lists, and layout. -/
 theorem infra_84_single (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    ∃ T, ∃ hT : Tail P.eligible T, T ⊆ infra_615_closed P ∧
+      ∀ ν ∈ T, ∀ σ τ, σ < ν → τ < ν → τ + bound84 P (max σ τ) < ν ∧
+        ∀ μ (hμ : μ ∈ T), ν < μ → ∀ (S : Layout84Setup P Pr ν μ (Tail.mem hT hμ))
+          {α : Type u} (v : α → _) (v' : α → _), #α ≤ σ →
+          ∀ {ι κ : Type u} (U : ι → _) (Z : κ → _), #ι + #κ < ν → ¬ S.JointAgrees v v' U Z →
+          (∃ L : Layout84Layout P Pr S, (∀ j, ∃ z, Z j = L.sT.mapOcc z) ∧
+            ∃ R : Layout84Reading L U, R.LiftsCandidates v v' ∧
+              ∃ (γ : Type u) (Y : γ → _), #γ ≤ bound84 P σ ∧
+                ¬ P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
+                  (Sum.elim v (fun j => R.g.mapOcc (Y j)))
+                  (Sum.elim v' (fun j => R.g'.mapOcc (Y j)))) ∧
+          ((#ι ≤ τ ∨ #κ ≤ τ) → ∃ (ι' κ' : Type u) (U' : ι' → _) (Z' : κ' → _),
+            #ι' + #κ' ≤ τ + bound84 P (max σ τ) ∧ ¬ S.JointAgrees v v' U' Z') := by
+  obtain ⟨T, hT, hclosed, layout⟩ := infra_84_layout_exists P Pr
+  refine ⟨T, hT, hclosed, fun ν hν σ τ hσ hτ => ⟨add_lt_of_lt (P.aleph0_le (Tail.mem hT hν))
+    hτ (bound84_lt P (Tail.mem hT hν) (max_lt hσ hτ)), ?_⟩⟩
+  intro μ hμ hνμ S α v v' hα ι κ U Z hZ hdis
+  constructor
+  · have hc : #κ < ν := (self_le_add_left _ _).trans_lt hZ
+    obtain ⟨L, hz⟩ := layout ν hν μ hμ hνμ S Z hc
+    obtain ⟨R, lift, detect⟩ := infra_84_joint_tests_single P Pr (hclosed hν) (hclosed hμ) hσ hνμ
+      S L v v' hα U ((self_le_add_right _ _).trans_lt hZ)
+    refine ⟨L, hz, R, lift, ?_⟩
+    choose ZS hZS using hz
+    exact detect ZS hc (funext hZS ▸ hdis)
+  · intro hleg
+    by_contra hn
+    exact hdis (infra_84_one_small_leg hνμ hσ hτ S v v' hα (fun {i j} u z hsz => by
+      by_contra hbad
+      exact hn ⟨i, j, u, z, hsz, hbad⟩) U Z hZ hleg)
+
+/-- The outstanding designated-witness requirement. On a common tail every disagreement has
+a bounded test in the actual `U` and `C` with *one* leg uniformly small. There is no uniform
+bound on the other leg here; `infra_84_one_small_leg` takes care of it. -/
+def infra_84_thin_witness (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) : Prop :=
+  ∃ T, ∃ hT : Tail P.eligible T, ∃ t : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
+    ∀ ν, ν ∈ T → ∀ σ, σ < ν → t ν σ < ν ∧
+      ∀ μ (hμ : μ ∈ T), ν < μ → ∀ (S : Layout84Setup P Pr ν μ (Tail.mem hT hμ))
+        {α : Type u} (v : α → _) (v' : α → _), #α ≤ σ →
+        ∀ {ι κ : Type u} (U : ι → _) (Z : κ → _), #ι + #κ < ν → ¬ S.JointAgrees v v' U Z →
+        ∃ (ι' κ' : Type u) (U' : ι' → _) (Z' : κ' → _), #ι' + #κ' < ν ∧
+          (#ι' ≤ t ν σ ∨ #κ' ≤ t ν σ) ∧ ¬ S.JointAgrees v v' U' Z'
+
+/-- **Conditional single-model assembly of Lemma 8.4.** Only one leg of a designated witness
+must be uniformly small. The full English conclusion and its quantifier order are unchanged.
+`infra_84_joint_tests_single` gives a small host witness, not `hthin`. -/
+theorem infra_84_single_of_thin_witness (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) (hthin : infra_84_thin_witness P Pr) :
     Lemma84Conclusion P.scheme Pr := by
-  obtain ⟨T, hT, hTc, hlay⟩ := infra_84_layout_exists P Pr
-  refine ⟨T, hT, fun _ σ => bound84 P σ, fun ν hνT σ hσ => ⟨bound84_lt P (Tail.mem hT hνT) hσ, ?_⟩⟩
-  intro μ hμT hνμ M M' hM hM' iso iso_X iso_Y C Tt Tt' aC aC' cT cT' uT uT' haC haC' hcT hcT'
-    huT huT' iso_fix comm comm' hb hb' htypes α v v' hα hsmall ιU ιC ZU ZC hZ
-  subst hM
-  let S : Layout84Setup P Pr M.μ μ (Tail.mem hT hμT) :=
-    ⟨M, M', rfl, hM', iso, iso_X, iso_Y, C, Tt, Tt', aC, aC', cT, cT', uT, uT', haC, haC', hcT, hcT',
-      huT, huT', iso_fix, comm, comm', hb, hb', htypes⟩
-  have hU : #ιU < M.μ := (self_le_add_right _ _).trans_lt hZ
-  have hC : #ιC < M.μ := (self_le_add_left _ _).trans_lt hZ
-  obtain ⟨L, hL⟩ := hlay M.μ hνT μ hμT hνμ S ZC hC
-  choose ZS hZS using hL
-  obtain ⟨R, lift, detect⟩ := infra_84_joint_tests_single P Pr (hTc hνT) (hTc hμT) hσ hνμ
-    S L v v' hα ZU hU
-  obtain ⟨I, J, _, _, _, _, _, _, hIJ, chart, -⟩ :=
-    infra_84_layout_chart P Pr (hTc hνT) (hTc hμT) S L
-  obtain ⟨Q, Q', hQ, hQ'⟩ := lift (Lex (I ⊕ J)) hIJ chart
+  obtain ⟨T, hT, t, ht⟩ := hthin
+  refine ⟨T, hT, fun ν σ => t ν σ + bound84 P (max σ (t ν σ)), fun ν hν σ hσ => ?_⟩
+  obtain ⟨hτ, detect⟩ := ht ν hν σ hσ
+  refine ⟨add_lt_of_lt (P.aleph0_le (Tail.mem hT hν)) hτ
+    (bound84_lt P (Tail.mem hT hν) (max_lt hσ hτ)), ?_⟩
+  intro μ hμ hνμ M M' hM hM' iso iso_X iso_Y C Tt Tt' aC aC' cT cT' uT uT' haC haC' hcT hcT'
+    huT huT' iso_fix comm comm' hb hb' htypes α v v' hα hsmall ι κ U Z hZ
+  let S : Layout84Setup P Pr ν μ (Tail.mem hT hμ) :=
+    ⟨M, M', hM, hM', iso, iso_X, iso_Y, C, Tt, Tt', aC, aC', cT, cT', uT, uT', haC, haC', hcT,
+      hcT', huT, huT', iso_fix, comm, comm', hb, hb', htypes⟩
   by_contra hn
-  have hdis : ¬ S.JointAgrees v v' ZU ZC := hn
-  obtain ⟨γ, Y, hγ, hdiff⟩ := detect ZS hC (funext hZS ▸ hdis)
-  -- The host witness Y need not belong to U ∪ A_{H′}. Extract a small *designated*
-  -- disagreement before applying hsmall; hdiff alone is not such a disagreement.
-  suffices ∃ (ι κ : Type u)
-      (U : ι → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y))
-      (Z : κ → Occurrence K oneVertexShape (P.scheme.asSystem (Tail.mem hT hμT) C)),
-      #ι + #κ ≤ bound84 P σ ∧ ¬ S.JointAgrees v v' U Z by
-    obtain ⟨_, _, U, Z, hk, hbad⟩ := this
-    exact hbad (hsmall U Z hk)
-  sorry
+  obtain ⟨_, _, U', Z', hsize, hleg, hbad⟩ := detect μ hμ hνμ S v v' hα U Z hZ hn
+  exact hbad (infra_84_one_small_leg hνμ hσ hτ S v v' hα (fun x y h => hsmall x y h)
+    U' Z' hsize hleg)
+
+/-- The remaining obligation is exact: the paper conclusion already supplies such a witness
+on its own tail, by bounding both legs. No special layout or common choice of arrows is needed. -/
+theorem lemma84Conclusion_iff_thin_witness (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) :
+    Lemma84Conclusion P.scheme Pr ↔ infra_84_thin_witness P Pr := by
+  refine ⟨?_, infra_84_single_of_thin_witness P Pr⟩
+  rintro ⟨T, hT, k, hk⟩
+  refine ⟨T, hT, k, fun ν hν σ hσ => ?_⟩
+  obtain ⟨hlt, test⟩ := hk ν hν σ hσ
+  refine ⟨hlt, ?_⟩
+  intro μ hμ hνμ S α v v' hα ι κ U Z hZ hdis
+  by_contra hn
+  apply hdis
+  apply test μ hμ hνμ S.M S.M' S.hM S.hM' S.iso S.iso_X S.iso_Y S.C S.Tt S.Tt' S.aC S.aC'
+    S.cT S.cT' S.uT S.uT' S.haC S.haC' S.hcT S.hcT' S.huT S.huT' S.iso_fix S.comm S.comm'
+    S.hb S.hb' S.htypes v v' hα _ U Z hZ
+  intro i j u z hsz
+  by_contra hbad
+  exact hn ⟨i, j, u, z, hsz.trans_lt hlt, Or.inl ((self_le_add_right _ _).trans hsz), hbad⟩
 
 end AEC

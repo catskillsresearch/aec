@@ -3475,6 +3475,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_one_small_leg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_pair_bounded_generation": [
    "propext",
    "Classical.choice",
@@ -3512,7 +3517,6 @@
   ],
   "infra_84_single": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3537,6 +3541,11 @@
    "Quot.sound"
   ],
   "infra_84_tests_of_sameGaloisType": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_thin_witness": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4807,6 +4816,7 @@
   "infra_84_mixed_tests_of_amalgam": "theorem",
   "infra_84_object_testing_single": "theorem",
   "infra_84_object_witness_single": "theorem",
+  "infra_84_one_small_leg": "theorem",
   "infra_84_pair_bounded_generation": "theorem",
   "infra_84_pair_generator_tests_agree": "theorem",
   "infra_84_range_map_subset": "theorem",
@@ -4820,6 +4830,7 @@
   "infra_84_strip_realize_single": "theorem",
   "infra_84_term_generation_single": "theorem",
   "infra_84_tests_of_sameGaloisType": "theorem",
+  "infra_84_thin_witness": "def",
   "infra_84_transfer_of_agreeOn": "theorem",
   "infra_84_transfer_of_agreeOn_values": "theorem",
   "infra_84_two_segment_generated": "theorem",

@@ -191,16 +191,16 @@
    "sorryAxInAxioms": true
   }
  },
- "infra_84_single": {
+ "infra_84_thin_witness": {
   "score": 68,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "A small separating host test may use mixed terms; the full statement requires a small disagreement using only the actual U and C legs.",
+  "reason": "A small host witness may use mixed terms. A designated separating test with even one leg uniformly small would suffice, but is not supplied by the common chart.",
   "features": {
    "statementTokens": null,
-   "hardDeclaredDeps": 0,
+   "hardDeclaredDeps": 1,
    "unfinishedBlockers": 0,
-   "sorryAxInAxioms": true
+   "sorryAxInAxioms": false
   }
  },
  "infra_84_layout_amalgam": {

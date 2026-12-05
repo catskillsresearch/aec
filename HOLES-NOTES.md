@@ -1820,8 +1820,23 @@ A disagreement on such a test now gives a list of at most `bound84 P σ` paramet
 
 This is not yet a witness in `U` and `C`: for instance, a term using positions from both
 segments need not evaluate in either image. Bounding its support does not turn its value
-into an allowed parameter. The unchanged `infra_84_single` now exposes exactly the missing
-small designated witness; it is not certified by the host-witness theorem.
+into an allowed parameter.
+
+`infra_84_single` now also gives a **designated** witness when either leg of the
+questioned test has length at most a preassigned `τ < ν`. Freeze that leg alongside
+the candidate and run one-object testing on the other leg (over `C` at level `μ`,
+or over the specified copy of `U` at level `ν`). The total witness size is at most
+`τ + bound84 P (max σ τ) < ν`. The host bound `bound84 P σ` remains available for
+every questioned test on the same layout tail. Taking `τ` from the questioned
+list would not give the uniform bound of the paper.
+
+The full `Lemma84Conclusion P.scheme Pr` is **open, not refuted**. Lean proves
+`lemma84Conclusion_iff_thin_witness`: it suffices, and is necessary, to bound
+just the *smaller* leg of a separating designated test uniformly in `ν, σ`;
+the other leg need only give total length `< ν`. The open board predicate
+`infra_84_thin_witness` tracks exactly this obligation. No witness in either
+designated part is assumed of a mixed host term. Lemmas 8.4 and 8.5 still
+depend on the open obligation.
 
 ### Theorem 7.9 scope
 

@@ -432,8 +432,10 @@ def write_md(data):
         group = [n for n in nodes if n.get("section") == sec]
         L += [f"### Section {sec}", ""]
         if str(sec) == "8":
-            L += ["The [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope) "
-                  "distinguishes tests in the layout host from tests in the designated parts.", ""]
+            L += ["[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): "
+                  "`infra_84_single` gives a small host witness for every disagreement, "
+                  "and a designated witness when one leg has fixed bounded arity. "
+                  "`infra_84_thin_witness` tracks the full single-model conclusion.", ""]
         L += ["| Status | Node | Kind | Label | Blocked by |", "|---|---|---|---|---|"]
         for n in group:
             L.append(

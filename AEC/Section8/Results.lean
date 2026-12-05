@@ -256,8 +256,8 @@ theorem lemma_8_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (_hiso : P.CommutesWithIso) : Lemma83Conclusion W P := by
   sorry
 
-/-- The conclusion of **Lemma 8.4** (stated once, used by `lemma_8_4` and by the single-scheme
-tip `infra_84_single`). -/
+/-- The full conclusion of **Lemma 8.4**. For the single-model scheme the remaining
+designated-witness requirement is characterized by `lemma84Conclusion_iff_thin_witness`. -/
 def Lemma84Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop :=
     ∃ T, ∃ hT : Tail W.eligible T, ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
