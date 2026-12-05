@@ -50,8 +50,8 @@ tuples with the same type together with the mark. Necessity of the displayed typ
 condition follows from invariance." General-`W` port of `infra_82_pointed_single`.
 Necessity (`→`) is `infra_82_pointed_necessity` (proved, scheme-general). Sufficiency
 (`←`) is `infra_82_pointed_sufficiency_general` (proved from Prop 7.5); the Prop 7.5
-iso step is `infra_82_prop75_iso_general` (blocked: general-scheme port of
-`infra_75_iso` beyond Path-A packaging). -/
+iso step for arbitrary `W` is `infra_82_prop75_iso_arbitrary` (Path A closed as
+`infra_82_prop75_iso_general` / `infra_82_prop75_iso_pathA`). -/
 theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
@@ -77,7 +77,7 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
   · intro h
     exact infra_82_pointed_sufficiency_general harr M N e hbij he σ t t' hι h
       (fun {μ} {hμ} {X Y Y₂} incl hincl incl₂ hincl₂ {bIdx} b b₂ hb hAll hAll₂ hGal =>
-        infra_82_prop75_iso_general W P hpack harr hiso incl hincl incl₂ hincl₂ b b₂
+        infra_82_prop75_iso_arbitrary W P hpack harr hiso incl hincl incl₂ hincl₂ b b₂
           hb hAll hAll₂ hGal)
 
 /-- English (Lemma 8.2 proof): "An isomorphism of the two bases matching these lists

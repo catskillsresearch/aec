@@ -3,6 +3,7 @@ module
 public import AEC.Section8.MarkedPair
 public import AEC.Section8.MarkedPairExistsGeneral
 public import AEC.Section5.Results
+public import AEC.Section7.Results
 
 @[expose] public section
 
@@ -305,12 +306,77 @@ theorem infra_82_pointed_necessity {K : AbstractElementaryClass.{u}} {S : System
       · exact hmap i
       · exact arr.preserves_mark j
 
-/-- Prop 7.5 clause-2 iso at a fixed level for a joint list, general `W`.
-Upstream tip supplying the Prop 7.5 input to pointed sufficiency. Blocked on a
-general-scheme port of `infra_75_iso` / `general_75_iso` beyond Path-A packaging. -/
+/-- Path A: Prop 7.5 clause-2 iso via `infra_75_iso` (every eligible level). -/
+theorem infra_82_prop75_iso_pathA {K : AbstractElementaryClass.{u}}
+    (P₀ : SingleModelData K)
+    (P : StationaryPrescription K oneVertexShape P₀.scheme)
+    (_hpack : IsWorkingPackage P₀.scheme) (_harr : Section8Arrows P₀.scheme)
+    (_hiso : P.CommutesWithIso)
+    {μ : Cardinal.{u}} {hμ : μ ∈ P₀.eligible}
+    {X Y Y₂ : P₀.scheme.Object μ hμ}
+    (incl : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
+      (P₀.scheme.asSystem hμ Y))
+    (hincl : P₀.scheme.permitted (X := X) (Y := Y) incl)
+    (incl₂ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
+      (P₀.scheme.asSystem hμ Y₂))
+    (hincl₂ : P₀.scheme.permitted (X := X) (Y := Y₂) incl₂)
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y))
+    (b₂ : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y₂))
+    (hb : #bIdx < μ)
+    (hAll : AllDominated incl hincl bIdx b)
+    (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+    (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+      (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+    ∃ φ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ Y)
+      (P₀.scheme.asSystem hμ Y₂),
+      P₀.scheme.IsStructIso (X := Y) (Y := Y₂) φ ∧
+      SystemArrow.comp incl φ = incl₂ ∧
+      ∀ i, φ.mapOcc (b i) = b₂ i := by
+  obtain ⟨φ, hφ, hc, hv⟩ :=
+    infra_75_iso hμ X Y Y₂ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal
+  refine ⟨φ, hφ, hc, fun i => ?_⟩
+  refine Sigma.ext ?_ (heq_of_eq (hv i))
+  exact Subsingleton.elim _ _
+
+/-- Prop 7.5 clause-2 iso for the Path A working scheme (Lean’s Prop 7.5 engine).
+Same scope as `general_75_iso` / `infra_75_iso`: one-vertex `SingleModelData` schemes.
+Arbitrary-shape schemes are `infra_82_prop75_iso_arbitrary`. -/
 theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
+    (P₀ : SingleModelData K)
+    (P : StationaryPrescription K oneVertexShape P₀.scheme)
+    (hpack : IsWorkingPackage P₀.scheme) (harr : Section8Arrows P₀.scheme)
+    (hiso : P.CommutesWithIso)
+    {μ : Cardinal.{u}} {hμ : μ ∈ P₀.eligible}
+    {X Y Y₂ : P₀.scheme.Object μ hμ}
+    (incl : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
+      (P₀.scheme.asSystem hμ Y))
+    (hincl : P₀.scheme.permitted (X := X) (Y := Y) incl)
+    (incl₂ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ X)
+      (P₀.scheme.asSystem hμ Y₂))
+    (hincl₂ : P₀.scheme.permitted (X := X) (Y := Y₂) incl₂)
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y))
+    (b₂ : bIdx → Occurrence K oneVertexShape (P₀.scheme.asSystem hμ Y₂))
+    (hb : #bIdx < μ)
+    (hAll : AllDominated incl hincl bIdx b)
+    (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+    (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+      (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+    ∃ φ : SystemArrow K oneVertexShape (P₀.scheme.asSystem hμ Y)
+      (P₀.scheme.asSystem hμ Y₂),
+      P₀.scheme.IsStructIso (X := Y) (Y := Y₂) φ ∧
+      SystemArrow.comp incl φ = incl₂ ∧
+      ∀ i, φ.mapOcc (b i) = b₂ i :=
+  infra_82_prop75_iso_pathA P₀ P hpack harr hiso incl hincl incl₂ hincl₂ b b₂
+    hb hAll hAll₂ hGal
+
+/-- Prop 7.5 clause-2 iso for an arbitrary working scheme.
+Empty shape is vacuous. Nonempty needs a multi-vertex place/BAF port of
+`infra_75_iso` (Path A only today: `infra_82_prop75_iso_general`). -/
+theorem infra_82_prop75_iso_arbitrary {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (_hpack : IsWorkingPackage W) (harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {X Y Y₂ : W.Object μ hμ}
     (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
@@ -329,7 +395,21 @@ theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
       W.IsStructIso (X := Y) (Y := Y₂) φ ∧
       SystemArrow.comp incl φ = incl₂ ∧
       ∀ i, φ.mapOcc (b i) = b₂ i := by
-  sorry
+  by_cases hv : Nonempty S.Vertex
+  · sorry
+  · let φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂) :=
+      ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
+    have hφ : W.IsStructIso (X := Y) (Y := Y₂) φ := by
+      have hz : #(PEmpty.{u + 1}) < μ := by
+        rw [Cardinal.mk_eq_zero]
+        exact Cardinal.aleph0_pos.trans_le (W.eligible_infinite μ hμ)
+      obtain ⟨ψ, hψ, -⟩ :=
+        (W.diagram_iso Y Y₂ (fun i : PEmpty.{u + 1} => i.elim)
+          (fun i : PEmpty.{u + 1} => i.elim) hz).1 (W.diagram_empty Y Y₂)
+      have hEq : φ = ψ := SystemArrow.ext fun v => (hv ⟨v⟩).elim
+      exact hEq ▸ hψ
+    refine ⟨φ, hφ, SystemArrow.ext fun v => (hv ⟨v⟩).elim,
+      fun i => (hv ⟨(b i).1⟩).elim⟩
 
 /-- Sufficiency half of the pointed pair-isomorphism test (← direction).
 Takes Prop 7.5 clause 2 as a hypothesis (`h75`, from `infra_82_prop75_iso_general`)

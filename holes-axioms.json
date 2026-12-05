@@ -2446,9 +2446,19 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_82_prop75_iso_general": [
+  "infra_82_prop75_iso_arbitrary": [
    "propext",
    "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_prop75_iso_general": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_prop75_iso_pathA": [
+   "propext",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4881,7 +4891,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-05T21:52:41Z",
+ "generated": "2026-12-05T23:26:34Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -5464,7 +5474,9 @@
   "infra_82_pointed_general": "theorem",
   "infra_82_pointed_single": "theorem",
   "infra_82_pointed_sufficiency_general": "theorem",
+  "infra_82_prop75_iso_arbitrary": "theorem",
   "infra_82_prop75_iso_general": "theorem",
+  "infra_82_prop75_iso_pathA": "theorem",
   "infra_82_reflect_realize_single": "theorem",
   "infra_82_remaining": "theorem",
   "infra_82_saturate_inside": "theorem",

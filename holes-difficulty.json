@@ -5592,10 +5592,34 @@
     }
   },
   "infra_82_prop75_iso_general": {
-    "score": 80,
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Path A wrapper of infra_82_prop75_iso_pathA.",
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_82_prop75_iso_pathA": {
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Thin wrapper of infra_75_iso with mapOcc packaging.",
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_82_prop75_iso_arbitrary": {
+    "score": 85,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "General Prop 7.5 iso beyond Path-A packaging.",
+    "reason": "Arbitrary-scheme Prop 7.5 BAF; empty case done.",
     "features": {
       "hardDeclaredDeps": 0,
       "sorryAxInAxioms": true,

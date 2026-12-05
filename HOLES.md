@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T21:52:45Z\
-**`sorry` tokens in `AEC/`:** 44 · 44 open · 78 blocked · 1168 done + 3 provisional · 1293 nodes.
+**Updated:** 2026-12-05T23:26:34Z\
+**`sorry` tokens in `AEC/`:** 44 · 44 open · 78 blocked · 1170 done + 3 provisional · 1295 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_pointed_sufficiency_general` | provisional | done |
+| `infra_82_prop75_iso_general` | open | done |
 
 ## Open now
 
@@ -55,7 +55,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
-| `infra_82_prop75_iso_general` | infra | 8.2 Prop 7.5 iso clause for general W (input to pointed sufficiency) | `AEC/Section8/Lemma82PointedGeneral.lean` |  |
+| `infra_82_prop75_iso_arbitrary` | infra | 8.2 Prop 7.5 iso for arbitrary working schemes | `AEC/Section8/Lemma82PointedGeneral.lean` |  |
 | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `AEC/Section8/Lemma83Steps.lean` |  |
 | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `AEC/Section8/Results.lean` |  |
@@ -869,10 +869,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
 | done | `infra_82_pointed_all` | infra | Lemma 8.2(3) for P.scheme at every level |  |
-| blocked | `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) | `infra_82_prop75_iso_general` |
+| blocked | `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) | `infra_82_prop75_iso_arbitrary` |
 | done | `infra_82_pointed_single` | infra | Lemma 8.2(3) pointed iff for P.scheme |  |
 | done | `infra_82_pointed_sufficiency_general` | infra | 8.2 pointed sufficiency (← via Prop 7.5, general W) |  |
-| open | `infra_82_prop75_iso_general` | infra | 8.2 Prop 7.5 iso clause for general W (input to pointed sufficiency) |  |
+| open | `infra_82_prop75_iso_arbitrary` | infra | 8.2 Prop 7.5 iso for arbitrary working schemes |  |
+| done | `infra_82_prop75_iso_general` | infra | 8.2 Prop 7.5 iso clause (Path A / SingleModelData) |  |
+| done | `infra_82_prop75_iso_pathA` | infra | 8.2 Prop 7.5 iso clause for Path A (infra_75_iso wrapper) |  |
 | done | `infra_82_reflect_realize_single` | infra | 8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram |  |
 | done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
 | done | `infra_82_reflect_type_transport` | infra | Lemma 8.2(5) reflection: the small isomorphism transports the joint type |  |

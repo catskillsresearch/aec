@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T21:52:45Z",
+ "updated": "2026-12-05T23:26:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 44,
- "doneCount": 1168,
+ "doneCount": 1170,
  "counts": {
   "open": 44,
   "blocked": 78,
   "provisional": 3,
-  "done": 1168
+  "done": 1170
  },
  "goalCounts": {
   "open": 0,
@@ -19,7 +19,7 @@
   "open": 44,
   "blocked": 41,
   "provisional": 3,
-  "done": 1016
+  "done": 1018
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
@@ -38,8 +38,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_pointed_sufficiency_general",
-   "from": "provisional",
+   "id": "infra_82_prop75_iso_general",
+   "from": "open",
    "to": "done"
   }
  ],
@@ -20735,10 +20735,10 @@
     "infra_81_prescription_iso",
     "infra_82_pointed_single",
     "infra_82_pointed_sufficiency_general",
-    "infra_82_prop75_iso_general"
+    "infra_82_prop75_iso_arbitrary"
    ],
    "blockers": [
-    "infra_82_prop75_iso_general"
+    "infra_82_prop75_iso_arbitrary"
    ],
    "axioms": [
     "propext",
@@ -20825,28 +20825,67 @@
    ]
   },
   {
-   "id": "infra_82_prop75_iso_general",
-   "label": "8.2 Prop 7.5 iso clause for general W (input to pointed sufficiency)",
+   "id": "infra_82_prop75_iso_arbitrary",
+   "label": "8.2 Prop 7.5 iso for arbitrary working schemes",
    "section": 8,
    "file": "AEC/Section8/Lemma82PointedGeneral.lean",
    "status": "open",
    "blocker": null,
-   "detail": "General-scheme Prop 7.5 clause-2 iso. Blocked on port of infra_75_iso / general_75_iso beyond Path-A packaging W = C.P.scheme. Upstream of infra_82_pointed_sufficiency_general / infra_82_pointed_general.",
+   "detail": "Empty Vertex proved. Nonempty blocked on multi-vertex BAF port of infra_75_iso. Upstream of infra_82_pointed_general.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "8.2 Prop 7.5 iso clause for general W (input to pointed sufficiency)",
+   "paper": "8.2 Prop 7.5 iso for arbitrary working schemes",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
    "difficulty": {
-    "score": 80,
+    "score": 85,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "General Prop 7.5 iso beyond Path-A packaging.",
+    "reason": "Arbitrary-scheme Prop 7.5 BAF; empty case done.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_prop75_iso_general",
+   "label": "8.2 Prop 7.5 iso clause (Path A / SingleModelData)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma82PointedGeneral.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "DONE: Path A scope matching general_75_iso / infra_75_iso. Delegates to infra_82_prop75_iso_pathA. Arbitrary-shape schemes: infra_82_prop75_iso_arbitrary.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.2 Prop 7.5 iso clause (Path A / SingleModelData)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 85,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Empty case done; nonempty needs general-scheme BAF beyond Path A.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -20856,12 +20895,40 @@
    },
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
+   "deps": [
+    "infra_82_prop75_iso_pathA"
+   ],
    "column": 1
+  },
+  {
+   "id": "infra_82_prop75_iso_pathA",
+   "label": "8.2 Prop 7.5 iso clause for Path A (infra_75_iso wrapper)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma82PointedGeneral.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "DONE: Path A Prop 7.5 clause-2 via infra_75_iso; mapOcc form for pointed sufficiency.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.2 Prop 7.5 iso clause for Path A (infra_75_iso wrapper)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [
+    "proposition_7_5"
+   ]
   },
   {
    "id": "infra_82_reflect_realize_single",
@@ -47666,8 +47733,18 @@
    "kind": "hard"
   },
   {
-   "from": "infra_82_prop75_iso_general",
+   "from": "proposition_7_5",
+   "to": "infra_82_prop75_iso_pathA",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_prop75_iso_arbitrary",
    "to": "infra_82_pointed_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_prop75_iso_pathA",
+   "to": "infra_82_prop75_iso_general",
    "kind": "hard"
   },
   {
@@ -47802,7 +47879,7 @@
   }
  ],
  "frontier": [
-  "infra_82_prop75_iso_general"
+  "infra_82_prop75_iso_arbitrary"
  ],
  "columnCount": 75
 }
