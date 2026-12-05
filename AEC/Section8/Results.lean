@@ -7,6 +7,7 @@ public import AEC.Section5.TermTemplate
 public import AEC.Section6.Results
 public import AEC.Section5.SingleModelScheme
 public import AEC.Section8.ReflectSingle
+public import AEC.Section8.Lemma82Steps
 
 @[expose] public section
 
@@ -18,18 +19,6 @@ universe u
 set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
-
-/-- **Standing convention of Section 8 (cycle 95).** English: "Throughout this Section, C is a
-working scheme whose arrows are precisely the componentwise strong embeddings preserving its
-specified maps and distinguished data. In particular, there is no additional condition on
-intersections or on bases." (`SystemArrow` already preserves the specified maps.) A hypothesis,
-not a `WorkingScheme` field. -/
-def Section8Arrows {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) : Prop :=
-  ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    (X : W.Object μ hμ) (Y : W.Object ν hν)
-    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
-    W.permitted (X := X) (Y := Y) f ↔ ∀ v, K.Strong (f.onVertex v)
 
 /-- **Lemma 8.2** (The pair isomorphism test; restated cycle 95 to the English). English:
 "After a further closure refinement, marked pairs exist over every object X. An isomorphism
@@ -93,8 +82,8 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
           ∀ σ : M₁.bIdx ≃ M₂.bIdx,
           (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
-            PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap)) (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) := by
-  sorry
+            PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap)) (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) :=
+  infra_82_assemble W P _hpack _harr _hiso
 
 /-- **Lemma 8.2(5), mixed-level comparison (clause data).** English: comparisons of bounded pair
 tuples are preserved and reflected when two pairs at one common small level map to two pairs at a

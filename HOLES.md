@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T03:26:42Z\
-**`sorry` tokens in `AEC/`:** 37 · 1 open · 36 blocked · 990 done + 0 provisional · 1027 nodes.
+**Updated:** 2026-12-05T03:36:43Z\
+**`sorry` tokens in `AEC/`:** 44 · 7 open · 38 blocked · 990 done + 0 provisional · 1035 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,13 +16,22 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_82_assemble` | open | blocked |
+| `lemma_8_2` | open | blocked |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `lemma_8_2` | goal | Lem 8.2 | `AEC/Section8/Results.lean` |  |
+| `infra_82_closure_bounds` | infra | 8.2 closure puts bounds below small level | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 
 ## Paper results
 
@@ -164,7 +173,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
-| open | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` |  |
+| blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_assemble` |
 | blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `lemma_8_2` |
 | blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `lemma_8_3` |
 | blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `lemma_8_4` |
@@ -772,14 +781,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_tied_of_isolated_mixed` | infra | Lemma 7.2 mixed tied step (mixed infra_73_tied_of_isolated), bounds at nu only |  |
 | done | `infra_78_closedTowerT_sup_mem` | infra | closure tower inside eligible subclass T |  |
 | done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
+| blocked | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) | `infra_82_closure_bounds`, `infra_82_exists_general`, `infra_82_iso_extend_general`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general`, `infra_82_pointed_general` |
 | done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
 | done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |
+| open | `infra_82_closure_bounds` | infra | 8.2 closure puts bounds below small level |  |
 | done | `infra_82_comparison_preservation_single` | infra | Lemma 8.2(5) for P.scheme, preservation direction |  |
 | done | `infra_82_comparison_reflection_single` | infra | 8.2(5) reflection for P.scheme (N-orbit equality implies M-orbit equality) |  |
 | done | `infra_82_comparison_single` | infra | Lemma 8.2(5) for P.scheme: comparisons preserved and reflected (small level to larger level) |  |
 | done | `infra_82_diag_eq_transfer` | infra | Equal entries transfer along DiagramEq at equal levels |  |
 | done | `infra_82_diagram_iso_cross` | infra | Cross-system diagram_iso at equal levels (bijective permitted iso matching lists) |  |
+| open | `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) |  |
 | done | `infra_82_iso_any` | infra | Lemma 8.2(2) for P.scheme at every eligible level |  |
+| open | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) |  |
 | done | `infra_82_iso_single` | infra | Lemma 8.2(2) pair iso for P.scheme |  |
 | done | `infra_82_isolated_fixing_iso` | infra | Isolated types are invariant under base self-arrows fixing the fragment |  |
 | done | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme |  |
@@ -792,6 +805,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
+| open | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) |  |
+| open | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) |  |
 | done | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
 | done | `infra_82_orbit_base_auto_single` | infra | Lemma 8.2(4) for P.scheme: the base automorphism |  |
 | done | `infra_82_orbit_criterion_single` | infra | Lemma 8.2(4) reduction for P.scheme: base automorphism criterion |  |
@@ -799,10 +814,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_diagram_single` | infra | Lemma 8.2(4) for P.scheme: diagram transport (b', f t1, f Z) ~ (b', f t2, f alpha Z) |  |
 | done | `infra_82_orbit_preservation_of_tied_single` | infra | Lemma 8.2(4) for P.scheme given tied freeness of the mark and diagonal closure |  |
 | done | `infra_82_orbit_preservation_single` | infra | Lemma 8.2(4) for P.scheme: same-level arrows preserve bounded pair orbits |  |
+| open | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) |  |
 | done | `infra_82_orbit_tail_single` | infra | Lemma 8.2(4) for P.scheme: diagonal closure on the clause-(3) tail |  |
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
 | done | `infra_82_pointed_all` | infra | Lemma 8.2(3) for P.scheme at every level |  |
+| open | `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) |  |
 | done | `infra_82_pointed_single` | infra | Lemma 8.2(3) pointed iff for P.scheme |  |
 | done | `infra_82_reflect_realize_single` | infra | 8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram |  |
 | done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
@@ -1241,7 +1258,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
-| open | `lemma_8_2` | goal | Lem 8.2 |  |
+| blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_82_assemble` |
 | blocked | `lemma_8_3` | goal | Lem 8.3 | `lemma_8_2` |
 | blocked | `lemma_8_4` | goal | Lem 8.4 | `lemma_8_3` |
 | blocked | `lemma_8_5` | goal | Lem 8.5 | `lemma_8_4` |

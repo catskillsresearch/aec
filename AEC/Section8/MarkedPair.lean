@@ -23,6 +23,18 @@ def SystemShape.doubled (S : SystemShape.{u}) : SystemShape.{u} where
     | Sum.inl i, Sum.inr j => i = j
     | Sum.inr _, Sum.inl _ => False
 
+/-- **Standing convention of Section 8.** English: "Throughout this Section, C is a
+working scheme whose arrows are precisely the componentwise strong embeddings preserving its
+specified maps and distinguished data. In particular, there is no additional condition on
+intersections or on bases." (`SystemArrow` already preserves the specified maps.) A hypothesis,
+not a `WorkingScheme` field. -/
+def Section8Arrows {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop :=
+  ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    (X : W.Object μ hμ) (Y : W.Object ν hν)
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
+    W.permitted (X := X) (Y := Y) f ↔ ∀ v, K.Strong (f.onVertex v)
+
 /-- **Definition 8.1.** An object of the marked scheme `C_b` at level `μ` is a triple `(X, Y, b)`
 with `b` realizing the prescribed type and `Y` all-dominated over `X + b`. -/
 structure MarkedPair (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})

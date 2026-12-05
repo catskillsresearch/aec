@@ -1,2426 +1,2522 @@
 {
- "NatRel.exists_placedTester": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Mechanical port of Section4/PlacedTesting with the natural diagram relation abstracted.",
-  "score": 35,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "NaturalPresentation.exists_adm_hull": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Subtype of P.J: range of P.f union the supports of z; size mu; Adm by adm_mono.",
-  "score": 35,
-  "tier": "T3",
-  "tierName": "moderate"
- },
- "NaturalPresentation.exists_ext": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Copy of the padded-sum construction in general_54_padded_natural.",
-  "score": 15,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "NaturalPresentation.exists_termRep": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "e.symm + fs.realize_surjective; tag the label with its vertex.",
-  "score": 15,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "NaturalPresentation.natDiag_along": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "along_trans is rfl.",
-  "score": 5,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "NaturalPresentation.natDiag_block": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly: BlockRegions.interchange.repeatsAlong (generic) + natDiag_of_repeatsAlong.",
-  "score": 20,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "NaturalPresentation.natDiag_of_along": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "exists_ext + natDiag_transfer + diagram_trans/symm.",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "NaturalPresentation.natDiag_of_diagramEq": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "natDiag_transfer on both sides.",
-  "score": 15,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "NaturalPresentation.natDiag_of_repeatsAlong": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Port of sameNaturalDiagram_of_repeatsAlong: divider tuples as <= chi parameters, param_count on branch tuples, divider between branches, natDiag_transfer.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "NaturalPresentation.natDiag_param_count_wo": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Code each list by labels, the cut of each position over the parameter support (least support point above, well-order) and the internal order pattern; at most chi^sigma = chi codes; equal codes give NatDiag by natDiag_pattern.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "NaturalPresentation.natDiag_pattern": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Port of sameNaturalDiagram_of_pattern: support order iso, N.natural.",
-  "score": 35,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "NaturalPresentation.natDiag_refl": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "natDiag_transfer.",
-  "score": 5,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "NaturalPresentation.natDiag_reindex": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Two extensions to a common level, diagEq_comp_map, transfers.",
-  "score": 30,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "NaturalPresentation.natDiag_symm": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "diagram_symm.",
-  "score": 5,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "NaturalPresentation.natDiag_trans": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "exists_ext for the middle order + diagram_trans.",
-  "score": 15,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "NaturalPresentation.natDiag_transfer": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "One application of N.natural plus term extensionality.",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "NaturalPresentation.param_count": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "All objects at a level are isomorphic (diagram_empty + diagram_iso, Def 5.2): move to N(kappa.ord.ToType), represent occurrences by terms (realize_surjective), natDiag_param_count_wo, pull back.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "PlacementRel.compact_placement": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Port of compact_placement (CompactPlacement.lean 1232): profiles, inert continuations, sigma+ stages; local placements as hypothesis hloc.",
-  "score": 35,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "PlacementRel.noEvent": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Port of sameNaturalDiagram_of_sameProfile_noEvent (CompactPlacement.lean 983).",
-  "score": 30,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "PlacementRel.normalForm": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Port of Placement.sameNaturalDiagram_normalForm (CompactPlacement.lean 958).",
-  "score": 20,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "PlacementRel.of_along_eq": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "refl + of_along + along_refl.",
-  "score": 5,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "PlacementRel.padded_compact_placement": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Port of infra_69_pad_obstruction to PlacementRel: down-set profile codes (infra_69_pad_downset, infra_69_pad_count), sigma-plus stages along infra_69_pad_recursion (infra_69_pad_stage_card), inert continuations, no-event comparison, event-code obstruction. No WellFoundedLT; conclusion at the test size kappa.",
-  "score": 62,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "SingleModelData.term_natural": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Order amalgam over the support (exists_linearOrder_amalgam) and Prop 4.2 strong-map invariance of D-diagrams; named scheme via W's clause on I0 ++ H.",
-  "score": 30,
-  "tier": "T2",
-  "tierName": "moderate"
- },
- "claim_11_10": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 219,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 49 lines (10.10, 10.7, 11.6, 6.1).",
-  "score": 42,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "claim_11_11": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 1398,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 43 lines (11.12, 11.13, 13.5); freshness of free lifts.",
-  "score": 40,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "claim_11_12": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 479,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 50 lines (6.12, 6.13, 7.13, 7.5); bounded rank cost and coordinates.",
-  "score": 48,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "claim_11_13": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 394,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 40 lines (11.11); primeness of the all-dominated object.",
-  "score": 40,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "corollary_10_10": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 125,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 35 lines; rank/no-growth from 10.9; short.",
-  "score": 36,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "corollary_14_4": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 77,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 7 lines citing 14.3 style gluing; short; statement has an extra ProductAxioms hypothesis.",
-  "score": 24,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "corollary_9_2": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 251,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 20 lines citing 7.2, 8.2 (and 9.1); short once 9.1 exists.",
-  "score": 32,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "diagEq_entry_eq": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "diagram_iso gives a structural iso f with ys = f xs; equal entries map to equal entries.",
-  "score": 8,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "fid_105_clause2": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Statement-only: add the strong-map preservation conjunct to theorem_10_5 (paper Thm 10.5(2) first sentence). One conjunct; proof belongs to theorem_10_5. Better bundled with the MinimalData fix (see alignment table).",
-  "score": 14,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "fid_106_freelift": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Statement-only: add Prop 10.6 clauses (p^B is the free lift; family lifts freely along pointed/mixed arrows; naming bounded data does not change types). Reuses IsFreeLift; moderate statement work.",
-  "score": 27,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "fid_108_clause3": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Statement-only: add Lemma 10.8(3) (prescription occurs at arbitrarily large eligible single-model levels). Needs a small def of eligible single-model levels; proof deferred to lemma_10_8.",
-  "score": 22,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "fid_523_natural_term_diagrams": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Add naturality conjunct to HasTermPresentations (Def 5.2(3) last sentence) and re-prove for P.scheme (amalgamate I,J over matched positions into K, push along E-arrows, diagram_preserved + trans) and the named scheme. Section 5 = 4,980 lines, 4 files touch SingleModelData. Unlocks provisional prop_5_6/5_7 at no extra cost.",
-  "score": 47,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "fid_52_exhaustion_chain": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Def 5.2 fidelity restatement + producer updates; no new sorry.",
-  "score": 40,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "fid_615_arbitrary_strip": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Generalize the MSeg/MTop exhaustion tower (about 600 lines in FreshStrip.lean) from the standard strip to an abstract padded strip with arbitrarily arranged substrips; the one-substrip realization is already abstract, the tower, step maps and union are not.",
-  "score": 78,
-  "tier": "T5",
-  "tierName": "very hard"
- },
- "fid_86_marked_arrows": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Statement: correspondence of W-prime permitted arrows with MarkedArrow (fixed template F^b, mixed arrows between output levels) for theorem_8_6; needs the arrow side of Def 8.1 in the output scheme; touches the 8.3 template statement.",
-  "score": 42,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "fid_91_free_products": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Statement: define witnessed free products and iso-commutation for Prop 9.1 over SchemeProjection (new defs, no proof yet). Paper 9.1 proof is 79 lines citing 6.1, 6.4, 6.9, 7.12.",
-  "score": 38,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "fid_93_def91_iterated": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Define the n-fold iterated marked increment (Def 9.1 / 8.1 over the axes) as a canonical construction so that C_n is THE marked increment (needs theorem_8_6 as data, not an existential) and tie CubeScheme to it. Definition-level but pulls in the whole Section 8 output.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_54_directed_union": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Lemma 5.4 (2150): nonempty directed family with union of cardinality mu has a union object, arrow inclusions, common upper bound incl. larger level. Induction on index cardinality from the Def 5.2(1) chain clause.",
-  "score": 75,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_54_padded_arrow": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Lemma 5.4 (2152, 2162): order embeddings of padded orders induce permitted arrows commuting with substitution, across levels (factor property).",
-  "score": 45,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_54_padded_natural": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Lemma 5.4 (2152, 2164): term-list diagrams in padded orders natural across levels: amalgam over the support, append a well-order, the two arrows, diagram preservation.",
-  "score": 50,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_54_padded_object": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Lemma 5.4 (2152, 2160): F(I) = union of F(J), J well-ordered of size mu; directed union gives PaddedPresentation (X, e, sub arrows, factor).",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_54_wellOrdered_directed": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Lemma 5.4 (2160): well-ordered subsets of size |I| of a padded I are closed under binary union and every finite set lies in one.",
-  "score": 20,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_615_move_tests": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Done: lemma_6_14 with a four-valued colour; moved list pulled back along the embedding by the colour.",
-  "score": 30,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_615_realize_in_substrip": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly of general_lemma_6_5 and general_615_shift_to_substrip by diagram_trans (filled).",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_615_realize_over_S": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Done: in-object saturation in G(S u V) over the bounded list of all terms on S, then diagram_iso-based reindexing (diagEq_comp_map) to any requested family.",
-  "score": 38,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_615_saturated_in_object": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Done from IsSaturated + diagram_preserved + diagram_iso: the paper says all objects at one level are isomorphic (after Def 5.2), so pull the realization in the extension back along the isomorphism carrying xs to f xs.",
-  "score": 22,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_615_shift_to_star": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Done: supports, move_tests, realize_over_S and natural_swap (twice) with order embeddings from SameOrderDiagram; the side-of-V cases come from hside and the colour.",
-  "score": 60,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "general_615_shift_to_substrip": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Done: amalgam Js of J' and Jt over I, shift_to_star at test size g(sigma), and TestingBound to pass to all bounded lists.",
-  "score": 35,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_615_tower_exhaust": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Union of the stage lifts into one vertexwise strong map with edge commutation and the exhaustion criterion on all bounded lists; new edge-naturality part has no single-scheme analog.",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_615_tower_step": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Amalgam of a bounded list over G(X(n+1)) with the previous lift (exists_tuple_amalgam analog) from IsSaturated and DiagramEq transport; list form of the single step.",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_64_frozen": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_64_frozen_local": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Split the parameter list into its G(I) part (a subtype) and frozen part; hlift on that list, then diagEq_comp_map along the reindexing.",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_64_local": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "diagram_preserved for p, general_615_saturated_in_object, diagEq_sumComm.",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_64_padded": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Restated per aec.tex 2630 (cycle 118): prescriptions on every bounded list (#beta < mu), coherent; hypothesis hclosed = infra_69_pad_recursion_closed sigma b kappa mu ('closure under the profile-count growth used in the proof'); conclusion for lists of size <= kappa ('at any one specified bounded test size'). Proof: general_64_wellOrdered's route with PlacementRel.padded_compact_placement.",
-  "score": 45,
-  "tier": "T3",
-  "tierName": "moderate"
- },
- "general_64_wellOrdered": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly: term representatives (exists_termRep), host objects moved to G(I) by structural isos, compact_placement for N.placementRel with local placements from general_64_local, adm hull, NatDiag evaluated in G(J') and G(I).",
-  "score": 45,
-  "tier": "T3",
-  "tierName": "moderate"
- },
- "general_65_testing_padded": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "No paper argument located yet for testing over a non-well-ordered base.",
-  "score": 85,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_65_testing_wellOrdered": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Bridge between NatDiag agreement of term placements and DiagramEq of actual tuples; two applications of 6.4; term counting over <= g sigma positions.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_66_amalgamation": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): the common lift of the empty tuple; needs the scheme forms of exists_lift_extension (saturation at a larger eligible level), exists_strong_embedding_over (chain unions + exhaustion) and exists_amalgam_of_common_lift (mixed downward closure + coherent).",
-  "score": 85,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_66_necessity": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "diagram_preserved along g0 and g1; the images of (f c, d) coincide in Z.",
-  "score": 15,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_66_sufficiency": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0, z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation).",
-  "score": 85,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_75_closed_tail": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Produce a sufficiently closed eligible tail inside T5 for Prop 7.5 (general LevelClosure / wide bound).",
-  "score": 45,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "general_75_embed": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "\u03c9-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_75_iso": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Back-and-forth clause 2 (+ rider) from place steps; needs ordinary structural iso.",
-  "score": 74,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_75_place": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "One saturation/isolation place step extending a correct match; uses Prop 7.3 isolation.",
-  "score": 55,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "general_75_product_free": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Clause 3 via Lemma 7.2 on bounded tests and the testing theorem at closed levels.",
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_corollary_6_16": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_lemma_6_17": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 78,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_lemma_6_4": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Profiles, inert continuations and the sigma-plus obstruction (Prop 4.9) for an abstract scheme with natural term diagrams.",
-  "score": 92,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_lemma_6_5": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly (filled modulo 6.3/6.4): chi = 2^(g sigma + sigma + b), host B for every parameter list, testing bound upgrades chi-bounded to all bounded lists.",
-  "score": 38,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "general_lemma_6_5_testing": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly.",
-  "score": 10,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "general_lemma_7_11": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 86,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_lemma_7_12": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 90,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_lemma_7_2": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 75,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_lemma_7_6": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 80,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_levelClosure": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Existence of the K-level data (D, g, E, tester) with eligible levels among its closure points and an unbounded recursion-closed tail inside the eligible levels of an arbitrary working scheme.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_presentationData_F": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Package Lemma 5.4 (lemma_5_4: padded F(I) objects and arrows) into the PresentationData fields, plus naturality on padded orders (5.4's last sentence).",
-  "score": 55,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "general_proposition_6_15": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly only: closure tail from general_levelClosure, StripTower from the strip data, then general_615_tower_exhaust.",
-  "score": 38,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "general_proposition_6_3": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Placed tester of Prop 4.8 re-derived for an abstract scheme from FiniteSupport, natural diagrams and diagram_iso.",
-  "score": 92,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_proposition_7_3": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 85,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_proposition_7_5": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly of closed_tail/embed/iso/product_free for the ordinary Path-A scheme with same-level targets.",
-  "score": 88,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_proposition_7_8": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 90,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_tail_closed_under": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Tower of members of T above g-values, supremum in T and in closureTail P T (re-run of infra_78_closedTowerT_sup_mem with g added to the step).",
-  "score": 60,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "general_tail_pad_closed": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "mu in C.tail gives mu in infra_73_tailSet C.P sigma, hence recursionClosedLevels: infra_69_pad_recursion_closed sigma (max (ls K) aleph0) kappa mu for every kappa < mu; and max (ls K) aleph0 <= infra_73_h < mu.",
-  "score": 18,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "general_theorem_6_6": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "omega-tower amalgamation of Theorem 4.11(2) for an abstract scheme, with the saturation and union clauses of Def 5.2.",
-  "score": 92,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_theorem_7_13": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 92,
-  "tier": "T5",
-  "tierName": "major"
- },
- "general_theorem_7_9": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 92,
-  "tier": "T5",
-  "tierName": "major"
- },
- "infra_615_gap_transfer_arbitrary": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Re-run the ~1000-line MTop tower with abstract substrips; end-cut cases; reindexing the order of the tower.",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_615_order_amalgam": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Wrapper around exists_linearOrder_amalgam: restrict to the union of the images; cardinality by mk_union_le.",
-  "score": 18,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_615_realize_in_substrip": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Must redo the Lemma 6.14 colored-support argument of infra_615_realize_at_cut without the lvlOrder copy; saturation of E(S u V) for a dense substrip.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_615_scheme_arrow_glue": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Postcompose + nat-exhaustion union + SystemArrow.comm + SatisfiesExhaustion + base; needs retained stage strong maps.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_615_scheme_stage_lifts": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Nat.rec over general_615_tower_step with joint vertex lists; retention bookkeeping.",
-  "score": 65,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_615_scheme_stage_strong": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Nat.rec of strong_of_lifts with pushOcc/inc retention matching FreshStrip hS.",
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_615_scheme_strong_of_lifts": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Scheme port of exists_strong_of_liftsTuple: DiagramEq/Lifts to strong Language.Embedding per vertex (common hull or diagram_iso+restrict).",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_615_scheme_vertex_tower": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < \u03bc.",
-  "score": 55,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_82_mixed_reflection": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Notes (HOLES-NOTES main-path assessment): paper proof uses only package clauses (large pair iso, mixed saturation, small-level homogeneity); restated generic over W it is directly provable. 37 infra_82_* nodes already exist as scaffolding.",
-  "score": 33,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_JLW_convex": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Three points of the colimit: common support u; the L-chart order at u is the colimit order (leS_iff), W-convexity clause of XLLink0 of the witness at u, and JLX_mem to translate non-X. About 60 lines.",
-  "score": 22,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_JLW_nonempty": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "The coordinate point (i,2) of the support {i}, via L_coord_pts/thetaM_two; its colimit class is not in JLX by JLX_mem. About 35 lines.",
-  "score": 14,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_JLX_cut": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Purely order-theoretic: if some w < x and some w2 < x fails, x lies between two points of the convex region W_H; no Lean beyond by_cases (about 20 lines).",
-  "score": 8,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_JLX_mem": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Two representatives meet at a common support (OCol83.eqS_iff); XL is invariant along h e by lPt_map and chartXM_emb (an L-embedding preserves and reflects the X-chart predicate). About 40 lines.",
-  "score": 14,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_JL_card_lt": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Copy of the card_JH_lt argument with lcol.cd.hcard (about 12 lines).",
-  "score": 6,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_L_chart_at": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Analogue of xSort_chart_at for sort 2: g from LSampleLike of the witness, hull = closed set (hullVal), infra_83_L_hull_eq_chart, epsilon = g o hullVal pulled back along E.map chartEmb (tau-clause of LLink0 for the embedding), j from the coordinates, mono from coord_pts, the four chart facts. Needs a tau-compatibility clause on LLink0 (added in a refactor commit). ~250 lines.",
-  "score": 48,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_83_L_chart_functor": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Proved from infra_83_L_chart_natural by choice + injectivity of skeleton (45 lines, done in the stub commit).",
-  "score": 8,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_L_chart_natural": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Copy of infra_83_XH_chart_natural with the sort-2 chart facts: piece maps are full-language embeddings (relations chartLM, chartLtLM preserved by map_rel, labels by map_fun), image of skeleton points is a skeleton point, label values via Lab83.exists_label_value. ~120 lines.",
-  "score": 34,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_L_colimit_data": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly from infra_83_L_coord and infra_83_L_chart_functor with the generic infra_83_XH_F_pieces / colimitDataT83_of_pieces and the card bound (proved, ~25 lines, done in the stub commit). Open only through its stub predecessors.",
-  "score": 10,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_L_coord": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "choose over k of infra_83_L_chart_at (proved, 3 lines).",
-  "score": 4,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_L_coord_pts": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Satisfaction of the formulas thetaM/rhoM (sort 2) relabelled by the coordinates in the hull, from membership in the colour c m (Hull83 satisfaction lemma as used for the X and Y coordinates in xSort_chart_at / OrderColimit83). ~60 lines.",
-  "score": 24,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_L_hull_eq_chart": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Proved already for a stage-0 sample (sd) in 48 lines: Lab83.inter_eq_chart with e = id, labels closure via LLink0 lab clause and positions via the rep clause (Lab83.repFun_map). Re-state over an abstract g with LLink0 and port: ~50 lines.",
-  "score": 30,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_S3_demand_saturated": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
-  "score": 35,
-  "tier": "T3",
-  "tierName": "moderate"
- },
- "infra_83_XH_F_pieces": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 344,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Stub 6: X-prime iso F o H-prime as piece functors, bijective strong limit maps (uses orderPieces_cocone_bij); mirrors the old X-hull version, several facts to assemble.",
-  "score": 40,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_XH_chart_functor": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 315,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Stub 5: functor laws h_id, h_(e;f), coordinates; follows from stub 4 by injectivity of the chart eps; short (statement 15 lines).",
-  "score": 26,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_XH_chart_natural": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 130,
-   "unfinishedBlockers": 0
-  },
-  "reason": "In-flight stub 4 of 8 of the X_H redesign (XSortPieces83.lean, 642 lines). Statement 14 lines; previous fills (coord, pieces) were one commit each; proof = chart-X points preserved by Y-piece maps (Hull83.subLangPieces_rel) + label functions.",
-  "score": 30,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_XH_colimit_data": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 224,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Stub 7: ColimitData83 for X-prime (charts, h, m_I bijections, coordinate embeddings g_I, cardinality bound); the longest conjunction in the chain (about 35 lines); mirrors infra_83_pairMS2_X_hull_natural_c.",
-  "score": 56,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_83_XH_colimit_dataT": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added: ColimitData83 split into the structure ColimitDataT83 over given charts (+ hcanon), XColimit83 bundles it with the chart facts; infra_83_XH_colimit_data is now derived from it.",
-  "score": 30,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_XH_sort": {
-  "features": {
-   "hardDeclaredDeps": 25,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 1
-  },
-  "reason": "No own sorry (Lemma83RetGood.lean, 253 lines); 25 deps. Likely needs re-wiring to the new X-prime definition (infra_83_XH_sort_pieces still states the old X_H); then a short check.",
-  "score": 18,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_X_to_L_chart": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Chart-X points of the hull are chart-L points (XLLink0.1 at the witness, chartLM_hull, hullVal_yHull83), order restricts (XLLink0.2), so epsilon_L(yHull(eta x_p)) = skeleton(iota p) with iota strictly monotone; naturality from yHull83_map and the L-chart naturality. About 70 lines, copy of the X chart_natural pattern.",
-  "score": 22,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_X_to_L_colimit": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "OCol83.lift of the natural embeddings (h\u03b9h), strictly monotone by leS_iff/le of lift; XL (\u03b9 p) from h\u03b9 (lPt (\u03b9 p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
-  "score": 18,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_X_to_L_eps": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "x = label term in X-chart points (Lab83.exists_label_value, yPieces83_xFun_mem as in Stage2Data83.match_val); yHull of eta x is xFun a of the yHulls of the chart points, equal to lLabFun a there by XLLink0.3 pushed through hullEmb; epsilon_L clause 4 gives labFun a (skeleton (iota p_i)) = F(iota)(labFun a (skeleton p_i)). About 100 lines.",
-  "score": 32,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_YL_hom": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Natural by yHull83_map; tau-embedding by hullEmb; strong: Y_k and L_k embed strongly in the common E(Jp) of an S2 witness (hY, hL, YSampleLike/LSampleLike with g) and K.coherence. About 120 lines.",
-  "score": 44,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_83_bounded_list_match": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembled from the six stages (realization from one list, tail from the stages); open only through stage 3.",
-  "score": 30,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_exists_gap": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Increasing omega-sequence by recursion, lower hull, two saturation applications.",
-  "score": 25,
-  "tier": "T3",
-  "tierName": "moderate"
- },
- "infra_83_joint_extension": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Instantiate infra_83_joint_extension_abstract with Q = J^L_I, Xs = JLX, D = range of the position map (f well defined by kapL_le_iff), saturation and W facts from SampleData83 (J_sat, W_sat, W_gap, W_cover, W_conv), cut from match_cut. About 90 lines.",
-  "score": 26,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_joint_extension_abstract": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Split Q into Low, Wc, Up (convexity of Wc, hne); extend the three restricted partial maps by OrderSat83.extend_orderEmbedding_linear into the lower set A, W and A^c (each kappa-saturated: A, A^c by IsGap + J saturated, W by hWsat), then glue by case split and prove strict monotonicity across the pieces using hAW. About 200 lines.",
-  "score": 46,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_83_kapL_X": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "valN s p and valNL s (iota p) are the match of the same hull element (yHull of eta of xPt, versus lPt of iota p, equal by injectivity of epsilon_L); skeleton injectivity gives kapL = emb kap (about 40 lines).",
-  "score": 14,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_kapL_compat": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Copy of valN_compat/kap_compat: s2.compat applied to the L-piece element lPt, lcol.hnat and lPt_map (about 40 lines).",
-  "score": 16,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_kapL_le_iff": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Copy of kap_le_iff: positions of two supports of at most n+2 indices; leS_iff at the union (arity83 n = 2(n+2)); kapL_compat and strictMono. About 45 lines.",
-  "score": 16,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_kapL_strictMono": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Copy of kap_strictMono with chartLtLM_emb and sd.chart_ltL (about 30 lines).",
-  "score": 14,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_lemma_8_3_full_single": {
-  "features": {
-   "hardDeclaredDeps": 37,
-   "sorryAxInAxioms": true,
-   "statementTokens": 20,
-   "unfinishedBlockers": 3
-  },
-  "reason": "The one remaining sorry of the chain (Lemma83Single.lean:293): final assembly of Lemma83Conclusion for P.scheme from all_dominated, bounded_arity_free, hull_extraction (37 deps). Medium assembly.",
-  "score": 46,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_list_piece_tail_of_stages": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly of the stages; sorry-free except through stage 3.",
-  "score": 32,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_match_cut": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Needs, for a position r of small support s, the W-point (i,2) of the same support s (JLW_nonempty), the comparison r < w_(i,2) in the hull order and the g-value of the match of (i,2): the match of a non-X point lies in the strip W (the sample chart sort), then emb[A] < W < emb[A^c] and strictMono give the side. The sample facts (chart_X, W-membership of non-X chart points of the sample) must be read off SampleData83. About 120 lines.",
-  "score": 34,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_83_pairMS3_coherent_colors_demand": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
-  "score": 35,
-  "tier": "T3",
-  "tierName": "moderate"
- },
- "infra_83_pairMS3_joint": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 527,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Stub 8: coherent colour choice joint theorem (Y, X-prime, L pieces, ColimitData83 for X-prime and Y, Joint for pairMAdmittedS3); replaces pairMS2_joint; assembly of stubs 1-7 plus the old joint construction.",
-  "score": 55,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_83_pair_template_clauses": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": false,
-   "statementTokens": 596,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
-  "score": 3,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_pair_values": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": false,
-   "statementTokens": 578,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
-  "score": 3,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_pair_values_small": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": false,
-   "statementTokens": 594,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
-  "score": 3,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_realization_of_tail": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added: reindexed Galois match of the marks (infra_83_sgt_of_piece_arrow) and infra_83_realizes_of_match.",
-  "score": 35,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_ret_Xsort": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly: X_inter on the hull set, reindex along (JHinj o e0), surjectivity of eps (done modulo the three stubs).",
-  "score": 14,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_ret_core": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly of ret_code, ret_hull_eq, ret_Xsort with gY_hull, ret_eval, F_incl, eX_surj, X_square, psi_canon (done modulo the three stubs).",
-  "score": 16,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_samples_saturated_strip": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled: samples_strip with the new strip.",
-  "score": 20,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_saturated_strip": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled: lex product with small saturated order; convexity and cardinal bookkeeping.",
-  "score": 30,
-  "tier": "T3",
-  "tierName": "moderate"
- },
- "infra_83_stage0_sample": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Done: proved from S3JointDemand; structure plus extraction.",
-  "score": 12,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_stage1_piece": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added: proved from infra_83_piece_for_list; one cardinal bound from infra_83_nested_lists.",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stage2_hull_match": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added: SampleData83.orderCopy (order types) plus infra_83_piece_matches_bounded_along.",
-  "score": 28,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stage3_G": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "gY = F(eL) o psiY; strong by infra_83_gY_strong_of_FZ; square from F map_comp, psiY o inclu = F(iota) o psi and emb o e0 = eL o iota; range by gY_range. About 30 lines.",
-  "score": 12,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stage3_U": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly (proved modulo infra_83_hull_range and infra_83_ret_core): range of the entries from d_support + gY_hull + hull_range, mark clause from mark_read and F-injectivity, retained retractions from ret_X.",
-  "score": 18,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stage3_matched_piece": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: \u03b9_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
-  "score": 92,
-  "tier": "T5",
-  "tierName": "very hard"
- },
- "infra_83_stage3_psi": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "psi = m_I of xcol composed with (eX)^-1; strong by hm and the strongness of eX (a tau-isomorphism); the canon formula is hcanon through the identification of the present limit with FX.limit. About 60 lines.",
-  "score": 22,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_stage3_psiY": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly from infra_83_YL_hom (3f.15a) and infra_83_X_to_L_eps (3f.15b): psiY = m^L_I o lim(etaYL) o eY^-1 o j, strong by strong_trans/transport_strong, equation on X_I by hcanon of both colimit data and the canonical images of eta. About 100 lines.",
-  "score": 34,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_stage3_ret_X": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly: supports of the entries (d_support), #I free indices (ret_avoid), core at each entry. About 25 lines (done, modulo infra_83_ret_core).",
-  "score": "20",
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stage3e_Y_link": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Packaging: YLink83 conjunct added to RetSampleLike(Q); the colors theorems already built YSampleLike with e0 = F o iota on the same Jplus and g, so the three clauses are rfl / labT_apply.",
-  "score": 22,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stage3j_joint": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "e_L(iota x) lies in emb[J] (JLX), define e0 by emb-injectivity; hmatch by kapL_X (match of an X-position equals emb of the X match) and Stage2Data83.match_val copied for e_L; positions of small support from the joint extension. About 80 lines.",
-  "score": 30,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_83_stage4_hcnt": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added: from the retained set of stage 3 and the evaluation law G_eval.",
-  "score": 24,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stage5_mark_reading": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added: stage 1 (hdm) and stage 3 (read, mark_u).",
-  "score": 22,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_stripSum_of_saturated": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled: sides of a saturated order.",
-  "score": 15,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "infra_83_stripSum_saturated": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled: three-way case analysis on the cut.",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_83_top_of_order": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Order padding Jp + lvlOrder rho, card_obj_eq and ofModel; about 30 lines.",
-  "score": 12,
-  "tier": "T1",
-  "tierName": "easy"
- },
- "infra_84_joint_tests_single": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Lift both candidates along the list-dependent reading arrows via level-sized hulls and test the layout host as one base object.",
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_84_layout_amalgam": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Bounded layout (8) uses a strip-base chart fixing the joint isolating fragment and a finite family of tests distinguishing permutations of the mark.",
-  "score": 55,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_84_layout_amalgam_T": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Glue: diagram_trans of the T' reading with layout_diagrams_single through sT and iso.",
-  "score": 25,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "infra_84_layout_arrow": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "The bounded restatement follows from layout (8) and Corollary 6.7 with a prescribed tuple.",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_84_layout_arrow_T": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Apply the common bounded-tuple embedding lemma to the T-side layout diagrams.",
-  "score": 40,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_84_layout_chart": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Two-segment compatible chart from the pair template presentation; segment compatibility needs the diagram of the two segments in U_{H'} to be the natural one (two separate chart adjustments with infra_84_segment_chart_of_diagramEq).",
-  "score": 55,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_84_layout_exists": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Assembly of Lemma 8.3(3), local realization, L1 and L2; the tail must be Lemma 8.3's tail inside infra_615_closed (check that tail of infra_83_lemma_8_3_full_single is inside it).",
-  "score": 38,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_84_layout_free_amalgam": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Needs the free-lift/amalgam existence for marked pairs along an arrow A_{H'} -> C with the prescribed marginal; Section 6/7 gives free lifting for types, here it must be assembled with the pair U_{H'}.",
-  "score": 65,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_84_strip_extension": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Marked-pair free amalgam over A with the prescribed mark, at the paper's presentation-invariant universal strip; reuses Lemma 8.3 strip saturation but must produce a MarkedPair and MarkedArrow (alldominated, realizes) not just a model.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_84_strip_into_C": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Standard saturation/injective-embedding argument at a closed level; diagram-level realization (infra_84_strip_realize_single) done; the arrow needs an enumeration/chain of length nu.",
-  "score": 45,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "lemma_10_1": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 241,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 13 lines citing 6.10 (evaluation rule); statement already refers to IsFreeLift; Lean statement has an extra hypothesis hsingle/hp shape (see alignment).",
-  "score": 34,
-  "tier": "T2",
-  "tierName": "easy"
- },
- "lemma_10_4": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 120,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 13 lines citing 10.1, 10.2, 6.12, 7.5, 7.9; mostly citation, once concrete P(M) and product exist.",
-  "score": 36,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "lemma_10_8": {
-  "features": {
-   "hardDeclaredDeps": 4,
-   "sorryAxInAxioms": true,
-   "statementTokens": 515,
-   "unfinishedBlockers": 3
-  },
-  "reason": "Paper proof 42 lines citing 9.3; approximation lists from Thm 6.10; descriptor-size bound; includes missing clause 3.",
-  "score": 58,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "lemma_12_3": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 302,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Joint boundary comparisons by induction hypothesis; paper proof ~100 lines; needs 12.5/12.6.",
-  "score": 62,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "lemma_12_5": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 408,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 85 lines, 3 citations (4.7, 4.8, 6.3); Lean notes StableDiagram lacks restriction/arity-monotonicity clauses the proof needs.",
-  "score": 66,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "lemma_12_6": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 293,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 108 lines, 6 citations (6.14, 12.5, ...); strip realization; pointedness of E not represented in the Lean statement.",
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "lemma_14_2": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 1087,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 89 lines; cardinal-assignment subcube choice; long Lean statement (about 55 lines) with 4 nested conclusions.",
-  "score": 66,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "lemma_8_2": {
-  "features": {
-   "hardDeclaredDeps": 10,
-   "sorryAxInAxioms": true,
-   "statementTokens": 920,
-   "unfinishedBlockers": 2
-  },
-  "reason": "General-W restatement of 5 clauses; single-scheme proofs of clauses 1-4 exist (infra_82_*; 37 nodes). Port over W after fid_67; paper proof 55 lines citing 6.6, 7.2, 7.5, 7.9. Medium.",
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "lemma_8_3": {
-  "features": {
-   "hardDeclaredDeps": 6,
-   "sorryAxInAxioms": true,
-   "statementTokens": 54,
-   "unfinishedBlockers": 2
-  },
-  "reason": "General-W port of Lemma 8.3: single machinery is 343 infra_83 nodes / 39 files / 19.3k lines touching SingleModelData; notes estimate 30-50% of those files touched, mostly signatures. Paper proof 148 lines, 7 citations.",
-  "score": 78,
-  "tier": "T5",
-  "tierName": "major theorem"
- },
- "lemma_8_4": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 54,
-   "unfinishedBlockers": 2
-  },
-  "reason": "Even for the single-model scheme the unrestricted designated tester is unproved; the general scheme also requires its calculus and Lemma 8.3.",
-  "score": 40,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "lemma_8_5": {
-  "features": {
-   "hardDeclaredDeps": 4,
-   "sorryAxInAxioms": true,
-   "statementTokens": 456,
-   "unfinishedBlockers": 2
-  },
-  "reason": "Paper proof 169 lines, 9 citations; chain-union statement is long; single version proved (infra_85_lemma_8_5_single) but only the weaker family-upper-bound form.",
-  "score": 58,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "lemma_9_7": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 271,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 62 lines (2 citations: 6.1, 9.6); bounded test-function fixing; new combinatorics on boundary occurrences.",
-  "score": 55,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "proposition_10_2": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 24,
-   "unfinishedBlockers": 2
-  },
-  "reason": "Paper proof 62 lines: existence of a minimal type by a 2^eps branching tree of amalgams; needs Theorem 4.11(3) type counting; and MinimalData currently abstract (needs concrete definition).",
-  "score": 66,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "proposition_10_6": {
-  "features": {
-   "hardDeclaredDeps": 4,
-   "sorryAxInAxioms": true,
-   "statementTokens": 414,
-   "unfinishedBlockers": 3
-  },
-  "reason": "Paper proof 22 lines; needs pointed working scheme (Prop 5.7-style reservation) + uniqueness of p^B via bounded testing; new scheme definition.",
-  "score": 55,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "proposition_10_7": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 136,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 47 lines citing 10.1, 10.5, 6.12; successive free realizations; moderate.",
-  "score": 45,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "proposition_11_6": {
-  "features": {
-   "hardDeclaredDeps": 4,
-   "sorryAxInAxioms": true,
-   "statementTokens": 106,
-   "unfinishedBlockers": 2
-  },
-  "reason": "Paper proof 92 lines (tiled presentations; template E, tiles, buffers, 13.5); tiled details are absent from the Lean conclusion, so a faithful statement itself needs new definitions.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "proposition_11_7": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 370,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 105 lines, 10 citations; conditional working package for G_L; needs all of Def 5.2 verified for geometric systems (4 clauses).",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "proposition_5_6": {
-  "features": {
-   "hardDeclaredDeps": 8,
-   "sorryAxInAxioms": false,
-   "statementTokens": 101,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Already proved and axiom-clean; only waiting on fid_523 (cascade).",
-  "score": 3,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "proposition_5_7": {
-  "features": {
-   "hardDeclaredDeps": 6,
-   "sorryAxInAxioms": false,
-   "statementTokens": 256,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Already proved and axiom-clean; only waiting on fid_523 (cascade).",
-  "score": 3,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "proposition_6_15": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Statement is the paper's form; proved by instantiating fid_615_arbitrary_strip (no own sorry), waiting on it.",
-  "score": 12,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "proposition_9_1": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 365,
-   "unfinishedBlockers": 2
-  },
-  "reason": "Projection P: C->D; paper proof 79 lines citing 6.1, 6.4, 6.9, 7.12; SchemeProjection and Comparison defined (Projection.lean). Needs generic W calculus.",
-  "score": 58,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "theorem_10_5": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 382,
-   "unfinishedBlockers": 2
-  },
-  "reason": "Paper proof 69 lines; pregeometry axioms + cardinality bounds; Lean already has pointClosure/Forces/PointSet (575 Section 10 lines); medium-large, no deep new construction.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "theorem_10_9": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 102,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 61 lines citing 10.8, 13.5, 9.8; countable-cofinality exhaustion chain.",
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "theorem_11_9": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 454,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 27 lines + back-and-forth; relies on claims 11.10-11.13.",
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "theorem_12_2": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 85,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 107 lines by induction on axes; Lean has ExactBoundaryLiftingAt; Section 12 Lean is 187 lines.",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "theorem_14_3": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 219,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 89 lines citing 12.2, 14.2; induction on cardinals.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "theorem_14_5": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 16,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 113 lines, 6 citations (10.6, 14.4, 2.3, 2.6); reduction of unbounded categoricity to tail; same statement as theorem_1_3.",
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "theorem_1_2": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 18,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Uniformity reduction Prop 2.3 is done; one assembly from 14.5/1.3.",
-  "score": 14,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "theorem_1_3": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": 16,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Same statement as theorem_14_5 (Lean identical); alias.",
-  "score": 8,
-  "tier": "T1",
-  "tierName": "trivial"
- },
- "theorem_8_6": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 352,
-   "unfinishedBlockers": 2
-  },
-  "reason": "Assembly (paper proof is 5 lines citing 8.2, 8.3, 8.5) but the Lean statement needs the arrow correspondence (fid_86) and a canonical construction of C^b (not an existential) so Section 9 can iterate it.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "theorem_9_3": {
-  "features": {
-   "hardDeclaredDeps": 5,
-   "sorryAxInAxioms": true,
-   "statementTokens": 78,
-   "unfinishedBlockers": 4
-  },
-  "reason": "Paper proof ~80 lines; real content is the iterated marked increment (fid_93); the Lean statement currently captures only properness.",
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "theorem_9_6": {
-  "features": {
-   "hardDeclaredDeps": 3,
-   "sorryAxInAxioms": true,
-   "statementTokens": 216,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof 157 lines, 8 citations (6.1, 6.10, 6.3, 6.4, 7.2, 8.2, 9.3, 9.5); amalgamation over n-axis boundaries; Section 9 Lean is only 443 lines, so almost everything is new.",
-  "score": 76,
-  "tier": "T5",
-  "tierName": "major theorem"
- },
- "theorem_9_8": {
-  "features": {
-   "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
-   "statementTokens": 161,
-   "unfinishedBlockers": 1
-  },
-  "reason": "Paper proof ~50 lines, back-and-forth using 9.6/9.7; countable-cofinality exhaustion; short once 9.6/9.7 exist.",
-  "score": 48,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "tpB_coherent_colors_formula2_demand": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
-  "score": 35,
-  "tier": "T3",
-  "tierName": "moderate"
- }
+  "NatRel.exists_placedTester": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Mechanical port of Section4/PlacedTesting with the natural diagram relation abstracted.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "NaturalPresentation.exists_adm_hull": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Subtype of P.J: range of P.f union the supports of z; size mu; Adm by adm_mono.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "moderate"
+  },
+  "NaturalPresentation.exists_ext": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Copy of the padded-sum construction in general_54_padded_natural.",
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "NaturalPresentation.exists_termRep": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "e.symm + fs.realize_surjective; tag the label with its vertex.",
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "NaturalPresentation.natDiag_along": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "along_trans is rfl.",
+    "score": 5,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "NaturalPresentation.natDiag_block": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly: BlockRegions.interchange.repeatsAlong (generic) + natDiag_of_repeatsAlong.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "NaturalPresentation.natDiag_of_along": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "exists_ext + natDiag_transfer + diagram_trans/symm.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "NaturalPresentation.natDiag_of_diagramEq": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "natDiag_transfer on both sides.",
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "NaturalPresentation.natDiag_of_repeatsAlong": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Port of sameNaturalDiagram_of_repeatsAlong: divider tuples as <= chi parameters, param_count on branch tuples, divider between branches, natDiag_transfer.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "NaturalPresentation.natDiag_param_count_wo": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Code each list by labels, the cut of each position over the parameter support (least support point above, well-order) and the internal order pattern; at most chi^sigma = chi codes; equal codes give NatDiag by natDiag_pattern.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "NaturalPresentation.natDiag_pattern": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Port of sameNaturalDiagram_of_pattern: support order iso, N.natural.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "NaturalPresentation.natDiag_refl": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "natDiag_transfer.",
+    "score": 5,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "NaturalPresentation.natDiag_reindex": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Two extensions to a common level, diagEq_comp_map, transfers.",
+    "score": 30,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "NaturalPresentation.natDiag_symm": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "diagram_symm.",
+    "score": 5,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "NaturalPresentation.natDiag_trans": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "exists_ext for the middle order + diagram_trans.",
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "NaturalPresentation.natDiag_transfer": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "One application of N.natural plus term extensionality.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "NaturalPresentation.param_count": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "All objects at a level are isomorphic (diagram_empty + diagram_iso, Def 5.2): move to N(kappa.ord.ToType), represent occurrences by terms (realize_surjective), natDiag_param_count_wo, pull back.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "PlacementRel.compact_placement": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Port of compact_placement (CompactPlacement.lean 1232): profiles, inert continuations, sigma+ stages; local placements as hypothesis hloc.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "PlacementRel.noEvent": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Port of sameNaturalDiagram_of_sameProfile_noEvent (CompactPlacement.lean 983).",
+    "score": 30,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "PlacementRel.normalForm": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Port of Placement.sameNaturalDiagram_normalForm (CompactPlacement.lean 958).",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "PlacementRel.of_along_eq": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "refl + of_along + along_refl.",
+    "score": 5,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "PlacementRel.padded_compact_placement": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Port of infra_69_pad_obstruction to PlacementRel: down-set profile codes (infra_69_pad_downset, infra_69_pad_count), sigma-plus stages along infra_69_pad_recursion (infra_69_pad_stage_card), inert continuations, no-event comparison, event-code obstruction. No WellFoundedLT; conclusion at the test size kappa.",
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "SingleModelData.term_natural": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Order amalgam over the support (exists_linearOrder_amalgam) and Prop 4.2 strong-map invariance of D-diagrams; named scheme via W's clause on I0 ++ H.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "moderate"
+  },
+  "claim_11_10": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 219,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 49 lines (10.10, 10.7, 11.6, 6.1).",
+    "score": 42,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "claim_11_11": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 1398,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 43 lines (11.12, 11.13, 13.5); freshness of free lifts.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "claim_11_12": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 479,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 50 lines (6.12, 6.13, 7.13, 7.5); bounded rank cost and coordinates.",
+    "score": 48,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "claim_11_13": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 394,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 40 lines (11.11); primeness of the all-dominated object.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "corollary_10_10": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 125,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 35 lines; rank/no-growth from 10.9; short.",
+    "score": 36,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "corollary_14_4": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 77,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 7 lines citing 14.3 style gluing; short; statement has an extra ProductAxioms hypothesis.",
+    "score": 24,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "corollary_9_2": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 251,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 20 lines citing 7.2, 8.2 (and 9.1); short once 9.1 exists.",
+    "score": 32,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "diagEq_entry_eq": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "diagram_iso gives a structural iso f with ys = f xs; equal entries map to equal entries.",
+    "score": 8,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "fid_105_clause2": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Statement-only: add the strong-map preservation conjunct to theorem_10_5 (paper Thm 10.5(2) first sentence). One conjunct; proof belongs to theorem_10_5. Better bundled with the MinimalData fix (see alignment table).",
+    "score": 14,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "fid_106_freelift": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Statement-only: add Prop 10.6 clauses (p^B is the free lift; family lifts freely along pointed/mixed arrows; naming bounded data does not change types). Reuses IsFreeLift; moderate statement work.",
+    "score": 27,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "fid_108_clause3": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Statement-only: add Lemma 10.8(3) (prescription occurs at arbitrarily large eligible single-model levels). Needs a small def of eligible single-model levels; proof deferred to lemma_10_8.",
+    "score": 22,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "fid_523_natural_term_diagrams": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Add naturality conjunct to HasTermPresentations (Def 5.2(3) last sentence) and re-prove for P.scheme (amalgamate I,J over matched positions into K, push along E-arrows, diagram_preserved + trans) and the named scheme. Section 5 = 4,980 lines, 4 files touch SingleModelData. Unlocks provisional prop_5_6/5_7 at no extra cost.",
+    "score": 47,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "fid_52_exhaustion_chain": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Def 5.2 fidelity restatement + producer updates; no new sorry.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "fid_615_arbitrary_strip": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Generalize the MSeg/MTop exhaustion tower (about 600 lines in FreshStrip.lean) from the standard strip to an abstract padded strip with arbitrarily arranged substrips; the one-substrip realization is already abstract, the tower, step maps and union are not.",
+    "score": 78,
+    "tier": "T5",
+    "tierName": "very hard"
+  },
+  "fid_86_marked_arrows": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Statement: correspondence of W-prime permitted arrows with MarkedArrow (fixed template F^b, mixed arrows between output levels) for theorem_8_6; needs the arrow side of Def 8.1 in the output scheme; touches the 8.3 template statement.",
+    "score": 42,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "fid_91_free_products": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Statement: define witnessed free products and iso-commutation for Prop 9.1 over SchemeProjection (new defs, no proof yet). Paper 9.1 proof is 79 lines citing 6.1, 6.4, 6.9, 7.12.",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "fid_93_def91_iterated": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Define the n-fold iterated marked increment (Def 9.1 / 8.1 over the axes) as a canonical construction so that C_n is THE marked increment (needs theorem_8_6 as data, not an existential) and tie CubeScheme to it. Definition-level but pulls in the whole Section 8 output.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_54_directed_union": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 5.4 (2150): nonempty directed family with union of cardinality mu has a union object, arrow inclusions, common upper bound incl. larger level. Induction on index cardinality from the Def 5.2(1) chain clause.",
+    "score": 75,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_54_padded_arrow": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 5.4 (2152, 2162): order embeddings of padded orders induce permitted arrows commuting with substitution, across levels (factor property).",
+    "score": 45,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_54_padded_natural": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 5.4 (2152, 2164): term-list diagrams in padded orders natural across levels: amalgam over the support, append a well-order, the two arrows, diagram preservation.",
+    "score": 50,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_54_padded_object": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 5.4 (2152, 2160): F(I) = union of F(J), J well-ordered of size mu; directed union gives PaddedPresentation (X, e, sub arrows, factor).",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_54_wellOrdered_directed": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 5.4 (2160): well-ordered subsets of size |I| of a padded I are closed under binary union and every finite set lies in one.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_615_move_tests": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Done: lemma_6_14 with a four-valued colour; moved list pulled back along the embedding by the colour.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_615_realize_in_substrip": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly of general_lemma_6_5 and general_615_shift_to_substrip by diagram_trans (filled).",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_615_realize_over_S": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Done: in-object saturation in G(S u V) over the bounded list of all terms on S, then diagram_iso-based reindexing (diagEq_comp_map) to any requested family.",
+    "score": 38,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_615_saturated_in_object": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Done from IsSaturated + diagram_preserved + diagram_iso: the paper says all objects at one level are isomorphic (after Def 5.2), so pull the realization in the extension back along the isomorphism carrying xs to f xs.",
+    "score": 22,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_615_shift_to_star": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Done: supports, move_tests, realize_over_S and natural_swap (twice) with order embeddings from SameOrderDiagram; the side-of-V cases come from hside and the colour.",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "general_615_shift_to_substrip": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Done: amalgam Js of J' and Jt over I, shift_to_star at test size g(sigma), and TestingBound to pass to all bounded lists.",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_615_tower_exhaust": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Union of the stage lifts into one vertexwise strong map with edge commutation and the exhaustion criterion on all bounded lists; new edge-naturality part has no single-scheme analog.",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_615_tower_step": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Amalgam of a bounded list over G(X(n+1)) with the previous lift (exists_tuple_amalgam analog) from IsSaturated and DiagramEq transport; list form of the single step.",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_64_frozen": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "'The same assertion holds with bounded frozen data, after adding its size to sigma' (2630); retention per Lemma 12.6 (4905). Parameters G(I) + frozen prev; local placements by saturation in G(K); padded_compact_placement at kappa >= g sigma (closure from C.tail); testing bound for all bounded lists; retention via diagEq_entry_eq.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_64_frozen_local": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Split the parameter list into its G(I) part (a subtype) and frozen part; hlift on that list, then diagEq_comp_map along the reindexing.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_64_local": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "diagram_preserved for p, general_615_saturated_in_object, diagEq_sumComm.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_64_padded": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Restated per aec.tex 2630 (cycle 118): prescriptions on every bounded list (#beta < mu), coherent; hypothesis hclosed = infra_69_pad_recursion_closed sigma b kappa mu ('closure under the profile-count growth used in the proof'); conclusion for lists of size <= kappa ('at any one specified bounded test size'). Proof: general_64_wellOrdered's route with PlacementRel.padded_compact_placement.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "moderate"
+  },
+  "general_64_wellOrdered": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly: term representatives (exists_termRep), host objects moved to G(I) by structural isos, compact_placement for N.placementRel with local placements from general_64_local, adm hull, NatDiag evaluated in G(J') and G(I).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "moderate"
+  },
+  "general_65_testing_padded": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "No paper argument located yet for testing over a non-well-ordered base.",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_65_testing_wellOrdered": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Bridge between NatDiag agreement of term placements and DiagramEq of actual tuples; two applications of 6.4; term counting over <= g sigma positions.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_66_amalgamation": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): the common lift of the empty tuple; needs the scheme forms of exists_lift_extension (saturation at a larger eligible level), exists_strong_embedding_over (chain unions + exhaustion) and exists_amalgam_of_common_lift (mixed downward closure + coherent).",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_66_necessity": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "diagram_preserved along g0 and g1; the images of (f c, d) coincide in Z.",
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_66_sufficiency": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0, z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation).",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_75_closed_tail": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Produce a sufficiently closed eligible tail inside T5 for Prop 7.5 (general LevelClosure / wide bound).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "general_75_embed": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "\u03c9-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_75_iso": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Back-and-forth clause 2 (+ rider) from place steps; needs ordinary structural iso.",
+    "score": 74,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_75_place": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "One saturation/isolation place step extending a correct match; uses Prop 7.3 isolation.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "general_75_product_free": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Clause 3 via Lemma 7.2 on bounded tests and the testing theorem at closed levels.",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_corollary_6_16": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_lemma_6_17": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 78,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_lemma_6_4": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Profiles, inert continuations and the sigma-plus obstruction (Prop 4.9) for an abstract scheme with natural term diagrams.",
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_lemma_6_5": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly (filled modulo 6.3/6.4): chi = 2^(g sigma + sigma + b), host B for every parameter list, testing bound upgrades chi-bounded to all bounded lists.",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "general_lemma_6_5_testing": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly.",
+    "score": 10,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "general_lemma_7_11": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 86,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_lemma_7_12": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_lemma_7_2": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_lemma_7_6": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_levelClosure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Existence of the K-level data (D, g, E, tester) with eligible levels among its closure points and an unbounded recursion-closed tail inside the eligible levels of an arbitrary working scheme.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_presentationData_F": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Package Lemma 5.4 (lemma_5_4: padded F(I) objects and arrows) into the PresentationData fields, plus naturality on padded orders (5.4's last sentence).",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "general_proposition_6_15": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly only: closure tail from general_levelClosure, StripTower from the strip data, then general_615_tower_exhaust.",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "general_proposition_6_3": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Placed tester of Prop 4.8 re-derived for an abstract scheme from FiniteSupport, natural diagrams and diagram_iso.",
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_proposition_7_3": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_proposition_7_5": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly of closed_tail/embed/iso/product_free for the ordinary Path-A scheme with same-level targets.",
+    "score": 88,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_proposition_7_8": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_tail_closed_under": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Tower of members of T above g-values, supremum in T and in closureTail P T (re-run of infra_78_closedTowerT_sup_mem with g added to the step).",
+    "score": 60,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "general_tail_pad_closed": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "mu in C.tail gives mu in infra_73_tailSet C.P sigma, hence recursionClosedLevels: infra_69_pad_recursion_closed sigma (max (ls K) aleph0) kappa mu for every kappa < mu; and max (ls K) aleph0 <= infra_73_h < mu.",
+    "score": 18,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "general_theorem_6_6": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "omega-tower amalgamation of Theorem 4.11(2) for an abstract scheme, with the saturation and union clauses of Def 5.2.",
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_theorem_7_13": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "general_theorem_7_9": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "score": 92,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_615_gap_transfer_arbitrary": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Re-run the ~1000-line MTop tower with abstract substrips; end-cut cases; reindexing the order of the tower.",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_615_order_amalgam": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Wrapper around exists_linearOrder_amalgam: restrict to the union of the images; cardinality by mk_union_le.",
+    "score": 18,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_615_realize_in_substrip": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Must redo the Lemma 6.14 colored-support argument of infra_615_realize_at_cut without the lvlOrder copy; saturation of E(S u V) for a dense substrip.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_615_scheme_arrow_glue": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Postcompose + nat-exhaustion union + SystemArrow.comm + SatisfiesExhaustion + base; needs retained stage strong maps.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_615_scheme_stage_lifts": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Nat.rec over general_615_tower_step with joint vertex lists; retention bookkeeping.",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_615_scheme_stage_strong": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Nat.rec of strong_of_lifts with pushOcc/inc retention matching FreshStrip hS.",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_615_scheme_strong_of_lifts": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Scheme port of exists_strong_of_liftsTuple: DiagramEq/Lifts to strong Language.Embedding per vertex (common hull or diagram_iso+restrict).",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_615_scheme_vertex_tower": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < \u03bc.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Glue of seven English-step tips into lemma_8_2.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_closure_bounds": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: All lists used have bounds in the input arities; closure puts them below the small level.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_exists_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Existence is Theorem 7.9 applied to the finite prescription. Port of infra_82_marked_pair_exists.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_iso_extend_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: first part of the Lemma gives an isomorphism of the pairs. Port of infra_82_iso_single / infra_82_pair_extend.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_mixed_preserve_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: preservation when two small pairs map to a common larger level. Fragment of infra_82_comparison_single.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_mixed_reflect_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: reflection via realize list + saturation + Thm 6.6. Port of infra_82_mixed_reflection.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_mixed_reflection": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Notes (HOLES-NOTES main-path assessment): paper proof uses only package clauses (large pair iso, mixed saturation, small-level homogeneity); restated generic over W it is directly provable. 37 infra_82_* nodes already exist as scaffolding.",
+    "score": 33,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_82_orbit_same_level_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: same-level arrows preserve bounded pair orbits via Lem 7.2 + homogeneity. Port of infra_82_orbit_preservation_s",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_82_pointed_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: pointed existence/uniqueness from Prop 7.5. Port of infra_82_pointed_single.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_JLW_convex": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Three points of the colimit: common support u; the L-chart order at u is the colimit order (leS_iff), W-convexity clause of XLLink0 of the witness at u, and JLX_mem to translate non-X. About 60 lines.",
+    "score": 22,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_JLW_nonempty": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "The coordinate point (i,2) of the support {i}, via L_coord_pts/thetaM_two; its colimit class is not in JLX by JLX_mem. About 35 lines.",
+    "score": 14,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_JLX_cut": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Purely order-theoretic: if some w < x and some w2 < x fails, x lies between two points of the convex region W_H; no Lean beyond by_cases (about 20 lines).",
+    "score": 8,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_JLX_mem": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Two representatives meet at a common support (OCol83.eqS_iff); XL is invariant along h e by lPt_map and chartXM_emb (an L-embedding preserves and reflects the X-chart predicate). About 40 lines.",
+    "score": 14,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_JL_card_lt": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Copy of the card_JH_lt argument with lcol.cd.hcard (about 12 lines).",
+    "score": 6,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_L_chart_at": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Analogue of xSort_chart_at for sort 2: g from LSampleLike of the witness, hull = closed set (hullVal), infra_83_L_hull_eq_chart, epsilon = g o hullVal pulled back along E.map chartEmb (tau-clause of LLink0 for the embedding), j from the coordinates, mono from coord_pts, the four chart facts. Needs a tau-compatibility clause on LLink0 (added in a refactor commit). ~250 lines.",
+    "score": 48,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_83_L_chart_functor": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Proved from infra_83_L_chart_natural by choice + injectivity of skeleton (45 lines, done in the stub commit).",
+    "score": 8,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_L_chart_natural": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Copy of infra_83_XH_chart_natural with the sort-2 chart facts: piece maps are full-language embeddings (relations chartLM, chartLtLM preserved by map_rel, labels by map_fun), image of skeleton points is a skeleton point, label values via Lab83.exists_label_value. ~120 lines.",
+    "score": 34,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_L_colimit_data": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly from infra_83_L_coord and infra_83_L_chart_functor with the generic infra_83_XH_F_pieces / colimitDataT83_of_pieces and the card bound (proved, ~25 lines, done in the stub commit). Open only through its stub predecessors.",
+    "score": 10,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_L_coord": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "choose over k of infra_83_L_chart_at (proved, 3 lines).",
+    "score": 4,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_L_coord_pts": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Satisfaction of the formulas thetaM/rhoM (sort 2) relabelled by the coordinates in the hull, from membership in the colour c m (Hull83 satisfaction lemma as used for the X and Y coordinates in xSort_chart_at / OrderColimit83). ~60 lines.",
+    "score": 24,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_L_hull_eq_chart": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Proved already for a stage-0 sample (sd) in 48 lines: Lab83.inter_eq_chart with e = id, labels closure via LLink0 lab clause and positions via the rep clause (Lab83.repFun_map). Re-state over an abstract g with LLink0 and port: ~50 lines.",
+    "score": 30,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_S3_demand_saturated": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "moderate"
+  },
+  "infra_83_XH_F_pieces": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 344,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Stub 6: X-prime iso F o H-prime as piece functors, bijective strong limit maps (uses orderPieces_cocone_bij); mirrors the old X-hull version, several facts to assemble.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_XH_chart_functor": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 315,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Stub 5: functor laws h_id, h_(e;f), coordinates; follows from stub 4 by injectivity of the chart eps; short (statement 15 lines).",
+    "score": 26,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_XH_chart_natural": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 130,
+      "unfinishedBlockers": 0
+    },
+    "reason": "In-flight stub 4 of 8 of the X_H redesign (XSortPieces83.lean, 642 lines). Statement 14 lines; previous fills (coord, pieces) were one commit each; proof = chart-X points preserved by Y-piece maps (Hull83.subLangPieces_rel) + label functions.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_XH_colimit_data": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 224,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Stub 7: ColimitData83 for X-prime (charts, h, m_I bijections, coordinate embeddings g_I, cardinality bound); the longest conjunction in the chain (about 35 lines); mirrors infra_83_pairMS2_X_hull_natural_c.",
+    "score": 56,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_83_XH_colimit_dataT": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added: ColimitData83 split into the structure ColimitDataT83 over given charts (+ hcanon), XColimit83 bundles it with the chart facts; infra_83_XH_colimit_data is now derived from it.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_XH_sort": {
+    "features": {
+      "hardDeclaredDeps": 25,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 1
+    },
+    "reason": "No own sorry (Lemma83RetGood.lean, 253 lines); 25 deps. Likely needs re-wiring to the new X-prime definition (infra_83_XH_sort_pieces still states the old X_H); then a short check.",
+    "score": 18,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_X_to_L_chart": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Chart-X points of the hull are chart-L points (XLLink0.1 at the witness, chartLM_hull, hullVal_yHull83), order restricts (XLLink0.2), so epsilon_L(yHull(eta x_p)) = skeleton(iota p) with iota strictly monotone; naturality from yHull83_map and the L-chart naturality. About 70 lines, copy of the X chart_natural pattern.",
+    "score": 22,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_X_to_L_colimit": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "OCol83.lift of the natural embeddings (h\u03b9h), strictly monotone by leS_iff/le of lift; XL (\u03b9 p) from h\u03b9 (lPt (\u03b9 p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
+    "score": 18,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_X_to_L_eps": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "x = label term in X-chart points (Lab83.exists_label_value, yPieces83_xFun_mem as in Stage2Data83.match_val); yHull of eta x is xFun a of the yHulls of the chart points, equal to lLabFun a there by XLLink0.3 pushed through hullEmb; epsilon_L clause 4 gives labFun a (skeleton (iota p_i)) = F(iota)(labFun a (skeleton p_i)). About 100 lines.",
+    "score": 32,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_YL_hom": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Natural by yHull83_map; tau-embedding by hullEmb; strong: Y_k and L_k embed strongly in the common E(Jp) of an S2 witness (hY, hL, YSampleLike/LSampleLike with g) and K.coherence. About 120 lines.",
+    "score": 44,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_83_bounded_list_match": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembled from the six stages (realization from one list, tail from the stages); open only through stage 3.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_exists_gap": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Increasing omega-sequence by recursion, lower hull, two saturation applications.",
+    "score": 25,
+    "tier": "T3",
+    "tierName": "moderate"
+  },
+  "infra_83_joint_extension": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Instantiate infra_83_joint_extension_abstract with Q = J^L_I, Xs = JLX, D = range of the position map (f well defined by kapL_le_iff), saturation and W facts from SampleData83 (J_sat, W_sat, W_gap, W_cover, W_conv), cut from match_cut. About 90 lines.",
+    "score": 26,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_joint_extension_abstract": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Split Q into Low, Wc, Up (convexity of Wc, hne); extend the three restricted partial maps by OrderSat83.extend_orderEmbedding_linear into the lower set A, W and A^c (each kappa-saturated: A, A^c by IsGap + J saturated, W by hWsat), then glue by case split and prove strict monotonicity across the pieces using hAW. About 200 lines.",
+    "score": 46,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_83_kapL_X": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "valN s p and valNL s (iota p) are the match of the same hull element (yHull of eta of xPt, versus lPt of iota p, equal by injectivity of epsilon_L); skeleton injectivity gives kapL = emb kap (about 40 lines).",
+    "score": 14,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_kapL_compat": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Copy of valN_compat/kap_compat: s2.compat applied to the L-piece element lPt, lcol.hnat and lPt_map (about 40 lines).",
+    "score": 16,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_kapL_le_iff": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Copy of kap_le_iff: positions of two supports of at most n+2 indices; leS_iff at the union (arity83 n = 2(n+2)); kapL_compat and strictMono. About 45 lines.",
+    "score": 16,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_kapL_strictMono": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Copy of kap_strictMono with chartLtLM_emb and sd.chart_ltL (about 30 lines).",
+    "score": 14,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_lemma_8_3_full_single": {
+    "features": {
+      "hardDeclaredDeps": 37,
+      "sorryAxInAxioms": true,
+      "statementTokens": 20,
+      "unfinishedBlockers": 3
+    },
+    "reason": "The one remaining sorry of the chain (Lemma83Single.lean:293): final assembly of Lemma83Conclusion for P.scheme from all_dominated, bounded_arity_free, hull_extraction (37 deps). Medium assembly.",
+    "score": 46,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_list_piece_tail_of_stages": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly of the stages; sorry-free except through stage 3.",
+    "score": 32,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_match_cut": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Needs, for a position r of small support s, the W-point (i,2) of the same support s (JLW_nonempty), the comparison r < w_(i,2) in the hull order and the g-value of the match of (i,2): the match of a non-X point lies in the strip W (the sample chart sort), then emb[A] < W < emb[A^c] and strictMono give the side. The sample facts (chart_X, W-membership of non-X chart points of the sample) must be read off SampleData83. About 120 lines.",
+    "score": 34,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_83_pairMS3_coherent_colors_demand": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "moderate"
+  },
+  "infra_83_pairMS3_joint": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 527,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Stub 8: coherent colour choice joint theorem (Y, X-prime, L pieces, ColimitData83 for X-prime and Y, Joint for pairMAdmittedS3); replaces pairMS2_joint; assembly of stubs 1-7 plus the old joint construction.",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_83_pair_template_clauses": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": false,
+      "statementTokens": 596,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
+    "score": 3,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_pair_values": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": false,
+      "statementTokens": 578,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
+    "score": 3,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_pair_values_small": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": false,
+      "statementTokens": 594,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Axiom-clean already; waits only on infra_83_pairMS3_joint.",
+    "score": 3,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_realization_of_tail": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added: reindexed Galois match of the marks (infra_83_sgt_of_piece_arrow) and infra_83_realizes_of_match.",
+    "score": 35,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_ret_Xsort": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly: X_inter on the hull set, reindex along (JHinj o e0), surjectivity of eps (done modulo the three stubs).",
+    "score": 14,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_ret_core": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly of ret_code, ret_hull_eq, ret_Xsort with gY_hull, ret_eval, F_incl, eX_surj, X_square, psi_canon (done modulo the three stubs).",
+    "score": 16,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_samples_saturated_strip": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled: samples_strip with the new strip.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_saturated_strip": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled: lex product with small saturated order; convexity and cardinal bookkeeping.",
+    "score": 30,
+    "tier": "T3",
+    "tierName": "moderate"
+  },
+  "infra_83_stage0_sample": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Done: proved from S3JointDemand; structure plus extraction.",
+    "score": 12,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_stage1_piece": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added: proved from infra_83_piece_for_list; one cardinal bound from infra_83_nested_lists.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stage2_hull_match": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added: SampleData83.orderCopy (order types) plus infra_83_piece_matches_bounded_along.",
+    "score": 28,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stage3_G": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "gY = F(eL) o psiY; strong by infra_83_gY_strong_of_FZ; square from F map_comp, psiY o inclu = F(iota) o psi and emb o e0 = eL o iota; range by gY_range. About 30 lines.",
+    "score": 12,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stage3_U": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly (proved modulo infra_83_hull_range and infra_83_ret_core): range of the entries from d_support + gY_hull + hull_range, mark clause from mark_read and F-injectivity, retained retractions from ret_X.",
+    "score": 18,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stage3_matched_piece": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: \u03b9_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
+    "score": 92,
+    "tier": "T5",
+    "tierName": "very hard"
+  },
+  "infra_83_stage3_psi": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "psi = m_I of xcol composed with (eX)^-1; strong by hm and the strongness of eX (a tau-isomorphism); the canon formula is hcanon through the identification of the present limit with FX.limit. About 60 lines.",
+    "score": 22,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_stage3_psiY": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly from infra_83_YL_hom (3f.15a) and infra_83_X_to_L_eps (3f.15b): psiY = m^L_I o lim(etaYL) o eY^-1 o j, strong by strong_trans/transport_strong, equation on X_I by hcanon of both colimit data and the canonical images of eta. About 100 lines.",
+    "score": 34,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_stage3_ret_X": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly: supports of the entries (d_support), #I free indices (ret_avoid), core at each entry. About 25 lines (done, modulo infra_83_ret_core).",
+    "score": "20",
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stage3e_Y_link": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Packaging: YLink83 conjunct added to RetSampleLike(Q); the colors theorems already built YSampleLike with e0 = F o iota on the same Jplus and g, so the three clauses are rfl / labT_apply.",
+    "score": 22,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stage3j_joint": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "e_L(iota x) lies in emb[J] (JLX), define e0 by emb-injectivity; hmatch by kapL_X (match of an X-position equals emb of the X match) and Stage2Data83.match_val copied for e_L; positions of small support from the joint extension. About 80 lines.",
+    "score": 30,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_stage4_hcnt": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added: from the retained set of stage 3 and the evaluation law G_eval.",
+    "score": 24,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stage5_mark_reading": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added: stage 1 (hdm) and stage 3 (read, mark_u).",
+    "score": 22,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_stripSum_of_saturated": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled: sides of a saturated order.",
+    "score": 15,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "infra_83_stripSum_saturated": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled: three-way case analysis on the cut.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_83_top_of_order": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Order padding Jp + lvlOrder rho, card_obj_eq and ofModel; about 30 lines.",
+    "score": 12,
+    "tier": "T1",
+    "tierName": "easy"
+  },
+  "infra_84_joint_tests_single": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Lift both candidates along the list-dependent reading arrows via level-sized hulls and test the layout host as one base object.",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_84_layout_amalgam": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Bounded layout (8) uses a strip-base chart fixing the joint isolating fragment and a finite family of tests distinguishing permutations of the mark.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_84_layout_amalgam_T": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Glue: diagram_trans of the T' reading with layout_diagrams_single through sT and iso.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_84_layout_arrow": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "The bounded restatement follows from layout (8) and Corollary 6.7 with a prescribed tuple.",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_84_layout_arrow_T": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Apply the common bounded-tuple embedding lemma to the T-side layout diagrams.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_84_layout_chart": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Two-segment compatible chart from the pair template presentation; segment compatibility needs the diagram of the two segments in U_{H'} to be the natural one (two separate chart adjustments with infra_84_segment_chart_of_diagramEq).",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_84_layout_exists": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assembly of Lemma 8.3(3), local realization, L1 and L2; the tail must be Lemma 8.3's tail inside infra_615_closed (check that tail of infra_83_lemma_8_3_full_single is inside it).",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_84_layout_free_amalgam": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Needs the free-lift/amalgam existence for marked pairs along an arrow A_{H'} -> C with the prescribed marginal; Section 6/7 gives free lifting for types, here it must be assembled with the pair U_{H'}.",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_84_strip_extension": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Marked-pair free amalgam over A with the prescribed mark, at the paper's presentation-invariant universal strip; reuses Lemma 8.3 strip saturation but must produce a MarkedPair and MarkedArrow (alldominated, realizes) not just a model.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_84_strip_into_C": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Standard saturation/injective-embedding argument at a closed level; diagram-level realization (infra_84_strip_realize_single) done; the arrow needs an enumeration/chain of length nu.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "lemma_10_1": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 241,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 13 lines citing 6.10 (evaluation rule); statement already refers to IsFreeLift; Lean statement has an extra hypothesis hsingle/hp shape (see alignment).",
+    "score": 34,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "lemma_10_4": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 120,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 13 lines citing 10.1, 10.2, 6.12, 7.5, 7.9; mostly citation, once concrete P(M) and product exist.",
+    "score": 36,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "lemma_10_8": {
+    "features": {
+      "hardDeclaredDeps": 4,
+      "sorryAxInAxioms": true,
+      "statementTokens": 515,
+      "unfinishedBlockers": 3
+    },
+    "reason": "Paper proof 42 lines citing 9.3; approximation lists from Thm 6.10; descriptor-size bound; includes missing clause 3.",
+    "score": 58,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "lemma_12_3": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 302,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Joint boundary comparisons by induction hypothesis; paper proof ~100 lines; needs 12.5/12.6.",
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "lemma_12_5": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 408,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 85 lines, 3 citations (4.7, 4.8, 6.3); Lean notes StableDiagram lacks restriction/arity-monotonicity clauses the proof needs.",
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "lemma_12_6": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 293,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 108 lines, 6 citations (6.14, 12.5, ...); strip realization; pointedness of E not represented in the Lean statement.",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "lemma_14_2": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 1087,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 89 lines; cardinal-assignment subcube choice; long Lean statement (about 55 lines) with 4 nested conclusions.",
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "lemma_8_2": {
+    "features": {
+      "hardDeclaredDeps": 10,
+      "sorryAxInAxioms": true,
+      "statementTokens": 920,
+      "unfinishedBlockers": 2
+    },
+    "reason": "General-W restatement of 5 clauses; single-scheme proofs of clauses 1-4 exist (infra_82_*; 37 nodes). Port over W after fid_67; paper proof 55 lines citing 6.6, 7.2, 7.5, 7.9. Medium.",
+    "score": 52,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "lemma_8_3": {
+    "features": {
+      "hardDeclaredDeps": 6,
+      "sorryAxInAxioms": true,
+      "statementTokens": 54,
+      "unfinishedBlockers": 2
+    },
+    "reason": "General-W port of Lemma 8.3: single machinery is 343 infra_83 nodes / 39 files / 19.3k lines touching SingleModelData; notes estimate 30-50% of those files touched, mostly signatures. Paper proof 148 lines, 7 citations.",
+    "score": 78,
+    "tier": "T5",
+    "tierName": "major theorem"
+  },
+  "lemma_8_4": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 54,
+      "unfinishedBlockers": 2
+    },
+    "reason": "Even for the single-model scheme the unrestricted designated tester is unproved; the general scheme also requires its calculus and Lemma 8.3.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "lemma_8_5": {
+    "features": {
+      "hardDeclaredDeps": 4,
+      "sorryAxInAxioms": true,
+      "statementTokens": 456,
+      "unfinishedBlockers": 2
+    },
+    "reason": "Paper proof 169 lines, 9 citations; chain-union statement is long; single version proved (infra_85_lemma_8_5_single) but only the weaker family-upper-bound form.",
+    "score": 58,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "lemma_9_7": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 271,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 62 lines (2 citations: 6.1, 9.6); bounded test-function fixing; new combinatorics on boundary occurrences.",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "proposition_10_2": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 24,
+      "unfinishedBlockers": 2
+    },
+    "reason": "Paper proof 62 lines: existence of a minimal type by a 2^eps branching tree of amalgams; needs Theorem 4.11(3) type counting; and MinimalData currently abstract (needs concrete definition).",
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "proposition_10_6": {
+    "features": {
+      "hardDeclaredDeps": 4,
+      "sorryAxInAxioms": true,
+      "statementTokens": 414,
+      "unfinishedBlockers": 3
+    },
+    "reason": "Paper proof 22 lines; needs pointed working scheme (Prop 5.7-style reservation) + uniqueness of p^B via bounded testing; new scheme definition.",
+    "score": 55,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "proposition_10_7": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 136,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 47 lines citing 10.1, 10.5, 6.12; successive free realizations; moderate.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "proposition_11_6": {
+    "features": {
+      "hardDeclaredDeps": 4,
+      "sorryAxInAxioms": true,
+      "statementTokens": 106,
+      "unfinishedBlockers": 2
+    },
+    "reason": "Paper proof 92 lines (tiled presentations; template E, tiles, buffers, 13.5); tiled details are absent from the Lean conclusion, so a faithful statement itself needs new definitions.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "proposition_11_7": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 370,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 105 lines, 10 citations; conditional working package for G_L; needs all of Def 5.2 verified for geometric systems (4 clauses).",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "proposition_5_6": {
+    "features": {
+      "hardDeclaredDeps": 8,
+      "sorryAxInAxioms": false,
+      "statementTokens": 101,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Already proved and axiom-clean; only waiting on fid_523 (cascade).",
+    "score": 3,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "proposition_5_7": {
+    "features": {
+      "hardDeclaredDeps": 6,
+      "sorryAxInAxioms": false,
+      "statementTokens": 256,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Already proved and axiom-clean; only waiting on fid_523 (cascade).",
+    "score": 3,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "proposition_6_15": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Statement is the paper's form; proved by instantiating fid_615_arbitrary_strip (no own sorry), waiting on it.",
+    "score": 12,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "proposition_9_1": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 365,
+      "unfinishedBlockers": 2
+    },
+    "reason": "Projection P: C->D; paper proof 79 lines citing 6.1, 6.4, 6.9, 7.12; SchemeProjection and Comparison defined (Projection.lean). Needs generic W calculus.",
+    "score": 58,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "theorem_10_5": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 382,
+      "unfinishedBlockers": 2
+    },
+    "reason": "Paper proof 69 lines; pregeometry axioms + cardinality bounds; Lean already has pointClosure/Forces/PointSet (575 Section 10 lines); medium-large, no deep new construction.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "theorem_10_9": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 102,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 61 lines citing 10.8, 13.5, 9.8; countable-cofinality exhaustion chain.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "theorem_11_9": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 454,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 27 lines + back-and-forth; relies on claims 11.10-11.13.",
+    "score": 52,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "theorem_12_2": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 85,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 107 lines by induction on axes; Lean has ExactBoundaryLiftingAt; Section 12 Lean is 187 lines.",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "theorem_14_3": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 219,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 89 lines citing 12.2, 14.2; induction on cardinals.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "theorem_14_5": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 16,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 113 lines, 6 citations (10.6, 14.4, 2.3, 2.6); reduction of unbounded categoricity to tail; same statement as theorem_1_3.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "theorem_1_2": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 18,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Uniformity reduction Prop 2.3 is done; one assembly from 14.5/1.3.",
+    "score": 14,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "theorem_1_3": {
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": true,
+      "statementTokens": 16,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Same statement as theorem_14_5 (Lean identical); alias.",
+    "score": 8,
+    "tier": "T1",
+    "tierName": "trivial"
+  },
+  "theorem_8_6": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 352,
+      "unfinishedBlockers": 2
+    },
+    "reason": "Assembly (paper proof is 5 lines citing 8.2, 8.3, 8.5) but the Lean statement needs the arrow correspondence (fid_86) and a canonical construction of C^b (not an existential) so Section 9 can iterate it.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "theorem_9_3": {
+    "features": {
+      "hardDeclaredDeps": 5,
+      "sorryAxInAxioms": true,
+      "statementTokens": 78,
+      "unfinishedBlockers": 4
+    },
+    "reason": "Paper proof ~80 lines; real content is the iterated marked increment (fid_93); the Lean statement currently captures only properness.",
+    "score": 52,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "theorem_9_6": {
+    "features": {
+      "hardDeclaredDeps": 3,
+      "sorryAxInAxioms": true,
+      "statementTokens": 216,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof 157 lines, 8 citations (6.1, 6.10, 6.3, 6.4, 7.2, 8.2, 9.3, 9.5); amalgamation over n-axis boundaries; Section 9 Lean is only 443 lines, so almost everything is new.",
+    "score": 76,
+    "tier": "T5",
+    "tierName": "major theorem"
+  },
+  "theorem_9_8": {
+    "features": {
+      "hardDeclaredDeps": 2,
+      "sorryAxInAxioms": true,
+      "statementTokens": 161,
+      "unfinishedBlockers": 1
+    },
+    "reason": "Paper proof ~50 lines, back-and-forth using 9.6/9.7; countable-cofinality exhaustion; short once 9.6/9.7 exist.",
+    "score": 48,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "tpB_coherent_colors_formula2_demand": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Filled when added; copy of the formula2 / ret-sample proof with the demand cardinal threaded through.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "moderate"
+  }
 }
