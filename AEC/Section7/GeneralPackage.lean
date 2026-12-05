@@ -27,7 +27,7 @@ recursion-closed levels, `oneVertexShape`). This file is the faithful port:
 * the *statements* `general_<name>` below are the single-scheme statements with `P.scheme` replaced by
   `W`, `oneVertexShape` by `S`, `P.eligible` by `W.eligible`, and the order presentation `P.E` by the
   template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`. Propositions
-  7.5 and 7.8, Theorem 7.9 and Lemmas 7.11–7.12 retain the Path-A restriction `W = C.P.scheme`;
+  7.5 and 7.8, Theorems 7.9 and 7.13, and Lemmas 7.11–7.12 retain the Path-A restriction `W = C.P.scheme`;
 * the *level-closure abstraction* `General.LevelClosure W` packages what the single proofs take from
   `recursionClosedLevels P σ` / `infra_615_closed P` / `infra_78_closedTail P`: for each infinite `σ` a
   tail of eligible levels closed at `σ`, decreasing in `σ`. `levelClosure_single` is the instance for
@@ -972,6 +972,15 @@ theorem General.isFiniteProductTied_iff_single {P : SingleModelData K}
     intros
     simp only [General.IsFiniteProductTied, AEC.IsFiniteProductTied, ih] <;> rfl
 
+/-- On the single-model scheme every finite selection retains its product witness. -/
+theorem General.ProductIndependentTied.toSingle {P : SingleModelData K}
+    {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
+    {L : TupleList P.scheme hμ A} (h : General.ProductIndependentTied L) :
+    AEC.ProductIndependentTied L := by
+  intro n ix hi
+  obtain ⟨joint, E, hj, he⟩ := h n ix hi
+  exact ⟨joint, E, (General.isFiniteProductTied_iff_single n _ _ _).mp hj, he⟩
+
 /-- **Lemma 7.12 (Path-A packaging).** On `W = Cl.P.scheme` use `Cl.tail ⊆ T5` for both
 clauses. (1) Every product-independent well-ordered list of finite tuples with `|δ| ≤ μ`
 has a tied chain with all-dominated increments, coupled to the given list in one ambient.
@@ -1008,12 +1017,8 @@ theorem general_lemma_7_12 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingP
   have hr := infra_712_recursionClosed_of_615 hc le_rfl h0
   constructor
   · intro L _ _ _ hδ hprod
-    have hp : ProductIndependentTied L := by
-      intro n ix hi
-      obtain ⟨joint, E, hj, he⟩ := hprod n ix hi
-      exact ⟨joint, E, (General.isFiniteProductTied_iff_single n _ _ _).mp hj, he⟩
     obtain ⟨C, hC⟩ := lemma_7_12_existence P _ ht hc hr (Order.succ_le_of_lt h0)
-      (infra_712_recursionClosed_of_615 hc le_self_add hw) (Order.succ_le_of_lt hw) A L hδ hp
+      (infra_712_recursionClosed_of_615 hc le_self_add hw) (Order.succ_le_of_lt hw) A L hδ hprod.toSingle
     exact ⟨General.TiedListWitnessingChain.ofSingle C, hC⟩
   · rintro L L' _ _ _ _ e ei hb hs hs' ⟨C⟩ ⟨C'⟩ hm
     have hM := infra_712u_marks P _ ⟨ht, hc, hw⟩ A L L' e ei hb hs hs' C.toSingle C'.toSingle hm
@@ -1023,8 +1028,8 @@ theorem general_lemma_7_12 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingP
     have h1 := infra_712_trans_level P _ hr _ _ _ rfl rfl rfl hA hM
     exact infra_712_trans_level P _ hr _ _ _ rfl rfl rfl h1 C'.toSingle.marksWhole_sameGalois
 
-/-- **General-scheme port (`fid_67_general_package`).** **Theorem 7.13 (restated cycle 90 to the tied notions, per the cycle-76 7.12 precedent).**
-At the levels of a tail, let `L = (bᵢ)_{i<δ}` be a *bounded* (`#(Σ i, idx bᵢ) < μ`)
+/-- **Theorem 7.13 (Path-A packaging).** On `W = Cl.P.scheme` and the tail `Cl.tail ⊆ T5`,
+let `L = (bᵢ)_{i<δ}` be a *bounded* (`#(Σ i, idx bᵢ) < μ`)
 product-independent (`ProductIndependentTied`) well-ordered list of finite tuples
 (`TupleList.FiniteEach`) over `X`.
 (1a) Its whole type is determined by the product data on finite sublists: any other such list
@@ -1037,10 +1042,12 @@ The base arrow `f : X → B` in (1b) is assumed `permitted` (a class embedding):
 `B ≥ X` in the class (ruling cycle 93; `IsTiedFree` alone does not imply it).
 (2) The marked marginal `tp(b/X)` satisfies Definition 7.7 (`SatisfiesContinuityTied`).
 (3) There is an all-dominated object `Y` over `X + b` realizing it, and `Y` embeds over these data
-into an actual ambient containing the given list. -/
-theorem general_theorem_7_13 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+into an actual ambient containing the given list. Both objects and the common ambient are
+at `μ`; continuity tests chains at every `ν ≥ μ` on `Cl.tail`, not just at `μ`.
+The arbitrary-scheme versions of these statements do not follow from `LevelClosure` alone. -/
+theorem general_theorem_7_13 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (Cl : General.LevelClosure W T5) :
+    (Cl : General.LevelClosure W T5) (hPack : W = Cl.P.scheme) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
@@ -1055,13 +1062,13 @@ theorem general_theorem_7_13 {K : AbstractElementaryClass.{u}} {S : SystemShape.
           SameGaloisType L.whole L'.whole (Equiv.sigmaCongr e ei) (Equiv.refl _)) ∧
         -- (1b) the tied free lift is product-independent and determined by its finite data
         (∀ (B : W.Object μ (Tail.mem hT hμ))
-            (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
+            (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ B))
             (hf : W.permitted (X := X) (Y := B) f)
-            (q : TupleOver K S W (Tail.mem hT hμ) B)
+            (q : TupleOver K oneVertexShape W (Tail.mem hT hμ) B)
             (eq : L.whole.idx ≃ q.idx),
           General.IsTiedFree f L.whole q eq → q.ν = μ →
           (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-            ∃ (joint : TupleOver K S W (Tail.mem hT hμ) B)
+            ∃ (joint : TupleOver K oneVertexShape W (Tail.mem hT hμ) B)
               (E : (Σ s, ((q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))).idx) ≃
                 joint.idx),
               General.IsFiniteProductTied n (fun s => q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))
@@ -1069,7 +1076,7 @@ theorem general_theorem_7_13 {K : AbstractElementaryClass.{u}} {S : SystemShape.
               SameGaloisType
                 (q.reindex (fun p : Σ s : Fin n, L.indexAt (ix s) => eq ⟨ix p.1, p.2⟩)) joint E
                 (Equiv.refl _)) ∧
-          ∀ (q' : TupleOver K S W (Tail.mem hT hμ) B) (eq' : q.idx ≃ q'.idx),
+          ∀ (q' : TupleOver K oneVertexShape W (Tail.mem hT hμ) B) (eq' : q.idx ≃ q'.idx),
             q'.ν = μ →
             (∀ (ι : Type u) [Finite ι] (ix : ι → q.idx), Function.Injective ix →
               SameGaloisType (q.reindex ix) (q'.reindex (fun s => eq' (ix s)))
@@ -1079,17 +1086,43 @@ theorem general_theorem_7_13 {K : AbstractElementaryClass.{u}} {S : SystemShape.
         General.SatisfiesContinuityTied Cl L.whole ∧
         -- (3) all-dominated realization, embedding into an ambient containing the list
         (∃ (Y : W.Object μ (Tail.mem hT hμ))
-          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ Y))
           (hf : W.permitted (X := X) (Y := Y) f)
-          (b : L.whole.idx → Occurrence K S (W.asSystem _ Y)),
+          (b : L.whole.idx → Occurrence K oneVertexShape (W.asSystem _ Y)),
           AllDominated f hf L.whole.idx b ∧
           SameGaloisType L.whole (asTuple f hf b) (Equiv.refl _) (Equiv.refl _) ∧
           ∃ (N : W.Object μ (Tail.mem hT hμ))
-            (h : SystemArrow K S (W.asSystem _ L.host)
+            (h : SystemArrow K oneVertexShape (W.asSystem _ L.host)
               (W.asSystem _ N))
-            (g : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ N)),
+            (g : SystemArrow K oneVertexShape (W.asSystem _ Y) (W.asSystem _ N)),
             (∀ v, (g.onVertex v).comp (f.onVertex v) = (h.onVertex v).comp (L.incl.onVertex v)) ∧
             ∀ a, g.mapOcc (b a) = h.mapOcc (L.whole.val a)) := by
-  sorry
+  rcases Cl with ⟨P, hunb⟩
+  change W = P.scheme at hPack
+  subst W
+  have hTail : Tail P.eligible (General.closureTail P T5) := ⟨fun _ h => hT5.1 h.1, hunb⟩
+  have hc := General.closureTail_subset_712_levels (P := P) hT5.1
+  refine ⟨_, hTail, fun _ h => h.1, ?_⟩
+  intro μ hμ X L _ _ _ hPI hS
+  have hp := hPI.toSingle
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro L' _ e ei hPI' hm
+    exact infra_713_unique P _ (hc hμ) X L L' e ei hS.le hp hPI'.toSingle hm
+  · intro B f hf q e hfree hq
+    obtain ⟨hprod, hdet⟩ := infra_713_lift P _ (hc hμ) X L hp hS B f hf q e hfree hq
+    refine ⟨?_, hdet⟩
+    intro n ix hinj
+    obtain ⟨joint, E, hj, he⟩ := hprod n ix hinj
+    exact ⟨joint, E, (General.isFiniteProductTied_iff_single n _ _ _).mpr hj, he⟩
+  · -- Use the supplied tail for Definition 7.7 as well: an arbitrary witness tail
+    -- for single-model continuity need not meet T5 unboundedly.
+    refine ⟨_, hTail, Set.Subset.rfl, ?_⟩
+    intro ν hν hμν D g hg b e hb hfree hst
+    let C : SameLevelChain P (hTail.mem hν) := { D with }
+    rcases eq_or_lt_of_le hμν with rfl | hlt
+    · exact infra_713_continuity_same_level P _ (hc hμ) X L hp hS C g hg b e hb hfree hst
+    · exact infra_713_continuity_up P _ (hc hμ) X L hp hS ν (hc hν) hlt C g hg b e hb hfree hst
+  · obtain ⟨Y, f, b, hAll, htp, hcouple⟩ := infra_713_realize P _ (hc hμ) X L hp hS
+    exact ⟨Y, f, trivial, b, hAll, htp, hcouple⟩
 
 end AEC

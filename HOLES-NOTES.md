@@ -1916,3 +1916,25 @@ the wider 7.11 test bound below it. No intersection of unrelated tails is used.
 
 The chain construction and the recursion comparing marks in common objects
 remain unported for arbitrary working schemes.
+
+### Theorem 7.13 scope
+
+`general_theorem_7_13` proves [Theorem 7.13](AEC/Section7/Theorem_7.13.md)
+only for `oneVertexShape` and `W = Cl.P.scheme`. A bounded, well-ordered,
+product-independent list of finite tuples has total length **strictly below**
+`μ`; no separate bound on the number of entries is imposed.
+
+* Matching marginal types determine the whole type among product-independent
+  lists. Along a permitted same-level extension a tied free lift has the
+  required tied products on finite selections; its finite coordinate types
+  determine it among same-level competitors.
+* The supplied `Cl.tail ⊆ T5` works both for the theorem and for its
+  Definition 7.7 conclusion. Its levels are 7.12 levels, so the Path A
+  continuity proofs apply to the given chain at `ν = μ` and at `ν > μ`.
+  This does not assume two arbitrary unbounded tails intersect unboundedly.
+* The all-dominated realization and the original list embed in a common
+  same-level ambient, agreeing on the base and every marked occurrence.
+
+`LevelClosure` gives levels, not an identification of an arbitrary scheme
+with `Cl.P.scheme`. The product, continuity and realization arguments for
+arbitrary working schemes remain part of `fid_67_general_package`.
