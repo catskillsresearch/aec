@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T00:27:38Z  
-**`sorry` tokens in `AEC/`:** 59 · 11 open · 61 blocked · 947 done + 2 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T00:28:42Z  
+**`sorry` tokens in `AEC/`:** 59 · 10 open · 61 blocked · 948 done + 2 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `fid_108_clause3` | open | done |
+| `fid_106_freelift` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams | `AEC/Section5/PresentationClause.lean` |  |
 | `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
@@ -176,7 +175,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `lemma_9_5` | Lem 9.5 | `AEC/Section9/Results.lean` |  |
 | blocked | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `theorem_9_6` |
 | blocked | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` | `lemma_10_1`, `proposition_5_6` |
-| blocked | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` | `fid_106_freelift`, `proposition_5_7`, `theorem_10_5` |
+| blocked | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` | `proposition_5_7`, `theorem_10_5` |
 | blocked | `proposition_10_7` | Prop 10.7 | `AEC/Section10/Results.lean` | `proposition_10_6` |
 | blocked | `proposition_11_6` | Prop 11.6 | `AEC/Section11/Results.lean` | `corollary_10_10`, `theorem_10_5` |
 | blocked | `proposition_11_7` | Prop 11.7 | `AEC/Section11/Results.lean` | `proposition_11_6` |
@@ -1267,14 +1266,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|
 | blocked | `corollary_10_10` | goal | Cor 10.10 | `theorem_10_9` |
 | done | `fid_105_clause2` | fid | fid_105_clause2 |  |
-| open | `fid_106_freelift` | fid | fid_106_freelift |  |
+| done | `fid_106_freelift` | fid | fid_106_freelift |  |
 | done | `fid_108_clause3` | fid | fid_108_clause3 |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
 | blocked | `lemma_10_1` | goal | Lem 10.1 | `theorem_9_8` |
 | blocked | `lemma_10_4` | goal | Lem 10.4 | `proposition_10_2` |
 | blocked | `lemma_10_8` | goal | Lem 10.8 | `proposition_10_7`, `proposition_5_7` |
 | blocked | `proposition_10_2` | goal | Prop 10.2 | `lemma_10_1`, `proposition_5_6` |
-| blocked | `proposition_10_6` | goal | Prop 10.6 | `fid_106_freelift`, `proposition_5_7`, `theorem_10_5` |
+| blocked | `proposition_10_6` | goal | Prop 10.6 | `proposition_5_7`, `theorem_10_5` |
 | blocked | `proposition_10_7` | goal | Prop 10.7 | `proposition_10_6` |
 | blocked | `theorem_10_5` | goal | Thm 10.5 | `lemma_10_4` |
 | blocked | `theorem_10_9` | goal | Thm 10.9 | `lemma_10_8` |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T00:27:38Z",
+ "updated": "2026-12-05T00:28:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 59,
- "doneCount": 947,
+ "doneCount": 948,
  "counts": {
-  "open": 11,
+  "open": 10,
   "blocked": 61,
   "provisional": 2,
-  "done": 947,
+  "done": 948,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 9,
+  "open": 8,
   "blocked": 9,
   "provisional": 0,
-  "done": 819,
+  "done": 820,
   "retired": 0
  },
  "legend": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_108_clause3",
+   "id": "fid_106_freelift",
    "from": "open",
    "to": "done"
   }
@@ -50,7 +50,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 4,
    "T4": 3,
    "T5": 2
@@ -1575,15 +1575,15 @@
    "label": "fid_106_freelift",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY GAP (audit Nov 19): proposition_10_6: the free-lift clauses for p^B along (mixed) pointed arrows are not yet stated.",
+   "detail": "FIDELITY (closed): proposition_10_6 now states free-lift clauses for p^B — IsFreeLift of a base p₀, transfer along permitted mixed arrows, and SameGaloisType uniqueness over the whole base (naming stability). Proof remains open.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_106_freelift",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -27052,7 +27052,6 @@
     "theorem_10_5"
    ],
    "blockers": [
-    "fid_106_freelift",
     "proposition_5_7",
     "theorem_10_5"
    ],
