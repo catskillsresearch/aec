@@ -3,6 +3,7 @@ module
 public import AEC.Section8.XSortPieces83
 public import AEC.Section8.MarkedPairTransport
 public import AEC.Section8.Lemma83Single
+public import AEC.Section8.Results
 
 @[expose] public section
 

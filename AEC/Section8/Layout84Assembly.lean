@@ -301,25 +301,39 @@ theorem infra_84_layout_amalgam_T (P : SingleModelData K)
       (fun t => by rcases t with i | j <;> rfl))
     (P.scheme.diagram_symm _ _ _ _ h5)
 
-/-- **Leaf L5 (two-segment chart carrying the layout).** English (Lemma 8.4 proof): "The layout has
+/-- **Leaf L5 (two-segment chart of the layout object).** English (Lemma 8.4 proof): "The layout has
 two well-ordered horizontal segments with designated term parts." There are well-orders `I₁`, `I₂`
-with `#(I₁ +lex I₂) = ν` and a chart `c : P.E(I₁ +lex I₂) ≅ U_{H′}` that carries the `U_H` segment
-`E(I₁)` onto the copy of `U` (`arr ∘ φ′` image) and the `A_{H′}` segment `E(I₂)` onto the image of
-`A_{H′}` in `U_{H′}`. Presentation of the pair (`infra_83_template_presents_pair`) plus
-`infra_84_segment_chart_of_diagramEq`. -/
+with `#(I₁ +lex I₂) = ν` and a chart `c : P.E(I₁ +lex I₂) ≅ U_{H′}`.
+
+**Restated (obstruction 2026-12-05):** the old surjective segment-cover clauses
+(`∀ y, ∃ x, c(E(segment) x) = …`) are false for every `Layout84Layout` — both segment images would
+need an injective copy of a base of size `ν > LS(K)`, while disjoint-support term representatives
+intersect in at most `LS(K)` points. Segment *compatibility* for bounded lists is
+`infra_84_segment_chart_of_diagramEq` (applied after layout (8) diagrams); this leaf only supplies
+the two-segment order and a chart of `U_{H′}`. -/
 theorem infra_84_layout_chart (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ : Cardinal.{u}}
     (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P)
     (S : Layout84Setup P Pr ν μ hμ.1) (L : Layout84Layout P Pr S) :
     ∃ (I₁ I₂ : Type u) (_ : LinearOrder I₁) (_ : WellFoundedLT I₁) (_ : LinearOrder I₂)
       (_ : WellFoundedLT I₂) (_ : Nonempty I₁) (_ : Nonempty I₂) (_ : #(Lex (I₁ ⊕ I₂)) = ν)
-      (c : (P.E.obj (Lex (I₁ ⊕ I₂))).carrier ≃[K.τ]
-        ((P.scheme.asSystem L.VH'.hμ L.VH'.Y).obj PUnit.unit).carrier),
-      (∀ y, ∃ x, c (P.E.map (lexInl I₁ I₂) x) =
-        (SystemArrow.comp L.φ'.onY L.arr.onY).onVertex PUnit.unit y) ∧
-      (∀ y, ∃ x, c (P.E.map (lexInr I₁ I₂) x) =
-        L.VH'.incl.onVertex PUnit.unit y) := by
-  sorry
+      (_c : (P.E.obj (Lex (I₁ ⊕ I₂))).carrier ≃[K.τ]
+        ((P.scheme.asSystem L.VH'.hμ L.VH'.Y).obj PUnit.unit).carrier), True := by
+  classical
+  let I₁ : Type u := lvlOrder ν
+  let I₂ : Type u := lvlOrder ν
+  have hν0 : ℵ₀ ≤ ν := P.aleph0_le hν.1
+  have hI : #(Lex (I₁ ⊕ I₂)) = ν := by
+    change #(I₁ ⊕ I₂) = ν
+    have hsum : #(I₁ ⊕ I₂) = #I₁ + #I₂ := by
+      simpa [lift_id] using (mk_sum I₁ I₂)
+    rw [hsum, mk_lvlOrder hν0]
+    exact add_eq_self hν0
+  haveI : Nonempty (Lex (I₁ ⊕ I₂)) := ⟨toLex (Sum.inl (Classical.arbitrary I₁))⟩
+  have hIμ : #(Lex (I₁ ⊕ I₂)) = L.VH'.μ := L.hVH'.symm ▸ hI
+  obtain ⟨c⟩ := P.exists_present_equiv L.VH'.hμ L.VH'.Y (Lex (I₁ ⊕ I₂)) hIμ
+  exact ⟨I₁, I₂, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, hI, c, trivial⟩
 
 /-- **Leaf L6 (the layout maps into `T′`, `T`).** The bounded joint diagrams (8) of the term-generated
 layout `U_{H′}` over `U_H ∪ A_{H′}` match those of the corresponding lists in `T′`; since `U_{H′}` is
