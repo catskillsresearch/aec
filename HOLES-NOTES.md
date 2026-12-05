@@ -1782,3 +1782,10 @@ increasing ℕ-chain of bounded lists that exhaust the domain. Producers updated
 
 `general_615_tower_exhaust` remains open: the clause fidelity blocker is removed, but the
 SystemArrow construction (vertexwise strong towers + stage lifts + glue) is still unproved.
+
+## Cycle notes (2026-12-05, autoloop)
+
+**`general_proposition_7_5` vs English (verified 2026-12-05).** `AEC/Audit/StructuralIso75.lean` refutes the *literal Lean type* of `general_proposition_7_5` (no `sorryAx`): a package-legal `WorkingScheme` with `IsStructIso :=` bijective ∧ has a fixed point still satisfies Def 5.2(3) `diagram_iso` (matches can be adjusted off the list to fix a point), but clause 2 fails for empty mark + a fixed-point-free derangement of the base. **This is not an English counterexample to Proposition 7.5.** English “isomorphic over those data” (aec.tex 2895; Def 5.2: “An isomorphism means a structural isomorphism onto the entire system”) for an ordinary unmarked scheme is bijective strong maps; the derangement *is* that isomorphism. The audit only shows Lean over-quantifies: `IsStructIso` may be adversarially stricter than bijectivity while remaining package-compatible. Single-model `proposition_7_5` is fine (`P.scheme.IsStructIso` = bijectivity). Fix: restrict `general_proposition_7_5` to ordinary schemes (`IsStructIso ↔ bijective`, i.e. `bijectiveStructIso`) or add that as a hypothesis — do not demote the English result.
+
+**`infra_84_layout_chart` obstruction.** The stated segment-chart conclusion is false for every `Layout84Layout`: the two segment images must both contain an injective copy of the base of size `ν > LS(K)`, but disjoint-support term representatives intersect in at most `LS(K)` elements. Reformulation must allow the shared base in both designated parts.
+
