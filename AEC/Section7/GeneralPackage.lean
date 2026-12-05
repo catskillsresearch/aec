@@ -27,7 +27,7 @@ recursion-closed levels, `oneVertexShape`). This file is the faithful port:
 * the *statements* `general_<name>` below are the single-scheme statements with `P.scheme` replaced by
   `W`, `oneVertexShape` by `S`, `P.eligible` by `W.eligible`, and the order presentation `P.E` by the
   template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`. Propositions
-  7.5 and 7.8, Theorem 7.9 and Lemma 7.11 retain the Path-A restriction `W = C.P.scheme`;
+  7.5 and 7.8, Theorem 7.9 and Lemmas 7.11–7.12 retain the Path-A restriction `W = C.P.scheme`;
 * the *level-closure abstraction* `General.LevelClosure W` packages what the single proofs take from
   `recursionClosedLevels P σ` / `infra_615_closed P` / `infra_78_closedTail P`: for each infinite `σ` a
   tail of eligible levels closed at `σ`, decreasing in `σ`. `levelClosure_single` is the instance for
@@ -901,6 +901,25 @@ def General.TiedListWitnessingChain.toSingle {P : SingleModelData K}
     AEC.TiedListWitnessingChain L :=
   { C with }
 
+/-- The reverse record conversion retains the Path-A chain's ambient coupling as well as
+its stages, marks and tied free lifts. -/
+def General.TiedListWitnessingChain.ofSingle {P : SingleModelData K}
+    {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
+    {L : TupleList P.scheme hμ A} [LinearOrder L.δ] (C : AEC.TiedListWitnessingChain L) :
+    General.TiedListWitnessingChain L :=
+  { C with }
+
+/-- Every closure point inside the supplied eligible subclass meets both the 7.9
+closure requirement and the wider test bound used for the chain recursion. -/
+theorem General.closureTail_subset_712_levels {P : SingleModelData K} {T5 : Set Cardinal.{u}}
+    (hT5 : T5 ⊆ P.eligible) : General.closureTail P T5 ⊆ infra_712_levels P := by
+  intro μ hμ
+  have h78 := General.closureTail_subset_closedTail hT5 hμ
+  have h0 := P.aleph0_lt h78.1
+  have hg := (h78.1.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below ℵ₀ le_rfl h0
+  exact ⟨h78, ⟨h78.1, fun σ hσ hσμ => (h78.2.1 σ hσ hσμ).1.2⟩,
+    add_lt_of_lt h0.le h0 (add_lt_of_lt h0.le hg (P.ls_lt h78.1))⟩
+
 /-- **Lemma 7.11 (Path-A packaging).** On `W = Cl.P.scheme`, let `C` be a tied witnessing
 chain with all-dominated increments. At every level of `Cl.tail`, if a finite `x` in an actual
 coupling has tied product over `A` with each finite injective selection of marks, then its type
@@ -929,9 +948,7 @@ theorem general_lemma_7_11 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingP
   intro μ hμ A L _ _ _ C hinc x hfin hxν hprod
   have hel : μ ∈ P.eligible := hT5.1 hμ.1
   have h0 := P.aleph0_lt hel
-  have hg := (hel.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below ℵ₀ le_rfl h0
-  have hw : infra_75_wide P ℵ₀ < μ :=
-    add_lt_of_lt h0.le h0 (add_lt_of_lt h0.le hg (P.ls_lt hel))
+  have hw := (General.closureTail_subset_712_levels (P := P) hT5.1 hμ).2.2
   refine infra_711_at_level P (infra_711_successor P) hel (hμ.2.1 ℵ₀ le_rfl h0).1
     (Order.succ_le_of_lt h0) (hμ.2.1 _ le_self_add hw).1 (Order.succ_le_of_lt hw)
     A L C.toSingle hinc x hfin hxν ?_
@@ -943,43 +960,68 @@ theorem general_lemma_7_11 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingP
   rw [hval]
   exact hprod n ix hinj
 
-/-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.12** (tied, restated cycle 76). At sufficiently closed eligible levels:
-(1) every actual product-independent list (`ProductIndependentTied`: tied finite products,
-Def 7.10) of finite tuples over `A`, well-ordered with `|δ| ≤ μ`, admits an all-dominated-increment
-witnessing chain (`TiedListWitnessingChain`, tied `tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr`), retaining its whole
-joint configuration in an extension `top` of the given ambient (`listToTop`, `mark_spec`);
-(2) two lists of finite tuples (`TupleList.FiniteEach`) of total length at most the level, supplied with witnessing chains, with the same
-successive marginal types over `A` have one amalgam identifying the entire lists
-(`SameGaloisType` of the whole lists). The paper's extension of (2) to bounded individual
-tuples is `lemma_7_12_bounded` (proved, cycle 90). The former statement over the untied
-`ListWitnessingChain` / `ProductIndependent` was unused and has been removed. Clause (1) at a
-level is `infra_712_existence_at`, assembled by `infra_712_existence_at_of_parts`
-(`AEC/Section7/Lemma712Existence.lean`, cycle 85) from `infra_712_prechain_statement` and
-`infra_712_free_marks_statement`; both are proved (`infra_712_prechain_of_recursion`,
-`infra_712_free_marks`), and `lemma_7_12_existence` (`AEC/Section7/Lemma712Products.lean`,
-cycle 87) proves clause (1) at every level in the 7.9 tail that is also a 7.11 level. Cycle 88:
-the whole lemma is assembled by `lemma_7_12_of_marks` (`Lemma712Uniqueness.lean`) on the tail
-`infra_712_levels P` from `infra_712u_marks` (two witnessing chains' marks have the same type).
-Cycle 89: that reduces to the common object `infra_712u_common`, proved by the packed recursion
-of common objects in `Lemma712Common.lean` (`infra_712u_common_short` for `|δ| ≤ μ`,
-`infra_712u_common_long` for longer lists with at most `μ` nonempty entries). Sorry-free. -/
-theorem general_lemma_7_12 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+/-- On the single-model scheme the two finite-product recursions use the same binary
+product, joint witnesses and coordinate equivalences at each successor. -/
+theorem General.isFiniteProductTied_iff_single {P : SingleModelData K}
+    {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ} (n : ℕ) :
+    ∀ (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A) joint E,
+      General.IsFiniteProductTied n b joint E ↔ AEC.IsFiniteProductTied n b joint E := by
+  induction n with
+  | zero => intros; rfl
+  | succ n ih =>
+    intros
+    simp only [General.IsFiniteProductTied, AEC.IsFiniteProductTied, ih] <;> rfl
+
+/-- **Lemma 7.12 (Path-A packaging).** On `W = Cl.P.scheme` use `Cl.tail ⊆ T5` for both
+clauses. (1) Every product-independent well-ordered list of finite tuples with `|δ| ≤ μ`
+has a tied chain with all-dominated increments, coupled to the given list in one ambient.
+(2) For two witnessed lists of bounded individual tuples, each of total length `≤ μ`,
+agreement of successive marginals gives a single amalgam of the whole lists over `A`.
+This is uniqueness of the whole type, not of the chain; no index-length bound is needed
+in (2). The chain construction and the recursion comparing two chains are Path-A proofs,
+not consequences for arbitrary schemes of the closure data alone. -/
+theorem general_lemma_7_12 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) (hPack : W = Cl.P.scheme) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ)),
         (∀ (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
           #L.δ ≤ μ → General.ProductIndependentTied L →
           ∃ C : General.TiedListWitnessingChain L, C.AllDominatedIncrement) ∧
-        (∀ (L L' : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
-            [LinearOrder L'.δ] [L'.FiniteEach] [WellFoundedLT L'.δ]
+        (∀ (L L' : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [WellFoundedLT L.δ]
+            [LinearOrder L'.δ] [WellFoundedLT L'.δ]
             (e : L.δ ≃o L'.δ) (ei : ∀ i, L.indexAt i ≃ L'.indexAt (e i)),
+          (∀ i, #(L.indexAt i) < μ) →
           #(Σ i, L.indexAt i) ≤ μ → #(Σ i, L'.indexAt i) ≤ μ →
           Nonempty (General.TiedListWitnessingChain L) → Nonempty (General.TiedListWitnessingChain L') →
           (∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _)) →
           SameGaloisType L.whole L'.whole
             (Equiv.sigmaCongr e.toEquiv ei) (Equiv.refl _)) := by
-  sorry
+  rcases Cl with ⟨P, hunb⟩
+  change W = P.scheme at hPack
+  subst W
+  refine ⟨General.closureTail P T5, ⟨fun _ h => hT5.1 h.1, hunb⟩, fun _ h => h.1, ?_⟩
+  intro μ hμ A
+  obtain ⟨ht, hc, hw⟩ := General.closureTail_subset_712_levels (P := P) hT5.1 hμ
+  have h0 := P.aleph0_lt ht.1
+  have hr := infra_712_recursionClosed_of_615 hc le_rfl h0
+  constructor
+  · intro L _ _ _ hδ hprod
+    have hp : ProductIndependentTied L := by
+      intro n ix hi
+      obtain ⟨joint, E, hj, he⟩ := hprod n ix hi
+      exact ⟨joint, E, (General.isFiniteProductTied_iff_single n _ _ _).mp hj, he⟩
+    obtain ⟨C, hC⟩ := lemma_7_12_existence P _ ht hc hr (Order.succ_le_of_lt h0)
+      (infra_712_recursionClosed_of_615 hc le_self_add hw) (Order.succ_le_of_lt hw) A L hδ hp
+    exact ⟨General.TiedListWitnessingChain.ofSingle C, hC⟩
+  · rintro L L' _ _ _ _ e ei hb hs hs' ⟨C⟩ ⟨C'⟩ hm
+    have hM := infra_712u_marks P _ ⟨ht, hc, hw⟩ A L L' e ei hb hs hs' C.toSingle C'.toSingle hm
+    let E := Equiv.sigmaCongr e.toEquiv ei
+    have hA : SameGaloisType L.whole C.toSingle.marksWhole E E :=
+      infra_612_sameGalois_trans_equiv C.toSingle.marksWhole_sameGalois.symm E
+    have h1 := infra_712_trans_level P _ hr _ _ _ rfl rfl rfl hA hM
+    exact infra_712_trans_level P _ hr _ _ _ rfl rfl rfl h1 C'.toSingle.marksWhole_sameGalois
 
 /-- **General-scheme port (`fid_67_general_package`).** **Theorem 7.13 (restated cycle 90 to the tied notions, per the cycle-76 7.12 precedent).**
 At the levels of a tail, let `L = (bᵢ)_{i<δ}` be a *bounded* (`#(Σ i, idx bᵢ) < μ`)

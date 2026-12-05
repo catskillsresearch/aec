@@ -1866,3 +1866,23 @@ The witness tail is `Cl.tail ⊆ T5`. At its eligible levels, `ℵ₀`, `P.g ℵ
 below `μ`. Thus `Cl.tail` supplies both recursion bounds for `infra_711_at_level`
 without a further tail or a bound on the length of the chain. For arbitrary `W`,
 the tied product argument at successors and tied continuity at limits remain unported.
+
+### Lemma 7.12 scope
+
+`general_lemma_7_12` proves [Lemma 7.12](AEC/Section7/Lemma_7.12.md) only for
+`oneVertexShape` and `W = Cl.P.scheme`. Both clauses hold on `Cl.tail ⊆ T5`:
+each member is a 7.8 closure point, hence 6.15-closed, and eligibility places
+the wider 7.11 test bound below it. No intersection of unrelated tails is used.
+
+* **Existence:** a well-ordered, product-independent list of finite tuples
+  with `|δ| ≤ μ` has a tied witnessing chain with all-dominated increments.
+  The chain carries its original coupling to the given list: the marks and the
+  list agree in one extension of its ambient.
+* **Uniqueness:** for two witnessed lists, agreement of successive marginal
+  types gives one amalgam over `A` identifying their whole lists. Individual
+  entries may be bounded rather than finite (the entry equivalences transfer
+  the bound to the second list); each list's total length may equal `μ`.
+  This does not assert uniqueness of the chains or require `|δ| ≤ μ` here.
+
+The chain construction and the recursion comparing marks in common objects
+remain unported for arbitrary working schemes.
