@@ -7,6 +7,7 @@ public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section5.EligibleSubclass
 public import AEC.Section7.GeneralPresentationF
+public import AEC.Section7.GeneralIsolation
 public import AEC.Section6.FreshStripGeneral
 
 @[expose] public section
@@ -204,15 +205,14 @@ private theorem retWell_strips {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (i : lv
 private theorem ret_padded (J : Type u) [LinearOrder J] [WellFoundedLT J] : IsPadded J :=
   ⟨⟨Set.univ, mk_univ, subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
 
-/-- **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
-`A ≤ B` there is a family of permitted arrows `B → A`, indexed by the level, such that
-each occurrence of `A` is moved only finitely often. Present `A` on `RetWell μ` and
-apply Proposition 6.15 over the complement of each block. -/
-theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+/-- The strip tail supplies both amalgamation and approximate retractions at the *same*
+levels. Two arbitrary unbounded tails need not intersect. -/
+private theorem retAmalgamationTail {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
-      ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
+      ∀ μ (hμ : μ ∈ T), General.AmalgamationAt W (Tail.mem hT hμ) ∧
+      ∀ (A B : W.Object μ (Tail.mem hT hμ))
         (incl : SystemArrow K S
           (W.asSystem (Tail.mem hT hμ) A)
           (W.asSystem (Tail.mem hT hμ) B)),
@@ -229,7 +229,7 @@ theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShap
     exact ⟨μ, (le_max_left ..).trans hle, hμ,
       (Order.lt_succ _).trans_le ((le_max_right ..).trans hle)⟩
   refine ⟨T', hT', fun _ h => hT5' h.1, ?_⟩
-  intro μ hμ A B incl hincl
+  intro μ hμ
   have hel := hT'.mem hμ
   have hμinf := W.eligible_infinite μ hel
   have := S.vertexFinite
@@ -239,6 +239,36 @@ theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShap
   have : Fact (IsPadded (RetWell μ)) := ⟨ret_padded _⟩
   let P := G.pres hel (RetWell μ) hR
   have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans_le hμinf
+  -- The same strip is universal for every extension of its complement.
+  let cut (i : lvlOrder μ) := missedBlocks μ i
+  let inc (i : lvlOrder μ) := OrderEmbedding.subtype (· ∈ cut i)
+  have hcut (i : lvlOrder μ) : #(cut i) = μ := compl_card hμinf i
+  have ne (i : lvlOrder μ) : Nonempty ↥(cut i) :=
+    mk_ne_zero_iff.mp (by rw [hcut]; exact (aleph0_pos.trans_le hμinf).ne')
+  have pad (i : lvlOrder μ) : Fact (IsPadded ↥(cut i)) := ⟨ret_padded _⟩
+  have embed (i : lvlOrder μ) :
+    ∀ (B : W.Object μ hel) (f : SystemArrow K S (W.asSystem hel (G.pres hel ↥(cut i) (hcut i)))
+        (W.asSystem hel B)), W.permitted _ _ f →
+      ∃ g : SystemArrow K S (W.asSystem hel B) (W.asSystem hel P), W.permitted _ _ g ∧
+        ∀ v x, g.onVertex v (f.onVertex v (G.e hel ↥(cut i) (hcut i) v x)) =
+          G.e hel (RetWell μ) hR v ((W.template.onOrder (inc i)).onVertex v x) := by
+    obtain ⟨strip, V, hs, hsc, hV, hd, hc, hds⟩ := retWell_strips hμinf i
+    exact hstrip μ hμ.1 hlab ↥(cut i) (hcut i) (RetWell μ) hR (inc i) strip V hs hsc hV hd
+      hc hds (fun _ _ _ => ret_padded _)
+  constructor
+  · intro A B D f g hf hg
+    let i := Classical.arbitrary (lvlOrder μ)
+    let U := G.pres hel ↥(cut i) (hcut i)
+    obtain ⟨φ, hφ, -⟩ := (W.diagram_iso U A _ _ h0).1 (W.diagram_empty U A)
+    have hp := W.structural_iso U A φ hφ
+    obtain ⟨l, hl, hlf⟩ := embed i B (φ.comp f) (W.comp _ _ hp hf)
+    obtain ⟨r, hr, hrg⟩ := embed i D (φ.comp g) (W.comp _ _ hp hg)
+    refine ⟨P, l, r, hl, hr, SystemArrow.ext (fun v => ?_)⟩
+    ext x
+    obtain ⟨y, rfl⟩ := (W.isStructIso_bijective U A φ hφ v).surjective x
+    obtain ⟨z, rfl⟩ := (G.e hel ↥(cut i) (hcut i) v).surjective y
+    exact (hlf v z).trans (hrg v z).symm
+  intro A B incl hincl
   obtain ⟨ψ, hψ, -⟩ := (W.diagram_iso P A _ _ h0).1 (W.diagram_empty P A)
   let val (v : S.Vertex) (t : SupportTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
     ψ.onVertex v (G.e hel (RetWell μ) hR v (fs.realize v t))
@@ -247,18 +277,14 @@ theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShap
       W.permitted (X := B) (Y := A) r ∧
       ∀ v t, termSupport t ⊆ missedBlocks μ i →
         r.onVertex v (incl.onVertex v (val v t)) = val v t := by
-    let C := missedBlocks μ i
-    let emb := OrderEmbedding.subtype (· ∈ C)
-    have hC : #C = μ := compl_card hμinf i
-    have : Nonempty ↥C := mk_ne_zero_iff.mp (by rw [hC]; exact (aleph0_pos.trans_le hμinf).ne')
-    have : Fact (IsPadded ↥C) := ⟨ret_padded _⟩
+    let C := cut i
+    let emb := inc i
+    have hC := hcut i
     obtain ⟨j, hj, hjv⟩ := G.arrow hel hel ↥C (RetWell μ) emb hC hR
     let f := SystemArrow.comp j (SystemArrow.comp ψ incl)
     have hf := W.comp j (SystemArrow.comp ψ incl) hj
       (W.comp ψ incl (W.structural_iso P A ψ hψ) hincl)
-    obtain ⟨strip, V, hs, hsc, hV, hd, hc, hds⟩ := retWell_strips hμinf i
-    obtain ⟨g, hg, hfix⟩ := hstrip μ hμ.1 hlab ↥C hC (RetWell μ) hR emb strip V hs hsc hV hd
-      hc hds (fun n _ _ => ret_padded _) B f hf
+    obtain ⟨g, hg, hfix⟩ := embed i B f hf
     refine ⟨SystemArrow.comp g ψ, W.comp g ψ hg (W.structural_iso P A ψ hψ), ?_⟩
     intro v t ht
     let y := fs.realize v (t.restrict C ht)
@@ -285,6 +311,23 @@ theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShap
     rintro _ ⟨k, rfl⟩ hk
     exact hmiss ⟨k, hk⟩
   exact hi (by simpa only [hva] using hfix i a.1 t hs)
+
+/-- **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
+`A ≤ B` there is a family of permitted arrows `B → A`, indexed by the level, such that
+each occurrence of `A` is moved only finitely often. Present `A` on `RetWell μ` and
+apply Proposition 6.15 over the complement of each block. -/
+theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
+      ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
+        (incl : SystemArrow K S
+          (W.asSystem (Tail.mem hT hμ) A)
+          (W.asSystem (Tail.mem hT hμ) B)),
+        W.permitted (X := A) (Y := B) incl →
+          Nonempty (ApproximateRetraction K S W (Tail.mem hT hμ) A B incl) := by
+  obtain ⟨T, hT, hsub, h⟩ := retAmalgamationTail W hW T5 hT5
+  exact ⟨T, hT, hsub, fun μ hμ => (h μ hμ).2⟩
 
 /-- Move a query over a bounded list in the smaller base. The same move works for
 every row embedded in that list. -/
@@ -488,7 +531,17 @@ theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
                 IsIsolatingFragment q e Ziso ∧
                   General.IsRestrictIsolatingFragment f hf qB (eB.symm.trans e)
                     (General.pushParams f Ziso) := by
-  sorry
+  obtain ⟨T, hT, hsub, hlevel⟩ :=
+    retAmalgamationTail W hW _ (hT5.tail (Order.succ (Order.succ σ)))
+  refine ⟨T, hT, fun _ h => (hsub h).1, ?_⟩
+  intro μ hμ A q uIdx c₀ c₁ e hq _ hlen hiso
+  obtain ⟨β, Z, hZ⟩ := IsIsolatingFragment.of_relativelyIsolated hiso
+  refine ⟨IsRelativelyIsolated.of_fragment (General.isolation_project q e Z hZ hq hlen), ?_⟩
+  intro B f hf qB eB hB he hm
+  obtain ⟨hap, hret⟩ := hlevel μ hμ
+  have hσμ := (Order.lt_succ (Order.succ σ)).trans_le (hsub hμ).2
+  exact ⟨General.isolation_free hW f hf eB hq hB he (hret A) hσ hσμ hlen, β, Z, hZ,
+    General.isolation_restrict hW hap f hf e eB hq hB hlen Z hZ he hm⟩
 
 /-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.3.** At recursion-closed levels there is a scheme-only bound `h` such that
 either `q` is isolated relative to `u` by a fragment of size at most `h(σ)`, or there is a

@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-05T00:50:44Z",
+ "updated": "2026-12-05T00:58:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 55,
- "doneCount": 959,
+ "sorryCount": 54,
+ "doneCount": 960,
  "counts": {
   "open": 7,
-  "blocked": 55,
+  "blocked": 54,
   "provisional": 0,
-  "done": 959,
+  "done": 960,
   "retired": 0
  },
  "goalCounts": {
   "open": 2,
-  "blocked": 46,
+  "blocked": 45,
   "provisional": 0,
-  "done": 136,
+  "done": 137,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,12 +42,12 @@
  ],
  "statusChanges": [
   {
-   "id": "general_lemma_6_17",
+   "id": "general_lemma_7_2",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "general_lemma_7_2",
+   "id": "general_proposition_7_3",
    "from": "blocked",
    "to": "open"
   }
@@ -57,15 +57,15 @@
    "T1": 0,
    "T2": 1,
    "T3": 1,
-   "T4": 4,
-   "T5": 1
+   "T4": 3,
+   "T5": 2
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
    "T3": 17,
    "T4": 19,
-   "T5": 12
+   "T5": 11
   }
  },
  "nodes": [
@@ -1158,7 +1158,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 33
   },
   {
    "id": "claim_11_11",
@@ -1201,7 +1201,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 34
   },
   {
    "id": "claim_11_12",
@@ -1246,7 +1246,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 35
   },
   {
    "id": "claim_11_13",
@@ -1291,7 +1291,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 36
   },
   {
    "id": "corollary_10_10",
@@ -1335,7 +1335,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 30
   },
   {
    "id": "corollary_14_4",
@@ -1378,7 +1378,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 44
   },
   {
    "id": "corollary_6_16",
@@ -1478,7 +1478,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "diagEq_entry_eq",
@@ -1816,7 +1816,6 @@
    "blockers": [
     "general_lemma_7_11",
     "general_lemma_7_12",
-    "general_lemma_7_2",
     "general_lemma_7_6",
     "general_proposition_7_3",
     "general_proposition_7_5",
@@ -1836,7 +1835,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -1992,7 +1991,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "general_54_directed_union",
@@ -3224,7 +3223,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "general_lemma_7_12",
@@ -3268,14 +3267,14 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "general_lemma_7_2",
    "label": "general Lemma 7.2",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 7.2 for an arbitrary working scheme: restrictions isolate (General.IsRestrictIsolatingFragment, General.pushParams). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
    "path": "main",
@@ -3283,12 +3282,11 @@
    "paperGoal": true,
    "paper": "general Lemma 7.2",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3354,7 +3352,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "general_levelClosure",
@@ -3533,7 +3531,7 @@
    "label": "general Prop 7.3",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Proposition 7.3 for an arbitrary working scheme: isolation, uniform bound h(sigma), non-isolation iff not tied-free (General.IsTiedFree). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
    "path": "main",
@@ -3555,9 +3553,7 @@
     "general_lemma_7_2",
     "general_levelClosure"
    ],
-   "blockers": [
-    "general_lemma_7_2"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 85,
     "tier": "T5",
@@ -3570,7 +3566,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "general_proposition_7_5",
@@ -3614,7 +3610,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "general_proposition_7_8",
@@ -3660,7 +3656,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "general_tail_closed_under",
@@ -3829,7 +3825,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "general_theorem_7_9",
@@ -3874,7 +3870,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_10_product_axioms",
@@ -13224,7 +13220,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -23680,7 +23676,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -23802,7 +23798,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9,
+   "column": 8,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23853,7 +23849,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_84_layout_arrow",
@@ -23898,7 +23894,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -23943,7 +23939,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_84_layout_chart",
@@ -23985,7 +23981,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -24082,7 +24078,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -24121,7 +24117,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -24615,7 +24611,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 13,
+   "column": 12,
    "axioms": [
     "propext",
     "sorryAx",
@@ -24663,7 +24659,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_84_strip_into_C",
@@ -25018,7 +25014,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_9_cube_scheme",
@@ -25374,7 +25370,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 22
   },
   {
    "id": "lemma_10_4",
@@ -25419,7 +25415,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 24
   },
   {
    "id": "lemma_10_8",
@@ -25466,7 +25462,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 28
   },
   {
    "id": "lemma_11_2",
@@ -25588,7 +25584,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 39
   },
   {
    "id": "lemma_12_5",
@@ -25633,7 +25629,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 40
   },
   {
    "id": "lemma_12_6",
@@ -25678,7 +25674,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 41
   },
   {
    "id": "lemma_13_2",
@@ -25805,7 +25801,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 42
   },
   {
    "id": "lemma_2_1",
@@ -26748,7 +26744,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "lemma_8_3",
@@ -26797,7 +26793,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "lemma_8_4",
@@ -26844,7 +26840,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "lemma_8_5",
@@ -26892,7 +26888,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "lemma_9_5",
@@ -26962,7 +26958,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 20
   },
   {
    "id": "proposition_10_2",
@@ -27006,7 +27002,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "proposition_10_6",
@@ -27053,7 +27049,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 26
   },
   {
    "id": "proposition_10_7",
@@ -27098,7 +27094,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 27
   },
   {
    "id": "proposition_11_6",
@@ -27146,7 +27142,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 31
   },
   {
    "id": "proposition_11_7",
@@ -27191,7 +27187,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 32
   },
   {
    "id": "proposition_13_1",
@@ -27809,7 +27805,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 16
   },
   {
    "id": "splitRealize_map",
@@ -27908,7 +27904,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 25
   },
   {
    "id": "theorem_10_9",
@@ -27953,7 +27949,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 29
   },
   {
    "id": "theorem_11_9",
@@ -27999,7 +27995,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 37
   },
   {
    "id": "theorem_12_2",
@@ -28044,7 +28040,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 38
   },
   {
    "id": "theorem_13_5",
@@ -28116,7 +28112,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 43
   },
   {
    "id": "theorem_14_5",
@@ -28159,7 +28155,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 46
+   "column": 45
   },
   {
    "id": "theorem_1_2",
@@ -28203,7 +28199,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 46
   },
   {
    "id": "theorem_1_3",
@@ -28246,7 +28242,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 47
+   "column": 46
   },
   {
    "id": "theorem_2_6",
@@ -28532,7 +28528,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 15
   },
   {
    "id": "theorem_9_3",
@@ -28581,7 +28577,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 18
   },
   {
    "id": "theorem_9_6",
@@ -28627,7 +28623,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 19
   },
   {
    "id": "theorem_9_8",
@@ -28672,7 +28668,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 21
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -36063,7 +36059,7 @@
  ],
  "frontier": [
   "general_66_sufficiency",
-  "general_lemma_7_2"
+  "general_proposition_7_3"
  ],
- "columnCount": 47
+ "columnCount": 46
 }
