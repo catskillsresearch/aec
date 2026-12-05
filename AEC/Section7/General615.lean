@@ -2858,7 +2858,44 @@ theorem infra_615_scheme_stage_strong (hW : IsWorkingPackage W) {T5 : Set Cardin
       (∀ n p, zs n p = ⟨p.1, Sm p.1 n p.2⟩) ∧
       ∀ n, (N.atLevel hμ).Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f
         (fun p => ⟨p.1, j p.1 n p.2⟩) (zs n) := by
-  sorry
+  classical
+  let G := N.atLevel hμ
+  obtain ⟨M, j, ι, zs, hj, hMc, hι, hcov, hα, hret, hlift⟩ :=
+    infra_615_scheme_stage_lifts hW C hμC hμ0 hlab N hg hclosed T hfresh f hf
+  -- stage inclusion arrows (presentation `arrow` along `inc`)
+  choose arrInc harrInc hspecInc using fun n =>
+    G.arrow ↥(T.X (n + 1)) ↥(T.X (n + 2)) (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2))
+  -- strong images of each stage enumeration (Def 5.2(4) / strong_of_lifts)
+  have hdiag : ∀ n, W.DiagramEq (X := B) (Y := G.pres ↥(T.X (n + 1)) (T.card (n + 1)))
+      (fun p : Σ v : S.Vertex, (M v n).carrier => ⟨p.1, j p.1 n p.2⟩) (zs n) :=
+    fun n => lifts_diagramEq G (T.bse (n + 1)) T.card_base (T.card (n + 1)) f _ _ (hlift n) hμ0
+  choose Sm0 hSm0 using fun n =>
+    infra_615_scheme_strong_of_lifts hW (j := fun v => j v n) (hj := fun v => hj v n)
+      (hα n) (zs n) (hdiag n)
+  let Sm : ∀ v n, Language.Embedding K.τ (M v n).carrier
+      ((W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))).obj v).carrier :=
+    fun v n => Sm0 n v
+  have hSm : ∀ v n, K.Strong (Sm v n) := fun v n => (hSm0 n).1 v
+  have hSz : ∀ n p, zs n p = ⟨p.1, Sm p.1 n p.2⟩ := fun n p => (hSm0 n).2 p.1 p.2
+  -- retention: pushOcc(inc) on zs + occMap_arrow_eq_pushOcc
+  have hSret : ∀ v n x, Sm v (n + 1) (ι v n x) = (arrInc n).onVertex v (Sm v n x) := by
+    intro v n x
+    have hEq : (⟨v, Sm v (n + 1) (ι v n x)⟩ : Occurrence K S
+        (W.asSystem hμ (G.pres ↥(T.X (n + 2)) (T.card (n + 2))))) =
+        ⟨v, (arrInc n).onVertex v (Sm v n x)⟩ := by
+      calc
+        ⟨v, Sm v (n + 1) (ι v n x)⟩ = zs (n + 1) ⟨v, ι v n x⟩ := (hSz (n + 1) ⟨v, ι v n x⟩).symm
+        _ = G.pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (zs n ⟨v, x⟩) :=
+              hret n ⟨v, x⟩
+        _ = G.pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) ⟨v, Sm v n x⟩ := by
+              rw [hSz n ⟨v, x⟩]
+        _ = occMap (arrInc n) ⟨v, Sm v n x⟩ :=
+              (PresentationData.occMap_arrow_eq_pushOcc G (T.inc (n + 1)) (T.card (n + 1))
+                (T.card (n + 2)) (arrInc n) (hspecInc n) ⟨v, Sm v n x⟩).symm
+        _ = ⟨v, (arrInc n).onVertex v (Sm v n x)⟩ := rfl
+    exact eq_of_heq (Sigma.mk.inj_iff.mp hEq).2
+  refine ⟨M, j, ι, Sm, arrInc, zs, hj, hMc, hι, hcov, hα, hSm, harrInc, hspecInc, hSret, hSz,
+    hlift⟩
 
 /-- **`infra_615_scheme_arrow_glue`.** Def 5.2(4) close: postcompose retained stage strong maps into
 `G(Γ)` (`ycl` / `push_step`), glue by `exists_strong_of_nat_exhaustion`, assemble `SystemArrow`

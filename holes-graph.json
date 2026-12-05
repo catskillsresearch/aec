@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T00:11:09Z",
+ "updated": "2026-12-05T00:15:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 940,
+ "sorryCount": 64,
+ "doneCount": 941,
  "counts": {
   "open": 13,
-  "blocked": 66,
+  "blocked": 65,
   "provisional": 2,
-  "done": 940,
+  "done": 941,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 12,
-  "blocked": 10,
+  "blocked": 9,
   "provisional": 0,
-  "done": 815,
+  "done": 816,
   "retired": 0
  },
  "legend": {
@@ -42,12 +42,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_615_scheme_stage_strong",
+   "id": "infra_615_scheme_arrow_glue",
    "from": "blocked",
    "to": "open"
   },
   {
-   "id": "infra_615_scheme_strong_of_lifts",
+   "id": "infra_615_scheme_stage_strong",
    "from": "open",
    "to": "done"
   }
@@ -64,7 +64,7 @@
    "T1": 2,
    "T2": 5,
    "T3": 18,
-   "T4": 27,
+   "T4": 26,
    "T5": 14
   }
  },
@@ -2504,8 +2504,7 @@
     "infra_615_scheme_vertex_tower"
    ],
    "blockers": [
-    "infra_615_scheme_arrow_glue",
-    "infra_615_scheme_stage_strong"
+    "infra_615_scheme_arrow_glue"
    ],
    "difficulty": {
     "score": 72,
@@ -2519,7 +2518,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "general_615_tower_step",
@@ -2906,7 +2905,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "general_66_necessity",
@@ -2989,7 +2988,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "general_corollary_6_16",
@@ -3518,7 +3517,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "general_proposition_6_3",
@@ -3822,7 +3821,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "general_theorem_7_13",
@@ -5924,15 +5923,13 @@
     "fid_52_exhaustion_chain",
     "infra_615_scheme_stage_strong"
    ],
-   "blockers": [
-    "infra_615_scheme_stage_strong"
-   ],
+   "blockers": [],
    "verified": false,
    "id": "infra_615_scheme_arrow_glue",
    "label": "Scheme tower exhaust: union + SystemArrow + permitted + base",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "open",
    "detail": "Def 5.2(4) close: postcompose retained stage strong maps into G(Γ) via ycl (StripTower.push_step coherence), glue vertexwise by exists_strong_of_nat_exhaustion (union of strong images / common-upper-bound), assemble SystemArrow including edge commutation from term-list/presentation naturality, discharge W.permitted by SatisfiesExhaustion on the covering ℕ-chain (fid_52_exhaustion_chain; additional arrow condition proved separately), and prove base commutation along emb (FreshStrip push_base / Lifts on a PUnit test).",
    "difficulty": {
     "score": 70,
@@ -5950,7 +5947,7 @@
    "paperGoal": false,
    "paper": "Scheme tower exhaust: union + SystemArrow + permitted + base",
    "sectionTitle": "Section 8",
-   "column": 2
+   "column": 1
   },
   {
    "blocker": null,
@@ -5993,15 +5990,15 @@
    "label": "Scheme tower exhaust: retained strong stage maps into G(X n)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Def 5.2(4) compatible increasing enumerations: from infra_615_scheme_stage_lifts (DiagramEq matches) and infra_615_scheme_strong_of_lifts, build S_n : M_n → G(X(n+1)) strong with S_{n+1}(ι x) = G.map(inc)(S_n x) (FreshStripAbstract S / tower_step retention). These are the strong images whose union the exhaustion criterion glues.",
+   "detail": "Def 5.2(4) compatible increasing strong images: from stage_lifts and strong_of_lifts, build Sm_n with zs = Sm values; retention Sm(n+1)(ι x) = arrInc(Sm n x) from pushOcc retention + occMap_arrow_eq_pushOcc. Proved.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Scheme tower exhaust: retained strong stage maps into G(X n)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -36111,7 +36108,7 @@
  ],
  "frontier": [
   "general_54_directed_union",
-  "infra_615_scheme_stage_strong"
+  "infra_615_scheme_arrow_glue"
  ],
  "columnCount": 53
 }

@@ -104,6 +104,7 @@
   "infra_615_order_amalgam",
   "infra_615_realize_in_substrip",
   "infra_615_scheme_stage_lifts",
+  "infra_615_scheme_stage_strong",
   "infra_615_scheme_strong_of_lifts",
   "infra_615_scheme_vertex_tower",
   "infra_615_stripTower_of_strip",
