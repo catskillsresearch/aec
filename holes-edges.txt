@@ -462,6 +462,7 @@ infra_713_unique_long --> theorem_7_13
 infra_713_unique_short --> theorem_7_13
 infra_72_ext_align_mixed --> infra_72_mixed_level
 infra_72_level_hull --> infra_72_mixed_level
+infra_72_level_hull --> infra_84_joint_tests_single
 infra_72_marginal_over_A_mixed --> infra_72_mixed_level
 infra_72_mixed_differing_test --> infra_72_mixed_tied_unique
 infra_72_mixed_level --> fid_72_mixed_sentence
@@ -1186,6 +1187,7 @@ infra_83_yHullSet_chart --> infra_83_ret_Xsort
 infra_83_yHullSet_chart_ne --> infra_83_ret_Xsort
 infra_83_yHullSet_closed --> infra_83_ret_Xsort
 infra_84_C_tests_single --> infra_84_single
+infra_84_U_tests_single' --> infra_84_joint_tests_single
 infra_84_agreeOn_of_generator_tests --> infra_84_layout_amalgam
 infra_84_agree_of_amalgam --> infra_84_layout_amalgam
 infra_84_base_testing_single --> infra_84_single
@@ -1197,11 +1199,10 @@ infra_84_layout_agree_presented --> infra_84_layout_amalgam
 infra_84_layout_agree_single --> infra_84_layout_amalgam
 infra_84_layout_amalgam --> infra_84_layout_amalgam_T
 infra_84_layout_amalgam --> infra_84_layout_arrow
-infra_84_layout_amalgam_T --> infra_84_joint_tests_single
 infra_84_layout_amalgam_T --> infra_84_layout_arrow_T
 infra_84_layout_arrow --> infra_84_joint_tests_single
 infra_84_layout_arrow_T --> infra_84_joint_tests_single
-infra_84_layout_chart --> infra_84_joint_tests_single
+infra_84_layout_chart --> infra_84_single
 infra_84_layout_diagrams_of_type --> infra_84_layout_amalgam
 infra_84_layout_diagrams_single --> infra_84_layout_amalgam
 infra_84_layout_diagrams_single --> infra_84_layout_amalgam_T
@@ -1217,13 +1218,11 @@ infra_84_local_realization_single --> infra_84_layout_amalgam
 infra_84_local_realization_single --> infra_84_layout_exists
 infra_84_marked_tuple_isolated --> infra_84_layout_amalgam
 infra_84_mixed_tests_of_amalgam --> infra_84_layout_amalgam
-infra_84_object_testing_single --> infra_84_joint_tests_single
 infra_84_object_testing_single --> infra_84_layout_amalgam
-infra_84_object_witness_single --> infra_84_joint_tests_single
 infra_84_object_witness_single --> infra_84_layout_amalgam
 infra_84_pair_bounded_generation --> infra_84_layout_amalgam
-infra_84_pair_generator_tests_agree --> infra_84_joint_tests_single
 infra_84_pair_generator_tests_agree --> infra_84_layout_amalgam
+infra_84_pair_generator_tests_agree --> infra_84_single
 infra_84_range_map_subset --> infra_84_two_segment_generated
 infra_84_sameD_of_eq --> infra_84_object_testing_single
 infra_84_same_relevel_single --> infra_84_layout_amalgam
@@ -1326,6 +1325,7 @@ lemma_6_17 --> infra_79_descent
 lemma_6_17 --> theorem_7_9
 lemma_6_4 --> lemma_6_5
 lemma_6_5 --> infra_69_place_type
+lemma_6_5 --> infra_84_joint_tests_single
 lemma_6_9 --> theorem_6_10
 lemma_7_11 --> infra_712_free_step
 lemma_7_11 --> lemma_7_12

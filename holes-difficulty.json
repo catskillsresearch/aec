@@ -192,15 +192,15 @@
   }
  },
  "infra_84_single": {
-  "score": 20,
-  "tier": "T2",
-  "tierName": "easy",
-  "reason": "Assembly done: sorry-free modulo infra_84_layout_exists and infra_84_joint_tests_single.",
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A small separating host test may use mixed terms; the full statement requires a small disagreement using only the actual U and C legs.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
    "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
+   "sorryAxInAxioms": true
   }
  },
  "infra_84_layout_amalgam": {
@@ -1467,7 +1467,7 @@
   "score": 68,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The bounded layout arrows vary with the U-list. The remaining placement and testing argument must extract a witness in the designated layout, not among arbitrary mixed terms of its host.",
+  "reason": "Lift both candidates along the list-dependent reading arrows via level-sized hulls and test the layout host as one base object.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

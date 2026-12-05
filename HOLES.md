@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T02:15:47Z  
-**`sorry` tokens in `AEC/`:** 41 · 2 open · 42 blocked · 982 done + 0 provisional · 0 retired · 1026 nodes.
+**Updated:** 2026-12-05T02:18:55Z\
+**`sorry` tokens in `AEC/`:** 41 · 2 open · 41 blocked · 983 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,15 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_lemma_7_11` | blocked | open |
-| `general_theorem_7_9` | open | done |
+| `infra_84_joint_tests_single` | open | done |
+| `infra_84_single` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `general_lemma_7_11` | goal | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` |  |
-| `infra_84_joint_tests_single` | infra | 8.4 joint tests over the layout | `AEC/Section8/Layout84Assembly.lean` |  |
+| `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `AEC/Section8/Layout84Assembly.lean` |  |
 
 ## Paper results
 
@@ -441,19 +441,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -674,7 +661,22 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
+
+The [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope) distinguishes tests in the layout host from tests in the designated parts.
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
@@ -1197,7 +1199,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
-| open | `infra_84_joint_tests_single` | infra | 8.4 joint tests over the layout |  |
+| done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
 | done | `infra_84_layout_agree_single` | infra | Lemma 8.4 (P.scheme): over a layout object charted onto E(I1 +lex I2), the Lemma 7.2 extensions have lifting placements with the same full comparison |  |
 | done | `infra_84_layout_amalgam` | infra | Lemma 8.4 (P.scheme): bounded joint diagrams of layout (8), T' side |  |
@@ -1227,7 +1229,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
-| blocked | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `infra_84_joint_tests_single` |
+| open | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) |  |
 | done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
 | done | `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |

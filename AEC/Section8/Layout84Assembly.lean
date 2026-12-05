@@ -549,43 +549,138 @@ theorem infra_84_layout_exists (P : SingleModelData K)
     exact hZ i
 
 
-/-- **Joint tests, given the layouts (S4).** English (Lemma 8.4): "If v ∈ T and v′ ∈ T′ have length at
-most σ, their comparisons on joint tests from U and C of total size at most k(σ) determine their
-comparisons on all such tests of total size < ν. Tests in U′ are read by the specified map." Lean:
-for the setup `S` and candidates `v`, `v′` of length at most `σ < ν`, if for every bounded list `ZC`
-from `C` a layout containing `ZC` exists (`infra_84_layout_exists`), agreement on joint tests of total
-size at most `k(σ) = bound84 P σ` gives agreement on all joint tests of total size `< ν`.
-The arrows `infra_84_layout_arrow` and `infra_84_layout_arrow_T` depend on the bounded `U`-test.
-What remains is the paper's passage from local comparisons to a placement on the designated
-layout and a small witness whose parameters still lie in its two parts. -/
+/-- Agreement on an actual joint test of Lemma 8.4: read its first part through the
+specified marked-pair map and its second part through the common object `C`. -/
+def Layout84Setup.JointAgrees {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme}
+    {ν μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} (S : Layout84Setup P Pr ν μ hμ)
+    {α ι κ : Type u}
+    (v : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ S.Tt))
+    (v' : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ S.Tt'))
+    (ZU : ι → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
+    (ZC : κ → Occurrence K oneVertexShape (P.scheme.asSystem hμ S.C)) : Prop :=
+  P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
+    (Sum.elim v (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun j => S.cT.mapOcc (ZC j))))
+    (Sum.elim v' (Sum.elim (fun i => S.uT'.mapOcc (S.iso.onY.mapOcc (ZU i)))
+      (fun j => S.cT'.mapOcc (ZC j))))
+
+/-- Read the layout host in both ambients. The arrows fix the entire strip but are chosen
+*after* the first-leg list `ZU`; nothing fixes their images on the rest of the host. -/
+structure Layout84Reading {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme}
+    {ν μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} {S : Layout84Setup P Pr ν μ hμ}
+    (L : Layout84Layout P Pr S) {ι : Type u}
+    (ZU : ι → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y)) where
+  g : SystemArrow K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.Y) (P.scheme.asSystem hμ S.Tt)
+  g' : SystemArrow K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.Y) (P.scheme.asSystem hμ S.Tt')
+  strip : L.VH'.incl.comp g = L.sT.comp S.cT
+  strip' : L.VH'.incl.comp g' = L.sT.comp S.cT'
+  list : ∀ i, g.mapOcc (((S.iso.onY.comp L.φ'.onY).comp L.arr.onY).mapOcc (ZU i)) =
+    S.uT.mapOcc (ZU i)
+  list' : ∀ i, g'.mapOcc (((S.iso.onY.comp L.φ'.onY).comp L.arr.onY).mapOcc (ZU i)) =
+    S.uT'.mapOcc (S.iso.onY.mapOcc (ZU i))
+
+/-- Along either arrow of a bounded reading, a placement over any chart of the host lifts
+the candidate's actual bounded diagrams. Take a level-sized hull over the *chosen* arrow,
+lift there, then transport along the hull inclusion without changing the placement. -/
+theorem layout84_lift_along {P : SingleModelData K} {ν μ σ : Cardinal.{u}}
+    {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible} {X : P.scheme.Object ν hν}
+    {T : P.scheme.Object μ hμ}
+    (g : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hμ T))
+    {I : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I = ν)
+    (c : (P.E.obj I).carrier ≃[K.τ] X.model.carrier)
+    {α : Type u} (v : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ T))
+    (hα : #α ≤ σ) (hσ : σ < ν) :
+    ∃ Q : Placement P.E.lab P.E.arity I α, Q.LiftsBounded P.E P.D T.mem
+      ((g.onVertex PUnit.unit).comp c.toEmbedding) (fun a => T.val (v a)) ν := by
+  haveI := P.D.categoricalUnbounded
+  have hL := infra_84_closedLevel_single P hν
+  obtain ⟨B, f, j, w, hbase, hw⟩ := infra_72_level_hull g v (hα.trans_lt hσ)
+  obtain ⟨Q, hQ⟩ := exists_placedComparison (hB₀ := B.mem) hL hI
+    (K.strong_trans _ _ (strong_of_equiv K c (P.hE I)) (f.onVertex_strong PUnit.unit))
+    B.card (le_max_right σ ℵ₀) (max_lt hσ (P.aleph0_lt hν)) (hα.trans (le_max_left _ _))
+    (fun a => B.val (w a))
+  exact ⟨Q, hQ.of_amalgam (fun ρ hi hρ => (hL.t_lt hi hρ).le.trans B.card.ge)
+    T.mem (j.onVertex PUnit.unit) (Language.Embedding.refl K.τ T.model.carrier)
+    (j.onVertex_strong _) (K.strong_refl _ T.mem) (fun x => hbase (c x))
+    (fun a => (congrArg T.val (hw a)).symm)⟩
+
+/-- The two candidates have placements in the *same* chart of the host. A later choice of
+chart (for example the two-segment chart) does not require changing either reading arrow. -/
+def Layout84Reading.LiftsCandidates {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme}
+    {ν μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} {S : Layout84Setup P Pr ν μ hμ}
+    {L : Layout84Layout P Pr S} {ι α : Type u}
+    {ZU : ι → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y)}
+    (R : Layout84Reading L ZU)
+    (v : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ S.Tt))
+    (v' : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ S.Tt')) : Prop :=
+  ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I], #I = ν →
+    ∀ c : (P.E.obj I).carrier ≃[K.τ] L.VH'.Y.model.carrier,
+      ∃ Q Q' : Placement P.E.lab P.E.arity I α,
+        Q.LiftsBounded P.E P.D S.Tt.mem ((R.g.onVertex PUnit.unit).comp c.toEmbedding)
+          (fun a => S.Tt.val (v a)) ν ∧
+        Q'.LiftsBounded P.E P.D S.Tt'.mem ((R.g'.onVertex PUnit.unit).comp c.toEmbedding)
+          (fun a => S.Tt'.val (v' a)) ν
+
+/-- **S4, bounded reading / host-witness form.** For a selected `< ν` list from `U`, choose
+one reading on each side. Every strip test with that list is then a test of the same host
+(`layout84_lift_along` gives actual candidate placements in a common chart). A disagreement
+has a host witness of size `bound84 P σ`. Its entries may be mixed terms in `VH'.Y`; this
+does not assert that they come from the selected `U`-list or from the strip. -/
 theorem infra_84_joint_tests_single (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ σ : Cardinal.{u}}
     (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hσ : σ < ν) (hνμ : ν < μ)
-    (S : Layout84Setup P Pr ν μ hμ.1)
-    (hlayout : ∀ {κ : Type u}
-      (ZC : κ → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.C)), #κ < ν →
-      ∃ L : Layout84Layout P Pr S, ∀ i, ∃ y, ZC i = L.sT.mapOcc y)
+    (S : Layout84Setup P Pr ν μ hμ.1) (L : Layout84Layout P Pr S)
     {α : Type u} (v : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.Tt))
     (v' : α → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.Tt')) (hα : #α ≤ σ)
-    (hsmall : ∀ {ιU ιC : Type u}
-      (ZU : ιU → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
-      (ZC : ιC → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.C)),
-      #ιU + #ιC ≤ bound84 P σ →
-      P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
-        (Sum.elim v (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun i => S.cT.mapOcc (ZC i))))
-        (Sum.elim v' (Sum.elim (fun i => S.uT'.mapOcc (S.iso.onY.mapOcc (ZU i)))
-          (fun i => S.cT'.mapOcc (ZC i)))))
-    {ιU ιC : Type u} (ZU : ιU → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
-    (ZC : ιC → Occurrence K oneVertexShape (P.scheme.asSystem hμ.1 S.C)) (hZ : #ιU + #ιC < ν) :
-    P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
-      (Sum.elim v (Sum.elim (fun i => S.uT.mapOcc (ZU i)) (fun i => S.cT.mapOcc (ZC i))))
-      (Sum.elim v' (Sum.elim (fun i => S.uT'.mapOcc (S.iso.onY.mapOcc (ZU i)))
-        (fun i => S.cT'.mapOcc (ZC i)))) := by
-  sorry
+    {ι : Type u} (ZU : ι → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
+    (hU : #ι < ν) :
+    ∃ R : Layout84Reading L ZU, R.LiftsCandidates v v' ∧ ∀ {κ : Type u}
+      (ZS : κ → Occurrence K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.X)), #κ < ν →
+      ¬ S.JointAgrees v v' ZU (fun j => L.sT.mapOcc (ZS j)) →
+      ∃ (γ : Type u) (Y : γ → Occurrence K oneVertexShape (P.scheme.asSystem L.VH'.hμ L.VH'.Y)),
+        #γ ≤ bound84 P σ ∧ ¬ P.scheme.DiagramEq (X := S.Tt) (Y := S.Tt')
+          (Sum.elim v (fun j => R.g.mapOcc (Y j))) (Sum.elim v' (fun j => R.g'.mapOcc (Y j))) := by
+  obtain ⟨g, hs, hu⟩ := infra_84_layout_arrow_T P Pr hν hμ hνμ S L ZU hU
+  obtain ⟨g', hs', hu'⟩ := infra_84_layout_arrow P Pr hν hμ hνμ S L
+    (fun i => S.iso.onY.mapOcc (ZU i)) hU
+  let R : Layout84Reading L ZU := ⟨g, g', hs, hs', hu, hu'⟩
+  refine ⟨R, ?_, fun {κ} ZS hS hdis => ?_⟩
+  · intro I _ _ _ hI c
+    have hcard := hI.trans L.hVH'.symm
+    have hσ' := hσ.trans_eq L.hVH'.symm
+    obtain ⟨Q, hQ⟩ := layout84_lift_along R.g hcard c v hα hσ'
+    obtain ⟨Q', hQ'⟩ := layout84_lift_along R.g' hcard c v' hα hσ'
+    exact ⟨Q, Q', fun {β} ρ hi hρ => hQ ρ hi (hρ.trans_eq L.hVH'.symm),
+      fun {β} ρ hi hρ => hQ' ρ hi (hρ.trans_eq L.hVH'.symm)⟩
+  by_contra hn
+  apply hdis
+  let joint := Sum.elim (fun i => ((S.iso.onY.comp L.φ'.onY).comp L.arr.onY).mapOcc (ZU i))
+    (fun j => L.VH'.incl.mapOcc (ZS j))
+  have hj : #(α ⊕ (ι ⊕ κ)) < L.VH'.μ := by
+    rw [L.hVH']
+    simpa only [mk_sum, lift_id] using add_lt_of_lt (P.aleph0_le hν.1) (hα.trans_lt hσ)
+      (add_lt_of_lt (P.aleph0_le hν.1) hU hS)
+  have d := infra_84_U_tests_single' P L.VH'.hμ hμ.1 (L.hVH'.trans_le hνμ.le)
+    L.VH'.Y S.Tt S.Tt' R.g R.g' (le_max_right σ ℵ₀)
+    ((max_lt hσ (P.aleph0_lt hν.1)).trans_eq L.hVH'.symm)
+    (hα.trans (le_max_left _ _)) v v' (fun {γ} Y hγ => by
+      by_contra hdiff
+      exact hn ⟨γ, Y, hγ, hdiff⟩) joint hj
+  exact infra_73_diagramEq_of_eq d (fun k => by
+    rcases k with a | i | j
+    · rfl
+    · exact R.list i
+    · exact congrArg (fun f => f.mapOcc (ZS j)) R.strip) (fun k => by
+    rcases k with a | i | j
+    · rfl
+    · exact R.list' i
+    · exact congrArg (fun f => f.mapOcc (ZS j)) R.strip')
 
 /-- **Lemma 8.4 for the Prop 5.6 scheme (the single-scheme tip).** `Lemma84Conclusion P.scheme Pr`
-with the uniform bound `k(σ) = bound84 P σ`, on the tail of `infra_84_layout_exists`. Assembled from
-`infra_84_layout_exists` (layouts), `infra_84_joint_tests_single` (testing) and `bound84_lt`. -/
+with the uniform bound `k(σ) = bound84 P σ`, on the tail of `infra_84_layout_exists`. The full
+statement still requires a small witness in the designated parts, not just in the layout host. -/
 theorem infra_84_single (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) :
     Lemma84Conclusion P.scheme Pr := by
@@ -594,9 +689,29 @@ theorem infra_84_single (P : SingleModelData K)
   intro μ hμT hνμ M M' hM hM' iso iso_X iso_Y C Tt Tt' aC aC' cT cT' uT uT' haC haC' hcT hcT'
     huT huT' iso_fix comm comm' hb hb' htypes α v v' hα hsmall ιU ιC ZU ZC hZ
   subst hM
-  exact infra_84_joint_tests_single P Pr (hTc hνT) (hTc hμT) hσ hνμ
+  let S : Layout84Setup P Pr M.μ μ (Tail.mem hT hμT) :=
     ⟨M, M', rfl, hM', iso, iso_X, iso_Y, C, Tt, Tt', aC, aC', cT, cT', uT, uT', haC, haC', hcT, hcT',
       huT, huT', iso_fix, comm, comm', hb, hb', htypes⟩
-    (fun {κ} ZC hκ => hlay M.μ hνT μ hμT hνμ _ ZC hκ) v v' hα hsmall ZU ZC hZ
+  have hU : #ιU < M.μ := (self_le_add_right _ _).trans_lt hZ
+  have hC : #ιC < M.μ := (self_le_add_left _ _).trans_lt hZ
+  obtain ⟨L, hL⟩ := hlay M.μ hνT μ hμT hνμ S ZC hC
+  choose ZS hZS using hL
+  obtain ⟨R, lift, detect⟩ := infra_84_joint_tests_single P Pr (hTc hνT) (hTc hμT) hσ hνμ
+    S L v v' hα ZU hU
+  obtain ⟨I, J, _, _, _, _, _, _, hIJ, chart, -⟩ :=
+    infra_84_layout_chart P Pr (hTc hνT) (hTc hμT) S L
+  obtain ⟨Q, Q', hQ, hQ'⟩ := lift (Lex (I ⊕ J)) hIJ chart
+  by_contra hn
+  have hdis : ¬ S.JointAgrees v v' ZU ZC := hn
+  obtain ⟨γ, Y, hγ, hdiff⟩ := detect ZS hC (funext hZS ▸ hdis)
+  -- The host witness Y need not belong to U ∪ A_{H′}. Extract a small *designated*
+  -- disagreement before applying hsmall; hdiff alone is not such a disagreement.
+  suffices ∃ (ι κ : Type u)
+      (U : ι → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y))
+      (Z : κ → Occurrence K oneVertexShape (P.scheme.asSystem (Tail.mem hT hμT) C)),
+      #ι + #κ ≤ bound84 P σ ∧ ¬ S.JointAgrees v v' U Z by
+    obtain ⟨_, _, U, Z, hk, hbad⟩ := this
+    exact hbad (hsmall U Z hk)
+  sorry
 
 end AEC

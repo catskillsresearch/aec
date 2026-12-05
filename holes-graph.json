@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T02:15:47Z",
+ "updated": "2026-12-05T02:18:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 41,
- "doneCount": 982,
+ "doneCount": 983,
  "counts": {
   "open": 2,
-  "blocked": 42,
+  "blocked": 41,
   "provisional": 0,
-  "done": 982,
+  "done": 983,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 1,
-  "blocked": 3,
+  "blocked": 2,
   "provisional": 0,
-  "done": 833,
+  "done": 834,
   "retired": 0
  },
  "legend": {
@@ -42,14 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "general_lemma_7_11",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "general_theorem_7_9",
+   "id": "infra_84_joint_tests_single",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_84_single",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -62,7 +62,7 @@
   },
   "blocked": {
    "T1": 2,
-   "T2": 4,
+   "T2": 3,
    "T3": 14,
    "T4": 16,
    "T5": 6
@@ -23850,42 +23850,39 @@
   },
   {
    "id": "infra_84_joint_tests_single",
-   "label": "8.4 joint tests over the layout",
+   "label": "8.4 candidate placements and small host witnesses for a bounded layout reading",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "The proved arrows fix the entire strip and the selected bounded U-list; they may vary with that list. What remains is to lift the local candidate comparisons to a placement on the designated layout (Lemma 6.4) and obtain a small witness still in U and A_{H'} (Proposition 6.3). No simultaneous full-layout arrow is assumed.",
+   "detail": "Given a layout and one bounded U-list, the strip-fixing arrows give placements of both candidates in every common well-ordered chart. A disagreement on that list and any bounded strip test has a witness of size at most bound84 in the layout host. The witness need not lie in the two designated parts; the full statement remains infra_84_single.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "8.4 joint tests over the layout",
+   "paper": "8.4 candidate placements and small host witnesses for a bounded layout reading",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
    "deps": [
-    "infra_84_layout_amalgam_T",
+    "infra_72_level_hull",
+    "infra_84_U_tests_single'",
     "infra_84_layout_arrow",
     "infra_84_layout_arrow_T",
-    "infra_84_layout_chart",
-    "infra_84_object_testing_single",
-    "infra_84_object_witness_single",
-    "infra_84_pair_generator_tests_agree"
+    "lemma_6_5"
    ],
    "blockers": [],
    "difficulty": {
     "score": 68,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "The bounded layout arrows vary with the U-list. The remaining placement and testing argument must extract a witness in the designated layout, not among arbitrary mixed terms of its host.",
+    "reason": "Lift both candidates along the list-dependent reading arrows via level-sized hulls and test the layout host as one base object.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -24774,9 +24771,9 @@
    "label": "Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr)",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "Cycle 102: real Lean theorem Lemma84Conclusion P.scheme Pr with k(sigma)=bound84 P sigma (Prop 6.3 bound g(max sigma aleph0)+LS), assembled (sorry-free modulo leaves) from infra_84_layout_exists (tail + layouts), infra_84_joint_tests_single (testing over the layout) and bound84_lt. Old conceptual intermediates infra_84_U_part_bound, infra_84_layout_testing_single deleted.",
+   "detail": "Full Lemma84Conclusion P.scheme Pr, unchanged. For a questioned U,C test, the layout contains the C-list, the bounded arrows match the U-list and the entire strip, and the candidates have lifts in the same two-segment chart. A small separating list is now known in the layout host. Still open: find a separating list of the same uniform bound in the designated parts U and C, where hsmall applies. A chart of the host and a bound on the supports of mixed terms do not give that readback.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24791,21 +24788,21 @@
     "infra_84_base_testing_single",
     "infra_84_diagonal_tail",
     "infra_84_joint_tests_single",
-    "infra_84_layout_exists"
+    "infra_84_layout_chart",
+    "infra_84_layout_exists",
+    "infra_84_pair_generator_tests_agree"
    ],
-   "blockers": [
-    "infra_84_joint_tests_single"
-   ],
+   "blockers": [],
    "difficulty": {
-    "score": 20,
-    "tier": "T2",
-    "tierName": "easy",
-    "reason": "Assembly done: sorry-free modulo infra_84_layout_exists and infra_84_joint_tests_single.",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A small separating host test may use mixed terms; the full statement requires a small disagreement using only the actual U and C legs.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
      "unfinishedBlockers": 0,
-     "sorryAxInAxioms": false
+     "sorryAxInAxioms": true
     }
    },
    "column": 7,
@@ -35185,7 +35182,7 @@
   },
   {
    "from": "infra_84_layout_chart",
-   "to": "infra_84_joint_tests_single",
+   "to": "infra_84_single",
    "kind": "hard"
   },
   {
@@ -35229,23 +35226,23 @@
    "kind": "hard"
   },
   {
-   "from": "infra_84_object_testing_single",
+   "from": "infra_84_U_tests_single'",
    "to": "infra_84_joint_tests_single",
    "kind": "hard"
   },
   {
-   "from": "infra_84_object_witness_single",
+   "from": "infra_72_level_hull",
+   "to": "infra_84_joint_tests_single",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_6_5",
    "to": "infra_84_joint_tests_single",
    "kind": "hard"
   },
   {
    "from": "infra_84_pair_generator_tests_agree",
-   "to": "infra_84_joint_tests_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_layout_amalgam_T",
-   "to": "infra_84_joint_tests_single",
+   "to": "infra_84_single",
    "kind": "hard"
   },
   {

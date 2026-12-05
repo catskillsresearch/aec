@@ -1806,8 +1806,22 @@ specified ambient. This is proved on both sides by `infra_84_arrow_over_of_bound
 It does not give one arrow matching every `U`-list. Enumerating `U` requires `ν`
 entries, and `Layout84Layout` supplies no term-hull generation by the two legs or
 coherence of the stage maps away from them. This is a missing implication, not a
-counterexample. The paper instead uses local candidate realizations and compact placement;
-the uniform witness in the two designated parts remains `infra_84_joint_tests_single`.
+counterexample. The paper instead uses local candidate realizations and compact placement.
+
+### Lemma 8.4 witness scope
+
+`infra_84_joint_tests_single` proves placement and testing for one bounded reading.
+Fix a layout and one bounded `U`-list. Along each reading arrow, take a level-`ν` hull
+containing the host image and the candidate. Lemma 6.5 gives a lifting placement in the
+hull, and the hull inclusion transports that lift back to the actual ambient. Both lifts
+use the same chart, and the arrows work for every bounded strip test with that `U`-list.
+A disagreement on such a test now gives a list of at most `bound84 P σ` parameters in
+`U_{H′}` by one-object testing.
+
+This is not yet a witness in `U` and `C`: for instance, a term using positions from both
+segments need not evaluate in either image. Bounding its support does not turn its value
+into an allowed parameter. The unchanged `infra_84_single` now exposes exactly the missing
+small designated witness; it is not certified by the host-witness theorem.
 
 ### Theorem 7.9 scope
 

@@ -367,7 +367,7 @@ def write_md(data):
         "status. The previous long-form narrative (statement audits, counterexamples, "
         "cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).",
         "",
-        f"**Updated:** {data['updated']}  ",
+        f"**Updated:** {data['updated']}\\",
         f"**`sorry` tokens in `AEC/`:** {data['sorryCount']} · "
         f"{c.get('open', 0)} open · {c.get('blocked', 0)} blocked · "
         f"{c.get('done', 0)} done + {c.get('provisional', 0)} provisional · "
@@ -429,8 +429,11 @@ def write_md(data):
                       key=sec_key)
     for sec in sections:
         group = [n for n in nodes if n.get("section") == sec]
-        L += [f"### Section {sec}", "",
-              "| Status | Node | Kind | Label | Blocked by |", "|---|---|---|---|---|"]
+        L += [f"### Section {sec}", ""]
+        if str(sec) == "8":
+            L += ["The [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope) "
+                  "distinguishes tests in the layout host from tests in the designated parts.", ""]
+        L += ["| Status | Node | Kind | Label | Blocked by |", "|---|---|---|---|---|"]
         for n in group:
             L.append(
                 f"| {n['status']} | `{n['id']}` | {n['kind']} | {n.get('label') or ''} | "
