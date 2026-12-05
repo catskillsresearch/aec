@@ -427,7 +427,6 @@
   ],
   "general_theorem_7_9": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

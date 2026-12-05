@@ -407,7 +407,9 @@ def write_md(data):
         L.append("_None._")
     L += ["", "## Paper results", "",
           "A done row certifies the Lean statement at the scope shown. In particular, "
-          "a Path A result does not prove the paper's claim for arbitrary working schemes.", ""]
+          "a Path A result does not prove the paper's claim for arbitrary working schemes. "
+          "See the [Theorem 7.9 scope note](HOLES-NOTES.md#theorem-79-scope) for the "
+          "scheme restriction and the mixed-level primeness retained.", ""]
     L += ["| Status | Node | Label | File | Blocked by |", "|---|---|---|---|---|"]
     for n in nodes:
         if n["kind"] == "goal":

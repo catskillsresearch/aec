@@ -27,7 +27,7 @@ recursion-closed levels, `oneVertexShape`). This file is the faithful port:
 * the *statements* `general_<name>` below are the single-scheme statements with `P.scheme` replaced by
   `W`, `oneVertexShape` by `S`, `P.eligible` by `W.eligible`, and the order presentation `P.E` by the
   template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`. Propositions
-  7.5 and 7.8 currently retain the Path-A restriction `W = C.P.scheme`;
+  7.5 and 7.8 and Theorem 7.9 retain the Path-A restriction `W = C.P.scheme`;
 * the *level-closure abstraction* `General.LevelClosure W` packages what the single proofs take from
   `recursionClosedLevels P σ` / `infra_615_closed P` / `infra_78_closedTail P`: for each infinite `σ` a
   tail of eligible levels closed at `σ`, decreasing in `σ`. `levelClosure_single` is the instance for
@@ -808,85 +808,90 @@ theorem general_proposition_7_8 {W : WorkingScheme K oneVertexShape} (hW : IsWor
   · intro hidx hp hθ hθμ
     exact infra_78_general P μ (hc hμ) X p θ hidx (hp.toSingle hc) hθ hθμ
 
-/-- **General-scheme port (`fid_67_general_package`).** **Theorem 7.9.** At sufficiently closed eligible levels, every finite-tuple type
-`p = tp(b/X)` has an all-dominated realization: there is `Y ≥ X` all-dominated over `X + b`
-realizing `p`. An all-dominated realization embeds over `X, b` into any actual ambient
-containing a realization of that type, with the mixed-level conventions of Proposition 7.5
-(the ambient `N` may sit at a larger eligible level `ν ≥ μ`).
-
-**Statement (restated, grokbot_01 Phase 3.1; cycle 68 audit):** over `SingleModelData`
-(the package on which Sections 6-7 are developed) instead of a bare `WorkingScheme`; `p` may be
-hosted at any level. Cycle 68 restored the paper's embedding (primeness) clause, which the Phase
-3.1 form had omitted. Cycle 95: the "More generally this holds for a bounded marginal satisfying
-Definition 7.7" form is the second conjunct (existence `infra_79_existence_general`, primeness
-`infra_79_primeness_same_level_bounded` / `infra_79_primeness_mixed_bounded`); Definition 7.7
-(`SatisfiesContinuityTied`) is the English hypothesis, and boundedness is `|p| < μ`.
-Split (`AEC/Section7/Theorem79.lean`): `infra_79_existence_statement` (open),
-`infra_79_primeness_same_level` (proved), `infra_79_primeness_mixed` (proved, cycle 69),
-`infra_79_assemble` (proved). The existence clause is split further
-(`AEC/Section7/Theorem79Existence.lean`, cycle 70): `infra_79_lift_isolate`,
-`infra_79_descent`, `infra_79_identify` and the assembly `infra_79_existence_of_parts` (proved);
-`infra_79_tail` (proved, cycle 71); `infra_79_retraction_pair` (proved, cycle 72,
-`AEC/Section7/RetractionPair.lean`). Sorry-free since cycle 72. -/
-theorem general_theorem_7_9 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+/-- **Theorem 7.9 (Path-A packaging).** On `W = Cl.P.scheme`, every finite marginal and
+every bounded marginal satisfying general Definition 7.7 has an all-dominated realization
+over its base at each level `μ ∈ Cl.tail`. Any such realization embeds over the base and
+the mark into any actual ambient at an eligible `ν ≥ μ`. The input host need not be at `μ`.
+The arbitrary-scheme version still needs the isolation, retraction-pair and primeness
+arguments; `Cl.P` alone does not identify a working scheme with its single-model scheme. -/
+theorem general_theorem_7_9 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (Cl : General.LevelClosure W T5) :
+    (Cl : General.LevelClosure W T5) (hPack : W = Cl.P.scheme) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
-        (p : TupleOver K S W (Tail.mem hT hμ) X),
+        (p : TupleOver K oneVertexShape W (Tail.mem hT hμ) X),
         (Finite p.idx →
         (∃ (Y : W.Object μ (Tail.mem hT hμ))
-          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ Y))
           (hf : W.permitted (X := X) (Y := Y) f)
-          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          (b : p.idx → Occurrence K oneVertexShape (W.asSystem _ Y)),
           AllDominated f hf p.idx b ∧
           SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)) ∧
         ∀ (Y : W.Object μ (Tail.mem hT hμ))
-          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ Y))
           (hf : W.permitted (X := X) (Y := Y) f)
-          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          (b : p.idx → Occurrence K oneVertexShape (W.asSystem _ Y)),
           AllDominated f hf p.idx b →
           SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
           ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
-            (g : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
+            (g : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem hν N))
             (hg : W.permitted (X := X) (Y := N) g)
-            (b' : p.idx → Occurrence K S (W.asSystem hν N)),
+            (b' : p.idx → Occurrence K oneVertexShape (W.asSystem hν N)),
             μ ≤ ν →
             SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ :
-              TupleOver K S W (Tail.mem hT hμ) X)
+              TupleOver K oneVertexShape W (Tail.mem hT hμ) X)
               (Equiv.refl p.idx) (Equiv.refl p.idx) →
-            ∃ h : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
+            ∃ h : SystemArrow K oneVertexShape (W.asSystem _ Y) (W.asSystem hν N),
               W.permitted (X := Y) (Y := N) h ∧
               SystemArrow.comp f h = g ∧
               ∀ i, h.mapOcc (b i) = b' i) ∧
         -- "More generally this holds for a bounded marginal satisfying Definition 7.7."
         (#p.idx < μ → General.SatisfiesContinuityTied Cl p →
         (∃ (Y : W.Object μ (Tail.mem hT hμ))
-          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ Y))
           (hf : W.permitted (X := X) (Y := Y) f)
-          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          (b : p.idx → Occurrence K oneVertexShape (W.asSystem _ Y)),
           AllDominated f hf p.idx b ∧
           SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)) ∧
         ∀ (Y : W.Object μ (Tail.mem hT hμ))
-          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ Y))
           (hf : W.permitted (X := X) (Y := Y) f)
-          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
+          (b : p.idx → Occurrence K oneVertexShape (W.asSystem _ Y)),
           AllDominated f hf p.idx b →
           SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
           ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
-            (g : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
+            (g : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem hν N))
             (hg : W.permitted (X := X) (Y := N) g)
-            (b' : p.idx → Occurrence K S (W.asSystem hν N)),
+            (b' : p.idx → Occurrence K oneVertexShape (W.asSystem hν N)),
             μ ≤ ν →
             SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ :
-              TupleOver K S W (Tail.mem hT hμ) X)
+              TupleOver K oneVertexShape W (Tail.mem hT hμ) X)
               (Equiv.refl p.idx) (Equiv.refl p.idx) →
-            ∃ h : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
+            ∃ h : SystemArrow K oneVertexShape (W.asSystem _ Y) (W.asSystem hν N),
               W.permitted (X := Y) (Y := N) h ∧
               SystemArrow.comp f h = g ∧
               ∀ i, h.mapOcc (b i) = b' i) := by
-  sorry
+  rcases Cl with ⟨P, hunb⟩
+  change W = P.scheme at hPack
+  subst W
+  have hc := General.closureTail_subset_closedTail (P := P) hT5.1
+  refine ⟨General.closureTail P T5, ⟨fun _ h => hT5.1 h.1, hunb⟩, fun _ h => h.1, ?_⟩
+  intro μ hμ X p
+  have h78 := hc hμ
+  -- The recursion clause of 7.8 already gives 6.15 closure on this very tail.
+  have h79 : μ ∈ infra_78_closedTail P ∩ infra_615_closed P :=
+    ⟨h78, h78.1, fun σ hσ hσμ => (h78.2.1 σ hσ hσμ).1.2⟩
+  refine ⟨fun hfin => ⟨infra_79_existence_at P ⟨infra_79_tail P, infra_79_retraction_pair P⟩
+    h79 X p hfin, ?_⟩, fun hidx hp => ⟨infra_79_existence_general P h79 X p hidx (hp.toSingle hc), ?_⟩⟩
+  all_goals
+    intro Y f hf b hAll hpg ν hν N g hg b' _hμν hN
+    have hidx : #p.idx < μ := by
+      first | assumption | exact (lt_aleph0_of_finite p.idx).trans (P.aleph0_lt h78.1)
+    obtain ⟨h, hh, hcomp, hb⟩ := infra_79_primeness_mixed_bounded P h78.1 X p
+      (max #p.idx ℵ₀) (le_max_right ..) (max_lt hidx (P.aleph0_lt h78.1)) (le_max_left ..)
+      Y f hf b hAll hpg ν hν N g hg b' hN
+    exact ⟨h, hh, hcomp, fun i => Sigma.ext (Subsingleton.elim _ _) (heq_of_eq (hb i))⟩
 
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.11** (tied, restated cycle 73). Suppose `(M_i)_{i ≤ δ}` is an all-dominated-increment
 chain over `A` for finite tuples `(b_i)_{i < δ}` (`TiedListWitnessingChain`, Definition 7.10 with

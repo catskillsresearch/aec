@@ -1809,3 +1809,16 @@ coherence of the stage maps away from them. This is a missing implication, not a
 counterexample. The paper instead uses local candidate realizations and compact placement;
 the uniform witness in the two designated parts remains `infra_84_joint_tests_single`.
 
+### Theorem 7.9 scope
+
+`general_theorem_7_9` proves [Theorem 7.9](AEC/Section7/Theorem_7.9.md) only for
+`oneVertexShape` and `W = Cl.P.scheme`, matching Proposition 7.8. The conclusion is an
+all-dominated realization over `X + b`, not merely a tied-free lift. Both finite marks and
+bounded marks satisfying general Definition 7.7 use the same tail `Cl.tail ⊆ T5`: its
+7.8 recursion bounds already give the 6.15 closure needed for existence. The bounded
+case retains the original continuity witness via `SatisfiesContinuityTied.toSingle`.
+There is no input host-level restriction. Every all-dominated realization embeds over `X`
+and the marked occurrences into any realizing ambient at an eligible `ν ≥ μ`.
+The arbitrary-scheme isolation, retraction-pair and primeness arguments remain unported;
+the Path A proof is not evidence that the paper's broader claim is false.
+
