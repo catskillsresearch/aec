@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T00:41:50Z  
-**`sorry` tokens in `AEC/`:** 58 · 7 open · 60 blocked · 954 done + 0 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T00:44:30Z  
+**`sorry` tokens in `AEC/`:** 57 · 7 open · 57 blocked · 957 done + 0 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,16 +18,18 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_54_directed_union` | open | done |
-| `general_54_padded_object` | blocked | open |
+| `general_54_padded_natural` | blocked | done |
+| `general_54_padded_object` | open | done |
+| `general_corollary_6_16` | blocked | open |
+| `general_presentationData_F` | blocked | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
-| `general_54_padded_object` | goal | Lemma 5.4 padded F(I) is an object | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
+| `general_corollary_6_16` | goal | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -78,8 +80,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `general_54_directed_union` | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_padded_arrow` | Lemma 5.4 arrows between padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
-| blocked | `general_54_padded_natural` | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` | `general_54_padded_object` |
-| open | `general_54_padded_object` | Lemma 5.4 padded F(I) is an object | `AEC/Section7/GeneralPresentationF.lean` |  |
+| done | `general_54_padded_natural` | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
+| done | `general_54_padded_object` | Lemma 5.4 padded F(I) is an object | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_wellOrdered_directed` | Lemma 5.4 well-ordered subsets directed | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_615_move_tests` | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section7/General615.lean` |  |
 | done | `general_615_realize_in_substrip` | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `AEC/Section7/General615.lean` |  |
@@ -100,7 +102,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_66_amalgamation` | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section7/General615.lean` |  |
 | done | `general_66_necessity` | Theorem 6.6, types: identification implies agreement (2643) | `AEC/Section7/General615.lean` |  |
 | open | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
-| blocked | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` | `general_presentationData_F` |
+| open | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` | `general_corollary_6_16` |
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | done | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` |  |
@@ -110,7 +112,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` | `general_54_padded_natural`, `general_54_padded_object` |
+| done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_2` |
@@ -706,8 +708,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
 | done | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) |  |
 | done | `general_54_padded_arrow` | goal | Lemma 5.4 arrows between padded orders |  |
-| blocked | `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders | `general_54_padded_object` |
-| open | `general_54_padded_object` | goal | Lemma 5.4 padded F(I) is an object |  |
+| done | `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders |  |
+| done | `general_54_padded_object` | goal | Lemma 5.4 padded F(I) is an object |  |
 | done | `general_54_wellOrdered_directed` | goal | Lemma 5.4 well-ordered subsets directed |  |
 | done | `general_615_move_tests` | goal | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) |  |
 | done | `general_615_realize_in_substrip` | goal | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) |  |
@@ -728,7 +730,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_66_amalgamation` | goal | Theorem 6.6, amalgamation clause for a scheme (2643) |  |
 | done | `general_66_necessity` | goal | Theorem 6.6, types: identification implies agreement (2643) |  |
 | open | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) |  |
-| blocked | `general_corollary_6_16` | goal | general Cor 6.16 | `general_presentationData_F` |
+| open | `general_corollary_6_16` | goal | general Cor 6.16 |  |
 | blocked | `general_lemma_6_17` | goal | general Lemma 6.17 | `general_corollary_6_16` |
 | done | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
 | done | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement |  |
@@ -738,7 +740,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
 | blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
 | done | `general_levelClosure` | goal | general level closure |  |
-| blocked | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) | `general_54_padded_natural`, `general_54_padded_object` |
+| done | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
 | done | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) |  |
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
 | blocked | `general_proposition_7_3` | goal | general Prop 7.3 | `general_lemma_7_2` |

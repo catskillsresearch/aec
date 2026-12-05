@@ -219,13 +219,11 @@
   ],
   "general_54_padded_natural": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "general_54_padded_object": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -388,7 +386,6 @@
   ],
   "general_presentationData_F": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4921,5 +4918,5 @@
   "tpB_coherent_colors_formula2_demand": "theorem",
   "infra_615_scheme_arrow_glue": "theorem"
  },
- "updated": "2026-12-05T00:41:50Z"
+ "updated": "2026-12-05T00:44:30Z"
 }

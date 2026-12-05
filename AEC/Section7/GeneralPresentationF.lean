@@ -455,6 +455,59 @@ structure PaddedPresentation {W : WorkingScheme K S} (P : TermPresentationData W
       ∀ (J : Set I) [WellFoundedLT ↥J] [Nonempty ↥J] (hJ : #J = μ),
         SystemArrow.comp (sub J hJ) toU = toZ J hJ
 
+section PaddedPieces
+
+private abbrev Piece (I : Type u) [LinearOrder I] :=
+  {J : Set I // #J = #I ∧ WellFoundedLT ↥J}
+
+variable {I : Type u} [LinearOrder I]
+
+local instance (J : Piece I) : WellFoundedLT ↥J.1 := J.2.2
+
+local instance [Nonempty I] (J : Piece I) : Nonempty ↥J.1 :=
+  mk_ne_zero_iff.mp (by rw [J.2.1]; exact mk_ne_zero I)
+
+private theorem piece_contains [IsPadded I] (s : Finset I) : ∃ J : Piece I, (s : Set I) ⊆ J.1 := by
+  obtain ⟨J, hc, hw⟩ := IsPadded.padded (I := I)
+  obtain ⟨T, ht, hw', hs⟩ :=
+    (general_54_wellOrdered_directed s s.finite_toSet J J ⟨hc, hw⟩ ⟨hc, hw⟩).1
+  exact ⟨⟨T, ht, hw'⟩, hs⟩
+
+local instance [IsPadded I] : Nonempty (Piece I) := ⟨(piece_contains (∅ : Finset I)).choose⟩
+
+local instance [IsPadded I] : IsDirectedOrder (Piece I) where
+  directed J J' := by
+    obtain ⟨hc, hw⟩ := (general_54_wellOrdered_directed ∅ Set.finite_empty J.1 J'.1
+      ⟨J.2.1, J.2.2⟩ ⟨J'.2.1, J'.2.2⟩).2
+    exact ⟨⟨_, hc, hw⟩, Set.subset_union_left, Set.subset_union_right⟩
+
+/-- It suffices to take one full-sized piece for each finite support. Its charts jointly
+cover the template, even though the family of *all* full-sized pieces may be much larger. -/
+private theorem piece_cover [Nonempty I] {W : WorkingScheme K S} (P : TermPresentationData W)
+    (piece : Finset I → Piece I) (hs : ∀ s : Finset I, (s : Set I) ⊆ (piece s).1) (v : S.Vertex)
+    (x : ((W.template.present I).obj v).carrier) :
+    ∃ s y, (W.template.onOrder (OrderEmbedding.subtype (· ∈ (piece s).1))).onVertex v y = x := by
+  classical
+  obtain ⟨t, rfl⟩ := P.fs.realize_surjective v x
+  let s := Finset.univ.image t.pos
+  let t' : SupportTerm (P.fs.Lab v) (P.fs.arity v) ↥(piece s).1 :=
+    ⟨t.label, fun a => ⟨t.pos a, hs s (Finset.mem_image_of_mem _ (Finset.mem_univ a))⟩,
+      fun _ _ h => t.increasing h⟩
+  refine ⟨s, P.fs.realize v t', ?_⟩
+  rw [P.fs.realize_map]
+  rfl
+
+/-- Two jointly covering cocones of embeddings identify their vertices by a unique chart
+comparison; on a component it just takes one canonical embedding to the other. -/
+private theorem compare_piece_limits {τ : Tau.{u}} (D : DirectedSystem τ) (A B : DirectLimit D) :
+    ∃ e : A.obj.carrier ≃[τ] B.obj.carrier, ∀ i x, e (A.canon i x) = B.canon i x := by
+  let a := directLimitEquivAlgebraic D A
+  let b := directLimitEquivAlgebraic D B
+  refine ⟨b.comp a.symm, fun i x => ?_⟩
+  change b (a.symm (A.canon i x)) = _
+  rw [← directLimitEquivAlgebraic_canon D A i x]
+  exact (congrArg b (a.symm_apply_apply _)).trans (directLimitEquivAlgebraic_canon D B i x)
+
 /-- **Padded presentations are objects (`general_54_padded_object`).** Lemma 5.4 (aec.tex 2152): "Consequently F (I)
 is an object whenever I has eligible cardinality µ and contains a well-ordered subset of cardinality µ." Proof (2160):
 "The finite-support description of the template identifies ⋃ F (I) = ⋃_{J∈J} F (J). The union has cardinality µ,
@@ -462,7 +515,104 @@ and the directed assertion applies." -/
 theorem general_54_padded_object (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (P : TermPresentationData W) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
     [Nonempty I] [IsPadded I] (hI : #I = μ) : Nonempty (PaddedPresentation P hμ I hI) := by
-  sorry
+  classical
+  let card (J : Piece I) : #J.1 = μ := J.2.1.trans hI
+  let obj (J : Piece I) := P.pres hμ ↥J.1 (card J)
+  let chart (J : Piece I) := P.e hμ ↥J.1 (card J)
+  let ins (J : Piece I) := W.template.onOrder (OrderEmbedding.subtype (· ∈ J.1))
+  have arrows (i j : Piece I) (h : i ≤ j) :=
+    P.arrow hμ hμ ↥i.1 ↥j.1 (card i) (card j) (setInclusionOrderEmbed h)
+  choose arr perm spec using arrows
+  let D : UnionDiagram W hμ (Piece I) :=
+    { obj := obj
+      map := fun {i j} h => arr i j h
+      perm := fun {i j} h => perm i j h
+      id_map := fun i => by
+        apply SystemArrow.ext
+        intro v
+        ext y
+        obtain ⟨x, rfl⟩ := (chart i v).surjective y
+        rw [spec]
+        exact congrArg (chart i v) (W.template.onOrder_id v x)
+      comp_map := fun {i j k} h h' => by
+        apply SystemArrow.ext
+        intro v
+        ext y
+        obtain ⟨x, rfl⟩ := (chart i v).surjective y
+        change (arr j k h').onVertex v ((arr i j h).onVertex v _) = _
+        rw [spec, spec, spec, ← W.template.onOrder_comp]
+        rfl }
+  -- The charts into `F(I)` form a cocone; the finite-support subfamily bounds its cardinal.
+  let tag (i : Piece I) (v : S.Vertex) := ((ins i).onVertex v).comp (chart i v).symm.toEmbedding
+  have tag_chart (i : Piece I) v x : tag i v (chart i v x) = (ins i).onVertex v x :=
+    congrArg ((ins i).onVertex v) ((chart i v).symm_apply_apply x)
+  have compat {i j : Piece I} (h : i ≤ j) v x : tag j v ((D.map h).onVertex v x) = tag i v x := by
+    obtain ⟨y, rfl⟩ := (chart i v).surjective x
+    change tag j v ((arr i j h).onVertex v _) = _
+    rw [spec, tag_chart, tag_chart]
+    exact (W.template.onOrder_comp (setInclusionOrderEmbed h)
+      (OrderEmbedding.subtype (· ∈ j.1)) v y).symm
+  choose piece hs using piece_contains (I := I)
+  have joint v (x : ((W.template.present I).obj v).carrier) : ∃ s y, tag (piece s) v y = x := by
+    obtain ⟨s, y, rfl⟩ := piece_cover P piece hs v x
+    exact ⟨s, chart _ v y, tag_chart _ _ _⟩
+  have hμinf := W.eligible_infinite μ hμ
+  haveI : Infinite I := aleph0_le_mk_iff.mp (hI ▸ hμinf)
+  let T : UnionTags D :=
+    { carrier := fun v => ((W.template.present I).obj v).carrier
+      tag := fun i v => (tag i v).toEmbedding
+      comm := compat
+      small := fun v => by
+        let f (z : Σ s, UnionElt (obj (piece s)) v) := tag (piece z.1) v z.2
+        refine (mk_le_of_surjective (f := f) (fun x => ?_)).trans ?_
+        · obtain ⟨s, y, hy⟩ := joint v x
+          exact ⟨⟨s, y⟩, hy⟩
+        · rw [mk_sigma]
+          simp_rw [show ∀ s, #(UnionElt (obj (piece s)) v) = μ from
+            fun s => W.vertex_card hμ (obj (piece s)) v]
+          rw [sum_const', mk_finset_of_infinite, hI, mul_eq_self hμinf] }
+  obtain ⟨U, incl, hp, hc, hj, hf⟩ := general_54_directed_union W hW hμ (Piece I) obj
+    (fun _ _ h => D.map h) (fun _ _ h => D.perm h) D.id_map (fun _ _ _ h h' => D.comp_map h h')
+    (T.cover D)
+  let A (v : S.Vertex) : DirectLimit (D.vertex v) :=
+    { obj := (W.template.present I).obj v
+      canon := fun i => tag i v
+      compat := fun h => by ext x; exact compat h v x
+      joint := fun x => by obtain ⟨s, y, hy⟩ := joint v x; exact ⟨piece s, y, hy⟩ }
+  let B (v : S.Vertex) : DirectLimit (D.vertex v) :=
+    { obj := (W.asSystem hμ U).obj v
+      canon := fun i => (incl i).onVertex v
+      compat := fun {i j} h => congrArg (fun a => a.onVertex v) (hc i j h)
+      joint := hj v }
+  choose e he using fun v => compare_piece_limits (D.vertex v) (A v) (B v)
+  have glued (i : Piece I) v x : e v ((ins i).onVertex v x) = (incl i).onVertex v (chart i v x) := by
+    rw [← tag_chart]
+    exact he v i _
+  let idx (J : Set I) [WellFoundedLT ↥J] (hJ : #J = μ) : Piece I := ⟨J, hJ.trans hI.symm, ‹_›⟩
+  refine ⟨⟨U, e, ?_, fun J _ _ hJ => incl (idx J hJ), fun J _ _ hJ => hp (idx J hJ),
+    fun J _ _ hJ v x => (glued (idx J hJ) v x).symm, ?_⟩⟩
+  · intro v w h x
+    obtain ⟨s, y, rfl⟩ := piece_cover P piece hs v x
+    let i := piece s
+    change (W.asSystem hμ U).edge h (e v ((ins i).onVertex v y)) =
+      e w ((W.template.present I).edge h ((ins i).onVertex v y))
+    have h₁ := DFunLike.congr_fun ((ins i).comm h) y
+    have h₂ := DFunLike.congr_fun ((incl i).comm h) (chart i v y)
+    simp only [Language.Embedding.comp_apply] at h₁ h₂
+    rw [glued, ← h₁, glued, ← h₂, P.e_edge]
+  · intro ν hν Z toZ hperm hcomm hμν
+    obtain ⟨g, hg, fac⟩ := hf hν Z (fun i => toZ i.1 (card i))
+      (fun i => hperm i.1 (card i)) (fun i j h => by
+        apply SystemArrow.ext
+        intro v
+        ext y
+        obtain ⟨x, rfl⟩ := (chart i v).surjective y
+        change (toZ j.1 (card j)).onVertex v ((arr i j h).onVertex v _) = _
+        rw [spec]
+        exact (hcomm i.1 j.1 (card i) (card j) h v x).symm) hμν
+    exact ⟨g, hg, fun J _ _ hJ => fac (idx J hJ)⟩
+
+end PaddedPieces
 
 /-- **Arrows between padded orders (`general_54_padded_arrow`).** Lemma 5.4 (aec.tex 2152): "Order embeddings
 between padded orders induce arrows, also between different eligible levels." Proof (2162): "For an order embedding
