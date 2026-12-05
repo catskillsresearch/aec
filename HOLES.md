@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T00:58:30Z  
-**`sorry` tokens in `AEC/`:** 54 · 7 open · 54 blocked · 960 done + 0 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T01:01:06Z  
+**`sorry` tokens in `AEC/`:** 53 · 7 open · 53 blocked · 961 done + 0 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_lemma_7_2` | open | done |
-| `general_proposition_7_3` | blocked | open |
+| `general_proposition_7_3` | open | done |
+| `general_proposition_7_5` | blocked | open |
 
 ## Open now
 
@@ -27,7 +27,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
-| `general_proposition_7_3` | goal | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
+| `general_proposition_7_5` | goal | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -113,9 +113,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
-| open | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_3` |
-| blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_proposition_7_3` |
+| done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
+| open | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` |  |
+| blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6` |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section7/General615.lean` | `general_66_sufficiency` |
@@ -316,7 +316,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_6`, `general_proposition_7_3`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
+| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_6`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -741,9 +741,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
 | done | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) |  |
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
-| open | `general_proposition_7_3` | goal | general Prop 7.3 |  |
-| blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_proposition_7_3` |
-| blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6`, `general_proposition_7_3` |
+| done | `general_proposition_7_3` | goal | general Prop 7.3 |  |
+| open | `general_proposition_7_5` | goal | general Prop 7.5 |  |
+| blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6` |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
 | done | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |
 | blocked | `general_theorem_6_6` | goal | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `general_66_sufficiency` |

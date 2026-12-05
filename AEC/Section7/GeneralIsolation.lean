@@ -316,4 +316,58 @@ theorem isolation_restrict (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ
   exact isolation_trans hW hap (p := q.restrict f hf) (r := r.restrict f hf)
     hq hp hr (SameGaloisType.symm hpe) hpr
 
+/-- A tuple coming from the base is isolated by its own list of base coordinates. -/
+theorem isolation_of_base_values {A H : W.Object μ hμ} {i : Arr A H}
+    (hi : W.permitted A H i) {α uIdx cIdx : Type u}
+    (xs : α → Occurrence K S (W.asSystem hμ H)) (e : α ≃ uIdx ⊕ cIdx)
+    (Z : α → Occurrence K S (W.asSystem hμ A)) (hZ : ∀ a, xs a = i.mapOcc (Z a))
+    (hα : #α < μ) : IsIsolatingFragment (asTuple i hi xs) e Z := by
+  refine ⟨hα, ?_⟩
+  rintro ⟨ν, _, H', j, hj, γ, ys⟩ d hν hm hd
+  dsimp at hν; subst ν
+  have hb : #((uIdx ⊕ cIdx) ⊕ α) < μ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt (W.eligible_infinite _ hμ) ((mk_congr e).symm.trans_lt hα) hα
+  obtain ⟨φ, -, hφ⟩ := (W.diagram_iso H H' _ _ hb).1 hd
+  have hys (k : uIdx ⊕ cIdx) : ys (d.symm k) = j.mapOcc (Z (e.symm k)) := by
+    have h₁ : ys (d.symm k) = φ.mapOcc (xs (e.symm k)) := hφ (.inl k)
+    exact h₁.trans ((congrArg φ.mapOcc (hZ _)).trans (hφ (.inr (e.symm k))).symm)
+  -- The marginal witness already supplies a common host over the entire base.
+  obtain ⟨ρ, hρ, D, l, r, hl, hr, hc, -⟩ := hm
+  have heq : i.comp l = j.comp r := SystemArrow.ext hc
+  refine ⟨ρ, hρ, D, l, r, hl, hr, hc, fun k => ?_⟩
+  change l.mapOcc (xs (e.symm k)) = r.mapOcc (ys (d.symm k))
+  rw [hZ, hys]
+  exact congrArg (fun f => f.mapOcc (Z (e.symm k))) heq
+
+/-- If the extension of a tuple to its own host is tied free, its values already lie in
+the base. Move the tuple itself as a query along an isomorphism matching the approximation
+rows. The answer in the host has identical tuple and parameter halves. -/
+theorem base_values_of_tied_realization {A H : W.Object μ hμ} {i : Arr A H}
+    (hi : W.permitted A H i) {α : Type u} (xs : α → Occurrence K S (W.asSystem hμ H))
+    (hid : W.permitted H H (SystemArrow.refl _)) (R : ApproximateRetraction K S W hμ A H i)
+    {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : Order.succ σ < μ) (hα : #α ≤ σ)
+    (ht : IsTiedFree i (asTuple i hi xs) (asTuple (SystemArrow.refl _) hid xs) (Equiv.refl α)) :
+    ∃ Z : α → Occurrence K S (W.asSystem hμ A), ∀ a, xs a = i.mapOcc (Z a) := by
+  classical
+  have hαμ := hα.trans_lt ((Order.lt_succ σ).trans hσμ)
+  have hb : #(α ⊕ α) < μ := by
+    simpa only [mk_sum, lift_id] using add_lt_of_lt (W.eligible_infinite _ hμ) hαμ hαμ
+  obtain ⟨seq, hτ, hlong⟩ := retractionSequence hi xs R hσ hσμ hαμ
+  let rows (t : seq.κIndex × α) := seq.family t.1 t.2
+  have hd := W.diagram_preserved A H i hi rows seq.concat_bounded seq.concat_bounded
+  obtain ⟨φ, hφ, hrows⟩ := (W.diagram_iso A H _ _ seq.concat_bounded).1 hd
+  choose pre hpre using fun a => (W.isStructIso_bijective A H φ hφ (xs a).1).surjective (xs a).2
+  let Z (a : α) : Occurrence K S (W.asSystem hμ A) := ⟨(xs a).1, pre a⟩
+  have hmove : infra_73_isMove i seq xs Z := by
+    intro k
+    apply (W.diagram_iso A H _ _ hb).2
+    refine ⟨φ, hφ, ?_⟩
+    rintro (a | a)
+    · exact hrows (k, a)
+    · exact congrArg (Sigma.mk (xs a).1) (hpre a).symm
+  have hdiag := ht seq xs Z hlong (hτ ▸ hα) hαμ hmove
+  obtain ⟨ψ, -, hψ⟩ := (W.diagram_iso H H _ _ hb).1 hdiag
+  exact ⟨Z, fun a => ψ.mapOcc_injective ((hψ (.inl a)).symm.trans (hψ (.inr a)))⟩
+
 end AEC.General

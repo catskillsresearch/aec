@@ -548,14 +548,10 @@ either `q` is isolated relative to `u` by a fragment of size at most `h(σ)`, or
 same-level extension of `q` whose `u`-marginal is an untied free lift and whose joint fails
 tied freeness (`¬ IsTiedFree`).
 
-Every extension is already an untied `IsFreeLift` (`infra_73_ext_isFreeLift`), so English
-“≠ free lift” is the tied clause (`infra_73_alt2`). `isolation ⇒ IsTiedFree` is proved for a
-tied-free `u`-marginal (`infra_73_tied_of_isolated`); uniform shrink to size `h(σ)`
-(`infra_73_uniform_of_isolated`) still needs the alt-2 extension to have tied-free marginal
-(`infra_73_alt2_tied_marginal`). That extension is built from the English block restriction
-in `AltTwoTied.lean` (`infra_73_alt2_tied`), and the uniform form
-`proposition_7_3_uniform_of_block` is proved there from `Infra73BlockRestriction`
-(open board tip `infra_73_block_restriction`). -/
+Here the marginal need only be an untied `IsFreeLift`, so one may take the extension
+to the tuple's own host. If this extension is tied free, the tuple already lies in the
+base and its coordinates isolate it, giving `h(σ) = σ`. This does not assert the stronger
+dichotomy with a tied-free marginal proved for single models by block restriction. -/
 theorem general_proposition_7_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
@@ -579,7 +575,26 @@ theorem general_proposition_7_3 {K : AbstractElementaryClass.{u}} {S : SystemSha
           IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
             (Equiv.refl uIdx) ∧
           ¬ General.IsTiedFree f q qB eB) := by
-  sorry
+  obtain ⟨T, hT, hsub, hlevel⟩ :=
+    retAmalgamationTail W hW _ (hT5.tail (Order.succ (Order.succ σ)))
+  refine ⟨id, T, hT, fun _ h => (hsub h).1, ?_⟩
+  rintro μ hμ A ⟨ν, _, H, i, hi, α, xs⟩ uIdx cIdx e hν hα hlen
+  dsimp at hν; subst ν
+  have hσμ := (Order.lt_succ (Order.succ σ)).trans_le (hsub hμ).2
+  have hret := (hlevel μ hμ).2 A
+  have hid := W.structural_iso H H _ (W.isStructIso_refl H)
+  let q := asTuple i hi xs
+  let r := asTuple (SystemArrow.refl _) hid xs
+  by_cases ht : General.IsTiedFree i q r (Equiv.refl α)
+  · obtain ⟨R⟩ := hret H i hi
+    obtain ⟨Z, hZ⟩ := General.base_values_of_tied_realization hi xs hid R hσ hσμ hα ht
+    exact Or.inl ⟨α, Z, hα, General.isolation_of_base_values hi xs e Z hZ hlen⟩
+  · have hm : #uIdx < μ :=
+      (mk_le_of_injective (f := fun a : uIdx => e.symm (.inl a))
+        (fun _ _ h => Sum.inl_injective (e.symm.injective h))).trans_lt hlen
+    exact Or.inr ⟨H, i, hi, r, Equiv.refl α, SameGaloisType.refl q,
+      General.isolation_free hW i hi (p := q.marginal e) (q := r.marginal e) (Equiv.refl uIdx) rfl rfl
+        (SameGaloisType.refl (q.marginal e)) hret hσ hσμ hm, ht⟩
 
 /-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.5.** English: "Let Y be all-dominated over X + b at a sufficiently closed
 eligible level µ. 1. If an extension N of X contains a tuple b' of the same type over X, there is
