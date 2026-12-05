@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T01:19:05Z  
-**`sorry` tokens in `AEC/`:** 57 · 8 open · 56 blocked · 962 done + 0 provisional · 0 retired · 1026 nodes.
+**Updated:** 2026-12-05T01:25:32Z  
+**`sorry` tokens in `AEC/`:** 57 · 7 open · 56 blocked · 963 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -26,7 +26,6 @@ _None._
 | `general_75_closed_tail` | goal | Prop 7.5 closed eligible tail (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | `general_75_place` | goal | Prop 7.5 place/saturation step (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | `general_75_product_free` | goal | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
-| `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -169,7 +168,7 @@ _None._
 | done | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
-| blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_mixed_reflection`, `infra_8_general_calculus` |
+| blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_8_general_calculus` |
 | blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_8_general_calculus`, `lemma_8_2` |
 | blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
 | blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
@@ -795,7 +794,7 @@ _None._
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
-| open | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
+| done | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
 | done | `infra_82_orbit_base_auto_single` | infra | Lemma 8.2(4) for P.scheme: the base automorphism |  |
 | done | `infra_82_orbit_criterion_single` | infra | Lemma 8.2(4) reduction for P.scheme: base automorphism criterion |  |
 | done | `infra_82_orbit_diagram_cross_single` | infra | Lemma 8.2(5) for P.scheme: diagram transport between two pairs |  |
@@ -1243,7 +1242,7 @@ _None._
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
 | blocked | `infra_8_general_calculus` | infra | Sections 6-7 calculus/isolation for a general working scheme | `fid_67_general_package` |
-| blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_82_mixed_reflection`, `infra_8_general_calculus` |
+| blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_8_general_calculus` |
 | blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_8_general_calculus`, `lemma_8_2` |
 | blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
 | blocked | `lemma_8_5` | goal | Lem 8.5 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |

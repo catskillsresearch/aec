@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T01:19:05Z",
+ "updated": "2026-12-05T01:25:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
- "doneCount": 962,
+ "doneCount": 963,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 56,
   "provisional": 0,
-  "done": 962,
+  "done": 963,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 4,
+  "open": 3,
   "blocked": 9,
   "provisional": 0,
-  "done": 824,
+  "done": 825,
   "retired": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 3,
    "T4": 3,
    "T5": 1
@@ -13431,7 +13431,7 @@
    "label": "Lemma 8.2(5) mixed-level preservation/reflection",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Clause (5) of the restated lemma_8_2: PairOrbitEq between two pairs at a common small level iff between their images at a common larger level. For W := P.scheme the larger-level comparison has both hosts large: the both_off obstruction. Tracked separately per ruling. | Nov 19 assessment: the paper's proof (8.2 text l.34) uses only package clauses (large pair iso, mixed IsSaturated, small-level homogeneity), not Sections 6-7 nor both_off; restate with W's DiagramEq and prove generically. Recommended next independent tip.",
    "path": "main",
@@ -13439,7 +13439,7 @@
    "paperGoal": false,
    "paper": "Lemma 8.2(5) mixed-level preservation/reflection",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -26958,7 +26958,6 @@
     "theorem_7_13"
    ],
    "blockers": [
-    "infra_82_mixed_reflection",
     "infra_8_general_calculus"
    ],
    "axioms": [

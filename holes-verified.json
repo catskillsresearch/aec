@@ -372,6 +372,7 @@
   "infra_82_comparison_preservation_single",
   "infra_82_comparison_reflection_single",
   "infra_82_comparison_single",
+  "infra_82_mixed_reflection",
   "infra_82_diag_eq_transfer",
   "infra_82_diagram_iso_cross",
   "infra_82_iso_any",

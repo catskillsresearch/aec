@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section8.PairIsoSingle
-public import AEC.Section8.Results
+public import AEC.Section8.MarkedPair
 
 @[expose] public section
 

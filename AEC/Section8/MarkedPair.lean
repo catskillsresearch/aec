@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.StationaryPrescription
 public import AEC.Section7.AllDominated
+public import AEC.Section5.NamedWorkingScheme
 
 @[expose] public section
 
@@ -46,6 +47,31 @@ structure MarkedArrow (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
   preserves_mark : ∀ i,
     (⟨(M.b i).1, onY.onVertex (M.b i).1 (M.b i).2⟩ :
       Occurrence K S (W.asSystem N.hμ N.Y)) = N.b (markMap i)
+
+/-- The joint tuple `(t, b)` of a bounded tuple `t` of `N.Y` with the mark, viewed over `M.X`
+along `e : M.X → N.X` (the mark indexed through `σ : M.bIdx ≃ N.bIdx`). -/
+def markedJointOver {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (M N : MarkedPair K S W P)
+    (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
+    (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx) {ι : Type u}
+    (t : ι → Occurrence K S (W.asSystem N.hμ N.Y)) : TupleOver K S W M.hμ M.X :=
+  ⟨N.μ, N.hμ, N.Y, SystemArrow.comp e N.incl, W.comp e N.incl he N.incl_arrow, ι ⊕ M.bIdx,
+    Sum.elim t (fun j => N.b (σ j))⟩
+
+/-- Bounded pair tuples `t` of `M` and `t′` of `N` are in the same pair orbit (comparison of
+pair tuples) with the marks matched along `σ`: some isomorphism of marked pairs (vertexwise
+bijective marked arrow) taking the mark to the mark along `σ` takes `t` to `t′`. English (Lemma 8.2
+proof and §8.1): pair orbits are "pair isomorphism orbits"; an isomorphism of pairs takes the mark
+to the mark as a tuple, so for `M = N` the matching is `σ = refl` (cycle 95; previously the mark
+matching was unconstrained). -/
+def PairOrbitEq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (M N : MarkedPair K S W P)
+    (σ : M.bIdx ≃ N.bIdx)
+    {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y))
+    (t' : ι → Occurrence K S (W.asSystem N.hμ N.Y)) : Prop :=
+  ∃ arr : MarkedArrow K S W P M N, arr.markMap = σ ∧
+    (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
+    (∀ v, Function.Bijective (arr.onY.onVertex v)) ∧ ∀ i, arr.onY.mapOcc (t i) = t' i
 
 end
 end AEC

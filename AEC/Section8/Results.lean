@@ -5,6 +5,8 @@ public import AEC.Section8.MarkedPair
 public import AEC.Section5.Results
 public import AEC.Section5.TermTemplate
 public import AEC.Section6.Results
+public import AEC.Section5.SingleModelScheme
+public import AEC.Section8.ReflectSingle
 
 @[expose] public section
 
@@ -39,31 +41,6 @@ def Section8Arrows {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (X : W.Object μ hμ) (Y : W.Object ν hν)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
     W.permitted (X := X) (Y := Y) f ↔ ∀ v, K.Strong (f.onVertex v)
-
-/-- The joint tuple `(t, b)` of a bounded tuple `t` of `N.Y` with the mark, viewed over `M.X`
-along `e : M.X → N.X` (the mark indexed through `σ : M.bIdx ≃ N.bIdx`). -/
-def markedJointOver {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (M N : MarkedPair K S W P)
-    (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
-    (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx) {ι : Type u}
-    (t : ι → Occurrence K S (W.asSystem N.hμ N.Y)) : TupleOver K S W M.hμ M.X :=
-  ⟨N.μ, N.hμ, N.Y, SystemArrow.comp e N.incl, W.comp e N.incl he N.incl_arrow, ι ⊕ M.bIdx,
-    Sum.elim t (fun j => N.b (σ j))⟩
-
-/-- Bounded pair tuples `t` of `M` and `t′` of `N` are in the same pair orbit (comparison of
-pair tuples) with the marks matched along `σ`: some isomorphism of marked pairs (vertexwise
-bijective marked arrow) taking the mark to the mark along `σ` takes `t` to `t′`. English (Lemma 8.2
-proof and §8.1): pair orbits are "pair isomorphism orbits"; an isomorphism of pairs takes the mark
-to the mark as a tuple, so for `M = N` the matching is `σ = refl` (cycle 95; previously the mark
-matching was unconstrained). -/
-def PairOrbitEq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (M N : MarkedPair K S W P)
-    (σ : M.bIdx ≃ N.bIdx)
-    {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y))
-    (t' : ι → Occurrence K S (W.asSystem N.hμ N.Y)) : Prop :=
-  ∃ arr : MarkedArrow K S W P M N, arr.markMap = σ ∧
-    (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
-    (∀ v, Function.Bijective (arr.onY.onVertex v)) ∧ ∀ i, arr.onY.mapOcc (t i) = t' i
 
 /-- **Lemma 8.2** (The pair isomorphism test; restated cycle 95 to the English). English:
 "After a further closure refinement, marked pairs exist over every object X. An isomorphism
@@ -129,6 +106,43 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap)) (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) := by
   sorry
+
+/-- **Lemma 8.2(5), mixed-level comparison (clause data).** English: comparisons of bounded pair
+tuples are preserved and reflected when two pairs at one common small level map to two pairs at a
+common larger eligible level. -/
+def Lemma82MixedReflection {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop :=
+  ∃ T, ∃ _hT : Tail W.eligible T,
+    ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P)
+      (f₁ : MarkedArrow K S W P M₁ N₁) (f₂ : MarkedArrow K S W P M₂ N₂),
+      M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ → M₁.μ < N₁.μ →
+      ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
+        (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
+        ∀ σ : M₁.bIdx ≃ M₂.bIdx,
+        (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
+          PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
+            (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))
+
+class HasLemma82MixedReflection {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop where
+  holds : Lemma82MixedReflection W P
+
+/-- **Lemma 8.2(5), mixed-level comparison (general scheme).** From a `HasLemma82MixedReflection`
+instance. -/
+theorem infra_82_mixed_reflection_generic {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [HasLemma82MixedReflection W P] : Lemma82MixedReflection W P :=
+  HasLemma82MixedReflection.holds
+
+/-- **Lemma 8.2(5), mixed-level comparison.** English: comparisons of bounded pair tuples are
+preserved and reflected across a level jump. Proved for `W := P.scheme` by mixed saturation,
+small-level diagram homogeneity, and the pair isomorphism test (`infra_82_comparison_single`; the
+`DiagramEq` proof route of Lemma 8.2 l.34, not cross-level `both_off` Galois transport). -/
+theorem infra_82_mixed_reflection {K : AbstractElementaryClass.{u}}
+    (P : SingleModelData K) (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (hiso : Pr.CommutesWithIso) (hTA : Pr.TiedAlong) :
+    Lemma82MixedReflection P.scheme Pr :=
+  infra_82_comparison_single P Pr hiso hTA
 
 /-- **The conclusion of Lemma 8.3** (restated cycle 101 to the English; stated once, used by
 `lemma_8_3` and by the single-scheme tip `infra_83_lemma_8_3_full_single`). English: "There is a
