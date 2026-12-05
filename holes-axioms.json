@@ -4131,6 +4131,87 @@
     ],
     "infra_82_assemble": [
       "sorryAx"
+    ],
+    "infra_83_samples_language_general": [
+      "sorryAx"
+    ],
+    "infra_83_homogeneous_hulls_general": [
+      "sorryAx"
+    ],
+    "infra_83_evaluate_on_H_general": [
+      "sorryAx"
+    ],
+    "infra_83_bounded_arity_isolation_general": [
+      "sorryAx"
+    ],
+    "infra_83_remove_arity_general": [
+      "sorryAx"
+    ],
+    "infra_83_preclosure_general": [
+      "sorryAx"
+    ],
+    "infra_83_assemble": [
+      "sorryAx"
+    ],
+    "infra_84_present_Fb_general": [
+      "sorryAx"
+    ],
+    "infra_84_strip_extension_general": [
+      "sorryAx"
+    ],
+    "infra_84_strip_into_C_general": [
+      "sorryAx"
+    ],
+    "infra_84_layout_diagrams_general": [
+      "sorryAx"
+    ],
+    "infra_84_placed_comparison_general": [
+      "sorryAx"
+    ],
+    "infra_84_thin_witness_general": [
+      "sorryAx"
+    ],
+    "infra_84_assemble": [
+      "sorryAx"
+    ],
+    "infra_85_fix_level_general": [
+      "sorryAx"
+    ],
+    "infra_85_mark_continuity_general": [
+      "sorryAx"
+    ],
+    "infra_85_isolation_proper_general": [
+      "sorryAx"
+    ],
+    "infra_85_small_pair_system_general": [
+      "sorryAx"
+    ],
+    "infra_85_extend_via_84_general": [
+      "sorryAx"
+    ],
+    "infra_85_limit_union_general": [
+      "sorryAx"
+    ],
+    "infra_85_assemble": [
+      "sorryAx"
+    ],
+    "infra_86_from_lemma_8_2": [
+      "sorryAx"
+    ],
+    "infra_86_from_lemma_8_3": [
+      "sorryAx"
+    ],
+    "infra_86_from_lemma_8_5": [
+      "sorryAx"
+    ],
+    "infra_86_componentwise_coherence": [
+      "sorryAx"
+    ],
+    "infra_86_eligible_subclass_retained": [
+      "sorryAx"
+    ],
+    "infra_86_assemble": [
+      "sorryAx"
     ]
   },
   "generated": "2026-12-05T02:37:40Z",
@@ -4961,6 +5042,33 @@
     "infra_82_mixed_preserve_general": "theorem",
     "infra_82_mixed_reflect_general": "theorem",
     "infra_82_closure_bounds": "theorem",
-    "infra_82_assemble": "theorem"
+    "infra_82_assemble": "theorem",
+    "infra_83_samples_language_general": "theorem",
+    "infra_83_homogeneous_hulls_general": "theorem",
+    "infra_83_evaluate_on_H_general": "theorem",
+    "infra_83_bounded_arity_isolation_general": "theorem",
+    "infra_83_remove_arity_general": "theorem",
+    "infra_83_preclosure_general": "theorem",
+    "infra_83_assemble": "theorem",
+    "infra_84_present_Fb_general": "theorem",
+    "infra_84_strip_extension_general": "theorem",
+    "infra_84_strip_into_C_general": "theorem",
+    "infra_84_layout_diagrams_general": "theorem",
+    "infra_84_placed_comparison_general": "theorem",
+    "infra_84_thin_witness_general": "theorem",
+    "infra_84_assemble": "theorem",
+    "infra_85_fix_level_general": "theorem",
+    "infra_85_mark_continuity_general": "theorem",
+    "infra_85_isolation_proper_general": "theorem",
+    "infra_85_small_pair_system_general": "theorem",
+    "infra_85_extend_via_84_general": "theorem",
+    "infra_85_limit_union_general": "theorem",
+    "infra_85_assemble": "theorem",
+    "infra_86_from_lemma_8_2": "theorem",
+    "infra_86_from_lemma_8_3": "theorem",
+    "infra_86_from_lemma_8_5": "theorem",
+    "infra_86_componentwise_coherence": "theorem",
+    "infra_86_eligible_subclass_retained": "theorem",
+    "infra_86_assemble": "theorem"
   }
 }

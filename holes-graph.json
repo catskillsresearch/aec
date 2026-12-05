@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-05T03:36:43Z",
+ "updated": "2026-12-05T03:38:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
+ "sorryCount": 67,
  "doneCount": 990,
  "counts": {
-  "open": 7,
-  "blocked": 38,
+  "open": 24,
+  "blocked": 48,
   "provisional": 0,
   "done": 990
  },
@@ -16,8 +16,8 @@
   "done": 152
  },
  "subgoalCounts": {
-  "open": 7,
-  "blocked": 1,
+  "open": 24,
+  "blocked": 11,
   "provisional": 0,
   "done": 838
  },
@@ -38,12 +38,52 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_assemble",
+   "id": "infra_83_assemble",
    "from": "open",
    "to": "blocked"
   },
   {
-   "id": "lemma_8_2",
+   "id": "infra_84_present_Fb_general",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_assemble",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_85_fix_level_general",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_85_extend_via_84_general",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_85_assemble",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_86_from_lemma_8_2",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_86_from_lemma_8_3",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_86_from_lemma_8_5",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_86_assemble",
    "from": "open",
    "to": "blocked"
   }
@@ -52,14 +92,14 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 7,
+   "T3": 24,
    "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
-   "T3": 15,
+   "T3": 25,
    "T4": 16,
    "T5": 2
   }
@@ -1154,7 +1194,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 25
+   "column": 32
   },
   {
    "id": "claim_11_11",
@@ -1197,7 +1237,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 26
+   "column": 33
   },
   {
    "id": "claim_11_12",
@@ -1242,7 +1282,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 27
+   "column": 34
   },
   {
    "id": "claim_11_13",
@@ -1287,7 +1327,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 28
+   "column": 35
   },
   {
    "id": "corollary_10_10",
@@ -1331,7 +1371,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 22
+   "column": 29
   },
   {
    "id": "corollary_14_4",
@@ -1374,7 +1414,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 36
+   "column": 43
   },
   {
    "id": "corollary_6_16",
@@ -1474,7 +1514,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 9
+   "column": 16
   },
   {
    "id": "diagEq_entry_eq",
@@ -12871,7 +12911,7 @@
    "file": "AEC/Section8/Lemma82Steps.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_closure_bounds, infra_82_exists_general, infra_82_iso_extend_general, infra_82_mixed_preserve_general, infra_82_mixed_reflect_general, infra_82_orbit_same_level_general, infra_82_pointed_general. Assemble leaf English-step tips into the five conjuncts of lemma_8_2; intersects closed tails. Calls each leaf; remaining hole is packaging.",
+   "detail": "Assemble leaf English-step tips into the five conjuncts of lemma_8_2; intersects closed tails. Calls each leaf; remaining hole is packaging.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -15670,6 +15710,97 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_assemble",
+   "label": "lemma_8_3 assemble English steps",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_83_bounded_arity_isolation_general, infra_83_evaluate_on_H_general, infra_83_homogeneous_hulls_general, infra_83_preclosure_general, infra_83_remove_arity_general, infra_83_samples_language_general, lemma_8_2. Assemble English-step tips into lemma_8_3; paper goal is glue with no sorry.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "lemma_8_3 assemble English steps",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_bounded_arity_isolation_general",
+    "infra_83_evaluate_on_H_general",
+    "infra_83_homogeneous_hulls_general",
+    "infra_83_lemma_8_3_full_single",
+    "infra_83_preclosure_general",
+    "infra_83_remove_arity_general",
+    "infra_83_samples_language_general",
+    "lemma_8_2"
+   ],
+   "blockers": [
+    "infra_83_bounded_arity_isolation_general",
+    "infra_83_evaluate_on_H_general",
+    "infra_83_homogeneous_hulls_general",
+    "infra_83_preclosure_general",
+    "infra_83_remove_arity_general",
+    "infra_83_samples_language_general",
+    "lemma_8_2"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_8_3; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 4
+  },
+  {
+   "id": "infra_83_bounded_arity_isolation_general",
+   "label": "8.3 bounded-arity isolation (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: bounded horizontal arity isolation via Lem 6.11 / 7.6.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 bounded-arity isolation (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_isolation_of_matched_tuple"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: bounded horizontal arity isolation via Lem 6.11 / 7.6.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
+  },
+  {
    "id": "infra_83_bounded_list_match",
    "label": "Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u*",
    "section": 8,
@@ -16995,6 +17126,46 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_evaluate_on_H_general",
+   "label": "8.3 evaluate template on H (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: evaluate extracted term data on well-order H.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 evaluate template on H (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_lemma_8_3_full_single",
+    "infra_83_template_presents_pair",
+    "infra_83_value_pair"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: evaluate extracted term data on well-order H.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
+  },
+  {
    "id": "infra_83_exists_gap",
    "label": "A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip",
    "section": 8,
@@ -17634,6 +17805,45 @@
    "blockers": [],
    "axioms": [],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_homogeneous_hulls_general",
+   "label": "8.3 homogeneous finite hulls (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: homogeneous finite hulls / color extraction.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 homogeneous finite hulls (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_color_tower",
+    "infra_83_type_colors"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: homogeneous finite hulls / color extraction.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
   },
   {
    "id": "infra_83_hull_card_le",
@@ -20992,6 +21202,45 @@
    "blockers": []
   },
   {
+   "id": "infra_83_preclosure_general",
+   "label": "8.3 remaining pre-closure properties (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: pre-closure: mixed LS, orbit, saturation, exhaustive arrow criterion.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 remaining pre-closure properties (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_order_arrows_mixed",
+    "infra_83_single_parts"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: pre-closure: mixed LS, orbit, saturation, exhaustive arrow criterion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
+  },
+  {
    "id": "infra_83_range_closed",
    "label": "images of L-embeddings (template matches) are closed under the function symbols",
    "section": 8,
@@ -21243,6 +21492,44 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_remove_arity_general",
+   "label": "8.3 remove arity / all-domination (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: removing the arity restriction; Y_H all-dominated.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 remove arity / all-domination (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_dominated_of_bounded_lists_at"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: removing the arity restriction; Y_H all-dominated.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
   },
   {
    "id": "infra_83_rep_language",
@@ -22080,6 +22367,46 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_samples_language_general",
+   "label": "8.3 samples & language (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma83Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: samples and their language / fixed finitary expansion.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 samples & language (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_lemma_8_3_full_single",
+    "infra_83_pair_language",
+    "infra_83_samples"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: samples and their language / fixed finitary expansion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 3
   },
   {
    "id": "infra_83_samples_order_exists",
@@ -24050,6 +24377,59 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_assemble",
+   "label": "lemma_8_4 assemble English steps",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_84_layout_diagrams_general, infra_84_placed_comparison_general, infra_84_present_Fb_general, infra_84_strip_extension_general, infra_84_strip_into_C_general, infra_84_thin_witness_general, lemma_8_3. Assemble English-step tips into lemma_8_4; paper goal is glue with no sorry.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "lemma_8_4 assemble English steps",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_84_layout_diagrams_general",
+    "infra_84_placed_comparison_general",
+    "infra_84_present_Fb_general",
+    "infra_84_single",
+    "infra_84_strip_extension_general",
+    "infra_84_strip_into_C_general",
+    "infra_84_thin_witness_general",
+    "lemma_8_3"
+   ],
+   "blockers": [
+    "infra_84_layout_diagrams_general",
+    "infra_84_placed_comparison_general",
+    "infra_84_present_Fb_general",
+    "infra_84_strip_extension_general",
+    "infra_84_strip_into_C_general",
+    "infra_84_thin_witness_general",
+    "lemma_8_3"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_8_4; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 7
+  },
+  {
    "id": "infra_84_base_testing_single",
    "label": "Lemma 8.4 for P.scheme: one-base testing bound (tests from C)",
    "section": 8,
@@ -24482,6 +24862,46 @@
     }
    },
    "column": 10
+  },
+  {
+   "id": "infra_84_layout_diagrams_general",
+   "label": "8.4 layout diagrams via Lem 7.2 (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma84Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: joint diagrams of natural layout; Lem 7.2.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout diagrams via Lem 7.2 (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_84_layout_amalgam",
+    "infra_84_layout_diagrams_single",
+    "infra_84_layout_exists"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: joint diagrams of natural layout; Lem 7.2.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 6
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -24969,6 +25389,87 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_placed_comparison_general",
+   "label": "8.4 placed comparison / Prop 6.3 (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma84Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: local realization + Lem 6.4 + Prop 6.3 bound.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 placed comparison / Prop 6.3 (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_84_local_realization_single",
+    "infra_84_two_segment_placed_comparison",
+    "infra_84_two_segment_tester"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: local realization + Lem 6.4 + Prop 6.3 bound.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 6
+  },
+  {
+   "id": "infra_84_present_Fb_general",
+   "label": "8.4 present as F^b(H) (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma84Steps.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_8_3. English: Present (A,U,b) as F^b(H); include questioned tuple in V ≤ C.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 present as F^b(H) (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_lemma_8_3_full_single",
+    "lemma_8_3"
+   ],
+   "blockers": [
+    "lemma_8_3"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V ≤ C.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 6
+  },
+  {
    "id": "infra_84_range_map_subset",
    "label": "Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X",
    "section": 8,
@@ -25166,6 +25667,44 @@
    "column": 8
   },
   {
+   "id": "infra_84_strip_extension_general",
+   "label": "8.4 universal strip (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma84Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: Append universal strip; presentation-invariant strip embeds V.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 universal strip (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_84_strip_extension"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Append universal strip; presentation-invariant strip embeds V.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 6
+  },
+  {
    "id": "infra_84_strip_into_C",
    "label": "8.4 Cor 6.7 arrow form (L2)",
    "section": 8,
@@ -25204,6 +25743,44 @@
     }
    },
    "column": 15
+  },
+  {
+   "id": "infra_84_strip_into_C_general",
+   "label": "8.4 strip into C (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma84Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: Cor 6.7 embeds A_H' into C over V.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 strip into C (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_84_strip_into_C"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Cor 6.7 embeds A_H' into C over V.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 6
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -25306,6 +25883,45 @@
     "infra_84_U_tests_single'"
    ],
    "blockers": []
+  },
+  {
+   "id": "infra_84_thin_witness_general",
+   "label": "8.4 thin witness + close ν (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma84Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: disagreeing candidates yield small witness; close ν under costs.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 thin witness + close ν (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_84_object_witness_single",
+    "infra_84_thin_witness"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: disagreeing candidates yield small witness; close ν under costs.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 6
   },
   {
    "id": "infra_84_transfer_of_agreeOn",
@@ -25485,6 +26101,175 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_85_assemble",
+   "label": "lemma_8_5 assemble English steps",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_85_extend_via_84_general, infra_85_fix_level_general, infra_85_isolation_proper_general, infra_85_limit_union_general, infra_85_mark_continuity_general, infra_85_small_pair_system_general, lemma_8_4. Assemble English-step tips into lemma_8_5; paper goal is glue with no sorry.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "lemma_8_5 assemble English steps",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_85_extend_via_84_general",
+    "infra_85_fix_level_general",
+    "infra_85_isolation_proper_general",
+    "infra_85_lemma_8_5_single",
+    "infra_85_limit_union_general",
+    "infra_85_mark_continuity_general",
+    "infra_85_small_pair_system_general",
+    "lemma_8_4"
+   ],
+   "blockers": [
+    "infra_85_extend_via_84_general",
+    "infra_85_fix_level_general",
+    "infra_85_isolation_proper_general",
+    "infra_85_limit_union_general",
+    "infra_85_mark_continuity_general",
+    "infra_85_small_pair_system_general",
+    "lemma_8_4"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_8_5; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 10
+  },
+  {
+   "id": "infra_85_extend_via_84_general",
+   "label": "8.5 extend maps via Lem 8.4 testing (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Steps.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_8_4. English: place lists in B; Lem 8.4 upgrades joint tests.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 extend maps via Lem 8.4 testing (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "lemma_8_4"
+   ],
+   "blockers": [
+    "lemma_8_4"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: place lists in B; Lem 8.4 upgrades joint tests.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 9
+  },
+  {
+   "id": "infra_85_fix_level_general",
+   "label": "8.5 fix µ closed under 8.4 (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Steps.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_8_4. English: Fix µ closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 fix µ closed under 8.4 (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "lemma_8_4"
+   ],
+   "blockers": [
+    "lemma_8_4"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Fix µ closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 9
+  },
+  {
+   "id": "infra_85_isolation_proper_general",
+   "label": "8.5 isolation at proper stages (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: isolation over C_i lifts to C via Lem 7.2.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 isolation at proper stages (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: isolation over C_i lifts to C via Lem 7.2.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 9
+  },
+  {
    "id": "infra_85_lemma_8_5_single",
    "label": "Lean lemma_8_5 statement for the Prop 5.6 scheme",
    "section": 8,
@@ -25510,6 +26295,363 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_85_limit_union_general",
+   "label": "8.5 limit stages and union/upper bound (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: proper/final limits; componentwise strong union maps; common upper bound.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 limit stages and union/upper bound (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_85_lemma_8_5_single"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: proper/final limits; componentwise strong union maps; common upper bound.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 9
+  },
+  {
+   "id": "infra_85_mark_continuity_general",
+   "label": "8.5 mark stationary continuity (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: Prop 6.13 stationary continuity for the finite mark.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 mark stationary continuity (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Prop 6.13 stationary continuity for the finite mark.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 9
+  },
+  {
+   "id": "infra_85_small_pair_system_general",
+   "label": "8.5 small-pair systems in the chain (general)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: continuous systems of level-ν marked pairs with maps into B.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 small-pair systems in the chain (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_85_lemma_8_5_single"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: continuous systems of level-ν marked pairs with maps into B.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 9
+  },
+  {
+   "id": "infra_86_assemble",
+   "label": "theorem_8_6 assemble English steps",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_86_componentwise_coherence, infra_86_eligible_subclass_retained, infra_86_from_lemma_8_2, infra_86_from_lemma_8_3, infra_86_from_lemma_8_5, lemma_8_5. Assemble English-step tips into theorem_8_6; paper goal is glue with no sorry.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "theorem_8_6 assemble English steps",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_86_componentwise_coherence",
+    "infra_86_eligible_subclass_retained",
+    "infra_86_from_lemma_8_2",
+    "infra_86_from_lemma_8_3",
+    "infra_86_from_lemma_8_5",
+    "lemma_8_5"
+   ],
+   "blockers": [
+    "infra_86_componentwise_coherence",
+    "infra_86_eligible_subclass_retained",
+    "infra_86_from_lemma_8_2",
+    "infra_86_from_lemma_8_3",
+    "infra_86_from_lemma_8_5",
+    "lemma_8_5"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_8_6; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 13
+  },
+  {
+   "id": "infra_86_componentwise_coherence",
+   "label": "8.6 componentwise coherence / MarkedArrow",
+   "section": 8,
+   "file": "AEC/Section8/Theorem86Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: composition and coherence are componentwise; fid_86_marked_arrows.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 componentwise coherence / MarkedArrow",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "fid_52_presentation_clause",
+    "fid_86_marked_arrows"
+   ],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: composition and coherence are componentwise; fid_86_marked_arrows.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 12
+  },
+  {
+   "id": "infra_86_eligible_subclass_retained",
+   "label": "8.6 eligible-subclass retained",
+   "section": 8,
+   "file": "AEC/Section8/Theorem86Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English: output retains eligible-subclass hypothesis; fixed-parameter bounds.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 eligible-subclass retained",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: output retains eligible-subclass hypothesis; fixed-parameter bounds.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 12
+  },
+  {
+   "id": "infra_86_from_lemma_8_2",
+   "label": "8.6 from Lemma 8.2",
+   "section": 8,
+   "file": "AEC/Section8/Theorem86Steps.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_8_2. English: Lem 8.2 gives iso test, orbit preservation, mixed reflection.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 from Lemma 8.2",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "lemma_8_2"
+   ],
+   "blockers": [
+    "lemma_8_2"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Lem 8.2 gives iso test, orbit preservation, mixed reflection.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 12
+  },
+  {
+   "id": "infra_86_from_lemma_8_3",
+   "label": "8.6 from Lemma 8.3",
+   "section": 8,
+   "file": "AEC/Section8/Theorem86Steps.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_8_3. English: Lem 8.3 gives template values, mixed LS, diagrams, arrow criterion.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 from Lemma 8.3",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "lemma_8_3"
+   ],
+   "blockers": [
+    "lemma_8_3"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Lem 8.3 gives template values, mixed LS, diagrams, arrow criterion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 12
+  },
+  {
+   "id": "infra_86_from_lemma_8_5",
+   "label": "8.6 from Lemma 8.5",
+   "section": 8,
+   "file": "AEC/Section8/Theorem86Steps.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_8_5. English: Lem 8.5 supplies union-object and upper-bound assertions.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 from Lemma 8.5",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "lemma_8_5"
+   ],
+   "blockers": [
+    "lemma_8_5"
+   ],
+   "axioms": [
+    "sorryAx"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "English: Lem 8.5 supplies union-object and upper-bound assertions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 12
   },
   {
    "id": "infra_9_cube_scheme",
@@ -25865,7 +27007,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 14
+   "column": 21
   },
   {
    "id": "lemma_10_4",
@@ -25910,7 +27052,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 16
+   "column": 23
   },
   {
    "id": "lemma_10_8",
@@ -25957,7 +27099,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 20
+   "column": 27
   },
   {
    "id": "lemma_11_2",
@@ -26079,7 +27221,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 31
+   "column": 38
   },
   {
    "id": "lemma_12_5",
@@ -26124,7 +27266,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 32
+   "column": 39
   },
   {
    "id": "lemma_12_6",
@@ -26169,7 +27311,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 33
+   "column": 40
   },
   {
    "id": "lemma_13_2",
@@ -26296,7 +27438,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 34
+   "column": 41
   },
   {
    "id": "lemma_2_1",
@@ -27195,7 +28337,7 @@
    "file": "AEC/Section8/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_assemble. Glue: lemma_8_2 := infra_82_assemble (no sorry on the paper goal). Holes live on English-step infra_82_* tips in Lemma82Steps.lean. Cycle 95 restatement to the English (Lars ruling): hypotheses = Section 8 conventions (IsWorkingPackage W, Section8Arrows W: arrows = componentwise strong embeddings); clauses (1) marked pairs over every object, (2) base iso extends to pair iso, (3) pointed iff (base entries + tp(t,b/X) transported, markedJointOver), (4) same-level arrows preserve bounded pair orbits (PairOrbitEq, one-way as in English), (5) mixed-level preservation and reflection (iff). Blocked: proof needs the Section 6-7 calculus/isolation for a general working scheme (Lean has it only for SingleModelData; the unrestricted general-scheme Sections 6–7 calculus) and Def 8.1 'prescription commutes with isomorphisms' (not in StationaryPrescription; infra_81_prescription_iso). For W := P.scheme clause (3) needs Prop 7.5 back-and-forth on pairs; clause (5) hits both_off (infra_82_mixed_reflection). Former weaker statement proved for P.scheme as infra_82_lemma_8_2_single. | Cycle 95: clause (1) for P.scheme = infra_82_marked_pair_exists; clause (2) for P.scheme = infra_82_iso_single (done). Next for P.scheme: clause (3) pointed iff (Prop 7.5(2) with the extra tuple t, both directions) and clause (4). | Cycle 95 (2): P.scheme clause (3) = infra_82_pointed_single (done). Remaining for P.scheme: clause (4) same-level orbit preservation; clause (5) = infra_82_mixed_reflection (both_off). | Cycle 96: PairOrbitEq now carries the mark matching sigma (an isomorphism of pairs takes the mark to the mark; previously markMap unconstrained, too large an orbit under repeated/symmetric entries). Clause (4) uses sigma = refl; clause (5) quantifies sigma on the M side and uses f1.markMap.symm . sigma . f2.markMap on the N side. P.scheme clause (4) tracked as infra_82_orbit_preservation_single. | Cycle 96: StationaryPrescription.CommutesWithIso made positional (coordinates matched through arity), per Def 8.1: p_X is the type of a finite tuple with specified component sorts. | Cycle 97: P.scheme clause (4) proved (infra_82_orbit_preservation_single, with Def 8.1 as CommutesWithIso + TiedAlong). Remaining for P.scheme: clause (5) (infra_82_comparison_single).",
+   "detail": "Glue: lemma_8_2 := infra_82_assemble (no sorry on the paper goal). Holes live on English-step infra_82_* tips in Lemma82Steps.lean. Cycle 95 restatement to the English (Lars ruling): hypotheses = Section 8 conventions (IsWorkingPackage W, Section8Arrows W: arrows = componentwise strong embeddings); clauses (1) marked pairs over every object, (2) base iso extends to pair iso, (3) pointed iff (base entries + tp(t,b/X) transported, markedJointOver), (4) same-level arrows preserve bounded pair orbits (PairOrbitEq, one-way as in English), (5) mixed-level preservation and reflection (iff). Blocked: proof needs the Section 6-7 calculus/isolation for a general working scheme (Lean has it only for SingleModelData; the unrestricted general-scheme Sections 6–7 calculus) and Def 8.1 'prescription commutes with isomorphisms' (not in StationaryPrescription; infra_81_prescription_iso). For W := P.scheme clause (3) needs Prop 7.5 back-and-forth on pairs; clause (5) hits both_off (infra_82_mixed_reflection). Former weaker statement proved for P.scheme as infra_82_lemma_8_2_single. | Cycle 95: clause (1) for P.scheme = infra_82_marked_pair_exists; clause (2) for P.scheme = infra_82_iso_single (done). Next for P.scheme: clause (3) pointed iff (Prop 7.5(2) with the extra tuple t, both directions) and clause (4). | Cycle 95 (2): P.scheme clause (3) = infra_82_pointed_single (done). Remaining for P.scheme: clause (4) same-level orbit preservation; clause (5) = infra_82_mixed_reflection (both_off). | Cycle 96: PairOrbitEq now carries the mark matching sigma (an isomorphism of pairs takes the mark to the mark; previously markMap unconstrained, too large an orbit under repeated/symmetric entries). Clause (4) uses sigma = refl; clause (5) quantifies sigma on the M side and uses f1.markMap.symm . sigma . f2.markMap on the N side. P.scheme clause (4) tracked as infra_82_orbit_preservation_single. | Cycle 96: StationaryPrescription.CommutesWithIso made positional (coordinates matched through arity), per Def 8.1: p_X is the type of a finite tuple with specified component sorts. | Cycle 97: P.scheme clause (4) proved (infra_82_orbit_preservation_single, with Def 8.1 as CommutesWithIso + TiedAlong). Remaining for P.scheme: clause (5) (infra_82_comparison_single).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -27238,7 +28380,7 @@
    "file": "AEC/Section8/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Cycle 95 restatement to the English: template F^b on SystemShape.doubled, values on well-orders of tail size presented by marked pairs val I, order embeddings give MarkedArrows (also between levels), every marked pair at a tail level is isomorphic (vertexwise bijective MarkedArrow) to the value of its size. Hypotheses: IsWorkingPackage W, Section8Arrows W. Open; needs the unrestricted general-scheme Sections 6–7 calculus. Former weaker statement proved for P.scheme (infra_83_lemma_8_3_single). | Cycle 95 (2): for P.scheme, clauses (1), (3) and same-size (2) proved (infra_83_single_parts); cross-level (2) open (infra_83_order_arrows_mixed). General statement additionally needs the unrestricted general-scheme Sections 6–7 calculus. | Cycle 95 (3): full restated statement proved for P.scheme (infra_83_lemma_8_3_full_single). General W remains blocked on the unrestricted general-scheme Sections 6–7 calculus. | Cycle 101 audit: statement weaker than the English (F^b values only vertexwise isomorphic to the pairs, no edge/mark compatibility); tracked by infra_83_template_presents_pair. | Cycle 101: restated to Lemma83Conclusion per ruling (faithful to the English); still sorry (general W blocked on the unrestricted general-scheme Sections 6–7 calculus; single form infra_83_lemma_8_3_full_single open).",
+   "detail": "Glue: lemma_8_3 := infra_83_assemble (no sorry on paper goal). Holes on English-step tips. Cycle 95 restatement to the English: template F^b on SystemShape.doubled, values on well-orders of tail size presented by marked pairs val I, order embeddings give MarkedArrows (also between levels), every marked pair at a tail level is isomorphic (vertexwise bijective MarkedArrow) to the value of its size. Hypotheses: IsWorkingPackage W, Section8Arrows W. Open; needs the unrestricted general-scheme Sections 6–7 calculus. Former weaker statement proved for P.scheme (infra_83_lemma_8_3_single). | Cycle 95 (2): for P.scheme, clauses (1), (3) and same-size (2) proved (infra_83_single_parts); cross-level (2) open (infra_83_order_arrows_mixed). General statement additionally needs the unrestricted general-scheme Sections 6–7 calculus. | Cycle 95 (3): full restated statement proved for P.scheme (infra_83_lemma_8_3_full_single). General W remains blocked on the unrestricted general-scheme Sections 6–7 calculus. | Cycle 101 audit: statement weaker than the English (F^b values only vertexwise isomorphic to the pairs, no edge/mark compatibility); tracked by infra_83_template_presents_pair. | Cycle 101: restated to Lemma83Conclusion per ruling (faithful to the English); still sorry (general W blocked on the unrestricted general-scheme Sections 6–7 calculus; single form infra_83_lemma_8_3_full_single open).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -27248,14 +28390,10 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_83_lemma_8_3_single",
-    "infra_83_order_arrows_mixed",
-    "infra_83_single_parts",
-    "infra_83_template_presents_pair",
-    "lemma_8_2"
+    "infra_83_assemble"
    ],
    "blockers": [
-    "lemma_8_2"
+    "infra_83_assemble"
    ],
    "axioms": [
     "propext",
@@ -27276,7 +28414,7 @@
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "lemma_8_4",
@@ -27285,7 +28423,7 @@
    "file": "AEC/Section8/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Full English configuration and Lemma84Conclusion unchanged: tests in U,C of total size at most k(ν,σ) determine all joint tests of size < ν. The unrestricted P.scheme implication is equivalent to that unrestricted designated-witness Prop (unproved); the scoped rigidity theorem is insufficient. The general scheme also needs the general calculus and Lemma 8.3.",
+   "detail": "Glue: lemma_8_4 := infra_84_assemble (no sorry on paper goal). Holes on English-step tips. Full English configuration and Lemma84Conclusion unchanged: tests in U,C of total size at most k(ν,σ) determine all joint tests of size < ν. The unrestricted P.scheme implication is equivalent to that unrestricted designated-witness Prop (unproved); the scoped rigidity theorem is insufficient. The general scheme also needs the general calculus and Lemma 8.3.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -27295,10 +28433,10 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "lemma_8_3"
+    "infra_84_assemble"
    ],
    "blockers": [
-    "lemma_8_3"
+    "infra_84_assemble"
    ],
    "axioms": [
     "propext",
@@ -27319,7 +28457,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 5
+   "column": 8
   },
   {
    "id": "lemma_8_5",
@@ -27328,7 +28466,7 @@
    "file": "AEC/Section8/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Cycle 95 restatement to the English: increasing chains (LinearOrder index, coherent MarkedArrows on both components, #index ≤ μ) have a marked-pair union U at μ with a cocone, and the common-upper-bound clause into any marked pair at an equal or larger tail level (mirrors HasChainUnions). Hypotheses: IsWorkingPackage W, Section8Arrows W. Open; needs lemma_8_4 (paper proof) and the unrestricted general-scheme Sections 6–7 calculus. Former weaker family-upper-bound statement proved for P.scheme (infra_85_lemma_8_5_single).",
+   "detail": "Glue: lemma_8_5 := infra_85_assemble (no sorry on paper goal). Holes on English-step tips. Cycle 95 restatement to the English: increasing chains (LinearOrder index, coherent MarkedArrows on both components, #index ≤ μ) have a marked-pair union U at μ with a cocone, and the common-upper-bound clause into any marked pair at an equal or larger tail level (mirrors HasChainUnions). Hypotheses: IsWorkingPackage W, Section8Arrows W. Open; needs lemma_8_4 (paper proof) and the unrestricted general-scheme Sections 6–7 calculus. Former weaker family-upper-bound statement proved for P.scheme (infra_85_lemma_8_5_single).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -27338,11 +28476,10 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_85_lemma_8_5_single",
-    "lemma_8_4"
+    "infra_85_assemble"
    ],
    "blockers": [
-    "lemma_8_4"
+    "infra_85_assemble"
    ],
    "axioms": [
     "propext",
@@ -27363,7 +28500,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 6
+   "column": 11
   },
   {
    "id": "lemma_9_5",
@@ -27433,7 +28570,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 12
+   "column": 19
   },
   {
    "id": "proposition_10_2",
@@ -27477,7 +28614,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 15
+   "column": 22
   },
   {
    "id": "proposition_10_6",
@@ -27524,7 +28661,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 18
+   "column": 25
   },
   {
    "id": "proposition_10_7",
@@ -27569,7 +28706,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 19
+   "column": 26
   },
   {
    "id": "proposition_11_6",
@@ -27617,7 +28754,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 23
+   "column": 30
   },
   {
    "id": "proposition_11_7",
@@ -27662,7 +28799,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 24
+   "column": 31
   },
   {
    "id": "proposition_13_1",
@@ -28280,7 +29417,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 8
+   "column": 15
   },
   {
    "id": "splitRealize_map",
@@ -28379,7 +29516,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 17
+   "column": 24
   },
   {
    "id": "theorem_10_9",
@@ -28424,7 +29561,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 21
+   "column": 28
   },
   {
    "id": "theorem_11_9",
@@ -28470,7 +29607,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 29
+   "column": 36
   },
   {
    "id": "theorem_12_2",
@@ -28515,7 +29652,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 30
+   "column": 37
   },
   {
    "id": "theorem_13_5",
@@ -28587,7 +29724,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 35
+   "column": 42
   },
   {
    "id": "theorem_14_5",
@@ -28630,7 +29767,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 37
+   "column": 44
   },
   {
    "id": "theorem_1_2",
@@ -28674,7 +29811,7 @@
     "tier": "T1",
     "tierName": "trivial"
    },
-   "column": 38
+   "column": 45
   },
   {
    "id": "theorem_1_3",
@@ -28717,7 +29854,7 @@
     "tier": "T1",
     "tierName": "trivial"
    },
-   "column": 38
+   "column": 45
   },
   {
    "id": "theorem_2_6",
@@ -28966,7 +30103,7 @@
    "file": "AEC/Section8/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "RESTATED (grokbot_01 Phase 0), open with sorry. Input: IsWorkingPackage W, nonempty objects at every eligible level, stationary prescription P, eligible subclass R. Output W' on SystemShape.doubled S (X-copy, Y-copy, inclusion edges): working package, eligible subclass of R, nonempty objects, every object vertexwise iso to a marked pair at its level, every marked pair at an eligible level of W' iso to an object. Arrow/MarkedArrow correspondence not yet stated. Former statement degenerate (WorkingScheme.emptied). Blocked on lemma_8_3..8_5.",
+   "detail": "Glue: theorem_8_6 := infra_86_assemble (no sorry on paper goal). Holes on English-step tips. RESTATED (grokbot_01 Phase 0), open with sorry. Input: IsWorkingPackage W, nonempty objects at every eligible level, stationary prescription P, eligible subclass R. Output W' on SystemShape.doubled S (X-copy, Y-copy, inclusion edges): working package, eligible subclass of R, nonempty objects, every object vertexwise iso to a marked pair at its level, every marked pair at an eligible level of W' iso to an object. Arrow/MarkedArrow correspondence not yet stated. Former statement degenerate (WorkingScheme.emptied). Blocked on lemma_8_3..8_5.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -28977,12 +30114,10 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "fid_52_presentation_clause",
-    "fid_86_marked_arrows",
-    "lemma_8_5"
+    "infra_86_assemble"
    ],
    "blockers": [
-    "lemma_8_5"
+    "infra_86_assemble"
    ],
    "axioms": [
     "propext",
@@ -29003,7 +30138,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 7
+   "column": 14
   },
   {
    "id": "theorem_9_3",
@@ -29051,7 +30186,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 10
+   "column": 17
   },
   {
    "id": "theorem_9_6",
@@ -29097,7 +30232,7 @@
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "column": 11
+   "column": 18
   },
   {
    "id": "theorem_9_8",
@@ -29142,7 +30277,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 13
+   "column": 20
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -29378,26 +30513,6 @@
   {
    "from": "lemma_7_12",
    "to": "theorem_7_13",
-   "kind": "hard"
-  },
-  {
-   "from": "lemma_8_2",
-   "to": "lemma_8_3",
-   "kind": "hard"
-  },
-  {
-   "from": "lemma_8_3",
-   "to": "lemma_8_4",
-   "kind": "hard"
-  },
-  {
-   "from": "lemma_8_4",
-   "to": "lemma_8_5",
-   "kind": "hard"
-  },
-  {
-   "from": "lemma_8_5",
-   "to": "theorem_8_6",
    "kind": "hard"
   },
   {
@@ -32871,18 +33986,8 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_lemma_8_3_single",
-   "to": "lemma_8_3",
-   "kind": "hard"
-  },
-  {
    "from": "infra_82_pair_extend",
    "to": "infra_85_lemma_8_5_single",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_85_lemma_8_5_single",
-   "to": "lemma_8_5",
    "kind": "hard"
   },
   {
@@ -32898,16 +34003,6 @@
   {
    "from": "infra_78_general",
    "to": "proposition_7_8",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_single_parts",
-   "to": "lemma_8_3",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_order_arrows_mixed",
-   "to": "lemma_8_3",
    "kind": "hard"
   },
   {
@@ -33248,11 +34343,6 @@
   {
    "from": "infra_84_pair_generator_tests_agree",
    "to": "infra_84_layout_amalgam",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_template_presents_pair",
-   "to": "lemma_8_3",
    "kind": "hard"
   },
   {
@@ -34261,11 +35351,6 @@
    "kind": "hard"
   },
   {
-   "from": "fid_52_presentation_clause",
-   "to": "theorem_8_6",
-   "kind": "hard"
-  },
-  {
    "from": "fid_72_mixed_sentence",
    "to": "lemma_7_2",
    "kind": "hard"
@@ -34278,11 +35363,6 @@
   {
    "from": "fid_79_clauses",
    "to": "theorem_7_9",
-   "kind": "hard"
-  },
-  {
-   "from": "fid_86_marked_arrows",
-   "to": "theorem_8_6",
    "kind": "hard"
   },
   {
@@ -36522,6 +37602,341 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_samples",
+   "to": "infra_83_samples_language_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_pair_language",
+   "to": "infra_83_samples_language_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_lemma_8_3_full_single",
+   "to": "infra_83_samples_language_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_samples_language_general",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_type_colors",
+   "to": "infra_83_homogeneous_hulls_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_color_tower",
+   "to": "infra_83_homogeneous_hulls_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_homogeneous_hulls_general",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_template_presents_pair",
+   "to": "infra_83_evaluate_on_H_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_value_pair",
+   "to": "infra_83_evaluate_on_H_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_lemma_8_3_full_single",
+   "to": "infra_83_evaluate_on_H_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_evaluate_on_H_general",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_isolation_of_matched_tuple",
+   "to": "infra_83_bounded_arity_isolation_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bounded_arity_isolation_general",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_dominated_of_bounded_lists_at",
+   "to": "infra_83_remove_arity_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_remove_arity_general",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_order_arrows_mixed",
+   "to": "infra_83_preclosure_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_single_parts",
+   "to": "infra_83_preclosure_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_preclosure_general",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_lemma_8_3_full_single",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_2",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_assemble",
+   "to": "lemma_8_3",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_lemma_8_3_full_single",
+   "to": "infra_84_present_Fb_general",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_3",
+   "to": "infra_84_present_Fb_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_present_Fb_general",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_extension",
+   "to": "infra_84_strip_extension_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_extension_general",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_into_C",
+   "to": "infra_84_strip_into_C_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_into_C_general",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_diagrams_single",
+   "to": "infra_84_layout_diagrams_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_exists",
+   "to": "infra_84_layout_diagrams_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_amalgam",
+   "to": "infra_84_layout_diagrams_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_diagrams_general",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_local_realization_single",
+   "to": "infra_84_placed_comparison_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_two_segment_placed_comparison",
+   "to": "infra_84_placed_comparison_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_two_segment_tester",
+   "to": "infra_84_placed_comparison_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_placed_comparison_general",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_thin_witness",
+   "to": "infra_84_thin_witness_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_object_witness_single",
+   "to": "infra_84_thin_witness_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_thin_witness_general",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_3",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_single",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_assemble",
+   "to": "lemma_8_4",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_4",
+   "to": "infra_85_fix_level_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_fix_level_general",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_mark_continuity_general",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_isolation_proper_general",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_lemma_8_5_single",
+   "to": "infra_85_small_pair_system_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_small_pair_system_general",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_4",
+   "to": "infra_85_extend_via_84_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_extend_via_84_general",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_lemma_8_5_single",
+   "to": "infra_85_limit_union_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_limit_union_general",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_4",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_lemma_8_5_single",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_assemble",
+   "to": "lemma_8_5",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_2",
+   "to": "infra_86_from_lemma_8_2",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_from_lemma_8_2",
+   "to": "infra_86_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_3",
+   "to": "infra_86_from_lemma_8_3",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_from_lemma_8_3",
+   "to": "infra_86_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_5",
+   "to": "infra_86_from_lemma_8_5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_from_lemma_8_5",
+   "to": "infra_86_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "fid_86_marked_arrows",
+   "to": "infra_86_componentwise_coherence",
+   "kind": "hard"
+  },
+  {
+   "from": "fid_52_presentation_clause",
+   "to": "infra_86_componentwise_coherence",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_componentwise_coherence",
+   "to": "infra_86_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_eligible_subclass_retained",
+   "to": "infra_86_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_8_5",
+   "to": "infra_86_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_assemble",
+   "to": "theorem_8_6",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -36661,5 +38076,5 @@
   "infra_82_orbit_same_level_general",
   "infra_82_pointed_general"
  ],
- "columnCount": 38
+ "columnCount": 45
 }

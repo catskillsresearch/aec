@@ -1547,6 +1547,30 @@
     "tier": "T4",
     "tierName": "hard"
   },
+  "infra_83_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_8_3; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_83_bounded_arity_isolation_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: bounded horizontal arity isolation via Lem 6.11 / 7.6.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_83_bounded_list_match": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -1559,6 +1583,18 @@
     "tier": "T2",
     "tierName": "easy"
   },
+  "infra_83_evaluate_on_H_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: evaluate extracted term data on well-order H.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_83_exists_gap": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -1570,6 +1606,18 @@
     "score": 25,
     "tier": "T3",
     "tierName": "moderate"
+  },
+  "infra_83_homogeneous_hulls_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: homogeneous finite hulls / color extraction.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
   },
   "infra_83_joint_extension": {
     "features": {
@@ -1739,6 +1787,18 @@
     "tier": "T1",
     "tierName": "trivial"
   },
+  "infra_83_preclosure_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: pre-closure: mixed LS, orbit, saturation, exhaustive arrow criterion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_83_realization_of_tail": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -1750,6 +1810,18 @@
     "score": 35,
     "tier": "T2",
     "tierName": "easy"
+  },
+  "infra_83_remove_arity_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: removing the arity restriction; Y_H all-dominated.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
   },
   "infra_83_ret_Xsort": {
     "features": {
@@ -1774,6 +1846,18 @@
     "score": 16,
     "tier": "T2",
     "tierName": "easy"
+  },
+  "infra_83_samples_language_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: samples and their language / fixed finitary expansion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
   },
   "infra_83_samples_saturated_strip": {
     "features": {
@@ -1991,6 +2075,18 @@
     "tier": "T1",
     "tierName": "easy"
   },
+  "infra_84_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_8_4; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_84_joint_tests_single": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -2063,6 +2159,18 @@
     "tier": "T3",
     "tierName": "medium"
   },
+  "infra_84_layout_diagrams_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: joint diagrams of natural layout; Lem 7.2.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_84_layout_exists": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -2087,6 +2195,30 @@
     "tier": "T4",
     "tierName": "hard"
   },
+  "infra_84_placed_comparison_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: local realization + Lem 6.4 + Prop 6.3 bound.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_84_present_Fb_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V \u2264 C.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_84_strip_extension": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -2099,6 +2231,18 @@
     "tier": "T4",
     "tierName": "hard"
   },
+  "infra_84_strip_extension_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Append universal strip; presentation-invariant strip embeds V.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_84_strip_into_C": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -2108,6 +2252,186 @@
     },
     "reason": "Standard saturation/injective-embedding argument at a closed level; diagram-level realization (infra_84_strip_realize_single) done; the arrow needs an enumeration/chain of length nu.",
     "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_84_strip_into_C_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Cor 6.7 embeds A_H' into C over V.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_84_thin_witness_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: disagreeing candidates yield small witness; close \u03bd under costs.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_85_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_8_5; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_85_extend_via_84_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: place lists in B; Lem 8.4 upgrades joint tests.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_85_fix_level_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Fix \u00b5 closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_85_isolation_proper_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: isolation over C_i lifts to C via Lem 7.2.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_85_limit_union_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: proper/final limits; componentwise strong union maps; common upper bound.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_85_mark_continuity_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Prop 6.13 stationary continuity for the finite mark.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_85_small_pair_system_general": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: continuous systems of level-\u03bd marked pairs with maps into B.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_86_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_8_6; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_86_componentwise_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: composition and coherence are componentwise; fid_86_marked_arrows.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_86_eligible_subclass_retained": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: output retains eligible-subclass hypothesis; fixed-parameter bounds.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_86_from_lemma_8_2": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Lem 8.2 gives iso test, orbit preservation, mixed reflection.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_86_from_lemma_8_3": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Lem 8.3 gives template values, mixed LS, diagrams, arrow criterion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_86_from_lemma_8_5": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English: Lem 8.5 supplies union-object and upper-bound assertions.",
+    "score": 50,
     "tier": "T3",
     "tierName": "medium"
   },

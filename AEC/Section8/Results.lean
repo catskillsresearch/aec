@@ -8,6 +8,10 @@ public import AEC.Section6.Results
 public import AEC.Section5.SingleModelScheme
 public import AEC.Section8.ReflectSingle
 public import AEC.Section8.Lemma82Steps
+public import AEC.Section8.Lemma83Steps
+public import AEC.Section8.Lemma84Steps
+public import AEC.Section8.Lemma85Steps
+public import AEC.Section8.Theorem86Steps
 
 @[expose] public section
 
@@ -233,17 +237,32 @@ theorem Lemma83ConclusionIn.toConclusion {K : AbstractElementaryClass.{u}} {S : 
   obtain ⟨F, T, hT, val, eX, eY, -, h1, h2, h3⟩ := h
   exact ⟨F, T, hT, val, eX, eY, h1, h2, h3⟩
 
+/-- English (Lemma 8.3): assemble the marked-pair template conclusion from the
+English proof-step tips. Calls each leaf; remaining hole is packaging into
+`Lemma83Conclusion`. Path A `infra_83_lemma_8_3_full_single` is a board predecessor. -/
+theorem infra_83_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    Lemma83Conclusion W P := by
+  have := infra_83_samples_language_general W P hpack harr hiso
+  have := infra_83_homogeneous_hulls_general W P hpack harr hiso
+  have := infra_83_evaluate_on_H_general W P hpack harr hiso
+  have := infra_83_bounded_arity_isolation_general W P hpack harr hiso
+  have := infra_83_remove_arity_general W P hpack harr hiso
+  have := infra_83_preclosure_general W P hpack harr hiso
+  sorry
+
 /-- **Lemma 8.3** (The marked-pair template; restated cycle 101 to the English, see
 `Lemma83Conclusion`). English: "There is a fixed set-sized finitary term template F^b such that,
 on a further class of sufficiently closed eligible levels, its values on well-orders are objects of
 C^b. Order embeddings give the componentwise arrows of Definition 8.1, also between such levels.
 Every marked pair at a level is isomorphic to a value of this template of that size."
-Hypotheses: the Section 8 conventions. -/
+Hypotheses: the Section 8 conventions. Glue over `infra_83_assemble` (no sorry on the paper goal). -/
 theorem lemma_8_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
-    (_hiso : P.CommutesWithIso) : Lemma83Conclusion W P := by
-  sorry
+    (_hiso : P.CommutesWithIso) : Lemma83Conclusion W P :=
+  infra_83_assemble W P _hpack _harr _hiso
 
 /-- The full conclusion of **Lemma 8.4**. For the single-model scheme the remaining
 designated-witness requirement is characterized by `lemma84Conclusion_iff_thin_witness`. -/
@@ -304,6 +323,19 @@ def Lemma84Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
                 (Sum.elim v' (Sum.elim (fun i => uT'.mapOcc (iso.onY.mapOcc (ZU i)))
                   (fun i => cT'.mapOcc (ZC i))))
 
+/-- English (Lemma 8.4): assemble testing-beside-isolated-pair from English-step tips. -/
+theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    Lemma84Conclusion W P := by
+  have := infra_84_present_Fb_general W P hpack harr hiso
+  have := infra_84_strip_extension_general W P hpack harr hiso
+  have := infra_84_strip_into_C_general W P hpack harr hiso
+  have := infra_84_layout_diagrams_general W P hpack harr hiso
+  have := infra_84_placed_comparison_general W P hpack harr hiso
+  have := infra_84_thin_witness_general W P hpack harr hiso
+  sorry
+
 /-- **Lemma 8.4** (Testing beside an isolated small upper object; restated cycle 95 to the
 English). English: "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds. Suppose
 A ≤ U, A ≤ C, C ≤ T, T′ are underlying arrows, A, U are at level ν, and C, T, T′ are at level µ.
@@ -314,17 +346,16 @@ each σ < ν there is a bound k(σ) < ν, uniform in these objects, with the fol
 v ∈ T and v′ ∈ T′ have length at most σ, their comparisons on joint tests from U and C of total
 size at most k(σ) determine their comparisons on all such tests of total size < ν. Tests in U′
 are read by the specified map."
-
 Encoding: the small pair is `M` (`A = M.X`, `U = M.Y`, level `ν = M.μ`); its image is `M'` with
 a vertexwise bijective marked arrow `iso : M → M'` that fixes `A` over `C` (`iso.onX ≫ aC' = aC`);
 `b/C` is the prescribed type (`P.assign C`) read in `T` and in `T′`; tests are pairs `(ZU, ZC)`
 read in `T` by `uT`, `cT` and in `T′` by `iso.onY ≫ uT'`, `cT'`. `k` is chosen before the
-objects (uniformity). Hypotheses: the Section 8 conventions. -/
+objects (uniformity). Hypotheses: the Section 8 conventions. Glue over `infra_84_assemble`. -/
 theorem lemma_8_4 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
-    (_hiso : P.CommutesWithIso) : Lemma84Conclusion W P := by
-  sorry
+    (_hiso : P.CommutesWithIso) : Lemma84Conclusion W P :=
+  infra_84_assemble W P _hpack _harr _hiso
 
 /-- **Lemma 8.5** (Chain closure; restated cycle 95 to the English). English: "At further
 sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level.
@@ -333,85 +364,107 @@ eligible larger level." Mirrors Definition 5.2(1) (`HasChainUnions`) for marked 
 arrows: the chain arrows compose on both components, the union `U` is a marked pair at the level
 with a cocone of marked arrows, and every cocone of marked arrows into a marked pair at an equal
 or larger level of the tail factors through `U`. Hypotheses: the Section 8 conventions. -/
+def Lemma85Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop :=
+  ∃ T, ∃ _hT : Tail W.eligible T,
+    ∀ μ, μ ∈ T → ∀ (index : Type u) [LinearOrder index] [Nonempty index]
+      (M : index → MarkedPair K S W P),
+      (∀ i, (M i).μ = μ) →
+      ∀ (le : ∀ i j, i ≤ j → MarkedArrow K S W P (M i) (M j)),
+      (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
+        SystemArrow.comp (le i j hij).onX (le j k hjk).onX = (le i k (hij.trans hjk)).onX ∧
+        SystemArrow.comp (le i j hij).onY (le j k hjk).onY = (le i k (hij.trans hjk)).onY) →
+      #index ≤ μ →
+      ∃ U : MarkedPair K S W P, U.μ = μ ∧
+        ∃ incl : ∀ i, MarkedArrow K S W P (M i) U,
+          (∀ i j (hij : i ≤ j),
+            SystemArrow.comp (le i j hij).onX (incl j).onX = (incl i).onX ∧
+            SystemArrow.comp (le i j hij).onY (incl j).onY = (incl i).onY) ∧
+          ∀ (Z : MarkedPair K S W P), Z.μ ∈ T → μ ≤ Z.μ →
+            ∀ (toZ : ∀ i, MarkedArrow K S W P (M i) Z),
+            (∀ i j (hij : i ≤ j),
+              SystemArrow.comp (le i j hij).onX (toZ j).onX = (toZ i).onX ∧
+              SystemArrow.comp (le i j hij).onY (toZ j).onY = (toZ i).onY) →
+            ∃ toU : MarkedArrow K S W P U Z, ∀ i,
+              SystemArrow.comp (incl i).onX toU.onX = (toZ i).onX ∧
+              SystemArrow.comp (incl i).onY toU.onY = (toZ i).onY
+
+/-- English (Lemma 8.5): assemble chain closure from English-step tips. -/
+theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    Lemma85Conclusion W P := by
+  have := infra_85_fix_level_general W P hpack harr hiso
+  have := infra_85_mark_continuity_general W P hpack harr hiso
+  have := infra_85_isolation_proper_general W P hpack harr hiso
+  have := infra_85_small_pair_system_general W P hpack harr hiso
+  have := infra_85_extend_via_84_general W P hpack harr hiso
+  have := infra_85_limit_union_general W P hpack harr hiso
+  sorry
+
 theorem lemma_8_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
-    (_hiso : P.CommutesWithIso) :
-    ∃ T, ∃ _hT : Tail W.eligible T,
-      ∀ μ, μ ∈ T → ∀ (index : Type u) [LinearOrder index] [Nonempty index]
-        (M : index → MarkedPair K S W P),
-        (∀ i, (M i).μ = μ) →
-        ∀ (le : ∀ i j, i ≤ j → MarkedArrow K S W P (M i) (M j)),
-        (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
-          SystemArrow.comp (le i j hij).onX (le j k hjk).onX = (le i k (hij.trans hjk)).onX ∧
-          SystemArrow.comp (le i j hij).onY (le j k hjk).onY = (le i k (hij.trans hjk)).onY) →
-        #index ≤ μ →
-        ∃ U : MarkedPair K S W P, U.μ = μ ∧
-          ∃ incl : ∀ i, MarkedArrow K S W P (M i) U,
-            (∀ i j (hij : i ≤ j),
-              SystemArrow.comp (le i j hij).onX (incl j).onX = (incl i).onX ∧
-              SystemArrow.comp (le i j hij).onY (incl j).onY = (incl i).onY) ∧
-            ∀ (Z : MarkedPair K S W P), Z.μ ∈ T → μ ≤ Z.μ →
-              ∀ (toZ : ∀ i, MarkedArrow K S W P (M i) Z),
-              (∀ i j (hij : i ≤ j),
-                SystemArrow.comp (le i j hij).onX (toZ j).onX = (toZ i).onX ∧
-                SystemArrow.comp (le i j hij).onY (toZ j).onY = (toZ i).onY) →
-              ∃ toU : MarkedArrow K S W P U Z, ∀ i,
-                SystemArrow.comp (incl i).onX toU.onX = (toZ i).onX ∧
-                SystemArrow.comp (incl i).onY toU.onY = (toZ i).onY := by
+    (_hiso : P.CommutesWithIso) : Lemma85Conclusion W P :=
+  infra_85_assemble W P _hpack _harr _hiso
+
+/-- **Theorem 8.6** conclusion (named so assemble can target it). -/
+def Theorem86Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (R : Set Cardinal.{u}) : Prop :=
+  ∃ W' : WorkingScheme K S.doubled,
+    IsWorkingPackage W' ∧ EligibleSubclass R W'.eligible ∧ Section8Arrows W' ∧
+    (∀ μ (hμ : μ ∈ W'.eligible), Nonempty (W'.Object μ hμ)) ∧
+    (∀ μ (hμ : μ ∈ W'.eligible) (X' : W'.Object μ hμ),
+      ∃ M : MarkedPair K S W P, M.μ = μ ∧
+        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
+          ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
+        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
+          ((W.asSystem M.hμ M.Y).obj v).carrier))) ∧
+    (∀ M : MarkedPair K S W P, ∀ hμ' : M.μ ∈ W'.eligible,
+      ∃ X' : W'.Object M.μ hμ',
+        (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inl v)).carrier ≃[K.τ]
+          ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
+        (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inr v)).carrier ≃[K.τ]
+          ((W.asSystem M.hμ M.Y).obj v).carrier))) ∧
+    (∀ μ ν (hμ : μ ∈ W'.eligible) (hν : ν ∈ W'.eligible)
+      (X' : W'.Object μ hμ) (Y' : W'.Object ν hν)
+      (f : SystemArrow K S.doubled (W'.asSystem hμ X') (W'.asSystem hν Y')),
+      W'.permitted (X := X') (Y := Y') f →
+      ∃ (M N : MarkedPair K S W P) (arr : MarkedArrow K S W P M N),
+        M.μ = μ ∧ N.μ = ν ∧
+        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
+          ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
+        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
+          ((W.asSystem M.hμ M.Y).obj v).carrier)) ∧
+        (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inl v)).carrier ≃[K.τ]
+          ((W.asSystem N.hμ N.X).obj v).carrier)) ∧
+        (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inr v)).carrier ≃[K.τ]
+          ((W.asSystem N.hμ N.Y).obj v).carrier)))
+
+/-- English (Theorem 8.6): assemble the marked-increment working package. -/
+theorem infra_86_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (_hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
+    (P : StationaryPrescription K S W)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    Theorem86Conclusion W P R := by
+  have := infra_86_from_lemma_8_2 W hW P
+  have := infra_86_from_lemma_8_3 W hW P
+  have := infra_86_from_lemma_8_5 W hW P
+  have := infra_86_componentwise_coherence W hW P
+  have := infra_86_eligible_subclass_retained W hW R hR
   sorry
 
-/-- **Theorem 8.6** (The marked-increment working package). Let `C` be a working scheme with
-componentwise arrows and a stationary finite prescription. Assume the eligible-subclass
-hypothesis. On an unbounded further class of sufficiently closed eligible levels, `C^b` is again
-a working scheme, with componentwise arrows, fixed template `F^b`, and mixed arrows between these
-levels; the output class retains the eligible-subclass hypothesis.
-
-**Statement (restated, honest form, open):** the input `W` is a working package with objects at
-every eligible level; the output `W'` lives on the doubled shape (`SystemShape.doubled`), is a
-working package on an eligible subclass of `R` (so `W'.template` is the fixed `F^b`), has
-componentwise arrows (`Section8Arrows`), has objects at every eligible level, every object is
-(vertexwise isomorphic to) a marked pair `(X, Y, b)` of Definition 8.1 at its level, and every
-marked pair at an eligible level of `W'` is isomorphic to an object. Permitted arrows of `W'`
-(including mixed-level ones) correspond to `MarkedArrow`s between the associated pairs
-(`fid_86_marked_arrows`). The former statement had no nonemptiness and was proved by the
-object-free `WorkingScheme.emptied` (degenerate). -/
+/-- **Theorem 8.6** (The marked-increment working package). Glue over `infra_86_assemble`. -/
 theorem theorem_8_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ W' : WorkingScheme K S.doubled,
-      IsWorkingPackage W' ∧ EligibleSubclass R W'.eligible ∧ Section8Arrows W' ∧
-      (∀ μ (hμ : μ ∈ W'.eligible), Nonempty (W'.Object μ hμ)) ∧
-      (∀ μ (hμ : μ ∈ W'.eligible) (X' : W'.Object μ hμ),
-        ∃ M : MarkedPair K S W P, M.μ = μ ∧
-          (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
-            ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-          (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
-            ((W.asSystem M.hμ M.Y).obj v).carrier))) ∧
-      (∀ M : MarkedPair K S W P, ∀ hμ' : M.μ ∈ W'.eligible,
-        ∃ X' : W'.Object M.μ hμ',
-          (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inl v)).carrier ≃[K.τ]
-            ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-          (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inr v)).carrier ≃[K.τ]
-            ((W.asSystem M.hμ M.Y).obj v).carrier))) ∧
-      -- permitted arrows of `W'` ↔ `MarkedArrow`s (incl. mixed levels; `fid_86_marked_arrows`)
-      (∀ μ ν (hμ : μ ∈ W'.eligible) (hν : ν ∈ W'.eligible)
-        (X' : W'.Object μ hμ) (Y' : W'.Object ν hν)
-        (f : SystemArrow K S.doubled (W'.asSystem hμ X') (W'.asSystem hν Y')),
-        W'.permitted (X := X') (Y := Y') f →
-        ∃ (M N : MarkedPair K S W P) (arr : MarkedArrow K S W P M N),
-          M.μ = μ ∧ N.μ = ν ∧
-          (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
-            ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-          (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
-            ((W.asSystem M.hμ M.Y).obj v).carrier)) ∧
-          (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inl v)).carrier ≃[K.τ]
-            ((W.asSystem N.hμ N.X).obj v).carrier)) ∧
-          (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inr v)).carrier ≃[K.τ]
-            ((W.asSystem N.hμ N.Y).obj v).carrier))) := by
-  sorry
+    Theorem86Conclusion W P R :=
+  infra_86_assemble W hW hne P R hR
+
 
 end
 end AEC

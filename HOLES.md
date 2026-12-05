@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T03:36:43Z\
-**`sorry` tokens in `AEC/`:** 44 · 7 open · 38 blocked · 990 done + 0 provisional · 1035 nodes.
+**Updated:** 2026-12-05T03:38:25Z\
+**`sorry` tokens in `AEC/`:** 67 · 24 open · 48 blocked · 990 done + 0 provisional · 1062 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_assemble` | open | blocked |
-| `lemma_8_2` | open | blocked |
+| `infra_83_assemble` | open | blocked |
+| `infra_84_present_Fb_general` | open | blocked |
+| `infra_84_assemble` | open | blocked |
+| `infra_85_fix_level_general` | open | blocked |
+| `infra_85_extend_via_84_general` | open | blocked |
+| `infra_85_assemble` | open | blocked |
+| `infra_86_from_lemma_8_2` | open | blocked |
+| `infra_86_from_lemma_8_3` | open | blocked |
+| `infra_86_from_lemma_8_5` | open | blocked |
+| `infra_86_assemble` | open | blocked |
 
 ## Open now
 
@@ -32,6 +40,23 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) | `AEC/Section8/Lemma83Steps.lean` |  |
+| `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `AEC/Section8/Lemma83Steps.lean` |  |
+| `infra_83_homogeneous_hulls_general` | infra | 8.3 homogeneous finite hulls (general) | `AEC/Section8/Lemma83Steps.lean` |  |
+| `infra_83_preclosure_general` | infra | 8.3 remaining pre-closure properties (general) | `AEC/Section8/Lemma83Steps.lean` |  |
+| `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) | `AEC/Section8/Lemma83Steps.lean` |  |
+| `infra_83_samples_language_general` | infra | 8.3 samples & language (general) | `AEC/Section8/Lemma83Steps.lean` |  |
+| `infra_84_layout_diagrams_general` | infra | 8.4 layout diagrams via Lem 7.2 (general) | `AEC/Section8/Lemma84Steps.lean` |  |
+| `infra_84_placed_comparison_general` | infra | 8.4 placed comparison / Prop 6.3 (general) | `AEC/Section8/Lemma84Steps.lean` |  |
+| `infra_84_strip_extension_general` | infra | 8.4 universal strip (general) | `AEC/Section8/Lemma84Steps.lean` |  |
+| `infra_84_strip_into_C_general` | infra | 8.4 strip into C (general) | `AEC/Section8/Lemma84Steps.lean` |  |
+| `infra_84_thin_witness_general` | infra | 8.4 thin witness + close ν (general) | `AEC/Section8/Lemma84Steps.lean` |  |
+| `infra_85_isolation_proper_general` | infra | 8.5 isolation at proper stages (general) | `AEC/Section8/Lemma85Steps.lean` |  |
+| `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) | `AEC/Section8/Lemma85Steps.lean` |  |
+| `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) | `AEC/Section8/Lemma85Steps.lean` |  |
+| `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) | `AEC/Section8/Lemma85Steps.lean` |  |
+| `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow | `AEC/Section8/Theorem86Steps.lean` |  |
+| `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained | `AEC/Section8/Theorem86Steps.lean` |  |
 
 ## Paper results
 
@@ -174,9 +199,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
 | blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_assemble` |
-| blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `lemma_8_2` |
-| blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `lemma_8_3` |
-| blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `lemma_8_4` |
+| blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_83_assemble` |
+| blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_84_assemble` |
+| blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_85_assemble` |
 | done | `lemma_9_5` | Lem 9.5 | `AEC/Section9/Results.lean` |  |
 | blocked | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `theorem_9_6` |
 | blocked | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` | `lemma_10_1` |
@@ -223,7 +248,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_6_6` | Thm 6.6 | `AEC/Section6/Results.lean` |  |
 | done | `theorem_7_13` | Thm 7.13 | `AEC/Section7/Results.lean` |  |
 | done | `theorem_7_9` | Thm 7.9 | `AEC/Section7/Results.lean` |  |
-| blocked | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `lemma_8_5` |
+| blocked | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `infra_86_assemble` |
 | blocked | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `corollary_9_2` |
 | blocked | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` | `theorem_9_3` |
 | blocked | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` | `lemma_9_7` |
@@ -875,6 +900,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_model_chain` | infra | Abstract-chain form of arrow_of_chain for scheme pieces given as arrows: strong pieces A n with strong steps and strong e n : A n -> M covering M; one-step extensions of strong arrows into N give a strong f : M -> N extending g0 (reduced via ranges of e n) |  |
 | done | `infra_83_arrow_of_model_chain_seq` | infra | Sequence form of arrow_of_model_chain: compatible strong G n : A n -> N (G(n+1) o s n = G n) on an exhausting chain of strong pieces glue to a strong f : M -> N with f o e n = G n for all n |  |
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
+| blocked | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_bounded_arity_isolation_general`, `infra_83_evaluate_on_H_general`, `infra_83_homogeneous_hulls_general`, `infra_83_preclosure_general`, `infra_83_remove_arity_general`, `infra_83_samples_language_general`, `lemma_8_2` |
+| open | `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) |  |
 | done | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* |  |
 | done | `infra_83_bundleOf_orderMap` | infra | Bundles along an order embedding are the bundles of the image support |  |
 | done | `infra_83_bundleOf_placeSucc` | infra | Sample bundles enumerated by s ⊆ t agree along the position map |  |
@@ -932,6 +959,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_em_presentation_section2` | infra | Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance) |  |
 | done | `infra_83_embed_of_lists` | infra | List-based tower (Prop 7.5(1) without strong-submodel stages): if Y is covered by a directed family of strong witness substructures each inside one of nested small lists s n, and every (b, s n) is isolated relative to b over X, then Y maps over X into every N realizing tp(b/X), b to b' (element-wise map from consistent realizations; strong on each witness via the Galois amalgam; glued by arrow_of_substructure_cover) |  |
 | done | `infra_83_embed_of_tower` | infra | Prop 7.5(1) along one chosen tower: if Y is exhausted by a countable tower of small strong submodels M n (b in M 0) and each (b, M n) is isolated relative to b over X, Y maps over X into every N realizing tp(b/X) sending b to b'; infra_75_embed with AllDominated replaced by isolation on the given stages (the paper's arity removal with bounded-width stages) |  |
+| open | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) |  |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
 | done | `infra_83_expansion_transport` | infra | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) |  |
 | done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |
@@ -958,6 +986,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_good_codes_of_match` | infra | at least #X_I evaluation indices send matched Y_I into matched X_I (closure + sort intersection + eval law + code cover) |  |
 | done | `infra_83_good_of_closure` | infra | good evaluation indices from closure of Y_I under ret and the sort intersection Y_I ∩ X = X_I |  |
 | done | `infra_83_good_of_ret_eval` | infra | Good retraction indices from the retraction evaluation g(code_i, F y) = F(incl(r_i y)) |  |
+| open | `infra_83_homogeneous_hulls_general` | infra | 8.3 homogeneous finite hulls (general) |  |
 | done | `infra_83_hull_card_le` | infra | The term hull of v : iota -> M has at most max aleph0 #(iota ⊕ Σ L.Functions) elements (a quotient of L.Term iota): source of the piece-size bound F.obj k <= lam for template_list_data |  |
 | done | `infra_83_hull_card_le_finite` | infra | For a finite tuple the term hull has at most max aleph0 #(Σ L.Functions) elements |  |
 | done | `infra_83_hull_closed_strong` | infra | Lemma 8.3 proof: submodels containing the LS hull N_s of each of their finite subsets are strong |  |
@@ -1094,6 +1123,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_pieces_rel_natural` | infra | Lemma 8.3 proof: template piece maps preserve and reflect every full-language relation of hull elements (in the witness samples) |  |
 | done | `infra_83_pieces_transport` | infra | Monotone strong covering pieces of size <= lam on M transport to any N ≃ M (images under the iso); moves FY.limit I pieces to Y_I along eY |  |
 | done | `infra_83_pilex_params` | infra | Lemma 8.3 proof: parameters for the lex power: ι = κ⁺.ord.ToType (small sets bounded) and V = Lex(ιᵒᵈ × ι) (endpoint-free, separates small S ≤ U) |  |
+| open | `infra_83_preclosure_general` | infra | 8.3 remaining pre-closure properties (general) |  |
 | done | `infra_83_range_closed` | infra | images of L-embeddings (template matches) are closed under the function symbols |  |
 | done | `infra_83_range_closed_binary` | infra | matched Y-images are closed under g(code, -) for codes in the image (hclosed of good_of_closure) |  |
 | done | `infra_83_range_pieces` | infra | Strong embeddings e J : A J -> M from members of size <= lam, indexed by finite sets, with increasing ranges covering M give monotone strong covering pieces Piece J := range (e J) of size <= lam (the piece data of dominated_of_bounded_lists_at) |  |
@@ -1104,6 +1134,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_realizes_reindex` | infra | If b' realizes p with identity index maps, b' o e realizes p through the bijection e (companion of dominated_reindex for feeding Theorem 7.9 existence into full_single_of_realization_target) |  |
 | done | `infra_83_reindex` | infra | Lemma 8.3, 3g.13c.4: reindexing E(C) into E(A) along an order embedding whose range contains C |  |
 | done | `infra_83_relIso_piece_iff` | infra | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) |  |
+| open | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) |  |
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
 | done | `infra_83_retSample_Y_link` | infra | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) |  |
@@ -1136,6 +1167,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_sample_tp_orderMap` | infra | Homogeneous samples restricted along I ↪o S.α have the template bundle colors |  |
 | done | `infra_83_samples` | infra | Lemma 8.3 proof (P.scheme): samples X = F(J) <= Y ~ F(Z), Y all-dominated over X+b, Y over X into L = F(J+W) (Prop 6.15 presentation-invariant), padded dense orders |  |
 | done | `infra_83_samples_core` | infra | Lemma 8.3 proof (P.scheme): sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J +lex W) over the base |  |
+| open | `infra_83_samples_language_general` | infra | 8.3 samples & language (general) |  |
 | done | `infra_83_samples_order_exists` | infra | Lemma 8.3 proof (P.scheme): some W gives P.E(J +lex W) a categorical size >= t(mu) |  |
 | done | `infra_83_samples_retractions` | infra | Lemma 8.3 proof (P.scheme): every marked pair at a 6.15-closed level carries a Cor 6.16 retraction family Y -> X |  |
 | done | `infra_83_samples_saturated_strip` | infra | Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(A + W + A^c) with (A, A^c) a genuine gap of J (infra_83_exists_gap) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated |  |
@@ -1208,6 +1240,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_U_tests_single'` | infra | Lemma 8.4 (P.scheme): U-only tests, chart discharged (PUnit +lex nu.ord.ToType) |  |
 | done | `infra_84_agreeOn_of_generator_tests` | infra | Lemma 8.4 (P.scheme): bounded generator tests (parameters from E(X+i0)) give placed agreement on X |  |
 | done | `infra_84_agree_of_amalgam` | infra | Lemma 8.4 (P.scheme): a common amalgam over E(I) gives placed agreement on every small position set |  |
+| blocked | `infra_84_assemble` | infra | lemma_8_4 assemble English steps | `infra_84_layout_diagrams_general`, `infra_84_placed_comparison_general`, `infra_84_present_Fb_general`, `infra_84_strip_extension_general`, `infra_84_strip_into_C_general`, `infra_84_thin_witness_general`, `lemma_8_3` |
 | done | `infra_84_base_testing_single` | infra | Lemma 8.4 for P.scheme: one-base testing bound (tests from C) |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
@@ -1220,6 +1253,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_layout_arrow` | infra | 8.4 arrow into T' fixing the strip and a bounded U' list (L6) |  |
 | done | `infra_84_layout_arrow_T` | infra | 8.4 arrow into T fixing the strip and a bounded U list (L6) |  |
 | done | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) |  |
+| open | `infra_84_layout_diagrams_general` | infra | 8.4 layout diagrams via Lem 7.2 (general) |  |
 | done | `infra_84_layout_diagrams_of_type` | infra | Layout (8), diagram level: equal types over C give equal bounded joint diagrams with C (overlaps recorded) |  |
 | done | `infra_84_layout_diagrams_single` | infra | Layout (8) for Lemma 8.4 (P.scheme): bounded joint diagrams of U (with mark) and C agree in T and T' (Lemma 7.2 step) |  |
 | done | `infra_84_layout_exists` | infra | 8.4 layouts exist on a tail |  |
@@ -1238,6 +1272,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_one_small_leg` | infra | 8.4: designated joint testing with either leg of bounded arity |  |
 | done | `infra_84_pair_bounded_generation` | infra | Lemma 8.4 (P.scheme): bounded lists of E(I1 +lex I2) lie in the sub-presentation generated by <= theta positions in each segment |  |
 | done | `infra_84_pair_generator_tests_agree` | infra | Lemma 8.4 (P.scheme): generator tests on bounded segment parts (X1,X2 <= g sigma) give full placed agreement over the pair |  |
+| open | `infra_84_placed_comparison_general` | infra | 8.4 placed comparison / Prop 6.3 (general) |  |
+| blocked | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) | `lemma_8_3` |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
 | done | `infra_84_sameD_of_eq` | infra | Pointwise rewriting in D-diagram equality |  |
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
@@ -1245,11 +1281,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
 | done | `infra_84_single` | infra | 8.4 for P.scheme: host witnesses and designated tests with one bounded leg |  |
 | done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
+| open | `infra_84_strip_extension_general` | infra | 8.4 universal strip (general) |  |
 | done | `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) |  |
+| open | `infra_84_strip_into_C_general` | infra | 8.4 strip into C (general) |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_witness` | infra | 8.4 for P.scheme: designated witnesses under uniformly bounded relative rigidity |  |
+| open | `infra_84_thin_witness_general` | infra | 8.4 thin witness + close ν (general) |  |
 | done | `infra_84_transfer_of_agreeOn` | infra | Lemma 8.4 (P.scheme): placed agreement on generator positions X transfers to all bounded term parameters supported in X |  |
 | done | `infra_84_transfer_of_agreeOn_values` | infra | Lemma 8.4 (P.scheme): placed agreement on S transfers to all bounded parameter lists with values in the generated E(S) |  |
 | done | `infra_84_two_segment_generated` | infra | Lemma 8.4 (P.scheme): the U_H and A_{H'} segments' images lie in the sub-presentation generated by both segments' positions |  |
@@ -1257,12 +1296,25 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_placement` | infra | Lemma 6.4 over the two-segment layout (8): compact placement in E(I1 +lex I2) |  |
 | done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
+| blocked | `infra_85_assemble` | infra | lemma_8_5 assemble English steps | `infra_85_extend_via_84_general`, `infra_85_fix_level_general`, `infra_85_isolation_proper_general`, `infra_85_limit_union_general`, `infra_85_mark_continuity_general`, `infra_85_small_pair_system_general`, `lemma_8_4` |
+| blocked | `infra_85_extend_via_84_general` | infra | 8.5 extend maps via Lem 8.4 testing (general) | `lemma_8_4` |
+| blocked | `infra_85_fix_level_general` | infra | 8.5 fix µ closed under 8.4 (general) | `lemma_8_4` |
+| open | `infra_85_isolation_proper_general` | infra | 8.5 isolation at proper stages (general) |  |
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
+| open | `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) |  |
+| open | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) |  |
+| open | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
+| blocked | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_componentwise_coherence`, `infra_86_eligible_subclass_retained`, `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `lemma_8_5` |
+| open | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
+| open | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
+| blocked | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
+| blocked | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |
+| blocked | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 | `lemma_8_5` |
 | blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_82_assemble` |
-| blocked | `lemma_8_3` | goal | Lem 8.3 | `lemma_8_2` |
-| blocked | `lemma_8_4` | goal | Lem 8.4 | `lemma_8_3` |
-| blocked | `lemma_8_5` | goal | Lem 8.5 | `lemma_8_4` |
-| blocked | `theorem_8_6` | goal | Thm 8.6 | `lemma_8_5` |
+| blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_83_assemble` |
+| blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_84_assemble` |
+| blocked | `lemma_8_5` | goal | Lem 8.5 | `infra_85_assemble` |
+| blocked | `theorem_8_6` | goal | Thm 8.6 | `infra_86_assemble` |
 | done | `tpB_coherent_colors_formula2_demand` | goal | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand |  |
 
 ### Section 9
