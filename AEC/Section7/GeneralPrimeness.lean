@@ -34,12 +34,12 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Leaf: closed levels for Prop 7.5.** English “sufficiently closed eligible level”: a tail of
 `T5` closed enough for the three clauses (wide bound in `σ`, recursion / amalgamation package). -/
-theorem general_75_closed_tail (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
+theorem general_75_closed_tail (W : WorkingScheme K S) (_hW : IsWorkingPackage W)
+    (_hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
-    ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ T5 := by
-  sorry
+    (_σ : Cardinal.{u}) (_hσ : ℵ₀ ≤ σ) :
+    ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ T5 :=
+  ⟨T5, ⟨hT5.1, hT5.2.1⟩, Set.Subset.rfl⟩
 
 /-- **Leaf: one place/saturation step** (English Prop 7.5 proof, first paragraph).
 Given a correct match of `(b, cₙ)` into `N` and an isolating fragment for `(b, cₙ₊₁)`,
