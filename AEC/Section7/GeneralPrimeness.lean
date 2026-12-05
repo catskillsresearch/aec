@@ -5,6 +5,7 @@ public import AEC.Section5.PackageClauses
 public import AEC.Section5.EligibleSubclass
 public import AEC.Section7.AllDominated
 public import AEC.Section7.GeneralVocabulary
+public import AEC.Section7.Primness
 
 @[expose] public section
 
@@ -22,6 +23,9 @@ assembly of these leaves (shared closed tail, then the three clauses). Each leaf
 
 Hypothesis `IsOrdinaryScheme W`: structural isomorphism = vertexwise bijectivity (English unmarked
 schemes; excludes adversarial strengthenings of `IsStructIso`).
+
+`general_75_place` is **same-level** (ν = μ): port of `infra_75_place` on Path-A packaging
+`W = C.P.scheme` (`oneVertexShape`), with objects and arrows read on `C.P.scheme`.
 -/
 
 universe u
@@ -41,35 +45,88 @@ theorem general_75_closed_tail (W : WorkingScheme K S) (_hW : IsWorkingPackage W
     ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ T5 :=
   ⟨T5, ⟨hT5.1, hT5.2.1⟩, Set.Subset.rfl⟩
 
-/-- **Leaf: one place/saturation step** (English Prop 7.5 proof, first paragraph).
-Given a correct match of `(b, cₙ)` into `N` and an isolating fragment for `(b, cₙ₊₁)`,
-saturation in `N` extends the match so the full type over `X` is correct. -/
-theorem general_75_place (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (hord : IsOrdinaryScheme W) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
-    {X Y : W.Object μ hμ} {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (N : W.Object ν hν)
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl)
-    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν N))
-    (hf : W.permitted (X := X) (Y := N) f)
+/-- **Leaf: one place/saturation step** (same level ν = μ). -/
+theorem general_75_place {W : WorkingScheme K oneVertexShape} (_hW : IsWorkingPackage W)
+    (_hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
+    {μ : Cardinal.{u}} {T5 : Set Cardinal.{u}} (hT5 : EligibleSubclass W.eligible T5)
+    (C : General.LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (_hPack : W = C.P.scheme) {hμ : μ ∈ C.P.eligible}
+    {X Y N : C.P.scheme.Object μ hμ}
+    (incl : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+      (C.P.scheme.asSystem hμ Y))
+    (hincl : C.P.scheme.permitted (X := X) (Y := Y) incl)
+    (f : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+      (C.P.scheme.asSystem hμ N))
+    (hf : C.P.scheme.permitted (X := X) (Y := N) f)
     {bIdx γ δ : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-    (b' : bIdx → Occurrence K S (W.asSystem hν N))
-    (c : γ → Occurrence K S (W.asSystem hμ Y))
-    (c' : γ → Occurrence K S (W.asSystem hν N))
-    (s : δ → Occurrence K S (W.asSystem hμ Y))
-    (hγ : #(bIdx ⊕ γ) < μ) (hδ : #δ < μ) (hμν : μ ≤ ν)
+    (b : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y))
+    (b' : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ N))
+    (c : γ → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y))
+    (c' : γ → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ N))
+    (s : δ → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y))
+    (hγ : #(bIdx ⊕ γ) < μ) (hδ : #δ < μ)
     (hGal : SameGaloisType
       (asTuple incl hincl (seqJoint b c))
-      (⟨ν, hν, N, f, hf, bIdx ⊕ γ, seqJoint b' c'⟩ : TupleOver K S W hμ X)
+      (⟨μ, hμ, N, f, hf, bIdx ⊕ γ, seqJoint b' c'⟩ :
+          TupleOver K oneVertexShape C.P.scheme hμ X)
       (Equiv.refl _) (Equiv.refl _))
     (hIso : IsRelativelyIsolated (uIdx := bIdx) (cIdx := δ)
       (asTuple incl hincl (seqJoint b s)) (Equiv.refl (bIdx ⊕ δ))) :
-    ∃ s' : δ → Occurrence K S (W.asSystem hν N),
+    ∃ s' : δ → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ N),
       SameGaloisType
         (asTuple incl hincl (seqJoint b s))
-        (⟨ν, hν, N, f, hf, bIdx ⊕ δ, seqJoint b' s'⟩ : TupleOver K S W hμ X)
+        (⟨μ, hμ, N, f, hf, bIdx ⊕ δ, seqJoint b' s'⟩ :
+            TupleOver K oneVertexShape C.P.scheme hμ X)
         (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  classical
+  have hGalB : SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
+      (Equiv.refl bIdx) (Equiv.refl bIdx) := by
+    rcases hGal with ⟨ρ, hρ, top, fY, fN, hY, hN, hcomm, hval⟩
+    exact ⟨ρ, hρ, top, fY, fN, hY, hN, hcomm, fun i => hval (Sum.inl i)⟩
+  have hseq_s : seqJoint b (fun k => Y.occ (s k).2) = seqJoint b s := by
+    funext i
+    cases i with
+    | inl _ => rfl
+    | inr k =>
+      simp [seqJoint, SMObject.val, oneVertexVal]
+      exact (SMObject.occ_val Y (s k)).symm
+  have hIsoC : IsRelativelyIsolated (uIdx := bIdx) (cIdx := δ)
+      (asTuple incl hincl (seqJoint b (fun k => Y.occ (s k).2)))
+      (Equiv.refl (bIdx ⊕ δ)) := by rw [hseq_s]; exact hIso
+  have hseq_c : seqJoint b (fun j => Y.occ (c j).2) = seqJoint b c := by
+    funext i
+    cases i with
+    | inl _ => rfl
+    | inr j =>
+      simp [seqJoint, SMObject.val, oneVertexVal]
+      exact (SMObject.occ_val Y (c j)).symm
+  have hseq_c' : seqJoint b' (fun j => N.occ (c' j).2) = seqJoint b' c' := by
+    funext i
+    cases i with
+    | inl _ => rfl
+    | inr j =>
+      simp [seqJoint, SMObject.val, oneVertexVal]
+      exact (SMObject.occ_val N (c' j)).symm
+  have hGal' : SameGaloisType (asTuple incl hincl (seqJoint b c)) (asTuple f hf (seqJoint b' c'))
+      (Equiv.refl _) (Equiv.refl _) := by simpa [asTuple] using hGal
+  have hGalC : SameGaloisType
+      (asTuple incl hincl (seqJoint b (fun j => Y.occ (c j).2)))
+      (asTuple f hf (seqJoint b' (fun j => N.occ (c' j).2)))
+      (Equiv.refl _) (Equiv.refl _) := by
+    rw [hseq_c, hseq_c']
+    exact hGal'
+  obtain ⟨s'C, hG, _⟩ :=
+    infra_75_place hμ incl hincl f hf b b'
+      (fun j => (c j).2) (fun j => (c' j).2) (fun k => (s k).2) hγ hδ hGalB hGalC hIsoC
+  have hseq_s' : seqJoint b' (fun k => N.occ (s'C k)) =
+      seqJoint b' (fun k => ⟨PUnit.unit, s'C k⟩) := by
+    funext i
+    cases i with
+    | inl _ => rfl
+    | inr k => rfl
+  refine ⟨fun k => ⟨PUnit.unit, s'C k⟩, ?_⟩
+  rw [hseq_s, hseq_s'] at hG
+  exact hG
 
 /-- **Leaf: clause 1** on a shared closed tail (English: embed `Y → N` over `X` sending `b` to `b'`,
 including a prescribed bounded tuple match). Built by ω-exhaustion using `general_75_place`,
