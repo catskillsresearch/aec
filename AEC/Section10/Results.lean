@@ -39,6 +39,22 @@ theorem infra_10_1_coherence : True := trivial
 /-- English proof step for `lemma_10_1`: closure / packaging into the stated conclusion. -/
 theorem infra_10_1_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_1_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_1_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B) (e : p.idx ≃ q.idx)
+    (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
+    (hp : ∀ i (x : ((W.asSystem hμ A).obj (p.val i).1).carrier),
+      p.incl.onVertex (p.val i).1 x ≠ (p.val i).2)
+    (hlift : IsFreeLift p q f hf e) :
+    ∀ j (y : ((W.asSystem hν B).obj (q.val j).1).carrier),
+      q.incl.onVertex (q.val j).1 y ≠ (q.val j).2 := by
+  sorry
+
 theorem infra_10_1_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
@@ -57,7 +73,7 @@ theorem infra_10_1_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   have := infra_10_1_key_estimate
   have := infra_10_1_coherence
   have := infra_10_1_closure
-  sorry
+  exact infra_10_1_remaining W hW f hf p q e hsingle hp hlift
 
 /-- **Lemma 10.1** (Preservation of nonalgebraicity). Let `p` be a nonalgebraic singleton type
 over an object `A` of a working scheme. Its free lift over an extension `B` is nonalgebraic. The
@@ -103,6 +119,11 @@ theorem infra_10_2_coherence : True := trivial
 /-- English proof step for `proposition_10_2`: closure / packaging into the stated conclusion. -/
 theorem infra_10_2_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_2_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
+    ∃ D : MinimalData K, aleph0 ≤ D.lam0 := by
+  sorry
+
 theorem infra_10_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     ∃ D : MinimalData K, aleph0 ≤ D.lam0 := by
   have := infra_10_2_setup
@@ -110,7 +131,7 @@ theorem infra_10_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_2_key_estimate
   have := infra_10_2_coherence
   have := infra_10_2_closure
-  sorry
+  exact infra_10_2_remaining K
 
 /-- **Proposition 10.2** (A minimal type). There is a sufficiently closed level `λ₀`, a model
 `M₀` of that size, and a nonalgebraic singleton type over `M₀` with exactly one nonalgebraic
@@ -141,6 +162,17 @@ theorem infra_10_4_coherence : True := trivial
 /-- English proof step for `lemma_10_4`: closure / packaging into the stated conclusion. -/
 theorem infra_10_4_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_4_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D : MinimalData K)
+    (hD : D.ProductAxioms)
+    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
+    (hM : K.Mem M) (hincl : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (xs : List M.carrier) (x : M.carrier) (hI : FiniteIndependent D M incl xs)
+    (hx : InPointSet D M incl x) :
+    ¬ Forces D M incl {y | y ∈ xs} x ↔
+      IndependentlyExtends (pointIndep D M incl) x {y | y ∈ xs} := by
+  sorry
+
 theorem infra_10_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D : MinimalData K)
     (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
@@ -154,7 +186,7 @@ theorem infra_10_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_4_key_estimate
   have := infra_10_4_coherence
   have := infra_10_4_closure
-  sorry
+  exact infra_10_4_remaining K D hD M incl hM hincl hcard xs x hI hx
 
 /-- **Lemma 10.4** (The containment test). For a finite independent set `S ⊆ P(M)` and
 `x ∈ P(M)`, `S` fails to force `x` if and only if `S ∪ {x}` is independent with `x ∉ S`.
@@ -192,6 +224,37 @@ theorem infra_10_5_coherence : True := trivial
 /-- English proof step for `theorem_10_5`: closure / packaging into the stated conclusion. -/
 theorem infra_10_5_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_5_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_5_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms)
+    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    let P := {x | InPointSet D M incl x}
+    let cl := pointClosure D M incl
+    -- pregeometry on `P(M)`
+    (∀ F : Set M.carrier, F ⊆ P → F ⊆ cl F) ∧
+    (∀ F G : Set M.carrier, F ⊆ G → cl F ⊆ cl G) ∧
+    (∀ F : Set M.carrier, F ⊆ P → cl (cl F) ⊆ cl F) ∧
+    (∀ (F : Set M.carrier) (x y : M.carrier), F ⊆ P →
+      x ∈ cl (insert y F) → x ∉ cl F → y ∈ cl (insert x F)) ∧
+    -- (1) finite closure is forcing
+    (∀ F : Set M.carrier, F.Finite → F ⊆ P → ∀ x, x ∈ P → (x ∈ cl F ↔ Forces D M incl F x)) ∧
+    -- (2) strong embeddings over `M₀` preserve and reflect finite closure
+    (∀ (M' : Model K.τ) (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
+        (f : Language.Embedding K.τ M.carrier M'.carrier),
+        K.Mem M' → K.Strong incl' → K.Strong f → f.comp incl = incl' →
+        ∀ F : Set M.carrier, F.Finite → F ⊆ P → ∀ x, x ∈ P →
+          (x ∈ cl F ↔ f x ∈ pointClosure D M' incl' (f '' F))) ∧
+    -- (2) relative closedness of `P(A)`
+    (∀ (A : Model K.τ) (fA : Language.Embedding K.τ D.M0.carrier A.carrier)
+        (g : Language.Embedding K.τ A.carrier M.carrier),
+        K.Mem A → K.Strong fA → K.Strong g → g.comp fA = incl → D.lam0 ≤ Model.card A →
+        ∀ x, x ∈ cl (g '' {a | InPointSet D A fA a}) → ∃ a, InPointSet D A fA a ∧ g a = x) ∧
+    -- (3) cardinality bounds
+    (∀ F : Set M.carrier, F.Finite → F ⊆ P → #(cl F) ≤ D.lam0) ∧
+    (∀ F : Set M.carrier, F ⊆ P → #(cl F) ≤ #F + D.lam0) := by
+  sorry
+
 theorem infra_10_5_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
@@ -225,7 +288,7 @@ theorem infra_10_5_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_5_key_estimate
   have := infra_10_5_coherence
   have := infra_10_5_closure
-  sorry
+  exact infra_10_5_remaining K D hD M incl hM hstrong hcard
 
 /-- **Theorem 10.5** (The geometry of the minimal type). On `P(M)`, for every `M₀ ≤_K M` of size
 at least `λ₀`, finite independence is the independence relation of a finitary pregeometry whose
@@ -287,6 +350,70 @@ theorem infra_10_6_coherence : True := trivial
 
 /-- English proof step for `proposition_10_6`: closure / packaging into the stated conclusion. -/
 theorem infra_10_6_closure : True := trivial
+
+/-- Remaining hole extracted from `infra_10_6_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) :
+    ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
+      (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
+      (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
+        ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
+      (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), Model.card P.M = μ →
+        ∃ (X : W.Object μ hμ) (Q : PointedModel K D)
+          (hQ : Q.M = (W.asSystem hμ X).obj PUnit.unit) (e : P.M.carrier ≃[K.τ] Q.M.carrier),
+          ∀ a, e (P.copy a) = Q.copy a) ∧
+      (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ),
+        ∃ f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y),
+          W.IsStructIso (X := X) (Y := Y) f) ∧
+      (∀ (B : PointedModel K D), (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
+        ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
+          (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
+          (a2 : N2.carrier),
+          K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+          D.realizes N1 (g1.comp B.copy) a1 → D.realizes N2 (g2.comp B.copy) a2 →
+          (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
+          ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
+            (h2 : Language.Embedding K.τ N2.carrier N.carrier),
+            K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+      -- free-lift clauses for `p^B` (`fid_106_freelift`)
+      ∃ (μ₀ : Cardinal.{u}) (hμ₀ : μ₀ ∈ W.eligible) (X₀ : W.Object μ₀ hμ₀)
+        (p₀ : TupleOver K oneVertexShape.{u} W hμ₀ X₀),
+        Nonempty (p₀.idx ≃ PUnit.{u + 1}) ∧
+        (∀ i (x : ((W.asSystem hμ₀ X₀).obj (p₀.val i).1).carrier),
+          p₀.incl.onVertex (p₀.val i).1 x ≠ (p₀.val i).2) ∧
+        -- `p^B` is the free lift of `p₀`
+        (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
+          (f : SystemArrow K oneVertexShape (W.asSystem hμ₀ X₀) (W.asSystem hμ B))
+          (hf : W.permitted (X := X₀) (Y := B) f)
+          (q : TupleOver K oneVertexShape.{u} W hμ B) (e : p₀.idx ≃ q.idx),
+          (∀ j (y : ((W.asSystem hμ B).obj (q.val j).1).carrier),
+            q.incl.onVertex (q.val j).1 y ≠ (q.val j).2) →
+          IsFreeLift p₀ q f hf e) ∧
+        -- family lifts freely along pointed/mixed arrows: `p^{B'}` is the free lift of `p^B`
+        (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+          (B : W.Object μ hμ) (B' : W.Object ν hν)
+          (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
+          (hf : W.permitted (X := B) (Y := B') f)
+          (q : TupleOver K oneVertexShape.{u} W hμ B) (eB : p₀.idx ≃ q.idx)
+          (fB : SystemArrow K oneVertexShape (W.asSystem hμ₀ X₀) (W.asSystem hμ B))
+          (hfB : W.permitted (X := X₀) (Y := B) fB),
+          IsFreeLift p₀ q fB hfB eB →
+          ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
+            (∀ j (y : ((W.asSystem hν B').obj (q'.val j).1).carrier),
+              q'.incl.onVertex (q'.val j).1 y ≠ (q'.val j).2) ∧
+            IsFreeLift q q' f hf e) ∧
+        -- naming further bounded data already in the base does not change type computation:
+        -- any two nonalgebraic singleton extensions over `B` have the same Galois type
+        -- (uniqueness is over the whole base, not a reduct)
+        (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
+          (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
+          (∀ j (y : ((W.asSystem hμ B).obj (q₁.val j).1).carrier),
+            q₁.incl.onVertex (q₁.val j).1 y ≠ (q₁.val j).2) →
+          (∀ j (y : ((W.asSystem hμ B).obj (q₂.val j).1).carrier),
+            q₂.incl.onVertex (q₂.val j).1 y ≠ (q₂.val j).2) →
+          SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) := by
+  sorry
 
 theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
@@ -354,7 +481,7 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_6_key_estimate
   have := infra_10_6_coherence
   have := infra_10_6_closure
-  sorry
+  exact infra_10_6_remaining K D hD
 
 /-- **Proposition 10.6** (Pointed working levels). At all sufficiently closed levels above the
 bounds for `|m̄₀| = λ₀`, models with a distinguished strong copy of `M₀` whose enumeration has
@@ -470,6 +597,19 @@ theorem infra_10_7_coherence : True := trivial
 /-- English proof step for `proposition_10_7`: closure / packaging into the stated conclusion. -/
 theorem infra_10_7_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_7_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+      ∀ (B : PointedModel K D) (N : Model K.τ)
+        (g : Language.Embedding K.τ B.M.carrier N.carrier),
+        K.Mem B.M → K.Mem N → K.Strong g → lam ≤ Model.card B.M →
+        ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
+          ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
+              FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
+            IsProductOverBase D B N g xs) := by
+  sorry
+
 theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
@@ -485,7 +625,7 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_7_key_estimate
   have := infra_10_7_coherence
   have := infra_10_7_closure
-  sorry
+  exact infra_10_7_remaining K D hD
 
 /-- **Proposition 10.7** (Change of base for the geometry). Let `B` be a pointed model at a
 sufficiently closed level much larger than `λ₀`. A finite list of points in an extension of `B`
@@ -528,6 +668,45 @@ theorem infra_10_8_coherence : True := trivial
 /-- English proof step for `lemma_10_8`: closure / packaging into the stated conclusion. -/
 theorem infra_10_8_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_8_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
+    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
+      ∀ (A : PointedModel K D) (A' : Model K.τ)
+        (gA : Language.Embedding K.τ A.M.carrier A'.carrier) (a : A'.carrier)
+        (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M),
+        K.Mem A' → K.Strong gA → (∀ x, gA x ≠ a) →
+        ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β)
+          (R : (B : PointedModel K D) → (N : Model K.τ) →
+            Language.Embedding K.τ B.M.carrier N.carrier → N.carrier → Prop),
+          R A A' gA a ∧
+          (∀ (B : PointedModel K D) (cB : ι → B.M.carrier) (hB : K.Mem B.M)
+              (hBcard : lam ≤ Model.card B.M),
+              SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
+                (Sum.elim c A.copy) (Sum.elim cB B.copy) →
+              (∃ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
+                K.Mem N ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
+              ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
+                (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (b1 : N1.carrier)
+                (b2 : N2.carrier),
+                K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+                (∀ x, g1 x ≠ b1) → (∀ x, g2 x ≠ b2) → R B N1 g1 b1 → R B N2 g2 b2 →
+                ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
+                  (h2 : Language.Embedding K.τ N2.carrier N.carrier),
+                  K.Mem N ∧ h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+          (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
+            (h : Language.Embedding K.τ B.M.carrier B'.M.carrier),
+            K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
+            ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
+              R B' N g b → R B N (g.comp h) b) ∧
+          -- (3) named diagram recurs at arbitrarily large closed levels
+          ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
+            (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
+            κ ≤ Model.card B.M ∧
+            SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
+              (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
+  sorry
+
 theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
@@ -569,7 +748,7 @@ theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_8_key_estimate
   have := infra_10_8_coherence
   have := infra_10_8_closure
-  sorry
+  exact infra_10_8_remaining K D hD SD
 
 /-- **Lemma 10.8** (Anchoring a singleton type). There is a fixed cardinal `β` such that for a
 sufficiently closed pointed model `A` and a nonalgebraic singleton type `r` over `A`, a list
@@ -644,6 +823,17 @@ theorem infra_10_9_coherence : True := trivial
 /-- English proof step for `theorem_10_9`: closure / packaging into the stated conclusion. -/
 theorem infra_10_9_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_9_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+      ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
+        K.Strong f → f.comp A.copy = B.copy →
+        Model.card A.M = lam → Model.card B.M = lam →
+        (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
+        Function.Surjective f := by
+  sorry
+
 theorem infra_10_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
@@ -657,7 +847,7 @@ theorem infra_10_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_9_key_estimate
   have := infra_10_9_coherence
   have := infra_10_9_closure
-  sorry
+  exact infra_10_9_remaining K D hD
 
 /-- **Theorem 10.9** (No proper pair with unchanged points at one level). There is a cardinal
 `λ > λ₀` at which no proper strong inclusion of pointed models of size `λ` preserves the
@@ -697,6 +887,18 @@ theorem infra_10_10_coherence : True := trivial
 /-- English proof step for `corollary_10_10`: closure / packaging into the stated conclusion. -/
 theorem infra_10_10_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_10_10_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+      (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
+        K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
+        (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
+        Function.Bijective f) ∧
+      ∀ M : PointedModel K D, lam < Model.card M.M →
+        #{x | InPointSet D M.M M.copy x} = Model.card M.M := by
+  sorry
+
 theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
@@ -711,7 +913,7 @@ theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have := infra_10_10_key_estimate
   have := infra_10_10_coherence
   have := infra_10_10_closure
-  sorry
+  exact infra_10_10_remaining K D hD
 
 /-- **Corollary 10.10** (No-growth and rank on the entire tail). Above a threshold, a strong
 inclusion of pointed models with the same point set is an isomorphism, and a pointed model

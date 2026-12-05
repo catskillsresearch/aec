@@ -237,6 +237,13 @@ theorem Lemma83ConclusionIn.toConclusion {K : AbstractElementaryClass.{u}} {S : 
   obtain ⟨F, T, hT, val, eX, eY, -, h1, h2, h3⟩ := h
   exact ⟨F, T, hT, val, eX, eY, h1, h2, h3⟩
 
+/-- Remaining hole extracted from `infra_83_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_83_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    Lemma83Conclusion W P := by
+  sorry
+
 /-- English (Lemma 8.3): assemble the marked-pair template conclusion from the
 English proof-step tips. Calls each leaf; remaining hole is packaging into
 `Lemma83Conclusion`. Path A `infra_83_lemma_8_3_full_single` is a board predecessor. -/
@@ -250,7 +257,7 @@ theorem infra_83_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_83_bounded_arity_isolation_general W P hpack harr hiso
   have := infra_83_remove_arity_general W P hpack harr hiso
   have := infra_83_preclosure_general W P hpack harr hiso
-  sorry
+  exact infra_83_remaining W P hpack harr hiso
 
 /-- **Lemma 8.3** (The marked-pair template; restated cycle 101 to the English, see
 `Lemma83Conclusion`). English: "There is a fixed set-sized finitary term template F^b such that,
@@ -323,6 +330,13 @@ def Lemma84Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
                 (Sum.elim v' (Sum.elim (fun i => uT'.mapOcc (iso.onY.mapOcc (ZU i)))
                   (fun i => cT'.mapOcc (ZC i))))
 
+/-- Remaining hole extracted from `infra_84_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_84_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    Lemma84Conclusion W P := by
+  sorry
+
 /-- English (Lemma 8.4): assemble testing-beside-isolated-pair from English-step tips. -/
 theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
@@ -334,7 +348,7 @@ theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_84_layout_diagrams_general W P hpack harr hiso
   have := infra_84_placed_comparison_general W P hpack harr hiso
   have := infra_84_thin_witness_general W P hpack harr hiso
-  sorry
+  exact infra_84_remaining W P hpack harr hiso
 
 /-- **Lemma 8.4** (Testing beside an isolated small upper object; restated cycle 95 to the
 English). English: "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds. Suppose
@@ -389,6 +403,13 @@ def Lemma85Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
               SystemArrow.comp (incl i).onX toU.onX = (toZ i).onX ∧
               SystemArrow.comp (incl i).onY toU.onY = (toZ i).onY
 
+/-- Remaining hole extracted from `infra_85_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_85_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    Lemma85Conclusion W P := by
+  sorry
+
 /-- English (Lemma 8.5): assemble chain closure from English-step tips. -/
 theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
@@ -400,7 +421,7 @@ theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_85_small_pair_system_general W P hpack harr hiso
   have := infra_85_extend_via_84_general W P hpack harr hiso
   have := infra_85_limit_union_general W P hpack harr hiso
-  sorry
+  exact infra_85_remaining W P hpack harr hiso
 
 theorem lemma_8_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
@@ -442,6 +463,15 @@ def Theorem86Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inr v)).carrier ≃[K.τ]
           ((W.asSystem N.hμ N.Y).obj v).carrier)))
 
+/-- Remaining hole extracted from `infra_86_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_86_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    (_hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
+    (P : StationaryPrescription K S W)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    Theorem86Conclusion W P R := by
+  sorry
+
 /-- English (Theorem 8.6): assemble the marked-increment working package. -/
 theorem infra_86_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
@@ -454,7 +484,7 @@ theorem infra_86_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_86_from_lemma_8_5 W hW P
   have := infra_86_componentwise_coherence W hW P
   have := infra_86_eligible_subclass_retained W hW R hR
-  sorry
+  exact infra_86_remaining W hW _hne P R hR
 
 /-- **Theorem 8.6** (The marked-increment working package). Glue over `infra_86_assemble`. -/
 theorem theorem_8_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

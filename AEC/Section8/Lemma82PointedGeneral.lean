@@ -55,6 +55,26 @@ theorem infra_82_pointed_necessity {K : AbstractElementaryClass.{u}} {S : System
       · exact hmap i
       · exact arr.preserves_mark j
 
+/-- Sufficiency half of the pointed pair-isomorphism test (← direction).
+Needs Prop 7.5 / `infra_75_iso` for general `W`. Tip-only upstream of
+`infra_82_pointed_general`. -/
+theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    (M N : MarkedPair K S W P)
+    (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
+    (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx)
+    {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y))
+    (t' : ι → Occurrence K S (W.asSystem N.hμ N.Y))
+    (_hι : #ι < M.μ)
+    (h : (∀ i (x : Occurrence K S (W.asSystem M.hμ M.X)),
+            t i = M.incl.mapOcc x → t' i = N.incl.mapOcc (e.mapOcc x)) ∧
+          SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
+            (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _)) :
+    ∃ arr : MarkedArrow K S W P M N, arr.onX = e ∧ arr.markMap = σ ∧
+      (∀ v, Function.Bijective (arr.onY.onVertex v)) ∧
+      ∀ i, arr.onY.mapOcc (t i) = t' i := by
+  sorry
+
 /-- Empty / base-valued prescriptions yield marked pairs at every eligible level. -/
 theorem infra_82_exists_of_empty_mark {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)

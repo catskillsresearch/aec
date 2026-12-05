@@ -32,13 +32,17 @@ theorem infra_1_2_coherence : True := trivial
 /-- English proof step for `theorem_1_2`: closure / packaging into the stated conclusion. -/
 theorem infra_1_2_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_1_2_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_1_2_remaining : ∃ μ : Cardinal.{u} → Cardinal.{u}, IsUniformThreshold μ := by
+  sorry
+
 theorem infra_1_2_assemble : ∃ μ : Cardinal.{u} → Cardinal.{u}, IsUniformThreshold μ := by
   have := infra_1_2_setup
   have := infra_1_2_main_construction
   have := infra_1_2_key_estimate
   have := infra_1_2_coherence
   have := infra_1_2_closure
-  sorry
+  exact infra_1_2_remaining
 
 /-- **Theorem 1.2** (Uniform eventual categoricity). For every infinite cardinal `lam` there is
 a cardinal `μ(lam) ≥ lam` such that, for every AEC `K` with `LS(K) ≤ lam`, categoricity at
@@ -64,6 +68,11 @@ theorem infra_1_3_coherence : True := trivial
 /-- English proof step for `theorem_1_3`: closure / packaging into the stated conclusion. -/
 theorem infra_1_3_closure : True := trivial
 
+/-- Remaining hole extracted from `infra_1_3_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_1_3_remaining (K : AbstractElementaryClass.{u}) :
+    CategoricalUnbounded K → CategoricalOnTail K := by
+  sorry
+
 theorem infra_1_3_assemble (K : AbstractElementaryClass.{u}) :
     CategoricalUnbounded K → CategoricalOnTail K := by
   have := infra_1_3_setup
@@ -71,7 +80,7 @@ theorem infra_1_3_assemble (K : AbstractElementaryClass.{u}) :
   have := infra_1_3_key_estimate
   have := infra_1_3_coherence
   have := infra_1_3_closure
-  sorry
+  exact infra_1_3_remaining K
 
 /-- **Theorem 1.3** (The qualitative form). An AEC categorical in unboundedly many cardinals
 is categorical on a tail of the cardinals. -/

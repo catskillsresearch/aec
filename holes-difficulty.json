@@ -774,7 +774,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "\u03c9-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
+    "reason": "ω-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
     "score": 72,
     "tier": "T4",
     "tierName": "hard"
@@ -3030,7 +3030,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < \u03bc.",
+    "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < μ.",
     "score": 55,
     "tier": "T3",
     "tierName": "medium"
@@ -3378,7 +3378,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "OCol83.lift of the natural embeddings (h\u03b9h), strictly monotone by leS_iff/le of lift; XL (\u03b9 p) from h\u03b9 (lPt (\u03b9 p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
+    "reason": "OCol83.lift of the natural embeddings (hιh), strictly monotone by leS_iff/le of lift; XL (ι p) from hι (lPt (ι p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
     "score": 18,
     "tier": "T3",
     "tierName": "medium"
@@ -3810,7 +3810,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: \u03b9_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
+    "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: ι_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
     "score": 92,
     "tier": "T5",
     "tierName": "very hard"
@@ -4074,7 +4074,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V \u2264 C.",
+    "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V ≤ C.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -4134,7 +4134,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "English: disagreeing candidates yield small witness; close \u03bd under costs.",
+    "reason": "English: disagreeing candidates yield small witness; close ν under costs.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -4170,7 +4170,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "English: Fix \u00b5 closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
+    "reason": "English: Fix µ closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -4218,7 +4218,7 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     },
-    "reason": "English: continuous systems of level-\u03bd marked pairs with maps into B.",
+    "reason": "English: continuous systems of level-ν marked pairs with maps into B.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
@@ -5134,5 +5134,461 @@
     "score": 35,
     "tier": "T3",
     "tierName": "moderate"
+  },
+  "infra_1_3_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_1_3_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_1_2_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_1_2_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_10_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_10_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_9_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_9_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_8_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_8_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_7_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_7_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_6_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_6_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_5_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_5_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_4_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_4_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_2_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_2_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_10_1_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_1_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_11_13_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_13_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_11_12_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_12_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_11_11_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_11_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_11_10_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_10_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_11_9_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_9_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_11_7_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_7_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_11_6_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_6_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_12_6_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_6_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_12_5_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_5_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_12_3_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_3_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_12_2_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_2_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_14_5_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_5_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_14_4_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_4_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_14_3_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_3_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_14_2_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_2_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_82_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_82_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_86_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_86_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_85_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_85_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_84_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_84_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_83_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_83_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_9_8_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_8_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_9_7_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_7_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_9_6_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_6_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_9_3_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_3_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_9_2_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_2_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_9_1_remaining": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_1_assemble`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_82_pointed_sufficiency_general": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_82_pointed_general`.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
   }
 }

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-05T04:06:31Z",
+ "updated": "2026-12-05T19:28:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 61,
  "doneCount": 1153,
  "counts": {
-  "open": 21,
-  "blocked": 80,
-  "provisional": 0,
+  "open": 58,
+  "blocked": 55,
+  "provisional": 26,
   "done": 1153
  },
  "goalCounts": {
@@ -16,9 +16,9 @@
   "done": 152
  },
  "subgoalCounts": {
-  "open": 21,
-  "blocked": 43,
-  "provisional": 0,
+  "open": 58,
+  "blocked": 18,
+  "provisional": 26,
   "done": 1001
  },
  "legend": {
@@ -36,25 +36,19 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_86_componentwise_coherence",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 21,
+   "T3": 58,
    "T4": 0,
    "T5": 0
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
-   "T3": 57,
+   "T3": 32,
    "T4": 16,
    "T5": 2
   }
@@ -1148,7 +1142,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 50
+   "column": 35
   },
   {
    "id": "claim_11_11",
@@ -1191,7 +1185,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 52
+   "column": 36
   },
   {
    "id": "claim_11_12",
@@ -1235,7 +1229,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 54
+   "column": 37
   },
   {
    "id": "claim_11_13",
@@ -1279,7 +1273,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 56
+   "column": 39
   },
   {
    "id": "corollary_10_10",
@@ -1322,7 +1316,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 44
+   "column": 32
   },
   {
    "id": "corollary_14_4",
@@ -1365,7 +1359,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 72
+   "column": 48
   },
   {
    "id": "corollary_6_16",
@@ -1464,7 +1458,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "diagEq_entry_eq",
@@ -4049,18 +4043,20 @@
    "paper": "corollary_10_10 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_10_10_closure",
     "infra_10_10_coherence",
     "infra_10_10_key_estimate",
     "infra_10_10_main_construction",
+    "infra_10_10_remaining",
     "infra_10_10_setup",
     "infra_10_product_axioms",
     "theorem_10_9"
    ],
    "blockers": [
+    "infra_10_10_remaining",
     "theorem_10_9"
    ],
    "axioms": [
@@ -4079,7 +4075,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 43
+   "column": 31
   },
   {
    "id": "infra_10_10_closure",
@@ -4234,6 +4230,39 @@
    "column": 42
   },
   {
+   "id": "infra_10_10_remaining",
+   "label": "infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_10_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_10_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 30
+  },
+  {
    "id": "infra_10_10_setup",
    "label": "corollary_10_10: setup / hypotheses / standing conventions",
    "section": 10,
@@ -4272,27 +4301,29 @@
    "label": "lemma_10_1 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_10_1 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_10_1_closure",
     "infra_10_1_coherence",
     "infra_10_1_key_estimate",
     "infra_10_1_main_construction",
+    "infra_10_1_remaining",
     "infra_10_1_setup",
     "infra_10_product_axioms",
     "theorem_9_8"
    ],
    "blockers": [
+    "infra_10_1_remaining",
     "theorem_9_8"
    ],
    "axioms": [
@@ -4468,6 +4499,39 @@
    "column": 26
   },
   {
+   "id": "infra_10_1_remaining",
+   "label": "infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_1_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_1_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 22
+  },
+  {
    "id": "infra_10_1_setup",
    "label": "lemma_10_1: setup / hypotheses / standing conventions",
    "section": 10,
@@ -4510,27 +4574,29 @@
    "label": "proposition_10_2 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "proposition_10_2 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_10_2_closure",
     "infra_10_2_coherence",
     "infra_10_2_key_estimate",
     "infra_10_2_main_construction",
+    "infra_10_2_remaining",
     "infra_10_2_setup",
     "lemma_10_1",
     "proposition_5_6"
    ],
    "blockers": [
+    "infra_10_2_remaining",
     "lemma_10_1"
    ],
    "axioms": [
@@ -4706,6 +4772,39 @@
    "column": 28
   },
   {
+   "id": "infra_10_2_remaining",
+   "label": "infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_2_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_2_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 23
+  },
+  {
    "id": "infra_10_2_setup",
    "label": "proposition_10_2: setup / hypotheses / standing conventions",
    "section": 10,
@@ -4744,27 +4843,29 @@
    "label": "lemma_10_4 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_10_4 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_10_4_closure",
     "infra_10_4_coherence",
     "infra_10_4_key_estimate",
     "infra_10_4_main_construction",
+    "infra_10_4_remaining",
     "infra_10_4_setup",
     "infra_10_product_axioms",
     "proposition_10_2"
    ],
    "blockers": [
+    "infra_10_4_remaining",
     "proposition_10_2"
    ],
    "axioms": [
@@ -4940,6 +5041,39 @@
    "column": 30
   },
   {
+   "id": "infra_10_4_remaining",
+   "label": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_4_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_4_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 24
+  },
+  {
    "id": "infra_10_4_setup",
    "label": "lemma_10_4: setup / hypotheses / standing conventions",
    "section": 10,
@@ -4978,16 +5112,16 @@
    "label": "theorem_10_5 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_10_5 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "fid_105_clause2",
@@ -4995,11 +5129,13 @@
     "infra_10_5_coherence",
     "infra_10_5_key_estimate",
     "infra_10_5_main_construction",
+    "infra_10_5_remaining",
     "infra_10_5_setup",
     "infra_10_product_axioms",
     "lemma_10_4"
    ],
    "blockers": [
+    "infra_10_5_remaining",
     "lemma_10_4"
    ],
    "axioms": [
@@ -5175,6 +5311,39 @@
    "column": 32
   },
   {
+   "id": "infra_10_5_remaining",
+   "label": "infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_5_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_5_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 25
+  },
+  {
    "id": "infra_10_5_setup",
    "label": "theorem_10_5: setup / hypotheses / standing conventions",
    "section": 10,
@@ -5213,16 +5382,16 @@
    "label": "proposition_10_6 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "proposition_10_6 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "fid_106_freelift",
@@ -5230,12 +5399,14 @@
     "infra_10_6_coherence",
     "infra_10_6_key_estimate",
     "infra_10_6_main_construction",
+    "infra_10_6_remaining",
     "infra_10_6_setup",
     "infra_10_product_axioms",
     "proposition_5_7",
     "theorem_10_5"
    ],
    "blockers": [
+    "infra_10_6_remaining",
     "theorem_10_5"
    ],
    "axioms": [
@@ -5411,6 +5582,39 @@
    "column": 34
   },
   {
+   "id": "infra_10_6_remaining",
+   "label": "infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_6_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_6_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 26
+  },
+  {
    "id": "infra_10_6_setup",
    "label": "proposition_10_6: setup / hypotheses / standing conventions",
    "section": 10,
@@ -5449,27 +5653,29 @@
    "label": "proposition_10_7 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "proposition_10_7 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_10_7_closure",
     "infra_10_7_coherence",
     "infra_10_7_key_estimate",
     "infra_10_7_main_construction",
+    "infra_10_7_remaining",
     "infra_10_7_setup",
     "infra_10_product_axioms",
     "proposition_10_6"
    ],
    "blockers": [
+    "infra_10_7_remaining",
     "proposition_10_6"
    ],
    "axioms": [
@@ -5645,6 +5851,39 @@
    "column": 36
   },
   {
+   "id": "infra_10_7_remaining",
+   "label": "infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_7_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_7_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 27
+  },
+  {
    "id": "infra_10_7_setup",
    "label": "proposition_10_7: setup / hypotheses / standing conventions",
    "section": 10,
@@ -5683,16 +5922,16 @@
    "label": "lemma_10_8 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_10_8 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "fid_108_clause3",
@@ -5700,12 +5939,14 @@
     "infra_10_8_coherence",
     "infra_10_8_key_estimate",
     "infra_10_8_main_construction",
+    "infra_10_8_remaining",
     "infra_10_8_setup",
     "infra_10_product_axioms",
     "proposition_10_7",
     "proposition_5_7"
    ],
    "blockers": [
+    "infra_10_8_remaining",
     "proposition_10_7"
    ],
    "axioms": [
@@ -5881,6 +6122,39 @@
    "column": 38
   },
   {
+   "id": "infra_10_8_remaining",
+   "label": "infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_8_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_8_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 28
+  },
+  {
    "id": "infra_10_8_setup",
    "label": "lemma_10_8: setup / hypotheses / standing conventions",
    "section": 10,
@@ -5919,28 +6193,30 @@
    "label": "theorem_10_9 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_10_9; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_10_9; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_10_9 assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_10_9_closure",
     "infra_10_9_coherence",
     "infra_10_9_key_estimate",
     "infra_10_9_main_construction",
+    "infra_10_9_remaining",
     "infra_10_9_setup",
     "infra_10_product_axioms",
     "lemma_10_8",
     "theorem_13_5"
    ],
    "blockers": [
+    "infra_10_9_remaining",
     "lemma_10_8"
    ],
    "axioms": [
@@ -6116,6 +6392,39 @@
    "column": 40
   },
   {
+   "id": "infra_10_9_remaining",
+   "label": "infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble",
+   "section": 10,
+   "file": "AEC/Section10/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_10_9_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_10_9_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 29
+  },
+  {
    "id": "infra_10_9_setup",
    "label": "theorem_10_9: setup / hypotheses / standing conventions",
    "section": 10,
@@ -6173,27 +6482,29 @@
    "label": "claim_11_10 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "claim_11_10 assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_11_10_closure",
     "infra_11_10_coherence",
     "infra_11_10_key_estimate",
     "infra_11_10_main_construction",
+    "infra_11_10_remaining",
     "infra_11_10_setup",
     "infra_11_pointed_system",
     "proposition_11_7"
    ],
    "blockers": [
+    "infra_11_10_remaining",
     "proposition_11_7"
    ],
    "axioms": [
@@ -6369,6 +6680,39 @@
    "column": 48
   },
   {
+   "id": "infra_11_10_remaining",
+   "label": "infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble",
+   "section": 11,
+   "file": "AEC/Section11/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_11_10_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_10_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 34
+  },
+  {
    "id": "infra_11_10_setup",
    "label": "claim_11_10: setup / hypotheses / standing conventions",
    "section": 11,
@@ -6407,16 +6751,16 @@
    "label": "claim_11_11 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "claim_11_11 assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "claim_11_10",
@@ -6424,10 +6768,12 @@
     "infra_11_11_coherence",
     "infra_11_11_key_estimate",
     "infra_11_11_main_construction",
+    "infra_11_11_remaining",
     "infra_11_11_setup"
    ],
    "blockers": [
-    "claim_11_10"
+    "claim_11_10",
+    "infra_11_11_remaining"
    ],
    "axioms": [
     "propext",
@@ -6602,6 +6948,39 @@
    "column": 50
   },
   {
+   "id": "infra_11_11_remaining",
+   "label": "infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble",
+   "section": 11,
+   "file": "AEC/Section11/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_11_11_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_11_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 35
+  },
+  {
    "id": "infra_11_11_setup",
    "label": "claim_11_11: setup / hypotheses / standing conventions",
    "section": 11,
@@ -6640,16 +7019,16 @@
    "label": "claim_11_12 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "claim_11_12 assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "claim_11_11",
@@ -6657,11 +7036,13 @@
     "infra_11_12_coherence",
     "infra_11_12_key_estimate",
     "infra_11_12_main_construction",
+    "infra_11_12_remaining",
     "infra_11_12_setup",
     "infra_11_pointed_system"
    ],
    "blockers": [
-    "claim_11_11"
+    "claim_11_11",
+    "infra_11_12_remaining"
    ],
    "axioms": [
     "propext",
@@ -6836,6 +7217,39 @@
    "column": 52
   },
   {
+   "id": "infra_11_12_remaining",
+   "label": "infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble",
+   "section": 11,
+   "file": "AEC/Section11/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_11_12_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_12_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 36
+  },
+  {
    "id": "infra_11_12_setup",
    "label": "claim_11_12: setup / hypotheses / standing conventions",
    "section": 11,
@@ -6883,7 +7297,7 @@
    "paper": "claim_11_13 assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "claim_11_12",
@@ -6891,11 +7305,13 @@
     "infra_11_13_coherence",
     "infra_11_13_key_estimate",
     "infra_11_13_main_construction",
+    "infra_11_13_remaining",
     "infra_11_13_setup",
     "infra_11_pointed_system"
    ],
    "blockers": [
-    "claim_11_12"
+    "claim_11_12",
+    "infra_11_13_remaining"
    ],
    "axioms": [
     "sorryAx"
@@ -6913,7 +7329,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 55
+   "column": 38
   },
   {
    "id": "infra_11_13_closure",
@@ -7068,6 +7484,39 @@
    "column": 54
   },
   {
+   "id": "infra_11_13_remaining",
+   "label": "infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble",
+   "section": 11,
+   "file": "AEC/Section11/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_11_13_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_13_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 37
+  },
+  {
    "id": "infra_11_13_setup",
    "label": "claim_11_13: setup / hypotheses / standing conventions",
    "section": 11,
@@ -7106,16 +7555,16 @@
    "label": "proposition_11_6 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "proposition_11_6 assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "corollary_10_10",
@@ -7123,6 +7572,7 @@
     "infra_11_6_coherence",
     "infra_11_6_key_estimate",
     "infra_11_6_main_construction",
+    "infra_11_6_remaining",
     "infra_11_6_setup",
     "infra_11_pointed_system",
     "lemma_11_2",
@@ -7130,6 +7580,7 @@
    ],
    "blockers": [
     "corollary_10_10",
+    "infra_11_6_remaining",
     "theorem_10_5"
    ],
    "axioms": [
@@ -7305,6 +7756,39 @@
    "column": 44
   },
   {
+   "id": "infra_11_6_remaining",
+   "label": "infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble",
+   "section": 11,
+   "file": "AEC/Section11/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_11_6_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_6_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 32
+  },
+  {
    "id": "infra_11_6_setup",
    "label": "proposition_11_6: setup / hypotheses / standing conventions",
    "section": 11,
@@ -7343,27 +7827,29 @@
    "label": "proposition_11_7 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "proposition_11_7 assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_11_7_closure",
     "infra_11_7_coherence",
     "infra_11_7_key_estimate",
     "infra_11_7_main_construction",
+    "infra_11_7_remaining",
     "infra_11_7_setup",
     "infra_11_pointed_system",
     "proposition_11_6"
    ],
    "blockers": [
+    "infra_11_7_remaining",
     "proposition_11_6"
    ],
    "axioms": [
@@ -7539,6 +8025,39 @@
    "column": 46
   },
   {
+   "id": "infra_11_7_remaining",
+   "label": "infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble",
+   "section": 11,
+   "file": "AEC/Section11/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_11_7_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_7_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 33
+  },
+  {
    "id": "infra_11_7_setup",
    "label": "proposition_11_7: setup / hypotheses / standing conventions",
    "section": 11,
@@ -7577,16 +8096,16 @@
    "label": "theorem_11_9 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_11_9 assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "claim_11_13",
@@ -7594,12 +8113,14 @@
     "infra_11_9_coherence",
     "infra_11_9_key_estimate",
     "infra_11_9_main_construction",
+    "infra_11_9_remaining",
     "infra_11_9_setup",
     "infra_11_pointed_system",
     "lemma_11_5"
    ],
    "blockers": [
-    "claim_11_13"
+    "claim_11_13",
+    "infra_11_9_remaining"
    ],
    "axioms": [
     "propext",
@@ -7774,6 +8295,39 @@
    "column": 56
   },
   {
+   "id": "infra_11_9_remaining",
+   "label": "infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble",
+   "section": 11,
+   "file": "AEC/Section11/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_11_9_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_11_9_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 39
+  },
+  {
    "id": "infra_11_9_setup",
    "label": "theorem_11_9: setup / hypotheses / standing conventions",
    "section": 11,
@@ -7833,16 +8387,16 @@
    "label": "theorem_12_2 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_12_2 assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_11_pointed_system",
@@ -7850,10 +8404,12 @@
     "infra_12_2_coherence",
     "infra_12_2_key_estimate",
     "infra_12_2_main_construction",
+    "infra_12_2_remaining",
     "infra_12_2_setup",
     "theorem_11_9"
    ],
    "blockers": [
+    "infra_12_2_remaining",
     "theorem_11_9"
    ],
    "axioms": [
@@ -8029,6 +8585,39 @@
    "column": 58
   },
   {
+   "id": "infra_12_2_remaining",
+   "label": "infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble",
+   "section": 12,
+   "file": "AEC/Section12/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_12_2_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_2_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 40
+  },
+  {
    "id": "infra_12_2_setup",
    "label": "theorem_12_2: setup / hypotheses / standing conventions",
    "section": 12,
@@ -8071,16 +8660,16 @@
    "label": "lemma_12_3 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_12_3 assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_11_pointed_system",
@@ -8088,10 +8677,12 @@
     "infra_12_3_coherence",
     "infra_12_3_key_estimate",
     "infra_12_3_main_construction",
+    "infra_12_3_remaining",
     "infra_12_3_setup",
     "theorem_12_2"
    ],
    "blockers": [
+    "infra_12_3_remaining",
     "theorem_12_2"
    ],
    "axioms": [
@@ -8267,6 +8858,39 @@
    "column": 60
   },
   {
+   "id": "infra_12_3_remaining",
+   "label": "infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble",
+   "section": 12,
+   "file": "AEC/Section12/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_12_3_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_3_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 41
+  },
+  {
    "id": "infra_12_3_setup",
    "label": "lemma_12_3: setup / hypotheses / standing conventions",
    "section": 12,
@@ -8305,27 +8929,29 @@
    "label": "lemma_12_5 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_12_5 assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_12_5_closure",
     "infra_12_5_coherence",
     "infra_12_5_key_estimate",
     "infra_12_5_main_construction",
+    "infra_12_5_remaining",
     "infra_12_5_setup",
     "lemma_12_3",
     "lemma_4_7"
    ],
    "blockers": [
+    "infra_12_5_remaining",
     "lemma_12_3"
    ],
    "axioms": [
@@ -8501,6 +9127,39 @@
    "column": 62
   },
   {
+   "id": "infra_12_5_remaining",
+   "label": "infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble",
+   "section": 12,
+   "file": "AEC/Section12/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_12_5_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_5_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 42
+  },
+  {
    "id": "infra_12_5_setup",
    "label": "lemma_12_5: setup / hypotheses / standing conventions",
    "section": 12,
@@ -8548,18 +9207,20 @@
    "paper": "lemma_12_6 assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_12_6_closure",
     "infra_12_6_coherence",
     "infra_12_6_key_estimate",
     "infra_12_6_main_construction",
+    "infra_12_6_remaining",
     "infra_12_6_setup",
     "lemma_12_5",
     "lemma_6_14"
    ],
    "blockers": [
+    "infra_12_6_remaining",
     "lemma_12_5"
    ],
    "axioms": [
@@ -8578,7 +9239,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 65
+   "column": 44
   },
   {
    "id": "infra_12_6_closure",
@@ -8733,6 +9394,39 @@
    "column": 64
   },
   {
+   "id": "infra_12_6_remaining",
+   "label": "infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble",
+   "section": 12,
+   "file": "AEC/Section12/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_12_6_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_12_6_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 43
+  },
+  {
    "id": "infra_12_6_setup",
    "label": "lemma_12_6: setup / hypotheses / standing conventions",
    "section": 12,
@@ -8771,16 +9465,16 @@
    "label": "lemma_14_2 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_14_2 assemble",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_11_pointed_system",
@@ -8788,11 +9482,13 @@
     "infra_14_2_coherence",
     "infra_14_2_key_estimate",
     "infra_14_2_main_construction",
+    "infra_14_2_remaining",
     "infra_14_2_setup",
     "lemma_12_6",
     "theorem_13_5"
    ],
    "blockers": [
+    "infra_14_2_remaining",
     "lemma_12_6"
    ],
    "axioms": [
@@ -8968,6 +9664,39 @@
    "column": 66
   },
   {
+   "id": "infra_14_2_remaining",
+   "label": "infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble",
+   "section": 14,
+   "file": "AEC/Section14/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_14_2_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_2_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 45
+  },
+  {
    "id": "infra_14_2_setup",
    "label": "lemma_14_2: setup / hypotheses / standing conventions",
    "section": 14,
@@ -9010,16 +9739,16 @@
    "label": "theorem_14_3 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_14_3 assemble",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_11_pointed_system",
@@ -9027,10 +9756,12 @@
     "infra_14_3_coherence",
     "infra_14_3_key_estimate",
     "infra_14_3_main_construction",
+    "infra_14_3_remaining",
     "infra_14_3_setup",
     "lemma_14_2"
    ],
    "blockers": [
+    "infra_14_3_remaining",
     "lemma_14_2"
    ],
    "axioms": [
@@ -9206,6 +9937,39 @@
    "column": 68
   },
   {
+   "id": "infra_14_3_remaining",
+   "label": "infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble",
+   "section": 14,
+   "file": "AEC/Section14/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_14_3_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_3_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 46
+  },
+  {
    "id": "infra_14_3_setup",
    "label": "theorem_14_3: setup / hypotheses / standing conventions",
    "section": 14,
@@ -9244,26 +10008,28 @@
    "label": "corollary_14_4 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "corollary_14_4 assemble",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_14_4_closure",
     "infra_14_4_coherence",
     "infra_14_4_key_estimate",
     "infra_14_4_main_construction",
+    "infra_14_4_remaining",
     "infra_14_4_setup",
     "theorem_14_3"
    ],
    "blockers": [
+    "infra_14_4_remaining",
     "theorem_14_3"
    ],
    "axioms": [
@@ -9439,6 +10205,39 @@
    "column": 70
   },
   {
+   "id": "infra_14_4_remaining",
+   "label": "infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble",
+   "section": 14,
+   "file": "AEC/Section14/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_14_4_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_4_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 47
+  },
+  {
    "id": "infra_14_4_setup",
    "label": "corollary_14_4: setup / hypotheses / standing conventions",
    "section": 14,
@@ -9486,7 +10285,7 @@
    "paper": "theorem_14_5 assemble",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "corollary_14_4",
@@ -9494,10 +10293,12 @@
     "infra_14_5_coherence",
     "infra_14_5_key_estimate",
     "infra_14_5_main_construction",
+    "infra_14_5_remaining",
     "infra_14_5_setup"
    ],
    "blockers": [
-    "corollary_14_4"
+    "corollary_14_4",
+    "infra_14_5_remaining"
    ],
    "axioms": [
     "sorryAx"
@@ -9515,7 +10316,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 73
+   "column": 49
   },
   {
    "id": "infra_14_5_closure",
@@ -9670,6 +10471,39 @@
    "column": 72
   },
   {
+   "id": "infra_14_5_remaining",
+   "label": "infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble",
+   "section": 14,
+   "file": "AEC/Section14/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_14_5_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_14_5_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 48
+  },
+  {
    "id": "infra_14_5_setup",
    "label": "theorem_14_5: setup / hypotheses / standing conventions",
    "section": 14,
@@ -9708,27 +10542,29 @@
    "label": "theorem_1_2 assemble",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_1_2 assemble",
    "sectionTitle": "Section 1",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_1_2_closure",
     "infra_1_2_coherence",
     "infra_1_2_key_estimate",
     "infra_1_2_main_construction",
+    "infra_1_2_remaining",
     "infra_1_2_setup",
     "proposition_2_3",
     "theorem_14_5"
    ],
    "blockers": [
+    "infra_1_2_remaining",
     "theorem_14_5"
    ],
    "axioms": [
@@ -9904,6 +10740,39 @@
    "column": 74
   },
   {
+   "id": "infra_1_2_remaining",
+   "label": "infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble",
+   "section": 1,
+   "file": "AEC/Section1/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_1_2_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble",
+   "sectionTitle": "Section 1",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_1_2_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 50
+  },
+  {
    "id": "infra_1_2_setup",
    "label": "theorem_1_2: setup / hypotheses / standing conventions",
    "section": 1,
@@ -9955,17 +10824,19 @@
    "paper": "theorem_1_3 assemble",
    "sectionTitle": "Section 1",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_1_3_closure",
     "infra_1_3_coherence",
     "infra_1_3_key_estimate",
     "infra_1_3_main_construction",
+    "infra_1_3_remaining",
     "infra_1_3_setup",
     "theorem_14_5"
    ],
    "blockers": [
+    "infra_1_3_remaining",
     "theorem_14_5"
    ],
    "axioms": [
@@ -9984,7 +10855,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 75
+   "column": 51
   },
   {
    "id": "infra_1_3_closure",
@@ -10137,6 +11008,39 @@
     "tierName": "medium"
    },
    "column": 74
+  },
+  {
+   "id": "infra_1_3_remaining",
+   "label": "infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble",
+   "section": 1,
+   "file": "AEC/Section1/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_1_3_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble",
+   "sectionTitle": "Section 1",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_1_3_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 50
   },
   {
    "id": "infra_1_3_setup",
@@ -18965,7 +19869,7 @@
    "paper": "8.2 assemble English clauses (1)–(5)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_82_closure_bounds",
@@ -18974,7 +19878,8 @@
     "infra_82_mixed_preserve_general",
     "infra_82_mixed_reflect_general",
     "infra_82_orbit_same_level_general",
-    "infra_82_pointed_general"
+    "infra_82_pointed_general",
+    "infra_82_remaining"
    ],
    "blockers": [
     "infra_82_exists_general",
@@ -18982,7 +19887,8 @@
     "infra_82_mixed_preserve_general",
     "infra_82_mixed_reflect_general",
     "infra_82_orbit_same_level_general",
-    "infra_82_pointed_general"
+    "infra_82_pointed_general",
+    "infra_82_remaining"
    ],
    "axioms": [
     "sorryAx"
@@ -19000,7 +19906,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_82_base_homogeneity_cross_single",
@@ -19254,7 +20160,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_82_iso_any",
@@ -19318,7 +20224,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_82_iso_single",
@@ -19665,7 +20571,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_82_mixed_reflect_general",
@@ -19704,7 +20610,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -19935,7 +20841,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_82_orbit_tail_single",
@@ -20030,7 +20936,7 @@
    "label": "8.2 pointed iff via Prop 7.5 (general W)",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "English: pointed existence/uniqueness from Prop 7.5. Port of infra_82_pointed_single.",
    "path": "main",
@@ -20039,13 +20945,16 @@
    "paper": "8.2 pointed iff via Prop 7.5 (general W)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_81_prescription_iso",
-    "infra_82_pointed_single"
+    "infra_82_pointed_single",
+    "infra_82_pointed_sufficiency_general"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_82_pointed_sufficiency_general"
+   ],
    "axioms": [
     "sorryAx"
    ],
@@ -20062,7 +20971,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_82_pointed_single",
@@ -20088,6 +20997,39 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_82_pointed_sufficiency_general",
+   "label": "8.2 pointed sufficiency (← via Prop 7.5, general W)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma82PointedGeneral.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_82_pointed_general`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.2 pointed sufficiency (← via Prop 7.5, general W)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_82_pointed_general`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 1
   },
   {
    "id": "infra_82_reflect_realize_single",
@@ -20156,6 +21098,39 @@
     "infra_82_isolated_fixing_iso"
    ],
    "blockers": []
+  },
+  {
+   "id": "infra_82_remaining",
+   "label": "infra_82_remaining: remaining hole upstream of infra_82_assemble",
+   "section": 8,
+   "file": "AEC/Section8/Lemma82Steps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_82_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_82_remaining: remaining hole upstream of infra_82_assemble",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_82_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 2
   },
   {
    "id": "infra_82_saturate_inside",
@@ -21759,7 +22734,7 @@
    "paper": "lemma_8_3 assemble English steps",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_bounded_arity_isolation_general",
@@ -21767,6 +22742,7 @@
     "infra_83_homogeneous_hulls_general",
     "infra_83_lemma_8_3_full_single",
     "infra_83_preclosure_general",
+    "infra_83_remaining",
     "infra_83_remove_arity_general",
     "infra_83_samples_language_general",
     "lemma_8_2"
@@ -21776,6 +22752,7 @@
     "infra_83_evaluate_on_H_general",
     "infra_83_homogeneous_hulls_general",
     "infra_83_preclosure_general",
+    "infra_83_remaining",
     "infra_83_remove_arity_general",
     "infra_83_samples_language_general",
     "lemma_8_2"
@@ -21796,7 +22773,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_83_bounded_arity_isolation_general",
@@ -21834,7 +22811,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_bounded_list_match",
@@ -23199,7 +24176,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_exists_gap",
@@ -23879,7 +24856,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_hull_card_le",
@@ -27274,7 +28251,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_range_closed",
@@ -27530,6 +28507,39 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_remaining",
+   "label": "infra_83_remaining: remaining hole upstream of infra_83_assemble",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_83_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_83_remaining: remaining hole upstream of infra_83_assemble",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_83_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 4
+  },
+  {
    "id": "infra_83_remove_arity_general",
    "label": "8.3 remove arity / all-domination (general)",
    "section": 8,
@@ -27565,7 +28575,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_rep_language",
@@ -28442,7 +29452,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_samples_order_exists",
@@ -30426,12 +31436,13 @@
    "paper": "lemma_8_4 assemble English steps",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_84_layout_diagrams_general",
     "infra_84_placed_comparison_general",
     "infra_84_present_Fb_general",
+    "infra_84_remaining",
     "infra_84_single",
     "infra_84_strip_extension_general",
     "infra_84_strip_into_C_general",
@@ -30442,6 +31453,7 @@
     "infra_84_layout_diagrams_general",
     "infra_84_placed_comparison_general",
     "infra_84_present_Fb_general",
+    "infra_84_remaining",
     "infra_84_strip_extension_general",
     "infra_84_strip_into_C_general",
     "infra_84_thin_witness_general",
@@ -30463,7 +31475,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_84_base_testing_single",
@@ -30937,7 +31949,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -31462,7 +32474,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_84_present_Fb_general",
@@ -31503,7 +32515,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_84_range_map_subset",
@@ -31529,6 +32541,39 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_remaining",
+   "label": "infra_84_remaining: remaining hole upstream of infra_84_assemble",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_84_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_84_remaining: remaining hole upstream of infra_84_assemble",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_84_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 7
   },
   {
    "id": "infra_84_sameD_of_eq",
@@ -31738,7 +32783,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_84_strip_into_C",
@@ -31816,7 +32861,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -31957,7 +33002,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_84_transfer_of_agreeOn",
@@ -32150,7 +33195,7 @@
    "paper": "lemma_8_5 assemble English steps",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_85_extend_via_84_general",
@@ -32159,6 +33204,7 @@
     "infra_85_lemma_8_5_single",
     "infra_85_limit_union_general",
     "infra_85_mark_continuity_general",
+    "infra_85_remaining",
     "infra_85_small_pair_system_general",
     "lemma_8_4"
    ],
@@ -32168,6 +33214,7 @@
     "infra_85_isolation_proper_general",
     "infra_85_limit_union_general",
     "infra_85_mark_continuity_general",
+    "infra_85_remaining",
     "infra_85_small_pair_system_general",
     "lemma_8_4"
    ],
@@ -32187,7 +33234,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -32227,7 +33274,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_85_fix_level_general",
@@ -32267,7 +33314,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_85_isolation_proper_general",
@@ -32303,7 +33350,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_85_lemma_8_5_single",
@@ -32368,7 +33415,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_85_mark_continuity_general",
@@ -32404,7 +33451,40 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 9
+   "column": 10
+  },
+  {
+   "id": "infra_85_remaining",
+   "label": "infra_85_remaining: remaining hole upstream of infra_85_assemble",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_85_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_85_remaining: remaining hole upstream of infra_85_assemble",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_85_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 10
   },
   {
    "id": "infra_85_small_pair_system_general",
@@ -32442,7 +33522,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_86_assemble",
@@ -32458,7 +33538,7 @@
    "paper": "theorem_8_6 assemble English steps",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_86_componentwise_coherence",
@@ -32466,12 +33546,14 @@
     "infra_86_from_lemma_8_2",
     "infra_86_from_lemma_8_3",
     "infra_86_from_lemma_8_5",
+    "infra_86_remaining",
     "lemma_8_5"
    ],
    "blockers": [
     "infra_86_from_lemma_8_2",
     "infra_86_from_lemma_8_3",
     "infra_86_from_lemma_8_5",
+    "infra_86_remaining",
     "lemma_8_5"
    ],
    "axioms": [
@@ -32490,7 +33572,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_86_componentwise_coherence",
@@ -32611,7 +33693,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_86_from_lemma_8_3",
@@ -32653,7 +33735,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_86_from_lemma_8_5",
@@ -32695,23 +33777,56 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 12
+   "column": 13
+  },
+  {
+   "id": "infra_86_remaining",
+   "label": "infra_86_remaining: remaining hole upstream of infra_86_assemble",
+   "section": 8,
+   "file": "AEC/Section8/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_86_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_86_remaining: remaining hole upstream of infra_86_assemble",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_86_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 13
   },
   {
    "id": "infra_9_1_assemble",
    "label": "proposition_9_1 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "proposition_9_1 assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "fid_91_free_products",
@@ -32719,11 +33834,13 @@
     "infra_9_1_coherence",
     "infra_9_1_key_estimate",
     "infra_9_1_main_construction",
+    "infra_9_1_remaining",
     "infra_9_1_setup",
     "infra_9_projection",
     "theorem_8_6"
    ],
    "blockers": [
+    "infra_9_1_remaining",
     "theorem_8_6"
    ],
    "axioms": [
@@ -32899,6 +34016,39 @@
    "column": 14
   },
   {
+   "id": "infra_9_1_remaining",
+   "label": "infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble",
+   "section": 9,
+   "file": "AEC/Section9/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_9_1_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_1_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 15
+  },
+  {
    "id": "infra_9_1_setup",
    "label": "proposition_9_1: setup / hypotheses / standing conventions",
    "section": 9,
@@ -32941,27 +34091,29 @@
    "label": "corollary_9_2 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "corollary_9_2 assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_9_2_closure",
     "infra_9_2_coherence",
     "infra_9_2_key_estimate",
     "infra_9_2_main_construction",
+    "infra_9_2_remaining",
     "infra_9_2_setup",
     "infra_9_projection",
     "proposition_9_1"
    ],
    "blockers": [
+    "infra_9_2_remaining",
     "proposition_9_1"
    ],
    "axioms": [
@@ -33137,6 +34289,39 @@
    "column": 16
   },
   {
+   "id": "infra_9_2_remaining",
+   "label": "infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble",
+   "section": 9,
+   "file": "AEC/Section9/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_9_2_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_2_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 16
+  },
+  {
    "id": "infra_9_2_setup",
    "label": "corollary_9_2: setup / hypotheses / standing conventions",
    "section": 9,
@@ -33175,16 +34360,16 @@
    "label": "theorem_9_3 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_9_3; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_9_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_9_3 assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "corollary_9_2",
@@ -33193,13 +34378,15 @@
     "infra_9_3_coherence",
     "infra_9_3_key_estimate",
     "infra_9_3_main_construction",
+    "infra_9_3_remaining",
     "infra_9_3_setup",
     "infra_9_cube_scheme",
     "proposition_5_6",
     "proposition_5_7"
    ],
    "blockers": [
-    "corollary_9_2"
+    "corollary_9_2",
+    "infra_9_3_remaining"
    ],
    "axioms": [
     "propext",
@@ -33374,6 +34561,39 @@
    "column": 18
   },
   {
+   "id": "infra_9_3_remaining",
+   "label": "infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble",
+   "section": 9,
+   "file": "AEC/Section9/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_9_3_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_3_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 17
+  },
+  {
    "id": "infra_9_3_setup",
    "label": "theorem_9_3: setup / hypotheses / standing conventions",
    "section": 9,
@@ -33412,28 +34632,30 @@
    "label": "theorem_9_6 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "theorem_9_6 assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_9_6_closure",
     "infra_9_6_coherence",
     "infra_9_6_key_estimate",
     "infra_9_6_main_construction",
+    "infra_9_6_remaining",
     "infra_9_6_setup",
     "infra_9_cube_scheme",
     "lemma_9_5",
     "theorem_9_3"
    ],
    "blockers": [
+    "infra_9_6_remaining",
     "theorem_9_3"
    ],
    "axioms": [
@@ -33609,6 +34831,39 @@
    "column": 20
   },
   {
+   "id": "infra_9_6_remaining",
+   "label": "infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble",
+   "section": 9,
+   "file": "AEC/Section9/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_9_6_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_6_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 18
+  },
+  {
    "id": "infra_9_6_setup",
    "label": "theorem_9_6: setup / hypotheses / standing conventions",
    "section": 9,
@@ -33647,27 +34902,29 @@
    "label": "lemma_9_7 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_9_7 assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_9_7_closure",
     "infra_9_7_coherence",
     "infra_9_7_key_estimate",
     "infra_9_7_main_construction",
+    "infra_9_7_remaining",
     "infra_9_7_setup",
     "infra_9_cube_scheme",
     "theorem_9_6"
    ],
    "blockers": [
+    "infra_9_7_remaining",
     "theorem_9_6"
    ],
    "axioms": [
@@ -33843,6 +35100,39 @@
    "column": 22
   },
   {
+   "id": "infra_9_7_remaining",
+   "label": "infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble",
+   "section": 9,
+   "file": "AEC/Section9/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_9_7_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_7_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 19
+  },
+  {
    "id": "infra_9_7_setup",
    "label": "lemma_9_7: setup / hypotheses / standing conventions",
    "section": 9,
@@ -33890,18 +35180,20 @@
    "paper": "theorem_9_8 assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_9_8_closure",
     "infra_9_8_coherence",
     "infra_9_8_key_estimate",
     "infra_9_8_main_construction",
+    "infra_9_8_remaining",
     "infra_9_8_setup",
     "infra_9_cube_scheme",
     "lemma_9_7"
    ],
    "blockers": [
+    "infra_9_8_remaining",
     "lemma_9_7"
    ],
    "axioms": [
@@ -33920,7 +35212,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 25
+   "column": 21
   },
   {
    "id": "infra_9_8_closure",
@@ -34073,6 +35365,39 @@
     "tierName": "medium"
    },
    "column": 24
+  },
+  {
+   "id": "infra_9_8_remaining",
+   "label": "infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble",
+   "section": 9,
+   "file": "AEC/Section9/Results.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Tip-only sorry extracted from embedded hole in `infra_9_8_assemble`.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Tip-only sorry extracted from `infra_9_8_assemble`.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "deps": [],
+   "column": 20
   },
   {
    "id": "infra_9_8_setup",
@@ -34461,7 +35786,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 28
+   "column": 23
   },
   {
    "id": "lemma_10_4",
@@ -34505,7 +35830,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 32
+   "column": 25
   },
   {
    "id": "lemma_10_8",
@@ -34549,7 +35874,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 40
+   "column": 29
   },
   {
    "id": "lemma_11_2",
@@ -34670,7 +35995,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 62
+   "column": 42
   },
   {
    "id": "lemma_12_5",
@@ -34714,7 +36039,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 64
+   "column": 43
   },
   {
    "id": "lemma_12_6",
@@ -34758,7 +36083,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 66
+   "column": 45
   },
   {
    "id": "lemma_13_2",
@@ -34883,7 +36208,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 68
+   "column": 46
   },
   {
    "id": "lemma_2_1",
@@ -35816,7 +37141,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "lemma_8_3",
@@ -35859,7 +37184,7 @@
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "column": 5
+   "column": 6
   },
   {
    "id": "lemma_8_4",
@@ -35902,7 +37227,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "lemma_8_5",
@@ -35945,7 +37270,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "lemma_9_5",
@@ -36014,7 +37339,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 24
+   "column": 20
   },
   {
    "id": "proposition_10_2",
@@ -36057,7 +37382,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 30
+   "column": 24
   },
   {
    "id": "proposition_10_6",
@@ -36101,7 +37426,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 36
+   "column": 27
   },
   {
    "id": "proposition_10_7",
@@ -36145,7 +37470,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 38
+   "column": 28
   },
   {
    "id": "proposition_11_6",
@@ -36189,7 +37514,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 46
+   "column": 33
   },
   {
    "id": "proposition_11_7",
@@ -36233,7 +37558,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 48
+   "column": 34
   },
   {
    "id": "proposition_13_1",
@@ -36946,7 +38271,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 34
+   "column": 26
   },
   {
    "id": "theorem_10_9",
@@ -36989,7 +38314,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 42
+   "column": 30
   },
   {
    "id": "theorem_11_9",
@@ -37033,7 +38358,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 58
+   "column": 40
   },
   {
    "id": "theorem_12_2",
@@ -37077,7 +38402,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 60
+   "column": 41
   },
   {
    "id": "theorem_13_5",
@@ -37148,7 +38473,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 70
+   "column": 47
   },
   {
    "id": "theorem_14_5",
@@ -37191,7 +38516,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 74
+   "column": 50
   },
   {
    "id": "theorem_1_2",
@@ -37234,7 +38559,7 @@
     "tier": "T1",
     "tierName": "trivial"
    },
-   "column": 76
+   "column": 51
   },
   {
    "id": "theorem_1_3",
@@ -37277,7 +38602,7 @@
     "tier": "T1",
     "tierName": "trivial"
    },
-   "column": 76
+   "column": 52
   },
   {
    "id": "theorem_2_6",
@@ -37561,7 +38886,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "theorem_9_3",
@@ -37605,7 +38930,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 20
+   "column": 18
   },
   {
    "id": "theorem_9_6",
@@ -37649,7 +38974,7 @@
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "column": 22
+   "column": 19
   },
   {
    "id": "theorem_9_8",
@@ -37693,7 +39018,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 26
+   "column": 22
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -46310,6 +47635,196 @@
    "kind": "hard"
   },
   {
+   "from": "infra_1_3_remaining",
+   "to": "infra_1_3_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_1_2_remaining",
+   "to": "infra_1_2_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_10_remaining",
+   "to": "infra_10_10_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_remaining",
+   "to": "infra_10_9_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_8_remaining",
+   "to": "infra_10_8_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_remaining",
+   "to": "infra_10_7_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_remaining",
+   "to": "infra_10_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_remaining",
+   "to": "infra_10_5_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_4_remaining",
+   "to": "infra_10_4_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_remaining",
+   "to": "infra_10_2_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_1_remaining",
+   "to": "infra_10_1_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_remaining",
+   "to": "infra_11_13_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_remaining",
+   "to": "infra_11_12_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_remaining",
+   "to": "infra_11_11_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_remaining",
+   "to": "infra_11_10_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_remaining",
+   "to": "infra_11_9_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_7_remaining",
+   "to": "infra_11_7_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_remaining",
+   "to": "infra_11_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_remaining",
+   "to": "infra_12_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_remaining",
+   "to": "infra_12_5_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_remaining",
+   "to": "infra_12_3_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_2_remaining",
+   "to": "infra_12_2_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_5_remaining",
+   "to": "infra_14_5_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_4_remaining",
+   "to": "infra_14_4_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_remaining",
+   "to": "infra_14_3_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_2_remaining",
+   "to": "infra_14_2_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_remaining",
+   "to": "infra_82_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_remaining",
+   "to": "infra_86_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_remaining",
+   "to": "infra_85_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_remaining",
+   "to": "infra_84_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_remaining",
+   "to": "infra_83_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_8_remaining",
+   "to": "infra_9_8_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_7_remaining",
+   "to": "infra_9_7_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_6_remaining",
+   "to": "infra_9_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_3_remaining",
+   "to": "infra_9_3_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_2_remaining",
+   "to": "infra_9_2_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_1_remaining",
+   "to": "infra_9_1_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_pointed_sufficiency_general",
+   "to": "infra_82_pointed_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -46441,12 +47956,7 @@
   }
  ],
  "frontier": [
-  "infra_82_exists_general",
-  "infra_82_iso_extend_general",
-  "infra_82_mixed_preserve_general",
-  "infra_82_mixed_reflect_general",
-  "infra_82_orbit_same_level_general",
-  "infra_82_pointed_general"
+  "infra_82_pointed_sufficiency_general"
  ],
- "columnCount": 76
+ "columnCount": 52
 }
