@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T02:09:49Z",
+ "updated": "2026-12-05T02:12:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 979,
+ "sorryCount": 42,
+ "doneCount": 981,
  "counts": {
   "open": 2,
-  "blocked": 45,
+  "blocked": 43,
   "provisional": 0,
-  "done": 979,
+  "done": 981,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 1,
-  "blocked": 5,
+  "blocked": 3,
   "provisional": 0,
-  "done": 831,
+  "done": 833,
   "retired": 0
  },
  "legend": {
@@ -42,14 +42,19 @@
  ],
  "statusChanges": [
   {
-   "id": "general_proposition_7_8",
+   "id": "infra_84_joint_tests_single",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_84_layout_arrow",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "general_theorem_7_9",
+   "id": "infra_84_layout_arrow_T",
    "from": "blocked",
-   "to": "open"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -63,8 +68,8 @@
   "blocked": {
    "T1": 2,
    "T2": 4,
-   "T3": 15,
-   "T4": 17,
+   "T3": 14,
+   "T4": 16,
    "T5": 7
   }
  },
@@ -23854,9 +23859,9 @@
    "label": "8.4 joint tests over the layout",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "Paper: local realization over the layout, Lemma 6.4 placed comparison, Proposition 6.3 bound, witness with second-part parameters in A_{H'} (embedded in C) and first-part in U. Lean: layout arrows give level-nu base U_{H'}; hulls B0 in T, B1 in T'; chart + infra_84_pair_generator_tests_agree reduce to generator tests; infra_84_object_witness_single returns the witness of size <= bound84 P sigma.",
+   "detail": "The proved arrows fix the entire strip and the selected bounded U-list; they may vary with that list. What remains is to lift the local candidate comparisons to a placement on the designated layout (Lemma 6.4) and obtain a small witness still in U and A_{H'} (Proposition 6.3). No simultaneous full-layout arrow is assumed.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23881,15 +23886,12 @@
     "infra_84_object_witness_single",
     "infra_84_pair_generator_tests_agree"
    ],
-   "blockers": [
-    "infra_84_layout_arrow",
-    "infra_84_layout_arrow_T"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 68,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Assembly over a base U_{H'} with arrows into T, T' of two segment generators; bookkeeping of term parameters vs joint tests (mixed terms) and of the bound k(sigma)=g+LS; combines about eight done lemmas.",
+    "reason": "The bounded layout arrows vary with the U-list. The remaining placement and testing argument must extract a witness in the designated layout, not among arbitrary mixed terms of its host.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -24068,38 +24070,36 @@
   },
   {
    "id": "infra_84_layout_arrow",
-   "label": "8.4 layout maps into T' (L6)",
+   "label": "8.4 arrow into T' fixing the strip and a bounded U' list (L6)",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "The (8) diagrams of the term-generated U_{H'} over U_H u A_{H'} match those in T'; an omega-chain of term-generated pieces of size < nu (cf nu = omega) extends the generator assignment to an arrow U_{H'} -> T' (each stage by diagram_iso/saturation at mu, strongness of chain unions). Needs infra_84_term_generation_single, infra_84_transfer_of_agreeOn_values.",
+   "detail": "Demoted from one arrow fixing both size-nu legs. For each U' list of length < nu, (8) and the prescribed-tuple clause of Corollary 6.7 give one strong arrow matching that list and the entire strip. The layout has no generation-by-the-legs condition, and independent stage matches need not be coherent on the rest of each stage.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "8.4 layout maps into T' (L6)",
+   "paper": "8.4 arrow into T' fixing the strip and a bounded U' list (L6)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
    "deps": [
-    "infra_84_layout_amalgam",
-    "infra_84_term_generation_single",
-    "infra_84_transfer_of_agreeOn_values"
+    "corollary_6_7",
+    "infra_84_layout_amalgam"
    ],
    "blockers": [],
    "difficulty": {
     "score": 72,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Diagram-to-arrow extension along a countable chain of term-generated pieces with strongness; no existing lemma turns bounded diagram agreement of a level-nu list into an arrow at a larger level.",
+    "reason": "The bounded restatement follows from layout (8) and Corollary 6.7 with a prescribed tuple.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -24111,39 +24111,36 @@
   },
   {
    "id": "infra_84_layout_arrow_T",
-   "label": "8.4 layout maps into T (L6, T side)",
+   "label": "8.4 arrow into T fixing the strip and a bounded U list (L6)",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "As infra_84_layout_arrow for T, uT and phi = iso then phi'.",
+   "detail": "Demoted as on the T' side: for each U list of length < nu, one arrow into T fixes the entire strip and matches that list through iso, phi' and arr. Uses the T-side (8) and Corollary 6.7, not a simultaneous match on all of U.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "8.4 layout maps into T (L6, T side)",
+   "paper": "8.4 arrow into T fixing the strip and a bounded U list (L6)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
    "deps": [
-    "infra_84_layout_amalgam_T",
-    "infra_84_layout_arrow"
+    "corollary_6_7",
+    "infra_84_layout_amalgam_T"
    ],
-   "blockers": [
-    "infra_84_layout_arrow"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 40,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "Same construction as infra_84_layout_arrow with the T data; once that is proved this is a parameter change (and the iso composition).",
+    "reason": "Apply the common bounded-tuple embedding lemma to the T-side layout diagrams.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -35203,12 +35200,7 @@
    "kind": "hard"
   },
   {
-   "from": "infra_84_term_generation_single",
-   "to": "infra_84_layout_arrow",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_transfer_of_agreeOn_values",
+   "from": "corollary_6_7",
    "to": "infra_84_layout_arrow",
    "kind": "hard"
   },
@@ -35218,7 +35210,7 @@
    "kind": "hard"
   },
   {
-   "from": "infra_84_layout_arrow",
+   "from": "corollary_6_7",
    "to": "infra_84_layout_arrow_T",
    "kind": "hard"
   },

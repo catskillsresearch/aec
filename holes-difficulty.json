@@ -1431,7 +1431,7 @@
   "score": 72,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Diagram-to-arrow extension along a countable chain of term-generated pieces with strongness; no existing lemma turns bounded diagram agreement of a level-nu list into an arrow at a larger level.",
+  "reason": "The bounded restatement follows from layout (8) and Corollary 6.7 with a prescribed tuple.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -1443,7 +1443,7 @@
   "score": 40,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Same construction as infra_84_layout_arrow with the T data; once that is proved this is a parameter change (and the iso composition).",
+  "reason": "Apply the common bounded-tuple embedding lemma to the T-side layout diagrams.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -1467,7 +1467,7 @@
   "score": 68,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Assembly over a base U_{H'} with arrows into T, T' of two segment generators; bookkeeping of term parameters vs joint tests (mixed terms) and of the bound k(sigma)=g+LS; combines about eight done lemmas.",
+  "reason": "The bounded layout arrows vary with the U-list. The remaining placement and testing argument must extract a witness in the designated layout, not among arbitrary mixed terms of its host.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

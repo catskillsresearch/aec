@@ -3390,13 +3390,11 @@
   ],
   "infra_84_layout_arrow": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_84_layout_arrow_T": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4112,7 +4110,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-05T01:55:44Z",
+ "generated": "2026-12-05T02:12:26Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

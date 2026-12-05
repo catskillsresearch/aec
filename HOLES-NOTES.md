@@ -1798,3 +1798,14 @@ allow any input host and give a same-level realization with relative isolation f
 The bounded case reuses the given continuity tail and chain maps; it does not assume continuity
 on all closed levels or intersect arbitrary cofinal tails.
 
+**`infra_84_layout_arrow` and `infra_84_layout_arrow_T` — bounded `U`-leg only.**
+Equation (8) in [§8.2](AEC/Section8/text.md) compares bounded joint lists. For any one
+`U`-list of length `< ν`, the prescribed-tuple clause of Corollary 6.7 produces a strong
+arrow on **all** of `U_{H′}` fixing **all** of `A_{H′}` and matching that list in the
+specified ambient. This is proved on both sides by `infra_84_arrow_over_of_bounded_tests`.
+It does not give one arrow matching every `U`-list. Enumerating `U` requires `ν`
+entries, and `Layout84Layout` supplies no term-hull generation by the two legs or
+coherence of the stage maps away from them. This is a missing implication, not a
+counterexample. The paper instead uses local candidate realizations and compact placement;
+the uniform witness in the two designated parts remains `infra_84_joint_tests_single`.
+

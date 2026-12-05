@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T02:09:49Z  
-**`sorry` tokens in `AEC/`:** 44 · 2 open · 45 blocked · 979 done + 0 provisional · 0 retired · 1026 nodes.
+**Updated:** 2026-12-05T02:12:53Z  
+**`sorry` tokens in `AEC/`:** 42 · 2 open · 43 blocked · 981 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,15 +18,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_proposition_7_8` | open | done |
-| `general_theorem_7_9` | blocked | open |
+| `infra_84_joint_tests_single` | blocked | open |
+| `infra_84_layout_arrow` | open | done |
+| `infra_84_layout_arrow_T` | blocked | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `general_theorem_7_9` | goal | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` |  |
-| `infra_84_layout_arrow` | infra | 8.4 layout maps into T' (L6) | `AEC/Section8/Layout84Assembly.lean` |  |
+| `infra_84_joint_tests_single` | infra | 8.4 joint tests over the layout | `AEC/Section8/Layout84Assembly.lean` |  |
 
 ## Paper results
 
@@ -1197,13 +1198,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
-| blocked | `infra_84_joint_tests_single` | infra | 8.4 joint tests over the layout | `infra_84_layout_arrow`, `infra_84_layout_arrow_T` |
+| open | `infra_84_joint_tests_single` | infra | 8.4 joint tests over the layout |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
 | done | `infra_84_layout_agree_single` | infra | Lemma 8.4 (P.scheme): over a layout object charted onto E(I1 +lex I2), the Lemma 7.2 extensions have lifting placements with the same full comparison |  |
 | done | `infra_84_layout_amalgam` | infra | Lemma 8.4 (P.scheme): bounded joint diagrams of layout (8), T' side |  |
 | done | `infra_84_layout_amalgam_T` | infra | 8.4 layout (8), T side |  |
-| open | `infra_84_layout_arrow` | infra | 8.4 layout maps into T' (L6) |  |
-| blocked | `infra_84_layout_arrow_T` | infra | 8.4 layout maps into T (L6, T side) | `infra_84_layout_arrow` |
+| done | `infra_84_layout_arrow` | infra | 8.4 arrow into T' fixing the strip and a bounded U' list (L6) |  |
+| done | `infra_84_layout_arrow_T` | infra | 8.4 arrow into T fixing the strip and a bounded U list (L6) |  |
 | done | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) |  |
 | done | `infra_84_layout_diagrams_of_type` | infra | Layout (8), diagram level: equal types over C give equal bounded joint diagrams with C (overlaps recorded) |  |
 | done | `infra_84_layout_diagrams_single` | infra | Layout (8) for Lemma 8.4 (P.scheme): bounded joint diagrams of U (with mark) and C agree in T and T' (Lemma 7.2 step) |  |
