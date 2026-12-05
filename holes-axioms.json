@@ -325,7 +325,6 @@
   ],
   "general_75_product_free": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -399,7 +398,6 @@
   ],
   "general_proposition_7_5": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1917,6 +1915,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_82_mixed_reflection": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_reflection_generic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_82_orbit_criterion_single": [
    "propext",
    "Classical.choice",
@@ -3400,7 +3408,6 @@
   ],
   "infra_84_layout_chart": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4112,19 +4119,9 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "infra_82_mixed_reflection": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_82_mixed_reflection_generic": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
   ]
  },
- "generated": "2026-12-05T01:18:17Z",
+ "generated": "2026-12-05T01:55:44Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -4507,6 +4504,8 @@
   "infra_82_mark_type_iso_single": "theorem",
   "infra_82_marked_arrow_ext_single": "theorem",
   "infra_82_marked_pair_exists": "theorem",
+  "infra_82_mixed_reflection": "theorem",
+  "infra_82_mixed_reflection_generic": "theorem",
   "infra_82_orbit_criterion_single": "theorem",
   "infra_82_orbit_diagram_cross_single": "theorem",
   "infra_82_orbit_diagram_single": "theorem",
@@ -4941,8 +4940,6 @@
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
-  "tpB_coherent_colors_formula2_demand": "theorem",
-  "infra_82_mixed_reflection": "theorem",
-  "infra_82_mixed_reflection_generic": "theorem"
+  "tpB_coherent_colors_formula2_demand": "theorem"
  }
 }
