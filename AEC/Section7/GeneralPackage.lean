@@ -27,7 +27,7 @@ recursion-closed levels, `oneVertexShape`). This file is the faithful port:
 * the *statements* `general_<name>` below are the single-scheme statements with `P.scheme` replaced by
   `W`, `oneVertexShape` by `S`, `P.eligible` by `W.eligible`, and the order presentation `P.E` by the
   template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`. Propositions
-  7.5 and 7.8 and Theorem 7.9 retain the Path-A restriction `W = C.P.scheme`;
+  7.5 and 7.8, Theorem 7.9 and Lemma 7.11 retain the Path-A restriction `W = C.P.scheme`;
 * the *level-closure abstraction* `General.LevelClosure W` packages what the single proofs take from
   `recursionClosedLevels P σ` / `infra_615_closed P` / `infra_78_closedTail P`: for each infinite `σ` a
   tail of eligible levels closed at `σ`, decreasing in `σ`. `levelClosure_single` is the instance for
@@ -893,35 +893,55 @@ theorem general_theorem_7_9 {W : WorkingScheme K oneVertexShape} (hW : IsWorking
       Y f hf b hAll hpg ν hν N g hg b' hN
     exact ⟨h, hh, hcomp, fun i => Sigma.ext (Subsingleton.elim _ _) (heq_of_eq (hb i))⟩
 
-/-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.11** (tied, restated cycle 73). Suppose `(M_i)_{i ≤ δ}` is an all-dominated-increment
-chain over `A` for finite tuples `(b_i)_{i < δ}` (`TiedListWitnessingChain`, Definition 7.10 with
-`tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr_{Mᵢ}` tied). If a finite tuple `x` in an actual coupling (`x.ν = μ`) has
-product over `A` (`IsProductTied`, Proposition 6.12's tied product) with every finite selection
-of the accumulated `b_i`, then `tp(x/M_δ)` is free from `A`
-(`IsTiedFree (A → M_δ) tp(x/A) tp(x/M_δ)`). The former statement used the vacuous untied
-`IsFreeFrom` / `IsProduct` over an arbitrary `WorkingScheme`; nothing used it, so it was removed.
-Proof: `infra_711_induction` (cycle 75: induction on the stage; first stage and limit stage
-proved; cycle 80: tail closed at `infra_75_wide P ℵ₀`) reduces it to
-`infra_711_successor_statement`, and `infra_711_successor_of_product` (cycle 80: level 7.5(3)
-`infra_75_product_free_level` + tied transitivity) reduces that to the product of `tp(x/Mᵢ)` and
-`tp(bᵢ/Mᵢ)` over `Mᵢ` (`infra_711_succ_product`, proved cycle 83 from `infra_711_succ_pair`
-(level-joint symmetry and associativity, with `b̄ ⊗ bᵢ` read off the chain's freeness) and
-`infra_711_succ_base_change` (level-joint 6.12 base change)). -/
-theorem general_lemma_7_11 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+/-- On the single-model scheme the two Definition 7.10 records have the same fields.
+In particular this preserves the original marks, coupling and tied free-lift witnesses. -/
+def General.TiedListWitnessingChain.toSingle {P : SingleModelData K}
+    {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
+    {L : TupleList P.scheme hμ A} [LinearOrder L.δ] (C : General.TiedListWitnessingChain L) :
+    AEC.TiedListWitnessingChain L :=
+  { C with }
+
+/-- **Lemma 7.11 (Path-A packaging).** On `W = Cl.P.scheme`, let `C` be a tied witnessing
+chain with all-dominated increments. At every level of `Cl.tail`, if a finite `x` in an actual
+coupling has tied product over `A` with each finite injective selection of marks, then its type
+over the terminal stage is tied-free from `A`. The Path-A induction uses tied continuity at
+limits and the tied product calculus at successors; these steps are not ported to arbitrary
+working schemes by `LevelClosure` alone. -/
+theorem general_lemma_7_11 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) (hPack : W = Cl.P.scheme) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
         (L : TupleList W (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
         (C : General.TiedListWitnessingChain L),
         C.AllDominatedIncrement →
-        ∀ (x : TupleOver K S W (Tail.mem hT hμ) (C.stage ⊤)),
+        ∀ (x : TupleOver K oneVertexShape W (Tail.mem hT hμ) (C.stage ⊤)),
           Finite x.idx → x.ν = μ →
           (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
             General.IsProductTied (x.restrict (C.into ⊤) (C.into_arrow ⊤)) (C.selectionOver x n ix)
               (C.jointWith x n ix) (Equiv.refl _)) →
           General.IsTiedFree (C.into ⊤) (x.restrict (C.into ⊤) (C.into_arrow ⊤)) x (Equiv.refl _) := by
-  sorry
+  rcases Cl with ⟨P, hunb⟩
+  change W = P.scheme at hPack
+  subst W
+  refine ⟨General.closureTail P T5, ⟨fun _ h => hT5.1 h.1, hunb⟩, fun _ h => h.1, ?_⟩
+  intro μ hμ A L _ _ _ C hinc x hfin hxν hprod
+  have hel : μ ∈ P.eligible := hT5.1 hμ.1
+  have h0 := P.aleph0_lt hel
+  have hg := (hel.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below ℵ₀ le_rfl h0
+  have hw : infra_75_wide P ℵ₀ < μ :=
+    add_lt_of_lt h0.le h0 (add_lt_of_lt h0.le hg (P.ls_lt hel))
+  refine infra_711_at_level P (infra_711_successor P) hel (hμ.2.1 ℵ₀ le_rfl h0).1
+    (Order.succ_le_of_lt h0) (hμ.2.1 _ le_self_add hw).1 (Order.succ_le_of_lt hw)
+    A L C.toSingle hinc x hfin hxν ?_
+  intro n ix hinj
+  -- The two joints read the same occurrences on both sides of the sum index.
+  have hval : (C.toSingle.jointWith x n ix).val = (C.jointWith x n ix).val := by
+    funext k; cases k <;> rfl
+  change IsProductTied _ _ { C.jointWith x n ix with val := (C.toSingle.jointWith x n ix).val } _
+  rw [hval]
+  exact hprod n ix hinj
 
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.12** (tied, restated cycle 76). At sufficiently closed eligible levels:
 (1) every actual product-independent list (`ProductIndependentTied`: tied finite products,

@@ -1836,3 +1836,18 @@ and the marked occurrences into any realizing ambient at an eligible `ν ≥ μ`
 The arbitrary-scheme isolation, retraction-pair and primeness arguments remain unported;
 the Path A proof is not evidence that the paper's broader claim is false.
 
+### Lemma 7.11 scope
+
+`general_lemma_7_11` proves [Lemma 7.11](AEC/Section7/Lemma_7.11.md) for
+`oneVertexShape` and `W = Cl.P.scheme`, as in Proposition 7.8 and Theorem 7.9.
+It uses the original `General.TiedListWitnessingChain`: the stages, maps, marks,
+coupling and tied freeness are unchanged when read as a Path A chain. The finite
+tuple `x` has a host at level `μ`; the product hypothesis compares `x` with **each
+finite injective selection** of marks over `A`. The conclusion is tied freeness
+of `tp(x/M_δ)` from `A`, not freeness of the list itself.
+
+The witness tail is `Cl.tail ⊆ T5`. At its eligible levels, `ℵ₀`, `P.g ℵ₀` and
+`LS(K)` are below `μ`, so the wider test arity `ℵ₀ + (P.g ℵ₀ + LS(K))` is also
+below `μ`. Thus `Cl.tail` supplies both recursion bounds for `infra_711_at_level`
+without a further tail or a bound on the length of the chain. For arbitrary `W`,
+the tied product argument at successors and tied continuity at limits remain unported.

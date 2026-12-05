@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T02:18:55Z\
-**`sorry` tokens in `AEC/`:** 41 · 2 open · 41 blocked · 983 done + 0 provisional · 0 retired · 1026 nodes.
+**Updated:** 2026-12-05T02:22:32Z\
+**`sorry` tokens in `AEC/`:** 40 · 2 open · 40 blocked · 984 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,19 +18,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_joint_tests_single` | open | done |
-| `infra_84_single` | blocked | open |
+| `general_lemma_7_11` | open | done |
+| `general_lemma_7_12` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `general_lemma_7_11` | goal | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` |  |
+| `general_lemma_7_12` | goal | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `AEC/Section8/Layout84Assembly.lean` |  |
 
 ## Paper results
 
-A done row certifies the Lean statement at the scope shown. In particular, a Path A result does not prove the paper's claim for arbitrary working schemes. See the [Theorem 7.9 scope note](HOLES-NOTES.md#theorem-79-scope) for the scheme restriction and the mixed-level primeness retained.
+A done row certifies the Lean statement at the scope shown. In particular, a Path A result does not prove the paper's claim for arbitrary working schemes. See the [Theorem 7.9 scope note](HOLES-NOTES.md#theorem-79-scope) for mixed-level primeness and the [Lemma 7.11 scope note](HOLES-NOTES.md#lemma-711-scope) for tied freeness over a witnessing chain.
 
 | Status | Node | Label | File | Blocked by |
 |---|---|---|---|---|
@@ -107,8 +107,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | done | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` |  |
 | done | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` |  |
-| open | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
+| done | `general_lemma_7_11` | Lem 7.11 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| open | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
@@ -318,7 +318,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_theorem_7_13` |
+| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_12`, `general_theorem_7_13` |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -742,8 +742,8 @@ The [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope) distinguish
 | done | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
 | done | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement |  |
 | done | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels |  |
-| open | `general_lemma_7_11` | goal | general Lemma 7.11 |  |
-| blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11` |
+| done | `general_lemma_7_11` | goal | Lem 7.11 (Path A only) |  |
+| open | `general_lemma_7_12` | goal | general Lemma 7.12 |  |
 | done | `general_lemma_7_2` | goal | general Lemma 7.2 |  |
 | done | `general_lemma_7_6` | goal | general Lemma 7.6 |  |
 | done | `general_levelClosure` | goal | general level closure |  |
