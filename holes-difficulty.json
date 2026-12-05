@@ -3047,18 +3047,6 @@
     "tier": "T3",
     "tierName": "medium"
   },
-  "infra_82_closure_bounds": {
-    "features": {
-      "hardDeclaredDeps": 0,
-      "sorryAxInAxioms": true,
-      "statementTokens": null,
-      "unfinishedBlockers": 0
-    },
-    "reason": "English: All lists used have bounds in the input arities; closure puts them below the small level.",
-    "score": 55,
-    "tier": "T3",
-    "tierName": "medium"
-  },
   "infra_82_exists_general": {
     "features": {
       "hardDeclaredDeps": 0,

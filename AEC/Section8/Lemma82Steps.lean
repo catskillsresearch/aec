@@ -135,19 +135,58 @@ theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
   sorry
 
 /-- English (Lemma 8.2 proof): "All lists used have bounds in the input arities;
-closure puts them below the small level." Shared closed-tail tip for the
-comparison arities. -/
+closure puts them below the small level." Given a uniform bound and the input
+subclass `R` from Convention 5.3, refine `R` so each bounded arity and its bound
+fit in a smaller level of `R`. The smaller level cannot be required to lie in
+the output subclass `T`: its least member would have no such witness.
+The working-package clauses alone do not supply a countably closed `R`. -/
 theorem infra_82_closure_bounds {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
-    ∃ T, ∃ _hT : Tail W.eligible T,
-      ∀ μ, μ ∈ T → ∀ κ : Cardinal.{u}, κ < μ →
-        ∃ ν, ν ∈ T ∧ κ ≤ ν ∧ ν < μ := by
-  sorry
+    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
+    (bound : Cardinal.{u} → Cardinal.{u}) :
+    ∃ T, EligibleSubclass R T ∧
+      ∀ μ ∈ T, ∀ κ < μ, ∃ ν ∈ R, κ ⊔ bound κ ≤ ν ∧ ν < μ := by
+  let T : Set Cardinal.{u} :=
+    {μ ∈ R | ∀ κ < μ, ∃ ν ∈ R, κ ⊔ bound κ ≤ ν ∧ ν < μ}
+  refine ⟨T, ⟨fun _ hμ => hμ.1, ?_, ⟨?_⟩⟩, fun _ hμ => hμ.2⟩
+  · intro θ
+    -- Choose each next level past all bounds below the preceding level.
+    let b (x : Cardinal.{u}) := x ⊔ ⨆ κ : Set.Iio x, bound κ.1
+    let next (x : Cardinal.{u}) := Classical.choose (hR.2.1 (Order.succ (b x)))
+    have hnext (x : Cardinal.{u}) : b x < next x ∧ next x ∈ R := by
+      obtain ⟨hle, hmem⟩ := Classical.choose_spec (hR.2.1 (Order.succ (b x)))
+      exact ⟨(Order.lt_succ _).trans_le hle, hmem⟩
+    let f : ℕ → Cardinal.{u} :=
+      fun n => Nat.rec (Classical.choose (hR.2.1 θ)) (fun _ x => next x) n
+    have hstrict : StrictMono f :=
+      strictMono_nat_of_lt_succ fun n => le_sup_left.trans_lt (hnext (f n)).1
+    have hf (n : ℕ) : f n ∈ R := by
+      cases n with
+      | zero => exact (Classical.choose_spec (hR.2.1 θ)).2
+      | succ n => exact (hnext (f n)).2
+    have hle (n : ℕ) : f n ≤ ⨆ n, f n := le_ciSup bddAbove_of_small n
+    refine ⟨⨆ n, f n, (Classical.choose_spec (hR.2.1 θ)).1.trans (hle 0),
+      hR.2.2.sup f hf hstrict, ?_⟩
+    intro κ hκ
+    obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hκ
+    let costs : Set.Iio (f n) → Cardinal.{u} := fun x => bound x.1
+    have hsmall : Small.{u} ↥(Set.Iio (f n)) := small_Iio (f n)
+    have hbound : bound κ ≤ ⨆ x, costs x :=
+      le_ciSup (f := costs) (bddAbove_of_small (h := @small_range _ _ costs hsmall)) ⟨κ, hn⟩
+    have hb : κ ⊔ bound κ ≤ b (f n) := sup_le_sup hn.le hbound
+    exact ⟨f (n + 1), hf (n + 1), hb.trans (hnext (f n)).1.le,
+      (hstrict (Nat.lt_succ_self (n + 1))).trans_le (hle (n + 2))⟩
+  · intro f hf hstrict
+    refine ⟨hR.2.2.sup f (fun n => (hf n).1) hstrict, ?_⟩
+    intro κ hκ
+    obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hκ
+    obtain ⟨ν, hν, hbound, hνn⟩ := (hf n).2 κ hn
+    exact ⟨ν, hν, hbound, hνn.trans_le (le_ciSup bddAbove_of_small n)⟩
 
 /-- English (Lemma 8.2): assemble clauses (1)–(5) of the pair isomorphism test from
-the English proof-step tips. Calls each leaf tip; the remaining hole is intersecting
-their closed tails into one common `T` and packaging the five conjuncts. -/
+the English proof-step tips. The remaining hole must obtain a common suitable tail
+and package the five conjuncts; arbitrary unbounded tails need not intersect. -/
 theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
@@ -197,7 +236,7 @@ theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_82_orbit_same_level_general W P hpack harr hiso
   have := infra_82_mixed_preserve_general W P hpack harr hiso
   have := infra_82_mixed_reflect_general W P hpack harr hiso
-  have := infra_82_closure_bounds W P hpack harr hiso
+  have hclosure := infra_82_closure_bounds W P hpack harr hiso
   sorry
 
 end

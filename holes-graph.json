@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T03:41:41Z",
+ "updated": "2026-12-05T03:46:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 227,
- "doneCount": 990,
+ "sorryCount": 226,
+ "doneCount": 991,
  "counts": {
-  "open": 184,
+  "open": 183,
   "blocked": 80,
   "provisional": 0,
-  "done": 990
+  "done": 991
  },
  "goalCounts": {
   "open": 0,
@@ -16,10 +16,10 @@
   "done": 152
  },
  "subgoalCounts": {
-  "open": 184,
+  "open": 183,
   "blocked": 43,
   "provisional": 0,
-  "done": 838
+  "done": 839
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
@@ -38,171 +38,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_8_assemble",
+   "id": "infra_82_closure_bounds",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_7_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_6_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_3_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_2_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_1_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_10_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_9_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_8_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_7_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_6_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_5_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_4_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_2_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_1_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_13_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_12_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_11_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_10_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_9_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_7_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_6_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_6_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_5_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_3_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_12_2_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_14_5_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_14_4_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_14_3_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_14_2_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_1_3_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_1_2_assemble",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 184,
+   "T3": 183,
    "T4": 0,
    "T5": 0
   },
@@ -4197,7 +4042,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_10_closure, infra_10_10_coherence, infra_10_10_key_estimate, infra_10_10_main_construction, infra_10_10_setup, theorem_10_9. Assemble English-step tips into corollary_10_10; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into corollary_10_10; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4428,7 +4273,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_1_closure, infra_10_1_coherence, infra_10_1_key_estimate, infra_10_1_main_construction, infra_10_1_setup, theorem_9_8. Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4659,7 +4504,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_2_closure, infra_10_2_coherence, infra_10_2_key_estimate, infra_10_2_main_construction, infra_10_2_setup, lemma_10_1. Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4890,7 +4735,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_4_closure, infra_10_4_coherence, infra_10_4_key_estimate, infra_10_4_main_construction, infra_10_4_setup, proposition_10_2. Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5121,7 +4966,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_5_closure, infra_10_5_coherence, infra_10_5_key_estimate, infra_10_5_main_construction, infra_10_5_setup, lemma_10_4. Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5353,7 +5198,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_6_closure, infra_10_6_coherence, infra_10_6_key_estimate, infra_10_6_main_construction, infra_10_6_setup, theorem_10_5. Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5586,7 +5431,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_7_closure, infra_10_7_coherence, infra_10_7_key_estimate, infra_10_7_main_construction, infra_10_7_setup, proposition_10_6. Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5817,7 +5662,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_8_closure, infra_10_8_coherence, infra_10_8_key_estimate, infra_10_8_main_construction, infra_10_8_setup, proposition_10_7. Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6050,7 +5895,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_9_closure, infra_10_9_coherence, infra_10_9_key_estimate, infra_10_9_main_construction, infra_10_9_setup, lemma_10_8. Assemble English-step tips into theorem_10_9; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_10_9; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6301,7 +6146,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_10_closure, infra_11_10_coherence, infra_11_10_key_estimate, infra_11_10_main_construction, infra_11_10_setup, proposition_11_7. Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6532,7 +6377,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_10, infra_11_11_closure, infra_11_11_coherence, infra_11_11_key_estimate, infra_11_11_main_construction, infra_11_11_setup. Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6762,7 +6607,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_11, infra_11_12_closure, infra_11_12_coherence, infra_11_12_key_estimate, infra_11_12_main_construction, infra_11_12_setup. Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6993,7 +6838,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_12, infra_11_13_closure, infra_11_13_coherence, infra_11_13_key_estimate, infra_11_13_main_construction, infra_11_13_setup. Assemble English-step tips into claim_11_13; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_13; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7224,7 +7069,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on corollary_10_10, infra_11_6_closure, infra_11_6_coherence, infra_11_6_key_estimate, infra_11_6_main_construction, infra_11_6_setup, theorem_10_5. Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7458,7 +7303,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_7_closure, infra_11_7_coherence, infra_11_7_key_estimate, infra_11_7_main_construction, infra_11_7_setup, proposition_11_6. Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7689,7 +7534,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_13, infra_11_9_closure, infra_11_9_coherence, infra_11_9_key_estimate, infra_11_9_main_construction, infra_11_9_setup. Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7942,7 +7787,7 @@
    "file": "AEC/Section12/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_12_2_closure, infra_12_2_coherence, infra_12_2_key_estimate, infra_12_2_main_construction, infra_12_2_setup, theorem_11_9. Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8173,7 +8018,7 @@
    "file": "AEC/Section12/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_12_3_closure, infra_12_3_coherence, infra_12_3_key_estimate, infra_12_3_main_construction, infra_12_3_setup, theorem_12_2. Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8404,7 +8249,7 @@
    "file": "AEC/Section12/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_12_5_closure, infra_12_5_coherence, infra_12_5_key_estimate, infra_12_5_main_construction, infra_12_5_setup, lemma_12_3. Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8635,7 +8480,7 @@
    "file": "AEC/Section12/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_12_6_closure, infra_12_6_coherence, infra_12_6_key_estimate, infra_12_6_main_construction, infra_12_6_setup, lemma_12_5. Assemble English-step tips into lemma_12_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8866,7 +8711,7 @@
    "file": "AEC/Section14/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_14_2_closure, infra_14_2_coherence, infra_14_2_key_estimate, infra_14_2_main_construction, infra_14_2_setup, lemma_12_6. Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9098,7 +8943,7 @@
    "file": "AEC/Section14/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_14_3_closure, infra_14_3_coherence, infra_14_3_key_estimate, infra_14_3_main_construction, infra_14_3_setup, lemma_14_2. Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9329,7 +9174,7 @@
    "file": "AEC/Section14/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_14_4_closure, infra_14_4_coherence, infra_14_4_key_estimate, infra_14_4_main_construction, infra_14_4_setup, theorem_14_3. Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9559,7 +9404,7 @@
    "file": "AEC/Section14/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on corollary_14_4, infra_14_5_closure, infra_14_5_coherence, infra_14_5_key_estimate, infra_14_5_main_construction, infra_14_5_setup. Assemble English-step tips into theorem_14_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_14_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9789,7 +9634,7 @@
    "file": "AEC/Section1/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_1_2_closure, infra_1_2_coherence, infra_1_2_key_estimate, infra_1_2_main_construction, infra_1_2_setup, theorem_14_5. Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10020,7 +9865,7 @@
    "file": "AEC/Section1/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_1_3_closure, infra_1_3_coherence, infra_1_3_key_estimate, infra_1_3_main_construction, infra_1_3_setup, theorem_14_5. Assemble English-step tips into theorem_1_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_1_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19029,7 +18874,7 @@
    "file": "AEC/Section8/Lemma82Steps.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Assemble leaf English-step tips into the five conjuncts of lemma_8_2; intersects closed tails. Calls each leaf; remaining hole is packaging.",
+   "detail": "Assemble the five conjuncts of lemma_8_2 on a common suitable tail. Arbitrary unbounded leaf tails need not intersect; the closure-bound refinement uses a Convention 5.3 eligible subclass and a uniform bound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19048,7 +18893,6 @@
     "infra_82_pointed_general"
    ],
    "blockers": [
-    "infra_82_closure_bounds",
     "infra_82_exists_general",
     "infra_82_iso_extend_general",
     "infra_82_mixed_preserve_general",
@@ -19129,35 +18973,25 @@
    "label": "8.2 closure puts bounds below small level",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: All lists used have bounds in the input arities; closure puts them below the small level.",
+   "detail": "Proved using Convention 5.3: for a given unbounded countably-sup-closed eligible subclass R and uniform cardinal bound, there is an unbounded countably-sup-closed refinement T of R. For each mu in T and kappa < mu, some nu in R bounds both kappa and bound(kappa) and satisfies nu < mu. The witness cannot be required in T (its least member has no smaller member of T). IsWorkingPackage alone does not supply R.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.2 closure puts bounds below small level",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English: All lists used have bounds in the input arities; closure puts them below the small level.",
-    "score": 55,
-    "tier": "T3",
-    "tierName": "medium"
-   },
    "column": 1
   },
   {
@@ -32778,7 +32612,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_9_1_closure, infra_9_1_coherence, infra_9_1_key_estimate, infra_9_1_main_construction, infra_9_1_setup, theorem_8_6. Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33010,7 +32844,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_9_2_closure, infra_9_2_coherence, infra_9_2_key_estimate, infra_9_2_main_construction, infra_9_2_setup, proposition_9_1. Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33241,7 +33075,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on corollary_9_2, infra_9_3_closure, infra_9_3_coherence, infra_9_3_key_estimate, infra_9_3_main_construction, infra_9_3_setup. Assemble English-step tips into theorem_9_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_9_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33475,7 +33309,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_9_6_closure, infra_9_6_coherence, infra_9_6_key_estimate, infra_9_6_main_construction, infra_9_6_setup, theorem_9_3. Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33707,7 +33541,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_9_7_closure, infra_9_7_coherence, infra_9_7_key_estimate, infra_9_7_main_construction, infra_9_7_setup, theorem_9_6. Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33938,7 +33772,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_9_8_closure, infra_9_8_coherence, infra_9_8_key_estimate, infra_9_8_main_construction, infra_9_8_setup, lemma_9_7. Assemble English-step tips into theorem_9_8; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_9_8; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -46495,7 +46329,6 @@
   }
  ],
  "frontier": [
-  "infra_82_closure_bounds",
   "infra_82_exists_general",
   "infra_82_iso_extend_general",
   "infra_82_mixed_preserve_general",

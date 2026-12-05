@@ -384,6 +384,7 @@
     "infra_81_prescription_iso",
     "infra_82_base_homogeneity_cross_single",
     "infra_82_base_homogeneity_single",
+    "infra_82_closure_bounds",
     "infra_82_comparison_preservation_single",
     "infra_82_comparison_reflection_single",
     "infra_82_comparison_single",

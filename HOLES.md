@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T03:41:41Z\
-**`sorry` tokens in `AEC/`:** 227 · 184 open · 80 blocked · 990 done + 0 provisional · 1254 nodes.
+**Updated:** 2026-12-05T03:46:52Z\
+**`sorry` tokens in `AEC/`:** 226 · 183 open · 80 blocked · 991 done + 0 provisional · 1254 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,38 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_9_8_assemble` | open | blocked |
-| `infra_9_7_assemble` | open | blocked |
-| `infra_9_6_assemble` | open | blocked |
-| `infra_9_3_assemble` | open | blocked |
-| `infra_9_2_assemble` | open | blocked |
-| `infra_9_1_assemble` | open | blocked |
-| `infra_10_10_assemble` | open | blocked |
-| `infra_10_9_assemble` | open | blocked |
-| `infra_10_8_assemble` | open | blocked |
-| `infra_10_7_assemble` | open | blocked |
-| `infra_10_6_assemble` | open | blocked |
-| `infra_10_5_assemble` | open | blocked |
-| `infra_10_4_assemble` | open | blocked |
-| `infra_10_2_assemble` | open | blocked |
-| `infra_10_1_assemble` | open | blocked |
-| `infra_11_13_assemble` | open | blocked |
-| `infra_11_12_assemble` | open | blocked |
-| `infra_11_11_assemble` | open | blocked |
-| `infra_11_10_assemble` | open | blocked |
-| `infra_11_9_assemble` | open | blocked |
-| `infra_11_7_assemble` | open | blocked |
-| `infra_11_6_assemble` | open | blocked |
-| `infra_12_6_assemble` | open | blocked |
-| `infra_12_5_assemble` | open | blocked |
-| `infra_12_3_assemble` | open | blocked |
-| `infra_12_2_assemble` | open | blocked |
-| `infra_14_5_assemble` | open | blocked |
-| `infra_14_4_assemble` | open | blocked |
-| `infra_14_3_assemble` | open | blocked |
-| `infra_14_2_assemble` | open | blocked |
-| `infra_1_3_assemble` | open | blocked |
-| `infra_1_2_assemble` | open | blocked |
+| `infra_82_closure_bounds` | open | done |
 
 ## Open now
 
@@ -185,7 +154,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_1_3_key_estimate` | infra | theorem_1_3: key estimate / bound / isolation step | `AEC/Section1/Results.lean` |  |
 | `infra_1_3_main_construction` | infra | theorem_1_3: main construction or reduction from English | `AEC/Section1/Results.lean` |  |
 | `infra_1_3_setup` | infra | theorem_1_3: setup / hypotheses / standing conventions | `AEC/Section1/Results.lean` |  |
-| `infra_82_closure_bounds` | infra | 8.2 closure puts bounds below small level | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
@@ -1000,10 +968,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_tied_of_isolated_mixed` | infra | Lemma 7.2 mixed tied step (mixed infra_73_tied_of_isolated), bounds at nu only |  |
 | done | `infra_78_closedTowerT_sup_mem` | infra | closure tower inside eligible subclass T |  |
 | done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
-| blocked | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) | `infra_82_closure_bounds`, `infra_82_exists_general`, `infra_82_iso_extend_general`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general`, `infra_82_pointed_general` |
+| blocked | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) | `infra_82_exists_general`, `infra_82_iso_extend_general`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general`, `infra_82_pointed_general` |
 | done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
 | done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |
-| open | `infra_82_closure_bounds` | infra | 8.2 closure puts bounds below small level |  |
+| done | `infra_82_closure_bounds` | infra | 8.2 closure puts bounds below small level |  |
 | done | `infra_82_comparison_preservation_single` | infra | Lemma 8.2(5) for P.scheme, preservation direction |  |
 | done | `infra_82_comparison_reflection_single` | infra | 8.2(5) reflection for P.scheme (N-orbit equality implies M-orbit equality) |  |
 | done | `infra_82_comparison_single` | infra | Lemma 8.2(5) for P.scheme: comparisons preserved and reflected (small level to larger level) |  |
