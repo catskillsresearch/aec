@@ -134,9 +134,11 @@ noncomputable def bound84 (P : SingleModelData K) (σ : Cardinal.{u}) : Cardinal
 
 /-- **Leaf L1 (universal strip, presentation-invariant).** English (Lemma 8.4 proof): "Append a
 universal strip to H, retaining size ν, to obtain H′. ... The presentation-invariant universal-strip
-result embeds V over A into A_{H′}." For the marked pair `VH = F^b(H)` at a closed level `ν` and a
-level-`ν` object `V` over `A = VH.X`, there is a marked pair `VH′ = F^b(H′)` at level `ν`, a marked
-arrow `arr = F^b(H ↪ H′)`, and an embedding of `V` into `A_{H′} = VH′.X` over `A`. -/
+result embeds V over A into A_{H′}." Here only the marked arrow and its base triangle are required.
+Present `VH.X` on a well-order and append the strip of Proposition 6.15. By categoricity the
+enlarged base has a chart into `VH.X` again, so the target can be represented by `VH` itself.
+Lift the transported strip inclusion by Lemma 8.2; this gives a single marked arrow independent
+of `V`, not necessarily an isomorphism. -/
 theorem infra_84_strip_extension (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν : Cardinal.{u}}
     (hν : ν ∈ infra_615_closed P) (VH : MarkedPair K oneVertexShape P.scheme Pr)
@@ -148,7 +150,31 @@ theorem infra_84_strip_extension (P : SingleModelData K)
       (e : SystemArrow K oneVertexShape (P.scheme.asSystem VH.hμ V)
         (P.scheme.asSystem VH'.hμ VH'.X)),
       SystemArrow.comp aV e = arr.onX := by
-  sorry
+  subst ν
+  let J := lvlOrder VH.μ
+  have hJ : #J = VH.μ := mk_lvlOrder (P.aleph0_le VH.hμ)
+  obtain ⟨J', _, _, i, _, _, hJ', _, _, _, _, hstrip⟩ :=
+    infra_615_strip_enlargement P hν J hJ
+  obtain ⟨c⟩ := P.exists_present_equiv VH.hμ VH.X J hJ
+  obtain ⟨c'⟩ := P.exists_present_equiv VH.hμ VH.X J' hJ'
+  have hc' := strong_of_equiv K c' (P.hE J')
+  let base : SystemArrow K oneVertexShape (P.scheme.asSystem VH.hμ VH.X)
+      (P.scheme.asSystem VH.hμ VH.X) :=
+    oneVertexArrow (c'.toEmbedding.comp ((P.E.map i).comp c.symm.toEmbedding))
+      (K.strong_trans _ _ (K.strong_trans _ _ (strong_of_equiv K c.symm VH.X.mem)
+        (P.E.map_strong i)) hc')
+  obtain ⟨arr, harr⟩ := infra_82_pair_extend_same_level P Pr VH VH rfl base trivial
+  obtain ⟨g, hg, hfix⟩ := hstrip V.model ((aV.onVertex PUnit.unit).comp c.toEmbedding) V.mem
+    (K.strong_trans _ _ (strong_of_equiv K c (P.hE J)) (aV.onVertex_strong PUnit.unit)) V.card
+  refine ⟨VH, rfl, arr, oneVertexArrow (c'.toEmbedding.comp g) (K.strong_trans _ _ hg hc'), ?_⟩
+  rw [harr]
+  apply SystemArrow.ext
+  rintro ⟨⟩
+  ext x
+  obtain ⟨y, rfl⟩ := c.surjective x
+  change c' (g (aV.onVertex PUnit.unit (c y))) = c' (P.E.map i (c.symm (c y)))
+  rw [c.symm_apply_apply]
+  exact congrArg c' (hfix y)
 
 /-- **Leaf L2 (Corollary 6.7, arrow form).** English (Lemma 8.4 proof): "Corollary 6.7 then embeds
 A_{H′} into C over this copy of V." For a level-`ν` object `B = A_{H′}` extending `V ≤ C` (level

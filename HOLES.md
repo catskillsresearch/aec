@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T01:55:48Z  
-**`sorry` tokens in `AEC/`:** 51 · 4 open · 52 blocked · 970 done + 0 provisional · 0 retired · 1026 nodes.
+**Updated:** 2026-12-05T01:58:38Z  
+**`sorry` tokens in `AEC/`:** 50 · 4 open · 51 blocked · 971 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_84_layout_exists` | blocked | open |
+| `infra_84_strip_extension` | open | done |
 
 ## Open now
 
@@ -24,8 +27,8 @@ _None._
 |---|---|---|---|---|
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
 | `general_lemma_7_6` | goal | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
+| `infra_84_layout_exists` | infra | 8.4 layouts exist on a tail | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
-| `infra_84_strip_extension` | infra | 8.4 universal strip (L1) | `AEC/Section8/Layout84Assembly.lean` |  |
 
 ## Paper results
 
@@ -1204,7 +1207,7 @@ _None._
 | done | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) |  |
 | done | `infra_84_layout_diagrams_of_type` | infra | Layout (8), diagram level: equal types over C give equal bounded joint diagrams with C (overlaps recorded) |  |
 | done | `infra_84_layout_diagrams_single` | infra | Layout (8) for Lemma 8.4 (P.scheme): bounded joint diagrams of U (with mark) and C agree in T and T' (Lemma 7.2 step) |  |
-| blocked | `infra_84_layout_exists` | infra | 8.4 layouts exist on a tail | `infra_84_strip_extension` |
+| open | `infra_84_layout_exists` | infra | 8.4 layouts exist on a tail |  |
 | open | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) |  |
 | done | `infra_84_layout_one_ambient` | infra | Layout (8): equal bounded layout diagrams give T ~= T' moving L to L'; T/T' comparisons become comparisons in one ambient |  |
 | done | `infra_84_layout_testing_presented` | infra | Layout (8) testing over the presented two-segment layout: agreement on parameter sets <= g(sigma)+LS gives agreement on all bounded layout parameters |  |
@@ -1225,7 +1228,7 @@ _None._
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
 | blocked | `infra_84_single` | infra | Lemma 8.4 for P.scheme (Lemma84Conclusion P.scheme Pr) | `infra_84_joint_tests_single`, `infra_84_layout_exists` |
-| open | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
+| done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
 | done | `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |

@@ -3531,7 +3531,6 @@
   ],
   "infra_84_strip_extension": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T01:55:48Z",
+ "updated": "2026-12-05T01:58:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 51,
- "doneCount": 970,
+ "sorryCount": 50,
+ "doneCount": 971,
  "counts": {
   "open": 4,
-  "blocked": 52,
+  "blocked": 51,
   "provisional": 0,
-  "done": 970,
+  "done": 971,
   "retired": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 2,
-  "blocked": 9,
+  "blocked": 8,
   "provisional": 0,
-  "done": 826,
+  "done": 827,
   "retired": 0
  },
  "legend": {
@@ -40,19 +40,30 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_84_layout_exists",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_84_strip_extension",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "T4": 3,
+   "T3": 1,
+   "T4": 2,
    "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
-   "T3": 17,
+   "T3": 16,
    "T4": 18,
    "T5": 10
   }
@@ -24258,7 +24269,7 @@
    "label": "8.4 layouts exist on a tail",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Paper: present (A,U,b)=F^b(H), include the questioned C-tuple over A in V <= C (infra_84_local_realization_single), append a universal strip (L1), Corollary 6.7 embeds A_{H'} into C (L2). On a tail inside the closed levels: every setup and every bounded list ZC from C has a layout (VH, VH', phi', arr, sT) with ZC inside the image of sT. The tail of Lemma 8.3 is available inside infra_615_closed P as infra_83_lemma_8_3_full_single_closed (Lemma83ConclusionIn ... (infra_615_closed P)); infra_84_strip_into_C is filled (929ebad).",
    "path": "main",
@@ -24283,9 +24294,7 @@
     "infra_84_strip_extension",
     "infra_84_strip_into_C"
    ],
-   "blockers": [
-    "infra_84_strip_extension"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 38,
     "tier": "T3",
@@ -24845,20 +24854,19 @@
    "label": "8.4 universal strip (L1)",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Paper: \"Append a universal strip to H, retaining size nu, to obtain H'. ... The presentation-invariant universal-strip result embeds V over A into A_{H'}.\" For VH=F^b(H) at a closed level and a level-nu object V over A: a marked pair VH'=F^b(H') at level nu, a marked arrow arr=F^b(H into H') and V into A_{H'} over A. Uses Lemma 8.3(2) (order embeddings give marked arrows) and the strip-saturation machinery of Lemma 8.3 (infra_83_saturated_strip, infra_83_samples_saturated_strip); needs a presentation-invariant free amalgam of V with the pair over A as marked pairs.",
+   "detail": "Paper: \"Append a universal strip to H, retaining size nu, to obtain H'. ... The presentation-invariant universal-strip result embeds V over A into A_{H'}.\" The Lean leaf asks for a marked arrow at the same level through which V factors over A. Use infra_615_strip_enlargement on a chart of VH.X, chart the enlarged base back into VH.X by categoricity, and lift the resulting strong self-embedding by infra_82_pair_extend_same_level. The marked arrow is independent of V.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 universal strip (L1)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
