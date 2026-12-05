@@ -20,7 +20,9 @@ Status:
   * open     = not done, and every hard predecessor is done;
   * blocked  = some hard predecessor is not done;
   * provisional = would be blocked, but is in VERIFIED and has no recorded
-                  sorry of its own (waiting only on unfinished dependencies).
+                  sorry of its own (waiting only on unfinished dependencies);
+  * idk      = pinned "Blocked (IDK)": English audit stopped (don't-understand);
+                not open work. Set node flag `"idk": true` in the catalog.
 
 Outputs: HOLES.md, holes-graph.json, holes-edges.txt, and the JSON embedded
 into holes.html.
@@ -49,10 +51,11 @@ VERIFIED_JSON = ROOT / "holes-verified.json"
 HTML_EMBED_MARKER = "/*HOLES_GRAPH_JSON*/"
 
 SORRY_RE = re.compile(r"(?<![A-Za-z0-9_])sorry(?![A-Za-z0-9_])")
-STATUSES = ("open", "blocked", "provisional", "done")
+STATUSES = ("open", "blocked", "provisional", "done", "idk")
 PAPER = ("Eventual categoricity for abstract elementary classes "
          "(Shelah’s eventual categoricity conjecture, formalized in Lean 4)")
 TAG = "TRANSITIVE-BLOCKED"
+IDK_TAG = "BLOCKED (IDK). "
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -92,7 +95,10 @@ def kind_of(nid: str) -> str:
 def strip_status_tag(detail: str) -> str:
     if not detail:
         return ""
-    return re.sub(r"^" + TAG + r" on [^.]+\. ", "", detail)
+    detail = re.sub(r"^" + TAG + r" on [^.]+\. ", "", detail)
+    if detail.startswith(IDK_TAG):
+        detail = detail[len(IDK_TAG):]
+    return detail
 
 
 HIDDEN_STATUSES = {"done", "provisional"}
@@ -238,6 +244,11 @@ def build():
         ):
             status[i] = "provisional"
 
+    # Pinned Blocked (IDK): English audit stopped; keep out of the open queue.
+    for i, n in nodes.items():
+        if n.get("idk") and status[i] != "done":
+            status[i] = "idk"
+
     prev_status = {n["id"]: n.get("status") for n in raw_nodes}
     PROV_TAG = "PROVISIONAL (verified or axiom-clean; waiting on dependencies). "
 
@@ -251,7 +262,9 @@ def build():
         detail = strip_status_tag(n.get("detail") or "")
         while detail.startswith(PROV_TAG):
             detail = detail[len(PROV_TAG):]
-        if status[i] == "blocked" and n["blockers"] and prev_status.get(i) == "open":
+        if status[i] == "idk":
+            n["detail"] = IDK_TAG + detail
+        elif status[i] == "blocked" and n["blockers"] and prev_status.get(i) == "open":
             n["detail"] = (
                 f"{TAG} on {', '.join(n['blockers'])}. " + detail
             )
@@ -308,7 +321,7 @@ def build():
     if DIFF_JSON.exists():
         dd = json.loads(DIFF_JSON.read_text(encoding="utf-8"))
         for i, n in nodes.items():
-            if n["status"] in ("open", "blocked"):
+            if n["status"] in ("open", "blocked", "idk"):
                 if i in dd:
                     n["difficulty"] = dd[i]
                 else:
@@ -318,7 +331,7 @@ def build():
             s: {t: sum(1 for n in nodes.values()
                        if n["status"] == s and n.get("difficulty", {}).get("tier") == t)
                 for t in tiers}
-            for s in ("open", "blocked")}
+            for s in ("open", "blocked", "idk")}
 
     return {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -333,6 +346,7 @@ def build():
             "blocked": "Waiting on a hard predecessor that is not done (transitive)",
             "provisional": "In VERIFIED (or axiom-clean) but waiting only on unfinished dependencies",
             "done": "Listed in holes-verified.json and every hard predecessor is done",
+            "idk": "Blocked (IDK): English audit stopped (don't-understand); pinned via catalog flag idk=true",
         },
         "notes": notes,
         "statusChanges": flipped,
@@ -357,6 +371,7 @@ def write_md(data):
         f"**Updated:** {data['updated']}\\",
         f"**`sorry` tokens in `AEC/`:** {data['sorryCount']} · "
         f"{c.get('open', 0)} open · {c.get('blocked', 0)} blocked · "
+        f"{c.get('idk', 0)} idk · "
         f"{c.get('done', 0)} done + {c.get('provisional', 0)} provisional · "
         f"{len(nodes)} nodes.",
         "",
@@ -389,6 +404,20 @@ def write_md(data):
                 f"| `{n['id']}` | {n['kind']} | {n.get('label') or ''} | "
                 f"`{n.get('file') or '—'}` | "
                 f"{', '.join('`'+b+'`' for b in n.get('blockers') or [])} |"
+            )
+    else:
+        L.append("_None._")
+    L += ["", "## Blocked (IDK)", ""]
+    idks = [n for n in nodes if n["status"] == "idk"]
+    if idks:
+        L += ["| Node | Kind | Label | File | Detail |", "|---|---|---|---|---|"]
+        for n in idks:
+            det = (n.get("detail") or "").replace("|", "\\|")
+            if len(det) > 160:
+                det = det[:157] + "..."
+            L.append(
+                f"| `{n['id']}` | {n['kind']} | {n.get('label') or ''} | "
+                f"`{n.get('file') or '—'}` | {det} |"
             )
     else:
         L.append("_None._")
@@ -476,7 +505,19 @@ def main():
     for n in data["nodes"]:
         if n["id"] in cols:
             n["column"] = cols[n["id"]]
-    data["frontier"] = sorted(i for i, c in cols.items() if c == 1)
+    by_id = {n["id"]: n for n in data["nodes"]}
+    def open_cols(exclude_remaining: bool) -> dict[str, int]:
+        return {
+            i: c for i, c in cols.items()
+            if by_id.get(i, {}).get("status") == "open"
+            and (not exclude_remaining or not i.endswith("_remaining"))
+        }
+    oc = open_cols(True) or open_cols(False)
+    if oc:
+        m = min(oc.values())
+        data["frontier"] = sorted(i for i, c in oc.items() if c == m)
+    else:
+        data["frontier"] = []
     data["columnCount"] = max(cols.values(), default=0)
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     write_md(data)
@@ -488,8 +529,8 @@ def main():
         f"{sum(1 for n in data['nodes'] if n['kind']=='goal')} paper results, "
         f"{sum(1 for n in data['nodes'] if n['kind']!='goal')} infra/fid/audit, "
         f"{data['sorryCount']} sorry; "
-        f"all {c['open']} open / {c['blocked']} blocked / {c['done']} done + "
-        f"{c['provisional']} provisional; "
+        f"all {c['open']} open / {c['blocked']} blocked / {c.get('idk', 0)} idk / "
+        f"{c['done']} done + {c['provisional']} provisional; "
         f"goals {g['open']} open / {g['blocked']} blocked / {g['done']} done; "
         f"infra {sc['open']} open / {sc['blocked']} blocked / {sc['done']} done"
     )

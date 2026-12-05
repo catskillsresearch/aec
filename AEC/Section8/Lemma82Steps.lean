@@ -30,9 +30,9 @@ open FirstOrder Cardinal
 
 /-- English (Lemma 8.2 proof): "Existence is Theorem 7.9 applied to the finite
 prescription." General-`W` port of `infra_82_marked_pair_exists` / `theorem_7_9`.
-Blocked: arbitrary-scheme finite existence (same-level all-dominated realizations
-on a common tail) is missing; Path A predecessors stay on `P.scheme`. Partial
-reductions and the base-valued case are in
+Board: **Blocked (IDK)** — finite all-dominated realization (Thm 7.9) is Path A only;
+`infra_82_exists_general_of_finite_realization` reduces the tip, but arbitrary-`W`
+Prop 7.8 / retraction / descent are unported. Partial reductions in
 `AEC/Section8/MarkedPairExistsGeneral.lean`. -/
 theorem infra_82_exists_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
@@ -86,7 +86,8 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
 /-- English (Lemma 8.2 proof): "An isomorphism of the two bases matching these lists
 exists by bounded diagram homogeneity in C. ... The first part of the Lemma gives
 an isomorphism of the pairs taking the old tuple to its image." Base iso extends
-to a pair iso. Port of `infra_82_iso_single` / `infra_82_pair_extend`. -/
+to a pair iso. Port of `infra_82_iso_single` / `infra_82_pair_extend`.
+Board: **Blocked (IDK)** — needs Prop 7.5(2) (`infra_82_prop75_baf_arbitrary`, IDK). -/
 theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -104,7 +105,8 @@ theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : Syste
 same level. ... Lemma 7.2 therefore says that its joint type with the mark in the
 second base is the free extension of its old joint type." Same-level orbit
 preservation via Lem 7.2 + homogeneity. Port of
-`infra_82_orbit_preservation_single`. -/
+`infra_82_orbit_preservation_single`.
+Board: **Blocked (IDK)** — English closes with the Prop 7.5 pair-iso test (also IDK). -/
 theorem infra_82_orbit_same_level_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -119,7 +121,8 @@ theorem infra_82_orbit_same_level_general {K : AbstractElementaryClass.{u}}
 /-- English (Lemma 8.2 proof): "The argument also proves preservation when two small
 pairs with a bounded match are mapped to a common larger level. Their joint types
 with the marks lift freely by the mixed-level form of Lemma 7.2." Mixed-level
-preservation half. Fragment of `infra_82_comparison_single`. -/
+preservation half. Fragment of `infra_82_comparison_single`.
+Board: **Blocked (IDK)** — needs mixed Lem 7.2 + Prop 7.5(2) pair-iso test (IDK). -/
 theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -138,7 +141,8 @@ theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
 /-- English (Lemma 8.2 proof): "For reflection, let a large pair isomorphism match
 the two images. ... Realize a copy of this list ... mixed saturation ... Theorem 6.6
 identifies the whole types. Apply the small pair isomorphism test." Mixed
-reflection half (realize list + saturation + Thm 6.6). -/
+reflection half (realize list + saturation + Thm 6.6).
+Board: **Blocked (IDK)** — needs Thm 6.6 + Prop 7.5(2) pair-iso test (IDK). -/
 theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :

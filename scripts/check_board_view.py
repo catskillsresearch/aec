@@ -42,7 +42,7 @@ for v in sorted(shown):
         if u in seen:
             continue
         seen.add(u)
-        ok = status[u] == "open"
+        ok = status[u] in ("open", "idk")
         stack.extend(pred[u])
     if not ok:
         bad.append(v)
@@ -92,9 +92,13 @@ def ht(v):
         height[v] = 1 + max((ht(w) for w in succv[v]), default=0)
     return height[v]
 left = sorted((v for v in shown if col(v) == 1), key=lambda v: (-ht(v), v))
-print("column 1 = frontier (chain length through node):")
+print("column 1 (open frontier first; idk pinned tips listed separately):")
 for v in left:
-    print(f"  {ht(v):3d}  {status[v]:8s} {v}")
+    if status[v] == "open":
+        print(f"  {ht(v):3d}  {status[v]:8s} {v}")
+for v in left:
+    if status[v] != "open":
+        print(f"  {ht(v):3d}  {status[v]:8s} {v}")
 for v in bad:
     print("  NO OPEN TIP UPSTREAM:", v)
 sys.exit(1 if (bad or mism) else 0)

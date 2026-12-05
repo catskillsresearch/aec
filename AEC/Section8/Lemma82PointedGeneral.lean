@@ -390,8 +390,9 @@ Lemma 8.2 tips that *call* this leaf. Closed tail encodes “sufficiently closed
 First conjunct: mark retention. Second: prescribed extra match rider
 (`seqJoint`), as in `general_75_iso` / `proposition_7_5`.
 
-Proof deferred (multi-vertex place/BAF). Tip id on the holes board:
-`infra_82_prop75_baf_arbitrary` (same statement). -/
+Board: **Blocked (IDK)** — English step 1 (ω-exhaustion) needs Convention 5.1
+countable cofinality, not recorded on `IsWorkingPackage` / `WorkingScheme.eligible`.
+Tip id: `infra_82_prop75_baf_arbitrary` (same statement). -/
 theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W) :
     ∃ T, ∃ hT : Tail W.eligible T,

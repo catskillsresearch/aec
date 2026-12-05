@@ -33,7 +33,7 @@ md = open(os.path.join(root, "HOLES.md")).read()
 # New format: | status | `id` |
 # Legacy format: | `id` | ... (**done**
 for l in md.split("\n"):
-    m = re.match(r"\| (open|blocked|provisional|done) \| `([^`]+)` \|", l)
+    m = re.match(r"\| (open|blocked|provisional|done|idk) \| `([^`]+)` \|", l)
     if m and m.group(2) in N:
         if N[m.group(2)].get("status") != m.group(1):
             bad.append(f"HOLES.md row for {m.group(2)} disagrees with status {N[m.group(2)].get('status')}")
