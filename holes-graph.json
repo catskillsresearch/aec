@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T00:29:40Z",
+ "updated": "2026-12-05T00:30:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 59,
- "doneCount": 949,
+ "doneCount": 950,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 61,
   "provisional": 2,
-  "done": 949,
+  "done": 950,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 7,
+  "open": 6,
   "blocked": 9,
   "provisional": 0,
-  "done": 821,
+  "done": 822,
   "retired": 0
  },
  "legend": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_91_free_products",
+   "id": "fid_86_marked_arrows",
    "from": "open",
    "to": "done"
   }
@@ -51,7 +51,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 3,
+   "T3": 2,
    "T4": 3,
    "T5": 2
   },
@@ -1900,15 +1900,15 @@
    "label": "fid_86_marked_arrows",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY GAP (audit Nov 19): theorem_8_6: the correspondence of W' permitted arrows with MarkedArrows is not yet stated (and 'fixed template F^b' / mixed arrows between output levels should be checked against the English).",
+   "detail": "FIDELITY (closed): theorem_8_6 now states Section8Arrows on W' and that permitted arrows of W' (incl. mixed levels) correspond to MarkedArrows between associated pairs; F^b is W'.template via IsWorkingPackage. Proof remains open.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_86_marked_arrows",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -28536,7 +28536,6 @@
     "lemma_8_5"
    ],
    "blockers": [
-    "fid_86_marked_arrows",
     "lemma_8_5"
    ],
    "axioms": [

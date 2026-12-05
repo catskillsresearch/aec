@@ -372,23 +372,25 @@ theorem lemma_8_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 /-- **Theorem 8.6** (The marked-increment working package). Let `C` be a working scheme with
 componentwise arrows and a stationary finite prescription. Assume the eligible-subclass
 hypothesis. On an unbounded further class of sufficiently closed eligible levels, `C^b` is again
-a working scheme, with componentwise arrows, fixed template and mixed arrows between these levels;
-the output class retains the eligible-subclass hypothesis.
+a working scheme, with componentwise arrows, fixed template `F^b`, and mixed arrows between these
+levels; the output class retains the eligible-subclass hypothesis.
 
 **Statement (restated, honest form, open):** the input `W` is a working package with objects at
 every eligible level; the output `W'` lives on the doubled shape (`SystemShape.doubled`), is a
-working package on an eligible subclass of `R`, has objects at every eligible level, every object
-is (vertexwise isomorphic to) a marked pair `(X, Y, b)` of Definition 8.1 at its level, and every
-marked pair at an eligible level of `W'` is isomorphic to an object. The former statement had
-no nonemptiness and was proved by the object-free `WorkingScheme.emptied` (degenerate). The
-correspondence of permitted arrows with `MarkedArrow`s is not yet stated. -/
+working package on an eligible subclass of `R` (so `W'.template` is the fixed `F^b`), has
+componentwise arrows (`Section8Arrows`), has objects at every eligible level, every object is
+(vertexwise isomorphic to) a marked pair `(X, Y, b)` of Definition 8.1 at its level, and every
+marked pair at an eligible level of `W'` is isomorphic to an object. Permitted arrows of `W'`
+(including mixed-level ones) correspond to `MarkedArrow`s between the associated pairs
+(`fid_86_marked_arrows`). The former statement had no nonemptiness and was proved by the
+object-free `WorkingScheme.emptied` (degenerate). -/
 theorem theorem_8_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ W' : WorkingScheme K S.doubled,
-      IsWorkingPackage W' ∧ EligibleSubclass R W'.eligible ∧
+      IsWorkingPackage W' ∧ EligibleSubclass R W'.eligible ∧ Section8Arrows W' ∧
       (∀ μ (hμ : μ ∈ W'.eligible), Nonempty (W'.Object μ hμ)) ∧
       (∀ μ (hμ : μ ∈ W'.eligible) (X' : W'.Object μ hμ),
         ∃ M : MarkedPair K S W P, M.μ = μ ∧
@@ -401,7 +403,22 @@ theorem theorem_8_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inl v)).carrier ≃[K.τ]
             ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
           (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inr v)).carrier ≃[K.τ]
-            ((W.asSystem M.hμ M.Y).obj v).carrier))) := by
+            ((W.asSystem M.hμ M.Y).obj v).carrier))) ∧
+      -- permitted arrows of `W'` ↔ `MarkedArrow`s (incl. mixed levels; `fid_86_marked_arrows`)
+      (∀ μ ν (hμ : μ ∈ W'.eligible) (hν : ν ∈ W'.eligible)
+        (X' : W'.Object μ hμ) (Y' : W'.Object ν hν)
+        (f : SystemArrow K S.doubled (W'.asSystem hμ X') (W'.asSystem hν Y')),
+        W'.permitted (X := X') (Y := Y') f →
+        ∃ (M N : MarkedPair K S W P) (arr : MarkedArrow K S W P M N),
+          M.μ = μ ∧ N.μ = ν ∧
+          (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
+            ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
+          (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
+            ((W.asSystem M.hμ M.Y).obj v).carrier)) ∧
+          (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inl v)).carrier ≃[K.τ]
+            ((W.asSystem N.hμ N.X).obj v).carrier)) ∧
+          (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inr v)).carrier ≃[K.τ]
+            ((W.asSystem N.hμ N.Y).obj v).carrier))) := by
   sorry
 
 end

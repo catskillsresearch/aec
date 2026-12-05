@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T00:29:40Z  
-**`sorry` tokens in `AEC/`:** 59 · 9 open · 61 blocked · 949 done + 2 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T00:30:01Z  
+**`sorry` tokens in `AEC/`:** 59 · 8 open · 61 blocked · 950 done + 2 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `fid_91_free_products` | open | done |
+| `fid_86_marked_arrows` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams | `AEC/Section5/PresentationClause.lean` |  |
-| `fid_86_marked_arrows` | fid | fid_86_marked_arrows | `AEC/Section8/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
@@ -217,7 +216,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_6_6` | Thm 6.6 | `AEC/Section6/Results.lean` |  |
 | done | `theorem_7_13` | Thm 7.13 | `AEC/Section7/Results.lean` |  |
 | done | `theorem_7_9` | Thm 7.9 | `AEC/Section7/Results.lean` |  |
-| blocked | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `fid_86_marked_arrows`, `lemma_8_5` |
+| blocked | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `lemma_8_5` |
 | blocked | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `corollary_9_2`, `fid_93_def91_iterated`, `proposition_5_6`, `proposition_5_7` |
 | blocked | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` | `theorem_9_3` |
 | blocked | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` | `lemma_9_7` |
@@ -435,19 +434,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -673,6 +659,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -704,7 +703,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `SingleModelData.term_natural` | goal | Def 5.2(3) term-list naturality across levels, single-model scheme |  |
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |
 | done | `diagEq_entry_eq` | goal | diagram equality transports entry equalities (diagram_iso) |  |
-| open | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
+| done | `fid_86_marked_arrows` | fid | fid_86_marked_arrows |  |
 | open | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) |  |
 | done | `general_54_padded_arrow` | goal | Lemma 5.4 arrows between padded orders |  |
 | blocked | `general_54_padded_natural` | goal | Lemma 5.4 naturality on padded orders | `general_54_padded_object` |
@@ -1240,7 +1239,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_8_general_calculus`, `lemma_8_2` |
 | blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_3` |
 | blocked | `lemma_8_5` | goal | Lem 8.5 | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
-| blocked | `theorem_8_6` | goal | Thm 8.6 | `fid_86_marked_arrows`, `lemma_8_5` |
+| blocked | `theorem_8_6` | goal | Thm 8.6 | `lemma_8_5` |
 | done | `tpB_coherent_colors_formula2_demand` | goal | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand |  |
 
 ### Section 9
