@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-05T02:02:47Z",
+ "updated": "2026-12-05T02:04:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 974,
+ "sorryCount": 46,
+ "doneCount": 976,
  "counts": {
-  "open": 3,
-  "blocked": 49,
+  "open": 2,
+  "blocked": 48,
   "provisional": 0,
-  "done": 974,
+  "done": 976,
   "retired": 0
  },
  "goalCounts": {
-  "open": 2,
-  "blocked": 42,
+  "open": 1,
+  "blocked": 41,
   "provisional": 0,
-  "done": 145,
+  "done": 147,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,14 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "general_lemma_7_6",
+   "id": "general_66_sufficiency",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "general_proposition_7_8",
+   "id": "general_theorem_6_6",
    "from": "blocked",
-   "to": "open"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -58,14 +58,14 @@
    "T2": 0,
    "T3": 1,
    "T4": 0,
-   "T5": 2
+   "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
    "T3": 15,
    "T4": 18,
-   "T5": 9
+   "T5": 8
   }
  },
  "nodes": [
@@ -2930,15 +2930,15 @@
    "label": "Theorem 6.6, types: agreement at g implies an identifying amalgam (2643)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0,z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation / Prop 6.15). Blocked with amalgamation on unfinished Prop 6.15.",
+   "detail": "Theorem 6.6 (2643), sufficiency. general_615_first_lift puts d0 in the first fresh substrip. TestingBoundAt upgrades agreement at g to agreement over every bounded parameter list, so the very same z lifts d1. general_615_tower_exhaust_prescribed embeds each host over the base carrying its tuple to the image of z. Both arrows are permitted.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "Theorem 6.6, types: agreement at g implies an identifying amalgam (2643)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -2949,7 +2949,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3942,20 +3941,19 @@
    "label": "general Theorem 6.6: amalgamation and types for a scheme (over G(I))",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "Paper Thm 6.6 (aec.tex 2643): 'At sufficiently closed levels, C has amalgamation. If A -> B0, B1 are arrows and v_i are equally indexed bounded tuples in B_i, then an amalgam over A identifying v0 and v1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + aleph0).' Single-model form theorem_6_6 exists only for ClosedLevel/OrderPresentation (scheme-level SameGaloisType form deferred). Used by general_615_tower_step (exists_tuple_amalgam analog).",
+   "detail": "Paper Theorem 6.6 (aec.tex 2643), for a scheme over G(I). general_66_amalgamation supplies the common host, general_66_necessity transports diagrams along the two arrows, and general_66_sufficiency retains a common tuple lift through the two exhaustions. No assumption of tuple amalgamation is needed for the tower step.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "general Theorem 6.6: amalgamation and types for a scheme (over G(I))",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3965,9 +3963,7 @@
     "general_66_necessity",
     "general_66_sufficiency"
    ],
-   "blockers": [
-    "general_66_sufficiency"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -36320,7 +36316,6 @@
   }
  ],
  "frontier": [
-  "general_66_sufficiency",
   "general_proposition_7_8"
  ],
  "columnCount": 43

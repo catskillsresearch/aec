@@ -299,7 +299,6 @@
   ],
   "general_66_sufficiency": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -418,7 +417,6 @@
   ],
   "general_theorem_6_6": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
