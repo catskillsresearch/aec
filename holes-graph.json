@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-05T00:21:24Z",
+ "updated": "2026-12-05T00:21:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 60,
- "doneCount": 943,
+ "doneCount": 944,
  "counts": {
-  "open": 13,
-  "blocked": 63,
+  "open": 14,
+  "blocked": 61,
   "provisional": 2,
-  "done": 943,
+  "done": 944,
   "retired": 0
  },
  "goalCounts": {
-  "open": 2,
-  "blocked": 54,
+  "open": 3,
+  "blocked": 52,
   "provisional": 2,
-  "done": 126,
+  "done": 127,
   "retired": 0
  },
  "subgoalCounts": {
@@ -42,30 +42,35 @@
  ],
  "statusChanges": [
   {
-   "id": "general_615_tower_exhaust",
-   "from": "open",
-   "to": "done"
+   "id": "general_66_amalgamation",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "general_66_sufficiency",
+   "from": "blocked",
+   "to": "open"
   },
   {
    "id": "general_proposition_6_15",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 5,
+   "T3": 4,
    "T4": 3,
-   "T5": 1
+   "T5": 3
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
    "T3": 17,
    "T4": 25,
-   "T5": 14
+   "T5": 12
   }
  },
  "nodes": [
@@ -1820,7 +1825,6 @@
     "general_lemma_7_12",
     "general_lemma_7_2",
     "general_lemma_7_6",
-    "general_proposition_6_15",
     "general_proposition_7_3",
     "general_proposition_7_5",
     "general_proposition_7_8",
@@ -2865,7 +2869,7 @@
    "label": "Theorem 6.6, amalgamation clause for a scheme (2643)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): empty-tuple common lift. English route (HOLES-NOTES cycle 119): general_615_tower_exhaust → general_proposition_6_15 (embed B0,B1 into A+ over A), then scheme exists_amalgam_of_common_lift (mixed downward + coherent). Not ready while Prop 6.15 is blocked on tower_exhaust / SatisfiesExhaustion fidelity.",
    "path": "main",
@@ -2880,9 +2884,7 @@
     "general_lemma_6_5",
     "general_proposition_6_15"
    ],
-   "blockers": [
-    "general_proposition_6_15"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -2902,7 +2904,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "general_66_necessity",
@@ -2947,7 +2949,7 @@
    "label": "Theorem 6.6, types: agreement at g implies an identifying amalgam (2643)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Port of ClosedLevel.exists_tuple_amalgam (Thm 4.11(2)): lifts z0,z1 by general_lemma_6_5, identified by the testing bound; then the common-lift amalgam (same scheme infrastructure as general_66_amalgamation / Prop 6.15). Blocked with amalgamation on unfinished Prop 6.15.",
    "path": "main",
@@ -2963,9 +2965,7 @@
     "general_lemma_6_5_testing",
     "general_proposition_6_15"
    ],
-   "blockers": [
-    "general_proposition_6_15"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -2985,7 +2985,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "general_corollary_6_16",
@@ -3016,8 +3016,7 @@
     "general_proposition_6_15"
    ],
    "blockers": [
-    "general_presentationData_F",
-    "general_proposition_6_15"
+    "general_presentationData_F"
    ],
    "difficulty": {
     "score": 68,
@@ -3474,20 +3473,19 @@
    "label": "general Prop 6.15 (G natural across levels)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Cycle 109: restated for one presentation G across eligible levels (General.NaturalPresentation, natural between levels as Def 5.2(3), aec.tex 2387); T closed under G's testing function from general_proposition_6_3 (4818, 2606). Adm class, adm_mono and the S0 u V n hypothesis (4828) unchanged. Proof: strip tower + general_615_tower_exhaust.",
+   "detail": "Cycle 109: restated for one presentation G across eligible levels (General.NaturalPresentation, natural between levels as Def 5.2(3), aec.tex 2387); T closed under G's testing function from general_proposition_6_3 (4818, 2606). Adm class, adm_mono and the S0 u V n hypothesis (4828) unchanged. Proof: strip tower + general_615_tower_exhaust. Assembly via stripTower + general_615_tower_exhaust; verified after exhaust close.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "general Prop 6.15 (G natural across levels)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3816,7 +3814,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "general_theorem_7_13",
@@ -36109,7 +36107,8 @@
  ],
  "frontier": [
   "general_54_directed_union",
-  "general_proposition_6_15"
+  "general_66_amalgamation",
+  "general_66_sufficiency"
  ],
  "columnCount": 53
 }
