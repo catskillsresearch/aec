@@ -31,18 +31,19 @@ t and t′ in the respective pair structures, such an extension can take t to t�
 takes the indicated base entries to their counterparts and transports tp(t, b/X) to
 tp(t′, b′/X′)." Hypotheses are the Section 8 conventions: the working package (Definition 5.2,
 `IsWorkingPackage`) and arrows = componentwise strong embeddings (`Section8Arrows`); an
-isomorphism is a vertexwise bijective arrow. The prescription is assumed to commute with
-isomorphisms (`StationaryPrescription.CommutesWithIso`, Definition 8.1). In clause (3) the marks
-are matched by list position along `σ` (a `MarkedArrow` carries `markMap`). Further English clauses, also stated: "Same-level arrows preserve bounded
-pair orbits. Moreover, comparisons of bounded pair tuples are preserved and reflected when two
-pairs at one common small level are mapped to two pairs at a common larger eligible level. All
-tuple lengths and the bounds needed for the comparison are strictly below the smaller level."
-(clauses 4 and 5, via `PairOrbitEq`). The English also uses "the calculus and isolation results of the
-preceding two Sections", which Lean has only for `SingleModelData`; tracked on `lemma_8_2`. -/
+isomorphism is a vertexwise bijective arrow (`IsOrdinaryScheme`). The prescription is assumed to
+commute with isomorphisms (`StationaryPrescription.CommutesWithIso`, Definition 8.1). Prop 7.5(2)
+for the pointed clause is the paper leaf `infra_75_iso_arbitrary` (package + ordinary; Section 8
+packaging stays on this lemma). In clause (3) the marks are matched by list position along `σ`
+(a `MarkedArrow` carries `markMap`). Further English clauses, also stated: "Same-level arrows
+preserve bounded pair orbits. Moreover, comparisons of bounded pair tuples are preserved and
+reflected when two pairs at one common small level are mapped to two pairs at a common larger
+eligible level. All tuple lengths and the bounds needed for the comparison are strictly below the
+smaller level." (clauses 4 and 5, via `PairOrbitEq`). -/
 theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
-    (_hiso : P.CommutesWithIso) :
+    (_hiso : P.CommutesWithIso) (_hord : IsOrdinaryScheme W) :
     ∃ T, ∃ hT : Tail W.eligible T,
       -- marked pairs exist over every object
       (∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ)),
@@ -87,7 +88,7 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           ∀ σ : M₁.bIdx ≃ M₂.bIdx,
           (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap)) (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) :=
-  infra_82_assemble W P _hpack _harr _hiso
+  infra_82_assemble W P _hpack _harr _hiso _hord
 
 /-- **Lemma 8.2(5), mixed-level comparison (clause data).** English: comparisons of bounded pair
 tuples are preserved and reflected when two pairs at one common small level map to two pairs at a

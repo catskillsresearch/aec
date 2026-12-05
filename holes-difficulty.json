@@ -5616,10 +5616,22 @@
     }
   },
   "infra_82_prop75_iso_arbitrary": {
-    "score": 85,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Arbitrary-scheme Prop 7.5 BAF; empty case done.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Empty case + apply BAF hyp; nonempty is infra_82_prop75_baf_arbitrary.",
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    }
+  },
+  "infra_82_prop75_baf_arbitrary": {
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Multi-vertex Prop 7.5 BAF port of infra_75_iso.",
     "features": {
       "hardDeclaredDeps": 0,
       "sorryAxInAxioms": true,

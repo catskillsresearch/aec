@@ -49,12 +49,14 @@ follow from Proposition 7.5: its back-and-forth form retains prescribed bounded
 tuples with the same type together with the mark. Necessity of the displayed type
 condition follows from invariance." General-`W` port of `infra_82_pointed_single`.
 Necessity (`→`) is `infra_82_pointed_necessity` (proved, scheme-general). Sufficiency
-(`←`) is `infra_82_pointed_sufficiency_general` (proved from Prop 7.5); the Prop 7.5
-iso step for arbitrary `W` is `infra_82_prop75_iso_arbitrary` (Path A closed as
-`infra_82_prop75_iso_general` / `infra_82_prop75_iso_pathA`). -/
+(`←`) is `infra_82_pointed_sufficiency_general`; Prop 7.5(2) on arbitrary `W` is the
+paper leaf `infra_75_iso_arbitrary` (board tip `infra_82_prop75_baf_arbitrary`).
+Section 8 hyps (`Section8Arrows`, prescription iso) stay on this tip; ordinary +
+package hyps on the leaf. Path A remains `infra_82_prop75_iso_general`. -/
 theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hord : IsOrdinaryScheme W) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ (M N : MarkedPair K S W P)
         (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X)),
@@ -70,15 +72,16 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
                 t' i = N.incl.mapOcc (e.mapOcc x)) ∧
               SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
                 (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))) := by
-  refine ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, fun M N e _ _ hbij he σ _ t t' hι => ?_⟩
+  obtain ⟨T, hT, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord
+  refine ⟨T, hT, fun M N e hM _hN hbij he σ _ t t' hι => ?_⟩
   refine ⟨?_, ?_⟩
   · rintro ⟨arr, hX, hσ, -, hmap⟩
     exact infra_82_pointed_necessity M N e he σ t t' arr hX hσ hmap
   · intro h
     exact infra_82_pointed_sufficiency_general harr M N e hbij he σ t t' hι h
-      (fun {μ} {hμ} {X Y Y₂} incl hincl incl₂ hincl₂ {bIdx} b b₂ hb hAll hAll₂ hGal =>
-        infra_82_prop75_iso_arbitrary W P hpack harr hiso incl hincl incl₂ hincl₂ b b₂
-          hb hAll hAll₂ hGal)
+      (fun {X Y Y₂} incl hincl incl₂ hincl₂ {bIdx} b b₂ hb hAll hAll₂ hGal =>
+        (h75leaf M.μ hM (X := X) (Y := Y) incl hincl b hb hAll).1
+          Y₂ incl₂ hincl₂ b₂ hAll₂ hGal)
 
 /-- English (Lemma 8.2 proof): "An isomorphism of the two bases matching these lists
 exists by bounded diagram homogeneity in C. ... The first part of the Lemma gives
@@ -252,7 +255,8 @@ the English proof-step tips. The remaining hole must obtain a common suitable ta
 and package the five conjuncts; arbitrary unbounded tails need not intersect. -/
 theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hord : IsOrdinaryScheme W) :
     ∃ T, ∃ hT : Tail W.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ)),
         ∃ M : MarkedPair K S W P, M.μ = μ ∧
@@ -294,7 +298,7 @@ theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) := by
   have := infra_82_exists_general W P hpack harr hiso
-  have := infra_82_pointed_general W P hpack harr hiso
+  have := infra_82_pointed_general W P hpack harr hiso hord
   have := infra_82_iso_extend_general W P hpack harr hiso
   have := infra_82_orbit_same_level_general W P hpack harr hiso
   have := infra_82_mixed_preserve_general W P hpack harr hiso

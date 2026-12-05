@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T23:26:34Z",
+ "updated": "2026-12-05T23:29:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 44,
- "doneCount": 1170,
+ "doneCount": 1171,
  "counts": {
   "open": 44,
   "blocked": 78,
   "provisional": 3,
-  "done": 1170
+  "done": 1171
  },
  "goalCounts": {
   "open": 0,
@@ -19,7 +19,7 @@
   "open": 44,
   "blocked": 41,
   "provisional": 3,
-  "done": 1018
+  "done": 1019
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
@@ -38,7 +38,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_prop75_iso_general",
+   "id": "infra_82_prop75_iso_arbitrary",
    "from": "open",
    "to": "done"
   }
@@ -48,8 +48,8 @@
    "T1": 0,
    "T2": 0,
    "T3": 43,
-   "T4": 1,
-   "T5": 0
+   "T4": 0,
+   "T5": 1
   },
   "blocked": {
    "T1": 2,
@@ -20735,10 +20735,10 @@
     "infra_81_prescription_iso",
     "infra_82_pointed_single",
     "infra_82_pointed_sufficiency_general",
-    "infra_82_prop75_iso_arbitrary"
+    "infra_82_prop75_baf_arbitrary"
    ],
    "blockers": [
-    "infra_82_prop75_iso_arbitrary"
+    "infra_82_prop75_baf_arbitrary"
    ],
    "axioms": [
     "propext",
@@ -20825,17 +20825,17 @@
    ]
   },
   {
-   "id": "infra_82_prop75_iso_arbitrary",
-   "label": "8.2 Prop 7.5 iso for arbitrary working schemes",
+   "id": "infra_82_prop75_baf_arbitrary",
+   "label": "Prop 7.5(2) paper leaf (arbitrary W; = infra_75_iso_arbitrary)",
    "section": 8,
    "file": "AEC/Section8/Lemma82PointedGeneral.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Empty Vertex proved. Nonempty blocked on multi-vertex BAF port of infra_75_iso. Upstream of infra_82_pointed_general.",
+   "detail": "STATEMENT ALIGNED to paper Prop 7.5(2): IsWorkingPackage + IsOrdinaryScheme, closed Tail, mark retention + prescribed-match rider (seqJoint). No Section 8 packaging hyps (those stay on lemma_8_2 / pointed tips). Same statement as infra_75_iso_arbitrary. Body tip-only sorry (proof deferred).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "8.2 Prop 7.5 iso for arbitrary working schemes",
+   "paper": "Prop 7.5(2) paper leaf (arbitrary W; = infra_75_iso_arbitrary)",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -20845,6 +20845,44 @@
    "axioms": [
     "propext",
     "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "difficulty": {
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Multi-vertex Prop 7.5 BAF port of infra_75_iso.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_prop75_iso_arbitrary",
+   "label": "8.2 Prop 7.5 iso for arbitrary schemes (empty + BAF hyp)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma82PointedGeneral.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "DONE: empty Vertex via diagram_iso; nonempty via per-level clause-2 hyp (first conjunct of infra_75_iso_arbitrary on a closed tail). No StationaryPrescription on Prop 7.5. No sorryAx.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.2 Prop 7.5 iso for arbitrary schemes (empty + BAF hyp)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47738,13 +47776,13 @@
    "kind": "hard"
   },
   {
-   "from": "infra_82_prop75_iso_arbitrary",
-   "to": "infra_82_pointed_general",
+   "from": "infra_82_prop75_iso_pathA",
+   "to": "infra_82_prop75_iso_general",
    "kind": "hard"
   },
   {
-   "from": "infra_82_prop75_iso_pathA",
-   "to": "infra_82_prop75_iso_general",
+   "from": "infra_82_prop75_baf_arbitrary",
+   "to": "infra_82_pointed_general",
    "kind": "hard"
   },
   {
@@ -47876,10 +47914,15 @@
    "from": "infra_78_def77_meet_of_closed",
    "to": "infra_78_def77_tail_meet",
    "kind": "soft"
+  },
+  {
+   "from": "infra_82_prop75_baf_arbitrary",
+   "to": "infra_82_prop75_iso_arbitrary",
+   "kind": "soft"
   }
  ],
  "frontier": [
-  "infra_82_prop75_iso_arbitrary"
+  "infra_82_prop75_baf_arbitrary"
  ],
  "columnCount": 75
 }

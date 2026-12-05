@@ -13,8 +13,13 @@ public import AEC.Section7.Results
 English: "Necessity of the displayed type condition follows from invariance."
 The → direction of the pointed iff is scheme-general and needs no Prop 7.5.
 The ← direction applies Prop 7.5 after extending all-domination to `X+(t,b)` and
-transporting the other side along the base isomorphism. Scheme-general helpers are
-proved here; the Prop 7.5 iso step is `infra_82_prop75_iso_general`.
+transporting the other side along the base isomorphism.
+
+Prop 7.5(2) on arbitrary schemes is the paper leaf `infra_75_iso_arbitrary`
+(board tip `infra_82_prop75_baf_arbitrary`): `IsWorkingPackage` + `IsOrdinaryScheme`,
+closed tail, mark + prescribed-match rider. Section 8 packaging
+(`Section8Arrows`, prescriptions) stays on Lemma 8.2 tips that call the leaf.
+Path A remains `infra_82_prop75_iso_general` / `infra_75_iso`.
 -/
 
 namespace AEC
@@ -341,7 +346,7 @@ theorem infra_82_prop75_iso_pathA {K : AbstractElementaryClass.{u}}
 
 /-- Prop 7.5 clause-2 iso for the Path A working scheme (Lean’s Prop 7.5 engine).
 Same scope as `general_75_iso` / `infra_75_iso`: one-vertex `SingleModelData` schemes.
-Arbitrary-shape schemes are `infra_82_prop75_iso_arbitrary`. -/
+Arbitrary-shape schemes: paper leaf `infra_75_iso_arbitrary`. -/
 theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
     (P₀ : SingleModelData K)
     (P : StationaryPrescription K oneVertexShape P₀.scheme)
@@ -371,32 +376,120 @@ theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
   infra_82_prop75_iso_pathA P₀ P hpack harr hiso incl hincl incl₂ hincl₂ b b₂
     hb hAll hAll₂ hGal
 
-/-- Prop 7.5 clause-2 iso for an arbitrary working scheme.
-Empty shape is vacuous. Nonempty needs a multi-vertex place/BAF port of
-`infra_75_iso` (Path A only today: `infra_82_prop75_iso_general`). -/
+/-- **Proposition 7.5(2)** for an arbitrary working scheme (paper leaf).
+
+English (`AEC/Section7/text.md`): Let \(Y\) be all-dominated over \(X + b\) at a
+sufficiently closed eligible level \(\mu\). Two all-dominated objects over the same
+data \(X + b\) are isomorphic over those data. The isomorphism may retain a
+prescribed bounded tuple match of the kind just described.
+
+Hyps match Def 5.2 packaging only (`IsWorkingPackage`, `IsOrdinaryScheme` so
+structural iso = vertexwise bijective). No Section 8 packaging
+(`StationaryPrescription` / `Section8Arrows` / `CommutesWithIso`) — those stay on
+Lemma 8.2 tips that *call* this leaf. Closed tail encodes “sufficiently closed”.
+First conjunct: mark retention. Second: prescribed extra match rider
+(`seqJoint`), as in `general_75_iso` / `proposition_7_5`.
+
+Proof deferred (multi-vertex place/BAF). Tip id on the holes board:
+`infra_82_prop75_baf_arbitrary` (same statement). -/
+theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (Tail.mem hT hμT)}
+        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+        (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
+        (b : bIdx → Occurrence K S (W.asSystem _ Y)),
+        #bIdx < μ → AllDominated incl hincl bIdx b →
+        (∀ (Y₂ : W.Object μ (Tail.mem hT hμT))
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
+          AllDominated incl₂ hincl₂ bIdx b₂ →
+          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx) →
+          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+            SystemArrow.comp incl φ = incl₂ ∧
+            ∀ i, φ.mapOcc (b i) = b₂ i) ∧
+        (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
+          #xIdx < μ →
+          ∀ (Y₂ : W.Object μ (Tail.mem hT hμT))
+            (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+            (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+            (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+            (x₂ : xIdx → Occurrence K S (W.asSystem _ Y₂)),
+            AllDominated incl₂ hincl₂ bIdx b₂ →
+            SameGaloisType (asTuple incl hincl (seqJoint b x))
+              (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
+              (Equiv.refl _) (Equiv.refl _) →
+            ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+              W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+              SystemArrow.comp incl φ = incl₂ ∧
+              (∀ i, φ.mapOcc (b i) = b₂ i) ∧
+              ∀ j, φ.mapOcc (x j) = x₂ j) := by
+  sorry
+
+/-- Holes-board tip id for the paper Prop 7.5(2) leaf (`infra_75_iso_arbitrary`). -/
+theorem infra_82_prop75_baf_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (Tail.mem hT hμT)}
+        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+        (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
+        (b : bIdx → Occurrence K S (W.asSystem _ Y)),
+        #bIdx < μ → AllDominated incl hincl bIdx b →
+        (∀ (Y₂ : W.Object μ (Tail.mem hT hμT))
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
+          AllDominated incl₂ hincl₂ bIdx b₂ →
+          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx) →
+          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+            SystemArrow.comp incl φ = incl₂ ∧
+            ∀ i, φ.mapOcc (b i) = b₂ i) ∧
+        (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
+          #xIdx < μ →
+          ∀ (Y₂ : W.Object μ (Tail.mem hT hμT))
+            (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+            (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+            (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+            (x₂ : xIdx → Occurrence K S (W.asSystem _ Y₂)),
+            AllDominated incl₂ hincl₂ bIdx b₂ →
+            SameGaloisType (asTuple incl hincl (seqJoint b x))
+              (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
+              (Equiv.refl _) (Equiv.refl _) →
+            ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+              W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+              SystemArrow.comp incl φ = incl₂ ∧
+              (∀ i, φ.mapOcc (b i) = b₂ i) ∧
+              ∀ j, φ.mapOcc (x j) = x₂ j) :=
+  infra_75_iso_arbitrary W hW hord
+
+/-- Section 8 packaging around Prop 7.5(2): empty shape via `diagram_iso`; nonempty
+uses a per-level clause-2 hyp (first conjunct of `infra_75_iso_arbitrary` on a closed
+tail). Stationary-prescription / Section 8 arrow law are not part of Prop 7.5. -/
 theorem infra_82_prop75_iso_arbitrary {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    {S : SystemShape.{u}} (W : WorkingScheme K S)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {X Y Y₂ : W.Object μ hμ}
     (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl)
     (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
-    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
     {bIdx : Type u}
     (b : bIdx → Occurrence K S (W.asSystem hμ Y))
     (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
-    (_hb : #bIdx < μ)
-    (_hAll : AllDominated incl hincl bIdx b)
-    (_hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-    (_hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-      (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+    (hbaf : Nonempty S.Vertex →
+      ∃ φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂),
+        W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+        SystemArrow.comp incl φ = incl₂ ∧
+        ∀ i, φ.mapOcc (b i) = b₂ i) :
     ∃ φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂),
       W.IsStructIso (X := Y) (Y := Y₂) φ ∧
       SystemArrow.comp incl φ = incl₂ ∧
       ∀ i, φ.mapOcc (b i) = b₂ i := by
   by_cases hv : Nonempty S.Vertex
-  · sorry
+  · exact hbaf hv
   · let φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂) :=
       ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
     have hφ : W.IsStructIso (X := Y) (Y := Y₂) φ := by
@@ -412,9 +505,9 @@ theorem infra_82_prop75_iso_arbitrary {K : AbstractElementaryClass.{u}}
       fun i => (hv ⟨(b i).1⟩).elim⟩
 
 /-- Sufficiency half of the pointed pair-isomorphism test (← direction).
-Takes Prop 7.5 clause 2 as a hypothesis (`h75`, from `infra_82_prop75_iso_general`)
-and finishes by absorbing the bounded tuple into all-domination and transporting the
-other side along the base isomorphism. -/
+Takes the mark-retention half of Prop 7.5(2) at the pair level (`h75`, from the
+first conjunct of `infra_75_iso_arbitrary` on a closed tail). Section 8 packaging
+(`Section8Arrows`) stays here, not on the Prop 7.5 leaf. -/
 theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (harr : Section8Arrows W)
@@ -429,20 +522,20 @@ theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
             t i = M.incl.mapOcc x → t' i = N.incl.mapOcc (e.mapOcc x)) ∧
           SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
             (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))
-    (h75 : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y Y₂ : W.Object μ hμ}
-        (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (h75 : ∀ {X Y Y₂ : W.Object M.μ M.hμ}
+        (incl : SystemArrow K S (W.asSystem M.hμ X) (W.asSystem M.hμ Y))
         (hincl : W.permitted (X := X) (Y := Y) incl)
-        (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+        (incl₂ : SystemArrow K S (W.asSystem M.hμ X) (W.asSystem M.hμ Y₂))
         (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
         {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-        (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂)),
-        #bIdx < μ →
+        (b : bIdx → Occurrence K S (W.asSystem M.hμ Y))
+        (b₂ : bIdx → Occurrence K S (W.asSystem M.hμ Y₂)),
+        #bIdx < M.μ →
         AllDominated incl hincl bIdx b →
         AllDominated incl₂ hincl₂ bIdx b₂ →
         SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
           (Equiv.refl bIdx) (Equiv.refl bIdx) →
-        ∃ φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂),
+        ∃ φ : SystemArrow K S (W.asSystem M.hμ Y) (W.asSystem M.hμ Y₂),
           W.IsStructIso (X := Y) (Y := Y₂) φ ∧
           SystemArrow.comp incl φ = incl₂ ∧
           ∀ i, φ.mapOcc (b i) = b₂ i) :
