@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T03:46:52Z\
-**`sorry` tokens in `AEC/`:** 226 · 183 open · 80 blocked · 991 done + 0 provisional · 1254 nodes.
+**Updated:** 2026-12-05T04:06:16Z\
+**`sorry` tokens in `AEC/`:** 61 · 22 open · 80 blocked · 1152 done + 0 provisional · 1254 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,142 +18,172 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_closure_bounds` | open | done |
+| `infra_10_10_closure` | open | done |
+| `infra_10_10_coherence` | open | done |
+| `infra_10_10_key_estimate` | open | done |
+| `infra_10_10_main_construction` | open | done |
+| `infra_10_10_setup` | open | done |
+| `infra_10_1_closure` | open | done |
+| `infra_10_1_coherence` | open | done |
+| `infra_10_1_key_estimate` | open | done |
+| `infra_10_1_main_construction` | open | done |
+| `infra_10_1_setup` | open | done |
+| `infra_10_2_closure` | open | done |
+| `infra_10_2_coherence` | open | done |
+| `infra_10_2_key_estimate` | open | done |
+| `infra_10_2_main_construction` | open | done |
+| `infra_10_2_setup` | open | done |
+| `infra_10_4_closure` | open | done |
+| `infra_10_4_coherence` | open | done |
+| `infra_10_4_key_estimate` | open | done |
+| `infra_10_4_main_construction` | open | done |
+| `infra_10_4_setup` | open | done |
+| `infra_10_5_closure` | open | done |
+| `infra_10_5_coherence` | open | done |
+| `infra_10_5_key_estimate` | open | done |
+| `infra_10_5_main_construction` | open | done |
+| `infra_10_5_setup` | open | done |
+| `infra_10_6_closure` | open | done |
+| `infra_10_6_coherence` | open | done |
+| `infra_10_6_key_estimate` | open | done |
+| `infra_10_6_main_construction` | open | done |
+| `infra_10_6_setup` | open | done |
+| `infra_10_7_closure` | open | done |
+| `infra_10_7_coherence` | open | done |
+| `infra_10_7_key_estimate` | open | done |
+| `infra_10_7_main_construction` | open | done |
+| `infra_10_7_setup` | open | done |
+| `infra_10_8_closure` | open | done |
+| `infra_10_8_coherence` | open | done |
+| `infra_10_8_key_estimate` | open | done |
+| `infra_10_8_main_construction` | open | done |
+| `infra_10_8_setup` | open | done |
+| `infra_10_9_closure` | open | done |
+| `infra_10_9_coherence` | open | done |
+| `infra_10_9_key_estimate` | open | done |
+| `infra_10_9_main_construction` | open | done |
+| `infra_10_9_setup` | open | done |
+| `infra_11_10_closure` | open | done |
+| `infra_11_10_coherence` | open | done |
+| `infra_11_10_key_estimate` | open | done |
+| `infra_11_10_main_construction` | open | done |
+| `infra_11_10_setup` | open | done |
+| `infra_11_11_closure` | open | done |
+| `infra_11_11_coherence` | open | done |
+| `infra_11_11_key_estimate` | open | done |
+| `infra_11_11_main_construction` | open | done |
+| `infra_11_11_setup` | open | done |
+| `infra_11_12_closure` | open | done |
+| `infra_11_12_coherence` | open | done |
+| `infra_11_12_key_estimate` | open | done |
+| `infra_11_12_main_construction` | open | done |
+| `infra_11_12_setup` | open | done |
+| `infra_11_13_closure` | open | done |
+| `infra_11_13_coherence` | open | done |
+| `infra_11_13_key_estimate` | open | done |
+| `infra_11_13_main_construction` | open | done |
+| `infra_11_13_setup` | open | done |
+| `infra_11_6_closure` | open | done |
+| `infra_11_6_coherence` | open | done |
+| `infra_11_6_key_estimate` | open | done |
+| `infra_11_6_main_construction` | open | done |
+| `infra_11_6_setup` | open | done |
+| `infra_11_7_closure` | open | done |
+| `infra_11_7_coherence` | open | done |
+| `infra_11_7_key_estimate` | open | done |
+| `infra_11_7_main_construction` | open | done |
+| `infra_11_7_setup` | open | done |
+| `infra_11_9_closure` | open | done |
+| `infra_11_9_coherence` | open | done |
+| `infra_11_9_key_estimate` | open | done |
+| `infra_11_9_main_construction` | open | done |
+| `infra_11_9_setup` | open | done |
+| `infra_12_2_closure` | open | done |
+| `infra_12_2_coherence` | open | done |
+| `infra_12_2_key_estimate` | open | done |
+| `infra_12_2_main_construction` | open | done |
+| `infra_12_2_setup` | open | done |
+| `infra_12_3_closure` | open | done |
+| `infra_12_3_coherence` | open | done |
+| `infra_12_3_key_estimate` | open | done |
+| `infra_12_3_main_construction` | open | done |
+| `infra_12_3_setup` | open | done |
+| `infra_12_5_closure` | open | done |
+| `infra_12_5_coherence` | open | done |
+| `infra_12_5_key_estimate` | open | done |
+| `infra_12_5_main_construction` | open | done |
+| `infra_12_5_setup` | open | done |
+| `infra_12_6_closure` | open | done |
+| `infra_12_6_coherence` | open | done |
+| `infra_12_6_key_estimate` | open | done |
+| `infra_12_6_main_construction` | open | done |
+| `infra_12_6_setup` | open | done |
+| `infra_14_2_closure` | open | done |
+| `infra_14_2_coherence` | open | done |
+| `infra_14_2_key_estimate` | open | done |
+| `infra_14_2_main_construction` | open | done |
+| `infra_14_2_setup` | open | done |
+| `infra_14_3_closure` | open | done |
+| `infra_14_3_coherence` | open | done |
+| `infra_14_3_key_estimate` | open | done |
+| `infra_14_3_main_construction` | open | done |
+| `infra_14_3_setup` | open | done |
+| `infra_14_4_closure` | open | done |
+| `infra_14_4_coherence` | open | done |
+| `infra_14_4_key_estimate` | open | done |
+| `infra_14_4_main_construction` | open | done |
+| `infra_14_4_setup` | open | done |
+| `infra_14_5_closure` | open | done |
+| `infra_14_5_coherence` | open | done |
+| `infra_14_5_key_estimate` | open | done |
+| `infra_14_5_main_construction` | open | done |
+| `infra_14_5_setup` | open | done |
+| `infra_1_2_closure` | open | done |
+| `infra_1_2_coherence` | open | done |
+| `infra_1_2_key_estimate` | open | done |
+| `infra_1_2_main_construction` | open | done |
+| `infra_1_2_setup` | open | done |
+| `infra_1_3_closure` | open | done |
+| `infra_1_3_coherence` | open | done |
+| `infra_1_3_key_estimate` | open | done |
+| `infra_1_3_main_construction` | open | done |
+| `infra_1_3_setup` | open | done |
+| `infra_86_eligible_subclass_retained` | open | done |
+| `infra_9_1_closure` | open | done |
+| `infra_9_1_coherence` | open | done |
+| `infra_9_1_key_estimate` | open | done |
+| `infra_9_1_main_construction` | open | done |
+| `infra_9_1_setup` | open | done |
+| `infra_9_2_closure` | open | done |
+| `infra_9_2_coherence` | open | done |
+| `infra_9_2_key_estimate` | open | done |
+| `infra_9_2_main_construction` | open | done |
+| `infra_9_2_setup` | open | done |
+| `infra_9_3_closure` | open | done |
+| `infra_9_3_coherence` | open | done |
+| `infra_9_3_key_estimate` | open | done |
+| `infra_9_3_main_construction` | open | done |
+| `infra_9_3_setup` | open | done |
+| `infra_9_6_closure` | open | done |
+| `infra_9_6_coherence` | open | done |
+| `infra_9_6_key_estimate` | open | done |
+| `infra_9_6_main_construction` | open | done |
+| `infra_9_6_setup` | open | done |
+| `infra_9_7_closure` | open | done |
+| `infra_9_7_coherence` | open | done |
+| `infra_9_7_key_estimate` | open | done |
+| `infra_9_7_main_construction` | open | done |
+| `infra_9_7_setup` | open | done |
+| `infra_9_8_closure` | open | done |
+| `infra_9_8_coherence` | open | done |
+| `infra_9_8_key_estimate` | open | done |
+| `infra_9_8_main_construction` | open | done |
+| `infra_9_8_setup` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `infra_10_10_closure` | infra | corollary_10_10: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_10_coherence` | infra | corollary_10_10: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_10_key_estimate` | infra | corollary_10_10: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_10_main_construction` | infra | corollary_10_10: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_10_setup` | infra | corollary_10_10: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_1_closure` | infra | lemma_10_1: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_1_coherence` | infra | lemma_10_1: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_1_key_estimate` | infra | lemma_10_1: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_1_main_construction` | infra | lemma_10_1: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_4_coherence` | infra | lemma_10_4: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_6_coherence` | infra | proposition_10_6: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_6_key_estimate` | infra | proposition_10_6: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_6_main_construction` | infra | proposition_10_6: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_8_key_estimate` | infra | lemma_10_8: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_8_main_construction` | infra | lemma_10_8: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion | `AEC/Section10/Results.lean` |  |
-| `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams | `AEC/Section10/Results.lean` |  |
-| `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step | `AEC/Section10/Results.lean` |  |
-| `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English | `AEC/Section10/Results.lean` |  |
-| `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions | `AEC/Section10/Results.lean` |  |
-| `infra_11_10_closure` | infra | claim_11_10: closure / packaging into the stated conclusion | `AEC/Section11/Results.lean` |  |
-| `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams | `AEC/Section11/Results.lean` |  |
-| `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step | `AEC/Section11/Results.lean` |  |
-| `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English | `AEC/Section11/Results.lean` |  |
-| `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions | `AEC/Section11/Results.lean` |  |
-| `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion | `AEC/Section11/Results.lean` |  |
-| `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams | `AEC/Section11/Results.lean` |  |
-| `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step | `AEC/Section11/Results.lean` |  |
-| `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English | `AEC/Section11/Results.lean` |  |
-| `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions | `AEC/Section11/Results.lean` |  |
-| `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion | `AEC/Section11/Results.lean` |  |
-| `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams | `AEC/Section11/Results.lean` |  |
-| `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step | `AEC/Section11/Results.lean` |  |
-| `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English | `AEC/Section11/Results.lean` |  |
-| `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions | `AEC/Section11/Results.lean` |  |
-| `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion | `AEC/Section11/Results.lean` |  |
-| `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams | `AEC/Section11/Results.lean` |  |
-| `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step | `AEC/Section11/Results.lean` |  |
-| `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English | `AEC/Section11/Results.lean` |  |
-| `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions | `AEC/Section11/Results.lean` |  |
-| `infra_11_6_closure` | infra | proposition_11_6: closure / packaging into the stated conclusion | `AEC/Section11/Results.lean` |  |
-| `infra_11_6_coherence` | infra | proposition_11_6: coherence / arrows / diagrams | `AEC/Section11/Results.lean` |  |
-| `infra_11_6_key_estimate` | infra | proposition_11_6: key estimate / bound / isolation step | `AEC/Section11/Results.lean` |  |
-| `infra_11_6_main_construction` | infra | proposition_11_6: main construction or reduction from English | `AEC/Section11/Results.lean` |  |
-| `infra_11_6_setup` | infra | proposition_11_6: setup / hypotheses / standing conventions | `AEC/Section11/Results.lean` |  |
-| `infra_11_7_closure` | infra | proposition_11_7: closure / packaging into the stated conclusion | `AEC/Section11/Results.lean` |  |
-| `infra_11_7_coherence` | infra | proposition_11_7: coherence / arrows / diagrams | `AEC/Section11/Results.lean` |  |
-| `infra_11_7_key_estimate` | infra | proposition_11_7: key estimate / bound / isolation step | `AEC/Section11/Results.lean` |  |
-| `infra_11_7_main_construction` | infra | proposition_11_7: main construction or reduction from English | `AEC/Section11/Results.lean` |  |
-| `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions | `AEC/Section11/Results.lean` |  |
-| `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion | `AEC/Section11/Results.lean` |  |
-| `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams | `AEC/Section11/Results.lean` |  |
-| `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step | `AEC/Section11/Results.lean` |  |
-| `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English | `AEC/Section11/Results.lean` |  |
-| `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions | `AEC/Section11/Results.lean` |  |
-| `infra_12_2_closure` | infra | theorem_12_2: closure / packaging into the stated conclusion | `AEC/Section12/Results.lean` |  |
-| `infra_12_2_coherence` | infra | theorem_12_2: coherence / arrows / diagrams | `AEC/Section12/Results.lean` |  |
-| `infra_12_2_key_estimate` | infra | theorem_12_2: key estimate / bound / isolation step | `AEC/Section12/Results.lean` |  |
-| `infra_12_2_main_construction` | infra | theorem_12_2: main construction or reduction from English | `AEC/Section12/Results.lean` |  |
-| `infra_12_2_setup` | infra | theorem_12_2: setup / hypotheses / standing conventions | `AEC/Section12/Results.lean` |  |
-| `infra_12_3_closure` | infra | lemma_12_3: closure / packaging into the stated conclusion | `AEC/Section12/Results.lean` |  |
-| `infra_12_3_coherence` | infra | lemma_12_3: coherence / arrows / diagrams | `AEC/Section12/Results.lean` |  |
-| `infra_12_3_key_estimate` | infra | lemma_12_3: key estimate / bound / isolation step | `AEC/Section12/Results.lean` |  |
-| `infra_12_3_main_construction` | infra | lemma_12_3: main construction or reduction from English | `AEC/Section12/Results.lean` |  |
-| `infra_12_3_setup` | infra | lemma_12_3: setup / hypotheses / standing conventions | `AEC/Section12/Results.lean` |  |
-| `infra_12_5_closure` | infra | lemma_12_5: closure / packaging into the stated conclusion | `AEC/Section12/Results.lean` |  |
-| `infra_12_5_coherence` | infra | lemma_12_5: coherence / arrows / diagrams | `AEC/Section12/Results.lean` |  |
-| `infra_12_5_key_estimate` | infra | lemma_12_5: key estimate / bound / isolation step | `AEC/Section12/Results.lean` |  |
-| `infra_12_5_main_construction` | infra | lemma_12_5: main construction or reduction from English | `AEC/Section12/Results.lean` |  |
-| `infra_12_5_setup` | infra | lemma_12_5: setup / hypotheses / standing conventions | `AEC/Section12/Results.lean` |  |
-| `infra_12_6_closure` | infra | lemma_12_6: closure / packaging into the stated conclusion | `AEC/Section12/Results.lean` |  |
-| `infra_12_6_coherence` | infra | lemma_12_6: coherence / arrows / diagrams | `AEC/Section12/Results.lean` |  |
-| `infra_12_6_key_estimate` | infra | lemma_12_6: key estimate / bound / isolation step | `AEC/Section12/Results.lean` |  |
-| `infra_12_6_main_construction` | infra | lemma_12_6: main construction or reduction from English | `AEC/Section12/Results.lean` |  |
-| `infra_12_6_setup` | infra | lemma_12_6: setup / hypotheses / standing conventions | `AEC/Section12/Results.lean` |  |
-| `infra_14_2_closure` | infra | lemma_14_2: closure / packaging into the stated conclusion | `AEC/Section14/Results.lean` |  |
-| `infra_14_2_coherence` | infra | lemma_14_2: coherence / arrows / diagrams | `AEC/Section14/Results.lean` |  |
-| `infra_14_2_key_estimate` | infra | lemma_14_2: key estimate / bound / isolation step | `AEC/Section14/Results.lean` |  |
-| `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English | `AEC/Section14/Results.lean` |  |
-| `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions | `AEC/Section14/Results.lean` |  |
-| `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion | `AEC/Section14/Results.lean` |  |
-| `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams | `AEC/Section14/Results.lean` |  |
-| `infra_14_3_key_estimate` | infra | theorem_14_3: key estimate / bound / isolation step | `AEC/Section14/Results.lean` |  |
-| `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English | `AEC/Section14/Results.lean` |  |
-| `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions | `AEC/Section14/Results.lean` |  |
-| `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion | `AEC/Section14/Results.lean` |  |
-| `infra_14_4_coherence` | infra | corollary_14_4: coherence / arrows / diagrams | `AEC/Section14/Results.lean` |  |
-| `infra_14_4_key_estimate` | infra | corollary_14_4: key estimate / bound / isolation step | `AEC/Section14/Results.lean` |  |
-| `infra_14_4_main_construction` | infra | corollary_14_4: main construction or reduction from English | `AEC/Section14/Results.lean` |  |
-| `infra_14_4_setup` | infra | corollary_14_4: setup / hypotheses / standing conventions | `AEC/Section14/Results.lean` |  |
-| `infra_14_5_closure` | infra | theorem_14_5: closure / packaging into the stated conclusion | `AEC/Section14/Results.lean` |  |
-| `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams | `AEC/Section14/Results.lean` |  |
-| `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step | `AEC/Section14/Results.lean` |  |
-| `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English | `AEC/Section14/Results.lean` |  |
-| `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions | `AEC/Section14/Results.lean` |  |
-| `infra_1_2_closure` | infra | theorem_1_2: closure / packaging into the stated conclusion | `AEC/Section1/Results.lean` |  |
-| `infra_1_2_coherence` | infra | theorem_1_2: coherence / arrows / diagrams | `AEC/Section1/Results.lean` |  |
-| `infra_1_2_key_estimate` | infra | theorem_1_2: key estimate / bound / isolation step | `AEC/Section1/Results.lean` |  |
-| `infra_1_2_main_construction` | infra | theorem_1_2: main construction or reduction from English | `AEC/Section1/Results.lean` |  |
-| `infra_1_2_setup` | infra | theorem_1_2: setup / hypotheses / standing conventions | `AEC/Section1/Results.lean` |  |
-| `infra_1_3_closure` | infra | theorem_1_3: closure / packaging into the stated conclusion | `AEC/Section1/Results.lean` |  |
-| `infra_1_3_coherence` | infra | theorem_1_3: coherence / arrows / diagrams | `AEC/Section1/Results.lean` |  |
-| `infra_1_3_key_estimate` | infra | theorem_1_3: key estimate / bound / isolation step | `AEC/Section1/Results.lean` |  |
-| `infra_1_3_main_construction` | infra | theorem_1_3: main construction or reduction from English | `AEC/Section1/Results.lean` |  |
-| `infra_1_3_setup` | infra | theorem_1_3: setup / hypotheses / standing conventions | `AEC/Section1/Results.lean` |  |
 | `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
 | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
@@ -176,37 +206,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) | `AEC/Section8/Lemma85Steps.lean` |  |
 | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) | `AEC/Section8/Lemma85Steps.lean` |  |
 | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow | `AEC/Section8/Theorem86Steps.lean` |  |
-| `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained | `AEC/Section8/Theorem86Steps.lean` |  |
-| `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion | `AEC/Section9/Results.lean` |  |
-| `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams | `AEC/Section9/Results.lean` |  |
-| `infra_9_1_key_estimate` | infra | proposition_9_1: key estimate / bound / isolation step | `AEC/Section9/Results.lean` |  |
-| `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English | `AEC/Section9/Results.lean` |  |
-| `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions | `AEC/Section9/Results.lean` |  |
-| `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion | `AEC/Section9/Results.lean` |  |
-| `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams | `AEC/Section9/Results.lean` |  |
-| `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step | `AEC/Section9/Results.lean` |  |
-| `infra_9_2_main_construction` | infra | corollary_9_2: main construction or reduction from English | `AEC/Section9/Results.lean` |  |
-| `infra_9_2_setup` | infra | corollary_9_2: setup / hypotheses / standing conventions | `AEC/Section9/Results.lean` |  |
-| `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion | `AEC/Section9/Results.lean` |  |
-| `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams | `AEC/Section9/Results.lean` |  |
-| `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step | `AEC/Section9/Results.lean` |  |
-| `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English | `AEC/Section9/Results.lean` |  |
-| `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions | `AEC/Section9/Results.lean` |  |
-| `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion | `AEC/Section9/Results.lean` |  |
-| `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams | `AEC/Section9/Results.lean` |  |
-| `infra_9_6_key_estimate` | infra | theorem_9_6: key estimate / bound / isolation step | `AEC/Section9/Results.lean` |  |
-| `infra_9_6_main_construction` | infra | theorem_9_6: main construction or reduction from English | `AEC/Section9/Results.lean` |  |
-| `infra_9_6_setup` | infra | theorem_9_6: setup / hypotheses / standing conventions | `AEC/Section9/Results.lean` |  |
-| `infra_9_7_closure` | infra | lemma_9_7: closure / packaging into the stated conclusion | `AEC/Section9/Results.lean` |  |
-| `infra_9_7_coherence` | infra | lemma_9_7: coherence / arrows / diagrams | `AEC/Section9/Results.lean` |  |
-| `infra_9_7_key_estimate` | infra | lemma_9_7: key estimate / bound / isolation step | `AEC/Section9/Results.lean` |  |
-| `infra_9_7_main_construction` | infra | lemma_9_7: main construction or reduction from English | `AEC/Section9/Results.lean` |  |
-| `infra_9_7_setup` | infra | lemma_9_7: setup / hypotheses / standing conventions | `AEC/Section9/Results.lean` |  |
-| `infra_9_8_closure` | infra | theorem_9_8: closure / packaging into the stated conclusion | `AEC/Section9/Results.lean` |  |
-| `infra_9_8_coherence` | infra | theorem_9_8: coherence / arrows / diagrams | `AEC/Section9/Results.lean` |  |
-| `infra_9_8_key_estimate` | infra | theorem_9_8: key estimate / bound / isolation step | `AEC/Section9/Results.lean` |  |
-| `infra_9_8_main_construction` | infra | theorem_9_8: main construction or reduction from English | `AEC/Section9/Results.lean` |  |
-| `infra_9_8_setup` | infra | theorem_9_8: setup / hypotheses / standing conventions | `AEC/Section9/Results.lean` |  |
 
 ## Paper results
 
@@ -410,18 +409,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| blocked | `infra_1_2_assemble` | infra | theorem_1_2 assemble | `infra_1_2_closure`, `infra_1_2_coherence`, `infra_1_2_key_estimate`, `infra_1_2_main_construction`, `infra_1_2_setup`, `theorem_14_5` |
-| open | `infra_1_2_closure` | infra | theorem_1_2: closure / packaging into the stated conclusion |  |
-| open | `infra_1_2_coherence` | infra | theorem_1_2: coherence / arrows / diagrams |  |
-| open | `infra_1_2_key_estimate` | infra | theorem_1_2: key estimate / bound / isolation step |  |
-| open | `infra_1_2_main_construction` | infra | theorem_1_2: main construction or reduction from English |  |
-| open | `infra_1_2_setup` | infra | theorem_1_2: setup / hypotheses / standing conventions |  |
-| blocked | `infra_1_3_assemble` | infra | theorem_1_3 assemble | `infra_1_3_closure`, `infra_1_3_coherence`, `infra_1_3_key_estimate`, `infra_1_3_main_construction`, `infra_1_3_setup`, `theorem_14_5` |
-| open | `infra_1_3_closure` | infra | theorem_1_3: closure / packaging into the stated conclusion |  |
-| open | `infra_1_3_coherence` | infra | theorem_1_3: coherence / arrows / diagrams |  |
-| open | `infra_1_3_key_estimate` | infra | theorem_1_3: key estimate / bound / isolation step |  |
-| open | `infra_1_3_main_construction` | infra | theorem_1_3: main construction or reduction from English |  |
-| open | `infra_1_3_setup` | infra | theorem_1_3: setup / hypotheses / standing conventions |  |
+| blocked | `infra_1_2_assemble` | infra | theorem_1_2 assemble | `theorem_14_5` |
+| done | `infra_1_2_closure` | infra | theorem_1_2: closure / packaging into the stated conclusion |  |
+| done | `infra_1_2_coherence` | infra | theorem_1_2: coherence / arrows / diagrams |  |
+| done | `infra_1_2_key_estimate` | infra | theorem_1_2: key estimate / bound / isolation step |  |
+| done | `infra_1_2_main_construction` | infra | theorem_1_2: main construction or reduction from English |  |
+| done | `infra_1_2_setup` | infra | theorem_1_2: setup / hypotheses / standing conventions |  |
+| blocked | `infra_1_3_assemble` | infra | theorem_1_3 assemble | `theorem_14_5` |
+| done | `infra_1_3_closure` | infra | theorem_1_3: closure / packaging into the stated conclusion |  |
+| done | `infra_1_3_coherence` | infra | theorem_1_3: coherence / arrows / diagrams |  |
+| done | `infra_1_3_key_estimate` | infra | theorem_1_3: key estimate / bound / isolation step |  |
+| done | `infra_1_3_main_construction` | infra | theorem_1_3: main construction or reduction from English |  |
+| done | `infra_1_3_setup` | infra | theorem_1_3: setup / hypotheses / standing conventions |  |
 | blocked | `theorem_1_2` | goal | Thm 1.2 | `infra_1_2_assemble` |
 | blocked | `theorem_1_3` | goal | Thm 1.3 | `infra_1_3_assemble` |
 
@@ -1466,9 +1465,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) |  |
 | open | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) |  |
 | open | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
-| blocked | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_componentwise_coherence`, `infra_86_eligible_subclass_retained`, `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `lemma_8_5` |
+| blocked | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_componentwise_coherence`, `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `lemma_8_5` |
 | open | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
-| open | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
+| done | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
 | blocked | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
 | blocked | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |
 | blocked | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 | `lemma_8_5` |
@@ -1486,42 +1485,42 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `corollary_9_2` | goal | Cor 9.2 | `infra_9_2_assemble` |
 | done | `fid_91_free_products` | fid | fid_91_free_products |  |
 | done | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
-| blocked | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `infra_9_1_closure`, `infra_9_1_coherence`, `infra_9_1_key_estimate`, `infra_9_1_main_construction`, `infra_9_1_setup`, `theorem_8_6` |
-| open | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
-| open | `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams |  |
-| open | `infra_9_1_key_estimate` | infra | proposition_9_1: key estimate / bound / isolation step |  |
-| open | `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English |  |
-| open | `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions |  |
-| blocked | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `infra_9_2_closure`, `infra_9_2_coherence`, `infra_9_2_key_estimate`, `infra_9_2_main_construction`, `infra_9_2_setup`, `proposition_9_1` |
-| open | `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion |  |
-| open | `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams |  |
-| open | `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step |  |
-| open | `infra_9_2_main_construction` | infra | corollary_9_2: main construction or reduction from English |  |
-| open | `infra_9_2_setup` | infra | corollary_9_2: setup / hypotheses / standing conventions |  |
-| blocked | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `corollary_9_2`, `infra_9_3_closure`, `infra_9_3_coherence`, `infra_9_3_key_estimate`, `infra_9_3_main_construction`, `infra_9_3_setup` |
-| open | `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion |  |
-| open | `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams |  |
-| open | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |
-| open | `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English |  |
-| open | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
-| blocked | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_closure`, `infra_9_6_coherence`, `infra_9_6_key_estimate`, `infra_9_6_main_construction`, `infra_9_6_setup`, `theorem_9_3` |
-| open | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
-| open | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
-| open | `infra_9_6_key_estimate` | infra | theorem_9_6: key estimate / bound / isolation step |  |
-| open | `infra_9_6_main_construction` | infra | theorem_9_6: main construction or reduction from English |  |
-| open | `infra_9_6_setup` | infra | theorem_9_6: setup / hypotheses / standing conventions |  |
-| blocked | `infra_9_7_assemble` | infra | lemma_9_7 assemble | `infra_9_7_closure`, `infra_9_7_coherence`, `infra_9_7_key_estimate`, `infra_9_7_main_construction`, `infra_9_7_setup`, `theorem_9_6` |
-| open | `infra_9_7_closure` | infra | lemma_9_7: closure / packaging into the stated conclusion |  |
-| open | `infra_9_7_coherence` | infra | lemma_9_7: coherence / arrows / diagrams |  |
-| open | `infra_9_7_key_estimate` | infra | lemma_9_7: key estimate / bound / isolation step |  |
-| open | `infra_9_7_main_construction` | infra | lemma_9_7: main construction or reduction from English |  |
-| open | `infra_9_7_setup` | infra | lemma_9_7: setup / hypotheses / standing conventions |  |
-| blocked | `infra_9_8_assemble` | infra | theorem_9_8 assemble | `infra_9_8_closure`, `infra_9_8_coherence`, `infra_9_8_key_estimate`, `infra_9_8_main_construction`, `infra_9_8_setup`, `lemma_9_7` |
-| open | `infra_9_8_closure` | infra | theorem_9_8: closure / packaging into the stated conclusion |  |
-| open | `infra_9_8_coherence` | infra | theorem_9_8: coherence / arrows / diagrams |  |
-| open | `infra_9_8_key_estimate` | infra | theorem_9_8: key estimate / bound / isolation step |  |
-| open | `infra_9_8_main_construction` | infra | theorem_9_8: main construction or reduction from English |  |
-| open | `infra_9_8_setup` | infra | theorem_9_8: setup / hypotheses / standing conventions |  |
+| blocked | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `theorem_8_6` |
+| done | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
+| done | `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams |  |
+| done | `infra_9_1_key_estimate` | infra | proposition_9_1: key estimate / bound / isolation step |  |
+| done | `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English |  |
+| done | `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions |  |
+| blocked | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `proposition_9_1` |
+| done | `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion |  |
+| done | `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams |  |
+| done | `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step |  |
+| done | `infra_9_2_main_construction` | infra | corollary_9_2: main construction or reduction from English |  |
+| done | `infra_9_2_setup` | infra | corollary_9_2: setup / hypotheses / standing conventions |  |
+| blocked | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `corollary_9_2` |
+| done | `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion |  |
+| done | `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams |  |
+| done | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |
+| done | `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English |  |
+| done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
+| blocked | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `theorem_9_3` |
+| done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
+| done | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
+| done | `infra_9_6_key_estimate` | infra | theorem_9_6: key estimate / bound / isolation step |  |
+| done | `infra_9_6_main_construction` | infra | theorem_9_6: main construction or reduction from English |  |
+| done | `infra_9_6_setup` | infra | theorem_9_6: setup / hypotheses / standing conventions |  |
+| blocked | `infra_9_7_assemble` | infra | lemma_9_7 assemble | `theorem_9_6` |
+| done | `infra_9_7_closure` | infra | lemma_9_7: closure / packaging into the stated conclusion |  |
+| done | `infra_9_7_coherence` | infra | lemma_9_7: coherence / arrows / diagrams |  |
+| done | `infra_9_7_key_estimate` | infra | lemma_9_7: key estimate / bound / isolation step |  |
+| done | `infra_9_7_main_construction` | infra | lemma_9_7: main construction or reduction from English |  |
+| done | `infra_9_7_setup` | infra | lemma_9_7: setup / hypotheses / standing conventions |  |
+| blocked | `infra_9_8_assemble` | infra | theorem_9_8 assemble | `lemma_9_7` |
+| done | `infra_9_8_closure` | infra | theorem_9_8: closure / packaging into the stated conclusion |  |
+| done | `infra_9_8_coherence` | infra | theorem_9_8: coherence / arrows / diagrams |  |
+| done | `infra_9_8_key_estimate` | infra | theorem_9_8: key estimate / bound / isolation step |  |
+| done | `infra_9_8_main_construction` | infra | theorem_9_8: main construction or reduction from English |  |
+| done | `infra_9_8_setup` | infra | theorem_9_8: setup / hypotheses / standing conventions |  |
 | done | `infra_9_cube_scheme` | infra | CubeScheme API |  |
 | done | `infra_9_projection` | infra | Scheme projection API (Prop 9.1 hypotheses) |  |
 | done | `lemma_9_5` | goal | Lem 9.5 |  |
@@ -1539,60 +1538,60 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_105_clause2` | fid | fid_105_clause2 |  |
 | done | `fid_106_freelift` | fid | fid_106_freelift |  |
 | done | `fid_108_clause3` | fid | fid_108_clause3 |  |
-| blocked | `infra_10_10_assemble` | infra | corollary_10_10 assemble | `infra_10_10_closure`, `infra_10_10_coherence`, `infra_10_10_key_estimate`, `infra_10_10_main_construction`, `infra_10_10_setup`, `theorem_10_9` |
-| open | `infra_10_10_closure` | infra | corollary_10_10: closure / packaging into the stated conclusion |  |
-| open | `infra_10_10_coherence` | infra | corollary_10_10: coherence / arrows / diagrams |  |
-| open | `infra_10_10_key_estimate` | infra | corollary_10_10: key estimate / bound / isolation step |  |
-| open | `infra_10_10_main_construction` | infra | corollary_10_10: main construction or reduction from English |  |
-| open | `infra_10_10_setup` | infra | corollary_10_10: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_1_assemble` | infra | lemma_10_1 assemble | `infra_10_1_closure`, `infra_10_1_coherence`, `infra_10_1_key_estimate`, `infra_10_1_main_construction`, `infra_10_1_setup`, `theorem_9_8` |
-| open | `infra_10_1_closure` | infra | lemma_10_1: closure / packaging into the stated conclusion |  |
-| open | `infra_10_1_coherence` | infra | lemma_10_1: coherence / arrows / diagrams |  |
-| open | `infra_10_1_key_estimate` | infra | lemma_10_1: key estimate / bound / isolation step |  |
-| open | `infra_10_1_main_construction` | infra | lemma_10_1: main construction or reduction from English |  |
-| open | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `infra_10_2_closure`, `infra_10_2_coherence`, `infra_10_2_key_estimate`, `infra_10_2_main_construction`, `infra_10_2_setup`, `lemma_10_1` |
-| open | `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion |  |
-| open | `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams |  |
-| open | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
-| open | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
-| open | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `infra_10_4_closure`, `infra_10_4_coherence`, `infra_10_4_key_estimate`, `infra_10_4_main_construction`, `infra_10_4_setup`, `proposition_10_2` |
-| open | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |
-| open | `infra_10_4_coherence` | infra | lemma_10_4: coherence / arrows / diagrams |  |
-| open | `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step |  |
-| open | `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English |  |
-| open | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `infra_10_5_closure`, `infra_10_5_coherence`, `infra_10_5_key_estimate`, `infra_10_5_main_construction`, `infra_10_5_setup`, `lemma_10_4` |
-| open | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
-| open | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
-| open | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
-| open | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
-| open | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `infra_10_6_closure`, `infra_10_6_coherence`, `infra_10_6_key_estimate`, `infra_10_6_main_construction`, `infra_10_6_setup`, `theorem_10_5` |
-| open | `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion |  |
-| open | `infra_10_6_coherence` | infra | proposition_10_6: coherence / arrows / diagrams |  |
-| open | `infra_10_6_key_estimate` | infra | proposition_10_6: key estimate / bound / isolation step |  |
-| open | `infra_10_6_main_construction` | infra | proposition_10_6: main construction or reduction from English |  |
-| open | `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_closure`, `infra_10_7_coherence`, `infra_10_7_key_estimate`, `infra_10_7_main_construction`, `infra_10_7_setup`, `proposition_10_6` |
-| open | `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion |  |
-| open | `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams |  |
-| open | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
-| open | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
-| open | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_closure`, `infra_10_8_coherence`, `infra_10_8_key_estimate`, `infra_10_8_main_construction`, `infra_10_8_setup`, `proposition_10_7` |
-| open | `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion |  |
-| open | `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams |  |
-| open | `infra_10_8_key_estimate` | infra | lemma_10_8: key estimate / bound / isolation step |  |
-| open | `infra_10_8_main_construction` | infra | lemma_10_8: main construction or reduction from English |  |
-| open | `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions |  |
-| blocked | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `infra_10_9_closure`, `infra_10_9_coherence`, `infra_10_9_key_estimate`, `infra_10_9_main_construction`, `infra_10_9_setup`, `lemma_10_8` |
-| open | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
-| open | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
-| open | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
-| open | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |
-| open | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_10_assemble` | infra | corollary_10_10 assemble | `theorem_10_9` |
+| done | `infra_10_10_closure` | infra | corollary_10_10: closure / packaging into the stated conclusion |  |
+| done | `infra_10_10_coherence` | infra | corollary_10_10: coherence / arrows / diagrams |  |
+| done | `infra_10_10_key_estimate` | infra | corollary_10_10: key estimate / bound / isolation step |  |
+| done | `infra_10_10_main_construction` | infra | corollary_10_10: main construction or reduction from English |  |
+| done | `infra_10_10_setup` | infra | corollary_10_10: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_1_assemble` | infra | lemma_10_1 assemble | `theorem_9_8` |
+| done | `infra_10_1_closure` | infra | lemma_10_1: closure / packaging into the stated conclusion |  |
+| done | `infra_10_1_coherence` | infra | lemma_10_1: coherence / arrows / diagrams |  |
+| done | `infra_10_1_key_estimate` | infra | lemma_10_1: key estimate / bound / isolation step |  |
+| done | `infra_10_1_main_construction` | infra | lemma_10_1: main construction or reduction from English |  |
+| done | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `lemma_10_1` |
+| done | `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion |  |
+| done | `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams |  |
+| done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
+| done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
+| done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `proposition_10_2` |
+| done | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |
+| done | `infra_10_4_coherence` | infra | lemma_10_4: coherence / arrows / diagrams |  |
+| done | `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step |  |
+| done | `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English |  |
+| done | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `lemma_10_4` |
+| done | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
+| done | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
+| done | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
+| done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
+| done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `theorem_10_5` |
+| done | `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion |  |
+| done | `infra_10_6_coherence` | infra | proposition_10_6: coherence / arrows / diagrams |  |
+| done | `infra_10_6_key_estimate` | infra | proposition_10_6: key estimate / bound / isolation step |  |
+| done | `infra_10_6_main_construction` | infra | proposition_10_6: main construction or reduction from English |  |
+| done | `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `proposition_10_6` |
+| done | `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion |  |
+| done | `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams |  |
+| done | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
+| done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
+| done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `proposition_10_7` |
+| done | `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion |  |
+| done | `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams |  |
+| done | `infra_10_8_key_estimate` | infra | lemma_10_8: key estimate / bound / isolation step |  |
+| done | `infra_10_8_main_construction` | infra | lemma_10_8: main construction or reduction from English |  |
+| done | `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions |  |
+| blocked | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `lemma_10_8` |
+| done | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
+| done | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
+| done | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
+| done | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |
+| done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
 | blocked | `lemma_10_1` | goal | Lem 10.1 | `infra_10_1_assemble` |
 | blocked | `lemma_10_4` | goal | Lem 10.4 | `infra_10_4_assemble` |
@@ -1611,48 +1610,48 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `claim_11_11` | goal | Clm 11.11 | `infra_11_11_assemble` |
 | blocked | `claim_11_12` | goal | Clm 11.12 | `infra_11_12_assemble` |
 | blocked | `claim_11_13` | goal | Clm 11.13 | `infra_11_13_assemble` |
-| blocked | `infra_11_10_assemble` | infra | claim_11_10 assemble | `infra_11_10_closure`, `infra_11_10_coherence`, `infra_11_10_key_estimate`, `infra_11_10_main_construction`, `infra_11_10_setup`, `proposition_11_7` |
-| open | `infra_11_10_closure` | infra | claim_11_10: closure / packaging into the stated conclusion |  |
-| open | `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams |  |
-| open | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
-| open | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
-| open | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
-| blocked | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_closure`, `infra_11_11_coherence`, `infra_11_11_key_estimate`, `infra_11_11_main_construction`, `infra_11_11_setup` |
-| open | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
-| open | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
-| open | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
-| open | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
-| open | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
-| blocked | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_closure`, `infra_11_12_coherence`, `infra_11_12_key_estimate`, `infra_11_12_main_construction`, `infra_11_12_setup` |
-| open | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
-| open | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
-| open | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
-| open | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
-| open | `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions |  |
-| blocked | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12`, `infra_11_13_closure`, `infra_11_13_coherence`, `infra_11_13_key_estimate`, `infra_11_13_main_construction`, `infra_11_13_setup` |
-| open | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
-| open | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
-| open | `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step |  |
-| open | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
-| open | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
-| blocked | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `infra_11_6_closure`, `infra_11_6_coherence`, `infra_11_6_key_estimate`, `infra_11_6_main_construction`, `infra_11_6_setup`, `theorem_10_5` |
-| open | `infra_11_6_closure` | infra | proposition_11_6: closure / packaging into the stated conclusion |  |
-| open | `infra_11_6_coherence` | infra | proposition_11_6: coherence / arrows / diagrams |  |
-| open | `infra_11_6_key_estimate` | infra | proposition_11_6: key estimate / bound / isolation step |  |
-| open | `infra_11_6_main_construction` | infra | proposition_11_6: main construction or reduction from English |  |
-| open | `infra_11_6_setup` | infra | proposition_11_6: setup / hypotheses / standing conventions |  |
-| blocked | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `infra_11_7_closure`, `infra_11_7_coherence`, `infra_11_7_key_estimate`, `infra_11_7_main_construction`, `infra_11_7_setup`, `proposition_11_6` |
-| open | `infra_11_7_closure` | infra | proposition_11_7: closure / packaging into the stated conclusion |  |
-| open | `infra_11_7_coherence` | infra | proposition_11_7: coherence / arrows / diagrams |  |
-| open | `infra_11_7_key_estimate` | infra | proposition_11_7: key estimate / bound / isolation step |  |
-| open | `infra_11_7_main_construction` | infra | proposition_11_7: main construction or reduction from English |  |
-| open | `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions |  |
-| blocked | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_closure`, `infra_11_9_coherence`, `infra_11_9_key_estimate`, `infra_11_9_main_construction`, `infra_11_9_setup` |
-| open | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
-| open | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
-| open | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
-| open | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |
-| open | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
+| blocked | `infra_11_10_assemble` | infra | claim_11_10 assemble | `proposition_11_7` |
+| done | `infra_11_10_closure` | infra | claim_11_10: closure / packaging into the stated conclusion |  |
+| done | `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams |  |
+| done | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
+| done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
+| done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
+| blocked | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10` |
+| done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
+| done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
+| done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
+| done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
+| done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
+| blocked | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11` |
+| done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
+| done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
+| done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
+| done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
+| done | `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions |  |
+| blocked | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12` |
+| done | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
+| done | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
+| done | `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step |  |
+| done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
+| done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
+| blocked | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `theorem_10_5` |
+| done | `infra_11_6_closure` | infra | proposition_11_6: closure / packaging into the stated conclusion |  |
+| done | `infra_11_6_coherence` | infra | proposition_11_6: coherence / arrows / diagrams |  |
+| done | `infra_11_6_key_estimate` | infra | proposition_11_6: key estimate / bound / isolation step |  |
+| done | `infra_11_6_main_construction` | infra | proposition_11_6: main construction or reduction from English |  |
+| done | `infra_11_6_setup` | infra | proposition_11_6: setup / hypotheses / standing conventions |  |
+| blocked | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `proposition_11_6` |
+| done | `infra_11_7_closure` | infra | proposition_11_7: closure / packaging into the stated conclusion |  |
+| done | `infra_11_7_coherence` | infra | proposition_11_7: coherence / arrows / diagrams |  |
+| done | `infra_11_7_key_estimate` | infra | proposition_11_7: key estimate / bound / isolation step |  |
+| done | `infra_11_7_main_construction` | infra | proposition_11_7: main construction or reduction from English |  |
+| done | `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions |  |
+| blocked | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13` |
+| done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
+| done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
+| done | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
+| done | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |
+| done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |
@@ -1665,30 +1664,30 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| blocked | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `infra_12_2_closure`, `infra_12_2_coherence`, `infra_12_2_key_estimate`, `infra_12_2_main_construction`, `infra_12_2_setup`, `theorem_11_9` |
-| open | `infra_12_2_closure` | infra | theorem_12_2: closure / packaging into the stated conclusion |  |
-| open | `infra_12_2_coherence` | infra | theorem_12_2: coherence / arrows / diagrams |  |
-| open | `infra_12_2_key_estimate` | infra | theorem_12_2: key estimate / bound / isolation step |  |
-| open | `infra_12_2_main_construction` | infra | theorem_12_2: main construction or reduction from English |  |
-| open | `infra_12_2_setup` | infra | theorem_12_2: setup / hypotheses / standing conventions |  |
-| blocked | `infra_12_3_assemble` | infra | lemma_12_3 assemble | `infra_12_3_closure`, `infra_12_3_coherence`, `infra_12_3_key_estimate`, `infra_12_3_main_construction`, `infra_12_3_setup`, `theorem_12_2` |
-| open | `infra_12_3_closure` | infra | lemma_12_3: closure / packaging into the stated conclusion |  |
-| open | `infra_12_3_coherence` | infra | lemma_12_3: coherence / arrows / diagrams |  |
-| open | `infra_12_3_key_estimate` | infra | lemma_12_3: key estimate / bound / isolation step |  |
-| open | `infra_12_3_main_construction` | infra | lemma_12_3: main construction or reduction from English |  |
-| open | `infra_12_3_setup` | infra | lemma_12_3: setup / hypotheses / standing conventions |  |
-| blocked | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `infra_12_5_closure`, `infra_12_5_coherence`, `infra_12_5_key_estimate`, `infra_12_5_main_construction`, `infra_12_5_setup`, `lemma_12_3` |
-| open | `infra_12_5_closure` | infra | lemma_12_5: closure / packaging into the stated conclusion |  |
-| open | `infra_12_5_coherence` | infra | lemma_12_5: coherence / arrows / diagrams |  |
-| open | `infra_12_5_key_estimate` | infra | lemma_12_5: key estimate / bound / isolation step |  |
-| open | `infra_12_5_main_construction` | infra | lemma_12_5: main construction or reduction from English |  |
-| open | `infra_12_5_setup` | infra | lemma_12_5: setup / hypotheses / standing conventions |  |
-| blocked | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_closure`, `infra_12_6_coherence`, `infra_12_6_key_estimate`, `infra_12_6_main_construction`, `infra_12_6_setup`, `lemma_12_5` |
-| open | `infra_12_6_closure` | infra | lemma_12_6: closure / packaging into the stated conclusion |  |
-| open | `infra_12_6_coherence` | infra | lemma_12_6: coherence / arrows / diagrams |  |
-| open | `infra_12_6_key_estimate` | infra | lemma_12_6: key estimate / bound / isolation step |  |
-| open | `infra_12_6_main_construction` | infra | lemma_12_6: main construction or reduction from English |  |
-| open | `infra_12_6_setup` | infra | lemma_12_6: setup / hypotheses / standing conventions |  |
+| blocked | `infra_12_2_assemble` | infra | theorem_12_2 assemble | `theorem_11_9` |
+| done | `infra_12_2_closure` | infra | theorem_12_2: closure / packaging into the stated conclusion |  |
+| done | `infra_12_2_coherence` | infra | theorem_12_2: coherence / arrows / diagrams |  |
+| done | `infra_12_2_key_estimate` | infra | theorem_12_2: key estimate / bound / isolation step |  |
+| done | `infra_12_2_main_construction` | infra | theorem_12_2: main construction or reduction from English |  |
+| done | `infra_12_2_setup` | infra | theorem_12_2: setup / hypotheses / standing conventions |  |
+| blocked | `infra_12_3_assemble` | infra | lemma_12_3 assemble | `theorem_12_2` |
+| done | `infra_12_3_closure` | infra | lemma_12_3: closure / packaging into the stated conclusion |  |
+| done | `infra_12_3_coherence` | infra | lemma_12_3: coherence / arrows / diagrams |  |
+| done | `infra_12_3_key_estimate` | infra | lemma_12_3: key estimate / bound / isolation step |  |
+| done | `infra_12_3_main_construction` | infra | lemma_12_3: main construction or reduction from English |  |
+| done | `infra_12_3_setup` | infra | lemma_12_3: setup / hypotheses / standing conventions |  |
+| blocked | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `lemma_12_3` |
+| done | `infra_12_5_closure` | infra | lemma_12_5: closure / packaging into the stated conclusion |  |
+| done | `infra_12_5_coherence` | infra | lemma_12_5: coherence / arrows / diagrams |  |
+| done | `infra_12_5_key_estimate` | infra | lemma_12_5: key estimate / bound / isolation step |  |
+| done | `infra_12_5_main_construction` | infra | lemma_12_5: main construction or reduction from English |  |
+| done | `infra_12_5_setup` | infra | lemma_12_5: setup / hypotheses / standing conventions |  |
+| blocked | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `lemma_12_5` |
+| done | `infra_12_6_closure` | infra | lemma_12_6: closure / packaging into the stated conclusion |  |
+| done | `infra_12_6_coherence` | infra | lemma_12_6: coherence / arrows / diagrams |  |
+| done | `infra_12_6_key_estimate` | infra | lemma_12_6: key estimate / bound / isolation step |  |
+| done | `infra_12_6_main_construction` | infra | lemma_12_6: main construction or reduction from English |  |
+| done | `infra_12_6_setup` | infra | lemma_12_6: setup / hypotheses / standing conventions |  |
 | blocked | `lemma_12_3` | goal | Lem 12.3 | `infra_12_3_assemble` |
 | blocked | `lemma_12_5` | goal | Lem 12.5 | `infra_12_5_assemble` |
 | blocked | `lemma_12_6` | goal | Lem 12.6 | `infra_12_6_assemble` |
@@ -1709,30 +1708,30 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | blocked | `corollary_14_4` | goal | Cor 14.4 | `infra_14_4_assemble` |
-| blocked | `infra_14_2_assemble` | infra | lemma_14_2 assemble | `infra_14_2_closure`, `infra_14_2_coherence`, `infra_14_2_key_estimate`, `infra_14_2_main_construction`, `infra_14_2_setup`, `lemma_12_6` |
-| open | `infra_14_2_closure` | infra | lemma_14_2: closure / packaging into the stated conclusion |  |
-| open | `infra_14_2_coherence` | infra | lemma_14_2: coherence / arrows / diagrams |  |
-| open | `infra_14_2_key_estimate` | infra | lemma_14_2: key estimate / bound / isolation step |  |
-| open | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
-| open | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
-| blocked | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_closure`, `infra_14_3_coherence`, `infra_14_3_key_estimate`, `infra_14_3_main_construction`, `infra_14_3_setup`, `lemma_14_2` |
-| open | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |
-| open | `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams |  |
-| open | `infra_14_3_key_estimate` | infra | theorem_14_3: key estimate / bound / isolation step |  |
-| open | `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English |  |
-| open | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
-| blocked | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_closure`, `infra_14_4_coherence`, `infra_14_4_key_estimate`, `infra_14_4_main_construction`, `infra_14_4_setup`, `theorem_14_3` |
-| open | `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion |  |
-| open | `infra_14_4_coherence` | infra | corollary_14_4: coherence / arrows / diagrams |  |
-| open | `infra_14_4_key_estimate` | infra | corollary_14_4: key estimate / bound / isolation step |  |
-| open | `infra_14_4_main_construction` | infra | corollary_14_4: main construction or reduction from English |  |
-| open | `infra_14_4_setup` | infra | corollary_14_4: setup / hypotheses / standing conventions |  |
-| blocked | `infra_14_5_assemble` | infra | theorem_14_5 assemble | `corollary_14_4`, `infra_14_5_closure`, `infra_14_5_coherence`, `infra_14_5_key_estimate`, `infra_14_5_main_construction`, `infra_14_5_setup` |
-| open | `infra_14_5_closure` | infra | theorem_14_5: closure / packaging into the stated conclusion |  |
-| open | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |
-| open | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
-| open | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
-| open | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |
+| blocked | `infra_14_2_assemble` | infra | lemma_14_2 assemble | `lemma_12_6` |
+| done | `infra_14_2_closure` | infra | lemma_14_2: closure / packaging into the stated conclusion |  |
+| done | `infra_14_2_coherence` | infra | lemma_14_2: coherence / arrows / diagrams |  |
+| done | `infra_14_2_key_estimate` | infra | lemma_14_2: key estimate / bound / isolation step |  |
+| done | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
+| done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
+| blocked | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `lemma_14_2` |
+| done | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |
+| done | `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams |  |
+| done | `infra_14_3_key_estimate` | infra | theorem_14_3: key estimate / bound / isolation step |  |
+| done | `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English |  |
+| done | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
+| blocked | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `theorem_14_3` |
+| done | `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion |  |
+| done | `infra_14_4_coherence` | infra | corollary_14_4: coherence / arrows / diagrams |  |
+| done | `infra_14_4_key_estimate` | infra | corollary_14_4: key estimate / bound / isolation step |  |
+| done | `infra_14_4_main_construction` | infra | corollary_14_4: main construction or reduction from English |  |
+| done | `infra_14_4_setup` | infra | corollary_14_4: setup / hypotheses / standing conventions |  |
+| blocked | `infra_14_5_assemble` | infra | theorem_14_5 assemble | `corollary_14_4` |
+| done | `infra_14_5_closure` | infra | theorem_14_5: closure / packaging into the stated conclusion |  |
+| done | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |
+| done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
+| done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
+| done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |
 | blocked | `lemma_14_2` | goal | Lem 14.2 | `infra_14_2_assemble` |
 | blocked | `theorem_14_3` | goal | Thm 14.3 | `infra_14_3_assemble` |
 | blocked | `theorem_14_5` | goal | Thm 14.5 | `infra_14_5_assemble` |

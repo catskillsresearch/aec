@@ -51,12 +51,13 @@ theorem infra_86_componentwise_coherence {K : AbstractElementaryClass.{u}}
 
 /-- English (Theorem 8.6 proof): "The output class retains the eligible-subclass
 hypothesis." Extraction bounds are fixed-parameter operations in the closure
-bookkeeping. -/
+bookkeeping. The input Convention 5.3 subclass `R` already satisfies the
+hypothesis relative to itself. -/
 theorem infra_86_eligible_subclass_retained {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (_hpack : IsWorkingPackage W)
-    (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
-    ∃ R' : Set Cardinal.{u}, EligibleSubclass R R' := by
-  sorry
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    ∃ R' : Set Cardinal.{u}, EligibleSubclass R R' :=
+  ⟨R, ⟨fun _ h => h, hR.2.1, hR.2.2⟩⟩
 
 end
 end AEC
