@@ -35,7 +35,7 @@ private theorem isoBetween (A B : W.Object μ hμ) : ∃ f : Arr A B, W.IsStruct
 
 /-- A factor through an arrow image is a scheme arrow, by coherence at the vertices and
 then coherence of the scheme. -/
-private theorem factorImage {ρ : Cardinal.{u}} {hρ : ρ ∈ W.eligible}
+theorem factorImage {ρ : Cardinal.{u}} {hρ : ρ ∈ W.eligible}
     {X Y : W.Object μ hμ} {H : W.Object ρ hρ} (f : Arr X H) (i : Arr Y H)
     (hf : W.permitted X H f) (hi : W.permitted Y H i)
     (hr : ∀ a, ∃ b, f.mapOcc a = i.mapOcc b) :
@@ -59,7 +59,8 @@ private theorem factorImage {ρ : Cardinal.{u}} {hρ : ρ ∈ W.eligible}
   have hc v : (i.onVertex v).comp (j.onVertex v) = f.onVertex v := factorEmbedding_comp _ _ _
   exact ⟨j, W.coherent j f i hf hi hc, SystemArrow.ext hc⟩
 
-private theorem cardOcc (X : W.Object μ hμ) : #(Occurrence K S (W.asSystem hμ X)) ≤ μ := by
+/-- The total occurrence set of an object is no larger than its level (the shape is finite). -/
+theorem cardOcc (X : W.Object μ hμ) : #(Occurrence K S (W.asSystem hμ X)) ≤ μ := by
   have := S.vertexFinite
   have hinf := W.eligible_infinite _ hμ
   change #(Σ v, ((W.asSystem hμ X).obj v).carrier) ≤ μ

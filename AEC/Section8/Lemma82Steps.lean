@@ -2,6 +2,8 @@ module
 
 public import AEC.Section8.MarkedPair
 public import AEC.Section8.ReflectSingle
+public import AEC.Section8.Lemma82PointedGeneral
+public import AEC.Section8.MarkedPairExistsGeneral
 public import AEC.Section5.Results
 
 /-!
@@ -45,7 +47,10 @@ theorem infra_82_exists_general {K : AbstractElementaryClass.{u}} {S : SystemSha
 /-- English (Lemma 8.2 proof): "The pointed existence and uniqueness assertions
 follow from Proposition 7.5: its back-and-forth form retains prescribed bounded
 tuples with the same type together with the mark. Necessity of the displayed type
-condition follows from invariance." General-`W` port of `infra_82_pointed_single`. -/
+condition follows from invariance." General-`W` port of `infra_82_pointed_single`.
+Necessity (`→`) is `infra_82_pointed_necessity` (proved, scheme-general). Sufficiency
+(`←`) still needs Prop 7.5 / `infra_75_iso` for arbitrary `W` (Path A packaging of
+`general_proposition_7_5` requires `W = C.P.scheme`). -/
 theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -64,7 +69,11 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
                 t' i = N.incl.mapOcc (e.mapOcc x)) ∧
               SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
                 (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))) := by
-  sorry
+  refine ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, fun M N e _ _ _ he σ _ t t' _ => ?_⟩
+  refine ⟨?_, ?_⟩
+  · rintro ⟨arr, hX, hσ, -, hmap⟩
+    exact infra_82_pointed_necessity M N e he σ t t' arr hX hσ hmap
+  · sorry
 
 /-- English (Lemma 8.2 proof): "An isomorphism of the two bases matching these lists
 exists by bounded diagram homogeneity in C. ... The first part of the Lemma gives
