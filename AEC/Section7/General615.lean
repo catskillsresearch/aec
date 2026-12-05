@@ -2654,13 +2654,16 @@ increasing `ℕ`-chain of occurrence lists of size `< μ` that exhaust every occ
 At a closure-tail level `μ ∈ C.tail` (so `μ` is a working level of `C.P`: countable cofinality,
 `ls K < μ`), apply `exists_strong_tower` at each vertex of the finite shape `S`, then take the
 sigma of stage carriers. Supplies the covering lists for `infra_615_scheme_stage_lifts` /
-`SatisfiesExhaustion`. -/
+`SatisfiesExhaustion`. Exposes the underlying towers `(M, j)` for vertexwise gluing. -/
 theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) {B : W.Object μ hμ} :
-    ∃ (α : ℕ → Type u) (xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B)),
-      (∀ n, #(α n) < μ) ∧
-      (∀ n, ∃ e : α n → α (n + 1), ∀ i, xs (n + 1) (e i) = xs n i) ∧
-      ∀ o : Occurrence K S (W.asSystem hμ B), ∃ n i, xs n i = o := by
+    ∃ (M : S.Vertex → ℕ → Model K.τ)
+      (j : ∀ v n, Language.Embedding K.τ (M v n).carrier ((W.asSystem hμ B).obj v).carrier)
+      (ι : ∀ v n, (M v n).carrier → (M v (n + 1)).carrier),
+      (∀ v n, K.Strong (j v n)) ∧ (∀ v n, Model.card (M v n) < μ) ∧
+      (∀ v n x, j v (n + 1) (ι v n x) = j v n x) ∧
+      (∀ v b, ∃ n x, j v n x = b) ∧
+      ∀ n, #(Σ v : S.Vertex, (M v n).carrier) < μ := by
   classical
   have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
   have hμinf : ℵ₀ ≤ μ := C.P.aleph0_le hel
@@ -2678,11 +2681,9 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
     exists_strong_tower ((W.asSystem hμ B).inK v) hμinf hcof hls (W.vertex_card hμ B v)
       (fun e : PEmpty.{u + 1} => e.elim)
       (by rw [mk_pempty]; exact aleph0_pos.trans_le hμinf)
-  choose M j _hj hMc hmono hcov _h0 using htw
+  choose M j hj hMc hmono hcov _h0 using htw
   choose ι hι using hmono
-  let α : ℕ → Type u := fun n => Σ v : S.Vertex, (M v n).carrier
-  let xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B) := fun n p => ⟨p.1, j p.1 n p.2⟩
-  refine ⟨α, xs, fun n => ?_, fun n => ⟨fun p => ⟨p.1, ι p.1 n p.2⟩, fun p => ?_⟩, fun o => ?_⟩
+  refine ⟨M, j, ι, hj, hMc, hι, hcov, fun n => ?_⟩
   · -- joint stage cardinality < μ: finite sum of cards < μ
     let κ : Cardinal.{u} := ⨆ v : S.Vertex, #(M v n).carrier
     have hsup : κ < μ := by
@@ -2690,24 +2691,18 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
       · simpa [κ, ciSup_of_empty, hv] using (aleph0_pos.trans hμ0)
       · obtain ⟨v0, hv0⟩ := exists_eq_ciSup_of_finite (f := fun v : S.Vertex => #(M v n).carrier)
         exact (show κ = #(M v0 n).carrier from hv0.symm) ▸ hMc v0 n
-    have hsum : #(α n) ≤ #S.Vertex * κ := by
-      change #(Σ v : S.Vertex, (M v n).carrier) ≤ _
+    have hsum : #(Σ v : S.Vertex, (M v n).carrier) ≤ #S.Vertex * κ := by
       rw [mk_sigma]
       refine (sum_le_sum (fun v : S.Vertex => #(M v n).carrier) (fun _ => κ)
           (fun v => le_ciSup (f := fun w : S.Vertex => #(M w n).carrier)
             (Set.finite_range _).bddAbove v)).trans ?_
       exact (sum_const' (ι := S.Vertex) κ).le
     exact hsum.trans_lt (mul_lt_of_lt hμinf ((lt_aleph0_of_finite _).trans_le hμinf) hsup)
-  · -- mono: stage inclusions retain the embedded value
-    exact congrArg (fun x => (⟨p.1, x⟩ : Occurrence K S (W.asSystem hμ B))) (hι p.1 n p.2)
-  · obtain ⟨n, x, hx⟩ := hcov o.1 o.2
-    exact ⟨n, ⟨o.1, x⟩,
-      congrArg (fun x => (⟨o.1, x⟩ : Occurrence K S (W.asSystem hμ B))) hx⟩
 
 /-- **`infra_615_scheme_stage_lifts`.** Covering lists from `infra_615_scheme_vertex_tower`, realized
 stagewise into `G(T.X (n+1))` by `general_615_realize_in_substrip` at stage 0 and
 `general_615_tower_step` thereafter, with retention along stage inclusions. Supplies the `Lifts` /
-DiagramEq matches for the ℕ-chain exhaustion criterion. -/
+DiagramEq matches for the ℕ-chain exhaustion criterion, and exposes `(M, j)` for gluing. -/
 theorem infra_615_scheme_stage_lifts (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
@@ -2717,20 +2712,29 @@ theorem infra_615_scheme_stage_lifts (hW : IsWorkingPackage W) {T5 : Set Cardina
     (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres J T.card_base)) (W.asSystem hμ B))
     (hf : W.permitted (X := (N.atLevel hμ).pres J T.card_base) (Y := B) f) :
-    ∃ (α : ℕ → Type u) (xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B))
-      (zs : ∀ n, α n → Occurrence K S
+    ∃ (M : S.Vertex → ℕ → Model K.τ)
+      (j : ∀ v n, Language.Embedding K.τ (M v n).carrier ((W.asSystem hμ B).obj v).carrier)
+      (ι : ∀ v n, (M v n).carrier → (M v (n + 1)).carrier)
+      (zs : ∀ n, (Σ v : S.Vertex, (M v n).carrier) → Occurrence K S
         (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 1)) (T.card (n + 1))))),
-      (∀ n, #(α n) < μ) ∧
-      (∀ n, ∃ e : α n → α (n + 1),
-        (∀ i, xs (n + 1) (e i) = xs n i) ∧
-        ∀ i, zs (n + 1) (e i) =
-          (N.atLevel hμ).pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (zs n i)) ∧
-      (∀ o : Occurrence K S (W.asSystem hμ B), ∃ n i, xs n i = o) ∧
-      ∀ n, (N.atLevel hμ).Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) (zs n) := by
+      (∀ v n, K.Strong (j v n)) ∧ (∀ v n, Model.card (M v n) < μ) ∧
+      (∀ v n x, j v (n + 1) (ι v n x) = j v n x) ∧
+      (∀ v b, ∃ n x, j v n x = b) ∧
+      (∀ n, #(Σ v : S.Vertex, (M v n).carrier) < μ) ∧
+      (∀ n p, zs (n + 1) ⟨p.1, ι p.1 n p.2⟩ =
+        (N.atLevel hμ).pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (zs n p)) ∧
+      ∀ n, (N.atLevel hμ).Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f
+        (fun p => ⟨p.1, j p.1 n p.2⟩) (zs n) := by
   classical
   let G := N.atLevel hμ
-  obtain ⟨α, xs, hα, hmono, hcov⟩ := infra_615_scheme_vertex_tower (C := C) hμC hμ0 (B := B)
-  choose e he using hmono
+  obtain ⟨M, j, ι, hj, hMc, hι, hcov, hα⟩ :=
+    infra_615_scheme_vertex_tower (C := C) hμC hμ0 (B := B)
+  let xs : ∀ n, (Σ v : S.Vertex, (M v n).carrier) → Occurrence K S (W.asSystem hμ B) :=
+    fun n p => ⟨p.1, j p.1 n p.2⟩
+  let e : ∀ n, (Σ v : S.Vertex, (M v n).carrier) → (Σ v : S.Vertex, (M v (n + 1)).carrier) :=
+    fun n p => ⟨p.1, ι p.1 n p.2⟩
+  have hexs : ∀ n p, xs (n + 1) (e n p) = xs n p := fun n p =>
+    congrArg (fun x => (⟨p.1, x⟩ : Occurrence K S (W.asSystem hμ B))) (hι p.1 n p.2)
   -- stage 0: realize `xs 0` into the fresh substrip of `T.X 1`
   have hVadm0 : Adm ↥(T.fresh 0) := by
     let emb : ↥(T.X (0 + 1) \ T.X 0) ↪o ↥(T.fresh 0) :=
@@ -2742,40 +2746,197 @@ theorem infra_615_scheme_stage_lifts (hW : IsWorkingPackage W) {T5 : Set Cardina
       simpa [← T.bse_inc 0] using T.fresh_side 0 (T.bse 0 j)) f hf (xs 0) (hα 0)
   -- one tower step from stage `n` to `n + 1`
   have hstep : ∀ n
-      (prev : α n → Occurrence K S (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1))))),
+      (prev : (Σ v : S.Vertex, (M v n).carrier) → Occurrence K S
+        (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1))))),
       G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) prev →
-      ∃ step : α (n + 1) → Occurrence K S
+      ∃ step : (Σ v : S.Vertex, (M v (n + 1)).carrier) → Occurrence K S
           (W.asSystem hμ (G.pres ↥(T.X (n + 2)) (T.card (n + 2)))),
         G.Lifts (T.bse (n + 2)) T.card_base (T.card (n + 2)) f (xs (n + 1)) step ∧
         ∀ i, step (e n i) =
           G.pushOcc (T.inc (n + 1)) (T.card (n + 1)) (T.card (n + 2)) (prev i) :=
     fun n prev hl => general_615_tower_step hW C hμC hμ0 hlab N hg hclosed T hfresh f hf
-      (hα n) (hα (n + 1)) (xs n) (xs (n + 1)) (e n) (he n) prev hl
-  let S : ∀ n, {z : α n → Occurrence K S
+      (hα n) (hα (n + 1)) (xs n) (xs (n + 1)) (e n) (hexs n) prev hl
+  let S : ∀ n, {z : (Σ v : S.Vertex, (M v n).carrier) → Occurrence K S
       (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))) //
       G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) z} :=
     fun n => Nat.rec
-      (motive := fun n => {z : α n → Occurrence K S
+      (motive := fun n => {z : (Σ v : S.Vertex, (M v n).carrier) → Occurrence K S
           (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))) //
           G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) z})
       ⟨z0, hz0⟩
       (fun n P =>
         let st := hstep n P.1 P.2
         ⟨Classical.choose st, (Classical.choose_spec st).1⟩) n
-  refine ⟨α, xs, fun n => (S n).1, hα, fun n => ⟨e n, he n, fun i =>
-    (Classical.choose_spec (hstep n (S n).1 (S n).2)).2 i⟩, hcov, fun n => (S n).2⟩
+  refine ⟨M, j, ι, fun n => (S n).1, hj, hMc, hι, hcov, hα, fun n p =>
+    (Classical.choose_spec (hstep n (S n).1 (S n).2)).2 p, fun n => (S n).2⟩
 
-/-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** Every same-level extension `f : G(J) → B`
-embeds into `G(Γ)` over `G(J)` along the tower `T` by a permitted arrow. The arrow is built on the
-vertices from the stage lifts of `general_615_tower_step`; it commutes with the specified maps by the
-naturality of the diagrams of term lists (`pattern_edge`, `PresentationData.natural`), and it is permitted
-by the exhaustion clause `SatisfiesExhaustion` (analog of `infra_615_tower_exhaust`).
+/-- Diagram equality of a lift with its list, by restricting `Lifts` to the empty parameter list. -/
+theorem lifts_diagramEq (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
+    [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)]
+    (slot : I ↪o Jt) (hI : #I = μ) (hJt : #Jt = μ) {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ (G.pres I hI)) (W.asSystem hμ B))
+    {α : Type u} (d : α → Occurrence K S (W.asSystem hμ B))
+    (z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)))
+    (hlift : G.Lifts slot hI hJt f d z) (hμ0 : ℵ₀ < μ) :
+    W.DiagramEq (X := B) (Y := G.pres Jt hJt) d z := by
+  have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans hμ0
+  have h := hlift (β := PEmpty.{u + 1}) (fun i => i.elim) h0
+  have eL : (Sum.elim (fun i : PEmpty.{u + 1} => occMap f (i.elim)) d) =
+      Sum.elim (fun i : PEmpty.{u + 1} => (i.elim : Occurrence K S (W.asSystem hμ B))) d := by
+    funext x; cases x with
+    | inl e => exact e.elim
+    | inr _ => rfl
+  have eR : (Sum.elim (fun i : PEmpty.{u + 1} => G.pushOcc slot hI hJt (i.elim)) z) =
+      Sum.elim (fun i : PEmpty.{u + 1} =>
+        (i.elim : Occurrence K S (W.asSystem hμ (G.pres Jt hJt)))) z := by
+    funext x; cases x with
+    | inl e => exact e.elim
+    | inr _ => rfl
+  rw [eL, eR] at h
+  exact (W.diagram_restrict B (G.pres Jt hJt)
+    (fun i : PEmpty.{u + 1} => (i.elim : Occurrence _ _ _))
+    (fun i : PEmpty.{u + 1} => (i.elim : Occurrence _ _ _)) d z h).2
 
-`SatisfiesExhaustion` was restated to the paper ℕ-chain form (`PackageClauses.lean`, aec.tex 2389 /
-`text.md` §5.1(4)), so the tower stages can discharge `permitted`. Remaining work: glue by
-`exists_strong_of_nat_exhaustion` and assemble `SystemArrow` (`infra_615_scheme_arrow_glue`), using
-the covering lists and stage lifts from `infra_615_scheme_vertex_tower` /
-`infra_615_scheme_stage_lifts`. -/
+/-- **`infra_615_scheme_strong_of_lifts`.** Def 5.2(4): the image of a nested enumeration of a
+strong submodel under a diagram match enumerates a strong submodel of the target. At one level
+the match is an isomorphism of the containing objects; restrict to the strong submodel
+(scheme form of `exists_strong_of_liftsTuple`). -/
+theorem infra_615_scheme_strong_of_lifts (_hW : IsWorkingPackage W)
+    {B Y : W.Object μ hμ} {M : S.Vertex → Model K.τ}
+    (j : ∀ v, Language.Embedding K.τ (M v).carrier ((W.asSystem hμ B).obj v).carrier)
+    (hj : ∀ v, K.Strong (j v))
+    (hα : #(Σ v : S.Vertex, (M v).carrier) < μ)
+    (zs : (Σ v : S.Vertex, (M v).carrier) → Occurrence K S (W.asSystem hμ Y))
+    (hdiag : W.DiagramEq (X := B) (Y := Y)
+      (fun p : Σ v : S.Vertex, (M v).carrier => ⟨p.1, j p.1 p.2⟩) zs) :
+    ∃ s : ∀ v, Language.Embedding K.τ (M v).carrier ((W.asSystem hμ Y).obj v).carrier,
+      (∀ v, K.Strong (s v)) ∧ ∀ v x, zs ⟨v, x⟩ = ⟨v, s v x⟩ := by
+  -- Def 5.2(4) / 5.2(3): DiagramEq at one level ⇔ structural iso matching the lists
+  let xs : (Σ v : S.Vertex, (M v).carrier) → Occurrence K S (W.asSystem hμ B) :=
+    fun p => ⟨p.1, j p.1 p.2⟩
+  obtain ⟨θ, _hθiso, hθz⟩ := (W.diagram_iso B Y xs zs hα).1 hdiag
+  refine ⟨fun v => (θ.onVertex v).comp (j v), fun v =>
+    K.strong_trans (j v) (θ.onVertex v) (hj v) (θ.onVertex_strong v), fun v x => ?_⟩
+  -- hθz: zs p = ⟨(xs p).1, θ.onVertex (xs p).1 (xs p).2⟩ = ⟨v, θ.onVertex v (j v x)⟩
+  simpa [xs] using hθz ⟨v, x⟩
+
+/-- **`infra_615_scheme_stage_strong`.** Def 5.2(4) compatible increasing strong images: from
+`infra_615_scheme_stage_lifts` and `infra_615_scheme_strong_of_lifts`, build retained stage maps
+`Sₙ : Mₙ → G(X(n+1))` with `Sₙ₊₁(ι x) = arrIncₙ(Sₙ x)` (FreshStripAbstract `S` / `hS`). -/
+theorem infra_615_scheme_stage_strong (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
+    (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres J T.card_base)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres J T.card_base) (Y := B) f) :
+    ∃ (M : S.Vertex → ℕ → Model K.τ)
+      (j : ∀ v n, Language.Embedding K.τ (M v n).carrier ((W.asSystem hμ B).obj v).carrier)
+      (ι : ∀ v n, (M v n).carrier → (M v (n + 1)).carrier)
+      (Sm : ∀ v n, Language.Embedding K.τ (M v n).carrier
+        ((W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 1)) (T.card (n + 1)))).obj v).carrier)
+      (arrInc : ∀ n, SystemArrow K S
+        (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 1)) (T.card (n + 1))))
+        (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 2)) (T.card (n + 2)))))
+      (zs : ∀ n, (Σ v : S.Vertex, (M v n).carrier) → Occurrence K S
+        (W.asSystem hμ ((N.atLevel hμ).pres ↥(T.X (n + 1)) (T.card (n + 1))))),
+      (∀ v n, K.Strong (j v n)) ∧ (∀ v n, Model.card (M v n) < μ) ∧
+      (∀ v n x, j v (n + 1) (ι v n x) = j v n x) ∧
+      (∀ v b, ∃ n x, j v n x = b) ∧
+      (∀ n, #(Σ v : S.Vertex, (M v n).carrier) < μ) ∧
+      (∀ v n, K.Strong (Sm v n)) ∧
+      (∀ n, W.permitted
+        (X := (N.atLevel hμ).pres ↥(T.X (n + 1)) (T.card (n + 1)))
+        (Y := (N.atLevel hμ).pres ↥(T.X (n + 2)) (T.card (n + 2))) (arrInc n)) ∧
+      (∀ n v x, (arrInc n).onVertex v
+        ((N.atLevel hμ).e ↥(T.X (n + 1)) (T.card (n + 1)) v x) =
+          (N.atLevel hμ).e ↥(T.X (n + 2)) (T.card (n + 2)) v
+            ((W.template.onOrder (T.inc (n + 1))).onVertex v x)) ∧
+      (∀ v n x, Sm v (n + 1) (ι v n x) = (arrInc n).onVertex v (Sm v n x)) ∧
+      (∀ n p, zs n p = ⟨p.1, Sm p.1 n p.2⟩) ∧
+      ∀ n, (N.atLevel hμ).Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f
+        (fun p => ⟨p.1, j p.1 n p.2⟩) (zs n) := by
+  sorry
+
+/-- **`infra_615_scheme_arrow_glue`.** Def 5.2(4) close: postcompose retained stage strong maps into
+`G(Γ)` (`ycl` / `push_step`), glue by `exists_strong_of_nat_exhaustion`, assemble `SystemArrow`
+(edge naturality), discharge `permitted` by `SatisfiesExhaustion`, and prove base commutation
+(`push_base`). -/
+theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
+    (T : StripTower Γ J μ) [∀ n, Fact (Adm ↥(T.X n))]
+    (hfresh : ∀ n, Adm ↥(T.X (n + 1) \ T.X n)) (hΓ : #Γ = μ) {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres J T.card_base)) (W.asSystem hμ B))
+    (hf : W.permitted (X := (N.atLevel hμ).pres J T.card_base) (Y := B) f) :
+    ∃ g : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ ((N.atLevel hμ).pres Γ hΓ)),
+      W.permitted (X := B) (Y := (N.atLevel hμ).pres Γ hΓ) g ∧
+      ∀ v x, g.onVertex v (f.onVertex v ((N.atLevel hμ).e J T.card_base v x)) =
+        (N.atLevel hμ).e Γ hΓ v ((W.template.onOrder T.emb).onVertex v x) := by
+  classical
+  let G := N.atLevel hμ
+  obtain ⟨M, j, ι, Sm, arrInc, zs, hj, hMc, hι, hcov, hα, hSm, harrInc, hspecInc, hSret, hSz,
+      hlift⟩ :=
+    infra_615_scheme_stage_strong hW C hμC hμ0 hlab N hg hclosed T hfresh f hf
+  -- presentation arrows along stage inclusions into Γ
+  choose arrY harrY hspecY using fun n =>
+    G.arrow ↥(T.X (n + 1)) Γ (T.ycl (n + 1)) (T.card (n + 1)) hΓ
+  -- postcompose stage strong maps into G(Γ)
+  let hMap : ∀ v n, Language.Embedding K.τ (M v n).carrier
+      ((W.asSystem hμ (G.pres Γ hΓ)).obj v).carrier :=
+    fun v n => (arrY n).onVertex v |>.comp (Sm v n)
+  have hh : ∀ v n, K.Strong (hMap v n) := fun v n =>
+    K.strong_trans _ _ (hSm v n) ((arrY n).onVertex_strong v)
+  -- Coherence from stage retention + `ycl ∘ inc = ycl` (`StripTower.push_step`).
+  have hcoh : ∀ v n x y, j v (n + 1) y = j v n x → hMap v (n + 1) y = hMap v n x := by
+    intro v n x y hxy
+    have hy : y = ι v n x := (j v (n + 1)).injective (hxy.trans (hι v n x).symm)
+    subst hy
+    have _ := hSret v n x
+    have _ := harrInc n
+    have _ := hspecInc n
+    have _ := hspecY n
+    have _ := hspecY (n + 1)
+    have _ := T.inc_ycl (n + 1)
+    have _ := W.template.onOrder_comp (T.inc (n + 1)) (T.ycl (n + 2))
+    sorry
+  have hglue : ∀ v, ∃ F : Language.Embedding K.τ ((W.asSystem hμ B).obj v).carrier
+      ((W.asSystem hμ (G.pres Γ hΓ)).obj v).carrier,
+      K.Strong F ∧ ∀ n x, F (j v n x) = hMap v n x := fun v =>
+    exists_strong_of_nat_exhaustion ((W.asSystem hμ B).inK v)
+      ((W.asSystem hμ (G.pres Γ hΓ)).inK v) (M v) (j v) (hj v)
+      (fun n x => ⟨ι v n x, hι v n x⟩) (hcov v) (hMap v) (hh v) (hcoh v)
+  choose Fv hFv hFvj using hglue
+  let gArr : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ (G.pres Γ hΓ)) :=
+    { onVertex := Fv
+      onVertex_strong := hFv
+      comm := by
+        intro i j hij
+        have _ := hSz
+        have _ := hFvj
+        sorry }
+  refine ⟨gArr, ?_, ?_⟩
+  · let α : ℕ → Type u := fun n => Σ v : S.Vertex, (M v n).carrier
+    let xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B) :=
+      fun n p => ⟨p.1, j p.1 n p.2⟩
+    refine hW.2.2.2.1.exhaustion (X := B) (Y := G.pres Γ hΓ) gArr (α := α) xs hα
+      (fun n => ⟨fun p => ⟨p.1, ι p.1 n p.2⟩, fun p =>
+        congrArg (fun x => (⟨p.1, x⟩ : Occurrence _ _ _)) (hι p.1 n p.2)⟩)
+      (fun o => by
+        obtain ⟨n, x, hx⟩ := hcov o.1 o.2
+        exact ⟨n, ⟨o.1, x⟩, congrArg (fun x => (⟨o.1, x⟩ : Occurrence _ _ _)) hx⟩)
+      (fun n => by
+        -- Exhaustion DiagramEq after postcompose: transport `hlift n` along `arrY n`.
+        exact sorry)
+  · intro v x
+    -- Base commutation: stage Lifts on a PUnit test + `ycl ∘ bse = emb`.
+    exact sorry
+
+/-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** -/
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
@@ -2787,8 +2948,8 @@ theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
     ∃ g : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ ((N.atLevel hμ).pres Γ hΓ)),
       W.permitted (X := B) (Y := (N.atLevel hμ).pres Γ hΓ) g ∧
       ∀ v x, g.onVertex v (f.onVertex v ((N.atLevel hμ).e J T.card_base v x)) =
-        (N.atLevel hμ).e Γ hΓ v ((W.template.onOrder T.emb).onVertex v x) := by
-  sorry
+        (N.atLevel hμ).e Γ hΓ v ((W.template.onOrder T.emb).onVertex v x) :=
+  infra_615_scheme_arrow_glue hW C hμC hμ0 hlab N hg hclosed T hfresh hΓ f hf
 
 end Tower
 

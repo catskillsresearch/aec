@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-04T23:52:41Z  
-**`sorry` tokens in `AEC/`:** 61 · 13 open · 65 blocked · 939 done + 2 provisional · 0 retired · 1019 nodes.
+**Updated:** 2026-12-05T00:11:09Z  
+**`sorry` tokens in `AEC/`:** 65 · 13 open · 66 blocked · 940 done + 2 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_615_scheme_arrow_glue` | blocked | open |
-| `infra_615_scheme_stage_lifts` | open | done |
+| `infra_615_scheme_stage_strong` | blocked | open |
+| `infra_615_scheme_strong_of_lifts` | open | done |
 
 ## Open now
 
@@ -33,7 +33,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `fid_91_free_products` | fid | fid_91_free_products | `AEC/Section9/Results.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
-| `infra_615_scheme_arrow_glue` | infra | Scheme tower exhaust: glue stage maps to SystemArrow + permitted | `AEC/Section7/General615.lean` |  |
+| `infra_615_scheme_stage_strong` | infra | Scheme tower exhaust: retained strong stage maps into G(X n) | `AEC/Section7/General615.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -94,7 +94,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` |  |
 | done | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section7/General615.lean` |  |
 | done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
-| blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `infra_615_scheme_arrow_glue` |
+| blocked | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` | `infra_615_scheme_arrow_glue`, `infra_615_scheme_stage_strong` |
 | done | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` |  |
 | done | `general_64_frozen` | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `AEC/Section7/General615.lean` |  |
 | done | `general_64_frozen_local` | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple | `AEC/Section7/General615.lean` |  |
@@ -722,7 +722,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_615_shift_to_star` | goal | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size |  |
 | done | `general_615_shift_to_substrip` | goal | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) |  |
 | done | `general_615_supports` | goal | general 6.15: supporting positions of a bounded tuple of G(J) |  |
-| blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `infra_615_scheme_arrow_glue` |
+| blocked | `general_615_tower_exhaust` | goal | general 6.15 step 3: tower exhaustion with edge naturality | `infra_615_scheme_arrow_glue`, `infra_615_scheme_stage_strong` |
 | done | `general_615_tower_step` | goal | general 6.15 step 2: omega-tower step on bounded lists |  |
 | done | `general_64_frozen` | goal | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) |  |
 | done | `general_64_frozen_local` | goal | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple |  |
@@ -758,8 +758,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip |  |
 | done | `infra_615_order_amalgam` | infra | infra 6.15: amalgam of two orders over a common suborder, of bounded size |  |
 | done | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |
-| open | `infra_615_scheme_arrow_glue` | infra | Scheme tower exhaust: glue stage maps to SystemArrow + permitted |  |
+| blocked | `infra_615_scheme_arrow_glue` | infra | Scheme tower exhaust: union + SystemArrow + permitted + base | `infra_615_scheme_stage_strong` |
 | done | `infra_615_scheme_stage_lifts` | infra | Scheme tower exhaust: stage lifts of covering lists into G(X n) |  |
+| open | `infra_615_scheme_stage_strong` | infra | Scheme tower exhaust: retained strong stage maps into G(X n) |  |
+| done | `infra_615_scheme_strong_of_lifts` | infra | Scheme exists_strong_of_liftsTuple: strong images of stage enumerations |  |
 | done | `infra_615_scheme_vertex_tower` | infra | Scheme tower exhaust: vertexwise strong towers covering B |  |
 | done | `infra_615_stripTower_of_strip` | infra | 6.15 omega-tower of a fresh strip (StripTower) |  |
 | done | `infra_615_strip_enlargement` | infra | 6.15 standard enlargement J + (N x lvlOrder mu) with its extension embedding |  |

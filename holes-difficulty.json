@@ -2363,11 +2363,35 @@
    "sorryAxInAxioms": false
   }
  },
+ "infra_615_scheme_strong_of_lifts": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Scheme port of exists_strong_of_liftsTuple: DiagramEq/Lifts to strong Language.Embedding per vertex (common hull or diagram_iso+restrict).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
+ "infra_615_scheme_stage_strong": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Nat.rec of strong_of_lifts with pushOcc/inc retention matching FreshStrip hS.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": false
+  }
+ },
  "infra_615_scheme_arrow_glue": {
   "score": 70,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Multi-vertex glue + edge naturality; no single-scheme SystemArrow analog.",
+  "reason": "Postcompose + nat-exhaustion union + SystemArrow.comm + SatisfiesExhaustion + base; needs retained stage strong maps.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
