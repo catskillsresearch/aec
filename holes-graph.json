@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T00:27:00Z",
+ "updated": "2026-12-05T00:27:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 59,
- "doneCount": 946,
+ "doneCount": 947,
  "counts": {
-  "open": 12,
+  "open": 11,
   "blocked": 61,
   "provisional": 2,
-  "done": 946,
+  "done": 947,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 10,
+  "open": 9,
   "blocked": 9,
   "provisional": 0,
-  "done": 818,
+  "done": 819,
   "retired": 0
  },
  "legend": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_105_clause2",
+   "id": "fid_108_clause3",
    "from": "open",
    "to": "done"
   }
@@ -50,7 +50,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 3,
+   "T2": 2,
    "T3": 4,
    "T4": 3,
    "T5": 2
@@ -1607,15 +1607,15 @@
    "label": "fid_108_clause3",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY GAP (audit Nov 19): lemma_10_8: clause 3 (the prescription recurs at arbitrarily large single-model levels) is not stated.",
+   "detail": "FIDELITY (closed): lemma_10_8 now states Thm/Lem 10.8(3) — the named diagram recurs at arbitrarily large closed levels (size ≥ max(κ, lam)). Proof remains open.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_108_clause3",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -25463,7 +25463,6 @@
     "proposition_5_7"
    ],
    "blockers": [
-    "fid_108_clause3",
     "proposition_10_7",
     "proposition_5_7"
    ],

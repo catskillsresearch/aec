@@ -202,16 +202,18 @@ sufficiently closed pointed model `A` and a nonalgebraic singleton type `r` over
 `c ⊆ A` of length at most `β` can be named so that (1) the stabilized diagram of `c, m̄₀`
 together with a prescription defines a unique nonalgebraic singleton type `r^B` over every
 sufficiently closed pointed `B` with that named diagram; (2) the prescription at `A` is `r`, and
-the family is compatible along name-preserving arrows.
+the family is compatible along name-preserving arrows; (3) the prescription (named diagram)
+occurs at arbitrarily large closed levels.
 
 **Statement (restated, honest form, open):** `r` is given by a realization `a` outside `A` in a
 strong extension; the prescription `R` is a predicate on realizations over named pointed models;
 the named diagram is equality in a stable diagram `SD` (Proposition 4.2) of `c ⊕ m̄₀`; (1)
 existence and uniqueness (amalgamation identifying any two `R`-realizations) over every such `B`;
 (2) `R` holds of `a` at `A`, and restriction along a strong name-preserving arrow `B → B'` takes
-`R`-realizations over `B'` to `R`-realizations over `B` (free lifts restrict to the original).
-The former conclusion ignored `c` and `β` (`AEC.Audit.lemma_10_8_statement_defect`). Clause 3
-(the prescription recurs at arbitrarily large single-model levels) is not stated. -/
+`R`-realizations over `B'` to `R`-realizations over `B` (free lifts restrict to the original);
+(3) for every `κ` there is a pointed `B` of size `≥ max(κ, lam)` carrying the same named diagram
+(`fid_108_clause3`; `lam` is the closed-level threshold already in the statement). The former
+conclusion ignored `c` and `β` (`AEC.Audit.lemma_10_8_statement_defect`). -/
 theorem lemma_10_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
@@ -237,11 +239,17 @@ theorem lemma_10_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
                   (h2 : Language.Embedding K.τ N2.carrier N.carrier),
                   K.Mem N ∧ h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
-          ∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
+          (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
             (h : Language.Embedding K.τ B.M.carrier B'.M.carrier),
             K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
             ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
-              R B' N g b → R B N (g.comp h) b := by
+              R B' N g b → R B N (g.comp h) b) ∧
+          -- (3) named diagram recurs at arbitrarily large closed levels
+          ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
+            (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
+            κ ≤ Model.card B.M ∧
+            SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
+              (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
   sorry
 
 /-- **Theorem 10.9** (No proper pair with unchanged points at one level). There is a cardinal
