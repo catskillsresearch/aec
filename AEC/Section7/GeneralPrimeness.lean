@@ -280,7 +280,7 @@ theorem general_75_iso {W : WorkingScheme K oneVertexShape} (_hW : IsWorkingPack
 
 /-- **Leaf: clause 3** (same level ν = μ). English: product with `b` over `X` ⇒ `tp(x/Y)` free
 from `X`. Path-A packaging `W = C.P.scheme` at a level closed for `infra_75_wide P σ`; proved by
-`infra_75_product_free_level`. -/
+`infra_75_product_free_level` (Path-A `IsProductTied` / `IsTiedFree`). -/
 theorem general_75_product_free {W : WorkingScheme K oneVertexShape} (_hW : IsWorkingPackage W)
     (_hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
     {μ : Cardinal.{u}} {T5 : Set Cardinal.{u}} (_hT5 : EligibleSubclass W.eligible T5)
@@ -293,11 +293,14 @@ theorem general_75_product_free {W : WorkingScheme K oneVertexShape} (_hW : IsWo
       (C.P.scheme.asSystem hμ Y))
     (hincl : C.P.scheme.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
     (b : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y))
-    (hbσ : #bIdx ≤ σ) (hbμ : #bIdx < μ) (hAll : AllDominated incl hincl bIdx b) :
+    (hbσ : #bIdx ≤ σ) (_hbμ : #bIdx < μ) (hAll : AllDominated incl hincl bIdx b) :
     ∀ x : TupleOver K oneVertexShape C.P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
-      General.IsProductTied (x.restrict incl hincl) (General.infra_75_markOver incl hincl x b)
-        (General.infra_75_jointOver incl hincl x b) (Equiv.refl _) →
-      General.IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _) := by
-  sorry
+      IsProductTied (x.restrict incl hincl) (infra_75_markOver incl hincl x b)
+        (infra_75_jointOver incl hincl x b) (Equiv.refl _) →
+      IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _) := by
+  intro x hxν hxσ hprod
+  have hσw : σ ≤ infra_75_wide C.P σ := le_self_add
+  exact infra_75_product_free_level C.P σ hσ hμ (infra_76_rec_mono hσw hw.1)
+    ((Order.succ_le_succ hσw).trans hw.2) hw.1 hw.2 X Y incl hincl bIdx b hbσ hAll x hxν hxσ hprod
 
 end AEC

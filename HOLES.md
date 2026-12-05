@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T01:54:36Z  
-**`sorry` tokens in `AEC/`:** 53 · 5 open · 54 blocked · 967 done + 0 provisional · 0 retired · 1026 nodes.
+**Updated:** 2026-12-05T01:55:45Z  
+**`sorry` tokens in `AEC/`:** 51 · 4 open · 52 blocked · 970 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,15 +16,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `general_75_product_free` | open | done |
+| `general_lemma_7_6` | blocked | open |
+| `general_proposition_7_5` | blocked | done |
+| `infra_84_layout_chart` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
-| `general_75_product_free` | goal | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
-| `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
+| `general_lemma_7_6` | goal | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) | `AEC/Section8/Layout84Assembly.lean` |  |
 
@@ -99,7 +103,7 @@ _None._
 | done | `general_75_embed` | Prop 7.5 clause 1 embed (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_75_iso` | Prop 7.5 clause 2 iso (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_75_place` | Prop 7.5 place/saturation step (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
-| open | `general_75_product_free` | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
+| done | `general_75_product_free` | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
@@ -108,13 +112,13 @@ _None._
 | blocked | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
 | done | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
+| open | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_75_product_free` |
+| done | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6` |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
@@ -316,7 +320,7 @@ _None._
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_6`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
+| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_6`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -732,7 +736,7 @@ _None._
 | done | `general_75_embed` | goal | Prop 7.5 clause 1 embed (general ordinary scheme) |  |
 | done | `general_75_iso` | goal | Prop 7.5 clause 2 iso (general ordinary scheme) |  |
 | done | `general_75_place` | goal | Prop 7.5 place/saturation step (general ordinary scheme) |  |
-| open | `general_75_product_free` | goal | Prop 7.5 clause 3 product freeness (general ordinary scheme) |  |
+| done | `general_75_product_free` | goal | Prop 7.5 clause 3 product freeness (general ordinary scheme) |  |
 | done | `general_corollary_6_16` | goal | general Cor 6.16 |  |
 | done | `general_lemma_6_17` | goal | general Lemma 6.17 |  |
 | done | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
@@ -741,13 +745,13 @@ _None._
 | blocked | `general_lemma_7_11` | goal | general Lemma 7.11 | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11` |
 | done | `general_lemma_7_2` | goal | general Lemma 7.2 |  |
-| blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
+| open | `general_lemma_7_6` | goal | general Lemma 7.6 |  |
 | done | `general_levelClosure` | goal | general level closure |  |
 | done | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
 | done | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) |  |
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
 | done | `general_proposition_7_3` | goal | general Prop 7.3 |  |
-| blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_75_product_free` |
+| done | `general_proposition_7_5` | goal | general Prop 7.5 |  |
 | blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6` |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
 | done | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |
@@ -1195,14 +1199,14 @@ _None._
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
-| blocked | `infra_84_joint_tests_single` | infra | 8.4 joint tests over the layout | `infra_84_layout_amalgam_T`, `infra_84_layout_arrow`, `infra_84_layout_arrow_T`, `infra_84_layout_chart` |
+| blocked | `infra_84_joint_tests_single` | infra | 8.4 joint tests over the layout | `infra_84_layout_amalgam_T`, `infra_84_layout_arrow`, `infra_84_layout_arrow_T` |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
 | done | `infra_84_layout_agree_single` | infra | Lemma 8.4 (P.scheme): over a layout object charted onto E(I1 +lex I2), the Lemma 7.2 extensions have lifting placements with the same full comparison |  |
 | blocked | `infra_84_layout_amalgam` | infra | Lemma 8.4 (P.scheme): natural layout (8) - a common object D generated by U and C inside T and T' (or the strip replacement) | `infra_84_layout_free_amalgam` |
 | blocked | `infra_84_layout_amalgam_T` | infra | 8.4 layout (8), T side | `infra_84_layout_amalgam` |
 | blocked | `infra_84_layout_arrow` | infra | 8.4 layout maps into T' (L6) | `infra_84_layout_amalgam` |
 | blocked | `infra_84_layout_arrow_T` | infra | 8.4 layout maps into T (L6, T side) | `infra_84_layout_amalgam_T`, `infra_84_layout_arrow` |
-| open | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) |  |
+| done | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) |  |
 | done | `infra_84_layout_diagrams_of_type` | infra | Layout (8), diagram level: equal types over C give equal bounded joint diagrams with C (overlaps recorded) |  |
 | done | `infra_84_layout_diagrams_single` | infra | Layout (8) for Lemma 8.4 (P.scheme): bounded joint diagrams of U (with mark) and C agree in T and T' (Lemma 7.2 step) |  |
 | blocked | `infra_84_layout_exists` | infra | 8.4 layouts exist on a tail | `infra_84_strip_extension` |

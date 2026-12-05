@@ -644,9 +644,9 @@ theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}}
             ∀ i, φ.mapOcc (b i) = b₂ i) ∧
         (∀ (hw : μ ∈ infra_75_tailSet C.P (infra_75_wide C.P σ))
           (x : TupleOver K oneVertexShape C.P.scheme hμ Y), x.ν = μ → #x.idx ≤ σ →
-          General.IsProductTied (x.restrict incl hincl) (General.infra_75_markOver incl hincl x b)
-            (General.infra_75_jointOver incl hincl x b) (Equiv.refl _) →
-          General.IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _)) ∧
+          IsProductTied (x.restrict incl hincl) (infra_75_markOver incl hincl x b)
+            (infra_75_jointOver incl hincl x b) (Equiv.refl _) →
+          IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _)) ∧
         (∀ {xIdx : Type u} (x : xIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y)),
           #xIdx < μ →
           ∀ (N : C.P.scheme.Object μ hμ)
@@ -693,8 +693,10 @@ theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}}
     general_75_iso (W := W) hW hord (T5 := T5) (_hT5 := hT5) (C := C) (hμC := hμC) (hμ0 := hμ0)
       (_hPack := hPack) (hμ := hμ) (X := X) (Y := Y) (incl := incl) hincl b hbμ hAll
   refine ⟨Hemb.1, Hiso.1, ?_, Hemb.2, Hiso.2⟩
-  intro _x _hxν _hxσ _hprod
-  sorry
+  intro hw x hxν hxσ hprod
+  exact general_75_product_free (W := W) hW hord (T5 := T5) (_hT5 := hT5) (C := C)
+    (_hμC := hμC) (_hμ0 := hμ0) σ hσ (_hPack := hPack) (hμ := hμ) hw
+    (incl := incl) hincl b hbσ hbμ hAll x hxν hxσ hprod
 
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.6.** If the free lift of `q_A` is isolated relative to `u` by the push of a
 list from `A`, then `q_A` is isolated relative to `u` by that list.
