@@ -6,7 +6,7 @@ public import AEC.Section6.DescentRetractionTied
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section5.EligibleSubclass
-public import AEC.Section7.General615
+public import AEC.Section7.GeneralPresentationF
 public import AEC.Section6.FreshStripGeneral
 
 @[expose] public section
@@ -157,11 +157,57 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
   exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab
     G (hg (Tail.mem hT hμ)) (hTg μ hμ).2 Tw hfresh hJplus f hf
 
-/-- **General-scheme port (`fid_67_general_package`).** **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
-`A ≤ B` in the single-model scheme there is a family of arrows `B → A`, indexed by the
-level, such that each element of `A` is moved only finitely often. `A` is presented on
-`lvlOrder μ ×ₗ (ℕ ×ₗ lvlOrder μ)`; each nonzero block is the fresh middle strip of
-Proposition 6.15, and the exhaustion is postcomposed back onto `A`. -/
+private def retFiberIn {ι β : Type*} [LinearOrder ι] [LinearOrder β] (i : ι) :
+    β ↪o (ι ×ₗ β) :=
+  OrderEmbedding.ofStrictMono (fun b => toLex (i, b))
+    (fun _ _ h => Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, h⟩))
+
+private theorem retFiberIn_convex {ι β : Type*} [LinearOrder ι] [LinearOrder β]
+    (i : ι) {C : Set β} (hC : IsConvexRegion C) : IsConvexRegion (retFiberIn i '' C) := by
+  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ ⟨j, c⟩ hac hcb
+  have hij : i = j := le_antisymm (Prod.Lex.monotone_fst _ _ hac) (Prod.Lex.monotone_fst _ _ hcb)
+  subst j
+  exact ⟨c, hC a ha b hb c ((retFiberIn i).le_iff_le.mp hac) ((retFiberIn i).le_iff_le.mp hcb), rfl⟩
+
+/-- In `RetWell μ`, deleting a single outer block leaves exactly the base of a fresh strip.
+The countably many substrips are the inner fibers of that block. -/
+private theorem retWell_strips {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (i : lvlOrder μ) :
+    ∃ (strip : Set (RetWell μ)) (V : ℕ → Set (RetWell μ)),
+      IsConvexRegion strip ∧ #strip = μ ∧
+      (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) ∧
+      Pairwise (Function.onFun Disjoint V) ∧
+      Set.range (OrderEmbedding.subtype (· ∈ missedBlocks μ i)) ∪ strip = Set.univ ∧
+      Disjoint (Set.range (OrderEmbedding.subtype (· ∈ missedBlocks μ i))) strip := by
+  let e : RetFiber μ ↪o RetWell μ := retFiberIn i
+  let d (n : ℕ) : lvlOrder μ ↪o RetFiber μ := retFiberIn n
+  refine ⟨e '' Set.univ, fun n => e '' (d n '' Set.univ), retFiberIn_convex i (by simp [IsConvexRegion]),
+    by rw [mk_image_eq e.injective, mk_univ, freshOrder_card hμ], ?_, ?_, ?_, ?_⟩
+  · intro n
+    refine ⟨retFiberIn_convex i (retFiberIn_convex n (by simp [IsConvexRegion])), ?_,
+      Set.image_mono (Set.subset_univ _)⟩
+    rw [mk_image_eq e.injective, mk_image_eq (d n).injective, mk_univ, mk_lvlOrder hμ]
+  · intro m n hmn
+    apply (Set.disjoint_image_iff e.injective).mpr
+    apply Set.disjoint_left.mpr
+    rintro _ ⟨a, _, rfl⟩ ⟨b, _, hab⟩
+    exact hmn (congrArg (fun x : RetFiber μ => (ofLex x).1) hab).symm
+  · apply Set.eq_univ_of_forall
+    rintro ⟨j, z⟩
+    by_cases h : j = i
+    · subst j
+      exact Or.inr ⟨z, Set.mem_univ _, rfl⟩
+    · exact Or.inl ⟨⟨_, h⟩, rfl⟩
+  · apply Set.disjoint_left.mpr
+    rintro _ ⟨x, rfl⟩ ⟨z, _, hz⟩
+    exact x.2 (congrArg blockOf hz).symm
+
+private theorem ret_padded (J : Type u) [LinearOrder J] [WellFoundedLT J] : IsPadded J :=
+  ⟨⟨Set.univ, mk_univ, subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
+
+/-- **Corollary 6.16** (Approximate retractions). At a closed level, for same-level
+`A ≤ B` there is a family of permitted arrows `B → A`, indexed by the level, such that
+each occurrence of `A` is moved only finitely often. Present `A` on `RetWell μ` and
+apply Proposition 6.15 over the complement of each block. -/
 theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -173,7 +219,72 @@ theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShap
         W.permitted (X := A) (Y := B) incl →
         Nonempty (ApproximateRetraction K S W
           (Tail.mem hT hμ) A B incl) := by
-  sorry
+  classical
+  obtain ⟨fs, ⟨G⟩⟩ := General.general_presentationData_F W hW
+  obtain ⟨T, hT, hT5', hstrip⟩ := general_proposition_6_15 W hW T5 hT5 fs G
+  let T' : Set Cardinal.{u} := {μ | μ ∈ T ∧ General.labelSup fs < μ}
+  have hT' : Tail W.eligible T' := by
+    refine ⟨fun _ h => hT.mem h.1, fun κ => ?_⟩
+    obtain ⟨μ, hle, hμ⟩ := hT.2 (max κ (Order.succ (General.labelSup fs)))
+    exact ⟨μ, (le_max_left ..).trans hle, hμ,
+      (Order.lt_succ _).trans_le ((le_max_right ..).trans hle)⟩
+  refine ⟨T', hT', fun _ h => hT5' h.1, ?_⟩
+  intro μ hμ A B incl hincl
+  have hel := hT'.mem hμ
+  have hμinf := W.eligible_infinite μ hel
+  have := S.vertexFinite
+  have hlab (v : S.Vertex) : #(fs.Lab v) < μ :=
+    (le_ciSup (f := fun v => #(fs.Lab v)) (Set.finite_range _).bddAbove v).trans_lt hμ.2
+  have hR := retWell_card hμinf
+  have : Fact (IsPadded (RetWell μ)) := ⟨ret_padded _⟩
+  let P := G.pres hel (RetWell μ) hR
+  have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans_le hμinf
+  obtain ⟨ψ, hψ, -⟩ := (W.diagram_iso P A _ _ h0).1 (W.diagram_empty P A)
+  let val (v : S.Vertex) (t : SupportTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
+    ψ.onVertex v (G.e hel (RetWell μ) hR v (fs.realize v t))
+  -- The retraction for `i` fixes the realization of every term supported off block `i`.
+  have one (i : lvlOrder μ) : ∃ r : SystemArrow K S (W.asSystem hel B) (W.asSystem hel A),
+      W.permitted (X := B) (Y := A) r ∧
+      ∀ v t, termSupport t ⊆ missedBlocks μ i →
+        r.onVertex v (incl.onVertex v (val v t)) = val v t := by
+    let C := missedBlocks μ i
+    let emb := OrderEmbedding.subtype (· ∈ C)
+    have hC : #C = μ := compl_card hμinf i
+    have : Nonempty ↥C := mk_ne_zero_iff.mp (by rw [hC]; exact (aleph0_pos.trans_le hμinf).ne')
+    have : Fact (IsPadded ↥C) := ⟨ret_padded _⟩
+    obtain ⟨j, hj, hjv⟩ := G.arrow hel hel ↥C (RetWell μ) emb hC hR
+    let f := SystemArrow.comp j (SystemArrow.comp ψ incl)
+    have hf := W.comp j (SystemArrow.comp ψ incl) hj
+      (W.comp ψ incl (W.structural_iso P A ψ hψ) hincl)
+    obtain ⟨strip, V, hs, hsc, hV, hd, hc, hds⟩ := retWell_strips hμinf i
+    obtain ⟨g, hg, hfix⟩ := hstrip μ hμ.1 hlab ↥C hC (RetWell μ) hR emb strip V hs hsc hV hd
+      hc hds (fun n _ _ => ret_padded _) B f hf
+    refine ⟨SystemArrow.comp g ψ, W.comp g ψ hg (W.structural_iso P A ψ hψ), ?_⟩
+    intro v t ht
+    let y := fs.realize v (t.restrict C ht)
+    have hy : (W.template.onOrder emb).onVertex v y = fs.realize v t := by
+      rw [show y = fs.realize v (t.restrict C ht) from rfl, fs.realize_map]
+      exact congrArg (fs.realize v) (t.along_restrict C ht)
+    have hjy := hjv v y
+    rw [hy] at hjy
+    have h := hfix v y
+    change g.onVertex v (incl.onVertex v (ψ.onVertex v (j.onVertex v (G.e hel ↥C hC v y)))) = _ at h
+    rw [hjy, hy] at h
+    exact congrArg (ψ.onVertex v) h
+  choose r hr hfix using one
+  refine ⟨⟨lvlOrder μ, mk_lvlOrder hμinf, r, hr, ?_⟩⟩
+  intro a
+  obtain ⟨x, hx⟩ := (W.isStructIso_bijective P A ψ hψ a.1).surjective a.2
+  obtain ⟨t, ht⟩ := fs.realize_surjective a.1 ((G.e hel (RetWell μ) hR a.1).symm x)
+  have hva : val a.1 t = a.2 := by simp [val, ht, hx]
+  change Set.Finite {i | (r i).onVertex a.1 (incl.onVertex a.1 a.2) ≠ a.2}
+  apply (Set.finite_range (fun k => blockOf (t.pos k))).subset
+  intro i hi
+  by_contra hmiss
+  have hs : termSupport t ⊆ missedBlocks μ i := by
+    rintro _ ⟨k, rfl⟩ hk
+    exact hmiss ⟨k, hk⟩
+  exact hi (by simpa only [hva] using hfix i a.1 t hs)
 
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 6.17** (Descent through approximate retractions). Let `A ≤ U` be objects at an
 eligible level `μ` and `A' ≤ U'` objects at an eligible level `ν ≤ μ`, with compatible arrows

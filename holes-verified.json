@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T00:44:30Z",
+ "updated": "2026-12-05T00:47:28Z",
  "note": "Node ids that were marked done on the AEC board at the time the Ananova\u2013Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
  "verified": [
   "AllDominated.append",
@@ -37,6 +37,7 @@
   "general_615_supports",
   "general_615_tower_exhaust",
   "general_66_amalgamation",
+  "general_corollary_6_16",
   "general_levelClosure",
   "general_presentationData_F",
   "general_proposition_6_15",
