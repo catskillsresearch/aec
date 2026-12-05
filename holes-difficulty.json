@@ -1067,6 +1067,1878 @@
     "tier": "T5",
     "tierName": "major"
   },
+  "infra_10_10_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into corollary_10_10; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_10_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_10_10: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_10_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_10_10: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_10_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_10_10: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_10_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_10_10: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_10_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_10_10: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_1_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_1_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_1: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_1_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_1: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_1_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_1: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_1_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_1: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_1_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_1: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_2: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_2: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_2: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_2: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_2: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_4_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_4_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_4: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_4_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_4: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_4_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_4: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_4_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_4: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_4_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_4: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_5_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_5_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_5: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_5_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_5: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_5_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_5: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_5_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_5: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_5_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_5: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_6_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_6_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_6: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_6_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_6: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_6_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_6: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_6_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_6: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_6_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_6: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_7_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_7_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_7: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_7_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_7: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_7_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_7: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_7_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_7: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_7_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_10_7: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_8_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_8_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_8: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_8_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_8: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_8_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_8: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_8_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_8: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_8_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_10_8: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_9_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_10_9; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_9_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_9: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_9_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_9: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_9_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_9: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_9_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_9: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_9_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_10_9: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_10_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_10_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_10: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_10_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_10: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_10_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_10: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_10_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_10: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_10_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_10: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_11_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_11_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_11: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_11_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_11: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_11_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_11: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_11_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_11: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_11_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_11: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_12_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_12_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_12: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_12_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_12: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_12_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_12: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_12_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_12: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_12_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_12: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_13_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into claim_11_13; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_13_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_13: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_13_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_13: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_13_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_13: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_13_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_13: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_13_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for claim_11_13: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_6_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_6_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_6: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_6_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_6: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_6_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_6: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_6_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_6: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_6_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_6: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_7_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_7_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_7: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_7_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_7: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_7_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_7: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_7_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_7: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_7_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_11_7: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_9_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_9_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_11_9: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_9_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_11_9: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_9_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_11_9: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_9_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_11_9: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_9_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_11_9: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_2_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_2_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_12_2: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_2_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_12_2: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_2_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_12_2: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_2_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_12_2: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_2_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_12_2: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_3_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_3_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_3: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_3_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_3: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_3_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_3: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_3_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_3: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_3_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_3: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_5_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_5_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_5: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_5_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_5: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_5_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_5: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_5_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_5: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_5_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_5: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_6_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_12_6; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_6_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_6: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_6_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_6: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_6_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_6: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_6_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_6: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_12_6_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_12_6: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_2_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_2_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_14_2: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_2_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_14_2: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_2_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_14_2: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_2_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_14_2: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_2_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_14_2: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_3_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_3_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_3: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_3_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_3: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_3_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_3: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_3_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_3: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_3_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_3: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_4_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_4_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_14_4: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_4_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_14_4: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_4_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_14_4: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_4_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_14_4: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_4_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_14_4: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_5_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_14_5; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_5_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_5: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_5_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_5: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_5_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_5: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_5_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_5: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_14_5_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_14_5: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_2_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_2_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_2: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_2_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_2: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_2_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_2: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_2_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_2: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_2_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_2: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_3_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_1_3; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_3_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_3: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_3_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_3: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_3_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_3: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_3_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_3: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_1_3_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_1_3: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
   "infra_615_gap_transfer_arbitrary": {
     "features": {
       "hardDeclaredDeps": 0,
@@ -2431,6 +4303,438 @@
       "unfinishedBlockers": 0
     },
     "reason": "English: Lem 8.5 supplies union-object and upper-bound assertions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_1_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_1_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_9_1: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_1_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_9_1: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_1_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_9_1: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_1_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_9_1: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_1_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for proposition_9_1: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_2_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_2_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_9_2: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_2_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_9_2: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_2_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_9_2: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_2_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_9_2: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_2_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for corollary_9_2: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_3_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_9_3; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_3_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_3: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_3_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_3: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_3_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_3: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_3_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_3: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_3_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_3: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_6_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_6_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_6: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_6_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_6: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_6_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_6: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_6_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_6: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_6_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_6: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_7_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_7_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_9_7: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_7_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_9_7: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_7_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_9_7: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_7_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_9_7: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_7_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for lemma_9_7: setup / hypotheses / standing conventions.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_8_assemble": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Assemble English-step tips into theorem_9_8; paper goal is glue with no sorry.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_8_closure": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_8: closure / packaging into the stated conclusion.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_8_coherence": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_8: coherence / arrows / diagrams.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_8_key_estimate": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_8: key estimate / bound / isolation step.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_8_main_construction": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_8: main construction or reduction from English.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_8_setup": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "English proof-step stub for theorem_9_8: setup / hypotheses / standing conventions.",
     "score": 50,
     "tier": "T3",
     "tierName": "medium"

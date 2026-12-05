@@ -4212,6 +4212,582 @@
     ],
     "infra_86_assemble": [
       "sorryAx"
+    ],
+    "infra_9_8_setup": [
+      "sorryAx"
+    ],
+    "infra_9_8_main_construction": [
+      "sorryAx"
+    ],
+    "infra_9_8_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_9_8_coherence": [
+      "sorryAx"
+    ],
+    "infra_9_8_closure": [
+      "sorryAx"
+    ],
+    "infra_9_8_assemble": [
+      "sorryAx"
+    ],
+    "infra_9_7_setup": [
+      "sorryAx"
+    ],
+    "infra_9_7_main_construction": [
+      "sorryAx"
+    ],
+    "infra_9_7_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_9_7_coherence": [
+      "sorryAx"
+    ],
+    "infra_9_7_closure": [
+      "sorryAx"
+    ],
+    "infra_9_7_assemble": [
+      "sorryAx"
+    ],
+    "infra_9_6_setup": [
+      "sorryAx"
+    ],
+    "infra_9_6_main_construction": [
+      "sorryAx"
+    ],
+    "infra_9_6_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_9_6_coherence": [
+      "sorryAx"
+    ],
+    "infra_9_6_closure": [
+      "sorryAx"
+    ],
+    "infra_9_6_assemble": [
+      "sorryAx"
+    ],
+    "infra_9_3_setup": [
+      "sorryAx"
+    ],
+    "infra_9_3_main_construction": [
+      "sorryAx"
+    ],
+    "infra_9_3_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_9_3_coherence": [
+      "sorryAx"
+    ],
+    "infra_9_3_closure": [
+      "sorryAx"
+    ],
+    "infra_9_3_assemble": [
+      "sorryAx"
+    ],
+    "infra_9_2_setup": [
+      "sorryAx"
+    ],
+    "infra_9_2_main_construction": [
+      "sorryAx"
+    ],
+    "infra_9_2_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_9_2_coherence": [
+      "sorryAx"
+    ],
+    "infra_9_2_closure": [
+      "sorryAx"
+    ],
+    "infra_9_2_assemble": [
+      "sorryAx"
+    ],
+    "infra_9_1_setup": [
+      "sorryAx"
+    ],
+    "infra_9_1_main_construction": [
+      "sorryAx"
+    ],
+    "infra_9_1_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_9_1_coherence": [
+      "sorryAx"
+    ],
+    "infra_9_1_closure": [
+      "sorryAx"
+    ],
+    "infra_9_1_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_10_setup": [
+      "sorryAx"
+    ],
+    "infra_10_10_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_10_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_10_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_10_closure": [
+      "sorryAx"
+    ],
+    "infra_10_10_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_9_setup": [
+      "sorryAx"
+    ],
+    "infra_10_9_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_9_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_9_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_9_closure": [
+      "sorryAx"
+    ],
+    "infra_10_9_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_8_setup": [
+      "sorryAx"
+    ],
+    "infra_10_8_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_8_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_8_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_8_closure": [
+      "sorryAx"
+    ],
+    "infra_10_8_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_7_setup": [
+      "sorryAx"
+    ],
+    "infra_10_7_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_7_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_7_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_7_closure": [
+      "sorryAx"
+    ],
+    "infra_10_7_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_6_setup": [
+      "sorryAx"
+    ],
+    "infra_10_6_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_6_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_6_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_6_closure": [
+      "sorryAx"
+    ],
+    "infra_10_6_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_5_setup": [
+      "sorryAx"
+    ],
+    "infra_10_5_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_5_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_5_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_5_closure": [
+      "sorryAx"
+    ],
+    "infra_10_5_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_4_setup": [
+      "sorryAx"
+    ],
+    "infra_10_4_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_4_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_4_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_4_closure": [
+      "sorryAx"
+    ],
+    "infra_10_4_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_2_setup": [
+      "sorryAx"
+    ],
+    "infra_10_2_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_2_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_2_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_2_closure": [
+      "sorryAx"
+    ],
+    "infra_10_2_assemble": [
+      "sorryAx"
+    ],
+    "infra_10_1_setup": [
+      "sorryAx"
+    ],
+    "infra_10_1_main_construction": [
+      "sorryAx"
+    ],
+    "infra_10_1_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_10_1_coherence": [
+      "sorryAx"
+    ],
+    "infra_10_1_closure": [
+      "sorryAx"
+    ],
+    "infra_10_1_assemble": [
+      "sorryAx"
+    ],
+    "infra_11_13_setup": [
+      "sorryAx"
+    ],
+    "infra_11_13_main_construction": [
+      "sorryAx"
+    ],
+    "infra_11_13_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_11_13_coherence": [
+      "sorryAx"
+    ],
+    "infra_11_13_closure": [
+      "sorryAx"
+    ],
+    "infra_11_13_assemble": [
+      "sorryAx"
+    ],
+    "infra_11_12_setup": [
+      "sorryAx"
+    ],
+    "infra_11_12_main_construction": [
+      "sorryAx"
+    ],
+    "infra_11_12_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_11_12_coherence": [
+      "sorryAx"
+    ],
+    "infra_11_12_closure": [
+      "sorryAx"
+    ],
+    "infra_11_12_assemble": [
+      "sorryAx"
+    ],
+    "infra_11_11_setup": [
+      "sorryAx"
+    ],
+    "infra_11_11_main_construction": [
+      "sorryAx"
+    ],
+    "infra_11_11_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_11_11_coherence": [
+      "sorryAx"
+    ],
+    "infra_11_11_closure": [
+      "sorryAx"
+    ],
+    "infra_11_11_assemble": [
+      "sorryAx"
+    ],
+    "infra_11_10_setup": [
+      "sorryAx"
+    ],
+    "infra_11_10_main_construction": [
+      "sorryAx"
+    ],
+    "infra_11_10_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_11_10_coherence": [
+      "sorryAx"
+    ],
+    "infra_11_10_closure": [
+      "sorryAx"
+    ],
+    "infra_11_10_assemble": [
+      "sorryAx"
+    ],
+    "infra_11_9_setup": [
+      "sorryAx"
+    ],
+    "infra_11_9_main_construction": [
+      "sorryAx"
+    ],
+    "infra_11_9_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_11_9_coherence": [
+      "sorryAx"
+    ],
+    "infra_11_9_closure": [
+      "sorryAx"
+    ],
+    "infra_11_9_assemble": [
+      "sorryAx"
+    ],
+    "infra_11_7_setup": [
+      "sorryAx"
+    ],
+    "infra_11_7_main_construction": [
+      "sorryAx"
+    ],
+    "infra_11_7_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_11_7_coherence": [
+      "sorryAx"
+    ],
+    "infra_11_7_closure": [
+      "sorryAx"
+    ],
+    "infra_11_7_assemble": [
+      "sorryAx"
+    ],
+    "infra_11_6_setup": [
+      "sorryAx"
+    ],
+    "infra_11_6_main_construction": [
+      "sorryAx"
+    ],
+    "infra_11_6_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_11_6_coherence": [
+      "sorryAx"
+    ],
+    "infra_11_6_closure": [
+      "sorryAx"
+    ],
+    "infra_11_6_assemble": [
+      "sorryAx"
+    ],
+    "infra_12_6_setup": [
+      "sorryAx"
+    ],
+    "infra_12_6_main_construction": [
+      "sorryAx"
+    ],
+    "infra_12_6_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_12_6_coherence": [
+      "sorryAx"
+    ],
+    "infra_12_6_closure": [
+      "sorryAx"
+    ],
+    "infra_12_6_assemble": [
+      "sorryAx"
+    ],
+    "infra_12_5_setup": [
+      "sorryAx"
+    ],
+    "infra_12_5_main_construction": [
+      "sorryAx"
+    ],
+    "infra_12_5_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_12_5_coherence": [
+      "sorryAx"
+    ],
+    "infra_12_5_closure": [
+      "sorryAx"
+    ],
+    "infra_12_5_assemble": [
+      "sorryAx"
+    ],
+    "infra_12_3_setup": [
+      "sorryAx"
+    ],
+    "infra_12_3_main_construction": [
+      "sorryAx"
+    ],
+    "infra_12_3_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_12_3_coherence": [
+      "sorryAx"
+    ],
+    "infra_12_3_closure": [
+      "sorryAx"
+    ],
+    "infra_12_3_assemble": [
+      "sorryAx"
+    ],
+    "infra_12_2_setup": [
+      "sorryAx"
+    ],
+    "infra_12_2_main_construction": [
+      "sorryAx"
+    ],
+    "infra_12_2_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_12_2_coherence": [
+      "sorryAx"
+    ],
+    "infra_12_2_closure": [
+      "sorryAx"
+    ],
+    "infra_12_2_assemble": [
+      "sorryAx"
+    ],
+    "infra_14_5_setup": [
+      "sorryAx"
+    ],
+    "infra_14_5_main_construction": [
+      "sorryAx"
+    ],
+    "infra_14_5_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_14_5_coherence": [
+      "sorryAx"
+    ],
+    "infra_14_5_closure": [
+      "sorryAx"
+    ],
+    "infra_14_5_assemble": [
+      "sorryAx"
+    ],
+    "infra_14_4_setup": [
+      "sorryAx"
+    ],
+    "infra_14_4_main_construction": [
+      "sorryAx"
+    ],
+    "infra_14_4_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_14_4_coherence": [
+      "sorryAx"
+    ],
+    "infra_14_4_closure": [
+      "sorryAx"
+    ],
+    "infra_14_4_assemble": [
+      "sorryAx"
+    ],
+    "infra_14_3_setup": [
+      "sorryAx"
+    ],
+    "infra_14_3_main_construction": [
+      "sorryAx"
+    ],
+    "infra_14_3_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_14_3_coherence": [
+      "sorryAx"
+    ],
+    "infra_14_3_closure": [
+      "sorryAx"
+    ],
+    "infra_14_3_assemble": [
+      "sorryAx"
+    ],
+    "infra_14_2_setup": [
+      "sorryAx"
+    ],
+    "infra_14_2_main_construction": [
+      "sorryAx"
+    ],
+    "infra_14_2_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_14_2_coherence": [
+      "sorryAx"
+    ],
+    "infra_14_2_closure": [
+      "sorryAx"
+    ],
+    "infra_14_2_assemble": [
+      "sorryAx"
+    ],
+    "infra_1_3_setup": [
+      "sorryAx"
+    ],
+    "infra_1_3_main_construction": [
+      "sorryAx"
+    ],
+    "infra_1_3_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_1_3_coherence": [
+      "sorryAx"
+    ],
+    "infra_1_3_closure": [
+      "sorryAx"
+    ],
+    "infra_1_3_assemble": [
+      "sorryAx"
+    ],
+    "infra_1_2_setup": [
+      "sorryAx"
+    ],
+    "infra_1_2_main_construction": [
+      "sorryAx"
+    ],
+    "infra_1_2_key_estimate": [
+      "sorryAx"
+    ],
+    "infra_1_2_coherence": [
+      "sorryAx"
+    ],
+    "infra_1_2_closure": [
+      "sorryAx"
+    ],
+    "infra_1_2_assemble": [
+      "sorryAx"
     ]
   },
   "generated": "2026-12-05T02:37:40Z",
@@ -5069,6 +5645,198 @@
     "infra_86_from_lemma_8_5": "theorem",
     "infra_86_componentwise_coherence": "theorem",
     "infra_86_eligible_subclass_retained": "theorem",
-    "infra_86_assemble": "theorem"
+    "infra_86_assemble": "theorem",
+    "infra_9_8_setup": "theorem",
+    "infra_9_8_main_construction": "theorem",
+    "infra_9_8_key_estimate": "theorem",
+    "infra_9_8_coherence": "theorem",
+    "infra_9_8_closure": "theorem",
+    "infra_9_8_assemble": "theorem",
+    "infra_9_7_setup": "theorem",
+    "infra_9_7_main_construction": "theorem",
+    "infra_9_7_key_estimate": "theorem",
+    "infra_9_7_coherence": "theorem",
+    "infra_9_7_closure": "theorem",
+    "infra_9_7_assemble": "theorem",
+    "infra_9_6_setup": "theorem",
+    "infra_9_6_main_construction": "theorem",
+    "infra_9_6_key_estimate": "theorem",
+    "infra_9_6_coherence": "theorem",
+    "infra_9_6_closure": "theorem",
+    "infra_9_6_assemble": "theorem",
+    "infra_9_3_setup": "theorem",
+    "infra_9_3_main_construction": "theorem",
+    "infra_9_3_key_estimate": "theorem",
+    "infra_9_3_coherence": "theorem",
+    "infra_9_3_closure": "theorem",
+    "infra_9_3_assemble": "theorem",
+    "infra_9_2_setup": "theorem",
+    "infra_9_2_main_construction": "theorem",
+    "infra_9_2_key_estimate": "theorem",
+    "infra_9_2_coherence": "theorem",
+    "infra_9_2_closure": "theorem",
+    "infra_9_2_assemble": "theorem",
+    "infra_9_1_setup": "theorem",
+    "infra_9_1_main_construction": "theorem",
+    "infra_9_1_key_estimate": "theorem",
+    "infra_9_1_coherence": "theorem",
+    "infra_9_1_closure": "theorem",
+    "infra_9_1_assemble": "theorem",
+    "infra_10_10_setup": "theorem",
+    "infra_10_10_main_construction": "theorem",
+    "infra_10_10_key_estimate": "theorem",
+    "infra_10_10_coherence": "theorem",
+    "infra_10_10_closure": "theorem",
+    "infra_10_10_assemble": "theorem",
+    "infra_10_9_setup": "theorem",
+    "infra_10_9_main_construction": "theorem",
+    "infra_10_9_key_estimate": "theorem",
+    "infra_10_9_coherence": "theorem",
+    "infra_10_9_closure": "theorem",
+    "infra_10_9_assemble": "theorem",
+    "infra_10_8_setup": "theorem",
+    "infra_10_8_main_construction": "theorem",
+    "infra_10_8_key_estimate": "theorem",
+    "infra_10_8_coherence": "theorem",
+    "infra_10_8_closure": "theorem",
+    "infra_10_8_assemble": "theorem",
+    "infra_10_7_setup": "theorem",
+    "infra_10_7_main_construction": "theorem",
+    "infra_10_7_key_estimate": "theorem",
+    "infra_10_7_coherence": "theorem",
+    "infra_10_7_closure": "theorem",
+    "infra_10_7_assemble": "theorem",
+    "infra_10_6_setup": "theorem",
+    "infra_10_6_main_construction": "theorem",
+    "infra_10_6_key_estimate": "theorem",
+    "infra_10_6_coherence": "theorem",
+    "infra_10_6_closure": "theorem",
+    "infra_10_6_assemble": "theorem",
+    "infra_10_5_setup": "theorem",
+    "infra_10_5_main_construction": "theorem",
+    "infra_10_5_key_estimate": "theorem",
+    "infra_10_5_coherence": "theorem",
+    "infra_10_5_closure": "theorem",
+    "infra_10_5_assemble": "theorem",
+    "infra_10_4_setup": "theorem",
+    "infra_10_4_main_construction": "theorem",
+    "infra_10_4_key_estimate": "theorem",
+    "infra_10_4_coherence": "theorem",
+    "infra_10_4_closure": "theorem",
+    "infra_10_4_assemble": "theorem",
+    "infra_10_2_setup": "theorem",
+    "infra_10_2_main_construction": "theorem",
+    "infra_10_2_key_estimate": "theorem",
+    "infra_10_2_coherence": "theorem",
+    "infra_10_2_closure": "theorem",
+    "infra_10_2_assemble": "theorem",
+    "infra_10_1_setup": "theorem",
+    "infra_10_1_main_construction": "theorem",
+    "infra_10_1_key_estimate": "theorem",
+    "infra_10_1_coherence": "theorem",
+    "infra_10_1_closure": "theorem",
+    "infra_10_1_assemble": "theorem",
+    "infra_11_13_setup": "theorem",
+    "infra_11_13_main_construction": "theorem",
+    "infra_11_13_key_estimate": "theorem",
+    "infra_11_13_coherence": "theorem",
+    "infra_11_13_closure": "theorem",
+    "infra_11_13_assemble": "theorem",
+    "infra_11_12_setup": "theorem",
+    "infra_11_12_main_construction": "theorem",
+    "infra_11_12_key_estimate": "theorem",
+    "infra_11_12_coherence": "theorem",
+    "infra_11_12_closure": "theorem",
+    "infra_11_12_assemble": "theorem",
+    "infra_11_11_setup": "theorem",
+    "infra_11_11_main_construction": "theorem",
+    "infra_11_11_key_estimate": "theorem",
+    "infra_11_11_coherence": "theorem",
+    "infra_11_11_closure": "theorem",
+    "infra_11_11_assemble": "theorem",
+    "infra_11_10_setup": "theorem",
+    "infra_11_10_main_construction": "theorem",
+    "infra_11_10_key_estimate": "theorem",
+    "infra_11_10_coherence": "theorem",
+    "infra_11_10_closure": "theorem",
+    "infra_11_10_assemble": "theorem",
+    "infra_11_9_setup": "theorem",
+    "infra_11_9_main_construction": "theorem",
+    "infra_11_9_key_estimate": "theorem",
+    "infra_11_9_coherence": "theorem",
+    "infra_11_9_closure": "theorem",
+    "infra_11_9_assemble": "theorem",
+    "infra_11_7_setup": "theorem",
+    "infra_11_7_main_construction": "theorem",
+    "infra_11_7_key_estimate": "theorem",
+    "infra_11_7_coherence": "theorem",
+    "infra_11_7_closure": "theorem",
+    "infra_11_7_assemble": "theorem",
+    "infra_11_6_setup": "theorem",
+    "infra_11_6_main_construction": "theorem",
+    "infra_11_6_key_estimate": "theorem",
+    "infra_11_6_coherence": "theorem",
+    "infra_11_6_closure": "theorem",
+    "infra_11_6_assemble": "theorem",
+    "infra_12_6_setup": "theorem",
+    "infra_12_6_main_construction": "theorem",
+    "infra_12_6_key_estimate": "theorem",
+    "infra_12_6_coherence": "theorem",
+    "infra_12_6_closure": "theorem",
+    "infra_12_6_assemble": "theorem",
+    "infra_12_5_setup": "theorem",
+    "infra_12_5_main_construction": "theorem",
+    "infra_12_5_key_estimate": "theorem",
+    "infra_12_5_coherence": "theorem",
+    "infra_12_5_closure": "theorem",
+    "infra_12_5_assemble": "theorem",
+    "infra_12_3_setup": "theorem",
+    "infra_12_3_main_construction": "theorem",
+    "infra_12_3_key_estimate": "theorem",
+    "infra_12_3_coherence": "theorem",
+    "infra_12_3_closure": "theorem",
+    "infra_12_3_assemble": "theorem",
+    "infra_12_2_setup": "theorem",
+    "infra_12_2_main_construction": "theorem",
+    "infra_12_2_key_estimate": "theorem",
+    "infra_12_2_coherence": "theorem",
+    "infra_12_2_closure": "theorem",
+    "infra_12_2_assemble": "theorem",
+    "infra_14_5_setup": "theorem",
+    "infra_14_5_main_construction": "theorem",
+    "infra_14_5_key_estimate": "theorem",
+    "infra_14_5_coherence": "theorem",
+    "infra_14_5_closure": "theorem",
+    "infra_14_5_assemble": "theorem",
+    "infra_14_4_setup": "theorem",
+    "infra_14_4_main_construction": "theorem",
+    "infra_14_4_key_estimate": "theorem",
+    "infra_14_4_coherence": "theorem",
+    "infra_14_4_closure": "theorem",
+    "infra_14_4_assemble": "theorem",
+    "infra_14_3_setup": "theorem",
+    "infra_14_3_main_construction": "theorem",
+    "infra_14_3_key_estimate": "theorem",
+    "infra_14_3_coherence": "theorem",
+    "infra_14_3_closure": "theorem",
+    "infra_14_3_assemble": "theorem",
+    "infra_14_2_setup": "theorem",
+    "infra_14_2_main_construction": "theorem",
+    "infra_14_2_key_estimate": "theorem",
+    "infra_14_2_coherence": "theorem",
+    "infra_14_2_closure": "theorem",
+    "infra_14_2_assemble": "theorem",
+    "infra_1_3_setup": "theorem",
+    "infra_1_3_main_construction": "theorem",
+    "infra_1_3_key_estimate": "theorem",
+    "infra_1_3_coherence": "theorem",
+    "infra_1_3_closure": "theorem",
+    "infra_1_3_assemble": "theorem",
+    "infra_1_2_setup": "theorem",
+    "infra_1_2_main_construction": "theorem",
+    "infra_1_2_key_estimate": "theorem",
+    "infra_1_2_coherence": "theorem",
+    "infra_1_2_closure": "theorem",
+    "infra_1_2_assemble": "theorem"
   }
 }
