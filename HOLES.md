@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T00:47:28Z  
-**`sorry` tokens in `AEC/`:** 56 · 7 open · 56 blocked · 958 done + 0 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T00:50:44Z  
+**`sorry` tokens in `AEC/`:** 55 · 7 open · 55 blocked · 959 done + 0 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_corollary_6_16` | open | done |
-| `general_lemma_6_17` | blocked | open |
+| `general_lemma_6_17` | open | done |
+| `general_lemma_7_2` | blocked | open |
 
 ## Open now
 
@@ -27,7 +27,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
-| `general_lemma_6_17` | goal | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
+| `general_lemma_7_2` | goal | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -101,13 +101,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_66_necessity` | Theorem 6.6, types: identification implies agreement (2643) | `AEC/Section7/General615.lean` |  |
 | open | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
 | done | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
-| open | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
+| done | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | done | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` |  |
 | done | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` |  |
 | blocked | `general_lemma_7_11` | general Lemma 7.11 | `AEC/Section7/GeneralPackage.lean` | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | general Lemma 7.12 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
-| blocked | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17` |
+| open | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
@@ -120,7 +120,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section7/General615.lean` | `general_66_sufficiency` |
 | blocked | `general_theorem_7_13` | general Thm 7.13 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_12` |
-| blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17`, `general_proposition_7_8` |
+| blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_8` |
 | blocked | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` | `theorem_9_8` |
 | blocked | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` | `proposition_10_2` |
 | blocked | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `proposition_10_7` |
@@ -316,7 +316,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_6_17`, `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_2`, `general_lemma_7_6`, `general_proposition_7_3`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
+| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_2`, `general_lemma_7_6`, `general_proposition_7_3`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -729,13 +729,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_66_necessity` | goal | Theorem 6.6, types: identification implies agreement (2643) |  |
 | open | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) |  |
 | done | `general_corollary_6_16` | goal | general Cor 6.16 |  |
-| open | `general_lemma_6_17` | goal | general Lemma 6.17 |  |
+| done | `general_lemma_6_17` | goal | general Lemma 6.17 |  |
 | done | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
 | done | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement |  |
 | done | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels |  |
 | blocked | `general_lemma_7_11` | goal | general Lemma 7.11 | `general_theorem_7_9` |
 | blocked | `general_lemma_7_12` | goal | general Lemma 7.12 | `general_lemma_7_11` |
-| blocked | `general_lemma_7_2` | goal | general Lemma 7.2 | `general_lemma_6_17` |
+| open | `general_lemma_7_2` | goal | general Lemma 7.2 |  |
 | blocked | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
 | done | `general_levelClosure` | goal | general level closure |  |
 | done | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
@@ -748,7 +748,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |
 | blocked | `general_theorem_6_6` | goal | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `general_66_sufficiency` |
 | blocked | `general_theorem_7_13` | goal | general Thm 7.13 | `general_lemma_7_12` |
-| blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_lemma_6_17`, `general_proposition_7_8` |
+| blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_proposition_7_8` |
 | done | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip |  |
 | done | `infra_615_order_amalgam` | infra | infra 6.15: amalgam of two orders over a common suborder, of bounded size |  |
 | done | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |

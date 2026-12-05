@@ -286,6 +286,32 @@ theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShap
     exact hmiss ⟨k, hk⟩
   exact hi (by simpa only [hva] using hfix i a.1 t hs)
 
+/-- Move a query over a bounded list in the smaller base. The same move works for
+every row embedded in that list. -/
+private theorem retMoveRows {S : SystemShape.{u}} {W : WorkingScheme K S}
+    (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}} (C : General.LevelClosure W T5)
+    {ν μ : Cardinal.{u}} (hνC : ν ∈ C.tail) (hν0 : ℵ₀ < ν) (hνμ : ν ≤ μ)
+    {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible} {A' : W.Object ν hν} {A : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A') (W.asSystem hμ A))
+    (hf : W.permitted (X := A') (Y := A) f) {α β δ : Type u}
+    (xs : α → Occurrence K S (W.asSystem hν A')) (Z : β → Occurrence K S (W.asSystem hμ A))
+    (hx : #α < ν) (hZ : #β < ν) :
+    ∃ Z1 : β → Occurrence K S (W.asSystem hν A'), ∀ row : δ ↪ α,
+      W.DiagramEq (X := A') (Y := A) (seqJoint (fun j => xs (row j)) Z1)
+        (seqJoint (fun j => f.mapOcc (xs (row j))) Z) := by
+  let base := fun a => f.mapOcc (xs a)
+  obtain ⟨zs, hleft, hdiag⟩ := General.general_615_saturated_in_object hW C hνC hν0 A' A
+    xs base (seqJoint base Z) hx hZ (fun _ => rfl)
+    (W.diagram_preserved A' A f hf xs hx (hx.trans_le hνμ))
+  refine ⟨fun b => zs (.inr b), fun row => ?_⟩
+  have h := W.diagramEq_precomp A' A _ _ (Sum.map row id)
+    (Sum.map_injective.mpr ⟨row.injective, Function.injective_id⟩) hdiag
+  convert h using 1
+  · funext j; cases j with
+    | inl a => exact (hleft (row a)).symm
+    | inr b => rfl
+  · funext j; cases j <;> rfl
+
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 6.17** (Descent through approximate retractions). Let `A ≤ U` be objects at an
 eligible level `μ` and `A' ≤ U'` objects at an eligible level `ν ≤ μ`, with compatible arrows
 `A' ≤ A` and `U' ≤ U`. Suppose there are arrows `(rᵢ : U → A : i < ν)` such that every `a ∈ A`
@@ -296,8 +322,8 @@ in `U'` of length less than `ν`, its actual type over `A` is the free lift of `
 on every long approximation sequence of `tp(d/A'; U')` and every bounded query of `A` with a
 mixed sequence-move into `A'`, the actual type over `A` answers with the type over `A'`
 (the untied `IsFreeLift` is vacuous, `AEC/Audit/FreeFromVacuous.lean`; the old wrapper is
-`lemma_6_17_untied`). Packaging as in Section 6: a tail of closed levels (`infra_615_closed`:
-recursion-closed at every `σ` below the level). Proof: `infra_617_tied_from_retractions`. -/
+`lemma_6_17_untied`). For each bounded query choose more retractions than its exception
+bound, and use saturation to move the query over both the sequence and the retraction images. -/
 theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -336,7 +362,93 @@ theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
               (asTuple incl hincl
                 (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
               (Equiv.refl dIdx) := by
-  sorry
+  classical
+  obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
+  obtain ⟨T, hT, hTC, hclosed⟩ := General.general_tail_closed_under hT5 C Order.succ
+  refine ⟨T, hT, fun _ h => (hTC h).1, ?_⟩
+  intro μ hμ ν hν A U A' U' toA toU incl incl' hνμ htoA htoU hincl hincl' hsq
+    ι r hι hr halmost himg dIdx d hd seq β Z Z0 hlong hβτ hβν hmove
+  have hν0 := (hclosed ν hν).1
+  let χ := #β + ℵ₀
+  have hχ0 : ℵ₀ ≤ χ := le_add_self
+  have hχν : χ < ν := add_lt_of_lt hν0.le hβν hν0
+  have hκν := (hclosed ν hν).2 χ hχ0 hχν
+  obtain ⟨κ, hκ, e, -⟩ := infra_617_pick_subindex hι hκν.le
+  -- Pull the images of the short tuple back into A'; no restriction arrow on all of U' is needed.
+  let I (k : κ) (j : dIdx) : Occurrence K S (W.asSystem _ A') :=
+    ⟨(d j).1, (himg (d j).1 (e k) (d j).2).choose⟩
+  have hI (k : κ) (j : dIdx) :
+      toA.mapOcc (I k j) = (r (e k)).mapOcc (toU.mapOcc (d j)) :=
+    congrArg (Sigma.mk (d j).1) (himg (d j).1 (e k) (d j).2).choose_spec
+  let xs : (seq.κIndex × dIdx) ⊕ (κ × dIdx) → Occurrence K S (W.asSystem _ A') :=
+    Sum.elim (fun p => seq.family p.1 p.2) (fun p => I p.1 p.2)
+  have hxs : #((seq.κIndex × dIdx) ⊕ (κ × dIdx)) < ν := by
+    rw [mk_sum, lift_id, lift_id]
+    apply add_lt_of_lt hν0.le seq.concat_bounded
+    rw [mk_prod, lift_id, lift_id, hκ]
+    exact mul_lt_of_lt hν0.le hκν hd
+  obtain ⟨Z1, hrows⟩ := retMoveRows (δ := dIdx) hW C (hTC hν) hν0 hνμ toA htoA xs Z hxs hβν
+  let p := asTuple incl' hincl' d
+  -- A single approximation copy is good at both lower queries.
+  let exc (Y : β → Occurrence K S (W.asSystem _ A')) : Set seq.κIndex :=
+    {i | ¬ W.DiagramEq (X := U') (Y := A') (typeJoint (p := p) Y) (seqJoint (seq.family i) Y)}
+  obtain ⟨i, hi0, hi1⟩ := infra_78_exists_outside_two (exc Z0) (exc Z1) hχ0
+    (seq.few_exceptions Z0 hβτ) (seq.few_exceptions Z1 hβτ) ((add_le_add hβτ le_rfl).trans_lt hlong)
+  simp only [exc, Set.mem_ofPred_eq, not_not] at hi0 hi1
+  have M := hrows ⟨fun j => .inl (i, j), by intro _ _ h; simpa using h⟩
+  have lower := W.diagram_trans _ _ _ _ _ _ hi0 (hmove i)
+  have lower := W.diagram_trans _ _ _ _ _ _ lower (W.diagram_symm _ _ _ _ M)
+  have lower := W.diagram_trans _ _ _ _ _ _ lower (W.diagram_symm _ _ _ _ hi1)
+  -- A single retraction fixes both Z and the push of Z1: each query has at most χ bad indices.
+  let bad (Y : β → Occurrence K S (W.asSystem _ A)) : Set κ :=
+    ⋃ b, {k | (r (e k)).onVertex (Y b).1 (incl.onVertex (Y b).1 (Y b).2) ≠ (Y b).2}
+  have hbad (Y : β → Occurrence K S (W.asSystem _ A)) : #(bad Y) ≤ χ := by
+    apply (mk_iUnion_le _).trans
+    refine (mul_le_mul' (self_le_add_right _ _) (ciSup_le' fun b => ?_)).trans (mul_eq_self hχ0).le
+    apply le_trans _ hχ0
+    let F := {k : κ // (r (e k)).onVertex (Y b).1 (incl.onVertex (Y b).1 (Y b).2) ≠ (Y b).2}
+    haveI := halmost (Y b)
+    haveI : Finite F := Finite.of_injective
+      (fun k : F => (⟨e k.1, k.2⟩ : {j : ι // (r j).onVertex (Y b).1
+        (incl.onVertex (Y b).1 (Y b).2) ≠ (Y b).2}))
+      (fun _ _ h => Subtype.ext (e.injective (congrArg Subtype.val h)))
+    exact (lt_aleph0_of_finite F).le
+  obtain ⟨k, hk, hk1⟩ := infra_78_exists_outside_two (bad Z) (bad (toA.mapOcc ∘ Z1))
+    hχ0 (hbad _) (hbad _) (hκ ▸ Order.lt_succ χ)
+  have fix {Y : β → Occurrence K S (W.asSystem _ A)} (hy : k ∉ bad Y) (b : β) :
+      (r (e k)).mapOcc (incl.mapOcc (Y b)) = Y b := by
+    apply congrArg (Sigma.mk (Y b).1)
+    exact not_not.mp fun h => hy (Set.mem_iUnion.mpr ⟨b, h⟩)
+  have sq (x : Occurrence K S (W.asSystem _ A')) :
+      toU.mapOcc (incl'.mapOcc x) = incl.mapOcc (toA.mapOcc x) :=
+    congrArg (Sigma.mk x.1) (DFunLike.congr_fun (hsq x.1) x.2).symm
+  have hlen : #(dIdx ⊕ β) < ν := by
+    rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hν0.le hd hβν
+  have hlenμ := hlen.trans_le hνμ
+  -- In A the retracted actual tuple is the push of I k, for either query.
+  have L := W.diagram_preserved U' A (toU.comp (r (e k))) (W.comp _ _ htoU (hr _))
+    (typeJoint (p := p) Z1) hlen hlenμ
+  have P := W.diagram_preserved A' A toA htoA (seqJoint (I k) Z1) hlen hlenμ
+  have E : W.DiagramEq (X := U') (Y := A') (typeJoint (p := p) Z1) (seqJoint (I k) Z1) := by
+    have eqPush : (fun j : dIdx ⊕ β => (toU.comp (r (e k))).mapOcc (typeJoint (p := p) Z1 j)) =
+        (fun j => toA.mapOcc (seqJoint (I k) Z1 j)) := by
+      funext j; cases j with
+      | inl j => exact (hI k j).symm
+      | inr b => exact (congrArg (r (e k)).mapOcc (sq (Z1 b))).trans (fix hk1 b)
+    exact W.diagram_trans _ _ _ _ _ _ L (W.diagram_symm _ _ _ _ (eqPush.symm ▸ P))
+  let q := asTuple incl hincl (toU.mapOcc ∘ d)
+  have R : W.DiagramEq (X := U) (Y := A) (typeJoint (p := q) Z)
+      (seqJoint (toA.mapOcc ∘ I k) Z) := by
+    have H := W.diagram_preserved U A (r (e k)) (hr _) (typeJoint (p := q) Z) hlenμ hlenμ
+    convert H using 1
+    funext j; cases j with
+    | inl j => exact hI k j
+    | inr b => exact (fix hk b).symm
+  have N := hrows ⟨fun j => .inr (k, j), by intro _ _ h; simpa using h⟩
+  have hanch : typeJoint (p := q) Z = General.infra_612_anchored (Equiv.refl dIdx) q.incl q.val Z :=
+    funext fun j => by cases j <;> rfl
+  exact W.diagram_trans _ _ _ _ _ _ lower (W.diagram_trans _ _ _ _ _ _ E
+    (W.diagram_trans _ _ _ _ _ _ N (W.diagram_symm _ _ _ _ (hanch ▸ R))))
 
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.2.** A projection of a relatively isolated type is relatively isolated, and if
 `q = tp(u,c/A)` is isolated relative to `u` and `q_B` is an extension of `q` over `B` with free

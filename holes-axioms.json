@@ -335,7 +335,6 @@
   ],
   "general_lemma_6_17": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4917,5 +4916,5 @@
   "tpB_coherent_colors_formula2_demand": "theorem",
   "infra_615_scheme_arrow_glue": "theorem"
  },
- "updated": "2026-12-05T00:47:28Z"
+ "updated": "2026-12-05T00:50:44Z"
 }
