@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T02:06:36Z  
-**`sorry` tokens in `AEC/`:** 45 · 2 open · 46 blocked · 978 done + 0 provisional · 0 retired · 1026 nodes.
+**Updated:** 2026-12-05T02:09:49Z  
+**`sorry` tokens in `AEC/`:** 44 · 2 open · 45 blocked · 979 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,18 +18,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_layout_amalgam` | open | done |
-| `infra_84_layout_amalgam_T` | blocked | done |
-| `infra_84_layout_arrow` | blocked | open |
+| `general_proposition_7_8` | open | done |
+| `general_theorem_7_9` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `general_proposition_7_8` | goal | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` |  |
+| `general_theorem_7_9` | goal | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` |  |
 | `infra_84_layout_arrow` | infra | 8.4 layout maps into T' (L6) | `AEC/Section8/Layout84Assembly.lean` |  |
 
 ## Paper results
+
+A done row certifies the Lean statement at the scope shown. In particular, a Path A result does not prove the paper's claim for arbitrary working schemes.
 
 | Status | Node | Label | File | Blocked by |
 |---|---|---|---|---|
@@ -116,12 +117,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` |  |
-| open | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` |  |
+| done | `general_proposition_7_8` | Prop 7.8 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section7/General615.lean` |  |
 | blocked | `general_theorem_7_13` | general Thm 7.13 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_12` |
-| blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_8` |
+| open | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` | `theorem_9_8` |
 | blocked | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` | `proposition_10_2` |
 | blocked | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `proposition_10_7` |
@@ -317,7 +318,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
+| blocked | `fid_67_general_package` | fid | fid_67_general_package | `general_lemma_7_11`, `general_lemma_7_12`, `general_theorem_7_13`, `general_theorem_7_9` |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -435,19 +436,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -673,6 +661,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -749,12 +750,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
 | done | `general_proposition_7_3` | goal | general Prop 7.3 |  |
 | done | `general_proposition_7_5` | goal | general Prop 7.5 |  |
-| open | `general_proposition_7_8` | goal | general Prop 7.8 |  |
+| done | `general_proposition_7_8` | goal | Prop 7.8 (Path A only) |  |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
 | done | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |
 | done | `general_theorem_6_6` | goal | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) |  |
 | blocked | `general_theorem_7_13` | goal | general Thm 7.13 | `general_lemma_7_12` |
-| blocked | `general_theorem_7_9` | goal | general Thm 7.9 | `general_proposition_7_8` |
+| open | `general_theorem_7_9` | goal | general Thm 7.9 |  |
 | done | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip |  |
 | done | `infra_615_order_amalgam` | infra | infra 6.15: amalgam of two orders over a common suborder, of bounded size |  |
 | done | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |

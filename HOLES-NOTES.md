@@ -1789,3 +1789,12 @@ SystemArrow construction (vertexwise strong towers + stage lifts + glue) is stil
 
 **`infra_84_layout_chart` obstruction.** The stated segment-chart conclusion is false for every `Layout84Layout`: the two segment images must both contain an injective copy of the base of size `ν > LS(K)`, but disjoint-support term representatives intersect in at most `LS(K)` elements. Reformulation must allow the shared base in both designated parts.
 
+**`general_proposition_7_8` — Path A only.** The English [Proposition 7.8](AEC/Section7/Proposition_7.8.md)
+applies to arbitrary working schemes. The verified statement requires `oneVertexShape` and
+`W = Cl.P.scheme`, as in the Proposition 7.5 packaging; it does not generalize the matrix argument.
+It uses the actual unbounded `Cl.tail` inside `T5`, so the level is chosen before the mark and `θ`.
+Both the finite case and the bounded case with [Definition 7.7](AEC/Section7/ContinuityCondition.md)
+allow any input host and give a same-level realization with relative isolation for every `|c| ≤ θ`.
+The bounded case reuses the given continuity tail and chain maps; it does not assume continuity
+on all closed levels or intersect arbitrary cofinal tails.
+

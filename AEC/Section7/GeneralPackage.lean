@@ -26,7 +26,8 @@ recursion-closed levels, `oneVertexShape`). This file is the faithful port:
 
 * the *statements* `general_<name>` below are the single-scheme statements with `P.scheme` replaced by
   `W`, `oneVertexShape` by `S`, `P.eligible` by `W.eligible`, and the order presentation `P.E` by the
-  template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`;
+  template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`. Propositions
+  7.5 and 7.8 currently retain the Path-A restriction `W = C.P.scheme`;
 * the *level-closure abstraction* `General.LevelClosure W` packages what the single proofs take from
   `recursionClosedLevels P σ` / `infra_615_closed P` / `infra_78_closedTail P`: for each infinite `σ` a
   tail of eligible levels closed at `σ`, decreasing in `σ`. `levelClosure_single` is the instance for
@@ -733,38 +734,51 @@ theorem general_lemma_7_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   exact IsRelativelyIsolated.of_fragment
     (General.isolation_descend hW (hlevel μ hμ).1 f hf eA e hA hB hlen hfree.1 hm.1 Z hZ)
 
-/-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.8.** Let `λ` be a sufficiently closed eligible level, `X` an object there and
-`p = tp(b/X)` a finite-tuple type. For every infinite `θ < λ` there is a same-level extension
-`X ≤ U` containing a realization of `p` such that `tp(b, c/X)` is isolated relative to `b` for
-every `c ∈ U` with `|c| ≤ θ`. The closure requirements are uniform (do not depend on `θ`).
+/-- A closure point inside an eligible subclass is a Path-A closure point: the same
+smaller levels witness the limit-point condition in the larger eligible class. -/
+theorem General.closureTail_subset_closedTail {P : SingleModelData K} {T5 : Set Cardinal.{u}}
+    (hT5 : T5 ⊆ P.eligible) : General.closureTail P T5 ⊆ infra_78_closedTail P := by
+  rintro μ ⟨hμ, hrec, hlim⟩
+  refine ⟨hT5 hμ, hrec, fun θ hθ => ?_⟩
+  obtain ⟨ℓ, hℓ, hθℓ, hℓμ⟩ := hlim θ hθ
+  exact ⟨ℓ, hT5 hℓ, hθℓ, hℓμ⟩
 
-**Statement (restated, grokbot_01 Phase 1.1):** over the single-model scheme `W` of
-`SingleModelData` (the package on which Sections 6-7 are developed: `theorem_6_10`,
-`proposition_6_13`, `proposition_7_3_uniform`, `lemma_7_6_tied`), instead of a bare
-`WorkingScheme` with no working-package hypotheses. The tail `T` is chosen before `θ` (uniform
-closure). Cycle 95: the general bounded-mark form ("More generally the assertion holds for a
-bounded mark b satisfying Definition 7.7, with |b| ≤ θ") is the second conjunct, proved by
-`infra_78_general`; Definition 7.7 (`SatisfiesContinuityTied`) is the English hypothesis.
+/-- On the single-model scheme, general Definition 7.7 implies its Path-A form.
+Use its original witness tail and apply its chain condition to the same stages and cocone. -/
+theorem General.SatisfiesContinuityTied.toSingle {P : SingleModelData K} {T5 : Set Cardinal.{u}}
+    {C : General.LevelClosure P.scheme T5}
+    {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
+    {p : TupleOver K oneVertexShape P.scheme hμ A} (hp : General.SatisfiesContinuityTied C p)
+    (hc : C.tail ⊆ infra_78_closedTail P) :
+    AEC.SatisfiesContinuityTied p := by
+  obtain ⟨T, hT, hsub, h⟩ := hp
+  refine ⟨T, hT, hsub.trans hc, ?_⟩
+  intro ν hν hμν D
+  let D' : General.SameLevelChain P.scheme (hT.mem hν) :=
+    ⟨D.δ, D.hlim, D.obj, D.le, D.le_arrow, D.le_comp, D.unionObj, D.toUnion,
+      D.toUnion_arrow, D.toUnion_comp, D.joint⟩
+  exact h ν hν hμν D'
 
-**Proved (cycle 67).** The tail is `infra_78_closedTail P`; the conclusion is
-`infra_78_marginal_general_level` (`AEC/Section7/GeneralLevel.lean`): a level-`λ` copy of `p`
-(`infra_612_exists_level_copy`), the `ρ⁺` matrix argument for it (`infra_78_matrix_assembly_level`),
-and cross-level Galois transitivity (`infra_612_galois_trans_cross_level_right_base`).
-Finite-mark continuity (Def 7.7) is `infra_78_finite_continuity`. -/
-theorem general_proposition_7_8 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+/-- **Proposition 7.8 (Path-A packaging).** On the single-model scheme `W = Cl.P.scheme`,
+the uniform tail is `Cl.tail ⊆ T5`, chosen before the mark and `θ`. For each infinite `θ < μ`
+a finite mark, or a mark of size at most `θ` satisfying general Definition 7.7, is realized
+in a same-level `U` where every joint with a tuple of length at most `θ` is isolated relative
+to the mark. The input type may have a host at another level. Only the scheme is restricted:
+the English assertion for arbitrary working schemes still needs the general matrix argument. -/
+theorem general_proposition_7_8 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (Cl : General.LevelClosure W T5) :
+    (Cl : General.LevelClosure W T5) (hPack : W = Cl.P.scheme) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ))
-        (p : TupleOver K S W (Tail.mem hT hμ) X) (θ : Cardinal.{u}),
+        (p : TupleOver K oneVertexShape W (Tail.mem hT hμ) X) (θ : Cardinal.{u}),
         (Finite p.idx → aleph0 ≤ θ → θ < μ →
           ∃ (U : W.Object μ (Tail.mem hT hμ))
-            (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
+            (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ U))
             (hf : W.permitted (X := X) (Y := U) f)
-            (b : p.idx → Occurrence K S (W.asSystem _ U)) (e : p.idx ≃ p.idx),
+            (b : p.idx → Occurrence K oneVertexShape (W.asSystem _ U)) (e : p.idx ≃ p.idx),
             SameGaloisType p (asTuple f hf b) e (Equiv.refl p.idx) ∧
-            ∀ {cIdx : Type u} (c : cIdx → Occurrence K S (W.asSystem _ U)),
+            ∀ {cIdx : Type u} (c : cIdx → Occurrence K oneVertexShape (W.asSystem _ U)),
               #cIdx ≤ θ →
               IsRelativelyIsolated (uIdx := p.idx) (cIdx := cIdx)
                 (asTuple f hf (seqJoint b c)) (Equiv.refl (p.idx ⊕ cIdx))) ∧
@@ -772,15 +786,27 @@ theorem general_proposition_7_8 {K : AbstractElementaryClass.{u}} {S : SystemSha
         -- with |b| ≤ θ."
         (#p.idx ≤ θ → General.SatisfiesContinuityTied Cl p → aleph0 ≤ θ → θ < μ →
           ∃ (U : W.Object μ (Tail.mem hT hμ))
-            (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
+            (f : SystemArrow K oneVertexShape (W.asSystem _ X) (W.asSystem _ U))
             (hf : W.permitted (X := X) (Y := U) f)
-            (b : p.idx → Occurrence K S (W.asSystem _ U)),
+            (b : p.idx → Occurrence K oneVertexShape (W.asSystem _ U)),
             SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) ∧
-            ∀ {cIdx : Type u} (c : cIdx → Occurrence K S (W.asSystem _ U)),
+            ∀ {cIdx : Type u} (c : cIdx → Occurrence K oneVertexShape (W.asSystem _ U)),
               #cIdx ≤ θ →
               IsRelativelyIsolated (uIdx := p.idx) (cIdx := cIdx)
                 (asTuple f hf (seqJoint b c)) (Equiv.refl (p.idx ⊕ cIdx))) := by
-  sorry
+  rcases Cl with ⟨P, hunb⟩
+  change W = P.scheme at hPack
+  subst W
+  have hc := General.closureTail_subset_closedTail (P := P) hT5.1
+  refine ⟨General.closureTail P T5, ⟨fun _ h => hT5.1 h.1, hunb⟩, fun _ h => h.1, ?_⟩
+  intro μ hμ X p θ
+  constructor
+  · intro hfin hθ hθμ
+    obtain ⟨U, f, hf, b, hb, hi⟩ :=
+      infra_78_marginal_general_level P μ (hc hμ) X p θ hfin hθ hθμ
+    exact ⟨U, f, hf, b, Equiv.refl _, hb, hi⟩
+  · intro hidx hp hθ hθμ
+    exact infra_78_general P μ (hc hμ) X p θ hidx (hp.toSingle hc) hθ hθμ
 
 /-- **General-scheme port (`fid_67_general_package`).** **Theorem 7.9.** At sufficiently closed eligible levels, every finite-tuple type
 `p = tp(b/X)` has an all-dominated realization: there is `Y ≥ X` all-dominated over `X + b`

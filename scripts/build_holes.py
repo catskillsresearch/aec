@@ -405,7 +405,9 @@ def write_md(data):
             )
     else:
         L.append("_None._")
-    L += ["", "## Paper results", ""]
+    L += ["", "## Paper results", "",
+          "A done row certifies the Lean statement at the scope shown. In particular, "
+          "a Path A result does not prove the paper's claim for arbitrary working schemes.", ""]
     L += ["| Status | Node | Label | File | Blocked by |", "|---|---|---|---|---|"]
     for n in nodes:
         if n["kind"] == "goal":
