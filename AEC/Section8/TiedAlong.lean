@@ -12,7 +12,7 @@ Cycle 97 ruling (Lars may override): in Definition 8.1, "for every arrow `X → 
 the free extension of `p_X`" is the tied notion (`IsTiedFree` / `IsTiedFreeMixed`), as in
 Sections 6–7. The structure field `StationaryPrescription.along` is stated for a general working
 scheme, where Lean has only the untied `IsFreeLift` (the tied notion exists only for
-`SingleModelData`; generalizing it is `infra_8_general_calculus`, untouched). For `P.scheme` the
+`SingleModelData`; the general-scheme port is still open). For `P.scheme` the
 Definition 8.1 freeness is therefore the predicate `StationaryPrescription.TiedAlong`, positional
 through `arity` like `CommutesWithIso`: along every permitted arrow (including a mixed-level
 one) `p_{X′}` read back is `p_X` coordinate by coordinate, and `p_{X′}` is a tied free extension

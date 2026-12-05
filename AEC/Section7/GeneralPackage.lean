@@ -34,7 +34,7 @@ for an arbitrary `W` on one common tail.
 
 `General.LevelClosure W T5` supplies class-level data `Cl.P` and closure points, not an
 identification of `W` with its single-model scheme. The unrestricted calculus and isolation
-needed for the derived schemes in Section 8 remain unproved (`infra_8_general_calculus`).
+needed for the derived schemes in Section 8 remain unproved.
 -/
 
 universe u

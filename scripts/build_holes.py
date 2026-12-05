@@ -11,16 +11,13 @@ affect status.
 The node catalog, labels, files, details, and hard/soft edges come from the
 existing AEC board (holes-graph.json). They are not rediscovered from Lean
 module imports, because this formalization's prove-first order is the paper's
-logical dependency graph (infra tips, fidelity gaps, retired nodes), not the
-Lean import graph. Verification state is the node-id list in holes-verified.json
-(seeded from the done marks at the time of the port).
+logical dependency graph (infra tips, fidelity gaps), not the Lean import graph.
+Verification state is the node-id list in holes-verified.json (seeded from the
+done marks at the time of the port).
 
 Status:
-  * retired  = retired from the work queue; a retiredBlocker still represents
-               a required, unproved prerequisite on its outgoing hard edges;
-  * done     = listed in holes-verified.json, and every hard predecessor is done
-               (ordinary retired predecessors do not block);
-  * open     = not done / not retired, and every hard predecessor is done;
+  * done     = listed in holes-verified.json, and every hard predecessor is done;
+  * open     = not done, and every hard predecessor is done;
   * blocked  = some hard predecessor is not done;
   * provisional = would be blocked, but is in VERIFIED and has no recorded
                   sorry of its own (waiting only on unfinished dependencies).
@@ -52,7 +49,7 @@ VERIFIED_JSON = ROOT / "holes-verified.json"
 HTML_EMBED_MARKER = "/*HOLES_GRAPH_JSON*/"
 
 SORRY_RE = re.compile(r"(?<![A-Za-z0-9_])sorry(?![A-Za-z0-9_])")
-STATUSES = ("open", "blocked", "provisional", "done", "retired")
+STATUSES = ("open", "blocked", "provisional", "done")
 PAPER = ("Eventual categoricity for abstract elementary classes "
          "(Shelah’s eventual categoricity conjecture, formalized in Lean 4)")
 TAG = "TRANSITIVE-BLOCKED"
@@ -98,18 +95,18 @@ def strip_status_tag(detail: str) -> str:
     return re.sub(r"^" + TAG + r" on [^.]+\. ", "", detail)
 
 
-HIDDEN_STATUSES = {"done", "provisional", "retired"}
+HIDDEN_STATUSES = {"done", "provisional"}
 
 
 def hide_done_columns(nodes, edges):
     """Board columns of the Hide Done view, ALAP layout (Lars, Dec 2).
 
-    Show open/blocked nodes and retired blockers; contract hard edges through hidden nodes.
+    Show open/blocked nodes; contract hard edges through hidden nodes.
     ASAP depth = longest path from a source (column 1 = no shown predecessor).  Each node is then
     placed exactly one column before its earliest-column dependent (as late as possible); a node
     with no dependent keeps its ASAP column.  Column 1 is the frontier.  Returns {id: column}.
     """
-    shown = {n["id"] for n in nodes if n["status"] not in HIDDEN_STATUSES or n.get("retiredBlocker")}
+    shown = {n["id"] for n in nodes if n["status"] not in HIDDEN_STATUSES}
     succ = defaultdict(list)
     for e in edges:
         if e.get("kind") == "soft":
@@ -175,6 +172,9 @@ def build():
         node["verified"] = i in verified
         node["sorryCount"] = node.get("sorryCount") or 0
         node["holes"] = node.get("holes") or []
+        node.pop("retiredBlocker", None)
+        if node.get("status") == "retired":
+            node["status"] = "blocked"
         if i in axioms:
             node["axioms"] = axioms[i]
             node["declKind"] = kinds.get(i)
@@ -192,17 +192,11 @@ def build():
             hard_preds[b].add(a)
             hard_edges.append((a, b, e.get("note"), kind))
 
-    retired_blockers = {i for i, n in nodes.items() if n.get("retiredBlocker")}
-    retired = {i for i, n in nodes.items() if n.get("status") == "retired"} | retired_blockers
-
     status: dict[str, str] = {}
     memo_done: dict[str, bool] = {}
 
     def is_done(i: str, stack: tuple[str, ...] = ()) -> bool:
         if i in memo_done:
-            return memo_done[i]
-        if i in retired:
-            memo_done[i] = i not in retired_blockers
             return memo_done[i]
         if i not in nodes:
             memo_done[i] = False
@@ -229,9 +223,7 @@ def build():
         return ok
 
     for i, n in nodes.items():
-        if i in retired:
-            status[i] = "retired"
-        elif is_done(i):
+        if is_done(i):
             status[i] = "done"
         else:
             preds_done = all(is_done(p) for p in hard_preds[i])
@@ -253,7 +245,7 @@ def build():
         n["status"] = status[i]
         n["deps"] = sorted(hard_preds[i])
         n["blockers"] = (
-            [] if status[i] in ("done", "retired") else
+            [] if status[i] == "done" else
             sorted(d for d in hard_preds[i] if not is_done(d))
         )
         detail = strip_status_tag(n.get("detail") or "")
@@ -302,7 +294,7 @@ def build():
         "Board engine ported from Ananova–Cont / WeakPathwiseIto on 2026-12-02: "
         "scripts/build_holes.py recomputes open/blocked/done with the transitive "
         "hard-predecessor rule (a node is open only when every hard predecessor is "
-        "done). Labels, files, details, retired marks, and hard/soft edges are the "
+        "done). Labels, files, details, and hard/soft edges are the "
         "existing AEC catalog. Verification state is holes-verified.json. "
         "The previous long-form HOLES.md narrative is in HOLES-NOTES.md. "
         "Serve with scripts/serve_holes.sh (default http://127.0.0.1:8771/holes.html)."
@@ -341,7 +333,6 @@ def build():
             "blocked": "Waiting on a hard predecessor that is not done (transitive)",
             "provisional": "In VERIFIED (or axiom-clean) but waiting only on unfinished dependencies",
             "done": "Listed in holes-verified.json and every hard predecessor is done",
-            "retired": "Outside the work queue; an explicitly retained unproved prerequisite still blocks successors",
         },
         "notes": notes,
         "statusChanges": flipped,
@@ -359,17 +350,15 @@ def write_md(data):
         "# Proof holes (AEC / eventual categoricity)",
         "",
         "A **done** node is verified or axiom-clean with its hard prerequisites satisfied. "
-        "Retirement removes a tip from the work queue; retired prerequisites explicitly "
-        "marked `retiredBlocker` remain unsatisfied. An unfinished tip is **open** only "
-        "when all its hard prerequisites are satisfied. Soft edges do not affect "
-        "status. The previous long-form narrative (statement audits, counterexamples, "
-        "cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).",
+        "An unfinished tip is **open** only when all its hard prerequisites are satisfied. "
+        "Soft edges do not affect status. The previous long-form narrative (statement audits, "
+        "counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).",
         "",
         f"**Updated:** {data['updated']}\\",
         f"**`sorry` tokens in `AEC/`:** {data['sorryCount']} · "
         f"{c.get('open', 0)} open · {c.get('blocked', 0)} blocked · "
         f"{c.get('done', 0)} done + {c.get('provisional', 0)} provisional · "
-        f"{c.get('retired', 0)} retired · {len(nodes)} nodes.",
+        f"{len(nodes)} nodes.",
         "",
         "**Live board:** [`holes.html`](holes.html) (graph embedded; or "
         "`scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).",
@@ -435,10 +424,10 @@ def write_md(data):
             L += ["[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): "
                   "`infra_84_thin_witness` is proved on tails with uniformly small lists "
                   "determining the queried entries over the base. This covers relative generators, "
-                  "base-realized marks and all empty prescriptions. "
-                  "`infra_84_thin_witness_unrestricted` is retired, not proved: the whole-host "
-                  "tester need not return parameters in U and C. The scoped theorem does not "
-                  "discharge Lemma 8.4 or its use in Lemma 8.5.", ""]
+                  "base-realized marks and all empty prescriptions. The unrestricted "
+                  "designated-witness Prop remains unproved: the whole-host tester need not "
+                  "return parameters in U and C. The scoped theorem does not discharge "
+                  "Lemma 8.4 or its use in Lemma 8.5.", ""]
         L += ["| Status | Node | Kind | Label | Blocked by |", "|---|---|---|---|---|"]
         for n in group:
             L.append(
@@ -500,7 +489,7 @@ def main():
         f"{sum(1 for n in data['nodes'] if n['kind']!='goal')} infra/fid/audit, "
         f"{data['sorryCount']} sorry; "
         f"all {c['open']} open / {c['blocked']} blocked / {c['done']} done + "
-        f"{c['provisional']} provisional / {c['retired']} retired; "
+        f"{c['provisional']} provisional; "
         f"goals {g['open']} open / {g['blocked']} blocked / {g['done']} done; "
         f"infra {sc['open']} open / {sc['blocked']} blocked / {sc['done']} done"
     )

@@ -3543,11 +3543,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_84_thin_witness_unrestricted": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_84_transfer_of_agreeOn": [
    "propext",
    "Classical.choice",
@@ -4828,7 +4823,6 @@
   "infra_84_term_generation_single": "theorem",
   "infra_84_tests_of_sameGaloisType": "theorem",
   "infra_84_thin_witness": "theorem",
-  "infra_84_thin_witness_unrestricted": "def",
   "infra_84_transfer_of_agreeOn": "theorem",
   "infra_84_transfer_of_agreeOn_values": "theorem",
   "infra_84_two_segment_generated": "theorem",

@@ -22,9 +22,7 @@ for e in g["edges"]:
 for e in g["edges"]:
     if e.get("kind") != "soft" and e["from"] in N and e["to"] in N:
         src, dst = N[e["from"]], N[e["to"]]
-        if dst["status"] in ("done", "open") and (
-            src["status"] not in ("done", "retired") or src.get("retiredBlocker")
-        ):
+        if dst["status"] in ("done", "open") and src["status"] != "done":
             bad.append(f"{dst['status']} node {dst['id']} has unsatisfied hard predecessor {src['id']}")
 txt = open(os.path.join(root, "holes-edges.txt")).read()
 lines = set(l.strip() for l in txt.split("\n"))
@@ -35,7 +33,7 @@ md = open(os.path.join(root, "HOLES.md")).read()
 # New format: | status | `id` |
 # Legacy format: | `id` | ... (**done**
 for l in md.split("\n"):
-    m = re.match(r"\| (open|blocked|provisional|done|retired) \| `([^`]+)` \|", l)
+    m = re.match(r"\| (open|blocked|provisional|done) \| `([^`]+)` \|", l)
     if m and m.group(2) in N:
         if N[m.group(2)].get("status") != m.group(1):
             bad.append(f"HOLES.md row for {m.group(2)} disagrees with status {N[m.group(2)].get('status')}")

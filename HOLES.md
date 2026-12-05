@@ -1,9 +1,9 @@
 # Proof holes (AEC / eventual categoricity)
 
-A **done** node is verified or axiom-clean with its hard prerequisites satisfied. Retirement removes a tip from the work queue; retired prerequisites explicitly marked `retiredBlocker` remain unsatisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
+A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T02:41:37Z\
-**`sorry` tokens in `AEC/`:** 37 · 0 open · 37 blocked · 990 done + 0 provisional · 2 retired · 1029 nodes.
+**Updated:** 2026-12-05T03:26:42Z\
+**`sorry` tokens in `AEC/`:** 37 · 1 open · 36 blocked · 990 done + 0 provisional · 1027 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,14 +16,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `fid_67_general_package` | open | done |
-| `infra_8_general_calculus` | blocked | retired |
+_None._
 
 ## Open now
 
-_None._
+| Node | Kind | Label | File | Blocked by |
+|---|---|---|---|---|
+| `lemma_8_2` | goal | Lem 8.2 | `AEC/Section8/Results.lean` |  |
 
 ## Paper results
 
@@ -165,10 +164,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
-| blocked | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_8_general_calculus` |
-| blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_8_general_calculus`, `lemma_8_2` |
-| blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_8_general_calculus`, `lemma_8_3` |
-| blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_8_general_calculus`, `lemma_8_4` |
+| open | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` |  |
+| blocked | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `lemma_8_2` |
+| blocked | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `lemma_8_3` |
+| blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `lemma_8_4` |
 | done | `lemma_9_5` | Lem 9.5 | `AEC/Section9/Results.lean` |  |
 | blocked | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `theorem_9_6` |
 | blocked | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` | `lemma_10_1` |
@@ -673,7 +672,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 ### Section 8
 
-[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. `infra_84_thin_witness_unrestricted` is retired, not proved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
+[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
@@ -1234,7 +1233,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_witness` | infra | 8.4 for P.scheme: designated witnesses under uniformly bounded relative rigidity |  |
-| retired | `infra_84_thin_witness_unrestricted` | infra | Full single-model 8.4: one uniformly small designated leg for arbitrary prescriptions (unproved) |  |
 | done | `infra_84_transfer_of_agreeOn` | infra | Lemma 8.4 (P.scheme): placed agreement on generator positions X transfers to all bounded term parameters supported in X |  |
 | done | `infra_84_transfer_of_agreeOn_values` | infra | Lemma 8.4 (P.scheme): placed agreement on S transfers to all bounded parameter lists with values in the generated E(S) |  |
 | done | `infra_84_two_segment_generated` | infra | Lemma 8.4 (P.scheme): the U_H and A_{H'} segments' images lie in the sub-presentation generated by both segments' positions |  |
@@ -1243,11 +1241,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
-| retired | `infra_8_general_calculus` | infra | Sections 6-7 calculus/isolation for a general working scheme |  |
-| blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_8_general_calculus` |
-| blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_8_general_calculus`, `lemma_8_2` |
-| blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_8_general_calculus`, `lemma_8_3` |
-| blocked | `lemma_8_5` | goal | Lem 8.5 | `infra_8_general_calculus`, `lemma_8_4` |
+| open | `lemma_8_2` | goal | Lem 8.2 |  |
+| blocked | `lemma_8_3` | goal | Lem 8.3 | `lemma_8_2` |
+| blocked | `lemma_8_4` | goal | Lem 8.4 | `lemma_8_3` |
+| blocked | `lemma_8_5` | goal | Lem 8.5 | `lemma_8_4` |
 | blocked | `theorem_8_6` | goal | Thm 8.6 | `lemma_8_5` |
 | done | `tpB_coherent_colors_formula2_demand` | goal | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand |  |
 

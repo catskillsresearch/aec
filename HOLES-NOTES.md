@@ -75,7 +75,7 @@ Theorem 10.5 as stated: the abstract `productCopies` needs more axioms.
 
 ## Main-path assessment (Nov 19, 2026): Sections 6-7 for a general working package
 
-Priority (Lars, Nov 19): reach `theorem_1_2` / `theorem_1_3`. `infra_72_mixed_level` is proved English-exact (AVA-8, Dec 2) and is used by `infra_82_comparison_single`. On the main path besides 8.3: `infra_8_general_calculus`, `infra_82_mixed_reflection`.
+Priority (Lars, Nov 19): reach `theorem_1_2` / `theorem_1_3`. `infra_72_mixed_level` is proved English-exact (AVA-8, Dec 2) and is used by `infra_82_comparison_single`. On the main path besides 8.3: English Lemmas 8.2–8.5 (general-scheme calculus still missing), `infra_82_mixed_reflection`.
 
 **Size of the generalization.**
 - Already general: Section 6 up to 6.13 (`lemma_6_1`, `lemma_6_9`, `theorem_6_10`, `lemma_6_11_untied`, `proposition_6_12/13_untied`) is stated over a `WorkingScheme`.
@@ -134,7 +134,7 @@ Rule (Lars): Lean statements must match the paper text 100%. Scope: paper-number
 | `fid_52_presentation_clause` | `proposition_5_6`, `theorem_8_6` | Def 5.2(2) presentation clause missing from IsWorkingPackage: HasPresentations is not a conjunct, and as stated it only gives vertexwise isos + some permitted arrow per order embedding. Paper: elements are labels on finite increasing lists (finite support), substitution along order embeddings induces the arrow (incl. mixed levels), every object iso to a well-ordered presentation, natural term diagrams (5.2(3) last sentence). RULED (Lars Nov 19): restate faithfully, later window. **DONE Nov 26**: `HasTermPresentations` (`PresentationClause.lean`) is a conjunct of `IsWorkingPackage`; `SingleModelData.isWorkingPackage` proves it (`SingleModelPresentation.lean`). Opens `infra_57_named_term_presentations`. |
 | `fid_523_natural_term_diagrams` | `proposition_5_6`, `proposition_5_7` | Def 5.2(3) last sentence (natural term diagrams, also across levels) missing from `IsWorkingPackage`; found Nov 26 while generalizing 6.15. (**open**) |
 | `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | [`SingleModelPresentation.lean`](AEC/Section5/SingleModelPresentation.lean) (**done**, cycle 555) |
-| `fid_67_general_package` | `infra_8_general_calculus` | **Done only at the [proved package scope](#sections-615713-package-scope).** The unrestricted calculus for Section 8 is retired as a work tip, not proved; it still blocks its hard dependents. |
+| `fid_67_general_package` | Lemmas 8.2–8.5 (general scheme) | **Done only at the [proved package scope](#sections-615713-package-scope).** The unrestricted Sections 6–7 calculus for arbitrary schemes remains unproved; it is tracked on the English Lemma 8.2–8.5 tips themselves, not as a separate board tip. |
 | `fid_72_mixed_sentence` | `lemma_7_2` | lemma_7_2: the English last sentence (A at a smaller level than B) is not in the Lean statement (it is infra_72_mixed_level, off-path because nothing downstream uses it). Under the 100%-fidelity rule the statement must include it; needs a ruling on fidelity vs. off-path proof work. |
 | `fid_75_clauses` | `proposition_7_5` | proposition_7_5: English clause 3 (product freeness from X), mixed-level targets, and prescribed extra tuple matches are demoted (not in the statement); also SingleModelData/same-level packaging. **Nov 26 partial**: clause 1 mixed targets (ν ≥ µ) and clause 3 now in `proposition_7_5`; open: prescribed bounded tuple match riders of clauses 1–2. **DONE Nov 26**: prescribed-match riders of clauses 1–2 added (`AllDominated.append`). |
 | `AllDominated.append` | Prop 7.5 riders: all-dominated over X+b gives all-dominated over X+(b,x) for bounded x (prescribed bounded tuple match in clauses 1-2) | [`PrescribedMatch.lean`](AEC/Section7/PrescribedMatch.lean) (**done**, cycle 563) |
@@ -585,7 +585,6 @@ Lean: imports `Section5.Results` and `Section6.Results`. Soft paper chain after 
 | `infra_82_marked_pair_exists` | Lemma 8.2 (1), Prop 5.6 scheme: every object sits in a marked pair | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**blocked** on `theorem_7_9` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 94) |
 | `infra_82_pair_extend` | Lemma 8.2 (2), Prop 5.6 scheme: base embedding extends to a marked-pair arrow | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**done**, cycle 94: `infra_82_pair_extend_same_level`) |
 | `infra_82_lemma_8_2_single` | Lean `lemma_8_2` statement for `W := P.scheme` | [`MarkedPairExists.lean`](AEC/Section8/MarkedPairExists.lean) (**blocked** on `infra_82_marked_pair_exists` (CASCADE-BLOCKED); proof sorry-free, was done, cycle 94; `lemma_8_2` itself, over an arbitrary scheme, stays open) |
-| `infra_8_general_calculus` | Sections 6–7 calculus for a general working scheme | `AEC/Section8/Results.lean` (blocked; needed by restated 8.2–8.5) |
 | `infra_81_prescription_iso` | Def 8.1 prescription commutes with isomorphisms | `AEC/Section8/StationaryPrescription.lean` (**done**, cycle 95: `StationaryPrescription.CommutesWithIso` hypothesis predicate) |
 | `infra_82_mixed_reflection` | Lemma 8.2 clause (5), mixed-level reflection | `AEC/Section8/Results.lean` (blocked; both_off for `P.scheme`) |
 | `infra_82_iso_single` | Lemma 8.2 clause (2) pair iso for `P.scheme` | [`PairIsoSingle.lean`](AEC/Section8/PairIsoSingle.lean) (**done**, cycle 95) |
@@ -1835,9 +1834,9 @@ requires a uniform bound without an extra rigidity hypothesis. For the single-mo
 scheme, `lemma84Conclusion_iff_thin_witness` proves that it suffices, and is
 necessary, to bound the *smaller* leg of a separating designated test uniformly in
 `ν, σ`; the total length must still be `< ν`. The old unrestricted proposition is
-preserved verbatim as `infra_84_thin_witness_unrestricted`. Its board tip is
-**retired, not proved or refuted**. The full statements of Lemmas 8.4 and 8.5
-remain blocked; retirement supplies neither a proof nor a new assumption.
+preserved verbatim as the Lean Prop `infra_84_thin_witness_unrestricted` (not a
+board tip). It is unproved. The full English Lemmas 8.4 and 8.5 remain open/blocked
+on their remaining Lean obligations.
 
 There is a second way to make a designated witness small, even when **both
 queried lists are long**. Suppose two strong maps `U → T′` agreeing on all of
@@ -1872,7 +1871,7 @@ a queried entry. This is a necessary condition, not a constructed AEC example.
 All-domination isolates **types** over the mark; it does not assert pointwise
 uniqueness of the images of their realizations. An EM label is preserved by
 the presentation’s order maps, not by arbitrary strong maps fixing its
-arguments. To discharge the retired obligation by the paper's route, the
+arguments. To discharge that unrestricted Prop by the paper's route, the
 placed tester must return parameters in the two designated images, not merely
 terms of the whole host. A different proof need not establish rigidity.
 
@@ -1897,9 +1896,10 @@ claim that the separately quantified tails have a common refinement.
 
 `General.LevelClosure W T5` gives an unbounded subclass of closed levels, not
 an equality `W = Cl.P.scheme`. In particular one cannot apply the Path-A results
-to Section 8's derived schemes by choosing this closure. `infra_8_general_calculus`
-records that outstanding unrestricted obligation. It is retired **from the work
-queue**, not discharged: its hard edges to Lemmas 8.2–8.5 remain blockers.
+to Section 8's derived schemes by choosing this closure. The unrestricted
+Sections 6–7 calculus for arbitrary working schemes is therefore still missing;
+that is a documentation gap and a proof obligation on Lemmas 8.2–8.5 themselves,
+not a separate board tip.
 
 ### Theorem 7.9 scope
 
@@ -1970,5 +1970,5 @@ product-independent list of finite tuples has total length **strictly below**
 
 `LevelClosure` gives levels, not an identification of an arbitrary scheme
 with `Cl.P.scheme`. The product, continuity and realization arguments for
-arbitrary working schemes belong to the unproved `infra_8_general_calculus`, not
-to the completed scoped package.
+arbitrary working schemes remain unproved; they are not part of the completed
+scoped package.
