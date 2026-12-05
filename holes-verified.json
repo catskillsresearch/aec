@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T23:52:41Z",
+ "updated": "2026-12-05T00:21:24Z",
  "note": "Node ids that were marked done on the AEC board at the time the Ananova\u2013Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
  "verified": [
   "AllDominated.append",
@@ -25,6 +25,7 @@
   "general_615_shift_to_star",
   "general_615_shift_to_substrip",
   "general_615_supports",
+  "general_615_tower_exhaust",
   "general_levelClosure",
   "general_tail_closed_under",
   "infra_10_product_axioms",
@@ -103,6 +104,7 @@
   "infra_615_gap_transfer_arbitrary",
   "infra_615_order_amalgam",
   "infra_615_realize_in_substrip",
+  "infra_615_scheme_arrow_glue",
   "infra_615_scheme_stage_lifts",
   "infra_615_scheme_stage_strong",
   "infra_615_scheme_strong_of_lifts",

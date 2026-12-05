@@ -2928,19 +2928,26 @@ theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardinal
     fun v n => (arrY n).onVertex v |>.comp (Sm v n)
   have hh : ∀ v n, K.Strong (hMap v n) := fun v n =>
     K.strong_trans _ _ (hSm v n) ((arrY n).onVertex_strong v)
-  -- Coherence from stage retention + `ycl ∘ inc = ycl` (`StripTower.push_step`).
+  -- `arrY (n+1) ∘ arrInc n = arrY n` on carriers (e is bijective; specs + `inc_ycl`)
+  have harr_comp : ∀ n v z,
+      (arrY (n + 1)).onVertex v ((arrInc n).onVertex v z) = (arrY n).onVertex v z := by
+    intro n v z
+    let e1 := G.e ↥(T.X (n + 1)) (T.card (n + 1)) v
+    let x := e1.symm z
+    have hz : e1 x = z := e1.apply_symm_apply z
+    rw [← hz, hspecInc n v x]
+    have h2 := hspecY (n + 1) v ((W.template.onOrder (T.inc (n + 1))).onVertex v x)
+    rw [h2, ← W.template.onOrder_comp (T.inc (n + 1)) (T.ycl (n + 2)) v x, T.inc_ycl (n + 1)]
+    exact (hspecY n v x).symm
+  -- Coherence from stage retention + `harr_comp` (`StripTower.push_step`)
   have hcoh : ∀ v n x y, j v (n + 1) y = j v n x → hMap v (n + 1) y = hMap v n x := by
     intro v n x y hxy
     have hy : y = ι v n x := (j v (n + 1)).injective (hxy.trans (hι v n x).symm)
     subst hy
-    have _ := hSret v n x
-    have _ := harrInc n
-    have _ := hspecInc n
-    have _ := hspecY n
-    have _ := hspecY (n + 1)
-    have _ := T.inc_ycl (n + 1)
-    have _ := W.template.onOrder_comp (T.inc (n + 1)) (T.ycl (n + 2))
-    sorry
+    change (arrY (n + 1)).onVertex v (Sm v (n + 1) (ι v n x)) =
+      (arrY n).onVertex v (Sm v n x)
+    rw [hSret v n x]
+    exact harr_comp n v (Sm v n x)
   have hglue : ∀ v, ∃ F : Language.Embedding K.τ ((W.asSystem hμ B).obj v).carrier
       ((W.asSystem hμ (G.pres Γ hΓ)).obj v).carrier,
       K.Strong F ∧ ∀ n x, F (j v n x) = hMap v n x := fun v =>
@@ -2948,14 +2955,65 @@ theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardinal
       ((W.asSystem hμ (G.pres Γ hΓ)).inK v) (M v) (j v) (hj v)
       (fun n x => ⟨ι v n x, hι v n x⟩) (hcov v) (hMap v) (hh v) (hcoh v)
   choose Fv hFv hFvj using hglue
+  -- recover the stage structural isos (same as in strong_of_lifts) for edge `comm`
+  have hdiag : ∀ n, W.DiagramEq (X := B) (Y := G.pres ↥(T.X (n + 1)) (T.card (n + 1)))
+      (fun p : Σ v : S.Vertex, (M v n).carrier => ⟨p.1, j p.1 n p.2⟩) (zs n) :=
+    fun n => lifts_diagramEq G (T.bse (n + 1)) T.card_base (T.card (n + 1)) f _ _ (hlift n) hμ0
+  choose θ hθiso hθz using fun n =>
+    (W.diagram_iso B (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))
+      (fun p : Σ v : S.Vertex, (M v n).carrier => ⟨p.1, j p.1 n p.2⟩) (zs n) (hα n)).1 (hdiag n)
+  have hθSm : ∀ v n x, (θ n).onVertex v (j v n x) = Sm v n x := by
+    intro v n x
+    have h1 := hθz n ⟨v, x⟩
+    have h2 := hSz n ⟨v, x⟩
+    exact eq_of_heq (Sigma.mk.inj_iff.mp (h1.symm.trans h2)).2
+  -- climb along `ι`, preserving `hMap` values
+  have climb : ∀ v n k (x : (M v n).carrier),
+      ∃ y : (M v (n + k)).carrier, j v (n + k) y = j v n x ∧
+        hMap v (n + k) y = hMap v n x := by
+    intro v n k x
+    induction k with
+    | zero => exact ⟨x, rfl, rfl⟩
+    | succ k ih =>
+      obtain ⟨y, hy, hm⟩ := ih
+      refine ⟨ι v (n + k) y, (hι v (n + k) y).trans hy, ?_⟩
+      change hMap v (n + k + 1) (ι v (n + k) y) = hMap v n x
+      exact (hcoh v (n + k) y (ι v (n + k) y) (hι v (n + k) y)).trans hm
+  have j_cast : ∀ v {n m : ℕ} (e : n = m) (x : (M v n).carrier),
+      j v m (e ▸ x) = j v n x := by
+    intro v n m e x; cases e; rfl
+  have hMap_cast : ∀ v {n m : ℕ} (e : n = m) (x : (M v n).carrier),
+      hMap v m (e ▸ x) = hMap v n x := by
+    intro v n m e x; cases e; rfl
   let gArr : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ (G.pres Γ hΓ)) :=
     { onVertex := Fv
       onVertex_strong := hFv
       comm := by
-        intro i j hij
-        have _ := hSz
-        have _ := hFvj
-        sorry }
+        intro i j0 hij
+        ext x
+        obtain ⟨n1, y1, hy1⟩ := hcov i x
+        obtain ⟨n2, y2, hy2⟩ := hcov j0 ((W.asSystem hμ B).edge hij x)
+        -- `exists_eq_add_of_le` gives `max = nᵢ + kᵢ`
+        obtain ⟨k1, hk1⟩ := Nat.exists_eq_add_of_le (le_max_left n1 n2)
+        obtain ⟨k2, hk2⟩ := Nat.exists_eq_add_of_le (le_max_right n1 n2)
+        have hk2' : n2 + k2 = n1 + k1 := hk2.symm.trans hk1
+        obtain ⟨y1', hy1j, -⟩ := climb i n1 k1 y1
+        obtain ⟨y2₀, hy2j0, -⟩ := climb j0 n2 k2 y2
+        have hxF : Fv i x = hMap i (n1 + k1) y1' := by
+          rw [← hy1j.trans hy1, hFvj]
+        have heF : Fv j0 ((W.asSystem hμ B).edge hij x) =
+            hMap j0 (n1 + k1) (hk2' ▸ y2₀) := by
+          rw [← (hy2j0.trans hy2), hFvj, ← hMap_cast j0 hk2' y2₀]
+        change (Fv j0) (((W.asSystem hμ B).edge hij) x) =
+          ((W.asSystem hμ (G.pres Γ hΓ)).edge hij) (Fv i x)
+        rw [hxF, heF]
+        simp only [hMap, Language.Embedding.comp_apply]
+        rw [← hθSm i (n1 + k1) y1', ← hθSm j0 (n1 + k1) (hk2' ▸ y2₀)]
+        rw [hy1j.trans hy1, j_cast j0 hk2' y2₀, hy2j0.trans hy2]
+        have hθc := DFunLike.congr_fun ((θ (n1 + k1)).comm hij) x
+        have hac := DFunLike.congr_fun ((arrY (n1 + k1)).comm hij) ((θ (n1 + k1)).onVertex i x)
+        simp only [Language.Embedding.comp_apply] at hθc hac ⊢
+        rw [hθc, hac] }
   refine ⟨gArr, ?_, ?_⟩
   · let α : ℕ → Type u := fun n => Σ v : S.Vertex, (M v n).carrier
     let xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B) :=
@@ -2967,11 +3025,69 @@ theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardinal
         obtain ⟨n, x, hx⟩ := hcov o.1 o.2
         exact ⟨n, ⟨o.1, x⟩, congrArg (fun x => (⟨o.1, x⟩ : Occurrence _ _ _)) hx⟩)
       (fun n => by
-        -- Exhaustion DiagramEq after postcompose: transport `hlift n` along `arrY n`.
-        exact sorry)
+        have hd1 := hdiag n
+        have hd2 := W.diagram_preserved (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))
+          (G.pres Γ hΓ) (arrY n) (harrY n) (zs n) (hα n) (hα n)
+        have himg :
+            (fun i : α n => (⟨(zs n i).1,
+              (arrY n).onVertex (zs n i).1 (zs n i).2⟩ :
+                Occurrence K S (W.asSystem hμ (G.pres Γ hΓ)))) =
+              fun i => ⟨(xs n i).1, Fv (xs n i).1 (xs n i).2⟩ := by
+          funext i
+          rw [hSz n i]
+          change (⟨i.1, (arrY n).onVertex i.1 (Sm i.1 n i.2)⟩ :
+              Occurrence K S (W.asSystem hμ (G.pres Γ hΓ))) =
+            ⟨i.1, Fv i.1 (j i.1 n i.2)⟩
+          rw [hFvj]
+          rfl
+        exact himg ▸
+          W.diagram_trans B (G.pres ↥(T.X (n + 1)) (T.card (n + 1)))
+            (G.pres Γ hΓ) (xs n) (zs n) _ hd1 hd2)
   · intro v x
-    -- Base commutation: stage Lifts on a PUnit test + `ycl ∘ bse = emb`.
-    exact sorry
+    -- Base commutation: cover `f(e x)`, match via Lifts/PUnit, then `bse_ycl`
+    obtain ⟨n, y, hy⟩ := hcov v (f.onVertex v (G.e J T.card_base v x))
+    have hFv' : Fv v (f.onVertex v (G.e J T.card_base v x)) = hMap v n y := by
+      rw [← hy, hFvj]
+    rw [hFv']
+    have hP : #PUnit.{u + 1} < μ := by rw [mk_punit]; exact one_lt_aleph0.trans hμ0
+    have H := hlift n (β := PUnit.{u + 1})
+      (fun _ => (⟨v, G.e J T.card_base v x⟩ : Occurrence K S
+        (W.asSystem hμ (G.pres J T.card_base)))) hP
+    have hBside :
+        (occMap f ⟨v, G.e J T.card_base v x⟩ : Occurrence K S (W.asSystem hμ B)) =
+          (⟨v, j v n y⟩ : Occurrence K S (W.asSystem hμ B)) :=
+      congrArg (fun z => (⟨v, z⟩ : Occurrence K S (W.asSystem hμ B))) hy.symm
+    have hlen : #(PUnit.{u + 1} ⊕ (Σ w : S.Vertex, (M w n).carrier)) < μ := by
+      rw [mk_sum, lift_id, lift_id]
+      exact add_lt_of_lt hμ0.le hP (hα n)
+    have hEqG :
+        G.pushOcc (T.bse (n + 1)) T.card_base (T.card (n + 1))
+            ⟨v, G.e J T.card_base v x⟩ =
+          zs n ⟨v, y⟩ := by
+      let left := Sum.elim
+        (fun _ : PUnit.{u + 1} => occMap f ⟨v, G.e J T.card_base v x⟩)
+        (fun p : Σ w : S.Vertex, (M w n).carrier =>
+          (⟨p.1, j p.1 n p.2⟩ : Occurrence K S (W.asSystem hμ B)))
+      have hxs : left (Sum.inl PUnit.unit) = left (Sum.inr ⟨v, y⟩) := by
+        simp only [left, Sum.elim_inl, Sum.elim_inr, hBside]
+      exact diagEq_entry_eq left _ hlen H hxs
+    have hpush :
+        G.pushOcc (T.bse (n + 1)) T.card_base (T.card (n + 1))
+            ⟨v, G.e J T.card_base v x⟩ =
+          (⟨v, G.e ↥(T.X (n + 1)) (T.card (n + 1)) v
+            ((W.template.onOrder (T.bse (n + 1))).onVertex v x)⟩ :
+            Occurrence K S (W.asSystem hμ (G.pres ↥(T.X (n + 1)) (T.card (n + 1))))) := by
+      simp only [PresentationData.pushOcc, Language.Equiv.symm_apply_apply]
+    have hSm' : Sm v n y =
+        G.e ↥(T.X (n + 1)) (T.card (n + 1)) v
+          ((W.template.onOrder (T.bse (n + 1))).onVertex v x) := by
+      have := (hSz n ⟨v, y⟩).symm.trans hEqG.symm
+      rw [hpush] at this
+      exact eq_of_heq (Sigma.mk.inj_iff.mp this).2
+    change (arrY n).onVertex v (Sm v n y) =
+      G.e Γ hΓ v ((W.template.onOrder T.emb).onVertex v x)
+    rw [hSm', hspecY n v ((W.template.onOrder (T.bse (n + 1))).onVertex v x),
+      ← W.template.onOrder_comp (T.bse (n + 1)) (T.ycl (n + 1)) v x, T.bse_ycl (n + 1)]
 
 /-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** -/
 theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}

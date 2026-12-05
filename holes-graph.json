@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-05T00:15:59Z",
+ "updated": "2026-12-05T00:21:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 941,
+ "sorryCount": 60,
+ "doneCount": 943,
  "counts": {
   "open": 13,
-  "blocked": 65,
+  "blocked": 63,
   "provisional": 2,
-  "done": 941,
+  "done": 943,
   "retired": 0
  },
  "goalCounts": {
-  "open": 1,
-  "blocked": 56,
+  "open": 2,
+  "blocked": 54,
   "provisional": 2,
-  "done": 125,
+  "done": 126,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 12,
+  "open": 11,
   "blocked": 9,
   "provisional": 0,
-  "done": 816,
+  "done": 817,
   "retired": 0
  },
  "legend": {
@@ -42,29 +42,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_615_scheme_arrow_glue",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_615_scheme_stage_strong",
+   "id": "general_615_tower_exhaust",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "general_proposition_6_15",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 1,
    "T2": 3,
-   "T3": 4,
-   "T4": 4,
+   "T3": 5,
+   "T4": 3,
    "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
-   "T3": 18,
-   "T4": 26,
+   "T3": 17,
+   "T4": 25,
    "T5": 14
   }
  },
@@ -2475,7 +2475,7 @@
    "label": "general 6.15 step 3: tower exhaustion with edge naturality",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "omega-tower exhaustion for G = W.template: assemble B → G(Γ) over emb. Split into board tips: fid_52_exhaustion_chain (Def 5.2(4) ℕ-chain; done), infra_615_scheme_vertex_tower, infra_615_scheme_stage_lifts, infra_615_scheme_arrow_glue. Analog of infra_615_tower_exhaust.",
    "path": "main",
@@ -2483,12 +2483,11 @@
    "paperGoal": true,
    "paper": "general 6.15 step 3: tower exhaustion with edge naturality",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -2503,9 +2502,7 @@
     "infra_615_scheme_strong_of_lifts",
     "infra_615_scheme_vertex_tower"
    ],
-   "blockers": [
-    "infra_615_scheme_arrow_glue"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 72,
     "tier": "T4",
@@ -2518,7 +2515,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "general_615_tower_step",
@@ -2905,7 +2902,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 2
   },
   {
    "id": "general_66_necessity",
@@ -2988,7 +2985,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 2
   },
   {
    "id": "general_corollary_6_16",
@@ -3477,7 +3474,7 @@
    "label": "general Prop 6.15 (G natural across levels)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Cycle 109: restated for one presentation G across eligible levels (General.NaturalPresentation, natural between levels as Def 5.2(3), aec.tex 2387); T closed under G's testing function from general_proposition_6_3 (4818, 2606). Adm class, adm_mono and the S0 u V n hypothesis (4828) unchanged. Proof: strip tower + general_615_tower_exhaust.",
    "path": "main",
@@ -3502,9 +3499,7 @@
     "general_tail_closed_under",
     "infra_615_stripTower_of_strip"
    ],
-   "blockers": [
-    "general_615_tower_exhaust"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 38,
     "tier": "T3",
@@ -3517,7 +3512,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 1
   },
   {
    "id": "general_proposition_6_3",
@@ -3821,7 +3816,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 3
   },
   {
    "id": "general_theorem_7_13",
@@ -5924,13 +5919,13 @@
     "infra_615_scheme_stage_strong"
    ],
    "blockers": [],
-   "verified": false,
+   "verified": true,
    "id": "infra_615_scheme_arrow_glue",
    "label": "Scheme tower exhaust: union + SystemArrow + permitted + base",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
-   "detail": "Def 5.2(4) close: postcompose retained stage strong maps into G(Γ) via ycl (StripTower.push_step coherence), glue vertexwise by exists_strong_of_nat_exhaustion (union of strong images / common-upper-bound), assemble SystemArrow including edge commutation from term-list/presentation naturality, discharge W.permitted by SatisfiesExhaustion on the covering ℕ-chain (fid_52_exhaustion_chain; additional arrow condition proved separately), and prove base commutation along emb (FreshStrip push_base / Lifts on a PUnit test).",
+   "status": "done",
+   "detail": "Def 5.2(4) close: proved. Postcompose via ycl with arrY∘arrInc=arrY coherence; nat_exhaustion union; SystemArrow.comm via stage isos θ; permitted by SatisfiesExhaustion after diagram_preserved transport; base via Lifts/PUnit + bse_ycl.",
    "difficulty": {
     "score": 70,
     "tier": "T4",
@@ -5947,7 +5942,13 @@
    "paperGoal": false,
    "paper": "Scheme tower exhaust: union + SystemArrow + permitted + base",
    "sectionTitle": "Section 8",
-   "column": 1
+   "column": 1,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "blocker": null,
@@ -36108,7 +36109,7 @@
  ],
  "frontier": [
   "general_54_directed_union",
-  "infra_615_scheme_arrow_glue"
+  "general_proposition_6_15"
  ],
  "columnCount": 53
 }
