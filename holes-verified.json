@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-05T01:01:06Z",
- "note": "Node ids that were marked done on the AEC board at the time the Ananova\u2013Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
+ "note": "Node ids that were marked done on the AEC board at the time the Ananova–Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
  "verified": [
   "AllDominated.append",
   "SingleModelData.hasTermPresentations",
@@ -26,6 +26,7 @@
   "fid_79_clauses",
   "fid_86_marked_arrows",
   "fid_91_free_products",
+  "fid_93_def91_iterated",
   "general_54_directed_union",
   "general_54_padded_natural",
   "general_54_padded_object",

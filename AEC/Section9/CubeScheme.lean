@@ -44,15 +44,10 @@ def CubeScheme.faces {K : AbstractElementaryClass.{u}} {n : ℕ} (C : CubeScheme
   incl_refl s := C.edge_refl hμ X s
   incl_trans hst htu := C.edge_trans hμ X hst htu
 
-/-- The standing properties of the marked scheme `C_n` that are expressible before the
-marked-increment construction is formalized (Theorem 9.3): a working package on the cube
-shape, with objects at every eligible level, at working levels only. These hypotheses rule
-out the object-free (`WorkingScheme.emptied`) vacuity.
-
-**Caveat:** `C_n` itself is the `n`-fold marked increment of the single-model scheme; that
-construction (Section 8 marked pairs iterated over the axes) is not yet formalized, so the
-Section 9 statements quantify over every `CubeScheme` with these properties. If one of them
-fails for some such scheme, it must be specialized to the construction of Theorem 9.3. -/
+/-- Working-package and level properties of `C_n`: a working package on the cube shape,
+with objects at every eligible level, at working levels only. These rule out the object-free
+(`WorkingScheme.emptied`) vacuity. They do not identify the marks: Theorem 9.3 separately
+specifies the construction by `CubeScheme.IteratedIncrement` in `IteratedIncrement.lean`. -/
 structure CubeScheme.IsMarked {K : AbstractElementaryClass.{u}} {n : ℕ}
     (C : CubeScheme K n) : Prop where
   package : IsWorkingPackage C.W

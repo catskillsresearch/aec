@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T01:18:18Z",
+ "updated": "2026-12-05T01:19:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
- "doneCount": 961,
+ "doneCount": 962,
  "counts": {
-  "open": 9,
+  "open": 8,
   "blocked": 56,
   "provisional": 0,
-  "done": 961,
+  "done": 962,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 5,
+  "open": 4,
   "blocked": 9,
   "provisional": 0,
-  "done": 823,
+  "done": 824,
   "retired": 0
  },
  "legend": {
@@ -40,29 +40,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "general_proposition_7_5",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "general_75_embed",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "general_75_iso",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 1,
    "T3": 3,
-   "T4": 4,
+   "T4": 3,
    "T5": 1
   },
   "blocked": {
@@ -1969,16 +1953,16 @@
    "id": "fid_93_def91_iterated",
    "label": "fid_93_def91_iterated",
    "section": 9,
-   "file": "AEC/Section9/Results.lean",
-   "status": "open",
+   "file": "AEC/Section9/IteratedIncrement.lean",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY GAP (audit Nov 19): theorem_9_3: the iterated marked-increment construction (Def 9.1 / 8.1 iterated over the axes) is not formalized; the link 'C_n is the marked increment of the single-model scheme' is captured only by a properness clause.",
+   "detail": "FIDELITY (closed): `CubeScheme.IteratedIncrement` (AEC/Section9/IteratedIncrement.lean) is the Def 9.1 / 8.1 iteration — zero cube presents the single-model scheme; each successor is a Def 8.1 Increment (layers, AxisMark/MarkedPair, covers, mark-preserving arrows incl. mixed). `theorem_9_3` now requires `IteratedIncrement B.scheme r n C p`; properness is conditional on `AddsNewEntry`. Spec by witnesses (not a choice function for Thm 8.6). Proof of theorem_9_3 remains open.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_93_def91_iterated",
    "sectionTitle": "Section 9",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -3025,7 +3009,7 @@
    "file": "AEC/Section7/GeneralPrimeness.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_75_place. English Prop 7.5(1) on a shared closed tail: embed Y→N over X sending b↦b' (incl. prescribed bounded match rider). Built by ω-exhaustion from general_75_place, then Def 5.2(4).",
+   "detail": "English Prop 7.5(1) on a shared closed tail: embed Y→N over X sending b↦b' (incl. prescribed bounded match rider). Built by ω-exhaustion from general_75_place, then Def 5.2(4).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3070,7 +3054,7 @@
    "file": "AEC/Section7/GeneralPrimeness.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_75_place. English Prop 7.5(2) on a shared closed tail: two all-dominated objects over X+b are structurally isomorphic over those data (incl. prescribed bounded match). Back-and-forth of the clause-1 construction; needs IsOrdinaryScheme.",
+   "detail": "English Prop 7.5(2) on a shared closed tail: two all-dominated objects over X+b are structurally isomorphic over those data (incl. prescribed bounded match). Back-and-forth of the clause-1 construction; needs IsOrdinaryScheme.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3797,7 +3781,7 @@
    "file": "AEC/Section7/GeneralPackage.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_75_closed_tail, general_75_embed, general_75_iso, general_75_product_free. Proposition 7.5 for an ordinary working scheme (`IsOrdinaryScheme`: structural iso = vertexwise bijectivity). English-aligned packaging (audit StructuralIso75: adversarial IsStructIso strengthenings are package-legal but not ordinary). Sorry-free assembly of leaves in GeneralPrimeness.lean: general_75_closed_tail + general_75_embed + general_75_iso + general_75_product_free (place feeds embed/iso).",
+   "detail": "Proposition 7.5 for an ordinary working scheme (`IsOrdinaryScheme`: structural iso = vertexwise bijectivity). English-aligned packaging (audit StructuralIso75: adversarial IsStructIso strengthenings are package-legal but not ordinary). Sorry-free assembly of leaves in GeneralPrimeness.lean: general_75_closed_tail + general_75_embed + general_75_iso + general_75_product_free (place feeds embed/iso).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -28789,7 +28773,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "RESTATED (grokbot_01), open with sorry. Honest form: [CategoricalUnbounded K] -> exists C : CubeScheme K n, C.IsMarked (working package, nonempty objects at every eligible level, working levels) and every strict-inclusion face map is not onto (proper increments). Old degenerate proof via WorkingScheme.emptied retired. Caveat: 'C_n is the n-fold marked increment' captured only by properness; needs the Section 8 marked-increment scheme (theorem_8_6) iterated.",
+   "detail": "RESTATED: ∃ marked CubeScheme C with prescription p and `CubeScheme.IteratedIncrement B.scheme r n C p` (fid_93 closed). Properness only when `r.AddsNewEntry`. Proof still sorry; blocked on corollary_9_2 / construction from Thm 8.6.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -28807,8 +28791,7 @@
     "proposition_5_7"
    ],
    "blockers": [
-    "corollary_9_2",
-    "fid_93_def91_iterated"
+    "corollary_9_2"
    ],
    "axioms": [
     "propext",

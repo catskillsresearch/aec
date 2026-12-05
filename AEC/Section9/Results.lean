@@ -3,6 +3,7 @@ module
 public import AEC.Section5.EmptiedScheme
 public import AEC.Section9.BoundaryMap
 public import AEC.Section9.CubeScheme
+public import AEC.Section9.IteratedIncrement
 public import AEC.Section9.Projection
 public import AEC.Section6.Results
 public import AEC.Section5.Results
@@ -94,22 +95,18 @@ theorem corollary_9_2 {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
 /-- **Theorem 9.3** (Finite marked systems). For each finite `n` the `n`-fold marked increment
 of the single-model scheme is a working scheme at sufficiently closed levels.
 
-**Statement (restated, honest form, open):** there is a cube scheme `C_n`
-(`AEC/Section9/CubeScheme.lean`: a working scheme on the `n`-cube shape whose objects are face
-families) that is a working package with objects at every eligible level (`CubeScheme.IsMarked`),
-and whose increments are proper: along a strict inclusion of axis sets the specified map is not
-onto (each new axis adds a realization of the prescribed mark). The object-free scheme no longer
-satisfies it. Assumes `[CategoricalUnbounded K]` (without it the statement is false,
-`AEC.Audit.theorem_9_3_unconditional_false`).
-
-**Caveat:** the marked-increment construction itself (Definition 8.1 iterated over the axes) is
-not yet formalized, so the link "`C_n` is the marked increment of the single-model scheme" is
-captured only by the properness clause; the previous degenerate proof via
-`WorkingScheme.emptied` is retired. -/
-theorem theorem_9_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) :
-    ∃ C : CubeScheme K n, C.IsMarked ∧
-      ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ) (s t : Set (Fin n)) (h : s ⊂ t),
-        ¬ Function.Surjective ((C.faces hμ X).incl h.subset) := by
+Given the single-model data and its isomorphism-invariant stationary prescription `r`, `C` is
+the terminal cube of a `CubeScheme.IteratedIncrement`: the zero cube presents `B.scheme`, and
+each new axis presents exactly the marked pairs and mark-preserving arrows of Definition 8.1
+over the preceding cube, at refined eligible levels. The prescription for the next axis lifts
+the previous one. When the input mark adds a new entry, strict face inclusions are proper;
+properness is not the definition of the construction. -/
+theorem theorem_9_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
+    (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso) :
+    ∃ (C : CubeScheme K n) (p : StationaryPrescription K _ C.W),
+      C.IsMarked ∧ CubeScheme.IteratedIncrement B.scheme r n C p ∧
+      (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
+        (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) := by
   sorry
 
 /-- **Lemma 9.5** (Joint diagrams on the boundary). A boundary map between same-level `n`-axis

@@ -141,7 +141,7 @@ Rule (Lars): Lean statements must match the paper text 100%. Scope: paper-number
 | `fid_79_clauses` | `theorem_7_9` | theorem_7_9: omitted from the statement: the bounded-mark generalization ('more generally ... /b/ <= theta') and the primeness clause. **DONE Nov 26 (verified)**: both clauses are in `theorem_7_9` since cycle 95 (bounded Def 7.7 marginal; primeness into any ambient at ν ≥ μ). |
 | `fid_86_marked_arrows` | `theorem_8_6` | theorem_8_6: the correspondence of W' permitted arrows with MarkedArrows is not yet stated (and 'fixed template F^b' / mixed arrows between output levels should be checked against the English). |
 | `fid_91_free_products` | `proposition_9_1` | proposition_9_1: witnessed free products and commutation with isomorphisms are not stated. |
-| `fid_93_def91_iterated` | `theorem_9_3` | theorem_9_3: the iterated marked-increment construction (Def 9.1 / 8.1 iterated over the axes) is not formalized; the link 'C_n is the marked increment of the single-model scheme' is captured only by a properness clause. |
+| `fid_93_def91_iterated` | `theorem_9_3` | **DONE**: `CubeScheme.IteratedIncrement` formalizes Def 9.1/8.1; `theorem_9_3` requires it (properness only if `AddsNewEntry`). Proof of 9.3 still open. |
 | `fid_105_clause2` | `theorem_10_5` | theorem_10_5: clause (2)'s preservation under strong maps is omitted from the statement. |
 | `fid_106_freelift` | `proposition_10_6` | proposition_10_6: the free-lift clauses for p^B along (mixed) pointed arrows are not yet stated. |
 | `fid_108_clause3` | `lemma_10_8` | lemma_10_8: clause 3 (the prescription recurs at arbitrarily large single-model levels) is not stated. |
