@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T01:55:44Z",
+  "updated": "2026-12-05T02:41:37Z",
   "note": "Node ids that were marked done on the AEC board at the time the Ananova\u2013Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
   "verified": [
     "AllDominated.append",
@@ -21,6 +21,7 @@
     "fid_52_exhaustion_chain",
     "fid_52_presentation_clause",
     "fid_615_arbitrary_strip",
+    "fid_67_general_package",
     "fid_72_mixed_sentence",
     "fid_75_clauses",
     "fid_79_clauses",

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check the Hide Done board view (holes.html logic): contract the full hard-edge
 dependency graph through hidden (done / provisional / retired) nodes and verify that
-every visible blocked (gray) node has a visible path from some open (green) node.
-Prints the number of visible columns. Exit 1 if any gray node has no green upstream.
+every blocked node is downstream of an open tip or an explicitly retired blocker.
+Both are visible in Hide Done. Exit 1 if a blocked node has no such upstream.
 """
 import json
 import sys
@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 G = json.loads((ROOT / "holes-graph.json").read_text(encoding="utf-8"))
 status = {n["id"]: n["status"] for n in G["nodes"]}
 HIDDEN = {"done", "provisional", "retired"}
-shown = {i for i, s in status.items() if s not in HIDDEN}
+retired_blockers = {n["id"] for n in G["nodes"] if n.get("retiredBlocker") and n["status"] == "retired"}
+shown = {i for i, s in status.items() if s not in HIDDEN} | retired_blockers
 succ = defaultdict(list)
 for e in G["edges"]:
     if e.get("kind") == "soft":
@@ -42,7 +43,7 @@ for v in sorted(shown):
         if u in seen:
             continue
         seen.add(u)
-        ok = status[u] == "open"
+        ok = status[u] == "open" or u in retired_blockers
         stack.extend(pred[u])
     if not ok:
         bad.append(v)
@@ -77,7 +78,7 @@ def col(v):
     return depth[v]
 cols = max((col(v) for v in shown), default=0)
 print(f"board view: {cols} visible columns (ALAP layout, Hide Done), {len(shown)} shown, "
-      f"{comps} components, {len(bad)} gray nodes without a green upstream")
+      f"{comps} components, {len(bad)} blocked nodes without an open tip or retired blocker upstream")
 mism = [v for n in G["nodes"] for v in [n["id"]] if v in shown and n.get("column") != depth[v]]
 for v in mism:
     print("  COLUMN MISMATCH with holes-graph.json:", v)
@@ -96,5 +97,5 @@ print("column 1 = frontier (chain length through node):")
 for v in left:
     print(f"  {ht(v):3d}  {status[v]:8s} {v}")
 for v in bad:
-    print("  NO GREEN UPSTREAM:", v)
+    print("  NO OPEN TIP OR RETIRED BLOCKER UPSTREAM:", v)
 sys.exit(1 if (bad or mism) else 0)

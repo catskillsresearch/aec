@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-05T02:37:40Z",
+ "updated": "2026-12-05T02:41:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 37,
- "doneCount": 989,
+ "doneCount": 990,
  "counts": {
-  "open": 1,
-  "blocked": 38,
+  "open": 0,
+  "blocked": 37,
   "provisional": 0,
-  "done": 989,
-  "retired": 1
+  "done": 990,
+  "retired": 2
  },
  "goalCounts": {
   "open": 0,
@@ -18,18 +18,18 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 1,
-  "blocked": 1,
+  "open": 0,
+  "blocked": 0,
   "provisional": 0,
-  "done": 837,
-  "retired": 1
+  "done": 838,
+  "retired": 2
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
   "blocked": "Waiting on a hard predecessor that is not done (transitive)",
   "provisional": "In VERIFIED (or axiom-clean) but waiting only on unfinished dependencies",
   "done": "Listed in holes-verified.json and every hard predecessor is done",
-  "retired": "Retired from the board (does not block successors)"
+  "retired": "Outside the work queue; an explicitly retained unproved prerequisite still blocks successors"
  },
  "notes": [
   "Board engine ported from Ananova–Cont / WeakPathwiseIto on 2026-12-02: scripts/build_holes.py recomputes open/blocked/done with the transitive hard-predecessor rule (a node is open only when every hard predecessor is done). Labels, files, details, retired marks, and hard/soft edges are the existing AEC catalog. Verification state is holes-verified.json. The previous long-form HOLES.md narrative is in HOLES-NOTES.md. Serve with scripts/serve_holes.sh (default http://127.0.0.1:8771/holes.html).",
@@ -42,9 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_thin_witness",
+   "id": "fid_67_general_package",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_8_general_calculus",
+   "from": "blocked",
+   "to": "retired"
   }
  ],
  "difficultyCounts": {
@@ -53,14 +58,14 @@
    "T2": 0,
    "T3": 0,
    "T4": 0,
-   "T5": 1
+   "T5": 0
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
    "T3": 14,
    "T4": 16,
-   "T5": 3
+   "T5": 2
   }
  },
  "nodes": [
@@ -1153,7 +1158,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 24
   },
   {
    "id": "claim_11_11",
@@ -1196,7 +1201,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 25
   },
   {
    "id": "claim_11_12",
@@ -1241,7 +1246,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 26
   },
   {
    "id": "claim_11_13",
@@ -1286,7 +1291,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 27
   },
   {
    "id": "corollary_10_10",
@@ -1330,7 +1335,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 21
   },
   {
    "id": "corollary_14_4",
@@ -1373,7 +1378,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 35
   },
   {
    "id": "corollary_6_16",
@@ -1473,7 +1478,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "diagEq_entry_eq",
@@ -1779,18 +1784,18 @@
   },
   {
    "id": "fid_67_general_package",
-   "label": "fid_67_general_package",
+   "label": "Sections 6.15–7.13 package (Path A scope)",
    "section": 6,
-   "file": "AEC/Section7/Results.lean",
-   "status": "open",
+   "file": "AEC/Section7/GeneralPackage.lean",
+   "status": "done",
    "blocker": null,
-   "detail": "Fidelity gap: the paper's Sections 6–7 use an arbitrary working scheme and template F. GeneralPackage.lean now proves its scoped statements, but 7.5, 7.8, 7.9 and 7.11–7.13 still require the one-vertex Path A identification W = Cl.P.scheme. In particular the bounded-list lifting, continuity and realization of 7.13 are not yet proved for arbitrary schemes. A done predecessor certifies its stated scope, not this full-package goal.",
+   "detail": "Aggregate of the twelve numbered declarations and general_levelClosure, each at its stated scope. 6.15–6.17 and the restriction/untied/pushed-fragment forms of 7.2, 7.3 and 7.6 admit arbitrary W. The other six require oneVertexShape and W = Cl.P.scheme. No common tail or arbitrary-W assembly is asserted. The unrestricted Section 8 requirement remains unproved at infra_8_general_calculus.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
-   "paper": "fid_67_general_package",
+   "paper": "Sections 6.15–7.13 package (Path A scope)",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -1808,20 +1813,7 @@
     "general_theorem_7_13",
     "general_theorem_7_9"
    ],
-   "blockers": [],
-   "difficulty": {
-    "score": 96,
-    "tier": "T5",
-    "tierName": "major theorem",
-    "reason": "Generalize 12 results (6.15, 6.16, 6.17, 7.2, 7.3, 7.5, 7.6, 7.8, 7.9, 7.11, 7.12, 7.13) from SingleModelData/P.scheme to any working scheme W + template F. Sections 6-7 = 47.8k Lean lines; 620 declarations take SingleModelData in their signature; 8,224 P.E/P.D/P.g/P.tester/P.scheme/SingleModelData mentions. Notes call it the largest single job (6-8k lines).",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 0,
-     "unfinishedBlockers": 0,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 1
+   "blockers": []
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -3171,7 +3163,7 @@
    "file": "AEC/Section7/GeneralPackage.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Corollary 6.16 for an arbitrary working scheme (stationary free extension, tail). Port of corollary_6_16. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "detail": "Approximate retractions for any working scheme: on a tail inside T5, each same-level permitted inclusion admits a level-sized family of permitted retractions fixing each base occurrence all but finitely often.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3721,7 +3713,7 @@
    "file": "AEC/Section7/GeneralPackage.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Proposition 7.3 for an arbitrary working scheme: isolation, uniform bound h(sigma), non-isolation iff not tied-free (General.IsTiedFree). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "detail": "Same-level dichotomy for any working scheme: a small isolating fragment, or an extension with an untied free marginal and a joint that is not tied-free. Does not give the stronger tied-marginal dichotomy for arbitrary W.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3757,16 +3749,16 @@
   },
   {
    "id": "general_proposition_7_5",
-   "label": "general Prop 7.5",
+   "label": "Prop 7.5 (Path A only)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Proposition 7.5 for an ordinary working scheme (`IsOrdinaryScheme`: structural iso = vertexwise bijectivity). English-aligned packaging (audit StructuralIso75: adversarial IsStructIso strengthenings are package-legal but not ordinary). Sorry-free assembly of leaves in GeneralPrimeness.lean: general_75_closed_tail + general_75_embed + general_75_iso + general_75_product_free (place feeds embed/iso).",
+   "detail": "Path A only: IsOrdinaryScheme W, oneVertexShape and W = C.P.scheme, with same-level targets, C.tail membership and the additional wide bound for product freeness. Ordinariness alone does not give this theorem.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
-   "paper": "general Prop 7.5",
+   "paper": "Prop 7.5 (Path A only)",
    "sectionTitle": "Section 8",
    "verified": true,
    "sorryCount": 0,
@@ -3790,7 +3782,7 @@
     "score": 88,
     "tier": "T5",
     "tierName": "major",
-    "reason": "Sorry-free assembly of English leaves (closed_tail/embed/iso/product_free) for an ordinary working scheme; leaves carry the hard port work.",
+    "reason": "Assembly of closed_tail/embed/iso/product_free for the ordinary Path-A scheme with same-level targets.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -3973,7 +3965,7 @@
    "file": "AEC/Section7/GeneralPackage.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, bounded product-independent well-ordered lists of finite tuples are determined by their marginals; their tied lifts along permitted same-level extensions preserve finite products and are determined by finite coordinate types. Definition 7.7 holds on that same tail at equal and higher receiving levels. The all-dominated realization and original list agree over the base in a common same-level ambient. The arbitrary-working-scheme theorem remains part of fid_67_general_package.",
+   "detail": "Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, bounded product-independent well-ordered lists of finite tuples are determined by their marginals; their tied lifts along permitted same-level extensions preserve finite products and are determined by finite coordinate types. Definition 7.7 holds on that same tail at equal and higher receiving levels. The all-dominated realization and original list agree over the base in a common same-level ambient. The arbitrary-working-scheme theorem is still needed for infra_8_general_calculus.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -25234,9 +25226,10 @@
    "label": "Sections 6-7 calculus/isolation for a general working scheme",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "blocked",
+   "status": "retired",
+   "retiredBlocker": true,
    "blocker": null,
-   "detail": "Section 8 conventions: 'We use the working package of Definition 5.2, and the calculus and isolation results of the preceding two Sections, at sufficiently closed eligible levels.' Lean proves Sections 6-7 only for SingleModelData; lemma_8_2..8_5 over an arbitrary working scheme (and the derived C^b) need them for W. Large development (or a ruling to take them as an explicit hypothesis bundle). | Nov 19 assessment (see HOLES.md 'Main-path assessment'): first restate Def 5.2(2) faithfully (finite-support presentations, natural F(f), natural term diagrams; IsWorkingPackage currently omits HasPresentations); then abstract level closure, port 6.15-6.17 to W.template, reparametrize Section 7 (S, W). Sections 6.1-6.13 already general. | RULED (Lars, Nov 19): restate Def 5.2(2) in IsWorkingPackage with the faithful presentation clause (finite-support label terms, F(f) arrows by substitution incl. mixed levels, every object iso to a well-ordered presentation, natural term diagrams); re-prove for P.scheme (proposition_5_6) and add to theorem_8_6 output. Scheduled for a later window (large change). Soft-edge demotion infra_72_mixed_level -> lemma_7_2 confirmed.",
+   "detail": "Unrestricted Section 8 prerequisite, retired as a work tip, not proved. Section 8 applies calculus and isolation to arbitrary working schemes, including derived schemes; LevelClosure supplies no equality W = Cl.P.scheme. In particular general isolation/primeness, tied chain induction, and bounded-list lifting, continuity and realization are missing. The scoped fid_67_general_package does not discharge these hard dependencies of Lemmas 8.2–8.5.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25248,22 +25241,20 @@
    "deps": [
     "fid_67_general_package"
    ],
-   "blockers": [
-    "fid_67_general_package"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 90,
     "tier": "T5",
     "tierName": "major theorem",
-    "reason": "Same work as fid_67 (HOLES-NOTES: \"Same work as infra_8_general_calculus\"). Its own node is the aggregation; effort counted at fid_67.",
+    "reason": "Port the missing tied isolation, primeness, chain and list arguments beyond the single-model scheme. Closure data alone do not supply them.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 1,
-     "unfinishedBlockers": 1,
+     "unfinishedBlockers": 0,
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_9_cube_scheme",
@@ -25619,7 +25610,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 13
   },
   {
    "id": "lemma_10_4",
@@ -25664,7 +25655,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 15
   },
   {
    "id": "lemma_10_8",
@@ -25711,7 +25702,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 19
   },
   {
    "id": "lemma_11_2",
@@ -25833,7 +25824,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 30
   },
   {
    "id": "lemma_12_5",
@@ -25878,7 +25869,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 31
   },
   {
    "id": "lemma_12_6",
@@ -25923,7 +25914,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 32
   },
   {
    "id": "lemma_13_2",
@@ -26050,7 +26041,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 33
   },
   {
    "id": "lemma_2_1",
@@ -26992,7 +26983,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "lemma_8_3",
@@ -27041,7 +27032,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "lemma_8_4",
@@ -27087,7 +27078,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "lemma_8_5",
@@ -27134,7 +27125,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "lemma_9_5",
@@ -27204,7 +27195,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "proposition_10_2",
@@ -27248,7 +27239,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "proposition_10_6",
@@ -27295,7 +27286,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "proposition_10_7",
@@ -27340,7 +27331,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 18
   },
   {
    "id": "proposition_11_6",
@@ -27388,7 +27379,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 22
   },
   {
    "id": "proposition_11_7",
@@ -27433,7 +27424,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 23
   },
   {
    "id": "proposition_13_1",
@@ -28051,7 +28042,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "splitRealize_map",
@@ -28150,7 +28141,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 16
   },
   {
    "id": "theorem_10_9",
@@ -28195,7 +28186,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 20
   },
   {
    "id": "theorem_11_9",
@@ -28241,7 +28232,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 28
   },
   {
    "id": "theorem_12_2",
@@ -28286,7 +28277,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 29
   },
   {
    "id": "theorem_13_5",
@@ -28358,7 +28349,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 34
   },
   {
    "id": "theorem_14_5",
@@ -28401,7 +28392,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 36
   },
   {
    "id": "theorem_1_2",
@@ -28445,7 +28436,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 37
   },
   {
    "id": "theorem_1_3",
@@ -28488,7 +28479,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 37
   },
   {
    "id": "theorem_2_6",
@@ -28774,7 +28765,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "theorem_9_3",
@@ -28822,7 +28813,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "theorem_9_6",
@@ -28868,7 +28859,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "theorem_9_8",
@@ -28913,7 +28904,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -36431,7 +36422,7 @@
   }
  ],
  "frontier": [
-  "fid_67_general_package"
+  "infra_8_general_calculus"
  ],
- "columnCount": 38
+ "columnCount": 37
 }

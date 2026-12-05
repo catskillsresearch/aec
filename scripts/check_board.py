@@ -5,7 +5,7 @@ Prefer `python3 scripts/build_holes.py` and `python3 scripts/check_board_view.py
 as the live engine (ported from Ananova–Cont on 2026-12-02). This script still
 checks catalog consistency:
 
-  * a done node has a hard predecessor that is not done or retired,
+  * a done or open node has an unsatisfied hard predecessor,
   * an edge names an unknown node,
   * a hard edge of holes-graph.json is missing from holes-edges.txt,
   * a node with a HOLES.md table row disagrees with it on status.
@@ -21,8 +21,11 @@ for e in g["edges"]:
             bad.append(f"unknown node in edge: {e['from']} --> {e['to']}")
 for e in g["edges"]:
     if e.get("kind") != "soft" and e["from"] in N and e["to"] in N:
-        if N[e["to"]].get("status") == "done" and N[e["from"]].get("status") not in ("done", "retired"):
-            bad.append(f"done node {e['to']} has non-done hard predecessor {e['from']} ({N[e['from']].get('status')})")
+        src, dst = N[e["from"]], N[e["to"]]
+        if dst["status"] in ("done", "open") and (
+            src["status"] not in ("done", "retired") or src.get("retiredBlocker")
+        ):
+            bad.append(f"{dst['status']} node {dst['id']} has unsatisfied hard predecessor {src['id']}")
 txt = open(os.path.join(root, "holes-edges.txt")).read()
 lines = set(l.strip() for l in txt.split("\n"))
 for e in g["edges"]:

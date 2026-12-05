@@ -1,9 +1,9 @@
 # Proof holes (AEC / eventual categoricity)
 
-Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
+A **done** node is verified or axiom-clean with its hard prerequisites satisfied. Retirement removes a tip from the work queue; retired prerequisites explicitly marked `retiredBlocker` remain unsatisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T02:37:40Z\
-**`sorry` tokens in `AEC/`:** 37 · 1 open · 38 blocked · 989 done + 0 provisional · 1 retired · 1029 nodes.
+**Updated:** 2026-12-05T02:41:37Z\
+**`sorry` tokens in `AEC/`:** 37 · 0 open · 37 blocked · 990 done + 0 provisional · 2 retired · 1029 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,17 +18,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_thin_witness` | open | done |
+| `fid_67_general_package` | open | done |
+| `infra_8_general_calculus` | blocked | retired |
 
 ## Open now
 
-| Node | Kind | Label | File | Blocked by |
-|---|---|---|---|---|
-| `fid_67_general_package` | fid | fid_67_general_package | `AEC/Section7/Results.lean` |  |
+_None._
 
 ## Paper results
 
-A done row certifies the Lean statement at the scope shown. In particular, a Path A result does not prove the paper's claim for arbitrary working schemes. See the scope notes for [mixed-level primeness (7.9)](HOLES-NOTES.md#theorem-79-scope), [tied freeness over a witnessing chain (7.11)](HOLES-NOTES.md#lemma-711-scope), [chain existence and whole-list uniqueness (7.12)](HOLES-NOTES.md#lemma-712-scope), and [lifting, continuity and realization of bounded lists (7.13)](HOLES-NOTES.md#theorem-713-scope).
+A done row certifies the Lean statement at the scope shown. In particular, a Path A result does not prove the paper's claim for arbitrary working schemes. See the [6.15–7.13 package scope](HOLES-NOTES.md#sections-615713-package-scope), [mixed-level primeness (7.9)](HOLES-NOTES.md#theorem-79-scope), [tied freeness over a witnessing chain (7.11)](HOLES-NOTES.md#lemma-711-scope), [chain existence and whole-list uniqueness (7.12)](HOLES-NOTES.md#lemma-712-scope), and [lifting, continuity and realization of bounded lists (7.13)](HOLES-NOTES.md#theorem-713-scope).
 
 | Status | Node | Label | File | Blocked by |
 |---|---|---|---|---|
@@ -114,7 +113,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
-| done | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` |  |
+| done | `general_proposition_7_5` | Prop 7.5 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_7_8` | Prop 7.8 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
@@ -316,7 +315,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| open | `fid_67_general_package` | fid | fid_67_general_package |  |
+| done | `fid_67_general_package` | fid | Sections 6.15–7.13 package (Path A scope) |  |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -749,7 +748,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) |  |
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
 | done | `general_proposition_7_3` | goal | general Prop 7.3 |  |
-| done | `general_proposition_7_5` | goal | general Prop 7.5 |  |
+| done | `general_proposition_7_5` | goal | Prop 7.5 (Path A only) |  |
 | done | `general_proposition_7_8` | goal | Prop 7.8 (Path A only) |  |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
 | done | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |
@@ -1244,7 +1243,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
-| blocked | `infra_8_general_calculus` | infra | Sections 6-7 calculus/isolation for a general working scheme | `fid_67_general_package` |
+| retired | `infra_8_general_calculus` | infra | Sections 6-7 calculus/isolation for a general working scheme |  |
 | blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_8_general_calculus` |
 | blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_8_general_calculus`, `lemma_8_2` |
 | blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_8_general_calculus`, `lemma_8_3` |

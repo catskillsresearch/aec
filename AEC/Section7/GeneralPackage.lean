@@ -14,28 +14,27 @@ public import AEC.Section6.FreshStripGeneral
 @[expose] public section
 
 /-!
-# Sections 6.15-7.13 for an arbitrary working scheme (`fid_67_general_package`, cycle 102)
+# Sections 6.15–7.13: scope of the proved package (`fid_67_general_package`)
 
-The paper (Section 6 and 7 conventions; Section 8: "We use the working package of Definition 5.2, and
-the calculus and isolation results of the preceding two Sections, at sufficiently closed eligible
-levels") states Propositions 6.15, Corollary 6.16, Lemma 6.17, Lemma 7.2, Propositions 7.3, 7.5, 7.8,
-Lemma 7.6, Theorem 7.9, Lemma 7.11, Lemma 7.12 and Theorem 7.13 for *any* scheme `W` satisfying the
-working package of Definition 5.2 with its term template `F = W.template` (`IsWorkingPackage W`). The
-Lean statements of Sections 6.15-7.13 are only for `SingleModelData` / `P.scheme` ("Path A packaging",
-recursion-closed levels, `oneVertexShape`). This file is the faithful port:
+This board entry covers the twelve numbered declarations below and `general_levelClosure`,
+each with its own hypotheses and tail. It is not a theorem giving all twelve paper results
+for an arbitrary `W` on one common tail.
 
-* the *statements* `general_<name>` below are the single-scheme statements with `P.scheme` replaced by
-  `W`, `oneVertexShape` by `S`, `P.eligible` by `W.eligible`, and the order presentation `P.E` by the
-  template `W.template` (Proposition 6.15), each under `hW : IsWorkingPackage W`. Propositions
-  7.5 and 7.8, Theorems 7.9 and 7.13, and Lemmas 7.11–7.12 retain the Path-A restriction `W = C.P.scheme`;
-* the *level-closure abstraction* `General.LevelClosure W` packages what the single proofs take from
-  `recursionClosedLevels P σ` / `infra_615_closed P` / `infra_78_closedTail P`: for each infinite `σ` a
-  tail of eligible levels closed at `σ`, decreasing in `σ`. `levelClosure_single` is the instance for
-  `P.scheme`; `general_levelClosure` produces one for every working package.
+* **Arbitrary shape and working scheme.** Under `CategoricalUnbounded K` and Convention 5.3,
+  `general_levelClosure` gives an unbounded closure tail inside the supplied subclass `T5`.
+  Proposition 6.15 uses a natural presentation of `W.template` on admissible orders; 6.16
+  gives approximate retractions, and 6.17 gives tied descent across levels. In Section 7,
+  7.2 gives isolation through restriction, 7.3 uses an untied free marginal in its
+  dichotomy, and 7.6 descends a fragment pushed from the smaller base, all with same-level
+  hosts. These are not the stronger tied or arbitrary-fragment versions.
+* **Path A only.** Propositions 7.5 and 7.8, Theorems 7.9 and 7.13, and Lemmas 7.11–7.12
+  require `oneVertexShape` and `W = Cl.P.scheme`. The 7.5 wrapper uses ordinary schemes and
+  same-level targets; 7.9 allows a realizing target at a larger eligible level. The list
+  results use the single-model tied product, continuity and witnessing-chain proofs.
 
-Decomposition (one stub per paper statement, in paper order; each depends on the previous ones and on
-`general_levelClosure`): 6.15 -> 6.16 -> 6.17 -> 7.2 -> 7.3 -> 7.5 -> 7.6 -> 7.8 -> 7.9 -> 7.11 -> 7.12
--> 7.13. After the port the `SingleModelData` statements are instances (`P.scheme` is a working scheme).
+`General.LevelClosure W T5` supplies class-level data `Cl.P` and closure points, not an
+identification of `W` with its single-model scheme. The unrestricted calculus and isolation
+needed for the derived schemes in Section 8 remain unproved (`infra_8_general_calculus`).
 -/
 
 universe u

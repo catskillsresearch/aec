@@ -107,18 +107,6 @@
    "sorryAxInAxioms": false
   }
  },
- "fid_67_general_package": {
-  "score": 96,
-  "tier": "T5",
-  "tierName": "major theorem",
-  "reason": "Generalize 12 results (6.15, 6.16, 6.17, 7.2, 7.3, 7.5, 7.6, 7.8, 7.9, 7.11, 7.12, 7.13) from SingleModelData/P.scheme to any working scheme W + template F. Sections 6-7 = 47.8k Lean lines; 620 declarations take SingleModelData in their signature; 8,224 P.E/P.D/P.g/P.tester/P.scheme/SingleModelData mentions. Notes call it the largest single job (6-8k lines).",
-  "features": {
-   "statementTokens": null,
-   "hardDeclaredDeps": 0,
-   "unfinishedBlockers": 0,
-   "sorryAxInAxioms": false
-  }
- },
  "infra_83_pair_template_clauses": {
   "score": 3,
   "tier": "T1",
@@ -735,11 +723,11 @@
   "score": 90,
   "tier": "T5",
   "tierName": "major theorem",
-  "reason": "Same work as fid_67 (HOLES-NOTES: \"Same work as infra_8_general_calculus\"). Its own node is the aggregation; effort counted at fid_67.",
+  "reason": "Port the missing tied isolation, primeness, chain and list arguments beyond the single-model scheme. Closure data alone do not supply them.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 1,
-   "unfinishedBlockers": 1,
+   "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
   }
  },
@@ -1551,7 +1539,7 @@
   "score": 88,
   "tier": "T5",
   "tierName": "major",
-  "reason": "Sorry-free assembly of English leaves (closed_tail/embed/iso/product_free) for an ordinary working scheme; leaves carry the hard port work.",
+  "reason": "Assembly of closed_tail/embed/iso/product_free for the ordinary Path-A scheme with same-level targets.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

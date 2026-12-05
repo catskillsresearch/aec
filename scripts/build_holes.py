@@ -16,9 +16,10 @@ Lean import graph. Verification state is the node-id list in holes-verified.json
 (seeded from the done marks at the time of the port).
 
 Status:
-  * retired  = already retired on the board (kept as-is);
+  * retired  = retired from the work queue; a retiredBlocker still represents
+               a required, unproved prerequisite on its outgoing hard edges;
   * done     = listed in holes-verified.json, and every hard predecessor is done
-               (retired predecessors do not block);
+               (ordinary retired predecessors do not block);
   * open     = not done / not retired, and every hard predecessor is done;
   * blocked  = some hard predecessor is not done;
   * provisional = would be blocked, but is in VERIFIED and has no recorded
@@ -103,13 +104,12 @@ HIDDEN_STATUSES = {"done", "provisional", "retired"}
 def hide_done_columns(nodes, edges):
     """Board columns of the Hide Done view, ALAP layout (Lars, Dec 2).
 
-    The shown nodes are the open/blocked ones; hard edges are contracted through hidden nodes.
+    Show open/blocked nodes and retired blockers; contract hard edges through hidden nodes.
     ASAP depth = longest path from a source (column 1 = no shown predecessor).  Each node is then
     placed exactly one column before its earliest-column dependent (as late as possible); a node
     with no dependent keeps its ASAP column.  Column 1 is the frontier.  Returns {id: column}.
     """
-    status = {n["id"]: n["status"] for n in nodes}
-    shown = {i for i, st in status.items() if st not in HIDDEN_STATUSES}
+    shown = {n["id"] for n in nodes if n["status"] not in HIDDEN_STATUSES or n.get("retiredBlocker")}
     succ = defaultdict(list)
     for e in edges:
         if e.get("kind") == "soft":
@@ -192,7 +192,8 @@ def build():
             hard_preds[b].add(a)
             hard_edges.append((a, b, e.get("note"), kind))
 
-    retired = {i for i, n in nodes.items() if n.get("status") == "retired"}
+    retired_blockers = {i for i, n in nodes.items() if n.get("retiredBlocker")}
+    retired = {i for i, n in nodes.items() if n.get("status") == "retired"} | retired_blockers
 
     status: dict[str, str] = {}
     memo_done: dict[str, bool] = {}
@@ -201,8 +202,8 @@ def build():
         if i in memo_done:
             return memo_done[i]
         if i in retired:
-            memo_done[i] = True
-            return True
+            memo_done[i] = i not in retired_blockers
+            return memo_done[i]
         if i not in nodes:
             memo_done[i] = False
             return False
@@ -223,7 +224,7 @@ def build():
         if i in stack:
             memo_done[i] = False
             return False
-        ok = all(is_done(p, stack + (i,)) for p in hard_preds[i] if p in nodes or p in retired)
+        ok = all(is_done(p, stack + (i,)) for p in hard_preds[i])
         memo_done[i] = ok
         return ok
 
@@ -233,10 +234,7 @@ def build():
         elif is_done(i):
             status[i] = "done"
         else:
-            preds_done = all(
-                (p in retired) or (p in nodes and is_done(p))
-                for p in hard_preds[i]
-            )
+            preds_done = all(is_done(p) for p in hard_preds[i])
             status[i] = "open" if preds_done else "blocked"
 
     # Provisional: listed in VERIFIED (or axiom-clean) but waiting on deps, no own sorry.
@@ -256,7 +254,7 @@ def build():
         n["deps"] = sorted(hard_preds[i])
         n["blockers"] = (
             [] if status[i] in ("done", "retired") else
-            sorted(d for d in hard_preds[i] if d in nodes and status[d] not in ("done", "retired"))
+            sorted(d for d in hard_preds[i] if not is_done(d))
         )
         detail = strip_status_tag(n.get("detail") or "")
         while detail.startswith(PROV_TAG):
@@ -343,7 +341,7 @@ def build():
             "blocked": "Waiting on a hard predecessor that is not done (transitive)",
             "provisional": "In VERIFIED (or axiom-clean) but waiting only on unfinished dependencies",
             "done": "Listed in holes-verified.json and every hard predecessor is done",
-            "retired": "Retired from the board (does not block successors)",
+            "retired": "Outside the work queue; an explicitly retained unproved prerequisite still blocks successors",
         },
         "notes": notes,
         "statusChanges": flipped,
@@ -360,10 +358,10 @@ def write_md(data):
     L = [
         "# Proof holes (AEC / eventual categoricity)",
         "",
-        "Live inventory of the AEC holes board. A node is **done** only if it is listed "
-        "in `holes-verified.json` and every hard predecessor is done (retired predecessors "
-        "do not block). A node is **open** only when every hard predecessor is already "
-        "done; otherwise it is **blocked**. Soft edges are recorded but do not affect "
+        "A **done** node is verified or axiom-clean with its hard prerequisites satisfied. "
+        "Retirement removes a tip from the work queue; retired prerequisites explicitly "
+        "marked `retiredBlocker` remain unsatisfied. An unfinished tip is **open** only "
+        "when all its hard prerequisites are satisfied. Soft edges do not affect "
         "status. The previous long-form narrative (statement audits, counterexamples, "
         "cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).",
         "",
@@ -408,7 +406,8 @@ def write_md(data):
     L += ["", "## Paper results", "",
           "A done row certifies the Lean statement at the scope shown. In particular, "
           "a Path A result does not prove the paper's claim for arbitrary working schemes. "
-          "See the scope notes for [mixed-level primeness (7.9)](HOLES-NOTES.md#theorem-79-scope), "
+          "See the [6.15–7.13 package scope](HOLES-NOTES.md#sections-615713-package-scope), "
+          "[mixed-level primeness (7.9)](HOLES-NOTES.md#theorem-79-scope), "
           "[tied freeness over a witnessing chain (7.11)](HOLES-NOTES.md#lemma-711-scope), "
           "[chain existence and whole-list uniqueness (7.12)](HOLES-NOTES.md#lemma-712-scope), and "
           "[lifting, continuity and realization of bounded lists (7.13)](HOLES-NOTES.md#theorem-713-scope).", ""]

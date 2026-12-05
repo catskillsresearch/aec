@@ -134,7 +134,7 @@ Rule (Lars): Lean statements must match the paper text 100%. Scope: paper-number
 | `fid_52_presentation_clause` | `proposition_5_6`, `theorem_8_6` | Def 5.2(2) presentation clause missing from IsWorkingPackage: HasPresentations is not a conjunct, and as stated it only gives vertexwise isos + some permitted arrow per order embedding. Paper: elements are labels on finite increasing lists (finite support), substitution along order embeddings induces the arrow (incl. mixed levels), every object iso to a well-ordered presentation, natural term diagrams (5.2(3) last sentence). RULED (Lars Nov 19): restate faithfully, later window. **DONE Nov 26**: `HasTermPresentations` (`PresentationClause.lean`) is a conjunct of `IsWorkingPackage`; `SingleModelData.isWorkingPackage` proves it (`SingleModelPresentation.lean`). Opens `infra_57_named_term_presentations`. |
 | `fid_523_natural_term_diagrams` | `proposition_5_6`, `proposition_5_7` | Def 5.2(3) last sentence (natural term diagrams, also across levels) missing from `IsWorkingPackage`; found Nov 26 while generalizing 6.15. (**open**) |
 | `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | [`SingleModelPresentation.lean`](AEC/Section5/SingleModelPresentation.lean) (**done**, cycle 555) |
-| `fid_67_general_package` | `infra_8_general_calculus` | Sections 6.15-7.13 stated only for SingleModelData / P.scheme (Path A packaging: recursion-closed levels, same-level hosts) where the paper's Sections 6-7 are for any scheme with the working package and template F: corollary_6_16, proposition_6_15 (G = P.E), lemma_6_17, lemma_7_2, proposition_7_3, proposition_7_5, lemma_7_6, proposition_7_8, theorem_7_9, lemma_7_11, lemma_7_12, theorem_7_13. Same work as infra_8_general_calculus. |
+| `fid_67_general_package` | `infra_8_general_calculus` | **Done only at the [proved package scope](#sections-615713-package-scope).** The unrestricted calculus for Section 8 is retired as a work tip, not proved; it still blocks its hard dependents. |
 | `fid_72_mixed_sentence` | `lemma_7_2` | lemma_7_2: the English last sentence (A at a smaller level than B) is not in the Lean statement (it is infra_72_mixed_level, off-path because nothing downstream uses it). Under the 100%-fidelity rule the statement must include it; needs a ruling on fidelity vs. off-path proof work. |
 | `fid_75_clauses` | `proposition_7_5` | proposition_7_5: English clause 3 (product freeness from X), mixed-level targets, and prescribed extra tuple matches are demoted (not in the statement); also SingleModelData/same-level packaging. **Nov 26 partial**: clause 1 mixed targets (ν ≥ µ) and clause 3 now in `proposition_7_5`; open: prescribed bounded tuple match riders of clauses 1–2. **DONE Nov 26**: prescribed-match riders of clauses 1–2 added (`AllDominated.append`). |
 | `AllDominated.append` | Prop 7.5 riders: all-dominated over X+b gives all-dominated over X+(b,x) for bounded x (prescribed bounded tuple match in clauses 1-2) | [`PrescribedMatch.lean`](AEC/Section7/PrescribedMatch.lean) (**done**, cycle 563) |
@@ -1876,6 +1876,31 @@ arguments. To discharge the retired obligation by the paper's route, the
 placed tester must return parameters in the two designated images, not merely
 terms of the whole host. A different proof need not establish rigidity.
 
+### Sections 6.15–7.13 package scope
+
+`fid_67_general_package` certifies the twelve numbered results exported by
+[`GeneralPackage.lean`](AEC/Section7/GeneralPackage.lean) and `general_levelClosure`.
+It is a board aggregate of these declarations, not an additional Lean theorem or a
+claim that the separately quantified tails have a common refinement.
+
+* **Any working scheme, under the stated hypotheses:** 6.15 uses the natural
+  presentation and admissible-strip hypotheses; 6.16 supplies approximate
+  retractions; 6.17 proves tied descent across levels. For same-level hosts,
+  7.2 isolates through restriction, 7.3 only requires an *untied* free marginal
+  in the non-isolated alternative, and 7.6 descends a *pushed* isolating fragment.
+* **Path A (`oneVertexShape`, `W = Cl.P.scheme`):** 7.5 gives primeness and
+  product freeness with its stated level bounds and same-level targets. The
+  matrix argument in 7.8, existence and primeness in 7.9, the tied chain
+  inductions in 7.11–7.12, and the bounded-list conclusions in 7.13 are not
+  proved for arbitrary schemes. The restriction is on the scheme, not on all
+  levels: for example, 7.9 admits larger target ambients.
+
+`General.LevelClosure W T5` gives an unbounded subclass of closed levels, not
+an equality `W = Cl.P.scheme`. In particular one cannot apply the Path-A results
+to Section 8's derived schemes by choosing this closure. `infra_8_general_calculus`
+records that outstanding unrestricted obligation. It is retired **from the work
+queue**, not discharged: its hard edges to Lemmas 8.2–8.5 remain blockers.
+
 ### Theorem 7.9 scope
 
 `general_theorem_7_9` proves [Theorem 7.9](AEC/Section7/Theorem_7.9.md) only for
@@ -1945,4 +1970,5 @@ product-independent list of finite tuples has total length **strictly below**
 
 `LevelClosure` gives levels, not an identification of an arbitrary scheme
 with `Cl.P.scheme`. The product, continuity and realization arguments for
-arbitrary working schemes remain part of `fid_67_general_package`.
+arbitrary working schemes belong to the unproved `infra_8_general_calculus`, not
+to the completed scoped package.
