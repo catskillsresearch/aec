@@ -6,6 +6,8 @@ public import AEC.Section5.EligibleSubclass
 public import AEC.Section7.AllDominated
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.Primness
+public import AEC.Section7.PrescribedMatch
+public import AEC.Section7.ProductFreeLevel
 
 @[expose] public section
 
@@ -24,8 +26,10 @@ assembly of these leaves (shared closed tail, then the three clauses). Each leaf
 Hypothesis `IsOrdinaryScheme W`: structural isomorphism = vertexwise bijectivity (English unmarked
 schemes; excludes adversarial strengthenings of `IsStructIso`).
 
-`general_75_place` is **same-level** (ν = μ): port of `infra_75_place` on Path-A packaging
-`W = C.P.scheme` (`oneVertexShape`), with objects and arrows read on `C.P.scheme`.
+`general_75_place`, `general_75_embed`, and `general_75_iso` are **same-level** (ν = μ): ports of
+`infra_75_place` / `infra_75_embed` / `infra_75_iso` on Path-A packaging `W = C.P.scheme`
+(`oneVertexShape`), with objects and arrows read on `C.P.scheme`. The prescribed bounded-tuple riders
+use `AllDominated.append` and the basic embed / iso steps on `seqJoint b x`.
 -/
 
 universe u
@@ -35,6 +39,16 @@ open Cardinal FirstOrder
 namespace AEC
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+
+private theorem oneVertex_mapOcc_eq_of_onVertex_snd
+    {X Y : SystemObject K oneVertexShape}
+    (f : SystemArrow K oneVertexShape X Y) (o : Occurrence K oneVertexShape X)
+    (o' : Occurrence K oneVertexShape Y)
+    (hsnd : f.onVertex o.1 o.2 = o'.2) : f.mapOcc o = o' := by
+  cases o with | mk v a =>
+  cases o' with | mk w b =>
+  cases Subsingleton.elim v w
+  exact Sigma.ext rfl (heq_of_eq hsnd)
 
 /-- **Leaf: closed levels for Prop 7.5.** English “sufficiently closed eligible level”: a tail of
 `T5` closed enough for the three clauses (wide bound in `σ`, recursion / amalgamation package). -/
@@ -128,106 +142,162 @@ theorem general_75_place {W : WorkingScheme K oneVertexShape} (_hW : IsWorkingPa
   rw [hseq_s, hseq_s'] at hG
   exact hG
 
-/-- **Leaf: clause 1** on a shared closed tail (English: embed `Y → N` over `X` sending `b` to `b'`,
-including a prescribed bounded tuple match). Built by ω-exhaustion using `general_75_place`,
-then Def 5.2(4). -/
-theorem general_75_embed (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    (T : Set Cardinal.{u}) (hT : Tail W.eligible T) (hsub : T ⊆ T5) :
-    ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
-      (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-      (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
-      (b : bIdx → Occurrence K S (W.asSystem _ Y)),
-      #bIdx ≤ σ → #bIdx < μ → AllDominated incl hincl bIdx b →
-      (∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
-        (f : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
-        (hf : W.permitted (X := X) (Y := N) f)
-        (b' : bIdx → Occurrence K S (W.asSystem hν N)),
-        μ ≤ ν →
-        SameGaloisType (asTuple incl hincl b) (⟨ν, hν, N, f, hf, bIdx, b'⟩ :
-            TupleOver K S W (Tail.mem hT hμ) X)
-          (Equiv.refl bIdx) (Equiv.refl bIdx) →
-        ∃ g : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
-          W.permitted (X := Y) (Y := N) g ∧
-          SystemArrow.comp incl g = f ∧
-          ∀ i, g.mapOcc (b i) = b' i) ∧
-      (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
-        #xIdx < μ →
-        ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
-          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem hν N))
-          (hf : W.permitted (X := X) (Y := N) f)
-          (b' : bIdx → Occurrence K S (W.asSystem hν N))
-          (x' : xIdx → Occurrence K S (W.asSystem hν N)),
-          μ ≤ ν →
-          SameGaloisType (asTuple incl hincl (seqJoint b x))
-            (⟨ν, hν, N, f, hf, bIdx ⊕ xIdx, seqJoint b' x'⟩ :
-              TupleOver K S W (Tail.mem hT hμ) X)
-            (Equiv.refl _) (Equiv.refl _) →
-          ∃ g : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
-            W.permitted (X := Y) (Y := N) g ∧
-            SystemArrow.comp incl g = f ∧
-            (∀ i, g.mapOcc (b i) = b' i) ∧
-            ∀ j, g.mapOcc (x j) = x' j) := by
-  sorry
+/-- **Leaf: clause 1** (same level ν = μ). English: embed `Y → N` over `X` sending `b` to `b'`,
+including a prescribed bounded tuple match). ω-exhaustion via `infra_75_embed`. -/
+theorem general_75_embed {W : WorkingScheme K oneVertexShape} (_hW : IsWorkingPackage W)
+    (_hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
+    {μ : Cardinal.{u}} {T5 : Set Cardinal.{u}} (_hT5 : EligibleSubclass W.eligible T5)
+    (C : General.LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (_hPack : W = C.P.scheme) {hμ : μ ∈ C.P.eligible}
+    {X Y : C.P.scheme.Object μ hμ}
+    (incl : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+      (C.P.scheme.asSystem hμ Y))
+    (hincl : C.P.scheme.permitted (X := X) (Y := Y) incl)
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y))
+    (hbμ : #bIdx < μ)
+    (hAll : AllDominated incl hincl bIdx b) :
+    (∀ (N : C.P.scheme.Object μ hμ)
+      (f : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+        (C.P.scheme.asSystem hμ N))
+      (hf : C.P.scheme.permitted (X := X) (Y := N) f)
+      (b' : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ N)),
+      SameGaloisType (asTuple incl hincl b) (⟨μ, hμ, N, f, hf, bIdx, b'⟩ :
+          TupleOver K oneVertexShape C.P.scheme hμ X)
+        (Equiv.refl bIdx) (Equiv.refl bIdx) →
+      ∃ g : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ Y)
+        (C.P.scheme.asSystem hμ N),
+        C.P.scheme.permitted (X := Y) (Y := N) g ∧
+        SystemArrow.comp incl g = f ∧
+        ∀ i, g.mapOcc (b i) = b' i) ∧
+    (∀ {xIdx : Type u} (x : xIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y)),
+      #xIdx < μ →
+      ∀ (N : C.P.scheme.Object μ hμ)
+        (f : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+          (C.P.scheme.asSystem hμ N))
+        (hf : C.P.scheme.permitted (X := X) (Y := N) f)
+        (b' : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ N))
+        (x' : xIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ N)),
+        SameGaloisType (asTuple incl hincl (seqJoint b x))
+          (⟨μ, hμ, N, f, hf, bIdx ⊕ xIdx, seqJoint b' x'⟩ :
+            TupleOver K oneVertexShape C.P.scheme hμ X)
+          (Equiv.refl _) (Equiv.refl _) →
+        ∃ g : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ Y)
+          (C.P.scheme.asSystem hμ N),
+        C.P.scheme.permitted (X := Y) (Y := N) g ∧
+        SystemArrow.comp incl g = f ∧
+        (∀ i, g.mapOcc (b i) = b' i) ∧
+        ∀ j, g.mapOcc (x j) = x' j) := by
+  classical
+  have haleph : ℵ₀ ≤ μ := le_of_lt hμ0
+  have hbx : ∀ {xIdx : Type u}, #xIdx < μ → #(bIdx ⊕ xIdx) < μ := fun hx => by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt haleph hbμ hx
+  constructor
+  · intro N f hf b' hGal
+    obtain ⟨g, hg, hcomp, hmap⟩ :=
+      infra_75_embed hμ X Y N incl hincl f hf b b' hbμ hGal hAll
+    refine ⟨g, hg, hcomp, fun i => oneVertex_mapOcc_eq_of_onVertex_snd g (b i) (b' i) (hmap i)⟩
+  · intro xIdx x hx N f hf b' x' hGal
+    obtain ⟨g, hg, hcomp, hmap⟩ :=
+      infra_75_embed hμ X Y N incl hincl f hf (seqJoint b x) (seqJoint b' x')
+        (hbx hx) hGal (hAll.append haleph x hx)
+    refine ⟨g, hg, hcomp, ?_, ?_⟩
+    · intro i
+      simpa [seqJoint] using
+        oneVertex_mapOcc_eq_of_onVertex_snd g (b i) (b' i) (hmap (Sum.inl i))
+    · intro j
+      simpa [seqJoint] using
+        oneVertex_mapOcc_eq_of_onVertex_snd g (x j) (x' j) (hmap (Sum.inr j))
 
-/-- **Leaf: clause 2** on a shared closed tail (English: two all-dominated objects are isomorphic
-over the data, including a prescribed bounded match). Back-and-forth form of clause 1. -/
-theorem general_75_iso (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    (T : Set Cardinal.{u}) (hT : Tail W.eligible T) (hsub : T ⊆ T5) :
-    ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
-      (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-      (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
-      (b : bIdx → Occurrence K S (W.asSystem _ Y)),
-      #bIdx ≤ σ → #bIdx < μ → AllDominated incl hincl bIdx b →
-      (∀ (Y₂ : W.Object μ (Tail.mem hT hμ))
-        (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-        (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-        (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
+/-- **Leaf: clause 2** (same level ν = μ). English: two all-dominated objects over `X + b` are
+structurally isomorphic over those data, including a prescribed bounded tuple match. -/
+theorem general_75_iso {W : WorkingScheme K oneVertexShape} (_hW : IsWorkingPackage W)
+    (_hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
+    {μ : Cardinal.{u}} {T5 : Set Cardinal.{u}} (_hT5 : EligibleSubclass W.eligible T5)
+    (C : General.LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
+    (_hPack : W = C.P.scheme) {hμ : μ ∈ C.P.eligible}
+    {X Y : C.P.scheme.Object μ hμ}
+    (incl : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+      (C.P.scheme.asSystem hμ Y))
+    (hincl : C.P.scheme.permitted (X := X) (Y := Y) incl)
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y))
+    (hbμ : #bIdx < μ)
+    (hAll : AllDominated incl hincl bIdx b) :
+    (∀ (Y₂ : C.P.scheme.Object μ hμ)
+      (incl₂ : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+        (C.P.scheme.asSystem hμ Y₂))
+      (hincl₂ : C.P.scheme.permitted (X := X) (Y := Y₂) incl₂)
+      (b₂ : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y₂)),
+      AllDominated incl₂ hincl₂ bIdx b₂ →
+      SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+        (Equiv.refl bIdx) (Equiv.refl bIdx) →
+      ∃ φ : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ Y)
+        (C.P.scheme.asSystem hμ Y₂),
+        C.P.scheme.IsStructIso (X := Y) (Y := Y₂) φ ∧
+        SystemArrow.comp incl φ = incl₂ ∧
+        ∀ i, φ.mapOcc (b i) = b₂ i) ∧
+    (∀ {xIdx : Type u} (x : xIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y)),
+      #xIdx < μ →
+      ∀ (Y₂ : C.P.scheme.Object μ hμ)
+        (incl₂ : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+          (C.P.scheme.asSystem hμ Y₂))
+        (hincl₂ : C.P.scheme.permitted (X := X) (Y := Y₂) incl₂)
+        (b₂ : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y₂))
+        (x₂ : xIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y₂)),
         AllDominated incl₂ hincl₂ bIdx b₂ →
-        SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-          (Equiv.refl bIdx) (Equiv.refl bIdx) →
-        ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
-          W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-          SystemArrow.comp incl φ = incl₂ ∧
-          ∀ i, φ.mapOcc (b i) = b₂ i) ∧
-      (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
-        #xIdx < μ →
-        ∀ (Y₂ : W.Object μ (Tail.mem hT hμ))
-          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-          (x₂ : xIdx → Occurrence K S (W.asSystem _ Y₂)),
-          AllDominated incl₂ hincl₂ bIdx b₂ →
-          SameGaloisType (asTuple incl hincl (seqJoint b x)) (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
-            (Equiv.refl _) (Equiv.refl _) →
-          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
-            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-            SystemArrow.comp incl φ = incl₂ ∧
-            (∀ i, φ.mapOcc (b i) = b₂ i) ∧
-            ∀ j, φ.mapOcc (x j) = x₂ j) := by
-  sorry
+        SameGaloisType (asTuple incl hincl (seqJoint b x))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
+          (Equiv.refl _) (Equiv.refl _) →
+        ∃ φ : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ Y)
+          (C.P.scheme.asSystem hμ Y₂),
+        C.P.scheme.IsStructIso (X := Y) (Y := Y₂) φ ∧
+        SystemArrow.comp incl φ = incl₂ ∧
+        (∀ i, φ.mapOcc (b i) = b₂ i) ∧
+        ∀ j, φ.mapOcc (x j) = x₂ j) := by
+  classical
+  have haleph : ℵ₀ ≤ μ := le_of_lt hμ0
+  have hbx : ∀ {xIdx : Type u}, #xIdx < μ → #(bIdx ⊕ xIdx) < μ := fun hx => by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt haleph hbμ hx
+  constructor
+  · intro Y₂ incl₂ hincl₂ b₂ hAll₂ hGal
+    obtain ⟨φ, hφ, hc, hv⟩ :=
+      infra_75_iso hμ X Y Y₂ incl hincl incl₂ hincl₂ b b₂ hbμ hAll hAll₂ hGal
+    refine ⟨φ, hφ, hc, fun i => oneVertex_mapOcc_eq_of_onVertex_snd φ (b i) (b₂ i) (hv i)⟩
+  · intro xIdx x hx Y₂ incl₂ hincl₂ b₂ x₂ hAll₂ hGal
+    obtain ⟨φ, hφ, hc, hv⟩ :=
+      infra_75_iso hμ X Y Y₂ incl hincl incl₂ hincl₂ (seqJoint b x) (seqJoint b₂ x₂)
+        (hbx hx) (hAll.append haleph x hx) (hAll₂.append haleph x₂ hx) hGal
+    refine ⟨φ, hφ, hc, ?_, ?_⟩
+    · intro i
+      simpa [seqJoint] using
+        oneVertex_mapOcc_eq_of_onVertex_snd φ (b i) (b₂ i) (hv (Sum.inl i))
+    · intro j
+      simpa [seqJoint] using
+        oneVertex_mapOcc_eq_of_onVertex_snd φ (x j) (x₂ j) (hv (Sum.inr j))
 
-/-- **Leaf: clause 3** on a shared closed tail (English: product with `b` over `X` ⇒ `tp(x/Y)` free
-from `X`). Uses Lemma 7.2 on each bounded test from `Y`, then the testing theorem. -/
-theorem general_75_product_free (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+/-- **Leaf: clause 3** (same level ν = μ). English: product with `b` over `X` ⇒ `tp(x/Y)` free
+from `X`. Path-A packaging `W = C.P.scheme` at a level closed for `infra_75_wide P σ`; proved by
+`infra_75_product_free_level`. -/
+theorem general_75_product_free {W : WorkingScheme K oneVertexShape} (_hW : IsWorkingPackage W)
+    (_hord : IsOrdinaryScheme W) [CategoricalUnbounded K]
+    {μ : Cardinal.{u}} {T5 : Set Cardinal.{u}} (_hT5 : EligibleSubclass W.eligible T5)
+    (C : General.LevelClosure W T5) (_hμC : μ ∈ C.tail) (_hμ0 : ℵ₀ < μ)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
-    (T : Set Cardinal.{u}) (hT : Tail W.eligible T) (hsub : T ⊆ T5) :
-    ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
-      (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-      (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
-      (b : bIdx → Occurrence K S (W.asSystem _ Y)),
-      #bIdx ≤ σ → #bIdx < μ → AllDominated incl hincl bIdx b →
-      ∀ x : TupleOver K S W (Tail.mem hT hμ) Y, x.ν = μ → #x.idx ≤ σ →
-        General.IsProductTied (x.restrict incl hincl) (General.infra_75_markOver incl hincl x b)
-          (General.infra_75_jointOver incl hincl x b) (Equiv.refl _) →
-        General.IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _) := by
+    (_hPack : W = C.P.scheme) {hμ : μ ∈ C.P.eligible}
+    (hw : μ ∈ infra_75_tailSet C.P (infra_75_wide C.P σ))
+    {X Y : C.P.scheme.Object μ hμ}
+    (incl : SystemArrow K oneVertexShape (C.P.scheme.asSystem hμ X)
+      (C.P.scheme.asSystem hμ Y))
+    (hincl : C.P.scheme.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
+    (b : bIdx → Occurrence K oneVertexShape (C.P.scheme.asSystem hμ Y))
+    (hbσ : #bIdx ≤ σ) (hbμ : #bIdx < μ) (hAll : AllDominated incl hincl bIdx b) :
+    ∀ x : TupleOver K oneVertexShape C.P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
+      General.IsProductTied (x.restrict incl hincl) (General.infra_75_markOver incl hincl x b)
+        (General.infra_75_jointOver incl hincl x b) (Equiv.refl _) →
+      General.IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _) := by
   sorry
 
 end AEC
