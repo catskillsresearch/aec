@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-05T01:01:06Z",
+ "updated": "2026-12-05T01:18:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
+ "sorryCount": 57,
  "doneCount": 961,
  "counts": {
-  "open": 7,
-  "blocked": 53,
+  "open": 9,
+  "blocked": 56,
   "provisional": 0,
   "done": 961,
   "retired": 0
  },
  "goalCounts": {
-  "open": 2,
-  "blocked": 44,
+  "open": 4,
+  "blocked": 47,
   "provisional": 0,
   "done": 138,
   "retired": 0
@@ -42,30 +42,35 @@
  ],
  "statusChanges": [
   {
-   "id": "general_proposition_7_3",
+   "id": "general_proposition_7_5",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   },
   {
-   "id": "general_proposition_7_5",
-   "from": "blocked",
-   "to": "open"
+   "id": "general_75_embed",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "general_75_iso",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 1,
-   "T4": 3,
-   "T5": 2
+   "T3": 3,
+   "T4": 4,
+   "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 5,
    "T3": 17,
-   "T4": 19,
-   "T5": 10
+   "T4": 21,
+   "T5": 11
   }
  },
  "nodes": [
@@ -1158,7 +1163,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 32
+   "column": 34
   },
   {
    "id": "claim_11_11",
@@ -1201,7 +1206,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 33
+   "column": 35
   },
   {
    "id": "claim_11_12",
@@ -1246,7 +1251,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 34
+   "column": 36
   },
   {
    "id": "claim_11_13",
@@ -1291,7 +1296,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 35
+   "column": 37
   },
   {
    "id": "corollary_10_10",
@@ -1335,7 +1340,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 29
+   "column": 31
   },
   {
    "id": "corollary_14_4",
@@ -1378,7 +1383,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 43
+   "column": 45
   },
   {
    "id": "corollary_6_16",
@@ -1478,7 +1483,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 16
+   "column": 18
   },
   {
    "id": "diagEq_entry_eq",
@@ -1834,7 +1839,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -1990,7 +1995,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 16
+   "column": 18
   },
   {
    "id": "general_54_directed_union",
@@ -2971,6 +2976,225 @@
    "column": 1
   },
   {
+   "id": "general_75_closed_tail",
+   "label": "Prop 7.5 closed eligible tail (general ordinary scheme)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPrimeness.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English Prop 7.5: choose a sufficiently closed eligible tail inside T5 (wide in σ / package closure). Leaf of general_proposition_7_5 assembly.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.5 closed eligible tail (general ordinary scheme)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [
+    "sorry"
+   ],
+   "deps": [
+    "general_levelClosure"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Produce a sufficiently closed eligible tail inside T5 for Prop 7.5 (general LevelClosure / wide bound).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": true
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "general_75_embed",
+   "label": "Prop 7.5 clause 1 embed (general ordinary scheme)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPrimeness.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on general_75_place. English Prop 7.5(1) on a shared closed tail: embed Y→N over X sending b↦b' (incl. prescribed bounded match rider). Built by ω-exhaustion from general_75_place, then Def 5.2(4).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.5 clause 1 embed (general ordinary scheme)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [
+    "sorry"
+   ],
+   "deps": [
+    "general_75_place"
+   ],
+   "blockers": [
+    "general_75_place"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "ω-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": true
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "general_75_iso",
+   "label": "Prop 7.5 clause 2 iso (general ordinary scheme)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPrimeness.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on general_75_place. English Prop 7.5(2) on a shared closed tail: two all-dominated objects over X+b are structurally isomorphic over those data (incl. prescribed bounded match). Back-and-forth of the clause-1 construction; needs IsOrdinaryScheme.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.5 clause 2 iso (general ordinary scheme)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [
+    "sorry"
+   ],
+   "deps": [
+    "general_75_place"
+   ],
+   "blockers": [
+    "general_75_place"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 74,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Back-and-forth clause 2 (+ rider) from place steps; needs ordinary structural iso.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": true
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "general_75_place",
+   "label": "Prop 7.5 place/saturation step (general ordinary scheme)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPrimeness.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English Prop 7.5 proof: one saturation/isolation place step extending a correct match of (b,c_n) by an isolating fragment for (b,c_{n+1}). Feeds the ω-exhaustion for clauses 1–2.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.5 place/saturation step (general ordinary scheme)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [
+    "sorry"
+   ],
+   "deps": [
+    "general_proposition_7_3"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "One saturation/isolation place step extending a correct match; uses Prop 7.3 isolation.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": true
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "general_75_product_free",
+   "label": "Prop 7.5 clause 3 product freeness (general ordinary scheme)",
+   "section": 8,
+   "file": "AEC/Section7/GeneralPrimeness.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "English Prop 7.5(3) on a shared closed tail: if bounded x has product with b over X then tp(x/Y) is free from X. Via Lemma 7.2 on bounded tests + testing theorem.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.5 clause 3 product freeness (general ordinary scheme)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [
+    "sorry"
+   ],
+   "deps": [
+    "general_lemma_7_2"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "difficulty": {
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Clause 3 via Lemma 7.2 on bounded tests and the testing theorem at closed levels.",
+    "features": {
+     "statementTokens": null,
+     "hardDeclaredDeps": 0,
+     "unfinishedBlockers": 0,
+     "sorryAxInAxioms": true
+    }
+   },
+   "column": 2
+  },
+  {
    "id": "general_corollary_6_16",
    "label": "general Cor 6.16",
    "section": 8,
@@ -3222,7 +3446,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "general_lemma_7_12",
@@ -3266,7 +3490,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "general_lemma_7_2",
@@ -3351,7 +3575,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "general_levelClosure",
@@ -3571,9 +3795,9 @@
    "label": "general Prop 7.5",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Proposition 7.5 for an arbitrary working scheme: primeness (clauses 1-2) and product freeness (clause 3, General.IsProductTied). Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "detail": "TRANSITIVE-BLOCKED on general_75_closed_tail, general_75_embed, general_75_iso, general_75_product_free. Proposition 7.5 for an ordinary working scheme (`IsOrdinaryScheme`: structural iso = vertexwise bijectivity). English-aligned packaging (audit StructuralIso75: adversarial IsStructIso strengthenings are package-legal but not ordinary). Sorry-free assembly of leaves in GeneralPrimeness.lean: general_75_closed_tail + general_75_embed + general_75_iso + general_75_product_free (place feeds embed/iso).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3590,15 +3814,24 @@
    ],
    "declKind": "theorem",
    "deps": [
+    "general_75_closed_tail",
+    "general_75_embed",
+    "general_75_iso",
+    "general_75_product_free",
     "general_levelClosure",
     "general_proposition_7_3"
    ],
-   "blockers": [],
+   "blockers": [
+    "general_75_closed_tail",
+    "general_75_embed",
+    "general_75_iso",
+    "general_75_product_free"
+   ],
    "difficulty": {
     "score": 88,
     "tier": "T5",
     "tierName": "major",
-    "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+    "reason": "Sorry-free assembly of English leaves (closed_tail/embed/iso/product_free) for an ordinary working scheme; leaves carry the hard port work.",
     "features": {
      "statementTokens": null,
      "hardDeclaredDeps": 0,
@@ -3606,7 +3839,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "general_proposition_7_8",
@@ -3651,7 +3884,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "general_tail_closed_under",
@@ -3820,7 +4053,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7
+   "column": 9
   },
   {
    "id": "general_theorem_7_9",
@@ -3865,7 +4098,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_10_product_axioms",
@@ -5943,7 +6176,13 @@
    "paperGoal": false,
    "paper": "Scheme tower exhaust: stage lifts of covering lists into G(X n)",
    "sectionTitle": "Section 8",
-   "column": 1
+   "column": 1,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_615_scheme_stage_strong",
@@ -5978,7 +6217,13 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 1,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_615_scheme_strong_of_lifts",
@@ -6012,7 +6257,13 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 1
+   "column": 1,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "blocker": null,
@@ -6044,7 +6295,13 @@
    "paperGoal": false,
    "paper": "Scheme tower exhaust: vertexwise strong towers covering B",
    "sectionTitle": "Section 8",
-   "column": 1
+   "column": 1,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_615_stripTower_of_strip",
@@ -13215,7 +13472,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_82_orbit_base_auto_single",
@@ -23671,7 +23928,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_84_layout_agree_presented",
@@ -23793,7 +24050,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 7,
+   "column": 9,
    "axioms": [
     "propext",
     "sorryAx",
@@ -23844,7 +24101,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_84_layout_arrow",
@@ -23889,7 +24146,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_84_layout_arrow_T",
@@ -23934,7 +24191,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_84_layout_chart",
@@ -23976,7 +24233,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_84_layout_diagrams_of_type",
@@ -24073,7 +24330,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_84_layout_free_amalgam",
@@ -24112,7 +24369,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_84_layout_one_ambient",
@@ -24606,7 +24863,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11,
+   "column": 13,
    "axioms": [
     "propext",
     "sorryAx",
@@ -24654,7 +24911,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_84_strip_into_C",
@@ -25009,7 +25266,7 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_9_cube_scheme",
@@ -25365,7 +25622,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 21
+   "column": 23
   },
   {
    "id": "lemma_10_4",
@@ -25410,7 +25667,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 23
+   "column": 25
   },
   {
    "id": "lemma_10_8",
@@ -25457,7 +25714,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 27
+   "column": 29
   },
   {
    "id": "lemma_11_2",
@@ -25579,7 +25836,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 38
+   "column": 40
   },
   {
    "id": "lemma_12_5",
@@ -25624,7 +25881,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 39
+   "column": 41
   },
   {
    "id": "lemma_12_6",
@@ -25669,7 +25926,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 40
+   "column": 42
   },
   {
    "id": "lemma_13_2",
@@ -25796,7 +26053,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 41
+   "column": 43
   },
   {
    "id": "lemma_2_1",
@@ -26739,7 +26996,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "lemma_8_3",
@@ -26788,7 +27045,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "lemma_8_4",
@@ -26835,7 +27092,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 12
+   "column": 14
   },
   {
    "id": "lemma_8_5",
@@ -26883,7 +27140,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "lemma_9_5",
@@ -26953,7 +27210,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 19
+   "column": 21
   },
   {
    "id": "proposition_10_2",
@@ -26997,7 +27254,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 22
+   "column": 24
   },
   {
    "id": "proposition_10_6",
@@ -27044,7 +27301,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 25
+   "column": 27
   },
   {
    "id": "proposition_10_7",
@@ -27089,7 +27346,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 26
+   "column": 28
   },
   {
    "id": "proposition_11_6",
@@ -27137,7 +27394,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 30
+   "column": 32
   },
   {
    "id": "proposition_11_7",
@@ -27182,7 +27439,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 31
+   "column": 33
   },
   {
    "id": "proposition_13_1",
@@ -27800,7 +28057,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 15
+   "column": 17
   },
   {
    "id": "splitRealize_map",
@@ -27899,7 +28156,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 24
+   "column": 26
   },
   {
    "id": "theorem_10_9",
@@ -27944,7 +28201,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 28
+   "column": 30
   },
   {
    "id": "theorem_11_9",
@@ -27990,7 +28247,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 36
+   "column": 38
   },
   {
    "id": "theorem_12_2",
@@ -28035,7 +28292,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 37
+   "column": 39
   },
   {
    "id": "theorem_13_5",
@@ -28107,7 +28364,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 42
+   "column": 44
   },
   {
    "id": "theorem_14_5",
@@ -28150,7 +28407,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 44
+   "column": 46
   },
   {
    "id": "theorem_1_2",
@@ -28194,7 +28451,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 47
   },
   {
    "id": "theorem_1_3",
@@ -28237,7 +28494,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 45
+   "column": 47
   },
   {
    "id": "theorem_2_6",
@@ -28523,7 +28780,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 14
+   "column": 16
   },
   {
    "id": "theorem_9_3",
@@ -28572,7 +28829,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 17
+   "column": 19
   },
   {
    "id": "theorem_9_6",
@@ -28618,7 +28875,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 18
+   "column": 20
   },
   {
    "id": "theorem_9_8",
@@ -28663,7 +28920,7 @@
      "sorryAxInAxioms": true
     }
    },
-   "column": 20
+   "column": 22
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -35922,6 +36179,51 @@
    "note": "Retained stage strong maps are step 3 of the exhaust proof."
   },
   {
+   "from": "general_levelClosure",
+   "to": "general_75_closed_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "general_75_closed_tail",
+   "to": "general_proposition_7_5",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_3",
+   "to": "general_75_place",
+   "kind": "hard"
+  },
+  {
+   "from": "general_75_place",
+   "to": "general_75_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "general_75_place",
+   "to": "general_75_iso",
+   "kind": "hard"
+  },
+  {
+   "from": "general_75_embed",
+   "to": "general_proposition_7_5",
+   "kind": "hard"
+  },
+  {
+   "from": "general_75_iso",
+   "to": "general_proposition_7_5",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_2",
+   "to": "general_75_product_free",
+   "kind": "hard"
+  },
+  {
+   "from": "general_75_product_free",
+   "to": "general_proposition_7_5",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -36054,7 +36356,7 @@
  ],
  "frontier": [
   "general_66_sufficiency",
-  "general_proposition_7_5"
+  "general_75_place"
  ],
- "columnCount": 45
+ "columnCount": 47
 }

@@ -207,31 +207,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "general_54_directed_union": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "general_54_padded_arrow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "general_54_padded_natural": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "general_54_padded_object": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "general_54_wellOrdered_directed": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "general_615_move_tests": [
    "propext",
    "Classical.choice",
@@ -328,6 +303,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_75_closed_tail": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_75_embed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_75_iso": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_75_place": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "general_75_product_free": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_corollary_6_16": [
    "propext",
    "Classical.choice",
@@ -377,11 +382,6 @@
    "Quot.sound"
   ],
   "general_levelClosure": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "general_presentationData_F": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -782,6 +782,31 @@
    "Quot.sound"
   ],
   "infra_615_realize_in_substrip": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615_scheme_arrow_glue": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615_scheme_stage_lifts": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615_scheme_stage_strong": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615_scheme_strong_of_lifts": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615_scheme_vertex_tower": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -4091,14 +4116,9 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "infra_615_scheme_arrow_glue": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
   ]
  },
- "generated": "2026-12-03T05:34:28Z",
+ "generated": "2026-12-05T01:18:17Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -4140,11 +4160,6 @@
   "diagEq_entry_eq": "theorem",
   "exists_split": "theorem",
   "fid_615_arbitrary_strip": "theorem",
-  "general_54_directed_union": "theorem",
-  "general_54_padded_arrow": "theorem",
-  "general_54_padded_natural": "theorem",
-  "general_54_padded_object": "theorem",
-  "general_54_wellOrdered_directed": "theorem",
   "general_615_move_tests": "theorem",
   "general_615_realize_in_substrip": "theorem",
   "general_615_realize_over_S": "theorem",
@@ -4164,6 +4179,11 @@
   "general_66_amalgamation": "theorem",
   "general_66_necessity": "theorem",
   "general_66_sufficiency": "theorem",
+  "general_75_closed_tail": "theorem",
+  "general_75_embed": "theorem",
+  "general_75_iso": "theorem",
+  "general_75_place": "theorem",
+  "general_75_product_free": "theorem",
   "general_corollary_6_16": "theorem",
   "general_lemma_6_17": "theorem",
   "general_lemma_6_4": "theorem",
@@ -4174,7 +4194,6 @@
   "general_lemma_7_2": "theorem",
   "general_lemma_7_6": "theorem",
   "general_levelClosure": "theorem",
-  "general_presentationData_F": "theorem",
   "general_proposition_6_15": "theorem",
   "general_proposition_6_3": "theorem",
   "general_proposition_7_3": "theorem",
@@ -4254,6 +4273,11 @@
   "infra_615_gap_transfer_arbitrary": "theorem",
   "infra_615_order_amalgam": "theorem",
   "infra_615_realize_in_substrip": "theorem",
+  "infra_615_scheme_arrow_glue": "theorem",
+  "infra_615_scheme_stage_lifts": "theorem",
+  "infra_615_scheme_stage_strong": "theorem",
+  "infra_615_scheme_strong_of_lifts": "theorem",
+  "infra_615_scheme_vertex_tower": "theorem",
   "infra_615_stripTower_of_strip": "theorem",
   "infra_615_strip_enlargement": "theorem",
   "infra_69_anchor_bound": "theorem",
@@ -4911,8 +4935,6 @@
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
-  "tpB_coherent_colors_formula2_demand": "theorem",
-  "infra_615_scheme_arrow_glue": "theorem"
- },
- "updated": "2026-12-05T01:01:06Z"
+  "tpB_coherent_colors_formula2_demand": "theorem"
+ }
 }

@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T01:01:06Z  
-**`sorry` tokens in `AEC/`:** 53 · 7 open · 53 blocked · 961 done + 0 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T01:18:18Z  
+**`sorry` tokens in `AEC/`:** 57 · 9 open · 56 blocked · 961 done + 0 provisional · 0 retired · 1026 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_proposition_7_3` | open | done |
-| `general_proposition_7_5` | blocked | open |
+| `general_proposition_7_5` | open | blocked |
+| `general_75_embed` | open | blocked |
+| `general_75_iso` | open | blocked |
 
 ## Open now
 
@@ -27,7 +28,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
-| `general_proposition_7_5` | goal | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` |  |
+| `general_75_closed_tail` | goal | Prop 7.5 closed eligible tail (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
+| `general_75_place` | goal | Prop 7.5 place/saturation step (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
+| `general_75_product_free` | goal | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection | `AEC/Section8/Results.lean` |  |
 | `infra_84_layout_chart` | infra | 8.4 two-segment chart (L5) | `AEC/Section8/Layout84Assembly.lean` |  |
 | `infra_84_layout_free_amalgam` | infra | 8.4 free amalgam of the layout over the strip (L4) | `AEC/Section8/Layout84Assembly.lean` |  |
@@ -100,6 +103,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_66_amalgamation` | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section7/General615.lean` |  |
 | done | `general_66_necessity` | Theorem 6.6, types: identification implies agreement (2643) | `AEC/Section7/General615.lean` |  |
 | open | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
+| open | `general_75_closed_tail` | Prop 7.5 closed eligible tail (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
+| blocked | `general_75_embed` | Prop 7.5 clause 1 embed (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` | `general_75_place` |
+| blocked | `general_75_iso` | Prop 7.5 clause 2 iso (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` | `general_75_place` |
+| open | `general_75_place` | Prop 7.5 place/saturation step (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
+| open | `general_75_product_free` | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
@@ -114,7 +122,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
-| open | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` |  |
+| blocked | `general_proposition_7_5` | general Prop 7.5 | `AEC/Section7/GeneralPackage.lean` | `general_75_closed_tail`, `general_75_embed`, `general_75_iso`, `general_75_product_free` |
 | blocked | `general_proposition_7_8` | general Prop 7.8 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6` |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
@@ -439,6 +447,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -659,19 +680,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
 ### Section 8
 
 | Status | Node | Kind | Label | Blocked by |
@@ -728,6 +736,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_66_amalgamation` | goal | Theorem 6.6, amalgamation clause for a scheme (2643) |  |
 | done | `general_66_necessity` | goal | Theorem 6.6, types: identification implies agreement (2643) |  |
 | open | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) |  |
+| open | `general_75_closed_tail` | goal | Prop 7.5 closed eligible tail (general ordinary scheme) |  |
+| blocked | `general_75_embed` | goal | Prop 7.5 clause 1 embed (general ordinary scheme) | `general_75_place` |
+| blocked | `general_75_iso` | goal | Prop 7.5 clause 2 iso (general ordinary scheme) | `general_75_place` |
+| open | `general_75_place` | goal | Prop 7.5 place/saturation step (general ordinary scheme) |  |
+| open | `general_75_product_free` | goal | Prop 7.5 clause 3 product freeness (general ordinary scheme) |  |
 | done | `general_corollary_6_16` | goal | general Cor 6.16 |  |
 | done | `general_lemma_6_17` | goal | general Lemma 6.17 |  |
 | done | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
@@ -742,7 +755,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) |  |
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
 | done | `general_proposition_7_3` | goal | general Prop 7.3 |  |
-| open | `general_proposition_7_5` | goal | general Prop 7.5 |  |
+| blocked | `general_proposition_7_5` | goal | general Prop 7.5 | `general_75_closed_tail`, `general_75_embed`, `general_75_iso`, `general_75_product_free` |
 | blocked | `general_proposition_7_8` | goal | general Prop 7.8 | `general_lemma_7_6` |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
 | done | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |

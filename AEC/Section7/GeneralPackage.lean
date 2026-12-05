@@ -8,6 +8,7 @@ public import AEC.Section7.ClosureLevelT
 public import AEC.Section5.EligibleSubclass
 public import AEC.Section7.GeneralPresentationF
 public import AEC.Section7.GeneralIsolation
+public import AEC.Section7.GeneralPrimeness
 public import AEC.Section6.FreshStripGeneral
 
 @[expose] public section
@@ -603,12 +604,11 @@ an arrow Y → N over X sending b to b'. The target may be at a larger eligible 
 3. In an actual coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free
 from X."
 
-Clause 1 is stated for targets at any eligible level `ν ≥ µ` (`infra_79_primeness_mixed_bounded`;
-same level `ν = µ` included); clause 3 is `proposition_7_5_product_free`'s content (tied products
-and freeness, actual coupling `x.ν = µ`, closure at `infra_75_wide P σ`). The last two conjuncts
-are the "prescribed bounded tuple match" riders of clauses 1 and 2 (`AllDominated.append`). The
-`SingleModelData` packaging is `fid_67_general_package`. -/
-theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+English-aligned packaging: `W` is an **ordinary** scheme (`IsOrdinaryScheme`: structural iso =
+vertexwise bijectivity). Assembly of the three English leaves in `GeneralPrimeness.lean`
+(`general_75_embed`, `general_75_iso`, `general_75_product_free`); no `sorry` here. -/
+theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -645,8 +645,6 @@ theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemSha
           General.IsProductTied (x.restrict incl hincl) (General.infra_75_markOver incl hincl x b)
             (General.infra_75_jointOver incl hincl x b) (Equiv.refl _) →
           General.IsTiedFree incl (x.restrict incl hincl) x (Equiv.refl _)) ∧
-        -- clause 1, "A prescribed bounded tuple match can be retained whenever its joint type
-        -- with b over X already agrees."
         (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
           #xIdx < μ →
           ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
@@ -664,8 +662,6 @@ theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemSha
               SystemArrow.comp incl g = f ∧
               (∀ i, g.mapOcc (b i) = b' i) ∧
               ∀ j, g.mapOcc (x j) = x' j) ∧
-        -- clause 2, "The isomorphism may retain a prescribed bounded tuple match of the kind
-        -- just described."
         (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
           #xIdx < μ →
           ∀ (Y₂ : W.Object μ (Tail.mem hT hμ))
@@ -681,7 +677,16 @@ theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}} {S : SystemSha
               SystemArrow.comp incl φ = incl₂ ∧
               (∀ i, φ.mapOcc (b i) = b₂ i) ∧
               ∀ j, φ.mapOcc (x j) = x₂ j) := by
-  sorry
+  obtain ⟨T, hT, hsub⟩ := general_75_closed_tail W hW hord T5 hT5 σ hσ
+  refine ⟨T, hT, hsub, ?_⟩
+  intro μ hμ X Y incl hincl bIdx b hbσ hbμ hAll
+  have Hemb := general_75_embed W hW hord T5 hT5 σ hσ T hT hsub
+    μ hμ X Y incl hincl b hbσ hbμ hAll
+  have Hiso := general_75_iso W hW hord T5 hT5 σ hσ T hT hsub
+    μ hμ X Y incl hincl b hbσ hbμ hAll
+  have Hpf := general_75_product_free W hW hord T5 hT5 σ hσ T hT hsub
+    μ hμ X Y incl hincl b hbσ hbμ hAll
+  exact ⟨Hemb.1, Hiso.1, Hpf, Hemb.2, Hiso.2⟩
 
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.6.** If the free lift of `q_A` is isolated relative to `u` by the push of a
 list from `A`, then `q_A` is isolated relative to `u` by that list.

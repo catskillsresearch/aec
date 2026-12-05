@@ -1551,7 +1551,7 @@
   "score": 88,
   "tier": "T5",
   "tierName": "major",
-  "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
+  "reason": "Sorry-free assembly of English leaves (closed_tail/embed/iso/product_free) for an ordinary working scheme; leaves carry the hard port work.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,
@@ -2397,6 +2397,66 @@
    "hardDeclaredDeps": 0,
    "unfinishedBlockers": 0,
    "sorryAxInAxioms": false
+  }
+ },
+ "general_75_closed_tail": {
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Produce a sufficiently closed eligible tail inside T5 for Prop 7.5 (general LevelClosure / wide bound).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": true
+  }
+ },
+ "general_75_place": {
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "One saturation/isolation place step extending a correct match; uses Prop 7.3 isolation.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": true
+  }
+ },
+ "general_75_embed": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "ω-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": true
+  }
+ },
+ "general_75_iso": {
+  "score": 74,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Back-and-forth clause 2 (+ rider) from place steps; needs ordinary structural iso.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": true
+  }
+ },
+ "general_75_product_free": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Clause 3 via Lemma 7.2 on bounded tests and the testing theorem at closed levels.",
+  "features": {
+   "statementTokens": null,
+   "hardDeclaredDeps": 0,
+   "unfinishedBlockers": 0,
+   "sorryAxInAxioms": true
   }
  }
 }

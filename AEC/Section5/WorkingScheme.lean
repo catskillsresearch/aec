@@ -150,5 +150,15 @@ abbrev bijectiveStructIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     (f : SystemArrow K S (asSystem hμ X) (asSystem hμ Y)) : Prop :=
   ∀ v, Function.Bijective (f.onVertex v)
 
+/-- **Ordinary (unmarked) working scheme.** English Def 5.2: for schemes without an extra
+isomorphism condition, “structural isomorphism” is vertexwise bijectivity. Named schemes add
+name preservation and are not ordinary. Required by `general_proposition_7_5` so that clause 2’s
+“isomorphic over those data” matches the English (not an adversarially stricter `IsStructIso`). -/
+def IsOrdinaryScheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop :=
+  ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X Y : W.Object μ hμ)
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)),
+    W.IsStructIso (X := X) (Y := Y) f ↔ ∀ v, Function.Bijective (f.onVertex v)
+
 end
 end AEC

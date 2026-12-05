@@ -6,13 +6,14 @@ public import AEC.Section7.GeneralPackage
 @[expose] public section
 
 /-!
-# Counterexample to the structural-isomorphism clause of general Proposition 7.5
+# Why `general_proposition_7_5` needs `IsOrdinaryScheme`
 
 In the single-model scheme of pure sets, keep the same objects, arrows, presentations and
 diagrams, but designate as structural only those bijections with a fixed point on the common
 carrier. This is invisible on bounded lists: a matching bijection can be changed off the
-lists to fix a fresh point. Nevertheless two copies of the entire base, with one base arrow
-a fixed-point-free permutation, admit no *structural* isomorphism over the base.
+lists to fix a fresh point. The resulting `WorkingScheme` is still a working package, but it
+is **not ordinary**: bijective arrows need not be structural. English Prop 7.5’s “isomorphism”
+for unmarked schemes is bijectivity, so the Lean statement carries `IsOrdinaryScheme W`.
 -/
 
 namespace AEC.Audit
@@ -42,7 +43,7 @@ private theorem singleEligible {K : AbstractElementaryClass.{u}} (P : SingleMode
 private noncomputable abbrev Sets := allSetsAEC.{u}
 
 private def HasFix {μ : Cardinal.{u}} {X Y : SMObject Sets μ}
-    (f : SystemArrow Sets oneVertexShape X.system Y.system) : Prop :=
+    (f : SystemArrow Sets oneVertexShape (X.system) (Y.system)) : Prop :=
   ∃ x, f.onVertex PUnit.unit x = x
 
 private theorem matchWithFix (P : SingleModelData Sets) {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
@@ -109,46 +110,29 @@ private theorem existsDerangement {α : Type u} (h : ℵ₀ ≤ #α) :
   generalize d x = y at h'
   cases y <;> cases h'
 
-private theorem dominatedSurjection {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y : W.Object μ hμ}
-    {f : General.ObjectArrow X Y} (hf : W.permitted X Y f) (hs : Function.Surjective f.mapOcc) :
-    AllDominated f hf PEmpty.{u+1} PEmpty.elim := by
-  intro α xs hα
-  let v := seqJoint (fun t : PEmpty.{u+1} => t.elim) xs
-  choose Z hZ using fun i => hs (v i)
-  apply IsRelativelyIsolated.of_fragment
-  exact General.isolation_of_base_values hf v (Equiv.refl _) Z (fun i => (hZ i).symm)
-    (by simpa [mk_sum] using hα)
-
-/-- The literal type of the general proposition is refutable, already on its second conjunct.
-`type_of%` uses its statement only, not the proof of the proposition. -/
-theorem general_proposition_7_5_false : ¬ (type_of% @AEC.general_proposition_7_5.{u}) := by
+/-- Package-legal fixed-point strengthening of `IsStructIso` is not an ordinary scheme: a
+fixed-point-free derangement of an infinite carrier is bijective but not structural. -/
+theorem fixScheme_not_ordinary (P : SingleModelData Sets.{u}) :
+    ¬ IsOrdinaryScheme (fixScheme P) := by
   classical
-  intro H
-  let : CategoricalUnbounded Sets := ⟨fun κ => ⟨κ, le_rfl, setsCategorical κ⟩⟩
-  let P := singleModelData_of_categorical Sets
+  intro hord
+  obtain ⟨μ, hle, hμP⟩ := P.exists_ge ℵ₀
   let W := fixScheme P
-  obtain ⟨T, hT, _, atLevel⟩ := @H Sets oneVertexShape W (fixPackage P) inferInstance
-    P.eligible (singleEligible P) ℵ₀ le_rfl
-  obtain ⟨μ, -, hμT⟩ := hT.2 ℵ₀
-  let hμ := hT.mem hμT
+  let hμ : μ ∈ W.eligible := hμP
   let X : W.Object μ hμ := ⟨eStr _, trivial⟩
-  have hinf : ℵ₀ ≤ #μ.ord.ToType := (P.aleph0_le hμ).trans_eq (mk_ord_toType μ).symm
+  have hinf : ℵ₀ ≤ #μ.ord.ToType := (P.aleph0_le hμP).trans_eq (mk_ord_toType μ).symm
   obtain ⟨d, hd⟩ := existsDerangement hinf
-  let f : General.ObjectArrow (W := W) X X := oneVertexArrow (K := Sets)
-    (embOf (M := X.model) (N := X.model) d d.injective) trivial
-  let idX := SystemArrow.refl (W.asSystem hμ X)
-  let b : PEmpty.{u+1} → Occurrence Sets oneVertexShape (W.asSystem hμ X) := PEmpty.elim
-  have hid : W.permitted X X idX := trivial
-  have hf : W.permitted X X f := trivial
-  have hdom := dominatedSurjection hid (fun x => ⟨x, rfl⟩)
-  have hdom' := dominatedSurjection hf (fun ⟨v,x⟩ => ⟨⟨v,d.symm x⟩,
-    congrArg (Sigma.mk v) (d.apply_symm_apply x)⟩)
-  have hg : SameGaloisType (asTuple idX hid b) (asTuple f hf b) (Equiv.refl _) (Equiv.refl _) :=
-    ⟨μ, hμ, X, f, idX, hf, hid, fun _ => rfl, fun i => nomatch i⟩
-  obtain ⟨φ, hφ, hcomp, -⟩ := (atLevel μ hμT X X idX hid b (by simp)
-    (by rw [mk_pempty]; exact aleph0_pos.trans_le (P.aleph0_le hμ)) hdom).2.1 X f hf b hdom' hg
-  obtain ⟨z, hz⟩ := hφ.2
-  exact hd z ((congrArg (fun a => a.onVertex PUnit.unit z) hcomp).symm.trans hz)
+  let f : SystemArrow Sets oneVertexShape (W.asSystem hμ X) (W.asSystem hμ X) :=
+    oneVertexArrow (K := Sets) (embOf (M := X.model) (N := X.model) d d.injective) trivial
+  have hbij : ∀ v, Function.Bijective (f.onVertex v) := fun _ => d.bijective
+  have hstruct : W.IsStructIso (X := X) (Y := X) f := (hord X X f).mpr hbij
+  obtain ⟨z, hz⟩ := hstruct.2
+  exact hd z hz
+
+/-- Sanity: `fixScheme` remains a working package, so the obstruction is specifically
+ordinariness, not Def 5.2 package legality. -/
+theorem fixScheme_is_working_package (P : SingleModelData Sets.{u}) :
+    IsWorkingPackage (fixScheme P) :=
+  fixPackage P
 
 end AEC.Audit
