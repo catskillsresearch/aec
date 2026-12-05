@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T00:25:54Z  
-**`sorry` tokens in `AEC/`:** 59 · 13 open · 61 blocked · 945 done + 2 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T00:27:00Z  
+**`sorry` tokens in `AEC/`:** 59 · 12 open · 61 blocked · 946 done + 2 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_66_amalgamation` | open | done |
+| `fid_105_clause2` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `fid_105_clause2` | fid | fid_105_clause2 | `AEC/Section10/Results.lean` |  |
 | `fid_106_freelift` | fid | fid_106_freelift | `AEC/Section10/Results.lean` |  |
 | `fid_108_clause3` | fid | fid_108_clause3 | `AEC/Section10/Results.lean` |  |
 | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams | `AEC/Section5/PresentationClause.lean` |  |
@@ -204,7 +203,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `proposition_9_1` | Prop 9.1 | `AEC/Section9/Results.lean` | `fid_91_free_products`, `theorem_8_6` |
 | done | `splitRealize_map` | Prop 5.7 proof: split-label realization in F(J ⊕ₗ H) is surjective (splitRealize_surjective) and substitution along H ↪o H' is F(id ⊕ f) (splitRealize_map) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `stationary_free_extension_exists` | Infra: free-lift existence | `AEC/Section6/StationaryFreeExtension.lean` |  |
-| blocked | `theorem_10_5` | Thm 10.5 | `AEC/Section10/Results.lean` | `fid_105_clause2`, `lemma_10_4` |
+| blocked | `theorem_10_5` | Thm 10.5 | `AEC/Section10/Results.lean` | `lemma_10_4` |
 | blocked | `theorem_10_9` | Thm 10.9 | `AEC/Section10/Results.lean` | `lemma_10_8` |
 | blocked | `theorem_11_9` | Thm 11.9 | `AEC/Section11/Results.lean` | `claim_11_13` |
 | blocked | `theorem_12_2` | Thm 12.2 | `AEC/Section12/Results.lean` | `theorem_11_9` |
@@ -444,6 +443,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -663,19 +675,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1268,7 +1267,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | blocked | `corollary_10_10` | goal | Cor 10.10 | `theorem_10_9` |
-| open | `fid_105_clause2` | fid | fid_105_clause2 |  |
+| done | `fid_105_clause2` | fid | fid_105_clause2 |  |
 | open | `fid_106_freelift` | fid | fid_106_freelift |  |
 | open | `fid_108_clause3` | fid | fid_108_clause3 |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
@@ -1278,7 +1277,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `proposition_10_2` | goal | Prop 10.2 | `lemma_10_1`, `proposition_5_6` |
 | blocked | `proposition_10_6` | goal | Prop 10.6 | `fid_106_freelift`, `proposition_5_7`, `theorem_10_5` |
 | blocked | `proposition_10_7` | goal | Prop 10.7 | `proposition_10_6` |
-| blocked | `theorem_10_5` | goal | Thm 10.5 | `fid_105_clause2`, `lemma_10_4` |
+| blocked | `theorem_10_5` | goal | Thm 10.5 | `lemma_10_4` |
 | blocked | `theorem_10_9` | goal | Thm 10.9 | `lemma_10_8` |
 
 ### Section 11

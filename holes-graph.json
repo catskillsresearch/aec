@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T00:25:54Z",
+ "updated": "2026-12-05T00:27:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 59,
- "doneCount": 945,
+ "doneCount": 946,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 61,
   "provisional": 2,
-  "done": 945,
+  "done": 946,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 11,
+  "open": 10,
   "blocked": 9,
   "provisional": 0,
-  "done": 817,
+  "done": 818,
   "retired": 0
  },
  "legend": {
@@ -42,14 +42,14 @@
  ],
  "statusChanges": [
   {
-   "id": "general_66_amalgamation",
+   "id": "fid_105_clause2",
    "from": "open",
    "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
-   "T1": 1,
+   "T1": 0,
    "T2": 3,
    "T3": 4,
    "T4": 3,
@@ -1543,15 +1543,15 @@
    "label": "fid_105_clause2",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY GAP (audit Nov 19): theorem_10_5: clause (2)'s preservation under strong maps is omitted from the statement.",
+   "detail": "FIDELITY (closed): theorem_10_5 now states Thm 10.5(2) first sentence — strong embeddings over M₀ preserve and reflect finite closure — alongside relative closedness of P(A). Proof of theorem_10_5 remains open.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_105_clause2",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -27915,7 +27915,6 @@
     "lemma_10_4"
    ],
    "blockers": [
-    "fid_105_clause2",
     "lemma_10_4"
    ],
    "axioms": [

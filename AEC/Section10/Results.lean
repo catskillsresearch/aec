@@ -80,14 +80,16 @@ theorem lemma_10_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D
 /-- **Theorem 10.5** (The geometry of the minimal type). On `P(M)`, for every `M₀ ≤_K M` of size
 at least `λ₀`, finite independence is the independence relation of a finitary pregeometry whose
 closure `cl_M` satisfies: (1) for finite `F ⊆ P(M)`, `cl_M(F)` is the set of points forced by `F`;
-(2) `P(A)` is relatively closed in `P(M)` for `M₀ ≤ A ≤ M`; (3) `|cl_M(F)| ≤ λ₀` for finite `F`
-and `|cl_M(F)| ≤ |F| + λ₀` for infinite `F`.
+(2) strong embeddings over `M₀` preserve and reflect finite closure, and `P(A)` is relatively closed
+in `P(M)` for `M₀ ≤ A ≤ M`; (3) `|cl_M(F)| ≤ λ₀` for finite `F` and `|cl_M(F)| ≤ |F| + λ₀` for
+infinite `F`.
 
 **Statement (restated, honest form, open):** standing hypotheses and `ProductAxioms` added
 (the former statement was false: `AEC.Audit.theorem_10_5_false`); the closure is taken on points
 (`pointClosure`); the former finite clause ("some finite `t ∋ x` has `#t ≤ λ₀`") was vacuous and
 is replaced by `#cl_M(F) ≤ λ₀`; the pregeometry axioms (monotone, idempotent, exchange) and
-clauses (1), (2) are now stated. Clause (2)'s preservation under strong maps is omitted. -/
+clauses (1)–(3) are stated, including clause (2)'s preserve/reflect under strong maps over `M₀`
+(`fid_105_clause2`). -/
 theorem theorem_10_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
@@ -102,6 +104,12 @@ theorem theorem_10_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       x ∈ cl (insert y F) → x ∉ cl F → y ∈ cl (insert x F)) ∧
     -- (1) finite closure is forcing
     (∀ F : Set M.carrier, F.Finite → F ⊆ P → ∀ x, x ∈ P → (x ∈ cl F ↔ Forces D M incl F x)) ∧
+    -- (2) strong embeddings over `M₀` preserve and reflect finite closure
+    (∀ (M' : Model K.τ) (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
+        (f : Language.Embedding K.τ M.carrier M'.carrier),
+        K.Mem M' → K.Strong incl' → K.Strong f → f.comp incl = incl' →
+        ∀ F : Set M.carrier, F.Finite → F ⊆ P → ∀ x, x ∈ P →
+          (x ∈ cl F ↔ f x ∈ pointClosure D M' incl' (f '' F))) ∧
     -- (2) relative closedness of `P(A)`
     (∀ (A : Model K.τ) (fA : Language.Embedding K.τ D.M0.carrier A.carrier)
         (g : Language.Embedding K.τ A.carrier M.carrier),
