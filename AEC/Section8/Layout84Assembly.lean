@@ -823,4 +823,166 @@ theorem lemma84Conclusion_iff_thin_witness (P : SingleModelData K)
   by_contra hbad
   exact hn ⟨i, j, u, z, hsz.trans_lt hlt, Or.inl ((self_le_add_right _ _).trans hsz), hbad⟩
 
+/-- Freeze `G` alongside the candidate and test over `C` at level `μ`. The entire base
+`A` fits in a `μ`-bounded test, together with the queried `C`-list. Thus it suffices that
+two embeddings of `U` agreeing on `A` and `G` agree on the questioned `U`-entries.
+No uniqueness of the embeddings on the rest of `U` is required. -/
+theorem infra_84_witness_of_relative_rigidity {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme} {ν μ σ : Cardinal.{u}}
+    {hμ : μ ∈ P.eligible} (hνμ : ν < μ) (hσ : σ < ν)
+    (S : Layout84Setup P Pr ν μ hμ) {α : Type u}
+    (v : α → _) (v' : α → _) (hα : #α ≤ σ) {ι κ δ : Type u}
+    (U : ι → _) (Z : κ → _) (G : δ → _) (hG : #δ < ν) (hsz : #ι + #κ < ν)
+    (hdet : ∀ l r : SystemArrow K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y)
+        (P.scheme.asSystem hμ S.Tt'), S.M.incl.comp l = S.M.incl.comp r →
+      (∀ j, l.mapOcc (G j) = r.mapOcc (G j)) → ∀ i, l.mapOcc (U i) = r.mapOcc (U i))
+    (hdis : ¬ S.JointAgrees v v' U Z) :
+    ∃ (κ' : Type u) (Z' : κ' → _), #κ' ≤ bound84 P (max σ #δ) ∧ ¬ S.JointAgrees v v' G Z' := by
+  by_contra hn
+  apply hdis
+  let θ := max (max σ #δ) ℵ₀
+  have hi : ℵ₀ ≤ θ := le_max_right _ _
+  have hθ : θ < μ := (max_lt (max_lt hσ hG) (P.aleph0_lt (S.hM ▸ S.M.hμ))).trans hνμ
+  have hαδ : #(α ⊕ δ) ≤ θ := by
+    simpa only [mk_sum, lift_id] using add_le_of_le hi
+      (hα.trans ((le_max_left _ _).trans (le_max_left _ _)))
+      ((le_max_right _ _).trans (le_max_left _ _))
+  let A := S.M.X.model.carrier
+  let base : A ⊕ κ → _ := Sum.elim (fun a => S.aC.mapOcc (S.M.X.occ a)) Z
+  have hA : #A < μ := S.M.X.card.trans_lt (S.hM.trans_lt hνμ)
+  have hZ : #κ < μ := ((self_le_add_left _ _).trans_lt hsz).trans hνμ
+  have htest : #((α ⊕ δ) ⊕ (A ⊕ κ)) < μ := by
+    simpa only [mk_sum, lift_id] using add_lt_of_lt (P.aleph0_le hμ) (hαδ.trans_lt hθ)
+      (add_lt_of_lt (P.aleph0_le hμ) hA hZ)
+  have d := infra_84_U_tests_single' P hμ hμ le_rfl S.C S.Tt S.Tt' S.cT S.cT' hi hθ hαδ
+    (Sum.elim v (fun j => S.uT.mapOcc (G j)))
+    (Sum.elim v' (fun j => S.uT'.mapOcc (S.iso.onY.mapOcc (G j)))) (fun {β} Y hy => by
+      have hag : S.JointAgrees v v' G Y := by
+        by_contra hbad
+        exact hn ⟨β, Y, hy, hbad⟩
+      have t := infra_73_scheme_comp hag (Equiv.sumAssoc α δ β)
+      exact infra_73_diagramEq_of_eq t (fun k => by rcases k with (a | j) | i <;> rfl)
+        (fun k => by rcases k with (a | j) | i <;> rfl)) base htest
+  obtain ⟨f, hf, hmatch⟩ := (P.scheme.diagram_iso S.Tt S.Tt' _ _ htest).mp d
+  have leftBase : S.M.incl.comp (S.iso.onY.comp S.uT') = S.aC.comp S.cT' := by
+    rw [← SystemArrow.comp_assoc, S.iso.comm, SystemArrow.comp_assoc, S.comm',
+      ← SystemArrow.comp_assoc, S.iso_fix]
+  have rightBase : S.M.incl.comp (S.uT.comp f) = (S.aC.comp S.cT).comp f := by
+    rw [← SystemArrow.comp_assoc, S.comm]
+  have fix := hdet (S.iso.onY.comp S.uT') (S.uT.comp f) (by
+    rw [leftBase, rightBase]
+    apply SystemArrow.ext
+    rintro ⟨⟩
+    ext a
+    exact congrArg S.Tt'.val (hmatch (.inr (.inl a)))) (fun j => hmatch (.inl (.inr j)))
+  have horig : #(α ⊕ (ι ⊕ κ)) < μ := by
+    simpa only [mk_sum, lift_id] using add_lt_of_lt (P.aleph0_le hμ)
+      ((hα.trans_lt hσ).trans hνμ) (hsz.trans hνμ)
+  apply (P.scheme.diagram_iso S.Tt S.Tt' _ _ horig).mpr
+  refine ⟨f, hf, ?_⟩
+  rintro (a | i | j)
+  · exact hmatch (.inl (.inl a))
+  · exact fix i
+  · exact hmatch (.inr (.inr j))
+
+/-- Necessary shape of an obstruction: if a tested `U`-leg `G` cannot separate the
+candidates, two strong readings of `U` into `T'` agree on *all* of `A` and on `G` but
+disagree on an actual queried entry. This implication does not construct such a setup. -/
+theorem infra_84_nonrigid_of_no_witness {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme} {ν μ σ : Cardinal.{u}}
+    {hμ : μ ∈ P.eligible} (hνμ : ν < μ) (hσ : σ < ν)
+    (S : Layout84Setup P Pr ν μ hμ) {α : Type u}
+    (v : α → _) (v' : α → _) (hα : #α ≤ σ) {ι κ δ : Type u}
+    (U : ι → _) (Z : κ → _) (G : δ → _) (hG : #δ < ν) (hsz : #ι + #κ < ν)
+    (hdis : ¬ S.JointAgrees v v' U Z)
+    (hag : ∀ {κ' : Type u} (Z' : κ' → _), #κ' ≤ bound84 P (max σ #δ) → S.JointAgrees v v' G Z') :
+    ∃ l r : SystemArrow K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y)
+        (P.scheme.asSystem hμ S.Tt'), S.M.incl.comp l = S.M.incl.comp r ∧
+      (∀ j, l.mapOcc (G j) = r.mapOcc (G j)) ∧ ∃ i, l.mapOcc (U i) ≠ r.mapOcc (U i) := by
+  by_contra hn
+  obtain ⟨_, Z', hsize, hbad⟩ := infra_84_witness_of_relative_rigidity hνμ hσ S v v' hα U Z G hG
+    hsz (fun l r ha hg i => by
+      by_contra hdiff
+      exact hn ⟨l, r, ha, hg, i, hdiff⟩) hdis
+  exact hbad (hag Z' hsize)
+
+/-- A separating designated test can keep just `G` on the `U` side if the queried `U`-list
+is generated by `A ∪ G` in the *original language*. Neither its length nor the number of
+base parameters used contributes to the bound. EM support labels alone are not language
+function symbols and do not give this generation hypothesis. -/
+theorem infra_84_witness_over_generators {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme} {ν μ σ : Cardinal.{u}}
+    {hμ : μ ∈ P.eligible} (hνμ : ν < μ) (hσ : σ < ν)
+    (S : Layout84Setup P Pr ν μ hμ) {α : Type u}
+    (v : α → _) (v' : α → _) (hα : #α ≤ σ) {ι κ δ : Type u}
+    (U : ι → _) (Z : κ → _) (G : δ → _) (hG : #δ < ν) (hsz : #ι + #κ < ν)
+    (hgen : ∀ i, S.M.Y.val (U i) ∈ Language.Substructure.closure K.τ
+      (Set.range (S.M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => S.M.Y.val (G j))))
+    (hdis : ¬ S.JointAgrees v v' U Z) :
+    ∃ (κ' : Type u) (Z' : κ' → _), #κ' ≤ bound84 P (max σ #δ) ∧ ¬ S.JointAgrees v v' G Z' := by
+  apply infra_84_witness_of_relative_rigidity hνμ hσ S v v' hα U Z G hG hsz _ hdis
+  intro l r hbase hfix i
+  have eqOn : Set.EqOn (l.onVertex PUnit.unit).toHom (r.onVertex PUnit.unit).toHom
+      (Set.range (S.M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => S.M.Y.val (G j))) := by
+    rintro _ (⟨a, rfl⟩ | ⟨j, rfl⟩)
+    · exact congrArg (fun e => e.onVertex PUnit.unit a) hbase
+    · exact congrArg S.Tt'.val (hfix j)
+  exact congrArg S.Tt'.occ (Language.Hom.eqOn_closure eqOn (hgen i))
+
+/-- A sufficient (not assumed) hypothesis for the open tip: a uniform relative generator
+bound for bounded lists in marked pairs. The generators may depend on the pair and the list;
+the bound must be chosen first. Both the thin test and its `C`-part are actual parameters. -/
+theorem infra_84_thin_witness_of_relative_generators (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (T : Set Cardinal.{u}) (hT : Tail P.eligible T) (t : Cardinal.{u} → Cardinal.{u})
+    (ht : ∀ ν ∈ T, t ν < ν)
+    (gen : ∀ (M : MarkedPair K oneVertexShape P.scheme Pr), M.μ ∈ T →
+      ∀ {ι : Type u} (U : ι → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y)),
+        #ι < M.μ → ∃ (δ : Type u) (G : δ → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y)),
+          #δ ≤ t M.μ ∧ ∀ i, M.Y.val (U i) ∈ Language.Substructure.closure K.τ
+            (Set.range (M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => M.Y.val (G j)))) :
+    infra_84_thin_witness P Pr := by
+  refine ⟨T, hT, fun ν _ => t ν, fun ν hν σ hσ => ⟨ht ν hν, ?_⟩⟩
+  intro μ hμ hνμ S α v v' hα ι κ U Z hsz hdis
+  obtain ⟨δ, G, hG, hgen⟩ := gen S.M (S.hM.symm ▸ hν) U
+    (((self_le_add_right _ _).trans_lt hsz).trans_eq S.hM.symm)
+  rw [S.hM] at hG
+  have hδ := hG.trans_lt (ht ν hν)
+  obtain ⟨κ', Z', hZ', hbad⟩ := infra_84_witness_over_generators hνμ hσ S v v' hα U Z G hδ
+    hsz hgen hdis
+  exact ⟨δ, κ', G, Z', add_lt_of_lt (P.aleph0_le (Tail.mem hT hν)) hδ
+    (hZ'.trans_lt (bound84_lt P (Tail.mem hT hν) (max_lt hσ hδ))), Or.inl hG, hbad⟩
+
+/-- If the mark already belongs to `A`, primeness embeds `U` into `A` over `A`, so the
+inclusion is onto. On a tail of such pairs no parameters at all are needed on the `U` leg. -/
+theorem infra_84_thin_witness_of_base_marks (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (T : Set Cardinal.{u}) (hT : Tail P.eligible T)
+    (hbase : ∀ (M : MarkedPair K oneVertexShape P.scheme Pr), M.μ ∈ T →
+      ∀ i, M.b i ∈ Set.range M.incl.mapOcc) : infra_84_thin_witness P Pr := by
+  apply infra_84_thin_witness_of_relative_generators P Pr T hT (fun _ => 0)
+    (fun _ h => aleph0_pos.trans (P.aleph0_lt (Tail.mem hT h)))
+  intro M hM ι U _
+  choose b hb using hbase M hM
+  let e := SystemArrow.refl (P.scheme.asSystem M.hμ M.X)
+  have hr : SameGaloisType (asTuple M.incl M.incl_arrow M.b) (asTuple e (by trivial) b)
+      (Equiv.refl _) (Equiv.refl _) :=
+    ⟨M.μ, M.hμ, M.Y, SystemArrow.refl _, M.incl, trivial, trivial, fun _ => rfl,
+      fun i => (hb i).symm⟩
+  obtain ⟨r, _, hret, _⟩ := infra_79_primeness_same_level M.hμ M.X (asTuple M.incl M.incl_arrow M.b)
+    (Finite.of_equiv _ (M.realEq.trans (Pr.arity M.hμ M.X)).symm) M.Y M.incl M.incl_arrow M.b
+    M.dominated (SameGaloisType.refl _) M.X e trivial b hr
+  refine ⟨PEmpty.{u + 1}, PEmpty.elim, by simp, fun i => Language.Substructure.subset_closure
+    (Or.inl ⟨r.onVertex PUnit.unit (M.Y.val (U i)), (r.onVertex PUnit.unit).injective ?_⟩)⟩
+  exact congrArg (fun a => a.onVertex PUnit.unit (r.onVertex PUnit.unit (M.Y.val (U i)))) hret
+
+/-- In particular, the *unchanged* thin-witness conclusion holds for every empty
+prescription, on all eligible levels. -/
+theorem infra_84_thin_witness_of_empty_marks (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme) (h : Pr.n = 0) :
+    infra_84_thin_witness P Pr := by
+  apply infra_84_thin_witness_of_base_marks P Pr P.eligible ⟨Set.Subset.rfl, P.exists_ge⟩
+  intro M _ i
+  exact Fin.elim0 (Fin.cast h ((Pr.arity M.hμ M.X) (M.realEq i)))
+
 end AEC

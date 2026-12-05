@@ -433,9 +433,10 @@ def write_md(data):
         L += [f"### Section {sec}", ""]
         if str(sec) == "8":
             L += ["[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): "
-                  "`infra_84_single` gives a small host witness for every disagreement, "
-                  "and a designated witness when one leg has fixed bounded arity. "
-                  "`infra_84_thin_witness` tracks the full single-model conclusion.", ""]
+                  "the full thin-witness conclusion holds for empty marks and on tails with "
+                  "uniformly bounded generators over the shared base. For arbitrary prescriptions, "
+                  "`infra_84_thin_witness` remains open: a mixed host witness need not be "
+                  "a designated test, and isolation alone does not fix a queried entry pointwise.", ""]
         L += ["| Status | Node | Kind | Label | Blocked by |", "|---|---|---|---|---|"]
         for n in group:
             L.append(

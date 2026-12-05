@@ -195,7 +195,7 @@
   "score": 68,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "A small host witness may use mixed terms. A designated separating test with even one leg uniformly small would suffice, but is not supplied by the common chart.",
+  "reason": "Relative rigidity over A and a small U-list gives a designated witness, including the empty-mark case. For arbitrary marks the existing layout controls types but supplies neither such rigidity nor a tester restricted to designated parameters.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 1,

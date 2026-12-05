@@ -2,7 +2,7 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T02:28:47Z\
+**Updated:** 2026-12-05T02:34:25Z\
 **`sorry` tokens in `AEC/`:** 38 · 2 open · 39 blocked · 987 done + 0 provisional · 0 retired · 1028 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,10 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `general_lemma_7_12` | open | done |
-| `general_theorem_7_13` | blocked | open |
+_None._
 
 ## Open now
 
@@ -676,7 +673,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 ### Section 8
 
-[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_single` gives a small host witness for every disagreement, and a designated witness when one leg has fixed bounded arity. `infra_84_thin_witness` tracks the full single-model conclusion.
+[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): the full thin-witness conclusion holds for empty marks and on tails with uniformly bounded generators over the shared base. For arbitrary prescriptions, `infra_84_thin_witness` remains open: a mixed host witness need not be a designated test, and isolation alone does not fix a queried entry pointwise.
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
