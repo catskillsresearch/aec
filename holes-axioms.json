@@ -3423,7 +3423,6 @@
   ],
   "infra_84_layout_exists": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

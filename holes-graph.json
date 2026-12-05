@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T01:58:57Z",
+ "updated": "2026-12-05T02:01:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 972,
+ "sorryCount": 48,
+ "doneCount": 973,
  "counts": {
-  "open": 4,
+  "open": 3,
   "blocked": 50,
   "provisional": 0,
-  "done": 972,
+  "done": 973,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 7,
   "provisional": 0,
-  "done": 828,
+  "done": 829,
   "retired": 0
  },
  "legend": {
@@ -42,12 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_layout_amalgam",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_84_layout_free_amalgam",
+   "id": "infra_84_layout_exists",
    "from": "open",
    "to": "done"
   }
@@ -56,7 +51,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 2,
+   "T3": 1,
    "T4": 1,
    "T5": 1
   },
@@ -24267,7 +24262,7 @@
    "label": "8.4 layouts exist on a tail",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Paper: present (A,U,b)=F^b(H), include the questioned C-tuple over A in V <= C (infra_84_local_realization_single), append a universal strip (L1), Corollary 6.7 embeds A_{H'} into C (L2). On a tail inside the closed levels: every setup and every bounded list ZC from C has a layout (VH, VH', phi', arr, sT) with ZC inside the image of sT. The tail of Lemma 8.3 is available inside infra_615_closed P as infra_83_lemma_8_3_full_single_closed (Lemma83ConclusionIn ... (infra_615_closed P)); infra_84_strip_into_C is filled (929ebad).",
    "path": "main",
@@ -24275,12 +24270,11 @@
    "paperGoal": false,
    "paper": "8.4 layouts exist on a tail",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24822,8 +24816,7 @@
     "infra_84_layout_exists"
    ],
    "blockers": [
-    "infra_84_joint_tests_single",
-    "infra_84_layout_exists"
+    "infra_84_joint_tests_single"
    ],
    "difficulty": {
     "score": 20,

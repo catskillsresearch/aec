@@ -429,7 +429,40 @@ theorem infra_84_layout_exists (P : SingleModelData K)
       ∀ (S : Layout84Setup P Pr ν μ (Tail.mem ‹_› hμ)) {κ : Type u}
         (ZC : κ → Occurrence K oneVertexShape (P.scheme.asSystem (Tail.mem ‹_› hμ) S.C)),
         #κ < ν → ∃ L : Layout84Layout P Pr S, ∀ i, ∃ y, ZC i = L.sT.mapOcc y := by
-  sorry
+  obtain ⟨_, T, hT, val, _, _, hclosed, hval, _, hpresent⟩ :=
+    infra_83_lemma_8_3_full_single_closed P Pr
+  refine ⟨T, hT, hclosed, ?_⟩
+  intro ν hν μ hμ hνμ S κ ZC hκ
+  obtain ⟨I, _, _, _, hI, hcard, φ', hX, hY⟩ :=
+    hpresent S.M' (S.hM'.symm ▸ hν)
+  let VH := val I hI
+  have hVH : VH.μ = ν := (hval I hI).1.trans (hcard.trans S.hM')
+  obtain ⟨inv, _, hleft⟩ := infra_82_inverse_arrow φ'.onX hX
+  -- Read the common base in the presentation coordinates before taking the hull.
+  obtain ⟨V, aV, vC, ZV, hbase, hZ, _⟩ := infra_84_local_realization_single P
+    (hVH.trans_le hνμ.le) VH.X S.C (inv.comp S.aC') ZC (hκ.trans_eq hVH.symm)
+  obtain ⟨VH', hVH', arr, e, harr⟩ :=
+    infra_84_strip_extension P Pr (hclosed hν) VH hVH V aV
+  obtain ⟨sT, hsT⟩ : ∃ sT : SystemArrow K oneVertexShape (P.scheme.asSystem VH'.hμ VH'.X)
+      (P.scheme.asSystem (Tail.mem hT hμ) S.C), e.comp sT = vC := by
+    obtain ⟨ρ, hρ, B, rest⟩ := VH'
+    have hρeq : ρ = VH.μ := hVH'.trans hVH.symm
+    subst ρ
+    exact infra_84_strip_into_C P (hVH.symm ▸ hclosed hν) (hclosed hμ)
+      (hVH.trans_lt hνμ) V B S.C e vC
+  refine ⟨⟨VH, VH', hVH, hVH', φ', hX, hY, arr, sT, ?_⟩, ?_⟩
+  · rw [← harr, SystemArrow.comp_assoc, SystemArrow.comp_assoc, hsT]
+    apply SystemArrow.ext
+    rintro ⟨⟩
+    ext a
+    change vC.onVertex _ (aV.onVertex _ (φ'.onX.onVertex _ a)) = _
+    rw [hbase]
+    exact congrArg (S.aC'.onVertex _) (hleft _ a)
+  · intro i
+    refine ⟨e.mapOcc (ZV i), ?_⟩
+    change ZC i = (e.comp sT).mapOcc (ZV i)
+    rw [hsT]
+    exact hZ i
 
 
 /-- **Joint tests, given the layouts (S4).** English (Lemma 8.4): "If v ∈ T and v′ ∈ T′ have length at
