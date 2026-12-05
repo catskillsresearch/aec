@@ -3,7 +3,6 @@ module
 public import AEC.Section8.MarkedPair
 public import AEC.Section8.ReflectSingle
 public import AEC.Section5.Results
-public import AEC.Section5.EmptiedScheme
 
 /-!
 # Lemma 8.2 English proof-step stubs
@@ -28,7 +27,11 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- English (Lemma 8.2 proof): "Existence is Theorem 7.9 applied to the finite
-prescription." General-`W` port of `infra_82_marked_pair_exists` / `theorem_7_9`. -/
+prescription." General-`W` port of `infra_82_marked_pair_exists` / `theorem_7_9`.
+Blocked: arbitrary-scheme finite existence (same-level all-dominated realizations
+on a common tail) is missing; Path A predecessors stay on `P.scheme`. Partial
+reductions and the base-valued case are in
+`AEC/Section8/MarkedPairExistsGeneral.lean`. -/
 theorem infra_82_exists_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :

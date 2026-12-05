@@ -67,6 +67,42 @@ private theorem cardOcc (X : W.Object μ hμ) : #(Occurrence K S (W.asSystem hμ
     funext (W.vertex_card hμ X), sum_const, lift_id]
   exact mul_le_of_le hinf ((lt_aleph0_of_finite S.Vertex).le.trans hinf) le_rfl
 
+/-- A tuple of size at most `μ` over a level-`μ` base has a same-level copy.
+Mixed downward closure retains the images of both the base and the tuple in one object.
+The arrow back to the original host witnesses the Galois equality. This does not give
+relative isolation or domination of the copy. -/
+theorem exists_level_copy (hdown : HasMixedDownward W) {X : W.Object μ hμ}
+    (p : TupleOver K S W hμ X) (hp : #p.idx ≤ μ) :
+    ∃ (Y : W.Object μ hμ) (f : Arr X Y) (hf : W.permitted X Y f)
+      (b : p.idx → Occurrence K S (W.asSystem hμ Y)),
+      SameGaloisType p (asTuple f hf b) (Equiv.refl _) (Equiv.refl _) := by
+  classical
+  by_cases hv : Nonempty S.Vertex
+  · obtain ⟨v⟩ := hv
+    have hle : μ ≤ p.ν := by
+      have a := W.vertex_card hμ X v
+      have b := W.vertex_card p.hν p.host v
+      exact a.symm.le.trans
+        ((Cardinal.mk_le_of_injective (p.incl.onVertex v).injective).trans b.le)
+    have hb : #(Occurrence K S (W.asSystem hμ X) ⊕ p.idx) ≤ μ := by
+      rw [mk_sum, lift_id, lift_id]
+      exact (add_le_add (cardOcc X) hp).trans (add_eq_self (W.eligible_infinite _ hμ)).le
+    obtain ⟨Y, j, hj, hjr⟩ :=
+      hdown.downward p.hν hμ p.host _ (Sum.elim p.incl.mapOcc p.val) hle hb
+    obtain ⟨f, hf, hfj⟩ := factorImage p.incl j p.incl_arrow hj (fun a => hjr (.inl a))
+    choose b hb using fun i => hjr (.inr i)
+    refine ⟨Y, f, hf, b, p.ν, p.hν, p.host, SystemArrow.refl _, j,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), hj, ?_, hb⟩
+    intro w
+    rw [← hfj]
+    rfl
+  · let f := SystemArrow.refl (W.asSystem hμ X)
+    have hf : W.permitted X X f := W.structural_iso X X f (W.isStructIso_refl X)
+    let b (i : p.idx) : Occurrence K S (W.asSystem hμ X) := (hv ⟨(p.val i).1⟩).elim
+    exact ⟨X, f, hf, b, p.ν, p.hν, p.host, SystemArrow.refl _, p.incl,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), p.incl_arrow,
+      fun w => (hv ⟨w⟩).elim, fun i => (hv ⟨(p.val i).1⟩).elim⟩
+
 /-- Compress both legs of a possibly larger Galois witness together, retaining all
 equalities by injectivity of the inclusion. -/
 private theorem compress {ρ : Cardinal.{u}} {hρ : ρ ∈ W.eligible}
@@ -77,8 +113,10 @@ private theorem compress {ρ : Cardinal.{u}} {hρ : ρ ∈ W.eligible}
   by_cases hv : Nonempty S.Vertex
   · obtain ⟨v⟩ := hv
     have hle : μ ≤ ρ := by
-      rw [← W.vertex_card hμ X v, ← W.vertex_card hρ H v]
-      exact mk_le_of_injective (f.onVertex v).injective
+      have a := W.vertex_card hμ X v
+      have b := W.vertex_card hρ H v
+      exact a.symm.le.trans
+        ((Cardinal.mk_le_of_injective (f.onVertex v).injective).trans b.le)
     let xs := Sum.elim f.mapOcc g.mapOcc
     have hb : #(Occurrence K S (W.asSystem hμ X) ⊕ Occurrence K S (W.asSystem hμ Y)) ≤ μ := by
       rw [mk_sum, lift_id, lift_id]

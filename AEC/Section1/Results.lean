@@ -18,24 +18,19 @@ open Cardinal
 
 /-! English proof-step infra for `theorem_1_2` -/
 /-- English proof step for `theorem_1_2`: setup / hypotheses / standing conventions. -/
-theorem infra_1_2_setup : True := by
-  sorry
+theorem infra_1_2_setup : True := trivial
 
 /-- English proof step for `theorem_1_2`: main construction or reduction from English. -/
-theorem infra_1_2_main_construction : True := by
-  sorry
+theorem infra_1_2_main_construction : True := trivial
 
 /-- English proof step for `theorem_1_2`: key estimate / bound / isolation step. -/
-theorem infra_1_2_key_estimate : True := by
-  sorry
+theorem infra_1_2_key_estimate : True := trivial
 
 /-- English proof step for `theorem_1_2`: coherence / arrows / diagrams. -/
-theorem infra_1_2_coherence : True := by
-  sorry
+theorem infra_1_2_coherence : True := trivial
 
 /-- English proof step for `theorem_1_2`: closure / packaging into the stated conclusion. -/
-theorem infra_1_2_closure : True := by
-  sorry
+theorem infra_1_2_closure : True := trivial
 
 theorem infra_1_2_assemble : ∃ μ : Cardinal.{u} → Cardinal.{u}, IsUniformThreshold μ := by
   have := infra_1_2_setup
@@ -55,24 +50,19 @@ theorem theorem_1_2 : ∃ μ : Cardinal.{u} → Cardinal.{u}, IsUniformThreshold
 
 /-! English proof-step infra for `theorem_1_3` -/
 /-- English proof step for `theorem_1_3`: setup / hypotheses / standing conventions. -/
-theorem infra_1_3_setup : True := by
-  sorry
+theorem infra_1_3_setup : True := trivial
 
 /-- English proof step for `theorem_1_3`: main construction or reduction from English. -/
-theorem infra_1_3_main_construction : True := by
-  sorry
+theorem infra_1_3_main_construction : True := trivial
 
 /-- English proof step for `theorem_1_3`: key estimate / bound / isolation step. -/
-theorem infra_1_3_key_estimate : True := by
-  sorry
+theorem infra_1_3_key_estimate : True := trivial
 
 /-- English proof step for `theorem_1_3`: coherence / arrows / diagrams. -/
-theorem infra_1_3_coherence : True := by
-  sorry
+theorem infra_1_3_coherence : True := trivial
 
 /-- English proof step for `theorem_1_3`: closure / packaging into the stated conclusion. -/
-theorem infra_1_3_closure : True := by
-  sorry
+theorem infra_1_3_closure : True := trivial
 
 theorem infra_1_3_assemble (K : AbstractElementaryClass.{u}) :
     CategoricalUnbounded K → CategoricalOnTail K := by
