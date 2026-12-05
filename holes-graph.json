@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-05T00:30:01Z",
+ "updated": "2026-12-05T00:30:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 59,
- "doneCount": 950,
+ "doneCount": 953,
  "counts": {
-  "open": 8,
+  "open": 7,
   "blocked": 61,
-  "provisional": 2,
-  "done": 950,
+  "provisional": 0,
+  "done": 953,
   "retired": 0
  },
  "goalCounts": {
   "open": 2,
   "blocked": 52,
-  "provisional": 2,
-  "done": 128,
+  "provisional": 0,
+  "done": 130,
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 6,
+  "open": 5,
   "blocked": 9,
   "provisional": 0,
-  "done": 822,
+  "done": 823,
   "retired": 0
  },
  "legend": {
@@ -42,8 +42,18 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_86_marked_arrows",
+   "id": "fid_523_natural_term_diagrams",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "proposition_5_6",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "proposition_5_7",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -51,7 +61,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 2,
+   "T3": 1,
    "T4": 3,
    "T5": 2
   },
@@ -985,7 +995,7 @@
    "paperGoal": true,
    "paper": "Def 5.2(3) term-list naturality across levels, single-model scheme",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -1658,15 +1668,15 @@
    "label": "fid_523_natural_term_diagrams",
    "section": 5,
    "file": "AEC/Section5/PresentationClause.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY GAP (found Nov 26): Def 5.2(3) last sentence 'On term lists diagrams are natural: they depend only on labels and the order and equality pattern of all positions used, including in comparisons between eligible levels' is not in IsWorkingPackage (HasTermPresentations covers 5.2(2) only). Plan: add a naturality conjunct to HasTermPresentations (same Φ, pres, e): term lists over well-orders I, J with the same labels and the same joint order/equality pattern have DiagramEq images; prove for P.scheme (amalgamate I and J over the matched positions into one well-order K, push both lists along E-arrows to the same list in E(K), diagram_preserved + trans) and for the named scheme (reduce to F on I0 ⊕ H).",
+   "detail": "FIDELITY (closed): Def 5.2(3) natural term diagrams is a conjunct of HasTermPresentations (PresentationClause.lean); proved for P.scheme (SingleModelData.hasTermPresentations via term_natural) and the named scheme (WorkingScheme.hasTermPresentations_named). Unlocks provisional prop_5_6/5_7.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_523_natural_term_diagrams",
    "sectionTitle": "Section 5",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -25463,8 +25473,7 @@
     "proposition_5_7"
    ],
    "blockers": [
-    "proposition_10_7",
-    "proposition_5_7"
+    "proposition_10_7"
    ],
    "axioms": [
     "propext",
@@ -27004,8 +27013,7 @@
     "proposition_5_6"
    ],
    "blockers": [
-    "lemma_10_1",
-    "proposition_5_6"
+    "lemma_10_1"
    ],
    "axioms": [
     "propext",
@@ -27052,7 +27060,6 @@
     "theorem_10_5"
    ],
    "blockers": [
-    "proposition_5_7",
     "theorem_10_5"
    ],
    "axioms": [
@@ -27414,9 +27421,9 @@
    "label": "Prop 5.6",
    "section": 5,
    "file": "AEC/Section5/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on fid_523_natural_term_diagrams (proof itself sorry-free; not done while a hard predecessor is open). No sorry (axioms: propext, Classical.choice, Quot.sound). Strengthened statement, inputs (K)(D : StableDiagram K)(g): ∃ S W, IsWorkingPackage W ∧ HasPresentations W W.template ∧ an object at every eligible level ∧ one vertex ∧ eligible unbounded ∧ every eligible μ is a closure point of {D.t, g}. Scheme SingleModelData.scheme (SingleModelScheme.lean) on eligible = closure points of {D.t, g} above ls K, E from exists_orderPresentation_of_categoricalUnbounded (CategoricalUnbounded from D); package SingleModelData.isWorkingPackage (SingleModelPackage.lean). Objects are real K-models (nonempty at every level), so the package is not vacuous. The Lean proof uses the closure-point infrastructure of Thm 4.11 (ClosedLevels.lean), Prop 4.3 and Thm 2.6; it does not call theorem_4_11 or PlacedTester (amalgamation is not a clause of a working scheme). Needed three repairs of Definition 5.2 (see notes). Downstream: Thm 9.3 (start scheme), Prop 10.2 (choose λ₀).",
+   "detail": "CASCADE-BLOCKED on fid_523_natural_term_diagrams (proof itself sorry-free; not done while a hard predecessor is open). No sorry (axioms: propext, Classical.choice, Quot.sound). Strengthened statement, inputs (K)(D : StableDiagram K)(g): ∃ S W, IsWorkingPackage W ∧ HasPresentations W W.template ∧ an object at every eligible level ∧ one vertex ∧ eligible unbounded ∧ every eligible μ is a closure point of {D.t, g}. Scheme SingleModelData.scheme (SingleModelScheme.lean) on eligible = closure points of {D.t, g} above ls K, E from exists_orderPresentation_of_categoricalUnbounded (CategoricalUnbounded from D); package SingleModelData.isWorkingPackage (SingleModelPackage.lean). Objects are real K-models (nonempty at every level), so the package is not vacuous. The Lean proof uses the closure-point infrastructure of Thm 4.11 (ClosedLevels.lean), Prop 4.3 and Thm 2.6; it does not call theorem_4_11 or PlacedTester (amalgamation is not a clause of a working scheme). Needed three repairs of Definition 5.2 (see notes). Downstream: Thm 9.3 (start scheme), Prop 10.2 (choose λ₀).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -27435,9 +27442,7 @@
     "theorem_2_6",
     "theorem_4_11"
    ],
-   "blockers": [
-    "fid_523_natural_term_diagrams"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -27450,9 +27455,9 @@
    "label": "Prop 5.7",
    "section": 5,
    "file": "AEC/Section5/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). CASCADE-BLOCKED on fid_523_natural_term_diagrams (proof itself sorry-free; not done while a hard predecessor is open). No sorry (axioms: propext, Classical.choice, Quot.sound). Naming tail eligibleTail (μ0 ⊔ ℵ₀); exists_named_realization_of_arrow via wellOrder_arrow + diagram_preserved (NamedRealizationExistence.lean); namedWorkingScheme + isWorkingPackage_namedWorkingScheme (after the Def 5.2 repairs the named scheme takes #ι < μ0 and the tail bounds μ0 ≤ μ, ℵ₀ ≤ μ, which make name-extended lists bounded). Hyps: Convention 5.3, HasPresentations, seed objects. Downstream: Thm 9.3, Prop 10.6, Lem 10.8. | Nov 26: re-proved with Def 5.2(2) in IsWorkingPackage (infra_57_named_term_presentations); axioms propext, Classical.choice, Quot.sound.",
+   "detail": "CASCADE-BLOCKED on fid_523_natural_term_diagrams (proof itself sorry-free; not done while a hard predecessor is open). No sorry (axioms: propext, Classical.choice, Quot.sound). Naming tail eligibleTail (μ0 ⊔ ℵ₀); exists_named_realization_of_arrow via wellOrder_arrow + diagram_preserved (NamedRealizationExistence.lean); namedWorkingScheme + isWorkingPackage_namedWorkingScheme (after the Def 5.2 repairs the named scheme takes #ι < μ0 and the tail bounds μ0 ≤ μ, ℵ₀ ≤ μ, which make name-extended lists bounded). Hyps: Convention 5.3, HasPresentations, seed objects. Downstream: Thm 9.3, Prop 10.6, Lem 10.8. | Nov 26: re-proved with Def 5.2(2) in IsWorkingPackage (infra_57_named_term_presentations); axioms propext, Classical.choice, Quot.sound.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -27469,9 +27474,7 @@
     "infra_named_working_scheme",
     "infra_template_fixed_support"
    ],
-   "blockers": [
-    "fid_523_natural_term_diagrams"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -28585,9 +28588,7 @@
    ],
    "blockers": [
     "corollary_9_2",
-    "fid_93_def91_iterated",
-    "proposition_5_6",
-    "proposition_5_7"
+    "fid_93_def91_iterated"
    ],
    "axioms": [
     "propext",

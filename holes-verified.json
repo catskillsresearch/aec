@@ -1,9 +1,10 @@
 {
- "updated": "2026-12-05T00:30:01Z",
+ "updated": "2026-12-05T00:30:12Z",
  "note": "Node ids that were marked done on the AEC board at the time the Ananova\u2013Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
  "verified": [
   "AllDominated.append",
   "SingleModelData.hasTermPresentations",
+  "SingleModelData.term_natural",
   "TermTemplate.FiniteSupport.withFixedSupport",
   "WorkingScheme.isWorkingPackageCore_withTemplate",
   "audit_7_12_vacuous",
@@ -16,6 +17,7 @@
   "fid_106_freelift",
   "fid_108_clause3",
   "fid_46_packaging",
+  "fid_523_natural_term_diagrams",
   "fid_52_exhaustion_chain",
   "fid_52_presentation_clause",
   "fid_615_arbitrary_strip",

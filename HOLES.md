@@ -2,8 +2,8 @@
 
 Live inventory of the AEC holes board. A node is **done** only if it is listed in `holes-verified.json` and every hard predecessor is done (retired predecessors do not block). A node is **open** only when every hard predecessor is already done; otherwise it is **blocked**. Soft edges are recorded but do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T00:30:01Z  
-**`sorry` tokens in `AEC/`:** 59 · 8 open · 61 blocked · 950 done + 2 provisional · 0 retired · 1021 nodes.
+**Updated:** 2026-12-05T00:30:12Z  
+**`sorry` tokens in `AEC/`:** 59 · 7 open · 61 blocked · 953 done + 0 provisional · 0 retired · 1021 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `fid_86_marked_arrows` | open | done |
+| `fid_523_natural_term_diagrams` | open | done |
+| `proposition_5_6` | provisional | done |
+| `proposition_5_7` | provisional | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams | `AEC/Section5/PresentationClause.lean` |  |
 | `fid_93_def91_iterated` | fid | fid_93_def91_iterated | `AEC/Section9/Results.lean` |  |
 | `general_54_directed_union` | goal | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
@@ -123,7 +124,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `general_theorem_7_9` | general Thm 7.9 | `AEC/Section7/GeneralPackage.lean` | `general_lemma_6_17`, `general_proposition_7_8` |
 | blocked | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` | `theorem_9_8` |
 | blocked | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` | `proposition_10_2` |
-| blocked | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `proposition_10_7`, `proposition_5_7` |
+| blocked | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `proposition_10_7` |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` |  |
@@ -172,8 +173,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | blocked | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_84_single`, `infra_8_general_calculus`, `lemma_8_4` |
 | done | `lemma_9_5` | Lem 9.5 | `AEC/Section9/Results.lean` |  |
 | blocked | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `theorem_9_6` |
-| blocked | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` | `lemma_10_1`, `proposition_5_6` |
-| blocked | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` | `proposition_5_7`, `theorem_10_5` |
+| blocked | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` | `lemma_10_1` |
+| blocked | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` | `theorem_10_5` |
 | blocked | `proposition_10_7` | Prop 10.7 | `AEC/Section10/Results.lean` | `proposition_10_6` |
 | blocked | `proposition_11_6` | Prop 11.6 | `AEC/Section11/Results.lean` | `corollary_10_10`, `theorem_10_5` |
 | blocked | `proposition_11_7` | Prop 11.7 | `AEC/Section11/Results.lean` | `proposition_11_6` |
@@ -184,8 +185,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `proposition_4_3` | Prop 4.3 | `AEC/Section4/Results.lean` |  |
 | done | `proposition_4_8` | Prop 4.8 | `AEC/Section4/Results.lean` |  |
 | done | `proposition_4_9` | Prop 4.9 | `AEC/Section4/Results.lean` |  |
-| provisional | `proposition_5_6` | Prop 5.6 | `AEC/Section5/Results.lean` | `fid_523_natural_term_diagrams` |
-| provisional | `proposition_5_7` | Prop 5.7 | `AEC/Section5/Results.lean` | `fid_523_natural_term_diagrams` |
+| done | `proposition_5_6` | Prop 5.6 | `AEC/Section5/Results.lean` |  |
+| done | `proposition_5_7` | Prop 5.7 | `AEC/Section5/Results.lean` |  |
 | done | `proposition_5_8` | Prop 5.8 | `AEC/Section5/Results.lean` |  |
 | done | `proposition_5_9` | Prop 5.9 | `AEC/Section5/Results.lean` |  |
 | done | `proposition_6_12` | Prop 6.12 | `AEC/Section6/ProductTied.lean` |  |
@@ -217,7 +218,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `theorem_7_13` | Thm 7.13 | `AEC/Section7/Results.lean` |  |
 | done | `theorem_7_9` | Thm 7.9 | `AEC/Section7/Results.lean` |  |
 | blocked | `theorem_8_6` | Thm 8.6 | `AEC/Section8/Results.lean` | `lemma_8_5` |
-| blocked | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `corollary_9_2`, `fid_93_def91_iterated`, `proposition_5_6`, `proposition_5_7` |
+| blocked | `theorem_9_3` | Thm 9.3 | `AEC/Section9/Results.lean` | `corollary_9_2`, `fid_93_def91_iterated` |
 | blocked | `theorem_9_6` | Thm 9.6 | `AEC/Section9/Results.lean` | `theorem_9_3` |
 | blocked | `theorem_9_8` | Thm 9.8 | `AEC/Section9/Results.lean` | `lemma_9_7` |
 | done | `tpB_coherent_colors_formula2_demand` | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand | `AEC/Section8/HullColorsFormula83.lean` |  |
@@ -287,7 +288,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `TermTemplate.FiniteSupport.withFixedSupport` | goal | Prop 5.7 proof: split labels over J make H ↦ F(J ⊕ₗ H) a finite-support term template (Def 5.2(2) term data for the named template; splitPattern, splitPos_pair) |  |
 | done | `WorkingScheme.isWorkingPackageCore_withTemplate` | goal | Prop 5.7 proof: replacing the template (withTemplate) keeps the four non-presentation clauses; the named scheme gets template F.withFixedSupport I0 |  |
 | done | `exists_split` | goal | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) |  |
-| open | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams |  |
+| done | `fid_523_natural_term_diagrams` | fid | fid_523_natural_term_diagrams |  |
 | done | `fid_52_exhaustion_chain` | fid | Def 5.2(4) exhaustion: ℕ-chain form (paper 2389) |  |
 | done | `fid_52_presentation_clause` | fid | fid_52_presentation_clause |  |
 | done | `infra_55_enumerate_added` | infra | Infra: enumerate added |  |
@@ -302,8 +303,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_template_fixed_support` | infra | Infra: template F(J+H) |  |
 | done | `lemma_5_4` | goal | Lem 5.4 |  |
 | done | `lemma_5_5` | goal | Lem 5.5 |  |
-| provisional | `proposition_5_6` | goal | Prop 5.6 | `fid_523_natural_term_diagrams` |
-| provisional | `proposition_5_7` | goal | Prop 5.7 | `fid_523_natural_term_diagrams` |
+| done | `proposition_5_6` | goal | Prop 5.6 |  |
+| done | `proposition_5_7` | goal | Prop 5.7 |  |
 | done | `proposition_5_8` | goal | Prop 5.8 |  |
 | done | `proposition_5_9` | goal | Prop 5.9 |  |
 | done | `splitRealize_map` | goal | Prop 5.7 proof: split-label realization in F(J ⊕ₗ H) is surjective (splitRealize_surjective) and substitution along H ↪o H' is F(id ⊕ f) (splitRealize_map) |  |
@@ -1254,7 +1255,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `lemma_9_5` | goal | Lem 9.5 |  |
 | blocked | `lemma_9_7` | goal | Lem 9.7 | `theorem_9_6` |
 | blocked | `proposition_9_1` | goal | Prop 9.1 | `theorem_8_6` |
-| blocked | `theorem_9_3` | goal | Thm 9.3 | `corollary_9_2`, `fid_93_def91_iterated`, `proposition_5_6`, `proposition_5_7` |
+| blocked | `theorem_9_3` | goal | Thm 9.3 | `corollary_9_2`, `fid_93_def91_iterated` |
 | blocked | `theorem_9_6` | goal | Thm 9.6 | `theorem_9_3` |
 | blocked | `theorem_9_8` | goal | Thm 9.8 | `lemma_9_7` |
 
@@ -1269,9 +1270,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
 | blocked | `lemma_10_1` | goal | Lem 10.1 | `theorem_9_8` |
 | blocked | `lemma_10_4` | goal | Lem 10.4 | `proposition_10_2` |
-| blocked | `lemma_10_8` | goal | Lem 10.8 | `proposition_10_7`, `proposition_5_7` |
-| blocked | `proposition_10_2` | goal | Prop 10.2 | `lemma_10_1`, `proposition_5_6` |
-| blocked | `proposition_10_6` | goal | Prop 10.6 | `proposition_5_7`, `theorem_10_5` |
+| blocked | `lemma_10_8` | goal | Lem 10.8 | `proposition_10_7` |
+| blocked | `proposition_10_2` | goal | Prop 10.2 | `lemma_10_1` |
+| blocked | `proposition_10_6` | goal | Prop 10.6 | `theorem_10_5` |
 | blocked | `proposition_10_7` | goal | Prop 10.7 | `proposition_10_6` |
 | blocked | `theorem_10_5` | goal | Thm 10.5 | `lemma_10_4` |
 | blocked | `theorem_10_9` | goal | Thm 10.9 | `lemma_10_8` |
