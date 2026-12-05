@@ -316,6 +316,56 @@ theorem isolation_restrict (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ
   exact isolation_trans hW hap (p := q.restrict f hf) (r := r.restrict f hf)
     hq hp hr (SameGaloisType.symm hpe) hpr
 
+/-- Descent for a pushed fragment: the very same parameter list isolates downstairs.
+Amalgamate a competitor with the given lift along the shared marginal, so its image is
+a competitor over `B` with the correct marginal and the correct pushed diagram. -/
+theorem isolation_descend (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ)
+    {A B : W.Object μ hμ} (f : Arr A B) (hf : W.permitted A B f)
+    {p : TupleOver K S W hμ A} {q : TupleOver K S W hμ B}
+    {uIdx cIdx β : Type u} (a : p.idx ≃ uIdx ⊕ cIdx) (e : p.idx ≃ q.idx)
+    (hp : p.ν = μ) (hq : q.ν = μ) (hlen : #p.idx < μ)
+    (he : SameGaloisType p (q.restrict f hf) e (Equiv.refl _))
+    (hm : SameGaloisType (p.marginal a) ((q.marginal (e.symm.trans a)).restrict f hf)
+      (Equiv.refl uIdx) (Equiv.refl uIdx))
+    (Z : β → Occurrence K S (W.asSystem hμ A))
+    (hiso : IsIsolatingFragment q (e.symm.trans a) (pushParams f Z)) :
+    IsIsolatingFragment p a Z := by
+  refine ⟨hiso.1, ?_⟩
+  intro r d hr hmr hd
+  let b := e.symm.trans a
+  have hlink := isolation_trans hW hap (p := (q.marginal b).restrict f hf)
+    (q := p.marginal a) (r := r.marginal d) hq hp hr (SameGaloisType.symm hm) hmr
+  obtain ⟨D, i, j, hi, hj, hc, hv⟩ :=
+    levelWitness hW (p := (q.marginal b).restrict f hf) (q := r.marginal d) hq hr hlink
+  let s := asTuple (q.incl.comp i) (W.comp _ _ q.incl_arrow hi) (j.mapOcc ∘ r.val)
+  have hid := W.structural_iso D D _ (W.isStructIso_refl D)
+  have hms : SameGaloisType (q.marginal b) (s.marginal d)
+      (Equiv.refl uIdx) (Equiv.refl uIdx) :=
+    ⟨μ, hμ, D, i, SystemArrow.refl _, hi, hid, fun _ => rfl, hv⟩
+  have hrs : SameGaloisType r (s.restrict f hf) d d := by
+    refine ⟨μ, hμ, D, j, SystemArrow.refl _, hj, hid, fun v => ?_, fun _ => rfl⟩
+    exact congrArg (fun z => z.onVertex v) hc.symm
+  -- Restricting to `A` reads exactly the pushed parameters in each host over `B`.
+  have pushed (t : TupleOver K S W hμ B) :
+      typeJoint (p := t.restrict f hf) Z = typeJoint (p := t) (pushParams f Z) := by
+    funext k; cases k <;> rfl
+  have hsize : #((uIdx ⊕ cIdx) ⊕ β) < μ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt (W.eligible_infinite _ hμ) ((mk_congr a).symm.trans_lt hlen) hiso.1
+  have hpq := alignExtension (q := q.restrict f hf) a e he
+  have hdq := isolation_diagram hW (q := q.restrict f hf) hp hq hpq Z hsize
+  have hds := isolation_diagram hW (q := s.restrict f hf) hr rfl hrs Z hsize
+  rw [pushed] at hdq hds
+  have hqs := hiso.2 s d rfl hms (W.diagram_trans _ _ _ _ _ _
+    (W.diagram_symm _ _ _ _ hdq) (W.diagram_trans _ _ _ _ _ _ hd hds))
+  have hres : SameGaloisType (q.restrict f hf) (s.restrict f hf) b d := by
+    obtain ⟨ρ, hρ, H, k, l, hk, hl, hbase, hval⟩ := hqs
+    exact ⟨ρ, hρ, H, k, l, hk, hl, fun v => by
+      ext x; exact DFunLike.congr_fun (hbase v) (f.onVertex v x), hval⟩
+  exact isolation_trans hW hap (q := q.restrict f hf) hp hq hr hpq
+    (isolation_trans hW hap (p := q.restrict f hf) (q := s.restrict f hf) hq rfl hr hres
+      (SameGaloisType.symm hrs))
+
 /-- A tuple coming from the base is isolated by its own list of base coordinates. -/
 theorem isolation_of_base_values {A H : W.Object μ hμ} {i : Arr A H}
     (hi : W.permitted A H i) {α uIdx cIdx : Type u}

@@ -701,10 +701,11 @@ theorem general_proposition_7_5 {K : AbstractElementaryClass.{u}}
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.6.** If the free lift of `q_A` is isolated relative to `u` by the push of a
 list from `A`, then `q_A` is isolated relative to `u` by that list.
 
-The proved fragment on `B` here is `pushParams f Z` for a list `Z` in `A`; the marginal
-identification is the amalgam of the shared `u`-marginal. The English form for an arbitrary
-isolating fragment `W ⊆ B` along a tied-free lift is `lemma_7_6_tied`
-(`AEC/Section7/TiedDescent.lean`). -/
+For any working scheme and same-level hosts, `General.isolation_descend` identifies the
+original list `Z` as the isolating fragment by amalgamating the shared `u`-marginal.
+This pushed-fragment statement does not require `W = C.P.scheme`. The English form for
+an arbitrary isolating fragment in `B` along a tied-free lift is `lemma_7_6_tied`
+for single models (`AEC/Section7/TiedDescent.lean`). -/
 theorem general_lemma_7_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
@@ -726,7 +727,11 @@ theorem general_lemma_7_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           (Z0 : wIdx → Occurrence K S (W.asSystem _ A)),
           IsIsolatingFragment qB (e.symm.trans eA) (General.pushParams f Z0)) →
         IsRelativelyIsolated qA eA := by
-  sorry
+  obtain ⟨T, hT, hsub, hlevel⟩ := retAmalgamationTail W hW T5 hT5
+  refine ⟨T, hT, hsub, ?_⟩
+  rintro μ hμ A B f hf qA qB e uIdx cIdx eA hA hB _ hlen hfree hm ⟨β, Z, hZ⟩
+  exact IsRelativelyIsolated.of_fragment
+    (General.isolation_descend hW (hlevel μ hμ).1 f hf eA e hA hB hlen hfree.1 hm.1 Z hZ)
 
 /-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.8.** Let `λ` be a sufficiently closed eligible level, `X` an object there and
 `p = tp(b/X)` a finite-tuple type. For every infinite `θ < λ` there is a same-level extension
