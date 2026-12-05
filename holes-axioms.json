@@ -209,7 +209,6 @@
   ],
   "general_54_directed_union": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4921,5 +4920,6 @@
   "theorem_9_8": "theorem",
   "tpB_coherent_colors_formula2_demand": "theorem",
   "infra_615_scheme_arrow_glue": "theorem"
- }
+ },
+ "updated": "2026-12-05T00:41:50Z"
 }
