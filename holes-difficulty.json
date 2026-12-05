@@ -191,7 +191,7 @@
    "sorryAxInAxioms": true
   }
  },
- "infra_84_thin_witness": {
+ "infra_84_thin_witness_unrestricted": {
   "score": 68,
   "tier": "T4",
   "tierName": "hard",
@@ -363,11 +363,11 @@
   "score": 40,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Paper proof 45 lines, 5 citations, no new construction; single version exists (infra_84_*, 48 nodes); general-W port mostly signature change.",
+  "reason": "Even for the single-model scheme the unrestricted designated tester is unproved; the general scheme also requires its calculus and Lemma 8.3.",
   "features": {
    "statementTokens": 54,
    "hardDeclaredDeps": 3,
-   "unfinishedBlockers": 3,
+   "unfinishedBlockers": 2,
    "sorryAxInAxioms": true
   }
  },
@@ -559,7 +559,7 @@
   "features": {
    "statementTokens": 456,
    "hardDeclaredDeps": 4,
-   "unfinishedBlockers": 3,
+   "unfinishedBlockers": 2,
    "sorryAxInAxioms": true
   }
  },

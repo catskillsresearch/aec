@@ -434,10 +434,12 @@ def write_md(data):
         L += [f"### Section {sec}", ""]
         if str(sec) == "8":
             L += ["[Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): "
-                  "the full thin-witness conclusion holds for empty marks and on tails with "
-                  "uniformly bounded generators over the shared base. For arbitrary prescriptions, "
-                  "`infra_84_thin_witness` remains open: a mixed host witness need not be "
-                  "a designated test, and isolation alone does not fix a queried entry pointwise.", ""]
+                  "`infra_84_thin_witness` is proved on tails with uniformly small lists "
+                  "determining the queried entries over the base. This covers relative generators, "
+                  "base-realized marks and all empty prescriptions. "
+                  "`infra_84_thin_witness_unrestricted` is retired, not proved: the whole-host "
+                  "tester need not return parameters in U and C. The scoped theorem does not "
+                  "discharge Lemma 8.4 or its use in Lemma 8.5.", ""]
         L += ["| Status | Node | Kind | Label | Blocked by |", "|---|---|---|---|---|"]
         for n in group:
             L.append(

@@ -804,6 +804,7 @@
     "infra_84_strip_realize_single",
     "infra_84_term_generation_single",
     "infra_84_tests_of_sameGaloisType",
+    "infra_84_thin_witness",
     "infra_84_transfer_of_agreeOn",
     "infra_84_transfer_of_agreeOn_values",
     "infra_84_two_segment_generated",

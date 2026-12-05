@@ -1912,11 +1912,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_82_mixed_reflection_generic": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_82_orbit_criterion_single": [
    "propext",
    "Classical.choice",
@@ -3548,6 +3543,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_thin_witness_unrestricted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_transfer_of_agreeOn": [
    "propext",
    "Classical.choice",
@@ -4114,7 +4114,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-05T02:12:26Z",
+ "generated": "2026-12-05T02:37:40Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -4498,7 +4498,6 @@
   "infra_82_marked_arrow_ext_single": "theorem",
   "infra_82_marked_pair_exists": "theorem",
   "infra_82_mixed_reflection": "theorem",
-  "infra_82_mixed_reflection_generic": "theorem",
   "infra_82_orbit_criterion_single": "theorem",
   "infra_82_orbit_diagram_cross_single": "theorem",
   "infra_82_orbit_diagram_single": "theorem",
@@ -4828,7 +4827,8 @@
   "infra_84_strip_realize_single": "theorem",
   "infra_84_term_generation_single": "theorem",
   "infra_84_tests_of_sameGaloisType": "theorem",
-  "infra_84_thin_witness": "def",
+  "infra_84_thin_witness": "theorem",
+  "infra_84_thin_witness_unrestricted": "def",
   "infra_84_transfer_of_agreeOn": "theorem",
   "infra_84_transfer_of_agreeOn_values": "theorem",
   "infra_84_two_segment_generated": "theorem",

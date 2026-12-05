@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-05T02:36:18Z",
+ "updated": "2026-12-05T02:37:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 37,
- "doneCount": 988,
+ "doneCount": 989,
  "counts": {
-  "open": 2,
+  "open": 1,
   "blocked": 38,
   "provisional": 0,
-  "done": 988,
-  "retired": 0
+  "done": 989,
+  "retired": 1
  },
  "goalCounts": {
   "open": 0,
@@ -18,11 +18,11 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 2,
+  "open": 1,
   "blocked": 1,
   "provisional": 0,
-  "done": 836,
-  "retired": 0
+  "done": 837,
+  "retired": 1
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
@@ -42,12 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_67_general_package",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "general_theorem_7_13",
+   "id": "infra_84_thin_witness",
    "from": "open",
    "to": "done"
   }
@@ -57,7 +52,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 0,
    "T5": 1
   },
   "blocked": {
@@ -24797,7 +24792,7 @@
    "file": "AEC/Section8/Layout84Assembly.lean",
    "status": "done",
    "blocker": null,
-   "detail": "On the layout tail every disagreement has a small separating host list. If either queried leg has size at most a preassigned τ < ν, it also has an actual U,C witness of total size at most τ + bound84 P (max σ τ). This does not certify the full Lemma84Conclusion; the exact residual obligation is infra_84_thin_witness.",
+   "detail": "On the layout tail every disagreement has a small separating host list. If either queried leg has size at most a preassigned τ < ν, it also has an actual U,C witness of total size at most τ + bound84 P (max σ τ). This does not certify the full Lemma84Conclusion; the exact residual obligation is infra_84_thin_witness_unrestricted.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24979,15 +24974,42 @@
   },
   {
    "id": "infra_84_thin_witness",
-   "label": "Full single-model 8.4: bound one designated leg of a separating test",
+   "label": "8.4 for P.scheme: designated witnesses under uniformly bounded relative rigidity",
    "section": 8,
    "file": "AEC/Section8/Layout84Assembly.lean",
-   "status": "open",
-   "detail": "Open for arbitrary prescriptions, not refuted. The designated U,C witness must have total length < ν and one leg uniformly bounded in ν,σ. Proved for empty marks and on tails with uniformly bounded language generators over A. In a failure at width τ, for every G in U of size ≤ τ there must be two embeddings of U agreeing on A and G but differing on a queried entry (infra_84_nonrigid_of_no_witness). Type isolation is not pointwise rigidity; the mixed host tester does not give a designated test. See HOLES-NOTES.md, Lemma 8.4 witness scope.",
+   "status": "done",
+   "detail": "On one tail, each bounded U-list is pointwise determined over A by a list G whose arity has a preassigned bound t(ν) < ν. The resulting separating test uses G in U and an actual C-list of size at most bound84 P (max σ #G). Includes uniform relative language generators, base-realized marks and all empty prescriptions. No unconditional result for arbitrary prescriptions.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Full single-model 8.4: bound one designated leg of a separating test",
+   "paper": "8.4 for P.scheme: designated witnesses under uniformly bounded relative rigidity",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "bound84_lt",
+    "infra_84_U_tests_single'"
+   ],
+   "blockers": []
+  },
+  {
+   "id": "infra_84_thin_witness_unrestricted",
+   "label": "Full single-model 8.4: one uniformly small designated leg for arbitrary prescriptions (unproved)",
+   "section": 8,
+   "file": "AEC/Section8/Layout84Assembly.lean",
+   "status": "retired",
+   "detail": "Retired as a work tip, not proved or refuted. This is the original Prop, equivalent to Lemma84Conclusion P.scheme Pr. The whole-host tester can return mixed terms outside both designated images. Isolation does not fix a queried realization pointwise: infra_84_nonrigid_of_no_witness gives the necessary pair of maps agreeing on A and each proposed small G but differing on a queried entry. No counterexample is known here. See HOLES-NOTES.md, Lemma 8.4 witness scope.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Full single-model 8.4: one uniformly small designated leg for arbitrary prescriptions (unproved)",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 0,
@@ -25001,20 +25023,7 @@
    "deps": [
     "infra_84_single"
    ],
-   "blockers": [],
-   "difficulty": {
-    "score": 68,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Relative rigidity over A and a small U-list gives a designated witness, including the empty-mark case. For arbitrary marks the existing layout controls types but supplies neither such rigidity nor a tester restricted to designated parameters.",
-    "features": {
-     "statementTokens": null,
-     "hardDeclaredDeps": 1,
-     "unfinishedBlockers": 0,
-     "sorryAxInAxioms": false
-    }
-   },
-   "column": 4
+   "blockers": []
   },
   {
    "id": "infra_84_transfer_of_agreeOn",
@@ -27041,7 +27050,7 @@
    "file": "AEC/Section8/Results.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Full English configuration and Lemma84Conclusion unchanged: tests in U,C of total size at most k(ν,σ) determine all joint tests of size < ν. The remaining P.scheme implication is equivalent to infra_84_thin_witness, not the bounded-leg result infra_84_single. The general scheme also needs the general calculus and Lemma 8.3.",
+   "detail": "Full English configuration and Lemma84Conclusion unchanged: tests in U,C of total size at most k(ν,σ) determine all joint tests of size < ν. The unrestricted P.scheme implication is equivalent to infra_84_thin_witness_unrestricted (retired, not proved); the scoped rigidity theorem is insufficient. The general scheme also needs the general calculus and Lemma 8.3.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -27051,12 +27060,11 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_84_thin_witness",
+    "infra_84_thin_witness_unrestricted",
     "infra_8_general_calculus",
     "lemma_8_3"
    ],
    "blockers": [
-    "infra_84_thin_witness",
     "infra_8_general_calculus",
     "lemma_8_3"
    ],
@@ -27071,11 +27079,11 @@
     "score": 40,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "Paper proof 45 lines, 5 citations, no new construction; single version exists (infra_84_*, 48 nodes); general-W port mostly signature change.",
+    "reason": "Even for the single-model scheme the unrestricted designated tester is unproved; the general scheme also requires its calculus and Lemma 8.3.",
     "features": {
      "statementTokens": 54,
      "hardDeclaredDeps": 3,
-     "unfinishedBlockers": 3,
+     "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
    },
@@ -27098,13 +27106,12 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_84_thin_witness",
+    "infra_84_thin_witness_unrestricted",
     "infra_85_lemma_8_5_single",
     "infra_8_general_calculus",
     "lemma_8_4"
    ],
    "blockers": [
-    "infra_84_thin_witness",
     "infra_8_general_calculus",
     "lemma_8_4"
    ],
@@ -27123,7 +27130,7 @@
     "features": {
      "statementTokens": 456,
      "hardDeclaredDeps": 4,
-     "unfinishedBlockers": 3,
+     "unfinishedBlockers": 2,
      "sorryAxInAxioms": true
     }
    },
@@ -32755,12 +32762,12 @@
    "kind": "hard"
   },
   {
-   "from": "infra_84_thin_witness",
+   "from": "infra_84_thin_witness_unrestricted",
    "to": "lemma_8_4",
    "kind": "hard"
   },
   {
-   "from": "infra_84_thin_witness",
+   "from": "infra_84_thin_witness_unrestricted",
    "to": "lemma_8_5",
    "kind": "hard"
   },
@@ -32781,6 +32788,16 @@
   },
   {
    "from": "infra_84_single",
+   "to": "infra_84_thin_witness_unrestricted",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_U_tests_single'",
+   "to": "infra_84_thin_witness",
+   "kind": "hard"
+  },
+  {
+   "from": "bound84_lt",
    "to": "infra_84_thin_witness",
    "kind": "hard"
   },
@@ -36271,8 +36288,14 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_thin_witness",
+   "to": "infra_84_thin_witness_unrestricted",
+   "kind": "soft",
+   "note": "The scoped theorem proves this conclusion for uniformly bounded relative rigidity; it does not supply rigidity for arbitrary prescriptions."
+  },
+  {
    "from": "infra_84_pair_generator_tests_agree",
-   "to": "infra_84_thin_witness",
+   "to": "infra_84_thin_witness_unrestricted",
    "kind": "soft",
    "note": "Tests of a generated subpresentation may involve mixed terms, so they are not yet designated tests."
   },

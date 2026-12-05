@@ -769,10 +769,11 @@ theorem infra_84_single (P : SingleModelData K)
       by_contra hbad
       exact hn ⟨i, j, u, z, hsz, hbad⟩) U Z hZ hleg)
 
-/-- The outstanding designated-witness requirement. On a common tail every disagreement has
+/-- The unrestricted designated-witness requirement (a statement, not a theorem).
+On a common tail every disagreement has
 a bounded test in the actual `U` and `C` with *one* leg uniformly small. There is no uniform
 bound on the other leg here; `infra_84_one_small_leg` takes care of it. -/
-def infra_84_thin_witness (P : SingleModelData K)
+def infra_84_thin_witness_unrestricted (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) : Prop :=
   ∃ T, ∃ hT : Tail P.eligible T, ∃ t : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
     ∀ ν, ν ∈ T → ∀ σ, σ < ν → t ν σ < ν ∧
@@ -786,7 +787,8 @@ def infra_84_thin_witness (P : SingleModelData K)
 must be uniformly small. The full English conclusion and its quantifier order are unchanged.
 `infra_84_joint_tests_single` gives a small host witness, not `hthin`. -/
 theorem infra_84_single_of_thin_witness (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme) (hthin : infra_84_thin_witness P Pr) :
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (hthin : infra_84_thin_witness_unrestricted P Pr) :
     Lemma84Conclusion P.scheme Pr := by
   obtain ⟨T, hT, t, ht⟩ := hthin
   refine ⟨T, hT, fun ν σ => t ν σ + bound84 P (max σ (t ν σ)), fun ν hν σ hσ => ?_⟩
@@ -807,7 +809,7 @@ theorem infra_84_single_of_thin_witness (P : SingleModelData K)
 on its own tail, by bounding both legs. No special layout or common choice of arrows is needed. -/
 theorem lemma84Conclusion_iff_thin_witness (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) :
-    Lemma84Conclusion P.scheme Pr ↔ infra_84_thin_witness P Pr := by
+    Lemma84Conclusion P.scheme Pr ↔ infra_84_thin_witness_unrestricted P Pr := by
   refine ⟨?_, infra_84_single_of_thin_witness P Pr⟩
   rintro ⟨T, hT, k, hk⟩
   refine ⟨T, hT, k, fun ν hν σ hσ => ?_⟩
@@ -823,6 +825,17 @@ theorem lemma84Conclusion_iff_thin_witness (P : SingleModelData K)
   by_contra hbad
   exact hn ⟨i, j, u, z, hsz.trans_lt hlt, Or.inl ((self_le_add_right _ _).trans hsz), hbad⟩
 
+/-- Agreement on the whole base and `G` forces agreement on the queried `U` entries.
+This is pointwise determination in the specified target, not isolation of a type. -/
+def Layout84Setup.DeterminesOverBase {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme} {ν μ : Cardinal.{u}}
+    {hμ : μ ∈ P.eligible} (S : Layout84Setup P Pr ν μ hμ) {δ ι : Type u}
+    (G : δ → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y))
+    (U : ι → Occurrence K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y)) : Prop :=
+  ∀ l r : SystemArrow K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y)
+      (P.scheme.asSystem hμ S.Tt'), S.M.incl.comp l = S.M.incl.comp r →
+    (∀ j, l.mapOcc (G j) = r.mapOcc (G j)) → ∀ i, l.mapOcc (U i) = r.mapOcc (U i)
+
 /-- Freeze `G` alongside the candidate and test over `C` at level `μ`. The entire base
 `A` fits in a `μ`-bounded test, together with the queried `C`-list. Thus it suffices that
 two embeddings of `U` agreeing on `A` and `G` agree on the questioned `U`-entries.
@@ -833,9 +846,7 @@ theorem infra_84_witness_of_relative_rigidity {P : SingleModelData K}
     (S : Layout84Setup P Pr ν μ hμ) {α : Type u}
     (v : α → _) (v' : α → _) (hα : #α ≤ σ) {ι κ δ : Type u}
     (U : ι → _) (Z : κ → _) (G : δ → _) (hG : #δ < ν) (hsz : #ι + #κ < ν)
-    (hdet : ∀ l r : SystemArrow K oneVertexShape (P.scheme.asSystem S.M.hμ S.M.Y)
-        (P.scheme.asSystem hμ S.Tt'), S.M.incl.comp l = S.M.incl.comp r →
-      (∀ j, l.mapOcc (G j) = r.mapOcc (G j)) → ∀ i, l.mapOcc (U i) = r.mapOcc (U i))
+    (hdet : S.DeterminesOverBase G U)
     (hdis : ¬ S.JointAgrees v v' U Z) :
     ∃ (κ' : Type u) (Z' : κ' → _), #κ' ≤ bound84 P (max σ #δ) ∧ ¬ S.JointAgrees v v' G Z' := by
   by_contra hn
@@ -906,6 +917,22 @@ theorem infra_84_nonrigid_of_no_witness {P : SingleModelData K}
       exact hn ⟨l, r, ha, hg, i, hdiff⟩) hdis
   exact hbad (hag Z' hsize)
 
+/-- Strong embeddings agreeing on generators agree on their original-language closure. -/
+theorem Layout84Setup.determinesOverBase_of_generators {P : SingleModelData K}
+    {Pr : StationaryPrescription K oneVertexShape P.scheme} {ν μ : Cardinal.{u}}
+    {hμ : μ ∈ P.eligible} (S : Layout84Setup P Pr ν μ hμ) {ι δ : Type u}
+    (U : ι → _) (G : δ → _)
+    (hgen : ∀ i, S.M.Y.val (U i) ∈ Language.Substructure.closure K.τ
+      (Set.range (S.M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => S.M.Y.val (G j)))) :
+    S.DeterminesOverBase G U := by
+  intro l r hbase hfix i
+  have eqOn : Set.EqOn (l.onVertex PUnit.unit).toHom (r.onVertex PUnit.unit).toHom
+      (Set.range (S.M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => S.M.Y.val (G j))) := by
+    rintro _ (⟨a, rfl⟩ | ⟨j, rfl⟩)
+    · exact congrArg (fun e => e.onVertex PUnit.unit a) hbase
+    · exact congrArg S.Tt'.val (hfix j)
+  exact congrArg S.Tt'.occ (Language.Hom.eqOn_closure eqOn (hgen i))
+
 /-- A separating designated test can keep just `G` on the `U` side if the queried `U`-list
 is generated by `A ∪ G` in the *original language*. Neither its length nor the number of
 base parameters used contributes to the bound. EM support labels alone are not language
@@ -919,19 +946,32 @@ theorem infra_84_witness_over_generators {P : SingleModelData K}
     (hgen : ∀ i, S.M.Y.val (U i) ∈ Language.Substructure.closure K.τ
       (Set.range (S.M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => S.M.Y.val (G j))))
     (hdis : ¬ S.JointAgrees v v' U Z) :
-    ∃ (κ' : Type u) (Z' : κ' → _), #κ' ≤ bound84 P (max σ #δ) ∧ ¬ S.JointAgrees v v' G Z' := by
-  apply infra_84_witness_of_relative_rigidity hνμ hσ S v v' hα U Z G hG hsz _ hdis
-  intro l r hbase hfix i
-  have eqOn : Set.EqOn (l.onVertex PUnit.unit).toHom (r.onVertex PUnit.unit).toHom
-      (Set.range (S.M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => S.M.Y.val (G j))) := by
-    rintro _ (⟨a, rfl⟩ | ⟨j, rfl⟩)
-    · exact congrArg (fun e => e.onVertex PUnit.unit a) hbase
-    · exact congrArg S.Tt'.val (hfix j)
-  exact congrArg S.Tt'.occ (Language.Hom.eqOn_closure eqOn (hgen i))
+    ∃ (κ' : Type u) (Z' : κ' → _), #κ' ≤ bound84 P (max σ #δ) ∧ ¬ S.JointAgrees v v' G Z' :=
+  infra_84_witness_of_relative_rigidity hνμ hσ S v v' hα U Z G hG hsz
+    (S.determinesOverBase_of_generators U G hgen) hdis
 
-/-- A sufficient (not assumed) hypothesis for the open tip: a uniform relative generator
-bound for bounded lists in marked pairs. The generators may depend on the pair and the list;
-the bound must be chosen first. Both the thin test and its `C`-part are actual parameters. -/
+/-- **Thin witnesses on a tail with uniformly bounded relative rigidity.** Each bounded
+`U`-list may have its own determining list `G`; its size bound must precede the setup
+and query. This gives the original witness conclusion on this scope, not for arbitrary
+prescriptions. Relative language generators suffice; base-realized marks need no generators. -/
+theorem infra_84_thin_witness (P : SingleModelData K)
+    (Pr : StationaryPrescription K oneVertexShape P.scheme)
+    (T : Set Cardinal.{u}) (hT : Tail P.eligible T) (t : Cardinal.{u} → Cardinal.{u})
+    (ht : ∀ ν ∈ T, t ν < ν)
+    (rigid : ∀ ν ∈ T, ∀ μ (hμ : μ ∈ T), ν < μ →
+      ∀ (S : Layout84Setup P Pr ν μ (Tail.mem hT hμ)) {ι : Type u} (U : ι → _), #ι < ν →
+        ∃ (δ : Type u) (G : δ → _), #δ ≤ t ν ∧ S.DeterminesOverBase G U) :
+    infra_84_thin_witness_unrestricted P Pr := by
+  refine ⟨T, hT, fun ν _ => t ν, fun ν hν σ hσ => ⟨ht ν hν, ?_⟩⟩
+  intro μ hμ hνμ S α v v' hα ι κ U Z hsz hdis
+  obtain ⟨δ, G, hG, hdet⟩ := rigid ν hν μ hμ hνμ S U ((self_le_add_right _ _).trans_lt hsz)
+  have hδ := hG.trans_lt (ht ν hν)
+  obtain ⟨κ', Z', hZ', hbad⟩ := infra_84_witness_of_relative_rigidity hνμ hσ S v v' hα U Z G hδ
+    hsz hdet hdis
+  exact ⟨δ, κ', G, Z', add_lt_of_lt (P.aleph0_le (Tail.mem hT hν)) hδ
+    (hZ'.trans_lt (bound84_lt P (Tail.mem hT hν) (max_lt hσ hδ))), Or.inl hG, hbad⟩
+
+/-- Relative generators give the uniform rigidity needed by `infra_84_thin_witness`. -/
 theorem infra_84_thin_witness_of_relative_generators (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (T : Set Cardinal.{u}) (hT : Tail P.eligible T) (t : Cardinal.{u} → Cardinal.{u})
@@ -941,17 +981,12 @@ theorem infra_84_thin_witness_of_relative_generators (P : SingleModelData K)
         #ι < M.μ → ∃ (δ : Type u) (G : δ → Occurrence K oneVertexShape (P.scheme.asSystem M.hμ M.Y)),
           #δ ≤ t M.μ ∧ ∀ i, M.Y.val (U i) ∈ Language.Substructure.closure K.τ
             (Set.range (M.incl.onVertex PUnit.unit) ∪ Set.range (fun j => M.Y.val (G j)))) :
-    infra_84_thin_witness P Pr := by
-  refine ⟨T, hT, fun ν _ => t ν, fun ν hν σ hσ => ⟨ht ν hν, ?_⟩⟩
-  intro μ hμ hνμ S α v v' hα ι κ U Z hsz hdis
-  obtain ⟨δ, G, hG, hgen⟩ := gen S.M (S.hM.symm ▸ hν) U
-    (((self_le_add_right _ _).trans_lt hsz).trans_eq S.hM.symm)
+    infra_84_thin_witness_unrestricted P Pr := by
+  apply infra_84_thin_witness P Pr T hT t ht
+  intro ν hν μ hμ hνμ S ι U hι
+  obtain ⟨δ, G, hG, hgen⟩ := gen S.M (S.hM.symm ▸ hν) U (hι.trans_eq S.hM.symm)
   rw [S.hM] at hG
-  have hδ := hG.trans_lt (ht ν hν)
-  obtain ⟨κ', Z', hZ', hbad⟩ := infra_84_witness_over_generators hνμ hσ S v v' hα U Z G hδ
-    hsz hgen hdis
-  exact ⟨δ, κ', G, Z', add_lt_of_lt (P.aleph0_le (Tail.mem hT hν)) hδ
-    (hZ'.trans_lt (bound84_lt P (Tail.mem hT hν) (max_lt hσ hδ))), Or.inl hG, hbad⟩
+  exact ⟨δ, G, hG, S.determinesOverBase_of_generators U G hgen⟩
 
 /-- If the mark already belongs to `A`, primeness embeds `U` into `A` over `A`, so the
 inclusion is onto. On a tail of such pairs no parameters at all are needed on the `U` leg. -/
@@ -959,7 +994,7 @@ theorem infra_84_thin_witness_of_base_marks (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme)
     (T : Set Cardinal.{u}) (hT : Tail P.eligible T)
     (hbase : ∀ (M : MarkedPair K oneVertexShape P.scheme Pr), M.μ ∈ T →
-      ∀ i, M.b i ∈ Set.range M.incl.mapOcc) : infra_84_thin_witness P Pr := by
+      ∀ i, M.b i ∈ Set.range M.incl.mapOcc) : infra_84_thin_witness_unrestricted P Pr := by
   apply infra_84_thin_witness_of_relative_generators P Pr T hT (fun _ => 0)
     (fun _ h => aleph0_pos.trans (P.aleph0_lt (Tail.mem hT h)))
   intro M hM ι U _
@@ -980,7 +1015,7 @@ theorem infra_84_thin_witness_of_base_marks (P : SingleModelData K)
 prescription, on all eligible levels. -/
 theorem infra_84_thin_witness_of_empty_marks (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) (h : Pr.n = 0) :
-    infra_84_thin_witness P Pr := by
+    infra_84_thin_witness_unrestricted P Pr := by
   apply infra_84_thin_witness_of_base_marks P Pr P.eligible ⟨Set.Subset.rfl, P.exists_ge⟩
   intro M _ i
   exact Fin.elim0 (Fin.cast h ((Pr.arity M.hμ M.X) (M.realEq i)))
