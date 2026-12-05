@@ -3429,7 +3429,6 @@
   ],
   "infra_84_layout_free_amalgam": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

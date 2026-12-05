@@ -228,7 +228,7 @@ theorem infra_84_marked_tuple_isolated (P : SingleModelData K)
 marginal of b over A_{H′} is the prescribed free extension." For the marked pair `VH′` at level `ν`
 and `sT : A_{H′} → C` (level `μ > ν`): there is an object `T₃` at level `μ` with arrows `c₃ : C → T₃`
 and `g : U_{H′} → T₃` amalgamating `C` and `U_{H′}` over `A_{H′}`, such that the marginal of the mark
-over `C` in `T₃` is the prescribed free extension `P.assign C`. -/
+over `C` in `T₃` is the prescribed free extension `Pr.assign C`. -/
 theorem infra_84_layout_free_amalgam (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {μ : Cardinal.{u}}
     (hμ : μ ∈ infra_615_closed P) (VH' : MarkedPair K oneVertexShape P.scheme Pr)
@@ -244,7 +244,34 @@ theorem infra_84_layout_free_amalgam (P : SingleModelData K)
       ∃ e, SameGaloisType
         (⟨μ, hμ.1, T₃, c₃, hc₃, VH'.bIdx, fun j => g.mapOcc (VH'.b j)⟩ :
           TupleOver K oneVertexShape P.scheme hμ.1 C) (Pr.assign hμ.1 C) e (Equiv.refl _) := by
-  sorry
+  let q := Pr.assign hμ.1 C
+  obtain ⟨e, hres, -⟩ := Pr.along sT trivial
+  haveI : Finite q.idx := Finite.of_equiv _ (Pr.arity hμ.1 C).symm
+  -- Compare over the strip base, with the marked pair as the base-level last host.
+  have hmatch := infra_612_galois_trans_last_base hres.symm.unswap_refl VH'.realizes.symm
+    ℵ₀ le_rfl (P.aleph0_lt VH'.hμ) (Cardinal.lt_aleph0_of_finite q.idx).le rfl
+  have h : SameGaloisType (asTuple VH'.incl VH'.incl_arrow VH'.b) (q.restrict sT trivial)
+      (VH'.realEq.trans e) (Equiv.refl _) := hmatch.symm.unswap_refl
+  obtain ⟨ρ, hρ, top, f, k, hf, hk, hbase, hmark⟩ := h
+  -- The type witness may be larger than μ. Take a level-μ copy over C
+  -- containing the entire image of the small host, not just its marked tuple.
+  let t : TupleOver K oneVertexShape P.scheme hμ.1 C :=
+    ⟨ρ, hρ, top, q.incl.comp k, trivial, VH'.Y.model.carrier, fun y => f.mapOcc (VH'.Y.occ y)⟩
+  obtain ⟨T₃, c₃, hc₃, ys, j, hj, hc, hys⟩ :=
+    infra_612_exists_level_copy_arrow t (VH'.Y.card.le.trans hVH'.le)
+  obtain ⟨g, -, hg⟩ := infra_78_factor_arrow (P := P) f j hf hj (by
+    rintro _ ⟨y, rfl⟩
+    exact ⟨(ys y).2, hys PUnit.unit y⟩)
+  refine ⟨T₃, c₃, hc₃, g, ?_, VH'.realEq.trans e, ρ, hρ, top, j, k, hj, hk, ?_, ?_⟩
+  · apply infra_78_arrow_cancel _ _ j
+    change sT.comp (c₃.comp j) = VH'.incl.comp (g.comp j)
+    rw [hc, hg]
+    exact SystemArrow.ext (fun v => (hbase v).symm)
+  · exact fun v => congrArg (fun a => a.onVertex v) hc
+  · intro i
+    change (g.comp j).mapOcc _ = _
+    rw [hg]
+    exact hmark i
 
 
 /-- The left segment of a two-segment order. -/
