@@ -317,7 +317,6 @@
   ],
   "general_66_amalgamation": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

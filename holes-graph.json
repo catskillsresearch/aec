@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-05T00:21:52Z",
+ "updated": "2026-12-05T00:25:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 60,
- "doneCount": 944,
+ "sorryCount": 59,
+ "doneCount": 945,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 61,
   "provisional": 2,
-  "done": 944,
+  "done": 945,
   "retired": 0
  },
  "goalCounts": {
-  "open": 3,
+  "open": 2,
   "blocked": 52,
   "provisional": 2,
-  "done": 127,
+  "done": 128,
   "retired": 0
  },
  "subgoalCounts": {
@@ -43,16 +43,6 @@
  "statusChanges": [
   {
    "id": "general_66_amalgamation",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "general_66_sufficiency",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "general_proposition_6_15",
    "from": "open",
    "to": "done"
   }
@@ -63,7 +53,7 @@
    "T2": 3,
    "T3": 4,
    "T4": 3,
-   "T5": 3
+   "T5": 2
   },
   "blocked": {
    "T1": 2,
@@ -2869,7 +2859,7 @@
    "label": "Theorem 6.6, amalgamation clause for a scheme (2643)",
    "section": 8,
    "file": "AEC/Section7/General615.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "'At sufficiently closed levels, C has amalgamation.' Port of ClosedLevel.amalgamation (Thm 4.11(1)): empty-tuple common lift. English route (HOLES-NOTES cycle 119): general_615_tower_exhaust → general_proposition_6_15 (embed B0,B1 into A+ over A), then scheme exists_amalgam_of_common_lift (mixed downward + coherent). Not ready while Prop 6.15 is blocked on tower_exhaust / SatisfiesExhaustion fidelity.",
    "path": "main",
@@ -2877,7 +2867,7 @@
    "paperGoal": true,
    "paper": "Theorem 6.6, amalgamation clause for a scheme (2643)",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -2887,7 +2877,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3799,7 +3788,6 @@
     "general_66_sufficiency"
    ],
    "blockers": [
-    "general_66_amalgamation",
     "general_66_sufficiency"
    ],
    "difficulty": {
@@ -36107,7 +36095,6 @@
  ],
  "frontier": [
   "general_54_directed_union",
-  "general_66_amalgamation",
   "general_66_sufficiency"
  ],
  "columnCount": 53

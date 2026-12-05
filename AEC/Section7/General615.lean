@@ -3,6 +3,7 @@ module
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section6.FreshStripAbstract
+public import AEC.Section6.FreshStripGeneral
 public import AEC.Section5.PresentationClause
 public import AEC.Section5.PaddedOrder
 public import AEC.Section7.GeneralPlacedTesting
@@ -1877,24 +1878,6 @@ theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
   rw [e1] at key
   exact key
 
-/-- **Theorem 6.6, amalgamation (`general_66_amalgamation`).** Paper (aec.tex 2643): "At sufficiently closed
-levels, C has amalgamation." -/
-theorem general_66_amalgamation (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (N : NaturalPresentation W fs Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
- {B₀ B₁ : W.Object μ hμ}
-    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
-    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
-    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
-    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
-    (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
-        (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
-        W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
-        ∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) := by
-  sorry
-
 /-- **Theorem 6.6, necessity (`general_66_necessity`).** Paper (aec.tex 2643): an amalgam over `A` identifying
 `v₀` and `v₁` makes "their diagrams agree on all parameter queries in A": permitted arrows preserve diagrams
 (`diagram_preserved`) and the two images coincide. -/
@@ -1938,64 +1921,6 @@ theorem general_66_necessity (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     · exact hd i
   rw [heq] at h0
   exact W.diagram_trans _ _ _ _ _ _ h0 (W.diagram_symm _ _ _ _ h1)
-
-/-- **Theorem 6.6, sufficiency (`general_66_sufficiency`).** Paper (aec.tex 2643): if the diagrams of `v₀`, `v₁`
-"agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)", an amalgam over `A` identifying them
-exists. -/
-theorem general_66_sufficiency (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (N : NaturalPresentation W fs Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
- {B₀ B₁ : W.Object μ hμ}
-    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
-    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
-    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
-    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
-    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → σ < μ → ∀ {α : Type u}, #α ≤ σ →
-      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
-        (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
-          W.DiagramEq (X := B₀) (Y := B₁)
-            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)) →
-        (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
-            (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
-            W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
-            (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
-            ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) := by
-  sorry
-
-/-- **Theorem 6.6 for a scheme (`general_theorem_6_6`).** Paper (aec.tex 2643): "At sufficiently closed
-levels, C has amalgamation. If A → B₀, B₁ are arrows and v_i are equally indexed bounded tuples in B_i,
-then an amalgam over A identifying v₀ and v₁ exists if and only if their diagrams agree on all parameter
-queries in A of size at most g(|v_i| + ℵ₀)." Here `A = G(I)`, padded; the amalgam is an object `Z` with
-permitted arrows from `B₀`, `B₁`, commuting over `A`. -/
-theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
-    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
-    (N : NaturalPresentation W fs Adm)
-    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
-    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
- {B₀ B₁ : W.Object μ hμ}
-    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
-    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
-    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
-    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
-    (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
-        (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
-        W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
-        ∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
-    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → σ < μ → ∀ {α : Type u}, #α ≤ σ →
-      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
-        (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
-            (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
-            W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
-            (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
-            ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) ↔
-        ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
-          W.DiagramEq (X := B₀) (Y := B₁)
-            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁) := by
-  refine ⟨general_66_amalgamation hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁,
-    fun {σ} hσ hσμ {α} hα d₀ d₁ => ⟨general_66_necessity hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁ hσ hσμ hα d₀ d₁,
-      general_66_sufficiency hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁ hσ hσμ hα d₀ d₁⟩⟩
 
 /-- **Lemma 6.14 step (`general_615_supports`).** Paper, Lemma 12.6 proof: "Let T* be the chosen supporting
 positions of z* in J*." "Assume also that these labels represent every element of G(J)" (Prop 6.15), i.e.
@@ -3104,7 +3029,155 @@ theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
         (N.atLevel hμ).e Γ hΓ v ((W.template.onOrder T.emb).onVertex v x) :=
   infra_615_scheme_arrow_glue hW C hμC hμ0 hlab N hg hclosed T hfresh hΓ f hf
 
+
 end Tower
+
+/-- **Theorem 6.6, amalgamation (`general_66_amalgamation`).** Paper (aec.tex 2643): "At sufficiently closed
+levels, C has amalgamation." Both extensions embed into a fresh-strip `A⁺ = G(I ⊕ₗ (ℕ ×ₗ lvlOrder μ))`
+over `A = G(I)` by `general_615_tower_exhaust`. -/
+theorem general_66_amalgamation (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
+    (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+        (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+        W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+        ∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) := by
+  classical
+  let G := N.atLevel hμ
+  have hμinf : ℵ₀ ≤ μ := hμ0.le
+  let H : Type u := ℕ ×ₗ lvlOrder μ
+  haveI : Nonempty H := ⟨toLex (0, Classical.arbitrary (lvlOrder μ))⟩
+  have hH : #H = μ := freshOrder_card hμinf
+  let Jplus : Type u := FreshOrder I μ
+  haveI : Nonempty Jplus := ⟨Sum.inlₗ (Classical.arbitrary I)⟩
+  let emb : I ↪o Jplus := sumLexEmbedLeftIncl I H
+  let ιH : H ↪o Jplus :=
+    OrderEmbedding.ofStrictMono (fun h => Sum.inrₗ h) (fun _ _ h => (Sum.Lex.inr_lt_inr_iff).mpr h)
+  let strip : Set Jplus := Set.range ιH
+  let V : ℕ → Set Jplus := fun n => freshFiber (J := I) μ n
+  have hJplus : #Jplus = μ := by
+    apply le_antisymm
+    · change #(I ⊕ H) ≤ μ
+      rw [mk_sum, lift_id, lift_id, hI, hH, add_eq_self hμinf]
+    · exact hH.symm.trans_le (mk_le_of_injective ιH.injective)
+  have hstrip : IsConvexRegion strip := by
+    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ c hac hcb
+    rcases h : ofLex c with x | y
+    · have hc : c = Sum.inlₗ x := eq_inlₗ h
+      subst hc
+      exact absurd hac (not_le.mpr (Sum.Lex.inl_lt_inr _ _))
+    · have hc : c = Sum.inrₗ y := eq_inrₗ h
+      subst hc
+      exact ⟨y, rfl⟩
+  have hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip := fun n =>
+    ⟨freshFiber_convex μ n, freshFiber_card hμinf n, fun x hx => by
+      obtain ⟨a, rfl⟩ := hx; exact ⟨toLex (n, a), rfl⟩⟩
+  have hcover : Set.range emb ∪ strip = Set.univ := by
+    ext x
+    simp only [Set.mem_union, Set.mem_range, Set.mem_univ, iff_true]
+    rcases h : ofLex x with l | y
+    · exact Or.inl ⟨l, by rw [eq_inlₗ h]; rfl⟩
+    · exact Or.inr ⟨y, (eq_inrₗ h).symm⟩
+  have hdisj : Disjoint (Set.range emb) strip := by
+    rw [Set.disjoint_left]
+    rintro _ ⟨j, rfl⟩ ⟨h, hh⟩
+    exact (Sum.Lex.inl_lt_inr _ _).ne' hh
+  obtain ⟨Tw, hTw, hfr⟩ := infra_615_stripTower_of_strip (μ := μ) I hI Jplus emb strip V
+    hJplus hstrip (by rw [mk_range_eq _ ιH.injective, hH]) hV (freshFiber_disjoint μ) hcover hdisj
+  -- Cannot `subst hTw` while `emb` is a `let`; rewrite with `hTw` when `Tw.emb` is needed.
+  have hpad : IsPadded (lvlOrder μ) :=
+    ⟨⟨Set.univ, by rw [Cardinal.mk_univ, mk_lvlOrder hμinf],
+      subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
+  haveI : Fact (Adm Jplus) :=
+    ⟨G.adm_mono I Jplus Fact.out emb (hJplus.trans hI.symm)⟩
+  haveI : ∀ n, Fact (Adm ↥(Tw.X n)) := fun n =>
+    ⟨G.adm_mono I _ Fact.out (Tw.bse n) ((Tw.card n).trans Tw.card_base.symm)⟩
+  have hfresh : ∀ n, Adm ↥(Tw.X (n + 1) \ Tw.X n) := fun n => by
+    rw [hfr n]
+    let e : lvlOrder μ ↪o ↥(V n) :=
+      OrderEmbedding.ofStrictMono (fun a => ⟨Sum.inrₗ (toLex (n, a)), ⟨a, rfl⟩⟩)
+        (fun a b hab =>
+          Subtype.mk_lt_mk.mpr ((Sum.Lex.inr_lt_inr_iff).mpr
+            ((Prod.Lex.toLex_lt_toLex).mpr (Or.inr ⟨rfl, hab⟩))))
+    exact G.adm_mono (lvlOrder μ) _ (N.adm_padded _ hpad) e
+      ((freshFiber_card hμinf n).trans (mk_lvlOrder hμinf).symm)
+  obtain ⟨g₀, hg₀, hcomm₀⟩ :=
+    general_615_tower_exhaust hW C hμC hμ0 hlab N hg hclosed Tw hfresh hJplus f₀ hf₀
+  obtain ⟨g₁, hg₁, hcomm₁⟩ :=
+    general_615_tower_exhaust hW C hμC hμ0 hlab N hg hclosed Tw hfresh hJplus f₁ hf₁
+  refine ⟨G.pres Jplus hJplus, g₀, g₁, hg₀, hg₁, fun v x => ?_⟩
+  -- Both embeddings fix G(I) by the tower base map `G(Tw.emb)`.
+  have hx₀ := hcomm₀ v ((G.e I Tw.card_base v).symm x)
+  have hx₁ := hcomm₁ v ((G.e I Tw.card_base v).symm x)
+  rw [(G.e I Tw.card_base v).apply_symm_apply x] at hx₀ hx₁
+  have := hTw
+  exact hx₀.trans hx₁.symm
+
+/-- **Theorem 6.6, sufficiency (`general_66_sufficiency`).** Paper (aec.tex 2643): if the diagrams of `v₀`, `v₁`
+"agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)", an amalgam over `A` identifying them
+exists. -/
+theorem general_66_sufficiency (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
+    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → σ < μ → ∀ {α : Type u}, #α ≤ σ →
+      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
+        (∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
+          W.DiagramEq (X := B₀) (Y := B₁)
+            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁)) →
+        (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+            (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+            W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+            (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
+            ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) := by
+  sorry
+
+/-- **Theorem 6.6 for a scheme (`general_theorem_6_6`).** Paper (aec.tex 2643): "At sufficiently closed
+levels, C has amalgamation. If A → B₀, B₁ are arrows and v_i are equally indexed bounded tuples in B_i,
+then an amalgam over A identifying v₀ and v₁ exists if and only if their diagrams agree on all parameter
+queries in A of size at most g(|v_i| + ℵ₀)." Here `A = G(I)`, padded; the amalgam is an object `Z` with
+permitted arrows from `B₀`, `B₁`, commuting over `A`. -/
+theorem general_theorem_6_6 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
+    (N : NaturalPresentation W fs Adm)
+    {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
+    (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
+ {B₀ B₁ : W.Object μ hμ}
+    (f₀ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₀))
+    (f₁ : SystemArrow K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) (W.asSystem hμ B₁))
+    (hf₀ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₀) f₀)
+    (hf₁ : W.permitted (X := (N.atLevel hμ).pres I hI) (Y := B₁) f₁) :
+    (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+        (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+        W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+        ∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
+    ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → σ < μ → ∀ {α : Type u}, #α ≤ σ →
+      ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
+        (∃ (Z : W.Object μ hμ) (g₀ : SystemArrow K S (W.asSystem hμ B₀) (W.asSystem hμ Z))
+            (g₁ : SystemArrow K S (W.asSystem hμ B₁) (W.asSystem hμ Z)),
+            W.permitted (X := B₀) (Y := Z) g₀ ∧ W.permitted (X := B₁) (Y := Z) g₁ ∧
+            (∀ v x, g₀.onVertex v (f₀.onVertex v x) = g₁.onVertex v (f₁.onVertex v x)) ∧
+            ∀ i, occMap g₀ (d₀ i) = occMap g₁ (d₁ i)) ↔
+        ∀ {β : Type u} (c : β → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI))), #β ≤ g σ →
+          W.DiagramEq (X := B₀) (Y := B₁)
+            (Sum.elim (fun i => occMap f₀ (c i)) d₀) (Sum.elim (fun i => occMap f₁ (c i)) d₁) := by
+  refine ⟨general_66_amalgamation hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁,
+    fun {σ} hσ hσμ {α} hα d₀ d₁ => ⟨general_66_necessity hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁ hσ hσμ hα d₀ d₁,
+      general_66_sufficiency hW C hμC hμ0 hlab N hg hclosed hI f₀ f₁ hf₀ hf₁ hσ hσμ hα d₀ d₁⟩⟩
+
 
 end
 
