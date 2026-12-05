@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:25:32Z",
+ "updated": "2026-12-05T01:29:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
  "doneCount": 963,
@@ -13456,7 +13456,13 @@
      "sorryAxInAxioms": false
     }
    },
-   "column": 11
+   "column": 11,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem"
   },
   {
    "id": "infra_82_orbit_base_auto_single",

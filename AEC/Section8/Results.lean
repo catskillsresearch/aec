@@ -19,17 +19,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- The shape of the marked increment `C^b`: two copies of `S` (the base `X` and the extension
-`Y` of a marked pair), with the specified maps of each copy and the inclusion `X_v → Y_v`. -/
-def SystemShape.doubled (S : SystemShape.{u}) : SystemShape.{u} where
-  Vertex := S.Vertex ⊕ S.Vertex
-  vertexFinite := by have := S.vertexFinite; infer_instance
-  specified
-    | Sum.inl i, Sum.inl j => S.specified i j
-    | Sum.inr i, Sum.inr j => S.specified i j
-    | Sum.inl i, Sum.inr j => i = j
-    | Sum.inr _, Sum.inl _ => False
-
 /-- **Standing convention of Section 8 (cycle 95).** English: "Throughout this Section, C is a
 working scheme whose arrows are precisely the componentwise strong embeddings preserving its
 specified maps and distinguished data. In particular, there is no additional condition on

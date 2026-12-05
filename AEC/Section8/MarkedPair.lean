@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Basic.Finite.Sum
 public import AEC.Section8.StationaryPrescription
 public import AEC.Section7.AllDominated
 public import AEC.Section5.NamedWorkingScheme
@@ -10,6 +11,17 @@ namespace AEC
 section
 
 universe u
+
+/-- The shape of the marked increment `C^b` (Section 8): two copies of `S` (base `X` and
+extension `Y`), with the specified maps of each copy and the inclusion `X_v → Y_v`. -/
+def SystemShape.doubled (S : SystemShape.{u}) : SystemShape.{u} where
+  Vertex := S.Vertex ⊕ S.Vertex
+  vertexFinite := by have := S.vertexFinite; infer_instance
+  specified
+    | Sum.inl i, Sum.inl j => S.specified i j
+    | Sum.inr i, Sum.inr j => S.specified i j
+    | Sum.inl i, Sum.inr j => i = j
+    | Sum.inr _, Sum.inl _ => False
 
 /-- **Definition 8.1.** An object of the marked scheme `C_b` at level `μ` is a triple `(X, Y, b)`
 with `b` realizing the prescribed type and `Y` all-dominated over `X + b`. -/

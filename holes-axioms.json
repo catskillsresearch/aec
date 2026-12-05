@@ -4116,6 +4116,16 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_82_mixed_reflection": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_reflection_generic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-05T01:18:17Z",
@@ -4935,6 +4945,8 @@
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
-  "tpB_coherent_colors_formula2_demand": "theorem"
+  "tpB_coherent_colors_formula2_demand": "theorem",
+  "infra_82_mixed_reflection": "theorem",
+  "infra_82_mixed_reflection_generic": "theorem"
  }
 }
