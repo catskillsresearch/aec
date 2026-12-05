@@ -23,16 +23,19 @@ open FirstOrder Cardinal
 components, both schemes working packages, `P` taking objects and arrows (including mixed) to
 objects and arrows, and the diagram comparison holding on bounded retained tuples. At
 sufficiently closed levels, restriction induces a bijection `tp_C(v/X) ↦ tp_D(v/PX)` on types of
-bounded tuples in retained sorts, commuting with free lifting along arrows, including mixed ones.
+bounded tuples in retained sorts, commuting with restriction, isomorphisms, and free lifting
+along arrows (including mixed), and taking witnessed free products to their projected witnessed
+free products.
 
 **Statement (restated, honest form, open):** the projection is explicit
 (`AEC/Section9/Projection.lean`, `SchemeProjection`, `Comparison`). On a tail `T`:
 (1) injectivity + well-definedness: two bounded retained tuples over `X` have the same `C`-type
 iff their projections have the same `D`-type over `P X`; (2) surjectivity: every bounded `D`-type
 over `P X` is the projection of a retained `C`-type over `X`; (3) free lifts correspond along
-permitted arrows between levels of `T` with arities below the smaller level. Witnessed free
-products and the commutation with isomorphisms are not stated. The former statement had no
-projection (it only restated `diagram_preserved`) and was degenerate. -/
+permitted arrows between levels of `T` with arities below the smaller level (includes
+isomorphisms and restriction along arrows); (4) witnessed free products (`IsProduct`)
+correspond under projection (`fid_91_free_products`). The former statement had no projection
+(it only restated `diagram_preserved`) and was degenerate. -/
 theorem proposition_9_1 {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
@@ -53,7 +56,13 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u
         (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
         (e : p.idx ≃ q.idx), #q.idx < min μ ν →
         (IsFreeLift p.toFull q.toFull f hf e ↔
-          IsFreeLift p.toProj q.toProj (P.arr X Y f hf) (P.arr_permitted X Y f hf) e)) := by
+          IsFreeLift p.toProj q.toProj (P.arr X Y f hf) (P.arr_permitted X Y f hf) e)) ∧
+      -- (4) witnessed free products project (`fid_91_free_products`)
+      (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
+        (p q joint : P.RetainedOver (Tail.mem hT hμ) X)
+        (e : p.idx ⊕ q.idx ≃ joint.idx), #p.idx < μ → #q.idx < μ →
+        (IsProduct p.toFull q.toFull joint.toFull e ↔
+          IsProduct p.toProj q.toProj joint.toProj e)) := by
   sorry
 
 /-- **Corollary 9.2** (Lifting an extension of a projection). Under the hypotheses of

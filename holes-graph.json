@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T00:28:42Z",
+ "updated": "2026-12-05T00:29:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 59,
- "doneCount": 948,
+ "doneCount": 949,
  "counts": {
-  "open": 10,
+  "open": 9,
   "blocked": 61,
   "provisional": 2,
-  "done": 948,
+  "done": 949,
   "retired": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "retired": 0
  },
  "subgoalCounts": {
-  "open": 8,
+  "open": 7,
   "blocked": 9,
   "provisional": 0,
-  "done": 820,
+  "done": 821,
   "retired": 0
  },
  "legend": {
@@ -42,7 +42,7 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_106_freelift",
+   "id": "fid_91_free_products",
    "from": "open",
    "to": "done"
   }
@@ -51,7 +51,7 @@
   "open": {
    "T1": 0,
    "T2": 1,
-   "T3": 4,
+   "T3": 3,
    "T4": 3,
    "T5": 2
   },
@@ -1932,15 +1932,15 @@
    "label": "fid_91_free_products",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY GAP (audit Nov 19): proposition_9_1: witnessed free products and commutation with isomorphisms are not stated.",
+   "detail": "FIDELITY (closed): proposition_9_1 now states that witnessed free products (IsProduct) correspond under SchemeProjection, alongside the type bijection and free-lift clauses. Proof remains open.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
    "paper": "fid_91_free_products",
    "sectionTitle": "Section 9",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
@@ -27813,7 +27813,6 @@
     "theorem_8_6"
    ],
    "blockers": [
-    "fid_91_free_products",
     "theorem_8_6"
    ],
    "axioms": [
