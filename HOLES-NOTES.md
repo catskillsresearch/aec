@@ -635,7 +635,7 @@ Lean: imports `Section5.Results` and `Section6.Results`. Soft paper chain after 
 | `infra_84_joint_C_extension_single` | Lemma 8.4 (P.scheme): joint tests with a fixed bounded U-part extend in the C-part | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (**done**, cycle 99) |
 | `infra_84_U_part_bound` | Lemma 8.4 (P.scheme): uniform bound on the U-part of joint tests (natural layout (8)) | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (open, cycle 99) |
 | `infra_84_testing_of_common_base` | Lemma 8.4 (P.scheme): joint testing through a common generated object D | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (**done**, cycle 99) |
-| `infra_84_layout_amalgam` | Lemma 8.4 (P.scheme): natural layout (8), common object of U and C in T, T' | [`Lemma84Single.lean`](AEC/Section8/Lemma84Single.lean) (open, cycle 99) |
+| `infra_84_layout_amalgam` | Lemma 8.4 (P.scheme): bounded joint diagrams of the natural layout (8) agree with those in T′; this is not a common object below T and T′ | [`Layout84Assembly.lean`](AEC/Section8/Layout84Assembly.lean) (**done**, 2026-12-05) |
 | `infra_84_layout_diagrams_of_type` | Layout (8), diagram level: equal types over C give equal bounded joint diagrams | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
 | `infra_84_layout_diagrams_single` | Layout (8) for Lemma 8.4: bounded joint diagrams of U (with mark) and C agree in T, T' | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |
 | `infra_84_strip_realize_single` | Cor 6.7 strip step for Lemma 8.4 (diagram level): A_{H'} realized inside C over A | [`Layout84Single.lean`](AEC/Section8/Layout84Single.lean) (**done**, cycle 100) |

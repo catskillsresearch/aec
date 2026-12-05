@@ -3381,13 +3381,11 @@
   ],
   "infra_84_layout_amalgam": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_84_layout_amalgam_T": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

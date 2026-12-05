@@ -207,7 +207,7 @@
   "score": 55,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Diagram-level layout (8): Lemma 7.2 step with the amalgam T3; own statement is a short use of infra_84_layout_type_determined once L4 and isolation are given.",
+  "reason": "Bounded layout (8) uses a strip-base chart fixing the joint isolating fragment and a finite family of tests distinguishing permutations of the mark.",
   "features": {
    "statementTokens": null,
    "hardDeclaredDeps": 0,

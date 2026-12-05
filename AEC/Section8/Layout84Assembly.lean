@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.TermGen84Single
+public import AEC.Section8.Layout84MarkFragment
 public import AEC.Section8.Results
 public import AEC.Section8.Lemma83ListStages
 
@@ -299,9 +300,10 @@ joint type. The argument applies both to (8) and to the specified image inside T
 equalities between the two parts of the layout; an additional actual overlap is not ignored."
 Lean: for bounded `ZU` from `U′` (which may contain the marks) and bounded `ZS` from `A_{H′}`, the
 joint list `φ′ ≫ arr (ZU) ⌢ incl (ZS)` of `U_{H′}` has the same diagram as the joint list
-`uT′ (ZU) ⌢ cT′ (sT (ZS))` of `T′`. Inputs: `infra_84_marked_tuple_isolated` (isolation),
-`infra_84_layout_free_amalgam` (the amalgam `T₃` with `b/C` prescribed), the hypothesis `hb'` for the
-`T′` side, `infra_84_layout_type_determined` (Lemma 7.2) and `infra_84_tests_of_sameGaloisType`. -/
+`uT′ (ZU) ⌢ cT′ (sT (ZS))` of `T′`. We use the finite-mark form of the isolation argument:
+choose a chart of the strip base agreeing with the original arrow on the isolating and
+permutation-detecting fragment (`infra_84_marked_chart_fragment`). Both ambients then read
+the pulled-back strip test as the very same test in `M′.Y`. -/
 theorem infra_84_layout_amalgam (P : SingleModelData K)
     (Pr : StationaryPrescription K oneVertexShape P.scheme) {ν μ : Cardinal.{u}}
     (hν : ν ∈ infra_615_closed P) (hμ : μ ∈ infra_615_closed P) (hνμ : ν < μ)
@@ -313,7 +315,46 @@ theorem infra_84_layout_amalgam (P : SingleModelData K)
       (Sum.elim (fun i => (SystemArrow.comp L.φ'.onY L.arr.onY).mapOcc (ZU i))
         (fun j => L.VH'.incl.mapOcc (ZS j)))
       (Sum.elim (fun i => S.uT'.mapOcc (ZU i)) (fun j => S.cT'.mapOcc (L.sT.mapOcc (ZS j)))) := by
-  sorry
+  -- The bounded comparison itself uses only eligibility and the same-level strip.
+  clear hν hνμ
+  let a := infra_82_markedComp L.φ' L.arr
+  have hl := S.hM'.trans L.hVH'.symm
+  obtain ⟨γ, W, hγ, read⟩ := infra_84_marked_chart_fragment S.M' ZU (S.hM'.symm ▸ hι)
+  obtain ⟨p, hp, -, hpW⟩ := infra_82_diagram_iso_cross hl S.M'.X L.VH'.X W
+    (fun j => a.onX.mapOcc (W j)) hγ (P.scheme.diagram_preserved _ _ a.onX trivial W hγ (hl ▸ hγ))
+  have hpre (j : κ) : ∃ x, p.mapOcc x = ZS j := by
+    obtain ⟨v, y⟩ := ZS j
+    obtain ⟨x, rfl⟩ := (hp v).surjective y
+    exact ⟨⟨v, x⟩, rfl⟩
+  choose Z hZ using hpre
+  have left := read L.VH'.X L.VH'.Y p L.VH'.incl a.onY (by
+    refine ⟨a.markMap.trans L.VH'.realEq, ?_⟩
+    have he : (fun j => a.onY.mapOcc (S.M'.b j)) = fun j => L.VH'.b (a.markMap j) :=
+      funext a.preserves_mark
+    rw [he]
+    exact infra_82_markImage_realizes a) (fun j => by
+      exact (congrArg (fun g => g.mapOcc (W j)) a.comm).trans
+        (congrArg L.VH'.incl.mapOcc (hpW j))) Z (S.hM'.symm ▸ hκ)
+  have right := read S.C S.Tt' (p.comp L.sT) S.cT' S.uT' (by
+    obtain ⟨e, ρ, hρ, top, g, k, hg, hk, hc, hv⟩ := S.hb'
+    refine ⟨S.iso.markMap.symm.trans e, ρ, hρ, top, g, k, hg, hk, hc, fun j => ?_⟩
+    change g.mapOcc (S.uT'.mapOcc (S.M'.b (S.iso.markMap (e.symm j)))) = _
+    rw [← S.iso.preserves_mark]
+    exact hv j) (fun j => by
+      calc S.uT'.mapOcc (S.M'.incl.mapOcc (W j)) = S.cT'.mapOcc (S.aC'.mapOcc (W j)) :=
+             congrArg (fun g => g.mapOcc (W j)) S.comm'
+           _ = S.cT'.mapOcc (L.sT.mapOcc (a.onX.mapOcc (W j))) :=
+             congrArg (fun g => S.cT'.mapOcc (g.mapOcc (W j))) L.sT_comm.symm
+           _ = _ := congrArg (fun z => S.cT'.mapOcc (L.sT.mapOcc z)) (hpW j))
+    Z (S.hM'.symm ▸ hκ)
+  have h := P.scheme.diagram_trans _ _ _ _ _ _ (P.scheme.diagram_symm _ _ _ _ left) right
+  exact infra_73_diagramEq_of_eq h (fun k => by
+    rcases k with i | j
+    · rfl
+    · exact congrArg L.VH'.incl.mapOcc (hZ j)) (fun k => by
+    rcases k with i | j
+    · rfl
+    · exact congrArg (fun z => S.cT'.mapOcc (L.sT.mapOcc z)) (hZ j))
 
 /-- **Layout (8), `T` side.** The `T`-side reading follows from the `T′`-side (8) and the hypothesis
 that corresponding bounded tuples of `U`, `U′` with the marks have equal types over `C`
