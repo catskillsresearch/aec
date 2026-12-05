@@ -11,8 +11,9 @@ public import AEC.Section5.Results
 
 English: "Necessity of the displayed type condition follows from invariance."
 The → direction of the pointed iff is scheme-general and needs no Prop 7.5.
-The ← direction (existence of the pair iso from the type match) still needs
-Proposition 7.5 / `infra_75_iso` on the working scheme.
+The ← direction applies Prop 7.5 after extending all-domination to `X+(t,b)` and
+transporting the other side along the base isomorphism. Scheme-general helpers are
+proved here; the Prop 7.5 iso step is `infra_82_prop75_iso_general`.
 -/
 
 namespace AEC
@@ -23,6 +24,255 @@ universe u
 set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
+
+/-- A vertexwise bijective system arrow has a two-sided inverse arrow (any shape). -/
+theorem infra_82_inverse_arrow_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {X Y : SystemObject K S}
+    (e : SystemArrow K S X Y) (hbij : ∀ v, Function.Bijective (e.onVertex v)) :
+    ∃ g : SystemArrow K S Y X,
+      (∀ v x, e.onVertex v (g.onVertex v x) = x) ∧
+      (∀ v x, g.onVertex v (e.onVertex v x) = x) := by
+  classical
+  let E : ∀ v, (X.obj v).carrier ≃[K.τ] (Y.obj v).carrier := fun v =>
+    { toEquiv := Equiv.ofBijective _ (hbij v)
+      map_fun' := fun φ x => (e.onVertex v).map_fun φ x
+      map_rel' := fun r x => (e.onVertex v).map_rel r x }
+  have hEg : ∀ v, (e.onVertex v).comp (E v).symm.toEmbedding =
+      Language.Embedding.refl K.τ (Y.obj v).carrier := fun v => by
+    ext y
+    exact (E v).apply_symm_apply y
+  refine ⟨⟨fun v => (E v).symm.toEmbedding, fun v => K.coherence _ _ (e.onVertex v)
+      (K.strong_refl _ (Y.inK v)) (e.onVertex_strong v) (hEg v), ?_⟩,
+    fun v x => (E v).apply_symm_apply x, fun v x => (E v).symm_apply_apply x⟩
+  intro i j h
+  ext y
+  apply (e.onVertex j).injective
+  simp only [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding]
+  have hL : e.onVertex j ((E j).symm (Y.edge h y)) = Y.edge h y :=
+    (E j).apply_symm_apply _
+  have hR : e.onVertex j (X.edge h ((E i).symm y)) =
+      Y.edge h (e.onVertex i ((E i).symm y)) := by
+    simpa [Language.Embedding.comp_apply] using
+      DFunLike.congr_fun (e.comm h) ((E i).symm y)
+  have hy : e.onVertex i ((E i).symm y) = y := (E i).apply_symm_apply y
+  rw [hL, hR, hy]
+
+/-- Relative isolation of `b` over `(t, c)` gives relative isolation of `(t, b)` over `c`. -/
+theorem infra_82_isolated_absorb_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y : W.Object μ hμ}
+    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (hincl : W.permitted (X := X) (Y := Y) incl)
+    {ι β γ : Type u} (t : ι → Occurrence K S (W.asSystem hμ Y))
+    (b : β → Occurrence K S (W.asSystem hμ Y))
+    (c : γ → Occurrence K S (W.asSystem hμ Y))
+    (h : IsRelativelyIsolated (uIdx := β) (cIdx := ι ⊕ γ)
+      (asTuple incl hincl (seqJoint b (seqJoint t c))) (Equiv.refl (β ⊕ (ι ⊕ γ)))) :
+    IsRelativelyIsolated (uIdx := ι ⊕ β) (cIdx := γ)
+      (asTuple incl hincl (seqJoint (Sum.elim t b) c)) (Equiv.refl ((ι ⊕ β) ⊕ γ)) := by
+  obtain ⟨ι0, Z, hι, H⟩ := h
+  refine ⟨ι0, Z, hι, fun q' e' hν hm hd => ?_⟩
+  let A : (ι ⊕ β) ⊕ γ ≃ β ⊕ (ι ⊕ γ) :=
+    (Equiv.sumCongr (Equiv.sumComm ι β) (Equiv.refl γ)).trans (Equiv.sumAssoc β ι γ)
+  have hm' : SameGaloisType
+      ((asTuple incl hincl (seqJoint b (seqJoint t c))).marginal (Equiv.refl _))
+      (q'.marginal (e'.trans A)) (Equiv.refl β) (Equiv.refl β) := by
+    rcases hm with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun j => hv (Sum.inr j)⟩
+  have hd' : W.DiagramEq (X := Y) (Y := q'.host)
+      (alignJoint (Equiv.refl _)
+        (typeJoint (p := asTuple incl hincl (seqJoint b (seqJoint t c))) Z))
+      (alignJoint (e'.trans A) (typeJoint (p := q') Z)) := by
+    have hX := (W.diagram_reindex _ _ (Equiv.sumCongr A (Equiv.refl ι0)) _ _).1 hd
+    have e1 : (fun x => alignJoint (Equiv.refl ((ι ⊕ β) ⊕ γ))
+        (typeJoint (p := asTuple incl hincl (seqJoint (Sum.elim t b) c)) Z)
+        ((Equiv.sumCongr A (Equiv.refl ι0)).symm x)) =
+        alignJoint (Equiv.refl _)
+          (typeJoint (p := asTuple incl hincl (seqJoint b (seqJoint t c))) Z) := by
+      funext x
+      rcases x with (j | (k | k)) | i <;> rfl
+    have e2 : (fun x => alignJoint e' (typeJoint (p := q') Z)
+        ((Equiv.sumCongr A (Equiv.refl ι0)).symm x)) =
+        alignJoint (e'.trans A) (typeJoint (p := q') Z) := by
+      funext x
+      rcases x with (j | (k | k)) | i <;> rfl
+    have key : ∀ {α : Type u} (xs xs' : α → Occurrence K S (W.asSystem hμ Y))
+        (ys ys' : α → Occurrence K S (W.asSystem q'.hν q'.host)),
+        xs = xs' → ys = ys' →
+        W.DiagramEq (X := Y) (Y := q'.host) xs ys →
+        W.DiagramEq (X := Y) (Y := q'.host) xs' ys' := by
+      intro _ _ _ _ _ h1 h2 h; subst h1 h2; exact h
+    exact key _ _ _ _ e1 e2 hX
+  have H2 := H q' (e'.trans A) hν hm' hd'
+  rcases H2 with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun j => ?_⟩
+  have hs2 : ∀ j, (e'.trans A).symm (A j) = e'.symm j := fun j => by
+    rw [Equiv.symm_trans_apply, Equiv.symm_apply_apply]
+  have h1 := hv (A j)
+  erw [hs2] at h1
+  rcases j with (k | k) | k <;> exact h1
+
+/-- All-domination over `X + b` gives all-domination over `X + (t, b)` for a bounded `t`. -/
+theorem infra_82_allDominated_absorb_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y : W.Object μ hμ}
+    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (hincl : W.permitted (X := X) (Y := Y) incl)
+    {ι β : Type u} (t : ι → Occurrence K S (W.asSystem hμ Y))
+    (b : β → Occurrence K S (W.asSystem hμ Y))
+    (hdom : AllDominated incl hincl β b) (hι : #ι < μ) :
+    AllDominated incl hincl (ι ⊕ β) (Sum.elim t b) := fun γ c hc =>
+  infra_82_isolated_absorb_general incl hincl t b c
+    (hdom (ι ⊕ γ) (seqJoint t c)
+      (WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite μ hμ) hι hc))
+
+/-- Restricting both sides of a Galois equality along a base arrow (any scheme). -/
+theorem infra_82_sameGalois_restrict_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ ν : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (e : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (he : W.permitted (X := A) (Y := B) e)
+    {t1 t2 : TupleOver K S W hν B} {ι : Type u}
+    {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) :
+    SameGaloisType (t1.restrict e he) (t2.restrict e he) e1 e2 := by
+  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, fun v => ?_, hval⟩
+  exact congrArg (fun φ => φ.comp (e.onVertex v)) (hcomm v)
+
+/-- Relative isolation transfers along a base isomorphism (two-sided inverse `g`). -/
+theorem infra_82_isolated_base_iso_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A B : W.Object μ hμ}
+    (e : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+    (he : W.permitted (X := A) (Y := B) e)
+    (g : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ A))
+    (hg : W.permitted (X := B) (Y := A) g)
+    (heg : ∀ v x, e.onVertex v (g.onVertex v x) = x)
+    (hge : ∀ v x, g.onVertex v (e.onVertex v x) = x)
+    (q₀ : TupleOver K S W hμ B) {uIdx cIdx : Type u}
+    (eq : q₀.idx ≃ uIdx ⊕ cIdx) (h : IsRelativelyIsolated q₀ eq) :
+    IsRelativelyIsolated (q₀.restrict e he) eq := by
+  obtain ⟨ι, Z, hι, H⟩ := h
+  refine ⟨ι, fun i => g.mapOcc (Z i), hι, fun q' e' hν hmarg hdiag => ?_⟩
+  have h1 : SameGaloisType (q₀.marginal eq) ((q'.restrict g hg).marginal e')
+      (Equiv.refl uIdx) (Equiv.refl uIdx) := by
+    rcases infra_82_sameGalois_restrict_general g hg hmarg with
+      ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, fun v => ?_, hv⟩
+    apply Language.Embedding.ext
+    intro y
+    have := congrArg (fun φ => φ y) (hc v)
+    simp only [Language.Embedding.comp_apply] at this ⊢
+    refine Eq.trans ?_ this
+    show f1.onVertex v (q₀.incl.onVertex v y) =
+      f1.onVertex v (q₀.incl.onVertex v (e.onVertex v (g.onVertex v y)))
+    rw [heg]
+  have hJ : typeJoint (p := q₀.restrict e he) (fun i => g.mapOcc (Z i)) =
+      typeJoint (p := q₀) Z := by
+    funext k
+    rcases k with i | j
+    · rfl
+    · show (⟨(Z j).1, q₀.incl.onVertex (Z j).1
+          (e.onVertex (Z j).1 (g.onVertex (Z j).1 (Z j).2))⟩ :
+          Occurrence K S (W.asSystem q₀.hν q₀.host)) = _
+      rw [heg]
+      rfl
+  have h2 : W.DiagramEq (X := q₀.host) (Y := (q'.restrict g hg).host)
+      (alignJoint eq (typeJoint (p := q₀) Z))
+      (alignJoint e' (typeJoint (p := q'.restrict g hg) Z)) := by
+    rw [← hJ]
+    exact hdiag
+  have h3 := infra_82_sameGalois_restrict_general e he
+    (H (q'.restrict g hg) e' hν h1 h2)
+  rcases h3 with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, fun v => ?_, hv⟩
+  apply Language.Embedding.ext
+  intro y
+  have := congrArg (fun φ => φ y) (hc v)
+  simp only [Language.Embedding.comp_apply] at this ⊢
+  refine this.trans ?_
+  show f2.onVertex v (q'.incl.onVertex v (g.onVertex v (e.onVertex v y))) =
+    f2.onVertex v (q'.incl.onVertex v y)
+  rw [hge]
+
+/-- Relative isolation of `(b, c)` transfers to the reindexed mark `(b ∘ τ, c)`. -/
+theorem infra_82_isolated_reindex_mark_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y : W.Object μ hμ}
+    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (hincl : W.permitted (X := X) (Y := Y) incl)
+    {α β γ : Type u} (τ : α ≃ β) (b : β → Occurrence K S (W.asSystem hμ Y))
+    (c : γ → Occurrence K S (W.asSystem hμ Y))
+    (h : IsRelativelyIsolated (uIdx := β) (cIdx := γ) (asTuple incl hincl (seqJoint b c))
+      (Equiv.refl (β ⊕ γ))) :
+    IsRelativelyIsolated (uIdx := α) (cIdx := γ)
+      (asTuple incl hincl (seqJoint (fun a => b (τ a)) c)) (Equiv.refl (α ⊕ γ)) := by
+  obtain ⟨ι, Z, hι, H⟩ := h
+  refine ⟨ι, Z, hι, fun q' e' hν hm hd => ?_⟩
+  have hm' : SameGaloisType ((asTuple incl hincl (seqJoint b c)).marginal (Equiv.refl _))
+      (q'.marginal (e'.trans (Equiv.sumCongr τ (Equiv.refl γ)))) (Equiv.refl β) (Equiv.refl β) := by
+    rcases hm with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun j => ?_⟩
+    obtain ⟨a, rfl⟩ := τ.surjective j
+    have h1 := hv a
+    have hs : (Equiv.sumCongr τ (Equiv.refl γ)).symm (Sum.inl (τ a)) = Sum.inl a := by
+      simp [Equiv.sumCongr_symm]
+    show (⟨(b (τ a)).1, f1.onVertex _ (b (τ a)).2⟩ : Occurrence K S _) =
+      ⟨(q'.val (e'.symm ((Equiv.sumCongr τ (Equiv.refl γ)).symm (Sum.inl (τ a))))).1,
+        f2.onVertex _ (q'.val (e'.symm ((Equiv.sumCongr τ (Equiv.refl γ)).symm (Sum.inl (τ a))))).2⟩
+    rw [hs]
+    exact h1
+  have hd' : W.DiagramEq (X := Y) (Y := q'.host)
+      (alignJoint (Equiv.refl _) (typeJoint (p := asTuple incl hincl (seqJoint b c)) Z))
+      (alignJoint (e'.trans (Equiv.sumCongr τ (Equiv.refl γ))) (typeJoint (p := q') Z)) := by
+    have hX := (W.diagram_reindex _ _
+      (Equiv.sumCongr (Equiv.sumCongr τ (Equiv.refl γ)) (Equiv.refl ι)) _ _).1 hd
+    have e1 : (fun x => alignJoint (Equiv.refl (α ⊕ γ))
+        (typeJoint (p := asTuple incl hincl (seqJoint (fun a => b (τ a)) c)) Z)
+        ((Equiv.sumCongr (Equiv.sumCongr τ (Equiv.refl γ)) (Equiv.refl ι)).symm x)) =
+        alignJoint (Equiv.refl _) (typeJoint (p := asTuple incl hincl (seqJoint b c)) Z) := by
+      funext x
+      rcases x with (j | k) | i
+      · simp [alignJoint, typeJoint, asTuple, seqJoint, Equiv.sumCongr_symm, Equiv.sumCongr_apply,
+          Sum.map_inl]; rfl
+      · simp [alignJoint, typeJoint, asTuple, seqJoint, Equiv.sumCongr_symm, Equiv.sumCongr_apply,
+          Sum.map_inl]; rfl
+      · simp [alignJoint, typeJoint, asTuple, seqJoint, Equiv.sumCongr_symm, Equiv.sumCongr_apply,
+          Sum.map_inl]; rfl
+    have e2 : (fun x => alignJoint e' (typeJoint (p := q') Z)
+        ((Equiv.sumCongr (Equiv.sumCongr τ (Equiv.refl γ)) (Equiv.refl ι)).symm x)) =
+        alignJoint (e'.trans (Equiv.sumCongr τ (Equiv.refl γ))) (typeJoint (p := q') Z) := by
+      funext x
+      rcases x with (j | k) | i
+      · simp [alignJoint, typeJoint, Equiv.sumCongr_symm, Equiv.sumCongr_apply]
+      · simp [alignJoint, typeJoint, Equiv.sumCongr_symm, Equiv.sumCongr_apply]
+      · simp [alignJoint, typeJoint, Equiv.sumCongr_symm, Equiv.sumCongr_apply]
+    have key : ∀ {α : Type u} (xs xs' : α → Occurrence K S (W.asSystem hμ Y))
+        (ys ys' : α → Occurrence K S (W.asSystem q'.hν q'.host)),
+        xs = xs' → ys = ys' →
+        W.DiagramEq (X := Y) (Y := q'.host) xs ys →
+        W.DiagramEq (X := Y) (Y := q'.host) xs' ys' := by
+      intro _ _ _ _ _ h1 h2 h; subst h1 h2; exact h
+    exact key _ _ _ _ e1 e2 hX
+  have H2 := H q' (e'.trans (Equiv.sumCongr τ (Equiv.refl γ))) hν hm' hd'
+  rcases H2 with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun j => ?_⟩
+  have hs2 : ∀ j, (e'.trans (Equiv.sumCongr τ (Equiv.refl γ))).symm
+      ((Equiv.sumCongr τ (Equiv.refl γ)) j) = e'.symm j := fun j => by
+    rw [Equiv.symm_trans_apply, Equiv.symm_apply_apply]
+  have h1 := hv ((Equiv.sumCongr τ (Equiv.refl γ)) j)
+  rcases j with a | k
+  · show (⟨(b (τ a)).1, f1.onVertex _ (b (τ a)).2⟩ : Occurrence K S _) =
+      ⟨(q'.val (e'.symm (Sum.inl a))).1, f2.onVertex _ (q'.val (e'.symm (Sum.inl a))).2⟩
+    have h2 := h1
+    erw [hs2] at h2
+    exact h2
+  · show (⟨(c k).1, f1.onVertex _ (c k).2⟩ : Occurrence K S _) =
+      ⟨(q'.val (e'.symm (Sum.inr k))).1, f2.onVertex _ (q'.val (e'.symm (Sum.inr k))).2⟩
+    have h2 := h1
+    erw [hs2] at h2
+    exact h2
 
 /-- Necessity half of the pointed pair-isomorphism test (invariance). General `W`. -/
 theorem infra_82_pointed_necessity {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -55,25 +305,121 @@ theorem infra_82_pointed_necessity {K : AbstractElementaryClass.{u}} {S : System
       · exact hmap i
       · exact arr.preserves_mark j
 
+/-- Prop 7.5 clause-2 iso at a fixed level for a joint list, general `W`.
+Upstream tip supplying the Prop 7.5 input to pointed sufficiency. Blocked on a
+general-scheme port of `infra_75_iso` / `general_75_iso` beyond Path-A packaging. -/
+theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y Y₂ : W.Object μ hμ}
+    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (hincl : W.permitted (X := X) (Y := Y) incl)
+    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
+    (_hb : #bIdx < μ)
+    (_hAll : AllDominated incl hincl bIdx b)
+    (_hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+    (_hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+      (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+    ∃ φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂),
+      W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+      SystemArrow.comp incl φ = incl₂ ∧
+      ∀ i, φ.mapOcc (b i) = b₂ i := by
+  sorry
+
 /-- Sufficiency half of the pointed pair-isomorphism test (← direction).
-Needs Prop 7.5 / `infra_75_iso` for general `W`. Tip-only upstream of
-`infra_82_pointed_general`. -/
+Takes Prop 7.5 clause 2 as a hypothesis (`h75`, from `infra_82_prop75_iso_general`)
+and finishes by absorbing the bounded tuple into all-domination and transporting the
+other side along the base isomorphism. -/
 theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    (harr : Section8Arrows W)
     (M N : MarkedPair K S W P)
     (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
+    (hbij : ∀ v, Function.Bijective (e.onVertex v))
     (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx)
     {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y))
     (t' : ι → Occurrence K S (W.asSystem N.hμ N.Y))
-    (_hι : #ι < M.μ)
+    (hι : #ι < M.μ)
     (h : (∀ i (x : Occurrence K S (W.asSystem M.hμ M.X)),
             t i = M.incl.mapOcc x → t' i = N.incl.mapOcc (e.mapOcc x)) ∧
           SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
-            (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _)) :
+            (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))
+    (h75 : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y Y₂ : W.Object μ hμ}
+        (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+        (hincl : W.permitted (X := X) (Y := Y) incl)
+        (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+        (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+        {bIdx : Type u}
+        (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+        (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂)),
+        #bIdx < μ →
+        AllDominated incl hincl bIdx b →
+        AllDominated incl₂ hincl₂ bIdx b₂ →
+        SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+          (Equiv.refl bIdx) (Equiv.refl bIdx) →
+        ∃ φ : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Y₂),
+          W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+          SystemArrow.comp incl φ = incl₂ ∧
+          ∀ i, φ.mapOcc (b i) = b₂ i) :
     ∃ arr : MarkedArrow K S W P M N, arr.onX = e ∧ arr.markMap = σ ∧
       (∀ v, Function.Bijective (arr.onY.onVertex v)) ∧
       ∀ i, arr.onY.mapOcc (t i) = t' i := by
-  sorry
+  classical
+  obtain ⟨-, hGal⟩ := h
+  by_cases hv : Nonempty S.Vertex
+  · obtain ⟨v0⟩ := hv
+    have hlev : M.μ = N.μ := by
+      have h1 : #((W.asSystem M.hμ M.X).obj v0).carrier = M.μ := W.vertex_card M.hμ M.X v0
+      have h2 : #((W.asSystem N.hμ N.X).obj v0).carrier = N.μ := W.vertex_card N.hμ N.X v0
+      rw [← h1, ← h2]
+      exact Cardinal.mk_congr (Equiv.ofBijective _ (hbij v0))
+    obtain ⟨μ, hμ, X, Y, incl, hincl, bIdx, b, eR, hreal, hdom⟩ := M
+    obtain ⟨μ', hμ', X', Y', incl', hincl', bIdx', b', eR', hreal', hdom'⟩ := N
+    simp only at hlev e he hbij σ t t' hι hGal harr h75 ⊢
+    subst hlev
+    have hg : W.permitted (X := X) (Y := Y') (SystemArrow.comp e incl') :=
+      W.comp e incl' he hincl'
+    obtain ⟨g, heg, hge⟩ := infra_82_inverse_arrow_general e hbij
+    have hgPerm : W.permitted (X := X') (Y := X) g :=
+      (harr (X := X') (Y := X) g).mpr (fun v => g.onVertex_strong v)
+    have hAll : AllDominated incl hincl (ι ⊕ bIdx) (Sum.elim t b) :=
+      infra_82_allDominated_absorb_general incl hincl t b hdom hι
+    have hAll₂ : AllDominated (SystemArrow.comp e incl') hg (ι ⊕ bIdx)
+        (Sum.elim t' (fun j => b' (σ j))) := by
+      have d1 := infra_82_allDominated_absorb_general incl' hincl' t' b' hdom' hι
+      intro γ c hc
+      have h1 := infra_82_isolated_reindex_mark_general incl' hincl'
+        (Equiv.sumCongr (Equiv.refl ι) σ) (Sum.elim t' b') c (d1 γ c hc)
+      have hf : (fun a => Sum.elim t' b' (Equiv.sumCongr (Equiv.refl ι) σ a)) =
+          Sum.elim t' (fun j => b' (σ j)) := by
+        funext a; rcases a with a | a <;> rfl
+      rw [hf] at h1
+      exact infra_82_isolated_base_iso_general e he g hgPerm heg hge _ _ h1
+    have hBlt : #(ι ⊕ bIdx) < μ := by
+      have hfinB : Finite bIdx := Finite.of_equiv _ (eR.trans (P.arity hμ X)).symm
+      exact WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite μ hμ) hι
+        ((Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite μ hμ))
+    obtain ⟨φ, hφ, hcomp, hv⟩ :=
+      h75 incl hincl (SystemArrow.comp e incl') hg (Sum.elim t b)
+        (Sum.elim t' (fun j => b' (σ j))) hBlt hAll hAll₂ hGal
+    refine ⟨⟨e, φ, he, W.structural_iso _ _ φ hφ, hcomp, σ, fun j => hv (Sum.inr j)⟩,
+      rfl, rfl, W.isStructIso_bijective _ _ φ hφ, fun i => hv (Sum.inl i)⟩
+  · -- Empty shape: arrows are vacuous; Section 8 arrows are componentwise strong.
+    let φ : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem N.hμ N.Y) :=
+      ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
+    have hφPerm : W.permitted (X := M.Y) (Y := N.Y) φ :=
+      (harr (X := M.Y) (Y := N.Y) φ).mpr (fun v => (hv ⟨v⟩).elim)
+    have hcomm : SystemArrow.comp M.incl φ = SystemArrow.comp e N.incl :=
+      SystemArrow.ext fun v => (hv ⟨v⟩).elim
+    have hmark : ∀ j, φ.mapOcc (M.b j) = N.b (σ j) := fun j => (hv ⟨(M.b j).1⟩).elim
+    have hmap : ∀ i, φ.mapOcc (t i) = t' i := fun i => (hv ⟨(t i).1⟩).elim
+    refine ⟨⟨e, φ, he, hφPerm, hcomm, σ, hmark⟩, rfl, rfl,
+      fun v => (hv ⟨v⟩).elim, hmap⟩
 
 /-- Empty / base-valued prescriptions yield marked pairs at every eligible level. -/
 theorem infra_82_exists_of_empty_mark {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

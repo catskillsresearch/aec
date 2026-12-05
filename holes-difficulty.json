@@ -5580,10 +5580,22 @@
     }
   },
   "infra_82_pointed_sufficiency_general": {
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "Tip-only sorry extracted from `infra_82_pointed_general`.",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Proved from Prop 7.5 hyp; upstream tip infra_82_prop75_iso_general remains.",
+    "features": {
+      "hardDeclaredDeps": 1,
+      "sorryAxInAxioms": false,
+      "statementTokens": null,
+      "unfinishedBlockers": 1
+    }
+  },
+  "infra_82_prop75_iso_general": {
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "General Prop 7.5 iso beyond Path-A packaging.",
     "features": {
       "hardDeclaredDeps": 0,
       "sorryAxInAxioms": true,

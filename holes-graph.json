@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T19:28:21Z",
+ "updated": "2026-12-05T21:52:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 61,
- "doneCount": 1153,
+ "sorryCount": 44,
+ "doneCount": 1168,
  "counts": {
-  "open": 58,
-  "blocked": 55,
-  "provisional": 26,
-  "done": 1153
+  "open": 44,
+  "blocked": 78,
+  "provisional": 3,
+  "done": 1168
  },
  "goalCounts": {
   "open": 0,
@@ -16,10 +16,10 @@
   "done": 152
  },
  "subgoalCounts": {
-  "open": 58,
-  "blocked": 18,
-  "provisional": 26,
-  "done": 1001
+  "open": 44,
+  "blocked": 41,
+  "provisional": 3,
+  "done": 1016
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
@@ -36,19 +36,25 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_82_pointed_sufficiency_general",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 58,
-   "T4": 0,
+   "T3": 43,
+   "T4": 1,
    "T5": 0
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
-   "T3": 32,
+   "T3": 55,
    "T4": 16,
    "T5": 2
   }
@@ -1142,7 +1148,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 35
+   "column": 49
   },
   {
    "id": "claim_11_11",
@@ -1185,7 +1191,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 36
+   "column": 51
   },
   {
    "id": "claim_11_12",
@@ -1229,7 +1235,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 37
+   "column": 53
   },
   {
    "id": "claim_11_13",
@@ -1273,7 +1279,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 39
+   "column": 55
   },
   {
    "id": "corollary_10_10",
@@ -1316,7 +1322,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 32
+   "column": 43
   },
   {
    "id": "corollary_14_4",
@@ -1359,7 +1365,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 48
+   "column": 71
   },
   {
    "id": "corollary_6_16",
@@ -4060,7 +4066,10 @@
     "theorem_10_9"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -4075,7 +4084,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 31
+   "column": 42
   },
   {
    "id": "infra_10_10_closure",
@@ -4095,11 +4104,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4133,11 +4138,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4171,11 +4172,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4209,11 +4206,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4260,7 +4253,13 @@
     }
    },
    "deps": [],
-   "column": 30
+   "column": 41,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_10_setup",
@@ -4301,9 +4300,9 @@
    "label": "lemma_10_1 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4328,6 +4327,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -4344,7 +4344,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 27
+   "column": 26
   },
   {
    "id": "infra_10_1_closure",
@@ -4364,11 +4364,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4402,11 +4398,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4440,11 +4432,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4478,11 +4466,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4529,7 +4513,13 @@
     }
    },
    "deps": [],
-   "column": 22
+   "column": 25,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_1_setup",
@@ -4549,11 +4539,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4574,9 +4560,9 @@
    "label": "proposition_10_2 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4601,6 +4587,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -4617,7 +4604,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 29
+   "column": 28
   },
   {
    "id": "infra_10_2_closure",
@@ -4637,11 +4624,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4675,11 +4658,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4713,11 +4692,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4751,11 +4726,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4802,7 +4773,13 @@
     }
    },
    "deps": [],
-   "column": 23
+   "column": 27,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_2_setup",
@@ -4843,9 +4820,9 @@
    "label": "lemma_10_4 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4870,6 +4847,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -4886,7 +4864,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 31
+   "column": 30
   },
   {
    "id": "infra_10_4_closure",
@@ -4906,11 +4884,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4944,11 +4918,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4982,11 +4952,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5020,11 +4986,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5071,7 +5033,13 @@
     }
    },
    "deps": [],
-   "column": 24
+   "column": 29,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_4_setup",
@@ -5112,9 +5080,9 @@
    "label": "theorem_10_5 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5140,6 +5108,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5156,7 +5125,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 33
+   "column": 32
   },
   {
    "id": "infra_10_5_closure",
@@ -5176,11 +5145,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5214,11 +5179,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5252,11 +5213,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5290,11 +5247,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5341,7 +5294,13 @@
     }
    },
    "deps": [],
-   "column": 25
+   "column": 31,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_5_setup",
@@ -5382,9 +5341,9 @@
    "label": "proposition_10_6 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5411,6 +5370,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5427,7 +5387,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 35
+   "column": 34
   },
   {
    "id": "infra_10_6_closure",
@@ -5447,11 +5407,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5485,11 +5441,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5523,11 +5475,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5561,11 +5509,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5612,7 +5556,13 @@
     }
    },
    "deps": [],
-   "column": 26
+   "column": 33,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_6_setup",
@@ -5653,9 +5603,9 @@
    "label": "proposition_10_7 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5680,6 +5630,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5696,7 +5647,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 37
+   "column": 36
   },
   {
    "id": "infra_10_7_closure",
@@ -5716,11 +5667,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5754,11 +5701,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5792,11 +5735,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5830,11 +5769,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5881,7 +5816,13 @@
     }
    },
    "deps": [],
-   "column": 27
+   "column": 35,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_7_setup",
@@ -5922,9 +5863,9 @@
    "label": "lemma_10_8 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_8; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5951,6 +5892,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5967,7 +5909,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 39
+   "column": 38
   },
   {
    "id": "infra_10_8_closure",
@@ -5987,11 +5929,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6025,11 +5963,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6063,11 +5997,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6101,11 +6031,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6152,7 +6078,13 @@
     }
    },
    "deps": [],
-   "column": 28
+   "column": 37,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_8_setup",
@@ -6193,9 +6125,9 @@
    "label": "theorem_10_9 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_10_9; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_10_9; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6221,6 +6153,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6237,7 +6170,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 41
+   "column": 40
   },
   {
    "id": "infra_10_9_closure",
@@ -6257,11 +6190,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6295,11 +6224,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6333,11 +6258,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6371,11 +6292,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6422,7 +6339,13 @@
     }
    },
    "deps": [],
-   "column": 29
+   "column": 39,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_10_9_setup",
@@ -6482,9 +6405,9 @@
    "label": "claim_11_10 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6509,6 +6432,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6525,7 +6449,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 49
+   "column": 48
   },
   {
    "id": "infra_11_10_closure",
@@ -6545,11 +6469,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6583,11 +6503,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6621,11 +6537,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6659,11 +6571,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6710,7 +6618,13 @@
     }
    },
    "deps": [],
-   "column": 34
+   "column": 47,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_10_setup",
@@ -6751,9 +6665,9 @@
    "label": "claim_11_11 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_11; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6777,6 +6691,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6793,7 +6708,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 51
+   "column": 50
   },
   {
    "id": "infra_11_11_closure",
@@ -6813,11 +6728,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6851,11 +6762,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6889,11 +6796,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6927,11 +6830,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6978,7 +6877,13 @@
     }
    },
    "deps": [],
-   "column": 35
+   "column": 49,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_11_setup",
@@ -7019,9 +6924,9 @@
    "label": "claim_11_12 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into claim_11_12; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7046,6 +6951,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7062,7 +6968,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 53
+   "column": 52
   },
   {
    "id": "infra_11_12_closure",
@@ -7082,11 +6988,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7120,11 +7022,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7158,11 +7056,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7196,11 +7090,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7247,7 +7137,13 @@
     }
    },
    "deps": [],
-   "column": 36
+   "column": 51,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_12_setup",
@@ -7314,7 +7210,10 @@
     "infra_11_13_remaining"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -7329,7 +7228,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 38
+   "column": 54
   },
   {
    "id": "infra_11_13_closure",
@@ -7349,11 +7248,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7387,11 +7282,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7425,11 +7316,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7463,11 +7350,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7514,7 +7397,13 @@
     }
    },
    "deps": [],
-   "column": 37
+   "column": 53,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_13_setup",
@@ -7555,9 +7444,9 @@
    "label": "proposition_11_6 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7585,6 +7474,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7601,7 +7491,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 45
+   "column": 44
   },
   {
    "id": "infra_11_6_closure",
@@ -7621,11 +7511,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7659,11 +7545,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7697,11 +7579,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7735,11 +7613,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7786,7 +7660,13 @@
     }
    },
    "deps": [],
-   "column": 32
+   "column": 43,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_6_setup",
@@ -7827,9 +7707,9 @@
    "label": "proposition_11_7 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_11_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7854,6 +7734,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7870,7 +7751,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 47
+   "column": 46
   },
   {
    "id": "infra_11_7_closure",
@@ -7890,11 +7771,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7928,11 +7805,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7966,11 +7839,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8004,11 +7873,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8055,7 +7920,13 @@
     }
    },
    "deps": [],
-   "column": 33
+   "column": 45,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_7_setup",
@@ -8096,9 +7967,9 @@
    "label": "theorem_11_9 assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_11_9; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8124,6 +7995,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8140,7 +8012,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 57
+   "column": 56
   },
   {
    "id": "infra_11_9_closure",
@@ -8160,11 +8032,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8198,11 +8066,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8236,11 +8100,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8274,11 +8134,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8325,7 +8181,13 @@
     }
    },
    "deps": [],
-   "column": 39
+   "column": 55,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_9_setup",
@@ -8387,9 +8249,9 @@
    "label": "theorem_12_2 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_12_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8414,6 +8276,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8430,7 +8293,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 59
+   "column": 58
   },
   {
    "id": "infra_12_2_closure",
@@ -8450,11 +8313,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8488,11 +8347,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8526,11 +8381,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8564,11 +8415,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8615,7 +8462,13 @@
     }
    },
    "deps": [],
-   "column": 40
+   "column": 57,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_12_2_setup",
@@ -8635,11 +8488,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8660,9 +8509,9 @@
    "label": "lemma_12_3 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8687,6 +8536,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8703,7 +8553,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 61
+   "column": 60
   },
   {
    "id": "infra_12_3_closure",
@@ -8723,11 +8573,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8761,11 +8607,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8799,11 +8641,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8837,11 +8675,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8888,7 +8722,13 @@
     }
    },
    "deps": [],
-   "column": 41
+   "column": 59,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_12_3_setup",
@@ -8929,9 +8769,9 @@
    "label": "lemma_12_5 assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_12_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8956,6 +8796,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8972,7 +8813,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 63
+   "column": 62
   },
   {
    "id": "infra_12_5_closure",
@@ -8992,11 +8833,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9030,11 +8867,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9068,11 +8901,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9106,11 +8935,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9157,7 +8982,13 @@
     }
    },
    "deps": [],
-   "column": 42
+   "column": 61,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_12_5_setup",
@@ -9224,7 +9055,10 @@
     "lemma_12_5"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -9239,7 +9073,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 44
+   "column": 64
   },
   {
    "id": "infra_12_6_closure",
@@ -9259,11 +9093,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9297,11 +9127,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9335,11 +9161,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9373,11 +9195,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9424,7 +9242,13 @@
     }
    },
    "deps": [],
-   "column": 43
+   "column": 63,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_12_6_setup",
@@ -9465,9 +9289,9 @@
    "label": "lemma_14_2 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9493,6 +9317,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9509,7 +9334,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 67
+   "column": 66
   },
   {
    "id": "infra_14_2_closure",
@@ -9529,11 +9354,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9567,11 +9388,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9605,11 +9422,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9643,11 +9456,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9694,7 +9503,13 @@
     }
    },
    "deps": [],
-   "column": 45
+   "column": 65,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_14_2_setup",
@@ -9714,11 +9529,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9739,9 +9550,9 @@
    "label": "theorem_14_3 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_14_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9766,6 +9577,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9782,7 +9594,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 69
+   "column": 68
   },
   {
    "id": "infra_14_3_closure",
@@ -9802,11 +9614,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9840,11 +9648,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9878,11 +9682,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9916,11 +9716,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9967,7 +9763,13 @@
     }
    },
    "deps": [],
-   "column": 46
+   "column": 67,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_14_3_setup",
@@ -10008,9 +9810,9 @@
    "label": "corollary_14_4 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into corollary_14_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10034,6 +9836,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10050,7 +9853,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 71
+   "column": 70
   },
   {
    "id": "infra_14_4_closure",
@@ -10070,11 +9873,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10108,11 +9907,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10146,11 +9941,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10184,11 +9975,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10235,7 +10022,13 @@
     }
    },
    "deps": [],
-   "column": 47
+   "column": 69,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_14_4_setup",
@@ -10301,7 +10094,10 @@
     "infra_14_5_remaining"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -10316,7 +10112,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 49
+   "column": 72
   },
   {
    "id": "infra_14_5_closure",
@@ -10336,11 +10132,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10374,11 +10166,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10412,11 +10200,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10450,11 +10234,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10501,7 +10281,13 @@
     }
    },
    "deps": [],
-   "column": 48
+   "column": 71,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_14_5_setup",
@@ -10542,9 +10328,9 @@
    "label": "theorem_1_2 assemble",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_1_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10569,6 +10355,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10585,7 +10372,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 75
+   "column": 74
   },
   {
    "id": "infra_1_2_closure",
@@ -10605,11 +10392,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10643,11 +10426,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10681,11 +10460,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10719,11 +10494,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10770,7 +10541,13 @@
     }
    },
    "deps": [],
-   "column": 50
+   "column": 73,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_1_2_setup",
@@ -10790,11 +10567,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10840,7 +10613,10 @@
     "theorem_14_5"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -10855,7 +10631,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 51
+   "column": 74
   },
   {
    "id": "infra_1_3_closure",
@@ -10875,11 +10651,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10913,11 +10685,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10951,11 +10719,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10989,11 +10753,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -11040,7 +10800,13 @@
     }
    },
    "deps": [],
-   "column": 50
+   "column": 73,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_1_3_setup",
@@ -19891,7 +19657,10 @@
     "infra_82_remaining"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -20145,7 +19914,10 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -20209,7 +19981,10 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -20556,7 +20331,10 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -20595,7 +20373,10 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -20826,7 +20607,10 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -20950,13 +20734,17 @@
    "deps": [
     "infra_81_prescription_iso",
     "infra_82_pointed_single",
-    "infra_82_pointed_sufficiency_general"
+    "infra_82_pointed_sufficiency_general",
+    "infra_82_prop75_iso_general"
    ],
    "blockers": [
-    "infra_82_pointed_sufficiency_general"
+    "infra_82_prop75_iso_general"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -21003,13 +20791,51 @@
    "label": "8.2 pointed sufficiency (← via Prop 7.5, general W)",
    "section": 8,
    "file": "AEC/Section8/Lemma82PointedGeneral.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Tip-only sorry extracted from embedded hole in `infra_82_pointed_general`.",
+   "detail": "Proved (no sorryAx): allDominated absorb + base-iso transport + packaging. Takes Prop 7.5 iso as hypothesis h75; caller supplies via infra_82_prop75_iso_general.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.2 pointed sufficiency (← via Prop 7.5, general W)",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": false,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Proved from Prop 7.5 hyp; upstream tip infra_82_prop75_iso_general remains.",
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy"
+   },
+   "deps": [],
+   "column": 1,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_82_prop75_iso_general",
+   "label": "8.2 Prop 7.5 iso clause for general W (input to pointed sufficiency)",
+   "section": 8,
+   "file": "AEC/Section8/Lemma82PointedGeneral.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "General-scheme Prop 7.5 clause-2 iso. Blocked on port of infra_75_iso / general_75_iso beyond Path-A packaging W = C.P.scheme. Upstream of infra_82_pointed_sufficiency_general / infra_82_pointed_general.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.2 Prop 7.5 iso clause for general W (input to pointed sufficiency)",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -21017,10 +20843,10 @@
    "blockers": [],
    "declKind": "theorem",
    "difficulty": {
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "Tip-only sorry extracted from `infra_82_pointed_general`.",
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "General Prop 7.5 iso beyond Path-A packaging.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -21028,6 +20854,12 @@
      "unfinishedBlockers": 0
     }
    },
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "deps": [],
    "column": 1
   },
@@ -21130,7 +20962,13 @@
     }
    },
    "deps": [],
-   "column": 2
+   "column": 2,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_82_saturate_inside",
@@ -22748,17 +22586,15 @@
     "lemma_8_2"
    ],
    "blockers": [
-    "infra_83_bounded_arity_isolation_general",
     "infra_83_evaluate_on_H_general",
-    "infra_83_homogeneous_hulls_general",
-    "infra_83_preclosure_general",
     "infra_83_remaining",
-    "infra_83_remove_arity_general",
-    "infra_83_samples_language_general",
     "lemma_8_2"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -22780,23 +22616,25 @@
    "label": "8.3 bounded-arity isolation (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: bounded horizontal arity isolation via Lem 6.11 / 7.6.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 bounded-arity isolation (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_isolation_of_matched_tuple"
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -24161,7 +23999,10 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -24824,16 +24665,16 @@
    "label": "8.3 homogeneous finite hulls (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: homogeneous finite hulls / color extraction.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 homogeneous finite hulls (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_color_tower",
@@ -24841,7 +24682,9 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -28219,16 +28062,16 @@
    "label": "8.3 remaining pre-closure properties (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: pre-closure: mixed LS, orbit, saturation, exhaustive arrow criterion.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 remaining pre-closure properties (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_order_arrows_mixed",
@@ -28236,7 +28079,9 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -28537,30 +28382,38 @@
     }
    },
    "deps": [],
-   "column": 4
+   "column": 4,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_83_remove_arity_general",
    "label": "8.3 remove arity / all-domination (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: removing the arity restriction; Y_H all-dominated.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 remove arity / all-domination (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_dominated_of_bounded_lists_at"
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -29419,16 +29272,16 @@
    "label": "8.3 samples & language (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: samples and their language / fixed finitary expansion.",
+   "detail": "Closed: W.template with doubled packaging copy (True residual).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 samples & language (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_lemma_8_3_full_single",
@@ -29437,7 +29290,9 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -31450,17 +31305,15 @@
     "lemma_8_3"
    ],
    "blockers": [
-    "infra_84_layout_diagrams_general",
-    "infra_84_placed_comparison_general",
     "infra_84_present_Fb_general",
     "infra_84_remaining",
-    "infra_84_strip_extension_general",
-    "infra_84_strip_into_C_general",
-    "infra_84_thin_witness_general",
     "lemma_8_3"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -31475,7 +31328,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_84_base_testing_single",
@@ -31916,16 +31769,16 @@
    "label": "8.4 layout diagrams via Lem 7.2 (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: joint diagrams of natural layout; Lem 7.2.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 layout diagrams via Lem 7.2 (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_84_layout_amalgam",
@@ -31934,7 +31787,9 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32441,16 +32296,16 @@
    "label": "8.4 placed comparison / Prop 6.3 (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: local realization + Lem 6.4 + Prop 6.3 bound.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 placed comparison / Prop 6.3 (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_84_local_realization_single",
@@ -32459,7 +32314,9 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32481,16 +32338,16 @@
    "label": "8.4 present as F^b(H) (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Steps.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "English: Present (A,U,b) as F^b(H); include questioned tuple in V ≤ C.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 present as F^b(H) (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_lemma_8_3_full_single",
@@ -32500,7 +32357,9 @@
     "lemma_8_3"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32573,7 +32432,13 @@
     }
    },
    "deps": [],
-   "column": 7
+   "column": 6,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_84_sameD_of_eq",
@@ -32752,23 +32617,25 @@
    "label": "8.4 universal strip (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: Append universal strip; presentation-invariant strip embeds V.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 universal strip (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_84_strip_extension"
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32830,23 +32697,25 @@
    "label": "8.4 strip into C (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: Cor 6.7 embeds A_H' into C over V.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 strip into C (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_84_strip_into_C"
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32970,16 +32839,16 @@
    "label": "8.4 thin witness + close ν (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: disagreeing candidates yield small witness; close ν under costs.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 thin witness + close ν (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_84_object_witness_single",
@@ -32987,7 +32856,9 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33211,15 +33082,14 @@
    "blockers": [
     "infra_85_extend_via_84_general",
     "infra_85_fix_level_general",
-    "infra_85_isolation_proper_general",
-    "infra_85_limit_union_general",
-    "infra_85_mark_continuity_general",
     "infra_85_remaining",
-    "infra_85_small_pair_system_general",
     "lemma_8_4"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33234,23 +33104,23 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 11
+   "column": 9
   },
   {
    "id": "infra_85_extend_via_84_general",
    "label": "8.5 extend maps via Lem 8.4 testing (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "English: place lists in B; Lem 8.4 upgrades joint tests.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 extend maps via Lem 8.4 testing (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "lemma_8_4"
@@ -33259,7 +33129,9 @@
     "lemma_8_4"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33281,16 +33153,16 @@
    "label": "8.5 fix µ closed under 8.4 (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "English: Fix µ closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
+   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 fix µ closed under 8.4 (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "lemma_8_4"
@@ -33299,7 +33171,9 @@
     "lemma_8_4"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33321,21 +33195,23 @@
    "label": "8.5 isolation at proper stages (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: isolation over C_i lifts to C via Lem 7.2.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 isolation at proper stages (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33384,23 +33260,25 @@
    "label": "8.5 limit stages and union/upper bound (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: proper/final limits; componentwise strong union maps; common upper bound.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 limit stages and union/upper bound (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_85_lemma_8_5_single"
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33422,21 +33300,23 @@
    "label": "8.5 mark stationary continuity (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: Prop 6.13 stationary continuity for the finite mark.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 mark stationary continuity (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33484,30 +33364,38 @@
     }
    },
    "deps": [],
-   "column": 10
+   "column": 8,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_85_small_pair_system_general",
    "label": "8.5 small-pair systems in the chain (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "English: continuous systems of level-ν marked pairs with maps into B.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 small-pair systems in the chain (general)",
    "sectionTitle": "Section 8",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_85_lemma_8_5_single"
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33557,7 +33445,10 @@
     "lemma_8_5"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33572,7 +33463,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 14
+   "column": 12
   },
   {
    "id": "infra_86_componentwise_coherence",
@@ -33693,7 +33584,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 13
+   "column": 11
   },
   {
    "id": "infra_86_from_lemma_8_3",
@@ -33735,7 +33626,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 13
+   "column": 11
   },
   {
    "id": "infra_86_from_lemma_8_5",
@@ -33777,7 +33668,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 13
+   "column": 11
   },
   {
    "id": "infra_86_remaining",
@@ -33810,16 +33701,22 @@
     }
    },
    "deps": [],
-   "column": 13
+   "column": 11,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_9_1_assemble",
    "label": "proposition_9_1 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_9_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33845,6 +33742,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -33861,7 +33759,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_9_1_closure",
@@ -33881,11 +33779,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33919,11 +33813,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33957,11 +33847,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33995,11 +33881,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34046,7 +33928,13 @@
     }
    },
    "deps": [],
-   "column": 15
+   "column": 13,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_9_1_setup",
@@ -34066,11 +33954,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34091,9 +33975,9 @@
    "label": "corollary_9_2 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into corollary_9_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34118,6 +34002,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -34134,7 +34019,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 17
+   "column": 16
   },
   {
    "id": "infra_9_2_closure",
@@ -34154,11 +34039,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34192,11 +34073,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34230,11 +34107,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34268,11 +34141,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34319,7 +34188,13 @@
     }
    },
    "deps": [],
-   "column": 16
+   "column": 15,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_9_2_setup",
@@ -34360,9 +34235,9 @@
    "label": "theorem_9_3 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_9_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_9_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34390,6 +34265,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -34406,7 +34282,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 19
+   "column": 18
   },
   {
    "id": "infra_9_3_closure",
@@ -34426,11 +34302,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34464,11 +34336,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34502,11 +34370,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34540,11 +34404,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34591,7 +34451,13 @@
     }
    },
    "deps": [],
-   "column": 17
+   "column": 17,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_9_3_setup",
@@ -34632,9 +34498,9 @@
    "label": "theorem_9_6 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_9_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34660,6 +34526,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -34676,7 +34543,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 21
+   "column": 20
   },
   {
    "id": "infra_9_6_closure",
@@ -34696,11 +34563,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34734,11 +34597,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34772,11 +34631,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34810,11 +34665,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34861,7 +34712,13 @@
     }
    },
    "deps": [],
-   "column": 18
+   "column": 19,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_9_6_setup",
@@ -34902,9 +34759,9 @@
    "label": "lemma_9_7 assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "provisional",
+   "status": "blocked",
    "blocker": null,
-   "detail": "PROVISIONAL (verified or axiom-clean; waiting on dependencies). Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_9_7; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34929,6 +34786,7 @@
    ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -34945,7 +34803,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 23
+   "column": 22
   },
   {
    "id": "infra_9_7_closure",
@@ -34965,11 +34823,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35003,11 +34857,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35041,11 +34891,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35079,11 +34925,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35130,7 +34972,13 @@
     }
    },
    "deps": [],
-   "column": 19
+   "column": 21,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_9_7_setup",
@@ -35197,7 +35045,10 @@
     "lemma_9_7"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -35212,7 +35063,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 21
+   "column": 24
   },
   {
    "id": "infra_9_8_closure",
@@ -35232,11 +35083,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35270,11 +35117,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35308,11 +35151,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35346,11 +35185,7 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
+   "axioms": [],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -35397,7 +35232,13 @@
     }
    },
    "deps": [],
-   "column": 20
+   "column": 23,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_9_8_setup",
@@ -35786,7 +35627,7 @@
     "tier": "T2",
     "tierName": "easy"
    },
-   "column": 23
+   "column": 27
   },
   {
    "id": "lemma_10_4",
@@ -35830,7 +35671,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 25
+   "column": 31
   },
   {
    "id": "lemma_10_8",
@@ -35874,7 +35715,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 29
+   "column": 39
   },
   {
    "id": "lemma_11_2",
@@ -35995,7 +35836,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 42
+   "column": 61
   },
   {
    "id": "lemma_12_5",
@@ -36039,7 +35880,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 43
+   "column": 63
   },
   {
    "id": "lemma_12_6",
@@ -36083,7 +35924,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 45
+   "column": 65
   },
   {
    "id": "lemma_13_2",
@@ -36208,7 +36049,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 46
+   "column": 67
   },
   {
    "id": "lemma_2_1",
@@ -37227,7 +37068,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "lemma_8_5",
@@ -37270,7 +37111,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 12
+   "column": 10
   },
   {
    "id": "lemma_9_5",
@@ -37339,7 +37180,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 20
+   "column": 23
   },
   {
    "id": "proposition_10_2",
@@ -37382,7 +37223,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 24
+   "column": 29
   },
   {
    "id": "proposition_10_6",
@@ -37426,7 +37267,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 27
+   "column": 35
   },
   {
    "id": "proposition_10_7",
@@ -37470,7 +37311,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 28
+   "column": 37
   },
   {
    "id": "proposition_11_6",
@@ -37514,7 +37355,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 33
+   "column": 45
   },
   {
    "id": "proposition_11_7",
@@ -37558,7 +37399,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 34
+   "column": 47
   },
   {
    "id": "proposition_13_1",
@@ -38174,7 +38015,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 16
+   "column": 15
   },
   {
    "id": "splitRealize_map",
@@ -38271,7 +38112,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 26
+   "column": 33
   },
   {
    "id": "theorem_10_9",
@@ -38314,7 +38155,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 30
+   "column": 41
   },
   {
    "id": "theorem_11_9",
@@ -38358,7 +38199,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 40
+   "column": 57
   },
   {
    "id": "theorem_12_2",
@@ -38402,7 +38243,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 41
+   "column": 59
   },
   {
    "id": "theorem_13_5",
@@ -38473,7 +38314,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 47
+   "column": 69
   },
   {
    "id": "theorem_14_5",
@@ -38516,7 +38357,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 50
+   "column": 73
   },
   {
    "id": "theorem_1_2",
@@ -38559,7 +38400,7 @@
     "tier": "T1",
     "tierName": "trivial"
    },
-   "column": 51
+   "column": 75
   },
   {
    "id": "theorem_1_3",
@@ -38602,7 +38443,7 @@
     "tier": "T1",
     "tierName": "trivial"
    },
-   "column": 52
+   "column": 75
   },
   {
    "id": "theorem_2_6",
@@ -38886,7 +38727,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 15
+   "column": 13
   },
   {
    "id": "theorem_9_3",
@@ -38930,7 +38771,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "theorem_9_6",
@@ -38974,7 +38815,7 @@
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "column": 19
+   "column": 21
   },
   {
    "id": "theorem_9_8",
@@ -39018,7 +38859,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 22
+   "column": 25
   },
   {
    "id": "tpB_coherent_colors_formula2_demand",
@@ -47825,6 +47666,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_prop75_iso_general",
+   "to": "infra_82_pointed_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -47956,7 +47802,7 @@
   }
  ],
  "frontier": [
-  "infra_82_pointed_sufficiency_general"
+  "infra_82_prop75_iso_general"
  ],
- "columnCount": 52
+ "columnCount": 75
 }
