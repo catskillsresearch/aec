@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-05T04:06:16Z",
+ "updated": "2026-12-05T04:06:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 61,
- "doneCount": 1152,
+ "doneCount": 1153,
  "counts": {
-  "open": 22,
+  "open": 21,
   "blocked": 80,
   "provisional": 0,
-  "done": 1152
+  "done": 1153
  },
  "goalCounts": {
   "open": 0,
@@ -16,10 +16,10 @@
   "done": 152
  },
  "subgoalCounts": {
-  "open": 22,
+  "open": 21,
   "blocked": 43,
   "provisional": 0,
-  "done": 1000
+  "done": 1001
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
@@ -38,807 +38,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_10_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_10_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_10_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_10_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_10_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_6_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_6_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_6_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_6_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_6_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_8_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_8_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_8_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_8_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_8_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_9_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_11_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_11_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_11_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_11_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_11_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_13_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_13_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_13_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_13_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_13_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_6_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_6_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_6_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_6_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_6_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_7_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_7_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_7_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_7_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_7_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_9_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_2_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_2_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_2_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_2_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_2_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_3_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_5_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_5_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_5_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_5_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_5_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_6_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_6_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_6_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_6_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_12_6_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_3_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_3_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_3_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_3_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_3_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_4_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_4_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_4_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_4_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_4_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_5_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_5_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_5_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_5_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_5_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_2_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_2_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_2_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_2_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_2_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_3_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_3_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_3_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_3_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_1_3_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_86_eligible_subclass_retained",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_1_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_1_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_1_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_1_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_1_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_2_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_3_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_6_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_6_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_6_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_6_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_6_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_7_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_7_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_7_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_7_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_7_setup",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_8_closure",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_8_coherence",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_8_key_estimate",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_8_main_construction",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_9_8_setup",
+   "id": "infra_86_componentwise_coherence",
    "from": "open",
    "to": "done"
   }
@@ -847,7 +47,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 22,
+   "T3": 21,
    "T4": 0,
    "T5": 0
   },
@@ -4899,7 +4099,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4933,7 +4137,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -4967,7 +4175,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5001,7 +4213,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5080,7 +4296,9 @@
     "theorem_9_8"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -5115,7 +4333,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5149,7 +4371,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5183,7 +4409,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5217,7 +4447,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5251,7 +4485,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5296,7 +4534,9 @@
     "lemma_10_1"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -5331,7 +4571,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5365,7 +4609,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5399,7 +4647,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5433,7 +4685,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5512,7 +4768,9 @@
     "proposition_10_2"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -5547,7 +4805,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5581,7 +4843,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5615,7 +4881,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5649,7 +4919,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5729,7 +5003,9 @@
     "lemma_10_4"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -5764,7 +5040,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5798,7 +5078,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5832,7 +5116,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5866,7 +5154,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -5947,7 +5239,9 @@
     "theorem_10_5"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -5982,7 +5276,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6016,7 +5314,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6050,7 +5352,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6084,7 +5390,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6163,7 +5473,9 @@
     "proposition_10_6"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -6198,7 +5510,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6232,7 +5548,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6266,7 +5586,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6300,7 +5624,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6381,7 +5709,9 @@
     "proposition_10_7"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -6416,7 +5746,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6450,7 +5784,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6484,7 +5822,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6518,7 +5860,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6598,7 +5944,9 @@
     "lemma_10_8"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -6633,7 +5981,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6667,7 +6019,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6701,7 +6057,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6735,7 +6095,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6833,7 +6197,9 @@
     "proposition_11_7"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -6868,7 +6234,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6902,7 +6272,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6936,7 +6310,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -6970,7 +6348,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7048,7 +6430,9 @@
     "claim_11_10"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -7083,7 +6467,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7117,7 +6505,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7151,7 +6543,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7185,7 +6581,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7264,7 +6664,9 @@
     "claim_11_11"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -7299,7 +6701,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7333,7 +6739,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7367,7 +6777,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7401,7 +6815,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7515,7 +6933,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7549,7 +6971,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7583,7 +7009,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7617,7 +7047,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7699,7 +7133,9 @@
     "theorem_10_5"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -7734,7 +7170,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7768,7 +7208,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7802,7 +7246,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7836,7 +7284,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7915,7 +7367,9 @@
     "proposition_11_6"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -7950,7 +7404,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -7984,7 +7442,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8018,7 +7480,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8052,7 +7518,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8132,7 +7602,9 @@
     "claim_11_13"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -8167,7 +7639,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8201,7 +7677,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8235,7 +7715,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8269,7 +7753,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8369,7 +7857,9 @@
     "theorem_11_9"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -8404,7 +7894,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8438,7 +7932,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8472,7 +7970,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8506,7 +8008,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8540,7 +8046,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8585,7 +8095,9 @@
     "theorem_12_2"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -8620,7 +8132,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8654,7 +8170,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8688,7 +8208,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8722,7 +8246,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8801,7 +8329,9 @@
     "lemma_12_3"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -8836,7 +8366,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8870,7 +8404,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8904,7 +8442,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -8938,7 +8480,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9052,7 +8598,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9086,7 +8636,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9120,7 +8674,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9154,7 +8712,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9234,7 +8796,9 @@
     "lemma_12_6"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -9269,7 +8833,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9303,7 +8871,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9337,7 +8909,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9371,7 +8947,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9405,7 +8985,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9450,7 +9034,9 @@
     "lemma_14_2"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -9485,7 +9071,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9519,7 +9109,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9553,7 +9147,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9587,7 +9185,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9665,7 +9267,9 @@
     "theorem_14_3"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -9700,7 +9304,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9734,7 +9342,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9768,7 +9380,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9802,7 +9418,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9915,7 +9535,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9949,7 +9573,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -9983,7 +9611,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10017,7 +9649,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10096,7 +9732,9 @@
     "theorem_14_5"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -10131,7 +9769,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10165,7 +9807,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10199,7 +9845,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10233,7 +9883,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10267,7 +9921,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10346,7 +10004,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10380,7 +10042,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10414,7 +10080,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -10448,7 +10118,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -32795,7 +32469,6 @@
     "lemma_8_5"
    ],
    "blockers": [
-    "infra_86_componentwise_coherence",
     "infra_86_from_lemma_8_2",
     "infra_86_from_lemma_8_3",
     "infra_86_from_lemma_8_5",
@@ -32824,7 +32497,7 @@
    "label": "8.6 componentwise coherence / MarkedArrow",
    "section": 8,
    "file": "AEC/Section8/Theorem86Steps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "English: composition and coherence are componentwise; fid_86_marked_arrows.",
    "path": "main",
@@ -32841,7 +32514,9 @@
    ],
    "blockers": [],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32919,7 +32594,9 @@
     "lemma_8_2"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32959,7 +32636,9 @@
     "lemma_8_3"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -32999,7 +32678,9 @@
     "lemma_8_5"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33046,7 +32727,9 @@
     "theorem_8_6"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33081,7 +32764,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33115,7 +32802,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33149,7 +32840,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33183,7 +32878,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33217,7 +32916,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33262,7 +32965,9 @@
     "proposition_9_1"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33297,7 +33002,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33331,7 +33040,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33365,7 +33078,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33399,7 +33116,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33481,7 +33202,9 @@
     "corollary_9_2"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33516,7 +33239,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33550,7 +33277,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33584,7 +33315,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33618,7 +33353,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33698,7 +33437,9 @@
     "theorem_9_3"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33733,7 +33474,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33767,7 +33512,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33801,7 +33550,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33835,7 +33588,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33914,7 +33671,9 @@
     "theorem_9_6"
    ],
    "axioms": [
-    "sorryAx"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -33949,7 +33708,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -33983,7 +33746,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34017,7 +33784,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34051,7 +33822,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34165,7 +33940,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34199,7 +33978,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34233,7 +34016,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {
@@ -34267,7 +34054,11 @@
    "holes": [],
    "deps": [],
    "blockers": [],
-   "axioms": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "features": {

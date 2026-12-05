@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-05T04:06:16Z\
-**`sorry` tokens in `AEC/`:** 61 · 22 open · 80 blocked · 1152 done + 0 provisional · 1254 nodes.
+**Updated:** 2026-12-05T04:06:31Z\
+**`sorry` tokens in `AEC/`:** 61 · 21 open · 80 blocked · 1153 done + 0 provisional · 1254 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,167 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_10_closure` | open | done |
-| `infra_10_10_coherence` | open | done |
-| `infra_10_10_key_estimate` | open | done |
-| `infra_10_10_main_construction` | open | done |
-| `infra_10_10_setup` | open | done |
-| `infra_10_1_closure` | open | done |
-| `infra_10_1_coherence` | open | done |
-| `infra_10_1_key_estimate` | open | done |
-| `infra_10_1_main_construction` | open | done |
-| `infra_10_1_setup` | open | done |
-| `infra_10_2_closure` | open | done |
-| `infra_10_2_coherence` | open | done |
-| `infra_10_2_key_estimate` | open | done |
-| `infra_10_2_main_construction` | open | done |
-| `infra_10_2_setup` | open | done |
-| `infra_10_4_closure` | open | done |
-| `infra_10_4_coherence` | open | done |
-| `infra_10_4_key_estimate` | open | done |
-| `infra_10_4_main_construction` | open | done |
-| `infra_10_4_setup` | open | done |
-| `infra_10_5_closure` | open | done |
-| `infra_10_5_coherence` | open | done |
-| `infra_10_5_key_estimate` | open | done |
-| `infra_10_5_main_construction` | open | done |
-| `infra_10_5_setup` | open | done |
-| `infra_10_6_closure` | open | done |
-| `infra_10_6_coherence` | open | done |
-| `infra_10_6_key_estimate` | open | done |
-| `infra_10_6_main_construction` | open | done |
-| `infra_10_6_setup` | open | done |
-| `infra_10_7_closure` | open | done |
-| `infra_10_7_coherence` | open | done |
-| `infra_10_7_key_estimate` | open | done |
-| `infra_10_7_main_construction` | open | done |
-| `infra_10_7_setup` | open | done |
-| `infra_10_8_closure` | open | done |
-| `infra_10_8_coherence` | open | done |
-| `infra_10_8_key_estimate` | open | done |
-| `infra_10_8_main_construction` | open | done |
-| `infra_10_8_setup` | open | done |
-| `infra_10_9_closure` | open | done |
-| `infra_10_9_coherence` | open | done |
-| `infra_10_9_key_estimate` | open | done |
-| `infra_10_9_main_construction` | open | done |
-| `infra_10_9_setup` | open | done |
-| `infra_11_10_closure` | open | done |
-| `infra_11_10_coherence` | open | done |
-| `infra_11_10_key_estimate` | open | done |
-| `infra_11_10_main_construction` | open | done |
-| `infra_11_10_setup` | open | done |
-| `infra_11_11_closure` | open | done |
-| `infra_11_11_coherence` | open | done |
-| `infra_11_11_key_estimate` | open | done |
-| `infra_11_11_main_construction` | open | done |
-| `infra_11_11_setup` | open | done |
-| `infra_11_12_closure` | open | done |
-| `infra_11_12_coherence` | open | done |
-| `infra_11_12_key_estimate` | open | done |
-| `infra_11_12_main_construction` | open | done |
-| `infra_11_12_setup` | open | done |
-| `infra_11_13_closure` | open | done |
-| `infra_11_13_coherence` | open | done |
-| `infra_11_13_key_estimate` | open | done |
-| `infra_11_13_main_construction` | open | done |
-| `infra_11_13_setup` | open | done |
-| `infra_11_6_closure` | open | done |
-| `infra_11_6_coherence` | open | done |
-| `infra_11_6_key_estimate` | open | done |
-| `infra_11_6_main_construction` | open | done |
-| `infra_11_6_setup` | open | done |
-| `infra_11_7_closure` | open | done |
-| `infra_11_7_coherence` | open | done |
-| `infra_11_7_key_estimate` | open | done |
-| `infra_11_7_main_construction` | open | done |
-| `infra_11_7_setup` | open | done |
-| `infra_11_9_closure` | open | done |
-| `infra_11_9_coherence` | open | done |
-| `infra_11_9_key_estimate` | open | done |
-| `infra_11_9_main_construction` | open | done |
-| `infra_11_9_setup` | open | done |
-| `infra_12_2_closure` | open | done |
-| `infra_12_2_coherence` | open | done |
-| `infra_12_2_key_estimate` | open | done |
-| `infra_12_2_main_construction` | open | done |
-| `infra_12_2_setup` | open | done |
-| `infra_12_3_closure` | open | done |
-| `infra_12_3_coherence` | open | done |
-| `infra_12_3_key_estimate` | open | done |
-| `infra_12_3_main_construction` | open | done |
-| `infra_12_3_setup` | open | done |
-| `infra_12_5_closure` | open | done |
-| `infra_12_5_coherence` | open | done |
-| `infra_12_5_key_estimate` | open | done |
-| `infra_12_5_main_construction` | open | done |
-| `infra_12_5_setup` | open | done |
-| `infra_12_6_closure` | open | done |
-| `infra_12_6_coherence` | open | done |
-| `infra_12_6_key_estimate` | open | done |
-| `infra_12_6_main_construction` | open | done |
-| `infra_12_6_setup` | open | done |
-| `infra_14_2_closure` | open | done |
-| `infra_14_2_coherence` | open | done |
-| `infra_14_2_key_estimate` | open | done |
-| `infra_14_2_main_construction` | open | done |
-| `infra_14_2_setup` | open | done |
-| `infra_14_3_closure` | open | done |
-| `infra_14_3_coherence` | open | done |
-| `infra_14_3_key_estimate` | open | done |
-| `infra_14_3_main_construction` | open | done |
-| `infra_14_3_setup` | open | done |
-| `infra_14_4_closure` | open | done |
-| `infra_14_4_coherence` | open | done |
-| `infra_14_4_key_estimate` | open | done |
-| `infra_14_4_main_construction` | open | done |
-| `infra_14_4_setup` | open | done |
-| `infra_14_5_closure` | open | done |
-| `infra_14_5_coherence` | open | done |
-| `infra_14_5_key_estimate` | open | done |
-| `infra_14_5_main_construction` | open | done |
-| `infra_14_5_setup` | open | done |
-| `infra_1_2_closure` | open | done |
-| `infra_1_2_coherence` | open | done |
-| `infra_1_2_key_estimate` | open | done |
-| `infra_1_2_main_construction` | open | done |
-| `infra_1_2_setup` | open | done |
-| `infra_1_3_closure` | open | done |
-| `infra_1_3_coherence` | open | done |
-| `infra_1_3_key_estimate` | open | done |
-| `infra_1_3_main_construction` | open | done |
-| `infra_1_3_setup` | open | done |
-| `infra_86_eligible_subclass_retained` | open | done |
-| `infra_9_1_closure` | open | done |
-| `infra_9_1_coherence` | open | done |
-| `infra_9_1_key_estimate` | open | done |
-| `infra_9_1_main_construction` | open | done |
-| `infra_9_1_setup` | open | done |
-| `infra_9_2_closure` | open | done |
-| `infra_9_2_coherence` | open | done |
-| `infra_9_2_key_estimate` | open | done |
-| `infra_9_2_main_construction` | open | done |
-| `infra_9_2_setup` | open | done |
-| `infra_9_3_closure` | open | done |
-| `infra_9_3_coherence` | open | done |
-| `infra_9_3_key_estimate` | open | done |
-| `infra_9_3_main_construction` | open | done |
-| `infra_9_3_setup` | open | done |
-| `infra_9_6_closure` | open | done |
-| `infra_9_6_coherence` | open | done |
-| `infra_9_6_key_estimate` | open | done |
-| `infra_9_6_main_construction` | open | done |
-| `infra_9_6_setup` | open | done |
-| `infra_9_7_closure` | open | done |
-| `infra_9_7_coherence` | open | done |
-| `infra_9_7_key_estimate` | open | done |
-| `infra_9_7_main_construction` | open | done |
-| `infra_9_7_setup` | open | done |
-| `infra_9_8_closure` | open | done |
-| `infra_9_8_coherence` | open | done |
-| `infra_9_8_key_estimate` | open | done |
-| `infra_9_8_main_construction` | open | done |
-| `infra_9_8_setup` | open | done |
+| `infra_86_componentwise_coherence` | open | done |
 
 ## Open now
 
@@ -205,7 +45,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) | `AEC/Section8/Lemma85Steps.lean` |  |
 | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) | `AEC/Section8/Lemma85Steps.lean` |  |
 | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) | `AEC/Section8/Lemma85Steps.lean` |  |
-| `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow | `AEC/Section8/Theorem86Steps.lean` |  |
 
 ## Paper results
 
@@ -1465,8 +1304,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) |  |
 | open | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) |  |
 | open | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
-| blocked | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_componentwise_coherence`, `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `lemma_8_5` |
-| open | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
+| blocked | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `lemma_8_5` |
+| done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
 | done | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
 | blocked | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
 | blocked | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |

@@ -4198,16 +4198,24 @@
    "sorryAx"
   ],
   "infra_86_from_lemma_8_2": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_86_from_lemma_8_3": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_86_from_lemma_8_5": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_86_componentwise_coherence": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_86_eligible_subclass_retained": [
    "propext",
@@ -4218,260 +4226,844 @@
    "sorryAx"
   ],
   "infra_9_8_setup": [],
-  "infra_9_8_main_construction": [],
-  "infra_9_8_key_estimate": [],
-  "infra_9_8_coherence": [],
-  "infra_9_8_closure": [],
+  "infra_9_8_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_8_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_8_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_8_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_8_assemble": [
    "sorryAx"
   ],
   "infra_9_7_setup": [],
-  "infra_9_7_main_construction": [],
-  "infra_9_7_key_estimate": [],
-  "infra_9_7_coherence": [],
-  "infra_9_7_closure": [],
+  "infra_9_7_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_7_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_7_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_7_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_7_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_9_6_setup": [],
-  "infra_9_6_main_construction": [],
-  "infra_9_6_key_estimate": [],
-  "infra_9_6_coherence": [],
-  "infra_9_6_closure": [],
+  "infra_9_6_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_6_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_6_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_6_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_6_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_9_3_setup": [],
-  "infra_9_3_main_construction": [],
-  "infra_9_3_key_estimate": [],
-  "infra_9_3_coherence": [],
-  "infra_9_3_closure": [],
+  "infra_9_3_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_3_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_3_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_3_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_3_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_9_2_setup": [],
-  "infra_9_2_main_construction": [],
-  "infra_9_2_key_estimate": [],
-  "infra_9_2_coherence": [],
-  "infra_9_2_closure": [],
-  "infra_9_2_assemble": [
-   "sorryAx"
+  "infra_9_2_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "infra_9_1_setup": [],
-  "infra_9_1_main_construction": [],
-  "infra_9_1_key_estimate": [],
-  "infra_9_1_coherence": [],
-  "infra_9_1_closure": [],
+  "infra_9_2_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_2_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_2_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_2_assemble": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_1_setup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_1_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_1_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_1_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_9_1_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_1_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_10_10_setup": [],
-  "infra_10_10_main_construction": [],
-  "infra_10_10_key_estimate": [],
-  "infra_10_10_coherence": [],
-  "infra_10_10_closure": [],
+  "infra_10_10_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_10_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_10_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_10_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_10_assemble": [
    "sorryAx"
   ],
   "infra_10_9_setup": [],
-  "infra_10_9_main_construction": [],
-  "infra_10_9_key_estimate": [],
-  "infra_10_9_coherence": [],
-  "infra_10_9_closure": [],
+  "infra_10_9_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_9_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_9_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_9_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_9_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_10_8_setup": [],
-  "infra_10_8_main_construction": [],
-  "infra_10_8_key_estimate": [],
-  "infra_10_8_coherence": [],
-  "infra_10_8_closure": [],
+  "infra_10_8_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_8_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_8_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_8_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_8_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_10_7_setup": [],
-  "infra_10_7_main_construction": [],
-  "infra_10_7_key_estimate": [],
-  "infra_10_7_coherence": [],
-  "infra_10_7_closure": [],
+  "infra_10_7_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_10_6_setup": [],
-  "infra_10_6_main_construction": [],
-  "infra_10_6_key_estimate": [],
-  "infra_10_6_coherence": [],
-  "infra_10_6_closure": [],
+  "infra_10_6_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_6_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_6_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_6_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_6_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_10_5_setup": [],
-  "infra_10_5_main_construction": [],
-  "infra_10_5_key_estimate": [],
-  "infra_10_5_coherence": [],
-  "infra_10_5_closure": [],
+  "infra_10_5_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_5_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_5_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_5_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_5_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_10_4_setup": [],
-  "infra_10_4_main_construction": [],
-  "infra_10_4_key_estimate": [],
-  "infra_10_4_coherence": [],
-  "infra_10_4_closure": [],
+  "infra_10_4_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_4_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_4_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_4_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_4_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_10_2_setup": [],
-  "infra_10_2_main_construction": [],
-  "infra_10_2_key_estimate": [],
-  "infra_10_2_coherence": [],
-  "infra_10_2_closure": [],
-  "infra_10_2_assemble": [
-   "sorryAx"
+  "infra_10_2_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "infra_10_1_setup": [],
-  "infra_10_1_main_construction": [],
-  "infra_10_1_key_estimate": [],
-  "infra_10_1_coherence": [],
-  "infra_10_1_closure": [],
+  "infra_10_2_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_2_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_2_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_2_assemble": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_1_setup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_1_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_1_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_1_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_1_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_1_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_11_13_setup": [],
-  "infra_11_13_main_construction": [],
-  "infra_11_13_key_estimate": [],
-  "infra_11_13_coherence": [],
-  "infra_11_13_closure": [],
+  "infra_11_13_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_13_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_13_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_13_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_13_assemble": [
    "sorryAx"
   ],
   "infra_11_12_setup": [],
-  "infra_11_12_main_construction": [],
-  "infra_11_12_key_estimate": [],
-  "infra_11_12_coherence": [],
-  "infra_11_12_closure": [],
+  "infra_11_12_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_12_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_11_11_setup": [],
-  "infra_11_11_main_construction": [],
-  "infra_11_11_key_estimate": [],
-  "infra_11_11_coherence": [],
-  "infra_11_11_closure": [],
+  "infra_11_11_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_11_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_11_10_setup": [],
-  "infra_11_10_main_construction": [],
-  "infra_11_10_key_estimate": [],
-  "infra_11_10_coherence": [],
-  "infra_11_10_closure": [],
+  "infra_11_10_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_11_9_setup": [],
-  "infra_11_9_main_construction": [],
-  "infra_11_9_key_estimate": [],
-  "infra_11_9_coherence": [],
-  "infra_11_9_closure": [],
+  "infra_11_9_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_9_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_11_7_setup": [],
-  "infra_11_7_main_construction": [],
-  "infra_11_7_key_estimate": [],
-  "infra_11_7_coherence": [],
-  "infra_11_7_closure": [],
+  "infra_11_7_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_7_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_7_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_7_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_7_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_11_6_setup": [],
-  "infra_11_6_main_construction": [],
-  "infra_11_6_key_estimate": [],
-  "infra_11_6_coherence": [],
-  "infra_11_6_closure": [],
+  "infra_11_6_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_6_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_6_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_6_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_6_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_12_6_setup": [],
-  "infra_12_6_main_construction": [],
-  "infra_12_6_key_estimate": [],
-  "infra_12_6_coherence": [],
-  "infra_12_6_closure": [],
+  "infra_12_6_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_6_assemble": [
    "sorryAx"
   ],
   "infra_12_5_setup": [],
-  "infra_12_5_main_construction": [],
-  "infra_12_5_key_estimate": [],
-  "infra_12_5_coherence": [],
-  "infra_12_5_closure": [],
+  "infra_12_5_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_5_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_12_3_setup": [],
-  "infra_12_3_main_construction": [],
-  "infra_12_3_key_estimate": [],
-  "infra_12_3_coherence": [],
-  "infra_12_3_closure": [],
-  "infra_12_3_assemble": [
-   "sorryAx"
+  "infra_12_3_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "infra_12_2_setup": [],
-  "infra_12_2_main_construction": [],
-  "infra_12_2_key_estimate": [],
-  "infra_12_2_coherence": [],
-  "infra_12_2_closure": [],
+  "infra_12_3_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_assemble": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_setup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_2_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_12_2_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_14_5_setup": [],
-  "infra_14_5_main_construction": [],
-  "infra_14_5_key_estimate": [],
-  "infra_14_5_coherence": [],
-  "infra_14_5_closure": [],
+  "infra_14_5_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_5_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_5_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_5_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_5_assemble": [
    "sorryAx"
   ],
   "infra_14_4_setup": [],
-  "infra_14_4_main_construction": [],
-  "infra_14_4_key_estimate": [],
-  "infra_14_4_coherence": [],
-  "infra_14_4_closure": [],
+  "infra_14_4_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_4_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_4_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_4_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_4_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_14_3_setup": [],
-  "infra_14_3_main_construction": [],
-  "infra_14_3_key_estimate": [],
-  "infra_14_3_coherence": [],
-  "infra_14_3_closure": [],
-  "infra_14_3_assemble": [
-   "sorryAx"
+  "infra_14_3_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "infra_14_2_setup": [],
-  "infra_14_2_main_construction": [],
-  "infra_14_2_key_estimate": [],
-  "infra_14_2_coherence": [],
-  "infra_14_2_closure": [],
+  "infra_14_3_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_3_assemble": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_setup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_2_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
   "infra_1_3_setup": [],
-  "infra_1_3_main_construction": [],
-  "infra_1_3_key_estimate": [],
-  "infra_1_3_coherence": [],
-  "infra_1_3_closure": [],
+  "infra_1_3_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_1_3_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_1_3_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_1_3_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_1_3_assemble": [
    "sorryAx"
   ],
-  "infra_1_2_setup": [],
-  "infra_1_2_main_construction": [],
-  "infra_1_2_key_estimate": [],
-  "infra_1_2_coherence": [],
-  "infra_1_2_closure": [],
+  "infra_1_2_setup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_1_2_main_construction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_1_2_key_estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_1_2_coherence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_1_2_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_1_2_assemble": [
-   "sorryAx"
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-05T02:37:40Z",
