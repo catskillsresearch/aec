@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T17:29:21Z",
+ "updated": "2026-12-06T18:25:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
+ "sorryCount": 52,
  "doneCount": 1183,
  "counts": {
-  "open": 48,
+  "open": 52,
   "blocked": 0,
-  "provisional": 98,
+  "provisional": 99,
   "done": 1183,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 48,
+  "open": 52,
   "blocked": 0,
-  "provisional": 61,
+  "provisional": 62,
   "done": 1031,
   "idk": 0
  },
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_card",
+   "id": "infra_11_10_remaining",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -54,8 +54,8 @@
    "T1": 0,
    "T2": 0,
    "T3": 28,
-   "T4": 9,
-   "T5": 11
+   "T4": 11,
+   "T5": 13
   },
   "blocked": {
    "T1": 0,
@@ -1126,7 +1126,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_10 := infra_11_10_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows for D, G_L categorical at the level, common type witnessed in a pointed system (SamePointedGeometricType). Old arbitrary form false (AEC.Audit.claim_11_10_arbitrary_false). Blocked on proposition_10_7, proposition_11_7.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_10 := infra_11_10_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows for D, G_L categorical at the level, common type witnessed in a pointed system (SamePointedGeometricType). Old arbitrary form false (AEC.Audit.claim_11_10_arbitrary_false). Blocked on proposition_10_7, proposition_11_7. The level is a strong limit.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -7397,7 +7397,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into claim_11_10; paper goal is glue with no sorry.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into claim_11_10; paper goal is glue with no sorry. The level is a strong limit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7578,22 +7578,108 @@
    "column": 48
   },
   {
+   "id": "infra_11_10_orbit_bound",
+   "label": "Claim 11.10 orbit bound",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_orbit_bound.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "At a strong-limit level where G_L is categorical, a finite tuple has at most χ orbits over a parameter set of size at most χ.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 orbit bound",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 76,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Lemma 6.1 inside G_L: at most χ orbits of a finite tuple over a parameter set of size at most χ.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_10_orbit_equiv",
+   "label": "Claim 11.10 orbit equivalence",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_orbit_equiv.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The pointed automorphisms of one geometric system that fix a parameter tuple are closed under inverses and composition.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 orbit equivalence",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Pointed automorphisms of one geometric system, fixing a parameter tuple, are closed under inverses and composition.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_11_10_remaining",
    "label": "infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§11.10 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Claim 11.10 assembled from the zero-axis case, bounded testing, the extension tree, and the orbit bound. The level is a strong limit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_10_orbit_bound",
+    "infra_11_10_orbit_equiv",
+    "infra_11_10_separating",
+    "infra_11_10_tree",
+    "infra_11_10_zero"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -7607,7 +7693,13 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_11_10_orbit_bound",
+    "infra_11_10_orbit_equiv",
+    "infra_11_10_separating",
+    "infra_11_10_tree",
+    "infra_11_10_zero"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -7616,6 +7708,46 @@
     "Quot.sound"
    ],
    "idk": false
+  },
+  {
+   "id": "infra_11_10_separating",
+   "label": "Claim 11.10 bounded testing",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_separating.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "If two finite jointly fresh tuples have different types, some finite tuple f from the base separates their diagrams.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 bounded testing",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Bounded testing: distinct finite fresh types differ on the diagram of some finite tuple from the base.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_11_10_setup",
@@ -7650,6 +7782,86 @@
     "tierName": "medium"
    },
    "column": 48
+  },
+  {
+   "id": "infra_11_10_tree",
+   "label": "Claim 11.10 extension tree",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tree.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A binary tree of fresh extensions puts 2^ε images of the separating tuple into different orbits over at most χ parameters.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 extension tree",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 86,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Binary tree of fresh extensions of height ε, rich leaves, and 2^ε orbits of the separating tuple.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_10_zero",
+   "label": "Claim 11.10 at zero axes",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zero.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Zero axes: uniqueness of finite fresh types is the base-change calculation of Proposition 10.7.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 at zero axes",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Zero-axis case of Claim 11.10: types over a pointed base are the underlying K-types (Proposition 10.7).",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_11_11_assemble",
@@ -49420,6 +49632,31 @@
    "note": "nonempty maximal independent extension"
   },
   {
+   "from": "infra_11_10_zero",
+   "to": "infra_11_10_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_separating",
+   "to": "infra_11_10_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tree",
+   "to": "infra_11_10_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_orbit_bound",
+   "to": "infra_11_10_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_orbit_equiv",
+   "to": "infra_11_10_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -49568,6 +49805,11 @@
   "infra_10_7_to_product",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
+  "infra_11_10_orbit_bound",
+  "infra_11_10_orbit_equiv",
+  "infra_11_10_separating",
+  "infra_11_10_tree",
+  "infra_11_10_zero",
   "infra_11_6_pointed",
   "infra_11_7_arrows",
   "infra_11_7_objects",

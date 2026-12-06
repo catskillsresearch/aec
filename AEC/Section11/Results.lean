@@ -286,18 +286,8 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
 theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y0 Y1 : GeometricSystem K n L) (PX : X.IsPointed D) (P0 : Y0.IsPointed D)
-        (P1 : Y1.IsPointed D),
-        X.UniformAt μ → Y0.UniformAt μ → Y1.UniformAt μ →
-        ∀ (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1),
-          f0.IsPointed PX P0 → f1.IsPointed PX P1 →
-          ∀ (k : ℕ) (labs : Fin k → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-            (b0 : ∀ i, (Y0.vertex (labs i)).carrier)
-            (b1 : ∀ i, (Y1.vertex (labs i)).carrier),
-            JointlyFreshIndexed f0 labs hlabs b0 →
-            JointlyFreshIndexed f1 labs hlabs b1 →
-            SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1 := by
+    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → μ.IsStrongLimit → GLCategoricalAt D n L μ →
+      FreshUniqueness K D (n := n) (L := L) μ := by
   have := infra_11_10_setup
   have := infra_11_10_main_construction
   have := infra_11_10_key_estimate
@@ -311,22 +301,13 @@ list of active labels, all jointly fresh tuples with those labels have the same 
 type `D` (fixed pregeometry), standing hypotheses added, and the common type is witnessed in a
 pointed system (`SamePointedGeometricType`). The former statement for arbitrary systems was false
 (`AEC.Audit.claim_11_10_arbitrary_false`: unconstrained `indep`). In the paper this claim sits in
-the proof of Theorem 11.9 after Proposition 11.7, so `G_L` categoricity at the level is assumed. -/
+the proof of Theorem 11.9 after Proposition 11.7, so `G_L` categoricity at the level is assumed.
+The level is a strong limit, so a cardinal `χ < μ` with `χ ^ (|f| + ℵ₀) = χ` and `2^χ < μ` exists. -/
 theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y0 Y1 : GeometricSystem K n L) (PX : X.IsPointed D) (P0 : Y0.IsPointed D)
-        (P1 : Y1.IsPointed D),
-        X.UniformAt μ → Y0.UniformAt μ → Y1.UniformAt μ →
-        ∀ (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1),
-          f0.IsPointed PX P0 → f1.IsPointed PX P1 →
-          ∀ (k : ℕ) (labs : Fin k → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-            (b0 : ∀ i, (Y0.vertex (labs i)).carrier)
-            (b1 : ∀ i, (Y1.vertex (labs i)).carrier),
-            JointlyFreshIndexed f0 labs hlabs b0 →
-            JointlyFreshIndexed f1 labs hlabs b1 →
-            SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1 :=
+    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → μ.IsStrongLimit → GLCategoricalAt D n L μ →
+      FreshUniqueness K D (n := n) (L := L) μ :=
   infra_11_10_assemble K D hD hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}

@@ -5307,7 +5307,7 @@
   "score": 50,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Tip-only sorry extracted from `infra_11_10_assemble`.",
+  "reason": "Case split of Claim 11.10: zero axes, or a separating tuple, a tree of extensions, and an orbit bound.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6028,6 +6028,66 @@
   "tier": "T5",
   "tierName": "major",
   "reason": "Prop 7.5(2) for arbitrary schemes. The sorry lives here; infra_82_prop75_baf_arbitrary only projects the tail.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_10_zero": {
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Zero-axis case of Claim 11.10: types over a pointed base are the underlying K-types (Proposition 10.7).",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_10_separating": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Bounded testing: distinct finite fresh types differ on the diagram of some finite tuple from the base.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_10_tree": {
+  "score": 86,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Binary tree of fresh extensions of height ε, rich leaves, and 2^ε orbits of the separating tuple.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_10_orbit_bound": {
+  "score": 76,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Lemma 6.1 inside G_L: at most χ orbits of a finite tuple over a parameter set of size at most χ.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_10_orbit_equiv": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Pointed automorphisms of one geometric system, fixing a parameter tuple, are closed under inverses and composition.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

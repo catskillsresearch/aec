@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T17:29:21Z\
-**`sorry` tokens in `AEC/`:** 48 · 48 open · 0 blocked · 0 idk · 1183 done + 98 provisional · 1329 nodes.
+**Updated:** 2026-12-06T18:25:52Z\
+**`sorry` tokens in `AEC/`:** 52 · 52 open · 0 blocked · 0 idk · 1183 done + 99 provisional · 1334 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_5_card` | open | done |
+| `infra_11_10_remaining` | open | provisional |
 
 ## Open now
 
@@ -36,7 +36,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_7_to_product` | infra | 10.7 independence yields a product | `AEC/Section10/infra_10_7_to_product.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
-| `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `AEC/Section11/infra_11_10_remaining.lean` |  |
+| `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound | `AEC/Section11/infra_11_10_orbit_bound.lean` |  |
+| `infra_11_10_orbit_equiv` | infra | Claim 11.10 orbit equivalence | `AEC/Section11/infra_11_10_orbit_equiv.lean` |  |
+| `infra_11_10_separating` | infra | Claim 11.10 bounded testing | `AEC/Section11/infra_11_10_separating.lean` |  |
+| `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
+| `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `AEC/Section11/infra_11_10_zero.lean` |  |
 | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `AEC/Section11/infra_11_11_remaining.lean` |  |
 | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `AEC/Section11/infra_11_12_remaining.lean` |  |
 | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `AEC/Section11/infra_11_13_remaining.lean` |  |
@@ -1539,8 +1543,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams |  |
 | done | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
 | done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
-| open | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble |  |
+| open | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
+| open | `infra_11_10_orbit_equiv` | infra | Claim 11.10 orbit equivalence |  |
+| provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_orbit_bound`, `infra_11_10_orbit_equiv`, `infra_11_10_separating`, `infra_11_10_tree`, `infra_11_10_zero` |
+| open | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
+| open | `infra_11_10_tree` | infra | Claim 11.10 extension tree |  |
+| open | `infra_11_10_zero` | infra | Claim 11.10 at zero axes |  |
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
 | done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
 | done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |

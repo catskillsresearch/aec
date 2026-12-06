@@ -4978,6 +4978,36 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_11_10_zero": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_separating": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tree": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_orbit_bound": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_orbit_equiv": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6085,6 +6115,11 @@
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
   "tpB_coherent_colors_formula2_demand": "theorem",
-  "infra_75_iso_arbitrary": "theorem"
+  "infra_75_iso_arbitrary": "theorem",
+  "infra_11_10_zero": "theorem",
+  "infra_11_10_separating": "theorem",
+  "infra_11_10_tree": "theorem",
+  "infra_11_10_orbit_bound": "theorem",
+  "infra_11_10_orbit_equiv": "theorem"
  }
 }
