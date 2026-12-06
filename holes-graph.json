@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T22:47:30Z",
+ "updated": "2026-12-06T23:04:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
+ "sorryCount": 61,
  "doneCount": 1186,
  "counts": {
-  "open": 58,
+  "open": 61,
   "blocked": 0,
-  "provisional": 130,
+  "provisional": 131,
   "done": 1186,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
+  "open": 61,
   "blocked": 0,
-  "provisional": 93,
+  "provisional": 94,
   "done": 1034,
   "idk": 0
  },
@@ -44,16 +44,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_orbit_equiv",
+   "id": "infra_82_mixed_preserve_above",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 5,
+   "T2": 2,
+   "T3": 6,
    "T4": 36,
    "T5": 17
   },
@@ -23003,13 +23003,63 @@
    "label": "Lem 8.2 mixed preservation above a threshold",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_above.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Marked arrows to a common larger level preserve orbits of bounded tuples.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Preservation above a threshold, from the four sentences of the English proof: free lift, homogeneity of the approximation lists, the lists computing the transported types, and the pair isomorphism test at the large level.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 mixed preservation above a threshold",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_82_mixed_preserve_compute",
+    "infra_82_mixed_preserve_lift",
+    "infra_82_mixed_preserve_match",
+    "infra_82_mixed_preserve_test"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_82_mixed_preserve_compute",
+    "infra_82_mixed_preserve_lift",
+    "infra_82_mixed_preserve_match",
+    "infra_82_mixed_preserve_test"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Marked arrows to a common larger level preserve orbits of bounded tuples.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_mixed_preserve_compute",
+   "label": "Lem 8.2 lists compute transported types",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_preserve_compute.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Those lists compute the transported types.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 lists compute transported types",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -23025,10 +23075,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 55,
+    "score": 46,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "Marked arrows to a common larger level preserve orbits of bounded tuples.",
+    "reason": "Those lists compute the transported types.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -23082,6 +23132,126 @@
    },
    "column": 1,
    "idk": false
+  },
+  {
+   "id": "infra_82_mixed_preserve_lift",
+   "label": "Lem 8.2 joint types lift freely",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_preserve_lift.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 joint types lift freely",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_mixed_preserve_match",
+   "label": "Lem 8.2 match approximation lists",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_preserve_match.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Matched small approximation lists can be matched in the two large bases by underlying homogeneity.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 match approximation lists",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 34,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Matched small approximation lists can be matched in the two large bases by underlying homogeneity.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_mixed_preserve_test",
+   "label": "Lem 8.2 pair test at the large level",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_preserve_test.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The pair isomorphism test applies at the large level.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 pair test at the large level",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "The pair isomorphism test applies at the large level.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_82_mixed_reflect_above",
@@ -51660,6 +51830,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_mixed_preserve_lift",
+   "to": "infra_82_mixed_preserve_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_preserve_match",
+   "to": "infra_82_mixed_preserve_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_preserve_compute",
+   "to": "infra_82_mixed_preserve_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_preserve_test",
+   "to": "infra_82_mixed_preserve_above",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -51839,7 +52029,10 @@
   "infra_75_match_schedule",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
-  "infra_82_mixed_preserve_above",
+  "infra_82_mixed_preserve_compute",
+  "infra_82_mixed_preserve_lift",
+  "infra_82_mixed_preserve_match",
+  "infra_82_mixed_preserve_test",
   "infra_82_mixed_reflect_above",
   "infra_82_orbit_same_level_above",
   "infra_83_from_values",

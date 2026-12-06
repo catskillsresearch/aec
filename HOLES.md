@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T22:47:30Z\
-**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1186 done + 130 provisional · 1374 nodes.
+**Updated:** 2026-12-06T23:04:01Z\
+**`sorry` tokens in `AEC/`:** 61 · 61 open · 0 blocked · 0 idk · 1186 done + 131 provisional · 1378 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_10_orbit_equiv` | open | done |
+| `infra_82_mixed_preserve_above` | open | provisional |
 
 ## Open now
 
@@ -67,7 +67,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_75_match_schedule` | infra | Prop 7.5(2) match schedule | `AEC/Section7/infra_75_match_schedule.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
-| `infra_82_mixed_preserve_above` | infra | Lem 8.2 mixed preservation above a threshold | `AEC/Section8/infra_82_mixed_preserve_above.lean` |  |
+| `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types | `AEC/Section8/infra_82_mixed_preserve_compute.lean` |  |
+| `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely | `AEC/Section8/infra_82_mixed_preserve_lift.lean` |  |
+| `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists | `AEC/Section8/infra_82_mixed_preserve_match.lean` |  |
+| `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level | `AEC/Section8/infra_82_mixed_preserve_test.lean` |  |
 | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `AEC/Section8/infra_82_mixed_reflect_above.lean` |  |
 | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold | `AEC/Section8/infra_82_orbit_same_level_above.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
@@ -884,8 +887,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
-| open | `infra_82_mixed_preserve_above` | infra | Lem 8.2 mixed preservation above a threshold |  |
+| provisional | `infra_82_mixed_preserve_above` | infra | Lem 8.2 mixed preservation above a threshold | `infra_82_mixed_preserve_compute`, `infra_82_mixed_preserve_lift`, `infra_82_mixed_preserve_match`, `infra_82_mixed_preserve_test` |
+| open | `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types |  |
 | provisional | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `infra_82_mixed_preserve_above` |
+| open | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely |  |
+| open | `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists |  |
+| open | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level |  |
 | open | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold |  |
 | provisional | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `infra_82_mixed_reflect_above` |
 | done | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
