@@ -1,0 +1,42 @@
+module
+
+public import AEC.Section7.Infra75Match
+
+/-!
+# Hole tip `infra_75_equiv_family_commutes`
+
+The vertexwise language isomorphisms of a covered chain commute with the specified arrows
+of the two systems. That is the working-package criterion that makes the family a system arrow.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+theorem infra_75_equiv_family_commutes {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y Y₂ : W.Object μ hμ}
+    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
+    (C : CoveredChain W incl incl₂ b b₂)
+    (e : (v : S.Vertex) → ((W.asSystem hμ Y).obj v).carrier ≃[K.τ]
+      ((W.asSystem hμ Y₂).obj v).carrier)
+    (_he : ∀ v n (p : ((W.asSystem hμ Y).obj v).carrier × ((W.asSystem hμ Y₂).obj v).carrier),
+      p ∈ C.R v n → e v p.1 = p.2) :
+    ∀ {i j} (h : S.specified i j),
+      ((e j).toEmbedding).comp ((W.asSystem hμ Y).edge h) =
+        ((W.asSystem hμ Y₂).edge h).comp ((e i).toEmbedding) := by
+  sorry
+
+end
+end AEC

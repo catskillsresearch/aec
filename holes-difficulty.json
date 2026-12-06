@@ -6214,5 +6214,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_75_equiv_family_commutes": {
+  "score": 76,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The vertexwise language isomorphisms of a covered chain commute with the specified arrows, which is the working-package map criterion.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

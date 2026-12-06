@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T19:51:59Z",
+ "updated": "2026-12-06T19:59:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 55,
  "doneCount": 1183,
  "counts": {
   "open": 55,
   "blocked": 0,
-  "provisional": 106,
+  "provisional": 107,
   "done": 1183,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 55,
   "blocked": 0,
-  "provisional": 69,
+  "provisional": 70,
   "done": 1031,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75_baf_union",
+   "id": "infra_75_equiv_family_iso",
    "from": "open",
    "to": "provisional"
   }
@@ -17715,17 +17715,17 @@
    "column": 1
   },
   {
-   "id": "infra_75_equiv_family_iso",
-   "label": "Prop 7.5(2) family isomorphism",
+   "id": "infra_75_equiv_family_commutes",
+   "label": "Prop 7.5(2) family commutes with edges",
    "section": 7,
-   "file": "AEC/Section7/infra_75_equiv_family_iso.lean",
+   "file": "AEC/Section7/infra_75_equiv_family_commutes.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Vertexwise language isomorphisms from a covered chain form a structural isomorphism over the base, fixing the bounded data.",
+   "detail": "Vertexwise language isomorphisms of a covered chain commute with the specified arrows of the two systems.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Prop 7.5(2) family isomorphism",
+   "paper": "Prop 7.5(2) family commutes with edges",
    "sectionTitle": "Section 7",
    "verified": false,
    "sorryCount": 1,
@@ -17733,6 +17733,50 @@
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 76,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The vertexwise language isomorphisms of a covered chain commute with the specified arrows, which is the working-package map criterion.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_75_equiv_family_iso",
+   "label": "Prop 7.5(2) family isomorphism",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_equiv_family_iso.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Vertexwise language isomorphisms from a covered chain form a structural isomorphism over the base, fixing the bounded data.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(2) family isomorphism",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_75_equiv_family_commutes"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_75_equiv_family_commutes"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -50190,6 +50234,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_75_equiv_family_commutes",
+   "to": "infra_75_equiv_family_iso",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50352,7 +50401,7 @@
   "infra_11_9_amalgam",
   "infra_11_9_extend",
   "infra_75_back",
-  "infra_75_equiv_family_iso",
+  "infra_75_equiv_family_commutes",
   "infra_75_forth",
   "infra_75_match_chain",
   "infra_82_amalgam_eligible",
