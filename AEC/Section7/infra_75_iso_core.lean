@@ -1,14 +1,15 @@
 module
 
-public import AEC.Section7.Results
-public import AEC.Section5.Results
+public import AEC.Section7.infra_75_forth
+public import AEC.Section7.infra_75_back
+public import AEC.Section7.infra_75_baf_union
 
 /-!
 # Hole tip `infra_75_iso_core`
 
-The back-and-forth of Proposition 7.5(2): two all-dominated objects over the same bounded
-data are isomorphic over that data. The prescribed-match clause is this statement applied
-to the joint tuple.
+The back-and-forth of Proposition 7.5(2). Eligible subclasses contain a subclass of
+countable cofinality. On that subclass the forth and back steps are available, and their
+union is the isomorphism.
 -/
 
 @[expose] public section
@@ -42,7 +43,17 @@ theorem infra_75_iso_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
             W.IsStructIso (X := Y) (Y := Y₂) φ ∧
             SystemArrow.comp incl φ = incl₂ ∧
             ∀ i, φ.mapOcc (b i) = b₂ i := by
-  sorry
+  let Tω : Set Cardinal.{u} := {μ ∈ W.eligible | Ordinal.cof μ.ord = ℵ₀}
+  have hω : EligibleSubclass W.eligible Tω := EligibleSubclass.countableCofinality hElig
+  obtain ⟨Tf, hEf, hforth⟩ := infra_75_forth W _hW _hord Tω hω
+  have hEfW : EligibleSubclass W.eligible Tf := EligibleSubclass.trans hEf hω
+  obtain ⟨Tb, hEb, hback⟩ := infra_75_back W _hW _hord Tf hEfW
+  have hEbW : EligibleSubclass W.eligible Tb := EligibleSubclass.trans hEb hEfW
+  have hcof : ∀ μ, μ ∈ Tb → Ordinal.cof μ.ord = ℵ₀ := fun μ hμ => (hEf.1 (hEb.1 hμ)).2
+  have hforthB : ForthStep W Tb hEbW := by
+    intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
+    exact hforth μ (hEb.1 hμ) incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hmatch
+  exact ⟨Tb, hEbW, infra_75_baf_union W _hW _hord Tb hEbW hcof hforthB hback⟩
 
 end
 end AEC

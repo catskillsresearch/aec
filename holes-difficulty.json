@@ -6147,7 +6147,43 @@
   "score": 90,
   "tier": "T5",
   "tierName": "major",
-  "reason": "Back-and-forth: two all-dominated objects over the same bounded data are isomorphic over that data.",
+  "reason": "Back-and-forth on the countable-cofinality subclass: forth step, back step, and their union.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_forth": {
+  "score": 86,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Forth step of Proposition 7.5(2): extend a matched bounded list by new points of the first object.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_back": {
+  "score": 86,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Back step of Proposition 7.5(2): extend a matched bounded list by new points of the second object.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_baf_union": {
+  "score": 82,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "At countable cofinality, the alternating forth and back steps exhaust both objects and their union is the isomorphism.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

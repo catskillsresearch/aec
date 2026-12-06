@@ -5038,6 +5038,24 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_75_forth": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_back": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_baf_union": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6155,6 +6173,9 @@
   "infra_11_11_product": "theorem",
   "infra_11_11_dominated": "theorem",
   "infra_82_amalgam_eligible": "theorem",
-  "infra_75_iso_core": "theorem"
+  "infra_75_iso_core": "theorem",
+  "infra_75_forth": "theorem",
+  "infra_75_back": "theorem",
+  "infra_75_baf_union": "theorem"
  }
 }

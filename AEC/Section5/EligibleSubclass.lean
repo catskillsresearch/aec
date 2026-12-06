@@ -2,6 +2,7 @@ module
 
 public import AEC.Section5.EligibleLevel
 public import AEC.Section5.Lim
+public import AEC.Section4.ClosedLevels
 public import Mathlib.Order.Basic
 public import Mathlib.SetTheory.Cardinal.Basic
 
@@ -217,6 +218,48 @@ theorem inter {S T₁ T₂ : Set Cardinal.{u}} (h₁ : EligibleSubclass S T₁)
   · intro f hf hstrict
     exact ⟨h₁.2.2.sup f (fun n => (hf n).1) hstrict,
       h₂.2.2.sup f (fun n => (hf n).2) hstrict⟩
+
+/-- The levels of countable cofinality in an eligible subclass form an eligible subclass.
+Each is the supremum of a strictly increasing `ω`-sequence. -/
+theorem countableCofinality {S T : Set Cardinal.{u}} (h : EligibleSubclass S T) :
+    EligibleSubclass S {μ ∈ T | Ordinal.cof μ.ord = ℵ₀} := by
+  refine ⟨fun μ hμ => h.1 hμ.1, fun κ => ?_, ⟨?_⟩⟩
+  · let f := climb T h.2.1 κ
+    have hf : ∀ n, f n ∈ T := climb_mem h.2.1 κ
+    have hstrict : StrictMono f := climb_strictMono h.2.1 κ
+    let μ : Cardinal.{u} := ⨆ n, f n
+    have hμeq : μ = sSup (range f) := by
+      apply le_antisymm
+      · exact ciSup_le fun n => le_csSup bddAbove_of_small (mem_range_self n)
+      · exact csSup_le (range_nonempty f) fun x hx => by
+          obtain ⟨n, rfl⟩ := hx
+          exact le_ciSup (f := f) bddAbove_of_small n
+    have hμT : μ ∈ T := by
+      rw [hμeq]
+      exact h.2.2.sup f hf hstrict
+    have hcof : Ordinal.cof μ.ord = ℵ₀ := by
+      have hord : μ.ord = ⨆ n, (f n).ord := by rw [Ordinal.iSup_ord]
+      rw [hord]
+      exact cof_iSup_nat_of_strictMono (fun n => (f n).ord)
+        (fun i j hij => ord_lt_ord.mpr (hstrict hij))
+    exact ⟨μ, (climb_ge h.2.1 κ).trans (le_ciSup (f := f) bddAbove_of_small 0), hμT, hcof⟩
+  · intro g hg hstrict
+    let μ : Cardinal.{u} := ⨆ n, g n
+    have hμeq : μ = sSup (range g) := by
+      apply le_antisymm
+      · exact ciSup_le fun n => le_csSup bddAbove_of_small (mem_range_self n)
+      · exact csSup_le (range_nonempty g) fun x hx => by
+          obtain ⟨n, rfl⟩ := hx
+          exact le_ciSup (f := g) bddAbove_of_small n
+    have hμT : μ ∈ T := by
+      rw [hμeq]
+      exact h.2.2.sup g (fun n => (hg n).1) hstrict
+    have hcof : Ordinal.cof μ.ord = ℵ₀ := by
+      have hord : μ.ord = ⨆ n, (g n).ord := by rw [Ordinal.iSup_ord]
+      rw [hord]
+      exact cof_iSup_nat_of_strictMono (fun n => (g n).ord)
+        (fun i j hij => ord_lt_ord.mpr (hstrict hij))
+    exact ⟨hμT, hcof⟩
 
 /-- Convention 5.3: `{μ ∈ T : sup(T ∩ μ) = μ > 0}` stays unbounded and countably-sup-closed. -/
 theorem lim {S T : Set Cardinal.{u}} (h : EligibleSubclass S T) :
