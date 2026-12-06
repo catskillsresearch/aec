@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T19:04:59Z",
+ "updated": "2026-12-06T19:11:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 52,
  "doneCount": 1183,
  "counts": {
   "open": 52,
   "blocked": 0,
-  "provisional": 103,
+  "provisional": 104,
   "done": 1183,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 52,
   "blocked": 0,
-  "provisional": 66,
+  "provisional": 67,
   "done": 1031,
   "idk": 0
  },
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_75_iso_arbitrary",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -17733,11 +17739,11 @@
    "label": "Prop 7.5(2) paper leaf (arbitrary W)",
    "section": 7,
    "file": "AEC/Section7/infra_75_iso_arbitrary.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Prop 7.5(2) for an arbitrary working scheme: all-dominated objects over the same data are isomorphic over those data, retaining the mark and a prescribed bounded tuple match. Hyps are IsWorkingPackage and IsOrdinaryScheme. Tip-only sorry.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Proposition 7.5(2). The mark isomorphism is the core back-and-forth; a prescribed bounded match is that isomorphism applied to the joint tuple.",
    "path": "main",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "axioms": [
@@ -17752,13 +17758,57 @@
    "paper": "Prop 7.5(2) paper leaf (arbitrary W)",
    "sectionTitle": "Section 7",
    "verified": false,
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_75_iso_core"
+   ],
+   "blockers": [
+    "infra_75_iso_core"
+   ],
    "difficulty": {
     "score": 90,
     "tier": "T5",
     "tierName": "major",
     "reason": "Prop 7.5(2) for arbitrary schemes. The sorry lives here; infra_82_prop75_baf_arbitrary only projects the tail.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_75_iso_core",
+   "label": "Prop 7.5(2) back-and-forth",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_iso_core.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Two all-dominated objects over the same bounded data are isomorphic over that data.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(2) back-and-forth",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Back-and-forth: two all-dominated objects over the same bounded data are isomorphic over that data.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -49896,6 +49946,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_75_iso_core",
+   "to": "infra_75_iso_arbitrary",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50057,7 +50112,7 @@
   "infra_11_7_objects",
   "infra_11_9_amalgam",
   "infra_11_9_extend",
-  "infra_75_iso_arbitrary",
+  "infra_75_iso_core",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mixed_preserve_general",

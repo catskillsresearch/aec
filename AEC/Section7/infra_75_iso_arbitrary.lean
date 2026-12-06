@@ -1,7 +1,7 @@
 module
 
-public import AEC.Section7.Results
-public import AEC.Section5.Results
+public import AEC.Section7.infra_75_iso_core
+public import AEC.Section7.PrescribedMatch
 public import AEC.Section6.ApproximationSequence
 
 /-!
@@ -66,7 +66,22 @@ theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShap
               SystemArrow.comp incl φ = incl₂ ∧
               (∀ i, φ.mapOcc (b i) = b₂ i) ∧
               ∀ j, φ.mapOcc (x j) = x₂ j) := by
-  sorry
+  obtain ⟨T, hT, hcore⟩ := infra_75_iso_core W _hW _hord hElig
+  refine ⟨T, hT, fun μ hμT X Y incl hincl bIdx b hb hAll => ?_⟩
+  refine ⟨hcore μ hμT incl hincl b hb hAll, ?_⟩
+  intro xIdx x hx Y₂ incl₂ hincl₂ b₂ x₂ hAll₂ hGal
+  have hμ0 : ℵ₀ ≤ μ := W.eligible_infinite μ (EligibleSubclass.mem_source hT hμT)
+  have hbx : #(bIdx ⊕ xIdx) < μ := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt hμ0 hb hx
+  obtain ⟨φ, hiso, hcomp, hmap⟩ :=
+    hcore μ hμT incl hincl (seqJoint b x) hbx (hAll.append hμ0 x hx)
+      Y₂ incl₂ hincl₂ (seqJoint b₂ x₂) (hAll₂.append hμ0 x₂ hx) hGal
+  refine ⟨φ, hiso, hcomp, ?_, ?_⟩
+  · intro i
+    simpa [seqJoint] using hmap (Sum.inl i)
+  · intro j
+    simpa [seqJoint] using hmap (Sum.inr j)
 
 end
 end AEC

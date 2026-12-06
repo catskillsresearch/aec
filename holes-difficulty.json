@@ -6027,7 +6027,7 @@
   "score": 90,
   "tier": "T5",
   "tierName": "major",
-  "reason": "Prop 7.5(2) for arbitrary schemes. The sorry lives here; infra_82_prop75_baf_arbitrary only projects the tail.",
+  "reason": "Proposition 7.5(2): the prescribed-match clause is the core isomorphism applied to the joint tuple.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6136,6 +6136,18 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "The amalgamation tail inside an eligible subclass is itself an eligible subclass.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_iso_core": {
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Back-and-forth: two all-dominated objects over the same bounded data are isomorphic over that data.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
