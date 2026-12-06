@@ -6090,7 +6090,7 @@
   "reason": "Pointed automorphisms of one geometric system, fixing a parameter tuple, are closed under inverses and composition.",
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }

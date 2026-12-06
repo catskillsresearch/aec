@@ -5005,7 +5005,6 @@
   ],
   "infra_11_10_orbit_equiv": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
