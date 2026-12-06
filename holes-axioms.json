@@ -576,6 +576,11 @@
   ],
   "infra_10_9_closure": [],
   "infra_10_9_coherence": [],
+  "infra_10_9_iso_preserves_points": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_9_key_estimate": [],
   "infra_10_9_main_construction": [],
   "infra_10_9_remaining": [
@@ -5047,6 +5052,7 @@
   "infra_10_9_assemble": "theorem",
   "infra_10_9_closure": "theorem",
   "infra_10_9_coherence": "theorem",
+  "infra_10_9_iso_preserves_points": "theorem",
   "infra_10_9_key_estimate": "theorem",
   "infra_10_9_main_construction": "theorem",
   "infra_10_9_remaining": "theorem",

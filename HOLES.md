@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T03:54:22Z\
-**`sorry` tokens in `AEC/`:** 59 · 60 open · 92 blocked · 0 idk · 1172 done + 3 provisional · 1327 nodes.
+**Updated:** 2026-12-06T03:59:04Z\
+**`sorry` tokens in `AEC/`:** 58 · 59 open · 92 blocked · 0 idk · 1173 done + 3 provisional · 1327 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_2_product` | open | done |
+| `infra_10_9_iso_preserves_points` | open | done |
 
 ## Open now
 
@@ -44,7 +44,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_8_bounds` | infra | 10.8 approximation-length bound | `AEC/Section10/infra_10_8_bounds.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
-| `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| | `AEC/Section10/infra_10_9_iso_preserves_points.lean` |  |
 | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `AEC/Section11/infra_11_10_remaining.lean` |  |
 | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `AEC/Section11/infra_11_11_remaining.lean` |  |
 | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `AEC/Section11/infra_11_12_remaining.lean` |  |
@@ -1521,10 +1520,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points |  |
 | done | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
 | done | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
-| open | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |
+| done | `infra_10_9_iso_preserves_points` | infra | 10.9 isomorphisms preserve |P| |  |
 | done | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
 | done | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |
-| blocked | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair`, `infra_10_9_iso_preserves_points` |
+| blocked | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair` |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
 | blocked | `lemma_10_1` | goal | Lem 10.1 | `infra_10_1_assemble` |

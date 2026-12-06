@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T03:54:22Z",
+ "updated": "2026-12-06T03:59:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 59,
- "doneCount": 1172,
+ "sorryCount": 58,
+ "doneCount": 1173,
  "counts": {
-  "open": 60,
+  "open": 59,
   "blocked": 92,
   "provisional": 3,
-  "done": 1172,
+  "done": 1173,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
+  "open": 59,
   "blocked": 55,
   "provisional": 3,
-  "done": 1020,
+  "done": 1021,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_product",
+   "id": "infra_10_9_iso_preserves_points",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 40,
+   "T3": 39,
    "T4": 10,
    "T5": 10
   },
@@ -7162,23 +7162,22 @@
    "label": "10.9 isomorphisms preserve |P|",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_iso_preserves_points.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A pointed isomorphism over M₀ preserves the cardinality of the point set.",
+   "detail": "A pointed isomorphism and its inverse transport InPointSet, so the point sets are equinumerous.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.9 isomorphisms preserve |P|",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7282,8 +7281,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_9_bad_pair",
-    "infra_10_9_iso_preserves_points"
+    "infra_10_9_bad_pair"
    ],
    "declKind": "theorem",
    "difficulty": {
