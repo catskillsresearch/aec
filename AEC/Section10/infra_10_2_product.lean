@@ -29,7 +29,17 @@ theorem infra_10_2_product (K : AbstractElementaryClass.{u}) {M0 : Model K.τ}
         productCopies M f [a] ↔ realizes M f a) ∧
       (∀ (M : Model K.τ) (f : Language.Embedding K.τ M0.carrier M.carrier),
         productCopies M f []) := by
-  sorry
+  refine ⟨fun M f l => l = [] ∨ ∃ a, l = [a] ∧ realizes M f a, ?_, ?_⟩
+  · intro M f a
+    constructor
+    · rintro (h | ⟨b, hb, hr⟩)
+      · cases h
+      · cases hb
+        exact hr
+    · intro h
+      exact Or.inr ⟨a, rfl, h⟩
+  · intro _ _
+    exact Or.inl rfl
 
 end
 end AEC

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T02:58:28Z\
-**`sorry` tokens in `AEC/`:** 60 · 61 open · 92 blocked · 0 idk · 1171 done + 3 provisional · 1327 nodes.
+**Updated:** 2026-12-06T03:54:22Z\
+**`sorry` tokens in `AEC/`:** 59 · 60 open · 92 blocked · 0 idk · 1172 done + 3 provisional · 1327 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_7_remaining` | open | blocked |
-| `infra_11_9_remaining` | open | blocked |
+| `infra_10_2_product` | open | done |
 
 ## Open now
 
@@ -31,7 +30,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_base` | infra | 10.2 closed level and model | `AEC/Section10/infra_10_2_base.lean` |  |
 | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ | `AEC/Section10/infra_10_2_delta.lean` |  |
-| `infra_10_2_product` | infra | 10.2 products of copies of p₀ | `AEC/Section10/infra_10_2_product.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
 | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling | `AEC/Section10/infra_10_4_indep_to_omit.lean` |  |
 | `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence | `AEC/Section10/infra_10_4_omit_to_indep.lean` |  |
@@ -1468,8 +1466,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ |  |
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
-| open | `infra_10_2_product` | infra | 10.2 products of copies of p₀ |  |
-| blocked | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_base`, `infra_10_2_delta`, `infra_10_2_product`, `infra_10_2_type` |
+| done | `infra_10_2_product` | infra | 10.2 products of copies of p₀ |  |
+| blocked | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_base`, `infra_10_2_delta`, `infra_10_2_type` |
 | done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
 | open | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type |  |
 | blocked | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `infra_10_4_remaining`, `proposition_10_2` |

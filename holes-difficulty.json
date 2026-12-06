@@ -5674,5 +5674,341 @@
     "score": 50,
     "tier": "T3",
     "tierName": "medium"
+  },
+  "infra_10_1_moved_realization": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Free-lift evaluation: a realization in B is moved into A along the approximation sequence and becomes an equality witness.",
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_10_2_base": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "One closed infinite level and a model of that size. Categoricity supplies large models; the exact cardinality is Löwenheim–Skolem.",
+    "score": 48,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_delta": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Record the stabilized diagram of one fixed enumeration of M₀. The order presentation exists; this tip only freezes Δ.",
+    "score": 52,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_2_product": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "A product predicate whose singletons are realizations of p₀ and whose empty list is a product. No geometry yet.",
+    "score": 24,
+    "tier": "T2",
+    "tierName": "easy"
+  },
+  "infra_10_2_type": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "The splitting tree of Proposition 10.2: a minimal nonalgebraic type, with existence and uniqueness of extensions at size λ₀.",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_10_4_omit_to_indep": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "An omitting coupling makes tp(x/D) the free lift of p₀, then Proposition 6.12 gives the product with S.",
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_10_4_indep_to_omit": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Theorem 7.9 plus Proposition 7.5 build an all-dominated model over M₀+S that retains S and omits x.",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_10_5_pregeom": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Extensivity, monotonicity, idempotence, and exchange from finite character of the containment test.",
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_10_5_forces": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Finite closure equals the points forced by F, read off Lemma 10.4 and a maximal independent subset.",
+    "score": 48,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_5_maps": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Strong maps over M₀ preserve and reflect finite closure, and P(A) is relatively closed via a λ₀ section.",
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_10_5_card": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "A finite closure sits in one section of size λ₀; the infinite bound counts the finite subsets.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_6_scheme": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "The pointed working scheme: bounded-diagram homogeneity, the pointed package, and amalgamation of realizations of p₀.",
+    "score": 82,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_10_6_pB": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Existence, uniqueness, and free lifting of p^B, including mixed arrows and naming data already in the base.",
+    "score": 80,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_10_7_to_product": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Successive free realizations lie outside the span of P(B), so geometric independence yields the product.",
+    "score": 63,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_10_7_from_product": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Many copies inside B, the Theorem 7.13 chain, local character, and Proposition 6.12.",
+    "score": 86,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_10_8_bounds": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "One cardinal β bounds the approximation list and the fixed point, independently of ‖A‖.",
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_8_prescription": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "The anchored prescription: majority on the named list, uniqueness, freeness along name-preserving arrows, and recurrence.",
+    "score": 88,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_10_9_bad_pair": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Marked iterations, the directed colimit with few points, a model with more than λ points, and the isomorphism over M₀.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_10_9_iso_preserves_points": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "A pointed isomorphism and its inverse transport InPointSet, so the two point sets have equal cardinality.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_6_realize": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Theorem 2.6 on the tiled orders: uniform systems of size μ whose active pieces all have size μ.",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_11_6_pointed": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "The initial segment already carries M₀; coherence gives the same strong copy in every vertex.",
+    "score": 48,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_11_7_objects": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Categoricity identifies every object with its tiled presentation, both directions.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_11_7_arrows": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Permitted scheme arrows, including mixed ones, are exactly the pointed geometric arrows.",
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard"
+  },
+  "infra_11_9_extend": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Induction on axes: a pointed root isomorphism and piece bijections extend to a system isomorphism.",
+    "score": 88,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_11_9_amalgam": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Two pointed piece-extensions of one system amalgamate over the matched new coordinates.",
+    "score": 84,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_82_finite_realization": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Finite all-dominated realization on an arbitrary scheme. Isolation and mixed descent for arbitrary W are unported.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major"
+  },
+  "infra_9_3_zero": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Package the given single-model scheme and prescription as the zero-axis marked cube.",
+    "score": 46,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_9_3_succ": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
+    "score": 76,
+    "tier": "T4",
+    "tierName": "hard"
   }
 }
