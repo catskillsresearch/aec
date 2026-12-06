@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T02:55:37Z",
+ "updated": "2026-12-06T02:57:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 56,
+ "sorryCount": 58,
  "doneCount": 1171,
  "counts": {
-  "open": 57,
-  "blocked": 87,
+  "open": 59,
+  "blocked": 90,
   "provisional": 3,
   "done": 1171,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
-  "blocked": 50,
+  "open": 59,
+  "blocked": 53,
   "provisional": 3,
   "done": 1019,
   "idk": 0
@@ -44,17 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_6_remaining",
+   "id": "infra_11_6_remaining",
    "from": "open",
    "to": "blocked"
   },
   {
-   "id": "infra_10_8_remaining",
+   "id": "infra_82_exists_general",
    "from": "open",
    "to": "blocked"
   },
   {
-   "id": "infra_10_9_remaining",
+   "id": "infra_9_3_remaining",
    "from": "open",
    "to": "blocked"
   }
@@ -63,14 +63,14 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 37,
+   "T3": 34,
    "T4": 0,
    "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
-   "T3": 64,
+   "T3": 67,
    "T4": 16,
    "T5": 2
   },
@@ -6056,7 +6056,7 @@
    "file": "AEC/Section10/infra_10_6_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB, infra_10_6_scheme. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6732,7 +6732,7 @@
    "file": "AEC/Section10/infra_10_8_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_8_bounds, infra_10_8_prescription. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7056,7 +7056,7 @@
    "file": "AEC/Section10/infra_10_9_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_9_bad_pair, infra_10_9_iso_preserves_points. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8382,22 +8382,81 @@
    "column": 44
   },
   {
+   "id": "infra_11_6_pointed",
+   "label": "11.6 common copy of M₀",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_6_pointed.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The initial segment of the template carries one strong copy of M₀ into every vertex.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.6 common copy of M₀",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 42
+  },
+  {
+   "id": "infra_11_6_realize",
+   "label": "11.6 tiled orders realized by Theorem 2.6",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_6_realize.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "At all large μ the tiled orders are a uniform geometric system with pieces of size μ.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.6 tiled orders realized by Theorem 2.6",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 42
+  },
+  {
    "id": "infra_11_6_remaining",
    "label": "infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§11.6 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_6_pointed, infra_11_6_realize. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_6_pointed",
+    "infra_11_6_realize"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -8411,7 +8470,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_11_6_pointed",
+    "infra_11_6_realize"
+   ],
    "column": 43,
    "axioms": [
     "propext",
@@ -20662,22 +20724,25 @@
    "label": "8.2 existence via Thm 7.9 (general W)",
    "section": 8,
    "file": "AEC/Section8/infra_82_exists_general.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "English 'Existence is Theorem 7.9 applied to the finite prescription.' Reduction infra_82_exists_general_of_finite_realization is proved, but the finite all-dominated realization clause of Thm 7.9 is only available Path A (theorem_7_9 / general_theorem_7_9 with W = Cl.P.scheme). Prop 7.8 isolation, retraction pairs, and mixed descent for arbitrary W are unported (see MarkedPairExistsGeneral.lean). No statement peel.",
+   "detail": "TRANSITIVE-BLOCKED on infra_82_finite_realization. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.2 existence via Thm 7.9 (general W)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
+    "infra_82_finite_realization",
     "infra_82_marked_pair_exists",
     "theorem_7_13"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_82_finite_realization"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -20699,6 +20764,34 @@
    },
    "column": 2,
    "idk": false
+  },
+  {
+   "id": "infra_82_finite_realization",
+   "label": "8.2 finite all-dominated realization",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_finite_realization.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Finite tuples are realized in same-level all-dominated extensions on an arbitrary working scheme.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.2 finite all-dominated realization",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
   },
   {
    "id": "infra_82_iso_any",
@@ -35308,18 +35401,21 @@
    "label": "infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_3_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§9.3 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_9_3_succ, infra_9_3_zero. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_3_succ",
+    "infra_9_3_zero"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -35333,7 +35429,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_9_3_succ",
+    "infra_9_3_zero"
+   ],
    "column": 17,
    "axioms": [
     "propext",
@@ -35376,6 +35475,62 @@
     "tierName": "medium"
    },
    "column": 18
+  },
+  {
+   "id": "infra_9_3_succ",
+   "label": "9.3 successor marked increment",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_3_succ.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "9.3 successor marked increment",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 16
+  },
+  {
+   "id": "infra_9_3_zero",
+   "label": "9.3 zero-axis marked scheme",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_3_zero.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "At zero axes the marked scheme is the given single-model scheme and prescription.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "9.3 zero-axis marked scheme",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 16
   },
   {
    "id": "infra_9_6_assemble",
@@ -48683,6 +48838,31 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_finite_realization",
+   "to": "infra_82_exists_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_realize",
+   "to": "infra_11_6_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_pointed",
+   "to": "infra_11_6_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_3_zero",
+   "to": "infra_9_3_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_3_succ",
+   "to": "infra_9_3_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -48819,6 +48999,7 @@
   }
  ],
  "frontier": [
+  "infra_82_finite_realization",
   "infra_82_prop75_baf_arbitrary"
  ],
  "columnCount": 75
