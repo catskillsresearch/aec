@@ -1,11 +1,11 @@
 module
 
-public import AEC.Section12.ResultsSupport
+public import AEC.Section12.infra_12_6_above
 
 /-!
 # Hole tip `infra_12_6_remaining`
 
-Single open tip: this module ends with the hole theorem.
+The cardinals above the realization threshold are an unbounded class.
 -/
 
 @[expose] public section
@@ -17,9 +17,8 @@ universe u
 
 set_option linter.unusedVariables false
 
-open FirstOrder Cardinal
+open FirstOrder Cardinal Set
 
-/-- Remaining hole extracted from `infra_12_6_assemble`: tip-only `sorry` upstream of assemble. -/
 theorem infra_12_6_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
     ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
@@ -36,7 +35,15 @@ theorem infra_12_6_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresent
               ∀ (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), κ < μ →
                 SameNaturalDiagram K E D κ hq
                   (Sum.elim z q) (Sum.elim zStar (fun k => SupportTerm.along incl (q k))) := by
-  sorry
+  obtain ⟨θ, hθ⟩ := infra_12_6_above K E D
+  refine ⟨Ici θ, ?_, ?_⟩
+  · intro κ
+    refine ⟨κ ⊔ θ, ?_, ?_⟩
+    · exact le_sup_left (a := κ) (b := θ)
+    · rw [Set.mem_Ici]
+      exact le_sup_right (a := κ) (b := θ)
+  · intro μ hμ
+    exact hθ μ hμ
 
 end
 end AEC

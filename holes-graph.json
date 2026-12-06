@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T21:34:48Z",
+ "updated": "2026-12-06T21:43:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 56,
  "doneCount": 1185,
  "counts": {
   "open": 56,
   "blocked": 0,
-  "provisional": 111,
+  "provisional": 115,
   "done": 1185,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 56,
   "blocked": 0,
-  "provisional": 74,
+  "provisional": 78,
   "done": 1033,
   "idk": 0
  },
@@ -44,7 +44,22 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_5_remaining",
+   "id": "infra_12_2_remaining",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_12_3_remaining",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_12_5_remaining",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_12_6_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -53,9 +68,9 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 21,
-   "T4": 21,
-   "T5": 14
+   "T3": 17,
+   "T4": 24,
+   "T5": 15
   },
   "blocked": {
    "T1": 0,
@@ -10028,18 +10043,20 @@
    "label": "infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_2_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§12.2 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.2 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_2_step"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -10053,7 +10070,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_12_2_step"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -10096,6 +10115,86 @@
     "tierName": "medium"
    },
    "column": 58
+  },
+  {
+   "id": "infra_12_2_step",
+   "label": "Thm 12.2 one shape",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_2_step.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 12.2 one shape",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 82,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_12_3_above",
+   "label": "Lem 12.3 above a threshold",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_3_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 12.3 above a threshold",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 76,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_12_3_assemble",
@@ -10289,18 +10388,20 @@
    "label": "infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_3_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§12.3 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.3 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_3_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -10314,7 +10415,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_12_3_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -10546,22 +10649,64 @@
    "column": 62
   },
   {
+   "id": "infra_12_5_raw",
+   "label": "Lem 12.5 testing bound",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_5_raw.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 12.5 testing bound",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_12_5_remaining",
    "label": "infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_5_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§12.5 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.5 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_5_raw"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -10575,7 +10720,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_12_5_raw"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -10618,6 +10765,46 @@
     "tierName": "medium"
    },
    "column": 62
+  },
+  {
+   "id": "infra_12_6_above",
+   "label": "Lem 12.6 above a threshold",
+   "section": 12,
+   "file": "AEC/Section12/infra_12_6_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 12.6 above a threshold",
+   "sectionTitle": "Section 12",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_12_6_assemble",
@@ -10811,18 +10998,20 @@
    "label": "infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble",
    "section": 12,
    "file": "AEC/Section12/infra_12_6_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§12.6 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §12.6 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble",
    "sectionTitle": "Section 12",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_12_6_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -10836,7 +11025,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_12_6_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -50587,6 +50778,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_12_2_step",
+   "to": "infra_12_2_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_3_above",
+   "to": "infra_12_3_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_5_raw",
+   "to": "infra_12_5_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_12_6_above",
+   "to": "infra_12_6_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50748,6 +50959,10 @@
   "infra_11_7_objects",
   "infra_11_9_amalgam",
   "infra_11_9_extend",
+  "infra_12_2_step",
+  "infra_12_3_above",
+  "infra_12_5_raw",
+  "infra_12_6_above",
   "infra_14_2_partitions",
   "infra_14_2_subcubes",
   "infra_14_3_base",

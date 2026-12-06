@@ -5124,6 +5124,30 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_12_2_step": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_3_above": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_5_raw": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_12_6_above": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6256,6 +6280,10 @@
   "infra_14_3_step": "theorem",
   "infra_14_4_zero": "theorem",
   "no_proper_zero": "theorem",
-  "infra_14_5_point": "theorem"
+  "infra_14_5_point": "theorem",
+  "infra_12_2_step": "theorem",
+  "infra_12_3_above": "theorem",
+  "infra_12_5_raw": "theorem",
+  "infra_12_6_above": "theorem"
  }
 }

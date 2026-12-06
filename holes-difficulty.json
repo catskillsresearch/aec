@@ -6310,5 +6310,53 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_12_2_step": {
+  "score": 82,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_12_3_above": {
+  "score": 76,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_12_5_raw": {
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_12_6_above": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

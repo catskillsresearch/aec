@@ -1,11 +1,11 @@
 module
 
-public import AEC.Section12.ResultsSupport
+public import AEC.Section12.infra_12_5_raw
 
 /-!
 # Hole tip `infra_12_5_remaining`
 
-Single open tip: this module ends with the hole theorem.
+The testing bound of Lemma 12.5, made monotone in both cardinal arguments.
 -/
 
 @[expose] public section
@@ -19,7 +19,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_12_5_assemble`: tip-only `sorry` upstream of assemble. -/
 theorem infra_12_5_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
     ∃ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
@@ -42,7 +41,12 @@ theorem infra_12_5_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresent
               (fun i => SupportTerm.along incl (q i)))
             (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
               (fun i => SupportTerm.along incl (q i))) := by
-  sorry
+  obtain ⟨G, hmono, htest⟩ := infra_12_5_raw K E D
+  refine ⟨fun σ τ => G (σ ⊔ τ), ?_, ?_⟩
+  · intro σ τ σ' τ' hσ hτ
+    exact hmono (sup_le_sup hσ hτ)
+  · intro I Istar _ _ _ _ incl α β σ τ hσ hτ t s c hagree κ ι q hquery
+    exact htest incl σ τ hσ hτ t s c hagree κ ι q hquery
 
 end
 end AEC
