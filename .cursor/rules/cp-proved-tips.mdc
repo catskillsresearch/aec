@@ -1,0 +1,12 @@
+---
+description: Commit and push each proved Lean tip
+alwaysApply: true
+---
+
+# Proved tips are committed and pushed
+
+When a Lean tip's proof succeeds — the declaration checks, it has no `sorry` of its own, and `#print axioms` shows only `propext`, `Classical.choice`, and `Quot.sound` — finish the board update (`sorryCount` 0, axioms and kinds, `python3 scripts/build_holes.py`), then commit and push without waiting to be asked.
+
+Follow the `cp` skill: status, diff, and log in parallel; commit via HEREDOC; `git push`; `git status -sb`. Do not amend, force-push, or skip hooks.
+
+A proof that still depends on a sorry lemma stays provisional. Commit and push that state too once the file checks.

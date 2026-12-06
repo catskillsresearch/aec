@@ -440,6 +440,11 @@
   ],
   "infra_10_10_closure": [],
   "infra_10_10_coherence": [],
+  "infra_10_10_hull": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_10_key_estimate": [],
   "infra_10_10_main_construction": [],
   "infra_10_10_remaining": [
@@ -5055,6 +5060,7 @@
   "infra_10_10_chain": "theorem",
   "infra_10_10_closure": "theorem",
   "infra_10_10_coherence": "theorem",
+  "infra_10_10_hull": "theorem",
   "infra_10_10_key_estimate": "theorem",
   "infra_10_10_main_construction": "theorem",
   "infra_10_10_remaining": "theorem",

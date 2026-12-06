@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T17:05:47Z\
-**`sorry` tokens in `AEC/`:** 51 · 51 open · 0 blocked · 0 idk · 1180 done + 98 provisional · 1329 nodes.
+**Updated:** 2026-12-06T17:14:49Z\
+**`sorry` tokens in `AEC/`:** 50 · 50 open · 0 blocked · 0 idk · 1181 done + 98 provisional · 1329 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_10_chain` | open | done |
+| `infra_10_10_hull` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `infra_10_10_hull` | infra | 10.10 intermediate hull of a small point set | `AEC/Section10/infra_10_10_hull.lean` |  |
 | `infra_10_10_inPoint_down` | infra | 10.10 downward absoluteness of P | `AEC/Section10/infra_10_10_inPoint_down.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
@@ -1437,11 +1436,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_10_chain` | infra | 10.10 Löwenheim–Skolem chain down to λ |  |
 | done | `infra_10_10_closure` | infra | corollary_10_10: closure / packaging into the stated conclusion |  |
 | done | `infra_10_10_coherence` | infra | corollary_10_10: coherence / arrows / diagrams |  |
-| open | `infra_10_10_hull` | infra | 10.10 intermediate hull of a small point set |  |
+| done | `infra_10_10_hull` | infra | 10.10 intermediate hull of a small point set |  |
 | open | `infra_10_10_inPoint_down` | infra | 10.10 downward absoluteness of P |  |
 | done | `infra_10_10_key_estimate` | infra | corollary_10_10: key estimate / bound / isolation step |  |
 | done | `infra_10_10_main_construction` | infra | corollary_10_10: main construction or reduction from English |  |
-| provisional | `infra_10_10_remaining` | infra | infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble | `infra_10_10_hull`, `infra_10_10_inPoint_down`, `infra_10_9_remaining` |
+| provisional | `infra_10_10_remaining` | infra | infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble | `infra_10_10_inPoint_down`, `infra_10_9_remaining` |
 | done | `infra_10_10_setup` | infra | corollary_10_10: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_1_assemble` | infra | lemma_10_1 assemble | `infra_10_1_remaining`, `theorem_9_8` |
 | done | `infra_10_1_closure` | infra | lemma_10_1: closure / packaging into the stated conclusion |  |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T17:05:47Z",
+ "updated": "2026-12-06T17:14:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 51,
- "doneCount": 1180,
+ "sorryCount": 50,
+ "doneCount": 1181,
  "counts": {
-  "open": 51,
+  "open": 50,
   "blocked": 0,
   "provisional": 98,
-  "done": 1180,
+  "done": 1181,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 51,
+  "open": 50,
   "blocked": 0,
   "provisional": 61,
-  "done": 1028,
+  "done": 1029,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_10_chain",
+   "id": "infra_10_10_hull",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 31,
+   "T3": 30,
    "T4": 9,
    "T5": 11
   },
@@ -4211,23 +4211,22 @@
    "label": "10.10 intermediate hull of a small point set",
    "section": 10,
    "file": "AEC/Section10/infra_10_10_hull.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "If |P(M)| < ‖M‖ and ‖M‖ > λ, a strong pointed N ≤ M has λ ≤ ‖N‖ < ‖M‖ and contains every point of M.",
+   "detail": "If |P(M)| < ‖M‖ and ‖M‖ > λ, with LS(K) ≤ λ and the diagram restricting, a strong pointed N ≤ M has λ ≤ ‖N‖ < ‖M‖ and contains every point of M.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.10 intermediate hull of a small point set",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -4371,7 +4370,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_10_hull",
     "infra_10_10_inPoint_down",
     "infra_10_9_remaining"
    ],
@@ -49562,7 +49560,6 @@
   }
  ],
  "frontier": [
-  "infra_10_10_hull",
   "infra_10_10_inPoint_down",
   "infra_10_1_moved_realization",
   "infra_10_2_type",

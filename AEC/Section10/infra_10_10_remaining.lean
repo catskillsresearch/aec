@@ -92,7 +92,7 @@ theorem infra_10_10_nogrowth {K : AbstractElementaryClass.{u}} {D : MinimalData 
 were smaller, the hull would be a non-surjective strong pointed map fixing the copy of `M₀`
 and preserving `P`, contradicting no-growth. -/
 theorem infra_10_10_point_card {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {lam : Cardinal.{u}} (hlam : D.lam0 < lam)
+    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : ls K ≤ lam) (hΔ : DiagramRestricts D)
     (hNoGrowth : ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
       K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
@@ -102,7 +102,7 @@ theorem infra_10_10_point_card {K : AbstractElementaryClass.{u}} {D : MinimalDat
   have hle : #{x | InPointSet D M.M M.copy x} ≤ Model.card M.M :=
     Cardinal.mk_le_of_injective (Subtype.val_injective (p := fun x => InPointSet D M.M M.copy x))
   rcases lt_or_ge #{x | InPointSet D M.M M.copy x} (Model.card M.M) with hlt | hge
-  · obtain ⟨N, f, hf, hcopy, hlo, hhi, hcover⟩ := infra_10_10_hull hlam M hM hlt
+  · obtain ⟨N, f, hf, hcopy, hlo, hhi, hcover⟩ := infra_10_10_hull hlam hls hΔ M hM hlt
     have hns : ¬ Function.Surjective f := fun hs =>
       not_le_of_gt hhi (Cardinal.mk_le_of_surjective hs)
     exact (hns (hNoGrowth N M f hf hcopy hlo (infra_10_10_points_iff f hf hcopy hcover))).elim
@@ -130,7 +130,7 @@ theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   · intro A B f hf hcopy hcard hP
     exact ⟨f.injective, hNoGrowth A B f hf hcopy hcard hP⟩
   · intro M hM
-    exact infra_10_10_point_card hlam hNoGrowth M hM
+    exact infra_10_10_point_card hlam hls hΔ hNoGrowth M hM
 
 end
 end AEC
