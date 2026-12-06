@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T13:48:27Z\
+**Updated:** 2026-12-06T16:08:05Z\
 **`sorry` tokens in `AEC/`:** 52 · 52 open · 0 blocked · 0 idk · 1179 done + 98 provisional · 1329 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,9 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_10_5_forces` | open | provisional |
+_None._
 
 ## Open now
 
@@ -44,7 +42,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `AEC/Section11/infra_11_11_remaining.lean` |  |
 | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `AEC/Section11/infra_11_12_remaining.lean` |  |
 | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `AEC/Section11/infra_11_13_remaining.lean` |  |
-| `infra_11_6_pointed` | infra | 11.6 common copy of M₀ | `AEC/Section11/infra_11_6_pointed.lean` |  |
+| `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_11_7_arrows` | infra | 11.7 scheme arrows | `AEC/Section11/infra_11_7_arrows.lean` |  |
 | `infra_11_7_objects` | infra | 11.7 scheme objects | `AEC/Section11/infra_11_7_objects.lean` |  |
 | `infra_11_9_amalgam` | infra | 11.9 amalgamate piece extensions | `AEC/Section11/infra_11_9_amalgam.lean` |  |
@@ -1571,7 +1569,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_6_coherence` | infra | proposition_11_6: coherence / arrows / diagrams |  |
 | done | `infra_11_6_key_estimate` | infra | proposition_11_6: key estimate / bound / isolation step |  |
 | done | `infra_11_6_main_construction` | infra | proposition_11_6: main construction or reduction from English |  |
-| open | `infra_11_6_pointed` | infra | 11.6 common copy of M₀ |  |
+| open | `infra_11_6_pointed` | infra | 11.6 pointed uniform system |  |
 | done | `infra_11_6_realize` | infra | 11.6 tiled orders realized by Theorem 2.6 |  |
 | provisional | `infra_11_6_remaining` | infra | infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble | `infra_11_6_pointed` |
 | done | `infra_11_6_setup` | infra | proposition_11_6: setup / hypotheses / standing conventions |  |

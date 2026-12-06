@@ -5934,10 +5934,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The initial segment already carries M₀; coherence gives the same strong copy in every vertex.",
-  "score": 48,
-  "tier": "T3",
-  "tierName": "medium"
+  "reason": "Existence of a uniform pointed system: one coherent copy of M₀, Definition 10.3 independence, and disjoint independent pieces of size μ.",
+  "score": 80,
+  "tier": "T5",
+  "tierName": "major"
  },
  "infra_11_7_objects": {
   "features": {

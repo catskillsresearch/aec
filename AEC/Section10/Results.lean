@@ -480,7 +480,7 @@ theorem lemma_10_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
   infra_10_8_assemble K D hD SD
 theorem infra_10_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
@@ -504,7 +504,7 @@ say that the points are unchanged and is refuted in the AEC of all sets
 `D.ProductAxioms` of Definition 10.3 are now explicit, as in the paper's Section 10 setting. -/
 theorem theorem_10_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
@@ -512,7 +512,7 @@ theorem theorem_10_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
         Function.Surjective f :=
   infra_10_9_assemble K D hD
 theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hΔ : DiagramRestricts D) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -525,7 +525,7 @@ theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have := infra_10_10_key_estimate
   have := infra_10_10_coherence
   have := infra_10_10_closure
-  exact infra_10_10_remaining K D hD
+  exact infra_10_10_remaining K D hD hΔ
 /-- **Corollary 10.10** (No-growth and rank on the entire tail). Above a threshold, a strong
 inclusion of pointed models with the same point set is an isomorphism, and a pointed model
 larger than the threshold has point-set cardinality equal to its own cardinality.
@@ -537,7 +537,7 @@ say that the points are unchanged and is refuted in the AEC of all sets
 **Standing hypotheses (grokbot_01):** `[CategoricalUnbounded K]` and the product clauses
 `D.ProductAxioms` of Definition 10.3 are now explicit, as in the paper's Section 10 setting. -/
 theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hΔ : DiagramRestricts D) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -545,7 +545,7 @@ theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         Function.Bijective f) ∧
       ∀ M : PointedModel K D, lam < Model.card M.M →
         #{x | InPointSet D M.M M.copy x} = Model.card M.M :=
-  infra_10_10_assemble K D hD
+  infra_10_10_assemble K D hD hΔ
 
 end
 end AEC

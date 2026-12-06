@@ -55,11 +55,11 @@ theorem infra_10_10_points_iff {K : AbstractElementaryClass.{u}} {D : MinimalDat
 /-- Cut a bad pair down to cardinality `λ`, with the point-set hypothesis restored by
 downward absoluteness. -/
 theorem infra_10_10_cut_to_level {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) {A B : PointedModel K D}
+    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : ls K ≤ lam) {A B : PointedModel K D}
     (f : Language.Embedding K.τ A.M.carrier B.M.carrier) (hf : K.Strong f)
     (hcopy : f.comp A.copy = B.copy) (hcard : lam ≤ Model.card A.M)
     (hP : ∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y)
-    (hsurj : ¬ Function.Surjective f) :
+    (hsurj : ¬ Function.Surjective f) (hΔ : DiagramRestricts D) :
     ∃ (A' B' : PointedModel K D) (f' : Language.Embedding K.τ A'.M.carrier B'.M.carrier),
       K.Strong f' ∧ f'.comp A'.copy = B'.copy ∧ Model.card A'.M = lam ∧
         Model.card B'.M = lam ∧
@@ -67,14 +67,14 @@ theorem infra_10_10_cut_to_level {K : AbstractElementaryClass.{u}} {D : MinimalD
             ∃ x, InPointSet D A'.M A'.copy x ∧ f' x = y) ∧
             ¬ Function.Surjective f' := by
   obtain ⟨A', B', f', hf', hcopy', hA', hB', hcover, hsurj'⟩ :=
-    infra_10_10_chain hlam f hf hcopy hcard hP hsurj
+    infra_10_10_chain hlam hls f hf hcopy hcard hP hsurj hΔ
   exact ⟨A', B', f', hf', hcopy', hA', hB', infra_10_10_points_iff f' hf' hcopy' hcover, hsurj'⟩
 
 /-- No-growth above `λ`. Surjectivity at models of size exactly `λ` (Theorem 10.9) extends to
 every strong pointed map with `‖A‖ ≥ λ` and `P(B) = f⟦P(A)⟧`, because a non-surjective map
 cuts down to a non-surjective map of size `λ`. -/
 theorem infra_10_10_nogrowth {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {lam : Cardinal.{u}} (hlam : D.lam0 < lam)
+    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : ls K ≤ lam) (hΔ : DiagramRestricts D)
     (hlevel : ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
       K.Strong f → f.comp A.copy = B.copy → Model.card A.M = lam → Model.card B.M = lam →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
@@ -85,7 +85,7 @@ theorem infra_10_10_nogrowth {K : AbstractElementaryClass.{u}} {D : MinimalData 
     Function.Surjective f := by
   by_contra hsurj
   obtain ⟨A', B', f', hf', hcopy', hA', hB', hP', hsurj'⟩ :=
-    infra_10_10_cut_to_level hlam f hf hcopy hcard hP hsurj
+    infra_10_10_cut_to_level hlam hls f hf hcopy hcard hP hsurj hΔ
   exact hsurj' (hlevel A' B' f' hf' hcopy' hA' hB' hP')
 
 /-- `|P(M)| = ‖M‖` for `‖M‖ > λ`, from no-growth. `P(M)` injects into `M`. If the cardinal
@@ -110,7 +110,7 @@ theorem infra_10_10_point_card {K : AbstractElementaryClass.{u}} {D : MinimalDat
 
 /-- No-growth on the tail, and `|P(M)| = ‖M‖` above the threshold from Theorem 10.9. -/
 theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hΔ : DiagramRestricts D) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -118,14 +118,14 @@ theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
         Function.Bijective f) ∧
       ∀ M : PointedModel K D, lam < Model.card M.M →
         #{x | InPointSet D M.M M.copy x} = Model.card M.M := by
-  obtain ⟨lam, hlam, hlevel⟩ := infra_10_9_remaining K D hD
+  obtain ⟨lam, hlam, hls, hlevel⟩ := infra_10_9_remaining K D hD
   have hNoGrowth :
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
           (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
             Function.Surjective f :=
     fun A B f hf hcopy hcard hP =>
-      infra_10_10_nogrowth hlam hlevel f hf hcopy hcard hP
+      infra_10_10_nogrowth hlam hls hΔ hlevel f hf hcopy hcard hP
   refine ⟨lam, hlam, ?_, ?_⟩
   · intro A B f hf hcopy hcard hP
     exact ⟨f.injective, hNoGrowth A B f hf hcopy hcard hP⟩

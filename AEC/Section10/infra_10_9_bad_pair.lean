@@ -23,7 +23,7 @@ open FirstOrder Cardinal
 
 theorem infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
