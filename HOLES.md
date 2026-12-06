@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T18:32:54Z\
-**`sorry` tokens in `AEC/`:** 51 · 51 open · 0 blocked · 0 idk · 1183 done + 100 provisional · 1334 nodes.
+**Updated:** 2026-12-06T18:37:16Z\
+**`sorry` tokens in `AEC/`:** 50 · 50 open · 0 blocked · 0 idk · 1183 done + 101 provisional · 1334 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_1_2_remaining` | open | provisional |
+| `infra_1_3_remaining` | open | provisional |
 
 ## Open now
 
@@ -57,7 +57,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `AEC/Section14/infra_14_3_remaining.lean` |  |
 | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `AEC/Section14/infra_14_4_remaining.lean` |  |
 | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/infra_14_5_remaining.lean` |  |
-| `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble | `AEC/Section1/infra_1_3_remaining.lean` |  |
 | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `AEC/Section8/Lemma82PointedGeneralSupport.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
 | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/infra_82_mixed_preserve_general.lean` |  |
@@ -294,7 +293,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_1_3_coherence` | infra | theorem_1_3: coherence / arrows / diagrams |  |
 | done | `infra_1_3_key_estimate` | infra | theorem_1_3: key estimate / bound / isolation step |  |
 | done | `infra_1_3_main_construction` | infra | theorem_1_3: main construction or reduction from English |  |
-| open | `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble |  |
+| provisional | `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble | `theorem_14_5` |
 | done | `infra_1_3_setup` | infra | theorem_1_3: setup / hypotheses / standing conventions |  |
 | provisional | `theorem_1_2` | goal | Thm 1.2 | `infra_1_2_assemble` |
 | provisional | `theorem_1_3` | goal | Thm 1.3 | `infra_1_3_assemble` |
@@ -502,6 +501,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -726,19 +738,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

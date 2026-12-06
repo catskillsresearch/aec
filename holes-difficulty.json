@@ -5139,7 +5139,7 @@
   "score": 50,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Tip-only sorry extracted from `infra_1_3_assemble`.",
+  "reason": "Qualitative tail is Theorem 14.5.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
