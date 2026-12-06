@@ -4,6 +4,7 @@ public import AEC.Section8.MarkedPair
 public import AEC.Section8.MarkedPairExistsGeneral
 public import AEC.Section5.Results
 public import AEC.Section7.Results
+public import AEC.Section7.infra_75_iso_arbitrary
 
 @[expose] public section
 
@@ -375,61 +376,6 @@ theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
       ∀ i, φ.mapOcc (b i) = b₂ i :=
   infra_82_prop75_iso_pathA P₀ P hpack harr hiso incl hincl incl₂ hincl₂ b b₂
     hb hAll hAll₂ hGal
-
-/-- **Proposition 7.5(2)** for an arbitrary working scheme (paper leaf).
-
-English (`AEC/Section7/text.md`): Let \(Y\) be all-dominated over \(X + b\) at a
-sufficiently closed eligible level \(\mu\). Two all-dominated objects over the same
-data \(X + b\) are isomorphic over those data. The isomorphism may retain a
-prescribed bounded tuple match of the kind just described.
-
-Hyps match Def 5.2 packaging only (`IsWorkingPackage`, `IsOrdinaryScheme` so
-structural iso = vertexwise bijective). No Section 8 packaging
-(`StationaryPrescription` / `Section8Arrows` / `CommutesWithIso`) — those stay on
-Lemma 8.2 tips that *call* this leaf. Closed tail encodes “sufficiently closed”.
-First conjunct: mark retention. Second: prescribed extra match rider
-(`seqJoint`), as in `general_75_iso` / `proposition_7_5`.
-
-English step 1 (ω-exhaustion of Y / every vertex) needs cf μ = ℵ₀ (Convention 5.1 / §6),
-not recorded on `IsWorkingPackage` / `WorkingScheme.eligible`.
-Board tip: this theorem. `infra_82_prop75_baf_arbitrary` only projects the tail. -/
-theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
-    (hElig : EligibleSubclass W.eligible W.eligible) :
-    ∃ T, ∃ hT : EligibleSubclass W.eligible T,
-      ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (EligibleSubclass.mem_source hT hμT)}
-        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem _ Y)),
-        #bIdx < μ → AllDominated incl hincl bIdx b →
-        (∀ (Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT))
-          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
-          AllDominated incl₂ hincl₂ bIdx b₂ →
-          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-            (Equiv.refl bIdx) (Equiv.refl bIdx) →
-          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
-            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-            SystemArrow.comp incl φ = incl₂ ∧
-            ∀ i, φ.mapOcc (b i) = b₂ i) ∧
-        (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
-          #xIdx < μ →
-          ∀ (Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT))
-            (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-            (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-            (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-            (x₂ : xIdx → Occurrence K S (W.asSystem _ Y₂)),
-            AllDominated incl₂ hincl₂ bIdx b₂ →
-            SameGaloisType (asTuple incl hincl (seqJoint b x))
-              (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
-              (Equiv.refl _) (Equiv.refl _) →
-            ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
-              W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-              SystemArrow.comp incl φ = incl₂ ∧
-              (∀ i, φ.mapOcc (b i) = b₂ i) ∧
-              ∀ j, φ.mapOcc (x j) = x₂ j) := by
-  sorry
 
 /-- Section 8 packaging around Prop 7.5(2): empty shape via `diagram_iso`; nonempty
 uses a per-level clause-2 hyp (first conjunct of `infra_75_iso_arbitrary` on a closed
