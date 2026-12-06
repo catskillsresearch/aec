@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T23:36:44Z",
+ "updated": "2026-12-06T23:51:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 1190,
+ "sorryCount": 65,
+ "doneCount": 1191,
  "counts": {
-  "open": 66,
+  "open": 65,
   "blocked": 0,
   "provisional": 137,
-  "done": 1190,
+  "done": 1191,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 66,
+  "open": 65,
   "blocked": 0,
   "provisional": 100,
-  "done": 1038,
+  "done": 1039,
   "idk": 0
  },
  "legend": {
@@ -44,17 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_3_base",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_82_mixed_preserve_match",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_82_orbit_same_level_lists",
+   "id": "infra_82_mixed_reflect_realize",
    "from": "open",
    "to": "done"
   }
@@ -63,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 35,
+   "T3": 34,
    "T4": 26,
    "T5": 5
   },
@@ -5824,7 +5814,7 @@
      "unfinishedBlockers": 0
     },
     "reason": "Strong maps over M₀ preserve and reflect finite closure, and P(A) is relatively closed via a λ₀ section.",
-    "score": 48,
+    "score": 58,
     "tier": "T3",
     "tierName": "medium"
    }
@@ -7744,7 +7734,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 48,
+    "score": 58,
     "tier": "T3",
     "tierName": "medium",
     "reason": "Bounded testing: distinct finite fresh types differ on the diagram of some finite tuple from the base.",
@@ -7858,7 +7848,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 46,
+    "score": 56,
     "tier": "T3",
     "tierName": "medium",
     "reason": "Zero-axis case of Claim 11.10: types over a pointed base are the underlying K-types (Proposition 10.7).",
@@ -8164,7 +8154,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 48,
+    "score": 58,
     "tier": "T3",
     "tierName": "medium",
     "reason": "A finite jointly fresh tuple is the product of its fresh singletons, by successive free lifts and Claim 11.10.",
@@ -12522,7 +12512,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 46,
+    "score": 56,
     "tier": "T3",
     "tierName": "medium",
     "reason": "A pointed model is a zero-axis geometric system whose one piece is a basis of the point set, of the model's cardinality.",
@@ -19020,7 +19010,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 44,
+    "score": 54,
     "tier": "T3",
     "tierName": "medium",
     "reason": "Forth and back along countable vertex exhaustions produce one Galois-matched list at each finite stage, closed under one application of each specified arrow.",
@@ -22557,7 +22547,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 48,
+    "score": 58,
     "tier": "T3",
     "tierName": "medium",
     "reason": "The amalgamation tail inside an eligible subclass is itself an eligible subclass.",
@@ -23546,7 +23536,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 44,
+    "score": 54,
     "tier": "T3",
     "tierName": "medium",
     "reason": "The pair isomorphism test applies at the large level.",
@@ -23577,7 +23567,6 @@
    "holes": [],
    "blockers": [
     "infra_82_mixed_reflect_homo",
-    "infra_82_mixed_reflect_realize",
     "infra_82_mixed_reflect_types"
    ],
    "declKind": "theorem",
@@ -23681,7 +23670,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 48,
+    "score": 58,
     "tier": "T3",
     "tierName": "medium",
     "reason": "Small-level homogeneity extends this match to an isomorphism of the small bases.",
@@ -23699,7 +23688,7 @@
    "label": "Lem 8.2 realize the list in the small base",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_realize.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
    "path": "main",
@@ -23708,7 +23697,7 @@
    "paper": "Lem 8.2 realize the list in the small base",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -23716,7 +23705,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24167,7 +24155,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 48,
+    "score": 58,
     "tier": "T3",
     "tierName": "medium",
     "reason": "For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type.",
@@ -24246,7 +24234,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 42,
+    "score": 52,
     "tier": "T3",
     "tierName": "medium",
     "reason": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
@@ -52752,7 +52740,6 @@
   "infra_82_mixed_preserve_lift",
   "infra_82_mixed_preserve_test",
   "infra_82_mixed_reflect_homo",
-  "infra_82_mixed_reflect_realize",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image",
   "infra_82_orbit_same_level_joint",

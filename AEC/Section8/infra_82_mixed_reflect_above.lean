@@ -57,9 +57,9 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
   obtain ⟨γ, Z, hZ⟩ :=
     IsIsolatingFragment.of_relativelyIsolated (M₁.dominated ι t₁ hι)
   have hMove := hTr M₁ M₂ N₁ N₂ f₁ f₂ hMR hθTr hMeq hNR hθTrN hNeq hlt t₁ hι β Z hZ
-  obtain ⟨Wcopy, hCopy⟩ :=
-    hRe M₁ M₂ N₁ N₂ f₁ f₂ hMR hθRe hMeq hNR hθReN hNeq hlt t₁ t₂ hι β Z hMove
   have hγ : #γ < M₁.μ := hZ.1
+  obtain ⟨Wcopy, hCopy⟩ :=
+    hRe M₁ M₂ N₁ N₂ f₁ f₂ hMR hθRe hMeq hNR hθReN hNeq hlt t₁ t₂ hι β Z hγ hMove
   obtain ⟨e, he, hbij, hmatch⟩ := hHo M₁ M₂ hMR hθHo hMeq Z Wcopy hγ
   exact hTy M₁ M₂ N₁ N₂ f₁ f₂ hMR hθTy hMeq hNR hθTyN hNeq hlt t₁ t₂ hι σ
     ⟨β, hβσ, hX, hY, hβt⟩ e he hbij
