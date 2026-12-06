@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T04:27:15Z",
+ "updated": "2026-12-06T04:36:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
- "doneCount": 1174,
+ "sorryCount": 56,
+ "doneCount": 1175,
  "counts": {
-  "open": 58,
+  "open": 57,
   "blocked": 92,
   "provisional": 3,
-  "done": 1174,
+  "done": 1175,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
+  "open": 57,
   "blocked": 55,
   "provisional": 3,
-  "done": 1022,
+  "done": 1023,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_3_zero",
+   "id": "infra_10_2_base",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 38,
+   "T3": 37,
    "T4": 10,
    "T5": 10
   },
@@ -4800,7 +4800,7 @@
    "label": "10.2 closed level and model",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_base.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Choose λ₀ ≥ ℵ₀ closed under the single-model package, and a model of that size.",
    "path": "main",
@@ -4809,14 +4809,13 @@
    "paper": "10.2 closed level and model",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5067,7 +5066,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_2_base",
     "infra_10_2_delta",
     "infra_10_2_type"
    ],

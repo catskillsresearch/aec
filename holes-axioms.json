@@ -467,6 +467,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_2_base": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_2_closure": [],
   "infra_10_2_coherence": [],
   "infra_10_2_key_estimate": [],
@@ -5012,6 +5017,7 @@
   "infra_10_1_remaining": "theorem",
   "infra_10_1_setup": "theorem",
   "infra_10_2_assemble": "theorem",
+  "infra_10_2_base": "theorem",
   "infra_10_2_closure": "theorem",
   "infra_10_2_coherence": "theorem",
   "infra_10_2_key_estimate": "theorem",
