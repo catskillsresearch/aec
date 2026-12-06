@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T21:21:31Z",
+ "updated": "2026-12-06T21:26:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 55,
+ "sorryCount": 56,
  "doneCount": 1185,
  "counts": {
-  "open": 55,
+  "open": 56,
   "blocked": 0,
-  "provisional": 108,
+  "provisional": 109,
   "done": 1185,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 56,
   "blocked": 0,
-  "provisional": 71,
+  "provisional": 72,
   "done": 1033,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_2_remaining",
+   "id": "infra_14_3_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -53,8 +53,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 23,
-   "T4": 18,
+   "T3": 22,
+   "T4": 20,
    "T5": 14
   },
   "blocked": {
@@ -11280,6 +11280,46 @@
    "column": 68
   },
   {
+   "id": "infra_14_3_base",
+   "label": "Thm 14.3 uniform base",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_base.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 14.3 uniform base",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_14_3_closure",
    "label": "theorem_14_3: closure / packaging into the stated conclusion",
    "section": 14,
@@ -11420,18 +11460,21 @@
    "label": "infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§14.3 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §14.3 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_14_3_base",
+    "infra_14_3_step"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -11445,7 +11488,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_14_3_base",
+    "infra_14_3_step"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -11488,6 +11534,46 @@
     "tierName": "medium"
    },
    "column": 68
+  },
+  {
+   "id": "infra_14_3_step",
+   "label": "Thm 14.3 cardinal step",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_3_step.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 14.3 cardinal step",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 78,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_14_4_assemble",
@@ -50379,6 +50465,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_3_base",
+   "to": "infra_14_3_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_3_step",
+   "to": "infra_14_3_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50542,6 +50638,8 @@
   "infra_11_9_extend",
   "infra_14_2_partitions",
   "infra_14_2_subcubes",
+  "infra_14_3_base",
+  "infra_14_3_step",
   "infra_75_back",
   "infra_75_forth",
   "infra_75_match_schedule",

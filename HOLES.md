@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T21:21:31Z\
-**`sorry` tokens in `AEC/`:** 55 · 55 open · 0 blocked · 0 idk · 1185 done + 108 provisional · 1348 nodes.
+**Updated:** 2026-12-06T21:26:50Z\
+**`sorry` tokens in `AEC/`:** 56 · 56 open · 0 blocked · 0 idk · 1185 done + 109 provisional · 1350 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_2_remaining` | open | provisional |
+| `infra_14_3_remaining` | open | provisional |
 
 ## Open now
 
@@ -57,7 +57,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `AEC/Section12/infra_12_6_remaining.lean` |  |
 | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions | `AEC/Section14/infra_14_2_partitions.lean` |  |
 | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes | `AEC/Section14/infra_14_2_subcubes.lean` |  |
-| `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `AEC/Section14/infra_14_3_remaining.lean` |  |
+| `infra_14_3_base` | infra | Thm 14.3 uniform base | `AEC/Section14/infra_14_3_base.lean` |  |
+| `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `AEC/Section14/infra_14_4_remaining.lean` |  |
 | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/infra_14_5_remaining.lean` |  |
 | `infra_75_back` | infra | Prop 7.5(2) back step | `AEC/Section7/infra_75_back.lean` |  |
@@ -1683,12 +1684,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
 | open | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |
 | provisional | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining`, `lemma_14_2` |
+| open | `infra_14_3_base` | infra | Thm 14.3 uniform base |  |
 | done | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |
 | done | `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams |  |
 | done | `infra_14_3_key_estimate` | infra | theorem_14_3: key estimate / bound / isolation step |  |
 | done | `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English |  |
-| open | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble |  |
+| provisional | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `infra_14_3_base`, `infra_14_3_step` |
 | done | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
+| open | `infra_14_3_step` | infra | Thm 14.3 cardinal step |  |
 | provisional | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_remaining`, `theorem_14_3` |
 | done | `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion |  |
 | done | `infra_14_4_coherence` | infra | corollary_14_4: coherence / arrows / diagrams |  |

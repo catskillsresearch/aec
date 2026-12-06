@@ -1,11 +1,13 @@
 module
 
-public import AEC.Section14.ResultsSupport
+public import AEC.Section14.infra_14_3_base
+public import AEC.Section14.infra_14_3_step
 
 /-!
 # Hole tip `infra_14_3_remaining`
 
-Single open tip: this module ends with the hole theorem.
+Cardinal induction for Theorem 14.3. The uniform level is the base. At a larger maximum the
+inductive step applies, using the hypothesis at every strictly smaller maximum.
 -/
 
 @[expose] public section
@@ -19,7 +21,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_14_3_assemble`: tip-only `sorry` upstream of assemble. -/
 theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ γ : Cardinal.{u}, aleph0 ≤ γ ∧
@@ -28,13 +29,79 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
         (∀ s (hs : s ∈ L), X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s) →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-          ∃ e : (X.vertex Finset.univ).carrier ≃[K.τ] (Y.vertex Finset.univ).carrier,
-            K.Strong e.toEmbedding ∧
-            (∀ a, e (PX.copy Finset.univ a) = PY.copy Finset.univ a) ∧
-            ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (X.vertex s).carrier),
-              e (X.le (Finset.subset_univ s) x) =
-                Y.le (Finset.subset_univ s) (h.onFace s hs x) := by
-  sorry
+          BoundaryExtendsToTop PX PY h := by
+  classical
+  obtain ⟨γ, hγ, hbase⟩ := infra_14_3_base K D hD
+  refine ⟨γ, hγ, ?_⟩
+  let lift (ρ : Cardinal.{u}) : Prop :=
+    γ ≤ ρ ∧
+      ∀ {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
+        (A : CardinalAssignment n L γ)
+        (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
+        (hassign : ∀ s (hs : s ∈ L),
+          X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
+        (hmax : ∀ s, s ∈ L → A.kappa s ≤ ρ)
+        (h : PrescribedBoundaryIso K X Y), h.IsPointed PX PY →
+          BoundaryExtendsToTop PX PY h
+  have hlift : ∀ ρ, γ ≤ ρ → lift ρ := by
+    intro ρ
+    induction ρ using WellFoundedLT.induction with
+    | ind ρ IH =>
+      intro hργ
+      refine ⟨hργ, ?_⟩
+      intro n L hL A X Y PX PY hassign hmax h hpt
+      let ι := {s : Finset (Fin n) // s ∈ L}
+      have hι : Nonempty ι := ⟨⟨∅, hL.empty_mem⟩⟩
+      haveI : Fintype ι := Fintype.ofFinite ι
+      obtain ⟨i, -, hi⟩ := Finset.exists_max_image (Finset.univ : Finset ι)
+        (fun s => A.kappa s.1) Finset.univ_nonempty
+      have hle : ∀ s, s ∈ L → A.kappa s ≤ A.kappa i.1 := fun s hs =>
+        hi ⟨s, hs⟩ (Finset.mem_univ _)
+      have hγm : γ ≤ A.kappa i.1 := A.lower i.1 i.2
+      have hbelowLift : ∀ {n' : ℕ} {L' : Set (Finset (Fin n'))} (hL' : Admissible n' L')
+          (A' : CardinalAssignment n' L' γ)
+          (X' Y' : GeometricSystem K n' L') (PX' : X'.IsPointed D) (PY' : Y'.IsPointed D)
+          (hassign' : ∀ s (hs : s ∈ L'),
+            X'.pieceRank s hs = A'.kappa s ∧ Y'.pieceRank s hs = A'.kappa s)
+          (hbelow : ∀ s, s ∈ L' → A'.kappa s < ρ)
+          (h' : PrescribedBoundaryIso K X' Y'), h'.IsPointed PX' PY' →
+            BoundaryExtendsToTop PX' PY' h' := by
+        intro n' L' hL' A' X' Y' PX' PY' hassign' hbelow h' hpt'
+        let ι' := {s : Finset (Fin n') // s ∈ L'}
+        have hι' : Nonempty ι' := ⟨⟨∅, hL'.empty_mem⟩⟩
+        haveI : Fintype ι' := Fintype.ofFinite ι'
+        obtain ⟨j, -, hj⟩ := Finset.exists_max_image (Finset.univ : Finset ι')
+          (fun s => A'.kappa s.1) Finset.univ_nonempty
+        have hlej : ∀ s, s ∈ L' → A'.kappa s ≤ A'.kappa j.1 := fun s hs =>
+          hj ⟨s, hs⟩ (Finset.mem_univ _)
+        have hmρ : A'.kappa j.1 < ρ := hbelow j.1 j.2
+        have hγj : γ ≤ A'.kappa j.1 := A'.lower j.1 j.2
+        by_cases hjeq : A'.kappa j.1 = γ
+        · exact hbase hL' A' (fun s hs =>
+            le_antisymm (by simpa [hjeq] using hlej s hs) (A'.lower s hs))
+            X' Y' PX' PY' hassign' h' hpt'
+        · have hγlt : γ < A'.kappa j.1 := lt_of_le_of_ne hγj (fun h => hjeq h.symm)
+          exact (IH (A'.kappa j.1) hmρ hγj).2 hL' A' X' Y' PX' PY' hassign' hlej h' hpt'
+      by_cases hsmall : A.kappa i.1 < ρ
+      · exact hbelowLift hL A X Y PX PY hassign
+          (fun s hs => (hle s hs).trans_lt hsmall) h hpt
+      · have hEq : A.kappa i.1 = ρ := le_antisymm (hmax i.1 i.2) (le_of_not_gt hsmall)
+        by_cases hgt : γ < ρ
+        · exact infra_14_3_step K D hD hγ hgt hbelowLift hL A X Y PX PY hassign hmax
+            ⟨i.1, i.2, hEq⟩ h hpt
+        · have hργ' : ρ = γ := le_antisymm (le_of_not_gt hgt) hργ
+          exact hbase hL A (fun s hs =>
+            le_antisymm ((hmax s hs).trans hργ'.le) (A.lower s hs)) X Y PX PY hassign h hpt
+  intro n L hL A X Y PX PY hassign h hpt
+  let ι := {s : Finset (Fin n) // s ∈ L}
+  have hι : Nonempty ι := ⟨⟨∅, hL.empty_mem⟩⟩
+  haveI : Fintype ι := Fintype.ofFinite ι
+  obtain ⟨i, -, hi⟩ := Finset.exists_max_image (Finset.univ : Finset ι)
+    (fun s => A.kappa s.1) Finset.univ_nonempty
+  have hle : ∀ s, s ∈ L → A.kappa s ≤ A.kappa i.1 := fun s hs =>
+    hi ⟨s, hs⟩ (Finset.mem_univ _)
+  have hγm : γ ≤ A.kappa i.1 := A.lower i.1 i.2
+  exact (hlift (A.kappa i.1) hγm).2 hL A X Y PX PY hassign hle h hpt
 
 end
 end AEC

@@ -6262,5 +6262,29 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_14_3_base": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_14_3_step": {
+  "score": 78,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }
