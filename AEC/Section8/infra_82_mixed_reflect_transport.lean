@@ -35,7 +35,14 @@ theorem infra_82_mixed_reflect_transport {K : AbstractElementaryClass.{u}}
               W.DiagramEq (X := N₁.X) (Y := N₂.X)
                 (fun j => f₁.onX.mapOcc (Z j))
                 (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j))) := by
-  sorry
+  refine ⟨0, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ _hMR _hθ _hMeq _hNR _hθN hNeq hlt ι _t₁ _hι β γ Z hZ
+  have hγ : #γ < M₁.μ := hZ.1
+  have hγN : #γ < N₁.μ := hγ.trans hlt
+  have hγN₂ : #γ < N₂.μ := hNeq ▸ hγN
+  have hD := W.diagram_preserved N₁.X N₂.X β.onX β.onX_arrow
+    (fun j => f₁.onX.mapOcc (Z j)) hγN hγN₂
+  simpa [SystemArrow.mapOcc] using hD
 
 end
 end AEC

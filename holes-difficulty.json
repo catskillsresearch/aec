@@ -5683,9 +5683,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Free-lift evaluation: a realization in B is moved into A along the approximation sequence and becomes an equality witness.",
-  "score": 64,
-  "tier": "T4",
-  "tierName": "hard"
+  "score": 42,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_10_2_base": {
   "features": {
@@ -5731,9 +5731,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "The splitting tree of Proposition 10.2: a minimal nonalgebraic type, with existence and uniqueness of extensions at size \u03bb\u2080.",
-  "score": 85,
-  "tier": "T5",
-  "tierName": "major"
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_4_omit_to_indep": {
   "features": {
@@ -5755,7 +5755,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Theorem 7.9 plus Proposition 7.5 build an all-dominated model over M\u2080+S that retains S and omits x.",
-  "score": 72,
+  "score": 60,
   "tier": "T4",
   "tierName": "hard"
  },
@@ -5767,9 +5767,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Extensivity, monotonicity, idempotence, and exchange from finite character of the containment test.",
-  "score": 62,
-  "tier": "T4",
-  "tierName": "hard"
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_10_5_forces": {
   "features": {
@@ -5791,9 +5791,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "A nonempty maximal independent subset extended by x is not forced by F. The omitting model of that subset must retain F.",
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard"
+  "score": 56,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_10_5_maps": {
   "features": {
@@ -5803,9 +5803,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Strong maps over M\u2080 preserve and reflect finite closure, and P(A) is relatively closed via a \u03bb\u2080 section.",
-  "score": 66,
-  "tier": "T4",
-  "tierName": "hard"
+  "score": 48,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_10_5_card": {
   "features": {
@@ -5827,9 +5827,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "The pointed working scheme: bounded-diagram homogeneity, the pointed package, and amalgamation of realizations of p\u2080.",
-  "score": 82,
-  "tier": "T5",
-  "tierName": "major"
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_6_pB": {
   "features": {
@@ -5839,9 +5839,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Existence, uniqueness, and free lifting of p^B, including mixed arrows and naming data already in the base.",
-  "score": 80,
-  "tier": "T5",
-  "tierName": "major"
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_7_to_product": {
   "features": {
@@ -5851,9 +5851,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Successive free realizations lie outside the span of P(B), so geometric independence yields the product.",
-  "score": 63,
-  "tier": "T4",
-  "tierName": "hard"
+  "score": 46,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_10_7_from_product": {
   "features": {
@@ -5863,9 +5863,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Many copies inside B, the Theorem 7.13 chain, local character, and Proposition 6.12.",
-  "score": 86,
-  "tier": "T5",
-  "tierName": "major"
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_8_bounds": {
   "features": {
@@ -5887,9 +5887,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "The anchored prescription: majority on the named list, uniqueness, freeness along name-preserving arrows, and recurrence.",
-  "score": 88,
-  "tier": "T5",
-  "tierName": "major"
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_9_bad_pair": {
   "features": {
@@ -5899,7 +5899,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Marked iterations, the directed colimit with few points, a model with more than \u03bb points, and the isomorphism over M\u2080.",
-  "score": 90,
+  "score": 84,
   "tier": "T5",
   "tierName": "major"
  },
@@ -5935,9 +5935,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Existence of a uniform pointed system: one coherent copy of M\u2080, Definition 10.3 independence, and disjoint independent pieces of size \u03bc.",
-  "score": 80,
-  "tier": "T5",
-  "tierName": "major"
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_11_7_objects": {
   "features": {
@@ -5947,9 +5947,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Categoricity identifies every object with its tiled presentation, both directions.",
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard"
+  "score": 46,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_11_7_arrows": {
   "features": {
@@ -5959,9 +5959,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Permitted scheme arrows, including mixed ones, are exactly the pointed geometric arrows.",
-  "score": 66,
-  "tier": "T4",
-  "tierName": "hard"
+  "score": 56,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_11_9_extend": {
   "features": {
@@ -5971,7 +5971,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Induction on axes: a pointed root isomorphism and piece bijections extend to a system isomorphism.",
-  "score": 88,
+  "score": 78,
   "tier": "T5",
   "tierName": "major"
  },
@@ -5983,7 +5983,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Two pointed piece-extensions of one system amalgamate over the matched new coordinates.",
-  "score": 84,
+  "score": 80,
   "tier": "T5",
   "tierName": "major"
  },
@@ -5995,9 +5995,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Finite all-dominated realization on an arbitrary scheme. Isolation and mixed descent for arbitrary W are unported.",
-  "score": 90,
-  "tier": "T5",
-  "tierName": "major"
+  "score": 76,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_9_3_zero": {
   "features": {
@@ -6019,7 +6019,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
-  "score": 76,
+  "score": 60,
   "tier": "T4",
   "tierName": "hard"
  },
@@ -6036,9 +6036,9 @@
   }
  },
  "infra_11_10_zero": {
-  "score": 66,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 36,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "Zero-axis case of Claim 11.10: types over a pointed base are the underlying K-types (Proposition 10.7).",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6048,9 +6048,9 @@
   }
  },
  "infra_11_10_separating": {
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 38,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Bounded testing: distinct finite fresh types differ on the diagram of some finite tuple from the base.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6060,7 +6060,7 @@
   }
  },
  "infra_11_10_tree": {
-  "score": 86,
+  "score": 78,
   "tier": "T5",
   "tierName": "major",
   "reason": "Binary tree of fresh extensions of height \u03b5, rich leaves, and 2^\u03b5 orbits of the separating tuple.",
@@ -6072,9 +6072,9 @@
   }
  },
  "infra_11_10_orbit_bound": {
-  "score": 76,
-  "tier": "T5",
-  "tierName": "major",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Lemma 6.1 inside G_L: at most \u03c7 orbits of a finite tuple over a parameter set of size at most \u03c7.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6096,7 +6096,7 @@
   }
  },
  "infra_11_11_free_lift": {
-  "score": 78,
+  "score": 62,
   "tier": "T4",
   "tierName": "hard",
   "reason": "Free lift of a fresh singleton stays fresh: dependence would put too many independent points in a flat of smaller relative rank.",
@@ -6108,9 +6108,9 @@
   }
  },
  "infra_11_11_product": {
-  "score": 72,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 48,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "A finite jointly fresh tuple is the product of its fresh singletons, by successive free lifts and Claim 11.10.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6120,9 +6120,9 @@
   }
  },
  "infra_11_11_dominated": {
-  "score": 70,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "A bounded jointly fresh list is product-independent, so Theorem 7.13 gives its type and an all-dominated hull.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6132,9 +6132,9 @@
   }
  },
  "infra_82_amalgam_eligible": {
-  "score": 64,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 28,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "The amalgamation tail inside an eligible subclass is itself an eligible subclass.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6156,9 +6156,9 @@
   }
  },
  "infra_75_forth": {
-  "score": 86,
-  "tier": "T5",
-  "tierName": "major",
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Forth step of Proposition 7.5(2): extend a matched bounded list by new points of the first object.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6168,9 +6168,9 @@
   }
  },
  "infra_75_back": {
-  "score": 86,
-  "tier": "T5",
-  "tierName": "major",
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Back step of Proposition 7.5(2): extend a matched bounded list by new points of the second object.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6228,9 +6228,9 @@
   }
  },
  "infra_75_match_schedule": {
-  "score": 80,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 34,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "Forth and back along countable vertex exhaustions produce one Galois-matched list at each finite stage, closed under one application of each specified arrow.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6252,7 +6252,7 @@
   }
  },
  "infra_14_2_subcubes": {
-  "score": 74,
+  "score": 64,
   "tier": "T4",
   "tierName": "hard",
   "reason": "A countable L\u00f6wenheim\u2013Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
@@ -6264,9 +6264,9 @@
   }
  },
  "infra_14_3_base": {
-  "score": 64,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 32,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6276,7 +6276,7 @@
   }
  },
  "infra_14_3_step": {
-  "score": 78,
+  "score": 70,
   "tier": "T4",
   "tierName": "hard",
   "reason": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
@@ -6288,9 +6288,9 @@
   }
  },
  "infra_14_4_zero": {
-  "score": 60,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 36,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "A pointed model is a zero-axis geometric system whose one piece is a basis of the point set, of the model's cardinality.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6300,9 +6300,9 @@
   }
  },
  "infra_14_5_point": {
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6312,9 +6312,9 @@
   }
  },
  "infra_12_2_step": {
-  "score": 82,
-  "tier": "T5",
-  "tierName": "major",
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6324,7 +6324,7 @@
   }
  },
  "infra_12_3_above": {
-  "score": 76,
+  "score": 74,
   "tier": "T4",
   "tierName": "hard",
   "reason": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
@@ -6336,9 +6336,9 @@
   }
  },
  "infra_12_5_raw": {
-  "score": 66,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 56,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6348,7 +6348,7 @@
   }
  },
  "infra_12_6_above": {
-  "score": 72,
+  "score": 64,
   "tier": "T4",
   "tierName": "hard",
   "reason": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
@@ -6360,7 +6360,7 @@
   }
  },
  "infra_9_1_above": {
-  "score": 74,
+  "score": 66,
   "tier": "T4",
   "tierName": "hard",
   "reason": "Projection is a bijection on bounded retained types and preserves free lifts and free products.",
@@ -6372,9 +6372,9 @@
   }
  },
  "infra_9_2_above": {
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "An arrow out of a projection lifts to an arrow of the original scheme.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6384,9 +6384,9 @@
   }
  },
  "infra_9_6_above": {
-  "score": 80,
-  "tier": "T5",
-  "tierName": "major",
+  "score": 76,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "A boundary map between two cubes completes to arrows into a common object.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6396,7 +6396,7 @@
   }
  },
  "infra_9_7_above": {
-  "score": 72,
+  "score": 70,
   "tier": "T4",
   "tierName": "hard",
   "reason": "A bounded boundary list fixed by automorphisms fixes the diagram of a bounded tuple.",
@@ -6408,7 +6408,7 @@
   }
  },
  "infra_9_8_above": {
-  "score": 82,
+  "score": 80,
   "tier": "T5",
   "tierName": "major",
   "reason": "A boundary isomorphism of two cubes extends to an isomorphism of the cubes.",
@@ -6432,9 +6432,9 @@
   }
  },
  "infra_11_12_bounded": {
-  "score": 62,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 44,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6444,7 +6444,7 @@
   }
  },
  "infra_11_12_chosen": {
-  "score": 66,
+  "score": 62,
   "tier": "T4",
   "tierName": "hard",
   "reason": "A bounded tuple sits in a subextension whose new pieces lie inside a chosen piece extension.",
@@ -6504,7 +6504,7 @@
   }
  },
  "infra_83_values_general": {
-  "score": 64,
+  "score": 72,
   "tier": "T4",
   "tierName": "hard",
   "reason": "The doubled template evaluates on a well-order to a marked pair of that cardinality.",
@@ -6516,7 +6516,7 @@
   }
  },
  "infra_83_from_values": {
-  "score": 72,
+  "score": 74,
   "tier": "T4",
   "tierName": "hard",
   "reason": "The evaluated marked pairs present the template and every marked pair is a value.",
@@ -6528,7 +6528,7 @@
   }
  },
  "infra_84_core": {
-  "score": 66,
+  "score": 68,
   "tier": "T4",
   "tierName": "hard",
   "reason": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
@@ -6540,7 +6540,7 @@
   }
  },
  "infra_85_core": {
-  "score": 64,
+  "score": 66,
   "tier": "T4",
   "tierName": "hard",
   "reason": "Increasing chains of marked pairs of the right cardinality have a marked-pair union.",
@@ -6552,7 +6552,7 @@
   }
  },
  "infra_86_scheme": {
-  "score": 70,
+  "score": 68,
   "tier": "T4",
   "tierName": "hard",
   "reason": "The marked-pair construction is a working scheme on the doubled shape.",
@@ -6564,9 +6564,9 @@
   }
  },
  "infra_86_correspond": {
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard",
+  "score": 50,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6576,7 +6576,7 @@
   }
  },
  "infra_82_mixed_preserve_lift": {
-  "score": 50,
+  "score": 52,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2.",
@@ -6588,7 +6588,7 @@
   }
  },
  "infra_82_mixed_preserve_match": {
-  "score": 34,
+  "score": 28,
   "tier": "T2",
   "tierName": "easy",
   "reason": "Matched small approximation lists can be matched in the two large bases by underlying homogeneity.",
@@ -6600,7 +6600,7 @@
   }
  },
  "infra_82_mixed_preserve_compute": {
-  "score": 46,
+  "score": 54,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Those lists compute the transported types.",
@@ -6612,9 +6612,9 @@
   }
  },
  "infra_82_mixed_preserve_test": {
-  "score": 40,
-  "tier": "T2",
-  "tierName": "easy",
+  "score": 44,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "The pair isomorphism test applies at the large level.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6624,7 +6624,7 @@
   }
  },
  "infra_82_orbit_same_level_mark": {
-  "score": 40,
+  "score": 32,
   "tier": "T2",
   "tierName": "easy",
   "reason": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
@@ -6648,9 +6648,9 @@
   }
  },
  "infra_82_orbit_same_level_lists": {
-  "score": 42,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "Choose bounded approximation lists in the old base computing this joint type and its mark marginal at the needed testing arities, and include the base entries of t. An isomorphism of the two bases matching these lists exists by bounded diagram homogeneity in C.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6660,7 +6660,7 @@
   }
  },
  "infra_82_orbit_same_level_image": {
-  "score": 50,
+  "score": 54,
   "tier": "T3",
   "tierName": "medium",
   "reason": "The approximation calculation and the testing bound show that it transports the whole joint type. The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.",
@@ -6672,19 +6672,19 @@
   }
  },
  "infra_82_mixed_reflect_transport": {
-  "score": 44,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 24,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "It transports the first small approximation list into the second large base.",
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
  },
  "infra_82_mixed_reflect_realize": {
-  "score": 52,
+  "score": 48,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
@@ -6696,7 +6696,7 @@
   }
  },
  "infra_82_mixed_reflect_homo": {
-  "score": 40,
+  "score": 28,
   "tier": "T2",
   "tierName": "easy",
   "reason": "Small-level homogeneity extends this match to an isomorphism of the small bases.",
@@ -6708,7 +6708,7 @@
   }
  },
  "infra_82_mixed_reflect_types": {
-  "score": 54,
+  "score": 50,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.",
@@ -6720,7 +6720,7 @@
   }
  },
  "infra_11_12_finite_hull": {
-  "score": 42,
+  "score": 58,
   "tier": "T3",
   "tierName": "medium",
   "reason": "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U.",
@@ -6732,7 +6732,7 @@
   }
  },
  "infra_11_12_finite_chain": {
-  "score": 50,
+  "score": 56,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Suppose one complementary piece of U is infinite. The witnessing-chain assertion of Theorem 7.13 retains this configuration in a chain inside U.",
@@ -6744,7 +6744,7 @@
   }
  },
  "infra_11_12_finite_bound": {
-  "score": 54,
+  "score": 58,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Therefore every complementary piece of U is finite.",
@@ -6768,7 +6768,7 @@
   }
  },
  "infra_11_13_embed": {
-  "score": 56,
+  "score": 54,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
@@ -6780,9 +6780,9 @@
   }
  },
  "infra_14_2_minus": {
-  "score": 44,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
   "reason": "Choose the pieces on the minus side.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6792,9 +6792,9 @@
   }
  },
  "infra_14_2_plus": {
-  "score": 56,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
   "features": {
    "hardDeclaredDeps": 0,

@@ -5311,7 +5311,6 @@
   ],
   "infra_82_mixed_reflect_transport": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
