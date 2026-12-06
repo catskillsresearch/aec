@@ -173,10 +173,9 @@ second base is the free extension of its old joint type." Same-level orbit
 preservation via Lem 7.2 + homogeneity. Port of
 `infra_82_orbit_preservation_single`.
 
-Audit: Path A uses tied freeness (`TiedAlong`) + `infra_72_over_B_isolation` + base
-homogeneity + pointed test. General `StationaryPrescription.along` is only untied
-`IsFreeLift`; tied general port and Lem 7.2 packaging on this tip's hyps are still open
-(`general_lemma_7_2` needs `CategoricalUnbounded` + eligible subclass). -/
+Board: **Blocked (IDK)** — Path A needs `TiedAlong` + Lem 7.2 isolation; general
+`StationaryPrescription.along` is only untied `IsFreeLift`. `general_lemma_7_2` needs
+`CategoricalUnbounded` + EligibleSubclass packaging on this tip's hyps. -/
 theorem infra_82_orbit_same_level_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -191,7 +190,8 @@ theorem infra_82_orbit_same_level_general {K : AbstractElementaryClass.{u}}
 /-- English (Lemma 8.2 proof): "The argument also proves preservation when two small
 pairs with a bounded match are mapped to a common larger level. Their joint types
 with the marks lift freely by the mixed-level form of Lemma 7.2." Mixed-level
-preservation half. Fragment of `infra_82_comparison_single`. -/
+preservation half. Fragment of `infra_82_comparison_single`.
+Board: **Blocked (IDK)** — same TiedAlong + Lem 7.2 gap as `orbit_same_level_general`. -/
 theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -210,7 +210,8 @@ theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
 /-- English (Lemma 8.2 proof): "For reflection, let a large pair isomorphism match
 the two images. ... Realize a copy of this list ... mixed saturation ... Theorem 6.6
 identifies the whole types. Apply the small pair isomorphism test." Mixed
-reflection half (realize list + saturation + Thm 6.6). -/
+reflection half (realize list + saturation + Thm 6.6).
+Board: **Blocked (IDK)** — converse half of the TiedAlong + Lem 7.2 comparison package. -/
 theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -276,7 +277,8 @@ theorem infra_82_closure_bounds {K : AbstractElementaryClass.{u}} {S : SystemSha
     obtain ⟨ν, hν, hbound, hνn⟩ := (hf n).2 κ hn
     exact ⟨ν, hν, hbound, hνn.trans_le (le_ciSup bddAbove_of_small n)⟩
 
-/-- Remaining hole extracted from `infra_82_assemble`: tip-only `sorry` upstream of assemble. -/
+/-- Remaining hole extracted from `infra_82_assemble`: tip-only `sorry` upstream of assemble.
+Board: **Blocked (IDK)** — packages five English clauses; upstream exists/orbit/mixed are IDK. -/
 theorem infra_82_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
