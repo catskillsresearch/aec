@@ -35,7 +35,7 @@ tuples with the same type together with the mark. Necessity of the displayed typ
 condition follows from invariance." General-`W` port of `infra_82_pointed_single`.
 Necessity (`→`) is `infra_82_pointed_necessity` (proved, scheme-general). Sufficiency
 (`←`) is `infra_82_pointed_sufficiency_general`; Prop 7.5(2) on arbitrary `W` is the
-paper leaf `infra_75_iso_arbitrary` (board tip `infra_82_prop75_baf_arbitrary`).
+paper leaf `infra_75_iso_arbitrary` (the sorry; `infra_82_prop75_baf_arbitrary` only projects the tail).
 Section 8 hyps (`Section8Arrows`, prescription iso) stay on this tip; ordinary +
 package hyps on the leaf. Path A remains `infra_82_prop75_iso_general`. -/
 theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

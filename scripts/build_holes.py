@@ -19,8 +19,10 @@ Status:
   * done     = listed in holes-verified.json, and every hard predecessor is done;
   * open     = not done, and every hard predecessor is done;
   * blocked  = some hard predecessor is not done;
-  * provisional = would be blocked, but is in VERIFIED and has no recorded
-                  sorry of its own (waiting only on unfinished dependencies);
+  * provisional = the declaration checks and has no sorry of its own, but it
+                  is not done: it is waiting on a hard predecessor, or its only
+                  non-standard axiom is sorryAx from a lemma it calls.
+                  Hidden with the done nodes;
   * idk      = pinned "Blocked (IDK)": English audit stopped (don't-understand);
                 not open work. Set node flag `"idk": true` in the catalog.
 
@@ -235,13 +237,25 @@ def build():
             preds_done = all(is_done(p) for p in hard_preds[i])
             status[i] = "open" if preds_done else "blocked"
 
-    # Provisional: listed in VERIFIED (or axiom-clean) but waiting on deps, no own sorry.
+    # Provisional: the proof checks and has no sorry of its own, but it is not
+    # done. That includes a finished proof whose only extra axiom is sorryAx
+    # inherited from a lemma it calls. Those stay off the board with the done nodes.
+    inherited_axioms = STANDARD_AXIOMS | {"sorryAx"}
     for i, n in nodes.items():
+        if status[i] not in ("open", "blocked"):
+            continue
         ax = n.get("axioms")
         clean = ax is None or set(ax) <= STANDARD_AXIOMS
-        if status[i] == "blocked" and n["sorryCount"] == 0 and clean and (
-            i in verified or (ax is not None and n.get("declKind") in ("theorem", "lemma"))
-        ):
+        own_sorry = n["sorryCount"] != 0
+        checks = ax is not None and n.get("declKind") in ("theorem", "lemma")
+        if own_sorry or not checks:
+            if status[i] == "blocked" and not own_sorry and clean and i in verified:
+                status[i] = "provisional"
+            continue
+        inherited = set(ax) <= inherited_axioms and "sorryAx" in set(ax)
+        if status[i] == "blocked" and clean:
+            status[i] = "provisional"
+        elif inherited:
             status[i] = "provisional"
 
     # Pinned Blocked (IDK): English audit stopped; keep out of the open queue.
@@ -250,7 +264,7 @@ def build():
             status[i] = "idk"
 
     prev_status = {n["id"]: n.get("status") for n in raw_nodes}
-    PROV_TAG = "PROVISIONAL (verified or axiom-clean; waiting on dependencies). "
+    PROV_TAG = "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). "
 
     for i, n in nodes.items():
         n["status"] = status[i]
@@ -260,8 +274,10 @@ def build():
             sorted(d for d in hard_preds[i] if not is_done(d))
         )
         detail = strip_status_tag(n.get("detail") or "")
-        while detail.startswith(PROV_TAG):
-            detail = detail[len(PROV_TAG):]
+        old_prov = "PROVISIONAL (verified or axiom-clean; waiting on dependencies). "
+        for tag in (PROV_TAG, old_prov):
+            while detail.startswith(tag):
+                detail = detail[len(tag):]
         if status[i] == "idk":
             n["detail"] = IDK_TAG + detail
         elif status[i] == "blocked" and n["blockers"] and prev_status.get(i) == "open":
@@ -344,7 +360,7 @@ def build():
         "legend": {
             "open": "Every hard predecessor is done — work on it next",
             "blocked": "Waiting on a hard predecessor that is not done (transitive)",
-            "provisional": "In VERIFIED (or axiom-clean) but waiting only on unfinished dependencies",
+            "provisional": "Proof checks and has no sorry of its own; waiting on unfinished dependencies or on sorryAx from a lemma it calls. Hidden with done nodes",
             "done": "Listed in holes-verified.json and every hard predecessor is done",
             "idk": "Blocked (IDK): English audit stopped (don't-understand); pinned via catalog flag idk=true",
         },

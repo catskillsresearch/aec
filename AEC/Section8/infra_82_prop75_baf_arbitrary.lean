@@ -5,7 +5,8 @@ public import AEC.Section8.Lemma82PointedGeneralSupport
 /-!
 # Hole tip `infra_82_prop75_baf_arbitrary`
 
-Single open tip: this module ends with the hole theorem.
+Projects the Prop 7.5(2) leaf `infra_75_iso_arbitrary` onto a `Tail`.
+The `sorry` is that leaf. This theorem checks, so it is provisional and stays off the board.
 -/
 
 @[expose] public section
@@ -19,7 +20,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Holes-board tip id for the paper Prop 7.5(2) leaf (`infra_75_iso_arbitrary`). -/
+/-- Tail projection of the Prop 7.5(2) leaf `infra_75_iso_arbitrary`. -/
 theorem infra_82_prop75_baf_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :

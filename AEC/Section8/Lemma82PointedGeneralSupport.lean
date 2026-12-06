@@ -16,7 +16,7 @@ The ← direction applies Prop 7.5 after extending all-domination to `X+(t,b)` a
 transporting the other side along the base isomorphism.
 
 Prop 7.5(2) on arbitrary schemes is the paper leaf `infra_75_iso_arbitrary`
-(board tip `infra_82_prop75_baf_arbitrary`): `IsWorkingPackage` + `IsOrdinaryScheme`,
+(the sorry; `infra_82_prop75_baf_arbitrary` only projects the tail): `IsWorkingPackage` + `IsOrdinaryScheme`,
 closed tail, mark + prescribed-match rider. Section 8 packaging
 (`Section8Arrows`, prescriptions) stays on Lemma 8.2 tips that call the leaf.
 Path A remains `infra_82_prop75_iso_general` / `infra_75_iso`.
@@ -392,7 +392,7 @@ First conjunct: mark retention. Second: prescribed extra match rider
 
 English step 1 (ω-exhaustion of Y / every vertex) needs cf μ = ℵ₀ (Convention 5.1 / §6),
 not recorded on `IsWorkingPackage` / `WorkingScheme.eligible`.
-Tip id: `infra_82_prop75_baf_arbitrary` (same statement). -/
+Board tip: this theorem. `infra_82_prop75_baf_arbitrary` only projects the tail. -/
 theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :

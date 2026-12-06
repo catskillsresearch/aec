@@ -4934,6 +4934,12 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_75_iso_arbitrary": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6033,6 +6039,7 @@
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
-  "tpB_coherent_colors_formula2_demand": "theorem"
+  "tpB_coherent_colors_formula2_demand": "theorem",
+  "infra_75_iso_arbitrary": "theorem"
  }
 }
