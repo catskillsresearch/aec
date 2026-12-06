@@ -5072,6 +5072,17 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_75_match_schedule": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "MatchSchedule.toCoveredChain": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6195,6 +6206,8 @@
   "infra_75_baf_union": "theorem",
   "infra_75_match_chain": "theorem",
   "infra_75_equiv_family_iso": "theorem",
-  "infra_75_equiv_family_commutes": "theorem"
+  "infra_75_equiv_family_commutes": "theorem",
+  "infra_75_match_schedule": "theorem",
+  "MatchSchedule.toCoveredChain": "def"
  }
 }

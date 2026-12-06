@@ -6226,5 +6226,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_75_match_schedule": {
+  "score": 80,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Forth and back along countable vertex exhaustions produce one Galois-matched list at each finite stage, closed under one application of each specified arrow.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

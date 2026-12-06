@@ -1,13 +1,12 @@
 module
 
-public import AEC.Section7.Infra75Match
+public import AEC.Section7.infra_75_match_schedule
 
 /-!
 # Hole tip `infra_75_match_chain`
 
-Alternating the forth and back steps along countable exhaustions of every vertex produces
-one increasing chain of partial matches covering both objects, the base arrow, and the
-bounded data.
+A Galois-matched schedule covers both objects, the base arrow, and the bounded data, and
+its one-step arrow images make the union a covered chain.
 -/
 
 @[expose] public section
@@ -38,10 +37,13 @@ theorem infra_75_match_chain {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (_hb : #bIdx < μ)
     (hAll : AllDominated incl hincl bIdx b)
     (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-    (_hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+    (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
       (Equiv.refl bIdx) (Equiv.refl bIdx)) :
     Nonempty (CoveredChain W (hμ := EligibleSubclass.mem_source hT hμT) incl incl₂ b b₂) := by
-  sorry
+  obtain ⟨M⟩ :=
+    infra_75_match_schedule W _hW T hT hcof hforth hback hμT incl hincl incl₂ hincl₂ b b₂
+      _hb hAll hAll₂ hGal
+  exact ⟨M.toCoveredChain⟩
 
 end
 end AEC

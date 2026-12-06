@@ -227,5 +227,173 @@ theorem sameGalois_vertex_commonDomain {K : AbstractElementaryClass.{u}} {S : Sy
     exact (cast_heq _ _).trans (hv2.trans (cast_heq _ _).symm)
   exact hL.trans (htop.trans hR.symm)
 
+/-- One Galois-matched list at each finite stage. Forth and back build it; the covered chain
+reads the common domain, the exhaustion, and the one-step arrow images off it. -/
+structure MatchSchedule (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y Y₂ : W.Object μ hμ}
+    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (hincl : W.permitted (X := X) (Y := Y) incl)
+    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂)) where
+  γ : ℕ → Type u
+  c : ∀ n, γ n → Occurrence K S (W.asSystem hμ Y)
+  c₂ : ∀ n, γ n → Occurrence K S (W.asSystem hμ Y₂)
+  preserve : ∀ n (k : bIdx ⊕ γ n), ∃ k',
+    seqJoint b (c (n + 1)) k' = seqJoint b (c n) k ∧
+    seqJoint b₂ (c₂ (n + 1)) k' = seqJoint b₂ (c₂ n) k
+  gal : ∀ n, SameGaloisType
+    (asTuple incl hincl (seqJoint b (c n)))
+    (asTuple incl₂ hincl₂ (seqJoint b₂ (c₂ n)))
+    (Equiv.refl _) (Equiv.refl _)
+  coverY : ∀ o : Occurrence K S (W.asSystem hμ Y), ∃ n k, seqJoint b (c n) k = o
+  coverY₂ : ∀ o : Occurrence K S (W.asSystem hμ Y₂), ∃ n k, seqJoint b₂ (c₂ n) k = o
+  coverX : ∀ v (x : ((W.asSystem hμ X).obj v).carrier), ∃ n k,
+    seqJoint b (c n) k = ⟨v, incl.onVertex v x⟩ ∧
+    seqJoint b₂ (c₂ n) k = ⟨v, incl₂.onVertex v x⟩
+  edge : ∀ n (k : bIdx ⊕ γ n) {i j} (hs : S.specified i j)
+    (hk : (seqJoint b (c n) k).1 = i),
+    ∃ k',
+      seqJoint b (c (n + 1)) k' =
+        ⟨j, (W.asSystem hμ Y).edge hs
+          (cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) hk)
+            (seqJoint b (c n) k).2)⟩ ∧
+      seqJoint b₂ (c₂ (n + 1)) k' =
+        ⟨j, (W.asSystem hμ Y₂).edge hs
+          (cast (congrArg (fun w => ((W.asSystem hμ Y₂).obj w).carrier)
+              ((sameGalois_vertex incl hincl incl₂ hincl₂
+                (seqJoint b (c n)) (seqJoint b₂ (c₂ n)) (gal n) k).symm.trans hk))
+            (seqJoint b₂ (c₂ n) k).2)⟩
+
+/-- The pairs at one vertex of one stage. -/
+def MatchSchedule.pairs {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y Y₂ : W.Object μ hμ}
+    {incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
+    {hincl : W.permitted (X := X) (Y := Y) incl}
+    {incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂)}
+    {hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂}
+    {bIdx : Type u}
+    {b : bIdx → Occurrence K S (W.asSystem hμ Y)}
+    {b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂)}
+    (M : MatchSchedule W incl hincl incl₂ hincl₂ b b₂)
+    (v : S.Vertex) (n : ℕ) :
+    Set (((W.asSystem hμ Y).obj v).carrier × ((W.asSystem hμ Y₂).obj v).carrier) :=
+  Set.range fun i : {k : bIdx ⊕ M.γ n // (seqJoint b (M.c n) k).1 = v} =>
+    (cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) i.2)
+        (seqJoint b (M.c n) i.1).2,
+     cast (congrArg (fun w => ((W.asSystem hμ Y₂).obj w).carrier)
+        ((sameGalois_vertex incl hincl incl₂ hincl₂
+          (seqJoint b (M.c n)) (seqJoint b₂ (M.c₂ n)) (M.gal n) i.1).symm.trans i.2))
+        (seqJoint b₂ (M.c₂ n) i.1).2)
+
+noncomputable def MatchSchedule.toCoveredChain {W : WorkingScheme K S}
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y Y₂ : W.Object μ hμ}
+    {incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
+    {hincl : W.permitted (X := X) (Y := Y) incl}
+    {incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂)}
+    {hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂}
+    {bIdx : Type u}
+    {b : bIdx → Occurrence K S (W.asSystem hμ Y)}
+    {b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂)}
+    (M : MatchSchedule W incl hincl incl₂ hincl₂ b b₂) :
+    CoveredChain W incl incl₂ b b₂ where
+  R := M.pairs
+  mono := by
+    intro v n p hp
+    rcases hp with ⟨i, rfl⟩
+    obtain ⟨k', hk, hk₂⟩ := M.preserve n i.1
+    have hv' : (seqJoint b (M.c (n + 1)) k').1 = v := by
+      rw [hk]; exact i.2
+    refine ⟨⟨k', hv'⟩, ?_⟩
+    apply Prod.ext
+    · obtain ⟨h1, h2⟩ := Sigma.ext_iff.mp hk
+      apply eq_of_heq
+      exact (cast_heq _ _).trans (h2.trans (cast_heq _ _).symm)
+    · obtain ⟨h1, h2⟩ := Sigma.ext_iff.mp hk₂
+      apply eq_of_heq
+      exact (cast_heq _ _).trans (h2.trans (cast_heq _ _).symm)
+  cd := fun v n =>
+    sameGalois_vertex_commonDomain incl hincl incl₂ hincl₂
+      (seqJoint b (M.c n)) (seqJoint b₂ (M.c₂ n)) (M.gal n) v
+  tot := by
+    intro v y
+    obtain ⟨n, k, hk⟩ := M.coverY ⟨v, y⟩
+    obtain ⟨hv, he⟩ := Sigma.ext_iff.mp hk
+    refine ⟨n, cast (congrArg (fun w => ((W.asSystem hμ Y₂).obj w).carrier)
+        ((sameGalois_vertex incl hincl incl₂ hincl₂ _ _ (M.gal n) k).symm.trans hv))
+        (seqJoint b₂ (M.c₂ n) k).2,
+      ⟨⟨k, hv⟩, ?_⟩⟩
+    apply Prod.ext
+    · apply eq_of_heq
+      exact (cast_heq _ _).trans he
+    · rfl
+  surj := by
+    intro v z
+    obtain ⟨n, k, hk⟩ := M.coverY₂ ⟨v, z⟩
+    have hv : (seqJoint b (M.c n) k).1 = v := by
+      rw [sameGalois_vertex incl hincl incl₂ hincl₂ _ _ (M.gal n) k]
+      exact (Sigma.ext_iff.mp hk).1
+    obtain ⟨hv2, he⟩ := Sigma.ext_iff.mp hk
+    refine ⟨n,
+      cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) hv)
+        (seqJoint b (M.c n) k).2,
+      ⟨⟨k, hv⟩, ?_⟩⟩
+    apply Prod.ext
+    · rfl
+    · apply eq_of_heq
+      exact (cast_heq _ _).trans he
+  base := by
+    intro v x
+    obtain ⟨n, k, hk, hk₂⟩ := M.coverX v x
+    have hv : (seqJoint b (M.c n) k).1 = v := by
+      rw [hk]
+    refine ⟨n, ⟨⟨k, hv⟩, ?_⟩⟩
+    apply Prod.ext
+    · obtain ⟨_, he⟩ := Sigma.ext_iff.mp hk
+      apply eq_of_heq
+      exact (cast_heq _ _).trans he
+    · obtain ⟨_, he⟩ := Sigma.ext_iff.mp hk₂
+      apply eq_of_heq
+      exact (cast_heq _ _).trans he
+  mark := by
+    intro i
+    have hv := sameGalois_vertex incl hincl incl₂ hincl₂
+      (seqJoint b (M.c 0)) (seqJoint b₂ (M.c₂ 0)) (M.gal 0) (Sum.inl i)
+    have hb : seqJoint b (M.c 0) (Sum.inl i) = b i := rfl
+    have hb₂ : seqJoint b₂ (M.c₂ 0) (Sum.inl i) = b₂ i := rfl
+    rw [hb, hb₂] at hv
+    refine ⟨hv, 0, ⟨⟨Sum.inl i, by simp [hb]⟩, ?_⟩⟩
+    apply Prod.ext
+    · rfl
+    · rfl
+  intertwine := by
+    intro i j hs x y hex
+    rcases hex with ⟨n, hn⟩
+    rcases hn with ⟨k, hk⟩
+    obtain ⟨k', hY, hY₂⟩ := M.edge n k.1 hs k.2
+    have hv : (seqJoint b (M.c (n + 1)) k').1 = j := by
+      rw [hY]
+    have hx : x =
+        cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) k.2)
+          (seqJoint b (M.c n) k.1).2 := by
+      simpa using (congrArg Prod.fst hk).symm
+    have hy : y =
+        cast (congrArg (fun w => ((W.asSystem hμ Y₂).obj w).carrier)
+          ((sameGalois_vertex incl hincl incl₂ hincl₂
+            (seqJoint b (M.c n)) (seqJoint b₂ (M.c₂ n)) (M.gal n) k.1).symm.trans k.2))
+          (seqJoint b₂ (M.c₂ n) k.1).2 := by
+      simpa using (congrArg Prod.snd hk).symm
+    refine ⟨n + 1, ⟨⟨k', hv⟩, ?_⟩⟩
+    apply Prod.ext
+    · obtain ⟨_, he⟩ := Sigma.ext_iff.mp hY
+      apply eq_of_heq
+      exact (cast_heq _ _).trans (he.trans (heq_of_eq (congrArg ((W.asSystem hμ Y).edge hs) hx).symm))
+    · obtain ⟨_, he⟩ := Sigma.ext_iff.mp hY₂
+      apply eq_of_heq
+      exact (cast_heq _ _).trans (he.trans (heq_of_eq (congrArg ((W.asSystem hμ Y₂).edge hs) hy).symm))
+
 end
 end AEC

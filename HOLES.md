@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T20:07:07Z\
-**`sorry` tokens in `AEC/`:** 54 · 54 open · 0 blocked · 0 idk · 1185 done + 106 provisional · 1345 nodes.
+**Updated:** 2026-12-06T20:17:20Z\
+**`sorry` tokens in `AEC/`:** 54 · 54 open · 0 blocked · 0 idk · 1185 done + 107 provisional · 1346 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_75_equiv_family_commutes` | open | done |
-| `infra_75_equiv_family_iso` | provisional | done |
+| `infra_75_match_chain` | open | provisional |
 
 ## Open now
 
@@ -62,7 +61,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/infra_14_5_remaining.lean` |  |
 | `infra_75_back` | infra | Prop 7.5(2) back step | `AEC/Section7/infra_75_back.lean` |  |
 | `infra_75_forth` | infra | Prop 7.5(2) forth step | `AEC/Section7/infra_75_forth.lean` |  |
-| `infra_75_match_chain` | infra | Prop 7.5(2) match chain | `AEC/Section7/infra_75_match_chain.lean` |  |
+| `infra_75_match_schedule` | infra | Prop 7.5(2) match schedule | `AEC/Section7/infra_75_match_schedule.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
 | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/infra_82_mixed_preserve_general.lean` |  |
@@ -592,7 +591,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y |  |
 | provisional | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `infra_75_iso_core` |
 | provisional | `infra_75_iso_core` | infra | Prop 7.5(2) back-and-forth | `infra_75_back`, `infra_75_baf_union`, `infra_75_forth` |
-| open | `infra_75_match_chain` | infra | Prop 7.5(2) match chain |  |
+| provisional | `infra_75_match_chain` | infra | Prop 7.5(2) match chain | `infra_75_match_schedule` |
+| open | `infra_75_match_schedule` | infra | Prop 7.5(2) match schedule |  |
 | done | `infra_75_product_free_level` | infra | Prop 7.5(3) tied, actual coupling, level joints |  |
 | done | `infra_75_tests_reduction` | infra | Prop 7.5(3) level: testing reduction |  |
 | done | `infra_76_arbitrary_fragment` | infra | Infra 7.6 arbitrary W descent |  |
