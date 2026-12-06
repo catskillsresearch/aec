@@ -5065,13 +5065,11 @@
   ],
   "infra_75_equiv_family_iso": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_75_equiv_family_commutes": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ]

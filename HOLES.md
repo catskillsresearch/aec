@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T19:59:16Z\
-**`sorry` tokens in `AEC/`:** 55 · 55 open · 0 blocked · 0 idk · 1183 done + 107 provisional · 1345 nodes.
+**Updated:** 2026-12-06T20:07:07Z\
+**`sorry` tokens in `AEC/`:** 54 · 54 open · 0 blocked · 0 idk · 1185 done + 106 provisional · 1345 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_75_equiv_family_iso` | open | provisional |
+| `infra_75_equiv_family_commutes` | open | done |
+| `infra_75_equiv_family_iso` | provisional | done |
 
 ## Open now
 
@@ -60,7 +61,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `AEC/Section14/infra_14_4_remaining.lean` |  |
 | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/infra_14_5_remaining.lean` |  |
 | `infra_75_back` | infra | Prop 7.5(2) back step | `AEC/Section7/infra_75_back.lean` |  |
-| `infra_75_equiv_family_commutes` | infra | Prop 7.5(2) family commutes with edges | `AEC/Section7/infra_75_equiv_family_commutes.lean` |  |
 | `infra_75_forth` | infra | Prop 7.5(2) forth step | `AEC/Section7/infra_75_forth.lean` |  |
 | `infra_75_match_chain` | infra | Prop 7.5(2) match chain | `AEC/Section7/infra_75_match_chain.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
@@ -585,9 +585,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
 | open | `infra_75_back` | infra | Prop 7.5(2) back step |  |
-| provisional | `infra_75_baf_union` | infra | Prop 7.5(2) union | `infra_75_equiv_family_iso`, `infra_75_match_chain` |
-| open | `infra_75_equiv_family_commutes` | infra | Prop 7.5(2) family commutes with edges |  |
-| provisional | `infra_75_equiv_family_iso` | infra | Prop 7.5(2) family isomorphism | `infra_75_equiv_family_commutes` |
+| provisional | `infra_75_baf_union` | infra | Prop 7.5(2) union | `infra_75_match_chain` |
+| done | `infra_75_equiv_family_commutes` | infra | Prop 7.5(2) family commutes with edges |  |
+| done | `infra_75_equiv_family_iso` | infra | Prop 7.5(2) family isomorphism |  |
 | open | `infra_75_forth` | infra | Prop 7.5(2) forth step |  |
 | done | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y |  |
 | provisional | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `infra_75_iso_core` |

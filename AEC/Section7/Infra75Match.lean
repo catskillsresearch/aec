@@ -100,6 +100,12 @@ structure CoveredChain (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈
     ((b i).2,
       cast (congrArg (fun v => ((W.asSystem hμ Y₂).obj v).carrier) h.symm) (b₂ i).2) ∈
       R (b i).1 n
+  /-- Each stage follows the specified arrows: the image of a matched pair is matched. -/
+  intertwine : ∀ {i j} (h : S.specified i j) (n : ℕ)
+    (x : ((W.asSystem hμ Y).obj i).carrier)
+    (y : ((W.asSystem hμ Y₂).obj i).carrier),
+    (x, y) ∈ R i n →
+    ((W.asSystem hμ Y).edge h x, (W.asSystem hμ Y₂).edge h y) ∈ R j n
 
 end
 end AEC
