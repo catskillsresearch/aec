@@ -27,7 +27,8 @@ open FirstOrder Cardinal
 theorem infra_10_5_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     let P := {x | InPointSet D M incl x}
     let cl := pointClosure D M incl
     (∀ F : Set M.carrier, F ⊆ P → F ⊆ cl F) ∧
@@ -49,7 +50,7 @@ theorem infra_10_5_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (∀ F : Set M.carrier, F ⊆ P → #(cl F) ≤ #F + D.lam0) := by
   obtain ⟨hext, hmono, hidem, hexch⟩ := infra_10_5_pregeom K D hD M incl hM hstrong hcard
   obtain ⟨hpres, hrel⟩ := infra_10_5_maps K D hD M incl hM hstrong hcard
-  obtain ⟨hfin, hinf⟩ := infra_10_5_card K D hD M incl hM hstrong hcard
+  obtain ⟨hfin, hinf⟩ := infra_10_5_card K D hD M incl hM hstrong hcard hls0
   exact ⟨hext, hmono, hidem, hexch, infra_10_5_forces K D hD M incl hM hstrong hcard,
     hpres, hrel, hfin, hinf⟩
 

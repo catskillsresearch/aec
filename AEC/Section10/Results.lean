@@ -125,7 +125,8 @@ theorem lemma_10_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D
 theorem infra_10_5_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     let P := {x | InPointSet D M incl x}
     let cl := pointClosure D M incl
     -- pregeometry on `P(M)`
@@ -155,7 +156,7 @@ theorem infra_10_5_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_5_key_estimate
   have := infra_10_5_coherence
   have := infra_10_5_closure
-  exact infra_10_5_remaining K D hD M incl hM hstrong hcard
+  exact infra_10_5_remaining K D hD M incl hM hstrong hcard hls0
 /-- **Theorem 10.5** (The geometry of the minimal type). On `P(M)`, for every `M₀ ≤_K M` of size
 at least `λ₀`, finite independence is the independence relation of a finitary pregeometry whose
 closure `cl_M` satisfies: (1) for finite `F ⊆ P(M)`, `cl_M(F)` is the set of points forced by `F`;
@@ -168,11 +169,12 @@ infinite `F`.
 (`pointClosure`); the former finite clause ("some finite `t ∋ x` has `#t ≤ λ₀`") was vacuous and
 is replaced by `#cl_M(F) ≤ λ₀`; the pregeometry axioms (monotone, idempotent, exchange) and
 clauses (1)–(3) are stated, including clause (2)'s preserve/reflect under strong maps over `M₀`
-(`fid_105_clause2`). -/
+(`fid_105_clause2`). `LS(K) ≤ λ₀` supplies the sections used for the closure bounds. -/
 theorem theorem_10_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     let P := {x | InPointSet D M incl x}
     let cl := pointClosure D M incl
     -- pregeometry on `P(M)`
@@ -197,7 +199,7 @@ theorem theorem_10_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     -- (3) cardinality bounds
     (∀ F : Set M.carrier, F.Finite → F ⊆ P → #(cl F) ≤ D.lam0) ∧
     (∀ F : Set M.carrier, F ⊆ P → #(cl F) ≤ #F + D.lam0) :=
-  infra_10_5_assemble K D hD M incl hM hstrong hcard
+  infra_10_5_assemble K D hD M incl hM hstrong hcard hls0
 theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧

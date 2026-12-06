@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T17:21:28Z",
+ "updated": "2026-12-06T17:29:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 1182,
+ "sorryCount": 48,
+ "doneCount": 1183,
  "counts": {
-  "open": 49,
+  "open": 48,
   "blocked": 0,
   "provisional": 98,
-  "done": 1182,
+  "done": 1183,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 49,
+  "open": 48,
   "blocked": 0,
   "provisional": 61,
-  "done": 1030,
+  "done": 1031,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_10_inPoint_down",
+   "id": "infra_10_5_card",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 29,
+   "T3": 28,
    "T4": 9,
    "T5": 11
   },
@@ -5565,23 +5565,22 @@
    "label": "10.5 closure bounds",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_card.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Finite closure has size ≤ λ₀; infinite closure has size ≤ |F| + λ₀.",
+   "detail": "Finite closure has size ≤ λ₀; infinite closure has size ≤ |F| + λ₀. Uses LS(K) ≤ λ₀.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 closure bounds",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5917,7 +5916,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_5_card",
     "infra_10_5_forces",
     "infra_10_5_maps",
     "infra_10_5_pregeom"
@@ -49561,7 +49559,6 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_4_indep_to_omit",
-  "infra_10_5_card",
   "infra_10_5_maps",
   "infra_10_5_maximal_extend",
   "infra_10_5_pregeom",

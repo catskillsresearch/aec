@@ -536,6 +536,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_5_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_5_closure": [],
   "infra_10_5_coherence": [],
   "infra_10_5_key_estimate": [],
@@ -5097,6 +5102,7 @@
   "infra_10_4_remaining": "theorem",
   "infra_10_4_setup": "theorem",
   "infra_10_5_assemble": "theorem",
+  "infra_10_5_card": "theorem",
   "infra_10_5_closure": "theorem",
   "infra_10_5_coherence": "theorem",
   "infra_10_5_key_estimate": "theorem",
