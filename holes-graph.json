@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T02:45:56Z",
+ "updated": "2026-12-06T02:54:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 45,
+ "sorryCount": 53,
  "doneCount": 1171,
  "counts": {
-  "open": 46,
-  "blocked": 79,
+  "open": 54,
+  "blocked": 84,
   "provisional": 3,
   "done": 1171,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 46,
-  "blocked": 42,
+  "open": 54,
+  "blocked": 47,
   "provisional": 3,
   "done": 1019,
   "idk": 0
@@ -42,19 +42,45 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_1_remaining",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_2_remaining",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_4_remaining",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_5_remaining",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_7_remaining",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 45,
+   "T3": 40,
    "T4": 0,
    "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
-   "T3": 56,
+   "T3": 61,
    "T4": 16,
    "T5": 2
   },
@@ -4621,22 +4647,52 @@
    "column": 26
   },
   {
+   "id": "infra_10_1_moved_realization",
+   "label": "10.1 move a realization of the free lift into A",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_1_moved_realization.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Theorem 6.10 moves a realization of the free lift from B into A.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.1 move a realization of the free lift into A",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 24
+  },
+  {
    "id": "infra_10_1_remaining",
    "label": "infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.1 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_1_moved_realization. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_1_moved_realization"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -4650,7 +4706,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_1_moved_realization"
+   ],
    "column": 25,
    "axioms": [
     "propext",
@@ -4746,6 +4804,34 @@
    "column": 28
   },
   {
+   "id": "infra_10_2_base",
+   "label": "10.2 closed level and model",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_base.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Choose λ₀ ≥ ℵ₀ closed under the single-model package, and a model of that size.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 closed level and model",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 26
+  },
+  {
    "id": "infra_10_2_closure",
    "label": "proposition_10_2: closure / packaging into the stated conclusion",
    "section": 10,
@@ -4812,6 +4898,34 @@
     "tierName": "medium"
    },
    "column": 28
+  },
+  {
+   "id": "infra_10_2_delta",
+   "label": "10.2 stabilized diagram of M₀",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_delta.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The stabilized diagram Δ of a fixed enumeration of M₀.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 stabilized diagram of M₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 26
   },
   {
    "id": "infra_10_2_key_estimate",
@@ -4882,22 +4996,55 @@
    "column": 28
   },
   {
+   "id": "infra_10_2_product",
+   "label": "10.2 products of copies of p₀",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_product.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Finite products of p₀, with the singleton and empty clauses.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 products of copies of p₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 26
+  },
+  {
    "id": "infra_10_2_remaining",
    "label": "infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.2 MinimalData existence assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_2_base, infra_10_2_delta, infra_10_2_product, infra_10_2_type. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_2_base",
+    "infra_10_2_delta",
+    "infra_10_2_product",
+    "infra_10_2_type"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -4911,7 +5058,12 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_2_base",
+    "infra_10_2_delta",
+    "infra_10_2_product",
+    "infra_10_2_type"
+   ],
    "column": 27,
    "axioms": [
     "propext",
@@ -4954,6 +5106,34 @@
     "tierName": "medium"
    },
    "column": 28
+  },
+  {
+   "id": "infra_10_2_type",
+   "label": "10.2 minimal nonalgebraic type",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_type.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A nonalgebraic type over M₀ with a unique nonalgebraic extension at size λ₀.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 minimal nonalgebraic type",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 26
   },
   {
    "id": "infra_10_4_assemble",
@@ -5075,6 +5255,34 @@
    "column": 30
   },
   {
+   "id": "infra_10_4_indep_to_omit",
+   "label": "10.4 independence yields an omitting coupling",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_4_indep_to_omit.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Theorem 7.9 and Proposition 7.5 build a coupling that retains S and omits x.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.4 independence yields an omitting coupling",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 28
+  },
+  {
    "id": "infra_10_4_key_estimate",
    "label": "lemma_10_4: key estimate / bound / isolation step",
    "section": 10,
@@ -5143,22 +5351,53 @@
    "column": 30
   },
   {
+   "id": "infra_10_4_omit_to_indep",
+   "label": "10.4 omission yields independence",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_4_omit_to_indep.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A coupling that omits x gives product type via Proposition 10.2 and Proposition 6.12.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.4 omission yields independence",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 28
+  },
+  {
    "id": "infra_10_4_remaining",
    "label": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_4_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.4 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_4_indep_to_omit, infra_10_4_omit_to_indep. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_4_indep_to_omit",
+    "infra_10_4_omit_to_indep"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -5172,7 +5411,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_4_indep_to_omit",
+    "infra_10_4_omit_to_indep"
+   ],
    "column": 29,
    "axioms": [
     "propext",
@@ -5269,6 +5511,34 @@
    "column": 32
   },
   {
+   "id": "infra_10_5_card",
+   "label": "10.5 closure bounds",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_card.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Finite closure has size ≤ λ₀; infinite closure has size ≤ |F| + λ₀.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 closure bounds",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 30
+  },
+  {
    "id": "infra_10_5_closure",
    "label": "theorem_10_5: closure / packaging into the stated conclusion",
    "section": 10,
@@ -5335,6 +5605,34 @@
     "tierName": "medium"
    },
    "column": 32
+  },
+  {
+   "id": "infra_10_5_forces",
+   "label": "10.5 closure equals forcing",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_forces.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Finite closure is the set of points forced by F.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 closure equals forcing",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 30
   },
   {
    "id": "infra_10_5_key_estimate",
@@ -5405,22 +5703,83 @@
    "column": 32
   },
   {
+   "id": "infra_10_5_maps",
+   "label": "10.5 preservation and relative closure",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_maps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Strong maps over M₀ preserve and reflect finite closure; P(A) is relatively closed.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 preservation and relative closure",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 30
+  },
+  {
+   "id": "infra_10_5_pregeom",
+   "label": "10.5 pregeometry axioms",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_pregeom.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extensivity, monotonicity, idempotence, and exchange for cl_M.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 pregeometry axioms",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 30
+  },
+  {
    "id": "infra_10_5_remaining",
    "label": "infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.5 pregeometry assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_5_card, infra_10_5_forces, infra_10_5_maps, infra_10_5_pregeom. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_card",
+    "infra_10_5_forces",
+    "infra_10_5_maps",
+    "infra_10_5_pregeom"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -5434,7 +5793,12 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_5_card",
+    "infra_10_5_forces",
+    "infra_10_5_maps",
+    "infra_10_5_pregeom"
+   ],
    "column": 31,
    "axioms": [
     "propext",
@@ -5861,6 +6225,34 @@
    "column": 36
   },
   {
+   "id": "infra_10_7_from_product",
+   "label": "10.7 product yields independence",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_from_product.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A product of copies of p^B is geometrically independent over P(B).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.7 product yields independence",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 34
+  },
+  {
    "id": "infra_10_7_key_estimate",
    "label": "proposition_10_7: key estimate / bound / isolation step",
    "section": 10,
@@ -5933,18 +6325,21 @@
    "label": "infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.7 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_7_from_product, infra_10_7_to_product. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_7_from_product",
+    "infra_10_7_to_product"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -5958,7 +6353,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_7_from_product",
+    "infra_10_7_to_product"
+   ],
    "column": 35,
    "axioms": [
     "propext",
@@ -6001,6 +6399,34 @@
     "tierName": "medium"
    },
    "column": 36
+  },
+  {
+   "id": "infra_10_7_to_product",
+   "label": "10.7 independence yields a product",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_to_product.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Geometric independence over P(B) is a product of copies of p^B, at a closed level.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.7 independence yields a product",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 34
   },
   {
    "id": "infra_10_8_assemble",
@@ -47983,6 +48409,71 @@
   {
    "from": "infra_10_9_remaining",
    "to": "infra_10_10_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_1_moved_realization",
+   "to": "infra_10_1_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_base",
+   "to": "infra_10_2_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_type",
+   "to": "infra_10_2_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_product",
+   "to": "infra_10_2_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_delta",
+   "to": "infra_10_2_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_4_omit_to_indep",
+   "to": "infra_10_4_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_4_indep_to_omit",
+   "to": "infra_10_4_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_pregeom",
+   "to": "infra_10_5_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_forces",
+   "to": "infra_10_5_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_maps",
+   "to": "infra_10_5_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_card",
+   "to": "infra_10_5_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_to_product",
+   "to": "infra_10_7_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_from_product",
+   "to": "infra_10_7_remaining",
    "kind": "hard"
   },
   {

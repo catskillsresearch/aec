@@ -1,0 +1,48 @@
+module
+
+public import AEC.Section10.ResultsSupport
+
+/-!
+# Hole tip `infra_10_2_type`
+
+Proposition 10.2: a minimal nonalgebraic type over `M₀`, with existence and uniqueness of
+nonalgebraic extensions to other models of size `λ₀`.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- The splitting construction: some nonalgebraic type over `M₀` has exactly one nonalgebraic
+extension to every model of size `λ₀`, and that extension is realized by a fresh element. -/
+theorem infra_10_2_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    {lam0 : Cardinal.{u}} {M0 : Model K.τ} (hM : K.Mem M0) (hcard : Model.card M0 = lam0) :
+    ∃ realizes : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → M.carrier → Prop,
+      (∀ a : M0.carrier, ¬ realizes M0 (Language.Embedding.refl K.τ M0.carrier) a) ∧
+      (∀ (A : Model K.τ) (f : Language.Embedding K.τ M0.carrier A.carrier),
+        K.Mem A → K.Strong f → Model.card A = lam0 →
+        ∃ (N : Model K.τ) (g : Language.Embedding K.τ A.carrier N.carrier) (a : N.carrier),
+          K.Mem N ∧ K.Strong g ∧ Model.card N = lam0 ∧ realizes N (g.comp f) a ∧ ∀ b, g b ≠ a) ∧
+      (∀ (A : Model K.τ) (f : Language.Embedding K.τ M0.carrier A.carrier)
+        (N1 N2 : Model K.τ)
+        (g1 : Language.Embedding K.τ A.carrier N1.carrier)
+        (g2 : Language.Embedding K.τ A.carrier N2.carrier)
+        (a1 : N1.carrier) (a2 : N2.carrier),
+        K.Mem A → K.Strong f → Model.card A = lam0 →
+        K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+        realizes N1 (g1.comp f) a1 → realizes N2 (g2.comp f) a2 →
+        (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
+        ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
+          (h2 : Language.Embedding K.τ N2.carrier N.carrier),
+          K.Mem N ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) := by
+  sorry
+
+end
+end AEC

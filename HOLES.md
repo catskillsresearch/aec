@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T02:45:56Z\
-**`sorry` tokens in `AEC/`:** 45 · 46 open · 79 blocked · 0 idk · 1171 done + 3 provisional · 1299 nodes.
+**Updated:** 2026-12-06T02:54:32Z\
+**`sorry` tokens in `AEC/`:** 53 · 54 open · 84 blocked · 0 idk · 1171 done + 3 provisional · 1312 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_1_remaining` | open | blocked |
+| `infra_10_2_remaining` | open | blocked |
+| `infra_10_4_remaining` | open | blocked |
+| `infra_10_5_remaining` | open | blocked |
+| `infra_10_7_remaining` | open | blocked |
 
 ## Open now
 
@@ -25,12 +31,20 @@ _None._
 | `infra_10_10_chain` | infra | 10.10 Löwenheim–Skolem chain down to λ | `AEC/Section10/infra_10_10_chain.lean` |  |
 | `infra_10_10_hull` | infra | 10.10 intermediate hull of a small point set | `AEC/Section10/infra_10_10_hull.lean` |  |
 | `infra_10_10_inPoint_down` | infra | 10.10 downward absoluteness of P | `AEC/Section10/infra_10_10_inPoint_down.lean` |  |
-| `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble | `AEC/Section10/infra_10_1_remaining.lean` |  |
-| `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `AEC/Section10/infra_10_2_remaining.lean` |  |
-| `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `AEC/Section10/infra_10_4_remaining.lean` |  |
-| `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `AEC/Section10/infra_10_5_remaining.lean` |  |
+| `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
+| `infra_10_2_base` | infra | 10.2 closed level and model | `AEC/Section10/infra_10_2_base.lean` |  |
+| `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ | `AEC/Section10/infra_10_2_delta.lean` |  |
+| `infra_10_2_product` | infra | 10.2 products of copies of p₀ | `AEC/Section10/infra_10_2_product.lean` |  |
+| `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
+| `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling | `AEC/Section10/infra_10_4_indep_to_omit.lean` |  |
+| `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence | `AEC/Section10/infra_10_4_omit_to_indep.lean` |  |
+| `infra_10_5_card` | infra | 10.5 closure bounds | `AEC/Section10/infra_10_5_card.lean` |  |
+| `infra_10_5_forces` | infra | 10.5 closure equals forcing | `AEC/Section10/infra_10_5_forces.lean` |  |
+| `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `AEC/Section10/infra_10_5_maps.lean` |  |
+| `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `AEC/Section10/infra_10_5_pregeom.lean` |  |
 | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `AEC/Section10/infra_10_6_remaining.lean` |  |
-| `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `AEC/Section10/infra_10_7_remaining.lean` |  |
+| `infra_10_7_from_product` | infra | 10.7 product yields independence | `AEC/Section10/infra_10_7_from_product.lean` |  |
+| `infra_10_7_to_product` | infra | 10.7 independence yields a product | `AEC/Section10/infra_10_7_to_product.lean` |  |
 | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble | `AEC/Section10/infra_10_8_remaining.lean` |  |
 | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `AEC/Section10/infra_10_9_remaining.lean` |  |
 | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `AEC/Section11/infra_11_10_remaining.lean` |  |
@@ -1437,28 +1451,39 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_1_coherence` | infra | lemma_10_1: coherence / arrows / diagrams |  |
 | done | `infra_10_1_key_estimate` | infra | lemma_10_1: key estimate / bound / isolation step |  |
 | done | `infra_10_1_main_construction` | infra | lemma_10_1: main construction or reduction from English |  |
-| open | `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble |  |
+| open | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A |  |
+| blocked | `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble | `infra_10_1_moved_realization` |
 | done | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `infra_10_2_remaining`, `lemma_10_1` |
+| open | `infra_10_2_base` | infra | 10.2 closed level and model |  |
 | done | `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion |  |
 | done | `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams |  |
+| open | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ |  |
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
-| open | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble |  |
+| open | `infra_10_2_product` | infra | 10.2 products of copies of p₀ |  |
+| blocked | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_base`, `infra_10_2_delta`, `infra_10_2_product`, `infra_10_2_type` |
 | done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
+| open | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type |  |
 | blocked | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `infra_10_4_remaining`, `proposition_10_2` |
 | done | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |
 | done | `infra_10_4_coherence` | infra | lemma_10_4: coherence / arrows / diagrams |  |
+| open | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling |  |
 | done | `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step |  |
 | done | `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English |  |
-| open | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble |  |
+| open | `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence |  |
+| blocked | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `infra_10_4_indep_to_omit`, `infra_10_4_omit_to_indep` |
 | done | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `infra_10_5_remaining`, `lemma_10_4` |
+| open | `infra_10_5_card` | infra | 10.5 closure bounds |  |
 | done | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
 | done | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
+| open | `infra_10_5_forces` | infra | 10.5 closure equals forcing |  |
 | done | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
-| open | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble |  |
+| open | `infra_10_5_maps` | infra | 10.5 preservation and relative closure |  |
+| open | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms |  |
+| blocked | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `infra_10_5_card`, `infra_10_5_forces`, `infra_10_5_maps`, `infra_10_5_pregeom` |
 | done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `infra_10_6_remaining`, `theorem_10_5` |
 | done | `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion |  |
@@ -1470,10 +1495,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_remaining`, `proposition_10_6` |
 | done | `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion |  |
 | done | `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams |  |
+| open | `infra_10_7_from_product` | infra | 10.7 product yields independence |  |
 | done | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
-| open | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble |  |
+| blocked | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_from_product`, `infra_10_7_to_product` |
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
+| open | `infra_10_7_to_product` | infra | 10.7 independence yields a product |  |
 | blocked | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_remaining`, `proposition_10_7` |
 | done | `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion |  |
 | done | `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams |  |

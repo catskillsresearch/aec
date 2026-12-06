@@ -1,11 +1,13 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_1_moved_realization
 
 /-!
-# Hole tip `infra_10_1_remaining`
+# Lemma 10.1
 
-Single open tip: this module ends with the hole theorem.
+A realization of the free lift in `B` moves into `A` (`infra_10_1_moved_realization`) and then
+contradicts nonalgebraicity of `p`.
 -/
 
 @[expose] public section
@@ -19,7 +21,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_10_1_assemble`: tip-only `sorry` upstream of assemble. -/
+/-- Remaining hole extracted from `infra_10_1_assemble`: the free lift of a nonalgebraic
+singleton is nonalgebraic. -/
 theorem infra_10_1_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
@@ -33,7 +36,10 @@ theorem infra_10_1_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (hlift : IsFreeLift p q f hf e) :
     ∀ j (y : ((W.asSystem hν B).obj (q.val j).1).carrier),
       q.incl.onVertex (q.val j).1 y ≠ (q.val j).2 := by
-  sorry
+  intro j y hy
+  obtain ⟨i, x, hx⟩ :=
+    infra_10_1_moved_realization W hW f hf p q e hsingle hlift j y hy
+  exact (hp i x hx).elim
 
 end
 end AEC

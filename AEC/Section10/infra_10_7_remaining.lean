@@ -1,11 +1,14 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_to_product
+public import AEC.Section10.infra_10_7_from_product
 
 /-!
-# Hole tip `infra_10_7_remaining`
+# Proposition 10.7
 
-Single open tip: this module ends with the hole theorem.
+Both directions of the change-of-base equivalence, at the closed level chosen for the forward
+direction.
 -/
 
 @[expose] public section
@@ -19,7 +22,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_10_7_assemble`: tip-only `sorry` upstream of assemble. -/
+/-- Remaining hole extracted from `infra_10_7_assemble`. -/
 theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
@@ -30,7 +33,14 @@ theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
             IsProductOverBase D B N g xs) := by
-  sorry
+  obtain ⟨lam, hlam, hfwd⟩ := infra_10_7_to_product K D hD
+  have hrev := infra_10_7_from_product K D hD hlam hfwd
+  refine ⟨lam, hlam, fun B N g hB hN hg hcard xs hxs => ?_⟩
+  constructor
+  · intro hindep
+    exact hfwd B N g hB hN hg hcard xs hxs hindep
+  · intro hprod
+    exact hrev B N g hB hN hg hcard xs hxs hprod
 
 end
 end AEC
