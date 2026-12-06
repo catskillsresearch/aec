@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T03:59:04Z",
+ "updated": "2026-12-06T04:27:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1173,
+ "sorryCount": 57,
+ "doneCount": 1174,
  "counts": {
-  "open": 59,
+  "open": 58,
   "blocked": 92,
   "provisional": 3,
-  "done": 1173,
+  "done": 1174,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 59,
+  "open": 58,
   "blocked": 55,
   "provisional": 3,
-  "done": 1021,
+  "done": 1022,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_9_iso_preserves_points",
+   "id": "infra_9_3_zero",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 39,
+   "T3": 38,
    "T4": 10,
    "T5": 10
   },
@@ -35835,8 +35835,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_9_3_succ",
-    "infra_9_3_zero"
+    "infra_9_3_succ"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -35943,7 +35942,7 @@
    "label": "9.3 zero-axis marked scheme",
    "section": 9,
    "file": "AEC/Section9/infra_9_3_zero.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "At zero axes the marked scheme is the given single-model scheme and prescription.",
    "path": "main",
@@ -35959,7 +35958,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

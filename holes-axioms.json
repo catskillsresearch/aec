@@ -4329,6 +4329,11 @@
    "Quot.sound"
   ],
   "infra_9_3_setup": [],
+  "infra_9_3_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_9_6_assemble": [
    "propext",
    "sorryAx",
@@ -5878,6 +5883,7 @@
   "infra_9_3_main_construction": "theorem",
   "infra_9_3_remaining": "theorem",
   "infra_9_3_setup": "theorem",
+  "infra_9_3_zero": "theorem",
   "infra_9_6_assemble": "theorem",
   "infra_9_6_closure": "theorem",
   "infra_9_6_coherence": "theorem",

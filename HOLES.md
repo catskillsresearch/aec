@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T03:59:04Z\
-**`sorry` tokens in `AEC/`:** 58 · 59 open · 92 blocked · 0 idk · 1173 done + 3 provisional · 1327 nodes.
+**Updated:** 2026-12-06T04:27:15Z\
+**`sorry` tokens in `AEC/`:** 57 · 58 open · 92 blocked · 0 idk · 1174 done + 3 provisional · 1327 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_9_iso_preserves_points` | open | done |
+| `infra_9_3_zero` | open | done |
 
 ## Open now
 
@@ -79,7 +79,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble | `AEC/Section9/infra_9_1_remaining.lean` |  |
 | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble | `AEC/Section9/infra_9_2_remaining.lean` |  |
 | `infra_9_3_succ` | infra | 9.3 successor marked increment | `AEC/Section9/infra_9_3_succ.lean` |  |
-| `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme | `AEC/Section9/infra_9_3_zero.lean` |  |
 | `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble | `AEC/Section9/infra_9_6_remaining.lean` |  |
 | `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble | `AEC/Section9/infra_9_7_remaining.lean` |  |
 | `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble | `AEC/Section9/infra_9_8_remaining.lean` |  |
@@ -1398,10 +1397,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams |  |
 | done | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |
 | done | `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English |  |
-| blocked | `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble | `infra_9_3_succ`, `infra_9_3_zero` |
+| blocked | `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble | `infra_9_3_succ` |
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | open | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
-| open | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
+| done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
 | blocked | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_remaining`, `theorem_9_3` |
 | done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
 | done | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
