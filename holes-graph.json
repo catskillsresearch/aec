@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T02:54:32Z",
+ "updated": "2026-12-06T02:55:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
+ "sorryCount": 56,
  "doneCount": 1171,
  "counts": {
-  "open": 54,
-  "blocked": 84,
+  "open": 57,
+  "blocked": 87,
   "provisional": 3,
   "done": 1171,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
-  "blocked": 47,
+  "open": 57,
+  "blocked": 50,
   "provisional": 3,
   "done": 1019,
   "idk": 0
@@ -44,27 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_1_remaining",
+   "id": "infra_10_6_remaining",
    "from": "open",
    "to": "blocked"
   },
   {
-   "id": "infra_10_2_remaining",
+   "id": "infra_10_8_remaining",
    "from": "open",
    "to": "blocked"
   },
   {
-   "id": "infra_10_4_remaining",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_5_remaining",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_7_remaining",
+   "id": "infra_10_9_remaining",
    "from": "open",
    "to": "blocked"
   }
@@ -73,14 +63,14 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 40,
+   "T3": 37,
    "T4": 0,
    "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
-   "T3": 61,
+   "T3": 64,
    "T4": 16,
    "T5": 2
   },
@@ -4681,7 +4671,7 @@
    "file": "AEC/Section10/infra_10_1_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_1_moved_realization. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5030,7 +5020,7 @@
    "file": "AEC/Section10/infra_10_2_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_2_base, infra_10_2_delta, infra_10_2_product, infra_10_2_type. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5385,7 +5375,7 @@
    "file": "AEC/Section10/infra_10_4_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_4_indep_to_omit, infra_10_4_omit_to_indep. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5765,7 +5755,7 @@
    "file": "AEC/Section10/infra_10_5_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_5_card, infra_10_5_forces, infra_10_5_maps, infra_10_5_pregeom. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6032,22 +6022,53 @@
    "column": 34
   },
   {
+   "id": "infra_10_6_pB",
+   "label": "10.6 free lift p^B",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_pB.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Unique nonalgebraic extension of p₀ over a pointed model, free along pointed arrows.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6 free lift p^B",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 32
+  },
+  {
    "id": "infra_10_6_remaining",
    "label": "infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.6 pointed scheme assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB, infra_10_6_scheme. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_6_pB",
+    "infra_10_6_scheme"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -6061,7 +6082,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_6_pB",
+    "infra_10_6_scheme"
+   ],
    "column": 33,
    "axioms": [
     "propext",
@@ -6070,6 +6094,34 @@
     "Quot.sound"
    ],
    "idk": false
+  },
+  {
+   "id": "infra_10_6_scheme",
+   "label": "10.6 pointed working scheme",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_scheme.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Pointed single-model scheme above λ₀, with categoricity over M₀ and amalgamation of p₀.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6 pointed working scheme",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 32
   },
   {
    "id": "infra_10_6_setup",
@@ -6327,7 +6379,7 @@
    "file": "AEC/Section10/infra_10_7_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_7_from_product, infra_10_7_to_product. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6482,6 +6534,34 @@
    "column": 38
   },
   {
+   "id": "infra_10_8_bounds",
+   "label": "10.8 approximation-length bound",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_8_bounds.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A cardinal β bounding the named list, and a level above the stable-diagram threshold.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.8 approximation-length bound",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 36
+  },
+  {
    "id": "infra_10_8_closure",
    "label": "lemma_10_8: closure / packaging into the stated conclusion",
    "section": 10,
@@ -6618,22 +6698,53 @@
    "column": 38
   },
   {
+   "id": "infra_10_8_prescription",
+   "label": "10.8 anchored prescription",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_8_prescription.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Existence, uniqueness, freeness, and recurrence of the anchored singleton prescription.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.8 anchored prescription",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 36
+  },
+  {
    "id": "infra_10_8_remaining",
    "label": "infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_8_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.8 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_8_bounds, infra_10_8_prescription. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_8_bounds",
+    "infra_10_8_prescription"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -6647,7 +6758,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_8_bounds",
+    "infra_10_8_prescription"
+   ],
    "column": 37,
    "axioms": [
     "propext",
@@ -6744,6 +6858,34 @@
    "column": 40
   },
   {
+   "id": "infra_10_9_bad_pair",
+   "label": "10.9 colimit versus many points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_bad_pair.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A proper pair of size λ yields two pointed models of equal larger size with different point-set cardinals.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 colimit versus many points",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 38
+  },
+  {
    "id": "infra_10_9_closure",
    "label": "theorem_10_9: closure / packaging into the stated conclusion",
    "section": 10,
@@ -6810,6 +6952,34 @@
     "tierName": "medium"
    },
    "column": 40
+  },
+  {
+   "id": "infra_10_9_iso_preserves_points",
+   "label": "10.9 isomorphisms preserve |P|",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_9_iso_preserves_points.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A pointed isomorphism over M₀ preserves the cardinality of the point set.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.9 isomorphisms preserve |P|",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 38
   },
   {
    "id": "infra_10_9_key_estimate",
@@ -6884,18 +7054,21 @@
    "label": "infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§10.9 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_9_bad_pair, infra_10_9_iso_preserves_points. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_9_bad_pair",
+    "infra_10_9_iso_preserves_points"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -6909,7 +7082,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_10_9_bad_pair",
+    "infra_10_9_iso_preserves_points"
+   ],
    "column": 39,
    "axioms": [
     "propext",
@@ -48474,6 +48650,36 @@
   {
    "from": "infra_10_7_from_product",
    "to": "infra_10_7_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_scheme",
+   "to": "infra_10_6_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB",
+   "to": "infra_10_6_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_8_bounds",
+   "to": "infra_10_8_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_8_prescription",
+   "to": "infra_10_8_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_bad_pair",
+   "to": "infra_10_9_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_9_iso_preserves_points",
+   "to": "infra_10_9_remaining",
    "kind": "hard"
   },
   {

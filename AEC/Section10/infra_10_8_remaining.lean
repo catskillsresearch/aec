@@ -1,11 +1,14 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_8_bounds
+public import AEC.Section10.infra_10_8_prescription
 
 /-!
-# Hole tip `infra_10_8_remaining`
+# Lemma 10.8
 
-Single open tip: this module ends with the hole theorem.
+The length bound is chosen first. The prescription, its freeness, and its recurrence are then
+packaged at every sufficiently closed pointed model.
 -/
 
 @[expose] public section
@@ -19,7 +22,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_10_8_assemble`: tip-only `sorry` upstream of assemble. -/
+/-- Remaining hole extracted from `infra_10_8_assemble`. -/
 theorem infra_10_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
@@ -50,13 +53,13 @@ theorem infra_10_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
             ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
               R B' N g b → R B N (g.comp h) b) ∧
-          -- (3) named diagram recurs at arbitrarily large closed levels
           ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
             (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
             κ ≤ Model.card B.M ∧
             SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
               (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
-  sorry
+  obtain ⟨β, hβ, hβ0, lam, hlam⟩ := infra_10_8_bounds K D hD SD
+  exact ⟨β, hβ, hβ0, lam, hlam, infra_10_8_prescription K D hD SD hβ hβ0 hlam⟩
 
 end
 end AEC

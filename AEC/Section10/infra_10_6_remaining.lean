@@ -1,11 +1,13 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_6_scheme
+public import AEC.Section10.infra_10_6_pB
 
 /-!
-# Hole tip `infra_10_6_remaining`
+# Proposition 10.6
 
-Single open tip: this module ends with the hole theorem.
+The pointed working scheme, then the free-lift family `pᴮ` on that scheme.
 -/
 
 @[expose] public section
@@ -19,7 +21,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_10_6_assemble`: tip-only `sorry` upstream of assemble. -/
+/-- Remaining hole extracted from `infra_10_6_assemble`. -/
 theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
@@ -44,13 +46,11 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
-      -- free-lift clauses for `p^B` (`fid_106_freelift`)
       ∃ (μ₀ : Cardinal.{u}) (hμ₀ : μ₀ ∈ W.eligible) (X₀ : W.Object μ₀ hμ₀)
         (p₀ : TupleOver K oneVertexShape.{u} W hμ₀ X₀),
         Nonempty (p₀.idx ≃ PUnit.{u + 1}) ∧
         (∀ i (x : ((W.asSystem hμ₀ X₀).obj (p₀.val i).1).carrier),
           p₀.incl.onVertex (p₀.val i).1 x ≠ (p₀.val i).2) ∧
-        -- `p^B` is the free lift of `p₀`
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
           (f : SystemArrow K oneVertexShape (W.asSystem hμ₀ X₀) (W.asSystem hμ B))
           (hf : W.permitted (X := X₀) (Y := B) f)
@@ -58,7 +58,6 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           (∀ j (y : ((W.asSystem hμ B).obj (q.val j).1).carrier),
             q.incl.onVertex (q.val j).1 y ≠ (q.val j).2) →
           IsFreeLift p₀ q f hf e) ∧
-        -- family lifts freely along pointed/mixed arrows: `p^{B'}` is the free lift of `p^B`
         (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
           (B : W.Object μ hμ) (B' : W.Object ν hν)
           (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
@@ -71,9 +70,6 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             (∀ j (y : ((W.asSystem hν B').obj (q'.val j).1).carrier),
               q'.incl.onVertex (q'.val j).1 y ≠ (q'.val j).2) ∧
             IsFreeLift q q' f hf e) ∧
-        -- naming further bounded data already in the base does not change type computation:
-        -- any two nonalgebraic singleton extensions over `B` have the same Galois type
-        -- (uniqueness is over the whole base, not a reduct)
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
           (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
           (∀ j (y : ((W.asSystem hμ B).obj (q₁.val j).1).carrier),
@@ -81,7 +77,8 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           (∀ j (y : ((W.asSystem hμ B).obj (q₂.val j).1).carrier),
             q₂.incl.onVertex (q₂.val j).1 y ≠ (q₂.val j).2) →
           SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) := by
-  sorry
+  obtain ⟨W, hW, hlev, hne, hpt, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
+  exact ⟨W, hW, hlev, hne, hpt, hcat, hiso, hamalg, infra_10_6_pB K D hD W hW⟩
 
 end
 end AEC
