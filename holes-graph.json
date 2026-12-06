@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T17:14:49Z",
+ "updated": "2026-12-06T17:21:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 50,
- "doneCount": 1181,
+ "sorryCount": 49,
+ "doneCount": 1182,
  "counts": {
-  "open": 50,
+  "open": 49,
   "blocked": 0,
   "provisional": 98,
-  "done": 1181,
+  "done": 1182,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 50,
+  "open": 49,
   "blocked": 0,
   "provisional": 61,
-  "done": 1029,
+  "done": 1030,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_10_hull",
+   "id": "infra_10_10_inPoint_down",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 30,
+   "T3": 29,
    "T4": 9,
    "T5": 11
   },
@@ -4250,23 +4250,22 @@
    "label": "10.10 downward absoluteness of P",
    "section": 10,
    "file": "AEC/Section10/infra_10_10_inPoint_down.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "If y ∈ P(B) lies in the image of a strong pointed map, rebuild a λ₀-witness for its preimage in the domain.",
+   "detail": "If y ∈ P(B) lies in the image of a strong pointed map, rebuild a λ₀-witness for its preimage. Uses product reflection and LS(K) ≤ λ₀.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.10 downward absoluteness of P",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -4370,7 +4369,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_10_inPoint_down",
     "infra_10_9_remaining"
    ],
    "declKind": "theorem",
@@ -49560,7 +49558,6 @@
   }
  ],
  "frontier": [
-  "infra_10_10_inPoint_down",
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_4_indep_to_omit",
