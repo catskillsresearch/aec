@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T04:36:03Z\
-**`sorry` tokens in `AEC/`:** 56 · 57 open · 92 blocked · 0 idk · 1175 done + 3 provisional · 1327 nodes.
+**Updated:** 2026-12-06T04:39:16Z\
+**`sorry` tokens in `AEC/`:** 54 · 55 open · 92 blocked · 0 idk · 1177 done + 3 provisional · 1327 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_2_base` | open | done |
+| `infra_10_2_delta` | open | done |
+| `infra_10_8_bounds` | open | done |
 
 ## Open now
 
@@ -28,7 +29,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_10_hull` | infra | 10.10 intermediate hull of a small point set | `AEC/Section10/infra_10_10_hull.lean` |  |
 | `infra_10_10_inPoint_down` | infra | 10.10 downward absoluteness of P | `AEC/Section10/infra_10_10_inPoint_down.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
-| `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ | `AEC/Section10/infra_10_2_delta.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
 | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling | `AEC/Section10/infra_10_4_indep_to_omit.lean` |  |
 | `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence | `AEC/Section10/infra_10_4_omit_to_indep.lean` |  |
@@ -40,7 +40,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_from_product` | infra | 10.7 product yields independence | `AEC/Section10/infra_10_7_from_product.lean` |  |
 | `infra_10_7_to_product` | infra | 10.7 independence yields a product | `AEC/Section10/infra_10_7_to_product.lean` |  |
-| `infra_10_8_bounds` | infra | 10.8 approximation-length bound | `AEC/Section10/infra_10_8_bounds.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
 | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `AEC/Section11/infra_11_10_remaining.lean` |  |
@@ -1460,11 +1459,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_2_base` | infra | 10.2 closed level and model |  |
 | done | `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion |  |
 | done | `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams |  |
-| open | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ |  |
+| done | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ |  |
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
 | done | `infra_10_2_product` | infra | 10.2 products of copies of p₀ |  |
-| blocked | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_delta`, `infra_10_2_type` |
+| blocked | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_type` |
 | done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
 | open | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type |  |
 | blocked | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `infra_10_4_remaining`, `proposition_10_2` |
@@ -1506,13 +1505,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
 | open | `infra_10_7_to_product` | infra | 10.7 independence yields a product |  |
 | blocked | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_remaining`, `proposition_10_7` |
-| open | `infra_10_8_bounds` | infra | 10.8 approximation-length bound |  |
+| done | `infra_10_8_bounds` | infra | 10.8 approximation-length bound |  |
 | done | `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion |  |
 | done | `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams |  |
 | done | `infra_10_8_key_estimate` | infra | lemma_10_8: key estimate / bound / isolation step |  |
 | done | `infra_10_8_main_construction` | infra | lemma_10_8: main construction or reduction from English |  |
 | open | `infra_10_8_prescription` | infra | 10.8 anchored prescription |  |
-| blocked | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble | `infra_10_8_bounds`, `infra_10_8_prescription` |
+| blocked | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble | `infra_10_8_prescription` |
 | done | `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `infra_10_9_remaining`, `lemma_10_8` |
 | open | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points |  |

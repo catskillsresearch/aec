@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T04:36:03Z",
+ "updated": "2026-12-06T04:39:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 56,
- "doneCount": 1175,
+ "sorryCount": 54,
+ "doneCount": 1177,
  "counts": {
-  "open": 57,
+  "open": 55,
   "blocked": 92,
   "provisional": 3,
-  "done": 1175,
+  "done": 1177,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 55,
   "blocked": 55,
   "provisional": 3,
-  "done": 1023,
+  "done": 1025,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_base",
+   "id": "infra_10_2_delta",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_8_bounds",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +58,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 37,
+   "T3": 35,
    "T4": 10,
    "T5": 10
   },
@@ -4907,7 +4912,7 @@
    "label": "10.2 stabilized diagram of M₀",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_delta.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The stabilized diagram Δ of a fixed enumeration of M₀.",
    "path": "main",
@@ -4916,14 +4921,13 @@
    "paper": "10.2 stabilized diagram of M₀",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5066,7 +5070,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_2_delta",
     "infra_10_2_type"
    ],
    "declKind": "theorem",
@@ -6704,7 +6707,7 @@
    "label": "10.8 approximation-length bound",
    "section": 10,
    "file": "AEC/Section10/infra_10_8_bounds.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "A cardinal β bounding the named list, and a level above the stable-diagram threshold.",
    "path": "main",
@@ -6713,14 +6716,13 @@
    "paper": "10.8 approximation-length bound",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6932,7 +6934,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_8_bounds",
     "infra_10_8_prescription"
    ],
    "declKind": "theorem",
