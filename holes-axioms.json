@@ -5364,7 +5364,6 @@
   ],
   "infra_14_2_minus": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

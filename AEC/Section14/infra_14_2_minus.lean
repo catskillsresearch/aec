@@ -31,7 +31,12 @@ theorem infra_14_2_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       (∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s) ∧
       ∀ t, X.inP t = PointClosureOf (X.indep t)
         {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y} := by
-  sorry
+  refine ⟨X.piece, ?_, ?_⟩
+  · intro s hs
+    rw [X.piece_card]
+    exact (hassign s hs).1
+  · intro t
+    exact X.span t
 
 end
 end AEC

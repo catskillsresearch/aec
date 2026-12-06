@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T23:22:02Z",
+ "updated": "2026-12-06T23:28:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
- "doneCount": 1187,
+ "sorryCount": 69,
+ "doneCount": 1188,
  "counts": {
-  "open": 70,
+  "open": 69,
   "blocked": 0,
   "provisional": 136,
-  "done": 1187,
+  "done": 1188,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 70,
+  "open": 69,
   "blocked": 0,
   "provisional": 99,
-  "done": 1035,
+  "done": 1036,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_mixed_reflect_transport",
+   "id": "infra_14_2_minus",
    "from": "open",
    "to": "done"
   }
@@ -52,8 +52,8 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 10,
-   "T3": 29,
+   "T2": 6,
+   "T3": 32,
    "T4": 26,
    "T5": 5
   },
@@ -11633,7 +11633,7 @@
    "label": "Lem 14.2 pieces on the minus side",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_minus.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Choose the pieces on the minus side.",
    "path": "main",
@@ -11642,7 +11642,7 @@
    "paper": "Lem 14.2 pieces on the minus side",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -11650,7 +11650,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11685,7 +11684,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_14_2_minus",
     "infra_14_2_plus"
    ],
    "declKind": "theorem",
@@ -22549,9 +22547,9 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 28,
-    "tier": "T2",
-    "tierName": "easy",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium",
     "reason": "The amalgamation tail inside an eligible subclass is itself an eligible subclass.",
     "features": {
      "hardDeclaredDeps": 0,
@@ -23500,9 +23498,9 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 28,
-    "tier": "T2",
-    "tierName": "easy",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium",
     "reason": "Matched small approximation lists can be matched in the two large bases by underlying homogeneity.",
     "features": {
      "hardDeclaredDeps": 0,
@@ -23675,9 +23673,9 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 28,
-    "tier": "T2",
-    "tierName": "easy",
+    "score": 38,
+    "tier": "T3",
+    "tierName": "medium",
     "reason": "Small-level homogeneity extends this match to an isomorphism of the small bases.",
     "features": {
      "hardDeclaredDeps": 0,
@@ -52734,7 +52732,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_14_2_minus",
   "infra_14_2_plus",
   "infra_14_2_subcubes",
   "infra_14_3_base",
