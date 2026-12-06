@@ -6286,5 +6286,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_14_4_zero": {
+  "score": 60,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A pointed model is a zero-axis geometric system whose one piece is a basis of the point set, of the model's cardinality.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

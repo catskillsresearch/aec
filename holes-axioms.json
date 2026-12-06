@@ -5107,6 +5107,17 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_14_4_zero": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_proper_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6236,6 +6247,8 @@
   "infra_14_2_partitions": "theorem",
   "infra_14_2_subcubes": "theorem",
   "infra_14_3_base": "theorem",
-  "infra_14_3_step": "theorem"
+  "infra_14_3_step": "theorem",
+  "infra_14_4_zero": "theorem",
+  "no_proper_zero": "theorem"
  }
 }
