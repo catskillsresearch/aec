@@ -5773,15 +5773,27 @@
  },
  "infra_10_5_forces": {
   "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "Closure-to-forcing is Lemma 10.4. The converse, outside the empty and already-in-F cases, is infra_10_5_maximal_extend.",
+  "score": 36,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_10_5_maximal_extend": {
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Finite closure equals the points forced by F, read off Lemma 10.4 and a maximal independent subset.",
-  "score": 48,
-  "tier": "T3",
-  "tierName": "medium"
+  "reason": "A nonempty maximal independent subset extended by x is not forced by F. The omitting model of that subset must retain F.",
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_5_maps": {
   "features": {

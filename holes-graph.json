@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T13:27:17Z",
+ "updated": "2026-12-06T13:48:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 52,
  "doneCount": 1179,
  "counts": {
   "open": 52,
   "blocked": 0,
-  "provisional": 97,
+  "provisional": 98,
   "done": 1179,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 52,
   "blocked": 0,
-  "provisional": 60,
+  "provisional": 61,
   "done": 1027,
   "idk": 0
  },
@@ -44,18 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_86_from_lemma_8_2",
-   "from": "blocked",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_86_from_lemma_8_3",
-   "from": "blocked",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_86_from_lemma_8_5",
-   "from": "blocked",
+   "id": "infra_10_5_forces",
+   "from": "open",
    "to": "provisional"
   }
  ],
@@ -63,8 +53,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 34,
-   "T4": 8,
+   "T3": 33,
+   "T4": 9,
    "T5": 10
   },
   "blocked": {
@@ -5689,20 +5679,24 @@
    "label": "10.5 closure equals forcing",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_forces.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Finite closure is the set of points forced by F.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closure implies forcing by Lemma 10.4. Forcing implies closure except when x extends a nonempty maximal independent subset; that case is infra_10_5_maximal_extend.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 closure equals forcing",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_maximal_extend"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_maximal_extend"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -5831,6 +5825,46 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_10_5_maximal_extend",
+   "label": "10.5 nonempty maximal extension is not forced",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_maximal_extend.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "If F forces x and S is a nonempty maximal independent subset of F, then x does not extend S. The omitting model of S must retain F.",
+   "path": "main",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 nonempty maximal extension is not forced",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A nonempty maximal independent subset extended by x is not forced by F. The omitting model of that subset must retain F.",
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard"
+   },
+   "column": 1
   },
   {
    "id": "infra_10_5_pregeom",
@@ -49394,6 +49428,12 @@
    "note": "local proof calls this sorry lemma"
   },
   {
+   "from": "infra_10_5_maximal_extend",
+   "to": "infra_10_5_forces",
+   "kind": "hard",
+   "note": "nonempty maximal independent extension"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -49537,8 +49577,8 @@
   "infra_10_2_type",
   "infra_10_4_indep_to_omit",
   "infra_10_5_card",
-  "infra_10_5_forces",
   "infra_10_5_maps",
+  "infra_10_5_maximal_extend",
   "infra_10_5_pregeom",
   "infra_10_6_pB",
   "infra_10_6_scheme",

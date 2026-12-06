@@ -525,6 +525,18 @@
   "infra_10_5_coherence": [],
   "infra_10_5_key_estimate": [],
   "infra_10_5_main_construction": [],
+  "infra_10_5_maximal_extend": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_5_forces": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_5_remaining": [
    "propext",
    "sorryAx",
@@ -5065,6 +5077,8 @@
   "infra_10_5_coherence": "theorem",
   "infra_10_5_key_estimate": "theorem",
   "infra_10_5_main_construction": "theorem",
+  "infra_10_5_maximal_extend": "theorem",
+  "infra_10_5_forces": "theorem",
   "infra_10_5_remaining": "theorem",
   "infra_10_5_setup": "theorem",
   "infra_10_6_assemble": "theorem",
