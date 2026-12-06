@@ -39,12 +39,12 @@ theorem infra_75_equiv_family_commutes {K : AbstractElementaryClass.{u}} {S : Sy
   intro i j h
   ext x
   obtain ⟨n, z, hz⟩ := C.tot i x
-  have hstep := C.intertwine h n x z hz
+  obtain ⟨m, hm⟩ := C.intertwine h x z ⟨n, hz⟩
   have hx : (e i) x = z := by
     simpa using he i n (x, z) hz
   have hy : (e j) ((W.asSystem hμ Y).edge h x) = (W.asSystem hμ Y₂).edge h z := by
-    simpa using he j n
-      ((W.asSystem hμ Y).edge h x, (W.asSystem hμ Y₂).edge h z) hstep
+    simpa using he j m
+      ((W.asSystem hμ Y).edge h x, (W.asSystem hμ Y₂).edge h z) hm
   simp only [Language.Embedding.comp_apply]
   change (e j) ((W.asSystem hμ Y).edge h x) =
     (W.asSystem hμ Y₂).edge h ((e i) x)
