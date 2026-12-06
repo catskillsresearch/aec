@@ -43,7 +43,36 @@ theorem infra_82_mixed_preserve_match {K : AbstractElementaryClass.{u}}
                 (∀ v, Function.Bijective (e.onVertex v)) ∧
                 ∀ j, e.mapOcc (f₁.onX.mapOcc (Z j)) =
                   f₂.onX.mapOcc (α.onX.mapOcc (Z j)) := by
-  sorry
+  classical
+  refine ⟨0, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ _hMR _hθ hMeq _hNR _hθN hNeq hlt ι t₁ _t₂ _hι σ α hασ _hαt γ Z hZ
+  have hγ : #γ < M₁.μ := hZ.1
+  have hγM₂ : #γ < M₂.μ := hMeq ▸ hγ
+  have hγN : #γ < N₁.μ := hγ.trans hlt
+  have hγN₂ : #γ < N₂.μ := hNeq ▸ hγN
+  have d1 := W.diagram_preserved M₁.X N₁.X f₁.onX f₁.onX_arrow Z hγ hγN
+  have d2 := W.diagram_preserved M₁.X M₂.X α.onX α.onX_arrow Z hγ hγM₂
+  have d3 := W.diagram_preserved M₂.X N₂.X f₂.onX f₂.onX_arrow
+    (fun j => α.onX.mapOcc (Z j)) hγM₂ hγN₂
+  have d12 := W.diagram_trans N₁.X M₁.X M₂.X _ _ _
+    (W.diagram_symm M₁.X N₁.X _ _ d1) d2
+  have d := W.diagram_trans N₁.X M₂.X N₂.X _ _ _
+    d12 d3
+  -- The two large bases have the same cardinal. Proof irrelevance identifies the
+  -- eligibility proofs, so same-level homogeneity applies.
+  obtain ⟨μ1, hμ1, X1, Y1, incl1, hincl1, bIdx1, bb1, rEq1, hreal1, hdom1⟩ := N₁
+  obtain ⟨μ2, hμ2, X2, Y2, incl2, hincl2, bIdx2, bb2, rEq2, hreal2, hdom2⟩ := N₂
+  have hμμ : μ1 = μ2 := hNeq
+  subst hμμ
+  have hp : hμ1 = hμ2 := proof_irrel _ _
+  subst hp
+  have hcard : #γ < μ1 := hγN
+  obtain ⟨e, heIso, hmap⟩ :=
+    (W.diagram_iso X1 X2 (fun j => f₁.onX.mapOcc (Z j))
+      (fun j => f₂.onX.mapOcc (α.onX.mapOcc (Z j))) hcard).mp d
+  refine ⟨e, W.structural_iso X1 X2 e heIso, W.isStructIso_bijective X1 X2 e heIso, ?_⟩
+  intro j
+  simpa [SystemArrow.mapOcc] using (hmap j).symm
 
 end
 end AEC

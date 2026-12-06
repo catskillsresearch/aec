@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T23:30:23Z",
+ "updated": "2026-12-06T23:36:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 1188,
+ "sorryCount": 66,
+ "doneCount": 1190,
  "counts": {
-  "open": 69,
+  "open": 66,
   "blocked": 0,
-  "provisional": 136,
-  "done": 1188,
+  "provisional": 137,
+  "done": 1190,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 69,
+  "open": 66,
   "blocked": 0,
-  "provisional": 99,
-  "done": 1036,
+  "provisional": 100,
+  "done": 1038,
   "idk": 0
  },
  "legend": {
@@ -42,12 +42,28 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_14_3_base",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_82_mixed_preserve_match",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_orbit_same_level_lists",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
-   "T3": 36,
+   "T2": 0,
+   "T3": 35,
    "T4": 26,
    "T5": 5
   },
@@ -7728,7 +7744,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 38,
+    "score": 48,
     "tier": "T3",
     "tierName": "medium",
     "reason": "Bounded testing: distinct finite fresh types differ on the diagram of some finite tuple from the base.",
@@ -11922,16 +11938,16 @@
    "label": "Thm 14.3 uniform base",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_base.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). At one common uniform level, Theorem 12.2 extends a prescribed boundary isomorphism to the top for every finite shape.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 14.3 uniform base",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -12506,9 +12522,9 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 36,
-    "tier": "T2",
-    "tierName": "easy",
+    "score": 46,
+    "tier": "T3",
+    "tierName": "medium",
     "reason": "A pointed model is a zero-axis geometric system whose one piece is a basis of the point set, of the model's cardinality.",
     "features": {
      "hardDeclaredDeps": 0,
@@ -22541,7 +22557,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 38,
+    "score": 48,
     "tier": "T3",
     "tierName": "medium",
     "reason": "The amalgamation tail inside an eligible subclass is itself an eligible subclass.",
@@ -23309,7 +23325,6 @@
    "blockers": [
     "infra_82_mixed_preserve_compute",
     "infra_82_mixed_preserve_lift",
-    "infra_82_mixed_preserve_match",
     "infra_82_mixed_preserve_test"
    ],
    "declKind": "theorem",
@@ -23470,7 +23485,7 @@
    "label": "Lem 8.2 match approximation lists",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_match.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Matched small approximation lists can be matched in the two large bases by underlying homogeneity.",
    "path": "main",
@@ -23479,7 +23494,7 @@
    "paper": "Lem 8.2 match approximation lists",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -23487,7 +23502,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23667,7 +23681,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 38,
+    "score": 48,
     "tier": "T3",
     "tierName": "medium",
     "reason": "Small-level homogeneity extends this match to an isomorphism of the small bases.",
@@ -24011,7 +24025,6 @@
    "blockers": [
     "infra_82_orbit_same_level_image",
     "infra_82_orbit_same_level_joint",
-    "infra_82_orbit_same_level_lists",
     "infra_82_orbit_same_level_mark"
    ],
    "declKind": "theorem",
@@ -24172,7 +24185,7 @@
    "label": "Lem 8.2 match approximation lists",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_lists.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Choose bounded approximation lists in the old base computing this joint type and its mark marginal at the needed testing arities, and include the base entries of t. An isomorphism of the two bases matching these lists exists by bounded diagram homogeneity in C.",
    "path": "main",
@@ -24181,7 +24194,7 @@
    "paper": "Lem 8.2 match approximation lists",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -24189,7 +24202,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -52728,7 +52740,6 @@
   "infra_12_6_above",
   "infra_14_2_plus",
   "infra_14_2_subcubes",
-  "infra_14_3_base",
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
@@ -52739,14 +52750,12 @@
   "infra_82_finite_realization",
   "infra_82_mixed_preserve_compute",
   "infra_82_mixed_preserve_lift",
-  "infra_82_mixed_preserve_match",
   "infra_82_mixed_preserve_test",
   "infra_82_mixed_reflect_homo",
   "infra_82_mixed_reflect_realize",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image",
   "infra_82_orbit_same_level_joint",
-  "infra_82_orbit_same_level_lists",
   "infra_82_orbit_same_level_mark",
   "infra_83_from_values",
   "infra_83_values_general",

@@ -5269,7 +5269,6 @@
   ],
   "infra_82_mixed_preserve_match": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5299,7 +5298,6 @@
   ],
   "infra_82_orbit_same_level_lists": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
