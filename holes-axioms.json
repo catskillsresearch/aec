@@ -688,6 +688,11 @@
   "infra_11_6_coherence": [],
   "infra_11_6_key_estimate": [],
   "infra_11_6_main_construction": [],
+  "infra_11_6_realize": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_6_remaining": [
    "propext",
    "sorryAx",
@@ -5119,6 +5124,7 @@
   "infra_11_6_coherence": "theorem",
   "infra_11_6_key_estimate": "theorem",
   "infra_11_6_main_construction": "theorem",
+  "infra_11_6_realize": "theorem",
   "infra_11_6_remaining": "theorem",
   "infra_11_6_setup": "theorem",
   "infra_11_7_assemble": "theorem",

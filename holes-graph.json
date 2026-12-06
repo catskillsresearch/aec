@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T04:45:37Z",
+ "updated": "2026-12-06T04:47:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
- "doneCount": 1178,
+ "sorryCount": 52,
+ "doneCount": 1179,
  "counts": {
-  "open": 54,
+  "open": 53,
   "blocked": 92,
   "provisional": 3,
-  "done": 1178,
+  "done": 1179,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 53,
   "blocked": 55,
   "provisional": 3,
-  "done": 1026,
+  "done": 1027,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_4_omit_to_indep",
+   "id": "infra_11_6_realize",
    "from": "open",
    "to": "done"
   }
@@ -54,7 +54,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 35,
-   "T4": 9,
+   "T4": 8,
    "T5": 10
   },
   "blocked": {
@@ -8632,7 +8632,7 @@
    "label": "11.6 tiled orders realized by Theorem 2.6",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_realize.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "At all large μ the tiled orders are a uniform geometric system with pieces of size μ.",
    "path": "main",
@@ -8641,14 +8641,13 @@
    "paper": "11.6 tiled orders realized by Theorem 2.6",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8684,8 +8683,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_6_pointed",
-    "infra_11_6_realize"
+    "infra_11_6_pointed"
    ],
    "declKind": "theorem",
    "difficulty": {
