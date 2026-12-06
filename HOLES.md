@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T18:37:16Z\
-**`sorry` tokens in `AEC/`:** 50 · 50 open · 0 blocked · 0 idk · 1183 done + 101 provisional · 1334 nodes.
+**Updated:** 2026-12-06T18:40:03Z\
+**`sorry` tokens in `AEC/`:** 52 · 52 open · 0 blocked · 0 idk · 1183 done + 102 provisional · 1337 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_1_3_remaining` | open | provisional |
+| `infra_11_11_remaining` | open | provisional |
 
 ## Open now
 
@@ -41,7 +41,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_10_separating` | infra | Claim 11.10 bounded testing | `AEC/Section11/infra_11_10_separating.lean` |  |
 | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
 | `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `AEC/Section11/infra_11_10_zero.lean` |  |
-| `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `AEC/Section11/infra_11_11_remaining.lean` |  |
+| `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `AEC/Section11/infra_11_11_dominated.lean` |  |
+| `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
+| `infra_11_11_product` | infra | Claim 11.11 finite product | `AEC/Section11/infra_11_11_product.lean` |  |
 | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `AEC/Section11/infra_11_12_remaining.lean` |  |
 | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `AEC/Section11/infra_11_13_remaining.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
@@ -1551,9 +1553,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
 | done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
 | done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
+| open | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull |  |
+| open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
 | done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
 | done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
-| open | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble |  |
+| open | `infra_11_11_product` | infra | Claim 11.11 finite product |  |
+| provisional | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `infra_11_11_dominated`, `infra_11_11_free_lift`, `infra_11_11_product` |
 | done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
