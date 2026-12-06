@@ -60,26 +60,26 @@ theorem lemma_11_4 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset 
   have inP_image : ∀ u, f.onVertex u '' X.inP u ⊆ Y.inP u := by
     intro u z hz
     obtain ⟨w, hw, rfl⟩ := hz
-    have hw' : InClosure (X.indep u) (X.lower u) w := by
-      rw [X.span_lower u] at hw
-      exact hw
-    have hcl : InClosure (Y.indep u) (f.onVertex u '' X.lower u) (f.onVertex u w) :=
-      InClosure.image (f.onVertex u) (f.onVertex u).injective (f.indep_image u) hw'
-    have hcl' : InClosure (Y.indep u) (Y.lower u) (f.onVertex u w) :=
-      InClosure.mono (lower_image u) hcl
+    have hw' : w ∈ PointClosureOf (X.indep u) (X.lower u) := by
+      simpa [X.span_lower u] using hw
+    have hcl : f.onVertex u w ∈
+        PointClosureOf (Y.indep u) (f.onVertex u '' X.lower u) :=
+      PointClosureOf.image (f.onVertex u) (f.onVertex u).injective (f.indep_image u) hw'
+    have hsub : f.onVertex u '' X.lower u ⊆ Y.lower u := lower_image u
     rw [Y.span_lower u]
-    exact hcl'
+    simp only [PointClosureOf, Set.mem_ofPred] at hcl ⊢
+    exact ⟨hcl.1, InClosure.mono hsub hcl.2⟩
   -- Relative-span generators are images of lower `inP`s; they map by `comm` and `inP_image`.
-  change InClosure (Y.indep t)
-      {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ Y.inP r ∧ Y.le (le_of_lt hrt) z = y}
-      (f.onVertex t x)
-  have himg :
-      InClosure (Y.indep t)
-        (f.onVertex t ''
-          {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ X.inP r ∧ X.le (le_of_lt hrt) z = y})
-        (f.onVertex t x) :=
-    InClosure.image (f.onVertex t) (f.onVertex t).injective (f.indep_image t) hx
-  refine InClosure.mono ?_ himg
+  have hpt : X.indep t {x} ∧ InClosure (X.indep t)
+      {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ X.inP r ∧ X.le (le_of_lt hrt) z = y} x := by
+    simpa [RelativeSpan, PointClosureOf] using hx
+  have himg : f.onVertex t x ∈ PointClosureOf (Y.indep t)
+      (f.onVertex t ''
+        {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ X.inP r ∧ X.le (le_of_lt hrt) z = y}) :=
+    PointClosureOf.image (f.onVertex t) (f.onVertex t).injective (f.indep_image t)
+      (by simpa [PointClosureOf] using hpt)
+  simp only [PointClosureOf, Set.mem_ofPred] at himg
+  refine ⟨himg.1, InClosure.mono ?_ himg.2⟩
   intro z hz
   obtain ⟨w, hw, rfl⟩ := hz
   obtain ⟨r, hrt, v, hv, rfl⟩ := hw

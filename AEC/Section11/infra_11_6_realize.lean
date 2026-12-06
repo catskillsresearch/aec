@@ -50,7 +50,7 @@ theorem infra_11_6_realize (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       ext x
       simp [Language.Embedding.comp_apply, Language.Embedding.refl_apply]
     indep := indepPred
-    inP := fun t => {x | InClosure (indepPred t) (lower t) x}
+    inP := fun t => PointClosureOf (indepPred t) (lower t)
     piece := pieceSet
     pieceRank := fun _ _ => μ
     piece_card := fun _ _ => by simpa [pieceSet, Model.card] using hcard

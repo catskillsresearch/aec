@@ -34,8 +34,10 @@ structure GeometricSystem (K : AbstractElementaryClass.{u}) (n : ℕ)
   piece : ∀ s, s ∈ L → Set (vertex s).carrier
   pieceRank : ∀ s, s ∈ L → Cardinal.{u}
   piece_card : ∀ s (hs : s ∈ L), #(piece s hs) = pieceRank s hs
-  span : ∀ t, inP t = {x | InClosure (indep t)
-    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ piece s hs ∧ le hst z = y} x}
+  /-- `P(X_t)` is the closure of the pieces below `t`, computed inside the point set.
+  The bare `InClosure` also contains every non-point. -/
+  span : ∀ t, inP t = PointClosureOf (indep t)
+    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ piece s hs ∧ le hst z = y}
 
 /-- The span of active pieces below `t`. -/
 def GeometricSystem.lower {K : AbstractElementaryClass.{u}} {n : ℕ}
@@ -45,14 +47,14 @@ def GeometricSystem.lower {K : AbstractElementaryClass.{u}} {n : ℕ}
 
 theorem GeometricSystem.span_lower {K : AbstractElementaryClass.{u}} {n : ℕ}
     {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (t : Finset (Fin n)) :
-    X.inP t = {x | InClosure (X.indep t) (X.lower t) x} := by
+    X.inP t = PointClosureOf (X.indep t) (X.lower t) := by
   simpa [GeometricSystem.lower] using X.span t
 
-/-- The relative span `D_t(X) = cl(⋃_{r ⊂ t} P(X_r))`. -/
+/-- The relative span `D_t(X) = cl(⋃_{r ⊂ t} P(X_r))`, inside the point set. -/
 def RelativeSpan (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset (Fin n))}
     (X : GeometricSystem K n L) (t : Finset (Fin n)) : Set (X.vertex t).carrier :=
-  {x | InClosure (X.indep t)
-    {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ X.inP r ∧ X.le (le_of_lt hrt) z = y} x}
+  PointClosureOf (X.indep t)
+    {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ X.inP r ∧ X.le (le_of_lt hrt) z = y}
 
 /-- An arrow of geometric systems is a commuting family of strong embeddings carrying a
 witnessing partition of the domain into a witnessing partition of the codomain. Independence

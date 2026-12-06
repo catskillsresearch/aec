@@ -44,8 +44,8 @@ noncomputable def subsetSystem {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admiss
   le_refl _ := Language.Embedding.ext fun _ => rfl
   le_trans _ _ := Language.Embedding.ext fun _ => rfl
   indep _ _ := True
-  inP t := {x | InClosure (fun _ => True) {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z,
-    z ∈ (∅ : Set (V s)) ∧ Set.inclusion (hV hst) z = y} x}
+  inP t := PointClosureOf (fun _ => True) {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z,
+    z ∈ (∅ : Set (V s)) ∧ Set.inclusion (hV hst) z = y}
   piece _ _ := ∅
   pieceRank _ _ := 0
   piece_card _ _ := by simp

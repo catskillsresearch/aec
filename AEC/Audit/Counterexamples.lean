@@ -86,8 +86,8 @@ noncomputable def X1 : GeometricSystem tinyAEC.{u} 1 L1 where
   le_refl _ := by ext x; exact Subsingleton.elim _ _
   le_trans _ _ := by ext x; exact Subsingleton.elim _ _
   indep _ _ := True
-  inP t := {x | InClosure (fun _ => True)
-    {y | ∃ s, ∃ hs : s ∈ L1, ∃ hst : s ⊆ t, ∃ z, z ∈ (∅ : Set (vtx.{u} s).carrier) ∧ vle hst z = y} x}
+  inP t := PointClosureOf (fun _ => True)
+    {y | ∃ s, ∃ hs : s ∈ L1, ∃ hst : s ⊆ t, ∃ z, z ∈ (∅ : Set (vtx.{u} s).carrier) ∧ vle hst z = y}
   piece _ _ := ∅
   pieceRank _ _ := 0
   piece_card _ _ := by simp
@@ -190,9 +190,9 @@ noncomputable def GS0 (b : Prop) (μ : Cardinal.{u}) : GeometricSystem tinyAEC.{
   le_refl _ := rfl
   le_trans _ _ := rfl
   indep _ _ := True
-  inP t := {x | InClosure (fun _ => True)
+  inP t := PointClosureOf (fun _ => True)
     {y | ∃ s, ∃ hs : s ∈ L0, ∃ hst : s ⊆ t, ∃ z,
-      z ∈ (∅ : Set {_x : PUnit.{u + 1} // b}) ∧ id z = y} x}
+      z ∈ (∅ : Set {_x : PUnit.{u + 1} // b}) ∧ id z = y}
   piece _ _ := ∅
   pieceRank _ _ := 0
   piece_card _ _ := by simp
@@ -274,8 +274,8 @@ noncomputable def GSx (b : Prop) (pc : Set {_x : PUnit.{u + 1} // b})
   le_refl _ := rfl
   le_trans _ _ := rfl
   indep _ := ind
-  inP t := {x | InClosure ind
-    {y | ∃ s, ∃ hs : s ∈ L0, ∃ hst : s ⊆ t, ∃ z, z ∈ pc ∧ id z = y} x}
+  inP t := PointClosureOf ind
+    {y | ∃ s, ∃ hs : s ∈ L0, ∃ hst : s ⊆ t, ∃ z, z ∈ pc ∧ id z = y}
   piece _ _ := pc
   pieceRank _ hs := #pc
   piece_card _ _ := rfl

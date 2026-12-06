@@ -33,8 +33,8 @@ def GeometricSystem.repiece (Y : GeometricSystem K n L)
   le_refl := Y.le_refl
   le_trans := Y.le_trans
   indep := Y.indep
-  inP t := {x | InClosure (Y.indep t)
-    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ P s hs ∧ Y.le hst z = y} x}
+  inP t := PointClosureOf (Y.indep t)
+    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ P s hs ∧ Y.le hst z = y}
   piece := P
   pieceRank s hs := #(P s hs)
   piece_card _ _ := rfl

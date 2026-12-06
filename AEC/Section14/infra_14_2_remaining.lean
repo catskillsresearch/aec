@@ -38,10 +38,10 @@ theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     ∃ (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
       (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
       (∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s ∧ #(HY s hs) = A.kappa s) ∧
-      (∀ t, X.inP t = {x | InClosure (X.indep t)
-        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y} x}) ∧
-      (∀ t, Y.inP t = {x | InClosure (Y.indep t)
-        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y} x}) ∧
+      (∀ t, X.inP t = PointClosureOf (X.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}) ∧
+      (∀ t, Y.inP t = PointClosureOf (Y.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y}) ∧
       (∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
         (h.onFace s ht).toEmbedding '' HX s hs = HY s hs) ∧
       ∃ (UX UY : GeometricSystem K n L) (PUX : UX.IsPointed D) (PUY : UY.IsPointed D)

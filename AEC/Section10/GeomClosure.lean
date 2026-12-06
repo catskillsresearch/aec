@@ -22,9 +22,15 @@ maximal independent subset of `F`. -/
 def InFiniteClosure {α : Type u} (indep : Set α → Prop) (F : Set α) (x : α) : Prop :=
   ∃ S : Set α, MaximallyIndependent indep F S ∧ ¬ IndependentlyExtends indep x S
 
-/-- Closure of an arbitrary set is the union of the closures of its finite subsets. -/
+/-- Closure of an arbitrary set is the union of the closures of its finite subsets.
+A non-point lies in every bare closure: it cannot independently extend the empty set. -/
 def InClosure {α : Type u} (indep : Set α → Prop) (A : Set α) (x : α) : Prop :=
   ∃ F : Set α, F ⊆ A ∧ F.Finite ∧ InFiniteClosure indep F x
+
+/-- Closure computed inside the point set of `indep`. Membership `indep {x}` is the
+point predicate; the bare `InClosure` also contains every non-point. -/
+def PointClosureOf {α : Type u} (indep : Set α → Prop) (A : Set α) : Set α :=
+  {x | indep {x} ∧ InClosure indep A x}
 
 theorem InClosure.mono {α : Type u} {indep : Set α → Prop} {A B : Set α} {x : α}
     (hAB : A ⊆ B) (hx : InClosure indep A x) : InClosure indep B x := by
@@ -81,6 +87,17 @@ theorem InClosure.image {α β : Type u} (f : α → β) (hf : Function.Injectiv
     InClosure indepB (f '' A) (f x) := by
   obtain ⟨F, hFA, hFin, hF⟩ := hx
   refine ⟨f '' F, Set.image_mono hFA, hFin.image f, InFiniteClosure.image f hf hpres hF⟩
+
+theorem PointClosureOf.image {α β : Type u} (f : α → β) (hf : Function.Injective f)
+    {indepA : Set α → Prop} {indepB : Set β → Prop}
+    (hpres : ∀ S : Set α, indepA S ↔ indepB (f '' S)) {A : Set α} {x : α}
+    (hx : x ∈ PointClosureOf indepA A) :
+    f x ∈ PointClosureOf indepB (f '' A) := by
+  simp only [PointClosureOf, Set.mem_ofPred] at hx ⊢
+  obtain ⟨hpt, hcl⟩ := hx
+  refine ⟨?_, InClosure.image f hf hpres hcl⟩
+  have himg := (hpres {x}).mp hpt
+  simpa [Set.image_singleton] using himg
 
 end
 end AEC
