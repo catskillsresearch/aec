@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T00:21:39Z\
-**`sorry` tokens in `AEC/`:** 43 · 0 open · 79 blocked · 43 idk · 1171 done + 3 provisional · 1296 nodes.
+**Updated:** 2026-12-06T01:30:50Z\
+**`sorry` tokens in `AEC/`:** 40 · 44 open · 78 blocked · 0 idk · 1171 done + 3 provisional · 1296 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,59 +18,60 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_iso_extend_general` | open | blocked |
+| `infra_82_iso_extend_general` | blocked | open |
 
 ## Open now
 
-_None._
+| Node | Kind | Label | File | Blocked by |
+|---|---|---|---|---|
+| `infra_10_10_remaining` | infra | infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `AEC/Section10/Results.lean` |  |
+| `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `AEC/Section11/Results.lean` |  |
+| `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `AEC/Section11/Results.lean` |  |
+| `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `AEC/Section11/Results.lean` |  |
+| `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `AEC/Section11/Results.lean` |  |
+| `infra_11_6_remaining` | infra | infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble | `AEC/Section11/Results.lean` |  |
+| `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble | `AEC/Section11/Results.lean` |  |
+| `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `AEC/Section11/Results.lean` |  |
+| `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `AEC/Section12/Results.lean` |  |
+| `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `AEC/Section12/Results.lean` |  |
+| `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `AEC/Section12/Results.lean` |  |
+| `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `AEC/Section12/Results.lean` |  |
+| `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `AEC/Section14/Results.lean` |  |
+| `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `AEC/Section14/Results.lean` |  |
+| `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `AEC/Section14/Results.lean` |  |
+| `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/Results.lean` |  |
+| `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble | `AEC/Section1/Results.lean` |  |
+| `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble | `AEC/Section1/Results.lean` |  |
+| `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_82_prop75_baf_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W; = infra_75_iso_arbitrary) | `AEC/Section8/Lemma82PointedGeneral.lean` |  |
+| `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `AEC/Section8/Lemma82Steps.lean` |  |
+| `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `AEC/Section8/Lemma83Steps.lean` |  |
+| `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `AEC/Section8/Results.lean` |  |
+| `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `AEC/Section8/Results.lean` |  |
+| `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `AEC/Section8/Results.lean` |  |
+| `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `AEC/Section8/Results.lean` |  |
+| `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble | `AEC/Section9/Results.lean` |  |
+| `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble | `AEC/Section9/Results.lean` |  |
+| `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble | `AEC/Section9/Results.lean` |  |
+| `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble | `AEC/Section9/Results.lean` |  |
+| `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble | `AEC/Section9/Results.lean` |  |
+| `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble | `AEC/Section9/Results.lean` |  |
 
 ## Blocked (IDK)
 
-| Node | Kind | Label | File | Detail |
-|---|---|---|---|---|
-| `infra_10_10_remaining` | infra | infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.10 assemble residual; English steps not ported. |
-| `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.1 assemble residual; English steps not ported. |
-| `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.2 MinimalData existence assemble residual; English steps not ported. |
-| `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.4 assemble residual; English steps not ported. |
-| `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.5 pregeometry assemble residual; English steps not ported. |
-| `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.6 pointed scheme assemble residual; English steps not ported. |
-| `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.7 assemble residual; English steps not ported. |
-| `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.8 assemble residual; English steps not ported. |
-| `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `AEC/Section10/Results.lean` | BLOCKED (IDK). IDK: §10.9 assemble residual; English steps not ported. |
-| `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `AEC/Section11/Results.lean` | BLOCKED (IDK). IDK: §11.10 assemble residual; English steps not ported. |
-| `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `AEC/Section11/Results.lean` | BLOCKED (IDK). IDK: §11.11 assemble residual; English steps not ported. |
-| `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `AEC/Section11/Results.lean` | BLOCKED (IDK). IDK: §11.12 assemble residual; English steps not ported. |
-| `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `AEC/Section11/Results.lean` | BLOCKED (IDK). IDK: §11.13 assemble residual; English steps not ported. |
-| `infra_11_6_remaining` | infra | infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble | `AEC/Section11/Results.lean` | BLOCKED (IDK). IDK: §11.6 assemble residual; English steps not ported. |
-| `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble | `AEC/Section11/Results.lean` | BLOCKED (IDK). IDK: §11.7 assemble residual; English steps not ported. |
-| `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `AEC/Section11/Results.lean` | BLOCKED (IDK). IDK: §11.9 assemble residual; English steps not ported. |
-| `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `AEC/Section12/Results.lean` | BLOCKED (IDK). IDK: §12.2 assemble residual; English steps not ported. |
-| `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `AEC/Section12/Results.lean` | BLOCKED (IDK). IDK: §12.3 assemble residual; English steps not ported. |
-| `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `AEC/Section12/Results.lean` | BLOCKED (IDK). IDK: §12.5 assemble residual; English steps not ported. |
-| `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble | `AEC/Section12/Results.lean` | BLOCKED (IDK). IDK: §12.6 assemble residual; English steps not ported. |
-| `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `AEC/Section14/Results.lean` | BLOCKED (IDK). IDK: §14.2 assemble residual; English steps not ported. |
-| `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `AEC/Section14/Results.lean` | BLOCKED (IDK). IDK: §14.3 assemble residual; English steps not ported. |
-| `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `AEC/Section14/Results.lean` | BLOCKED (IDK). IDK: §14.4 assemble residual; English steps not ported. |
-| `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/Results.lean` | BLOCKED (IDK). IDK: §14.5 assemble residual; English steps not ported. |
-| `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble | `AEC/Section1/Results.lean` | BLOCKED (IDK). IDK: Theorem 1.2 uniform eventual categoricity; English proof-step tips are True stubs with no port of the paper construction. |
-| `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble | `AEC/Section1/Results.lean` | BLOCKED (IDK). IDK: Theorem 1.3 qualitative categoricity-on-a-tail; English steps are True stubs; needs unbounded-categoricity → tail argument. |
-| `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) | `AEC/Section8/Lemma82Steps.lean` | BLOCKED (IDK). IDK: English 'Existence is Theorem 7.9 applied to the finite prescription.' Reduction infra_82_exists_general_of_finite_realization is proved,... |
-| `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/Lemma82Steps.lean` | BLOCKED (IDK). IDK: Mixed preservation is the mixed-level half of the same Path A TiedAlong + Lem 7.2 package as orbit_same_level; general W has no TiedAlong... |
-| `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `AEC/Section8/Lemma82Steps.lean` | BLOCKED (IDK). IDK: Mixed reflection is the converse half of the TiedAlong + Lem 7.2 comparison package; same general-W gap as mixed_preserve / orbit_same_le... |
-| `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `AEC/Section8/Lemma82Steps.lean` | BLOCKED (IDK). IDK: Path A needs TiedAlong + Lem 7.2 isolation; general StationaryPrescription.along is only untied IsFreeLift. general_lemma_7_2 needs Categ... |
-| `infra_82_prop75_baf_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W; = infra_75_iso_arbitrary) | `AEC/Section8/Lemma82PointedGeneral.lean` | BLOCKED (IDK). IDK: English Prop 7.5(2) step 1 (ω-exhaustion of Y / every vertex) needs cf μ = ℵ₀ (Convention 5.1 / §6). Leaf hyps are only IsWorkingPackage ... |
-| `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `AEC/Section8/Lemma82Steps.lean` | BLOCKED (IDK). IDK: assemble residual packaging the five Lemma 8.2 English clauses; upstream exists/orbit/mixed tips are IDK. |
-| `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `AEC/Section8/Lemma83Steps.lean` | BLOCKED (IDK). IDK: needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging. |
-| `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `AEC/Section8/Results.lean` | BLOCKED (IDK). IDK: Lemma 8.3 assemble residual (Lemma83Conclusion); upstream evaluate_on_H is IDK. |
-| `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `AEC/Section8/Results.lean` | BLOCKED (IDK). IDK: Lemma 8.4 assemble residual (Lemma84Conclusion); English-step tips not discharged for general W. |
-| `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `AEC/Section8/Results.lean` | BLOCKED (IDK). IDK: Lemma 8.5 assemble residual; English-step tips not discharged for general W. |
-| `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `AEC/Section8/Results.lean` | BLOCKED (IDK). IDK: Theorem 8.6 assemble residual; English-step tips not discharged for general W. |
-| `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble | `AEC/Section9/Results.lean` | BLOCKED (IDK). IDK: §9.1 comparison projection Galois transfer assemble residual; English steps not ported. |
-| `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble | `AEC/Section9/Results.lean` | BLOCKED (IDK). IDK: §9.2 assemble residual; English steps not ported. |
-| `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble | `AEC/Section9/Results.lean` | BLOCKED (IDK). IDK: §9.3 assemble residual; English steps not ported. |
-| `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble | `AEC/Section9/Results.lean` | BLOCKED (IDK). IDK: §9.6 assemble residual; English steps not ported. |
-| `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble | `AEC/Section9/Results.lean` | BLOCKED (IDK). IDK: §9.7 assemble residual; English steps not ported. |
-| `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble | `AEC/Section9/Results.lean` | BLOCKED (IDK). IDK: §9.8 assemble residual; English steps not ported. |
+_None._
 
 ## Paper results
 
@@ -279,14 +280,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_1_2_coherence` | infra | theorem_1_2: coherence / arrows / diagrams |  |
 | done | `infra_1_2_key_estimate` | infra | theorem_1_2: key estimate / bound / isolation step |  |
 | done | `infra_1_2_main_construction` | infra | theorem_1_2: main construction or reduction from English |  |
-| idk | `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble |  |
+| open | `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble |  |
 | done | `infra_1_2_setup` | infra | theorem_1_2: setup / hypotheses / standing conventions |  |
 | blocked | `infra_1_3_assemble` | infra | theorem_1_3 assemble | `infra_1_3_remaining`, `theorem_14_5` |
 | done | `infra_1_3_closure` | infra | theorem_1_3: closure / packaging into the stated conclusion |  |
 | done | `infra_1_3_coherence` | infra | theorem_1_3: coherence / arrows / diagrams |  |
 | done | `infra_1_3_key_estimate` | infra | theorem_1_3: key estimate / bound / isolation step |  |
 | done | `infra_1_3_main_construction` | infra | theorem_1_3: main construction or reduction from English |  |
-| idk | `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble |  |
+| open | `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble |  |
 | done | `infra_1_3_setup` | infra | theorem_1_3: setup / hypotheses / standing conventions |  |
 | blocked | `theorem_1_2` | goal | Thm 1.2 | `infra_1_2_assemble` |
 | blocked | `theorem_1_3` | goal | Thm 1.3 | `infra_1_3_assemble` |
@@ -843,9 +844,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_comparison_single` | infra | Lemma 8.2(5) for P.scheme: comparisons preserved and reflected (small level to larger level) |  |
 | done | `infra_82_diag_eq_transfer` | infra | Equal entries transfer along DiagramEq at equal levels |  |
 | done | `infra_82_diagram_iso_cross` | infra | Cross-system diagram_iso at equal levels (bijective permitted iso matching lists) |  |
-| idk | `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) |  |
+| open | `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) |  |
 | done | `infra_82_iso_any` | infra | Lemma 8.2(2) for P.scheme at every eligible level |  |
-| blocked | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) | `infra_82_prop75_baf_arbitrary` |
+| open | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) |  |
 | done | `infra_82_iso_single` | infra | Lemma 8.2(2) pair iso for P.scheme |  |
 | done | `infra_82_isolated_fixing_iso` | infra | Isolated types are invariant under base self-arrows fixing the fragment |  |
 | done | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme |  |
@@ -858,8 +859,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
-| idk | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) |  |
-| idk | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) |  |
+| open | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) |  |
+| open | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) |  |
 | done | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
 | done | `infra_82_orbit_base_auto_single` | infra | Lemma 8.2(4) for P.scheme: the base automorphism |  |
 | done | `infra_82_orbit_criterion_single` | infra | Lemma 8.2(4) reduction for P.scheme: base automorphism criterion |  |
@@ -867,7 +868,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_diagram_single` | infra | Lemma 8.2(4) for P.scheme: diagram transport (b', f t1, f Z) ~ (b', f t2, f alpha Z) |  |
 | done | `infra_82_orbit_preservation_of_tied_single` | infra | Lemma 8.2(4) for P.scheme given tied freeness of the mark and diagonal closure |  |
 | done | `infra_82_orbit_preservation_single` | infra | Lemma 8.2(4) for P.scheme: same-level arrows preserve bounded pair orbits |  |
-| idk | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) |  |
+| open | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) |  |
 | done | `infra_82_orbit_tail_single` | infra | Lemma 8.2(4) for P.scheme: diagonal closure on the clause-(3) tail |  |
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
@@ -875,14 +876,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) | `infra_82_prop75_baf_arbitrary` |
 | done | `infra_82_pointed_single` | infra | Lemma 8.2(3) pointed iff for P.scheme |  |
 | done | `infra_82_pointed_sufficiency_general` | infra | 8.2 pointed sufficiency (← via Prop 7.5, general W) |  |
-| idk | `infra_82_prop75_baf_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W; = infra_75_iso_arbitrary) |  |
+| open | `infra_82_prop75_baf_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W; = infra_75_iso_arbitrary) |  |
 | done | `infra_82_prop75_iso_arbitrary` | infra | 8.2 Prop 7.5 iso for arbitrary schemes (empty + BAF hyp) |  |
 | done | `infra_82_prop75_iso_general` | infra | 8.2 Prop 7.5 iso clause (Path A / SingleModelData) |  |
 | done | `infra_82_prop75_iso_pathA` | infra | 8.2 Prop 7.5 iso clause for Path A (infra_75_iso wrapper) |  |
 | done | `infra_82_reflect_realize_single` | infra | 8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram |  |
 | done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
 | done | `infra_82_reflect_type_transport` | infra | Lemma 8.2(5) reflection: the small isomorphism transports the joint type |  |
-| idk | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble |  |
+| open | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble |  |
 | done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |
 | done | `infra_82_tiedFreeMixed_base_equiv` | infra | Mixed tied freeness under a reindexed change of base tuple |  |
 | done | `infra_83_FZ_piece_for_list` | infra | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w |  |
@@ -993,7 +994,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_em_presentation_section2` | infra | Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance) |  |
 | done | `infra_83_embed_of_lists` | infra | List-based tower (Prop 7.5(1) without strong-submodel stages): if Y is covered by a directed family of strong witness substructures each inside one of nested small lists s n, and every (b, s n) is isolated relative to b over X, then Y maps over X into every N realizing tp(b/X), b to b' (element-wise map from consistent realizations; strong on each witness via the Galois amalgam; glued by arrow_of_substructure_cover) |  |
 | done | `infra_83_embed_of_tower` | infra | Prop 7.5(1) along one chosen tower: if Y is exhausted by a countable tower of small strong submodels M n (b in M 0) and each (b, M n) is isolated relative to b over X, Y maps over X into every N realizing tp(b/X) sending b to b'; infra_75_embed with AllDominated replaced by isolation on the given stages (the paper's arity removal with bounded-width stages) |  |
-| idk | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) |  |
+| open | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) |  |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
 | done | `infra_83_expansion_transport` | infra | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) |  |
 | done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |
@@ -1168,7 +1169,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_realizes_reindex` | infra | If b' realizes p with identity index maps, b' o e realizes p through the bijection e (companion of dominated_reindex for feeding Theorem 7.9 existence into full_single_of_realization_target) |  |
 | done | `infra_83_reindex` | infra | Lemma 8.3, 3g.13c.4: reindexing E(C) into E(A) along an order embedding whose range contains C |  |
 | done | `infra_83_relIso_piece_iff` | infra | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) |  |
-| idk | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble |  |
+| open | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble |  |
 | done | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) |  |
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
@@ -1310,7 +1311,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_placed_comparison_general` | infra | 8.4 placed comparison / Prop 6.3 (general) |  |
 | provisional | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) | `lemma_8_3` |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
-| idk | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble |  |
+| open | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble |  |
 | done | `infra_84_sameD_of_eq` | infra | Pointwise rewriting in D-diagram equality |  |
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
@@ -1339,7 +1340,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
 | done | `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) |  |
 | done | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) |  |
-| idk | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble |  |
+| open | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble |  |
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
 | blocked | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
@@ -1347,7 +1348,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
 | blocked | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |
 | blocked | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 | `lemma_8_5` |
-| idk | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble |  |
+| open | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble |  |
 | blocked | `lemma_8_2` | goal | Lem 8.2 | `infra_82_assemble` |
 | blocked | `lemma_8_3` | goal | Lem 8.3 | `infra_83_assemble` |
 | blocked | `lemma_8_4` | goal | Lem 8.4 | `infra_84_assemble` |
@@ -1367,42 +1368,42 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams |  |
 | done | `infra_9_1_key_estimate` | infra | proposition_9_1: key estimate / bound / isolation step |  |
 | done | `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English |  |
-| idk | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble |  |
+| open | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble |  |
 | done | `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions |  |
 | blocked | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `infra_9_2_remaining`, `proposition_9_1` |
 | done | `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion |  |
 | done | `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams |  |
 | done | `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step |  |
 | done | `infra_9_2_main_construction` | infra | corollary_9_2: main construction or reduction from English |  |
-| idk | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble |  |
+| open | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble |  |
 | done | `infra_9_2_setup` | infra | corollary_9_2: setup / hypotheses / standing conventions |  |
 | blocked | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `corollary_9_2`, `infra_9_3_remaining` |
 | done | `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion |  |
 | done | `infra_9_3_coherence` | infra | theorem_9_3: coherence / arrows / diagrams |  |
 | done | `infra_9_3_key_estimate` | infra | theorem_9_3: key estimate / bound / isolation step |  |
 | done | `infra_9_3_main_construction` | infra | theorem_9_3: main construction or reduction from English |  |
-| idk | `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble |  |
+| open | `infra_9_3_remaining` | infra | infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble |  |
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | blocked | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_remaining`, `theorem_9_3` |
 | done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
 | done | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
 | done | `infra_9_6_key_estimate` | infra | theorem_9_6: key estimate / bound / isolation step |  |
 | done | `infra_9_6_main_construction` | infra | theorem_9_6: main construction or reduction from English |  |
-| idk | `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble |  |
+| open | `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble |  |
 | done | `infra_9_6_setup` | infra | theorem_9_6: setup / hypotheses / standing conventions |  |
 | blocked | `infra_9_7_assemble` | infra | lemma_9_7 assemble | `infra_9_7_remaining`, `theorem_9_6` |
 | done | `infra_9_7_closure` | infra | lemma_9_7: closure / packaging into the stated conclusion |  |
 | done | `infra_9_7_coherence` | infra | lemma_9_7: coherence / arrows / diagrams |  |
 | done | `infra_9_7_key_estimate` | infra | lemma_9_7: key estimate / bound / isolation step |  |
 | done | `infra_9_7_main_construction` | infra | lemma_9_7: main construction or reduction from English |  |
-| idk | `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble |  |
+| open | `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble |  |
 | done | `infra_9_7_setup` | infra | lemma_9_7: setup / hypotheses / standing conventions |  |
 | blocked | `infra_9_8_assemble` | infra | theorem_9_8 assemble | `infra_9_8_remaining`, `lemma_9_7` |
 | done | `infra_9_8_closure` | infra | theorem_9_8: closure / packaging into the stated conclusion |  |
 | done | `infra_9_8_coherence` | infra | theorem_9_8: coherence / arrows / diagrams |  |
 | done | `infra_9_8_key_estimate` | infra | theorem_9_8: key estimate / bound / isolation step |  |
 | done | `infra_9_8_main_construction` | infra | theorem_9_8: main construction or reduction from English |  |
-| idk | `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble |  |
+| open | `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble |  |
 | done | `infra_9_8_setup` | infra | theorem_9_8: setup / hypotheses / standing conventions |  |
 | done | `infra_9_cube_scheme` | infra | CubeScheme API |  |
 | done | `infra_9_projection` | infra | Scheme projection API (Prop 9.1 hypotheses) |  |
@@ -1426,63 +1427,63 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_10_coherence` | infra | corollary_10_10: coherence / arrows / diagrams |  |
 | done | `infra_10_10_key_estimate` | infra | corollary_10_10: key estimate / bound / isolation step |  |
 | done | `infra_10_10_main_construction` | infra | corollary_10_10: main construction or reduction from English |  |
-| idk | `infra_10_10_remaining` | infra | infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble |  |
+| open | `infra_10_10_remaining` | infra | infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble |  |
 | done | `infra_10_10_setup` | infra | corollary_10_10: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_1_assemble` | infra | lemma_10_1 assemble | `infra_10_1_remaining`, `theorem_9_8` |
 | done | `infra_10_1_closure` | infra | lemma_10_1: closure / packaging into the stated conclusion |  |
 | done | `infra_10_1_coherence` | infra | lemma_10_1: coherence / arrows / diagrams |  |
 | done | `infra_10_1_key_estimate` | infra | lemma_10_1: key estimate / bound / isolation step |  |
 | done | `infra_10_1_main_construction` | infra | lemma_10_1: main construction or reduction from English |  |
-| idk | `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble |  |
+| open | `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble |  |
 | done | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `infra_10_2_remaining`, `lemma_10_1` |
 | done | `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion |  |
 | done | `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams |  |
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
-| idk | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble |  |
+| open | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble |  |
 | done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `infra_10_4_remaining`, `proposition_10_2` |
 | done | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |
 | done | `infra_10_4_coherence` | infra | lemma_10_4: coherence / arrows / diagrams |  |
 | done | `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step |  |
 | done | `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English |  |
-| idk | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble |  |
+| open | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble |  |
 | done | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `infra_10_5_remaining`, `lemma_10_4` |
 | done | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
 | done | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
 | done | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
-| idk | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble |  |
+| open | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble |  |
 | done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `infra_10_6_remaining`, `theorem_10_5` |
 | done | `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion |  |
 | done | `infra_10_6_coherence` | infra | proposition_10_6: coherence / arrows / diagrams |  |
 | done | `infra_10_6_key_estimate` | infra | proposition_10_6: key estimate / bound / isolation step |  |
 | done | `infra_10_6_main_construction` | infra | proposition_10_6: main construction or reduction from English |  |
-| idk | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble |  |
+| open | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble |  |
 | done | `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_remaining`, `proposition_10_6` |
 | done | `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion |  |
 | done | `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams |  |
 | done | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
-| idk | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble |  |
+| open | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble |  |
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_remaining`, `proposition_10_7` |
 | done | `infra_10_8_closure` | infra | lemma_10_8: closure / packaging into the stated conclusion |  |
 | done | `infra_10_8_coherence` | infra | lemma_10_8: coherence / arrows / diagrams |  |
 | done | `infra_10_8_key_estimate` | infra | lemma_10_8: key estimate / bound / isolation step |  |
 | done | `infra_10_8_main_construction` | infra | lemma_10_8: main construction or reduction from English |  |
-| idk | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble |  |
+| open | `infra_10_8_remaining` | infra | infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble |  |
 | done | `infra_10_8_setup` | infra | lemma_10_8: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_9_assemble` | infra | theorem_10_9 assemble | `infra_10_9_remaining`, `lemma_10_8` |
 | done | `infra_10_9_closure` | infra | theorem_10_9: closure / packaging into the stated conclusion |  |
 | done | `infra_10_9_coherence` | infra | theorem_10_9: coherence / arrows / diagrams |  |
 | done | `infra_10_9_key_estimate` | infra | theorem_10_9: key estimate / bound / isolation step |  |
 | done | `infra_10_9_main_construction` | infra | theorem_10_9: main construction or reduction from English |  |
-| idk | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble |  |
+| open | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble |  |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
 | blocked | `lemma_10_1` | goal | Lem 10.1 | `infra_10_1_assemble` |
@@ -1507,49 +1508,49 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams |  |
 | done | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
 | done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
-| idk | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble |  |
+| open | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble |  |
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
 | blocked | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
 | done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
 | done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
 | done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
 | done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
-| idk | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble |  |
+| open | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble |  |
 | done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
 | blocked | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
 | done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
 | done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
-| idk | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble |  |
+| open | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble |  |
 | done | `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions |  |
 | blocked | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12`, `infra_11_13_remaining` |
 | done | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
 | done | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
 | done | `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step |  |
 | done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
-| idk | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble |  |
+| open | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble |  |
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
 | blocked | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `infra_11_6_remaining`, `theorem_10_5` |
 | done | `infra_11_6_closure` | infra | proposition_11_6: closure / packaging into the stated conclusion |  |
 | done | `infra_11_6_coherence` | infra | proposition_11_6: coherence / arrows / diagrams |  |
 | done | `infra_11_6_key_estimate` | infra | proposition_11_6: key estimate / bound / isolation step |  |
 | done | `infra_11_6_main_construction` | infra | proposition_11_6: main construction or reduction from English |  |
-| idk | `infra_11_6_remaining` | infra | infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble |  |
+| open | `infra_11_6_remaining` | infra | infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble |  |
 | done | `infra_11_6_setup` | infra | proposition_11_6: setup / hypotheses / standing conventions |  |
 | blocked | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `infra_11_7_remaining`, `proposition_11_6` |
 | done | `infra_11_7_closure` | infra | proposition_11_7: closure / packaging into the stated conclusion |  |
 | done | `infra_11_7_coherence` | infra | proposition_11_7: coherence / arrows / diagrams |  |
 | done | `infra_11_7_key_estimate` | infra | proposition_11_7: key estimate / bound / isolation step |  |
 | done | `infra_11_7_main_construction` | infra | proposition_11_7: main construction or reduction from English |  |
-| idk | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble |  |
+| open | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble |  |
 | done | `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions |  |
 | blocked | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining` |
 | done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
 | done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
 | done | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
 | done | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |
-| idk | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble |  |
+| open | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble |  |
 | done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
@@ -1568,28 +1569,28 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_12_2_coherence` | infra | theorem_12_2: coherence / arrows / diagrams |  |
 | done | `infra_12_2_key_estimate` | infra | theorem_12_2: key estimate / bound / isolation step |  |
 | done | `infra_12_2_main_construction` | infra | theorem_12_2: main construction or reduction from English |  |
-| idk | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble |  |
+| open | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble |  |
 | done | `infra_12_2_setup` | infra | theorem_12_2: setup / hypotheses / standing conventions |  |
 | blocked | `infra_12_3_assemble` | infra | lemma_12_3 assemble | `infra_12_3_remaining`, `theorem_12_2` |
 | done | `infra_12_3_closure` | infra | lemma_12_3: closure / packaging into the stated conclusion |  |
 | done | `infra_12_3_coherence` | infra | lemma_12_3: coherence / arrows / diagrams |  |
 | done | `infra_12_3_key_estimate` | infra | lemma_12_3: key estimate / bound / isolation step |  |
 | done | `infra_12_3_main_construction` | infra | lemma_12_3: main construction or reduction from English |  |
-| idk | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble |  |
+| open | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble |  |
 | done | `infra_12_3_setup` | infra | lemma_12_3: setup / hypotheses / standing conventions |  |
 | blocked | `infra_12_5_assemble` | infra | lemma_12_5 assemble | `infra_12_5_remaining`, `lemma_12_3` |
 | done | `infra_12_5_closure` | infra | lemma_12_5: closure / packaging into the stated conclusion |  |
 | done | `infra_12_5_coherence` | infra | lemma_12_5: coherence / arrows / diagrams |  |
 | done | `infra_12_5_key_estimate` | infra | lemma_12_5: key estimate / bound / isolation step |  |
 | done | `infra_12_5_main_construction` | infra | lemma_12_5: main construction or reduction from English |  |
-| idk | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble |  |
+| open | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble |  |
 | done | `infra_12_5_setup` | infra | lemma_12_5: setup / hypotheses / standing conventions |  |
 | blocked | `infra_12_6_assemble` | infra | lemma_12_6 assemble | `infra_12_6_remaining`, `lemma_12_5` |
 | done | `infra_12_6_closure` | infra | lemma_12_6: closure / packaging into the stated conclusion |  |
 | done | `infra_12_6_coherence` | infra | lemma_12_6: coherence / arrows / diagrams |  |
 | done | `infra_12_6_key_estimate` | infra | lemma_12_6: key estimate / bound / isolation step |  |
 | done | `infra_12_6_main_construction` | infra | lemma_12_6: main construction or reduction from English |  |
-| idk | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble |  |
+| open | `infra_12_6_remaining` | infra | infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble |  |
 | done | `infra_12_6_setup` | infra | lemma_12_6: setup / hypotheses / standing conventions |  |
 | blocked | `lemma_12_3` | goal | Lem 12.3 | `infra_12_3_assemble` |
 | blocked | `lemma_12_5` | goal | Lem 12.5 | `infra_12_5_assemble` |
@@ -1616,28 +1617,28 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_coherence` | infra | lemma_14_2: coherence / arrows / diagrams |  |
 | done | `infra_14_2_key_estimate` | infra | lemma_14_2: key estimate / bound / isolation step |  |
 | done | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
-| idk | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble |  |
+| open | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble |  |
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
 | blocked | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining`, `lemma_14_2` |
 | done | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |
 | done | `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams |  |
 | done | `infra_14_3_key_estimate` | infra | theorem_14_3: key estimate / bound / isolation step |  |
 | done | `infra_14_3_main_construction` | infra | theorem_14_3: main construction or reduction from English |  |
-| idk | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble |  |
+| open | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble |  |
 | done | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
 | blocked | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_remaining`, `theorem_14_3` |
 | done | `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion |  |
 | done | `infra_14_4_coherence` | infra | corollary_14_4: coherence / arrows / diagrams |  |
 | done | `infra_14_4_key_estimate` | infra | corollary_14_4: key estimate / bound / isolation step |  |
 | done | `infra_14_4_main_construction` | infra | corollary_14_4: main construction or reduction from English |  |
-| idk | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble |  |
+| open | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble |  |
 | done | `infra_14_4_setup` | infra | corollary_14_4: setup / hypotheses / standing conventions |  |
 | blocked | `infra_14_5_assemble` | infra | theorem_14_5 assemble | `corollary_14_4`, `infra_14_5_remaining` |
 | done | `infra_14_5_closure` | infra | theorem_14_5: closure / packaging into the stated conclusion |  |
 | done | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |
 | done | `infra_14_5_key_estimate` | infra | theorem_14_5: key estimate / bound / isolation step |  |
 | done | `infra_14_5_main_construction` | infra | theorem_14_5: main construction or reduction from English |  |
-| idk | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble |  |
+| open | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble |  |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |
 | blocked | `lemma_14_2` | goal | Lem 14.2 | `infra_14_2_assemble` |
 | blocked | `theorem_14_3` | goal | Thm 14.3 | `infra_14_3_assemble` |

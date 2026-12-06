@@ -107,9 +107,7 @@ theorem infra_83_homogeneous_hulls_general {K : AbstractElementaryClass.{u}}
 /-- English (Lemma 8.3 proof): "Let H be a well-order of a sufficiently closed
 input size λ, and evaluate the extracted term data on H. ... The evaluation and
 representation functions give both directions of generation." Port of
-`infra_83_template_presents_pair` / `infra_83_value_pair`.
-Board: **Blocked (IDK)** — needs `infra_82_exists_general` (IDK) and general-W template
-presentation packaging. -/
+`infra_83_template_presents_pair` / `infra_83_value_pair`. -/
 theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
