@@ -6298,5 +6298,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_14_5_point": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

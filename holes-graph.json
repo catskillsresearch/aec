@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T21:31:03Z",
+ "updated": "2026-12-06T21:34:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 56,
  "doneCount": 1185,
  "counts": {
   "open": 56,
   "blocked": 0,
-  "provisional": 110,
+  "provisional": 111,
   "done": 1185,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 56,
   "blocked": 0,
-  "provisional": 73,
+  "provisional": 74,
   "done": 1033,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_4_remaining",
+   "id": "infra_14_5_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -53,8 +53,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 22,
-   "T4": 20,
+   "T3": 21,
+   "T4": 21,
    "T5": 14
   },
   "blocked": {
@@ -12068,22 +12068,65 @@
    "column": 72
   },
   {
+   "id": "infra_14_5_point",
+   "label": "Thm 14.5 point pattern",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_5_point.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 14.5 point pattern",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_14_5_remaining",
    "label": "infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble",
    "section": 14,
    "file": "AEC/Section14/infra_14_5_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§14.5 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §14.5 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_14_4_remaining",
+    "infra_14_5_point"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -12097,7 +12140,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_14_4_remaining",
+    "infra_14_5_point"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -50531,6 +50577,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_5_point",
+   "to": "infra_14_5_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_4_remaining",
+   "to": "infra_14_5_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50697,6 +50753,7 @@
   "infra_14_3_base",
   "infra_14_3_step",
   "infra_14_4_zero",
+  "infra_14_5_point",
   "infra_75_back",
   "infra_75_forth",
   "infra_75_match_schedule",
