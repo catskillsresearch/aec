@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T21:43:45Z\
-**`sorry` tokens in `AEC/`:** 56 · 56 open · 0 blocked · 0 idk · 1185 done + 115 provisional · 1356 nodes.
+**Updated:** 2026-12-06T22:25:35Z\
+**`sorry` tokens in `AEC/`:** 56 · 56 open · 0 blocked · 0 idk · 1185 done + 120 provisional · 1361 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,10 +18,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_12_2_remaining` | open | provisional |
-| `infra_12_3_remaining` | open | provisional |
-| `infra_12_5_remaining` | open | provisional |
-| `infra_12_6_remaining` | open | provisional |
+| `infra_9_1_remaining` | open | provisional |
+| `infra_9_2_remaining` | open | provisional |
+| `infra_9_6_remaining` | open | provisional |
+| `infra_9_7_remaining` | open | provisional |
+| `infra_9_8_remaining` | open | provisional |
 
 ## Open now
 
@@ -77,12 +78,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `AEC/Section8/infra_84_remaining.lean` |  |
 | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `AEC/Section8/infra_85_remaining.lean` |  |
 | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `AEC/Section8/infra_86_remaining.lean` |  |
-| `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble | `AEC/Section9/infra_9_1_remaining.lean` |  |
-| `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble | `AEC/Section9/infra_9_2_remaining.lean` |  |
+| `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
+| `infra_9_2_above` | infra | Cor 9.2 above a threshold | `AEC/Section9/infra_9_2_above.lean` |  |
 | `infra_9_3_succ` | infra | 9.3 successor marked increment | `AEC/Section9/infra_9_3_succ.lean` |  |
-| `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble | `AEC/Section9/infra_9_6_remaining.lean` |  |
-| `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble | `AEC/Section9/infra_9_7_remaining.lean` |  |
-| `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble | `AEC/Section9/infra_9_8_remaining.lean` |  |
+| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
+| `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
+| `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
 
 ## Blocked (IDK)
 
@@ -1389,19 +1390,21 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `corollary_9_2` | goal | Cor 9.2 | `infra_9_2_assemble` |
 | done | `fid_91_free_products` | fid | fid_91_free_products |  |
 | done | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
+| open | `infra_9_1_above` | infra | Prop 9.1 above a threshold |  |
 | provisional | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `infra_9_1_remaining`, `theorem_8_6` |
 | done | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
 | done | `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams |  |
 | done | `infra_9_1_key_estimate` | infra | proposition_9_1: key estimate / bound / isolation step |  |
 | done | `infra_9_1_main_construction` | infra | proposition_9_1: main construction or reduction from English |  |
-| open | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble |  |
+| provisional | `infra_9_1_remaining` | infra | infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble | `infra_9_1_above` |
 | done | `infra_9_1_setup` | infra | proposition_9_1: setup / hypotheses / standing conventions |  |
+| open | `infra_9_2_above` | infra | Cor 9.2 above a threshold |  |
 | provisional | `infra_9_2_assemble` | infra | corollary_9_2 assemble | `infra_9_2_remaining`, `proposition_9_1` |
 | done | `infra_9_2_closure` | infra | corollary_9_2: closure / packaging into the stated conclusion |  |
 | done | `infra_9_2_coherence` | infra | corollary_9_2: coherence / arrows / diagrams |  |
 | done | `infra_9_2_key_estimate` | infra | corollary_9_2: key estimate / bound / isolation step |  |
 | done | `infra_9_2_main_construction` | infra | corollary_9_2: main construction or reduction from English |  |
-| open | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble |  |
+| provisional | `infra_9_2_remaining` | infra | infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble | `infra_9_2_above` |
 | done | `infra_9_2_setup` | infra | corollary_9_2: setup / hypotheses / standing conventions |  |
 | provisional | `infra_9_3_assemble` | infra | theorem_9_3 assemble | `corollary_9_2`, `infra_9_3_remaining` |
 | done | `infra_9_3_closure` | infra | theorem_9_3: closure / packaging into the stated conclusion |  |
@@ -1412,26 +1415,29 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | open | `infra_9_3_succ` | infra | 9.3 successor marked increment |  |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
+| open | `infra_9_6_above` | infra | Thm 9.6 above a threshold |  |
 | provisional | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_remaining`, `theorem_9_3` |
 | done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
 | done | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
 | done | `infra_9_6_key_estimate` | infra | theorem_9_6: key estimate / bound / isolation step |  |
 | done | `infra_9_6_main_construction` | infra | theorem_9_6: main construction or reduction from English |  |
-| open | `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble |  |
+| provisional | `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble | `infra_9_6_above` |
 | done | `infra_9_6_setup` | infra | theorem_9_6: setup / hypotheses / standing conventions |  |
+| open | `infra_9_7_above` | infra | Lem 9.7 above a threshold |  |
 | provisional | `infra_9_7_assemble` | infra | lemma_9_7 assemble | `infra_9_7_remaining`, `theorem_9_6` |
 | done | `infra_9_7_closure` | infra | lemma_9_7: closure / packaging into the stated conclusion |  |
 | done | `infra_9_7_coherence` | infra | lemma_9_7: coherence / arrows / diagrams |  |
 | done | `infra_9_7_key_estimate` | infra | lemma_9_7: key estimate / bound / isolation step |  |
 | done | `infra_9_7_main_construction` | infra | lemma_9_7: main construction or reduction from English |  |
-| open | `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble |  |
+| provisional | `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble | `infra_9_7_above` |
 | done | `infra_9_7_setup` | infra | lemma_9_7: setup / hypotheses / standing conventions |  |
+| open | `infra_9_8_above` | infra | Thm 9.8 above a threshold |  |
 | provisional | `infra_9_8_assemble` | infra | theorem_9_8 assemble | `infra_9_8_remaining`, `lemma_9_7` |
 | done | `infra_9_8_closure` | infra | theorem_9_8: closure / packaging into the stated conclusion |  |
 | done | `infra_9_8_coherence` | infra | theorem_9_8: coherence / arrows / diagrams |  |
 | done | `infra_9_8_key_estimate` | infra | theorem_9_8: key estimate / bound / isolation step |  |
 | done | `infra_9_8_main_construction` | infra | theorem_9_8: main construction or reduction from English |  |
-| open | `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble |  |
+| provisional | `infra_9_8_remaining` | infra | infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble | `infra_9_8_above` |
 | done | `infra_9_8_setup` | infra | theorem_9_8: setup / hypotheses / standing conventions |  |
 | done | `infra_9_cube_scheme` | infra | CubeScheme API |  |
 | done | `infra_9_projection` | infra | Scheme projection API (Prop 9.1 hypotheses) |  |

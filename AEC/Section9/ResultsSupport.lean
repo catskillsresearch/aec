@@ -20,6 +20,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- The eligible levels at and above a threshold form a tail. -/
+theorem Tail.of_threshold {S : Set Cardinal.{u}}
+    (hS : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ S) (θ : Cardinal.{u}) :
+    Tail S {μ | μ ∈ S ∧ θ ≤ μ} := by
+  refine ⟨fun _ h => h.1, ?_⟩
+  intro κ
+  obtain ⟨μ, hle, hmem⟩ := hS (κ ⊔ θ)
+  exact ⟨μ, le_sup_left.trans hle, hmem, le_sup_right.trans hle⟩
+
 /-! English proof-step infra for `proposition_9_1` -/
 /-- English proof step for `proposition_9_1`: setup / hypotheses / standing conventions. -/
 theorem infra_9_1_setup : True := trivial

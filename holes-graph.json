@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T21:43:45Z",
+ "updated": "2026-12-06T22:25:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 56,
  "doneCount": 1185,
  "counts": {
   "open": 56,
   "blocked": 0,
-  "provisional": 115,
+  "provisional": 120,
   "done": 1185,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 56,
   "blocked": 0,
-  "provisional": 78,
+  "provisional": 83,
   "done": 1033,
   "idk": 0
  },
@@ -44,22 +44,27 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_12_2_remaining",
+   "id": "infra_9_1_remaining",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_12_3_remaining",
+   "id": "infra_9_2_remaining",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_12_5_remaining",
+   "id": "infra_9_6_remaining",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_12_6_remaining",
+   "id": "infra_9_7_remaining",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_9_8_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -68,9 +73,9 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 17,
-   "T4": 24,
-   "T5": 15
+   "T3": 12,
+   "T4": 27,
+   "T5": 17
   },
   "blocked": {
    "T1": 0,
@@ -36378,6 +36383,46 @@
    "idk": false
   },
   {
+   "id": "infra_9_1_above",
+   "label": "Prop 9.1 above a threshold",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_1_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Projection is a bijection on bounded retained types and preserves free lifts and free products.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 9.1 above a threshold",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 74,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Projection is a bijection on bounded retained types and preserves free lifts and free products.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_9_1_assemble",
    "label": "proposition_9_1 assemble",
    "section": 9,
@@ -36570,18 +36615,20 @@
    "label": "infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_1_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§9.1 comparison projection Galois transfer assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.1 comparison projection Galois transfer assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_1_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -36595,7 +36642,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_9_1_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -36638,6 +36687,46 @@
     "tierName": "medium"
    },
    "column": 14
+  },
+  {
+   "id": "infra_9_2_above",
+   "label": "Cor 9.2 above a threshold",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_2_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "An arrow out of a projection lifts to an arrow of the original scheme.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Cor 9.2 above a threshold",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "An arrow out of a projection lifts to an arrow of the original scheme.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_9_2_assemble",
@@ -36831,18 +36920,20 @@
    "label": "infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§9.2 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.2 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_2_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -36856,7 +36947,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_9_2_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -37249,6 +37342,46 @@
    }
   },
   {
+   "id": "infra_9_6_above",
+   "label": "Thm 9.6 above a threshold",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_6_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A boundary map between two cubes completes to arrows into a common object.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 9.6 above a threshold",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 80,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "A boundary map between two cubes completes to arrows into a common object.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_9_6_assemble",
    "label": "theorem_9_6 assemble",
    "section": 9,
@@ -37441,18 +37574,20 @@
    "label": "infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_6_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§9.6 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.6 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_6_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -37466,7 +37601,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_9_6_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -37509,6 +37646,46 @@
     "tierName": "medium"
    },
    "column": 20
+  },
+  {
+   "id": "infra_9_7_above",
+   "label": "Lem 9.7 above a threshold",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_7_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A bounded boundary list fixed by automorphisms fixes the diagram of a bounded tuple.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 9.7 above a threshold",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A bounded boundary list fixed by automorphisms fixes the diagram of a bounded tuple.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_9_7_assemble",
@@ -37702,18 +37879,20 @@
    "label": "infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_7_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§9.7 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.7 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_7_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -37727,7 +37906,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_9_7_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -37770,6 +37951,46 @@
     "tierName": "medium"
    },
    "column": 22
+  },
+  {
+   "id": "infra_9_8_above",
+   "label": "Thm 9.8 above a threshold",
+   "section": 9,
+   "file": "AEC/Section9/infra_9_8_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A boundary isomorphism of two cubes extends to an isomorphism of the cubes.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 9.8 above a threshold",
+   "sectionTitle": "Section 9",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 82,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "A boundary isomorphism of two cubes extends to an isomorphism of the cubes.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_9_8_assemble",
@@ -37963,18 +38184,20 @@
    "label": "infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble",
    "section": 9,
    "file": "AEC/Section9/infra_9_8_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§9.8 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §9.8 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble",
    "sectionTitle": "Section 9",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_9_8_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -37988,7 +38211,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_9_8_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -50798,6 +51023,31 @@
    "kind": "hard"
   },
   {
+   "from": "infra_9_1_above",
+   "to": "infra_9_1_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_2_above",
+   "to": "infra_9_2_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_6_above",
+   "to": "infra_9_6_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_7_above",
+   "to": "infra_9_7_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_8_above",
+   "to": "infra_9_8_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50978,7 +51228,12 @@
   "infra_82_mixed_reflect_general",
   "infra_82_orbit_same_level_general",
   "infra_83_evaluate_on_H_general",
-  "infra_9_3_succ"
+  "infra_9_1_above",
+  "infra_9_2_above",
+  "infra_9_3_succ",
+  "infra_9_6_above",
+  "infra_9_7_above",
+  "infra_9_8_above"
  ],
  "columnCount": 1
 }

@@ -1,11 +1,11 @@
 module
 
-public import AEC.Section9.ResultsSupport
+public import AEC.Section9.infra_9_7_above
 
 /-!
 # Hole tip `infra_9_7_remaining`
 
-Single open tip: this module ends with the hole theorem.
+Lemma 9.7 on the tail of eligible levels above its threshold.
 -/
 
 @[expose] public section
@@ -19,7 +19,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_9_7_assemble`: tip-only `sorry` upstream of assemble. -/
 theorem infra_9_7_remaining (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
@@ -33,7 +32,12 @@ theorem infra_9_7_remaining (K : AbstractElementaryClass.{u}) (n : ℕ) (C : Cub
               C.W.DiagramEq (X := J) (Y := J)
                 (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (t k).2))
                 (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (h.onFace (t k).1.2 (t k).2))) := by
-  sorry
+  obtain ⟨θ, hθ⟩ := infra_9_7_above K n C hC
+  let T : Set Cardinal.{u} := {μ | μ ∈ C.W.eligible ∧ θ ≤ μ}
+  have hT : Tail C.W.eligible T := Tail.of_threshold C.W.eligible_unbounded θ
+  refine ⟨T, hT, ?_⟩
+  intro μ hμ J α z σ hα hσinf hσμ
+  exact hθ μ hμ.1 hμ.2 J z σ hα hσinf hσμ
 
 end
 end AEC

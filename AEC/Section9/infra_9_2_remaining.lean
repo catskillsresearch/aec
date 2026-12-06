@@ -1,11 +1,11 @@
 module
 
-public import AEC.Section9.ResultsSupport
+public import AEC.Section9.infra_9_2_above
 
 /-!
 # Hole tip `infra_9_2_remaining`
 
-Single open tip: this module ends with the hole theorem.
+Corollary 9.2 on the tail of eligible levels above its threshold.
 -/
 
 @[expose] public section
@@ -19,7 +19,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_9_2_assemble`: tip-only `sorry` upstream of assemble. -/
 theorem infra_9_2_remaining {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
@@ -35,7 +34,12 @@ theorem infra_9_2_remaining {K : AbstractElementaryClass.{u}} {S S' : SystemShap
           (h : SystemArrow K S' (D.asSystem _ Z) (D.asSystem _ (P.obj Xs))),
           D.permitted (X := Z) (Y := P.obj Xs) h ∧
           ∀ v, (h.onVertex v).comp (f.onVertex v) = (P.arr X Xs g hg).onVertex v := by
-  sorry
+  obtain ⟨θ, hθ⟩ := infra_9_2_above C D hC hD P hP
+  let T : Set Cardinal.{u} := {μ | μ ∈ C.eligible ∧ θ ≤ μ}
+  have hT : Tail C.eligible T := Tail.of_threshold C.eligible_unbounded θ
+  refine ⟨T, hT, ?_⟩
+  intro μ hμ X Z f hf
+  exact hθ μ hμ.1 hμ.2 X Z f hf
 
 end
 end AEC

@@ -6358,5 +6358,65 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_9_1_above": {
+  "score": 74,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Projection is a bijection on bounded retained types and preserves free lifts and free products.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_9_2_above": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "An arrow out of a projection lifts to an arrow of the original scheme.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_9_6_above": {
+  "score": 80,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "A boundary map between two cubes completes to arrows into a common object.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_9_7_above": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A bounded boundary list fixed by automorphisms fixes the diagram of a bounded tuple.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_9_8_above": {
+  "score": 82,
+  "tier": "T5",
+  "tierName": "major",
+  "reason": "A boundary isomorphism of two cubes extends to an isomorphism of the cubes.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }
