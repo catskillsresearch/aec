@@ -1,13 +1,20 @@
 module
 
-public import AEC.Section5.EmptiedScheme
-public import AEC.Section11.GeometricSystem
-public import AEC.Section11.LargestActiveLabel
-public import AEC.Section11.JointFreshness
-public import AEC.Section11.Repiece
-public import AEC.Section11.PointedSystem
-public import AEC.Section5.Results
-public import AEC.Section6.Results
+public import AEC.Section11.ResultsSupport
+public import AEC.Section11.infra_11_10_remaining
+public import AEC.Section11.infra_11_11_remaining
+public import AEC.Section11.infra_11_12_remaining
+public import AEC.Section11.infra_11_13_remaining
+public import AEC.Section11.infra_11_6_remaining
+public import AEC.Section11.infra_11_7_remaining
+public import AEC.Section11.infra_11_9_remaining
+
+/-!
+# Parent module (assemble + paper goals)
+
+Hole tips are in separate `infra_*.lean` modules. Shared defs/setup live in
+`ResultsSupport.lean`.
+-/
 
 @[expose] public section
 
@@ -32,7 +39,6 @@ theorem lemma_11_2 {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     (∀ s t, s ∈ L → t ∈ L → s ∪ t ∈ L) ∧
     (∀ t : Finset (Fin n), ∃ u, IsLargestActive L t u) :=
   ⟨⟨∅, hL.empty_mem, rfl⟩, fun s t hs ht => hL.union_mem hs ht, hL.exists_largest⟩
-
 /-- **Lemma 11.4** (Replacement and extension of relative bases). Any choice of bases of the
 active pieces over the relative spans is a witnessing partition, and an arrow extends a
 witnessing partition of its domain to one of its codomain. -/
@@ -79,7 +85,6 @@ theorem lemma_11_4 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset 
   obtain ⟨r, hrt, v, hv, rfl⟩ := hw
   refine ⟨r, hrt, f.onVertex r v, inP_image r ⟨v, hv, rfl⟩, ?_⟩
   exact (DFunLike.congr_fun (f.comm (le_of_lt hrt)) v).symm
-
 /-- **Lemma 11.5** (Structural properties and the last-axis description). Geometric arrows
 compose, and restriction to a subset of the axes preserves systems and arrows. -/
 theorem lemma_11_5 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset (Fin n))}
@@ -124,61 +129,6 @@ theorem lemma_11_5 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset 
           simpa [himg] using hS
         exact (f.indep_image t S).mpr ((g.indep_image t _).mpr hZ)
   }, fun _ => rfl⟩
-
-/-- A scheme object read as a geometric system, vertex by vertex. -/
-structure SchemeFace {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
-    {n : ℕ} {L : Set (Finset (Fin n))} (G : GeometricSystem K n L) where
-  vertex : S.Vertex ≃ Finset (Fin n)
-  carrier : ∀ v, ((W.asSystem hμ X).obj v).carrier ≃ (G.vertex (vertex v)).carrier
-
-/-- The scheme occurrence of a geometric coordinate. -/
-def SchemeFace.toOccurrence {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ}
-    {n : ℕ} {L : Set (Finset (Fin n))} {G : GeometricSystem K n L}
-    (F : SchemeFace W hμ X G) (c : Coordinate G) :
-    Occurrence K S (W.asSystem hμ X) :=
-  ⟨F.vertex.symm c.label,
-    (F.carrier (F.vertex.symm c.label)).symm
-      (castCarrier (F.vertex.apply_symm_apply c.label).symm c.val)⟩
-
-/-- The scheme arrow and the geometric arrow are the same map of vertices. -/
-def SchemeFacesAgree {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {X : W.Object μ hμ} {Y : W.Object ν hν} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Gx Gy : GeometricSystem K n L} (f : GeometricArrow K Gx Gy)
-    (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
-    (Fx : SchemeFace W hμ X Gx) (Fy : SchemeFace W hν Y Gy) : Prop :=
-  ∀ v, ∃ h : Fx.vertex v = Fy.vertex v, ∀ x,
-    Fy.carrier v (sf.onVertex v x) =
-      castCarrier h (f.onVertex (Fx.vertex v) (Fx.carrier v x))
-
-
-/-! English proof-step infra for `proposition_11_6` -/
-/-- English proof step for `proposition_11_6`: setup / hypotheses / standing conventions. -/
-theorem infra_11_6_setup : True := trivial
-
-/-- English proof step for `proposition_11_6`: main construction or reduction from English. -/
-theorem infra_11_6_main_construction : True := trivial
-
-/-- English proof step for `proposition_11_6`: key estimate / bound / isolation step. -/
-theorem infra_11_6_key_estimate : True := trivial
-
-/-- English proof step for `proposition_11_6`: coherence / arrows / diagrams. -/
-theorem infra_11_6_coherence : True := trivial
-
-/-- English proof step for `proposition_11_6`: closure / packaging into the stated conclusion. -/
-theorem infra_11_6_closure : True := trivial
-
-/-- Remaining hole extracted from `infra_11_6_assemble`: tip-only `sorry` upstream of assemble. -/
-theorem infra_11_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ →
-      ∃ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ ∧
-        ∀ s (hs : s ∈ L), #(X.piece s hs) = μ := by
-  sorry
-
 theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
@@ -191,7 +141,6 @@ theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_11_6_coherence
   have := infra_11_6_closure
   exact infra_11_6_remaining K D hD hL
-
 /-- **Proposition 11.6** (Tiled presentations). For an admissible shape `L` and `μ` sufficiently
 large for the pointed pregeometry and the no-proper-pair conclusion, the order template gives a
 presentation in `G_L`: a geometric system of level `μ` in which every active piece has size `μ`.
@@ -209,46 +158,6 @@ theorem proposition_11_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       ∃ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ ∧
         ∀ s (hs : s ∈ L), #(X.piece s hs) = μ :=
   infra_11_6_assemble K D hD hL
-
-
-
-/-! English proof-step infra for `proposition_11_7` -/
-/-- English proof step for `proposition_11_7`: setup / hypotheses / standing conventions. -/
-theorem infra_11_7_setup : True := trivial
-
-/-- English proof step for `proposition_11_7`: main construction or reduction from English. -/
-theorem infra_11_7_main_construction : True := trivial
-
-/-- English proof step for `proposition_11_7`: key estimate / bound / isolation step. -/
-theorem infra_11_7_key_estimate : True := trivial
-
-/-- English proof step for `proposition_11_7`: coherence / arrows / diagrams. -/
-theorem infra_11_7_coherence : True := trivial
-
-/-- English proof step for `proposition_11_7`: closure / packaging into the stated conclusion. -/
-theorem infra_11_7_closure : True := trivial
-
-/-- Remaining hole extracted from `infra_11_7_assemble`: tip-only `sorry` upstream of assemble. -/
-theorem infra_11_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L)
-    (S : SystemShape.{u}) (V : S.Vertex ≃ Finset (Fin n)) (E T : Set Cardinal.{u})
-    (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
-    ∃ W : WorkingScheme K S, IsWorkingPackage W ∧ EligibleSubclass T W.eligible ∧
-      (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
-      (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
-        ∃ (G : GeometricSystem K n L) (PG : G.IsPointed D) (F : SchemeFace W hμ X G),
-          G.UniformAt μ ∧ F.vertex = V) ∧
-      (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L), G.IsPointed D → G.UniformAt μ →
-        ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) ∧
-      (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
-        (GX GY : GeometricSystem K n L) (PX : GX.IsPointed D) (PY : GY.IsPointed D)
-        (FX : SchemeFace W hμ X GX) (FY : SchemeFace W hν Y GY)
-        (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
-        W.permitted (X := X) (Y := Y) sf ↔
-          ∃ f : GeometricArrow K GX GY, f.IsPointed PX PY ∧ SchemeFacesAgree f sf FX FY) := by
-  sorry
-
 theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
@@ -273,7 +182,6 @@ theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_11_7_coherence
   have := infra_11_7_closure
   exact infra_11_7_remaining K D hD hL S V E T hT hcat
-
 /-- **Proposition 11.7** (Conditional working package). Fix an admissible shape `L`. If `G_L` is
 categorical at every level of an unbounded class of eligible levels, then on an unbounded further
 class it satisfies the full working package of Definition 5.2, with its actual system
@@ -305,54 +213,6 @@ theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         W.permitted (X := X) (Y := Y) sf ↔
           ∃ f : GeometricArrow K GX GY, f.IsPointed PX PY ∧ SchemeFacesAgree f sf FX FY) :=
   infra_11_7_assemble K D hD hL S V E T hT hcat
-
-
-
-/-! English proof-step infra for `theorem_11_9` -/
-/-- English proof step for `theorem_11_9`: setup / hypotheses / standing conventions. -/
-theorem infra_11_9_setup : True := trivial
-
-/-- English proof step for `theorem_11_9`: main construction or reduction from English. -/
-theorem infra_11_9_main_construction : True := trivial
-
-/-- English proof step for `theorem_11_9`: key estimate / bound / isolation step. -/
-theorem infra_11_9_key_estimate : True := trivial
-
-/-- English proof step for `theorem_11_9`: coherence / arrows / diagrams. -/
-theorem infra_11_9_coherence : True := trivial
-
-/-- English proof step for `theorem_11_9`: closure / packaging into the stated conclusion. -/
-theorem infra_11_9_closure : True := trivial
-
-/-- Remaining hole extracted from `infra_11_9_assemble`: tip-only `sorry` upstream of assemble. -/
-theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ ∀ μ ∈ T,
-      (∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier),
-          (∀ a, e0 (PX.copy ∅ a) = PY.copy ∅ a) →
-          ∀ (e : ∀ s (hs : s ∈ L), s ≠ ∅ → X.piece s hs ≃ Y.piece s hs),
-            ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧
-              (∀ t, Function.Bijective (f.onVertex t)) ∧
-              (∀ x, f.onVertex ∅ x = e0 x) ∧
-              ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),
-                f.onVertex s x.1 = (e s hs hs0 x).1) ∧
-      (∀ (X Y Z : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
-          (PZ : Z.IsPointed D), X.UniformAt μ → Y.UniformAt μ → Z.UniformAt μ →
-        ∀ (fY : GeometricArrow K X Y) (fZ : GeometricArrow K X Z),
-          fY.IsPointed PX PY → fZ.IsPointed PX PZ →
-          ∀ (CY : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
-            (CZ : ∀ s, s ∈ L → Set (Z.vertex s).carrier),
-            IsPieceExtension fY CY → IsPieceExtension fZ CZ →
-            ∀ (e : ∀ s (hs : s ∈ L), CY s hs ≃ CZ s hs),
-              ∃ g : GeometricArrow K Y Z, g.IsPointed PY PZ ∧
-                (∀ t, Function.Bijective (g.onVertex t)) ∧
-                (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
-                ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) := by
-  sorry
-
 theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
@@ -385,7 +245,6 @@ theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_11_9_coherence
   have := infra_11_9_closure
   exact infra_11_9_remaining K D hD hL
-
 /-- **Theorem 11.9** (Classification with prescribed basis maps). For each finite admissible
 shape `L`, at all sufficiently closed uniform levels `μ`: (1) for `X, Y ∈ G_L`, an isomorphism
 `e_∅ : X_∅ ≃ Y_∅` and arbitrary bijections between the nonroot pieces extend to a system
@@ -424,43 +283,6 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
                 ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) :=
   infra_11_9_assemble K D hD hL
-
-
-
-/-! English proof-step infra for `claim_11_10` -/
-/-- English proof step for `claim_11_10`: setup / hypotheses / standing conventions. -/
-theorem infra_11_10_setup : True := trivial
-
-/-- English proof step for `claim_11_10`: main construction or reduction from English. -/
-theorem infra_11_10_main_construction : True := trivial
-
-/-- English proof step for `claim_11_10`: key estimate / bound / isolation step. -/
-theorem infra_11_10_key_estimate : True := trivial
-
-/-- English proof step for `claim_11_10`: coherence / arrows / diagrams. -/
-theorem infra_11_10_coherence : True := trivial
-
-/-- English proof step for `claim_11_10`: closure / packaging into the stated conclusion. -/
-theorem infra_11_10_closure : True := trivial
-
-/-- Remaining hole extracted from `infra_11_10_assemble`: tip-only `sorry` upstream of assemble. -/
-theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y0 Y1 : GeometricSystem K n L) (PX : X.IsPointed D) (P0 : Y0.IsPointed D)
-        (P1 : Y1.IsPointed D),
-        X.UniformAt μ → Y0.UniformAt μ → Y1.UniformAt μ →
-        ∀ (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1),
-          f0.IsPointed PX P0 → f1.IsPointed PX P1 →
-          ∀ (k : ℕ) (labs : Fin k → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-            (b0 : ∀ i, (Y0.vertex (labs i)).carrier)
-            (b1 : ∀ i, (Y1.vertex (labs i)).carrier),
-            JointlyFreshIndexed f0 labs hlabs b0 →
-            JointlyFreshIndexed f1 labs hlabs b1 →
-            SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1 := by
-  sorry
-
 theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) :
@@ -482,7 +304,6 @@ theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have := infra_11_10_coherence
   have := infra_11_10_closure
   exact infra_11_10_remaining K D hD hL
-
 /-- **Claim 11.10** (Uniqueness of finite fresh types). For a fixed base `X` and a finite ordered
 list of active labels, all jointly fresh tuples with those labels have the same type over `X`.
 
@@ -507,128 +328,6 @@ theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
             JointlyFreshIndexed f1 labs hlabs b1 →
             SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1 :=
   infra_11_10_assemble K D hD hL
-
-
-
-/-! English proof-step infra for `claim_11_11` -/
-/-- English proof step for `claim_11_11`: setup / hypotheses / standing conventions. -/
-theorem infra_11_11_setup : True := trivial
-
-/-- English proof step for `claim_11_11`: main construction or reduction from English. -/
-theorem infra_11_11_main_construction : True := trivial
-
-/-- English proof step for `claim_11_11`: key estimate / bound / isolation step. -/
-theorem infra_11_11_key_estimate : True := trivial
-
-/-- English proof step for `claim_11_11`: coherence / arrows / diagrams. -/
-theorem infra_11_11_coherence : True := trivial
-
-/-- English proof step for `claim_11_11`: closure / packaging into the stated conclusion. -/
-theorem infra_11_11_closure : True := trivial
-
-/-- Remaining hole extracted from `infra_11_11_assemble`: tip-only `sorry` upstream of assemble. -/
-theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
-    {L : Set (Finset (Fin n))} :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      (∀ μ (hμ : μ ∈ T) (X V : W.Object μ (Tail.mem hT hμ))
-        (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ V))
-        (hf : W.permitted (X := X) (Y := V) f)
-        (p : TupleOver K S W (Tail.mem hT hμ) X)
-        (q : TupleOver K S W (Tail.mem hT hμ) V)
-        (e : p.idx ≃ q.idx) (ep : p.idx ≃ PUnit.{u+1})
-        (s : Finset (Fin n)) (hs : s ∈ L)
-        (GX GV GP GQ : GeometricSystem K n L)
-        (geoXV : GeometricArrow K GX GV) (geoXP : GeometricArrow K GX GP)
-        (geoVQ : GeometricArrow K GV GQ)
-        (FX : SchemeFace W (Tail.mem hT hμ) X GX)
-        (FV : SchemeFace W (Tail.mem hT hμ) V GV)
-        (FP : SchemeFace W p.hν p.host GP)
-        (FQ : SchemeFace W q.hν q.host GQ),
-        GX.level = μ → GV.level = μ → GP.level = p.ν → GQ.level = q.ν →
-        IsFreeLift p q f hf e →
-        SchemeFacesAgree geoXV f FX FV →
-        SchemeFacesAgree geoXP p.incl FX FP →
-        SchemeFacesAgree geoVQ q.incl FV FQ →
-        (∃ hvt : FP.vertex ((p.val (ep.symm PUnit.unit)).1) = s,
-          JointlyFreshIndexed geoXP (fun _ : PUnit.{u+1} => s) (fun _ => hs)
-            (fun _ => castCarrier hvt
-              (FP.carrier ((p.val (ep.symm PUnit.unit)).1)
-                ((p.val (ep.symm PUnit.unit)).2)))) →
-        ∃ hvt : FQ.vertex ((q.val (e (ep.symm PUnit.unit))).1) = s,
-          JointlyFreshIndexed geoVQ (fun _ : PUnit.{u+1} => s) (fun _ => hs)
-            (fun _ => castCarrier hvt
-              (FQ.carrier ((q.val (e (ep.symm PUnit.unit))).1)
-                ((q.val (e (ep.symm PUnit.unit))).2)))) ∧
-      (∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
-        (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hsf : W.permitted (X := X) (Y := Y) sf)
-        (GX GY : GeometricSystem K n L) (geo : GeometricArrow K GX GY)
-        (FX : SchemeFace W (Tail.mem hT hμ) X GX)
-        (FY : SchemeFace W (Tail.mem hT hμ) Y GY)
-        (k : ℕ) (labs : Fin k → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-        (b : ∀ i, (GY.vertex (labs i)).carrier),
-        GX.level = μ → GY.level = μ →
-        SchemeFacesAgree geo sf FX FY →
-        JointlyFreshIndexed geo labs hlabs b →
-        ∃ p : Fin k → TupleOver K S W (Tail.mem hT hμ) X,
-          (∀ i, ∃ (e : (p i).idx ≃ PUnit.{u+1}) (GP : GeometricSystem K n L)
-              (FP : SchemeFace W (p i).hν (p i).host GP)
-              (geoP : GeometricArrow K GX GP),
-              GP.level = (p i).ν ∧
-              SchemeFacesAgree geoP (p i).incl FX FP ∧
-              ∃ hvt : FP.vertex ((p i).val (e.symm PUnit.unit)).1 = labs i,
-                JointlyFreshIndexed geoP (fun _ : PUnit.{u+1} => labs i) (fun _ => hlabs i)
-                  (fun _ => castCarrier hvt
-                    (FP.carrier ((p i).val (e.symm PUnit.unit)).1
-                      ((p i).val (e.symm PUnit.unit)).2))) ∧
-          ∃ joint : TupleOver K S W (Tail.mem hT hμ) X,
-            ∃ e : ULift.{u} (Fin k) ≃ joint.idx,
-              IsFiniteProduct k p joint ∧
-              SameGaloisType
-                (asTuple sf hsf (fun i : ULift.{u} (Fin k) =>
-                  FY.toOccurrence (⟨labs i.down, hlabs i.down, b i.down⟩ : Coordinate GY)))
-                joint e (Equiv.refl joint.idx) ∧
-              ∀ i : Fin k, ∃ e' : (p i).idx ≃ PUnit.{u+1},
-                SameGaloisType (p i)
-                  (asTuple sf hsf (fun _ : PUnit.{u+1} =>
-                    FY.toOccurrence (⟨labs i, hlabs i, b i⟩ : Coordinate GY)))
-                  e' (Equiv.refl _)) ∧
-      (∀ μ (hμ : μ ∈ T) (X Y0 Y1 : W.Object μ (Tail.mem hT hμ)) {ι : Type u}
-        (sf0 : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y0))
-        (hf0 : W.permitted (X := X) (Y := Y0) sf0)
-        (sf1 : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y1))
-        (hf1 : W.permitted (X := X) (Y := Y1) sf1)
-        (GX GY0 GY1 : GeometricSystem K n L)
-        (g0 : GeometricArrow K GX GY0) (g1 : GeometricArrow K GX GY1)
-        (FX : SchemeFace W (Tail.mem hT hμ) X GX)
-        (FY0 : SchemeFace W (Tail.mem hT hμ) Y0 GY0)
-        (FY1 : SchemeFace W (Tail.mem hT hμ) Y1 GY1)
-        (labs : ι → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-        (b0 : ∀ i, (GY0.vertex (labs i)).carrier)
-        (b1 : ∀ i, (GY1.vertex (labs i)).carrier),
-        #ι < μ → GX.level = μ → GY0.level = μ → GY1.level = μ →
-        SchemeFacesAgree g0 sf0 FX FY0 →
-        SchemeFacesAgree g1 sf1 FX FY1 →
-        JointlyFreshIndexed g0 labs hlabs b0 →
-        JointlyFreshIndexed g1 labs hlabs b1 →
-        SameGaloisType
-          (asTuple sf0 hf0 (fun i =>
-            FY0.toOccurrence (⟨labs i, hlabs i, b0 i⟩ : Coordinate GY0)))
-          (asTuple sf1 hf1 (fun i =>
-            FY1.toOccurrence (⟨labs i, hlabs i, b1 i⟩ : Coordinate GY1)))
-          (Equiv.refl ι) (Equiv.refl ι) ∧
-        ∃ (Z : W.Object μ (Tail.mem hT hμ))
-          (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Z))
-          (hincl : W.permitted (X := X) (Y := Z) incl)
-          (c : ι → Occurrence K S (W.asSystem _ Z)),
-          AllDominated incl hincl ι c ∧
-          SameGaloisType
-            (asTuple sf0 hf0 (fun i =>
-              FY0.toOccurrence (⟨labs i, hlabs i, b0 i⟩ : Coordinate GY0)))
-            (asTuple incl hincl c) (Equiv.refl ι) (Equiv.refl ι)) := by
-  sorry
-
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
     {L : Set (Finset (Fin n))} :
@@ -735,7 +434,6 @@ theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.
   have := infra_11_11_coherence
   have := infra_11_11_closure
   exact infra_11_11_remaining K S W hpack
-
 /-- **Claim 11.11** (Free lifts preserve freshness). The free lift of the fresh singleton type
 at an active label, along an arrow `X → V`, is fresh over `V`. A finite jointly fresh tuple
 has the product of those singleton types. A bounded jointly fresh list has one type, fixed by
@@ -841,69 +539,6 @@ theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
               FY0.toOccurrence (⟨labs i, hlabs i, b0 i⟩ : Coordinate GY0)))
             (asTuple incl hincl c) (Equiv.refl ι) (Equiv.refl ι)) :=
   infra_11_11_assemble K S W hpack
-
-
-/-- A pointed subextension `X → U → Y` of a pointed arrow `f : X → Y`: `U` is pointed, both
-arrows are pointed, `U → Y` reflects pieces, the composite is `f`, and `extra` is a
-complementary partition of `X → U`. -/
-def IsPointedSubextension {K : AbstractElementaryClass.{u}} (D : MinimalData K) {n : ℕ}
-    {L : Set (Finset (Fin n))} {X Y U : GeometricSystem K n L}
-    (PX : X.IsPointed D) (PY : Y.IsPointed D) (f : GeometricArrow K X Y)
-    (g : GeometricArrow K X U) (h : GeometricArrow K U Y)
-    (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier) : Prop :=
-  ∃ PU : U.IsPointed D, g.IsPointed PX PU ∧ h.IsPointed PU PY ∧ h.ReflectsPieces ∧
-    FactorsThrough f g h ∧ IsPieceExtension g extra
-
-
-/-! English proof-step infra for `claim_11_12` -/
-/-- English proof step for `claim_11_12`: setup / hypotheses / standing conventions. -/
-theorem infra_11_12_setup : True := trivial
-
-/-- English proof step for `claim_11_12`: main construction or reduction from English. -/
-theorem infra_11_12_main_construction : True := trivial
-
-/-- English proof step for `claim_11_12`: key estimate / bound / isolation step. -/
-theorem infra_11_12_key_estimate : True := trivial
-
-/-- English proof step for `claim_11_12`: coherence / arrows / diagrams. -/
-theorem infra_11_12_coherence : True := trivial
-
-/-- English proof step for `claim_11_12`: closure / packaging into the stated conclusion. -/
-theorem infra_11_12_closure : True := trivial
-
-/-- Remaining hole extracted from `infra_11_12_assemble`: tip-only `sorry` upstream of assemble. -/
-theorem infra_11_12_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ f : GeometricArrow K X Y, f.IsPointed PX PY →
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < aleph0 →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ ∀ s hs, #(↥(extra s hs)) < aleph0) ∧
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < μ →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0) ∧
-          (∀ (C : ∀ s, s ∈ L → Set (Y.vertex s).carrier), IsPieceExtension f C →
-            ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-              #ι < μ →
-              ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-                (h : GeometricArrow K U Y)
-                (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-                U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-                CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 ∧
-                ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs) := by
-  sorry
-
 theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) :
@@ -940,7 +575,6 @@ theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have := infra_11_12_coherence
   have := infra_11_12_closure
   exact infra_11_12_remaining K D hD hL
-
 /-- **Claim 11.12** (Bounded rank cost and chosen coordinates). Let `X → Y` be an arrow. A finite
 tuple `d` of `Y` is contained in a subextension `X → U → Y` whose complementary pieces are finite;
 for a bounded `d` their total size is at most `max(|d|, ℵ₀)`; if a complementary partition of
@@ -982,54 +616,6 @@ theorem claim_11_12 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 ∧
                 ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs) :=
   infra_11_12_assemble K D hD hL
-
-
-
-/-! English proof-step infra for `claim_11_13` -/
-/-- English proof step for `claim_11_13`: setup / hypotheses / standing conventions. -/
-theorem infra_11_13_setup : True := trivial
-
-/-- English proof step for `claim_11_13`: main construction or reduction from English. -/
-theorem infra_11_13_main_construction : True := trivial
-
-/-- English proof step for `claim_11_13`: key estimate / bound / isolation step. -/
-theorem infra_11_13_key_estimate : True := trivial
-
-/-- English proof step for `claim_11_13`: coherence / arrows / diagrams. -/
-theorem infra_11_13_coherence : True := trivial
-
-/-- English proof step for `claim_11_13`: closure / packaging into the stated conclusion. -/
-theorem infra_11_13_closure : True := trivial
-
-/-- Remaining hole extracted from `infra_11_13_assemble`: tip-only `sorry` upstream of assemble. -/
-theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      ∀ μ (hμ : μ ∈ T), GLCategoricalAt D n L μ →
-      ∀ (Xg Ug : GeometricSystem K n L) (PX : Xg.IsPointed D) (PU : Ug.IsPointed D)
-        (f : GeometricArrow K Xg Ug), f.IsPointed PX PU →
-        ∀ {ι : Type u} (label : ι → Finset (Fin n)) (active : ∀ i, label i ∈ L)
-        (b : ∀ i, (Ug.vertex (label i)).carrier),
-        Xg.UniformAt μ → Ug.UniformAt μ → #ι < μ →
-        EnumeratesComplements f label active b →
-        (∀ (Xs Us : W.Object μ (Tail.mem hT hμ))
-          (sf : SystemArrow K S (W.asSystem _ Xs) (W.asSystem _ Us))
-          (hsf : W.permitted (X := Xs) (Y := Us) sf)
-          (FX : SchemeFace W (Tail.mem hT hμ) Xs Xg)
-          (FU : SchemeFace W (Tail.mem hT hμ) Us Ug),
-          SchemeFacesAgree f sf FX FU →
-          AllDominated sf hsf ι (fun i =>
-            FU.toOccurrence (⟨label i, active i, b i⟩ : Coordinate Ug))) ∧
-        ∀ (Yg : GeometricSystem K n L) (PY : Yg.IsPointed D) (g : GeometricArrow K Xg Yg)
-          (c : ∀ i, (Yg.vertex (label i)).carrier),
-          g.IsPointed PX PY → Yg.UniformAt μ →
-          JointlyFreshIndexed g label active c →
-          ∃ h : GeometricArrow K Ug Yg, h.IsPointed PU PY ∧
-            FactorsThrough g f h ∧ ∀ i, h.onVertex (label i) (b i) = c i := by
-  sorry
-
 theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
@@ -1062,7 +648,6 @@ theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have := infra_11_13_coherence
   have := infra_11_13_closure
   exact infra_11_13_remaining K D hD S W hpack hL
-
 /-- **Claim 11.13** (Primeness over bounded complementary pieces). If `X → U` has a bounded list
 `b` enumerating all its complementary pieces, then `U` is all-dominated over `X + b`. It embeds
 over `X` into any extension realizing a prescribed matching of these coordinates.
@@ -1098,7 +683,6 @@ theorem claim_11_13 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
           ∃ h : GeometricArrow K Ug Yg, h.IsPointed PU PY ∧
             FactorsThrough g f h ∧ ∀ i, h.onVertex (label i) (b i) = c i :=
   infra_11_13_assemble K D hD S W hpack hL
-
 
 end
 end AEC

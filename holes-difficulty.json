@@ -5638,5 +5638,41 @@
       "statementTokens": null,
       "unfinishedBlockers": 0
     }
+  },
+  "infra_10_10_inPoint_down": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Rebuild a λ₀-witness inside the domain when a point of the codomain lies in the image.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_10_chain": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Continuous Löwenheim–Skolem chain of cofinality > λ₀ cutting a bad pointed pair down to size λ.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
+  },
+  "infra_10_10_hull": {
+    "features": {
+      "hardDeclaredDeps": 0,
+      "sorryAxInAxioms": true,
+      "statementTokens": null,
+      "unfinishedBlockers": 0
+    },
+    "reason": "Strong pointed submodel of intermediate size containing every point of M.",
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium"
   }
 }

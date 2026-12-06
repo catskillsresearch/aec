@@ -1,0 +1,62 @@
+module
+
+public import AEC.Section10.ResultsSupport
+
+/-!
+# Hole tip `infra_10_8_remaining`
+
+Single open tip: this module ends with the hole theorem.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- Remaining hole extracted from `infra_10_8_assemble`: tip-only `sorry` upstream of assemble. -/
+theorem infra_10_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
+    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
+      ∀ (A : PointedModel K D) (A' : Model K.τ)
+        (gA : Language.Embedding K.τ A.M.carrier A'.carrier) (a : A'.carrier)
+        (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M),
+        K.Mem A' → K.Strong gA → (∀ x, gA x ≠ a) →
+        ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β)
+          (R : (B : PointedModel K D) → (N : Model K.τ) →
+            Language.Embedding K.τ B.M.carrier N.carrier → N.carrier → Prop),
+          R A A' gA a ∧
+          (∀ (B : PointedModel K D) (cB : ι → B.M.carrier) (hB : K.Mem B.M)
+              (hBcard : lam ≤ Model.card B.M),
+              SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
+                (Sum.elim c A.copy) (Sum.elim cB B.copy) →
+              (∃ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
+                K.Mem N ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
+              ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
+                (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (b1 : N1.carrier)
+                (b2 : N2.carrier),
+                K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+                (∀ x, g1 x ≠ b1) → (∀ x, g2 x ≠ b2) → R B N1 g1 b1 → R B N2 g2 b2 →
+                ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
+                  (h2 : Language.Embedding K.τ N2.carrier N.carrier),
+                  K.Mem N ∧ h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
+          (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
+            (h : Language.Embedding K.τ B.M.carrier B'.M.carrier),
+            K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
+            ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
+              R B' N g b → R B N (g.comp h) b) ∧
+          -- (3) named diagram recurs at arbitrarily large closed levels
+          ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
+            (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
+            κ ≤ Model.card B.M ∧
+            SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
+              (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
+  sorry
+
+end
+end AEC
