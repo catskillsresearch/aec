@@ -5683,9 +5683,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Free-lift evaluation: a realization in B is moved into A along the approximation sequence and becomes an equality witness.",
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium"
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_2_base": {
   "features": {
@@ -5767,9 +5767,9 @@
    "unfinishedBlockers": 0
   },
   "reason": "Extensivity, monotonicity, idempotence, and exchange from finite character of the containment test.",
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium"
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard"
  },
  "infra_10_5_forces": {
   "features": {
@@ -6120,9 +6120,9 @@
   }
  },
  "infra_11_11_dominated": {
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "A bounded jointly fresh list is product-independent, so Theorem 7.13 gives its type and an all-dominated hull.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6228,9 +6228,9 @@
   }
  },
  "infra_75_match_schedule": {
-  "score": 54,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Forth and back along countable vertex exhaustions produce one Galois-matched list at each finite stage, closed under one application of each specified arrow.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6300,9 +6300,9 @@
   }
  },
  "infra_14_5_point": {
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6372,9 +6372,9 @@
   }
  },
  "infra_9_2_above": {
-  "score": 54,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "An arrow out of a projection lifts to an arrow of the original scheme.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6432,9 +6432,9 @@
   }
  },
  "infra_11_12_bounded": {
-  "score": 54,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6564,9 +6564,9 @@
   }
  },
  "infra_86_correspond": {
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6576,9 +6576,9 @@
   }
  },
  "infra_82_mixed_preserve_lift": {
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6600,9 +6600,9 @@
   }
  },
  "infra_82_mixed_preserve_compute": {
-  "score": 54,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Those lists compute the transported types.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6612,9 +6612,9 @@
   }
  },
  "infra_82_mixed_preserve_test": {
-  "score": 54,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "The pair isomorphism test applies at the large level.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6624,9 +6624,9 @@
   }
  },
  "infra_82_orbit_same_level_mark": {
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6660,9 +6660,9 @@
   }
  },
  "infra_82_orbit_same_level_image": {
-  "score": 54,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "The approximation calculation and the testing bound show that it transports the whole joint type. The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6708,9 +6708,9 @@
   }
  },
  "infra_82_mixed_reflect_types": {
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6756,9 +6756,9 @@
   }
  },
  "infra_11_13_dominated": {
-  "score": 52,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Thus V = U, proving the domination assertion.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6768,9 +6768,9 @@
   }
  },
  "infra_11_13_embed": {
-  "score": 54,
-  "tier": "T3",
-  "tierName": "medium",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
   "reason": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
   "features": {
    "hardDeclaredDeps": 0,
