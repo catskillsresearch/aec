@@ -5683,7 +5683,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Free-lift evaluation: a realization in B is moved into A along the approximation sequence and becomes an equality witness.",
-  "score": 42,
+  "score": 52,
   "tier": "T3",
   "tierName": "medium"
  },
@@ -5851,7 +5851,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Successive free realizations lie outside the span of P(B), so geometric independence yields the product.",
-  "score": 46,
+  "score": 56,
   "tier": "T3",
   "tierName": "medium"
  },
@@ -5947,7 +5947,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Categoricity identifies every object with its tiled presentation, both directions.",
-  "score": 46,
+  "score": 56,
   "tier": "T3",
   "tierName": "medium"
  },
@@ -6036,9 +6036,9 @@
   }
  },
  "infra_11_10_zero": {
-  "score": 36,
-  "tier": "T2",
-  "tierName": "easy",
+  "score": 46,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Zero-axis case of Claim 11.10: types over a pointed base are the underlying K-types (Proposition 10.7).",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6228,9 +6228,9 @@
   }
  },
  "infra_75_match_schedule": {
-  "score": 34,
-  "tier": "T2",
-  "tierName": "easy",
+  "score": 44,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Forth and back along countable vertex exhaustions produce one Galois-matched list at each finite stage, closed under one application of each specified arrow.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6300,7 +6300,7 @@
   }
  },
  "infra_14_5_point": {
-  "score": 40,
+  "score": 50,
   "tier": "T3",
   "tierName": "medium",
   "reason": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
@@ -6432,7 +6432,7 @@
   }
  },
  "infra_11_12_bounded": {
-  "score": 44,
+  "score": 54,
   "tier": "T3",
   "tierName": "medium",
   "reason": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
@@ -6624,9 +6624,9 @@
   }
  },
  "infra_82_orbit_same_level_mark": {
-  "score": 32,
-  "tier": "T2",
-  "tierName": "easy",
+  "score": 42,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
   "features": {
    "hardDeclaredDeps": 0,
@@ -6648,9 +6648,9 @@
   }
  },
  "infra_82_orbit_same_level_lists": {
-  "score": 30,
-  "tier": "T2",
-  "tierName": "easy",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
   "reason": "Choose bounded approximation lists in the old base computing this joint type and its mark marginal at the needed testing arities, and include the base entries of t. An isomorphism of the two bases matching these lists exists by bounded diagram homogeneity in C.",
   "features": {
    "hardDeclaredDeps": 0,
