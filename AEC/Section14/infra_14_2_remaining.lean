@@ -1,11 +1,12 @@
 module
 
-public import AEC.Section14.ResultsSupport
+public import AEC.Section14.infra_14_2_partitions
+public import AEC.Section14.infra_14_2_subcubes
 
 /-!
 # Hole tip `infra_14_2_remaining`
 
-Single open tip: this module ends with the hole theorem.
+Matched basis partitions, then the subcubes built inside them.
 -/
 
 @[expose] public section
@@ -19,7 +20,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_14_2_assemble`: tip-only `sorry` upstream of assemble. -/
+/-- Lemma 14.2 from matched basis partitions and the subcubes they carry. -/
 theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
@@ -83,7 +84,12 @@ theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
                 freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
                 (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
                 (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
-  sorry
+  obtain ⟨HX, HY, hcard, hspanX, hspanY, hface⟩ :=
+    infra_14_2_partitions K D hD γ κ A X Y PX PY h hpt hassign htop hmax hreach
+  obtain ⟨UX, UY, PUX, PUY, intoX, intoY, hU⟩ :=
+    infra_14_2_subcubes K D hD γ χ κ A X Y PX PY h hpt hassign htop hχ hχκ hmax hreach hsmall
+      HX HY hcard hspanX hspanY hface reqX reqY hreqX hreqY
+  exact ⟨HX, HY, hcard, hspanX, hspanY, hface, UX, UY, PUX, PUY, intoX, intoY, hU⟩
 
 end
 end AEC

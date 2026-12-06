@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T20:17:20Z",
+ "updated": "2026-12-06T21:21:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
+ "sorryCount": 55,
  "doneCount": 1185,
  "counts": {
-  "open": 54,
+  "open": 55,
   "blocked": 0,
-  "provisional": 107,
+  "provisional": 108,
   "done": 1185,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 55,
   "blocked": 0,
-  "provisional": 70,
+  "provisional": 71,
   "done": 1033,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75_match_chain",
+   "id": "infra_14_2_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -53,8 +53,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 24,
-   "T4": 16,
+   "T3": 23,
+   "T4": 18,
    "T5": 14
   },
   "blocked": {
@@ -11069,22 +11069,65 @@
    "column": 66
   },
   {
+   "id": "infra_14_2_partitions",
+   "label": "Lem 14.2 matched basis partitions",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_partitions.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Transport relative bases along the prescribed face isomorphisms and complete them by a relative basis at the active top.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 matched basis partitions",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Transport relative bases along the prescribed face isomorphisms and complete them by a relative basis at the active top.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_14_2_remaining",
    "label": "infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§14.2 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §14.2 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_14_2_partitions",
+    "infra_14_2_subcubes"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -11098,7 +11141,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_14_2_partitions",
+    "infra_14_2_subcubes"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -11141,6 +11187,46 @@
     "tierName": "medium"
    },
    "column": 66
+  },
+  {
+   "id": "infra_14_2_subcubes",
+   "label": "Lem 14.2 subcubes",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_subcubes.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 subcubes",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 74,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_14_3_assemble",
@@ -50283,6 +50369,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_2_partitions",
+   "to": "infra_14_2_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_2_subcubes",
+   "to": "infra_14_2_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50444,6 +50540,8 @@
   "infra_11_7_objects",
   "infra_11_9_amalgam",
   "infra_11_9_extend",
+  "infra_14_2_partitions",
+  "infra_14_2_subcubes",
   "infra_75_back",
   "infra_75_forth",
   "infra_75_match_schedule",

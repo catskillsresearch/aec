@@ -5083,6 +5083,18 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_14_2_partitions": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_subcubes": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6208,6 +6220,8 @@
   "infra_75_equiv_family_iso": "theorem",
   "infra_75_equiv_family_commutes": "theorem",
   "infra_75_match_schedule": "theorem",
-  "MatchSchedule.toCoveredChain": "def"
+  "MatchSchedule.toCoveredChain": "def",
+  "infra_14_2_partitions": "theorem",
+  "infra_14_2_subcubes": "theorem"
  }
 }

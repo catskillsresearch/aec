@@ -6238,5 +6238,29 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_14_2_partitions": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Transport relative bases along the prescribed face isomorphisms and complete them by a relative basis at the active top.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_14_2_subcubes": {
+  "score": 74,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }
