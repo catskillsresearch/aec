@@ -3,10 +3,7 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-# Hole tip `infra_14_4_zero`
-
-A pointed model is the single vertex of a pointed geometric system on no axes. Its one piece
-is a basis of the point set, of cardinality the cardinality of the model.
+On zero axes the only active piece is a basis of the whole point geometry. Its size is the model cardinality by Corollary 10.10.
 -/
 
 @[expose] public section

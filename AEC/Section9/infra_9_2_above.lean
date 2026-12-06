@@ -3,10 +3,7 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-# Hole tip `infra_9_2_above`
-
-Corollary 9.2 above one threshold: an arrow out of a projection lifts to an arrow of the
-original scheme.
+Under the hypotheses of Proposition 9.1, let X and Z be at the same eligible level, and let PX → Z be an arrow. There are a C-extension X → X* and a D-arrow Z → PX* whose composite on PX is the projection of X → X*.
 -/
 
 @[expose] public section

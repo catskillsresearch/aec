@@ -3,12 +3,7 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-# Hole tip `infra_14_3_step`
-
-One step of the cardinal induction. The maximum piece is `κ > γ`, and every assignment of
-maximum strictly below `κ` already lifts. Lemma 14.2 builds a chain of subcubes of length
-`cf κ`; at a successor an extra axis turns the previous isomorphism into a boundary
-prescription of smaller maximum, and at a limit the chain unions.
+Suppose κ > γ and the assertion is known at every smaller maximum. Lemma 14.2 builds a chain of subcubes; at a successor an extra axis turns the previous isomorphism into a boundary prescription of smaller maximum, and at a limit the chain unions.
 -/
 
 @[expose] public section

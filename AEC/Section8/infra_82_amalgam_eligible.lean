@@ -3,10 +3,7 @@ module
 public import AEC.Section8.Lemma82StepsSupport
 
 /-!
-# Hole tip `infra_82_amalgam_eligible`
-
-The amalgamation tail inside an eligible subclass is itself an eligible subclass.
-`retAmalgamationTail` only records an unbounded subclass.
+On an unbounded further class of sufficiently closed eligible levels, Cᵇ is again a working scheme. The output class retains the eligible-subclass hypothesis.
 -/
 
 @[expose] public section

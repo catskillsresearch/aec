@@ -3,10 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-# Hole tip `infra_11_12_chosen`
-
-When the target pieces are already chosen, the bounded subextension can be taken inside
-those pieces.
+If specified pieces of Y extend those of X, the subextension containing a bounded d can be chosen with all its complementary pieces subsets of the specified complementary pieces of Y, still of bounded total size.
 -/
 
 @[expose] public section

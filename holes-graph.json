@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T23:04:01Z",
+ "updated": "2026-12-06T23:15:29Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 61,
+ "sorryCount": 71,
  "doneCount": 1186,
  "counts": {
-  "open": 61,
+  "open": 71,
   "blocked": 0,
-  "provisional": 131,
+  "provisional": 136,
   "done": 1186,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 61,
+  "open": 71,
   "blocked": 0,
-  "provisional": 94,
+  "provisional": 99,
   "done": 1034,
   "idk": 0
  },
@@ -44,7 +44,27 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_mixed_preserve_above",
+   "id": "infra_11_12_finite",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_11_13_above",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_14_2_partitions",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_82_mixed_reflect_above",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_82_orbit_same_level_above",
    "from": "open",
    "to": "provisional"
   }
@@ -52,9 +72,9 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
-   "T3": 6,
-   "T4": 36,
+   "T2": 4,
+   "T3": 16,
+   "T4": 34,
    "T5": 17
   },
   "blocked": {
@@ -8453,13 +8473,61 @@
    "label": "Claim 11.12 finite cost",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_finite.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A finite tuple sits in a subextension whose complementary pieces are finite.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite tuple sits in a subextension whose complementary pieces are finite, from the hull, the witnessing chain, and the cofinality-ω contradiction.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Claim 11.12 finite cost",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_11_12_finite_bound",
+    "infra_11_12_finite_chain",
+    "infra_11_12_finite_hull"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_12_finite_bound",
+    "infra_11_12_finite_chain",
+    "infra_11_12_finite_hull"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "A finite tuple sits in a subextension whose complementary pieces are finite.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_12_finite_bound",
+   "label": "Claim 11.12 complements are finite",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_finite_bound.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Therefore every complementary piece of U is finite.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 complements are finite",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
@@ -8475,10 +8543,90 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 58,
+    "score": 54,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "A finite tuple sits in a subextension whose complementary pieces are finite.",
+    "reason": "Therefore every complementary piece of U is finite.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_12_finite_chain",
+   "label": "Claim 11.12 witnessing chain",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_finite_chain.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Suppose one complementary piece of U is infinite. The witnessing-chain assertion of Theorem 7.13 retains this configuration in a chain inside U.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 witnessing chain",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Suppose one complementary piece of U is infinite. The witnessing-chain assertion of Theorem 7.13 retains this configuration in a chain inside U.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_12_finite_hull",
+   "label": "Claim 11.12 finite hull",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_finite_hull.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 finite hull",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 42,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -8643,20 +8791,26 @@
    "label": "Claim 11.13 above a threshold",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_above.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A bounded complementary list makes the extension all-dominated and prime over those coordinates.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Claim 11.13 above a threshold: the extension is all-dominated, and it embeds over the base.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Claim 11.13 above a threshold",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_13_dominated",
+    "infra_11_13_embed"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_13_dominated",
+    "infra_11_13_embed"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -8796,6 +8950,86 @@
     "tierName": "medium"
    },
    "column": 54
+  },
+  {
+   "id": "infra_11_13_dominated",
+   "label": "Claim 11.13 all-dominated",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_13_dominated.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Thus V = U, proving the domination assertion.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.13 all-dominated",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 52,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Thus V = U, proving the domination assertion.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_13_embed",
+   "label": "Claim 11.13 prime embedding",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_13_embed.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.13 prime embedding",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 56,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_11_13_key_estimate",
@@ -11415,17 +11649,17 @@
    "column": 66
   },
   {
-   "id": "infra_14_2_partitions",
-   "label": "Lem 14.2 matched basis partitions",
+   "id": "infra_14_2_minus",
+   "label": "Lem 14.2 pieces on the minus side",
    "section": 14,
-   "file": "AEC/Section14/infra_14_2_partitions.lean",
+   "file": "AEC/Section14/infra_14_2_minus.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Transport relative bases along the prescribed face isomorphisms and complete them by a relative basis at the active top.",
+   "detail": "Choose the pieces on the minus side.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lem 14.2 matched basis partitions",
+   "paper": "Lem 14.2 pieces on the minus side",
    "sectionTitle": "Section 14",
    "verified": false,
    "sorryCount": 1,
@@ -11441,10 +11675,96 @@
     "Quot.sound"
    ],
    "difficulty": {
+    "score": 44,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Choose the pieces on the minus side.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_2_partitions",
+   "label": "Lem 14.2 matched basis partitions",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_partitions.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Witnessing partitions matched on proper faces: choose the minus pieces, then assemble the plus side by Lemma 11.4.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 matched basis partitions",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_14_2_minus",
+    "infra_14_2_plus"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_2_minus",
+    "infra_14_2_plus"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
     "score": 62,
     "tier": "T4",
     "tierName": "hard",
     "reason": "Transport relative bases along the prescribed face isomorphisms and complete them by a relative basis at the active top.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_14_2_plus",
+   "label": "Lem 14.2 assemble the plus side",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_plus.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 assemble the plus side",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 56,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -23258,20 +23578,30 @@
    "label": "Lem 8.2 mixed reflection above a threshold",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_above.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Marked arrows to a common larger level reflect orbits of bounded tuples.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Mixed reflection above a threshold, from the sentences of that paragraph.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 mixed reflection above a threshold",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mixed_reflect_homo",
+    "infra_82_mixed_reflect_realize",
+    "infra_82_mixed_reflect_transport",
+    "infra_82_mixed_reflect_types"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_mixed_reflect_homo",
+    "infra_82_mixed_reflect_realize",
+    "infra_82_mixed_reflect_transport",
+    "infra_82_mixed_reflect_types"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -23338,6 +23668,166 @@
    },
    "column": 1,
    "idk": false
+  },
+  {
+   "id": "infra_82_mixed_reflect_homo",
+   "label": "Lem 8.2 small-base homogeneity",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_reflect_homo.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Small-level homogeneity extends this match to an isomorphism of the small bases.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 small-base homogeneity",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Small-level homogeneity extends this match to an isomorphism of the small bases.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_mixed_reflect_realize",
+   "label": "Lem 8.2 realize the list in the small base",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_reflect_realize.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 realize the list in the small base",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 52,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_mixed_reflect_transport",
+   "label": "Lem 8.2 transport the approximation list",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_reflect_transport.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "It transports the first small approximation list into the second large base.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 transport the approximation list",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 44,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "It transports the first small approximation list into the second large base.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_mixed_reflect_types",
+   "label": "Lem 8.2 small pair isomorphism test",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_reflect_types.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 small pair isomorphism test",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 54,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -23537,20 +24027,30 @@
    "label": "Lem 8.2 same-level orbits above a threshold",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_above.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A same-level marked arrow preserves orbits of bounded tuples above a threshold.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Same-level arrows preserve bounded pair orbits, from the four sentences of that paragraph.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 same-level orbits above a threshold",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_orbit_same_level_image",
+    "infra_82_orbit_same_level_joint",
+    "infra_82_orbit_same_level_lists",
+    "infra_82_orbit_same_level_mark"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_orbit_same_level_image",
+    "infra_82_orbit_same_level_joint",
+    "infra_82_orbit_same_level_lists",
+    "infra_82_orbit_same_level_mark"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -23616,6 +24116,166 @@
    },
    "column": 1,
    "idk": false
+  },
+  {
+   "id": "infra_82_orbit_same_level_image",
+   "label": "Lem 8.2 pair isomorphism of the image",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_image.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The approximation calculation and the testing bound show that it transports the whole joint type. The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 pair isomorphism of the image",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 50,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "The approximation calculation and the testing bound show that it transports the whole joint type. The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_orbit_same_level_joint",
+   "label": "Lem 8.2 joint type lifts freely",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_joint.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 joint type lifts freely",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 48,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_orbit_same_level_lists",
+   "label": "Lem 8.2 match approximation lists",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_lists.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Choose bounded approximation lists in the old base computing this joint type and its mark marginal at the needed testing arities, and include the base entries of t. An isomorphism of the two bases matching these lists exists by bounded diagram homogeneity in C.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 match approximation lists",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 42,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Choose bounded approximation lists in the old base computing this joint type and its mark marginal at the needed testing arities, and include the base entries of t. An isomorphism of the two bases matching these lists exists by bounded diagram homogeneity in C.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_82_orbit_same_level_mark",
+   "label": "Lem 8.2 mark is a free extension",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_mark.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 mark is a free extension",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 40,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_82_orbit_tail_single",
@@ -51850,6 +52510,81 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_orbit_same_level_mark",
+   "to": "infra_82_orbit_same_level_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_joint",
+   "to": "infra_82_orbit_same_level_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_lists",
+   "to": "infra_82_orbit_same_level_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_image",
+   "to": "infra_82_orbit_same_level_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_reflect_transport",
+   "to": "infra_82_mixed_reflect_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_reflect_realize",
+   "to": "infra_82_mixed_reflect_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_reflect_homo",
+   "to": "infra_82_mixed_reflect_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_reflect_types",
+   "to": "infra_82_mixed_reflect_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_finite_hull",
+   "to": "infra_11_12_finite",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_finite_chain",
+   "to": "infra_11_12_finite",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_finite_bound",
+   "to": "infra_11_12_finite",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_dominated",
+   "to": "infra_11_13_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_embed",
+   "to": "infra_11_13_above",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_2_minus",
+   "to": "infra_14_2_partitions",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_2_plus",
+   "to": "infra_14_2_partitions",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -52007,8 +52742,11 @@
   "infra_11_11_product",
   "infra_11_12_bounded",
   "infra_11_12_chosen",
-  "infra_11_12_finite",
-  "infra_11_13_above",
+  "infra_11_12_finite_bound",
+  "infra_11_12_finite_chain",
+  "infra_11_12_finite_hull",
+  "infra_11_13_dominated",
+  "infra_11_13_embed",
   "infra_11_6_pointed",
   "infra_11_7_arrows",
   "infra_11_7_objects",
@@ -52018,7 +52756,8 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_14_2_partitions",
+  "infra_14_2_minus",
+  "infra_14_2_plus",
   "infra_14_2_subcubes",
   "infra_14_3_base",
   "infra_14_3_step",
@@ -52033,8 +52772,14 @@
   "infra_82_mixed_preserve_lift",
   "infra_82_mixed_preserve_match",
   "infra_82_mixed_preserve_test",
-  "infra_82_mixed_reflect_above",
-  "infra_82_orbit_same_level_above",
+  "infra_82_mixed_reflect_homo",
+  "infra_82_mixed_reflect_realize",
+  "infra_82_mixed_reflect_transport",
+  "infra_82_mixed_reflect_types",
+  "infra_82_orbit_same_level_image",
+  "infra_82_orbit_same_level_joint",
+  "infra_82_orbit_same_level_lists",
+  "infra_82_orbit_same_level_mark",
   "infra_83_from_values",
   "infra_83_values_general",
   "infra_84_core",

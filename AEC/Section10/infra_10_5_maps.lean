@@ -3,10 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_5_maps`
-
-Theorem 10.5(2): strong maps over `M₀` preserve and reflect finite closure, and `P(A)` is
-relatively closed in `P(M)`.
+Strong maps over M₀ preserve and reflect finite closure, and P(A) is relatively closed in P(M).
 -/
 
 @[expose] public section

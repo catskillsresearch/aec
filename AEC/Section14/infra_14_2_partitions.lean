@@ -1,13 +1,12 @@
 module
 
-public import AEC.Section14.ResultsSupport
+public import AEC.Section14.infra_14_2_minus
+public import AEC.Section14.infra_14_2_plus
 
 /-!
-# Hole tip `infra_14_2_partitions`
+One can choose witnessing global basis partitions (Hₛ⁻) and (Hₛ⁺) such that hₛ[Hₛ⁻] = Hₛ⁺ for every proper face s.
 
-Witnessing global basis partitions of the two systems, matched by the prescribed face
-isomorphisms. Relative bases are chosen on the minus side, transported by each proper face
-map, assembled by Lemma 11.4, and completed by a relative basis at the active top.
+Choose the pieces on the minus side. For each proper active s, the isomorphism hₛ takes its lower span onto the corresponding lower span on the plus side, since it agrees with the prescribed maps on every lower vertex. Thus hₛ[Hₛ⁻] is a relative basis at s. By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top. Their cardinalities have the required values because relative rank is invariant under isomorphism. This gives the claimed partitions.
 -/
 
 @[expose] public section
@@ -40,7 +39,14 @@ theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalUnbo
         {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y}) ∧
       ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
         (h.onFace s ht).toEmbedding '' HX s hs = HY s hs := by
-  sorry
+  obtain ⟨HX, hcardX, hspanX⟩ :=
+    infra_14_2_minus K D hD γ κ A X Y PX PY h hpt hassign htop hmax hreach
+  obtain ⟨HY, hcardY, hspanY, hface⟩ :=
+    infra_14_2_plus K D hD γ κ A X Y PX PY h hpt hassign htop hmax hreach
+      HX hcardX hspanX
+  refine ⟨HX, HY, ?_, hspanX, hspanY, hface⟩
+  intro s hs
+  exact ⟨hcardX s hs, hcardY s hs⟩
 
 end
 end AEC

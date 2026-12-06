@@ -3,9 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_1_moved_realization`
-
-Lemma 10.1: the free-extension construction moves a realization of the lift from `B` into `A`.
+Suppose that the free lift were realized by c ∈ B. To evaluate that test, the free-extension construction moves c into A, over enough of the chosen approximations for p. Its value is then the value of equality with an element of A. Every such equality has value false for p, whereas equality with its alleged realization c has value true.
 -/
 
 @[expose] public section

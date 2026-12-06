@@ -3,10 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_2_type`
-
-Proposition 10.2: a minimal nonalgebraic type over `M₀`, with existence and uniqueness of
-nonalgebraic extensions to other models of size `λ₀`.
+There is a sufficiently closed single-model level λ₀, a model M₀ ∈ K of size λ₀, and a nonalgebraic singleton type p₀ over M₀ such that, over every M₀ ≤_K A ∈ K of size λ₀, there is exactly one nonalgebraic extension of p₀. This extension is its free lift.
 -/
 
 @[expose] public section

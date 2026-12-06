@@ -3,14 +3,7 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-# Hole tip `infra_11_10_tree`
-
-The binary tree in the proof of Claim 11.10. From a separating tuple `f`, build extensions of
-`X` of height `ε`. At a node, bounded-tuple homogeneity supplies an isomorphism fixing `f`, and
-the two children carry the two diagrams. Limits are unions. Each leaf is compared, after a rich
-extension, with one common system `U` in which at most `χ` reserved coordinates have been chosen.
-Branches that split produce images of `f` in different orbits over those coordinates, and there
-are `2^ε` branches.
+Build a tree of extensions of X at level µ. At a node V, the arrow from X preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f. Transport the two witness extensions along this isomorphism to form the children of V. At limit nodes take unions along the branch. Thus the 2^ε images of f lie in different orbits over the fixed set of at most χ reserved coordinates.
 -/
 
 @[expose] public section

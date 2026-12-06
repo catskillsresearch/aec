@@ -3,11 +3,7 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-# Hole tip `infra_9_7_above`
-
-Lemma 9.7 above one threshold: a bounded boundary list is fixed by every boundary
-automorphism that fixes a bounded parameter list, and therefore fixes the diagram of a
-bounded tuple.
+Fix n < ω. At further sufficiently closed levels, let J ∈ Cₙ, let z be a bounded tuple of J, and let σ be a bounded infinite test arity. There is a bounded list a in ∂J such that every boundary automorphism α fixing a pointwise fixes the diagram of z on tests of arity at most σ.
 -/
 
 @[expose] public section

@@ -3,9 +3,7 @@ module
 public import AEC.Section8.ResultsSupport
 
 /-!
-# Hole tip `infra_84_core`
-
-The testing bound of Lemma 8.4, at every eligible level above a threshold.
+For each σ < ν there is a bound k(σ) < ν, uniform in these objects, with the following property. If v ∈ T and v' ∈ T' have length at most σ, their comparisons on joint tests from U and C of total size at most k(σ) determine their comparisons on all such tests of total size < ν.
 -/
 
 @[expose] public section

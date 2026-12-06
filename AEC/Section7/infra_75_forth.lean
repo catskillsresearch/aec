@@ -3,10 +3,7 @@ module
 public import AEC.Section7.Infra75Match
 
 /-!
-# Hole tip `infra_75_forth`
-
-One forth step of Proposition 7.5(2): a matched bounded list extends by the next bounded
-list from the first all-dominated object.
+For the second assertion, perform the same construction alternately on the two sides, at each step including the next list in the chosen exhaustion on the side to be covered. Both objects have isolation for the enlarged bounded list.
 -/
 
 @[expose] public section

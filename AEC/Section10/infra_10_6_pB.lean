@@ -3,11 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_6_pB`
-
-Proposition 10.6: `p₀` has a unique nonalgebraic extension `pᴮ` over a pointed model, the
-family lifts freely along pointed arrows, and naming data already in the base does not
-change the type.
+For a pointed model B at such a level, p₀ has a unique nonalgebraic extension pᴮ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.
 -/
 
 @[expose] public section

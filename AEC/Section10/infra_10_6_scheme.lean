@@ -3,10 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_6_scheme`
-
-Proposition 10.6: the pointed single-model working scheme at levels above `λ₀`, including
-categoricity over the copy of `M₀` and amalgamation of realizations of `p₀`.
+At all sufficiently closed levels µ above the bounds for |m̄₀| = λ₀, models with a distinguished strong copy of M₀ whose enumeration has diagram Δ form a categorical working scheme. Arrows preserve the indicated copy pointwise.
 -/
 
 @[expose] public section

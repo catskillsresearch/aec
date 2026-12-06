@@ -3,11 +3,7 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-# Hole tip `infra_11_10_zero`
-
-Claim 11.10 at zero axes. The paper reduces this to the base-change calculation of
-Proposition 10.7: over a whole pointed base, a type in the pointed scheme is the underlying
-`K`-type, so an amalgam identifying the tuples already fixes the point.
+At zero axes this is the base-change calculation of Proposition 10.7. Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.
 -/
 
 @[expose] public section

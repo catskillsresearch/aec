@@ -3,10 +3,7 @@ module
 public import AEC.Section8.Lemma83StepsSupport
 
 /-!
-# Hole tip `infra_83_values_general`
-
-On a tail of eligible levels, the doubled template evaluates on a well-order to a marked
-pair of that cardinality.
+There is a fixed set-sized finitary term template Fᵇ such that, on a further class of sufficiently closed eligible levels, its values on well-orders are objects of Cᵇ.
 -/
 
 @[expose] public section

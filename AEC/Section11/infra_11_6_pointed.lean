@@ -3,12 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-# Hole tip `infra_11_6_pointed`
-
-Proposition 11.6, honest form: some uniform geometric system is pointed for `D`.
-Every vertex carries one strong copy of `M₀` with diagram `Δ`, `P` and independence
-are Definition 10.3, and the active pieces are pairwise disjoint and independent of size `μ`.
-An arbitrary uniform system need not be pointed (`indep` and the pieces are unconstrained).
+Let L be admissible and let µ be sufficiently large for the pointed pregeometry and the no-proper-pair conclusion. The order template E gives a presentation in G_L. The initial order was chosen to contain the supports of the fixed enumeration of M₀. Its unchanged term pattern carries the same pointed model in every vertex.
 -/
 
 @[expose] public section

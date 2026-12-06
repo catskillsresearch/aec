@@ -3,10 +3,7 @@ module
 public import AEC.Section12.ResultsSupport
 
 /-!
-# Hole tip `infra_12_5_raw`
-
-A testing bound depending on `σ ⊔ τ`. Two placements that agree on queries up to this bound
-agree on every bounded query. Monotonicity in the two arguments is arranged by the caller.
+Fix the finite-support order template E and its natural stabilized K-diagrams. Two placements that agree on queries up to the testing bound agree on every bounded query.
 -/
 
 @[expose] public section

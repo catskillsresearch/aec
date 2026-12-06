@@ -3,9 +3,7 @@ module
 public import AEC.Section8.ResultsSupport
 
 /-!
-# Hole tip `infra_85_core`
-
-Chain unions of marked pairs at every eligible level above a threshold.
+At further sufficiently closed levels, Cᵇ has unions of increasing chains of total size equal to the level. The union is a marked pair. The common-upper-bound clause holds as well, including into an eligible larger level.
 -/
 
 @[expose] public section

@@ -3,11 +3,7 @@ module
 public import AEC.Section12.ResultsSupport
 
 /-!
-# Hole tip `infra_12_2_step`
-
-One shape in the induction for Theorem 12.2. Exact lifting on fewer axes gives, above a
-threshold, exact lifting for this shape: the boundary diagrams, the tiled testing bound, and
-realization along an unoccupied strip produce the top isomorphism.
+We prove the theorem by induction on the number of axes. The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target.
 -/
 
 @[expose] public section

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T23:04:01Z\
-**`sorry` tokens in `AEC/`:** 61 · 61 open · 0 blocked · 0 idk · 1186 done + 131 provisional · 1378 nodes.
+**Updated:** 2026-12-06T23:15:29Z\
+**`sorry` tokens in `AEC/`:** 71 · 71 open · 0 blocked · 0 idk · 1186 done + 136 provisional · 1393 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mixed_preserve_above` | open | provisional |
+| `infra_11_12_finite` | open | provisional |
+| `infra_11_13_above` | open | provisional |
+| `infra_14_2_partitions` | open | provisional |
+| `infra_82_mixed_reflect_above` | open | provisional |
+| `infra_82_orbit_same_level_above` | open | provisional |
 
 ## Open now
 
@@ -45,8 +49,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_11_product` | infra | Claim 11.11 finite product | `AEC/Section11/infra_11_11_product.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
-| `infra_11_12_finite` | infra | Claim 11.12 finite cost | `AEC/Section11/infra_11_12_finite.lean` |  |
-| `infra_11_13_above` | infra | Claim 11.13 above a threshold | `AEC/Section11/infra_11_13_above.lean` |  |
+| `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `AEC/Section11/infra_11_12_finite_bound.lean` |  |
+| `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain | `AEC/Section11/infra_11_12_finite_chain.lean` |  |
+| `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `AEC/Section11/infra_11_12_finite_hull.lean` |  |
+| `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `AEC/Section11/infra_11_13_dominated.lean` |  |
+| `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `AEC/Section11/infra_11_13_embed.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_11_7_arrows` | infra | 11.7 scheme arrows | `AEC/Section11/infra_11_7_arrows.lean` |  |
 | `infra_11_7_objects` | infra | 11.7 scheme objects | `AEC/Section11/infra_11_7_objects.lean` |  |
@@ -56,7 +63,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions | `AEC/Section14/infra_14_2_partitions.lean` |  |
+| `infra_14_2_minus` | infra | Lem 14.2 pieces on the minus side | `AEC/Section14/infra_14_2_minus.lean` |  |
+| `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `AEC/Section14/infra_14_2_plus.lean` |  |
 | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes | `AEC/Section14/infra_14_2_subcubes.lean` |  |
 | `infra_14_3_base` | infra | Thm 14.3 uniform base | `AEC/Section14/infra_14_3_base.lean` |  |
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
@@ -71,8 +79,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely | `AEC/Section8/infra_82_mixed_preserve_lift.lean` |  |
 | `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists | `AEC/Section8/infra_82_mixed_preserve_match.lean` |  |
 | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level | `AEC/Section8/infra_82_mixed_preserve_test.lean` |  |
-| `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `AEC/Section8/infra_82_mixed_reflect_above.lean` |  |
-| `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold | `AEC/Section8/infra_82_orbit_same_level_above.lean` |  |
+| `infra_82_mixed_reflect_homo` | infra | Lem 8.2 small-base homogeneity | `AEC/Section8/infra_82_mixed_reflect_homo.lean` |  |
+| `infra_82_mixed_reflect_realize` | infra | Lem 8.2 realize the list in the small base | `AEC/Section8/infra_82_mixed_reflect_realize.lean` |  |
+| `infra_82_mixed_reflect_transport` | infra | Lem 8.2 transport the approximation list | `AEC/Section8/infra_82_mixed_reflect_transport.lean` |  |
+| `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
+| `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `AEC/Section8/infra_82_orbit_same_level_image.lean` |  |
+| `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely | `AEC/Section8/infra_82_orbit_same_level_joint.lean` |  |
+| `infra_82_orbit_same_level_lists` | infra | Lem 8.2 match approximation lists | `AEC/Section8/infra_82_orbit_same_level_lists.lean` |  |
+| `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension | `AEC/Section8/infra_82_orbit_same_level_mark.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
@@ -893,8 +907,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely |  |
 | open | `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists |  |
 | open | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level |  |
-| open | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold |  |
+| provisional | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `infra_82_mixed_reflect_homo`, `infra_82_mixed_reflect_realize`, `infra_82_mixed_reflect_transport`, `infra_82_mixed_reflect_types` |
 | provisional | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `infra_82_mixed_reflect_above` |
+| open | `infra_82_mixed_reflect_homo` | infra | Lem 8.2 small-base homogeneity |  |
+| open | `infra_82_mixed_reflect_realize` | infra | Lem 8.2 realize the list in the small base |  |
+| open | `infra_82_mixed_reflect_transport` | infra | Lem 8.2 transport the approximation list |  |
+| open | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test |  |
 | done | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
 | done | `infra_82_orbit_base_auto_single` | infra | Lemma 8.2(4) for P.scheme: the base automorphism |  |
 | done | `infra_82_orbit_criterion_single` | infra | Lemma 8.2(4) reduction for P.scheme: base automorphism criterion |  |
@@ -902,8 +920,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_diagram_single` | infra | Lemma 8.2(4) for P.scheme: diagram transport (b', f t1, f Z) ~ (b', f t2, f alpha Z) |  |
 | done | `infra_82_orbit_preservation_of_tied_single` | infra | Lemma 8.2(4) for P.scheme given tied freeness of the mark and diagonal closure |  |
 | done | `infra_82_orbit_preservation_single` | infra | Lemma 8.2(4) for P.scheme: same-level arrows preserve bounded pair orbits |  |
-| open | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold |  |
+| provisional | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold | `infra_82_orbit_same_level_image`, `infra_82_orbit_same_level_joint`, `infra_82_orbit_same_level_lists`, `infra_82_orbit_same_level_mark` |
 | provisional | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `infra_82_orbit_same_level_above` |
+| open | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image |  |
+| open | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely |  |
+| open | `infra_82_orbit_same_level_lists` | infra | Lem 8.2 match approximation lists |  |
+| open | `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension |  |
 | done | `infra_82_orbit_tail_single` | infra | Lemma 8.2(4) for P.scheme: diagonal closure on the clause-(3) tail |  |
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
@@ -1601,15 +1623,20 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces |  |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
-| open | `infra_11_12_finite` | infra | Claim 11.12 finite cost |  |
+| provisional | `infra_11_12_finite` | infra | Claim 11.12 finite cost | `infra_11_12_finite_bound`, `infra_11_12_finite_chain`, `infra_11_12_finite_hull` |
+| open | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite |  |
+| open | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
+| open | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull |  |
 | done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
 | done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
 | provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_bounded`, `infra_11_12_chosen`, `infra_11_12_finite` |
 | done | `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions |  |
-| open | `infra_11_13_above` | infra | Claim 11.13 above a threshold |  |
+| provisional | `infra_11_13_above` | infra | Claim 11.13 above a threshold | `infra_11_13_dominated`, `infra_11_13_embed` |
 | provisional | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12`, `infra_11_13_remaining` |
 | done | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
 | done | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
+| open | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated |  |
+| open | `infra_11_13_embed` | infra | Claim 11.13 prime embedding |  |
 | done | `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step |  |
 | done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
 | provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_above` |
@@ -1710,7 +1737,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_coherence` | infra | lemma_14_2: coherence / arrows / diagrams |  |
 | done | `infra_14_2_key_estimate` | infra | lemma_14_2: key estimate / bound / isolation step |  |
 | done | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
-| open | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions |  |
+| open | `infra_14_2_minus` | infra | Lem 14.2 pieces on the minus side |  |
+| provisional | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions | `infra_14_2_minus`, `infra_14_2_plus` |
+| open | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side |  |
 | provisional | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `infra_14_2_partitions`, `infra_14_2_subcubes` |
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
 | open | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |

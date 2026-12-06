@@ -3,11 +3,7 @@ module
 public import AEC.Section7.Infra75Match
 
 /-!
-# Hole tip `infra_75_match_schedule`
-
-Countable exhaustions of the vertices, extended alternately by the forth and back steps and
-closed under one application of each specified arrow, give one Galois-matched list at every
-finite stage.
+Choose increasing bounded lists cₙ, n < ω, exhausting the two objects; include b, the prescribed initial data, and exhaustions of every vertex by smaller strong submodels. The construction therefore continues in both directions and its union is an onto structural isomorphism.
 -/
 
 @[expose] public section

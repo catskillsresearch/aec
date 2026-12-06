@@ -5284,6 +5284,96 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_82_orbit_same_level_mark": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_orbit_same_level_joint": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_orbit_same_level_lists": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_orbit_same_level_image": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_reflect_transport": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_reflect_realize": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_reflect_homo": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_reflect_types": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_finite_hull": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_finite_chain": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_finite_bound": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_13_dominated": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_13_embed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_minus": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_plus": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6443,6 +6533,21 @@
   "infra_82_mixed_preserve_lift": "theorem",
   "infra_82_mixed_preserve_match": "theorem",
   "infra_82_mixed_preserve_compute": "theorem",
-  "infra_82_mixed_preserve_test": "theorem"
+  "infra_82_mixed_preserve_test": "theorem",
+  "infra_82_orbit_same_level_mark": "theorem",
+  "infra_82_orbit_same_level_joint": "theorem",
+  "infra_82_orbit_same_level_lists": "theorem",
+  "infra_82_orbit_same_level_image": "theorem",
+  "infra_82_mixed_reflect_transport": "theorem",
+  "infra_82_mixed_reflect_realize": "theorem",
+  "infra_82_mixed_reflect_homo": "theorem",
+  "infra_82_mixed_reflect_types": "theorem",
+  "infra_11_12_finite_hull": "theorem",
+  "infra_11_12_finite_chain": "theorem",
+  "infra_11_12_finite_bound": "theorem",
+  "infra_11_13_dominated": "theorem",
+  "infra_11_13_embed": "theorem",
+  "infra_14_2_minus": "theorem",
+  "infra_14_2_plus": "theorem"
  }
 }

@@ -3,12 +3,7 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-# Hole tip `infra_14_2_subcubes`
-
-Inside fixed matched basis partitions, a countable Löwenheim–Skolem closure of the requests
-produces subsystems. Vertices below `κ` are kept in full, growing pieces have size `χ`,
-proper faces are matched by the prescribed maps, and an old subsystem included in the
-requests is retained with `χ` fresh coordinates at every growing label.
+We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices. Begin with the requested sets, the fixed point, and any specified old subsystems. At each finite stage choose, by the Löwenheim–Skolem axiom, strong submodels of the ambient vertices containing all requests so far.
 -/
 
 @[expose] public section

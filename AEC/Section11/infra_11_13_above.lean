@@ -1,12 +1,10 @@
 module
 
-public import AEC.Section11.ResultsSupport
+public import AEC.Section11.infra_11_13_dominated
+public import AEC.Section11.infra_11_13_embed
 
 /-!
-# Hole tip `infra_11_13_above`
-
-Claim 11.13 above one eligible threshold: a bounded complementary list makes the extension
-all-dominated, and it embeds over the base into any extension with the same coordinates.
+If X → U has a bounded list b enumerating all its complementary pieces, then U is all-dominated over X + b. It embeds over X into any extension realizing a prescribed matching of these coordinates.
 -/
 
 @[expose] public section
@@ -45,7 +43,19 @@ theorem infra_11_13_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
           JointlyFreshIndexed g label active c →
           ∃ h : GeometricArrow K Ug Yg, h.IsPointed PU PY ∧
             FactorsThrough g f h ∧ ∀ i, h.onVertex (label i) (b i) = c i := by
-  sorry
+  obtain ⟨θD, hDom⟩ := infra_11_13_dominated K D hD S W hpack hL
+  obtain ⟨θE, hEmb⟩ := infra_11_13_embed K D hD S W hpack hL
+  refine ⟨max θD θE, ?_⟩
+  intro μ hμ hθ hcat Xg Ug PX PU f hf ι label active b hX hU hcard hEnum
+  have hθD : θD ≤ μ := le_trans (le_max_left _ _) hθ
+  have hθE : θE ≤ μ := le_trans (le_max_right _ _) hθ
+  refine ⟨?_, ?_⟩
+  · intro Xs Us sf hsf FX FU hAgree
+    exact hDom μ hμ hθD hcat Xg Ug PX PU f hf label active b hX hU hcard hEnum
+      Xs Us sf hsf FX FU hAgree
+  · intro Yg PY g c hg hY hfresh
+    exact hEmb μ hμ hθE hcat Xg Ug PX PU f hf label active b hX hU hcard hEnum
+      Yg PY g c hg hY hfresh
 
 end
 end AEC

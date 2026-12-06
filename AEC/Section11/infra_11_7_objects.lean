@@ -3,10 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-# Hole tip `infra_11_7_objects`
-
-Proposition 11.7: on a further unbounded class, categorical geometric systems are the objects
-of a working scheme, via the presentations of Proposition 11.6.
+Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity. By the assumed categoricity, every object at an input level is isomorphic to its presentation.
 -/
 
 @[expose] public section

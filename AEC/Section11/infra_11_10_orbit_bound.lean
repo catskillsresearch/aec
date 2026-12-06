@@ -3,11 +3,7 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-# Hole tip `infra_11_10_orbit_bound`
-
-The parameter-orbit bound of Lemma 6.1, applied inside `G_L`. At a strong-limit level where
-`G_L` is categorical, the marks of a fixed finite length over a parameter tuple of size at most
-`χ` fall into at most `χ` orbits.
+The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at these arities.
 -/
 
 @[expose] public section

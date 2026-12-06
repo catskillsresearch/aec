@@ -3,10 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-# Hole tip `infra_11_12_bounded`
-
-A bounded tuple sits in a subextension whose complementary pieces have size at most
-`max(|d|, ℵ₀)`.
+For a bounded list of cardinality τ, include its entries successively by this finite construction, with the preceding subextension as base, and take unions at limit stages. There are finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ coordinates in total.
 -/
 
 @[expose] public section

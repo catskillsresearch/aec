@@ -3,9 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_5_pregeom`
-
-Theorem 10.5: finite character makes independence a finitary pregeometry.
+On P(M), for every M₀ ≤_K M of size at least λ₀, the preceding finite independence is the independence relation of a finitary pregeometry.
 -/
 
 @[expose] public section

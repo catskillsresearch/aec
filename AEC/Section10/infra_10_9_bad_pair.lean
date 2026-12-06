@@ -3,11 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_9_bad_pair`
-
-Theorem 10.9: a proper pointed pair of size `λ` with unchanged points produces, at a larger
-level `μ`, a colimit with at most `λ` points and another pointed model of size `μ` with more
-than `λ` points, together with an isomorphism over `M₀`.
+There is a sufficiently large cardinal λ > λ₀ such that there is no proper strong inclusion A <_K B of pointed models of size λ with P(A) = P(B).
 -/
 
 @[expose] public section

@@ -3,10 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-# Hole tip `infra_11_7_arrows`
-
-Proposition 11.7: permitted scheme arrows are exactly the pointed geometric arrows, including
-mixed arrows between eligible levels.
+On an unbounded further class of sufficiently closed levels, G_L satisfies the full working package of Definition 5.2, with its actual system isomorphisms and its arrows from Definition 11.1. The resulting diagrams, saturation, and calculus include mixed arrows between eligible levels.
 -/
 
 @[expose] public section

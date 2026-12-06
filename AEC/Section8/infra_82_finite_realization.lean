@@ -3,11 +3,7 @@ module
 public import AEC.Section8.Lemma82StepsSupport
 
 /-!
-# Hole tip `infra_82_finite_realization`
-
-Lemma 8.2 existence: the finite all-dominated realization clause of Theorem 7.9 on an
-arbitrary working scheme. `infra_82_exists_general_of_finite_realization` turns it into
-marked pairs.
+Existence is Theorem 7.9 applied to the finite prescription. At sufficiently closed eligible levels, every finite-tuple type p = tp(b/X) has an all-dominated realization: there is Y ≥ X all-dominated over X + b realizing p.
 -/
 
 @[expose] public section

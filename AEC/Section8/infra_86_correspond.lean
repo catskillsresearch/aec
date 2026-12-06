@@ -3,9 +3,7 @@ module
 public import AEC.Section8.infra_86_scheme
 
 /-!
-# Hole tip `infra_86_correspond`
-
-Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.
+On an unbounded further class of sufficiently closed eligible levels, Cᵇ is again a working scheme, with componentwise arrows, fixed template Fᵇ, and mixed arrows between these levels.
 -/
 
 @[expose] public section

@@ -3,11 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_7_from_product`
-
-Proposition 10.7, converse, at the same closed level as the forward direction. Copies inside
-`B`, Theorem 7.13, local character, and Proposition 6.12 identify the product with geometric
-independence over `P(B)`.
+A finite list of points in an extension of B is independent over the closed set P(B) in the geometry of Theorem 10.5 if and only if its type over B is the product of the corresponding copies of pᴮ. Copies inside B, Theorem 7.13, local character, and Proposition 6.12 identify the product with geometric independence over P(B).
 -/
 
 @[expose] public section

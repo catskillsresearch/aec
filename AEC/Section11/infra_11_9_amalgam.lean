@@ -3,10 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-# Hole tip `infra_11_9_amalgam`
-
-Theorem 11.9, second assertion: two pointed piece-extensions of the same system amalgamate
-over the prescribed matching of the new coordinates.
+Suppose X → Y and X → Z are arrows in G_L. Choose pieces of X, extend them to pieces of Y and Z, and prescribe a bijection Cₛʸ ≃ Cₛᶻ for every active label s. Then there is a system isomorphism Y ≃_X Z realizing every prescribed bijection.
 -/
 
 @[expose] public section

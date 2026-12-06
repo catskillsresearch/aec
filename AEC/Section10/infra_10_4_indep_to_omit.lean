@@ -3,9 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_4_indep_to_omit`
-
-Lemma 10.4, right to left: an independent extension is omitted by some coupling.
+For a finite independent set S ⊆ P(M) and x ∈ P(M), S fails to force x if and only if S ∪ {x} is independent with x ∉ S. First suppose that a coupling contains a model D over M₀ and S but omits x.
 -/
 
 @[expose] public section

@@ -3,10 +3,7 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-# Hole tip `infra_9_8_above`
-
-Theorem 9.8 above one threshold: a boundary isomorphism of two cubes extends to an
-isomorphism of the cubes.
+For each finite n, at further sufficiently closed levels every boundary isomorphism h : ∂J ≃ ∂K between Cₙ-objects at the same level extends to an isomorphism J ≃ K onto the given target. All the prescribed marks and bounded named data are preserved.
 -/
 
 @[expose] public section

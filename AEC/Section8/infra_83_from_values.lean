@@ -4,10 +4,7 @@ public import AEC.Section8.ResultsSupport
 public import AEC.Section8.infra_83_evaluate_on_H_general
 
 /-!
-# Hole tip `infra_83_from_values`
-
-The evaluated marked pairs present the doubled template: the edge and the specified maps
-are carried across, order embeddings act as marked arrows, and every marked pair is a value.
+Order embeddings give the componentwise arrows of Definition 8.1, also between such levels. Every marked pair at a level is isomorphic to a value of this template of that size.
 -/
 
 @[expose] public section

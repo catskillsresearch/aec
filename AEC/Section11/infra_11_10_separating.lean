@@ -3,10 +3,7 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-# Hole tip `infra_11_10_separating`
-
-Bounded testing for Claim 11.10. If two finite jointly fresh tuples have different types over
-`X`, some finite tuple `f` from `X` has `D(f, b⁰) ≠ D(f, b¹)`.
+At a positive number of axes suppose two finite jointly fresh tuples b⁰, b¹ have different types over X. Bounded testing gives a bounded tuple f from X such that D(f, b⁰) ≠ D(f, b¹).
 -/
 
 @[expose] public section

@@ -3,10 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-# Hole tip `infra_11_9_extend`
-
-Theorem 11.9, first assertion: a pointed root isomorphism together with bijections of the
-active pieces extends to an isomorphism of the systems. At zero axes this is Proposition 10.6.
+If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y.
 -/
 
 @[expose] public section

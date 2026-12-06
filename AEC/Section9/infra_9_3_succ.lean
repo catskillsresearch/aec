@@ -3,10 +3,7 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-# Hole tip `infra_9_3_succ`
-
-Theorem 9.3, successor: the root projection preserves the stationary prescription, and
-Theorem 8.6 supplies the next marked increment.
+Suppose the assertion is known for Cₙ. By the exact type correspondence for the root projection, r determines a unique type over every Cₙ-object. Projection commutes with free lifting, so this prescription is stationary, including under mixed arrows. Theorem 8.6 therefore supplies the working scheme Cₙ₊₁ = (Cₙ)ᵇ.
 -/
 
 @[expose] public section

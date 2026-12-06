@@ -3,10 +3,7 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-# Hole tip `infra_9_1_above`
-
-Proposition 9.1 above one threshold: projection is a bijection on bounded types in the retained
-sorts, and it preserves free lifts and witnessed free products.
+Let P: C → D forget some components of systems. For bounded tuples in the retained sorts, equality of their C-diagrams is equivalent to equality of their D-diagrams after projection. Consequently projection is a bijection on bounded types in the retained sorts, and it preserves free lifts and witnessed free products.
 -/
 
 @[expose] public section

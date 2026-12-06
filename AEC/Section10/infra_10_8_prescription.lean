@@ -3,10 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_8_prescription`
-
-Lemma 10.8: the anchored prescription `R` extracted from a nonalgebraic singleton, with
-existence, uniqueness, freeness along name-preserving arrows, and recurrence at large levels.
+If A is a sufficiently closed pointed model and r is a nonalgebraic singleton type over A, a list c ⊆ A of length at most β can be named so that the prescription computed by majority from c is r, and this prescription is free along name-preserving arrows and recurs at large levels.
 -/
 
 @[expose] public section

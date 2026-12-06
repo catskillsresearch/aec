@@ -3,10 +3,7 @@ module
 public import AEC.Section12.ResultsSupport
 
 /-!
-# Hole tip `infra_12_6_above`
-
-Lemma 12.6 at every cardinal above a threshold: an unoccupied convex strip realizes a placed
-comparison inside the original presentation.
+Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level. Let V ⊆ J be a convex substrip of cardinality µ. An unoccupied convex strip realizes a placed comparison inside the original presentation.
 -/
 
 @[expose] public section

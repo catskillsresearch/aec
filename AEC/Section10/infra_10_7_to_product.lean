@@ -3,11 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_7_to_product`
-
-Proposition 10.7, one direction, at a sufficiently closed level: geometric independence over
-`P(B)` yields a product of copies of `pᴮ`. The level is part of the conclusion so the converse
-is stated at the same cardinal.
+A product can be witnessed by successive free realizations in models containing all preceding entries. Each realization is outside that model by Lemma 10.1. Its point set is relatively closed, so the realization is outside the geometric span of P(B) and the earlier entries.
 -/
 
 @[expose] public section

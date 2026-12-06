@@ -3,10 +3,7 @@ module
 public import AEC.Section11.Claim1111
 
 /-!
-# Hole tip `infra_11_11_dominated`
-
-A bounded jointly fresh list is product-independent, so Theorem 7.13 supplies its unique
-type and an all-dominated hull.
+A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13. That theorem gives its unique whole type and its witnessing free chains; its all-dominated-hull conclusion gives existence over the list.
 -/
 
 @[expose] public section

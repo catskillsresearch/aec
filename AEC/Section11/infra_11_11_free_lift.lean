@@ -3,11 +3,7 @@ module
 public import AEC.Section11.Claim1111
 
 /-!
-# Hole tip `infra_11_11_free_lift`
-
-The free lift of a fresh singleton stays in a complementary piece. The paper argument is the
-rank contradiction: a dependence on `c` would give `m > |c|` independent points in a flat of
-relative rank `|c|`.
+Let a realize the free lift in an extension Y of V. If a is not fresh, finite character gives a finite tuple c ⊆ P(Vₛ) with a ∈ cl(c ∪ Dₛ(Y)). This contradiction proves that the free lift is fresh.
 -/
 
 @[expose] public section

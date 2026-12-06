@@ -3,10 +3,7 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-# Hole tip `infra_10_5_maximal_extend`
-
-Theorem 10.5(1), the remaining case: `F` forces `x`, and `S` is a nonempty
-maximal independent subset of `F`, so `x` does not extend `S`.
+Choose a maximal independent subset S of a finite F. Every y ∈ F \ S fails to independently extend S, so Lemma 10.4 says that every model containing S in the actual configuration must contain all of F. If x independently extends S, the avoiding dominated model from Lemma 10.4 can be adjoined while retaining F, x.
 -/
 
 @[expose] public section

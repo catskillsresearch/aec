@@ -3,10 +3,7 @@ module
 public import AEC.Section8.ResultsSupport
 
 /-!
-# Hole tip `infra_86_scheme`
-
-The doubled working scheme of Theorem 8.6, with objects at every level of an eligible
-subclass.
+Let C be a working scheme with componentwise arrows and a stationary finite prescription as in Definition 8.1. Assume the eligible-subclass hypothesis of Convention 5.3. On an unbounded further class of sufficiently closed eligible levels, Cᵇ is again a working scheme.
 -/
 
 @[expose] public section

@@ -3,10 +3,7 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-# Hole tip `infra_14_3_base`
-
-At the common uniform level every piece has size `γ`, so Theorem 12.2 supplies the top
-isomorphism for every finite shape at once.
+For κ = γ all pieces have size γ, so Theorem 12.2 applies at the chosen common level.
 -/
 
 @[expose] public section

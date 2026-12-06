@@ -3,10 +3,7 @@ module
 public import AEC.Section12.ResultsSupport
 
 /-!
-# Hole tip `infra_12_3_above`
-
-Lemma 12.3 above a threshold. Fewer-axis exact lifting makes a boundary isomorphism preserve
-the bounded diagram of every occurrence-tagged boundary list in the two tops.
+Assume exact geometric boundary lifting for all allowed shapes on fewer than n axes. At a sufficiently closed uniform level, a prescribed boundary isomorphism between two n-axis systems preserves the bounded K-diagram of every occurrence-tagged boundary list, computed in the respective top models.
 -/
 
 @[expose] public section

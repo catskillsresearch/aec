@@ -4,11 +4,7 @@ public import AEC.Section14.ResultsSupport
 public import AEC.Section1.LoewenheimSkolem
 
 /-!
-# Hole tip `infra_14_5_point`
-
-Above a threshold every model carries the fixed point pattern: a strong copy of `M₀`
-with diagram `Δ`. A model of size `κ` contains a strong submodel of a fixed categorical
-size, and the pattern transports along that inclusion.
+Fix a sufficiently large categorical cardinal ρ ≥ γ at which a pointed presentation with the chosen diagram of M₀ exists and the stabilized K-diagrams on its enumeration are preserved by strong maps into larger models.
 -/
 
 @[expose] public section

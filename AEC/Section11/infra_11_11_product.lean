@@ -3,10 +3,7 @@ module
 public import AEC.Section11.Claim1111
 
 /-!
-# Hole tip `infra_11_11_product`
-
-Realizing a finite product by successive free lifts puts the tuple in complementary pieces.
-Claim 11.10 then says every jointly fresh tuple of those labels has that product type.
+Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X. Claim 11.10 then says that every jointly fresh finite tuple has this product type.
 -/
 
 @[expose] public section

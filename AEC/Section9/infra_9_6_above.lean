@@ -3,10 +3,7 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-# Hole tip `infra_9_6_above`
-
-Theorem 9.6 above one threshold: a boundary map between two cubes completes to a pair of
-arrows into a common object.
+If J and K are Cₙ-objects at the same level and h : ∂J → ∂K is a boundary map, there are arrows K → K*, J → K* in Cₙ such that the second restricts to the composite of h with the first on every proper projection.
 -/
 
 @[expose] public section
