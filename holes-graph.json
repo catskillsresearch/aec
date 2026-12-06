@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T19:16:41Z",
+ "updated": "2026-12-06T19:51:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
+ "sorryCount": 55,
  "doneCount": 1183,
  "counts": {
-  "open": 54,
+  "open": 55,
   "blocked": 0,
-  "provisional": 105,
+  "provisional": 106,
   "done": 1183,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 55,
   "blocked": 0,
-  "provisional": 68,
+  "provisional": 69,
   "done": 1031,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75_iso_core",
+   "id": "infra_75_baf_union",
    "from": "open",
    "to": "provisional"
   }
@@ -54,8 +54,8 @@
    "T1": 0,
    "T2": 0,
    "T3": 24,
-   "T4": 15,
-   "T5": 15
+   "T4": 17,
+   "T5": 14
   },
   "blocked": {
    "T1": 0,
@@ -17673,13 +17673,59 @@
    "label": "Prop 7.5(2) union",
    "section": 7,
    "file": "AEC/Section7/infra_75_baf_union.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "At countable cofinality the alternating steps exhaust both objects and the union is a structural isomorphism.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). At countable cofinality the alternating steps give a covered chain. Each vertex of the chain is a language isomorphism, and the working-package criterion assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.5(2) union",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_75_equiv_family_iso",
+    "infra_75_match_chain"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_75_equiv_family_iso",
+    "infra_75_match_chain"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 82,
+    "tier": "T5",
+    "tierName": "major",
+    "reason": "At countable cofinality, the alternating forth and back steps exhaust both objects and their union is the isomorphism.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_75_equiv_family_iso",
+   "label": "Prop 7.5(2) family isomorphism",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_equiv_family_iso.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Vertexwise language isomorphisms from a covered chain form a structural isomorphism over the base, fixing the bounded data.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(2) family isomorphism",
    "sectionTitle": "Section 7",
    "verified": false,
    "sorryCount": 1,
@@ -17695,10 +17741,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 82,
-    "tier": "T5",
-    "tierName": "major",
-    "reason": "At countable cofinality, the alternating forth and back steps exhaust both objects and their union is the isomorphism.",
+    "score": 78,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A vertexwise family of language isomorphisms from a covered chain is a structural system isomorphism over the base.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -17937,6 +17983,46 @@
     "tier": "T5",
     "tierName": "major",
     "reason": "Back-and-forth: two all-dominated objects over the same bounded data are isomorphic over that data.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_75_match_chain",
+   "label": "Prop 7.5(2) match chain",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_match_chain.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Alternating forth and back along countable exhaustions produces one covered chain of partial matches.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(2) match chain",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Alternating the forth and back steps along countable exhaustions covers both objects by one chain of partial matches.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -50094,6 +50180,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_75_match_chain",
+   "to": "infra_75_baf_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_equiv_family_iso",
+   "to": "infra_75_baf_union",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -50256,8 +50352,9 @@
   "infra_11_9_amalgam",
   "infra_11_9_extend",
   "infra_75_back",
-  "infra_75_baf_union",
+  "infra_75_equiv_family_iso",
   "infra_75_forth",
+  "infra_75_match_chain",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mixed_preserve_general",

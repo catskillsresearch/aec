@@ -6183,7 +6183,31 @@
   "score": 82,
   "tier": "T5",
   "tierName": "major",
-  "reason": "At countable cofinality, the alternating forth and back steps exhaust both objects and their union is the isomorphism.",
+  "reason": "Each vertex of the covered chain is a language isomorphism; the working-package criterion assembles them.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_match_chain": {
+  "score": 80,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Alternating the forth and back steps along countable exhaustions covers both objects by one chain of partial matches.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_equiv_family_iso": {
+  "score": 78,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A vertexwise family of language isomorphisms from a covered chain is a structural system isomorphism over the base.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

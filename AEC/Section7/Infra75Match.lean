@@ -3,6 +3,7 @@ module
 public import AEC.Section7.AllDominated
 public import AEC.Section5.Results
 public import AEC.Section6.ApproximationSequence
+public import AEC.Section4.Prop43BAF
 
 /-!
 # Partial matches for Proposition 7.5(2)
@@ -77,6 +78,28 @@ def BackStep (W : WorkingScheme K S) (T : Set Cardinal.{u})
       SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
         (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
         (Equiv.refl _) (Equiv.refl _)
+
+/-- An increasing chain of partial matches, one relation per vertex, covering both objects,
+the base arrow, and the bounded data. -/
+structure CoveredChain (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X Y Y₂ : W.Object μ hμ}
+    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+    {bIdx : Type u}
+    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂)) where
+  R : (v : S.Vertex) → ℕ →
+    Set (((W.asSystem hμ Y).obj v).carrier × ((W.asSystem hμ Y₂).obj v).carrier)
+  mono : ∀ v n, R v n ⊆ R v (n + 1)
+  cd : ∀ v n, CommonDomain K.τ (R v n)
+  tot : ∀ v (y : ((W.asSystem hμ Y).obj v).carrier), ∃ n z, (y, z) ∈ R v n
+  surj : ∀ v (z : ((W.asSystem hμ Y₂).obj v).carrier), ∃ n y, (y, z) ∈ R v n
+  base : ∀ v (x : ((W.asSystem hμ X).obj v).carrier), ∃ n,
+    (incl.onVertex v x, incl₂.onVertex v x) ∈ R v n
+  mark : ∀ i, ∃ (h : (b i).1 = (b₂ i).1) (n : ℕ),
+    ((b i).2,
+      cast (congrArg (fun v => ((W.asSystem hμ Y₂).obj v).carrier) h.symm) (b₂ i).2) ∈
+      R (b i).1 n
 
 end
 end AEC
