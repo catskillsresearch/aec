@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T18:40:03Z",
+ "updated": "2026-12-06T18:58:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 52,
  "doneCount": 1183,
  "counts": {
   "open": 52,
   "blocked": 0,
-  "provisional": 102,
+  "provisional": 103,
   "done": 1183,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 52,
   "blocked": 0,
-  "provisional": 65,
+  "provisional": 66,
   "done": 1031,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_remaining",
+   "id": "infra_82_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -53,8 +53,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 25,
-   "T4": 14,
+   "T3": 24,
+   "T4": 15,
    "T5": 13
   },
   "blocked": {
@@ -21272,6 +21272,46 @@
    "blockers": []
   },
   {
+   "id": "infra_82_amalgam_eligible",
+   "label": "8.2 amalgamation tail is eligible",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_amalgam_eligible.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Inside an eligible subclass, the levels where bounded amalgamation holds form an eligible subclass.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.2 amalgamation tail is eligible",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The amalgamation tail inside an eligible subclass is itself an eligible subclass.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_82_assemble",
    "label": "8.2 assemble English clauses (1)–(5)",
    "section": 8,
@@ -22748,18 +22788,25 @@
    "label": "infra_82_remaining: remaining hole upstream of infra_82_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_82_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "assemble residual packaging the five Lemma 8.2 English clauses; upstream exists/orbit/mixed tips are IDK.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.2 on one tail: marked pairs exist, base isomorphisms extend, the pointed test holds, same-level arrows preserve orbits, and mixed-level comparison is preserved and reflected.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_82_remaining: remaining hole upstream of infra_82_assemble",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_75_iso_arbitrary",
+    "infra_82_amalgam_eligible",
+    "infra_82_finite_realization",
+    "infra_82_mixed_preserve_general",
+    "infra_82_mixed_reflect_general",
+    "infra_82_orbit_same_level_general"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -22773,7 +22820,14 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_75_iso_arbitrary",
+    "infra_82_amalgam_eligible",
+    "infra_82_finite_realization",
+    "infra_82_mixed_preserve_general",
+    "infra_82_mixed_reflect_general",
+    "infra_82_orbit_same_level_general"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -49818,6 +49872,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_finite_realization",
+   "to": "infra_82_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_amalgam_eligible",
+   "to": "infra_82_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_general",
+   "to": "infra_82_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_preserve_general",
+   "to": "infra_82_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_reflect_general",
+   "to": "infra_82_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_iso_arbitrary",
+   "to": "infra_82_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -49980,6 +50064,7 @@
   "infra_11_9_amalgam",
   "infra_11_9_extend",
   "infra_75_iso_arbitrary",
+  "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mixed_preserve_general",
   "infra_82_mixed_reflect_general",

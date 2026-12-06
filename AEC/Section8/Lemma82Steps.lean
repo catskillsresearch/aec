@@ -75,14 +75,14 @@ theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) := by
-  have := infra_82_exists_general W P hpack harr hiso
+  have := infra_82_exists_general W P hpack harr hiso hElig
   have := infra_82_pointed_general W P hpack harr hiso hord hElig
   have := infra_82_iso_extend_general W P hpack harr hiso hord hElig
-  have := infra_82_orbit_same_level_general W P hpack harr hiso
-  have := infra_82_mixed_preserve_general W P hpack harr hiso
-  have := infra_82_mixed_reflect_general W P hpack harr hiso
+  have := infra_82_orbit_same_level_general W P hpack harr hiso _ hElig
+  have := infra_82_mixed_preserve_general W P hpack harr hiso _ hElig
+  have := infra_82_mixed_reflect_general W P hpack harr hiso _ hElig
   have hclosure := infra_82_closure_bounds W P hpack harr hiso
-  exact infra_82_remaining W P hpack harr hiso
+  exact infra_82_remaining W P hpack harr hiso hord hElig
 
 end
 end AEC

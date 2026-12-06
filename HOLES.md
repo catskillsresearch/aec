@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T18:40:03Z\
-**`sorry` tokens in `AEC/`:** 52 · 52 open · 0 blocked · 0 idk · 1183 done + 102 provisional · 1337 nodes.
+**Updated:** 2026-12-06T18:58:12Z\
+**`sorry` tokens in `AEC/`:** 52 · 52 open · 0 blocked · 0 idk · 1183 done + 103 provisional · 1338 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_11_remaining` | open | provisional |
+| `infra_82_remaining` | open | provisional |
 
 ## Open now
 
@@ -60,11 +60,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `AEC/Section14/infra_14_4_remaining.lean` |  |
 | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/infra_14_5_remaining.lean` |  |
 | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `AEC/Section8/Lemma82PointedGeneralSupport.lean` |  |
+| `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
 | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `AEC/Section8/infra_82_mixed_preserve_general.lean` |  |
 | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `AEC/Section8/infra_82_mixed_reflect_general.lean` |  |
 | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `AEC/Section8/infra_82_orbit_same_level_general.lean` |  |
-| `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `AEC/Section8/infra_82_remaining.lean` |  |
 | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `AEC/Section8/infra_83_evaluate_on_H_general.lean` |  |
 | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `AEC/Section8/infra_83_remaining.lean` |  |
 | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `AEC/Section8/infra_84_remaining.lean` |  |
@@ -508,19 +508,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -741,6 +728,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
@@ -844,6 +844,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) |  |
 | done | `infra_78_closedTowerT_sup_mem` | infra | closure tower inside eligible subclass T |  |
 | done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
+| open | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible |  |
 | provisional | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) | `infra_82_exists_general`, `infra_82_iso_extend_general`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general`, `infra_82_pointed_general`, `infra_82_remaining` |
 | done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
 | done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |
@@ -893,7 +894,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_reflect_realize_single` | infra | 8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram |  |
 | done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
 | done | `infra_82_reflect_type_transport` | infra | Lemma 8.2(5) reflection: the small isomorphism transports the joint type |  |
-| open | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble |  |
+| provisional | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `infra_75_iso_arbitrary`, `infra_82_amalgam_eligible`, `infra_82_finite_realization`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general` |
 | done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |
 | done | `infra_82_tiedFreeMixed_base_equiv` | infra | Mixed tied freeness under a reindexed change of base tuple |  |
 | done | `infra_83_FZ_piece_for_list` | infra | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w |  |

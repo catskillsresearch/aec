@@ -25,8 +25,9 @@ identifies the whole types. Apply the small pair isomorphism test." Mixed
 reflection half (realize list + saturation + Thm 6.6). -/
 theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
-    ∃ T, ∃ hT : Tail W.eligible T,
+    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    ∃ T, ∃ hE : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
           (f₂ : MarkedArrow K S W P M₂ N₂),
         M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ → M₁.μ < N₁.μ →

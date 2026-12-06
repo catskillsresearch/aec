@@ -5451,7 +5451,7 @@
   "score": 50,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Tip-only sorry extracted from `infra_82_assemble`.",
+  "reason": "Lemma 8.2 packages existence, base extension, the pointed test, same-level orbits, and mixed comparison on one eligible tail.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6124,6 +6124,18 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "A bounded jointly fresh list is product-independent, so Theorem 7.13 gives its type and an all-dominated hull.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_amalgam_eligible": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The amalgamation tail inside an eligible subclass is itself an eligible subclass.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

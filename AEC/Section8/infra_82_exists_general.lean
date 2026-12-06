@@ -21,16 +21,39 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+theorem infra_82_exists_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    ∃ T, ∃ hE : EligibleSubclass R T,
+      ∀ μ (hμ : μ ∈ T) (X : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)),
+        ∃ M : MarkedPair K S W P, M.μ = μ ∧
+          ∃ e : SystemArrow K S (W.asSystem _ X) (W.asSystem _ M.X),
+            W.permitted (X := X) (Y := M.X) e ∧ ∀ v, Function.Bijective (e.onVertex v) := by
+  obtain ⟨T, hE, hfinite⟩ := infra_82_finite_realization W P hpack harr hiso R hR
+  have hTW : EligibleSubclass W.eligible T := EligibleSubclass.trans hE hR
+  have hT : Tail W.eligible T := ⟨hTW.1, hTW.2.1⟩
+  refine ⟨T, hE, fun μ hμ X => ?_⟩
+  let hel := Tail.mem hT hμ
+  have hfin : Finite (P.assign hel X).idx := Finite.of_equiv _ (P.arity hel X).symm
+  obtain ⟨Y, f, hf, b, hAll, htype⟩ := hfinite μ hμ X (P.assign hel X) hfin
+  let e := SystemArrow.refl (W.asSystem hel X)
+  have he : W.permitted X X e := W.structural_iso X X e (W.isStructIso_refl X)
+  exact ⟨⟨μ, hel, X, Y, f, hf, _, b, Equiv.refl _, htype.symm, hAll⟩,
+    rfl, e, he, fun _ => Function.bijective_id⟩
+
 theorem infra_82_exists_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ)),
         ∃ M : MarkedPair K S W P, M.μ = μ ∧
           ∃ e : SystemArrow K S (W.asSystem _ X) (W.asSystem _ M.X),
-            W.permitted (X := X) (Y := M.X) e ∧ ∀ v, Function.Bijective (e.onVertex v) :=
-  infra_82_exists_general_of_finite_realization W P
-    (infra_82_finite_realization W P hpack harr hiso)
+            W.permitted (X := X) (Y := M.X) e ∧ ∀ v, Function.Bijective (e.onVertex v) := by
+  obtain ⟨T, hE, h⟩ := infra_82_exists_eligible W P hpack harr hiso _ hElig
+  have hTW : EligibleSubclass W.eligible T := EligibleSubclass.trans hE hElig
+  exact ⟨T, ⟨hTW.1, hTW.2.1⟩, h⟩
 
 end
 end AEC

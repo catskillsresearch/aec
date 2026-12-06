@@ -38,9 +38,40 @@ Necessity (`→`) is `infra_82_pointed_necessity` (proved, scheme-general). Suff
 paper leaf `infra_75_iso_arbitrary` (the sorry; `infra_82_prop75_baf_arbitrary` only projects the tail).
 Section 8 hyps (`Section8Arrows`, prescription iso) stay on this tip; ordinary +
 package hyps on the leaf. Path A remains `infra_82_prop75_iso_general`. -/
-theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+theorem infra_82_pointed_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
+    ∃ T, ∃ hE : EligibleSubclass W.eligible T,
+      ∀ (M N : MarkedPair K S W P)
+        (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X)),
+        M.μ ∈ T → N.μ ∈ T →
+        (∀ v, Function.Bijective (e.onVertex v)) →
+        ∀ (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx)
+          {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y))
+          (t' : ι → Occurrence K S (W.asSystem N.hμ N.Y)), #ι < M.μ →
+          ((∃ arr : MarkedArrow K S W P M N, arr.onX = e ∧ arr.markMap = σ ∧
+              (∀ v, Function.Bijective (arr.onY.onVertex v)) ∧
+              ∀ i, arr.onY.mapOcc (t i) = t' i) ↔
+            ((∀ i (x : Occurrence K S (W.asSystem M.hμ M.X)), t i = M.incl.mapOcc x →
+                t' i = N.incl.mapOcc (e.mapOcc x)) ∧
+              SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
+                (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))) := by
+  obtain ⟨T, hTElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord hElig
+  refine ⟨T, hTElig, fun M N e hM _hN hbij he σ _ t t' hι => ?_⟩
+  refine ⟨?_, ?_⟩
+  · rintro ⟨arr, hX, hσ, -, hmap⟩
+    exact infra_82_pointed_necessity M N e he σ t t' arr hX hσ hmap
+  · intro h
+    exact infra_82_pointed_sufficiency_general harr M N e hbij he σ t t' hι h
+      (fun {X Y Y₂} incl hincl incl₂ hincl₂ {bIdx} b b₂ hb hAll hAll₂ hGal =>
+        (h75leaf M.μ hM (X := X) (Y := Y) incl hincl b hb hAll).1
+          Y₂ incl₂ hincl₂ b₂ hAll₂ hGal)
+
+theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -58,17 +89,8 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
                 t' i = N.incl.mapOcc (e.mapOcc x)) ∧
               SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
                 (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))) := by
-  obtain ⟨T, hTElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord hElig
-  let hT : Tail W.eligible T := ⟨hTElig.1, hTElig.2.1⟩
-  refine ⟨T, hT, fun M N e hM _hN hbij he σ _ t t' hι => ?_⟩
-  refine ⟨?_, ?_⟩
-  · rintro ⟨arr, hX, hσ, -, hmap⟩
-    exact infra_82_pointed_necessity M N e he σ t t' arr hX hσ hmap
-  · intro h
-    exact infra_82_pointed_sufficiency_general harr M N e hbij he σ t t' hι h
-      (fun {X Y Y₂} incl hincl incl₂ hincl₂ {bIdx} b b₂ hb hAll hAll₂ hGal =>
-        (h75leaf M.μ hM (X := X) (Y := Y) incl hincl b hb hAll).1
-          Y₂ incl₂ hincl₂ b₂ hAll₂ hGal)
+  obtain ⟨T, hE, h⟩ := infra_82_pointed_eligible W P hpack harr hiso hord hElig
+  exact ⟨T, ⟨hE.1, hE.2.1⟩, h⟩
 
 /-- English (Lemma 8.2 proof): "All lists used have bounds in the input arities;
 closure puts them below the small level." Given a uniform bound and the input

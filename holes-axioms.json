@@ -5026,6 +5026,12 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_82_amalgam_eligible": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6141,6 +6147,7 @@
   "infra_11_10_orbit_equiv": "theorem",
   "infra_11_11_free_lift": "theorem",
   "infra_11_11_product": "theorem",
-  "infra_11_11_dominated": "theorem"
+  "infra_11_11_dominated": "theorem",
+  "infra_82_amalgam_eligible": "theorem"
  }
 }

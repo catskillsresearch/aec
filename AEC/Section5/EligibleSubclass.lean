@@ -116,6 +116,108 @@ theorem countablySupClosed_lim {T : Set Cardinal.{u}} (h : CountablySupClosed T)
     have hfT : ∀ n, f n ∈ T := fun n => (hf n).1
     exact ⟨h.sup f hfT hstrict, sSup_range_mem_Lim f hfT hstrict⟩
 
+/-- A subclass of an eligible subclass, eligible over the intermediate class, is eligible
+over the original class. -/
+theorem trans {S T U : Set Cardinal.{u}} (hTU : EligibleSubclass T U)
+    (hST : EligibleSubclass S T) : EligibleSubclass S U :=
+  ⟨fun μ hμ => hST.1 (hTU.1 hμ), hTU.2.1, hTU.2.2⟩
+
+/-- The intersection of two eligible subclasses is an eligible subclass. -/
+theorem inter {S T₁ T₂ : Set Cardinal.{u}} (h₁ : EligibleSubclass S T₁)
+    (h₂ : EligibleSubclass S T₂) : EligibleSubclass S (T₁ ∩ T₂) := by
+  refine ⟨fun μ hμ => h₁.1 hμ.1, fun κ => ?_, ⟨?_⟩⟩
+  · -- Alternate between the two classes and take the countable supremum.
+    let alt : ℕ → Cardinal.{u} :=
+      Nat.rec (Classical.choose (h₁.2.1 κ)) (fun n ih =>
+        if n % 2 = 0 then Classical.choose (h₂.2.1 (Order.succ ih))
+        else Classical.choose (h₁.2.1 (Order.succ ih)))
+    have halt (n : ℕ) : alt n < alt (n + 1) := by
+      have hle : Order.succ (alt n) ≤ alt (n + 1) := by
+        by_cases hpar : n % 2 = 0
+        · simp only [alt, Nat.rec_add_one, hpar, ite_true]
+          exact (Classical.choose_spec (h₂.2.1 (Order.succ (alt n)))).1
+        · simp only [alt, Nat.rec_add_one, hpar, ite_false]
+          exact (Classical.choose_spec (h₁.2.1 (Order.succ (alt n)))).1
+      exact (Order.lt_succ _).trans_le hle
+    have hstrict : StrictMono alt := strictMono_nat_of_lt_succ halt
+    have heven0 : (0 : ℕ) % 2 = 0 := rfl
+    have hevenStep (n : ℕ) : (2 * n) % 2 = 0 := Nat.mod_eq_zero_of_dvd (dvd_mul_right 2 n)
+    have hoddStep (n : ℕ) : (2 * n + 1) % 2 ≠ 0 := by
+      rw [Nat.add_mod, hevenStep n, Nat.mod_eq_of_lt (Nat.one_lt_ofNat)]
+      decide
+    have heven : ∀ n, alt (2 * n) ∈ T₁ := by
+      intro n
+      induction n with
+      | zero => exact (Classical.choose_spec (h₁.2.1 κ)).2
+      | succ n _ =>
+        have hpar := hoddStep n
+        have hidx : 2 * (n + 1) = (2 * n + 1) + 1 := by omega
+        have hstep : alt ((2 * n + 1) + 1) =
+            Classical.choose (h₁.2.1 (Order.succ (alt (2 * n + 1)))) := by
+          simp [alt, Nat.rec_add_one, hpar, ite_false]
+        rw [hidx, hstep]
+        exact (Classical.choose_spec (h₁.2.1 (Order.succ (alt (2 * n + 1))))).2
+    have hodd : ∀ n, alt (2 * n + 1) ∈ T₂ := by
+      intro n
+      have hpar := hevenStep n
+      simp only [alt, Nat.rec_add_one, hpar, ite_true]
+      exact (Classical.choose_spec (h₂.2.1 (Order.succ (alt (2 * n))))).2
+    let μ : Cardinal.{u} := sSup (range alt)
+    have hsupEven : sSup (range fun n => alt (2 * n)) = μ := by
+      apply le_antisymm
+      · exact csSup_le (range_nonempty _) fun x hx => by
+          obtain ⟨n, rfl⟩ := hx
+          exact le_csSup bddAbove_of_small (mem_range_self (2 * n))
+      · refine csSup_le (range_nonempty alt) ?_
+        intro x hx
+        obtain ⟨n, rfl⟩ := hx
+        cases Nat.even_or_odd n with
+        | inl h =>
+          obtain ⟨k, hk⟩ := h
+          have hk' : n = 2 * k := by rw [hk, two_mul]
+          rw [hk']
+          exact le_csSup bddAbove_of_small (mem_range_self k)
+        | inr h =>
+          obtain ⟨k, hk⟩ := h
+          have hk' : n = 2 * k + 1 := by rw [hk, two_mul]
+          rw [hk']
+          exact (hstrict (Nat.lt_succ_self (2 * k + 1))).le.trans
+            (le_csSup bddAbove_of_small (mem_range_self (k + 1)))
+    have hsupOdd : sSup (range fun n => alt (2 * n + 1)) = μ := by
+      apply le_antisymm
+      · exact csSup_le (range_nonempty _) fun x hx => by
+          obtain ⟨n, rfl⟩ := hx
+          exact le_csSup bddAbove_of_small (mem_range_self (2 * n + 1))
+      · refine csSup_le (range_nonempty alt) ?_
+        intro x hx
+        obtain ⟨n, rfl⟩ := hx
+        cases Nat.even_or_odd n with
+        | inl h =>
+          obtain ⟨k, hk⟩ := h
+          have hk' : n = 2 * k := by rw [hk, two_mul]
+          rw [hk']
+          exact (hstrict (Nat.lt_succ_self (2 * k))).le.trans
+            (le_csSup bddAbove_of_small (mem_range_self k))
+        | inr h =>
+          obtain ⟨k, hk⟩ := h
+          have hk' : n = 2 * k + 1 := by rw [hk, two_mul]
+          rw [hk']
+          exact le_csSup bddAbove_of_small (mem_range_self k)
+    have hμ₁ : μ ∈ T₁ := by
+      rw [← hsupEven]
+      exact h₁.2.2.sup (fun n => alt (2 * n)) heven
+        (fun a b hab => hstrict (Nat.mul_lt_mul_of_pos_left hab (by decide : 0 < 2)))
+    have hμ₂ : μ ∈ T₂ := by
+      rw [← hsupOdd]
+      exact h₂.2.2.sup (fun n => alt (2 * n + 1)) hodd
+        (fun a b hab => hstrict
+          (Nat.add_lt_add_right (Nat.mul_lt_mul_of_pos_left hab (by decide : 0 < 2)) 1))
+    exact ⟨μ, (Classical.choose_spec (h₁.2.1 κ)).1.trans
+      (le_csSup bddAbove_of_small (mem_range_self 0)), hμ₁, hμ₂⟩
+  · intro f hf hstrict
+    exact ⟨h₁.2.2.sup f (fun n => (hf n).1) hstrict,
+      h₂.2.2.sup f (fun n => (hf n).2) hstrict⟩
+
 /-- Convention 5.3: `{μ ∈ T : sup(T ∩ μ) = μ > 0}` stays unbounded and countably-sup-closed. -/
 theorem lim {S T : Set Cardinal.{u}} (h : EligibleSubclass S T) :
     EligibleSubclass S (T ∩ Lim T) := by
