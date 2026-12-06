@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T18:25:52Z",
+ "updated": "2026-12-06T18:32:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
+ "sorryCount": 51,
  "doneCount": 1183,
  "counts": {
-  "open": 52,
+  "open": 51,
   "blocked": 0,
-  "provisional": 99,
+  "provisional": 100,
   "done": 1183,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
+  "open": 51,
   "blocked": 0,
-  "provisional": 62,
+  "provisional": 63,
   "done": 1031,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_remaining",
+   "id": "infra_1_2_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 28,
+   "T3": 27,
    "T4": 11,
    "T5": 13
   },
@@ -11987,18 +11987,20 @@
    "label": "infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble",
    "section": 1,
    "file": "AEC/Section1/infra_1_2_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Theorem 1.2 uniform eventual categoricity; English proof-step tips are True stubs with no port of the paper construction.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Theorem 1.2 is Proposition 2.3 applied to the qualitative form (infra_1_3_remaining): unbounded categoricity yields a categorical tail, and the uniform threshold is read off that tail.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble",
    "sectionTitle": "Section 1",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_1_3_remaining"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -12012,7 +12014,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_1_3_remaining"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -49654,6 +49658,11 @@
   {
    "from": "infra_11_10_orbit_equiv",
    "to": "infra_11_10_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_1_3_remaining",
+   "to": "infra_1_2_remaining",
    "kind": "hard"
   },
   {

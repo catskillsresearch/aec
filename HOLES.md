@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T18:25:52Z\
-**`sorry` tokens in `AEC/`:** 52 · 52 open · 0 blocked · 0 idk · 1183 done + 99 provisional · 1334 nodes.
+**Updated:** 2026-12-06T18:32:54Z\
+**`sorry` tokens in `AEC/`:** 51 · 51 open · 0 blocked · 0 idk · 1183 done + 100 provisional · 1334 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_10_remaining` | open | provisional |
+| `infra_1_2_remaining` | open | provisional |
 
 ## Open now
 
@@ -57,7 +57,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_remaining` | infra | infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble | `AEC/Section14/infra_14_3_remaining.lean` |  |
 | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `AEC/Section14/infra_14_4_remaining.lean` |  |
 | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `AEC/Section14/infra_14_5_remaining.lean` |  |
-| `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble | `AEC/Section1/infra_1_2_remaining.lean` |  |
 | `infra_1_3_remaining` | infra | infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble | `AEC/Section1/infra_1_3_remaining.lean` |  |
 | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `AEC/Section8/Lemma82PointedGeneralSupport.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
@@ -288,7 +287,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_1_2_coherence` | infra | theorem_1_2: coherence / arrows / diagrams |  |
 | done | `infra_1_2_key_estimate` | infra | theorem_1_2: key estimate / bound / isolation step |  |
 | done | `infra_1_2_main_construction` | infra | theorem_1_2: main construction or reduction from English |  |
-| open | `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble |  |
+| provisional | `infra_1_2_remaining` | infra | infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble | `infra_1_3_remaining` |
 | done | `infra_1_2_setup` | infra | theorem_1_2: setup / hypotheses / standing conventions |  |
 | provisional | `infra_1_3_assemble` | infra | theorem_1_3 assemble | `infra_1_3_remaining`, `theorem_14_5` |
 | done | `infra_1_3_closure` | infra | theorem_1_3: closure / packaging into the stated conclusion |  |

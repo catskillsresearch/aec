@@ -5151,7 +5151,7 @@
   "score": 50,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Tip-only sorry extracted from `infra_1_2_assemble`.",
+  "reason": "Uniform threshold from the qualitative tail via Proposition 2.3.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
