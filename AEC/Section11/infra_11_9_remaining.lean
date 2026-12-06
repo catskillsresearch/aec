@@ -1,11 +1,14 @@
 module
 
 public import AEC.Section11.ResultsSupport
+public import AEC.Section11.infra_11_9_extend
+public import AEC.Section11.infra_11_9_amalgam
 
 /-!
-# Hole tip `infra_11_9_remaining`
+# Theorem 11.9
 
-Single open tip: this module ends with the hole theorem.
+The two classification assertions, in the order of the English proof: extension of prescribed
+piece maps, then amalgamation of piece extensions, on one unbounded class of levels.
 -/
 
 @[expose] public section
@@ -19,7 +22,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_11_9_assemble`: tip-only `sorry` upstream of assemble. -/
+/-- Remaining hole extracted from `infra_11_9_assemble`. -/
 theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
@@ -46,7 +49,8 @@ theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
                 (∀ t, Function.Bijective (g.onVertex t)) ∧
                 (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
                 ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) := by
-  sorry
+  obtain ⟨T, hT, hext⟩ := infra_11_9_extend K D hD hL
+  refine ⟨T, hT, fun μ hμ => ⟨hext μ hμ, infra_11_9_amalgam K D hD hL T hT μ hμ⟩⟩
 
 end
 end AEC

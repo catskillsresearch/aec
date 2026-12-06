@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T02:57:52Z",
+ "updated": "2026-12-06T02:58:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
+ "sorryCount": 60,
  "doneCount": 1171,
  "counts": {
-  "open": 59,
-  "blocked": 90,
+  "open": 61,
+  "blocked": 92,
   "provisional": 3,
   "done": 1171,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 59,
-  "blocked": 53,
+  "open": 61,
+  "blocked": 55,
   "provisional": 3,
   "done": 1019,
   "idk": 0
@@ -44,17 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_6_remaining",
+   "id": "infra_11_7_remaining",
    "from": "open",
    "to": "blocked"
   },
   {
-   "id": "infra_82_exists_general",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_3_remaining",
+   "id": "infra_11_9_remaining",
    "from": "open",
    "to": "blocked"
   }
@@ -63,14 +58,14 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 34,
+   "T3": 32,
    "T4": 0,
    "T5": 1
   },
   "blocked": {
    "T1": 2,
    "T2": 3,
-   "T3": 67,
+   "T3": 69,
    "T4": 16,
    "T5": 2
   },
@@ -8444,7 +8439,7 @@
    "file": "AEC/Section11/infra_11_6_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_6_pointed, infra_11_6_realize. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8515,6 +8510,34 @@
     "tier": "T3",
     "tierName": "medium"
    },
+   "column": 44
+  },
+  {
+   "id": "infra_11_7_arrows",
+   "label": "11.7 scheme arrows",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_7_arrows.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Permitted arrows are the pointed geometric arrows, including mixed levels.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.7 scheme arrows",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
    "column": 44
   },
   {
@@ -8705,22 +8728,53 @@
    "column": 46
   },
   {
+   "id": "infra_11_7_objects",
+   "label": "11.7 scheme objects",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_7_objects.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Categorical geometric systems are the objects of the working scheme.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.7 scheme objects",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 44
+  },
+  {
    "id": "infra_11_7_remaining",
    "label": "infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_7_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§11.7 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_7_arrows, infra_11_7_objects. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_7_arrows",
+    "infra_11_7_objects"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -8734,7 +8788,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_11_7_arrows",
+    "infra_11_7_objects"
+   ],
    "column": 45,
    "axioms": [
     "propext",
@@ -8777,6 +8834,34 @@
     "tierName": "medium"
    },
    "column": 46
+  },
+  {
+   "id": "infra_11_9_amalgam",
+   "label": "11.9 amalgamate piece extensions",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_amalgam.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Two pointed piece-extensions of one system amalgamate over the matched new coordinates.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.9 amalgamate piece extensions",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 54
   },
   {
    "id": "infra_11_9_assemble",
@@ -8899,6 +8984,34 @@
    "column": 56
   },
   {
+   "id": "infra_11_9_extend",
+   "label": "11.9 extend prescribed piece maps",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_extend.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A pointed root isomorphism and piece bijections extend to a system isomorphism.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.9 extend prescribed piece maps",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 54
+  },
+  {
    "id": "infra_11_9_key_estimate",
    "label": "theorem_11_9: key estimate / bound / isolation step",
    "section": 11,
@@ -8971,18 +9084,21 @@
    "label": "infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_remaining.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "§11.9 assemble residual; English steps not ported.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_9_amalgam, infra_11_9_extend. Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_9_amalgam",
+    "infra_11_9_extend"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -8996,7 +9112,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_11_9_amalgam",
+    "infra_11_9_extend"
+   ],
    "column": 55,
    "axioms": [
     "propext",
@@ -20726,7 +20845,7 @@
    "file": "AEC/Section8/infra_82_exists_general.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_finite_realization. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35403,7 +35522,7 @@
    "file": "AEC/Section9/infra_9_3_remaining.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_9_3_succ, infra_9_3_zero. Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -48860,6 +48979,26 @@
   {
    "from": "infra_9_3_succ",
    "to": "infra_9_3_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_7_objects",
+   "to": "infra_11_7_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_7_arrows",
+   "to": "infra_11_7_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_extend",
+   "to": "infra_11_9_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_amalgam",
+   "to": "infra_11_9_remaining",
    "kind": "hard"
   },
   {

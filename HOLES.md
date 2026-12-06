@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T02:57:52Z\
-**`sorry` tokens in `AEC/`:** 58 · 59 open · 90 blocked · 0 idk · 1171 done + 3 provisional · 1323 nodes.
+**Updated:** 2026-12-06T02:58:28Z\
+**`sorry` tokens in `AEC/`:** 60 · 61 open · 92 blocked · 0 idk · 1171 done + 3 provisional · 1327 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_6_remaining` | open | blocked |
-| `infra_82_exists_general` | open | blocked |
-| `infra_9_3_remaining` | open | blocked |
+| `infra_11_7_remaining` | open | blocked |
+| `infra_11_9_remaining` | open | blocked |
 
 ## Open now
 
@@ -54,8 +53,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `AEC/Section11/infra_11_13_remaining.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 common copy of M₀ | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_11_6_realize` | infra | 11.6 tiled orders realized by Theorem 2.6 | `AEC/Section11/infra_11_6_realize.lean` |  |
-| `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble | `AEC/Section11/infra_11_7_remaining.lean` |  |
-| `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `AEC/Section11/infra_11_9_remaining.lean` |  |
+| `infra_11_7_arrows` | infra | 11.7 scheme arrows | `AEC/Section11/infra_11_7_arrows.lean` |  |
+| `infra_11_7_objects` | infra | 11.7 scheme objects | `AEC/Section11/infra_11_7_objects.lean` |  |
+| `infra_11_9_amalgam` | infra | 11.9 amalgamate piece extensions | `AEC/Section11/infra_11_9_amalgam.lean` |  |
+| `infra_11_9_extend` | infra | 11.9 extend prescribed piece maps | `AEC/Section11/infra_11_9_extend.lean` |  |
 | `infra_12_2_remaining` | infra | infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble | `AEC/Section12/infra_12_2_remaining.lean` |  |
 | `infra_12_3_remaining` | infra | infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble | `AEC/Section12/infra_12_3_remaining.lean` |  |
 | `infra_12_5_remaining` | infra | infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble | `AEC/Section12/infra_12_5_remaining.lean` |  |
@@ -1582,19 +1583,23 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_6_realize` | infra | 11.6 tiled orders realized by Theorem 2.6 |  |
 | blocked | `infra_11_6_remaining` | infra | infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble | `infra_11_6_pointed`, `infra_11_6_realize` |
 | done | `infra_11_6_setup` | infra | proposition_11_6: setup / hypotheses / standing conventions |  |
+| open | `infra_11_7_arrows` | infra | 11.7 scheme arrows |  |
 | blocked | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `infra_11_7_remaining`, `proposition_11_6` |
 | done | `infra_11_7_closure` | infra | proposition_11_7: closure / packaging into the stated conclusion |  |
 | done | `infra_11_7_coherence` | infra | proposition_11_7: coherence / arrows / diagrams |  |
 | done | `infra_11_7_key_estimate` | infra | proposition_11_7: key estimate / bound / isolation step |  |
 | done | `infra_11_7_main_construction` | infra | proposition_11_7: main construction or reduction from English |  |
-| open | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble |  |
+| open | `infra_11_7_objects` | infra | 11.7 scheme objects |  |
+| blocked | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble | `infra_11_7_arrows`, `infra_11_7_objects` |
 | done | `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions |  |
+| open | `infra_11_9_amalgam` | infra | 11.9 amalgamate piece extensions |  |
 | blocked | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining` |
 | done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
 | done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
+| open | `infra_11_9_extend` | infra | 11.9 extend prescribed piece maps |  |
 | done | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
 | done | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |
-| open | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble |  |
+| blocked | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_amalgam`, `infra_11_9_extend` |
 | done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
