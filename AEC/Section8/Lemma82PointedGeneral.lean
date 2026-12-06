@@ -394,7 +394,48 @@ Board: **Blocked (IDK)** — English step 1 (ω-exhaustion) needs Convention 5.1
 countable cofinality, not recorded on `IsWorkingPackage` / `WorkingScheme.eligible`.
 Tip id: `infra_82_prop75_baf_arbitrary` (same statement). -/
 theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W) :
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
+    ∃ T, ∃ hT : EligibleSubclass W.eligible T,
+      ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (EligibleSubclass.mem_source hT hμT)}
+        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+        (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
+        (b : bIdx → Occurrence K S (W.asSystem _ Y)),
+        #bIdx < μ → AllDominated incl hincl bIdx b →
+        (∀ (Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT))
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
+          AllDominated incl₂ hincl₂ bIdx b₂ →
+          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx) →
+          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+            SystemArrow.comp incl φ = incl₂ ∧
+            ∀ i, φ.mapOcc (b i) = b₂ i) ∧
+        (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
+          #xIdx < μ →
+          ∀ (Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT))
+            (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+            (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+            (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+            (x₂ : xIdx → Occurrence K S (W.asSystem _ Y₂)),
+            AllDominated incl₂ hincl₂ bIdx b₂ →
+            SameGaloisType (asTuple incl hincl (seqJoint b x))
+              (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
+              (Equiv.refl _) (Equiv.refl _) →
+            ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+              W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+              SystemArrow.comp incl φ = incl₂ ∧
+              (∀ i, φ.mapOcc (b i) = b₂ i) ∧
+              ∀ j, φ.mapOcc (x j) = x₂ j) := by
+  sorry
+
+
+/-- Holes-board tip id for the paper Prop 7.5(2) leaf (`infra_75_iso_arbitrary`). -/
+theorem infra_82_prop75_baf_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (Tail.mem hT hμT)}
         (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
@@ -428,45 +469,9 @@ theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShap
               SystemArrow.comp incl φ = incl₂ ∧
               (∀ i, φ.mapOcc (b i) = b₂ i) ∧
               ∀ j, φ.mapOcc (x j) = x₂ j) := by
-  sorry
+  obtain ⟨T, hT, H⟩ := infra_75_iso_arbitrary W hW hord hElig
+  exact ⟨T, ⟨hT.1, hT.2.1⟩, H⟩
 
-/-- Holes-board tip id for the paper Prop 7.5(2) leaf (`infra_75_iso_arbitrary`). -/
-theorem infra_82_prop75_baf_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W) :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (Tail.mem hT hμT)}
-        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem _ Y)),
-        #bIdx < μ → AllDominated incl hincl bIdx b →
-        (∀ (Y₂ : W.Object μ (Tail.mem hT hμT))
-          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
-          AllDominated incl₂ hincl₂ bIdx b₂ →
-          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-            (Equiv.refl bIdx) (Equiv.refl bIdx) →
-          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
-            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-            SystemArrow.comp incl φ = incl₂ ∧
-            ∀ i, φ.mapOcc (b i) = b₂ i) ∧
-        (∀ {xIdx : Type u} (x : xIdx → Occurrence K S (W.asSystem _ Y)),
-          #xIdx < μ →
-          ∀ (Y₂ : W.Object μ (Tail.mem hT hμT))
-            (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-            (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-            (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-            (x₂ : xIdx → Occurrence K S (W.asSystem _ Y₂)),
-            AllDominated incl₂ hincl₂ bIdx b₂ →
-            SameGaloisType (asTuple incl hincl (seqJoint b x))
-              (asTuple incl₂ hincl₂ (seqJoint b₂ x₂))
-              (Equiv.refl _) (Equiv.refl _) →
-            ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
-              W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-              SystemArrow.comp incl φ = incl₂ ∧
-              (∀ i, φ.mapOcc (b i) = b₂ i) ∧
-              ∀ j, φ.mapOcc (x j) = x₂ j) :=
-  infra_75_iso_arbitrary W hW hord
 
 /-- Section 8 packaging around Prop 7.5(2): empty shape via `diagram_iso`; nonempty
 uses a per-level clause-2 hyp (first conjunct of `infra_75_iso_arbitrary` on a closed
@@ -608,6 +613,223 @@ theorem infra_82_exists_of_empty_mark {K : AbstractElementaryClass.{u}} {S : Sys
   refine ⟨W.eligible, hT, fun μ hμ X => ?_⟩
   exact infra_82_marked_pair_of_base_values W P (Tail.mem hT hμ) X
     fun i => (hempty μ (Tail.mem hT hμ) X).elim i
+
+/-- Glue `SameGaloisType t p` through an `exists_level_copy`-style witness of `p`, whose left
+host-map is `refl` on `p.host` and whose right host-map `hj : Y → p.host` satisfies
+`hj ∘ f = p.incl` and `hj (b i) = p.val i`. No amalgamation required. -/
+theorem infra_82_sgt_trans_level_copy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    {t : TupleOver K S W hμ A} {p : TupleOver K S W hμ A} {ι : Type u}
+    {e1 : t.idx ≃ ι} {e2 : p.idx ≃ ι}
+    (h : SameGaloisType t p e1 e2)
+    (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ Y))
+    (hf : W.permitted (X := A) (Y := Y) f)
+    (b : p.idx → Occurrence K S (W.asSystem hμ Y))
+    (hj : SystemArrow K S (W.asSystem hμ Y) (W.asSystem p.hν p.host))
+    (hhj : W.permitted (X := Y) (Y := p.host) hj)
+    (hcomm_copy : ∀ v, (hj.onVertex v).comp (f.onVertex v) = p.incl.onVertex v)
+    (hval_copy : ∀ i, hj.mapOcc (b i) = p.val i) :
+    SameGaloisType t (asTuple f hf b) e1 e2 := by
+  rcases h with ⟨ρ, hρ, top, ft, fp, hft, hfp, hc, hv⟩
+  refine ⟨ρ, hρ, top, ft, SystemArrow.comp hj fp, hft, W.comp hj fp hhj hfp, ?_, ?_⟩
+  · intro v
+    calc (ft.onVertex v).comp (t.incl.onVertex v)
+        = (fp.onVertex v).comp (p.incl.onVertex v) := hc v
+      _ = (fp.onVertex v).comp ((hj.onVertex v).comp (f.onVertex v)) := by rw [hcomm_copy]
+      _ = ((SystemArrow.comp hj fp).onVertex v).comp (f.onVertex v) := by
+            ext x; rfl
+  · intro i
+    have h1 := hv i
+    change ft.mapOcc (t.val (e1.symm i)) =
+      (SystemArrow.comp hj fp).mapOcc (b (e2.symm i))
+    rw [SystemArrow.mapOcc_comp, hval_copy]
+    exact h1
+
+/-- Same-level copy of `p`, with the explicit `refl`/`hj` witness data of `exists_level_copy`. -/
+theorem infra_82_level_copy_witness {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hdown : HasMixedDownward W)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    (p : TupleOver K S W hμ A) (hp : #p.idx ≤ μ) :
+    ∃ (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ Y))
+      (hf : W.permitted (X := A) (Y := Y) f)
+      (b : p.idx → Occurrence K S (W.asSystem hμ Y))
+      (hj : SystemArrow K S (W.asSystem hμ Y) (W.asSystem p.hν p.host))
+      (_hhj : W.permitted (X := Y) (Y := p.host) hj),
+      (∀ v, (hj.onVertex v).comp (f.onVertex v) = p.incl.onVertex v) ∧
+      (∀ i, hj.mapOcc (b i) = p.val i) := by
+  classical
+  by_cases hv : Nonempty S.Vertex
+  · obtain ⟨v⟩ := hv
+    have hle : μ ≤ p.ν := by
+      have a := W.vertex_card hμ A v
+      have b := W.vertex_card p.hν p.host v
+      exact a.symm.le.trans
+        ((Cardinal.mk_le_of_injective (p.incl.onVertex v).injective).trans b.le)
+    have hb : #(Occurrence K S (W.asSystem hμ A) ⊕ p.idx) ≤ μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact (add_le_add (General.cardOcc A) hp).trans
+        (add_eq_self (W.eligible_infinite _ hμ)).le
+    obtain ⟨Y, j, hj, hjr⟩ :=
+      hdown.downward p.hν hμ p.host _ (Sum.elim p.incl.mapOcc p.val) hle hb
+    obtain ⟨f, hf, hfj⟩ := General.factorImage p.incl j p.incl_arrow hj (fun a => hjr (.inl a))
+    choose b hb using fun i => hjr (.inr i)
+    refine ⟨Y, f, hf, b, j, hj, fun w => congrArg (fun φ => φ.onVertex w) hfj, fun i => (hb i).symm⟩
+  · let f := SystemArrow.refl (W.asSystem hμ A)
+    have hf : W.permitted A A f := W.structural_iso A A f (W.isStructIso_refl A)
+    let b (i : p.idx) : Occurrence K S (W.asSystem hμ A) := (hv ⟨(p.val i).1⟩).elim
+    refine ⟨A, f, hf, b, p.incl, p.incl_arrow, fun w => (hv ⟨w⟩).elim,
+      fun i => (hv ⟨(p.val i).1⟩).elim⟩
+
+/-- Transport a Galois equality into `p` along a same-level copy of `p`. -/
+theorem infra_82_sgt_after_level_copy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hdown : HasMixedDownward W)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    {t : TupleOver K S W hμ A} {p : TupleOver K S W hμ A} {ι : Type u}
+    {e1 : t.idx ≃ ι} {e2 : p.idx ≃ ι}
+    (h : SameGaloisType t p e1 e2) (hp : #p.idx ≤ μ) :
+    ∃ (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ Y))
+      (hf : W.permitted (X := A) (Y := Y) f)
+      (b : p.idx → Occurrence K S (W.asSystem hμ Y)),
+      SameGaloisType t (asTuple f hf b) e1 e2 := by
+  obtain ⟨Y, f, hf, b, hj, hhj, hcomm, hval⟩ := infra_82_level_copy_witness hdown p hp
+  exact ⟨Y, f, hf, b, infra_82_sgt_trans_level_copy h Y f hf b hj hhj hcomm hval⟩
+
+/-- Finite index of a stationary prescription (via `arity`). -/
+theorem infra_82_assign_idx_le {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (P : StationaryPrescription K S W)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ) :
+    #(P.assign hμ X).idx ≤ μ := by
+  have hfin : Finite (P.assign hμ X).idx := Finite.of_equiv _ (P.arity hμ X).symm
+  exact (Cardinal.lt_aleph0_of_finite _).le.trans (W.eligible_infinite μ hμ)
+
+
+/-- The mark of `N`, read over `M.X` along the base iso `e` and reindexed by `σ`. -/
+def infra_82_markOverIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    (M N : MarkedPair K S W P)
+    (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
+    (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx) :
+    TupleOver K S W M.hμ M.X :=
+  ⟨N.μ, N.hμ, N.Y, SystemArrow.comp e N.incl, W.comp e N.incl he N.incl_arrow, M.bIdx,
+    fun j => N.b (σ j)⟩
+
+/-- Mark-only Galois type along a base iso when both marks are empty. -/
+theorem infra_82_mark_galois_along_empty {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {M N : MarkedPair K S W P}
+    (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
+    (he : W.permitted (X := M.X) (Y := N.X) e)
+    (hlev : M.μ = N.μ)
+    (hap : General.AmalgamationAt W M.hμ)
+    (hE : IsEmpty M.bIdx) :
+    ∃ σ : M.bIdx ≃ N.bIdx,
+      SameGaloisType (asTuple M.incl M.incl_arrow M.b)
+        (infra_82_markOverIso M N e he σ) (Equiv.refl _) (Equiv.refl _) := by
+  classical
+  obtain ⟨μ, hμ, X, Y, incl, hincl, bIdx, b, eM, hRealM, hdom⟩ := M
+  obtain ⟨μ', hμ', X', Y', incl', hincl', bIdx', b', eN, hRealN, hdom'⟩ := N
+  simp only at hlev e he hE ⊢
+  revert hap
+  subst hlev
+  intro hap
+  haveI := hE
+  haveI : IsEmpty bIdx' :=
+    (Equiv.isEmpty_congr
+      (eM.trans (((P.arity hμ X).trans (P.arity hμ X').symm).trans eN.symm))).1 hE
+  let σ : bIdx ≃ bIdx' := Equiv.equivOfIsEmpty bIdx bIdx'
+  refine ⟨σ, ?_⟩
+  obtain ⟨H, i, j, hi, hj, hmn⟩ :=
+    hap X Y Y' incl (SystemArrow.comp e incl') hincl (W.comp e incl' he hincl')
+  refine ⟨μ, hμ, H, i, j, hi, hj, fun v => congrArg (fun φ => φ.onVertex v) hmn, ?_⟩
+  intro idx
+  exact IsEmpty.elim hE idx
+
+/-- Lift mark-only Galois equality to the empty-extra (`PEmpty ⊕ _`) form. -/
+theorem infra_82_sgt_pempty_of_marks {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {M N : MarkedPair K S W P}
+    (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
+    (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx)
+    (h : SameGaloisType (asTuple M.incl M.incl_arrow M.b)
+      (infra_82_markOverIso M N e he σ) (Equiv.refl _) (Equiv.refl _)) :
+    SameGaloisType
+      (asTuple M.incl M.incl_arrow (Sum.elim (fun i : PEmpty.{u + 1} => i.elim) M.b))
+      (markedJointOver M N e he σ (fun i : PEmpty.{u + 1} => i.elim))
+      (Equiv.refl _) (Equiv.refl _) := by
+  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun i => ?_⟩
+  rcases i with i | j
+  · exact i.elim
+  · exact hv j
+
+/-- Mark Galois along a base isomorphism (Path A `iso_single` bridge). -/
+theorem infra_82_mark_galois_along {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    (hpack : IsWorkingPackage W) {M N : MarkedPair K S W P}
+    (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
+    (he : W.permitted (X := M.X) (Y := N.X) e)
+    (hlev : M.μ = N.μ)
+    (hap : General.AmalgamationAt W M.hμ) :
+    ∃ σ : M.bIdx ≃ N.bIdx,
+      SameGaloisType (asTuple M.incl M.incl_arrow M.b)
+        (infra_82_markOverIso M N e he σ) (Equiv.refl _) (Equiv.refl _) := by
+  classical
+  by_cases hE : IsEmpty M.bIdx
+  · exact infra_82_mark_galois_along_empty e he hlev hap hE
+  obtain ⟨μ, hμ, X, Y, incl, hincl, bIdx, b, eM, hRealM, _hdom⟩ := M
+  obtain ⟨μ', hμ', X', Y', incl', hincl', bIdx', b', eN, hRealN, _hdom'⟩ := N
+  simp only at hlev e he hap hE ⊢
+  subst hlev
+  obtain ⟨e0, hFLfull⟩ := P.along e he
+  obtain ⟨hFL, _hmaj⟩ := hFLfull
+  let σ : bIdx ≃ bIdx' := eM.trans (e0.trans eN.symm)
+  refine ⟨σ, ?_⟩
+  let pM := P.assign hμ X
+  let pN := P.assign hμ X'
+  let tM : TupleOver K S W hμ X := asTuple incl hincl b
+  let tN : TupleOver K S W hμ X' := asTuple incl' hincl' b'
+  let tNr := tN.restrict e he
+  let pNr := pN.restrict e he
+  have hNr : SameGaloisType tNr pNr eN (Equiv.refl _) :=
+    infra_82_sameGalois_restrict_general e he hRealN
+  have hpM : #pM.idx ≤ μ := infra_82_assign_idx_le P X
+  have hpNr : #pNr.idx ≤ μ := by
+    change #(pN.idx) ≤ μ
+    exact infra_82_assign_idx_le P X'
+  obtain ⟨Yr, fr, hfr, br, hjr, hhjr, hcr, hvr⟩ :=
+    infra_82_level_copy_witness hpack.2.1 pNr hpNr
+  let qNr : TupleOver K S W hμ X := asTuple fr hfr br
+  have hFL_q : SameGaloisType pM qNr e0 (Equiv.refl _) :=
+    infra_82_sgt_trans_level_copy hFL Yr fr hfr br hjr hhjr hcr hvr
+  have hNr_q : SameGaloisType tNr qNr eN (Equiv.refl _) :=
+    infra_82_sgt_trans_level_copy hNr Yr fr hfr br hjr hhjr hcr hvr
+  obtain ⟨Ym, fm, hfm, bm, hjm, hhjm, hcm, hvm⟩ :=
+    infra_82_level_copy_witness hpack.2.1 pM hpM
+  let qM : TupleOver K S W hμ X := asTuple fm hfm bm
+  have h_qM_qNr : SameGaloisType qM qNr e0 (Equiv.refl _) :=
+    SameGaloisType.symm
+      (infra_82_sgt_trans_level_copy (SameGaloisType.symm hFL_q) Ym fm hfm bm hjm hhjm hcm hvm)
+  have h_tM_qM : SameGaloisType tM qM eM (Equiv.refl _) :=
+    infra_82_sgt_trans_level_copy hRealM Ym fm hfm bm hjm hhjm hcm hvm
+  -- S1: qM ~ tNr along `(e0, eN)`; Path A then uses `swap_refl` of the
+  -- `(e0.trans eN.symm, refl)` form. Keep the common-index form and finish by
+  -- evaluating at `eM j`.
+  have S1raw : SameGaloisType qM tNr e0 eN :=
+    General.isolation_trans hpack hap rfl rfl rfl h_qM_qNr (SameGaloisType.symm hNr_q)
+  have S1 : SameGaloisType qM tNr (e0.trans eN.symm) (Equiv.refl tNr.idx) := by
+    rcases S1raw with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun i => ?_⟩
+    have h' := hv (eN i)
+    -- Goal: match at `(e0.trans eN.symm).symm i = e0.symm (eN i)` vs `i`.
+    erw [Equiv.symm_apply_apply eN i] at h'
+    exact h'
+  have S2 : SameGaloisType tM tNr eM (e0.trans eN.symm).symm :=
+    General.isolation_trans hpack hap rfl rfl rfl h_tM_qM (SameGaloisType.swap_refl S1)
+  rcases S2 with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, fun j => ?_⟩
+  have hj := hval (eM j)
+  erw [eM.symm_apply_apply j] at hj
+  exact hj
 
 end
 end AEC

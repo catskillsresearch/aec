@@ -207,8 +207,9 @@ private theorem ret_padded (J : Type u) [LinearOrder J] [WellFoundedLT J] : IsPa
   ⟨⟨Set.univ, mk_univ, subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
 
 /-- The strip tail supplies both amalgamation and approximate retractions at the *same*
-levels. Two arbitrary unbounded tails need not intersect. -/
-private theorem retAmalgamationTail {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+levels. Two arbitrary unbounded tails need not intersect. Public for Section 8 ports that
+compose Galois types via `General.isolation_trans`. -/
+theorem retAmalgamationTail {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧

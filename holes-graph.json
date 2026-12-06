@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-05T23:54:57Z",
+ "updated": "2026-12-06T00:20:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
+ "sorryCount": 43,
  "doneCount": 1171,
  "counts": {
-  "open": 0,
+  "open": 42,
   "blocked": 78,
   "provisional": 3,
   "done": 1171,
-  "idk": 44
+  "idk": 2
  },
  "goalCounts": {
   "open": 0,
@@ -18,11 +18,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 0,
+  "open": 42,
   "blocked": 41,
   "provisional": 3,
   "done": 1019,
-  "idk": 44
+  "idk": 2
  },
  "legend": {
   "open": "Every hard predecessor is done — work on it next",
@@ -32,7 +32,7 @@
   "idk": "Blocked (IDK): English audit stopped (don't-understand); pinned via catalog flag idk=true"
  },
  "notes": [
-  "Bulk IDK pass: all remaining green (open) tips pinned idk=true — infra_83_evaluate_on_H_general (needs 8.2 existence) and every infra_*_remaining assemble residual (depends on unfinished/IDK English leaves). Open count should be 0 after rebuild.",
+  "IDK revert: unpinned bulk-IDK tips that were not individually English-audited. Still IDK (real audits): infra_82_prop75_baf_arbitrary, infra_82_exists_general.",
   "Blocked (IDK) status (red): English audit stopped with don't-understand; catalog flag idk=true pins status out of the open queue. First use: infra_82_prop75_baf_arbitrary (Prop 7.5(2) ω-exhaustion needs Convention 5.1 countable cofinality not on IsWorkingPackage).",
   "Board engine ported from Ananova–Cont / WeakPathwiseIto on 2026-12-02: scripts/build_holes.py recomputes open/blocked/done with the transitive hard-predecessor rule (a node is open only when every hard predecessor is done). Labels, files, details, and hard/soft edges are the existing AEC catalog. Verification state is holes-verified.json. The previous long-form HOLES.md narrative is in HOLES-NOTES.md. Serve with scripts/serve_holes.sh (default http://127.0.0.1:8771/holes.html).",
   "Prop 6.13 hard-feeds theorem_7_13, proposition_7_8, lemma_7_11 (English §7 continuity / local character). Edge to proposition_6_15 stays soft (paper-number).",
@@ -42,203 +42,12 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_10_10_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_1_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_2_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_4_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_5_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_6_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_7_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_8_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_10_9_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_11_10_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_11_11_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_11_12_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_11_13_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_11_6_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_11_7_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_11_9_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_12_2_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_12_3_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_12_5_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_12_6_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_14_2_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_14_3_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_14_4_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_14_5_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_1_2_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_1_3_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_82_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_83_evaluate_on_H_general",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_83_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_84_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_85_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_86_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_9_1_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_9_2_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_9_3_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_9_6_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_9_7_remaining",
-   "from": "open",
-   "to": "idk"
-  },
-  {
-   "id": "infra_9_8_remaining",
-   "from": "open",
-   "to": "idk"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 42,
    "T4": 0,
    "T5": 0
   },
@@ -252,7 +61,7 @@
   "idk": {
    "T1": 0,
    "T2": 0,
-   "T3": 43,
+   "T3": 1,
    "T4": 0,
    "T5": 1
   }
@@ -4425,9 +4234,9 @@
    "label": "infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_10_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4457,8 +4266,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_10_setup",
@@ -4686,9 +4494,9 @@
    "label": "infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_1_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4718,8 +4526,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_1_setup",
@@ -4947,9 +4754,9 @@
    "label": "infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_2_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4979,8 +4786,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_2_setup",
@@ -5208,9 +5014,9 @@
    "label": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_4_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5240,8 +5046,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_4_setup",
@@ -5470,9 +5275,9 @@
    "label": "infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_5_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5502,8 +5307,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_5_setup",
@@ -5733,9 +5537,9 @@
    "label": "infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_6_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5765,8 +5569,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_6_setup",
@@ -5994,9 +5797,9 @@
    "label": "infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_7_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6026,8 +5829,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_7_setup",
@@ -6257,9 +6059,9 @@
    "label": "infra_10_8_remaining: remaining hole upstream of infra_10_8_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_8_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6289,8 +6091,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_8_setup",
@@ -6519,9 +6320,9 @@
    "label": "infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_10_9_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6551,8 +6352,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_10_9_setup",
@@ -6799,9 +6599,9 @@
    "label": "infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_11_10_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6831,8 +6631,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_11_10_setup",
@@ -7059,9 +6858,9 @@
    "label": "infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_11_11_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7091,8 +6890,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_11_11_setup",
@@ -7320,9 +7118,9 @@
    "label": "infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_11_12_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7352,8 +7150,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_11_12_setup",
@@ -7581,9 +7378,9 @@
    "label": "infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_11_13_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7613,8 +7410,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_11_13_setup",
@@ -7845,9 +7641,9 @@
    "label": "infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_11_6_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7877,8 +7673,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_11_6_setup",
@@ -8106,9 +7901,9 @@
    "label": "infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_11_7_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8138,8 +7933,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_11_7_setup",
@@ -8368,9 +8162,9 @@
    "label": "infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_11_9_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8400,8 +8194,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_11_9_setup",
@@ -8650,9 +8443,9 @@
    "label": "infra_12_2_remaining: remaining hole upstream of infra_12_2_assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_12_2_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8682,8 +8475,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_12_2_setup",
@@ -8911,9 +8703,9 @@
    "label": "infra_12_3_remaining: remaining hole upstream of infra_12_3_assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_12_3_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8943,8 +8735,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_12_3_setup",
@@ -9172,9 +8963,9 @@
    "label": "infra_12_5_remaining: remaining hole upstream of infra_12_5_assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_12_5_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9204,8 +8995,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_12_5_setup",
@@ -9433,9 +9223,9 @@
    "label": "infra_12_6_remaining: remaining hole upstream of infra_12_6_assemble",
    "section": 12,
    "file": "AEC/Section12/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_12_6_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9465,8 +9255,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_12_6_setup",
@@ -9695,9 +9484,9 @@
    "label": "infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_14_2_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9727,8 +9516,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_14_2_setup",
@@ -9956,9 +9744,9 @@
    "label": "infra_14_3_remaining: remaining hole upstream of infra_14_3_assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_14_3_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9988,8 +9776,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_14_3_setup",
@@ -10216,9 +10003,9 @@
    "label": "infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_14_4_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10248,8 +10035,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_14_4_setup",
@@ -10476,9 +10262,9 @@
    "label": "infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_14_5_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10508,8 +10294,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_14_5_setup",
@@ -10737,9 +10522,9 @@
    "label": "infra_1_2_remaining: remaining hole upstream of infra_1_2_assemble",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_1_2_assemble → Theorem 1.2. Upstream English path through eventual categoricity (Thm 14.5 / §8–14) is unfinished; no independent proof of the residual without that cascade.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10769,8 +10554,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_1_2_setup",
@@ -10997,9 +10781,9 @@
    "label": "infra_1_3_remaining: remaining hole upstream of infra_1_3_assemble",
    "section": 1,
    "file": "AEC/Section1/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_1_3_assemble → Theorem 1.3. Same cascade as Thm 1.2 (CategoricalUnbounded → CategoricalOnTail via Thm 14.5); residual unprovable while upstream is IDK/blocked.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11029,8 +10813,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_1_3_setup",
@@ -20189,16 +19972,16 @@
    "label": "8.2 base iso extends to pair iso (general W)",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: English uses the Prop 7.5 pair-isomorphism test ('the first part of the Lemma') to extend a base iso to a pair iso. That leaf is Blocked (IDK) as infra_82_prop75_baf_arbitrary; Path A proof is infra_82_iso_single via proposition_7_5.",
+   "detail": "Lemma 8.2 general-W English-step tip. Local proof complete via mark-Galois + retAmalgamationTail nest under Prop 7.5 EligibleSubclass; still carries sorryAx through infra_75_iso_arbitrary (IDK leaf).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.2 base iso extends to pair iso (general W)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_82_iso_single",
@@ -20224,8 +20007,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2,
-   "idk": true
+   "column": 2
   },
   {
    "id": "infra_82_iso_single",
@@ -20541,9 +20323,9 @@
    "label": "8.2 mixed-level preservation (general W)",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: English mixed preservation uses mixed Lemma 7.2 then the pair isomorphism test at the large level (Prop 7.5(2)). That arbitrary-W leaf is Blocked (IDK).",
+   "detail": "Lemma 8.2 general-W English-step tip. Reopened; prior IDK was dependence-cascade only, not a full audit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20575,17 +20357,16 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2,
-   "idk": true
+   "column": 2
   },
   {
    "id": "infra_82_mixed_reflect_general",
    "label": "8.2 mixed-level reflection (general W)",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: English mixed reflection uses mixed saturation, Theorem 6.6, and the small pair isomorphism test (Prop 7.5(2)). Prop 7.5(2) arbitrary-W is Blocked (IDK); Thm 6.6 is Path A packaging for single models.",
+   "detail": "Lemma 8.2 general-W English-step tip. Reopened; prior IDK was dependence-cascade only, not a full audit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20618,8 +20399,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2,
-   "idk": true
+   "column": 2
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -20819,9 +20599,9 @@
    "label": "8.2 same-level orbit preservation (general W)",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: English same-level orbit preservation ends by applying the pair isomorphism test (Prop 7.5(2)) after Lemma 7.2 free lifts and base homogeneity. Prop 7.5(2) arbitrary-W is Blocked (IDK); Path A is infra_82_orbit_preservation_single.",
+   "detail": "Lemma 8.2 general-W English-step tip. Reopened; prior IDK was dependence-cascade only, not a full audit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20853,8 +20633,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 2,
-   "idk": true
+   "column": 2
   },
   {
    "id": "infra_82_orbit_tail_single",
@@ -21271,9 +21050,9 @@
    "label": "infra_82_remaining: remaining hole upstream of infra_82_assemble",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_82_assemble. English clauses (1)–(5) for arbitrary W are Blocked (IDK) (exists / pointed via prop75 BAF / iso_extend / orbits / mixed preserve+reflect). Cannot close Lemma 8.2 without those leaves.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -21303,8 +21082,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_82_saturate_inside",
@@ -24317,9 +24095,9 @@
    "label": "8.3 evaluate template on H (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: English evaluates extracted term data on H to marked pairs (infra_83_template_presents_pair / value_pair). That needs marked-pair existence over template presentations (Lemma 8.2 / Thm 7.9), which is Blocked (IDK) as infra_82_exists_general. Path A only for samples.",
+   "detail": "English: evaluate extracted term data on H → marked pairs. Port of infra_83_template_presents_pair / value_pair. Reopened; not fully English-audited.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24353,8 +24131,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 4,
-   "idk": true
+   "column": 4
   },
   {
    "id": "infra_83_exists_gap",
@@ -28693,9 +28470,9 @@
    "label": "infra_83_remaining: remaining hole upstream of infra_83_assemble",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_83_assemble → Lemma83Conclusion. Depends on infra_83_evaluate_on_H_general (IDK) and Lemma 8.2 marked-pair samples.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -28725,8 +28502,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_83_remove_arity_general",
@@ -32744,9 +32520,9 @@
    "label": "infra_84_remaining: remaining hole upstream of infra_84_assemble",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_84_assemble → Lemma84Conclusion. English testing-beside-isolated-pair needs Lemma 8.3 template (blocked on 8.3 remaining/IDK).",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -32776,8 +32552,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_84_sameD_of_eq",
@@ -33677,9 +33452,9 @@
    "label": "infra_85_remaining: remaining hole upstream of infra_85_assemble",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_85_assemble → Lemma85Conclusion. Chain closure needs Lemma 8.4 (blocked on 8.4 remaining/IDK).",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33709,8 +33484,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_85_small_pair_system_general",
@@ -34015,9 +33789,9 @@
    "label": "infra_86_remaining: remaining hole upstream of infra_86_assemble",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_86_assemble → Theorem86Conclusion. Marked-increment package needs Lemmas 8.2–8.5 (upstream IDK).",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34047,8 +33821,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_9_1_assemble",
@@ -34243,9 +34016,9 @@
    "label": "infra_9_1_remaining: remaining hole upstream of infra_9_1_assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_9_1_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34275,8 +34048,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_9_1_setup",
@@ -34504,9 +34276,9 @@
    "label": "infra_9_2_remaining: remaining hole upstream of infra_9_2_assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_9_2_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34536,8 +34308,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_9_2_setup",
@@ -34768,9 +34539,9 @@
    "label": "infra_9_3_remaining: remaining hole upstream of infra_9_3_assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_9_3_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34800,8 +34571,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_9_3_setup",
@@ -35030,9 +34800,9 @@
    "label": "infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_9_6_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35062,8 +34832,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_9_6_setup",
@@ -35291,9 +35060,9 @@
    "label": "infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_9_7_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35323,8 +35092,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_9_7_setup",
@@ -35552,9 +35320,9 @@
    "label": "infra_9_8_remaining: remaining hole upstream of infra_9_8_assemble",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "idk",
+   "status": "open",
    "blocker": null,
-   "detail": "BLOCKED (IDK). IDK: residual of infra_9_8_assemble (catch-all tip-only sorry for the paper assemble). Upstream English-step tips for this result are unfinished, blocked, or IDK; no independent discharge of the residual.",
+   "detail": "Remaining hole extracted from assemble (tip-only sorry). Not IDK-audited; reopened after bulk-pin revert.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35584,8 +35352,7 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": true
+   ]
   },
   {
    "id": "infra_9_8_setup",
@@ -48163,6 +47930,11 @@
    "kind": "soft"
   }
  ],
- "frontier": [],
+ "frontier": [
+  "infra_82_iso_extend_general",
+  "infra_82_mixed_preserve_general",
+  "infra_82_mixed_reflect_general",
+  "infra_82_orbit_same_level_general"
+ ],
  "columnCount": 75
 }

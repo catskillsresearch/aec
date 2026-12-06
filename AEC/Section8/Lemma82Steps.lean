@@ -5,6 +5,7 @@ public import AEC.Section8.ReflectSingle
 public import AEC.Section8.Lemma82PointedGeneral
 public import AEC.Section8.MarkedPairExistsGeneral
 public import AEC.Section5.Results
+public import AEC.Section7.GeneralPackage
 
 /-!
 # Lemma 8.2 English proof-step stubs
@@ -56,7 +57,8 @@ package hyps on the leaf. Path A remains `infra_82_prop75_iso_general`. -/
 theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W) :
+    (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ (M N : MarkedPair K S W P)
         (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X)),
@@ -72,7 +74,8 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
                 t' i = N.incl.mapOcc (e.mapOcc x)) ∧
               SameGaloisType (asTuple M.incl M.incl_arrow (Sum.elim t M.b))
                 (markedJointOver M N e he σ t') (Equiv.refl _) (Equiv.refl _))) := by
-  obtain ⟨T, hT, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord
+  obtain ⟨T, hTElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord hElig
+  let hT : Tail W.eligible T := ⟨hTElig.1, hTElig.2.1⟩
   refine ⟨T, hT, fun M N e hM _hN hbij he σ _ t t' hι => ?_⟩
   refine ⟨?_, ?_⟩
   · rintro ⟨arr, hX, hσ, -, hmap⟩
@@ -87,10 +90,16 @@ theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemSh
 exists by bounded diagram homogeneity in C. ... The first part of the Lemma gives
 an isomorphism of the pairs taking the old tuple to its image." Base iso extends
 to a pair iso. Port of `infra_82_iso_single` / `infra_82_pair_extend`.
-Board: **Blocked (IDK)** — needs Prop 7.5(2) (`infra_82_prop75_baf_arbitrary`, IDK). -/
+
+Specializes the pointed test at the empty extra tuple (`PEmpty`), after matching marks
+along the free-extension identification from `P.along`. Prop 7.5(2) enters through
+`infra_82_pointed_general`. -/
 theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       ∀ (M N : MarkedPair K S W P)
         (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X)),
@@ -99,14 +108,75 @@ theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : Syste
         W.permitted (X := M.X) (Y := N.X) e →
         ∃ arr : MarkedArrow K S W P M N, arr.onX = e ∧
           ∀ v, Function.Bijective (arr.onY.onVertex v) := by
-  sorry
+  classical
+  -- Nest amalgamation under the Prop 7.5 eligible subclass, then specialize the
+  -- pointed test at the empty extra tuple.
+  obtain ⟨Tpt, hTptElig, h75leaf⟩ := infra_75_iso_arbitrary W hpack hord hElig
+  obtain ⟨Tam, hTam, hsub, hAm⟩ := retAmalgamationTail W hpack Tpt hTptElig
+  -- Rebuild the pointed test on `Tam ⊆ Tpt` via the leaf (same as `pointed_general`).
+  refine ⟨Tam, hTam, fun M N e hM hN hbij he => ?_⟩
+  have hMpt : M.μ ∈ Tpt := hsub hM
+  have hNpt : N.μ ∈ Tpt := hsub hN
+  have hap : General.AmalgamationAt W M.hμ := by
+    have := (hAm M.μ hM).1
+    convert this
+  have hι : #(PEmpty.{u + 1}) < M.μ := by
+    rw [Cardinal.mk_eq_zero]
+    exact Cardinal.aleph0_pos.trans_le (W.eligible_infinite M.μ M.hμ)
+  let tEmpty : PEmpty.{u + 1} → Occurrence K S (W.asSystem M.hμ M.Y) := fun i => i.elim
+  let tEmpty' : PEmpty.{u + 1} → Occurrence K S (W.asSystem N.hμ N.Y) := fun i => i.elim
+  have hbase : ∀ i (x : Occurrence K S (W.asSystem M.hμ M.X)),
+      tEmpty i = M.incl.mapOcc x → tEmpty' i = N.incl.mapOcc (e.mapOcc x) :=
+    fun i => i.elim
+  by_cases hv : Nonempty S.Vertex
+  · obtain ⟨v0⟩ := hv
+    have hlev : M.μ = N.μ := by
+      have h1 : #((W.asSystem M.hμ M.X).obj v0).carrier = M.μ := W.vertex_card M.hμ M.X v0
+      have h2 : #((W.asSystem N.hμ N.X).obj v0).carrier = N.μ := W.vertex_card N.hμ N.X v0
+      rw [← h1, ← h2]
+      exact Cardinal.mk_congr (Equiv.ofBijective _ (hbij v0))
+    obtain ⟨σ, hMark⟩ := infra_82_mark_galois_along hpack e he hlev hap
+    have hGal := infra_82_sgt_pempty_of_marks e he σ hMark
+    -- Pointed sufficiency via the nested Prop 7.5 leaf.
+    have hPoint :=
+      infra_82_pointed_sufficiency_general harr M N e hbij he σ tEmpty tEmpty' hι
+        ⟨hbase, hGal⟩
+        (fun {X Y Y₂} incl hincl incl₂ hincl₂ {bIdx} b b₂ hb hAll hAll₂ hGal' =>
+          (h75leaf M.μ hMpt (X := X) (Y := Y) incl hincl b hb hAll).1
+            Y₂ incl₂ hincl₂ b₂ hAll₂ hGal')
+    obtain ⟨arr, hX, -, hY, -⟩ := hPoint
+    exact ⟨arr, hX, hY⟩
+  · obtain ⟨e0, -, -⟩ := P.along e he
+    let σ : M.bIdx ≃ N.bIdx := M.realEq.trans (e0.trans N.realEq.symm)
+    have hGal : SameGaloisType
+        (asTuple M.incl M.incl_arrow (Sum.elim tEmpty M.b))
+        (markedJointOver M N e he σ tEmpty') (Equiv.refl _) (Equiv.refl _) := by
+      let φ : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem N.hμ N.Y) :=
+        ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
+      refine ⟨N.μ, N.hμ, N.Y, φ, SystemArrow.refl _,
+        (harr (X := M.Y) (Y := N.Y) φ).mpr fun v => (hv ⟨v⟩).elim,
+        W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => (hv ⟨v⟩).elim,
+        fun i => (hv ⟨((asTuple M.incl M.incl_arrow (Sum.elim tEmpty M.b)).val
+          ((Equiv.refl _).symm i)).1⟩).elim⟩
+    have hPoint :=
+      infra_82_pointed_sufficiency_general harr M N e hbij he σ tEmpty tEmpty' hι
+        ⟨hbase, hGal⟩
+        (fun {X Y Y₂} incl hincl incl₂ hincl₂ {bIdx} b b₂ hb hAll hAll₂ hGal' =>
+          (h75leaf M.μ hMpt (X := X) (Y := Y) incl hincl b hb hAll).1
+            Y₂ incl₂ hincl₂ b₂ hAll₂ hGal')
+    obtain ⟨arr, hX, -, hY, -⟩ := hPoint
+    exact ⟨arr, hX, hY⟩
 
 /-- English (Lemma 8.2 proof): "Suppose first that a pair maps to another pair at the
 same level. ... Lemma 7.2 therefore says that its joint type with the mark in the
 second base is the free extension of its old joint type." Same-level orbit
 preservation via Lem 7.2 + homogeneity. Port of
 `infra_82_orbit_preservation_single`.
-Board: **Blocked (IDK)** — English closes with the Prop 7.5 pair-iso test (also IDK). -/
+
+Audit: Path A uses tied freeness (`TiedAlong`) + `infra_72_over_B_isolation` + base
+homogeneity + pointed test. General `StationaryPrescription.along` is only untied
+`IsFreeLift`; tied general port and Lem 7.2 packaging on this tip's hyps are still open
+(`general_lemma_7_2` needs `CategoricalUnbounded` + eligible subclass). -/
 theorem infra_82_orbit_same_level_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -121,8 +191,7 @@ theorem infra_82_orbit_same_level_general {K : AbstractElementaryClass.{u}}
 /-- English (Lemma 8.2 proof): "The argument also proves preservation when two small
 pairs with a bounded match are mapped to a common larger level. Their joint types
 with the marks lift freely by the mixed-level form of Lemma 7.2." Mixed-level
-preservation half. Fragment of `infra_82_comparison_single`.
-Board: **Blocked (IDK)** — needs mixed Lem 7.2 + Prop 7.5(2) pair-iso test (IDK). -/
+preservation half. Fragment of `infra_82_comparison_single`. -/
 theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -141,8 +210,7 @@ theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
 /-- English (Lemma 8.2 proof): "For reflection, let a large pair isomorphism match
 the two images. ... Realize a copy of this list ... mixed saturation ... Theorem 6.6
 identifies the whole types. Apply the small pair isomorphism test." Mixed
-reflection half (realize list + saturation + Thm 6.6).
-Board: **Blocked (IDK)** — needs Thm 6.6 + Prop 7.5(2) pair-iso test (IDK). -/
+reflection half (realize list + saturation + Thm 6.6). -/
 theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
@@ -258,9 +326,11 @@ theorem infra_82_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
 the English proof-step tips. The remaining hole must obtain a common suitable tail
 and package the five conjuncts; arbitrary unbounded tails need not intersect. -/
 theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
-    (hord : IsOrdinaryScheme W) :
+    (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ)),
         ∃ M : MarkedPair K S W P, M.μ = μ ∧
@@ -302,8 +372,8 @@ theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) := by
   have := infra_82_exists_general W P hpack harr hiso
-  have := infra_82_pointed_general W P hpack harr hiso hord
-  have := infra_82_iso_extend_general W P hpack harr hiso
+  have := infra_82_pointed_general W P hpack harr hiso hord hElig
+  have := infra_82_iso_extend_general W P hpack harr hiso hord hElig
   have := infra_82_orbit_same_level_general W P hpack harr hiso
   have := infra_82_mixed_preserve_general W P hpack harr hiso
   have := infra_82_mixed_reflect_general W P hpack harr hiso
