@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T04:39:16Z\
-**`sorry` tokens in `AEC/`:** 54 · 55 open · 92 blocked · 0 idk · 1177 done + 3 provisional · 1327 nodes.
+**Updated:** 2026-12-06T04:45:37Z\
+**`sorry` tokens in `AEC/`:** 53 · 54 open · 92 blocked · 0 idk · 1178 done + 3 provisional · 1327 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_2_delta` | open | done |
-| `infra_10_8_bounds` | open | done |
+| `infra_10_4_omit_to_indep` | open | done |
 
 ## Open now
 
@@ -31,7 +30,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
 | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling | `AEC/Section10/infra_10_4_indep_to_omit.lean` |  |
-| `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence | `AEC/Section10/infra_10_4_omit_to_indep.lean` |  |
 | `infra_10_5_card` | infra | 10.5 closure bounds | `AEC/Section10/infra_10_5_card.lean` |  |
 | `infra_10_5_forces` | infra | 10.5 closure equals forcing | `AEC/Section10/infra_10_5_forces.lean` |  |
 | `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `AEC/Section10/infra_10_5_maps.lean` |  |
@@ -1472,8 +1470,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling |  |
 | done | `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step |  |
 | done | `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English |  |
-| open | `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence |  |
-| blocked | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `infra_10_4_indep_to_omit`, `infra_10_4_omit_to_indep` |
+| done | `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence |  |
+| blocked | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `infra_10_4_indep_to_omit` |
 | done | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
 | blocked | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `infra_10_5_remaining`, `lemma_10_4` |
 | open | `infra_10_5_card` | infra | 10.5 closure bounds |  |

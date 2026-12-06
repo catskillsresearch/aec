@@ -503,6 +503,11 @@
   "infra_10_4_coherence": [],
   "infra_10_4_key_estimate": [],
   "infra_10_4_main_construction": [],
+  "infra_10_4_omit_to_indep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_4_remaining": [
    "propext",
    "sorryAx",
@@ -5041,6 +5046,7 @@
   "infra_10_4_coherence": "theorem",
   "infra_10_4_key_estimate": "theorem",
   "infra_10_4_main_construction": "theorem",
+  "infra_10_4_omit_to_indep": "theorem",
   "infra_10_4_remaining": "theorem",
   "infra_10_4_setup": "theorem",
   "infra_10_5_assemble": "theorem",

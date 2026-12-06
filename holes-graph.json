@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T04:39:16Z",
+ "updated": "2026-12-06T04:45:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
- "doneCount": 1177,
+ "sorryCount": 53,
+ "doneCount": 1178,
  "counts": {
-  "open": 55,
+  "open": 54,
   "blocked": 92,
   "provisional": 3,
-  "done": 1177,
+  "done": 1178,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 54,
   "blocked": 55,
   "provisional": 3,
-  "done": 1025,
+  "done": 1026,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_delta",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_8_bounds",
+   "id": "infra_10_4_omit_to_indep",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +54,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 35,
-   "T4": 10,
+   "T4": 9,
    "T5": 10
   },
   "blocked": {
@@ -5406,7 +5401,7 @@
    "label": "10.4 omission yields independence",
    "section": 10,
    "file": "AEC/Section10/infra_10_4_omit_to_indep.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "A coupling that omits x gives product type via Proposition 10.2 and Proposition 6.12.",
    "path": "main",
@@ -5415,14 +5410,13 @@
    "paper": "10.4 omission yields independence",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5458,8 +5452,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_4_indep_to_omit",
-    "infra_10_4_omit_to_indep"
+    "infra_10_4_indep_to_omit"
    ],
    "declKind": "theorem",
    "difficulty": {
