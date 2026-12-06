@@ -433,6 +433,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_10_chain": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_10_closure": [],
   "infra_10_10_coherence": [],
   "infra_10_10_key_estimate": [],
@@ -5047,6 +5052,7 @@
   "general_theorem_7_13": "theorem",
   "general_theorem_7_9": "theorem",
   "infra_10_10_assemble": "theorem",
+  "infra_10_10_chain": "theorem",
   "infra_10_10_closure": "theorem",
   "infra_10_10_coherence": "theorem",
   "infra_10_10_key_estimate": "theorem",

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T16:08:05Z",
+ "updated": "2026-12-06T17:05:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
- "doneCount": 1179,
+ "sorryCount": 51,
+ "doneCount": 1180,
  "counts": {
-  "open": 52,
+  "open": 51,
   "blocked": 0,
   "provisional": 98,
-  "done": 1179,
+  "done": 1180,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
+  "open": 51,
   "blocked": 0,
   "provisional": 61,
-  "done": 1027,
+  "done": 1028,
   "idk": 0
  },
  "legend": {
@@ -42,12 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_10_chain",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 32,
+   "T3": 31,
    "T4": 9,
    "T5": 11
   },
@@ -4098,23 +4104,22 @@
    "label": "10.10 Löwenheim–Skolem chain down to λ",
    "section": 10,
    "file": "AEC/Section10/infra_10_10_chain.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Cut a non-surjective pointed pair with ‖A‖ ≥ λ and P(B) = f[P(A)] down to pointed submodels of size exactly λ, chain cofinality > λ₀, every point of the smaller codomain in the image.",
+   "detail": "Cut a non-surjective pointed pair with ‖A‖ ≥ λ and P(B) = f[P(A)] down to pointed submodels of size exactly λ by an ω-chain of exact hulls, every point of the smaller codomain in the image.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.10 Löwenheim–Skolem chain down to λ",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -4366,7 +4371,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_10_chain",
     "infra_10_10_hull",
     "infra_10_10_inPoint_down",
     "infra_10_9_remaining"
@@ -49558,7 +49562,6 @@
   }
  ],
  "frontier": [
-  "infra_10_10_chain",
   "infra_10_10_hull",
   "infra_10_10_inPoint_down",
   "infra_10_1_moved_realization",
