@@ -1,11 +1,11 @@
 module
 
-public import AEC.Section8.Lemma82StepsSupport
+public import AEC.Section8.infra_82_mixed_reflect_above
 
 /-!
 # Hole tip `infra_82_mixed_reflect_general`
 
-Single open tip: this module ends with the hole theorem.
+Mixed-level orbit reflection on the eligible subclass above its threshold.
 -/
 
 @[expose] public section
@@ -19,10 +19,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- English (Lemma 8.2 proof): "For reflection, let a large pair isomorphism match
-the two images. ... Realize a copy of this list ... mixed saturation ... Theorem 6.6
-identifies the whole types. Apply the small pair isomorphism test." Mixed
-reflection half (realize list + saturation + Thm 6.6). -/
 theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
@@ -37,7 +33,14 @@ theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
           (PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)) →
             PairOrbitEq M₁ M₂ σ t₁ t₂) := by
-  sorry
+  obtain ⟨θ, hθ⟩ :=
+    infra_82_mixed_reflect_above W P _hpack _harr _hiso R hR
+  have hE : EligibleSubclass R (eligibleTail R θ) :=
+    ⟨fun μ hμ => hμ.1, fun κ => EligibleSubclass.unbounded_tail hR.2.1 θ κ,
+      EligibleSubclass.countablySupClosed_tail hR.2.2 θ⟩
+  refine ⟨eligibleTail R θ, hE, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hM hMeq hN hNeq hlt ι t₁ t₂ hι σ horb
+  exact hθ M₁ M₂ N₁ N₂ f₁ f₂ hM.1 hM.2 hMeq hN.1 hN.2 hNeq hlt t₁ t₂ hι σ horb
 
 end
 end AEC

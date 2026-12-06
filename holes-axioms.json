@@ -5183,6 +5183,84 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_11_12_chosen": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_reflect_above": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_86_scheme": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_preserve_above": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_bounded": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_from_values": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_86_correspond": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_orbit_same_level_above": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_13_above": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_values_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_85_core": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_core": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_finite": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6325,6 +6403,19 @@
   "infra_9_6_above": "theorem",
   "infra_9_7_above": "theorem",
   "infra_9_8_above": "theorem",
-  "Tail.of_threshold": "theorem"
+  "Tail.of_threshold": "theorem",
+  "infra_11_12_chosen": "theorem",
+  "infra_82_mixed_reflect_above": "theorem",
+  "infra_86_scheme": "theorem",
+  "infra_82_mixed_preserve_above": "theorem",
+  "infra_11_12_bounded": "theorem",
+  "infra_83_from_values": "theorem",
+  "infra_86_correspond": "theorem",
+  "infra_82_orbit_same_level_above": "theorem",
+  "infra_11_13_above": "theorem",
+  "infra_83_values_general": "theorem",
+  "infra_85_core": "theorem",
+  "infra_84_core": "theorem",
+  "infra_11_12_finite": "theorem"
  }
 }

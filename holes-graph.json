@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-06T22:25:35Z",
+ "updated": "2026-12-06T22:33:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 56,
+ "sorryCount": 59,
  "doneCount": 1185,
  "counts": {
-  "open": 56,
+  "open": 59,
   "blocked": 0,
-  "provisional": 120,
+  "provisional": 130,
   "done": 1185,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
+  "open": 59,
   "blocked": 0,
-  "provisional": 83,
+  "provisional": 93,
   "done": 1033,
   "idk": 0
  },
@@ -44,27 +44,52 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_9_1_remaining",
+   "id": "infra_11_12_remaining",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_9_2_remaining",
+   "id": "infra_11_13_remaining",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_9_6_remaining",
+   "id": "infra_82_mixed_preserve_general",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_9_7_remaining",
+   "id": "infra_82_mixed_reflect_general",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_9_8_remaining",
+   "id": "infra_82_orbit_same_level_general",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_83_evaluate_on_H_general",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_83_remaining",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_84_remaining",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_85_remaining",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_86_remaining",
    "from": "open",
    "to": "provisional"
   }
@@ -73,8 +98,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 12,
-   "T4": 27,
+   "T3": 6,
+   "T4": 36,
    "T5": 17
   },
   "blocked": {
@@ -8323,6 +8348,86 @@
    "column": 52
   },
   {
+   "id": "infra_11_12_bounded",
+   "label": "Claim 11.12 bounded cost",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_bounded.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 bounded cost",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_11_12_chosen",
+   "label": "Claim 11.12 chosen pieces",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_chosen.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A bounded tuple sits in a subextension whose new pieces lie inside a chosen piece extension.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 chosen pieces",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A bounded tuple sits in a subextension whose new pieces lie inside a chosen piece extension.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_11_12_closure",
    "label": "claim_11_12: closure / packaging into the stated conclusion",
    "section": 11,
@@ -8389,6 +8494,46 @@
     "tierName": "medium"
    },
    "column": 52
+  },
+  {
+   "id": "infra_11_12_finite",
+   "label": "Claim 11.12 finite cost",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_finite.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A finite tuple sits in a subextension whose complementary pieces are finite.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 finite cost",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "A finite tuple sits in a subextension whose complementary pieces are finite.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -8463,18 +8608,22 @@
    "label": "infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§11.12 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §11.12 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_12_bounded",
+    "infra_11_12_chosen",
+    "infra_11_12_finite"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -8488,7 +8637,11 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_11_12_bounded",
+    "infra_11_12_chosen",
+    "infra_11_12_finite"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -8531,6 +8684,46 @@
     "tierName": "medium"
    },
    "column": 52
+  },
+  {
+   "id": "infra_11_13_above",
+   "label": "Claim 11.13 above a threshold",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_13_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A bounded complementary list makes the extension all-dominated and prime over those coordinates.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.13 above a threshold",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A bounded complementary list makes the extension all-dominated and prime over those coordinates.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_11_13_assemble",
@@ -8724,18 +8917,20 @@
    "label": "infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "§11.13 assemble residual; English steps not ported.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §11.13 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_13_above"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -8749,7 +8944,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_11_13_above"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -22849,25 +23046,68 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_82_mixed_preserve_above",
+   "label": "Lem 8.2 mixed preservation above a threshold",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_preserve_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Marked arrows to a common larger level preserve orbits of bounded tuples.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 mixed preservation above a threshold",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Marked arrows to a common larger level preserve orbits of bounded tuples.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_82_mixed_preserve_general",
    "label": "8.2 mixed-level preservation (general W)",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_general.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Mixed preservation is the mixed-level half of the same Path A TiedAlong + Lem 7.2 package as orbit_same_level; general W has no TiedAlong on StationaryPrescription.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Mixed preservation is the mixed-level half of the same Path A TiedAlong + Lem 7.2 package as orbit_same_level; general W has no TiedAlong on StationaryPrescription.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.2 mixed-level preservation (general W)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_82_comparison_single"
+    "infra_82_comparison_single",
+    "infra_82_mixed_preserve_above"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mixed_preserve_above"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -22891,26 +23131,69 @@
    "idk": false
   },
   {
+   "id": "infra_82_mixed_reflect_above",
+   "label": "Lem 8.2 mixed reflection above a threshold",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_reflect_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Marked arrows to a common larger level reflect orbits of bounded tuples.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 mixed reflection above a threshold",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Marked arrows to a common larger level reflect orbits of bounded tuples.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_82_mixed_reflect_general",
    "label": "8.2 mixed-level reflection (general W)",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_general.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Mixed reflection is the converse half of the TiedAlong + Lem 7.2 comparison package; same general-W gap as mixed_preserve / orbit_same_level.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Mixed reflection is the converse half of the TiedAlong + Lem 7.2 comparison package; same general-W gap as mixed_preserve / orbit_same_level.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.2 mixed-level reflection (general W)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_82_comparison_single",
+    "infra_82_mixed_reflect_above",
     "infra_82_mixed_reflection"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mixed_reflect_above"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -23127,25 +23410,68 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_82_orbit_same_level_above",
+   "label": "Lem 8.2 same-level orbits above a threshold",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_above.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A same-level marked arrow preserves orbits of bounded tuples above a threshold.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 same-level orbits above a threshold",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 55,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "A same-level marked arrow preserves orbits of bounded tuples above a threshold.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_82_orbit_same_level_general",
    "label": "8.2 same-level orbit preservation (general W)",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_general.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Path A needs TiedAlong + Lem 7.2 isolation; general StationaryPrescription.along is only untied IsFreeLift. general_lemma_7_2 needs CategoricalUnbounded + EligibleSubclass packaging on this tip's hyps.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Path A needs TiedAlong + Lem 7.2 isolation; general StationaryPrescription.along is only untied IsFreeLift. general_lemma_7_2 needs CategoricalUnbounded + EligibleSubclass packaging on this tip's hyps.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.2 same-level orbit preservation (general W)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_82_orbit_preservation_single"
+    "infra_82_orbit_preservation_single",
+    "infra_82_orbit_same_level_above"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_82_orbit_same_level_above"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -26649,23 +26975,26 @@
    "label": "8.3 evaluate template on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_evaluate_on_H_general.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 evaluate template on H (general)",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_83_lemma_8_3_full_single",
     "infra_83_template_presents_pair",
-    "infra_83_value_pair"
+    "infra_83_value_pair",
+    "infra_83_values_general"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_values_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -26787,6 +27116,46 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_from_values",
+   "label": "Lem 8.3 presentation of the values",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_from_values.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The evaluated marked pairs present the template and every marked pair is a value.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.3 presentation of the values",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 72,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The evaluated marked pairs present the template and every marked pair is a value.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -31025,18 +31394,21 @@
    "label": "infra_83_remaining: remaining hole upstream of infra_83_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_83_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Lemma 8.3 assemble residual (Lemma83Conclusion); upstream evaluate_on_H is IDK.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.3 assemble residual (Lemma83Conclusion); upstream evaluate_on_H is IDK.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_83_remaining: remaining hole upstream of infra_83_assemble",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_83_evaluate_on_H_general",
+    "infra_83_from_values"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -31050,7 +31422,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_83_evaluate_on_H_general",
+    "infra_83_from_values"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -33582,6 +33957,46 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_values_general",
+   "label": "Lem 8.3 values on a well-order",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_values_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The doubled template evaluates on a well-order to a marked pair of that cardinality.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.3 values on a well-order",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The doubled template evaluates on a well-order to a marked pair of that cardinality.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_83_values_realize_down",
    "label": "Lemma 8.3 proof (P.scheme): for the pair template, realizing p propagates from the value at J to the value at every I embedding into J (across levels)",
    "section": 8,
@@ -34049,6 +34464,46 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_core",
+   "label": "Lem 8.4 testing bound",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_core.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.4 testing bound",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 66,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -35076,18 +35531,20 @@
    "label": "infra_84_remaining: remaining hole upstream of infra_84_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_84_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Lemma 8.4 assemble residual (Lemma84Conclusion); English-step tips not discharged for general W.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.4 assemble residual (Lemma84Conclusion); English-step tips not discharged for general W.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_84_remaining: remaining hole upstream of infra_84_assemble",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_core"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -35101,7 +35558,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_84_core"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -35778,6 +36237,46 @@
    "column": 9
   },
   {
+   "id": "infra_85_core",
+   "label": "Lem 8.5 chain unions above a threshold",
+   "section": 8,
+   "file": "AEC/Section8/infra_85_core.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Increasing chains of marked pairs of the right cardinality have a marked-pair union.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.5 chain unions above a threshold",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Increasing chains of marked pairs of the right cardinality have a marked-pair union.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_85_extend_via_84_general",
    "label": "8.5 extend maps via Lem 8.4 testing (general)",
    "section": 8,
@@ -36009,18 +36508,20 @@
    "label": "infra_85_remaining: remaining hole upstream of infra_85_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_85_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Lemma 8.5 assemble residual; English-step tips not discharged for general W.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.5 assemble residual; English-step tips not discharged for general W.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_85_remaining: remaining hole upstream of infra_85_assemble",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_85_core"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -36034,7 +36535,9 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_85_core"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -36177,6 +36680,46 @@
     "tierName": "medium"
    },
    "column": 12
+  },
+  {
+   "id": "infra_86_correspond",
+   "label": "Thm 8.6 marked-pair correspondence",
+   "section": 8,
+   "file": "AEC/Section8/infra_86_correspond.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 8.6 marked-pair correspondence",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_86_eligible_subclass_retained",
@@ -36347,18 +36890,21 @@
    "label": "infra_86_remaining: remaining hole upstream of infra_86_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_86_remaining.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Theorem 8.6 assemble residual; English-step tips not discharged for general W.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Theorem 8.6 assemble residual; English-step tips not discharged for general W.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_86_remaining: remaining hole upstream of infra_86_assemble",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_86_correspond",
+    "infra_86_scheme"
+   ],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -36372,7 +36918,10 @@
      "unfinishedBlockers": 0
     }
    },
-   "deps": [],
+   "deps": [
+    "infra_86_correspond",
+    "infra_86_scheme"
+   ],
    "column": 1,
    "axioms": [
     "propext",
@@ -36381,6 +36930,46 @@
     "Quot.sound"
    ],
    "idk": false
+  },
+  {
+   "id": "infra_86_scheme",
+   "label": "Thm 8.6 doubled scheme",
+   "section": 8,
+   "file": "AEC/Section8/infra_86_scheme.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The marked-pair construction is a working scheme on the doubled shape.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 8.6 doubled scheme",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The marked-pair construction is a working scheme on the doubled shape.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_9_1_above",
@@ -51048,6 +51637,76 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_12_finite",
+   "to": "infra_11_12_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_bounded",
+   "to": "infra_11_12_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_chosen",
+   "to": "infra_11_12_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_above",
+   "to": "infra_11_13_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_above",
+   "to": "infra_82_orbit_same_level_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_preserve_above",
+   "to": "infra_82_mixed_preserve_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_reflect_above",
+   "to": "infra_82_mixed_reflect_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_values_general",
+   "to": "infra_83_evaluate_on_H_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_evaluate_on_H_general",
+   "to": "infra_83_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_from_values",
+   "to": "infra_83_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_core",
+   "to": "infra_84_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_core",
+   "to": "infra_85_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_scheme",
+   "to": "infra_86_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_correspond",
+   "to": "infra_86_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -51204,6 +51863,10 @@
   "infra_11_11_dominated",
   "infra_11_11_free_lift",
   "infra_11_11_product",
+  "infra_11_12_bounded",
+  "infra_11_12_chosen",
+  "infra_11_12_finite",
+  "infra_11_13_above",
   "infra_11_6_pointed",
   "infra_11_7_arrows",
   "infra_11_7_objects",
@@ -51224,10 +51887,15 @@
   "infra_75_match_schedule",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
-  "infra_82_mixed_preserve_general",
-  "infra_82_mixed_reflect_general",
-  "infra_82_orbit_same_level_general",
-  "infra_83_evaluate_on_H_general",
+  "infra_82_mixed_preserve_above",
+  "infra_82_mixed_reflect_above",
+  "infra_82_orbit_same_level_above",
+  "infra_83_from_values",
+  "infra_83_values_general",
+  "infra_84_core",
+  "infra_85_core",
+  "infra_86_correspond",
+  "infra_86_scheme",
   "infra_9_1_above",
   "infra_9_2_above",
   "infra_9_3_succ",

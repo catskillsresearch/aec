@@ -1,11 +1,12 @@
 module
 
-public import AEC.Section8.Lemma83StepsSupport
+public import AEC.Section8.infra_83_values_general
 
 /-!
 # Hole tip `infra_83_evaluate_on_H_general`
 
-Single open tip: this module ends with the hole theorem.
+The doubled template is the sample expansion of the scheme template. Its values on
+well-orders are the marked pairs of that cardinality.
 -/
 
 @[expose] public section
@@ -19,19 +20,17 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- English (Lemma 8.3 proof): "Let H be a well-order of a sufficiently closed
-input size λ, and evaluate the extracted term data on H. ... The evaluation and
-representation functions give both directions of generation." Port of
-`infra_83_template_presents_pair` / `infra_83_value_pair`. -/
 theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
     ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T,
       ∃ val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
           #I ∈ T → MarkedPair K S W P,
         ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
           (val I hI).μ = #I := by
-  sorry
+  obtain ⟨_, F, _⟩ := infra_83_samples_language_general W P hpack harr hiso
+  obtain ⟨T, hT, val, hcard⟩ := infra_83_values_general W P hpack harr hiso F
+  exact ⟨F, T, hT, val, hcard⟩
 
 end
 end AEC

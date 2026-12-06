@@ -1,11 +1,11 @@
 module
 
-public import AEC.Section8.ResultsSupport
+public import AEC.Section8.infra_85_core
 
 /-!
 # Hole tip `infra_85_remaining`
 
-Single open tip: this module ends with the hole theorem.
+Lemma 8.5 on the tail of eligible levels above its threshold.
 -/
 
 @[expose] public section
@@ -19,12 +19,24 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_85_assemble`: tip-only `sorry` upstream of assemble. -/
 theorem infra_85_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
     Lemma85Conclusion W P := by
-  sorry
+  obtain ⟨θ, hθ⟩ := infra_85_core W P hpack harr hiso
+  let T : Set Cardinal.{u} := {μ | μ ∈ W.eligible ∧ θ ≤ μ}
+  have hT : Tail W.eligible T := by
+    refine ⟨fun _ h => h.1, ?_⟩
+    intro κ
+    obtain ⟨μ, hle, hmem⟩ := W.eligible_unbounded (κ ⊔ θ)
+    exact ⟨μ, le_sup_left.trans hle, hmem, le_sup_right.trans hle⟩
+  refine ⟨T, hT, ?_⟩
+  intro μ hμ index _ _ M hlevel le hcomp hcard
+  obtain ⟨U, hU, incl, hcocone, hfactor⟩ := hθ μ hμ.1 hμ.2 index M hlevel le hcomp hcard
+  refine ⟨U, hU, incl, hcocone, ?_⟩
+  intro Z hZ hμZ toZ hto
+  have hZe : Z.μ ∈ W.eligible ∧ θ ≤ Z.μ := hZ
+  exact hfactor Z hZe.1 hZe.2 hμZ toZ hto
 
 end
 end AEC

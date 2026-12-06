@@ -1,11 +1,11 @@
 module
 
-public import AEC.Section8.ResultsSupport
+public import AEC.Section8.infra_84_core
 
 /-!
 # Hole tip `infra_84_remaining`
 
-Single open tip: this module ends with the hole theorem.
+Lemma 8.4 is the testing bound at the closed levels supplied by its core.
 -/
 
 @[expose] public section
@@ -19,12 +19,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_84_assemble`: tip-only `sorry` upstream of assemble. -/
 theorem infra_84_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
-    Lemma84Conclusion W P := by
-  sorry
+    Lemma84Conclusion W P :=
+  infra_84_core W P hpack harr hiso
 
 end
 end AEC

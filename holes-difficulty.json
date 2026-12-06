@@ -6418,5 +6418,161 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_11_12_finite": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A finite tuple sits in a subextension whose complementary pieces are finite.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_12_bounded": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_12_chosen": {
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A bounded tuple sits in a subextension whose new pieces lie inside a chosen piece extension.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_13_above": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A bounded complementary list makes the extension all-dominated and prime over those coordinates.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_orbit_same_level_above": {
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A same-level marked arrow preserves orbits of bounded tuples above a threshold.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_mixed_preserve_above": {
+  "score": 55,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Marked arrows to a common larger level preserve orbits of bounded tuples.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_mixed_reflect_above": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Marked arrows to a common larger level reflect orbits of bounded tuples.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_83_values_general": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The doubled template evaluates on a well-order to a marked pair of that cardinality.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_83_from_values": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The evaluated marked pairs present the template and every marked pair is a value.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_84_core": {
+  "score": 66,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_85_core": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Increasing chains of marked pairs of the right cardinality have a marked-pair union.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_86_scheme": {
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The marked-pair construction is a working scheme on the doubled shape.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_86_correspond": {
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }
