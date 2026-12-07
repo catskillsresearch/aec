@@ -6792,7 +6792,7 @@
   }
  },
  "infra_14_2_plus": {
-  "score": 62,
+  "score": 72,
   "tier": "T4",
   "tierName": "hard",
   "reason": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
