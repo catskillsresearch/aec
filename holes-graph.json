@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T03:44:36Z",
+ "updated": "2026-12-07T10:49:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
- "doneCount": 1199,
+ "sorryCount": 61,
+ "doneCount": 1202,
  "counts": {
-  "open": 62,
+  "open": 61,
   "blocked": 0,
-  "provisional": 151,
-  "done": 1199,
+  "provisional": 149,
+  "done": 1202,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 62,
+  "open": 61,
   "blocked": 0,
-  "provisional": 114,
-  "done": 1047,
+  "provisional": 112,
+  "done": 1050,
   "idk": 0
  },
  "legend": {
@@ -44,13 +44,18 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_from_pos",
+   "id": "infra_10_7_from_long",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   },
   {
-   "id": "infra_10_7_from_one",
-   "from": "open",
+   "id": "infra_10_7_from_pos",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_7_from_product",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -59,7 +64,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 14,
-   "T4": 43,
+   "T4": 42,
    "T5": 5
   },
   "blocked": {
@@ -6957,12 +6962,12 @@
    "label": "10.7 a longer product is independent over the base",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_from_long.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A product of length at least two over a pointed base is geometrically independent over P(B).",
+   "detail": "Each successive entry of a product is omitted by a model containing the base and the earlier entries, so the product step adjoins it to a λ₀-hull of that prefix.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -6973,7 +6978,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7024,9 +7028,9 @@
    "label": "10.7 nonempty product yields independence",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_from_pos.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A singleton product is independent over P(B) by the product step on a λ₀-hull. Longer lists are a separate tip.",
+   "detail": "A nonempty product over the pointed base is independent over P(B), by the singleton step and the same step on longer lists.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -7040,7 +7044,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7048,9 +7051,7 @@
     "infra_10_7_from_long",
     "infra_10_7_from_one"
    ],
-   "blockers": [
-    "infra_10_7_from_long"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7069,9 +7070,9 @@
    "label": "10.7 product yields independence",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_from_product.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The empty list is the image of an independent list under the strong embedding. The nonempty converse is a separate tip.",
+   "detail": "The empty list is the image of an independent list. A nonempty product is independent by adjoining each outside point to a λ₀-hull.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7080,9 +7081,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_7_from_pos"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_7_from_pos",
@@ -7090,7 +7089,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7221,7 +7219,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_7_from_product",
     "infra_10_7_to_product"
    ],
    "declKind": "theorem",
@@ -53586,7 +53583,6 @@
   "infra_10_6_pB",
   "infra_10_6_scheme",
   "infra_10_7_free_later",
-  "infra_10_7_from_long",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",

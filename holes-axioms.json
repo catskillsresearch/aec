@@ -690,13 +690,11 @@
   ],
   "infra_10_7_from_product": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_7_from_pos": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -707,7 +705,6 @@
   ],
   "infra_10_7_from_long": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

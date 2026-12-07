@@ -6002,11 +6002,11 @@
  "infra_10_7_from_product": {
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 1
   },
-  "reason": "The empty list is the image of an independent list under the strong embedding. The nonempty converse is a separate tip.",
+  "reason": "The empty list is the image of an independent list. A nonempty product is independent by adjoining each outside point to a λ₀-hull.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -6014,11 +6014,11 @@
  "infra_10_7_from_pos": {
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   },
-  "reason": "A singleton product is independent over P(B) by the product step on a λ₀-hull. Longer lists are a separate tip.",
+  "reason": "A nonempty product over the pointed base is independent over P(B), by the singleton step and the same step on longer lists.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -6038,11 +6038,11 @@
  "infra_10_7_from_long": {
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A product of length at least two over a pointed base is geometrically independent over P(B).",
+  "reason": "Each successive entry of a product is omitted by a model containing the base and the earlier entries, so the product step adjoins it to a λ₀-hull of that prefix.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
