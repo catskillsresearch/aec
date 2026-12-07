@@ -6447,7 +6447,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched list by a nonempty list that meets the complement of the base arrow.",
+  "reason": "Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_forth_edge": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A forth step whose new points are edge images of the current match is the other side's edge.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_forth_outer": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list by a nonempty list that is not made of edge images of that list.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6507,7 +6531,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched list by a nonempty list from the second object that meets the complement of the base arrow.",
+  "reason": "Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_back_edge": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A back step whose new points are edge images of the current match is the other side's edge.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_back_outer": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list from the second object by a nonempty list that is not made of edge images of that list.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

@@ -1,11 +1,12 @@
 module
 
-public import AEC.Section7.Infra75Match
-public import AEC.Section7.infra_75_base_match
+public import AEC.Section7.infra_75_local
+public import AEC.Section7.infra_75_back_outer
 
 /-!
 Extend a matched bounded list by a nonempty list from the second object that is not entirely
-contained in the image of the base arrow.
+contained in the image of the base arrow. Edge images of the current match are copied from the
+other side. A point outside those edges is a separate tip.
 -/
 
 @[expose] public section
@@ -48,7 +49,14 @@ theorem infra_75_back_fresh {K : AbstractElementaryClass.{u}} {S : SystemShape.{
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
             (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  obtain ⟨T, hE, houter⟩ := infra_75_back_outer W hW hord R hR
+  refine ⟨T, hE, ?_⟩
+  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
+    hι hκ hne hbase hmatch
+  by_cases hedge : ∀ i, IsEdgeOfMatch (W.asSystem _ Y₂) (seqJoint b₂ c₂) (d i)
+  · exact infra_75_back_edge W incl hincl incl₂ hincl₂ b b₂ c c₂ d hedge hmatch
+  · exact houter μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
+      hbase hedge hmatch
 
 end
 end AEC

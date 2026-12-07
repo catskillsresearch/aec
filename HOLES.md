@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T12:59:01Z\
-**`sorry` tokens in `AEC/`:** 60 · 60 open · 0 blocked · 0 idk · 1211 done + 153 provisional · 1424 nodes.
+**Updated:** 2026-12-07T13:14:28Z\
+**`sorry` tokens in `AEC/`:** 60 · 60 open · 0 blocked · 0 idk · 1213 done + 155 provisional · 1428 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_75_baf_union` | provisional | done |
-| `infra_75_match_chain` | provisional | done |
-| `infra_75_match_schedule` | open | done |
+| `infra_75_back_fresh` | open | provisional |
+| `infra_75_forth_fresh` | open | provisional |
+| `infra_75_forth_edge` | open | done |
+| `infra_75_back_edge` | open | done |
 
 ## Open now
 
@@ -61,8 +62,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `AEC/Section14/infra_14_4_zero.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
-| `infra_75_back_fresh` | infra | 7.5 back step off the base arrow | `AEC/Section7/infra_75_back_fresh.lean` |  |
-| `infra_75_forth_fresh` | infra | 7.5 forth step off the base arrow | `AEC/Section7/infra_75_forth_fresh.lean` |  |
+| `infra_75_back_outer` | infra | 7.5 back step outside the current edges | `AEC/Section7/infra_75_back_outer.lean` |  |
+| `infra_75_forth_outer` | infra | 7.5 forth step outside the current edges | `AEC/Section7/infra_75_forth_outer.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
 | `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types | `AEC/Section8/infra_82_mixed_preserve_compute.lean` |  |
@@ -518,6 +519,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -593,16 +607,20 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
 | provisional | `infra_75_back` | infra | Prop 7.5(2) back step | `infra_75_back_pos` |
 | done | `infra_75_back_base` | infra | 7.5 back step along the base arrow |  |
+| done | `infra_75_back_edge` | infra | 7.5 back step along an edge |  |
 | done | `infra_75_back_empty` | infra | 7.5 back step for an empty list |  |
-| open | `infra_75_back_fresh` | infra | 7.5 back step off the base arrow |  |
+| provisional | `infra_75_back_fresh` | infra | 7.5 back step off the base arrow | `infra_75_back_outer` |
+| open | `infra_75_back_outer` | infra | 7.5 back step outside the current edges |  |
 | provisional | `infra_75_back_pos` | infra | 7.5 back step for a nonempty list | `infra_75_back_fresh` |
 | done | `infra_75_baf_union` | infra | Prop 7.5(2) union |  |
 | done | `infra_75_equiv_family_commutes` | infra | Prop 7.5(2) family commutes with edges |  |
 | done | `infra_75_equiv_family_iso` | infra | Prop 7.5(2) family isomorphism |  |
 | provisional | `infra_75_forth` | infra | Prop 7.5(2) forth step | `infra_75_forth_pos` |
 | done | `infra_75_forth_base` | infra | 7.5 forth step along the base arrow |  |
+| done | `infra_75_forth_edge` | infra | 7.5 forth step along an edge |  |
 | done | `infra_75_forth_empty` | infra | 7.5 forth step for an empty list |  |
-| open | `infra_75_forth_fresh` | infra | 7.5 forth step off the base arrow |  |
+| provisional | `infra_75_forth_fresh` | infra | 7.5 forth step off the base arrow | `infra_75_forth_outer` |
+| open | `infra_75_forth_outer` | infra | 7.5 forth step outside the current edges |  |
 | provisional | `infra_75_forth_pos` | infra | 7.5 forth step for a nonempty list | `infra_75_forth_fresh` |
 | done | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y |  |
 | provisional | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `infra_75_iso_core` |
@@ -754,19 +772,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

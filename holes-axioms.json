@@ -5199,6 +5199,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_75_forth_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_forth_outer": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_75_back": [
    "propext",
    "sorryAx",
@@ -5222,6 +5233,17 @@
    "Quot.sound"
   ],
   "infra_75_back_fresh": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_back_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_back_outer": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6706,11 +6728,15 @@
   "infra_75_forth_pos": "theorem",
   "infra_75_forth_base": "theorem",
   "infra_75_forth_fresh": "theorem",
+  "infra_75_forth_edge": "theorem",
+  "infra_75_forth_outer": "theorem",
   "infra_75_back": "theorem",
   "infra_75_back_empty": "theorem",
   "infra_75_back_pos": "theorem",
   "infra_75_back_base": "theorem",
   "infra_75_back_fresh": "theorem",
+  "infra_75_back_edge": "theorem",
+  "infra_75_back_outer": "theorem",
   "infra_75_baf_union": "theorem",
   "infra_75_match_chain": "theorem",
   "infra_75_equiv_family_iso": "theorem",
