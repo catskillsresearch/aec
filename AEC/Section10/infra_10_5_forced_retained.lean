@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_5_omit_union
 
 /-!
 If `x` independently extends a finite independent list `xs` and every point of a finite
@@ -19,6 +20,16 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+private theorem forces_mono {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
+    {F G : Set M.carrier} {x : M.carrier} (hFG : F ⊆ G)
+    (h : Forces D M incl F x) : Forces D M incl G x := by
+  intro N g f0 b hN hg hf0 hcardN hcomp hb hcov W f Dmod d0 dW hW hDm hf hdW hcardW hcardD
+    hface hhit
+  exact h N g f0 b hN hg hf0 hcardN hcomp hb (fun a ha => hcov a (hFG ha))
+    W f Dmod d0 dW hW hDm hf hdW hcardW hcardD hface
+    (fun a ha c hc => hhit a (hFG ha) c hc)
+
 theorem infra_10_5_forced_retained (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
@@ -29,7 +40,9 @@ theorem infra_10_5_forced_retained (K : AbstractElementaryClass.{u}) [Categorica
     (G : Set M.carrier) (hG : G.Finite) (hGP : G ⊆ {z | InPointSet D M incl z})
     (hxG : x ∉ G) (hfor : ∀ y ∈ G, Forces D M incl {y | y ∈ xs} y) :
     ¬ Forces D M incl G x := by
-  sorry
+  intro hFor
+  exact infra_10_5_omit_union K D hD M incl hM hstrong hcard xs x hI hx hindep G hG hGP hxG hfor
+    (forces_mono D M incl Set.subset_union_left hFor)
 
 end
 end AEC

@@ -557,6 +557,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_5_omit_union": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_5_pregeom": [
    "propext",
    "sorryAx",
@@ -5545,6 +5551,7 @@
   "infra_10_5_main_construction": "theorem",
   "infra_10_5_maximal_extend": "theorem",
   "infra_10_5_forced_retained": "theorem",
+  "infra_10_5_omit_union": "theorem",
   "infra_10_5_pregeom": "theorem",
   "infra_10_5_pregeom_ext": "theorem",
   "infra_10_5_pregeom_idem": "theorem",

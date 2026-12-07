@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T01:48:15Z",
+ "updated": "2026-12-07T01:58:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 66,
  "doneCount": 1194,
  "counts": {
   "open": 66,
   "blocked": 0,
-  "provisional": 140,
+  "provisional": 141,
   "done": 1194,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 66,
   "blocked": 0,
-  "provisional": 103,
+  "provisional": 104,
   "done": 1042,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_maximal_extend",
+   "id": "infra_10_5_forced_retained",
    "from": "open",
    "to": "provisional"
   }
@@ -5672,20 +5672,24 @@
    "label": "10.5 avoiding model retains the forced points",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_forced_retained.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "The avoiding model of an independent list retains a finite set of points forced by that list and still omits x.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). G does not force x once an avoiding model of xs ∪ G omits x, by monotonicity of forcing.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 avoiding model retains the forced points",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_omit_union"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_omit_union"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -5902,6 +5906,46 @@
     "tierName": "medium"
    },
    "column": 1
+  },
+  {
+   "id": "infra_10_5_omit_union",
+   "label": "10.5 avoiding model of the independent list and the forced points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_omit_union.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "An independent extension of xs has an avoiding model that contains xs together with a finite set of points forced by xs, and still omits x.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 avoiding model of the independent list and the forced points",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "An independent extension of xs has an avoiding model that contains xs together with a finite set of points forced by xs, and still omits x.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_10_5_pregeom",
@@ -52884,6 +52928,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_omit_union",
+   "to": "infra_10_5_forced_retained",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53023,8 +53072,8 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_4_indep_to_omit",
-  "infra_10_5_forced_retained",
   "infra_10_5_maps",
+  "infra_10_5_omit_union",
   "infra_10_5_pregeom_exch",
   "infra_10_5_pregeom_idem",
   "infra_10_6_pB",

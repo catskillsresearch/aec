@@ -5835,7 +5835,19 @@
   "score": 60,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The avoiding model of an independent list retains a finite set of points forced by that list and still omits x.",
+  "reason": "G does not force x once an avoiding model of xs ∪ G omits x, by monotonicity of forcing.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_10_5_omit_union": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "An independent extension of xs has an avoiding model that contains xs together with a finite set of points forced by xs, and still omits x.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
