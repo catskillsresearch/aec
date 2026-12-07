@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T16:55:31Z",
+ "updated": "2026-12-07T18:48:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 58,
  "doneCount": 1240,
  "counts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 154,
+  "provisional": 155,
   "done": 1240,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 117,
+  "provisional": 118,
   "done": 1088,
   "idk": 0
  },
@@ -26040,17 +26040,17 @@
    }
   },
   {
-   "id": "infra_82_orbit_same_level_image_vertex",
-   "label": "Lem 8.2 nonempty image orbit on a vertex",
+   "id": "infra_82_orbit_same_level_image_test",
+   "label": "Lem 8.2 image pair orbit from the type-joint diagram",
    "section": 8,
-   "file": "AEC/Section8/infra_82_orbit_same_level_image_vertex.lean",
+   "file": "AEC/Section8/infra_82_orbit_same_level_image_test.lean",
    "status": "open",
    "blocker": null,
-   "detail": "On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+   "detail": "Given the type-joint diagram of the two image lists, those lists lie in one pair orbit.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lem 8.2 nonempty image orbit on a vertex",
+   "paper": "Lem 8.2 image pair orbit from the type-joint diagram",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -26070,12 +26070,56 @@
     "score": 64,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+    "reason": "Given the type-joint diagram of the two image lists, those lists lie in one pair orbit.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
      "statementTokens": null,
      "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
+   "id": "infra_82_orbit_same_level_image_vertex",
+   "label": "Lem 8.2 nonempty image orbit on a vertex",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_image_vertex.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 nonempty image orbit on a vertex",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_82_orbit_same_level_image_test"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_82_orbit_same_level_image_test"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+    "features": {
+     "hardDeclaredDeps": 1,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 1
     }
    }
   },
@@ -55083,6 +55127,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_orbit_same_level_image_test",
+   "to": "infra_82_orbit_same_level_image_vertex",
+   "kind": "hard"
+  },
+  {
    "from": "infra_82_mixed_preserve_lift_empty",
    "to": "infra_82_mixed_preserve_lift",
    "kind": "hard"
@@ -55301,7 +55350,7 @@
   "infra_82_mixed_preserve_compute_type",
   "infra_82_mixed_preserve_lift_list",
   "infra_82_mixed_reflect_types",
-  "infra_82_orbit_same_level_image_vertex",
+  "infra_82_orbit_same_level_image_test",
   "infra_82_orbit_same_level_mark_pos",
   "infra_83_from_values",
   "infra_83_values_general",

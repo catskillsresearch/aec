@@ -1,11 +1,12 @@
 module
 
-public import AEC.Section8.infra_82_base_homogeneity
+public import AEC.Section8.infra_82_orbit_same_level_image_test
 
 /-!
 A nonempty bounded list in a scheme with at least one vertex is carried to the same orbit by a
 same-level marked arrow when its joint with the mark is the tied free extension and an isolating
-fragment has been matched on the bases.
+fragment has been matched on the bases. The type-joints of the two image lists agree; the pair
+orbit is `infra_82_orbit_same_level_image_test`.
 -/
 
 @[expose] public section
@@ -21,7 +22,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_image_vertex {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (hv : Nonempty S.Vertex) :
     ∃ θ : Cardinal.{u},
@@ -46,8 +47,8 @@ theorem infra_82_orbit_same_level_image_vertex {K : AbstractElementaryClass.{u}}
             PairOrbitEq N N (Equiv.refl _) (fun i => f.onY.mapOcc (t₁ i))
               (fun i => f.onY.mapOcc (t₂ i)) := by
   refine ⟨0, ?_⟩
-  intro M N f _hMR _hθ hlev ι t₁ t₂ hι _hne horb _htied γ Z _e hfrag _he _hbij _hmatch
-  obtain ⟨α, hαb, -, -, hαt⟩ := horb
+  intro M N f _hMR _hθ hlev ι t₁ t₂ hι hne horb htied γ Z e hfrag he hbij hmatch
+  obtain ⟨α, hαb, hαX, hαY, hαt⟩ := horb
   have hfin : Finite M.bIdx :=
     Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
   have hbIdx : #M.bIdx < M.μ :=
@@ -59,9 +60,10 @@ theorem infra_82_orbit_same_level_image_vertex {K : AbstractElementaryClass.{u}}
   have hb : #((M.bIdx ⊕ ι) ⊕ γ) < M.μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite M.μ M.hμ) hbι hγ
-  obtain ⟨_eα, _heα, _hmap, _hD⟩ :=
+  obtain ⟨eα, heα, hmap, hD⟩ :=
     infra_82_image_type_diagram hlev f α hαb t₁ t₂ hαt Z hb
-  sorry
+  exact infra_82_orbit_same_level_image_test W P hpack harr hiso hv M N f hlev
+    t₁ t₂ hι hne α hαb hαX hαY hαt htied Z e hfrag he hbij hmatch eα heα hmap hD
 
 end
 end AEC

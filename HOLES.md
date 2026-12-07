@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T16:55:31Z\
-**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1240 done + 154 provisional · 1452 nodes.
+**Updated:** 2026-12-07T18:48:02Z\
+**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1240 done + 155 provisional · 1453 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -64,7 +64,7 @@ _None._
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_preserve_lift_list` | infra | Lem 8.2 nonempty mixed list | `AEC/Section8/infra_82_mixed_preserve_lift_list.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
-| `infra_82_orbit_same_level_image_vertex` | infra | Lem 8.2 nonempty image orbit on a vertex | `AEC/Section8/infra_82_orbit_same_level_image_vertex.lean` |  |
+| `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
 | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark | `AEC/Section8/infra_82_orbit_same_level_mark_pos.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
@@ -935,7 +935,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `infra_82_orbit_same_level_image_pos` |
 | done | `infra_82_orbit_same_level_image_empty` | infra | Lem 8.2 empty image orbit |  |
 | provisional | `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit | `infra_82_orbit_same_level_image_vertex` |
-| open | `infra_82_orbit_same_level_image_vertex` | infra | Lem 8.2 nonempty image orbit on a vertex |  |
+| open | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram |  |
+| provisional | `infra_82_orbit_same_level_image_vertex` | infra | Lem 8.2 nonempty image orbit on a vertex | `infra_82_orbit_same_level_image_test` |
 | provisional | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely | `infra_82_orbit_same_level_joint_pos` |
 | done | `infra_82_orbit_same_level_joint_empty` | infra | Lem 8.2 empty joint |  |
 | provisional | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint | `infra_72_tied_of_isolated_scheme` |
