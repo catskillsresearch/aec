@@ -5177,7 +5177,29 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_75_forth_empty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_forth_pos": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_75_back": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_back_empty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_back_pos": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6661,7 +6683,11 @@
   "infra_82_amalgam_eligible": "theorem",
   "infra_75_iso_core": "theorem",
   "infra_75_forth": "theorem",
+  "infra_75_forth_empty": "theorem",
+  "infra_75_forth_pos": "theorem",
   "infra_75_back": "theorem",
+  "infra_75_back_empty": "theorem",
+  "infra_75_back_pos": "theorem",
   "infra_75_baf_union": "theorem",
   "infra_75_match_chain": "theorem",
   "infra_75_equiv_family_iso": "theorem",

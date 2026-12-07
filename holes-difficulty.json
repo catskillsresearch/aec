@@ -6399,7 +6399,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Forth step of Proposition 7.5(2): extend a matched bounded list by new points of the first object.",
+  "reason": "Adding an empty list leaves the match unchanged. Adding a nonempty list is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_forth_empty": {
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Adding an empty list of points to a matched pair of bounded lists leaves the match unchanged.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_forth_pos": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched bounded list by a nonempty bounded list from the first all-dominated object.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6411,7 +6435,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Back step of Proposition 7.5(2): extend a matched bounded list by new points of the second object.",
+  "reason": "Adding an empty list on the second side leaves the match unchanged. Adding a nonempty list is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_back_empty": {
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Adding an empty list of points on the second side of a matched pair leaves the match unchanged.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_back_pos": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched bounded list by a nonempty bounded list from the second all-dominated object.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T11:05:51Z",
+ "updated": "2026-12-07T11:24:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 61,
- "doneCount": 1204,
+ "doneCount": 1206,
  "counts": {
   "open": 61,
   "blocked": 0,
-  "provisional": 151,
-  "done": 1204,
+  "provisional": 153,
+  "done": 1206,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 61,
   "blocked": 0,
-  "provisional": 114,
-  "done": 1052,
+  "provisional": 116,
+  "done": 1054,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_free_later",
+   "id": "infra_75_back",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_10_7_outside",
+   "id": "infra_75_back_empty",
    "from": "open",
    "to": "done"
   }
@@ -19326,20 +19326,25 @@
    "label": "Prop 7.5(2) back step",
    "section": 7,
    "file": "AEC/Section7/infra_75_back.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Extend a matched bounded list by a bounded list from the second all-dominated object.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Adding an empty list on the second side leaves the match unchanged. Adding a nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.5(2) back step",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_75_back_pos"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_75_back_empty",
+    "infra_75_back_pos"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -19360,6 +19365,73 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_75_back_empty",
+   "label": "7.5 back step for an empty list",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_back_empty.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Adding an empty list of points on the second side of a matched pair leaves the match unchanged.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 back step for an empty list",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_75_back_pos",
+   "label": "7.5 back step for a nonempty list",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_back_pos.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extend a matched bounded list by a nonempty bounded list from the second all-dominated object.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 back step for a nonempty list",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Extend a matched bounded list by a nonempty bounded list from the second all-dominated object.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_75_baf_union",
@@ -19549,20 +19621,25 @@
    "label": "Prop 7.5(2) forth step",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Extend a matched bounded list by a bounded list from the first all-dominated object.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Adding an empty list leaves the match unchanged. Adding a nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.5(2) forth step",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_75_forth_pos"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_75_forth_empty",
+    "infra_75_forth_pos"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -19583,6 +19660,73 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_75_forth_empty",
+   "label": "7.5 forth step for an empty list",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_forth_empty.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Adding an empty list of points to a matched pair of bounded lists leaves the match unchanged.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 forth step for an empty list",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_75_forth_pos",
+   "label": "7.5 forth step for a nonempty list",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_forth_pos.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extend a matched bounded list by a nonempty bounded list from the first all-dominated object.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 forth step for a nonempty list",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Extend a matched bounded list by a nonempty bounded list from the first all-dominated object.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_75_free_eval_glue",
@@ -53601,6 +53745,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_75_forth_empty",
+   "to": "infra_75_forth",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_forth_pos",
+   "to": "infra_75_forth",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_back_empty",
+   "to": "infra_75_back",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_back_pos",
+   "to": "infra_75_back",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53772,8 +53936,8 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_75_back",
-  "infra_75_forth",
+  "infra_75_back_pos",
+  "infra_75_forth_pos",
   "infra_75_match_schedule",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",

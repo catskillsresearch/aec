@@ -1,9 +1,11 @@
 module
 
-public import AEC.Section7.Infra75Match
+public import AEC.Section7.infra_75_back_empty
+public import AEC.Section7.infra_75_back_pos
 
 /-!
-For the second assertion, perform the same construction alternately on the two sides, at each step including the next list in the chosen exhaustion on the side to be covered. Both objects have isolation for the enlarged bounded list.
+Extend a matched bounded list by a bounded list from the second all-dominated object.
+An empty list leaves the match unchanged. A nonempty list is a separate tip.
 -/
 
 @[expose] public section
@@ -18,10 +20,16 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_75_back {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (_hord : IsOrdinaryScheme W)
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) (hord : IsOrdinaryScheme W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T, BackStep W T (EligibleSubclass.trans hE hR) := by
-  sorry
+  obtain ⟨T, hE, hpos⟩ := infra_75_back_pos W hW hord R hR
+  refine ⟨T, hE, ?_⟩
+  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
+  by_cases hempty : IsEmpty κ
+  · exact infra_75_back_empty W incl hincl incl₂ hincl₂ b b₂ c c₂ d hempty hmatch
+  · have hne : Nonempty κ := not_isEmpty_iff.mp hempty
+    exact hpos μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne hmatch
 
 end
 end AEC
