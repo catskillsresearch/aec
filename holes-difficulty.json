@@ -7131,10 +7131,10 @@
   "score": 64,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The pair isomorphism test applies at the large level.",
+  "reason": "The pair isomorphism test at a large level is the criterion already proved from Proposition 7.5(2), on the eligible subclass where that proposition holds.",
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }

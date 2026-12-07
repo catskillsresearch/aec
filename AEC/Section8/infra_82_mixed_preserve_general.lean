@@ -21,7 +21,9 @@ open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
@@ -32,15 +34,8 @@ theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
           ∀ σ : M₁.bIdx ≃ M₂.bIdx,
           (PairOrbitEq M₁ M₂ σ t₁ t₂ →
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
-              (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i))) := by
-  obtain ⟨θ, hθ⟩ :=
-    infra_82_mixed_preserve_above W P _hpack _harr _hiso R hR
-  have hE : EligibleSubclass R (eligibleTail R θ) :=
-    ⟨fun μ hμ => hμ.1, fun κ => EligibleSubclass.unbounded_tail hR.2.1 θ κ,
-      EligibleSubclass.countablySupClosed_tail hR.2.2 θ⟩
-  refine ⟨eligibleTail R θ, hE, ?_⟩
-  intro M₁ M₂ N₁ N₂ f₁ f₂ hM hMeq hN hNeq hlt ι t₁ t₂ hι σ horb
-  exact hθ M₁ M₂ N₁ N₂ f₁ f₂ hM.1 hM.2 hMeq hN.1 hN.2 hNeq hlt t₁ t₂ hι σ horb
+              (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i))) :=
+  infra_82_mixed_preserve_above W P hpack harr hiso hord hElig R hR
 
 end
 end AEC

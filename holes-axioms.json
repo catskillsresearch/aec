@@ -5521,7 +5521,6 @@
   ],
   "infra_82_mixed_preserve_test": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

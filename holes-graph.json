@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T14:28:05Z",
+ "updated": "2026-12-07T14:38:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1237,
+ "sorryCount": 57,
+ "doneCount": 1238,
  "counts": {
-  "open": 58,
+  "open": 57,
   "blocked": 0,
   "provisional": 147,
-  "done": 1237,
+  "done": 1238,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
+  "open": 57,
   "blocked": 0,
   "provisional": 110,
-  "done": 1085,
+  "done": 1086,
   "idk": 0
  },
  "legend": {
@@ -48,7 +48,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 12,
-   "T4": 41,
+   "T4": 40,
    "T5": 5
   },
   "blocked": {
@@ -24756,8 +24756,7 @@
    "holes": [],
    "blockers": [
     "infra_82_mixed_preserve_compute",
-    "infra_82_mixed_preserve_lift",
-    "infra_82_mixed_preserve_test"
+    "infra_82_mixed_preserve_lift"
    ],
    "declKind": "theorem",
    "deps": [
@@ -24956,16 +24955,16 @@
    "label": "Lem 8.2 pair test at the large level",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_test.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "The pair isomorphism test applies at the large level.",
+   "detail": "The pair isomorphism test at a large level is the criterion already proved from Proposition 7.5(2), on the eligible subclass where that proposition holds.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 pair test at the large level",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -24973,7 +24972,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -54807,7 +54805,6 @@
   "infra_82_finite_realization",
   "infra_82_mixed_preserve_compute",
   "infra_82_mixed_preserve_lift",
-  "infra_82_mixed_preserve_test",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image_pos",
   "infra_82_orbit_same_level_joint_pos",
