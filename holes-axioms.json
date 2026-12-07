@@ -5229,13 +5229,11 @@
   ],
   "infra_75_baf_union": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_75_match_chain": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5251,7 +5249,6 @@
   ],
   "infra_75_match_schedule": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

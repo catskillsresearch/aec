@@ -209,6 +209,40 @@ theorem infra_75_append_back {K : AbstractElementaryClass.{u}} {S : SystemShape.
   rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
   exact Cardinal.add_lt_of_lt hinf hι hκ
 
+/-- The occurrences in an object of level `μ` number at most `μ`. -/
+theorem infra_75_occ_le {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
+    (hinf : ℵ₀ ≤ μ) (X : W.Object μ hμ) :
+    #(Occurrence K S (W.asSystem hμ X)) ≤ μ := by
+  rw [Cardinal.mk_sigma]
+  have hpt : (sum fun v => #(((W.asSystem hμ X).obj v).carrier)) =
+      sum fun _ : S.Vertex => μ := by
+    congr
+    funext v
+    simpa [Model.card] using W.vertex_card hμ X v
+  rw [hpt, Cardinal.sum_const']
+  have : Finite S.Vertex := S.vertexFinite
+  by_cases hV : Nonempty S.Vertex
+  · have hpos : #S.Vertex ≠ 0 := Cardinal.mk_ne_zero_iff.mpr hV
+    have hle : #S.Vertex ≤ μ := (Cardinal.lt_aleph0_of_finite S.Vertex).le.trans hinf
+    rw [Cardinal.mul_eq_right hinf hle hpos]
+  · have hE : IsEmpty S.Vertex := not_nonempty_iff.mp hV
+    have h0 : #S.Vertex = 0 := Cardinal.mk_eq_zero_iff.mpr hE
+    simp [h0]
+
+/-- Equal occurrences have equal images under a specified arrow. -/
+theorem occurrence_edge_eq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {sys : SystemObject K S} {o o' : Occurrence K S sys} (ho : o = o')
+    {j : S.Vertex} (hs : S.specified o.1 j) (hs' : S.specified o'.1 j) :
+    sys.edge hs o.2 = sys.edge hs' o'.2 := by
+  rcases o with ⟨v, x⟩
+  rcases o' with ⟨v', x'⟩
+  have hv : v = v' := congrArg Sigma.fst ho
+  cases hv
+  have hx : x = x' := eq_of_heq (Sigma.ext_iff.mp ho).2
+  subst hx
+  exact congrArg (fun h => sys.edge h x) (Subsingleton.elim hs hs')
+
 /-- A type of cardinality at most `μ`, with `cf μ = ℵ₀`, is an increasing union of sets of
 cardinality below `μ`. -/
 theorem infra_75_exhaust {α : Type u} {μ : Cardinal.{u}} (hα : #α ≤ μ)
@@ -262,7 +296,15 @@ theorem infra_75_one_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
             c' j = ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩ ∧
             c₂' j = ⟨(p i).1, incl₂.onVertex (p i).1 (p i).2⟩) ∧
           (∀ i, ∃ j, c' j = d i) ∧
-          (∀ i, ∃ j, c₂' j = d₂ i) := by
+          (∀ i, ∃ j, c₂' j = d₂ i) ∧
+          ∀ (k : bIdx ⊕ ι) {j : S.Vertex}
+            (hs : S.specified (seqJoint b c k).1 j),
+            ∃ t,
+              c' t = ⟨j, (W.asSystem _ Y).edge hs (seqJoint b c k).2⟩ ∧
+              c₂' t = ⟨j, (W.asSystem _ Y₂).edge
+                ((sameGalois_vertex incl hincl incl₂ hincl₂ (seqJoint b c) (seqJoint b₂ c₂)
+                  hmatch k) ▸ hs)
+                (seqJoint b₂ c₂ k).2⟩ := by
   let push : κX → Occurrence K S (W.asSystem _ Y) :=
     fun i => ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩
   let push₂ : κX → Occurrence K S (W.asSystem _ Y₂) :=
@@ -305,7 +347,7 @@ theorem infra_75_one_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           (Equiv.refl _) (Equiv.refl _) :=
     hEdge
   refine ⟨ιB ⊕ κE, seqJoint cB edgeY, seqJoint cB₂ edgeY₂, hUse.2.1, hUse.2.2, ?_⟩
-  refine ⟨fun i => Sum.inl (Sum.inl (Sum.inl (Sum.inl i))), ?_, ?_, ?_, ?_⟩
+  refine ⟨fun i => Sum.inl (Sum.inl (Sum.inl (Sum.inl i))), ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     constructor
     · simp [seqJoint, cB, hembedB, hembedY, hBase]
@@ -321,6 +363,55 @@ theorem infra_75_one_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   · intro i
     refine ⟨Sum.inl (Sum.inr i), ?_⟩
     simp [seqJoint, cB₂]
+  · intro k j hs
+    let hv :=
+      sameGalois_vertex incl hincl incl₂ hincl₂ (seqJoint b c) (seqJoint b₂ c₂) hmatch k
+    let kB : bIdx ⊕ ιB :=
+      match k with
+      | Sum.inl i => Sum.inl i
+      | Sum.inr i => Sum.inr (Sum.inl (Sum.inl (Sum.inl i)))
+    have hocc : seqJoint b cB kB = seqJoint b c k := by
+      cases k with
+      | inl i => rfl
+      | inr i =>
+        have hstep : cB (Sum.inl (Sum.inl (Sum.inl i))) = c i := by
+          unfold cB
+          rw [(hembedB (Sum.inl (Sum.inl i))).1]
+          rw [(hembedY (Sum.inl i)).1]
+          exact (hBase.2.2 i).1
+        simpa [seqJoint, kB] using hstep
+    have hocc₂ : seqJoint b₂ cB₂ kB = seqJoint b₂ c₂ k := by
+      cases k with
+      | inl i => rfl
+      | inr i =>
+        have hstep : cB₂ (Sum.inl (Sum.inl (Sum.inl i))) = c₂ i := by
+          unfold cB₂
+          rw [(hembedB (Sum.inl (Sum.inl i))).2]
+          rw [(hembedY (Sum.inl i)).2]
+          exact (hBase.2.2 i).2
+        simpa [seqJoint, kB] using hstep
+    let hs' : S.specified (seqJoint b cB kB).1 j :=
+      (congrArg Sigma.fst hocc).symm ▸ hs
+    refine ⟨Sum.inr ⟨kB, ⟨j, hs'⟩⟩, ?_, ?_⟩
+    · have hY :=
+        occurrence_edge_eq (sys := W.asSystem _ Y) hocc.symm hs hs'
+      simp only [seqJoint]
+      unfold edgeY
+      exact congrArg
+        (fun z : ((W.asSystem _ Y).obj j).carrier =>
+          (⟨j, z⟩ : Occurrence K S (W.asSystem _ Y))) hY.symm
+    · have hs₂ : S.specified (seqJoint b₂ c₂ k).1 j := hv ▸ hs
+      have hs₂' : S.specified (seqJoint b₂ cB₂ kB).1 j :=
+        (congrArg Sigma.fst hocc₂).symm ▸ hs₂
+      have hY₂ :=
+        occurrence_edge_eq (sys := W.asSystem _ Y₂) hocc₂.symm hs₂ hs₂'
+      have hspec : (hvtx kB ▸ hs') = hs₂' := Subsingleton.elim _ _
+      simp only [seqJoint]
+      unfold edgeY₂
+      rw [hspec]
+      exact congrArg
+        (fun z : ((W.asSystem _ Y₂).obj j).carrier =>
+          (⟨j, z⟩ : Occurrence K S (W.asSystem _ Y₂))) hY₂.symm
 
 end
 end AEC
