@@ -5893,12 +5893,12 @@
  },
  "infra_10_5_pres": {
   "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A strong map over M₀ preserves and reflects finite closure.",
+  "reason": "A strong embedding over M₀ preserves and reflects finite closure because it preserves and reflects finite independence.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"

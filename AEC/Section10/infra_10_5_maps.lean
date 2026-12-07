@@ -36,7 +36,7 @@ theorem infra_10_5_maps (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         ∀ x, x ∈ cl (g '' {a | InPointSet D A fA a}) → ∃ a, InPointSet D A fA a ∧ g a = x) := by
   intro P cl
   refine ⟨?_, ?_⟩
-  · simpa [P, cl] using infra_10_5_pres K D hD M incl hM hstrong hcard
+  · simpa [P, cl] using infra_10_5_pres K D hD M incl hM hstrong hcard hls0
   · intro A fA g hA hfA hg hcomp hAcard x hx
     exact infra_10_5_rel_closed K D hD M incl hM hstrong hcard hls0 A fA g hA hfA hg hcomp
       hAcard (by simpa [cl] using hx)

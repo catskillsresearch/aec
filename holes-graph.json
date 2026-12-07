@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T02:43:15Z",
+ "updated": "2026-12-07T02:50:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1196,
+ "sorryCount": 62,
+ "doneCount": 1197,
  "counts": {
-  "open": 63,
+  "open": 62,
   "blocked": 0,
   "provisional": 149,
-  "done": 1196,
+  "done": 1197,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
+  "open": 62,
   "blocked": 0,
   "provisional": 112,
-  "done": 1044,
+  "done": 1045,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_from_product",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_10_7_image",
+   "id": "infra_10_5_pres",
    "from": "open",
    "to": "done"
   }
@@ -58,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 15,
+   "T3": 14,
    "T4": 43,
    "T5": 5
   },
@@ -5930,7 +5925,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_5_pres",
     "infra_10_5_rel_closed"
    ],
    "declKind": "theorem",
@@ -6222,12 +6216,12 @@
    "label": "10.5 strong maps preserve and reflect closure",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_pres.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A strong map over M₀ preserves and reflects finite closure.",
+   "detail": "A strong embedding over M₀ preserves and reflects finite closure because it preserves and reflects finite independence.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -6238,11 +6232,12 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
+   "deps": [
+    "infra_10_7_image"
+   ],
    "blockers": [],
    "difficulty": {
     "features": {
@@ -53275,6 +53270,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_image",
+   "to": "infra_10_5_pres",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53414,7 +53414,6 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_5_omit_union",
-  "infra_10_5_pres",
   "infra_10_6_pB",
   "infra_10_6_scheme",
   "infra_10_7_free",

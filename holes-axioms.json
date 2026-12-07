@@ -605,7 +605,6 @@
   ],
   "infra_10_5_pres": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
