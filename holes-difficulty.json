@@ -5754,7 +5754,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Theorem 7.9 plus Proposition 7.5 build an all-dominated model over M₀+S that retains S and omits x.",
+  "reason": "An independent extension omits its own set: the avoiding model of the empty extra set.",
   "score": 60,
   "tier": "T4",
   "tierName": "hard"

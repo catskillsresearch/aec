@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T01:58:58Z",
+ "updated": "2026-12-07T02:02:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
+ "sorryCount": 65,
  "doneCount": 1194,
  "counts": {
-  "open": 66,
+  "open": 65,
   "blocked": 0,
-  "provisional": 141,
+  "provisional": 142,
   "done": 1194,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 66,
+  "open": 65,
   "blocked": 0,
-  "provisional": 104,
+  "provisional": 105,
   "done": 1042,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_forced_retained",
+   "id": "infra_10_4_indep_to_omit",
    "from": "open",
    "to": "provisional"
   }
@@ -54,7 +54,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 15,
-   "T4": 46,
+   "T4": 45,
    "T5": 5
   },
   "blocked": {
@@ -5287,20 +5287,24 @@
    "label": "10.4 independence yields an omitting coupling",
    "section": 10,
    "file": "AEC/Section10/infra_10_4_indep_to_omit.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Theorem 7.9 and Proposition 7.5 build a coupling that retains S and omits x.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). An independent extension omits its own set: the avoiding model of the empty extra set.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.4 independence yields an omitting coupling",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_omit_union"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_omit_union"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -52933,6 +52937,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_omit_union",
+   "to": "infra_10_4_indep_to_omit",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53071,7 +53080,6 @@
  "frontier": [
   "infra_10_1_moved_realization",
   "infra_10_2_type",
-  "infra_10_4_indep_to_omit",
   "infra_10_5_maps",
   "infra_10_5_omit_union",
   "infra_10_5_pregeom_exch",

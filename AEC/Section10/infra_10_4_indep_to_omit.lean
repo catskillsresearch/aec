@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_5_omit_union
 
 /-!
 For a finite independent set S ⊆ P(M) and x ∈ P(M), S fails to force x if and only if S ∪ {x} is independent with x ∉ S. First suppose that a coupling contains a model D over M₀ and S but omits x.
@@ -27,7 +28,10 @@ theorem infra_10_4_indep_to_omit (K : AbstractElementaryClass.{u}) [CategoricalU
     (hx : InPointSet D M incl x)
     (hindep : IndependentlyExtends (pointIndep D M incl) x {y | y ∈ xs}) :
     ¬ Forces D M incl {y | y ∈ xs} x := by
-  sorry
+  have hnot := infra_10_5_omit_union K D hD M incl hM hincl hcard xs x hI hx hindep
+    (∅ : Set M.carrier) Set.finite_empty (by intro _ h; simp at h) (by simp)
+    (by intro _ h; simp at h)
+  simpa [Set.empty_union] using hnot
 
 end
 end AEC
