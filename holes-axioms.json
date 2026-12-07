@@ -5221,6 +5221,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_75_forth_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_forth_freshpoint": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_75_back": [
    "propext",
    "sorryAx",
@@ -5266,6 +5277,17 @@
    "Quot.sound"
   ],
   "infra_75_back_beyond": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_back_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75_back_freshpoint": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6754,6 +6776,8 @@
   "infra_75_forth_outer": "theorem",
   "infra_75_forth_walk": "theorem",
   "infra_75_forth_beyond": "theorem",
+  "infra_75_forth_det": "theorem",
+  "infra_75_forth_freshpoint": "theorem",
   "infra_75_back": "theorem",
   "infra_75_back_empty": "theorem",
   "infra_75_back_pos": "theorem",
@@ -6763,6 +6787,8 @@
   "infra_75_back_outer": "theorem",
   "infra_75_back_walk": "theorem",
   "infra_75_back_beyond": "theorem",
+  "infra_75_back_det": "theorem",
+  "infra_75_back_freshpoint": "theorem",
   "infra_75_baf_union": "theorem",
   "infra_75_match_chain": "theorem",
   "infra_75_equiv_family_iso": "theorem",

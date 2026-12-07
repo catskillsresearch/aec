@@ -1,10 +1,12 @@
 module
 
-public import AEC.Section7.infra_75_walk
+public import AEC.Section7.infra_75_determined
+public import AEC.Section7.infra_75_forth_freshpoint
 
 /-!
 Extend a matched list by a nonempty list that is not the image of that list under a finite
-chain of specified arrows.
+chain of specified arrows. Points on the base arrow or on such a chain are copied from the
+other side. A point that is neither is a separate tip.
 -/
 
 @[expose] public section
@@ -48,7 +50,15 @@ theorem infra_75_forth_beyond {K : AbstractElementaryClass.{u}} {S : SystemShape
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
             (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  obtain ⟨T, hE, hfresh⟩ := infra_75_forth_freshpoint W hW hord R hR
+  refine ⟨T, hE, ?_⟩
+  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
+    hι hκ hne _hbase _hwalk hmatch
+  by_cases hdet : ∀ i, InBaseImage incl (d i) ∨
+      IsWalkOfMatch (W.asSystem _ Y) (seqJoint b c) (d i)
+  · exact infra_75_forth_det W incl hincl incl₂ hincl₂ b b₂ c c₂ d hdet hmatch
+  · exact hfresh μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
+      hdet hmatch
 
 end
 end AEC

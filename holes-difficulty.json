@@ -6495,7 +6495,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched list by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
+  "reason": "Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_forth_det": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A forth step whose new points each lie on the base arrow or on a chain from the current match is the other side of that data.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_forth_freshpoint": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list by a nonempty list containing a point off the base arrow and off every chain from the current match.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6603,7 +6627,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched list from the second object by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
+  "reason": "Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_back_det": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A back step whose new points each lie on the base arrow or on a chain from the current match is the other side of that data.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_back_freshpoint": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list from the second object by a nonempty list containing a point off the base arrow and off every chain from the current match.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
