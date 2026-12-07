@@ -5319,7 +5319,6 @@
   ],
   "infra_82_mixed_reflect_homo": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

@@ -60,7 +60,16 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
   have hγ : #γ < M₁.μ := hZ.1
   obtain ⟨Wcopy, hCopy⟩ :=
     hRe M₁ M₂ N₁ N₂ f₁ f₂ hMR hθRe hMeq hNR hθReN hNeq hlt t₁ t₂ hι β Z hγ hMove
-  obtain ⟨e, he, hbij, hmatch⟩ := hHo M₁ M₂ hMR hθHo hMeq Z Wcopy hγ
+  have hγN : #γ < N₁.μ := hγ.trans hlt
+  have hPres := W.diagram_preserved M₁.X N₁.X f₁.onX f₁.onX_arrow Z hγ hγN
+  have hBack := W.diagram_symm M₂.X N₂.X Wcopy
+    (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j))) hCopy
+  have hMid := W.diagram_trans M₁.X N₁.X N₂.X Z
+    (fun j => f₁.onX.mapOcc (Z j))
+    (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j))) hPres hMove
+  have hDiag := W.diagram_trans M₁.X N₂.X M₂.X Z
+    (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j))) Wcopy hMid hBack
+  obtain ⟨e, he, hbij, hmatch⟩ := hHo M₁ M₂ hMR hθHo hMeq Z Wcopy hγ hDiag
   exact hTy M₁ M₂ N₁ N₂ f₁ f₂ hMR hθTy hMeq hNR hθTyN hNeq hlt t₁ t₂ hι σ
     ⟨β, hβσ, hX, hY, hβt⟩ e he hbij
 

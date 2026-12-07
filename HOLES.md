@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-06T23:59:18Z\
-**`sorry` tokens in `AEC/`:** 65 · 65 open · 0 blocked · 0 idk · 1191 done + 137 provisional · 1393 nodes.
+**Updated:** 2026-12-07T00:03:30Z\
+**`sorry` tokens in `AEC/`:** 64 · 64 open · 0 blocked · 0 idk · 1192 done + 137 provisional · 1393 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_82_mixed_reflect_homo` | open | done |
 
 ## Open now
 
@@ -70,7 +72,6 @@ _None._
 | `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types | `AEC/Section8/infra_82_mixed_preserve_compute.lean` |  |
 | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely | `AEC/Section8/infra_82_mixed_preserve_lift.lean` |  |
 | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level | `AEC/Section8/infra_82_mixed_preserve_test.lean` |  |
-| `infra_82_mixed_reflect_homo` | infra | Lem 8.2 small-base homogeneity | `AEC/Section8/infra_82_mixed_reflect_homo.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `AEC/Section8/infra_82_orbit_same_level_image.lean` |  |
 | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely | `AEC/Section8/infra_82_orbit_same_level_joint.lean` |  |
@@ -895,9 +896,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely |  |
 | done | `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists |  |
 | open | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level |  |
-| provisional | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `infra_82_mixed_reflect_homo`, `infra_82_mixed_reflect_types` |
+| provisional | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `infra_82_mixed_reflect_types` |
 | provisional | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `infra_82_mixed_reflect_above` |
-| open | `infra_82_mixed_reflect_homo` | infra | Lem 8.2 small-base homogeneity |  |
+| done | `infra_82_mixed_reflect_homo` | infra | Lem 8.2 small-base homogeneity |  |
 | done | `infra_82_mixed_reflect_realize` | infra | Lem 8.2 realize the list in the small base |  |
 | done | `infra_82_mixed_reflect_transport` | infra | Lem 8.2 transport the approximation list |  |
 | open | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test |  |
