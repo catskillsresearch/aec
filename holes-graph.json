@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T00:03:30Z",
+ "updated": "2026-12-07T00:06:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 1192,
+ "sorryCount": 63,
+ "doneCount": 1193,
  "counts": {
-  "open": 64,
+  "open": 63,
   "blocked": 0,
   "provisional": 137,
-  "done": 1192,
+  "done": 1193,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
+  "open": 63,
   "blocked": 0,
   "provisional": 100,
-  "done": 1040,
+  "done": 1041,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_mixed_reflect_homo",
+   "id": "infra_11_12_finite_chain",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 17,
+   "T3": 16,
    "T4": 42,
    "T5": 5
   },
@@ -8466,7 +8466,6 @@
    "holes": [],
    "blockers": [
     "infra_11_12_finite_bound",
-    "infra_11_12_finite_chain",
     "infra_11_12_finite_hull"
    ],
    "declKind": "theorem",
@@ -8541,7 +8540,7 @@
    "label": "Claim 11.12 witnessing chain",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_finite_chain.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Suppose one complementary piece of U is infinite. The witnessing-chain assertion of Theorem 7.13 retains this configuration in a chain inside U.",
    "path": "main",
@@ -8550,7 +8549,7 @@
    "paper": "Claim 11.12 witnessing chain",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -8558,7 +8557,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -52711,7 +52709,6 @@
   "infra_11_12_bounded",
   "infra_11_12_chosen",
   "infra_11_12_finite_bound",
-  "infra_11_12_finite_chain",
   "infra_11_12_finite_hull",
   "infra_11_13_dominated",
   "infra_11_13_embed",

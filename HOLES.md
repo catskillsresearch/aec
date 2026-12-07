@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T00:03:30Z\
-**`sorry` tokens in `AEC/`:** 64 · 64 open · 0 blocked · 0 idk · 1192 done + 137 provisional · 1393 nodes.
+**Updated:** 2026-12-07T00:06:14Z\
+**`sorry` tokens in `AEC/`:** 63 · 63 open · 0 blocked · 0 idk · 1193 done + 137 provisional · 1393 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mixed_reflect_homo` | open | done |
+| `infra_11_12_finite_chain` | open | done |
 
 ## Open now
 
@@ -46,7 +46,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
 | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `AEC/Section11/infra_11_12_finite_bound.lean` |  |
-| `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain | `AEC/Section11/infra_11_12_finite_chain.lean` |  |
 | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `AEC/Section11/infra_11_12_finite_hull.lean` |  |
 | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `AEC/Section11/infra_11_13_dominated.lean` |  |
 | `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `AEC/Section11/infra_11_13_embed.lean` |  |
@@ -1612,9 +1611,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces |  |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
-| provisional | `infra_11_12_finite` | infra | Claim 11.12 finite cost | `infra_11_12_finite_bound`, `infra_11_12_finite_chain`, `infra_11_12_finite_hull` |
+| provisional | `infra_11_12_finite` | infra | Claim 11.12 finite cost | `infra_11_12_finite_bound`, `infra_11_12_finite_hull` |
 | open | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite |  |
-| open | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
+| done | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
 | open | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull |  |
 | done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
 | done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |

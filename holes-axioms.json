@@ -5336,7 +5336,6 @@
   ],
   "infra_11_12_finite_chain": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
