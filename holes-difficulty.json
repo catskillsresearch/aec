@@ -6471,7 +6471,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched list by a nonempty list that is not made of edge images of that list.",
+  "reason": "A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_forth_walk": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A forth step whose new points lie on finite chains of specified arrows from the current match is the other side of those chains.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_forth_beyond": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6555,7 +6579,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched list from the second object by a nonempty list that is not made of edge images of that list.",
+  "reason": "A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_back_walk": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A back step whose new points lie on finite chains of specified arrows from the current match is the other side of those chains.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_back_beyond": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list from the second object by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

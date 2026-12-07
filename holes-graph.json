@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T13:14:28Z",
+ "updated": "2026-12-07T13:29:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 60,
- "doneCount": 1213,
+ "doneCount": 1215,
  "counts": {
   "open": 60,
   "blocked": 0,
-  "provisional": 155,
-  "done": 1213,
+  "provisional": 157,
+  "done": 1215,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 60,
   "blocked": 0,
-  "provisional": 118,
-  "done": 1061,
+  "provisional": 120,
+  "done": 1063,
   "idk": 0
  },
  "legend": {
@@ -44,22 +44,22 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75_back_fresh",
+   "id": "infra_75_back_outer",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_75_forth_fresh",
+   "id": "infra_75_forth_outer",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_75_forth_edge",
+   "id": "infra_75_forth_walk",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_75_back_edge",
+   "id": "infra_75_back_walk",
    "from": "open",
    "to": "done"
   }
@@ -19404,6 +19404,46 @@
    "blockers": []
   },
   {
+   "id": "infra_75_back_beyond",
+   "label": "7.5 back step off the current chains",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_back_beyond.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extend a matched list from the second object by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 back step off the current chains",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Extend a matched list from the second object by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_75_back_edge",
    "label": "7.5 back step along an edge",
    "section": 7,
@@ -19507,12 +19547,12 @@
    "label": "7.5 back step outside the current edges",
    "section": 7,
    "file": "AEC/Section7/infra_75_back_outer.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Extend a matched list from the second object by a nonempty list that is not made of edge images of that list.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -19527,8 +19567,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_75_back_beyond",
+    "infra_75_back_walk"
+   ],
+   "blockers": [
+    "infra_75_back_beyond"
+   ],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -19586,6 +19631,33 @@
      "unfinishedBlockers": 0
     }
    }
+  },
+  {
+   "id": "infra_75_back_walk",
+   "label": "7.5 back step along a chain",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_walk.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "A back step whose new points lie on finite chains of specified arrows from the current match is the other side of those chains.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 back step along a chain",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_75_baf_union",
@@ -19840,6 +19912,46 @@
    "blockers": []
   },
   {
+   "id": "infra_75_forth_beyond",
+   "label": "7.5 forth step off the current chains",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_forth_beyond.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extend a matched list by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 forth step off the current chains",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Extend a matched list by a nonempty list that is not the image of that list under a finite chain of specified arrows.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_75_forth_edge",
    "label": "7.5 forth step along an edge",
    "section": 7,
@@ -19943,12 +20055,12 @@
    "label": "7.5 forth step outside the current edges",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth_outer.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Extend a matched list by a nonempty list that is not made of edge images of that list.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -19963,8 +20075,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_75_forth_beyond",
+    "infra_75_forth_walk"
+   ],
+   "blockers": [
+    "infra_75_forth_beyond"
+   ],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -20022,6 +20139,33 @@
      "unfinishedBlockers": 0
     }
    }
+  },
+  {
+   "id": "infra_75_forth_walk",
+   "label": "7.5 forth step along a chain",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_walk.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "A forth step whose new points lie on finite chains of specified arrows from the current match is the other side of those chains.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 forth step along a chain",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_75_free_eval_glue",
@@ -54095,6 +54239,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_75_forth_walk",
+   "to": "infra_75_forth_outer",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_forth_beyond",
+   "to": "infra_75_forth_outer",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_back_walk",
+   "to": "infra_75_back_outer",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_back_beyond",
+   "to": "infra_75_back_outer",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -54266,8 +54430,8 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_75_back_outer",
-  "infra_75_forth_outer",
+  "infra_75_back_beyond",
+  "infra_75_forth_beyond",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mixed_preserve_compute",
