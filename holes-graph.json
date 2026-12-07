@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T02:05:32Z",
+ "updated": "2026-12-07T02:11:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 64,
  "doneCount": 1194,
  "counts": {
   "open": 64,
   "blocked": 0,
-  "provisional": 143,
+  "provisional": 144,
   "done": 1194,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 64,
   "blocked": 0,
-  "provisional": 106,
+  "provisional": 107,
   "done": 1042,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_pregeom_idem",
+   "id": "infra_10_5_pregeom_exch",
    "from": "open",
    "to": "provisional"
   }
@@ -5672,6 +5672,46 @@
    "column": 32
   },
   {
+   "id": "infra_10_5_exch_finite",
+   "label": "10.5 finite exchange",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_exch_finite.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "For finite F, if x is in the closure of F ∪ {y} but not of F, then y is in the closure of F ∪ {x}.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 finite exchange",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "For finite F, if x is in the closure of F ∪ {y} but not of F, then y is in the closure of F ∪ {x}.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_10_5_forced_retained",
    "label": "10.5 avoiding model retains the forced points",
    "section": 10,
@@ -6003,20 +6043,24 @@
    "label": "10.5 exchange",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_pregeom_exch.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "If x ∈ cl_M(F ∪ {y}) and x ∉ cl_M(F), then y ∈ cl_M(F ∪ {x}).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Exchange reduces to a finite witness. A point outside that witness drops out, and the finite exchange is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 exchange",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_exch_finite"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_exch_finite"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -52951,6 +52995,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_exch_finite",
+   "to": "infra_10_5_pregeom_exch",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53089,9 +53138,9 @@
  "frontier": [
   "infra_10_1_moved_realization",
   "infra_10_2_type",
+  "infra_10_5_exch_finite",
   "infra_10_5_maps",
   "infra_10_5_omit_union",
-  "infra_10_5_pregeom_exch",
   "infra_10_6_pB",
   "infra_10_6_scheme",
   "infra_10_7_from_product",

@@ -586,6 +586,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_5_exch_finite": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_5_forces": [
    "propext",
    "sorryAx",
@@ -5556,6 +5562,7 @@
   "infra_10_5_pregeom_ext": "theorem",
   "infra_10_5_pregeom_idem": "theorem",
   "infra_10_5_pregeom_exch": "theorem",
+  "infra_10_5_exch_finite": "theorem",
   "infra_10_5_forces": "theorem",
   "infra_10_5_remaining": "theorem",
   "infra_10_5_setup": "theorem",

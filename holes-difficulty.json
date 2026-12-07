@@ -5802,10 +5802,22 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Exchange follows from idempotence, maximality of S ∪ {x} in F ∪ {x}, and permutation of the product.",
+  "reason": "Exchange reduces to a finite witness. A point outside that witness drops out, and the finite exchange is a separate tip.",
   "score": 62,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_10_5_exch_finite": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "For finite F, if x is in the closure of F ∪ {y} but not of F, then y is in the closure of F ∪ {x}.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  },
  "infra_10_5_forces": {
   "features": {
