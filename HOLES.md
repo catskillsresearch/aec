@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T01:38:06Z\
-**`sorry` tokens in `AEC/`:** 66 · 66 open · 0 blocked · 0 idk · 1194 done + 139 provisional · 1399 nodes.
+**Updated:** 2026-12-07T01:48:15Z\
+**`sorry` tokens in `AEC/`:** 66 · 66 open · 0 blocked · 0 idk · 1194 done + 140 provisional · 1400 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_5_pregeom_ext` | open | done |
+| `infra_10_5_maximal_extend` | open | provisional |
 
 ## Open now
 
@@ -27,8 +27,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
 | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling | `AEC/Section10/infra_10_4_indep_to_omit.lean` |  |
+| `infra_10_5_forced_retained` | infra | 10.5 avoiding model retains the forced points | `AEC/Section10/infra_10_5_forced_retained.lean` |  |
 | `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `AEC/Section10/infra_10_5_maps.lean` |  |
-| `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced | `AEC/Section10/infra_10_5_maximal_extend.lean` |  |
 | `infra_10_5_pregeom_exch` | infra | 10.5 exchange | `AEC/Section10/infra_10_5_pregeom_exch.lean` |  |
 | `infra_10_5_pregeom_idem` | infra | 10.5 idempotence | `AEC/Section10/infra_10_5_pregeom_idem.lean` |  |
 | `infra_10_6_pB` | infra | 10.6 free lift p^B | `AEC/Section10/infra_10_6_pB.lean` |  |
@@ -1528,11 +1528,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_card` | infra | 10.5 closure bounds |  |
 | done | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
 | done | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
+| open | `infra_10_5_forced_retained` | infra | 10.5 avoiding model retains the forced points |  |
 | provisional | `infra_10_5_forces` | infra | 10.5 closure equals forcing | `infra_10_5_maximal_extend` |
 | done | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
 | open | `infra_10_5_maps` | infra | 10.5 preservation and relative closure |  |
-| open | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced |  |
+| provisional | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced | `infra_10_5_forced_retained` |
 | provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch`, `infra_10_5_pregeom_idem` |
 | open | `infra_10_5_pregeom_exch` | infra | 10.5 exchange |  |
 | done | `infra_10_5_pregeom_ext` | infra | 10.5 extensivity |  |

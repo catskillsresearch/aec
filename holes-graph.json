@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T01:38:06Z",
+ "updated": "2026-12-07T01:48:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 66,
  "doneCount": 1194,
  "counts": {
   "open": 66,
   "blocked": 0,
-  "provisional": 139,
+  "provisional": 140,
   "done": 1194,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 66,
   "blocked": 0,
-  "provisional": 102,
+  "provisional": 103,
   "done": 1042,
   "idk": 0
  },
@@ -44,17 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_pregeom_ext",
+   "id": "infra_10_5_maximal_extend",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 16,
-   "T4": 45,
+   "T3": 15,
+   "T4": 46,
    "T5": 5
   },
   "blocked": {
@@ -5668,6 +5668,46 @@
    "column": 32
   },
   {
+   "id": "infra_10_5_forced_retained",
+   "label": "10.5 avoiding model retains the forced points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_forced_retained.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The avoiding model of an independent list retains a finite set of points forced by that list and still omits x.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 avoiding model retains the forced points",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The avoiding model of an independent list retains a finite set of points forced by that list and still omits x.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_10_5_forces",
    "label": "10.5 closure equals forcing",
    "section": 10,
@@ -5824,11 +5864,11 @@
    "label": "10.5 nonempty maximal extension is not forced",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_maximal_extend.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "If F forces x and S is a nonempty maximal independent subset of F, then x does not extend S. The omitting model of S must retain F.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Every point of F is forced by S. The avoiding model of S that retains F is a separate tip.",
    "path": "main",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "axioms": [
@@ -5843,8 +5883,12 @@
    "paper": "10.5 nonempty maximal extension is not forced",
    "sectionTitle": "Section 10",
    "verified": false,
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_10_5_forced_retained"
+   ],
+   "blockers": [
+    "infra_10_5_forced_retained"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52835,6 +52879,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_forced_retained",
+   "to": "infra_10_5_maximal_extend",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -52974,8 +53023,8 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_4_indep_to_omit",
+  "infra_10_5_forced_retained",
   "infra_10_5_maps",
-  "infra_10_5_maximal_extend",
   "infra_10_5_pregeom_exch",
   "infra_10_5_pregeom_idem",
   "infra_10_6_pB",

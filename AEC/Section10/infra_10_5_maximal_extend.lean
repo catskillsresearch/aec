@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_4_omit_to_indep
+public import AEC.Section10.infra_10_5_forced_retained
 
 /-!
 Choose a maximal independent subset S of a finite F. Every y ∈ F \ S fails to independently extend S, so Lemma 10.4 says that every model containing S in the actual configuration must contain all of F. If x independently extends S, the avoiding dominated model from Lemma 10.4 can be adjoined while retaining F, x.
@@ -29,7 +31,23 @@ theorem infra_10_5_maximal_extend (K : AbstractElementaryClass.{u}) [Categorical
     (S : Set M.carrier) (hmax : MaximallyIndependent (pointIndep D M incl) F S)
     (hxF : x ∉ F) (hS : S ≠ ∅) :
     ¬ IndependentlyExtends (pointIndep D M incl) x S := by
-  sorry
+  intro hext
+  obtain ⟨ys, hI, hys⟩ := hmax.2.1
+  have hSeq : S = {y | y ∈ ys} := by
+    ext z
+    change z ∈ S ↔ z ∈ ys
+    exact hys z
+  have hfor : ∀ y ∈ F, Forces D M incl {z | z ∈ ys} y := by
+    intro y hy
+    have hyP : InPointSet D M incl y := hFP hy
+    have hnot : ¬ IndependentlyExtends (pointIndep D M incl) y {z | z ∈ ys} := by
+      simpa [hSeq] using hmax.2.2 y hy
+    exact Classical.not_not.mp
+      ((infra_10_4_omit_to_indep K D hD M incl hM hstrong hcard ys y hI hyP).mt hnot)
+  have hindep : IndependentlyExtends (pointIndep D M incl) x {y | y ∈ ys} := by
+    simpa [hSeq] using hext
+  exact infra_10_5_forced_retained K D hD M incl hM hstrong hcard ys x hI hx
+    hindep F hFin hFP hxF hfor hFor
 
 end
 end AEC

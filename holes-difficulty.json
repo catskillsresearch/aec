@@ -5826,10 +5826,22 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A nonempty maximal independent subset extended by x is not forced by F. The omitting model of that subset must retain F.",
+  "reason": "Every point of F is forced by S. The avoiding model of S that retains F is a separate tip.",
   "score": 56,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_10_5_forced_retained": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The avoiding model of an independent list retains a finite set of points forced by that list and still omits x.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  },
  "infra_10_5_maps": {
   "features": {
