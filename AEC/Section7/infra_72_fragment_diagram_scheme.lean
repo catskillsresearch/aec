@@ -2,6 +2,7 @@ module
 
 public import AEC.Section7.GeneralIsolation
 public import AEC.Section6.FreeExtension
+public import AEC.Section7.infra_72_moves_agree_scheme
 
 /-!
 Once a structural arrow agrees with the given arrow on an isolating fragment, the fragment's
@@ -264,6 +265,52 @@ theorem infra_72_marginal_test_agrees {K : AbstractElementaryClass.{u}} {S : Sys
     funext t
     cases t <;> rfl
   exact diagramEq_cast (diagramEq_cast hT rfl hAns) hL.symm hR.symm
+
+/-- One sequence-move is answered by the anchored joint once the marginals match along an arrow
+that agrees with `f` on the isolating fragment and on the approximation family. -/
+theorem infra_72_tied_step_of_marginal {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (ψ : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hψ : W.permitted (X := A) (Y := B) ψ)
+    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
+    {wι : Type u} (Wfrag : wι → Occurrence K S (W.asSystem hν A))
+    (hfrag : IsIsolatingFragment q e Wfrag)
+    (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
+    (hq : q.ν = ν) (hB : qB.ν = ν) (hidx : #q.idx < ν) (hνμ : ν ≤ μ)
+    (hψW : ∀ w, ψ.mapOcc (Wfrag w) = f.mapOcc (Wfrag w))
+    (seq : ApproximationSequence q)
+    (hψF : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j))
+    {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z' : ι → Occurrence K S (W.asSystem hν A))
+    (hZ : ∀ j, Z j = ψ.mapOcc (Z' j))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A))
+    (hmove : General.infra_78_isMoveMixed f seq Z Z0)
+    (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hιτ : #ι ≤ seq.τ) (hι : #ι < ν)
+    (hMarg : SameGaloisType (q.marginal e)
+      ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
+      (Equiv.refl uIdx) (Equiv.refl uIdx)) :
+    W.DiagramEq (X := q.host) (Y := qB.host)
+      (typeJoint (p := q) Z0)
+      (General.infra_612_anchored eB qB.incl qB.val Z) := by
+  let e' : qB.idx ≃ uIdx ⊕ cIdx := eB.symm.trans e
+  let q' : TupleOver K S W hν A := qB.restrict ψ hψ
+  have hFrag := infra_72_fragment_diagram_scheme W hW f hf ψ hψ q qB eB e Wfrag hψW
+    hq hB hidx hfrag.1 hExt
+  have hSame := hfrag.2 q' e' hB hMarg hFrag
+  have huc : #(uIdx ⊕ cIdx) < ν := (Cardinal.mk_congr e) ▸ hidx
+  have hAns := infra_72_anchored_of_same W hW ψ hψ q qB eB e Z' Z hZ hq hB huc hι hSame
+  have hsum : #(q.idx ⊕ ι) < ν := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (W.eligible_infinite ν hν) hidx hι
+  have hmove' := infra_72_pulled_is_move f ψ hψ seq Z Z' hψF hZ hsum (hsum.trans_le hνμ)
+  have hκ : #ι + ℵ₀ < #seq.κIndex := (add_le_add hιτ le_rfl).trans_lt hlong
+  have hAgree := infra_72_moves_agree_scheme f seq Z Z0 Z' hmove hmove' hιτ hκ
+  exact W.diagram_trans q.host q.host qB.host _ _ _ hAgree hAns
 
 end
 end AEC
