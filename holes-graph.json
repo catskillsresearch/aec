@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T15:21:24Z",
+ "updated": "2026-12-07T16:47:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 58,
  "doneCount": 1240,
  "counts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 152,
+  "provisional": 153,
   "done": 1240,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 115,
+  "provisional": 116,
   "done": 1088,
   "idk": 0
  },
@@ -25956,13 +25956,57 @@
    "label": "Lem 8.2 nonempty image orbit",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_image_pos.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 nonempty image orbit",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_82_orbit_same_level_image_vertex"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_82_orbit_same_level_image_vertex"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+    "features": {
+     "hardDeclaredDeps": 1,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 1
+    }
+   }
+  },
+  {
+   "id": "infra_82_orbit_same_level_image_vertex",
+   "label": "Lem 8.2 nonempty image orbit on a vertex",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_image_vertex.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 nonempty image orbit on a vertex",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -25982,7 +26026,7 @@
     "score": 64,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+    "reason": "On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -54985,6 +55029,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_orbit_same_level_image_vertex",
+   "to": "infra_82_orbit_same_level_image_pos",
+   "kind": "hard"
+  },
+  {
    "from": "infra_82_mixed_preserve_lift_empty",
    "to": "infra_82_mixed_preserve_lift",
    "kind": "hard"
@@ -55203,7 +55252,7 @@
   "infra_82_mixed_preserve_compute_type",
   "infra_82_mixed_preserve_lift_list",
   "infra_82_mixed_reflect_types",
-  "infra_82_orbit_same_level_image_pos",
+  "infra_82_orbit_same_level_image_vertex",
   "infra_82_orbit_same_level_mark_pos",
   "infra_83_from_values",
   "infra_83_values_general",

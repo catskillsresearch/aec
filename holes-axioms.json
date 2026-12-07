@@ -5653,6 +5653,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_82_orbit_same_level_image_vertex": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_82_mixed_preserve_lift_empty": [
    "propext",
    "Classical.choice",
@@ -6916,6 +6922,7 @@
   "infra_72_tied_of_isolated_scheme": "theorem",
   "infra_82_orbit_same_level_image_empty": "theorem",
   "infra_82_orbit_same_level_image_pos": "theorem",
+  "infra_82_orbit_same_level_image_vertex": "theorem",
   "infra_82_mixed_preserve_lift_empty": "theorem",
   "infra_82_mixed_preserve_lift_rest": "theorem",
   "infra_82_mixed_mark": "theorem",

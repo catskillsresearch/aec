@@ -7409,6 +7409,18 @@
   "tierName": "hard",
   "reason": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
   "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_82_orbit_same_level_image_vertex": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
