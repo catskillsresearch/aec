@@ -594,7 +594,6 @@
   ],
   "infra_10_5_indep_subset": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

@@ -36,7 +36,8 @@ theorem infra_10_5_pregeom_mono (K : AbstractElementaryClass.{u}) [CategoricalUn
 theorem infra_10_5_pregeom (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     let P := {x | InPointSet D M incl x}
     let cl := pointClosure D M incl
     (∀ F : Set M.carrier, F ⊆ P → F ⊆ cl F) ∧
@@ -53,7 +54,7 @@ theorem infra_10_5_pregeom (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   · simpa [P, cl] using
       infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard
   · simpa [P, cl] using
-      infra_10_5_pregeom_exch K D hD M incl hM hstrong hcard
+      infra_10_5_pregeom_exch K D hD M incl hM hstrong hcard hls0
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T02:16:18Z",
+ "updated": "2026-12-07T02:26:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 1194,
+ "sorryCount": 63,
+ "doneCount": 1195,
  "counts": {
-  "open": 64,
+  "open": 63,
   "blocked": 0,
   "provisional": 145,
-  "done": 1194,
+  "done": 1195,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
+  "open": 63,
   "blocked": 0,
   "provisional": 108,
-  "done": 1042,
+  "done": 1043,
   "idk": 0
  },
  "legend": {
@@ -44,16 +44,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_exch_finite",
+   "id": "infra_10_5_indep_subset",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 16,
+   "T3": 15,
    "T4": 43,
    "T5": 5
   },
@@ -5687,9 +5687,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_indep_subset"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_indep_subset"
@@ -5808,23 +5806,22 @@
    "label": "10.5 subsets of independent sets are independent",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_indep_subset.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "A subset of an independent set of points is independent.",
+   "detail": "A subset of an independent set of points is independent: pull the list back along a λ₀-hull and restrict the product.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 subsets of independent sets are independent",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -53187,7 +53184,6 @@
  "frontier": [
   "infra_10_1_moved_realization",
   "infra_10_2_type",
-  "infra_10_5_indep_subset",
   "infra_10_5_maps",
   "infra_10_5_omit_union",
   "infra_10_6_pB",

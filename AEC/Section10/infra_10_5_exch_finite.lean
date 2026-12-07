@@ -52,6 +52,7 @@ theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnb
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0)
     (F : Set M.carrier) (hFin : F.Finite) (hFP : F ⊆ {z | InPointSet D M incl z})
     (x y : M.carrier) (hx : InPointSet D M incl x) (hy : InPointSet D M incl y)
     (hyF : y ∉ F) (hxcl : x ∈ pointClosure D M incl (insert y F))
@@ -99,7 +100,7 @@ theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnb
       simpa [hzx] using (Set.mem_insert z S)
     · have hzS : z ∉ S := fun h => hext.1 (Set.mem_insert_of_mem x h)
       exact hmax.2.2 z hzF ⟨hzS,
-        infra_10_5_indep_subset K D hD M incl hM hstrong hcard
+        infra_10_5_indep_subset K D hD M incl hM hstrong hcard hls0
           (Set.insert_subset_insert (Set.subset_insert x S)) hext.2⟩
   have hmaxy : MaximallyIndependent (pointIndep D M incl) (insert y F) (insert y S) := by
     refine ⟨Set.insert_subset_insert hmax.1, hSy, ?_⟩
@@ -110,7 +111,7 @@ theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnb
       simpa [hzy] using (Set.mem_insert z S)
     · have hzS : z ∉ S := fun h => hext.1 (Set.mem_insert_of_mem y h)
       exact hmax.2.2 z hzF ⟨hzS,
-        infra_10_5_indep_subset K D hD M incl hM hstrong hcard
+        infra_10_5_indep_subset K D hD M incl hM hstrong hcard hls0
           (Set.insert_subset_insert (Set.subset_insert y S)) hext.2⟩
   have hinsP : insert y F ⊆ {z | InPointSet D M incl z} := by
     intro z hz

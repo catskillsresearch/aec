@@ -45,7 +45,8 @@ private theorem in_closure_of_finite {K : AbstractElementaryClass.{u}} (D : Mini
 theorem infra_10_5_pregeom_exch (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     ∀ (F : Set M.carrier) (x y : M.carrier), F ⊆ {z | InPointSet D M incl z} →
       x ∈ pointClosure D M incl (insert y F) → x ∉ pointClosure D M incl F →
       y ∈ pointClosure D M incl (insert x F) := by
@@ -120,7 +121,7 @@ theorem infra_10_5_pregeom_exch (K : AbstractElementaryClass.{u}) [CategoricalUn
       hnot (closure_mono D M incl hF0F hxF0)
     have hy0 : y ∉ F0 := by intro hy; exact hy.2 rfl
     exact closure_mono D M incl (Set.insert_subset_insert hF0F)
-      (infra_10_5_exch_finite K D hD M incl hM hstrong hcard F0 hF0fin hF0P x y hxP hyP hy0
+      (infra_10_5_exch_finite K D hD M incl hM hstrong hcard hls0 F0 hF0fin hF0P x y hxP hyP hy0
         hx0 hnot0)
   · have hHF : H ⊆ F := by
       intro z hz

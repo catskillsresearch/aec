@@ -5823,7 +5823,7 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "A subset of an independent set of points is independent. A section of the subset need not contain the rest of the list.",
+  "reason": "A subset of an independent set of points is independent: pull the list back along a λ₀-hull and restrict the product.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

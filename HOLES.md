@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T02:16:18Z\
-**`sorry` tokens in `AEC/`:** 64 · 64 open · 0 blocked · 0 idk · 1194 done + 145 provisional · 1403 nodes.
+**Updated:** 2026-12-07T02:26:13Z\
+**`sorry` tokens in `AEC/`:** 63 · 63 open · 0 blocked · 0 idk · 1195 done + 145 provisional · 1403 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_5_exch_finite` | open | provisional |
+| `infra_10_5_indep_subset` | open | done |
 
 ## Open now
 
@@ -26,7 +26,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
-| `infra_10_5_indep_subset` | infra | 10.5 subsets of independent sets are independent | `AEC/Section10/infra_10_5_indep_subset.lean` |  |
 | `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `AEC/Section10/infra_10_5_maps.lean` |  |
 | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `AEC/Section10/infra_10_5_omit_union.lean` |  |
 | `infra_10_6_pB` | infra | 10.6 free lift p^B | `AEC/Section10/infra_10_6_pB.lean` |  |
@@ -1526,10 +1525,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_card` | infra | 10.5 closure bounds |  |
 | done | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
 | done | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
-| provisional | `infra_10_5_exch_finite` | infra | 10.5 finite exchange | `infra_10_5_indep_subset` |
+| provisional | `infra_10_5_exch_finite` | infra | 10.5 finite exchange |  |
 | provisional | `infra_10_5_forced_retained` | infra | 10.5 avoiding model retains the forced points | `infra_10_5_omit_union` |
 | provisional | `infra_10_5_forces` | infra | 10.5 closure equals forcing | `infra_10_5_maximal_extend` |
-| open | `infra_10_5_indep_subset` | infra | 10.5 subsets of independent sets are independent |  |
+| done | `infra_10_5_indep_subset` | infra | 10.5 subsets of independent sets are independent |  |
 | done | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
 | open | `infra_10_5_maps` | infra | 10.5 preservation and relative closure |  |
