@@ -31,7 +31,7 @@ theorem infra_75_edge_index_small {K : AbstractElementaryClass.{u}} {S : SystemS
   have hsum : #(bIdx ⊕ ι) < μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt hinf hb hι
-  haveI : Finite S.Vertex := S.vertexFinite
+  have : Finite S.Vertex := S.vertexFinite
   have hV : #S.Vertex < μ := (Cardinal.lt_aleph0_of_finite S.Vertex).trans_le hinf
   let toProd : κ → (bIdx ⊕ ι) × S.Vertex := fun p => ⟨p.1, p.2.1⟩
   have hinj : Function.Injective toProd := by
@@ -208,6 +208,119 @@ theorem infra_75_append_back {K : AbstractElementaryClass.{u}} {S : SystemShape.
   refine ⟨e, ?_, he, fun i => ⟨rfl, rfl⟩⟩
   rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
   exact Cardinal.add_lt_of_lt hinf hι hκ
+
+/-- A type of cardinality at most `μ`, with `cf μ = ℵ₀`, is an increasing union of sets of
+cardinality below `μ`. -/
+theorem infra_75_exhaust {α : Type u} {μ : Cardinal.{u}} (hα : #α ≤ μ)
+    (hinf : ℵ₀ ≤ μ) (hcof : Ordinal.cof μ.ord = ℵ₀) :
+    ∃ A : ℕ → Set α,
+      (∀ n, #(↥(A n)) < μ) ∧ (∀ n, A n ⊆ A (n + 1)) ∧ (∀ x, ∃ n, x ∈ A n) := by
+  rcases lt_or_eq_of_le hα with hlt | heq
+  · refine ⟨fun _ => Set.univ, ?_, fun _ _ hx => hx, fun x => ⟨0, ⟨⟩⟩⟩
+    intro _
+    simpa [Cardinal.mk_univ] using hlt
+  · obtain ⟨A, hA, hmono, hcov⟩ := exists_countable_set_exhaustion (X := α) heq hinf hcof
+    refine ⟨A, ?_, hmono, hcov⟩
+    intro n
+    simpa using hA n
+
+/-- One schedule stage. The new index is the old one, then the three chunks, then the edge
+images. `Sum.inl` four times is the old entry. -/
+theorem infra_75_one_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T)
+    (hforth : ForthStep W T hT) (hback : BackStep W T hT)
+    {μ : Cardinal.{u}} (hμT : μ ∈ T) (hinf : ℵ₀ ≤ μ)
+    {X Y Y₂ : W.Object μ (hT.1 hμT)}
+    (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+    (hincl : W.permitted (X := X) (Y := Y) incl)
+    (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+    {bIdx ι κX κY κ₂ : Type u}
+    (b : bIdx → Occurrence K S (W.asSystem _ Y))
+    (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+    (hb : #bIdx < μ)
+    (hAll : AllDominated incl hincl bIdx b)
+    (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+    (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+      (Equiv.refl bIdx) (Equiv.refl bIdx))
+    (c : ι → Occurrence K S (W.asSystem _ Y))
+    (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
+    (hι : #ι < μ)
+    (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
+      (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _))
+    (p : κX → Occurrence K S (W.asSystem _ X)) (hκX : #κX < μ)
+    (d : κY → Occurrence K S (W.asSystem _ Y)) (hκY : #κY < μ)
+    (d₂ : κ₂ → Occurrence K S (W.asSystem _ Y₂)) (hκ₂ : #κ₂ < μ) :
+    ∃ (ι' : Type u) (c' : ι' → Occurrence K S (W.asSystem _ Y))
+      (c₂' : ι' → Occurrence K S (W.asSystem _ Y₂)),
+      #ι' < μ ∧
+        SameGaloisType (asTuple incl hincl (seqJoint b c'))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ c₂')) (Equiv.refl _) (Equiv.refl _) ∧
+        ∃ embed : ι → ι',
+          (∀ i, c' (embed i) = c i ∧ c₂' (embed i) = c₂ i) ∧
+          (∀ i, ∃ j,
+            c' j = ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩ ∧
+            c₂' j = ⟨(p i).1, incl₂.onVertex (p i).1 (p i).2⟩) ∧
+          (∀ i, ∃ j, c' j = d i) ∧
+          (∀ i, ∃ j, c₂' j = d₂ i) := by
+  let push : κX → Occurrence K S (W.asSystem _ Y) :=
+    fun i => ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩
+  let push₂ : κX → Occurrence K S (W.asSystem _ Y₂) :=
+    fun i => ⟨(p i).1, incl₂.onVertex (p i).1 (p i).2⟩
+  have hBase :
+      #(ι ⊕ κX) < μ ∧
+        SameGaloisType
+          (asTuple incl hincl (seqJoint b (seqJoint c push)))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ push₂)))
+          (Equiv.refl _) (Equiv.refl _) ∧
+        ∀ i, seqJoint c push (Sum.inl i) = c i ∧
+          seqJoint c₂ push₂ (Sum.inl i) = c₂ i :=
+    infra_75_append_base_chunk W hinf incl hincl incl₂ hincl₂ b b₂ c c₂ p hι hκX hmatch
+  obtain ⟨eY, hcardY, hgalY, hembedY⟩ :=
+    infra_75_append_forth W T hT hforth hμT hinf incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂
+      hGal (seqJoint c push) (seqJoint c₂ push₂) d hBase.1 hκY hBase.2.1
+  obtain ⟨e₂, hcardB, hgalB, hembedB⟩ :=
+    infra_75_append_back W T hT hback hμT hinf incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂
+      hGal (seqJoint (seqJoint c push) d) (seqJoint (seqJoint c₂ push₂) eY) d₂ hcardY hκ₂ hgalY
+  let cB := seqJoint (seqJoint (seqJoint c push) d) e₂
+  let cB₂ := seqJoint (seqJoint (seqJoint c₂ push₂) eY) d₂
+  let ιB := ((ι ⊕ κX) ⊕ κY) ⊕ κ₂
+  have hEdge :=
+    infra_75_append_edges W hinf incl hincl incl₂ hincl₂ b b₂ cB cB₂ hb hcardB hgalB
+  let κE := Σ k : bIdx ⊕ ιB, {j : S.Vertex // S.specified (seqJoint b cB k).1 j}
+  let edgeY : κE → Occurrence K S (W.asSystem _ Y) :=
+    fun q => ⟨q.2.1, (W.asSystem _ Y).edge q.2.2 (seqJoint b cB q.1).2⟩
+  let full₂ := seqJoint b₂ cB₂
+  let hvtx :=
+    sameGalois_vertex incl hincl incl₂ hincl₂ (seqJoint b cB) full₂ hgalB
+  let edgeY₂ : κE → Occurrence K S (W.asSystem _ Y₂) :=
+    fun q => ⟨q.2.1,
+      (W.asSystem _ Y₂).edge (show S.specified (full₂ q.1).1 q.2.1 from hvtx q.1 ▸ q.2.2)
+        (full₂ q.1).2⟩
+  have hUse :
+      #κE < μ ∧ #(ιB ⊕ κE) < μ ∧
+        SameGaloisType
+          (asTuple incl hincl (seqJoint b (seqJoint cB edgeY)))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint cB₂ edgeY₂)))
+          (Equiv.refl _) (Equiv.refl _) :=
+    hEdge
+  refine ⟨ιB ⊕ κE, seqJoint cB edgeY, seqJoint cB₂ edgeY₂, hUse.2.1, hUse.2.2, ?_⟩
+  refine ⟨fun i => Sum.inl (Sum.inl (Sum.inl (Sum.inl i))), ?_, ?_, ?_, ?_⟩
+  · intro i
+    constructor
+    · simp [seqJoint, cB, hembedB, hembedY, hBase]
+    · simp [seqJoint, cB₂, hembedB, hembedY, hBase]
+  · intro i
+    refine ⟨Sum.inl (Sum.inl (Sum.inl (Sum.inr i))), ?_⟩
+    constructor
+    · simp [seqJoint, cB, push]
+    · simp [seqJoint, cB₂, push₂]
+  · intro i
+    refine ⟨Sum.inl (Sum.inl (Sum.inr i)), ?_⟩
+    simp [seqJoint, cB]
+  · intro i
+    refine ⟨Sum.inl (Sum.inr i), ?_⟩
+    simp [seqJoint, cB₂]
 
 end
 end AEC
