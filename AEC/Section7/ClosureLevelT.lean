@@ -236,4 +236,69 @@ theorem general_closedTail_under (P : SingleModelData K) (T : Set Cardinal.{u})
     exact ((le_gBelow g hn).trans_lt (lt_of_le_of_lt (le_max_right _ _) (hgt' n))).trans_le
       (hle (n + 1))
 
+/-- Levels of a closure tail strictly above `ℵ₀` and closed under a bound `g`. -/
+abbrev testingClosed {S : SystemShape.{u}} {W : WorkingScheme K S} {T : Set Cardinal.{u}}
+    (C : General.LevelClosure W T) (g : Cardinal.{u} → Cardinal.{u}) : Set Cardinal.{u} :=
+  {μ | μ ∈ C.tail ∧ ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ}
+
+theorem testingClosed_mem_eligible {T : Set Cardinal.{u}}
+    (C : General.LevelClosure W T) (g : Cardinal.{u} → Cardinal.{u})
+    {μ : Cardinal.{u}} (hμ : μ ∈ testingClosed C g) : μ ∈ C.P.eligible := by
+  have htail : μ ∈ infra_73_tailSet C.P ℵ₀ := hμ.1.2.1 ℵ₀ (le_refl ℵ₀) hμ.2.1
+  exact htail.1.1
+
+/-- A strictly increasing sequence of `g`-closed closure-tail levels has its supremum in the
+same class. Each level is already a closure point, so the supremum is a closure point, stays
+recursion-closed below itself, and remains closed under `g`. -/
+theorem testingClosed_countablySupClosed {S : SystemShape.{u}} {W : WorkingScheme K S}
+    {T : Set Cardinal.{u}} (C : General.LevelClosure W T) (hsup : CountablySupClosed T)
+    (g : Cardinal.{u} → Cardinal.{u}) : CountablySupClosed (testingClosed C g) where
+  sup f hf hstrict := by
+    change (⨆ n, f n) ∈ testingClosed C g
+    let P := C.P
+    let μ : Cardinal.{u} := ⨆ n, f n
+    have hle (n : ℕ) : f n ≤ μ := le_ciSup (f := f) bddAbove_of_small n
+    have hbelow {θ : Cardinal.{u}} (hθ : θ < μ) : ∃ n, θ < f n :=
+      (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hθ
+    have hlt (n : ℕ) : f n < μ :=
+      (hstrict (Nat.lt_succ_self n)).trans_le (hle (n + 1))
+    have hel (n : ℕ) : f n ∈ P.eligible := testingClosed_mem_eligible C g (hf n)
+    have hinf : ℵ₀ ≤ μ := (P.aleph0_le (hel 0)).trans (hle 0)
+    have hworking : IsWorkingLevel μ := by
+      refine ⟨hinf, ⟨(aleph0_pos.trans_le hinf).ne', ?_⟩, ?_⟩
+      · intro θ hθ
+        obtain ⟨n, hn⟩ := hbelow hθ
+        exact ((hel n).1.working.strongLimit.isStrongPrelimit hn).trans_le (hle n)
+      · rw [Ordinal.iSup_ord]
+        exact cof_iSup_nat_of_strictMono _ (fun _ _ h => ord_lt_ord.mpr (hstrict h))
+    have hclosedFun : IsClosurePoint {P.D.t, P.g} μ := by
+      refine ⟨hworking, fun u hu => ⟨fun θ hθinf hθμ => ?_⟩⟩
+      obtain ⟨n, hn⟩ := hbelow hθμ
+      exact (((hel n).1.closed u hu).below θ hθinf hn).trans_le (hle n)
+    have hls : ls K < μ := lt_trans (hel 0).2 (hlt 0)
+    have hPel : μ ∈ P.eligible := ⟨hclosedFun, hls⟩
+    have hμT : μ ∈ T := hsup.sup f (fun n => (hf n).1.1) hstrict
+    refine ⟨⟨hμT, ?_, ?_⟩, lt_of_lt_of_le (hf 0).2.1 (hle 0), ?_⟩
+    · intro σ hσ hσμ
+      obtain ⟨nσ, hnσ⟩ := hbelow hσμ
+      refine ⟨⟨hPel, fun β₀ hβ => ?_⟩, ?_⟩
+      · obtain ⟨nβ, hnβ⟩ := hbelow hβ
+        let N := max nσ nβ
+        have hσN : σ < f N :=
+          hnσ.trans_le (StrictMono.monotone hstrict (le_max_left nσ nβ))
+        have hβN : β₀ < f N :=
+          hnβ.trans_le (StrictMono.monotone hstrict (le_max_right nσ nβ))
+        have hTN : f N ∈ infra_73_tailSet P σ := (hf N).1.2.1 σ hσ hσN
+        have hpad : infra_69_pad_recursion σ (max (ls K) ℵ₀) β₀ (Order.succ σ).ord < f N := by
+          simpa [infra_69_pad_recursion_closed] using hTN.1.2 β₀ hβN
+        exact hpad.trans_le (hle N)
+      · have hT : f nσ ∈ infra_73_tailSet P σ := (hf nσ).1.2.1 σ hσ hnσ
+        exact hT.2.trans (hle nσ)
+    · intro θ hθ
+      obtain ⟨n, hn⟩ := hbelow hθ
+      exact ⟨f n, (hf n).1.1, hn, hlt n⟩
+    · intro σ hσ hσμ
+      obtain ⟨n, hn⟩ := hbelow hσμ
+      exact ((hf n).2.2 σ hσ hn).trans_le (hle n)
+
 end AEC

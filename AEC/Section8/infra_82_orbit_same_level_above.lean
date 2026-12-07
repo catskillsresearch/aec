@@ -23,30 +23,31 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_above {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-        M.μ ∈ R → θ ≤ M.μ → M.μ = N.μ →
+        M.μ ∈ T → M.μ = N.μ →
         ∀ {ι : Type u} (t₁ t₂ : ι → Occurrence K S (W.asSystem M.hμ M.Y)), #ι < M.μ →
           (PairOrbitEq M M (Equiv.refl _) t₁ t₂ →
             PairOrbitEq N N (Equiv.refl _) (fun i => f.onY.mapOcc (t₁ i))
               (fun i => f.onY.mapOcc (t₂ i))) := by
   obtain ⟨θMark, hMark⟩ := infra_82_orbit_same_level_mark W P _hpack _harr _hiso R hR
-  obtain ⟨θJoint, hJoint⟩ := infra_82_orbit_same_level_joint W P _hpack _harr _hiso R hR
+  obtain ⟨TJoint, hEJ, hJoint⟩ := infra_82_orbit_same_level_joint W P _hpack _harr _hiso R hR
   obtain ⟨θLists, hLists⟩ := infra_82_orbit_same_level_lists W P _hpack _harr _hiso R hR
   obtain ⟨θImage, hImage⟩ := infra_82_orbit_same_level_image W P _hpack _harr _hiso R hR
-  refine ⟨max θMark (max θJoint (max θLists θImage)), ?_⟩
-  intro M N f hMR hθ hlev ι t₁ t₂ hι horb
-  have hθMark : θMark ≤ M.μ := le_trans (le_max_left _ _) hθ
-  have hθJoint : θJoint ≤ M.μ := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hθ
-  have hθLists : θLists ≤ M.μ :=
-    le_trans (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) hθ
-  have hθImage : θImage ≤ M.μ :=
-    le_trans (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)) hθ
+  let θ := max θMark (max θLists θImage)
+  refine ⟨eligibleTail TJoint θ, hEJ.tail θ, ?_⟩
+  intro M N f hMT hlev ι t₁ t₂ hι horb
+  have hMR : M.μ ∈ R := hEJ.1 hMT.1
+  have hθ : θ ≤ M.μ := hMT.2
+  have hθMark : θMark ≤ M.μ := (le_max_left _ _).trans hθ
+  have hθLists : θLists ≤ M.μ := ((le_max_left _ _).trans (le_max_right _ _)).trans hθ
+  have hθImage : θImage ≤ M.μ := ((le_max_right _ _).trans (le_max_right _ _)).trans hθ
   have hFree := hMark M N f hMR hθMark hlev
-  have hJointFree := hJoint M N f hMR hθJoint hlev hFree t₁ t₂ hι horb
+  have hJointFree := hJoint M N f hMT.1 hlev hFree t₁ t₂ hι horb
   obtain ⟨γ, Z, hZ⟩ :=
     IsIsolatingFragment.of_relativelyIsolated (M.dominated ι t₁ hι)
   obtain ⟨e, he, hbij, hmatch⟩ := hLists M N f hMR hθLists hlev t₁ hι Z hZ

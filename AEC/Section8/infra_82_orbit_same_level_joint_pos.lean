@@ -4,7 +4,7 @@ public import AEC.Section8.infra_82_joint_ext
 public import AEC.Section7.infra_72_tied_of_isolated_scheme
 
 /-!
-Tied freeness of the mark joint with a nonempty bounded list.
+Tied freeness of the mark joint with a nonempty bounded list, on the testing tail.
 -/
 
 @[expose] public section
@@ -19,12 +19,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_joint_pos {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-        M.μ ∈ R → θ ≤ M.μ → M.μ = N.μ →
+        M.μ ∈ T → M.μ = N.μ →
         AEC.General.IsTiedFreeMixed f.onX
           (asTuple M.incl M.incl_arrow M.b)
           (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
@@ -37,9 +38,9 @@ theorem infra_82_orbit_same_level_joint_pos {K : AbstractElementaryClass.{u}}
             (asTuple N.incl N.incl_arrow
               (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
             (Equiv.refl (M.bIdx ⊕ ι)) := by
-  obtain ⟨θ, htied⟩ := infra_72_tied_of_isolated_scheme W hpack R hR
-  refine ⟨θ, ?_⟩
-  intro M N f hMR hθ hlev hMark ι t₁ _t₂ hι _hne _horb
+  obtain ⟨T, hE, htied⟩ := infra_72_tied_of_isolated_scheme W hpack R hR
+  refine ⟨T, hE, ?_⟩
+  intro M N f hMT hlev hMark ι t₁ _t₂ hι _hne _horb
   have hfin : Finite M.bIdx :=
     Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
   have hb : #M.bIdx < M.μ :=
@@ -51,7 +52,7 @@ theorem infra_82_orbit_same_level_joint_pos {K : AbstractElementaryClass.{u}}
     (asTuple M.incl M.incl_arrow (seqJoint M.b t₁))
     (asTuple N.incl N.incl_arrow
       (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
-    (Equiv.refl _) (Equiv.refl _) hlev hθ hMR hidx rfl hlev.symm (M.dominated ι t₁ hι)
+    (Equiv.refl _) (Equiv.refl _) hlev hMT hidx rfl hlev.symm (M.dominated ι t₁ hι)
     (infra_82_joint_ext f t₁) hMark
 
 end

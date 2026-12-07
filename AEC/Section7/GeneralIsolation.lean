@@ -227,7 +227,7 @@ theorem isolation_project {A : W.Object μ hμ} (q : TupleOver K S W hμ A)
 
 /-- The images under a bounded subsequence of approximate retractions give genuine
 approximations: a row is good whenever the retraction fixes all the query parameters. -/
-private theorem retractionSequence {A H : W.Object μ hμ}
+theorem retractionSequence {A H : W.Object μ hμ}
     {i : Arr A H} (hi : W.permitted A H i) {α : Type u}
     (xs : α → Occurrence K S (W.asSystem hμ H)) (R : ApproximateRetraction K S W hμ A H i)
     {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : Order.succ σ < μ) (hα : #α < μ) :

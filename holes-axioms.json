@@ -5538,7 +5538,6 @@
   ],
   "infra_82_orbit_same_level_joint": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5632,25 +5631,21 @@
   ],
   "infra_82_orbit_same_level_joint_pos": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_72_tied_of_isolated_scheme": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_72_tied_of_isolated_scheme_pos": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_72_marginal_galois": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

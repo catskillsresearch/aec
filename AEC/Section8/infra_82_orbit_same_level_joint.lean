@@ -5,7 +5,7 @@ public import AEC.Section8.infra_82_orbit_same_level_joint_pos
 
 /-!
 For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type.
-An empty list is the mark after reindexing. A nonempty list is a separate tip.
+An empty list is the mark after reindexing. A nonempty list holds on the testing tail.
 -/
 
 @[expose] public section
@@ -20,12 +20,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_joint {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-        M.μ ∈ R → θ ≤ M.μ → M.μ = N.μ →
+        M.μ ∈ T → M.μ = N.μ →
         AEC.General.IsTiedFreeMixed f.onX
           (asTuple M.incl M.incl_arrow M.b)
           (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
@@ -37,14 +38,14 @@ theorem infra_82_orbit_same_level_joint {K : AbstractElementaryClass.{u}}
             (asTuple N.incl N.incl_arrow
               (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
             (Equiv.refl (M.bIdx ⊕ ι)) := by
-  obtain ⟨θ, hpos⟩ :=
+  obtain ⟨T, hE, hpos⟩ :=
     infra_82_orbit_same_level_joint_pos W P hpack harr hiso R hR
-  refine ⟨θ, ?_⟩
-  intro M N f hMR hθ hlev hMark ι t₁ t₂ hι horb
-  by_cases hE : IsEmpty ι
+  refine ⟨T, hE, ?_⟩
+  intro M N f hMT hlev hMark ι t₁ t₂ hι horb
+  by_cases hEmpty : IsEmpty ι
   · exact infra_82_orbit_same_level_joint_empty W P hpack harr hiso R hR
-      M N f hMR hMark t₁ hι hE
-  · exact hpos M N f hMR hθ hlev hMark t₁ t₂ hι (not_isEmpty_iff.mp hE) horb
+      M N f (hE.1 hMT) hMark t₁ hι hEmpty
+  · exact hpos M N f hMT hlev hMark t₁ t₂ hι (not_isEmpty_iff.mp hEmpty) horb
 
 end
 end AEC

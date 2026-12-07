@@ -159,12 +159,12 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
   exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab
     G (hg (Tail.mem hT hμ)) (hTg μ hμ).2 Tw hfresh hJplus f hf
 
-private def retFiberIn {ι β : Type*} [LinearOrder ι] [LinearOrder β] (i : ι) :
+def retFiberIn {ι β : Type*} [LinearOrder ι] [LinearOrder β] (i : ι) :
     β ↪o (ι ×ₗ β) :=
   OrderEmbedding.ofStrictMono (fun b => toLex (i, b))
     (fun _ _ h => Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, h⟩))
 
-private theorem retFiberIn_convex {ι β : Type*} [LinearOrder ι] [LinearOrder β]
+theorem retFiberIn_convex {ι β : Type*} [LinearOrder ι] [LinearOrder β]
     (i : ι) {C : Set β} (hC : IsConvexRegion C) : IsConvexRegion (retFiberIn i '' C) := by
   rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ ⟨j, c⟩ hac hcb
   have hij : i = j := le_antisymm (Prod.Lex.monotone_fst _ _ hac) (Prod.Lex.monotone_fst _ _ hcb)
@@ -173,7 +173,7 @@ private theorem retFiberIn_convex {ι β : Type*} [LinearOrder ι] [LinearOrder 
 
 /-- In `RetWell μ`, deleting a single outer block leaves exactly the base of a fresh strip.
 The countably many substrips are the inner fibers of that block. -/
-private theorem retWell_strips {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (i : lvlOrder μ) :
+theorem retWell_strips {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (i : lvlOrder μ) :
     ∃ (strip : Set (RetWell μ)) (V : ℕ → Set (RetWell μ)),
       IsConvexRegion strip ∧ #strip = μ ∧
       (∀ n, IsConvexRegion (V n) ∧ #(V n) = μ ∧ V n ⊆ strip) ∧
@@ -203,7 +203,7 @@ private theorem retWell_strips {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (i : lv
     rintro _ ⟨x, rfl⟩ ⟨z, _, hz⟩
     exact x.2 (congrArg blockOf hz).symm
 
-private theorem ret_padded (J : Type u) [LinearOrder J] [WellFoundedLT J] : IsPadded J :=
+theorem ret_padded (J : Type u) [LinearOrder J] [WellFoundedLT J] : IsPadded J :=
   ⟨⟨Set.univ, mk_univ, subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
 
 /-- The strip tail supplies both amalgamation and approximate retractions at the *same*
