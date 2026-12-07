@@ -7373,6 +7373,18 @@
   "tierName": "medium",
   "reason": "The joint of a nonempty bounded list with the mark is the tied free extension of that joint along a same-level arrow.",
   "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_72_tied_of_isolated_scheme": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A tuple isolated relative to a tied-free marginal is itself a tied-free extension, at one level of a working scheme.",
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,

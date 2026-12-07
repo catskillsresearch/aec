@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T14:57:47Z",
+ "updated": "2026-12-07T15:21:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 58,
  "doneCount": 1240,
  "counts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 151,
+  "provisional": 152,
   "done": 1240,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 114,
+  "provisional": 115,
   "done": 1088,
   "idk": 0
  },
@@ -47,8 +47,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 12,
-   "T4": 41,
+   "T3": 11,
+   "T4": 42,
    "T5": 5
   },
   "blocked": {
@@ -19239,6 +19239,46 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_72_tied_of_isolated_scheme",
+   "label": "Lem 7.2 tied extension on a scheme",
+   "section": 7,
+   "file": "AEC/Section7/infra_72_tied_of_isolated_scheme.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A tuple isolated relative to a tied-free marginal is itself a tied-free extension, at one level of a working scheme.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 7.2 tied extension on a scheme",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A tuple isolated relative to a tied-free marginal is itself a tied-free extension, at one level of a working scheme.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_73_alt2_tied_marginal",
    "label": "Infra 7.3 alt2 tied marginal",
    "section": 7,
@@ -26040,20 +26080,24 @@
    "label": "Lem 8.2 nonempty joint",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_joint_pos.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "The joint of a nonempty bounded list with the mark is the tied free extension of that joint along a same-level arrow.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The joint of a nonempty bounded list with the mark is the tied free extension of that joint along a same-level arrow.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 nonempty joint",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_72_tied_of_isolated_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_72_tied_of_isolated_scheme"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -26068,10 +26112,10 @@
     "tierName": "medium",
     "reason": "The joint of a nonempty bounded list with the mark is the tied free extension of that joint along a same-level arrow.",
     "features": {
-     "hardDeclaredDeps": 0,
+     "hardDeclaredDeps": 1,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 0
+     "unfinishedBlockers": 1
     }
    }
   },
@@ -54921,6 +54965,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72_tied_of_isolated_scheme",
+   "to": "infra_82_orbit_same_level_joint_pos",
+   "kind": "hard"
+  },
+  {
    "from": "infra_82_orbit_same_level_joint_pos",
    "to": "infra_82_orbit_same_level_joint",
    "kind": "hard"
@@ -55147,6 +55196,7 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
+  "infra_72_tied_of_isolated_scheme",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mixed_mark_pos",
@@ -55154,7 +55204,6 @@
   "infra_82_mixed_preserve_lift_list",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image_pos",
-  "infra_82_orbit_same_level_joint_pos",
   "infra_82_orbit_same_level_mark_pos",
   "infra_83_from_values",
   "infra_83_values_general",

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T14:57:47Z\
-**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1240 done + 151 provisional · 1449 nodes.
+**Updated:** 2026-12-07T15:21:24Z\
+**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1240 done + 152 provisional · 1450 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -57,6 +57,7 @@ _None._
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `AEC/Section14/infra_14_4_zero.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
+| `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme | `AEC/Section7/infra_72_tied_of_isolated_scheme.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
@@ -64,7 +65,6 @@ _None._
 | `infra_82_mixed_preserve_lift_list` | infra | Lem 8.2 nonempty mixed list | `AEC/Section8/infra_82_mixed_preserve_lift_list.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit | `AEC/Section8/infra_82_orbit_same_level_image_pos.lean` |  |
-| `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint | `AEC/Section8/infra_82_orbit_same_level_joint_pos.lean` |  |
 | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark | `AEC/Section8/infra_82_orbit_same_level_mark_pos.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
@@ -582,6 +582,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B |  |
 | done | `infra_72_mixed_tied_unique` | infra | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions over B, bounds at the level of A |  |
 | done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
+| open | `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
@@ -935,7 +936,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit |  |
 | provisional | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely | `infra_82_orbit_same_level_joint_pos` |
 | done | `infra_82_orbit_same_level_joint_empty` | infra | Lem 8.2 empty joint |  |
-| open | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint |  |
+| provisional | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint | `infra_72_tied_of_isolated_scheme` |
 | done | `infra_82_orbit_same_level_lists` | infra | Lem 8.2 match approximation lists |  |
 | provisional | `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension | `infra_82_orbit_same_level_mark_pos` |
 | done | `infra_82_orbit_same_level_mark_empty` | infra | Lem 8.2 empty mark |  |

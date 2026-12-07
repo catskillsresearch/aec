@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section8.Lemma82StepsSupport
+public import AEC.Section8.infra_82_joint_ext
+public import AEC.Section7.infra_72_tied_of_isolated_scheme
 
 /-!
 Tied freeness of the mark joint with a nonempty bounded list.
@@ -19,7 +20,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_joint_pos {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ θ : Cardinal.{u},
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
@@ -36,7 +37,22 @@ theorem infra_82_orbit_same_level_joint_pos {K : AbstractElementaryClass.{u}}
             (asTuple N.incl N.incl_arrow
               (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
             (Equiv.refl (M.bIdx ⊕ ι)) := by
-  sorry
+  obtain ⟨θ, htied⟩ := infra_72_tied_of_isolated_scheme W hpack R hR
+  refine ⟨θ, ?_⟩
+  intro M N f hMR hθ hlev hMark ι t₁ _t₂ hι _hne _horb
+  have hfin : Finite M.bIdx :=
+    Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
+  have hb : #M.bIdx < M.μ :=
+    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite M.μ M.hμ)
+  have hidx : #(M.bIdx ⊕ ι) < M.μ := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (W.eligible_infinite M.μ M.hμ) hb hι
+  exact htied M.X N.X f.onX f.onX_arrow
+    (asTuple M.incl M.incl_arrow (seqJoint M.b t₁))
+    (asTuple N.incl N.incl_arrow
+      (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
+    (Equiv.refl _) (Equiv.refl _) hlev hθ hMR hidx (M.dominated ι t₁ hι)
+    (infra_82_joint_ext f t₁) hMark
 
 end
 end AEC
