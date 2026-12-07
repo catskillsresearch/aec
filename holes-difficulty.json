@@ -5953,12 +5953,24 @@
  },
  "infra_10_7_to_product": {
   "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "Each point of the list realizes the minimal type. Successive freeness of a nonempty list is a separate tip.",
+  "score": 56,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_7_free": {
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Successive free realizations lie outside the span of P(B), so geometric independence yields the product.",
+  "reason": "Each entry of a nonempty independent list lies outside a strong extension of the base and the earlier entries.",
   "score": 56,
   "tier": "T3",
   "tierName": "medium"

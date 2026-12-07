@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T02:38:42Z",
+ "updated": "2026-12-07T02:40:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 63,
  "doneCount": 1195,
  "counts": {
   "open": 63,
   "blocked": 0,
-  "provisional": 147,
+  "provisional": 148,
   "done": 1195,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 63,
   "blocked": 0,
-  "provisional": 110,
+  "provisional": 111,
   "done": 1043,
   "idk": 0
  },
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_maps",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_10_5_rel_closed",
+   "id": "infra_10_7_to_product",
    "from": "open",
    "to": "provisional"
   }
@@ -6841,6 +6836,46 @@
    "column": 36
   },
   {
+   "id": "infra_10_7_free",
+   "label": "10.7 successive freeness of a nonempty product",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_free.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Each entry of a nonempty independent list lies outside a strong extension of the base and the earlier entries.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 successive freeness of a nonempty product",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Each entry of a nonempty independent list lies outside a strong extension of the base and the earlier entries.",
+    "score": 56,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
    "id": "infra_10_7_from_product",
    "label": "10.7 product yields independence",
    "section": 10,
@@ -7033,20 +7068,24 @@
    "label": "10.7 independence yields a product",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_to_product.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Geometric independence over P(B) is a product of copies of p^B, at a closed level.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Each point of the list realizes the minimal type. Successive freeness of a nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.7 independence yields a product",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_7_free"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_7_free"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -53144,6 +53183,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_free",
+   "to": "infra_10_7_to_product",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53286,8 +53330,8 @@
   "infra_10_5_pres",
   "infra_10_6_pB",
   "infra_10_6_scheme",
+  "infra_10_7_free",
   "infra_10_7_from_product",
-  "infra_10_7_to_product",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",

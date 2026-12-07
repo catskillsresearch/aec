@@ -1,9 +1,11 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_free
 
 /-!
-A product can be witnessed by successive free realizations in models containing all preceding entries. Each realization is outside that model by Lemma 10.1. Its point set is relatively closed, so the realization is outside the geometric span of P(B) and the earlier entries.
+A product can be witnessed by successive free realizations in models containing all preceding
+entries. Each point realizes the minimal type because it lies in the point set. The nonempty
+outsideness is a separate tip.
 -/
 
 @[expose] public section
@@ -17,6 +19,16 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+    (hD : D.ProductAxioms) (M : Model K.τ)
+    (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
+    {x : M.carrier} (hx : InPointSet D M incl x) : D.realizes M incl x := by
+  obtain ⟨N0, f0, g0, b0, hN0, hf0, hg0, _, hcomp0, hb0, hr0⟩ := hx
+  have hiff := hD.map_strong N0 M f0 g0 [b0] hN0 hM hf0 hg0
+  have hleft : D.productCopies N0 f0 [b0] := (D.singleton N0 f0 b0).mpr hr0
+  have hright : D.productCopies M (g0.comp f0) [g0 b0] := hiff.mp hleft
+  simpa [hcomp0, hb0, D.singleton] using hright
+
 theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
@@ -27,7 +39,15 @@ theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbo
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
             IsProductOverBase D B N g xs := by
-  sorry
+  obtain ⟨lam, hlam, hfree⟩ := infra_10_7_free K D hD
+  refine ⟨lam, hlam, ?_⟩
+  intro B N g hB hN hg hcard xs hpts hindep
+  refine ⟨fun x hx => realizes_of_point D hD N (g.comp B.copy) hN (hpts x hx), ?_⟩
+  intro i
+  by_cases hxs : xs = []
+  · subst hxs
+    exact Fin.elim0 i
+  · exact hfree B N g hB hN hg hcard xs hxs hpts hindep i
 
 end
 end AEC
