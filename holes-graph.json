@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T02:02:53Z",
+ "updated": "2026-12-07T02:05:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
+ "sorryCount": 64,
  "doneCount": 1194,
  "counts": {
-  "open": 65,
+  "open": 64,
   "blocked": 0,
-  "provisional": 142,
+  "provisional": 143,
   "done": 1194,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 65,
+  "open": 64,
   "blocked": 0,
-  "provisional": 105,
+  "provisional": 106,
   "done": 1042,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_4_indep_to_omit",
+   "id": "infra_10_5_pregeom_idem",
    "from": "open",
    "to": "provisional"
   }
@@ -54,7 +54,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 15,
-   "T4": 45,
+   "T4": 44,
    "T5": 5
   },
   "blocked": {
@@ -6082,20 +6082,24 @@
    "label": "10.5 idempotence",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_pregeom_idem.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "cl_M(cl_M(F)) ⊆ cl_M(F) whenever F ⊆ P(M).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite piece of the closure is forced by a maximal independent subset, so the avoiding model puts the outer point back in the original closure.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 idempotence",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_omit_union"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_omit_union"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -52942,6 +52946,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_omit_union",
+   "to": "infra_10_5_pregeom_idem",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53083,7 +53092,6 @@
   "infra_10_5_maps",
   "infra_10_5_omit_union",
   "infra_10_5_pregeom_exch",
-  "infra_10_5_pregeom_idem",
   "infra_10_6_pB",
   "infra_10_6_scheme",
   "infra_10_7_from_product",

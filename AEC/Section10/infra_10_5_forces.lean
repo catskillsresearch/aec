@@ -39,7 +39,7 @@ private theorem finiteIndependent_nil {K : AbstractElementaryClass.{u}} (D : Min
   have hnil : ys = [] := List.map_eq_nil_iff.mp hys
   simpa [hnil] using D.empty N f
 
-private theorem finiteIndependent_singleton {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem finiteIndependent_singleton {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
     {x : M.carrier} (hx : InPointSet D M incl x) : FiniteIndependent D M incl [x] := by
@@ -95,7 +95,7 @@ private theorem pointIndep_empty {K : AbstractElementaryClass.{u}} (D : MinimalD
   simp
 
 /-- A finite set has an inclusion-maximal `pointIndep` subset. -/
-private theorem exists_maximal_independent {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem exists_maximal_independent {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (F : Set M.carrier) (hF : F.Finite) :
     ∃ S : Set M.carrier, MaximallyIndependent (pointIndep D M incl) F S := by

@@ -5790,7 +5790,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The avoiding model over a maximal independent subset retains a finite piece of the closure and omits a point outside it.",
+  "reason": "A finite piece of the closure is forced by a maximal independent subset, so the avoiding model puts the outer point back in the original closure.",
   "score": 62,
   "tier": "T4",
   "tierName": "hard"
