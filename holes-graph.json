@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T01:22:01Z",
+ "updated": "2026-12-07T01:38:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 1193,
+ "sorryCount": 66,
+ "doneCount": 1194,
  "counts": {
-  "open": 67,
+  "open": 66,
   "blocked": 0,
   "provisional": 139,
-  "done": 1193,
+  "done": 1194,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 67,
+  "open": 66,
   "blocked": 0,
   "provisional": 102,
-  "done": 1041,
+  "done": 1042,
   "idk": 0
  },
  "legend": {
@@ -44,16 +44,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_86_correspond",
+   "id": "infra_10_5_pregeom_ext",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 17,
+   "T3": 16,
    "T4": 45,
    "T5": 5
   },
@@ -5877,7 +5877,6 @@
    "holes": [],
    "blockers": [
     "infra_10_5_pregeom_exch",
-    "infra_10_5_pregeom_ext",
     "infra_10_5_pregeom_idem"
    ],
    "declKind": "theorem",
@@ -5952,7 +5951,7 @@
    "label": "10.5 extensivity",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_pregeom_ext.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Every F ⊆ P(M) satisfies F ⊆ cl_M(F).",
    "path": "main",
@@ -5961,14 +5960,13 @@
    "paper": "10.5 extensivity",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -52979,7 +52977,6 @@
   "infra_10_5_maps",
   "infra_10_5_maximal_extend",
   "infra_10_5_pregeom_exch",
-  "infra_10_5_pregeom_ext",
   "infra_10_5_pregeom_idem",
   "infra_10_6_pB",
   "infra_10_6_scheme",

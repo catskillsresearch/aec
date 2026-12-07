@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T01:22:01Z\
-**`sorry` tokens in `AEC/`:** 67 · 67 open · 0 blocked · 0 idk · 1193 done + 139 provisional · 1399 nodes.
+**Updated:** 2026-12-07T01:38:06Z\
+**`sorry` tokens in `AEC/`:** 66 · 66 open · 0 blocked · 0 idk · 1194 done + 139 provisional · 1399 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_86_correspond` | open | provisional |
+| `infra_10_5_pregeom_ext` | open | done |
 
 ## Open now
 
@@ -30,7 +30,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `AEC/Section10/infra_10_5_maps.lean` |  |
 | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced | `AEC/Section10/infra_10_5_maximal_extend.lean` |  |
 | `infra_10_5_pregeom_exch` | infra | 10.5 exchange | `AEC/Section10/infra_10_5_pregeom_exch.lean` |  |
-| `infra_10_5_pregeom_ext` | infra | 10.5 extensivity | `AEC/Section10/infra_10_5_pregeom_ext.lean` |  |
 | `infra_10_5_pregeom_idem` | infra | 10.5 idempotence | `AEC/Section10/infra_10_5_pregeom_idem.lean` |  |
 | `infra_10_6_pB` | infra | 10.6 free lift p^B | `AEC/Section10/infra_10_6_pB.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
@@ -1534,9 +1533,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
 | open | `infra_10_5_maps` | infra | 10.5 preservation and relative closure |  |
 | open | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced |  |
-| provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch`, `infra_10_5_pregeom_ext`, `infra_10_5_pregeom_idem` |
+| provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch`, `infra_10_5_pregeom_idem` |
 | open | `infra_10_5_pregeom_exch` | infra | 10.5 exchange |  |
-| open | `infra_10_5_pregeom_ext` | infra | 10.5 extensivity |  |
+| done | `infra_10_5_pregeom_ext` | infra | 10.5 extensivity |  |
 | open | `infra_10_5_pregeom_idem` | infra | 10.5 idempotence |  |
 | provisional | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `infra_10_5_forces`, `infra_10_5_maps`, `infra_10_5_pregeom` |
 | done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |

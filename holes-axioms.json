@@ -559,7 +559,6 @@
   ],
   "infra_10_5_pregeom_ext": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
