@@ -551,6 +551,30 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_5_pregeom": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_5_pregeom_ext": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_5_pregeom_idem": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_5_pregeom_exch": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_5_forces": [
    "propext",
    "sorryAx",
@@ -5497,6 +5521,10 @@
   "infra_10_5_key_estimate": "theorem",
   "infra_10_5_main_construction": "theorem",
   "infra_10_5_maximal_extend": "theorem",
+  "infra_10_5_pregeom": "theorem",
+  "infra_10_5_pregeom_ext": "theorem",
+  "infra_10_5_pregeom_idem": "theorem",
+  "infra_10_5_pregeom_exch": "theorem",
   "infra_10_5_forces": "theorem",
   "infra_10_5_remaining": "theorem",
   "infra_10_5_setup": "theorem",
