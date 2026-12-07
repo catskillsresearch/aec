@@ -211,5 +211,59 @@ theorem infra_72_anchored_of_same {K : AbstractElementaryClass.{u}} {S : SystemS
       rfl
   exact diagramEq_cast h1 hL hR
 
+/-- A test in the source, moved along an arrow that agrees with `f` on an approximation
+sequence, does not separate the two marginals. -/
+theorem infra_72_marginal_test_agrees {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (ψ : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hψ : W.permitted (X := A) (Y := B) ψ)
+    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
+    (hMarg : General.IsTiedFreeMixed f (q.marginal e)
+      (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx))
+    (seq : ApproximationSequence (q.marginal e))
+    (hfamily : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j))
+    {β : Type u} (Y : β → Occurrence K S (W.asSystem hν A))
+    (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hβτ : #β ≤ seq.τ) (hβν : #β < ν)
+    (hαν : #(uIdx ⊕ β) < ν) (hαμ : #(uIdx ⊕ β) < μ) :
+    let e' : qB.idx ≃ uIdx ⊕ cIdx := eB.symm.trans e
+    let qu' := (qB.restrict ψ hψ).marginal e'
+    W.DiagramEq (X := (q.marginal e).host) (Y := qu'.host)
+      (alignJoint (Equiv.refl uIdx) (typeJoint (p := q.marginal e) Y))
+      (alignJoint (Equiv.refl uIdx) (typeJoint (p := qu') Y)) := by
+  intro e' qu'
+  let Zimg : β → Occurrence K S (W.asSystem hμ B) := fun j => ψ.mapOcc (Y j)
+  have hmove :=
+    infra_72_pulled_is_move f ψ hψ seq Zimg Y hfamily (fun _ => rfl) hαν hαμ
+  have hT := hMarg seq Zimg Y hlong hβτ hβν hmove
+  have hAns :
+      General.infra_612_anchored (Equiv.refl uIdx)
+        (qB.marginal (eB.symm.trans e)).incl
+        (qB.marginal (eB.symm.trans e)).val Zimg =
+      typeJoint (p := qu') Y := by
+    funext t
+    cases t with
+    | inl k =>
+      change (qB.marginal (eB.symm.trans e)).val k = qu'.val k
+      rfl
+    | inr j =>
+      change (⟨(Zimg j).1,
+          (qB.marginal (eB.symm.trans e)).incl.onVertex (Zimg j).1 (Zimg j).2⟩ :
+          Occurrence K S (W.asSystem qB.hν qB.host)) =
+        ⟨(Y j).1, qu'.incl.onVertex (Y j).1 (Y j).2⟩
+      rfl
+  have hL : alignJoint (Equiv.refl uIdx) (typeJoint (p := q.marginal e) Y) =
+      typeJoint (p := q.marginal e) Y := by
+    funext t
+    cases t <;> rfl
+  have hR : alignJoint (Equiv.refl uIdx) (typeJoint (p := qu') Y) =
+      typeJoint (p := qu') Y := by
+    funext t
+    cases t <;> rfl
+  exact diagramEq_cast (diagramEq_cast hT rfl hAns) hL.symm hR.symm
+
 end
 end AEC
