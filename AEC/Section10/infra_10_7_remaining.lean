@@ -24,7 +24,7 @@ open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_10_7_assemble`. -/
 theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
@@ -34,7 +34,7 @@ theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
             IsProductOverBase D B N g xs) := by
   obtain ⟨lam, hlam, hfwd⟩ := infra_10_7_to_product K D hD
-  have hrev := infra_10_7_from_product K D hD hlam hfwd
+  have hrev := infra_10_7_from_product K D hD hlam hls0 hfwd
   refine ⟨lam, hlam, fun B N g hB hN hg hcard xs hxs => ?_⟩
   constructor
   · intro hindep

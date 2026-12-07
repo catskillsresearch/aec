@@ -347,7 +347,7 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
           SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) :=
   infra_10_6_assemble K D hD
 theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
@@ -361,7 +361,7 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_7_key_estimate
   have := infra_10_7_coherence
   have := infra_10_7_closure
-  exact infra_10_7_remaining K D hD
+  exact infra_10_7_remaining K D hD hls0
 /-- **Proposition 10.7** (Change of base for the geometry). Let `B` be a pointed model at a
 sufficiently closed level much larger than `λ₀`. A finite list of points in an extension of `B`
 is independent over the closed set `P(B)` iff its type over `B` is the product of the
@@ -374,7 +374,7 @@ claim). Now: `xs` lives in a strong extension `g : B → N`; "independent over `
 `F.map g ++ xs` is independent for every finite independent `F ⊆ P(B)`; the product over `B` is
 `IsProductOverBase`. -/
 theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
@@ -383,7 +383,7 @@ theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
             IsProductOverBase D B N g xs) :=
-  infra_10_7_assemble K D hD
+  infra_10_7_assemble K D hD hls0
 theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,

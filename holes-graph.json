@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T02:40:12Z",
+ "updated": "2026-12-07T02:43:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 63,
- "doneCount": 1195,
+ "doneCount": 1196,
  "counts": {
   "open": 63,
   "blocked": 0,
-  "provisional": 148,
-  "done": 1195,
+  "provisional": 149,
+  "done": 1196,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 63,
   "blocked": 0,
-  "provisional": 111,
-  "done": 1043,
+  "provisional": 112,
+  "done": 1044,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_to_product",
+   "id": "infra_10_7_from_product",
    "from": "open",
    "to": "provisional"
+  },
+  {
+   "id": "infra_10_7_image",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -6876,24 +6881,69 @@
    }
   },
   {
+   "id": "infra_10_7_from_pos",
+   "label": "10.7 nonempty product yields independence",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_from_pos.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A nonempty product over the pointed base is geometrically independent over P(B).",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 nonempty product yields independence",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A nonempty product over the pointed base is geometrically independent over P(B).",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
    "id": "infra_10_7_from_product",
    "label": "10.7 product yields independence",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_from_product.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A product of copies of p^B is geometrically independent over P(B).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The empty list is the image of an independent list under the strong embedding. The nonempty converse is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.7 product yields independence",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_7_from_pos"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_7_from_pos",
+    "infra_10_7_image"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -6914,6 +6964,33 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_10_7_image",
+   "label": "10.7 strong images of independent lists",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_image.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "A strong embedding over M₀ carries a finite independent list to a finite independent list, by restricting the product to a λ₀-hull.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 strong images of independent lists",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_10_7_key_estimate",
@@ -53188,6 +53265,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_image",
+   "to": "infra_10_7_from_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_from_pos",
+   "to": "infra_10_7_from_product",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53331,7 +53418,7 @@
   "infra_10_6_pB",
   "infra_10_6_scheme",
   "infra_10_7_free",
-  "infra_10_7_from_product",
+  "infra_10_7_from_pos",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",

@@ -5977,15 +5977,39 @@
  },
  "infra_10_7_from_product": {
   "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "The empty list is the image of an independent list under the strong embedding. The nonempty converse is a separate tip.",
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_7_from_pos": {
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Many copies inside B, the Theorem 7.13 chain, local character, and Proposition 6.12.",
+  "reason": "A nonempty product over the pointed base is geometrically independent over P(B).",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_10_7_image": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A strong embedding over M₀ carries a finite independent list to a finite independent list, by restricting the product to a λ₀-hull.",
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium"
  },
  "infra_10_8_bounds": {
   "features": {
