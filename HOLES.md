@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T13:36:14Z\
-**`sorry` tokens in `AEC/`:** 60 · 60 open · 0 blocked · 0 idk · 1217 done + 159 provisional · 1436 nodes.
+**Updated:** 2026-12-07T14:04:47Z\
+**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1234 done + 144 provisional · 1436 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,12 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_75_back_beyond` | open | provisional |
-| `infra_75_forth_beyond` | open | provisional |
-| `infra_75_forth_det` | open | done |
-| `infra_75_back_det` | open | done |
+_None._
 
 ## Open now
 
@@ -62,8 +57,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `AEC/Section14/infra_14_4_zero.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
-| `infra_75_back_freshpoint` | infra | 7.5 back step at a fresh point | `AEC/Section7/infra_75_back_freshpoint.lean` |  |
-| `infra_75_forth_freshpoint` | infra | 7.5 forth step at a fresh point | `AEC/Section7/infra_75_forth_freshpoint.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
 | `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types | `AEC/Section8/infra_82_mixed_preserve_compute.lean` |  |
@@ -592,34 +585,34 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
-| provisional | `infra_75_back` | infra | Prop 7.5(2) back step | `infra_75_back_pos` |
+| done | `infra_75_back` | infra | Prop 7.5(2) back step |  |
 | done | `infra_75_back_base` | infra | 7.5 back step along the base arrow |  |
-| provisional | `infra_75_back_beyond` | infra | 7.5 back step off the current chains | `infra_75_back_freshpoint` |
+| done | `infra_75_back_beyond` | infra | 7.5 back step off the current chains |  |
 | done | `infra_75_back_det` | infra | 7.5 back step determined by the match |  |
 | done | `infra_75_back_edge` | infra | 7.5 back step along an edge |  |
 | done | `infra_75_back_empty` | infra | 7.5 back step for an empty list |  |
-| provisional | `infra_75_back_fresh` | infra | 7.5 back step off the base arrow | `infra_75_back_outer` |
-| open | `infra_75_back_freshpoint` | infra | 7.5 back step at a fresh point |  |
-| provisional | `infra_75_back_outer` | infra | 7.5 back step outside the current edges | `infra_75_back_beyond` |
-| provisional | `infra_75_back_pos` | infra | 7.5 back step for a nonempty list | `infra_75_back_fresh` |
+| done | `infra_75_back_fresh` | infra | 7.5 back step off the base arrow |  |
+| done | `infra_75_back_freshpoint` | infra | 7.5 back step at a fresh point |  |
+| done | `infra_75_back_outer` | infra | 7.5 back step outside the current edges |  |
+| done | `infra_75_back_pos` | infra | 7.5 back step for a nonempty list |  |
 | done | `infra_75_back_walk` | infra | 7.5 back step along a chain |  |
 | done | `infra_75_baf_union` | infra | Prop 7.5(2) union |  |
 | done | `infra_75_equiv_family_commutes` | infra | Prop 7.5(2) family commutes with edges |  |
 | done | `infra_75_equiv_family_iso` | infra | Prop 7.5(2) family isomorphism |  |
-| provisional | `infra_75_forth` | infra | Prop 7.5(2) forth step | `infra_75_forth_pos` |
+| done | `infra_75_forth` | infra | Prop 7.5(2) forth step |  |
 | done | `infra_75_forth_base` | infra | 7.5 forth step along the base arrow |  |
-| provisional | `infra_75_forth_beyond` | infra | 7.5 forth step off the current chains | `infra_75_forth_freshpoint` |
+| done | `infra_75_forth_beyond` | infra | 7.5 forth step off the current chains |  |
 | done | `infra_75_forth_det` | infra | 7.5 forth step determined by the match |  |
 | done | `infra_75_forth_edge` | infra | 7.5 forth step along an edge |  |
 | done | `infra_75_forth_empty` | infra | 7.5 forth step for an empty list |  |
-| provisional | `infra_75_forth_fresh` | infra | 7.5 forth step off the base arrow | `infra_75_forth_outer` |
-| open | `infra_75_forth_freshpoint` | infra | 7.5 forth step at a fresh point |  |
-| provisional | `infra_75_forth_outer` | infra | 7.5 forth step outside the current edges | `infra_75_forth_beyond` |
-| provisional | `infra_75_forth_pos` | infra | 7.5 forth step for a nonempty list | `infra_75_forth_fresh` |
+| done | `infra_75_forth_fresh` | infra | 7.5 forth step off the base arrow |  |
+| done | `infra_75_forth_freshpoint` | infra | 7.5 forth step at a fresh point |  |
+| done | `infra_75_forth_outer` | infra | 7.5 forth step outside the current edges |  |
+| done | `infra_75_forth_pos` | infra | 7.5 forth step for a nonempty list |  |
 | done | `infra_75_forth_walk` | infra | 7.5 forth step along a chain |  |
 | done | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y |  |
-| provisional | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `infra_75_iso_core` |
-| provisional | `infra_75_iso_core` | infra | Prop 7.5(2) back-and-forth | `infra_75_back`, `infra_75_forth` |
+| done | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) |  |
+| done | `infra_75_iso_core` | infra | Prop 7.5(2) back-and-forth |  |
 | done | `infra_75_match_chain` | infra | Prop 7.5(2) match chain |  |
 | done | `infra_75_match_schedule` | infra | Prop 7.5(2) match schedule |  |
 | done | `infra_75_product_free_level` | infra | Prop 7.5(3) tied, actual coupling, level joints |  |
@@ -884,7 +877,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_closedTowerT_sup_mem` | infra | closure tower inside eligible subclass T |  |
 | done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
 | open | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible |  |
-| provisional | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) | `infra_82_exists_general`, `infra_82_iso_extend_general`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general`, `infra_82_pointed_general`, `infra_82_remaining` |
+| provisional | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) | `infra_82_exists_general`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general`, `infra_82_remaining` |
 | done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
 | done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |
 | done | `infra_82_closure_bounds` | infra | 8.2 closure puts bounds below small level |  |
@@ -896,7 +889,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) | `infra_82_finite_realization` |
 | open | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization |  |
 | done | `infra_82_iso_any` | infra | Lemma 8.2(2) for P.scheme at every eligible level |  |
-| provisional | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) | `infra_75_iso_arbitrary` |
+| done | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) |  |
 | done | `infra_82_iso_single` | infra | Lemma 8.2(2) pair iso for P.scheme |  |
 | done | `infra_82_isolated_fixing_iso` | infra | Isolated types are invariant under base self-arrows fixing the fragment |  |
 | done | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme |  |
@@ -938,17 +931,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
 | done | `infra_82_pointed_all` | infra | Lemma 8.2(3) for P.scheme at every level |  |
-| provisional | `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) | `infra_75_iso_arbitrary`, `infra_82_prop75_baf_arbitrary` |
+| done | `infra_82_pointed_general` | infra | 8.2 pointed iff via Prop 7.5 (general W) |  |
 | done | `infra_82_pointed_single` | infra | Lemma 8.2(3) pointed iff for P.scheme |  |
 | done | `infra_82_pointed_sufficiency_general` | infra | 8.2 pointed sufficiency (← via Prop 7.5, general W) |  |
-| provisional | `infra_82_prop75_baf_arbitrary` | infra | Prop 7.5(2) tail projection of infra_75_iso_arbitrary | `infra_75_iso_arbitrary` |
+| done | `infra_82_prop75_baf_arbitrary` | infra | Prop 7.5(2) tail projection of infra_75_iso_arbitrary |  |
 | done | `infra_82_prop75_iso_arbitrary` | infra | 8.2 Prop 7.5 iso for arbitrary schemes (empty + BAF hyp) |  |
 | done | `infra_82_prop75_iso_general` | infra | 8.2 Prop 7.5 iso clause (Path A / SingleModelData) |  |
 | done | `infra_82_prop75_iso_pathA` | infra | 8.2 Prop 7.5 iso clause for Path A (infra_75_iso wrapper) |  |
 | done | `infra_82_reflect_realize_single` | infra | 8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram |  |
 | done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
 | done | `infra_82_reflect_type_transport` | infra | Lemma 8.2(5) reflection: the small isomorphism transports the joint type |  |
-| provisional | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `infra_75_iso_arbitrary`, `infra_82_amalgam_eligible`, `infra_82_finite_realization`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general` |
+| provisional | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `infra_82_amalgam_eligible`, `infra_82_finite_realization`, `infra_82_mixed_preserve_general`, `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general` |
 | done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |
 | done | `infra_82_tiedFreeMixed_base_equiv` | infra | Mixed tied freeness under a reindexed change of base tuple |  |
 | done | `infra_83_FZ_piece_for_list` | infra | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w |  |

@@ -774,7 +774,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "ω-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
+  "reason": "\u03c9-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
   "score": 72,
   "tier": "T4",
   "tierName": "hard"
@@ -3030,7 +3030,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < μ.",
+  "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < \u03bc.",
   "score": 55,
   "tier": "T3",
   "tierName": "medium"
@@ -3062,7 +3062,7 @@
  "infra_82_iso_extend_general": {
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
@@ -3122,7 +3122,7 @@
  "infra_82_pointed_general": {
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
@@ -3378,7 +3378,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "OCol83.lift of the natural embeddings (hιh), strictly monotone by leS_iff/le of lift; XL (ι p) from hι (lPt (ι p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
+  "reason": "OCol83.lift of the natural embeddings (h\u03b9h), strictly monotone by leS_iff/le of lift; XL (\u03b9 p) from h\u03b9 (lPt (\u03b9 p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
   "score": 18,
   "tier": "T3",
   "tierName": "medium"
@@ -3810,7 +3810,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: ι_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
+  "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: \u03b9_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
   "score": 92,
   "tier": "T5",
   "tierName": "very hard"
@@ -4074,7 +4074,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V ≤ C.",
+  "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V \u2264 C.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -4134,7 +4134,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: disagreeing candidates yield small witness; close ν under costs.",
+  "reason": "English: disagreeing candidates yield small witness; close \u03bd under costs.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -4170,7 +4170,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: Fix µ closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
+  "reason": "English: Fix \u00b5 closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -4218,7 +4218,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: continuous systems of level-ν marked pairs with maps into B.",
+  "reason": "English: continuous systems of level-\u03bd marked pairs with maps into B.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5634,9 +5634,9 @@
   "reason": "One-line projection of infra_75_iso_arbitrary from EligibleSubclass to Tail.",
   "features": {
    "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_10_10_inPoint_down": {
@@ -5646,7 +5646,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Rebuild a λ₀-witness inside the domain when a point of the codomain lies in the image.",
+  "reason": "Rebuild a \u03bb\u2080-witness inside the domain when a point of the codomain lies in the image.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5658,7 +5658,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Continuous Löwenheim–Skolem chain of cofinality > λ₀ cutting a bad pointed pair down to size λ.",
+  "reason": "Continuous L\u00f6wenheim\u2013Skolem chain of cofinality > \u03bb\u2080 cutting a bad pointed pair down to size \u03bb.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5694,7 +5694,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "One closed infinite level and a model of that size. Categoricity supplies large models; the exact cardinality is Löwenheim–Skolem.",
+  "reason": "One closed infinite level and a model of that size. Categoricity supplies large models; the exact cardinality is L\u00f6wenheim\u2013Skolem.",
   "score": 48,
   "tier": "T3",
   "tierName": "medium"
@@ -5706,7 +5706,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Record the stabilized diagram of one fixed enumeration of M₀. The order presentation exists; this tip only freezes Δ.",
+  "reason": "Record the stabilized diagram of one fixed enumeration of M\u2080. The order presentation exists; this tip only freezes \u0394.",
   "score": 52,
   "tier": "T3",
   "tierName": "medium"
@@ -5718,7 +5718,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A product predicate whose singletons are realizations of p₀ and whose empty list is a product. No geometry yet.",
+  "reason": "A product predicate whose singletons are realizations of p\u2080 and whose empty list is a product. No geometry yet.",
   "score": 24,
   "tier": "T2",
   "tierName": "easy"
@@ -5730,7 +5730,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The splitting tree of Proposition 10.2: a minimal nonalgebraic type, with existence and uniqueness of extensions at size λ₀.",
+  "reason": "The splitting tree of Proposition 10.2: a minimal nonalgebraic type, with existence and uniqueness of extensions at size \u03bb\u2080.",
   "score": 72,
   "tier": "T4",
   "tierName": "hard"
@@ -5742,7 +5742,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "An omitting coupling makes tp(x/D) the free lift of p₀, then Proposition 6.12 gives the product with S.",
+  "reason": "An omitting coupling makes tp(x/D) the free lift of p\u2080, then Proposition 6.12 gives the product with S.",
   "score": 64,
   "tier": "T4",
   "tierName": "hard"
@@ -5823,7 +5823,7 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "A subset of an independent set of points is independent: pull the list back along a λ₀-hull and restrict the product.",
+  "reason": "A subset of an independent set of points is independent: pull the list back along a \u03bb\u2080-hull and restrict the product.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -5859,7 +5859,7 @@
   "score": 60,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "G does not force x once an avoiding model of xs ∪ G omits x, by monotonicity of forcing.",
+  "reason": "G does not force x once an avoiding model of xs \u222a G omits x, by monotonicity of forcing.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -5886,7 +5886,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 1
   },
-  "reason": "Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two λ₀-hulls.",
+  "reason": "Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two \u03bb\u2080-hulls.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -5898,7 +5898,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A strong embedding over M₀ preserves and reflects finite closure because it preserves and reflects finite independence.",
+  "reason": "A strong embedding over M\u2080 preserves and reflects finite closure because it preserves and reflects finite independence.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -5910,7 +5910,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 1
   },
-  "reason": "A point in the closure of the image of P(A) already lies in that image, by forcing inside a λ₀-hull.",
+  "reason": "A point in the closure of the image of P(A) already lies in that image, by forcing inside a \u03bb\u2080-hull.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -5922,7 +5922,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A finite closure sits in one section of size λ₀; the infinite bound counts the finite subsets.",
+  "reason": "A finite closure sits in one section of size \u03bb\u2080; the infinite bound counts the finite subsets.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5934,7 +5934,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The pointed working scheme: bounded-diagram homogeneity, the pointed package, and amalgamation of realizations of p₀.",
+  "reason": "The pointed working scheme: bounded-diagram homogeneity, the pointed package, and amalgamation of realizations of p\u2080.",
   "score": 66,
   "tier": "T4",
   "tierName": "hard"
@@ -6030,7 +6030,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 1
   },
-  "reason": "The empty list is the image of an independent list. A nonempty product is independent by adjoining each outside point to a λ₀-hull.",
+  "reason": "The empty list is the image of an independent list. A nonempty product is independent by adjoining each outside point to a \u03bb\u2080-hull.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -6054,7 +6054,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A singleton product over a pointed base is independent over P(B): the point lies outside the base, so the product step adjoins it to a λ₀-hull.",
+  "reason": "A singleton product over a pointed base is independent over P(B): the point lies outside the base, so the product step adjoins it to a \u03bb\u2080-hull.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -6066,7 +6066,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Each successive entry of a product is omitted by a model containing the base and the earlier entries, so the product step adjoins it to a λ₀-hull of that prefix.",
+  "reason": "Each successive entry of a product is omitted by a model containing the base and the earlier entries, so the product step adjoins it to a \u03bb\u2080-hull of that prefix.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -6078,7 +6078,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A strong embedding over M₀ carries a finite independent list to a finite independent list, by restricting the product to a λ₀-hull.",
+  "reason": "A strong embedding over M\u2080 carries a finite independent list to a finite independent list, by restricting the product to a \u03bb\u2080-hull.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -6090,7 +6090,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "One cardinal β bounds the approximation list and the fixed point, independently of ‖A‖.",
+  "reason": "One cardinal \u03b2 bounds the approximation list and the fixed point, independently of \u2016A\u2016.",
   "score": 55,
   "tier": "T3",
   "tierName": "medium"
@@ -6114,7 +6114,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Marked iterations, the directed colimit with few points, a model with more than λ points, and the isomorphism over M₀.",
+  "reason": "Marked iterations, the directed colimit with few points, a model with more than \u03bb points, and the isomorphism over M\u2080.",
   "score": 84,
   "tier": "T5",
   "tierName": "major"
@@ -6138,7 +6138,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Theorem 2.6 on the tiled orders: uniform systems of size μ whose active pieces all have size μ.",
+  "reason": "Theorem 2.6 on the tiled orders: uniform systems of size \u03bc whose active pieces all have size \u03bc.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -6150,7 +6150,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Existence of a uniform pointed system: one coherent copy of M₀, Definition 10.3 independence, and disjoint independent pieces of size μ.",
+  "reason": "Existence of a uniform pointed system: one coherent copy of M\u2080, Definition 10.3 independence, and disjoint independent pieces of size \u03bc.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -6246,7 +6246,7 @@
   "reason": "Proposition 7.5(2): the prescribed-match clause is the core isomorphism applied to the joint tuple.",
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
@@ -6279,7 +6279,7 @@
   "score": 78,
   "tier": "T5",
   "tierName": "major",
-  "reason": "Binary tree of fresh extensions of height ε, rich leaves, and 2^ε orbits of the separating tuple.",
+  "reason": "Binary tree of fresh extensions of height \u03b5, rich leaves, and 2^\u03b5 orbits of the separating tuple.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6291,7 +6291,7 @@
   "score": 64,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Lemma 6.1 inside G_L: at most χ orbits of a finite tuple over a parameter set of size at most χ.",
+  "reason": "Lemma 6.1 inside G_L: at most \u03c7 orbits of a finite tuple over a parameter set of size at most \u03c7.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6390,7 +6390,7 @@
   "reason": "Back-and-forth on the countable-cofinality subclass: forth step, back step, and their union.",
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
@@ -6402,9 +6402,9 @@
   "reason": "Adding an empty list leaves the match unchanged. Adding a nonempty list is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_forth_empty": {
@@ -6426,9 +6426,9 @@
   "reason": "Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_forth_base": {
@@ -6450,9 +6450,9 @@
   "reason": "Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_forth_edge": {
@@ -6474,9 +6474,9 @@
   "reason": "A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_forth_walk": {
@@ -6498,9 +6498,9 @@
   "reason": "Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_forth_det": {
@@ -6522,7 +6522,7 @@
   "reason": "Extend a matched list by a nonempty list containing a point off the base arrow and off every chain from the current match.",
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
@@ -6534,9 +6534,9 @@
   "reason": "Adding an empty list on the second side leaves the match unchanged. Adding a nonempty list is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_back_empty": {
@@ -6558,9 +6558,9 @@
   "reason": "Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_back_base": {
@@ -6582,9 +6582,9 @@
   "reason": "Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_back_edge": {
@@ -6606,9 +6606,9 @@
   "reason": "A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_back_walk": {
@@ -6630,9 +6630,9 @@
   "reason": "Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
   "features": {
    "hardDeclaredDeps": 2,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
-   "unfinishedBlockers": 1
+   "unfinishedBlockers": 0
   }
  },
  "infra_75_back_det": {
@@ -6654,7 +6654,7 @@
   "reason": "Extend a matched list from the second object by a nonempty list containing a point off the base arrow and off every chain from the current match.",
   "features": {
    "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
@@ -6735,7 +6735,7 @@
   "score": 64,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
+  "reason": "A countable L\u00f6wenheim\u2013Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

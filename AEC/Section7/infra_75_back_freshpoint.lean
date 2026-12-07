@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section7.infra_75_walk
+public import AEC.Section7.infra_75_forth_freshpoint
+public import AEC.Section6.BoundedProducts
 
 /-!
 Extend a matched list from the second object by a nonempty list containing a point that lies
@@ -48,7 +49,13 @@ theorem infra_75_back_freshpoint {K : AbstractElementaryClass.{u}} {S : SystemSh
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
             (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  obtain ⟨T, hE, hforth⟩ := infra_75_forth_freshpoint W hW hord R hR
+  refine ⟨T, hE, ?_⟩
+  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
+    hι hκ hne hfresh hmatch
+  obtain ⟨e, he⟩ := hforth μ hμ incl₂ hincl₂ incl hincl b₂ b hb hAll₂ hAll
+    (SameGaloisType.symm hGal) c₂ c d hι hκ hne hfresh (SameGaloisType.symm hmatch)
+  exact ⟨e, SameGaloisType.symm he⟩
 
 end
 end AEC

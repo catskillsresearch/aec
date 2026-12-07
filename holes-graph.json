@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T13:36:14Z",
+ "updated": "2026-12-07T14:04:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 60,
- "doneCount": 1217,
+ "sorryCount": 58,
+ "doneCount": 1234,
  "counts": {
-  "open": 60,
+  "open": 58,
   "blocked": 0,
-  "provisional": 159,
-  "done": 1217,
+  "provisional": 144,
+  "done": 1234,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
+  "open": 58,
   "blocked": 0,
-  "provisional": 122,
-  "done": 1065,
+  "provisional": 107,
+  "done": 1082,
   "idk": 0
  },
  "legend": {
@@ -42,33 +42,12 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_75_back_beyond",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_75_forth_beyond",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_75_forth_det",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_75_back_det",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 14,
+   "T3": 12,
    "T4": 41,
    "T5": 5
   },
@@ -19336,9 +19315,9 @@
    "label": "Prop 7.5(2) back step",
    "section": 7,
    "file": "AEC/Section7/infra_75_back.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Adding an empty list on the second side leaves the match unchanged. Adding a nonempty list is a separate tip.",
+   "detail": "Adding an empty list on the second side leaves the match unchanged. Adding a nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19347,9 +19326,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_75_back_pos"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_75_back_empty",
@@ -19358,7 +19335,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19408,9 +19384,9 @@
    "label": "7.5 back step off the current chains",
    "section": 7,
    "file": "AEC/Section7/infra_75_back_beyond.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
+   "detail": "Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -19424,7 +19400,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19432,9 +19407,7 @@
     "infra_75_back_det",
     "infra_75_back_freshpoint"
    ],
-   "blockers": [
-    "infra_75_back_freshpoint"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -19534,9 +19507,9 @@
    "label": "7.5 back step off the base arrow",
    "section": 7,
    "file": "AEC/Section7/infra_75_back_fresh.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
+   "detail": "Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -19550,7 +19523,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19558,9 +19530,7 @@
     "infra_75_back_edge",
     "infra_75_back_outer"
    ],
-   "blockers": [
-    "infra_75_back_outer"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -19579,12 +19549,12 @@
    "label": "7.5 back step at a fresh point",
    "section": 7,
    "file": "AEC/Section7/infra_75_back_freshpoint.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Extend a matched list from the second object by a nonempty list containing a point off the base arrow and off every chain from the current match.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -19595,7 +19565,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19619,9 +19588,9 @@
    "label": "7.5 back step outside the current edges",
    "section": 7,
    "file": "AEC/Section7/infra_75_back_outer.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
+   "detail": "A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -19635,7 +19604,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19643,9 +19611,7 @@
     "infra_75_back_beyond",
     "infra_75_back_walk"
    ],
-   "blockers": [
-    "infra_75_back_beyond"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -19664,9 +19630,9 @@
    "label": "7.5 back step for a nonempty list",
    "section": 7,
    "file": "AEC/Section7/infra_75_back_pos.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
+   "detail": "Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -19680,7 +19646,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19688,9 +19653,7 @@
     "infra_75_back_base",
     "infra_75_back_fresh"
    ],
-   "blockers": [
-    "infra_75_back_fresh"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -19916,9 +19879,9 @@
    "label": "Prop 7.5(2) forth step",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Adding an empty list leaves the match unchanged. Adding a nonempty list is a separate tip.",
+   "detail": "Adding an empty list leaves the match unchanged. Adding a nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19927,9 +19890,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_75_forth_pos"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_75_forth_empty",
@@ -19938,7 +19899,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19988,9 +19948,9 @@
    "label": "7.5 forth step off the current chains",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth_beyond.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
+   "detail": "Points on the base arrow or on a chain from the current match are copied from the other side. A point that is neither is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -20004,7 +19964,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20012,9 +19971,7 @@
     "infra_75_forth_det",
     "infra_75_forth_freshpoint"
    ],
-   "blockers": [
-    "infra_75_forth_freshpoint"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -20114,9 +20071,9 @@
    "label": "7.5 forth step off the base arrow",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth_fresh.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
+   "detail": "Edge images of the current match are copied from the other side. A point outside those edges is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -20130,7 +20087,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20138,9 +20094,7 @@
     "infra_75_forth_edge",
     "infra_75_forth_outer"
    ],
-   "blockers": [
-    "infra_75_forth_outer"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -20159,12 +20113,12 @@
    "label": "7.5 forth step at a fresh point",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth_freshpoint.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Extend a matched list by a nonempty list containing a point off the base arrow and off every chain from the current match.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -20175,7 +20129,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20199,9 +20152,9 @@
    "label": "7.5 forth step outside the current edges",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth_outer.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
+   "detail": "A finite chain of specified arrows is copied from the other side. A point outside every such chain is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -20215,7 +20168,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20223,9 +20175,7 @@
     "infra_75_forth_beyond",
     "infra_75_forth_walk"
    ],
-   "blockers": [
-    "infra_75_forth_beyond"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -20244,9 +20194,9 @@
    "label": "7.5 forth step for a nonempty list",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth_pos.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
+   "detail": "Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -20260,7 +20210,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20268,9 +20217,7 @@
     "infra_75_forth_base",
     "infra_75_forth_fresh"
    ],
-   "blockers": [
-    "infra_75_forth_fresh"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -20364,16 +20311,15 @@
    "label": "Prop 7.5(2) paper leaf (arbitrary W)",
    "section": 7,
    "file": "AEC/Section7/infra_75_iso_arbitrary.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Proposition 7.5(2). The mark isomorphism is the core back-and-forth; a prescribed bounded match is that isomorphism applied to the joint tuple.",
+   "detail": "Proposition 7.5(2). The mark isomorphism is the core back-and-forth; a prescribed bounded match is that isomorphism applied to the joint tuple.",
    "path": "main",
    "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -20386,9 +20332,7 @@
    "deps": [
     "infra_75_iso_core"
    ],
-   "blockers": [
-    "infra_75_iso_core"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 90,
     "tier": "T5",
@@ -20408,9 +20352,9 @@
    "label": "Prop 7.5(2) back-and-forth",
    "section": 7,
    "file": "AEC/Section7/infra_75_iso_core.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Proposition 7.5(2) on the countable-cofinality subclass: the forth step, the back step, and the union of the alternating chain.",
+   "detail": "Proposition 7.5(2) on the countable-cofinality subclass: the forth step, the back step, and the union of the alternating chain.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20419,10 +20363,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_75_back",
-    "infra_75_forth"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_75_back",
@@ -20432,7 +20373,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24095,11 +24035,9 @@
    ],
    "blockers": [
     "infra_82_exists_general",
-    "infra_82_iso_extend_general",
     "infra_82_mixed_preserve_general",
     "infra_82_mixed_reflect_general",
     "infra_82_orbit_same_level_general",
-    "infra_82_pointed_general",
     "infra_82_remaining"
    ],
    "axioms": [
@@ -24454,9 +24392,9 @@
    "label": "8.2 base iso extends to pair iso (general W)",
    "section": 8,
    "file": "AEC/Section8/infra_82_iso_extend_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Local proof complete (mark-Galois + amalgamation nest). Remains open on the board because axioms still list sorryAx via infra_75_iso_arbitrary (IDK leaf).",
+   "detail": "Local proof complete (mark-Galois + amalgamation nest). Remains open on the board because axioms still list sorryAx via infra_75_iso_arbitrary (IDK leaf).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24470,12 +24408,9 @@
     "infra_82_iso_single",
     "infra_82_pair_extend"
    ],
-   "blockers": [
-    "infra_75_iso_arbitrary"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -25845,9 +25780,9 @@
    "label": "8.2 pointed iff via Prop 7.5 (general W)",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). English: pointed existence/uniqueness from Prop 7.5. Port of infra_82_pointed_single.",
+   "detail": "English: pointed existence/uniqueness from Prop 7.5. Port of infra_82_pointed_single.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25863,13 +25798,9 @@
     "infra_82_pointed_sufficiency_general",
     "infra_82_prop75_baf_arbitrary"
    ],
-   "blockers": [
-    "infra_75_iso_arbitrary",
-    "infra_82_prop75_baf_arbitrary"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -25956,9 +25887,9 @@
    "label": "Prop 7.5(2) tail projection of infra_75_iso_arbitrary",
    "section": 8,
    "file": "AEC/Section8/infra_82_prop75_baf_arbitrary.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). One-line unwrap: projects the EligibleSubclass tail of infra_75_iso_arbitrary to a Tail. Local proof has no sorry.",
+   "detail": "One-line unwrap: projects the EligibleSubclass tail of infra_75_iso_arbitrary to a Tail. Local proof has no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25967,13 +25898,10 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_75_iso_arbitrary"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -26185,7 +26113,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_75_iso_arbitrary",
     "infra_82_amalgam_eligible",
     "infra_82_finite_realization",
     "infra_82_mixed_preserve_general",
@@ -54594,8 +54521,6 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_75_back_freshpoint",
-  "infra_75_forth_freshpoint",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mixed_preserve_compute",
