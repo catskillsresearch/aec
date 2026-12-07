@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T14:48:21Z\
-**`sorry` tokens in `AEC/`:** 57 · 57 open · 0 blocked · 0 idk · 1239 done + 149 provisional · 1445 nodes.
+**Updated:** 2026-12-07T14:57:47Z\
+**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1240 done + 151 provisional · 1449 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -59,8 +59,9 @@ _None._
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
+| `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
-| `infra_82_mixed_preserve_lift_rest` | infra | Lem 8.2 nonempty mixed lift | `AEC/Section8/infra_82_mixed_preserve_lift_rest.lean` |  |
+| `infra_82_mixed_preserve_lift_list` | infra | Lem 8.2 nonempty mixed list | `AEC/Section8/infra_82_mixed_preserve_lift_list.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit | `AEC/Section8/infra_82_orbit_same_level_image_pos.lean` |  |
 | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint | `AEC/Section8/infra_82_orbit_same_level_joint_pos.lean` |  |
@@ -901,13 +902,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
+| provisional | `infra_82_mixed_mark` | infra | Lem 8.2 mixed-level mark | `infra_82_mixed_mark_pos` |
+| open | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark |  |
 | provisional | `infra_82_mixed_preserve_above` | infra | Lem 8.2 mixed preservation above a threshold | `infra_82_mixed_preserve_compute`, `infra_82_mixed_preserve_lift` |
 | provisional | `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types | `infra_82_mixed_preserve_compute_type` |
 | open | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type |  |
 | provisional | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `infra_82_mixed_preserve_above` |
 | provisional | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely | `infra_82_mixed_preserve_lift_rest` |
 | done | `infra_82_mixed_preserve_lift_empty` | infra | Lem 8.2 empty mixed lift |  |
-| open | `infra_82_mixed_preserve_lift_rest` | infra | Lem 8.2 nonempty mixed lift |  |
+| open | `infra_82_mixed_preserve_lift_list` | infra | Lem 8.2 nonempty mixed list |  |
+| done | `infra_82_mixed_preserve_lift_mark` | infra | Lem 8.2 empty list is the mark |  |
+| provisional | `infra_82_mixed_preserve_lift_rest` | infra | Lem 8.2 nonempty mixed lift | `infra_82_mixed_mark`, `infra_82_mixed_preserve_lift_list` |
 | done | `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists |  |
 | done | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level |  |
 | provisional | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `infra_82_mixed_reflect_types` |

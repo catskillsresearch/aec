@@ -46,7 +46,7 @@ theorem infra_82_orbit_same_level_joint_empty {K : AbstractElementaryClass.{u}}
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
     ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-      M.μ ∈ R → M.μ = N.μ →
+      M.μ ∈ R →
       AEC.General.IsTiedFreeMixed f.onX
         (asTuple M.incl M.incl_arrow M.b)
         (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
@@ -59,7 +59,7 @@ theorem infra_82_orbit_same_level_joint_empty {K : AbstractElementaryClass.{u}}
             (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
           (Equiv.refl (M.bIdx ⊕ ι)) := by
   classical
-  intro M N f _hMR _hlev hMark ι t₁ _hι hE
+  intro M N f _hMR hMark ι t₁ _hι hE
   haveI : IsEmpty ι := hE
   let q := asTuple M.incl M.incl_arrow M.b
   let qB := asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k))

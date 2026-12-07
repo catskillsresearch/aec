@@ -7421,8 +7421,56 @@
   "tierName": "hard",
   "reason": "A joint with a nonempty mark or a nonempty list lifts freely along mixed-level marked arrows.",
   "features": {
+   "hardDeclaredDeps": 3,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 2
+  }
+ },
+ "infra_82_mixed_mark": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The mark is tied-free along a mixed-level marked arrow.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_82_mixed_mark_pos": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A nonempty mark is tied-free along a mixed-level marked arrow.",
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_mixed_preserve_lift_list": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A joint with a nonempty extra list lifts freely along mixed-level marked arrows.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_mixed_preserve_lift_mark": {
+  "score": 44,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "An empty extra list is the mark after reindexing, so its tied freeness is the mark's.",
+  "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }

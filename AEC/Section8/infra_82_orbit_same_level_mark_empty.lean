@@ -23,13 +23,13 @@ theorem infra_82_orbit_same_level_mark_empty {K : AbstractElementaryClass.{u}}
     (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
     ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-      M.μ ∈ R → M.μ = N.μ → IsEmpty M.bIdx →
+      M.μ ∈ R → M.μ ≤ N.μ → IsEmpty M.bIdx →
       AEC.General.IsTiedFreeMixed f.onX
         (asTuple M.incl M.incl_arrow M.b)
         (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
         (Equiv.refl M.bIdx) := by
   classical
-  intro M N f _hMR hlev hE
+  intro M N f _hMR hle hE
   have hE' : IsEmpty M.bIdx := hE
   intro seq ι Z Z0 hlong hιτ hιν hmove
   have hne : Nonempty seq.κIndex := by
@@ -40,7 +40,7 @@ theorem infra_82_orbit_same_level_mark_empty {K : AbstractElementaryClass.{u}}
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
       Cardinal.mk_eq_zero_iff.mpr ⟨fun a => hE'.elim a⟩, zero_add]
     exact hιν
-  have hcardN : #(M.bIdx ⊕ ι) < N.μ := hlev ▸ hcard
+  have hcardN : #(M.bIdx ⊕ ι) < N.μ := lt_of_lt_of_le hcard hle
   let L0 : M.bIdx ⊕ ι → Occurrence K S (W.asSystem M.hμ M.X) :=
     seqJoint (seq.family i0) Z0
   let R0 : M.bIdx ⊕ ι → Occurrence K S (W.asSystem N.hμ N.X) :=

@@ -35,7 +35,8 @@ theorem infra_82_orbit_same_level_mark {K : AbstractElementaryClass.{u}}
   refine ⟨θ, ?_⟩
   intro M N f hMR hθ hlev
   by_cases hE : IsEmpty M.bIdx
-  · exact infra_82_orbit_same_level_mark_empty W P hpack harr hiso R hR M N f hMR hlev hE
+  · exact infra_82_orbit_same_level_mark_empty W P hpack harr hiso R hR M N f hMR
+      (le_of_eq hlev) hE
   · exact hpos M N f hMR hθ hlev (not_isEmpty_iff.mp hE)
 
 end

@@ -43,7 +43,7 @@ theorem infra_82_orbit_same_level_joint {K : AbstractElementaryClass.{u}}
   intro M N f hMR hθ hlev hMark ι t₁ t₂ hι horb
   by_cases hE : IsEmpty ι
   · exact infra_82_orbit_same_level_joint_empty W P hpack harr hiso R hR
-      M N f hMR hlev hMark t₁ hι hE
+      M N f hMR hMark t₁ hι hE
   · exact hpos M N f hMR hθ hlev hMark t₁ t₂ hι (not_isEmpty_iff.mp hE) horb
 
 end
