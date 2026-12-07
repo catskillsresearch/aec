@@ -1,10 +1,11 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_free_later_long
 
 /-!
-A later entry of a nonempty product lies outside a strong extension of a model that already
-contains the pointed base and the earlier entries.
+A later entry lies outside a strong extension of a model that already contains the pointed base
+and the earlier entries. A list of length at most one has no such index. Longer lists are a
+separate tip.
 -/
 
 @[expose] public section
@@ -35,7 +36,14 @@ theorem infra_10_7_free_later (K : AbstractElementaryClass.{u}) [CategoricalUnbo
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  sorry
+  obtain ⟨lam, hlam, hlong⟩ := infra_10_7_free_later_long K D hD hls0
+  refine ⟨lam, hlam, ?_⟩
+  intro B N g hB hN hg hcard xs _hne hpts hindep i hi
+  by_cases hshort : xs.length ≤ 1
+  · exfalso
+    exact hi (Nat.lt_one_iff.mp (lt_of_lt_of_le i.isLt hshort))
+  · have hlen : 2 ≤ xs.length := Nat.succ_le_of_lt (Nat.lt_of_not_le hshort)
+    exact hlong B N g hB hN hg hcard xs hlen hpts hindep i hi
 
 end
 end AEC

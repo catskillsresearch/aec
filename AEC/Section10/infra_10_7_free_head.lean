@@ -1,7 +1,6 @@
 module
 
-public import AEC.Section10.infra_10_5_pres
-public import AEC.Section10.infra_10_5_forces
+public import AEC.Section10.infra_10_7_outside
 
 /-!
 The first entry of a nonempty list independent over `P(B)` lies outside the image of `B`.
@@ -55,14 +54,8 @@ theorem infra_10_7_free_head (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     rw [hi] at hlt
     exact Nat.not_lt_zero _ hlt
   · intro y hy
-    have hxmem : xs.get i ∈ xs := List.get_mem xs i
-    have hyP : InPointSet D B.M B.copy y :=
-      point_of_image K D hD B.M N B.copy (g.comp B.copy) g hB hN B.copy_strong hg rfl
-        hcard hls0 (by simpa [hy] using hpts _ hxmem)
-    have hIy := finiteIndependent_singleton D hD B.M B.copy hB hyP
-    have hboth := hindep [y] hIy
-    have hnodup : (g y :: xs).Nodup := by simpa using hboth.nodup
-    exact (List.nodup_cons.mp hnodup).1 (by simp [hy])
+    exact infra_10_7_outside K D hD hls0 B N g hB hN hg hcard xs hpts hindep i y
+      (by simpa using hy)
 
 end
 end AEC

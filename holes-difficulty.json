@@ -5987,14 +5987,38 @@
   "tier": "T3",
   "tierName": "medium"
  },
+ "infra_10_7_outside": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Every entry of a list independent over P(B) lies outside the image of B.",
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium"
+ },
  "infra_10_7_free_later": {
+  "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "A list of length at most one has no later index. Longer lists are a separate tip.",
+  "score": 56,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_7_free_later_long": {
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A later entry lies outside a strong extension of a model containing the base and the earlier entries.",
+  "reason": "A later entry of a list of length at least two lies outside a model containing the base and the earlier entries.",
   "score": 56,
   "tier": "T3",
   "tierName": "medium"
