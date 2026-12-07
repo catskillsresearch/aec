@@ -7097,10 +7097,10 @@
   "tierName": "hard",
   "reason": "Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2.",
   "features": {
-   "hardDeclaredDeps": 0,
+   "hardDeclaredDeps": 2,
    "sorryAxInAxioms": true,
    "statementTokens": null,
-   "unfinishedBlockers": 0
+   "unfinishedBlockers": 1
   }
  },
  "infra_82_mixed_preserve_match": {
@@ -7384,6 +7384,30 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_mixed_preserve_lift_empty": {
+  "score": 44,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "An empty mark joint with an empty list is tied-free along a mixed-level arrow, because only the parameters remain.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_mixed_preserve_lift_rest": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A joint with a nonempty mark or a nonempty list lifts freely along mixed-level marked arrows.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

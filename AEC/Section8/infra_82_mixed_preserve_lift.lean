@@ -1,12 +1,16 @@
 module
 
-public import AEC.Section8.Lemma82StepsSupport
+public import AEC.Section8.infra_82_mixed_preserve_lift_empty
+public import AEC.Section8.infra_82_mixed_preserve_lift_rest
 
 /-!
 # Hole tip `infra_82_mixed_preserve_lift`
 
 English (Lemma 8.2 proof): "Their joint types with the marks lift freely by the
 mixed-level form of Lemma 7.2."
+
+An empty mark joint with an empty list is the diagram of the parameters. Any
+nonempty mark or nonempty list is a separate tip.
 -/
 
 @[expose] public section
@@ -22,7 +26,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ θ : Cardinal.{u},
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
@@ -43,7 +47,24 @@ theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
               (asTuple N₂.incl N₂.incl_arrow
                 (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
               (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) := by
-  sorry
+  obtain ⟨θ, hrest⟩ :=
+    infra_82_mixed_preserve_lift_rest W P hpack harr hiso R hR
+  refine ⟨θ, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt ι t₁ t₂ hι σ α hασ hαt
+  by_cases hιE : IsEmpty ι
+  · by_cases hB : IsEmpty M₁.bIdx
+    · have hle : M₁.μ ≤ N₁.μ := le_of_lt hlt
+      have hM2 : M₂.μ ≤ N₂.μ := hMeq ▸ hNeq ▸ hle
+      have hB2 : IsEmpty M₂.bIdx := ⟨fun a => hB.elim (σ.symm a)⟩
+      exact ⟨
+        infra_82_mixed_preserve_lift_empty W P hpack harr hiso R hR
+          M₁ N₁ f₁ hMR hNR hle t₁ hB hιE,
+        infra_82_mixed_preserve_lift_empty W P hpack harr hiso R hR
+          M₂ N₂ f₂ (hMeq ▸ hMR) (hNeq ▸ hNR) hM2 t₂ hB2 (hιE)⟩
+    · exact hrest M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt t₁ t₂ hι
+        (Or.inr (not_isEmpty_iff.mp hB)) σ α hασ hαt
+  · exact hrest M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt t₁ t₂ hι
+      (Or.inl (not_isEmpty_iff.mp hιE)) σ α hασ hαt
 
 end
 end AEC
