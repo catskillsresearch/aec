@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T16:47:49Z\
-**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1240 done + 153 provisional · 1451 nodes.
+**Updated:** 2026-12-07T16:55:31Z\
+**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1240 done + 154 provisional · 1452 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -57,7 +57,7 @@ _None._
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `AEC/Section14/infra_14_4_zero.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
-| `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme | `AEC/Section7/infra_72_tied_of_isolated_scheme.lean` |  |
+| `infra_72_tied_of_isolated_scheme_pos` | infra | Lem 7.2 tied extension with extra points | `AEC/Section7/infra_72_tied_of_isolated_scheme_pos.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
@@ -582,7 +582,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B |  |
 | done | `infra_72_mixed_tied_unique` | infra | Lemma 7.2 mixed: uniqueness of mixed tied-free extensions over B, bounds at the level of A |  |
 | done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
-| open | `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme |  |
+| provisional | `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme | `infra_72_tied_of_isolated_scheme_pos` |
+| open | `infra_72_tied_of_isolated_scheme_pos` | infra | Lem 7.2 tied extension with extra points |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
