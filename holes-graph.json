@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T14:12:14Z",
+ "updated": "2026-12-07T14:22:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 58,
- "doneCount": 1235,
+ "doneCount": 1236,
  "counts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 145,
-  "done": 1235,
+  "provisional": 146,
+  "done": 1236,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 108,
-  "done": 1083,
+  "provisional": 109,
+  "done": 1084,
   "idk": 0
  },
  "legend": {
@@ -25573,20 +25573,25 @@
    "label": "Lem 8.2 joint type lifts freely",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_joint.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). An empty extra list is the mark after reindexing. A nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 joint type lifts freely",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_orbit_same_level_joint_pos"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_orbit_same_level_joint_empty",
+    "infra_82_orbit_same_level_joint_pos"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -25607,6 +25612,85 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_82_orbit_same_level_joint_empty",
+   "label": "Lem 8.2 empty joint",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_joint_empty.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "An empty extra list does not add entries, so the joint with the mark is the mark after reindexing.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 empty joint",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 42,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "An empty extra list does not add entries, so the joint with the mark is the mark after reindexing.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": false,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
+   "id": "infra_82_orbit_same_level_joint_pos",
+   "label": "Lem 8.2 nonempty joint",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_joint_pos.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The joint of a nonempty bounded list with the mark is the tied free extension of that joint along a same-level arrow.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 nonempty joint",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "The joint of a nonempty bounded list with the mark is the tied free extension of that joint along a same-level arrow.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_82_orbit_same_level_lists",
@@ -54444,6 +54528,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_orbit_same_level_joint_empty",
+   "to": "infra_82_orbit_same_level_joint",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_joint_pos",
+   "to": "infra_82_orbit_same_level_joint",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -54622,7 +54716,7 @@
   "infra_82_mixed_preserve_test",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image",
-  "infra_82_orbit_same_level_joint",
+  "infra_82_orbit_same_level_joint_pos",
   "infra_82_orbit_same_level_mark_pos",
   "infra_83_from_values",
   "infra_83_values_general",

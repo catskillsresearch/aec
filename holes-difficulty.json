@@ -7157,10 +7157,10 @@
   "tierName": "medium",
   "reason": "For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type.",
   "features": {
-   "hardDeclaredDeps": 0,
+   "hardDeclaredDeps": 2,
    "sorryAxInAxioms": true,
    "statementTokens": null,
-   "unfinishedBlockers": 0
+   "unfinishedBlockers": 1
   }
  },
  "infra_82_orbit_same_level_lists": {
@@ -7336,6 +7336,30 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "A nonempty mark along a same-level marked arrow is the tied free extension of the mark in the first base.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_orbit_same_level_joint_empty": {
+  "score": 42,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "An empty extra list does not add entries, so the joint with the mark is the mark after reindexing.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_orbit_same_level_joint_pos": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "The joint of a nonempty bounded list with the mark is the tied free extension of that joint along a same-level arrow.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
