@@ -6423,7 +6423,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched bounded list by a nonempty bounded list from the first all-dominated object.",
+  "reason": "Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_forth_base": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A forth step whose new points already lie on the base arrow is the other base arrow.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_forth_fresh": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list by a nonempty list that meets the complement of the base arrow.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6459,7 +6483,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "Extend a matched bounded list by a nonempty bounded list from the second all-dominated object.",
+  "reason": "Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_75_back_base": {
+  "score": 54,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A back step whose new points already lie on the base arrow is the other base arrow.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_75_back_fresh": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Extend a matched list by a nonempty list from the second object that meets the complement of the base arrow.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

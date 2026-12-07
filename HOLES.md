@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T11:24:00Z\
-**`sorry` tokens in `AEC/`:** 61 · 61 open · 0 blocked · 0 idk · 1206 done + 153 provisional · 1420 nodes.
+**Updated:** 2026-12-07T11:43:37Z\
+**`sorry` tokens in `AEC/`:** 61 · 61 open · 0 blocked · 0 idk · 1208 done + 155 provisional · 1424 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_75_back` | open | provisional |
-| `infra_75_back_empty` | open | done |
+| `infra_75_back_pos` | open | provisional |
+| `infra_75_forth_pos` | open | provisional |
+| `infra_75_forth_base` | open | done |
+| `infra_75_back_base` | open | done |
 
 ## Open now
 
@@ -60,8 +62,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `AEC/Section14/infra_14_4_zero.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
-| `infra_75_back_pos` | infra | 7.5 back step for a nonempty list | `AEC/Section7/infra_75_back_pos.lean` |  |
-| `infra_75_forth_pos` | infra | 7.5 forth step for a nonempty list | `AEC/Section7/infra_75_forth_pos.lean` |  |
+| `infra_75_back_fresh` | infra | 7.5 back step off the base arrow | `AEC/Section7/infra_75_back_fresh.lean` |  |
+| `infra_75_forth_fresh` | infra | 7.5 forth step off the base arrow | `AEC/Section7/infra_75_forth_fresh.lean` |  |
 | `infra_75_match_schedule` | infra | Prop 7.5(2) match schedule | `AEC/Section7/infra_75_match_schedule.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
@@ -592,14 +594,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
 | provisional | `infra_75_back` | infra | Prop 7.5(2) back step | `infra_75_back_pos` |
+| done | `infra_75_back_base` | infra | 7.5 back step along the base arrow |  |
 | done | `infra_75_back_empty` | infra | 7.5 back step for an empty list |  |
-| open | `infra_75_back_pos` | infra | 7.5 back step for a nonempty list |  |
+| open | `infra_75_back_fresh` | infra | 7.5 back step off the base arrow |  |
+| provisional | `infra_75_back_pos` | infra | 7.5 back step for a nonempty list | `infra_75_back_fresh` |
 | provisional | `infra_75_baf_union` | infra | Prop 7.5(2) union | `infra_75_match_chain` |
 | done | `infra_75_equiv_family_commutes` | infra | Prop 7.5(2) family commutes with edges |  |
 | done | `infra_75_equiv_family_iso` | infra | Prop 7.5(2) family isomorphism |  |
 | provisional | `infra_75_forth` | infra | Prop 7.5(2) forth step | `infra_75_forth_pos` |
+| done | `infra_75_forth_base` | infra | 7.5 forth step along the base arrow |  |
 | done | `infra_75_forth_empty` | infra | 7.5 forth step for an empty list |  |
-| open | `infra_75_forth_pos` | infra | 7.5 forth step for a nonempty list |  |
+| open | `infra_75_forth_fresh` | infra | 7.5 forth step off the base arrow |  |
+| provisional | `infra_75_forth_pos` | infra | 7.5 forth step for a nonempty list | `infra_75_forth_fresh` |
 | done | `infra_75_free_eval_level` | infra | Prop 7.5(3) level: free evaluation of x on bounded tests from Y |  |
 | provisional | `infra_75_iso_arbitrary` | infra | Prop 7.5(2) paper leaf (arbitrary W) | `infra_75_iso_core` |
 | provisional | `infra_75_iso_core` | infra | Prop 7.5(2) back-and-forth | `infra_75_back`, `infra_75_baf_union`, `infra_75_forth` |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T11:24:00Z",
+ "updated": "2026-12-07T11:43:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 61,
- "doneCount": 1206,
+ "doneCount": 1208,
  "counts": {
   "open": 61,
   "blocked": 0,
-  "provisional": 153,
-  "done": 1206,
+  "provisional": 155,
+  "done": 1208,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 61,
   "blocked": 0,
-  "provisional": 116,
-  "done": 1054,
+  "provisional": 118,
+  "done": 1056,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,22 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75_back",
+   "id": "infra_75_back_pos",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_75_back_empty",
+   "id": "infra_75_forth_pos",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_75_forth_base",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_75_back_base",
    "from": "open",
    "to": "done"
   }
@@ -19367,6 +19377,33 @@
    "column": 1
   },
   {
+   "id": "infra_75_back_base",
+   "label": "7.5 back step along the base arrow",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_back_base.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "A back step whose new points already lie on the base arrow is the other base arrow.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 back step along the base arrow",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_75_back_empty",
    "label": "7.5 back step for an empty list",
    "section": 7,
@@ -19394,16 +19431,56 @@
    "blockers": []
   },
   {
+   "id": "infra_75_back_fresh",
+   "label": "7.5 back step off the base arrow",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_back_fresh.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extend a matched list by a nonempty list from the second object that meets the complement of the base arrow.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 back step off the base arrow",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Extend a matched list by a nonempty list from the second object that meets the complement of the base arrow.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_75_back_pos",
    "label": "7.5 back step for a nonempty list",
    "section": 7,
    "file": "AEC/Section7/infra_75_back_pos.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Extend a matched bounded list by a nonempty bounded list from the second all-dominated object.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -19418,8 +19495,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_75_back_base",
+    "infra_75_back_fresh"
+   ],
+   "blockers": [
+    "infra_75_back_fresh"
+   ],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -19662,6 +19744,33 @@
    "column": 1
   },
   {
+   "id": "infra_75_forth_base",
+   "label": "7.5 forth step along the base arrow",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_forth_base.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "A forth step whose new points already lie on the base arrow is the other base arrow.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 forth step along the base arrow",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_75_forth_empty",
    "label": "7.5 forth step for an empty list",
    "section": 7,
@@ -19689,16 +19798,56 @@
    "blockers": []
   },
   {
+   "id": "infra_75_forth_fresh",
+   "label": "7.5 forth step off the base arrow",
+   "section": 7,
+   "file": "AEC/Section7/infra_75_forth_fresh.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extend a matched list by a nonempty list that meets the complement of the base arrow.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "7.5 forth step off the base arrow",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "Extend a matched list by a nonempty list that meets the complement of the base arrow.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_75_forth_pos",
    "label": "7.5 forth step for a nonempty list",
    "section": 7,
    "file": "AEC/Section7/infra_75_forth_pos.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Extend a matched bounded list by a nonempty bounded list from the first all-dominated object.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Points on the base arrow are copied by the other base arrow. A point outside that image is a separate tip.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -19713,8 +19862,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_75_forth_base",
+    "infra_75_forth_fresh"
+   ],
+   "blockers": [
+    "infra_75_forth_fresh"
+   ],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -53765,6 +53919,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_75_forth_base",
+   "to": "infra_75_forth_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_forth_fresh",
+   "to": "infra_75_forth_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_back_base",
+   "to": "infra_75_back_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75_back_fresh",
+   "to": "infra_75_back_pos",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53936,8 +54110,8 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_75_back_pos",
-  "infra_75_forth_pos",
+  "infra_75_back_fresh",
+  "infra_75_forth_fresh",
   "infra_75_match_schedule",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
