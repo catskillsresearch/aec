@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.infra_82_orbit_diagram
+public import AEC.Section8.infra_82_base_homogeneity
 
 /-!
 A nonempty bounded list in a scheme with at least one vertex is carried to the same orbit by a
@@ -59,7 +59,8 @@ theorem infra_82_orbit_same_level_image_vertex {K : AbstractElementaryClass.{u}}
   have hb : #((M.bIdx ⊕ ι) ⊕ γ) < M.μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite M.μ M.hμ) hbι hγ
-  have _hD := infra_82_orbit_diagram hlev f α hαb t₁ t₂ hαt Z hb
+  obtain ⟨_eα, _heα, _hmap, _hD⟩ :=
+    infra_82_image_param_diagram hlev f α hαb t₁ t₂ hαt Z hb
   sorry
 
 end
