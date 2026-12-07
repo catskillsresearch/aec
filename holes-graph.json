@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T14:04:47Z",
+ "updated": "2026-12-07T14:12:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 58,
- "doneCount": 1234,
+ "doneCount": 1235,
  "counts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 144,
-  "done": 1234,
+  "provisional": 145,
+  "done": 1235,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 107,
-  "done": 1082,
+  "provisional": 108,
+  "done": 1083,
   "idk": 0
  },
  "legend": {
@@ -25652,20 +25652,25 @@
    "label": "Lem 8.2 mark is a free extension",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_mark.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). An empty mark is the diagram of the parameters. A nonempty mark is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 mark is a free extension",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_orbit_same_level_mark_pos"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_orbit_same_level_mark_empty",
+    "infra_82_orbit_same_level_mark_pos"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -25686,6 +25691,85 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_82_orbit_same_level_mark_empty",
+   "label": "Lem 8.2 empty mark",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_mark_empty.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "An empty mark has no tuple entry, so tied freeness is the diagram of the parameters along the two inclusions.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 empty mark",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "An empty mark has no tuple entry, so tied freeness is the diagram of the parameters along the two inclusions.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": false,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
+   "id": "infra_82_orbit_same_level_mark_pos",
+   "label": "Lem 8.2 nonempty mark",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_mark_pos.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A nonempty mark along a same-level marked arrow is the tied free extension of the mark in the first base.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 nonempty mark",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A nonempty mark along a same-level marked arrow is the tied free extension of the mark in the first base.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_82_orbit_tail_single",
@@ -54350,6 +54434,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_orbit_same_level_mark_empty",
+   "to": "infra_82_orbit_same_level_mark",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_mark_pos",
+   "to": "infra_82_orbit_same_level_mark",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -54529,7 +54623,7 @@
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image",
   "infra_82_orbit_same_level_joint",
-  "infra_82_orbit_same_level_mark",
+  "infra_82_orbit_same_level_mark_pos",
   "infra_83_from_values",
   "infra_83_values_general",
   "infra_84_core",

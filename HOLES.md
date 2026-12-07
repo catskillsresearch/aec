@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T14:04:47Z\
-**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1234 done + 144 provisional · 1436 nodes.
+**Updated:** 2026-12-07T14:12:14Z\
+**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1235 done + 145 provisional · 1438 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -65,7 +65,7 @@ _None._
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `AEC/Section8/infra_82_orbit_same_level_image.lean` |  |
 | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely | `AEC/Section8/infra_82_orbit_same_level_joint.lean` |  |
-| `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension | `AEC/Section8/infra_82_orbit_same_level_mark.lean` |  |
+| `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark | `AEC/Section8/infra_82_orbit_same_level_mark_pos.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
@@ -926,7 +926,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image |  |
 | open | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely |  |
 | done | `infra_82_orbit_same_level_lists` | infra | Lem 8.2 match approximation lists |  |
-| open | `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension |  |
+| provisional | `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension | `infra_82_orbit_same_level_mark_pos` |
+| done | `infra_82_orbit_same_level_mark_empty` | infra | Lem 8.2 empty mark |  |
+| open | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark |  |
 | done | `infra_82_orbit_tail_single` | infra | Lemma 8.2(4) for P.scheme: diagonal closure on the clause-(3) tail |  |
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |

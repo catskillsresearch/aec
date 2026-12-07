@@ -7145,10 +7145,10 @@
   "tierName": "hard",
   "reason": "The prescribed type of the mark in the second base is the free extension of its type in the first base.",
   "features": {
-   "hardDeclaredDeps": 0,
+   "hardDeclaredDeps": 2,
    "sorryAxInAxioms": true,
    "statementTokens": null,
-   "unfinishedBlockers": 0
+   "unfinishedBlockers": 1
   }
  },
  "infra_82_orbit_same_level_joint": {
@@ -7312,6 +7312,30 @@
   "tier": "T4",
   "tierName": "hard",
   "reason": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_orbit_same_level_mark_empty": {
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "An empty mark has no tuple entry, so tied freeness is the diagram of the parameters along the two inclusions.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_82_orbit_same_level_mark_pos": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A nonempty mark along a same-level marked arrow is the tied free extension of the mark in the first base.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
