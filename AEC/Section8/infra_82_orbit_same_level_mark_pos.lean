@@ -1,9 +1,12 @@
 module
 
+public import AEC.Section8.infra_82_mark_push_tied
 public import AEC.Section8.Lemma82StepsSupport
 
 /-!
-Tied freeness of a nonempty mark along a same-level marked arrow.
+Tied freeness of a nonempty mark along a same-level marked arrow. The arrow carries the
+mark and the inclusions commute, so this is `infra_82_mark_push_tied`. The mark is finite
+and every eligible level is infinite, so there is no positive threshold.
 -/
 
 @[expose] public section
@@ -28,7 +31,17 @@ theorem infra_82_orbit_same_level_mark_pos {K : AbstractElementaryClass.{u}}
           (asTuple M.incl M.incl_arrow M.b)
           (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
           (Equiv.refl M.bIdx) := by
-  sorry
+  refine ⟨0, ?_⟩
+  intro M N f _hMR _hθ hlev _hne
+  rcases M with ⟨μ, hμ, _X, _Y, incl, hincl, _bIdx, b, _realEq, _realizes, _dominated⟩
+  rcases N with ⟨ν, hν, _XN, _YN, inclN, hinclN, _bIdxN, bN, _realEqN, _realizesN, _dominatedN⟩
+  dsimp at hlev
+  subst hlev
+  have hsame : hν = hμ := proof_irrel hν hμ
+  subst hsame
+  rcases f with ⟨onX, onY, onX_arrow, onY_arrow, comm, markMap, preserves_mark⟩
+  exact infra_82_mark_push_tied incl hincl inclN hinclN onX onX_arrow onY onY_arrow
+    comm b (fun k => bN (markMap k)) preserves_mark
 
 end
 end AEC

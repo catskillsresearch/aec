@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T19:48:45Z",
+ "updated": "2026-12-07T21:21:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
  "doneCount": 1245,
  "counts": {
   "open": 57,
   "blocked": 0,
-  "provisional": 152,
+  "provisional": 153,
   "done": 1245,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 57,
   "blocked": 0,
-  "provisional": 115,
+  "provisional": 116,
   "done": 1093,
   "idk": 0
  },
@@ -24656,6 +24656,46 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_82_mark_push_tied",
+   "label": "Lem 8.2 carried tuple is tied free",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mark_push_tied.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "An arrow that carries a tuple, with the inclusions commuting, sends the tuple to a tied-free extension.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 carried tuple is tied free",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 62,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "An arrow that carries a tuple, with the inclusions commuting, sends the tuple to a tied-free extension.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_82_mark_reflect_single",
    "label": "Lemma 8.2(5) reflection, mark marginal (P.scheme)",
    "section": 8,
@@ -26409,20 +26449,24 @@
    "label": "Lem 8.2 nonempty mark",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_mark_pos.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A nonempty mark along a same-level marked arrow is the tied free extension of the mark in the first base.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A nonempty mark along a same-level marked arrow is the tied free extension of the mark in the first base, by the arrow carrying the mark.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 nonempty mark",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mark_push_tied"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_mark_push_tied"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -55207,6 +55251,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_mark_push_tied",
+   "to": "infra_82_orbit_same_level_mark_pos",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -55380,12 +55429,12 @@
   "infra_14_5_point",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
+  "infra_82_mark_push_tied",
   "infra_82_mixed_mark_pos",
   "infra_82_mixed_preserve_compute_type",
   "infra_82_mixed_preserve_lift_list",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image_test",
-  "infra_82_orbit_same_level_mark_pos",
   "infra_83_from_values",
   "infra_83_values_general",
   "infra_84_core",

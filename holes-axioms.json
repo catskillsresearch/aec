@@ -5705,6 +5705,12 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_82_mark_push_tied": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6944,6 +6950,7 @@
   "infra_82_mixed_mark": "theorem",
   "infra_82_mixed_mark_pos": "theorem",
   "infra_82_mixed_preserve_lift_list": "theorem",
-  "infra_82_mixed_preserve_lift_mark": "theorem"
+  "infra_82_mixed_preserve_lift_mark": "theorem",
+  "infra_82_mark_push_tied": "theorem"
  }
 }

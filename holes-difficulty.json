@@ -7534,5 +7534,17 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_82_mark_push_tied": {
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "An arrow that carries a tuple, with the inclusions commuting, sends the tuple to a tied-free extension.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

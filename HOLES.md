@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T19:48:45Z\
-**`sorry` tokens in `AEC/`:** 57 · 57 open · 0 blocked · 0 idk · 1245 done + 152 provisional · 1454 nodes.
+**Updated:** 2026-12-07T21:21:12Z\
+**`sorry` tokens in `AEC/`:** 57 · 57 open · 0 blocked · 0 idk · 1245 done + 153 provisional · 1455 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -59,12 +59,12 @@ _None._
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
 | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible | `AEC/Section8/infra_82_amalgam_eligible.lean` |  |
 | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
+| `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `AEC/Section8/infra_82_mark_push_tied.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_preserve_lift_list` | infra | Lem 8.2 nonempty mixed list | `AEC/Section8/infra_82_mixed_preserve_lift_list.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
-| `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark | `AEC/Section8/infra_82_orbit_same_level_mark_pos.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
@@ -896,6 +896,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_isolated_fixing_iso` | infra | Isolated types are invariant under base self-arrows fixing the fragment |  |
 | done | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme |  |
 | done | `infra_82_mark_positional_mixed` | infra | Mark map of a marked arrow is positional up to type (P.scheme, mixed levels) |  |
+| open | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free |  |
 | done | `infra_82_mark_reflect_single` | infra | Lemma 8.2(5) reflection, mark marginal (P.scheme) |  |
 | done | `infra_82_mark_tied_along_mixed` | infra | Tied freeness of the mark along marked arrows, mixed levels (P.scheme) |  |
 | done | `infra_82_mark_tied_along_single` | infra | Tied freeness of the mark along same-level marked arrows (P.scheme) |  |
@@ -943,7 +944,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_same_level_lists` | infra | Lem 8.2 match approximation lists |  |
 | provisional | `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension | `infra_82_orbit_same_level_mark_pos` |
 | done | `infra_82_orbit_same_level_mark_empty` | infra | Lem 8.2 empty mark |  |
-| open | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark |  |
+| provisional | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark | `infra_82_mark_push_tied` |
 | done | `infra_82_orbit_tail_single` | infra | Lemma 8.2(4) for P.scheme: diagonal closure on the clause-(3) tail |  |
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
