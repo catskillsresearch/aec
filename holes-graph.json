@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T02:11:38Z",
+ "updated": "2026-12-07T02:16:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 64,
  "doneCount": 1194,
  "counts": {
   "open": 64,
   "blocked": 0,
-  "provisional": 144,
+  "provisional": 145,
   "done": 1194,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 64,
   "blocked": 0,
-  "provisional": 107,
+  "provisional": 108,
   "done": 1042,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_pregeom_exch",
+   "id": "infra_10_5_exch_finite",
    "from": "open",
    "to": "provisional"
   }
@@ -53,8 +53,8 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 15,
-   "T4": 44,
+   "T3": 16,
+   "T4": 43,
    "T5": 5
   },
   "blocked": {
@@ -5676,20 +5676,24 @@
    "label": "10.5 finite exchange",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_exch_finite.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "For finite F, if x is in the closure of F ∪ {y} but not of F, then y is in the closure of F ∪ {x}.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Finite exchange follows once a subset of an independent set of points is independent.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 finite exchange",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_indep_subset"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_indep_subset"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -5797,6 +5801,46 @@
     "score": 48,
     "tier": "T3",
     "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_10_5_indep_subset",
+   "label": "10.5 subsets of independent sets are independent",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_indep_subset.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A subset of an independent set of points is independent.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.5 subsets of independent sets are independent",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "A subset of an independent set of points is independent. A section of the subset need not contain the rest of the list.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
    }
   },
   {
@@ -53000,6 +53044,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_indep_subset",
+   "to": "infra_10_5_exch_finite",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53138,7 +53187,7 @@
  "frontier": [
   "infra_10_1_moved_realization",
   "infra_10_2_type",
-  "infra_10_5_exch_finite",
+  "infra_10_5_indep_subset",
   "infra_10_5_maps",
   "infra_10_5_omit_union",
   "infra_10_6_pB",

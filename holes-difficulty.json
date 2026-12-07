@@ -5811,7 +5811,19 @@
   "score": 62,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "For finite F, if x is in the closure of F ∪ {y} but not of F, then y is in the closure of F ∪ {x}.",
+  "reason": "Finite exchange follows once a subset of an independent set of points is independent.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_10_5_indep_subset": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A subset of an independent set of points is independent. A section of the subset need not contain the rest of the list.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
