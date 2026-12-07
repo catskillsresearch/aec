@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T14:22:32Z",
+ "updated": "2026-12-07T14:28:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 58,
- "doneCount": 1236,
+ "doneCount": 1237,
  "counts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 146,
-  "done": 1236,
+  "provisional": 147,
+  "done": 1237,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 109,
-  "done": 1084,
+  "provisional": 110,
+  "done": 1085,
   "idk": 0
  },
  "legend": {
@@ -25533,20 +25533,25 @@
    "label": "Lem 8.2 pair isomorphism of the image",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_image.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "The approximation calculation and the testing bound show that it transports the whole joint type. The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). An empty list is fixed by the identity of the target pair. A nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 pair isomorphism of the image",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_orbit_same_level_image_pos"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_orbit_same_level_image_empty",
+    "infra_82_orbit_same_level_image_pos"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -25567,6 +25572,85 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_82_orbit_same_level_image_empty",
+   "label": "Lem 8.2 empty image orbit",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_image_empty.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "An empty list of points is fixed by the identity of the target pair, so the two image lists lie in one orbit.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 empty image orbit",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "An empty list of points is fixed by the identity of the target pair, so the two image lists lie in one orbit.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": false,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
+   "id": "infra_82_orbit_same_level_image_pos",
+   "label": "Lem 8.2 nonempty image orbit",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_orbit_same_level_image_pos.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 nonempty image orbit",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_82_orbit_same_level_joint",
@@ -54538,6 +54622,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_orbit_same_level_image_empty",
+   "to": "infra_82_orbit_same_level_image",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_orbit_same_level_image_pos",
+   "to": "infra_82_orbit_same_level_image",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -54715,7 +54809,7 @@
   "infra_82_mixed_preserve_lift",
   "infra_82_mixed_preserve_test",
   "infra_82_mixed_reflect_types",
-  "infra_82_orbit_same_level_image",
+  "infra_82_orbit_same_level_image_pos",
   "infra_82_orbit_same_level_joint_pos",
   "infra_82_orbit_same_level_mark_pos",
   "infra_83_from_values",

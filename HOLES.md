@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T14:22:32Z\
-**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1236 done + 146 provisional · 1440 nodes.
+**Updated:** 2026-12-07T14:28:05Z\
+**`sorry` tokens in `AEC/`:** 58 · 58 open · 0 blocked · 0 idk · 1237 done + 147 provisional · 1442 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -63,7 +63,7 @@ _None._
 | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely | `AEC/Section8/infra_82_mixed_preserve_lift.lean` |  |
 | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level | `AEC/Section8/infra_82_mixed_preserve_test.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
-| `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `AEC/Section8/infra_82_orbit_same_level_image.lean` |  |
+| `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit | `AEC/Section8/infra_82_orbit_same_level_image_pos.lean` |  |
 | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint | `AEC/Section8/infra_82_orbit_same_level_joint_pos.lean` |  |
 | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark | `AEC/Section8/infra_82_orbit_same_level_mark_pos.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
@@ -512,19 +512,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -774,6 +761,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
@@ -923,7 +923,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_preservation_single` | infra | Lemma 8.2(4) for P.scheme: same-level arrows preserve bounded pair orbits |  |
 | provisional | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold | `infra_82_orbit_same_level_image`, `infra_82_orbit_same_level_joint`, `infra_82_orbit_same_level_mark` |
 | provisional | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `infra_82_orbit_same_level_above` |
-| open | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image |  |
+| provisional | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `infra_82_orbit_same_level_image_pos` |
+| done | `infra_82_orbit_same_level_image_empty` | infra | Lem 8.2 empty image orbit |  |
+| open | `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit |  |
 | provisional | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely | `infra_82_orbit_same_level_joint_pos` |
 | done | `infra_82_orbit_same_level_joint_empty` | infra | Lem 8.2 empty joint |  |
 | open | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint |  |

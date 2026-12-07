@@ -5630,6 +5630,17 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_82_orbit_same_level_image_empty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_orbit_same_level_image_pos": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-06T00:20:36Z",
@@ -6855,6 +6866,8 @@
   "infra_82_orbit_same_level_mark_empty": "theorem",
   "infra_82_orbit_same_level_mark_pos": "theorem",
   "infra_82_orbit_same_level_joint_empty": "theorem",
-  "infra_82_orbit_same_level_joint_pos": "theorem"
+  "infra_82_orbit_same_level_joint_pos": "theorem",
+  "infra_82_orbit_same_level_image_empty": "theorem",
+  "infra_82_orbit_same_level_image_pos": "theorem"
  }
 }
