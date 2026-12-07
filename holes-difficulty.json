@@ -7397,6 +7397,18 @@
   "tierName": "hard",
   "reason": "A tuple with nonempty complementary coordinates, isolated relative to a tied-free marginal, is itself a tied-free extension.",
   "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_72_marginal_galois": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A structural isomorphism that agrees with the given arrow on the isolating fragment and on an approximation family preserves the Galois type of the marginal.",
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,

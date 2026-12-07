@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T18:48:02Z",
+ "updated": "2026-12-07T18:54:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 58,
  "doneCount": 1240,
  "counts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 155,
+  "provisional": 156,
   "done": 1240,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 58,
   "blocked": 0,
-  "provisional": 118,
+  "provisional": 119,
   "done": 1088,
   "idk": 0
  },
@@ -19027,6 +19027,46 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_72_marginal_galois",
+   "label": "Lem 7.2 marginal Galois type along the move",
+   "section": 7,
+   "file": "AEC/Section7/infra_72_marginal_galois.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A structural isomorphism that agrees with the given arrow on the isolating fragment and on an approximation family preserves the Galois type of the marginal.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 7.2 marginal Galois type along the move",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A structural isomorphism that agrees with the given arrow on the isolating fragment and on an approximation family preserves the Galois type of the marginal.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_72_marginal_over_A_mixed",
    "label": "Lemma 7.2 mixed, step (a): same u-marginal over A",
    "section": 8,
@@ -19287,20 +19327,24 @@
    "label": "Lem 7.2 tied extension with extra points",
    "section": 7,
    "file": "AEC/Section7/infra_72_tied_of_isolated_scheme_pos.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A tuple with nonempty complementary coordinates, isolated relative to a tied-free marginal, is itself a tied-free extension.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A tuple with nonempty complementary coordinates, isolated relative to a tied-free marginal, is itself a tied-free extension.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 7.2 tied extension with extra points",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_72_marginal_galois"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_72_marginal_galois"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -19315,10 +19359,10 @@
     "tierName": "hard",
     "reason": "A tuple with nonempty complementary coordinates, isolated relative to a tied-free marginal, is itself a tied-free extension.",
     "features": {
-     "hardDeclaredDeps": 0,
+     "hardDeclaredDeps": 1,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 0
+     "unfinishedBlockers": 1
     }
    }
   },
@@ -55107,6 +55151,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72_marginal_galois",
+   "to": "infra_72_tied_of_isolated_scheme_pos",
+   "kind": "hard"
+  },
+  {
    "from": "infra_82_orbit_same_level_joint_pos",
    "to": "infra_82_orbit_same_level_joint",
    "kind": "hard"
@@ -55343,7 +55392,7 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_72_tied_of_isolated_scheme_pos",
+  "infra_72_marginal_galois",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mixed_mark_pos",

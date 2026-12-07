@@ -31,7 +31,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
         (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
         ν = μ → θ ≤ ν → ν ∈ R →
-        #q.idx < ν →
+        #q.idx < ν → q.ν = ν → qB.ν = ν →
         IsRelativelyIsolated q e →
         SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
         AEC.General.IsTiedFreeMixed f (q.marginal e)
@@ -39,11 +39,11 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         AEC.General.IsTiedFreeMixed f q qB eB := by
   obtain ⟨θ, hpos⟩ := infra_72_tied_of_isolated_scheme_pos W hW R hR
   refine ⟨θ, ?_⟩
-  intro ν μ hν hμ A B f hf q qB eB uIdx cIdx e hlev hθ hmem hidx hIso hExt hMarg
+  intro ν μ hν hμ A B f hf q qB eB uIdx cIdx e hlev hθ hmem hidx hq hB hIso hExt hMarg
   by_cases hE : IsEmpty cIdx
   · haveI : IsEmpty cIdx := hE
     exact infra_72_tiedFree_of_marginal_empty W f eB e hMarg
-  · exact hpos A B f hf q qB eB e hlev hθ hmem hidx (not_isEmpty_iff.mp hE)
+  · exact hpos A B f hf q qB eB e hlev hθ hmem hidx hq hB (not_isEmpty_iff.mp hE)
       hIso hExt hMarg
 
 end

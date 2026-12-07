@@ -51,7 +51,7 @@ theorem infra_82_orbit_same_level_joint_pos {K : AbstractElementaryClass.{u}}
     (asTuple M.incl M.incl_arrow (seqJoint M.b t₁))
     (asTuple N.incl N.incl_arrow
       (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
-    (Equiv.refl _) (Equiv.refl _) hlev hθ hMR hidx (M.dominated ι t₁ hι)
+    (Equiv.refl _) (Equiv.refl _) hlev hθ hMR hidx rfl hlev.symm (M.dominated ι t₁ hι)
     (infra_82_joint_ext f t₁) hMark
 
 end
