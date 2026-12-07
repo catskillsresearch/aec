@@ -1,11 +1,15 @@
 module
 
-public import AEC.Section8.Lemma82StepsSupport
+public import AEC.Section8.infra_82_mixed_preserve_compute_type
 
 /-!
 # Hole tip `infra_82_mixed_preserve_compute`
 
 English (Lemma 8.2 proof): "Those lists compute the transported types."
+
+The Galois identification is a separate tip. A point of the image list that already
+lies on the base inclusion is matched by that identification, because the two amalgam
+maps commute with the inclusions and are injective.
 -/
 
 @[expose] public section
@@ -19,9 +23,19 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+theorem mapOcc_injective {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {X Y : SystemObject K S} (g : SystemArrow K S X Y)
+    {a b : Occurrence K S X} (h : g.mapOcc a = g.mapOcc b) : a = b := by
+  obtain ⟨v, x⟩ := a
+  obtain ⟨w, y⟩ := b
+  have hvw : v = w := congrArg Sigma.fst h
+  subst hvw
+  have hxy := eq_of_heq (Sigma.mk.inj h).2
+  exact congrArg (Sigma.mk v) ((g.onVertex v).injective hxy)
+
 theorem infra_82_mixed_preserve_compute {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ θ : Cardinal.{u},
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
@@ -62,7 +76,33 @@ theorem infra_82_mixed_preserve_compute {K : AbstractElementaryClass.{u}}
                 ∀ i (x : Occurrence K S (W.asSystem N₁.hμ N₁.X)),
                   f₁.onY.mapOcc (t₁ i) = N₁.incl.mapOcc x →
                     f₂.onY.mapOcc (t₂ i) = N₂.incl.mapOcc (e.mapOcc x) := by
-  sorry
+  obtain ⟨θ, htype⟩ :=
+    infra_82_mixed_preserve_compute_type W P hpack harr hiso R hR
+  refine ⟨θ, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt ι t₁ t₂ hι σ α hασ hαt
+    hFree1 hFree2 γ Z hZ e he hbij hmatch
+  let τ : N₁.bIdx ≃ N₂.bIdx := f₁.markMap.symm.trans (σ.trans f₂.markMap)
+  let left := asTuple N₁.incl N₁.incl_arrow
+    (Sum.elim (fun i => f₁.onY.mapOcc (t₁ i)) N₁.b)
+  let right := markedJointOver N₁ N₂ e he τ (fun i => f₂.onY.mapOcc (t₂ i))
+  have hsgt : SameGaloisType left right (Equiv.refl (ι ⊕ N₁.bIdx)) (Equiv.refl _) :=
+    htype M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt t₁ t₂ hι σ α hασ hαt
+      hFree1 hFree2 Z hZ e he hbij hmatch
+  refine ⟨hsgt, ?_⟩
+  intro i x hx
+  obtain ⟨ρ, hρ, top, g1, g2, -, -, hc, hv⟩ := hsgt
+  have hident := hv (Sum.inl i)
+  change g1.mapOcc (left.val (Sum.inl i)) = g2.mapOcc (right.val (Sum.inl i)) at hident
+  have hL : left.val (Sum.inl i) = f₁.onY.mapOcc (t₁ i) := rfl
+  have hR : right.val (Sum.inl i) = f₂.onY.mapOcc (t₂ i) := rfl
+  rw [hL, hR, hx] at hident
+  have hpush := DFunLike.congr_fun (hc x.1) x.2
+  change (g1.onVertex x.1) ((N₁.incl.onVertex x.1) x.2) =
+    (g2.onVertex x.1) ((N₂.incl.onVertex x.1) ((e.onVertex x.1) x.2)) at hpush
+  have hcomm : g1.mapOcc (N₁.incl.mapOcc x) = g2.mapOcc (N₂.incl.mapOcc (e.mapOcc x)) :=
+    congrArg (fun z : ((W.asSystem hρ top).obj x.1).carrier =>
+      (⟨x.1, z⟩ : Occurrence K S (W.asSystem hρ top))) hpush
+  exact mapOcc_injective g2 (hident.symm.trans hcomm)
 
 end
 end AEC

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T14:43:01Z",
+ "updated": "2026-12-07T14:48:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
  "doneCount": 1239,
  "counts": {
   "open": 57,
   "blocked": 0,
-  "provisional": 148,
+  "provisional": 149,
   "done": 1239,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 57,
   "blocked": 0,
-  "provisional": 111,
+  "provisional": 112,
   "done": 1087,
   "idk": 0
  },
@@ -24791,20 +24791,24 @@
    "label": "Lem 8.2 lists compute transported types",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_compute.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Those lists compute the transported types.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Those lists compute the transported types.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.2 lists compute transported types",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mixed_preserve_compute_type"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_mixed_preserve_compute_type"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -24825,6 +24829,46 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_82_mixed_preserve_compute_type",
+   "label": "Lem 8.2 transported lists share a Galois type",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_preserve_compute_type.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The two image lists, with their marks, have one Galois type over the large bases.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 transported lists share a Galois type",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The two image lists, with their marks, have one Galois type over the large bases.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_82_mixed_preserve_general",
@@ -54369,6 +54413,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_mixed_preserve_compute_type",
+   "to": "infra_82_mixed_preserve_compute",
+   "kind": "hard"
+  },
+  {
    "from": "infra_82_mixed_preserve_test",
    "to": "infra_82_mixed_preserve_above",
    "kind": "hard"
@@ -54897,7 +54946,7 @@
   "infra_14_5_point",
   "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
-  "infra_82_mixed_preserve_compute",
+  "infra_82_mixed_preserve_compute_type",
   "infra_82_mixed_preserve_lift_rest",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image_pos",

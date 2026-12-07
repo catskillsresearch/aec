@@ -7121,6 +7121,18 @@
   "tierName": "hard",
   "reason": "Those lists compute the transported types.",
   "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_82_mixed_preserve_compute_type": {
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The two image lists, with their marks, have one Galois type over the large bases.",
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
