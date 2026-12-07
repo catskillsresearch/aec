@@ -5965,12 +5965,36 @@
  },
  "infra_10_7_free": {
   "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "The first entry lies outside the image of the base. Later entries are a separate tip.",
+  "score": 56,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_7_free_head": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "The first entry of a list independent over P(B) lies outside the image of B, so the identity extension witnesses freeness there.",
+  "score": 56,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_7_free_later": {
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Each entry of a nonempty independent list lies outside a strong extension of the base and the earlier entries.",
+  "reason": "A later entry lies outside a strong extension of a model containing the base and the earlier entries.",
   "score": 56,
   "tier": "T3",
   "tierName": "medium"

@@ -30,7 +30,7 @@ private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : Minimal
   simpa [hcomp0, hb0, D.singleton] using hright
 
 theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
@@ -39,7 +39,7 @@ theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbo
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
             IsProductOverBase D B N g xs := by
-  obtain ⟨lam, hlam, hfree⟩ := infra_10_7_free K D hD
+  obtain ⟨lam, hlam, hfree⟩ := infra_10_7_free K D hD hls0
   refine ⟨lam, hlam, ?_⟩
   intro B N g hB hN hg hcard xs hpts hindep
   refine ⟨fun x hx => realizes_of_point D hD N (g.comp B.copy) hN (hpts x hx), ?_⟩

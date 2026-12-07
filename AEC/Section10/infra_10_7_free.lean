@@ -1,10 +1,11 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_free_head
+public import AEC.Section10.infra_10_7_free_later
 
 /-!
-Successive freeness of a nonempty product over a pointed base. Each entry is realized outside a
-strong extension of a model containing the base and the earlier entries.
+Successive freeness of a nonempty product over a pointed base. The first entry lies outside
+the image of the base. Later entries are a separate tip.
 -/
 
 @[expose] public section
@@ -19,7 +20,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_7_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
@@ -35,7 +36,13 @@ theorem infra_10_7_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  sorry
+  obtain ⟨lam, hlam, hlater⟩ := infra_10_7_free_later K D hD hls0
+  refine ⟨lam, hlam, ?_⟩
+  intro B N g hB hN hg hcard xs hne hpts hindep i
+  by_cases hi : i.val = 0
+  · exact infra_10_7_free_head K D hD hls0 B N g hB hN hg
+      ((le_of_lt hlam).trans hcard) xs hne hpts hindep i hi
+  · exact hlater B N g hB hN hg hcard xs hne hpts hindep i hi
 
 end
 end AEC

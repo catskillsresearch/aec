@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T02:50:37Z",
+ "updated": "2026-12-07T03:42:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 62,
- "doneCount": 1197,
+ "doneCount": 1198,
  "counts": {
   "open": 62,
   "blocked": 0,
-  "provisional": 149,
-  "done": 1197,
+  "provisional": 150,
+  "done": 1198,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 62,
   "blocked": 0,
-  "provisional": 112,
-  "done": 1045,
+  "provisional": 113,
+  "done": 1046,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_pres",
+   "id": "infra_10_7_free",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_10_7_free_head",
    "from": "open",
    "to": "done"
   }
@@ -6840,9 +6845,81 @@
    "label": "10.7 successive freeness of a nonempty product",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_free.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The first entry lies outside the image of the base. Later entries are a separate tip.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 successive freeness of a nonempty product",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [
+    "infra_10_7_free_head",
+    "infra_10_7_free_later"
+   ],
+   "blockers": [
+    "infra_10_7_free_later"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Each entry of a nonempty independent list lies outside a strong extension of the base and the earlier entries.",
+    "score": 56,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_10_7_free_head",
+   "label": "10.7 the first entry lies outside the base",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_free_head.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "The first entry of a list independent over P(B) lies outside the image of B, so the identity extension witnesses freeness there.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 the first entry lies outside the base",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_free_later",
+   "label": "10.7 later entries lie outside the earlier points",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_free_later.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Each entry of a nonempty independent list lies outside a strong extension of the base and the earlier entries.",
+   "detail": "A later entry lies outside a strong extension of a model containing the base and the earlier entries.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
@@ -6851,7 +6928,7 @@
    "idk": false,
    "column": 1,
    "paperGoal": false,
-   "paper": "10.7 successive freeness of a nonempty product",
+   "paper": "10.7 later entries lie outside the earlier points",
    "sectionTitle": "Section 10",
    "verified": false,
    "axioms": [
@@ -6869,7 +6946,7 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Each entry of a nonempty independent list lies outside a strong extension of the base and the earlier entries.",
+    "reason": "A later entry lies outside a strong extension of a model containing the base and the earlier entries.",
     "score": 56,
     "tier": "T3",
     "tierName": "medium"
@@ -53275,6 +53352,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_free_head",
+   "to": "infra_10_7_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_free_later",
+   "to": "infra_10_7_free",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53416,7 +53503,7 @@
   "infra_10_5_omit_union",
   "infra_10_6_pB",
   "infra_10_6_scheme",
-  "infra_10_7_free",
+  "infra_10_7_free_later",
   "infra_10_7_from_pos",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",

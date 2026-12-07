@@ -33,7 +33,7 @@ theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
             IsProductOverBase D B N g xs) := by
-  obtain ⟨lam, hlam, hfwd⟩ := infra_10_7_to_product K D hD
+  obtain ⟨lam, hlam, hfwd⟩ := infra_10_7_to_product K D hD hls0
   have hrev := infra_10_7_from_product K D hD hlam hls0 hfwd
   refine ⟨lam, hlam, fun B N g hB hN hg hcard xs hxs => ?_⟩
   constructor

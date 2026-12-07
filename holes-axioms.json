@@ -666,6 +666,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_7_free_head": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_free_later": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_to_product": [
    "propext",
    "sorryAx",
@@ -5635,6 +5646,8 @@
   "infra_10_7_main_construction": "theorem",
   "infra_10_7_remaining": "theorem",
   "infra_10_7_free": "theorem",
+  "infra_10_7_free_head": "theorem",
+  "infra_10_7_free_later": "theorem",
   "infra_10_7_to_product": "theorem",
   "infra_10_7_image": "theorem",
   "infra_10_7_from_product": "theorem",

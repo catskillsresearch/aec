@@ -45,7 +45,7 @@ private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : Minimal
   have hright : D.productCopies M (g0.comp f0) [g0 b0] := hiff.mp hleft
   simpa [hcomp0, hb0, D.singleton] using hright
 
-private theorem point_of_image (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem point_of_image (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M M' : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
