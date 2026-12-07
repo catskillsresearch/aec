@@ -84,5 +84,51 @@ theorem infra_82_image_param_diagram {K : AbstractElementaryClass.{u}} {S : Syst
   rw [hR] at hD
   exact ⟨e, he, hmap, hD⟩
 
+/-- The parameter diagram is the pair of type-joints of the two image tuples on `f Z`:
+the joint carried by `f`, and the joint read back along the base automorphism. -/
+theorem infra_82_image_type_diagram {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {M N : MarkedPair K S W P} (hlev : M.μ = N.μ)
+    (f : MarkedArrow K S W P M N) (α : MarkedArrow K S W P M M)
+    (hαb : α.markMap = Equiv.refl _)
+    {ι γ : Type u} (t₁ t₂ : ι → Occurrence K S (W.asSystem M.hμ M.Y))
+    (hα : ∀ i, α.onY.mapOcc (t₁ i) = t₂ i)
+    (Z : γ → Occurrence K S (W.asSystem M.hμ M.X))
+    (hb : #((M.bIdx ⊕ ι) ⊕ γ) < M.μ) :
+    ∃ (e : SystemArrow K S (W.asSystem N.hμ N.X) (W.asSystem N.hμ N.X))
+      (he : W.IsStructIso (X := N.X) (Y := N.X) e),
+      (∀ j, e.mapOcc (f.onX.mapOcc (Z j)) = f.onX.mapOcc (α.onX.mapOcc (Z j))) ∧
+      W.DiagramEq (X := N.Y) (Y := N.Y)
+        (typeJoint (p := asTuple N.incl N.incl_arrow
+            (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
+          (fun j => f.onX.mapOcc (Z j)))
+        (typeJoint (p := asTuple (SystemArrow.comp e N.incl)
+            (W.comp e N.incl (W.structural_iso N.X N.X e he) N.incl_arrow)
+            (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₂ i))))
+          (fun j => f.onX.mapOcc (Z j))) := by
+  obtain ⟨e, he, hmap, hD⟩ := infra_82_image_param_diagram hlev f α hαb t₁ t₂ hα Z hb
+  have hψ : W.permitted (X := N.X) (Y := N.X) e := W.structural_iso N.X N.X e he
+  let p1 := asTuple N.incl N.incl_arrow
+    (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i)))
+  let q' := asTuple (SystemArrow.comp e N.incl) (W.comp e N.incl hψ N.incl_arrow)
+    (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₂ i)))
+  let Zf : γ → Occurrence K S (W.asSystem N.hμ N.X) := fun j => f.onX.mapOcc (Z j)
+  have hL : typeJoint (p := p1) Zf =
+      seqJoint (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i)))
+        (fun j => N.incl.mapOcc (Zf j)) := by
+    funext t
+    cases t with
+    | inl k => cases k <;> rfl
+    | inr _ => rfl
+  have hR : typeJoint (p := q') Zf =
+      seqJoint (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₂ i)))
+        (fun j => N.incl.mapOcc (e.mapOcc (Zf j))) := by
+    funext t
+    cases t with
+    | inl k => cases k <;> rfl
+    | inr _ => rfl
+  rw [← hL, ← hR] at hD
+  exact ⟨e, he, hmap, hD⟩
+
 end
 end AEC

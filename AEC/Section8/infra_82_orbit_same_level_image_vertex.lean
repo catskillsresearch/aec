@@ -60,7 +60,7 @@ theorem infra_82_orbit_same_level_image_vertex {K : AbstractElementaryClass.{u}}
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite M.μ M.hμ) hbι hγ
   obtain ⟨_eα, _heα, _hmap, _hD⟩ :=
-    infra_82_image_param_diagram hlev f α hαb t₁ t₂ hαt Z hb
+    infra_82_image_type_diagram hlev f α hαb t₁ t₂ hαt Z hb
   sorry
 
 end
