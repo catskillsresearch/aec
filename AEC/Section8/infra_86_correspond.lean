@@ -1,9 +1,13 @@
 module
 
-public import AEC.Section8.infra_86_scheme
+public import AEC.Section8.infra_86_correspond_obj
+public import AEC.Section8.infra_86_correspond_pair
+public import AEC.Section8.infra_86_correspond_arrow
 
 /-!
 On an unbounded further class of sufficiently closed eligible levels, Cᵇ is again a working scheme, with componentwise arrows, fixed template Fᵇ, and mixed arrows between these levels.
+
+Objects, marked pairs, and permitted arrows are separate tips.
 -/
 
 @[expose] public section
@@ -49,7 +53,9 @@ theorem infra_86_correspond {K : AbstractElementaryClass.{u}} {S : SystemShape.{
           ((W.asSystem N.hμ N.X).obj v).carrier)) ∧
         (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inr v)).carrier ≃[K.τ]
           ((W.asSystem N.hμ N.Y).obj v).carrier))) := by
-  sorry
+  exact ⟨infra_86_correspond_obj W P (R := R) W' _hpack _hsub _harr _hne,
+    infra_86_correspond_pair W P (R := R) W' _hpack _hsub _harr _hne,
+    infra_86_correspond_arrow W P (R := R) W' _hpack _hsub _harr _hne⟩
 
 end
 end AEC

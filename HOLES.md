@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T01:13:31Z\
-**`sorry` tokens in `AEC/`:** 65 · 65 open · 0 blocked · 0 idk · 1193 done + 138 provisional · 1396 nodes.
+**Updated:** 2026-12-07T01:22:01Z\
+**`sorry` tokens in `AEC/`:** 67 · 67 open · 0 blocked · 0 idk · 1193 done + 139 provisional · 1399 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_5_pregeom` | open | provisional |
+| `infra_86_correspond` | open | provisional |
 
 ## Open now
 
@@ -81,7 +81,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
-| `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence | `AEC/Section8/infra_86_correspond.lean` |  |
+| `infra_86_correspond_arrow` | infra | 8.6 permitted arrow is a marked arrow | `AEC/Section8/infra_86_correspond_arrow.lean` |  |
+| `infra_86_correspond_obj` | infra | 8.6 doubled object is a marked pair | `AEC/Section8/infra_86_correspond_obj.lean` |  |
+| `infra_86_correspond_pair` | infra | 8.6 marked pair is a doubled object | `AEC/Section8/infra_86_correspond_pair.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
 | `infra_9_2_above` | infra | Cor 9.2 above a threshold | `AEC/Section9/infra_9_2_above.lean` |  |
@@ -1395,7 +1397,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
 | provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
-| open | `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence |  |
+| provisional | `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence | `infra_86_correspond_arrow`, `infra_86_correspond_obj`, `infra_86_correspond_pair` |
+| open | `infra_86_correspond_arrow` | infra | 8.6 permitted arrow is a marked arrow |  |
+| open | `infra_86_correspond_obj` | infra | 8.6 doubled object is a marked pair |  |
+| open | `infra_86_correspond_pair` | infra | 8.6 marked pair is a doubled object |  |
 | done | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
 | provisional | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
 | provisional | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |

@@ -5249,6 +5249,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_86_correspond_obj": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_86_correspond_pair": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_86_correspond_arrow": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_82_orbit_same_level_above": [
    "propext",
    "sorryAx",
@@ -6545,6 +6563,9 @@
   "infra_11_12_bounded": "theorem",
   "infra_83_from_values": "theorem",
   "infra_86_correspond": "theorem",
+  "infra_86_correspond_obj": "theorem",
+  "infra_86_correspond_pair": "theorem",
+  "infra_86_correspond_arrow": "theorem",
   "infra_82_orbit_same_level_above": "theorem",
   "infra_11_13_above": "theorem",
   "infra_83_values_general": "theorem",

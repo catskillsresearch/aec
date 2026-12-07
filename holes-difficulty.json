@@ -6603,7 +6603,43 @@
   "score": 60,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.",
+  "reason": "A doubled object, a marked pair, and a permitted arrow are separate tips.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_86_correspond_obj": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Every object of the doubled scheme is a marked pair, with matching carriers on each component.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_86_correspond_pair": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Every marked pair is an object of the doubled scheme, with matching carriers on each component.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_86_correspond_arrow": {
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A permitted arrow of the doubled scheme is a marked arrow between the corresponding marked pairs.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T01:13:31Z",
+ "updated": "2026-12-07T01:22:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
+ "sorryCount": 67,
  "doneCount": 1193,
  "counts": {
-  "open": 65,
+  "open": 67,
   "blocked": 0,
-  "provisional": 138,
+  "provisional": 139,
   "done": 1193,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 65,
+  "open": 67,
   "blocked": 0,
-  "provisional": 101,
+  "provisional": 102,
   "done": 1041,
   "idk": 0
  },
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_pregeom",
+   "id": "infra_86_correspond",
    "from": "open",
    "to": "provisional"
   }
@@ -54,7 +54,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 17,
-   "T4": 43,
+   "T4": 45,
    "T5": 5
   },
   "blocked": {
@@ -37563,20 +37563,28 @@
    "label": "Thm 8.6 marked-pair correspondence",
    "section": 8,
    "file": "AEC/Section8/infra_86_correspond.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Objects and arrows of the doubled scheme correspond to marked pairs and marked arrows.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A doubled object, a marked pair, and a permitted arrow are separate tips.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 8.6 marked-pair correspondence",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_86_correspond_arrow",
+    "infra_86_correspond_obj",
+    "infra_86_correspond_pair"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_86_correspond_arrow",
+    "infra_86_correspond_obj",
+    "infra_86_correspond_pair"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -37597,6 +37605,126 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_86_correspond_arrow",
+   "label": "8.6 permitted arrow is a marked arrow",
+   "section": 8,
+   "file": "AEC/Section8/infra_86_correspond_arrow.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A permitted arrow of the doubled scheme is a marked arrow between the corresponding marked pairs.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 permitted arrow is a marked arrow",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A permitted arrow of the doubled scheme is a marked arrow between the corresponding marked pairs.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
+   "id": "infra_86_correspond_obj",
+   "label": "8.6 doubled object is a marked pair",
+   "section": 8,
+   "file": "AEC/Section8/infra_86_correspond_obj.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Every object of the doubled scheme is a marked pair, with matching carriers on each component.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 doubled object is a marked pair",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Every object of the doubled scheme is a marked pair, with matching carriers on each component.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
+   "id": "infra_86_correspond_pair",
+   "label": "8.6 marked pair is a doubled object",
+   "section": 8,
+   "file": "AEC/Section8/infra_86_correspond_pair.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Every marked pair is an object of the doubled scheme, with matching carriers on each component.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 marked pair is a doubled object",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Every marked pair is an object of the doubled scheme, with matching carriers on each component.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
   },
   {
    "id": "infra_86_eligible_subclass_retained",
@@ -52694,6 +52822,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_86_correspond_obj",
+   "to": "infra_86_correspond",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_correspond_pair",
+   "to": "infra_86_correspond",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_86_correspond_arrow",
+   "to": "infra_86_correspond",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -52887,7 +53030,9 @@
   "infra_83_values_general",
   "infra_84_core",
   "infra_85_core",
-  "infra_86_correspond",
+  "infra_86_correspond_arrow",
+  "infra_86_correspond_obj",
+  "infra_86_correspond_pair",
   "infra_86_scheme",
   "infra_9_1_above",
   "infra_9_2_above",
