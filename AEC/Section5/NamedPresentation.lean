@@ -2,6 +2,7 @@ module
 
 public import AEC.Section5.NamedPackageTransfer
 public import AEC.Section5.FixedSupportTerms
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

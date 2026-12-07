@@ -4,8 +4,7 @@ public import AEC.Section10.ResultsSupport
 public import AEC.Section4.StableDiagramConstruction
 public import AEC.Section4.ClosedLevels
 public import Mathlib.Data.Fintype.Card
-import Mathlib.SetTheory.Cardinal.Arithmetic
-import Mathlib.SetTheory.Ordinal.Arithmetic
+import Mathlib.Tactic.Lemma
 
 /-!
 # Hole tip `infra_10_10_chain`

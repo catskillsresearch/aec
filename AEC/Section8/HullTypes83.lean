@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.HullExtract83
 public import Mathlib.ModelTheory.Semantics
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: type colors for samples in an expanded language

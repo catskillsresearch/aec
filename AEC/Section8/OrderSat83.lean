@@ -4,6 +4,8 @@ public import AEC.Section2.Partition
 public import Mathlib.Order.PiLex
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.Order.WellFoundedSet
+import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: order saturation of the sample orders

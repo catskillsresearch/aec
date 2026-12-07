@@ -15,6 +15,8 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Finsupp
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 public import Mathlib.Data.Rat.Denumerable
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Lemma 4.5 — orbits over parameters

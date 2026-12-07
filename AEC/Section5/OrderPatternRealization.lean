@@ -5,6 +5,7 @@ public import AEC.Section5.RichPaddedOrder
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.SetTheory.Cardinal.Order
+import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
 public import AEC.Audit.AllSetsMinimal
+import Mathlib.Tactic.Linter.Style
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

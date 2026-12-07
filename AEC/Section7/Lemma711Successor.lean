@@ -2,6 +2,8 @@ module
 
 public import AEC.Section7.Lemma711Induction
 public import AEC.Section6.GaloisCrossLevel
+import Mathlib.Tactic.Linter.Style
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Lemma 7.11, successor step (tied)

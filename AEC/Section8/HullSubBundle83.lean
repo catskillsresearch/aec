@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.HullSub83
 public import AEC.Section8.PairChain83
+import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # Lemma 8.3: bundled hull pieces in a sublanguage (the sort chain via `subPiecesHom`)

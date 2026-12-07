@@ -3,6 +3,8 @@ module
 public import AEC.Section3.Balanced
 public import AEC.Section3.HausdorffOrder
 public import Mathlib.Order.WellFounded
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

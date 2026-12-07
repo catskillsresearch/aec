@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Hom.Set
 public import Mathlib.Order.Sum.Order
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

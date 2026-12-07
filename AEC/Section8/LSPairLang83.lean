@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.LSNested83
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: LS-closed structures in further expansions

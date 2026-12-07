@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.HullTypes83
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: term hulls of tuples and the pieces read off coherent types

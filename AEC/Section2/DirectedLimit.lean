@@ -5,6 +5,8 @@ public import AEC.Section2.DirectLimit
 public import Mathlib.ModelTheory.DirectLimit
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 public import Mathlib.SetTheory.Cardinal.Order
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

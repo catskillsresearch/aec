@@ -3,6 +3,7 @@ module
 public import AEC.Section7.RelativeIsolationTransfer
 public import AEC.Section6.ApproxRetractionProof
 public import AEC.Section6.StationaryFreeExtension
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

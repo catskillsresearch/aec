@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.LabRep83
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: representation positions for the transported (`Y`-sort) labels

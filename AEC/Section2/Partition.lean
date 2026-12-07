@@ -6,6 +6,9 @@ public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Ordinal.Arithmetic
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

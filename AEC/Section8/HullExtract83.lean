@@ -2,6 +2,7 @@ module
 
 public import AEC.Section2.Partition
 public import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: generic coherent color extraction (hull extraction, combinatorial core)

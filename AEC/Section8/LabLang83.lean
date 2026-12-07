@@ -2,6 +2,7 @@ module
 
 public import AEC.Section2.OrderPresentation
 public import Mathlib.ModelTheory.Substructures
+import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # Lemma 8.3: the old template labels as function symbols

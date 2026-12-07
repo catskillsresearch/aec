@@ -2,6 +2,7 @@ module
 
 public import AEC.Section7.TiedLocalCharacter
 public import AEC.Section6.ProductTied
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

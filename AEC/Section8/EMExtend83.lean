@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section2.Presentation
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: generic Ehrenfeucht–Mostowski extension of finite pieces (first step)

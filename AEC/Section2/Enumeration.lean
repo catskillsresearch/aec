@@ -3,6 +3,7 @@ module
 public import AEC.Section2.FiniteHull
 public import Mathlib.Order.SuccPred.Basic
 public import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

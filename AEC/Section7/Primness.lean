@@ -5,6 +5,7 @@ public import AEC.Section7.RelativeIsolationTransfer
 public import AEC.Section4.ClosedLevelAmalgam
 public import AEC.Section4.Prop43BAF
 public import AEC.Section5.SingleModelPackage
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

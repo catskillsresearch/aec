@@ -3,6 +3,7 @@ module
 public import AEC.Section8.HullPieces83
 public import AEC.Section8.EMPresent83
 public import Mathlib.ModelTheory.Encoding
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: from expanded-language hull pieces to finite pieces of `K`

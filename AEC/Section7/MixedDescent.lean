@@ -3,6 +3,7 @@ module
 public import AEC.Section7.MixedTiedLift
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 public import Mathlib.SetTheory.Cardinal.Regular
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

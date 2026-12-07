@@ -3,6 +3,8 @@ module
 public import AEC.Section3.CutBalance
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Basic.Countable.Defs
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

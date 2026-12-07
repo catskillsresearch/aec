@@ -3,6 +3,7 @@ module
 public import AEC.Section7.Lemma711Limit
 public import AEC.Section7.ProductFreeLevel
 public import AEC.Section7.TiedDescent
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 7.11, induction on the stage (tied)

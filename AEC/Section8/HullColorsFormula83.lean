@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.HullBundle83
+import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: coherent colors whose coordinates satisfy prescribed formulas

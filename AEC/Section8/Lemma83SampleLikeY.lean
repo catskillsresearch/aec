@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma83SampleLike
+public import Aesop.BuiltinRules
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import AEC.Section10.ResultsSupport
 public import AEC.Section10.infra_10_4_omit_to_indep
 public import AEC.Section4.StableDiagramConstruction
 public import AEC.Section4.ClosedLevels
-import Mathlib.Data.Fintype.Card
 
 /-!
 # Hole tip `infra_10_5_card`

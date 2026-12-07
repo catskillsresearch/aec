@@ -1,6 +1,7 @@
 module
 
 public import AEC.Audit.EqPattern
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

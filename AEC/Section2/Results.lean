@@ -12,6 +12,7 @@ public import AEC.Section1.UnboundedCategoricity
 public import AEC.Section1.CategoricalTail
 public import AEC.Section1.ArbitrarilyLarge
 public import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

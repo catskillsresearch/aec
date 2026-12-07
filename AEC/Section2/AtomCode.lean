@@ -2,6 +2,7 @@ module
 
 public import AEC.Section2.Enumeration
 public import AEC.Section2.DirectedLimit
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

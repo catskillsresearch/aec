@@ -5,6 +5,7 @@ public import AEC.Section2.DirectedLimit
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Hull-based countable back-and-forth for Proposition 4.3

@@ -3,6 +3,8 @@ module
 public import AEC.Section8.PairLangR83
 public import AEC.Section8.LabRepT83
 public import AEC.Section8.HullPieces83
+import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: `X`-language hulls of chart points are `F(J_H)`

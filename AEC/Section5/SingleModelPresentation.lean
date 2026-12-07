@@ -2,6 +2,7 @@ module
 
 public import AEC.Section5.SingleModelPackage
 public import AEC.Section5.PresentationClause
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

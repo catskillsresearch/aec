@@ -2,6 +2,7 @@ module
 
 public import AEC.Section2.FamilyCode
 public import Mathlib.Data.Finset.Preimage
+import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

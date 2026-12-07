@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section7.TiedLocalCharacter
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

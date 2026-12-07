@@ -6,6 +6,8 @@ public import AEC.Section3.Segment
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
+public import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.Lemma
 
 @[expose] public section
 

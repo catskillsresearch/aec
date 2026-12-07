@@ -2,6 +2,7 @@ module
 
 public import AEC.Audit.AllSets
 public import AEC.Section12.Results
+public import Aesop.BuiltinRules
 
 @[expose] public section
 

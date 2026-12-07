@@ -3,6 +3,7 @@ module
 public import AEC.Section1.LoewenheimSkolem
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.SetTheory.Cardinal.Arithmetic
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

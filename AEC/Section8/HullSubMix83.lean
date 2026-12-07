@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.HullSubBundle83
+import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Lemma 8.3: sort maps between hulls in two nested sublanguages

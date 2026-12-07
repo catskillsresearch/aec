@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section10.infra_10_10_chain
-import Mathlib.Data.Fintype.Card
 
 /-!
 # Hole tip `infra_10_10_hull`

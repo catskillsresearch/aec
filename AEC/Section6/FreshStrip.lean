@@ -6,6 +6,7 @@ public import AEC.Section4.ClosedLevelAmalgam
 public import AEC.Section5.SingleModelPackage
 public import AEC.Section5.TermTemplate
 public import AEC.Section4.CompactPlacement
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

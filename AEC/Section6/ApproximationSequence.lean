@@ -4,6 +4,7 @@ public import AEC.Section6.TupleOver
 public import Mathlib.Data.Sum.Basic
 public import Mathlib.Logic.Equiv.Set
 public import Mathlib.SetTheory.Cardinal.Basic
+import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

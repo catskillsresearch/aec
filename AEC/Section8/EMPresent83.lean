@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.EMExtend83
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # Lemma 8.3: the generic Ehrenfeucht–Mostowski order presentation
