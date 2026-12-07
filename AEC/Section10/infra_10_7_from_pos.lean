@@ -1,10 +1,12 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_from_one
+public import AEC.Section10.infra_10_7_from_long
 
 /-!
 The converse base change for a nonempty list: a product over the pointed base is geometrically
-independent over `P(B)`.
+independent over `P(B)`. A singleton is the product step applied to a `λ₀`-hull. Longer lists
+are a separate tip.
 -/
 
 @[expose] public section
@@ -35,7 +37,12 @@ theorem infra_10_7_from_pos (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         IsProductOverBase D B N g xs →
           ∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
             FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs) := by
-  sorry
+  intro B N g hB hN hg hBcard xs hne hpts hprod F hF
+  by_cases hlen : xs.length = 1
+  · exact infra_10_7_from_one K D hD hls0 B N g hB hN hg
+      ((le_of_lt hlam).trans hBcard) xs hlen hpts hprod F hF
+  · exact infra_10_7_from_long K D hD hlam hls0 hfwd B N g hB hN hg hBcard xs hne hlen
+      hpts hprod F hF
 
 end
 end AEC

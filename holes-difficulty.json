@@ -6013,12 +6013,36 @@
  },
  "infra_10_7_from_pos": {
   "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "A singleton product is independent over P(B) by the product step on a λ₀-hull. Longer lists are a separate tip.",
+  "score": 68,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_7_from_one": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A singleton product over a pointed base is independent over P(B): the point lies outside the base, so the product step adjoins it to a λ₀-hull.",
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_7_from_long": {
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A nonempty product over the pointed base is geometrically independent over P(B).",
+  "reason": "A product of length at least two over a pointed base is geometrically independent over P(B).",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"

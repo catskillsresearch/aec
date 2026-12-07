@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T03:42:19Z",
+ "updated": "2026-12-07T03:44:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 62,
- "doneCount": 1198,
+ "doneCount": 1199,
  "counts": {
   "open": 62,
   "blocked": 0,
-  "provisional": 150,
-  "done": 1198,
+  "provisional": 151,
+  "done": 1199,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 62,
   "blocked": 0,
-  "provisional": 113,
-  "done": 1046,
+  "provisional": 114,
+  "done": 1047,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_free",
+   "id": "infra_10_7_from_pos",
    "from": "open",
    "to": "provisional"
   },
   {
-   "id": "infra_10_7_free_head",
+   "id": "infra_10_7_from_one",
    "from": "open",
    "to": "done"
   }
@@ -6953,16 +6953,83 @@
    }
   },
   {
+   "id": "infra_10_7_from_long",
+   "label": "10.7 a longer product is independent over the base",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_from_long.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A product of length at least two over a pointed base is geometrically independent over P(B).",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 a longer product is independent over the base",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A product of length at least two over a pointed base is geometrically independent over P(B).",
+    "score": 68,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_10_7_from_one",
+   "label": "10.7 a singleton product is independent over the base",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_from_one.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "A singleton product over a pointed base is independent over P(B): the point lies outside the base, so the product step adjoins it to a λ₀-hull.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 a singleton product is independent over the base",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
    "id": "infra_10_7_from_pos",
    "label": "10.7 nonempty product yields independence",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_from_pos.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A nonempty product over the pointed base is geometrically independent over P(B).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A singleton product is independent over P(B) by the product step on a λ₀-hull. Longer lists are a separate tip.",
    "path": "main",
    "kind": "infra",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
@@ -6977,8 +7044,13 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_10_7_from_long",
+    "infra_10_7_from_one"
+   ],
+   "blockers": [
+    "infra_10_7_from_long"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -53362,6 +53434,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_from_one",
+   "to": "infra_10_7_from_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_from_long",
+   "to": "infra_10_7_from_pos",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53504,7 +53586,7 @@
   "infra_10_6_pB",
   "infra_10_6_scheme",
   "infra_10_7_free_later",
-  "infra_10_7_from_pos",
+  "infra_10_7_from_long",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",

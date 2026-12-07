@@ -700,6 +700,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_7_from_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_from_long": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_setup": [],
   "infra_10_8_assemble": [
    "propext",
@@ -5652,6 +5663,8 @@
   "infra_10_7_image": "theorem",
   "infra_10_7_from_product": "theorem",
   "infra_10_7_from_pos": "theorem",
+  "infra_10_7_from_one": "theorem",
+  "infra_10_7_from_long": "theorem",
   "infra_10_7_setup": "theorem",
   "infra_10_8_assemble": "theorem",
   "infra_10_8_bounds": "theorem",

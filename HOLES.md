@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T03:42:19Z\
-**`sorry` tokens in `AEC/`:** 62 · 62 open · 0 blocked · 0 idk · 1198 done + 150 provisional · 1410 nodes.
+**Updated:** 2026-12-07T03:44:36Z\
+**`sorry` tokens in `AEC/`:** 62 · 62 open · 0 blocked · 0 idk · 1199 done + 151 provisional · 1412 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_7_free` | open | provisional |
-| `infra_10_7_free_head` | open | done |
+| `infra_10_7_from_pos` | open | provisional |
+| `infra_10_7_from_one` | open | done |
 
 ## Open now
 
@@ -31,7 +31,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_6_pB` | infra | 10.6 free lift p^B | `AEC/Section10/infra_10_6_pB.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_free_later` | infra | 10.7 later entries lie outside the earlier points | `AEC/Section10/infra_10_7_free_later.lean` |  |
-| `infra_10_7_from_pos` | infra | 10.7 nonempty product yields independence | `AEC/Section10/infra_10_7_from_pos.lean` |  |
+| `infra_10_7_from_long` | infra | 10.7 a longer product is independent over the base | `AEC/Section10/infra_10_7_from_long.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
 | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound | `AEC/Section11/infra_11_10_orbit_bound.lean` |  |
@@ -1557,7 +1557,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_7_free` | infra | 10.7 successive freeness of a nonempty product | `infra_10_7_free_later` |
 | done | `infra_10_7_free_head` | infra | 10.7 the first entry lies outside the base |  |
 | open | `infra_10_7_free_later` | infra | 10.7 later entries lie outside the earlier points |  |
-| open | `infra_10_7_from_pos` | infra | 10.7 nonempty product yields independence |  |
+| open | `infra_10_7_from_long` | infra | 10.7 a longer product is independent over the base |  |
+| done | `infra_10_7_from_one` | infra | 10.7 a singleton product is independent over the base |  |
+| provisional | `infra_10_7_from_pos` | infra | 10.7 nonempty product yields independence | `infra_10_7_from_long` |
 | provisional | `infra_10_7_from_product` | infra | 10.7 product yields independence | `infra_10_7_from_pos` |
 | done | `infra_10_7_image` | infra | 10.7 strong images of independent lists |  |
 | done | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
