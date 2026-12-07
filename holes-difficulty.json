@@ -6303,7 +6303,31 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "A finite jointly fresh tuple is the product of its fresh singletons, by successive free lifts and Claim 11.10.",
+  "reason": "The empty tuple is the empty product. A nonempty jointly fresh tuple is a separate tip.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  }
+ },
+ "infra_11_11_product_zero": {
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "The empty jointly fresh tuple is the empty product, identified with itself by the identity arrow.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_11_11_product_pos": {
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "A nonempty jointly fresh tuple is the product of its fresh singletons.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

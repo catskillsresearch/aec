@@ -5131,6 +5131,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_11_product_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_product_pos": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_11_dominated": [
    "propext",
    "sorryAx",
@@ -6631,6 +6642,8 @@
   "infra_11_10_orbit_equiv": "theorem",
   "infra_11_11_free_lift": "theorem",
   "infra_11_11_product": "theorem",
+  "infra_11_11_product_zero": "theorem",
+  "infra_11_11_product_pos": "theorem",
   "infra_11_11_dominated": "theorem",
   "infra_82_amalgam_eligible": "theorem",
   "infra_75_iso_core": "theorem",

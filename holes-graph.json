@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07T10:49:01Z",
+ "updated": "2026-12-07T10:57:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 61,
- "doneCount": 1202,
+ "doneCount": 1203,
  "counts": {
   "open": 61,
   "blocked": 0,
-  "provisional": 149,
-  "done": 1202,
+  "provisional": 150,
+  "done": 1203,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 61,
   "blocked": 0,
-  "provisional": 112,
-  "done": 1050,
+  "provisional": 113,
+  "done": 1051,
   "idk": 0
  },
  "legend": {
@@ -44,18 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_from_long",
+   "id": "infra_11_11_product",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   },
   {
-   "id": "infra_10_7_from_pos",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_from_product",
-   "from": "provisional",
+   "id": "infra_11_11_product_zero",
+   "from": "open",
    "to": "done"
   }
  ],
@@ -8779,20 +8774,25 @@
    "label": "Claim 11.11 finite product",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_product.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "On a tail where free lifts stay fresh, a finite jointly fresh tuple is the product of its singleton types.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The empty tuple is the empty product. A nonempty jointly fresh tuple is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Claim 11.11 finite product",
    "sectionTitle": "Section 11",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_11_product_pos"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_11_product_pos",
+    "infra_11_11_product_zero"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -8813,6 +8813,73 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "infra_11_11_product_pos",
+   "label": "11.11 a nonempty fresh tuple is a product",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_product_pos.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A nonempty jointly fresh tuple is the product of its fresh singletons.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "11.11 a nonempty fresh tuple is a product",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium",
+    "reason": "A nonempty jointly fresh tuple is the product of its fresh singletons.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
+   "id": "infra_11_11_product_zero",
+   "label": "11.11 the empty fresh tuple is the empty product",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_product_zero.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "The empty jointly fresh tuple is the empty product, identified with itself by the identity arrow.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "11.11 the empty fresh tuple is the empty product",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_11_11_remaining",
@@ -53441,6 +53508,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_11_product_zero",
+   "to": "infra_11_11_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_product_pos",
+   "to": "infra_11_11_product",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53591,7 +53668,7 @@
   "infra_11_10_zero",
   "infra_11_11_dominated",
   "infra_11_11_free_lift",
-  "infra_11_11_product",
+  "infra_11_11_product_pos",
   "infra_11_12_bounded",
   "infra_11_12_chosen",
   "infra_11_12_finite_bound",

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T10:49:01Z\
-**`sorry` tokens in `AEC/`:** 61 · 61 open · 0 blocked · 0 idk · 1202 done + 149 provisional · 1412 nodes.
+**Updated:** 2026-12-07T10:57:21Z\
+**`sorry` tokens in `AEC/`:** 61 · 61 open · 0 blocked · 0 idk · 1203 done + 150 provisional · 1414 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_7_from_long` | open | done |
-| `infra_10_7_from_pos` | provisional | done |
-| `infra_10_7_from_product` | provisional | done |
+| `infra_11_11_product` | open | provisional |
+| `infra_11_11_product_zero` | open | done |
 
 ## Open now
 
@@ -40,7 +39,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `AEC/Section11/infra_11_10_zero.lean` |  |
 | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `AEC/Section11/infra_11_11_dominated.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
-| `infra_11_11_product` | infra | Claim 11.11 finite product | `AEC/Section11/infra_11_11_product.lean` |  |
+| `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `AEC/Section11/infra_11_11_product_pos.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
 | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `AEC/Section11/infra_11_12_finite_bound.lean` |  |
@@ -1622,7 +1621,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
 | done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
 | done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
-| open | `infra_11_11_product` | infra | Claim 11.11 finite product |  |
+| provisional | `infra_11_11_product` | infra | Claim 11.11 finite product | `infra_11_11_product_pos` |
+| open | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product |  |
+| done | `infra_11_11_product_zero` | infra | 11.11 the empty fresh tuple is the empty product |  |
 | provisional | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `infra_11_11_dominated`, `infra_11_11_free_lift`, `infra_11_11_product` |
 | done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |

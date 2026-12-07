@@ -1,9 +1,11 @@
 module
 
-public import AEC.Section11.Claim1111
+public import AEC.Section11.infra_11_11_product_zero
+public import AEC.Section11.infra_11_11_product_pos
 
 /-!
-Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X. Claim 11.10 then says that every jointly fresh finite tuple has this product type.
+Realize a finite product successively by free lifts along a chain of extensions. The empty
+tuple is the empty product. A nonempty tuple is a separate tip.
 -/
 
 @[expose] public section
@@ -22,7 +24,12 @@ theorem infra_11_11_product (K : AbstractElementaryClass.{u}) (S : SystemShape.{
     {L : Set (Finset (Fin n))} (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hfree : FreeLiftFresh K S W (n := n) (L := L) T hT) :
     FiniteFreshProduct K S W (n := n) (L := L) T hT := by
-  sorry
+  intro μ hμ X Y sf hsf GX GY geo FX FY k labs hlabs b hX hY hface hfr
+  by_cases hk : k = 0
+  · exact infra_11_11_product_zero K S W T hT μ hμ X Y sf hsf GX GY geo FX FY k hk
+      labs hlabs b hX hY hface hfr
+  · exact infra_11_11_product_pos K S W hpack T hT hfree μ hμ X Y sf hsf GX GY geo FX FY
+      k hk labs hlabs b hX hY hface hfr
 
 end
 end AEC
