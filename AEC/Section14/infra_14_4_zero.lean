@@ -3,7 +3,10 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-On zero axes the only active piece is a basis of the whole point geometry. Its size is the model cardinality by Corollary 10.10.
+- result: Corollary 14.4 (Pointed categoricity on a tail)
+- source: AEC/Section14/text.md:107
+- step: On zero axes the only active piece is a basis of the whole point geometry.
+- excerpt: Proof. On zero axes the only active piece is a basis of the whole point geometry. Its size is the model cardinality by Corollary 10.10. Apply Theorem 14.3 with the one-element cardinal assignment κ. The boundary is empty.
 -/
 
 @[expose] public section

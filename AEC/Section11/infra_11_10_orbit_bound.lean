@@ -3,7 +3,10 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at these arities.
+- result: Claim 11.10 (Uniqueness of finite fresh types)
+- source: AEC/Section11/text.md:182
+- step: The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at these arities, a contradiction.
+- excerpt: The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at these arities, a contradiction.
 -/
 
 @[expose] public section

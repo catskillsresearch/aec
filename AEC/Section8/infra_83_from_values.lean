@@ -4,7 +4,10 @@ public import AEC.Section8.ResultsSupport
 public import AEC.Section8.infra_83_evaluate_on_H_general
 
 /-!
-Order embeddings give the componentwise arrows of Definition 8.1, also between such levels. Every marked pair at a level is isomorphic to a value of this template of that size.
+- result: Lemma 8.3 (The marked-pair template)
+- source: AEC/Section8/text.md:42
+- step: Order embeddings give the componentwise arrows of Definition 8.1, also between such levels.
+- excerpt: Order embeddings give the componentwise arrows of Definition 8.1, also between such levels. Every marked pair at a level is isomorphic to a value of this template of that size.
 -/
 
 @[expose] public section

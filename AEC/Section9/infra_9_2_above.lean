@@ -3,7 +3,10 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-Under the hypotheses of Proposition 9.1, let X and Z be at the same eligible level, and let PX → Z be an arrow. There are a C-extension X → X* and a D-arrow Z → PX* whose composite on PX is the projection of X → X*.
+- result: Corollary 9.2 (Lifting an extension of a projection)
+- source: AEC/Section9/text.md:48
+- step: Under the hypotheses of Proposition 9.1, let $X$ and $Z$ be at the same eligible level, and let $PX \to Z$ be an arrow.
+- excerpt: Under the hypotheses of Proposition 9.1, let $X$ and $Z$ be at the same eligible level, and let $PX \to Z$ be an arrow. There are a $C$-extension $X \to X^{\ast}$ and a $D$-arrow $Z \to PX^{\ast}$ whose composite on $PX$ is the projection of $X \to X^{\ast}$.
 -/
 
 @[expose] public section

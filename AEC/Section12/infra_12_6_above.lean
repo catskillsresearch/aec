@@ -3,7 +3,10 @@ module
 public import AEC.Section12.ResultsSupport
 
 /-!
-Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level. Let V ⊆ J be a convex substrip of cardinality µ. An unoccupied convex strip realizes a placed comparison inside the original presentation.
+- result: Lemma 12.6 (Realization using an unoccupied strip)
+- source: AEC/Section12/text.md:94
+- step: Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level.
+- excerpt: Let E(J) be a pointed K-presentation of cardinality µ at a sufficiently closed uniform level. Let V ⊆ J be a convex substrip of cardinality µ. Let B ⊆ E(J) be a permitted parameter layout, with chosen representations of all its entries using positions in J \ V. Include the fixed point data among these represented parameters.
 -/
 
 @[expose] public section

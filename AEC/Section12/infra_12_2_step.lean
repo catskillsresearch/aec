@@ -3,7 +3,10 @@ module
 public import AEC.Section12.ResultsSupport
 
 /-!
-We prove the theorem by induction on the number of axes. The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target.
+- result: Theorem 12.2 (Exact geometric boundary lifting)
+- source: AEC/Section12/text.md:18
+- step: We prove the theorem by induction on the number of axes.
+- excerpt: We prove the theorem by induction on the number of axes. At zero axes it is pointed categoricity. The induction at a positive number of axes has two parts: preserving the joint diagrams of the entire boundary, and realizing successive extensions of a partial match inside the given target. The first part supplies, among other things, the missing compatibility on actual intersections.
 -/
 
 @[expose] public section

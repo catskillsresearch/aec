@@ -3,7 +3,10 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-Suppose the assertion is known for Cₙ. By the exact type correspondence for the root projection, r determines a unique type over every Cₙ-object. Projection commutes with free lifting, so this prescription is stationary, including under mixed arrows. Theorem 8.6 therefore supplies the working scheme Cₙ₊₁ = (Cₙ)ᵇ.
+- result: Theorem 9.3 (Finite marked systems)
+- source: AEC/Section9/text.md:68
+- step: Suppose the assertion is known for $ C_{n}. $
+- excerpt: Proof. We induct on the number of axes. At depth zero the working package and the prescription r are the given ones. Suppose the assertion is known for $ C_{n}. $ By the exact type correspondence for the root projection, r determines a unique type over every $ C_{n}-object. $ Projection commutes with free lifting, so this prescription is stationary, including under mixed arrows. Theorem 8.6 therefore supplies the working scheme $ C_{n+1} = (C_{n})^{b}. $
 -/
 
 @[expose] public section

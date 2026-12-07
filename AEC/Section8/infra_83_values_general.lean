@@ -3,7 +3,10 @@ module
 public import AEC.Section8.Lemma83StepsSupport
 
 /-!
-There is a fixed set-sized finitary term template Fᵇ such that, on a further class of sufficiently closed eligible levels, its values on well-orders are objects of Cᵇ.
+- result: Lemma 8.3 (The marked-pair template)
+- source: AEC/Section8/text.md:42
+- step: There is a fixed set-sized finitary term template $ F^{b} $ such that, on a further class of sufficiently closed eligible levels, its values on well-orders are objects of $ C^{b}. $
+- excerpt: There is a fixed set-sized finitary term template $ F^{b} $ such that, on a further class of sufficiently closed eligible levels, its values on well-orders are objects of $ C^{b}. $ Order embeddings give the componentwise arrows of Definition 8.1, also between such levels. Every marked pair at a level is isomorphic to a value of this template of that size.
 -/
 
 @[expose] public section

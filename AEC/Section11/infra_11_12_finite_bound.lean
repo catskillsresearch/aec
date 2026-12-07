@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-The tuple d is finite, so Proposition 6.13 at the limit of cofinality ω makes the actual type tp(d/V_ω; U) free from some Vₙ. Hence d and aₙ have product over Vₙ. The base-change rule of Proposition 6.12, together with the freeness of aₙ over Vₙ from X, gives that aₙ and d have product over X. Domination of U over X + d now makes tp(aₙ/U) free from X. This is impossible by Claim 11.11: the free lift of its fresh singleton marginal must be fresh over U, whereas aₙ ∈ P(Uₛ). Therefore every complementary piece of U is finite.
+- result: Claim 11.12 (Bounded rank cost and chosen coordinates)
+- source: AEC/Section11/text.md:214
+- step: The tuple d is finite, so Proposition 6.13 at the limit of cofinality ω makes the actual type $ tp(d/V_{ω}; $ U) free from some $ V_{n}. $
+- excerpt: The tuple d is finite, so Proposition 6.13 at the limit of cofinality ω makes the actual type $ tp(d/V_{ω}; $ U) free from some $ V_{n}. $ Hence d and $ a_{n} $ have product over $ V_{n}. $
 -/
 
 @[expose] public section

@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-Suppose X → Y and X → Z are arrows in G_L. Choose pieces of X, extend them to pieces of Y and Z, and prescribe a bijection Cₛʸ ≃ Cₛᶻ for every active label s. Then there is a system isomorphism Y ≃_X Z realizing every prescribed bijection.
+- result: Theorem 11.9 (Classification with prescribed basis maps)
+- source: AEC/Section11/text.md:154
+- step: Suppose X → Y and X → Z are arrows in $ G_{L}. $
+- excerpt: Suppose X → Y and X → Z are arrows in $ G_{L}. $ Choose pieces of X, extend them to pieces of Y and Z, and prescribe a bijection $ C_{s^{Y}} ≃ C_{s^{Z}} $ for every active label s. Then there is a system isomorphism $ Y ≃_{X} Z $ realizing every prescribed bijection. The complementary cardinalities may be less than µ, and zero is allowed.
 -/
 
 @[expose] public section

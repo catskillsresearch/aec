@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-Let L be admissible and let µ be sufficiently large for the pointed pregeometry and the no-proper-pair conclusion. The order template E gives a presentation in G_L. The initial order was chosen to contain the supports of the fixed enumeration of M₀. Its unchanged term pattern carries the same pointed model in every vertex.
+- result: Proposition 11.6 (Tiled presentations)
+- source: AEC/Section11/text.md:76
+- step: Let L be admissible and let µ be sufficiently large for the pointed pregeometry and the no-proper-pair conclusion.
+- excerpt: Let L be admissible and let µ be sufficiently large for the pointed pregeometry and the no-proper-pair conclusion. The order template E gives a presentation in $ G_{L} $ as follows. Choose a fixed initial order carrying the whole enumeration of $ M_{0}. $ For each active label t, choose a tile $ T_{t}, $ preceded by a buffer $ B_{t}, $ and concatenate these finitely many pairs after the initial order, in any fixed order.
 -/
 
 @[expose] public section

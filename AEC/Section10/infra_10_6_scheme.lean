@@ -3,7 +3,10 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-At all sufficiently closed levels µ above the bounds for |m̄₀| = λ₀, models with a distinguished strong copy of M₀ whose enumeration has diagram Δ form a categorical working scheme. Arrows preserve the indicated copy pointwise.
+- result: Proposition 10.6 (Pointed working levels)
+- source: AEC/Section10/text.md:82
+- step: At all sufficiently closed levels µ above the bounds for $ |m̄_{0} | = λ_{0}, $ models with a distinguished strong copy of $ M_{0} $ whose enumeration has diagram ∆ form a categorical working scheme.
+- excerpt: At all sufficiently closed levels µ above the bounds for $ |m̄_{0} | = λ_{0}, $ models with a distinguished strong copy of $ M_{0} $ whose enumeration has diagram ∆ form a categorical working scheme. Arrows preserve the indicated copy pointwise. For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift.
 -/
 
 @[expose] public section

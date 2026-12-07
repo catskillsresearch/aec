@@ -4,11 +4,10 @@ public import AEC.Section7.AllDominated
 public import AEC.Section7.GeneralVocabulary
 
 /-!
-An arrow that carries a tuple, with the two inclusions commuting, sends the tuple to a
-tied-free extension. A good approximation row has the same diagram as the type-joint, and
-the sequence-move carries that row to the target parameters. Pushing the row along the
-target inclusion produces the image of the row, not the image of the tuple: the two heads
-are not the same list, and a joint diagram does not allow one head to replace the other.
+- result: Lemma 8.2 (The pair isomorphism test)
+- source: AEC/Section8/text.md:30
+- step: The prescribed type of the mark in the second base is the free extension of its type in the first base.
+- excerpt: Suppose first that a pair maps to another pair at the same level. The prescribed type of the mark in the second base is the free extension of its type in the first base. For each bounded t in the first upper object, Lemma 7.2 therefore says that its joint type with the mark in the second base is the free extension of its old joint type. Choose bounded approximation lists in the old base computing this joint type and its mark marginal at the needed testing arities, and include the base entries of t.
 -/
 
 @[expose] public section

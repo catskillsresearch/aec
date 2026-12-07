@@ -3,7 +3,10 @@ module
 public import AEC.Section8.ResultsSupport
 
 /-!
-At further sufficiently closed levels, Cᵇ has unions of increasing chains of total size equal to the level. The union is a marked pair. The common-upper-bound clause holds as well, including into an eligible larger level.
+- result: Lemma 8.5 (Chain closure)
+- source: AEC/Section8/text.md:126
+- step: At further sufficiently closed levels, $ C^{b} $ has unions of increasing chains of total size equal to the level.
+- excerpt: At further sufficiently closed levels, $ C^{b} $ has unions of increasing chains of total size equal to the level. The union is a marked pair. The common-upper-bound clause holds as well, including into an eligible larger level.
 -/
 
 @[expose] public section

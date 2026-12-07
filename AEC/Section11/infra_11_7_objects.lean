@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity. By the assumed categoricity, every object at an input level is isomorphic to its presentation.
+- result: Proposition 11.7 (Conditional working package)
+- source: AEC/Section11/text.md:114
+- step: Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity.
+- excerpt: Proof. The structural conditions are Lemma 11.5. Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity. By the assumed categoricity, every object at an input level is isomorphic to its presentation.
 -/
 
 @[expose] public section

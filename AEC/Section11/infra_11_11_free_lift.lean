@@ -3,7 +3,10 @@ module
 public import AEC.Section11.Claim1111
 
 /-!
-Let a realize the free lift in an extension Y of V. If a is not fresh, finite character gives a finite tuple c ⊆ P(Vₛ) with a ∈ cl(c ∪ Dₛ(Y)). This contradiction proves that the free lift is fresh.
+- result: Claim 11.11 (Free lifts preserve freshness)
+- source: AEC/Section11/text.md:188
+- step: Let a realize the free lift in an extension Y of V.
+- excerpt: Proof. Let a realize the free lift in an extension Y of V. If a is not fresh, finite character gives a finite tuple $ c ⊆ P (V_{s}) $ with a ∈ cl $ c ∪ D_{s} $ (Y).
 -/
 
 @[expose] public section

@@ -3,8 +3,10 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-A later entry of a list of length at least two lies outside a strong extension of a model that
-already contains the pointed base and the earlier entries.
+- result: Proposition 10.7 (Change of base for the geometry)
+- source: AEC/Section10/text.md:92
+- step: Each realization is outside that model by Lemma 10.1.
+- excerpt: Proof. A product can be witnessed by successive free realizations in models containing all preceding entries. Each realization is outside that model by Lemma 10.1. Its point set is relatively closed, so the realization is outside the geometric span of P (B) and the earlier entries. This proves one implication.
 -/
 
 @[expose] public section

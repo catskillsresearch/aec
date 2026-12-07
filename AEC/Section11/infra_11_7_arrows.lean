@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-On an unbounded further class of sufficiently closed levels, G_L satisfies the full working package of Definition 5.2, with its actual system isomorphisms and its arrows from Definition 11.1. The resulting diagrams, saturation, and calculus include mixed arrows between eligible levels.
+- result: Proposition 11.7 (Conditional working package)
+- source: AEC/Section11/text.md:110
+- step: On an unbounded further class of sufficiently closed levels, it satisfies the full working package of Definition 5.2, with its actual system isomorphisms and its arrows from Definition 11.1.
+- excerpt: On an unbounded further class of sufficiently closed levels, it satisfies the full working package of Definition 5.2, with its actual system isomorphisms and its arrows from Definition 11.1. The resulting diagrams, saturation, and calculus include mixed arrows between eligible levels, and the output class retains the eligible-subclass hypothesis.
 -/
 
 @[expose] public section

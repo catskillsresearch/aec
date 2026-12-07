@@ -3,7 +3,10 @@ module
 public import AEC.Section8.Lemma82StepsSupport
 
 /-!
-Existence is Theorem 7.9 applied to the finite prescription. At sufficiently closed eligible levels, every finite-tuple type p = tp(b/X) has an all-dominated realization: there is Y ≥ X all-dominated over X + b realizing p.
+- result: Lemma 8.2 (The pair isomorphism test)
+- source: AEC/Section8/text.md:28
+- step: Existence is Theorem 7.9 applied to the finite prescription.
+- excerpt: Proof. Existence is Theorem 7.9 applied to the finite prescription. The pointed existence and uniqueness assertions follow from Proposition 7.5: its back-and-forth form retains prescribed bounded tuples with the same type together with the mark. Necessity of the displayed type condition follows from invariance.
 -/
 
 @[expose] public section

@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U.
+- result: Claim 11.12 (Bounded rank cost and chosen coordinates)
+- source: AEC/Section11/text.md:208
+- step: For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5.
+- excerpt: Proof. For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U. Suppose one complementary piece of U is infinite. Choose a sequence $ (a_{i}: i < $ ω) from that piece. It is jointly fresh and hence product-independent over X.
 -/
 
 @[expose] public section

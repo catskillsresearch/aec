@@ -3,8 +3,10 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-An independent extension of `xs` has an avoiding model that contains `xs` together with a
-finite set of points forced by `xs`, and still omits `x`.
+- result: Theorem 10.5 (The geometry of the minimal type)
+- source: AEC/Section10/text.md:56
+- step: If x independently extends S, the avoiding dominated model from Lemma 10.4 can be adjoined while retaining F, x.
+- excerpt: Proof. Choose a maximal independent subset S of a finite F. Every y ∈ F \S fails to independently extend S, so Lemma 10.4 says that every model containing S in the actual configuration must contain all of F. A point that fails to independently extend S is therefore forced by F. If x independently extends S, the avoiding dominated model from Lemma 10.4 can be adjoined while retaining F, x. It contains F by the preceding observation and omits x. Thus F does not force x. This proves the first assertion and its independence of the choice of S.
 -/
 
 @[expose] public section

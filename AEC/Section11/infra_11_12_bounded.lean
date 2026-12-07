@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-For a bounded list of cardinality τ, include its entries successively by this finite construction, with the preceding subextension as base, and take unions at limit stages. There are finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ coordinates in total.
+- result: Claim 11.12 (Bounded rank cost and chosen coordinates)
+- source: AEC/Section11/text.md:218
+- step: For a bounded list of cardinality τ, include its entries successively by this finite construction, with the preceding subextension as base, and take unions at limit stages.
+- excerpt: For a bounded list of cardinality τ, include its entries successively by this finite construction, with the preceding subextension as base, and take unions at limit stages. There are finitely many labels. At most τ finite increments therefore add at most κ = max(τ, $ ℵ_{0}) < $ µ coordinates in total. All objects continue to have size µ, and their unions have total size µ.
 -/
 
 @[expose] public section

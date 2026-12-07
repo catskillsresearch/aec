@@ -3,7 +3,10 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-For a pointed model B at such a level, p₀ has a unique nonalgebraic extension pᴮ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.
+- result: Proposition 10.6 (Pointed working levels)
+- source: AEC/Section10/text.md:82
+- step: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift.
+- excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.
 -/
 
 @[expose] public section

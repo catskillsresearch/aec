@@ -3,8 +3,10 @@ module
 public import AEC.Section8.infra_82_base_homogeneity
 
 /-!
-The two image lists lie in one pair orbit once their type-joints on the pushed isolating list
-have the same diagram.
+- result: Lemma 8.2 (The pair isomorphism test)
+- source: AEC/Section8/text.md:30
+- step: The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.
+- excerpt: The approximation calculation and the testing bound show that it transports the whole joint type. The first part of the Lemma gives an isomorphism of the pairs taking the old tuple to its image.
 -/
 
 @[expose] public section

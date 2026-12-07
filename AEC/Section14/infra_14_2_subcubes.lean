@@ -3,7 +3,10 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices. Begin with the requested sets, the fixed point, and any specified old subsystems. At each finite stage choose, by the Löwenheim–Skolem axiom, strong submodels of the ambient vertices containing all requests so far.
+- result: Lemma 14.2 (Choosing subcubes with prescribed supports)
+- source: AEC/Section14/text.md:40
+- step: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices.
+- excerpt: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices. Begin with the requested sets, the fixed point, and any specified old subsystems. At every growing active label s ∈ Q, also request χ basis coordinates. In the extension version choose these outside the old selected piece.
 -/
 
 @[expose] public section

@@ -3,7 +3,10 @@ module
 public import AEC.Section12.ResultsSupport
 
 /-!
-Fix the finite-support order template E and its natural stabilized K-diagrams. Two placements that agree on queries up to the testing bound agree on every bounded query.
+- result: Lemma 12.5 (Testing on rationally tiled parameter orders)
+- source: AEC/Section12/text.md:74
+- step: Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most $ g_{A} $ (σ, τ), with c retained as fixed data.
+- excerpt: Let c be a fixed tuple in E(J) of length at most τ, with fixed term representations. Two placements of tuples of length at most σ in arbitrary order enlargements of J have the same comparison over B together with the fixed tuple c if they agree on every parameter query from B of size at most $ g_{A} $ (σ, τ), with c retained as fixed data. Here σ and τ may be increased to infinite cardinals. The bound is independent of the horizontal order lengths and of µ, and is uniform over a fixed set of descriptors of bounded hereditary size.
 -/
 
 @[expose] public section

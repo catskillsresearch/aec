@@ -3,7 +3,10 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-Build a tree of extensions of X at level µ. At a node V, the arrow from X preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f. Transport the two witness extensions along this isomorphism to form the children of V. At limit nodes take unions along the branch. Thus the 2^ε images of f lie in different orbits over the fixed set of at most χ reserved coordinates.
+- result: Claim 11.10 (Uniqueness of finite fresh types)
+- source: AEC/Section11/text.md:174
+- step: Build a tree of extensions of X at level µ.
+- excerpt: Build a tree of extensions of X at level µ. At a node V, the arrow from X preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V fixing f. Transport the two witness extensions along this isomorphism to form the children of V. Their marked tuples are fresh over V, and their diagrams with f have the two specified different values.
 -/
 
 @[expose] public section

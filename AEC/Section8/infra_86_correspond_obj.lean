@@ -3,7 +3,10 @@ module
 public import AEC.Section8.infra_86_scheme
 
 /-!
-Every object of the doubled scheme is a marked pair, with matching carriers on each component.
+- result: Definition 8.1 (A stationary prescription and its marked pairs)
+- source: AEC/Section8/text.md:8-12
+- step: An object of $ C^{b} $ at level µ is a triple
+- excerpt: An object of $ C^{b} $ at level µ is a triple (X, Y, b), X ≤ Y, where X, Y are objects of C at level µ, b ∈ Y realizes $ p_{X}, $ and Y is all-dominated over X + b.
 -/
 
 @[expose] public section

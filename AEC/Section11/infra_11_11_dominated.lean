@@ -3,7 +3,10 @@ module
 public import AEC.Section11.Claim1111
 
 /-!
-A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13. That theorem gives its unique whole type and its witnessing free chains; its all-dominated-hull conclusion gives existence over the list.
+- result: Claim 11.11 (Free lifts preserve freshness)
+- source: AEC/Section11/text.md:200
+- step: A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13.
+- excerpt: A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13. That theorem gives its unique whole type and its witnessing free chains; its all-dominated-hull conclusion gives existence over the list.
 -/
 
 @[expose] public section

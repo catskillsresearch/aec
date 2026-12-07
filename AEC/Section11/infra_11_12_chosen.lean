@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-If specified pieces of Y extend those of X, the subextension containing a bounded d can be chosen with all its complementary pieces subsets of the specified complementary pieces of Y, still of bounded total size.
+- result: Claim 11.12 (Bounded rank cost and chosen coordinates)
+- source: AEC/Section11/text.md:206
+- step: If specified pieces of Y extend those of X, the subextension containing a bounded d can be chosen with all its complementary pieces subsets of the specified complementary pieces of Y, still of bounded total size.
+- excerpt: If specified pieces of Y extend those of X, the subextension containing a bounded d can be chosen with all its complementary pieces subsets of the specified complementary pieces of Y, still of bounded total size.
 -/
 
 @[expose] public section

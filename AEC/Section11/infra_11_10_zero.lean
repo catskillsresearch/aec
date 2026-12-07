@@ -3,7 +3,10 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-At zero axes this is the base-change calculation of Proposition 10.7. Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.
+- result: Claim 11.10 (Uniqueness of finite fresh types)
+- source: AEC/Section11/text.md:166
+- step: At zero axes this is the base-change calculation of Proposition 10.7.
+- excerpt: Proof. At zero axes this is the base-change calculation of Proposition 10.7. Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point. All objects at the level have full P-rank by Corollary 10.10.
 -/
 
 @[expose] public section

@@ -3,7 +3,10 @@ module
 public import AEC.Section11.Claim1111
 
 /-!
-A nonempty jointly fresh tuple is the product of its fresh singletons.
+- result: Claim 11.11 (Free lifts preserve freshness)
+- source: AEC/Section11/text.md:200
+- step: Claim 11.10 then says that every jointly fresh finite tuple has this product type.
+- excerpt: Realize a finite product successively by free lifts along a chain of extensions. The assertion just proved puts each new coordinate in a complementary piece over the preceding system. Extending pieces along the chain makes the whole tuple jointly fresh over X. Claim 11.10 then says that every jointly fresh finite tuple has this product type.
 -/
 
 @[expose] public section

@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-The list b is product-independent by Claim 11.11. Take an all-dominated object over X + b and embed it into U over these data. Its image V contains in each vertex the old P-set and all the complementary coordinates with labels below that vertex. Relative closedness and the span identity imply P(Vₜ) = P(Uₜ) for every t. The no-proper-pair conclusion then gives Vₜ = Uₜ for every vertex. Thus V = U, proving the domination assertion.
+- result: Claim 11.13 (Primeness over bounded complementary pieces)
+- source: AEC/Section11/text.md:226
+- step: The list b is product-independent by Claim 11.11.
+- excerpt: Proof. The list b is product-independent by Claim 11.11. Take an all-dominated object over X + b and embed it into U over these data. Its image V contains in each vertex the old P-set and all the complementary coordinates with labels below that vertex. Relative closedness and the span identity imply $ P (V_{t}) = P (U_{t}) $ for every t. The no-proper-pair conclusion then gives $ V_{t} = U_{t} $ for every vertex. Thus V = U, proving the domination assertion.
 -/
 
 @[expose] public section

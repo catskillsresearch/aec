@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-If X, Y ∈ G_L, an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y.
+- result: Theorem 11.9 (Classification with prescribed basis maps)
+- source: AEC/Section11/text.md:152
+- step: If X, $ Y ∈ G_{L}, $ an isomorphism $ e_{∅}: X_{∅} ≃ Y_{∅} $ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y.
+- excerpt: If X, $ Y ∈ G_{L}, $ an isomorphism $ e_{∅}: X_{∅} ≃ Y_{∅} $ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular $ G_{L} $ is categorical at these levels.
 -/
 
 @[expose] public section

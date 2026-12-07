@@ -3,7 +3,10 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-Suppose that the free lift were realized by c ∈ B. To evaluate that test, the free-extension construction moves c into A, over enough of the chosen approximations for p. Its value is then the value of equality with an element of A. Every such equality has value false for p, whereas equality with its alleged realization c has value true.
+- result: Lemma 10.1 (Preservation of nonalgebraicity)
+- source: AEC/Section10/text.md:8
+- step: Suppose that the free lift were realized by c ∈ B.
+- excerpt: Proof. Suppose that the free lift were realized by c ∈ B. Include equality with c among its tests. To evaluate that test, the free-extension construction moves c into A, over enough of the chosen approximations for p. Its value is then the value of equality with an element of A. Every such equality has value false for p, whereas equality with its alleged realization c has value true. This contradicts the evaluation rule in Theorem 6.10. The mixed-level construction uses the same rule with the bounds taken below the input level.
 -/
 
 @[expose] public section

@@ -3,7 +3,10 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-Fix n < ω. At further sufficiently closed levels, let J ∈ Cₙ, let z be a bounded tuple of J, and let σ be a bounded infinite test arity. There is a bounded list a in ∂J such that every boundary automorphism α fixing a pointwise fixes the diagram of z on tests of arity at most σ.
+- result: Proposition 9.1 (Type correspondence under projection)
+- source: AEC/Section9/text.md:22
+- step: To verify this explicitly, fix a sufficiently large bounded cardinal $ χ = χ^{|v|+ℵ_{0}}, $ larger than the label and testing bounds.
+- excerpt: To verify this explicitly, fix a sufficiently large bounded cardinal $ χ = χ^{|v|+ℵ_{0}}, $ larger than the label and testing bounds. A profile records the labels of v, its ordered supports, and their comparisons with the chosen representations of the projected parameters under consideration. There are at most χ profiles over at most χ parameters.
 -/
 
 @[expose] public section

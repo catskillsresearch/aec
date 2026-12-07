@@ -3,7 +3,10 @@ module
 public import AEC.Section11.Claim1110
 
 /-!
-At a positive number of axes suppose two finite jointly fresh tuples b⁰, b¹ have different types over X. Bounded testing gives a bounded tuple f from X such that D(f, b⁰) ≠ D(f, b¹).
+- result: Claim 11.10 (Uniqueness of finite fresh types)
+- source: AEC/Section11/text.md:168-170
+- step: At a positive number of axes suppose two finite jointly fresh tuples $ b^{0}, b^{1} $ have different types over X.
+- excerpt: At a positive number of axes suppose two finite jointly fresh tuples $ b^{0}, b^{1} $ have different types over X. Bounded testing gives a bounded tuple f from X such that D(f, $ b^{0}) $ ̸= D(f, $ b^{1}). $
 -/
 
 @[expose] public section

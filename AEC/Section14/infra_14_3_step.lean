@@ -3,7 +3,10 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-Suppose κ > γ and the assertion is known at every smaller maximum. Lemma 14.2 builds a chain of subcubes; at a successor an extra axis turns the previous isomorphism into a boundary prescription of smaller maximum, and at a limit the chain unions.
+- result: Theorem 14.3 (Exact lifting at every larger cardinal)
+- source: AEC/Section14/text.md:65
+- step: Suppose κ > γ and the assertion is known at every smaller maximum.
+- excerpt: Proof. We induct on the cardinal $ κ = max_{s∈L} κ_{s}, $ proving the assertion simultaneously for all finite shapes and all assignments with that maximum. For κ = γ all pieces have size γ, so Theorem 12.2 applies at the chosen common level. Suppose κ > γ and the assertion is known at every smaller maximum.
 -/
 
 @[expose] public section

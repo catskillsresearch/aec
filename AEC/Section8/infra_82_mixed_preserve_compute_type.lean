@@ -3,8 +3,10 @@ module
 public import AEC.Section8.Lemma82StepsSupport
 
 /-!
-The two image lists, with their marks, have one Galois type over the large bases.
-The base-point clause is derived from this identification.
+- result: Lemma 8.2 (The pair isomorphism test)
+- source: AEC/Section8/text.md:32
+- step: Those lists compute the transported types, and the pair isomorphism test applies at the large level.
+- excerpt: Matched small approximation lists can be matched in the two large bases by underlying homogeneity. Those lists compute the transported types, and the pair isomorphism test applies at the large level.
 -/
 
 @[expose] public section

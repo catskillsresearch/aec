@@ -3,7 +3,10 @@ module
 public import AEC.Section8.infra_86_scheme
 
 /-!
-A permitted arrow of the doubled scheme is a marked arrow between the corresponding marked pairs.
+- result: Definition 8.1 (A stationary prescription and its marked pairs)
+- source: AEC/Section8/text.md:12
+- step: An arrow is a commuting pair of componentwise strong embeddings taking the mark to the mark.
+- excerpt: The inclusions and the mark are part of the structure. An arrow is a commuting pair of componentwise strong embeddings taking the mark to the mark. The notation X ≤ Y records an actual inclusion; arbitrary arrows are put into this form by replacing the codomain with an isomorphic copy.
 -/
 
 @[expose] public section

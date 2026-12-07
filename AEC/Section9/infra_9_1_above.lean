@@ -3,7 +3,10 @@ module
 public import AEC.Section9.ResultsSupport
 
 /-!
-Let P: C → D forget some components of systems. For bounded tuples in the retained sorts, equality of their C-diagrams is equivalent to equality of their D-diagrams after projection. Consequently projection is a bijection on bounded types in the retained sorts, and it preserves free lifts and witnessed free products.
+- result: Proposition 9.1 (Type correspondence under projection)
+- source: AEC/Section9/text.md:14-18
+- step: At sufficiently closed levels, restriction induces a bijection on types of bounded tuples in any fixed list of retained sorts, given by
+- excerpt: At sufficiently closed levels, restriction induces a bijection on types of bounded tuples in any fixed list of retained sorts, given by $ tp_{C} $ (v/X) $\mapsto$$ tp_{D} $ (v/P X). The parameters on the left are all of X, including its forgotten components. The bijection commutes with restriction and isomorphisms, and with free lifting along arrows, including mixed arrows when the tuple arities and the required testing bounds lie below the smaller level. It also takes witnessed free products to their projected witnessed free products.
 -/
 
 @[expose] public section

@@ -3,7 +3,10 @@ module
 public import AEC.Section14.ResultsSupport
 
 /-!
-For each proper active s, the isomorphism hₛ takes its lower span onto the corresponding lower span on the plus side, since it agrees with the prescribed maps on every lower vertex. Thus hₛ[Hₛ⁻] is a relative basis at s. By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top. Their cardinalities have the required values because relative rank is invariant under isomorphism.
+- result: Lemma 14.2 (Choosing subcubes with prescribed supports)
+- source: AEC/Section14/text.md:38
+- step: For each proper active s, the isomorphism $ h_{s} $ takes its lower span onto the corresponding lower span on the plus side, since it agrees with the prescribed maps on every lower vertex.
+- excerpt: Proof. Choose the pieces on the minus side. For each proper active s, the isomorphism $ h_{s} $ takes its lower span onto the corresponding lower span on the plus side, since it agrees with the prescribed maps on every lower vertex. Thus $ h_{s} [H_{s^{−}}] $ is a relative basis at s. By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top. Their cardinalities have the required values because relative rank is invariant under isomorphism. This gives the claimed partitions.
 -/
 
 @[expose] public section

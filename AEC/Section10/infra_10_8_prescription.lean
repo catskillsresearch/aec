@@ -3,7 +3,10 @@ module
 public import AEC.Section10.ResultsSupport
 
 /-!
-If A is a sufficiently closed pointed model and r is a nonalgebraic singleton type over A, a list c ⊆ A of length at most β can be named so that the prescription computed by majority from c is r, and this prescription is free along name-preserving arrows and recurs at large levels.
+- result: Lemma 10.8 (Anchoring a singleton type)
+- source: AEC/Section10/text.md:110
+- step: If A is a sufficiently closed pointed model and r is a nonalgebraic singleton type over A, a list c ⊆ A of length at most β can be named so that:
+- excerpt: If A is a sufficiently closed pointed model and r is a nonalgebraic singleton type over A, a list c ⊆ A of length at most β can be named so that:
 -/
 
 @[expose] public section

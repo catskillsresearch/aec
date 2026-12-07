@@ -3,7 +3,10 @@ module
 public import AEC.Section11.ResultsSupport
 
 /-!
-A prescribed matching of b into another extension gives the same whole type over X, by Claim 11.11. Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.
+- result: Claim 11.13 (Primeness over bounded complementary pieces)
+- source: AEC/Section11/text.md:228
+- step: A prescribed matching of b into another extension gives the same whole type over X, by Claim 11.11.
+- excerpt: A prescribed matching of b into another extension gives the same whole type over X, by Claim 11.11. Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.
 -/
 
 @[expose] public section
