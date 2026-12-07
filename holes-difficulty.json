@@ -5881,12 +5881,36 @@
  },
  "infra_10_5_maps": {
   "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two λ₀-hulls.",
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_5_pres": {
+  "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Strong maps over M₀ preserve and reflect finite closure, and P(A) is relatively closed via a λ₀ section.",
+  "reason": "A strong map over M₀ preserves and reflects finite closure.",
+  "score": 58,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_5_rel_closed": {
+  "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 1
+  },
+  "reason": "A point in the closure of the image of P(A) already lies in that image, by forcing inside a λ₀-hull.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"

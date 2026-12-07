@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_5_pres
+public import AEC.Section10.infra_10_5_rel_closed
 
 /-!
 Strong maps over M₀ preserve and reflect finite closure, and P(A) is relatively closed in P(M).
@@ -20,7 +21,8 @@ open FirstOrder Cardinal
 theorem infra_10_5_maps (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     let P := {x | InPointSet D M incl x}
     let cl := pointClosure D M incl
     (∀ (M' : Model K.τ) (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
@@ -32,7 +34,12 @@ theorem infra_10_5_maps (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         (g : Language.Embedding K.τ A.carrier M.carrier),
         K.Mem A → K.Strong fA → K.Strong g → g.comp fA = incl → D.lam0 ≤ Model.card A →
         ∀ x, x ∈ cl (g '' {a | InPointSet D A fA a}) → ∃ a, InPointSet D A fA a ∧ g a = x) := by
-  sorry
+  intro P cl
+  refine ⟨?_, ?_⟩
+  · simpa [P, cl] using infra_10_5_pres K D hD M incl hM hstrong hcard
+  · intro A fA g hA hfA hg hcomp hAcard x hx
+    exact infra_10_5_rel_closed K D hD M incl hM hstrong hcard hls0 A fA g hA hfA hg hcomp
+      hAcard (by simpa [cl] using hx)
 
 end
 end AEC

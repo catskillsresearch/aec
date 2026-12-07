@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07T02:26:13Z",
+ "updated": "2026-12-07T02:38:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 63,
  "doneCount": 1195,
  "counts": {
   "open": 63,
   "blocked": 0,
-  "provisional": 145,
+  "provisional": 147,
   "done": 1195,
   "idk": 0
  },
@@ -20,7 +20,7 @@
  "subgoalCounts": {
   "open": 63,
   "blocked": 0,
-  "provisional": 108,
+  "provisional": 110,
   "done": 1043,
   "idk": 0
  },
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_indep_subset",
+   "id": "infra_10_5_maps",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
+  },
+  {
+   "id": "infra_10_5_rel_closed",
+   "from": "open",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -5913,20 +5918,26 @@
    "label": "10.5 preservation and relative closure",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_maps.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Strong maps over M₀ preserve and reflect finite closure; P(A) is relatively closed.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two λ₀-hulls.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 preservation and relative closure",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_pres",
+    "infra_10_5_rel_closed"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_pres",
+    "infra_10_5_rel_closed"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -6205,6 +6216,78 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_10_5_pres",
+   "label": "10.5 strong maps preserve and reflect closure",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_pres.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A strong map over M₀ preserves and reflects finite closure.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.5 strong maps preserve and reflect closure",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "A strong map over M₀ preserves and reflects finite closure.",
+    "score": 58,
+    "tier": "T3",
+    "tierName": "medium"
+   }
+  },
+  {
+   "id": "infra_10_5_rel_closed",
+   "label": "10.5 relative closedness of the point set",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_5_rel_closed.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A point in the closure of the image of P(A) already lies in that image, by forcing inside a λ₀-hull.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 0,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.5 relative closedness of the point set",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [
+    "infra_10_5_forces"
+   ],
+   "blockers": [
+    "infra_10_5_forces"
+   ]
   },
   {
    "id": "infra_10_5_remaining",
@@ -53046,6 +53129,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_pres",
+   "to": "infra_10_5_maps",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_rel_closed",
+   "to": "infra_10_5_maps",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_forces",
+   "to": "infra_10_5_rel_closed",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -53184,8 +53282,8 @@
  "frontier": [
   "infra_10_1_moved_realization",
   "infra_10_2_type",
-  "infra_10_5_maps",
   "infra_10_5_omit_union",
+  "infra_10_5_pres",
   "infra_10_6_pB",
   "infra_10_6_scheme",
   "infra_10_7_from_product",

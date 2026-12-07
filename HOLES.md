@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-07T02:26:13Z\
-**`sorry` tokens in `AEC/`:** 63 · 63 open · 0 blocked · 0 idk · 1195 done + 145 provisional · 1403 nodes.
+**Updated:** 2026-12-07T02:38:42Z\
+**`sorry` tokens in `AEC/`:** 63 · 63 open · 0 blocked · 0 idk · 1195 done + 147 provisional · 1405 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_5_indep_subset` | open | done |
+| `infra_10_5_maps` | open | provisional |
+| `infra_10_5_rel_closed` | open | provisional |
 
 ## Open now
 
@@ -26,8 +27,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
-| `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `AEC/Section10/infra_10_5_maps.lean` |  |
 | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `AEC/Section10/infra_10_5_omit_union.lean` |  |
+| `infra_10_5_pres` | infra | 10.5 strong maps preserve and reflect closure | `AEC/Section10/infra_10_5_pres.lean` |  |
 | `infra_10_6_pB` | infra | 10.6 free lift p^B | `AEC/Section10/infra_10_6_pB.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_from_product` | infra | 10.7 product yields independence | `AEC/Section10/infra_10_7_from_product.lean` |  |
@@ -1531,13 +1532,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_indep_subset` | infra | 10.5 subsets of independent sets are independent |  |
 | done | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
-| open | `infra_10_5_maps` | infra | 10.5 preservation and relative closure |  |
+| provisional | `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `infra_10_5_pres`, `infra_10_5_rel_closed` |
 | provisional | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced | `infra_10_5_forced_retained` |
 | open | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points |  |
 | provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch`, `infra_10_5_pregeom_idem` |
 | provisional | `infra_10_5_pregeom_exch` | infra | 10.5 exchange | `infra_10_5_exch_finite` |
 | done | `infra_10_5_pregeom_ext` | infra | 10.5 extensivity |  |
 | provisional | `infra_10_5_pregeom_idem` | infra | 10.5 idempotence | `infra_10_5_omit_union` |
+| open | `infra_10_5_pres` | infra | 10.5 strong maps preserve and reflect closure |  |
+| provisional | `infra_10_5_rel_closed` | infra | 10.5 relative closedness of the point set | `infra_10_5_forces` |
 | provisional | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `infra_10_5_forces`, `infra_10_5_maps`, `infra_10_5_pregeom` |
 | done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `infra_10_6_remaining`, `theorem_10_5` |
