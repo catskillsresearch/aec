@@ -770,7 +770,6 @@
   ],
   "infra_10_7_st_copies": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5811,6 +5810,11 @@
   "infra_79s_m76_free_lift": [
    "propext",
    "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_copies_step": [
+   "propext",
    "Classical.choice",
    "Quot.sound"
   ]

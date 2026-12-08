@@ -28,6 +28,14 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+private theorem exists_list_map_eq {α β : Type u} (f : α → β) :
+    ∀ xs : List β, (∀ a ∈ xs, ∃ b, f b = a) → ∃ l : List α, l.map f = xs
+  | [], _ => ⟨[], rfl⟩
+  | a :: as, h => by
+    obtain ⟨b, hb⟩ := h a (List.mem_cons_self ..)
+    obtain ⟨l, hl⟩ := exists_list_map_eq f as (fun c hc => h c (List.mem_cons_of_mem a hc))
+    exact ⟨b :: l, by simp [hb, hl]⟩
+
 /-- One successor choice by saturation (aec.tex 4080): inside `M` (of size `μ`, a level of the
 single-model scheme) a copy `y` of the list `xs` of `N` over a parameter set `Par` of size `< μ`,
 witnessed by a strong `k : M → N` agreeing with `g` on `Par` and carrying `y` onto `xs`. -/
@@ -38,7 +46,38 @@ theorem infra_10_7_st_copies_step (K : AbstractElementaryClass.{u}) [Categorical
     (xs : List N.carrier) (Par : Set M.carrier) (hPar : #Par < μ) :
     ∃ (y : List M.carrier) (k : Language.Embedding K.τ M.carrier N.carrier),
       K.Strong k ∧ (∀ p ∈ Par, k p = g p) ∧ y.map k = xs := by
-  sorry
+  classical
+  set P := singleModelData_of_categorical K
+  have hinf : ℵ₀ ≤ μ := P.aleph0_le hμ
+  let A : Set N.carrier := Set.range g ∪ {a | a ∈ xs}
+  have hA : #A ≤ μ := by
+    refine (Cardinal.mk_union_le _ _).trans ?_
+    have h1 : #(Set.range g) ≤ μ := Cardinal.mk_range_le.trans (by rw [← hcM]; rfl)
+    have h2 : #({a | a ∈ xs} : Set N.carrier) ≤ μ :=
+      ((Set.Finite.lt_aleph0 (xs.finite_toSet)).le).trans hinf
+    exact (add_le_add h1 h2).trans (by rw [Cardinal.add_eq_self hinf])
+  have hNc : μ ≤ Model.card N := by
+    rw [← hcM]; exact Cardinal.mk_le_of_injective g.injective
+  obtain ⟨N', f', hN', hf', hN'c, hcov⟩ :=
+    exists_strong_hull_exact_card K μ (P.ls_lt hμ).le hinf N hN hNc A hA
+  have himg : ∀ a, ∃ b, f' b = g a := fun a => hcov _ (Or.inl ⟨a, rfl⟩)
+  let g' := factorEmbedding g f' himg
+  have hg' : K.Strong g' := strongFactorEmbedding g f' hg hf' himg
+  have hg'c : ∀ a, f' (g' a) = g a := fun a => congrArg (fun e => e a) (factorEmbedding_comp g f' himg)
+  have hsd := P.sameD_of_strong hμ hμ hcM hN'c g' hg' (fun p : Par => p.1)
+    (fun p : Par => g' p.1) (fun _ => rfl) hPar hPar
+  obtain ⟨e, he⟩ := P.sameD_equiv hμ hcM hN'c hsd hPar
+  obtain ⟨xs', hxs'⟩ := exists_list_map_eq f' xs (fun a ha => hcov a (Or.inr ha))
+  refine ⟨xs'.map e.symm, f'.comp e.toEmbedding,
+    K.strong_trans _ _ (strong_of_equiv K e hM) hf', ?_, ?_⟩
+  · intro p hp
+    show f' (e p) = g p
+    rw [show e p = g' p from he ⟨p, hp⟩, hg'c]
+  · rw [List.map_map, ← hxs']
+    congr 1
+    funext b
+    show f' (e (e.symm b)) = f' b
+    rw [FirstOrder.Language.Equiv.apply_symm_apply]
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:15:14Z",
+ "updated": "2026-12-08T13:15:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 1294,
+ "sorryCount": 66,
+ "doneCount": 1296,
  "counts": {
-  "open": 66,
-  "blocked": 18,
+  "open": 65,
+  "blocked": 17,
   "provisional": 139,
-  "done": 1294,
+  "done": 1296,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
-  "blocked": 15,
+  "open": 63,
+  "blocked": 14,
   "provisional": 102,
-  "done": 1142,
+  "done": 1144,
   "idk": 0
  },
  "legend": {
@@ -45,14 +45,19 @@
  "statusChanges": [
   {
    "id": "infra_10_7_st_copies",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_7_st_copies_step",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 6,
    "T4": 41,
    "T5": 7
@@ -61,7 +66,7 @@
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 6,
+   "T4": 5,
    "T5": 2
   },
   "idk": {
@@ -7915,7 +7920,6 @@
    ],
    "blockers": [
     "infra_10_7_st_chain",
-    "infra_10_7_st_copies",
     "infra_10_7_st_local"
    ],
    "difficulty": {
@@ -8010,9 +8014,9 @@
    "label": "10.7 converse: θ copies of x inside B by saturation",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_copies.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_7_st_copies_step. aec.tex 4080: 'Inside B choose lists x_i, i < θ, so that every D^K(x_i, Z) equals D^K(x, Z) and all the x_i together are independent over M₀ ... Saturation realizes its joint diagram inside B.' Proved from infra_10_7_st_copies_step: copies x_i by well-founded recursion on θ.ord.ToType with parameters M₀ ∪ Z ∪ earlier copies (size ≤ λ₀ < µ, aec.tex 4080 'The total parameters at every choice are bounded at the level of B'); joint diagrams by JointAgree.of_strong along k; independence of any finite family by induction on its largest index: the hypothesis (x independent over P(B)) applied to the earlier copies, reflected along k (point_of_image), then permutation invariance of products (ProductAxioms.perm). Provisional on the step.",
+   "detail": "aec.tex 4080: 'Inside B choose lists x_i, i < θ, so that every D^K(x_i, Z) equals D^K(x, Z) and all the x_i together are independent over M₀ ... Saturation realizes its joint diagram inside B.' Proved from infra_10_7_st_copies_step: copies x_i by well-founded recursion on θ.ord.ToType with parameters M₀ ∪ Z ∪ earlier copies (size ≤ λ₀ < µ, aec.tex 4080 'The total parameters at every choice are bounded at the level of B'); joint diagrams by JointAgree.of_strong along k; independence of any finite family by induction on its largest index: the hypothesis (x independent over P(B)) applied to the earlier copies, reflected along k (point_of_image), then permutation invariance of products (ProductAxioms.perm). Provisional on the step.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
@@ -8026,16 +8030,13 @@
    "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "deps": [
     "infra_10_7_st_copies_step"
    ],
-   "blockers": [
-    "infra_10_7_st_copies_step"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8054,23 +8055,22 @@
    "label": "10.7: one successor choice by saturation (copy of x over bounded parameters inside B)",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_copies_step.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4080 'Saturation realizes its joint diagram inside B. Diagram equality is witnessed by an isomorphism ... The total parameters at every choice are bounded at the level of B': for Par ⊆ B with |Par| < µ = |B| (single-model level), a list y in B and strong k : B → N equal to g on Par with k[y] = xs. Via a µ-hull of g[B] ∪ xs in N and Prop 4.3 (sameD_of_strong, sameD_equiv).",
+   "detail": "aec.tex 4080 'Saturation realizes its joint diagram inside B. Diagram equality is witnessed by an isomorphism ... The total parameters at every choice are bounded at the level of B': for Par ⊆ B with |Par| < µ = |B| (single-model level), a list y in B and strong k : B → N equal to g on Par with k[y] = xs. Via a µ-hull of g[B] ∪ xs in N and Prop 4.3 (sameD_of_strong, sameD_equiv). DONE: a strong µ-hull N' of g[B] ∪ xs in N (exists_strong_hull_exact_card), g factored through it, Prop 4.3 at the level µ (sameD_of_strong then sameD_equiv) gives e : B ≅ N' over Par; y := e⁻¹ of the pulled-back list, k := hull ∘ e.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
    "holes": [],
-   "declKind": "theorem",
+   "declKind": null,
    "idk": false,
    "column": 4,
    "paperGoal": false,
    "paper": "10.7: one successor choice by saturation (copy of x over bounded parameters inside B)",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
