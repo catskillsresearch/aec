@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T19:53:54Z",
+ "updated": "2026-12-08T19:55:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
+ "sorryCount": 56,
  "doneCount": 1457,
  "counts": {
-  "open": 47,
-  "blocked": 45,
+  "open": 46,
+  "blocked": 46,
   "provisional": 120,
   "done": 1457,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 47,
-  "blocked": 39,
+  "open": 46,
+  "blocked": 40,
   "provisional": 87,
   "done": 1297,
   "idk": 0
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_finite_base_change",
+   "id": "infra_713s_lift_det",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_lift_proj",
-   "from": "blocked",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -23574,20 +23569,26 @@
    "label": "Thm 7.13 (scheme): the lift is determined by its finite projections",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift_det.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3075 'Applying witnessed uniqueness at the receiving base proves the first assertion'.",
+   "detail": "TRANSITIVE-BLOCKED on infra_713s_unique. aec.tex 3075 'Applying witnessed uniqueness at the receiving base proves the first assertion'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 7.13 (scheme): the lift is determined by its finite projections",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_713s_unique"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_713s_cf_project",
+    "infra_713s_lift_proj",
+    "infra_713s_unique"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -23661,7 +23662,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23701,7 +23702,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 4
   },
   {
    "id": "infra_713s_witness_unique",
@@ -23729,7 +23730,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 4
   },
   {
    "id": "infra_72_ext_align_mixed",
@@ -63798,6 +63799,21 @@
   {
    "from": "infra_610s_exist",
    "to": "infra_713s_finite_base_change",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_unique",
+   "to": "infra_713s_lift_det",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_lift_proj",
+   "to": "infra_713s_lift_det",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_cf_project",
+   "to": "infra_713s_lift_det",
    "kind": "hard"
   },
   {

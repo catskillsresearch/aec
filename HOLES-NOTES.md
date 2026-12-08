@@ -3756,3 +3756,11 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
   product of the lifted factors as `p_B` joined with a Theorem 6.10 lift of `q_B` over the host of `p_B`
   (`infra_610s_exist`), and `infra_612s_base_change` identifies it with the lift of `p ⊗ q`; induction on the
   number of factors with Theorem 6.10 lifts of the partial products.
+- `infra_713s_lift_det` proved (Dec 8) — label: interpretation (not a REPAIR OF ENGLISH PROOF, not a REPAIR OF STUB
+  DECOMPOSITION). 3075 "Applying witnessed uniqueness at the receiving base proves the first assertion." Port of
+  `infra_713_lift_det_permitted`: the coordinates of `q`, `q'` form lists over `B` indexed like `L`; the first is
+  product-independent by `infra_713s_lift_proj`, the second by `infra_713s_pi_core` (its finite projections have
+  the types of those of `q`, hence are tied free lifts, `infra_79s_tiedFreeMixed_right_congr`); Theorem 7.13(1a)
+  at `B` (`infra_713s_unique`, "witnessed uniqueness") gives the whole type. The proof has no sorry of its own; it
+  waits on `infra_713s_witness` / `infra_713s_witness_unique` through `infra_713s_unique` (board edge added).
+  Stale todo/infra_713s_lift.lean removed (both pieces of `infra_713s_lift` are filled).
