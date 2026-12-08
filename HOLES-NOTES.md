@@ -3272,3 +3272,4 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
 - `hls0 : ls K ≤ D.lam0` (already a hypothesis of `claim_11_10` and `infra_11_10_remaining`) is now a
   hypothesis of `infra_11_10_li_root`, `infra_11_10_tb_leaf_iso`, `infra_11_10_tree_leaves`,
   `infra_11_10_tree`.
+- New stub `infra_69s_exists_seq` (Lemma 6.9 for a working scheme, aec.tex 2701 "At sufficiently closed levels there are approximation sequences for p = tp(v/A) at size τ, of every prescribed bounded infinite length κ"): long sequences at any bounded size, type hosted at A's level (2802). Feeds `infra_610s_unique` and `infra_610s_tied_at`. Interpretation, not a repair.

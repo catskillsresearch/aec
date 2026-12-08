@@ -1,6 +1,9 @@
 module
 
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_69s_exists_seq
+public import AEC.Section7.infra_610s_move_mixed
+public import AEC.Section7.infra_72_differing_test
 
 /-!
 - result: Theorem 6.10 (stationary free extension), arbitrary working scheme, mixed levels

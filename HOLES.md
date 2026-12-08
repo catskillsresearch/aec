@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:43:15Z\
-**`sorry` tokens in `AEC/`:** 65 · 49 open · 55 blocked · 0 idk · 1393 done + 125 provisional · 1622 nodes.
+**Updated:** 2026-12-08T16:43:51Z\
+**`sorry` tokens in `AEC/`:** 66 · 48 open · 57 blocked · 0 idk · 1393 done + 125 provisional · 1623 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_5_coherence` | open | done |
+| `infra_610s_tied_at` | open | blocked |
+| `infra_610s_unique` | open | blocked |
 
 ## Open now
 
@@ -43,9 +44,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B | `AEC/Section7/infra_610s_tied_at.lean` |  |
-| `infra_610s_unique` | infra | Thm 6.10 (scheme): two tied free lifts have one type | `AEC/Section7/infra_610s_unique.lean` |  |
 | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `AEC/Section7/infra_67s_realize_larger.lean` |  |
+| `infra_69s_exists_seq` | infra | Lemma 6.9 (scheme): long approximation sequences | `AEC/Section7/infra_69s_exists_seq.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `AEC/Section7/infra_713s_cont_finite.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
@@ -533,8 +533,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate` |
 | blocked | `infra_610s_exist` | infra | Thm 6.10 (scheme): existence of the tied free lift | `infra_610s_tied_at` |
 | done | `infra_610s_move_mixed` | infra | Thm 6.10 (scheme): moving a bounded query into A |  |
-| open | `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B |  |
-| open | `infra_610s_unique` | infra | Thm 6.10 (scheme): two tied free lifts have one type |  |
+| blocked | `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B | `infra_69s_exists_seq` |
+| blocked | `infra_610s_unique` | infra | Thm 6.10 (scheme): two tied free lifts have one type | `infra_69s_exists_seq` |
+| open | `infra_69s_exists_seq` | infra | Lemma 6.9 (scheme): long approximation sequences |  |
 | done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
 | done | `infra_711_limit` | infra | Lemma 7.11 limit step |  |
 | done | `infra_711_successor` | infra | Lemma 7.11 successor step |  |

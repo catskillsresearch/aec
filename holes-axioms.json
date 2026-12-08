@@ -2307,6 +2307,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_69s_exists_seq": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_711_induction": [
    "propext",
    "Classical.choice",
@@ -6435,7 +6441,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:43:15Z",
+ "generated": "2026-12-08T16:43:51Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6877,6 +6883,7 @@
   "infra_69_transfer_tuple": "def",
   "infra_69_uniformity_bounds": "theorem",
   "infra_69_whole_block_diff": "theorem",
+  "infra_69s_exists_seq": "theorem",
   "infra_711_induction": "theorem",
   "infra_711_limit": "theorem",
   "infra_711_succ_base_change": "theorem",
