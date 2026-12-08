@@ -2873,7 +2873,6 @@
   ],
   "infra_713s_wu_trivial_R": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6895,7 +6894,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:44:24Z",
+ "generated": "2026-12-08T21:45:13Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

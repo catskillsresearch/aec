@@ -316,7 +316,30 @@ state ("Retain the old common object throughout", aec.tex 3058). -/
 theorem infra_713s_wu_trivial_R (β k : WithTop L.δ) (hβ : β ⋖ k) (s : infra_713s_wuState W μ hμ)
     (hs : infra_713s_wuOK C C' e ei β s) (hT : infra_713s_wuTriv C C' e β) :
     ∃ R, infra_713s_wuSuccSpec C C' e ei β k s R ∧ R.1.1 = s.1 ∧ R.2 = id := by
-  sorry
+  obtain ⟨hG, hG', hA, hmk⟩ := hs
+  obtain ⟨ψ, hψ, hψ1, -⟩ := infra_713s_wu_step_inverse C hβ.le fun v => (hT.2 k hβ v).1
+  obtain ⟨ψ', hψ', hψ1', -⟩ := infra_713s_wu_step_inverse C' (e.withTopCongr.monotone hβ.le)
+    fun v => (hT.2 k hβ v).2
+  refine ⟨((s.1, s.2.1 ∘ infra_713s_wuPack ψ, s.2.2 ∘ infra_713s_wuPack ψ'), id),
+    ⟨⟨(infra_713s_wuIsArr.of_arrow ψ hψ).comp hG, (infra_713s_wuIsArr.of_arrow ψ' hψ').comp hG',
+      fun o => ?_, fun m hm a => ?_⟩, infra_713s_wuIsArr.id _, fun h => ⟨fun o => ?_, fun o => ?_⟩⟩,
+    rfl, rfl⟩
+  · show s.2.1 (infra_713s_wuPack ψ ⟨_, _⟩) = s.2.2 (infra_713s_wuPack ψ' ⟨_, _⟩)
+    rw [infra_713s_wuPack_apply, infra_713s_wuPack_apply, ← infra_713s_wu_into_mapOcc C hβ.le,
+      ← infra_713s_wu_into_mapOcc C' (e.withTopCongr.monotone hβ.le), hψ1, hψ1']
+    exact hA o
+  · have hle : (m : WithTop L.δ) ≤ β := le_of_not_gt fun h => hβ.2 h hm
+    rcases hle.lt_or_eq with hlt | heq
+    · show s.2.1 (infra_713s_wuPack ψ ⟨_, _⟩) = s.2.2 (infra_713s_wuPack ψ' ⟨_, _⟩)
+      rw [infra_713s_wuPack_apply, infra_713s_wuPack_apply, ← C.mark_step m hlt hβ.le,
+        ← C'.mark_step (e m) (e.withTopCongr.strictMono hlt) (e.withTopCongr.monotone hβ.le),
+        hψ1, hψ1']
+      exact hmk m hlt a
+    · exact ((hT.1 m heq.symm).false a).elim
+  · show s.2.1 (infra_713s_wuPack ψ ⟨_, _⟩) = s.2.1 ⟨_, o⟩
+    rw [infra_713s_wuPack_apply, hψ1]
+  · show s.2.2 (infra_713s_wuPack ψ' ⟨_, _⟩) = s.2.2 ⟨_, o⟩
+    rw [infra_713s_wuPack_apply, hψ1']
 
 /-- **The base state (any scheme).** `M_0 = A` on both chains: the inverse inclusions. -/
 theorem infra_713s_wu_base_R (k : WithTop L.δ) (hk : IsMin k) :

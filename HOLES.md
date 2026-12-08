@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:44:24Z\
-**`sorry` tokens in `AEC/`:** 57 · 44 open · 57 blocked · 0 idk · 1480 done + 134 provisional · 1715 nodes.
+**Updated:** 2026-12-08T21:45:13Z\
+**`sorry` tokens in `AEC/`:** 56 · 43 open · 57 blocked · 0 idk · 1481 done + 134 provisional · 1715 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_wu_base_R` | open | done |
+| `infra_713s_wu_trivial_R` | open | done |
 
 ## Open now
 
@@ -50,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713s_wu_limit_finish` | infra | Lemma 7.12(2) (scheme): a limit state receiving both stages, from coherent arrows at earlier stages | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_713s_wu_stable_side` | infra | Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_713s_wu_succ_R` | infra | Lemma 7.12(2) (scheme): the successor step of the packed common-object recursion | `AEC/Section7/infra_713s_wu_packed.lean` |  |
-| `infra_713s_wu_trivial_R` | infra | Lemma 7.12(2) (scheme): at a trivial successor (empty entry, onto steps) the common object is retained | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_73s_br_core` | infra | Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor | `AEC/Section7/infra_73s_br_core.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
 | `infra_78s_es_galois` | infra | Prop 7.8 (scheme): a tuple over X hosted at κ with the bounded diagrams of p has the type p (the free lift extends p) | `AEC/Section7/infra_78s_es_galois.lean` |  |
@@ -636,7 +635,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713s_wu_base_R` | infra | Lemma 7.12(2) (scheme): the base state of the common-object recursion at the least stage |  |
 | blocked | `infra_713s_wu_cof_R` | infra | Lemma 7.12(2) (scheme): the limit step by a coherent union over a cofinal set of at most µ stages | `infra_713s_wu_limit_finish` |
 | blocked | `infra_713s_wu_common` | infra | Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark | `infra_713s_wu_long`, `infra_713s_wu_short` |
-| blocked | `infra_713s_wu_good` | infra | Lemma 7.12(2) (scheme): the common-object recursion is valid at every stage | `infra_713s_wu_cof_R`, `infra_713s_wu_stable_R`, `infra_713s_wu_succ_R`, `infra_713s_wu_trivial_R` |
+| blocked | `infra_713s_wu_good` | infra | Lemma 7.12(2) (scheme): the common-object recursion is valid at every stage | `infra_713s_wu_cof_R`, `infra_713s_wu_stable_R`, `infra_713s_wu_succ_R` |
 | done | `infra_713s_wu_limit` | infra | Lemma 7.12(2) (scheme): limit step of the common objects (coherent unions) |  |
 | open | `infra_713s_wu_limit_finish` | infra | Lemma 7.12(2) (scheme): a limit state receiving both stages, from coherent arrows at earlier stages |  |
 | blocked | `infra_713s_wu_long` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object) | `infra_713s_wu_recursion` |
@@ -648,7 +647,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_713s_wu_stable_side` | infra | Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant |  |
 | done | `infra_713s_wu_succ` | infra | Lemma 7.12(2) (scheme): successor step of the common objects (free lift over N_i, two amalgamations identifying the marks with c) |  |
 | open | `infra_713s_wu_succ_R` | infra | Lemma 7.12(2) (scheme): the successor step of the packed common-object recursion |  |
-| open | `infra_713s_wu_trivial_R` | infra | Lemma 7.12(2) (scheme): at a trivial successor (empty entry, onto steps) the common object is retained |  |
+| done | `infra_713s_wu_trivial_R` | infra | Lemma 7.12(2) (scheme): at a trivial successor (empty entry, onto steps) the common object is retained |  |
 | done | `infra_72_marginal_galois` | infra | Lem 7.2 marginal Galois type along the move |  |
 | done | `infra_72_mixed_differing_test` | infra | Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B) |  |
 | done | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B |  |
