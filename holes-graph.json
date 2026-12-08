@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:54:55Z",
+ "updated": "2026-12-08T14:57:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 1337,
+ "sorryCount": 65,
+ "doneCount": 1338,
  "counts": {
-  "open": 58,
+  "open": 57,
   "blocked": 37,
   "provisional": 136,
-  "done": 1337,
+  "done": 1338,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
+  "open": 57,
   "blocked": 31,
   "provisional": 100,
-  "done": 1184,
+  "done": 1185,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_79s_m76_restrict",
+   "id": "infra_79s_rp_family",
    "from": "open",
    "to": "done"
   }
@@ -27367,8 +27367,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_79s_rp_closure",
-    "infra_79s_rp_family"
+    "infra_79s_rp_closure"
    ],
    "declKind": "theorem",
    "deps": [
@@ -27429,7 +27428,7 @@
    "label": "Thm 7.9 (scheme): ν approximate retractions (Cor 6.16)",
    "section": 7,
    "file": "AEC/Section7/infra_79s_rp_family.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3013 'Choose ν distinct indices from the family in Corollary 6.16 ... each a ∈ A is fixed by all but finitely many of them.' On an eligible subclass (general_corollary_6_16 gives a tail).",
    "path": "main",
@@ -27437,7 +27436,7 @@
    "paperGoal": false,
    "paper": "Thm 7.9 (scheme): ν approximate retractions (Cor 6.16)",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -27446,7 +27445,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

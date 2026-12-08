@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_72_testing_tail
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
@@ -33,7 +33,22 @@ theorem infra_79s_rp_family {K : AbstractElementaryClass.{u}} {S : SystemShape.{
         (∀ i, W.permitted (X := U) (Y := B) (r i)) ∧ #ιs = ν ∧
         ∀ a : Occurrence K S (W.asSystem hl B),
           Finite {i : ιs // (r i).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2} := by
-  sorry
+  classical
+  obtain ⟨D⟩ := infra_72_testing_tail W hW T5 hT5
+  refine ⟨D.T, D.subclass, ?_⟩
+  intro ν l hνT hlT hν hl hνl B U f hf
+  -- Corollary 6.16 at the level of `B` (the retraction field of the testing tail)
+  obtain ⟨R⟩ := D.retract hlT B U f hf
+  -- choose `ν` indices of the family
+  obtain ⟨s, hs⟩ := Cardinal.le_mk_iff_exists_set.1 (hνl.trans_eq R.index_card.symm)
+  refine ⟨s, fun i => R.retr i.1, fun i => R.retr_arrow i.1, hs, fun a => ?_⟩
+  have hfin := R.almost_id a
+  exact Finite.of_injective
+    (fun i : {i : s // (R.retr i.1).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2} =>
+      (⟨i.1.1, i.2⟩ : {j : R.index // (R.retr j).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2}))
+    (fun x y h => by
+      have h' := congrArg Subtype.val h
+      exact Subtype.ext (Subtype.ext h'))
 
 end
 end AEC
