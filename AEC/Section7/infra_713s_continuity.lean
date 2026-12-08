@@ -35,7 +35,14 @@ theorem infra_713s_continuity {K : AbstractElementaryClass.{u}} {S : SystemShape
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
         General.ProductIndependentTied L → #(Σ i, L.indexAt i) < μ →
         General.SatisfiesContinuityTied Cl L.whole := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_713s_cont_finite W hW T5 hT5 Cl
+  obtain ⟨T2, h2, H2⟩ := infra_713s_cont_whole W hW T5 hT5 Cl
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro μ ⟨m1, m2⟩ hμ X L _ _ _ hPI hsz
+  refine ⟨Cl.tail, ⟨fun _ h => hT5.1 h.1, Cl.tail_unbounded⟩, subset_rfl, ?_⟩
+  intro μ' hμ' hle C' g hg b e hb ht hst
+  exact H2 μ m2 hμ X L hPI hsz μ' _ hμ' hle C' g hg b e hb ht
+    (H1 μ m1 hμ X L hPI hsz μ' _ hμ' hle C' g hg b e hb ht hst)
 
 end
 end AEC
