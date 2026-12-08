@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:23:02Z\
-**`sorry` tokens in `AEC/`:** 68 · 60 open · 35 blocked · 0 idk · 1352 done + 135 provisional · 1582 nodes.
+**Updated:** 2026-12-08T15:24:02Z\
+**`sorry` tokens in `AEC/`:** 68 · 60 open · 36 blocked · 0 idk · 1352 done + 135 provisional · 1583 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_1_move_query` | open | done |
-| `infra_10_1_moved_realization` | blocked | open |
+| `infra_79s_id_testing` | open | blocked |
 
 ## Open now
 
@@ -64,12 +63,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_75s_embed_same` | infra | Prop 7.5(1) (scheme): recursive copy construction into a level-μ target | `AEC/Section7/infra_75s_embed_same.lean` |  |
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
 | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark | `AEC/Section7/infra_79s_id_seq.lean` |  |
-| `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level | `AEC/Section7/infra_79s_id_testing.lean` |  |
 | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
 | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) | `AEC/Section7/infra_79s_lift_free.lean` |  |
 | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `AEC/Section7/infra_79s_m76_approx.lean` |  |
 | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B | `AEC/Section7/infra_79s_m76_fragment.lean` |  |
 | `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal | `AEC/Section7/infra_79s_m76_marginal.lean` |  |
+| `infra_79s_mixed_amalgam` | infra | Thm 7.9 (scheme): amalgamation with base and extensions at different closed levels | `AEC/Section7/infra_79s_mixed_amalgam.lean` |  |
 | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `AEC/Section8/infra_82_mark_push_tied.lean` |  |
 | `infra_82_mark_reflect_general` | infra | Lem 8.2 reflection, mark marginal (general W) | `AEC/Section8/ReflectGeneral.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
@@ -793,7 +792,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_galois_trans` | infra | Types over X compose through a level-λ tuple |  |
 | done | `infra_79s_id_section` | infra | Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type |  |
 | open | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark |  |
-| open | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level |  |
+| blocked | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level | `infra_79s_mixed_amalgam` |
 | blocked | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `infra_79s_id_seq`, `infra_79s_id_testing` |
 | blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity`, `infra_79s_lift_free` |
 | done | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
@@ -806,6 +805,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal |  |
 | done | `infra_79s_m76_restrict` | infra | Lemma 7.6 mixed: restriction identifies q_A' with q_A |  |
 | blocked | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `infra_79s_m76_approx`, `infra_79s_m76_fragment`, `infra_79s_m76_free_lift`, `infra_79s_m76_marginal` |
+| open | `infra_79s_mixed_amalgam` | infra | Thm 7.9 (scheme): amalgamation with base and extensions at different closed levels |  |
 | done | `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X |  |
 | done | `infra_79s_restrict_type` | infra | Same type over B restricts to same type over X |  |
 | done | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair |  |

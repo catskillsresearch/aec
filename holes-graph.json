@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T15:23:02Z",
+ "updated": "2026-12-08T15:24:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 68,
  "doneCount": 1352,
  "counts": {
   "open": 60,
-  "blocked": 35,
+  "blocked": 36,
   "provisional": 135,
   "done": 1352,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 60,
-  "blocked": 28,
+  "blocked": 29,
   "provisional": 98,
   "done": 1200,
   "idk": 0
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_1_move_query",
+   "id": "infra_79s_id_testing",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_moved_realization",
-   "from": "blocked",
-   "to": "open"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -27222,20 +27217,25 @@
    "label": "Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level",
    "section": 7,
    "file": "AEC/Section7/infra_79s_id_testing.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2643 'an amalgam over A identifying v_0 and v_1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)'; 2916 'The type tp(w/A) is a small-level type, computed by taking a level-ν section containing A and w.'",
+   "detail": "TRANSITIVE-BLOCKED on infra_79s_mixed_amalgam. aec.tex 2643 'an amalgam over A identifying v_0 and v_1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)'; 2916 'The type tp(w/A) is a small-level type, computed by taking a level-ν section containing A and w.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_79s_mixed_amalgam"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_79s_galois_trans",
+    "infra_79s_mixed_amalgam"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -27657,6 +27657,34 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_79s_mixed_amalgam",
+   "label": "Thm 7.9 (scheme): amalgamation with base and extensions at different closed levels",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_mixed_amalgam.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2643 'At sufficiently closed levels, C has amalgamation.'; 2916 'computed by taking a level-ν section containing A and w'; 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension'. Needed because Lean SameGaloisType amalgamates whole hosts; same-level case is general_66_amalgamation.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 7.9 (scheme): amalgamation with base and extensions at different closed levels",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
   },
   {
    "id": "infra_79s_rename",
@@ -60324,6 +60352,16 @@
   {
    "from": "theorem_6_10",
    "to": "infra_10_1_moved_realization",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_mixed_amalgam",
+   "to": "infra_79s_id_testing",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "infra_79s_id_testing",
    "kind": "hard"
   },
   {
