@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section11.Claim1110
+public import AEC.Section4.ClosedLevels
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes
@@ -43,7 +44,38 @@ theorem infra_11_10_zero_shrink (K : AbstractElementaryClass.{u}) {n : ℕ}
       K.Mem N' ∧ (∀ t, K.Strong (h0' t)) ∧ (∀ t, K.Strong (h1' t)) ∧
       (∀ t, (h0' t).comp (f0.onVertex t) = (h1' t).comp (f1.onVertex t)) ∧
       (∀ i, h0' (labs i) (b0 i) = h1' (labs i) (b1 i)) ∧ Model.card N' ≤ μ := by
-  sorry
+  classical
+  have hω : ℵ₀ ≤ μ := (isLSBound_ls K).1.trans hls
+  let A : Set N.carrier :=
+    ⋃ t : ULift.{u} (Finset (Fin n)), (Set.range (h0 t.down) ∪ Set.range (h1 t.down))
+  have hA : #A ≤ μ := by
+    refine (Cardinal.mk_iUnion_le
+      (fun t : ULift.{u} (Finset (Fin n)) =>
+        (Set.range (h0 t.down) ∪ Set.range (h1 t.down) : Set N.carrier))).trans ?_
+    have hfin : #(ULift.{u} (Finset (Fin n))) ≤ μ := (Cardinal.lt_aleph0_of_finite _).le.trans hω
+    have hsup : (⨆ t : ULift.{u} (Finset (Fin n)),
+        #(↥(Set.range (h0 t.down) ∪ Set.range (h1 t.down)))) ≤ μ :=
+      ciSup_le' fun t => (Cardinal.mk_union_le _ _).trans
+        (Cardinal.add_le_of_le hω (Cardinal.mk_range_le.trans (hc0 t.down))
+          (Cardinal.mk_range_le.trans (hc1 t.down)))
+    exact (mul_le_mul' hfin hsup).trans (Cardinal.mul_eq_self hω).le
+  obtain ⟨N', e, hN', he, hAe, hcard⟩ := (isLSBound_ls K).2.2 N hN A
+  have himg0 : ∀ t (y : (Y0.vertex t).carrier), ∃ z, e z = h0 t y := fun t y =>
+    hAe _ (Set.mem_iUnion.2 ⟨ULift.up t, Or.inl ⟨y, rfl⟩⟩)
+  have himg1 : ∀ t (y : (Y1.vertex t).carrier), ∃ z, e z = h1 t y := fun t y =>
+    hAe _ (Set.mem_iUnion.2 ⟨ULift.up t, Or.inr ⟨y, rfl⟩⟩)
+  refine ⟨N', fun t => factorEmbedding (h0 t) e (himg0 t),
+    fun t => factorEmbedding (h1 t) e (himg1 t), hN',
+    fun t => strong_factorEmbedding (h0 t) e (hh0 t) he (himg0 t),
+    fun t => strong_factorEmbedding (h1 t) e (hh1 t) he (himg1 t), fun t => ?_, fun i => ?_,
+    hcard.trans (Cardinal.add_le_of_le hω hA hls)⟩
+  · ext x
+    apply e.injective
+    simp only [Language.Embedding.comp_apply, factorEmbedding_apply]
+    exact DFunLike.congr_fun (hcomm t) x
+  · apply e.injective
+    simp only [factorEmbedding_apply]
+    exact hb i
 
 end
 end AEC

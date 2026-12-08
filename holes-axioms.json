@@ -969,7 +969,6 @@
   ],
   "infra_11_10_zero_shrink": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6067,7 +6066,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:01:01Z",
+ "generated": "2026-12-08T14:01:54Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
