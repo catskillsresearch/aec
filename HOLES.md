@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:21:57Z\
-**`sorry` tokens in `AEC/`:** 69 · 60 open · 36 blocked · 0 idk · 1351 done + 135 provisional · 1582 nodes.
+**Updated:** 2026-12-08T15:23:02Z\
+**`sorry` tokens in `AEC/`:** 68 · 60 open · 35 blocked · 0 idk · 1352 done + 135 provisional · 1582 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_61s_profile_embed` | open | done |
-| `infra_61s_same_profile_diag` | blocked | open |
+| `infra_10_1_move_query` | open | done |
+| `infra_10_1_moved_realization` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `infra_10_1_move_query` | infra | 10.1 sequence-move of a query over the approximation sequence | `AEC/Section10/infra_10_1_move_query.lean` |  |
+| `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
@@ -1601,8 +1601,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_1_key_estimate` | infra | lemma_10_1: key estimate / bound / isolation step |  |
 | done | `infra_10_1_main_construction` | infra | lemma_10_1: main construction or reduction from English |  |
 | done | `infra_10_1_move` | infra | 10.1 move a bounded query from B into A (any working scheme) |  |
-| open | `infra_10_1_move_query` | infra | 10.1 sequence-move of a query over the approximation sequence |  |
-| blocked | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `infra_10_1_move_query` |
+| done | `infra_10_1_move_query` | infra | 10.1 sequence-move of a query over the approximation sequence |  |
+| open | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A |  |
 | provisional | `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble | `infra_10_1_moved_realization` |
 | done | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `lemma_10_1` |

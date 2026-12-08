@@ -519,7 +519,6 @@
   ],
   "infra_10_1_move_query": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6206,7 +6205,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:21:55Z",
+ "generated": "2026-12-08T15:23:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

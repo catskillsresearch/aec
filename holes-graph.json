@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:21:57Z",
+ "updated": "2026-12-08T15:23:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 1351,
+ "sorryCount": 68,
+ "doneCount": 1352,
  "counts": {
   "open": 60,
-  "blocked": 36,
+  "blocked": 35,
   "provisional": 135,
-  "done": 1351,
+  "done": 1352,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 60,
-  "blocked": 29,
+  "blocked": 28,
   "provisional": 98,
-  "done": 1199,
+  "done": 1200,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_61s_profile_embed",
+   "id": "infra_10_1_move_query",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_61s_same_profile_diag",
+   "id": "infra_10_1_moved_realization",
    "from": "blocked",
    "to": "open"
   }
@@ -59,14 +59,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 4,
-   "T4": 22,
+   "T4": 23,
    "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 4,
-   "T4": 18,
+   "T4": 17,
    "T5": 2
   },
   "idk": {
@@ -5001,7 +5001,7 @@
    "label": "10.1 sequence-move of a query over the approximation sequence",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_move_query.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3988 'over enough of the chosen approximations for p': one move over the concatenated sequence is a sequence-move (General.infra_78_isMoveMixed).",
    "path": "main",
@@ -5019,7 +5019,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5031,7 +5030,7 @@
    "label": "10.1 move a realization of the free lift into A",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_moved_realization.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Theorem 6.10 moves a realization of the free lift from B into A. Restated Dec 8 (interpretation): tied free lift General.IsTiedFreeMixed with a long approximation sequence (Thm 6.10, aec.tex 2710); levels ν ≤ μ.",
    "path": "main",
@@ -5042,9 +5041,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_1_move_query"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_1_diag_eq_transfer",

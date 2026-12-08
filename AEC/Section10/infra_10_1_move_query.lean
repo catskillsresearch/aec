@@ -34,7 +34,20 @@ theorem infra_10_1_move_query {K : AbstractElementaryClass.{u}} {S : SystemShape
     (Z : ι → Occurrence K S (W.asSystem hμ B)) (hιν : #ι < ν) :
     ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
       General.infra_78_isMoveMixed f seq Z Z0 := by
-  sorry
+  classical
+  let xs : seq.κIndex × p.idx → Occurrence K S (W.asSystem hν A) :=
+    fun ij => seq.family ij.1 ij.2
+  obtain ⟨Z0, hZ0⟩ := infra_10_1_move W hsat f hf hνμ xs Z seq.concat_bounded hιν
+  refine ⟨Z0, fun i => ?_⟩
+  let ρ : p.idx ⊕ ι → (seq.κIndex × p.idx) ⊕ ι := fun t =>
+    match t with
+    | Sum.inl j => Sum.inl (i, j)
+    | Sum.inr k => Sum.inr k
+  have hρ : Function.Injective ρ := by
+    intro x y hxy
+    cases x <;> cases y <;> simp_all [ρ]
+  have hpre := WorkingScheme.diagramEq_precomp (W := W) A B _ _ ρ hρ hZ0
+  convert hpre using 1 <;> funext t <;> cases t <;> rfl
 
 end
 end AEC
