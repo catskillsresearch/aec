@@ -32,7 +32,8 @@ theorem infra_14_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hχ : γ ≤ χ) (hχκ : χ < κ)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hχ : γ ≤ χ) (hχκ : χ < κ)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
     (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
@@ -93,7 +94,7 @@ theorem infra_14_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_14_2_key_estimate
   have := infra_14_2_coherence
   have := infra_14_2_closure
-  exact infra_14_2_remaining K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
+  exact infra_14_2_remaining K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
 /-- **Lemma 14.2** (Choosing subcubes with prescribed supports). Suppose two systems `X⁻` and
 `X⁺` have the same cardinal assignment, and prescribed isomorphisms `hₜ` on their proper
 faces. Suppose their top is active and put `κ = max κₛ` and `Q = {s ∈ L : κₛ = κ}`. One can
@@ -111,7 +112,10 @@ are pointed for the minimal type `D` (standing hypotheses added), and the chosen
 `HX`, `HY` are witnessing (they span `P` at every vertex). Without pointedness the subsystems
 could be re-pieced copies of `X`, `Y` (a degenerate route via `GeometricSystem.repiece`).
 `hγ : ℵ₀ ≤ γ` is Section 14's standing choice of `γ` (aec.tex: "Fix a common uniform level γ
-from Theorem 13.5 ... In particular γ > λ₀"), as in `theorem_14_3`. -/
+from Theorem 13.5 ... In particular γ > λ₀"), as in `theorem_14_3`. `hγ0 : λ₀ < γ` is the
+same standing choice ("In particular γ > λ₀"); the subcube construction needs it: "Their sizes
+are at most χ: the LS bound, point, retained smaller vertices, and requested data all fit within
+that cardinal" (the point `M₀` has size `λ₀`). -/
 theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
@@ -120,7 +124,8 @@ theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hχ : γ ≤ χ) (hχκ : χ < κ)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hχ : γ ≤ χ) (hχκ : χ < κ)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
     (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
@@ -176,7 +181,7 @@ theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
                 (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
                 (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) :=
-  infra_14_2_assemble K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
+  infra_14_2_assemble K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
 theorem infra_14_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ γ : Cardinal.{u}, aleph0 ≤ γ ∧

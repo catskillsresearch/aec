@@ -2479,3 +2479,20 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   identifications are G_L Galois types). `infra_11_11_dominated` uses only Theorem 7.13's levels.
 - Open (for the 11.9 assembly, not touched here): the levels of G_L must lie inside Claim 11.10's
   level set; `claim_11_10`'s output set is unbounded but not stated as an eligible subclass.
+
+### `infra_14_2_subcubes`: basis partitions and `λ₀ < γ` passed in (Dec 8) — interpretation, NOT a repair
+
+- The subcubes are built inside the fixed *witnessing global basis partitions* (aec.tex 5278: "One
+  can choose witnessing global basis partitions (H_s⁻) and (H_s⁺) ... Fix such partitions"). The
+  proof uses the basis half: "The selected pieces are subsets of the single global independent
+  basis and hence are independent together", and "Being subsets of the same global basis proves
+  the relative independence requirement for their inclusions". So `infra_14_2_subcubes` now takes
+  `hbasX : PX.IsBasisPartition HX`, `hbasY : PY.IsBasisPartition HY`, supplied by
+  `infra_14_2_partitions` in `infra_14_2_remaining`.
+- The Löwenheim–Skolem stage needs `LS(K) ≤ λ₀ ≤ χ`: "Their sizes are at most χ: the LS bound,
+  point, retained smaller vertices, and requested data all fit within that cardinal" (the point
+  `M₀` has size `λ₀`). Section 14's standing choice says "In particular γ > λ₀". So
+  `hγ0 : D.lam0 < γ` is added to `lemma_14_2`, `infra_14_2_assemble`, `infra_14_2_remaining` and
+  `infra_14_2_subcubes`, and `hγ`, `hls0` are passed to `infra_14_2_subcubes`. `theorem_14_3`
+  picks `γ` existentially, so it can meet this.
+- With this, `infra_14_2_subcubes` is the only sorry under `lemma_14_2`.

@@ -7,6 +7,15 @@ public import AEC.Section14.ResultsSupport
 - source: AEC/Section14/text.md:40
 - step: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices.
 - excerpt: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices. Begin with the requested sets, the fixed point, and any specified old subsystems. At every growing active label s ∈ Q, also request χ basis coordinates. In the extension version choose these outside the old selected piece.
+
+Hypotheses (fidelity, aec.tex 5278–5330): the partitions are the fixed *witnessing global basis
+partitions* ("One can choose witnessing global basis partitions ... Fix such partitions"), and the
+proof uses that they are bases: "The selected pieces are subsets of the single global independent
+basis and hence are independent together", "Being subsets of the same global basis proves the
+relative independence requirement for their inclusions" (`hbasX`, `hbasY`). The Löwenheim–Skolem
+step needs `LS(K) ≤ λ₀ < γ ≤ χ`: "Their sizes are at most χ: the LS bound, point, retained
+smaller vertices, and requested data all fit within that cardinal" and Section 14's "In
+particular γ > λ₀" (`hγ`, `hls0`, `hγ0`).
 -/
 
 @[expose] public section
@@ -28,7 +37,8 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hχ : γ ≤ χ) (hχκ : χ < κ)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hχ : γ ≤ χ) (hχκ : χ < κ)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
@@ -38,6 +48,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y})
     (hspanY : ∀ t, Y.inP t = PointClosureOf (Y.indep t)
       {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y})
+    (hbasX : PX.IsBasisPartition HX) (hbasY : PY.IsBasisPartition HY)
     (hface : ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
       (h.onFace s ht).toEmbedding '' HX s hs = HY s hs)
     (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)

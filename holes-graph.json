@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:56:24Z",
+ "updated": "2026-12-08T12:58:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 63,
  "doneCount": 1281,
@@ -13681,7 +13681,7 @@
    "file": "AEC/Section14/infra_14_2_subcubes.lean",
    "status": "open",
    "blocker": null,
-   "detail": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
+   "detail": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions. Takes the witnessing basis partitions (IsBasisPartition, aec.tex 5278 'Fix such partitions'; proof: 'subsets of the single global independent basis and hence are independent together') and LS(K) ≤ λ₀ < γ ≤ χ ('the LS bound, point, ... all fit within that cardinal'; 'In particular γ > λ₀').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
