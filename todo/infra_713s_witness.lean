@@ -2,9 +2,9 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_713s_unique
-  Original    : AEC/Section7/infra_713s_unique.lean, line 26
-  Snapshot    : commit b8d1cbb43e
+  Target      : AEC.infra_713s_witness
+  Original    : AEC/Section7/infra_713s_witness.lean, line 23
+  Snapshot    : commit 13a232882d
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
@@ -1780,8 +1780,6 @@ open Cardinal
 class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
   sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
 
--- cited by the proof (Convention 5.3): AEC/Section5/EligibleSubclass.lean
-
 /-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
 subclass `T` closed under suprema of strictly increasing countable sequences. -/
 def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
@@ -2846,7 +2844,7 @@ theorem general_lemma_7_12 {W : WorkingScheme K oneVertexShape} (hW : IsWorkingP
 end AEC
 end
 
--- from AEC/Section7/infra_713s_unique.lean
+-- from AEC/Section7/infra_713s_witness.lean
 section
 namespace AEC
 section
@@ -2855,8 +2853,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_713s_unique
--- original file: AEC/Section7/infra_713s_unique.lean, line 26
+-- TARGET HOLE: AEC.infra_713s_witness
+-- original file: AEC/Section7/infra_713s_witness.lean, line 23
 -- ======================================================================
 
 /-
@@ -2874,35 +2872,25 @@ included above, lemmas as statements proved `by admit`, definitions in full):
     Doc: **Lemma 7.12 (1) from its parts (proved glue).**
   - `AEC.lemma_7_12_existence` (proved in repo, AEC/Section7/Lemma712Products.lean); stated only for oneVertexShape / SingleModelData, while this hole is for a general system shape S.
     Doc: **Lemma 7.12 (1) (proved, cycle 87).** At every level of `A` that is a Theorem 7.9 level (`infra_78_closedTail P ∩ infra_615_closed P`) and a Lemma 7.11 level (closed for the `ℵ₀`- and `infra_75_wide P ℵ₀`-recursions, above their successors): "If `L` is well-ordered [of length `≤ μ`] and product-independent over `A`, then `L` has a witnessing chain in which all increments are all-dominated" — exactly clause (1) of `lemma_7_12` (`infra_712_existence_at`).
-* Convention 5.3:
-  - `AEC.EligibleSubclass` (def, given in full above, AEC/Section5/EligibleSubclass.lean).
-    Doc: **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded subclass `T` closed under suprema of strictly increasing countable sequences.
 -/
 
 /-!
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme
-- source: aec.tex:3075 ("Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types.")
-- step: Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types.
-- note: general-scheme version of `infra_713_unique` (single-model, used by `general_theorem_7_13`).
-  "Sufficiently closed" is read as an eligible subclass of the Convention 5.3 class `T5`
-  (aec.tex 2132).
-- excerpt: Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types.
+- step: Lemma 7.12, existence of witnessing chains
+- excerpt: aec.tex 3075 "Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types."
+- note: piece of `infra_713s_unique`; general-scheme form of `general_lemma_7_12` (one-vertex).
 -/
 
-/-- **Theorem 7.13 (1), uniqueness (arbitrary scheme).** The whole type of a bounded
-product-independent list of finite tuples is determined by the product data on finite sublists. -/
-theorem infra_713s_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+/-- Lemma 7.12 (existence, arbitrary scheme): a bounded product-independent list has a
+witnessing chain. -/
+theorem infra_713s_witness {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
         General.ProductIndependentTied L → #(Σ i, L.indexAt i) < μ →
-        ∀ (L' : TupleList W hμ X) [L'.FiniteEach] (e : L.δ ≃ L'.δ)
-            (ei : ∀ i, L.indexAt i ≃ L'.indexAt (e i)),
-          General.ProductIndependentTied L' →
-          (∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _)) →
-          SameGaloisType L.whole L'.whole (Equiv.sigmaCongr e ei) (Equiv.refl _) := by
+        Nonempty (General.TiedListWitnessingChain L) := by
   sorry
 
 end

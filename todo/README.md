@@ -1,6 +1,6 @@
 # todo/ — standalone hole files
 
-One file per open `sorry` in the repo (catskillsresearch/aec), cut from commit `b8d1cbb43e`
+One file per open `sorry` in the repo (catskillsresearch/aec), cut from commit `13a232882d`
 on 2026-12-08 (ET). Each file:
 
 * imports only `Mathlib`;
@@ -36,7 +36,6 @@ exactly the same type as in the repo.
 | `general_proposition_7_5_scheme_embed.lean` | `AEC/Section7/general_proposition_7_5_scheme_embed.lean`:31 | 2648 | 110 | 26 | yes | needs general-scheme Theorem 7.9; repo has only the one-vertex / single-model case |
 | `infra_10_1_moved_realization.lean` | `AEC/Section10/infra_10_1_moved_realization.lean`:23 | 1789 | 73 | 22 | yes | needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case |
 | `infra_10_2_type.lean` | `AEC/Section10/infra_10_2_type.lean`:23 | 976 | 38 | 4 | yes | — |
-| `infra_10_6_pB_lift_section.lean` | `AEC/Section10/infra_10_6_pB_lift_section.lean`:26 | 1791 | 67 | 6 | yes | — |
 | `infra_10_6_pB_lift_tied.lean` | `AEC/Section10/infra_10_6_pB_lift_tied.lean`:24 | 2426 | 98 | 28 | yes | — |
 | `infra_10_6_scheme.lean` | `AEC/Section10/infra_10_6_scheme.lean`:23 | 1735 | 63 | 6 | yes | — |
 | `infra_10_7_st_chain.lean` | `AEC/Section10/infra_10_7_st_chain.lean`:23 | 3231 | 133 | 29 | yes | — |
@@ -70,7 +69,8 @@ exactly the same type as in the repo.
 | `infra_713s_cont_finite.lean` | `AEC/Section7/infra_713s_cont_finite.lean`:24 | 2642 | 118 | 24 | yes | — |
 | `infra_713s_cont_whole.lean` | `AEC/Section7/infra_713s_cont_whole.lean`:24 | 2641 | 118 | 24 | yes | — |
 | `infra_713s_lift.lean` | `AEC/Section7/infra_713s_lift.lean`:26 | 2408 | 98 | 23 | yes | needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case |
-| `infra_713s_unique.lean` | `AEC/Section7/infra_713s_unique.lean`:26 | 2910 | 125 | 26 | yes | needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case |
+| `infra_713s_witness.lean` | `AEC/Section7/infra_713s_witness.lean`:23 | 2898 | 125 | 26 | yes | needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case |
+| `infra_713s_witness_unique.lean` | `AEC/Section7/infra_713s_witness_unique.lean`:23 | 2902 | 125 | 26 | yes | needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case |
 | `infra_78s_pair.lean` | `AEC/Section7/infra_78s_pair.lean`:23 | 1768 | 74 | 2 | yes | — |
 | `infra_78s_rename_iso.lean` | `AEC/Section7/infra_78s_rename_iso.lean`:23 | 901 | 31 | 0 | yes | — |
 | `infra_79s_galois_trans.lean` | `AEC/Section7/infra_79s_galois_trans.lean`:23 | 2472 | 106 | 24 | yes | needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case |
@@ -82,7 +82,8 @@ exactly the same type as in the repo.
 | `infra_79s_m76_fragment.lean` | `AEC/Section7/infra_79s_m76_fragment.lean`:23 | 2233 | 95 | 25 | yes | — |
 | `infra_79s_m76_marginal.lean` | `AEC/Section7/infra_79s_m76_marginal.lean`:23 | 1018 | 38 | 0 | yes | — |
 | `infra_79s_m76_restrict.lean` | `AEC/Section7/infra_79s_m76_restrict.lean`:23 | 989 | 37 | 0 | yes | — |
-| `infra_79s_retraction_pair.lean` | `AEC/Section7/infra_79s_retraction_pair.lean`:24 | 825 | 28 | 0 | yes | — |
+| `infra_79s_rp_closure.lean` | `AEC/Section7/infra_79s_rp_closure.lean`:23 | 818 | 28 | 0 | yes | — |
+| `infra_79s_rp_family.lean` | `AEC/Section7/infra_79s_rp_family.lean`:23 | 1764 | 72 | 24 | yes | — |
 | `infra_79s_tied_congr.lean` | `AEC/Section7/infra_79s_tied_congr.lean`:23 | 985 | 37 | 0 | yes | — |
 | `infra_79s_tied_type.lean` | `AEC/Section7/infra_79s_tied_type.lean`:23 | 2477 | 106 | 24 | yes | needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case |
 | `infra_82_mark_push_tied.lean` | `AEC/Section8/infra_82_mark_push_tied.lean`:24 | 2342 | 96 | 26 | yes | — |
@@ -122,7 +123,8 @@ exactly the same type as in the repo.
 * `infra_14_5_point`: cites Corollary 10.10, which is still OPEN in the repo
 * `infra_713_prime_hull`: cites Proposition 10.7, which is still OPEN in the repo
 * `infra_713s_lift`: needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case
-* `infra_713s_unique`: needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case
+* `infra_713s_witness`: needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case
+* `infra_713s_witness_unique`: needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case
 * `infra_79s_galois_trans`: needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case
 * `infra_79s_lift_free`: needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case
 * `infra_79s_tied_type`: needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case
