@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T16:11:10Z",
+ "updated": "2026-12-08T16:12:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 73,
+ "sorryCount": 75,
  "doneCount": 1379,
  "counts": {
-  "open": 55,
-  "blocked": 53,
+  "open": 56,
+  "blocked": 55,
   "provisional": 127,
   "done": 1379,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
-  "blocked": 45,
+  "open": 56,
+  "blocked": 47,
   "provisional": 93,
   "done": 1223,
   "idk": 0
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_4_assemble",
+   "id": "infra_11_12_bounded",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_12_bd_limit",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -54,14 +59,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 22,
+   "T4": 21,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 6,
-   "T4": 16,
+   "T4": 17,
    "T5": 3
   },
   "idk": {
@@ -11212,13 +11217,101 @@
    "column": 52
   },
   {
+   "id": "infra_11_12_bd_limit",
+   "label": "Claim 11.12 bounded: limit step (unions of stages)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_bd_limit.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_11_5_union. aec.tex 4536 'and take unions at limit stages'; Lemma 11.5, 4362 'Same-level chains of total size the level have unions in G_L, with the common-upperbound clause'; 4368 'extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 bounded: limit step (unions of stages)",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_5_union"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_5_union"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 12
+  },
+  {
+   "id": "infra_11_12_bd_recursion",
+   "label": "Claim 11.12 bounded: transfinite recursion and counting",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_bd_recursion.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4536 'There are finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ coordinates in total.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 bounded: transfinite recursion and counting",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 12
+  },
+  {
+   "id": "infra_11_12_bd_succ",
+   "label": "Claim 11.12 bounded: successor step",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_bd_succ.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4536 'include its entries successively by this finite construction, with the preceding subextension as base'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 bounded: successor step",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 12
+  },
+  {
    "id": "infra_11_12_bounded",
    "label": "Claim 11.12 bounded cost",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_bounded.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_12_bd_limit, infra_11_12_bd_recursion, infra_11_12_bd_succ. A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11227,9 +11320,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_12_bd_limit",
+    "infra_11_12_bd_recursion",
+    "infra_11_12_bd_succ"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_12_bd_limit",
+    "infra_11_12_bd_recursion",
+    "infra_11_12_bd_succ"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -12374,7 +12475,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 9
   },
   {
    "id": "infra_11_4_extend_of_preserves",
@@ -12409,7 +12510,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 9
   },
   {
    "id": "infra_11_4_extend_relbasis",
@@ -12437,7 +12538,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_4_lower_span",
@@ -12494,7 +12595,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_4_replace_one",
@@ -12812,7 +12913,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 11
   },
   {
    "id": "infra_11_5_union_pieces",
@@ -12844,7 +12945,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 10
   },
   {
    "id": "infra_11_5_union_system",
@@ -12872,7 +12973,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 10
   },
   {
    "id": "infra_11_5_union_upper",
@@ -12904,7 +13005,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 10
   },
   {
    "id": "infra_11_6_assemble",
@@ -61563,6 +61664,26 @@
   {
    "from": "lemma_11_4",
    "to": "infra_11_5_union_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_bd_succ",
+   "to": "infra_11_12_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_bd_limit",
+   "to": "infra_11_12_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_bd_recursion",
+   "to": "infra_11_12_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_union",
+   "to": "infra_11_12_bd_limit",
    "kind": "hard"
   },
   {

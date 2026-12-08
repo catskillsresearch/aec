@@ -3163,3 +3163,21 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   Proposition 11.6(3) (4399) and the transport of 4498; `infra_11_10_remaining` tails its levels above that µ0
   and passes `hrich` to the tree, the leaves, `tb_build` and `tb_common`.
 - `infra_75s_pf_tests` DONE modulo `infra_610s_exist` (aec.tex 2904 "The testing theorem identifies tp(x/Y) with the free lift of tp(x/X)"): take the tied free lift qB of q↾A (Theorem 6.10, 2710), test size τ0 = g(max σ ℵ₀) of the testing tail; agreement on tests ≤ τ0 gives SameGaloisType qB q by same-level Theorem 6.6 (`infra_79s_testing_level`, 2643), and tied freeness moves along the Galois identification (`infra_79s_tiedFreeMixed_right_congr`). Interpretation only, no repair.
+
+### `infra_11_12_bounded` pre-decomposed (Dec 8) — interpretation, NOT a repair
+- aec.tex 4536: "For a bounded list of cardinality τ, include its entries successively by this finite
+  construction, with the preceding subextension as base, and take unions at limit stages. There are
+  finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ
+  coordinates in total. All objects continue to have size µ, and their unions have total size µ."
+- New `Claim1112Bounded.lean`: a stage is a `G_L` subextension `X → U → Y` (`GLSubext`); a later stage
+  (`GLSubext.Le`) is a piece-preserving arrow `U → U'` over `Y` carrying the earlier complementary
+  pieces into the later ones ("with the preceding subextension as base").
+- Stubs: `infra_11_12_bd_succ` (the finite assertion applied to `U → Y` and the next entry; new
+  complementary pieces finite), `infra_11_12_bd_limit` (a well-ordered chain of fewer than µ stages
+  has an upper stage whose complementary pieces are the union of the earlier ones; cites Lemma 11.5's
+  union clause, edge from `infra_11_5_union`, 4362/4368/4370), `infra_11_12_bd_recursion` (recursion
+  along a well-order of the entries, union before each entry, then the entry; finitely many labels
+  bound the total by κ). `infra_11_12_bounded` is assembled from them.
+- Note for `infra_11_5_union`'s owner: `Lemma115Union` names no pieces of the union; the limit step
+  needs the union's pieces to be the union of the stages' pieces (4368 "take their unions at limit
+  stages"), so `infra_11_12_bd_limit` keeps that clause itself.

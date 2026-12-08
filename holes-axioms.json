@@ -1157,6 +1157,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_12_bd_limit": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_bd_recursion": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_bd_succ": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_12_bounded": [
    "propext",
    "sorryAx",
@@ -6376,7 +6394,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:11:10Z",
+ "generated": "2026-12-08T16:12:37Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6599,6 +6617,9 @@
   "infra_11_11_remaining": "theorem",
   "infra_11_11_type_bridge": "theorem",
   "infra_11_12_assemble": "theorem",
+  "infra_11_12_bd_limit": "theorem",
+  "infra_11_12_bd_recursion": "theorem",
+  "infra_11_12_bd_succ": "theorem",
   "infra_11_12_bounded": "theorem",
   "infra_11_12_chosen": "theorem",
   "infra_11_12_fb_contra": "theorem",

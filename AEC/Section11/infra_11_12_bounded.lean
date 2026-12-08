@@ -1,6 +1,8 @@
 module
 
-public import AEC.Section11.Claim1112
+public import AEC.Section11.infra_11_12_bd_succ
+public import AEC.Section11.infra_11_12_bd_limit
+public import AEC.Section11.infra_11_12_bd_recursion
 
 /-!
 - result: Claim 11.12, second assertion, in `G_L`
@@ -9,6 +11,9 @@ public import AEC.Section11.Claim1112
   construction, with the preceding subextension as base, and take unions at limit stages. There are
   finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ
   coordinates in total. All objects continue to have size µ, and their unions have total size µ."
+- assembly: limit step at the levels of Lemma 11.5's union clause (`infra_11_12_bd_limit`),
+  successor step from the finite assertion (`infra_11_12_bd_succ`), recursion
+  (`infra_11_12_bd_recursion`).
 -/
 
 @[expose] public section
@@ -31,7 +36,9 @@ theorem infra_11_12_bounded (K : AbstractElementaryClass.{u}) (S : SystemShape.{
     (hfin : FiniteRankCost K S W Gd T hT) :
     ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
       BoundedRankCost K S W Gd T' hT' := by
-  sorry
+  obtain ⟨T2, hE2, hT2, hlim⟩ := infra_11_12_bd_limit K S W hpack Gd hD hls0 T hTe hT
+  exact ⟨T2, hE2, hT2, infra_11_12_bd_recursion K S W Gd T2 hT2
+    (infra_11_12_bd_succ K S W Gd T2 hT2 (hfin.mono hE2.1)) hlim⟩
 
 end
 end AEC
