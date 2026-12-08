@@ -290,7 +290,7 @@ theorem infra_pm_indep_map (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     (hstrong' : K.Strong incl') (hf : K.Strong f) (hcomp : f.comp incl = incl')
     (S : Set M.carrier) :
     pointIndep D M incl S ↔ pointIndep D M' incl' (f '' S) := by
-  sorry
+  exact pointIndep_map_iff K D hD M M' incl incl' f hM hM' hstrong hf hcomp hcard hls0 S
 
 /-- **Strong embeddings over `M₀` carry closures into closures** (aec.tex 4031). -/
 theorem infra_pm_closure_map (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
@@ -303,7 +303,11 @@ theorem infra_pm_closure_map (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (hstrong' : K.Strong incl') (hf : K.Strong f) (hcomp : f.comp incl = incl')
     {S : Set M.carrier} (hS : S ⊆ {x | InPointSet D M incl x}) {x : M.carrier}
     (hx : x ∈ pointClosure D M incl S) : f x ∈ pointClosure D M' incl' (f '' S) := by
-  sorry
+  obtain ⟨hxP, G, hGS, hGfin, hG⟩ := hx
+  have hxG : x ∈ pointClosure D M incl G := ⟨hxP, G, subset_rfl, hGfin, hG⟩
+  have h := (infra_10_5_pres K D hD M incl hM hstrong hcard hls0 M' incl' f hM' hstrong' hf hcomp
+    G hGfin (hGS.trans hS) x hxP).1 hxG
+  exact ⟨h.1, InClosure.mono (Set.image_mono hGS) h.2⟩
 
 open Set in
 /-- **Skew transfer** (matroid calculus behind Lemma 11.4): if `J ∪ W` is independent with `J`,

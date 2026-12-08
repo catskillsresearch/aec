@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:23:39Z\
-**`sorry` tokens in `AEC/`:** 65 · 62 open · 12 blocked · 0 idk · 1265 done + 154 provisional · 1493 nodes.
+**Updated:** 2026-12-08T12:25:21Z\
+**`sorry` tokens in `AEC/`:** 63 · 60 open · 12 blocked · 0 idk · 1267 done + 154 provisional · 1493 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_pm_augment` | blocked | provisional |
-| `infra_pm_closure` | blocked | provisional |
+| `infra_pm_closure_map` | open | done |
+| `infra_pm_indep_map` | open | done |
 
 ## Open now
 
@@ -85,8 +85,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
 | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
-| `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps | `AEC/Section10/PointMatroid.lean` |  |
-| `infra_pm_indep_map` | infra | Def 10.3 independence along strong maps | `AEC/Section10/PointMatroid.lean` |  |
 
 ## Blocked (IDK)
 
@@ -1663,10 +1661,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
 | provisional | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) | `infra_10_5_exch_finite`, `infra_10_5_pregeom_idem` |
 | provisional | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure | `infra_pm_augment` |
-| open | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps |  |
+| done | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps |  |
 | done | `infra_pm_cube_assemble` | infra | Lem 11.4 bases over relative spans assemble |  |
 | done | `infra_pm_indep_insert` | infra | Thm 10.5 exchange for one new point |  |
-| open | `infra_pm_indep_map` | infra | Def 10.3 independence along strong maps |  |
+| done | `infra_pm_indep_map` | infra | Def 10.3 independence along strong maps |  |
 | done | `infra_pm_skew` | infra | Lem 11.4 skew transfer (matroid) |  |
 | provisional | `lemma_10_1` | goal | Lem 10.1 | `infra_10_1_assemble` |
 | provisional | `lemma_10_4` | goal | Lem 10.4 | `infra_10_4_assemble` |
@@ -1831,7 +1829,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
 | done | `infra_14_2_minus` | infra | Lem 14.2 pieces on the minus side |  |
 | provisional | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions | `infra_14_2_plus` |
-| blocked | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `infra_pm_closure`, `infra_pm_closure_map`, `infra_pm_indep_map` |
+| blocked | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `infra_pm_closure` |
 | provisional | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `infra_14_2_partitions`, `infra_14_2_subcubes` |
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
 | open | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |

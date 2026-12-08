@@ -103,7 +103,7 @@ private theorem indep_reflect (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       _ = F.map f := by simp [hmap]
   exact hI.product N f0 (f.comp g) ys hN hf0 hg' hcardN hface' hmap'
 
-private theorem point_image (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem point_image (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M M' : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
@@ -116,7 +116,7 @@ private theorem point_image (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   · rw [show (f.comp g0).comp f0 = f.comp (g0.comp f0) from rfl, hcomp0, hcomp]
   · simp [hb0]
 
-private theorem pointIndep_map_iff (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem pointIndep_map_iff (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M M' : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)

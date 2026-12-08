@@ -5213,7 +5213,6 @@
   ],
   "infra_pm_closure_map": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5229,7 +5228,6 @@
   ],
   "infra_pm_indep_map": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5764,7 +5762,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T12:23:31Z",
+ "generated": "2026-12-08T12:25:21Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

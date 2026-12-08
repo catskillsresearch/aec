@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T12:23:39Z",
+ "updated": "2026-12-08T12:25:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 1265,
+ "sorryCount": 63,
+ "doneCount": 1267,
  "counts": {
-  "open": 62,
+  "open": 60,
   "blocked": 12,
   "provisional": 154,
-  "done": 1265,
+  "done": 1267,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 61,
+  "open": 59,
   "blocked": 9,
   "provisional": 117,
-  "done": 1113,
+  "done": 1115,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_pm_augment",
-   "from": "blocked",
-   "to": "provisional"
+   "id": "infra_pm_closure_map",
+   "from": "open",
+   "to": "done"
   },
   {
-   "id": "infra_pm_closure",
-   "from": "blocked",
-   "to": "provisional"
+   "id": "infra_pm_indep_map",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -13377,9 +13377,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_pm_closure",
-    "infra_pm_closure_map",
-    "infra_pm_indep_map"
+    "infra_pm_closure"
    ],
    "declKind": "theorem",
    "deps": [
@@ -43453,7 +43451,7 @@
    "label": "Thm 10.5(2) closure along strong maps",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4031: Strong embeddings over M0 preserve and reflect finite closure (arbitrary sets by finite character).",
    "path": "main",
@@ -43462,7 +43460,7 @@
    "paper": "Thm 10.5(2) closure along strong maps",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -43470,7 +43468,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43537,7 +43534,7 @@
    "label": "Def 10.3 independence along strong maps",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4012: Strong embeddings over M0 preserve and reflect both membership in P and finite independence.",
    "path": "main",
@@ -43546,7 +43543,7 @@
    "paper": "Def 10.3 independence along strong maps",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -43556,7 +43553,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -57162,9 +57158,7 @@
   "infra_9_3_succ",
   "infra_9_6_above",
   "infra_9_7_above",
-  "infra_9_8_above",
-  "infra_pm_closure_map",
-  "infra_pm_indep_map"
+  "infra_9_8_above"
  ],
  "columnCount": 6
 }
