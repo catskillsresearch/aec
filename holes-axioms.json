@@ -1296,7 +1296,6 @@
   ],
   "infra_11_4_criterion_fwd": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6420,7 +6419,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:28:44Z",
+ "generated": "2026-12-08T16:31:41Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

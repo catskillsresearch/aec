@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:28:44Z\
-**`sorry` tokens in `AEC/`:** 75 · 55 open · 58 blocked · 0 idk · 1378 done + 126 provisional · 1617 nodes.
+**Updated:** 2026-12-08T16:31:42Z\
+**`sorry` tokens in `AEC/`:** 74 · 54 open · 58 blocked · 0 idk · 1379 done + 126 provisional · 1617 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_610s_exist` | open | blocked |
+| `infra_11_4_criterion_fwd` | open | done |
 
 ## Open now
 
@@ -36,7 +36,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
-| `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence | `AEC/Section11/infra_11_4_criterion_fwd.lean` |  |
 | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings | `AEC/Section11/infra_11_4_extend_of_preserves.lean` |  |
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
@@ -192,7 +191,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` |  |
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
-| provisional | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` | `infra_11_4_criterion_fwd`, `infra_11_4_extend_of_preserves` |
+| provisional | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` | `infra_11_4_extend_of_preserves` |
 | provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union`, `lemma_11_4` |
 | provisional | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `infra_12_3_assemble` |
 | provisional | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `infra_12_5_assemble` |
@@ -1831,7 +1830,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
 | done | `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition |  |
-| open | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence |  |
+| done | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence |  |
 | open | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings |  |
 | done | `infra_11_4_extend_relbasis` | infra | Lemma 11.4: extend a relatively independent set to a relative basis |  |
 | done | `infra_11_4_lower_span` | infra | Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces |  |
@@ -1877,7 +1876,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
-| provisional | `lemma_11_4` | goal | Thm 11.4 | `infra_11_4_criterion_fwd`, `infra_11_4_extend_of_preserves` |
+| provisional | `lemma_11_4` | goal | Thm 11.4 | `infra_11_4_extend_of_preserves` |
 | provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union`, `lemma_11_4` |
 | provisional | `proposition_11_6` | goal | Prop 11.6 | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | goal | Prop 11.7 | `infra_11_7_assemble` |
