@@ -156,15 +156,22 @@ def Req2 (M : General.Matrix78 W hμ hκ X p seq ρ) (i : (Order.succ ρ).ord.To
 /-- **The successor dichotomy** at stage `i` (aec.tex 2973): "if some list d of length at most λ
 from S_i makes tp(b, d/X_i) nonisolated relative to b, apply Proposition 7.3. It gives a
 same-level extension of X_i in which this joint type has a nonfree extension ... The new base is
-the extension just chosen." -/
+the extension just chosen."
+
+REPAIR OF STUB DECOMPOSITION (Dec 8): the earlier form required a nonfree extension at the
+successor for *every* nonisolated list at once; the paper applies Proposition 7.3 to *some* such
+list ("if some list d ... apply Proposition 7.3"), so the successor carries a nonfree extension for
+one chosen nonisolated list. -/
 def Dich (M : General.Matrix78 W hμ hκ X p seq ρ) (i : (Order.succ ρ).ord.ToType) : Prop :=
-  ∀ {J : Type u} (d : J → Occurrence K S (W.asSystem hκ (M.Ys i))), #J ≤ μ → (∀ a, d a ∈ M.Sb i) →
-    ¬ IsRelativelyIsolated (M.joint i d) (Equiv.refl _) →
-    ∃ k, ∃ hk : i ⋖ k, ¬ General.IsTiedFree (M.stX i k hk.le)
-      ((asTuple (M.j k) (M.j_arrow k) ((M.stY i k hk.le).mapOcc ∘ seqJoint (M.b i) d)).restrict
-        (M.stX i k hk.le) (M.stX_arrow i k hk.le))
-      (asTuple (M.j k) (M.j_arrow k) ((M.stY i k hk.le).mapOcc ∘ seqJoint (M.b i) d))
-      (Equiv.refl _)
+  (∃ (J : Type u) (d : J → Occurrence K S (W.asSystem hκ (M.Ys i))), #J ≤ μ ∧
+      (∀ a, d a ∈ M.Sb i) ∧ ¬ IsRelativelyIsolated (M.joint i d) (Equiv.refl _)) →
+    ∃ (J : Type u) (d : J → Occurrence K S (W.asSystem hκ (M.Ys i))), #J ≤ μ ∧
+      (∀ a, d a ∈ M.Sb i) ∧ ¬ IsRelativelyIsolated (M.joint i d) (Equiv.refl _) ∧
+      ∃ k, ∃ hk : i ⋖ k, ¬ General.IsTiedFree (M.stX i k hk.le)
+        ((asTuple (M.j k) (M.j_arrow k) ((M.stY i k hk.le).mapOcc ∘ seqJoint (M.b i) d)).restrict
+          (M.stX i k hk.le) (M.stX_arrow i k hk.le))
+        (asTuple (M.j k) (M.j_arrow k) ((M.stY i k hk.le).mapOcc ∘ seqJoint (M.b i) d))
+        (Equiv.refl _)
 
 /-- A stage at which "all the required lists are isolated" (aec.tex 2985): every list of length
 at most `λ` from `S_i` is isolated jointly with `b`. -/

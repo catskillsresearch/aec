@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T20:32:42Z",
+ "updated": "2026-12-08T20:35:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 51,
+ "sorryCount": 56,
  "doneCount": 1459,
  "counts": {
-  "open": 41,
-  "blocked": 50,
-  "provisional": 129,
+  "open": 44,
+  "blocked": 52,
+  "provisional": 130,
   "done": 1459,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 41,
-  "blocked": 42,
-  "provisional": 88,
+  "open": 44,
+  "blocked": 44,
+  "provisional": 89,
   "done": 1309,
   "idk": 0
  },
@@ -43,6 +43,21 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
  "statusChanges": [
+  {
+   "id": "infra_78s_stage",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_78s_tied_base_mono",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_78s_st_free",
+   "from": "open",
+   "to": "blocked"
+  },
   {
    "id": "infra_79s_m76_approx",
    "from": "blocked",
@@ -29134,17 +29149,17 @@
    "column": 3
   },
   {
-   "id": "infra_78s_stage",
-   "label": "Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character)",
+   "id": "infra_78s_st_fodor",
+   "label": "Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor)",
    "section": 7,
-   "file": "AEC/Section7/infra_78s_stage.lean",
+   "file": "AEC/Section7/infra_78s_st_fodor.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 2977-2985 'This process must reach an indicated stage at which every list in the second closure requirement is isolated jointly with b ... Fix a stage i at which all the required lists are isolated.'",
+   "detail": "aec.tex 2977-2981 'The set of these stages is stationary in the regular cardinal ρ^+ ... there is j(i) < i with d_i ⊆ S_{j(i)}. Fodor''s pressing-down argument [Fod56] makes j(i) constant on a stationary subset ... Partitioning the stationary subset into these ρ possibilities retains a stationary piece'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character)",
+   "paper": "Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor)",
    "sectionTitle": "Section 7",
    "verified": false,
    "sorryCount": 1,
@@ -29160,6 +29175,200 @@
     "Quot.sound"
    ],
    "column": 3
+  },
+  {
+   "id": "infra_78s_st_free",
+   "label": "Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_st_free.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_78s_st_union, infra_78s_tied_base_mono, infra_78s_tied_restrict. aec.tex 2983 'In the final union, the tuple (b, d) has length at most λ < ρ^+. Local character makes its type free from some X_j. Its restrictions at every later successor are then free from their preceding base'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_78s_st_union",
+    "infra_78s_tied_base_mono",
+    "infra_78s_tied_restrict"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_613s_local",
+    "infra_69s_exists_seq",
+    "infra_78s_st_union",
+    "infra_78s_tied_base_mono",
+    "infra_78s_tied_restrict"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_78s_st_union",
+   "label": "Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_st_union.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2973-2983 'At limits use the working scheme''s unions ... All these unions have size κ, since ρ^+ < κ. ... In the final union, the tuple (b, d) has length at most λ < ρ^+.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_78s_stage",
+   "label": "Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character)",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_stage.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2977-2985 'This process must reach an indicated stage at which every list in the second closure requirement is isolated jointly with b ... Fix a stage i at which all the required lists are isolated.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_78s_st_fodor",
+    "infra_78s_st_free",
+    "infra_78s_tied_reindex"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_78s_st_fodor",
+    "infra_78s_st_free",
+    "infra_78s_tied_reindex"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_78s_tied_base_mono",
+   "label": "Prop 7.8 (scheme): base monotonicity of tied freeness",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_tied_base_mono.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_78s_tied_restrict. aec.tex 2983 'Local character makes its type free from some X_j. Its restrictions at every later successor are then free from their preceding base'; port of infra_78_tiedFree_base_mono with Lemma 6.9 at the level.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): base monotonicity of tied freeness",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_78s_tied_restrict"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_610s_ta_move",
+    "infra_78s_tied_restrict"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_78s_tied_reindex",
+   "label": "Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_tied_reindex.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2981 'There are at most ρ^λ = ρ possible lists in the resulting fixed S_j ... one fixed list d witnesses nonfree extensions at stationarily many stages' (lists counted up to reindexing).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_79s_tied_congr",
+    "infra_79s_tied_type"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_78s_tied_restrict",
+   "label": "Prop 7.8 (scheme): restriction of tied freeness along X → A → B",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_tied_restrict.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2983 'Its restrictions at every later successor are then free from their preceding base'; port of infra_78_tiedFree_restrict.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): restriction of tied freeness along X → A → B",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_79_assemble",
@@ -64359,6 +64568,66 @@
    "kind": "hard"
   },
   {
+   "from": "infra_78s_st_union",
+   "to": "infra_78s_st_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_tied_restrict",
+   "to": "infra_78s_st_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_tied_base_mono",
+   "to": "infra_78s_st_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_local",
+   "to": "infra_78s_st_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_78s_st_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_st_free",
+   "to": "infra_78s_stage",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_st_fodor",
+   "to": "infra_78s_stage",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_tied_reindex",
+   "to": "infra_78s_stage",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_tied_restrict",
+   "to": "infra_78s_tied_base_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_ta_move",
+   "to": "infra_78s_tied_base_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_type",
+   "to": "infra_78s_tied_reindex",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_congr",
+   "to": "infra_78s_tied_reindex",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -64500,6 +64769,7 @@
   "infra_12_6_above",
   "infra_713_prime_hull",
   "infra_73s_alt2_exists",
+  "infra_78s_tied_restrict",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

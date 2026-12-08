@@ -3556,7 +3556,43 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_78s_st_fodor": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_st_free": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_st_union": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_78s_stage": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_tied_base_mono": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_tied_reindex": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_tied_restrict": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6700,7 +6736,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:32:42Z",
+ "generated": "2026-12-08T20:35:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7390,7 +7426,13 @@
   "infra_78s_rename_iso": "theorem",
   "infra_78s_return": "theorem",
   "infra_78s_shrink": "theorem",
+  "infra_78s_st_fodor": "theorem",
+  "infra_78s_st_free": "theorem",
+  "infra_78s_st_union": "theorem",
   "infra_78s_stage": "theorem",
+  "infra_78s_tied_base_mono": "theorem",
+  "infra_78s_tied_reindex": "theorem",
+  "infra_78s_tied_restrict": "theorem",
   "infra_79_assemble": "theorem",
   "infra_79_descent": "theorem",
   "infra_79_descent_bounded": "theorem",

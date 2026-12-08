@@ -3886,3 +3886,22 @@ sequence of `tp(w/A)` inside `A` (`infra_79s_id_seq`, "a level-ν section contai
 `infra_79s_seq_shrink`) make both majority exception sets (`infra_79s_m76_majority`) smaller than the
 `w`-sequence; "Choose one index outside the two exception sets. The candidates agree on w_i, because w_i lies
 in Z, so their free lifts agree on w" (aec.tex 2920) is `infra_76_two_good` and the agreement over `Z`.
+
+### Proposition 7.8 for every working scheme: `infra_78s_stage` pre-decomposed (Dec 8)
+
+`infra_78s_stage` (aec.tex 2977-2985 "Fix a stage i at which all the required lists are isolated") is now
+assembled, sorry-free, from six stubs: `infra_78s_st_fodor` (2977-2981 "Fodor's pressing-down argument
+[Fod56] makes j(i) constant on a stationary subset ... Partitioning the stationary subset into these ρ
+possibilities retains a stationary piece"), `infra_78s_st_free` (2983 "In the final union ... Local character
+makes its type free from some X_j. Its restrictions at every later successor are then free from their
+preceding base"), its pieces `infra_78s_st_union` (the final union), `infra_78s_tied_restrict` and
+`infra_78s_tied_base_mono` (ports of `infra_78_tiedFree_restrict` / `infra_78_tiedFree_base_mono`), and
+`infra_78s_tied_reindex`.
+- REPAIR OF STUB DECOMPOSITION: `General.Matrix78.Dich` (infra_78s_matrix.lean) asked for a nonfree
+  extension at the successor for *every* nonisolated list simultaneously. aec.tex 2973: "if some list d of
+  length at most λ from S_i makes tp(b, d/X_i) nonisolated relative to b, apply Proposition 7.3. It gives a
+  same-level extension of X_i in which this joint type has a nonfree extension". Restated: if some list is
+  nonisolated, the successor has a nonfree extension for one chosen nonisolated list. Only `infra_78s_engine`
+  (stub) produces it and only `infra_78s_stage` consumes it.
+- interpretation (not a repair): "at most ρ^λ = ρ possible lists" (2981) counts lists up to reindexing by
+  their length (a cardinal ≤ λ); `infra_78s_tied_reindex` makes the nonfree property invariant under it.
