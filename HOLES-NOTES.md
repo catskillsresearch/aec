@@ -3260,3 +3260,4 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   span is the same calculation using the corresponding pieces in the larger independent set"):
   contraction by the pieces strictly below t, then `infra_pm_skew`.
 - `infra_11_4_extend_of_preserves` (4364): preserve, extend, assemble. `lemma_11_4` has no sorry.
+- `infra_610s_move_mixed` DONE, sorry-free (aec.tex 2710 "computed by transporting sufficiently long approximations in A"): Definition 5.2(3) saturation ("A joint diagram of bounded length that extends the diagram of an actual bounded list ... is realized over that list at its own level", `IsSaturated`) realizes (f xs, Z) over xs in an extension of A at level ν; the one-level criterion `diagram_iso` gives a structural isomorphism A ≃ that extension matching xs, and Z is pulled back. Port of `infra_78_move_mixed`. No repair.

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:34:24Z",
+ "updated": "2026-12-08T16:35:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
- "doneCount": 1382,
+ "sorryCount": 74,
+ "doneCount": 1383,
  "counts": {
-  "open": 56,
+  "open": 55,
   "blocked": 59,
   "provisional": 125,
-  "done": 1382,
+  "done": 1383,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
+  "open": 55,
   "blocked": 51,
   "provisional": 92,
-  "done": 1225,
+  "done": 1226,
   "idk": 0
  },
  "legend": {
@@ -43,6 +43,11 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
  "statusChanges": [
+  {
+   "id": "infra_610s_move_mixed",
+   "from": "open",
+   "to": "done"
+  },
   {
    "id": "infra_11_10_tb_leaf_iso",
    "from": "open",
@@ -9908,7 +9913,7 @@
    "section": 11,
    "file": "AEC/Section11/infra_11_10_li_root.lean",
    "status": "blocked",
-   "detail": "TRANSITIVE-BLOCKED on infra_11_10_li_match. Claim 11.10 leaf iso: root isomorphism W_0 = U_0 over X_0 carrying the root marked coordinates, from the second assertion for zero axes on the restrictions to no axes (aec.tex 4500; Lemma 11.5 restriction 4364).",
+   "detail": "Claim 11.10 leaf iso: root isomorphism W_0 = U_0 over X_0 carrying the root marked coordinates, from the second assertion for zero axes on the restrictions to no axes (aec.tex 4500; Lemma 11.5 restriction 4364).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10251,7 +10256,7 @@
    "file": "AEC/Section11/infra_11_10_tb_leaf_iso.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_10_li_match, infra_11_10_li_root. aec.tex 4500: root complements of size µ, zero-axis second assertion (hamal0) at the root, first assertion for the shape (hext) at nonroot labels: a permitted arrow V → U carrying the marked coordinates to the reserved ones.",
+   "detail": "aec.tex 4500: root complements of size µ, zero-axis second assertion (hamal0) at the root, first assertion for the shape (hext) at nonroot labels: a permitted arrow V → U carrying the marked coordinates to the reserved ones.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -18493,7 +18498,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_610s_move_mixed",
     "infra_610s_tied_at"
    ],
    "declKind": "theorem",
@@ -18515,15 +18519,15 @@
    "label": "Thm 6.10 (scheme): moving a bounded query into A",
    "section": 7,
    "file": "AEC/Section7/infra_610s_move_mixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 2710 'computed by transporting sufficiently long approximations in A'; Def 5.2(3) saturation. General infra_78_move_mixed.",
+   "detail": "aec.tex 2710 'computed by transporting sufficiently long approximations in A'; Def 5.2(3) saturation. General infra_78_move_mixed. Filled (Dec 8): saturation (Def 5.2(3)) realizes the joint diagram of (f xs, Z) over xs at level ν; the one-level diagram criterion gives a structural isomorphism A ≃ extension matching xs; pull Z back along it.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 6.10 (scheme): moving a bounded query into A",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -18532,7 +18536,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -61990,7 +61993,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_610s_move_mixed",
   "infra_610s_tied_at",
   "infra_713_prime_hull",
   "infra_9_6_above",

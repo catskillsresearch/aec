@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:34:24Z\
-**`sorry` tokens in `AEC/`:** 75 · 56 open · 59 blocked · 0 idk · 1382 done + 125 provisional · 1622 nodes.
+**Updated:** 2026-12-08T16:35:00Z\
+**`sorry` tokens in `AEC/`:** 74 · 55 open · 59 blocked · 0 idk · 1383 done + 125 provisional · 1622 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_10_tb_leaf_iso` | open | blocked |
-| `infra_11_10_li_root` | open | blocked |
+| `infra_610s_move_mixed` | open | done |
 
 ## Open now
 
@@ -50,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_610s_move_mixed` | infra | Thm 6.10 (scheme): moving a bounded query into A | `AEC/Section7/infra_610s_move_mixed.lean` |  |
 | `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B | `AEC/Section7/infra_610s_tied_at.lean` |  |
 | `infra_610s_unique` | infra | Thm 6.10 (scheme): two tied free lifts have one type | `AEC/Section7/infra_610s_unique.lean` |  |
 | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `AEC/Section7/infra_67s_realize_larger.lean` |  |
@@ -539,8 +537,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `general_theorem_7_13_scheme` | goal | Theorem 7.13, arbitrary working scheme | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |
 | blocked | `general_theorem_7_9_scheme` | goal | Theorem 7.9 (any working scheme) | `general_proposition_7_5_scheme_embed`, `general_theorem_7_9_scheme_exists` |
 | blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate` |
-| blocked | `infra_610s_exist` | infra | Thm 6.10 (scheme): existence of the tied free lift | `infra_610s_move_mixed`, `infra_610s_tied_at` |
-| open | `infra_610s_move_mixed` | infra | Thm 6.10 (scheme): moving a bounded query into A |  |
+| blocked | `infra_610s_exist` | infra | Thm 6.10 (scheme): existence of the tied free lift | `infra_610s_tied_at` |
+| done | `infra_610s_move_mixed` | infra | Thm 6.10 (scheme): moving a bounded query into A |  |
 | open | `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B |  |
 | open | `infra_610s_unique` | infra | Thm 6.10 (scheme): two tied free lifts have one type |  |
 | done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
