@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:10:25Z",
+ "updated": "2026-12-08T20:10:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 59,
- "doneCount": 1447,
+ "sorryCount": 58,
+ "doneCount": 1448,
  "counts": {
-  "open": 48,
+  "open": 47,
   "blocked": 53,
   "provisional": 129,
-  "done": 1447,
+  "done": 1448,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 48,
+  "open": 47,
   "blocked": 44,
   "provisional": 88,
-  "done": 1298,
+  "done": 1299,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75s_pf_product",
+   "id": "infra_75s_type_amalgam",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -25980,7 +25980,7 @@
    "file": "AEC/Section7/infra_75s_pf_product.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_75s_base_congr, infra_75s_target_push, infra_75s_type_amalgam. aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension ... Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
+   "detail": "aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension ... Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25991,8 +25991,7 @@
    "holes": [],
    "blockers": [
     "infra_75s_base_congr",
-    "infra_75s_target_push",
-    "infra_75s_type_amalgam"
+    "infra_75s_target_push"
    ],
    "declKind": "theorem",
    "deps": [
@@ -26104,7 +26103,7 @@
    "label": "Prop 7.5(3) (scheme): type-identifying amalgamation at one level",
    "section": 7,
    "file": "AEC/Section7/infra_75s_type_amalgam.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension, identifying x and b over X.'",
    "path": "main",
@@ -26121,7 +26120,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

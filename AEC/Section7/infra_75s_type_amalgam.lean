@@ -40,7 +40,58 @@ theorem infra_75s_type_amalgam {K : AbstractElementaryClass.{u}} {S : SystemShap
           Occurrence K S (W.asSystem hκ top)) =
         ⟨(t2.val (e2.symm i)).1,
             f2.onVertex (t2.val (e2.symm i)).1 (t2.val (e2.symm i)).2⟩ := by
-  sorry
+  classical
+  rcases t1 with ⟨ν1, hν1, H1, i1, hi1, x1, v1⟩
+  rcases t2 with ⟨ν2, hν2, H2, i2, hi2, x2, v2⟩
+  simp only at h1 h2
+  subst h1 h2
+  obtain ⟨ρ, hρ, H, g1, g2, hg1, hg2, hc, hv⟩ := hS
+  by_cases hV : Nonempty S.Vertex
+  · obtain ⟨v0⟩ := hV
+    have hle : ν2 ≤ ρ := by
+      have a := W.vertex_card hκ H1 v0
+      have b := W.vertex_card hρ H v0
+      exact a.symm.le.trans
+        ((Cardinal.mk_le_of_injective (g1.onVertex v0).injective).trans b.le)
+    let xs := Sum.elim g1.mapOcc g2.mapOcc
+    have hb : #(Occurrence K S (W.asSystem hν1 H1) ⊕ Occurrence K S (W.asSystem hν2 H2)) ≤ ν2 := by
+      rw [mk_sum, lift_id, lift_id]
+      exact (add_le_add (General.cardOcc H1) (General.cardOcc H2)).trans
+        (add_eq_self (W.eligible_infinite _ hκ)).le
+    obtain ⟨D, j, hj, hjr⟩ := hW.2.1.downward hρ hκ H _ xs hle hb
+    obtain ⟨f1, hf1, hf1c⟩ := infra_79s_factorImage g1 j hg1 hj (fun a => by
+      obtain ⟨y, hy⟩ := hjr (.inl a); exact ⟨y, hy⟩)
+    obtain ⟨f2, hf2, hf2c⟩ := infra_79s_factorImage g2 j hg2 hj (fun a => by
+      obtain ⟨y, hy⟩ := hjr (.inr a); exact ⟨y, hy⟩)
+    refine ⟨D, f1, f2, hf1, hf2, fun v => ?_, fun i => ?_⟩
+    · ext a
+      apply (j.onVertex v).injective
+      have h := DFunLike.congr_fun (hc v) a
+      have e1 := DFunLike.congr_fun (congrArg (fun g => g.onVertex v) hf1c) (i1.onVertex v a)
+      have e2 := DFunLike.congr_fun (congrArg (fun g => g.onVertex v) hf2c) (i2.onVertex v a)
+      simp only [SystemArrow.comp, Language.Embedding.comp_apply] at h e1 e2 ⊢
+      rw [e1, e2]
+      exact h
+    · have hinj : ∀ a b : Occurrence K S (W.asSystem hκ D), j.mapOcc a = j.mapOcc b → a = b := by
+        rintro ⟨wa, ya⟩ ⟨wb, yb⟩ h
+        simp only [SystemArrow.mapOcc, Sigma.mk.inj_iff] at h
+        obtain ⟨rfl, h2⟩ := h
+        exact congrArg (Sigma.mk wa) ((j.onVertex wa).injective (eq_of_heq h2))
+      apply hinj
+      have c1 := DFunLike.congr_fun (congrArg (fun g => g.onVertex (v1 (e1.symm i)).1) hf1c)
+        (v1 (e1.symm i)).2
+      have c2 := DFunLike.congr_fun (congrArg (fun g => g.onVertex (v2 (e2.symm i)).1) hf2c)
+        (v2 (e2.symm i)).2
+      simp only [SystemArrow.comp, Language.Embedding.comp_apply] at c1 c2
+      simp only [SystemArrow.mapOcc]
+      rw [c1, c2]
+      exact hv i
+  · have h0 : #PEmpty.{u + 1} < ν2 := by
+      rw [mk_eq_zero]; exact aleph0_pos.trans_le (W.eligible_infinite _ hκ)
+    obtain ⟨ψ, hψ, -⟩ := (W.diagram_iso H2 H1 _ _ h0).1 (W.diagram_empty H2 H1)
+    exact ⟨H1, SystemArrow.refl _, ψ, W.structural_iso _ _ _ (W.isStructIso_refl _),
+      W.structural_iso _ _ ψ hψ, fun v => (hV ⟨v⟩).elim,
+      fun i => (hV ⟨(v1 (e1.symm i)).1⟩).elim⟩
 
 end
 end AEC
