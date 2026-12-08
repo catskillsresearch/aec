@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:40:47Z\
-**`sorry` tokens in `AEC/`:** 69 · 61 open · 37 blocked · 0 idk · 1333 done + 136 provisional · 1567 nodes.
+**Updated:** 2026-12-08T14:43:28Z\
+**`sorry` tokens in `AEC/`:** 68 · 60 open · 37 blocked · 0 idk · 1334 done + 136 provisional · 1567 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_79s_lift_base` | open | done |
+| `infra_79s_tied_congr` | open | done |
 
 ## Open now
 
@@ -69,7 +69,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_79s_m76_restrict` | infra | Lemma 7.6 mixed: restriction identifies q_A' with q_A | `AEC/Section7/infra_79s_m76_restrict.lean` |  |
 | `infra_79s_rp_closure` | infra | Thm 7.9 (scheme): closure construction for (6) | `AEC/Section7/infra_79s_rp_closure.lean` |  |
 | `infra_79s_rp_family` | infra | Thm 7.9 (scheme): ν approximate retractions (Cor 6.16) | `AEC/Section7/infra_79s_rp_family.lean` |  |
-| `infra_79s_tied_congr` | infra | Tied freeness depends only on the type | `AEC/Section7/infra_79s_tied_congr.lean` |  |
 | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `AEC/Section8/infra_82_mark_push_tied.lean` |  |
 | `infra_82_mark_reflect_general` | infra | Lem 8.2 reflection, mark marginal (general W) | `AEC/Section8/ReflectGeneral.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
@@ -790,7 +789,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark |  |
 | open | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level |  |
 | blocked | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `infra_79s_galois_trans`, `infra_79s_id_seq`, `infra_79s_id_testing` |
-| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity`, `infra_79s_lift_free`, `infra_79s_tied_congr` |
+| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity`, `infra_79s_lift_free` |
 | done | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
 | open | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |
 | open | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) |  |
@@ -806,7 +805,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair | `infra_79s_rp_closure`, `infra_79s_rp_family` |
 | open | `infra_79s_rp_closure` | infra | Thm 7.9 (scheme): closure construction for (6) |  |
 | open | `infra_79s_rp_family` | infra | Thm 7.9 (scheme): ν approximate retractions (Cor 6.16) |  |
-| open | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type |  |
+| done | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type |  |
 | blocked | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B | `general_proposition_7_8_scheme` |
 | blocked | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization | `infra_79s_galois_trans`, `infra_79s_tied_type` |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |

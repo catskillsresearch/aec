@@ -2823,6 +2823,7 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
 Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rules (aec.tex 2802: "All objects and extensions in a displayed type are at one eligible level, unless a change of level is stated").
 - `infra_78s_rename_iso` DONE (aec.tex 3001 "Renaming U along this isomorphism gives the asserted extension of the original X"): the fragment is pulled back along the inverse arrow of the structural isomorphism (permitted by coherence), exactly as in `infra_79s_rename`. No statement change.
 - `infra_79s_lift_base` DONE (aec.tex 3010 "lift the type to a level-λ base by a presentation arrow"): X ≅ F(I) by Def 5.2(2) (`onto`), invert the structural isomorphism (coherence), and compose with the substitution arrow F(I) → F(λ.ord.ToType) along an order embedding I ↪o λ.ord.ToType (type I < λ.ord since #I = ν < λ). No statement change.
+- `infra_79s_tied_congr` DONE (aec.tex 3010; tied freeness reads only bounded diagrams of the lower type): general-scheme ports of `infra_78_diagramEq_of_sameGalois`, `infra_78_seq_diagram_transfer`, `infra_612_dEq_transport`, `infra_78_tiedFreeMixed_left_congr` (only `diagram_preserved`/`diagram_reindex`/`diagram_trans`; level comparison by `vertex_card`, or vacuous when the shape has no vertex). No statement change.
 
 ### Prop 10.7's level class is countably sup-closed (Dec 8) — interpretation, NOT a repair
 - Paper: aec.tex 4074 "Let B be a pointed model at a sufficiently closed level much larger than λ₀";
