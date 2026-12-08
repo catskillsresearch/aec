@@ -37,7 +37,7 @@ theorem infra_79s_m76_free_lift {K : AbstractElementaryClass.{u}} {S : SystemSha
   obtain ⟨T, hT, H⟩ := infra_79s_lift_free W hW T5 hT5
   refine ⟨T, hT, ?_⟩
   intro ν l hνT hlT hν hl hνl A B f hf qA hqA hlen
-  obtain ⟨Y, g, hg, bq, hgal, htied⟩ := H ν l hνT hlT hν hl hνl f hf qA hlen
+  obtain ⟨Y, g, hg, bq, hgal, htied⟩ := H ν l hνT hlT hν hl hνl f hf qA hqA hlen
   exact ⟨asTuple g hg bq, Equiv.refl _, rfl, hgal, htied⟩
 
 end

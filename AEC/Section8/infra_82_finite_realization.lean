@@ -32,7 +32,7 @@ theorem infra_82_finite_realization {K : AbstractElementaryClass.{u}} {S : Syste
     ∃ T, ∃ hE : EligibleSubclass R T,
       ∀ μ (hμ : μ ∈ T)
         (X : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ))
-        (p : TupleOver K S W ((EligibleSubclass.trans hE hR).1 hμ) X), Finite p.idx →
+        (p : TupleOver K S W ((EligibleSubclass.trans hE hR).1 hμ) X), p.ν = μ → Finite p.idx →
         ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ))
           (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
           (hf : W.permitted (X := X) (Y := Y) f)
@@ -41,7 +41,7 @@ theorem infra_82_finite_realization {K : AbstractElementaryClass.{u}} {S : Syste
           SameGaloisType p (asTuple f hf b) (Equiv.refl _) (Equiv.refl _) := by
   obtain ⟨Cl⟩ := general_levelClosure W _hpack R hR
   obtain ⟨T, hE, h⟩ := general_theorem_7_9_scheme W _hpack R hR Cl
-  exact ⟨T, hE, fun μ hμ X p hfin => (h μ hμ X p).1 hfin⟩
+  exact ⟨T, hE, fun μ hμ X p hpν hfin => (h μ hμ X p).1 hpν hfin⟩
 
 end
 end AEC

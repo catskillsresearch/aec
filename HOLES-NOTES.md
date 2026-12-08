@@ -3181,3 +3181,8 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
 - Note for `infra_11_5_union`'s owner: `Lemma115Union` names no pieces of the union; the limit step
   needs the union's pieces to be the union of the stages' pieces (4368 "take their unions at limit
   stages"), so `infra_11_12_bd_limit` keeps that clause itself.
+
+### Theorem 7.9 (any scheme): the type p is at X's level (Dec 8) — interpretation, NOT a repair
+- aec.tex 3008 "every finite-tuple type p = tp(b/X) has an all-dominated realization: there is Y ≥ X all-dominated over X + b realizing p", read with 2802 "All objects and extensions in a displayed type are at one eligible level, unless a change of level is stated". The existence clauses of `general_theorem_7_9_scheme` (and `_exists`) now take `p.ν = μ`; the embedding clause is unchanged.
+- Threaded: `infra_79s_lift_isolate` (`p.ν ≤ l` → `p.ν = ν`), `infra_79s_lift` (new `p.ν = ν`), `infra_79s_lift_free` (new `qA.ν = ν`, which is what `infra_610s_exist` needs), `infra_79s_identify` (`p.ν ≤ l` → `p.ν = ν`). `infra_79s_galois_trans` keeps its general hypotheses `p.ν ≤ l`, `r2.ν ≤ l` (a composition lemma; it is applied with `p.ν = ν ≤ l`).
+- Users: `GeneralTheorem713Scheme` passes `rfl` (`TupleList.whole` is hosted at the list's level). `infra_82_finite_realization` takes `p.ν = μ`; `infra_82_exists_eligible` gets it from a new field `StationaryPrescription.assign_level` (aec.tex 3556 "A stationary finite prescription for C assigns to every object X a type p_X of a finite tuple", read with 2802 as a type computed at X's level; interpretation). The only constructor, `zeroPrescription` (Section 9), inherits it.

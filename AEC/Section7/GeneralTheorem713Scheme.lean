@@ -103,7 +103,7 @@ theorem general_theorem_7_13_scheme {K : AbstractElementaryClass.{u}} {S : Syste
   refine ⟨fun L' _ e ei hPI' hm => hU μ m1 hμ X L hPI hS L' e ei hPI' hm,
     hL μ m2 hμ X L hPI hS, hcont, ?_⟩
   obtain ⟨-, hex, hemb⟩ := h79 μ m4 X L.whole
-  obtain ⟨Y, f, hf, b, hAll, hgal⟩ := hex hS hcont
+  obtain ⟨Y, f, hf, b, hAll, hgal⟩ := hex rfl hS hcont
   obtain ⟨h, -, hcomp, hb⟩ := hemb hS Y f hf b hAll hgal μ hμ L.host L.incl L.incl_arrow
     L.whole.val le_rfl (SameGaloisType.refl _)
   refine ⟨Y, f, hf, b, hAll, hgal, L.host, SystemArrow.refl _, h, fun v => ?_, fun a => ?_⟩

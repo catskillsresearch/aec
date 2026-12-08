@@ -451,6 +451,7 @@ def zeroPrescription {B : SingleModelData K} (r : StationaryPrescription K _ B.s
   n := r.n
   assign := fun hμ X => liftTuple (r.assign hμ X)
   arity := fun hμ X => r.arity hμ X
+  assign_level := fun hμ X => r.assign_level hμ X
   along := fun {μ ν} {hμ} {hν} {X} {Y} f _ => by
     obtain ⟨e, hfree⟩ := r.along (dropArr f) trivial
     have hfree' := lift_free (dropArr f) (r.assign hμ X) (r.assign hν Y) e hfree

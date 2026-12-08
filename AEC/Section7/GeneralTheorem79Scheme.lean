@@ -23,6 +23,11 @@ scheme, with "sufficiently closed" read as an eligible subclass of the Conventio
 (aec.tex 2132: "The intersection with the bound-closure class is still closed under strictly
 increasing countable suprema").
 
+Interpretation, not a repair: in the existence clauses the type `p` is hosted at the level `μ` of
+`X` (`p.ν = μ`): aec.tex 3008 "p = tp(b/X) ... there is Y ≥ X all-dominated over X + b realizing
+p", read with 2802 "All objects and extensions in a displayed type are at one eligible level,
+unless a change of level is stated".
+
 The proof follows aec.tex 3008–3026 step by step:
 * `infra_79s_lift_isolate`: lift to a much larger `λ` and apply Proposition 7.8 with `θ = ν`;
 * `infra_79s_retraction_pair`: Corollary 6.16 retractions and the closure construction (6);
@@ -51,7 +56,7 @@ theorem general_theorem_7_9_scheme_exists {K : AbstractElementaryClass.{u}} {S :
     (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hE : EligibleSubclass T5 T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
-        (p : TupleOver K S W ((EligibleSubclass.trans hE hT5).1 hμ) X),
+        (p : TupleOver K S W ((EligibleSubclass.trans hE hT5).1 hμ) X), p.ν = μ →
         (Finite p.idx ∨ (#p.idx < μ ∧ General.SatisfiesContinuityTied Cl p)) →
         ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
           (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
@@ -65,7 +70,7 @@ theorem general_theorem_7_9_scheme_exists {K : AbstractElementaryClass.{u}} {S :
   obtain ⟨T4, h4, hIdent⟩ := infra_79s_identify W hW T5 hT5
   have hE : EligibleSubclass T5 (T1 ∩ T2 ∩ T3 ∩ T4) :=
     ((h1.inter h2).inter h3).inter h4
-  refine ⟨_, hE, fun μ hμ X p hcase => ?_⟩
+  refine ⟨_, hE, fun μ hμ X p hpν hcase => ?_⟩
   have hμe : μ ∈ W.eligible := (EligibleSubclass.trans hE hT5).1 hμ
   have hbd : #p.idx < μ := by
     rcases hcase with hfin | ⟨hlt, -⟩
@@ -80,12 +85,12 @@ theorem general_theorem_7_9_scheme_exists {K : AbstractElementaryClass.{u}} {S :
   obtain ⟨⟨⟨hμ1, hμ2⟩, hμ3⟩, hμ4⟩ := hμ
   obtain ⟨⟨⟨hl1, hl2⟩, hl3⟩, hl4⟩ := hl
   obtain ⟨B, U, ι, hι, f, hf, bU, hseed, hT, hiso⟩ :=
-    hLift μ l hμ1 hl1 hμe hle' hμl X p hcase hpl
+    hLift μ l hμ1 hl1 hμe hle' hμl X p hcase hpν
   obtain ⟨A', U', toA, toU, incl', b', ιs, r, htoA, htoU, hincl', hr, hsq, hbU, hX, hcard,
     halmost, himg⟩ := hPair μ l hμ2 hl2 hμe hle' hμl.le X B U ι hι f hf bU hbd
   have hdom := hDesc μ l hμ3 hl3 hμe hle' hμl.le B U A' U' toA toU f incl' htoA htoU hf hincl'
     hsq r hcard hr halmost himg b' bU hbd hbU (fun c hc => hiso c hc.le)
-  obtain ⟨φ, hφ, hgal⟩ := hIdent μ l hμ4 hl4 hμe hle' hμl.le X p hbd hpl ι hι f hf bU hseed hT
+  obtain ⟨φ, hφ, hgal⟩ := hIdent μ l hμ4 hl4 hμe hle' hμl.le X p hbd hpν ι hι f hf bU hseed hT
     toA toU incl' htoA htoU hincl' hsq b' hbU hX
   exact ⟨U', _, _, b', infra_79s_rename φ hφ incl' hincl' b' hdom, hgal⟩
 
@@ -101,7 +106,7 @@ theorem general_theorem_7_9_scheme {K : AbstractElementaryClass.{u}} {S : System
     ∃ T, ∃ hE : EligibleSubclass T5 T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
         (p : TupleOver K S W ((EligibleSubclass.trans hE hT5).1 hμ) X),
-        (Finite p.idx →
+        (p.ν = μ → Finite p.idx →
           ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
             (hf : W.permitted (X := X) (Y := Y) f)
@@ -109,7 +114,7 @@ theorem general_theorem_7_9_scheme {K : AbstractElementaryClass.{u}} {S : System
             AllDominated f hf p.idx b ∧
             SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)) ∧
         -- "More generally this holds for a bounded marginal satisfying Definition 7.7."
-        (#p.idx < μ → General.SatisfiesContinuityTied Cl p →
+        (p.ν = μ → #p.idx < μ → General.SatisfiesContinuityTied Cl p →
           ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
             (hf : W.permitted (X := X) (Y := Y) f)
@@ -140,9 +145,9 @@ theorem general_theorem_7_9_scheme {K : AbstractElementaryClass.{u}} {S : System
   obtain ⟨T1, h1, hEx⟩ := general_theorem_7_9_scheme_exists W hW T5 hT5 Cl
   obtain ⟨T2, h2, hEmb⟩ := general_proposition_7_5_scheme_embed W hW T5 hT5
   have hE : EligibleSubclass T5 (T1 ∩ T2) := h1.inter h2
-  refine ⟨_, hE, fun μ hμ X p => ⟨fun hfin => ?_, fun hlt hp => ?_, fun hlt => ?_⟩⟩
-  · exact hEx μ hμ.1 X p (Or.inl hfin)
-  · exact hEx μ hμ.1 X p (Or.inr ⟨hlt, hp⟩)
+  refine ⟨_, hE, fun μ hμ X p => ⟨fun hpν hfin => ?_, fun hpν hlt hp => ?_, fun hlt => ?_⟩⟩
+  · exact hEx μ hμ.1 X p hpν (Or.inl hfin)
+  · exact hEx μ hμ.1 X p hpν (Or.inr ⟨hlt, hp⟩)
   · intro Y f hf b hAll hgal ν hν N g hg b' hμν hN
     exact hEmb μ hμ.2 _ X Y p f hf b hlt hAll hgal ν hν N g hg b' hμν hN
 

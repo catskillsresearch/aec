@@ -36,7 +36,7 @@ theorem infra_82_exists_eligible {K : AbstractElementaryClass.{u}} {S : SystemSh
   refine ⟨T, hE, fun μ hμ X => ?_⟩
   let hel := Tail.mem hT hμ
   have hfin : Finite (P.assign hel X).idx := Finite.of_equiv _ (P.arity hel X).symm
-  obtain ⟨Y, f, hf, b, hAll, htype⟩ := hfinite μ hμ X (P.assign hel X) hfin
+  obtain ⟨Y, f, hf, b, hAll, htype⟩ := hfinite μ hμ X (P.assign hel X) (P.assign_level hel X) hfin
   let e := SystemArrow.refl (W.asSystem hel X)
   have he : W.permitted X X e := W.structural_iso X X e (W.isStructIso_refl X)
   exact ⟨⟨μ, hel, X, Y, f, hf, _, b, Equiv.refl _, htype.symm, hAll⟩,

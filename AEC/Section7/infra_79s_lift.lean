@@ -33,7 +33,7 @@ theorem infra_79s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
       ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X),
-        (Finite p.idx ∨ (#p.idx < ν ∧ General.SatisfiesContinuityTied Cl p)) →
+        (Finite p.idx ∨ (#p.idx < ν ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = ν →
         ∃ (B Y : W.Object l hl)
           (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
           (hι : W.permitted (X := X) (Y := B) ι)
@@ -49,13 +49,13 @@ theorem infra_79s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨T3, h3, H3⟩ := infra_79s_tied_congr W hW T5 hT5
   obtain ⟨T4, h4, H4⟩ := infra_79s_lift_continuity W hW T5 hT5 Cl
   refine ⟨T1 ∩ T2 ∩ T3 ∩ T4, ((h1.inter h2).inter h3).inter h4, ?_⟩
-  rintro ν l ⟨⟨⟨n1, n2⟩, n3⟩, n4⟩ ⟨⟨⟨l1, l2⟩, l3⟩, l4⟩ hν hl hνl X p hp
+  rintro ν l ⟨⟨⟨n1, n2⟩, n3⟩, n4⟩ ⟨⟨⟨l1, l2⟩, l3⟩, l4⟩ hν hl hνl X p hp hpν
   have hsmall : #p.idx < ν := by
     rcases hp with hfin | ⟨hlt, -⟩
     · exact (Cardinal.lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite ν hν)
     · exact hlt
   obtain ⟨B, ι, hι⟩ := H1 ν l n1 l1 hν hl hνl X
-  obtain ⟨Y, g, hg, bq, hgal, htied⟩ := H2 ν l n2 l2 hν hl hνl.le ι hι p hsmall
+  obtain ⟨Y, g, hg, bq, hgal, htied⟩ := H2 ν l n2 l2 hν hl hνl.le ι hι p hpν hsmall
   refine ⟨B, Y, ι, hι, g, hg, bq, hgal, ?_, ?_⟩
   · exact H3 ν l n3 l3 hν hl hνl.le ι hι p (asTuple g hg bq) (Equiv.refl _) rfl hsmall
       hgal htied

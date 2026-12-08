@@ -19,6 +19,11 @@ structure StationaryPrescription (K : AbstractElementaryClass.{u}) (S : SystemSh
     TupleOver K S W hμ X
   arity : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
     (assign hμ X).idx ≃ Fin n
+  /-- Interpretation (aec.tex 3556 "assigns to every object X a type p_X", read with 2802 "All
+  objects and extensions in a displayed type are at one eligible level, unless a change of level
+  is stated"): `p_X` is computed at the level of `X`. -/
+  assign_level : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
+    (assign hμ X).ν = μ
   along : ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     {X : W.Object μ hμ} {Y : W.Object ν hν}
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
