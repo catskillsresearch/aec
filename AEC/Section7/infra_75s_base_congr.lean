@@ -37,7 +37,30 @@ theorem infra_75s_base_congr {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (hT : General.IsTiedFreeMixed f p qB eB) :
     General.IsTiedFreeMixed f (⟨ν', hν', H', incl', hincl', p.idx, val'⟩ :
       TupleOver K S W hμ A) qB eB := by
-  sorry
+  let p' : TupleOver K S W hμ A := ⟨ν', hν', H', incl', hincl', p.idx, val'⟩
+  intro seq' ι Z Z0 hlong hι hιμ hmv
+  let seq : ApproximationSequence p :=
+    { τ := #ι
+      κIndex := seq'.κIndex
+      family := seq'.family
+      concat_bounded := seq'.concat_bounded
+      few_exceptions := fun {ι'} Z' h' => by
+        have h0 := seq'.few_exceptions Z' (h'.trans hι)
+        refine le_trans (Cardinal.mk_le_of_injective (f := fun s => (⟨s.1, ?_⟩ :
+          {i : seq'.κIndex // ¬ W.DiagramEq (X := p'.host) (Y := A)
+            (typeJoint (p := p') Z') (seqJoint (seq'.family i) Z')})) ?_) h0
+        · intro hc
+          apply s.2
+          have d := hD Z' (h'.trans_lt hιμ)
+          exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ d) hc
+        · intro s1 s2 h
+          have h2 := congrArg Subtype.val h
+          exact Subtype.ext h2 }
+  have hlong' : seq.τ + ℵ₀ < #seq.κIndex :=
+    show #ι + ℵ₀ < #seq'.κIndex from (add_le_add hι le_rfl).trans_lt hlong
+  have T := hT seq Z Z0 hlong' le_rfl hιμ hmv
+  have d := hD Z0 hιμ
+  exact W.diagram_trans _ _ _ _ _ _ d T
 
 end
 end AEC

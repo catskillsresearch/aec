@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:11:13Z",
+ "updated": "2026-12-08T20:11:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
- "doneCount": 1449,
+ "sorryCount": 56,
+ "doneCount": 1451,
  "counts": {
-  "open": 46,
-  "blocked": 53,
+  "open": 45,
+  "blocked": 52,
   "provisional": 129,
-  "done": 1449,
+  "done": 1451,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 46,
-  "blocked": 44,
+  "open": 45,
+  "blocked": 43,
   "provisional": 88,
-  "done": 1300,
+  "done": 1302,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75s_target_push",
+   "id": "infra_75s_base_congr",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_75s_pf_product",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -3944,7 +3949,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_75s_pf_product",
     "infra_75s_pf_project"
    ],
    "declKind": "theorem",
@@ -25806,7 +25810,7 @@
    "label": "Prop 7.5(3) (scheme): tied freeness depends on the base tuple only through bounded diagrams",
    "section": 7,
    "file": "AEC/Section7/infra_75s_base_congr.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2904 'For every bounded c in Y, Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
    "path": "main",
@@ -25823,7 +25827,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -25978,7 +25981,7 @@
    "label": "Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y",
    "section": 7,
    "file": "AEC/Section7/infra_75s_pf_product.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension ... Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
    "path": "main",
@@ -25989,9 +25992,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_75s_base_congr"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_lemma_7_2",
@@ -26005,7 +26006,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

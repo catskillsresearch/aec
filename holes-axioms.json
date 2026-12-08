@@ -3078,7 +3078,6 @@
   ],
   "infra_75s_base_congr": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3109,7 +3108,6 @@
   ],
   "infra_75s_pf_product": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6698,7 +6696,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:11:13Z",
+ "generated": "2026-12-08T20:11:33Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
