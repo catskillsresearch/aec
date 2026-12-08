@@ -769,7 +769,6 @@
   ],
   "infra_10_7_st_uniq_fresh": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5631,7 +5630,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T11:49:09Z",
+ "generated": "2026-12-08T11:51:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T11:49:39Z",
+ "updated": "2026-12-08T11:51:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 59,
- "doneCount": 1254,
+ "sorryCount": 58,
+ "doneCount": 1255,
  "counts": {
-  "open": 58,
+  "open": 57,
   "blocked": 5,
   "provisional": 152,
-  "done": 1254,
+  "done": 1255,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
+  "open": 57,
   "blocked": 5,
   "provisional": 115,
-  "done": 1102,
+  "done": 1103,
   "idk": 0
  },
  "legend": {
@@ -42,12 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_7_st_uniq_fresh",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 9,
+   "T3": 8,
    "T4": 42,
    "T5": 7
   },
@@ -7700,7 +7706,6 @@
    ],
    "blockers": [
     "infra_10_7_st_uniq_amalg",
-    "infra_10_7_st_uniq_fresh",
     "infra_10_7_st_uniq_section"
    ],
    "difficulty": {
@@ -7761,7 +7766,7 @@
    "label": "10.7 converse: a fresh product of n copies of p₀ over a λ₀-model",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_uniq_fresh.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4076 'A product can be witnessed by successive free realizations in models containing all preceding entries' (MinimalData.exists_ext n times).",
    "path": "main",
@@ -7774,10 +7779,9 @@
    "paperGoal": false,
    "paper": "10.7 converse: a fresh product of n copies of p₀ over a λ₀-model",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -56048,7 +56052,6 @@
   "infra_10_5_omit_union",
   "infra_10_6_scheme",
   "infra_10_7_st_uniq_amalg",
-  "infra_10_7_st_uniq_fresh",
   "infra_10_7_st_uniq_section",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",

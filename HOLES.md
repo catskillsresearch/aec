@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T11:49:39Z\
-**`sorry` tokens in `AEC/`:** 59 · 58 open · 5 blocked · 0 idk · 1254 done + 152 provisional · 1469 nodes.
+**Updated:** 2026-12-08T11:51:09Z\
+**`sorry` tokens in `AEC/`:** 58 · 57 open · 5 blocked · 0 idk · 1255 done + 152 provisional · 1469 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_7_st_uniq_fresh` | open | done |
 
 ## Open now
 
@@ -32,7 +34,6 @@ _None._
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_7_st_testing` | infra | 10.7 converse: bounded testing over B | `AEC/Section10/infra_10_7_st_testing.lean` |  |
 | `infra_10_7_st_uniq_amalg` | infra | 10.7 converse: products over one λ₀-model amalgamate | `AEC/Section10/infra_10_7_st_uniq_amalg.lean` |  |
-| `infra_10_7_st_uniq_fresh` | infra | 10.7 converse: a fresh product of n copies of p₀ over a λ₀-model | `AEC/Section10/infra_10_7_st_uniq_fresh.lean` |  |
 | `infra_10_7_st_uniq_section` | infra | 10.7 converse: a product is a product in a λ₀-section | `AEC/Section10/infra_10_7_st_uniq_section.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
@@ -1609,9 +1610,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change |  |
 | done | `infra_10_7_st_tail` | infra | 10.7 converse: the sufficiently closed levels T |  |
 | open | `infra_10_7_st_testing` | infra | 10.7 converse: bounded testing over B |  |
-| blocked | `infra_10_7_st_uniq` | infra | 10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀) | `infra_10_7_st_uniq_amalg`, `infra_10_7_st_uniq_fresh`, `infra_10_7_st_uniq_section` |
+| blocked | `infra_10_7_st_uniq` | infra | 10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀) | `infra_10_7_st_uniq_amalg`, `infra_10_7_st_uniq_section` |
 | open | `infra_10_7_st_uniq_amalg` | infra | 10.7 converse: products over one λ₀-model amalgamate |  |
-| open | `infra_10_7_st_uniq_fresh` | infra | 10.7 converse: a fresh product of n copies of p₀ over a λ₀-model |  |
+| done | `infra_10_7_st_uniq_fresh` | infra | 10.7 converse: a fresh product of n copies of p₀ over a λ₀-model |  |
 | open | `infra_10_7_st_uniq_section` | infra | 10.7 converse: a product is a product in a λ₀-section |  |
 | provisional | `infra_10_7_to_product` | infra | 10.7 independence yields a product | `infra_10_7_free` |
 | provisional | `infra_10_8_assemble` | infra | lemma_10_8 assemble | `infra_10_8_remaining`, `proposition_10_7` |
