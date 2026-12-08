@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-08T18:38:54Z",
+ "updated": "2026-12-08T18:45:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 60,
+ "sorryCount": 67,
  "doneCount": 1430,
  "counts": {
-  "open": 49,
-  "blocked": 52,
-  "provisional": 122,
+  "open": 55,
+  "blocked": 53,
+  "provisional": 123,
   "done": 1430,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 6,
-  "provisional": 33,
+  "provisional": 34,
   "done": 159,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 49,
-  "blocked": 46,
+  "open": 55,
+  "blocked": 47,
   "provisional": 89,
   "done": 1271,
   "idk": 0
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_713s_lift_proj",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "general_proposition_6_12_scheme",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -3638,6 +3649,50 @@
     }
    },
    "column": 3
+  },
+  {
+   "id": "general_proposition_6_12_scheme",
+   "label": "Prop 6.12 (products of bounded types), arbitrary working scheme",
+   "section": 6,
+   "file": "AEC/Section6/general_proposition_6_12_scheme.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2733 'Proposition 6.12 (Products of bounded types). ... The joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices. Binary products are symmetric ... Finite products associate, are permutation invariant, and commute with coordinate projections. Furthermore (p ⊗ q)^B = p_B ⊗ q^B. These assertions hold across eligible levels ...'",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 6.12 (products of bounded types), arbitrary working scheme",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_612s_assoc",
+    "infra_612s_base_change",
+    "infra_612s_exist",
+    "infra_612s_indep",
+    "infra_612s_perm",
+    "infra_612s_proj",
+    "infra_612s_symm"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_612s_assoc",
+    "infra_612s_base_change",
+    "infra_612s_exist",
+    "infra_612s_indep",
+    "infra_612s_perm",
+    "infra_612s_proj",
+    "infra_612s_symm"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4
   },
   {
    "id": "general_proposition_6_15",
@@ -19635,6 +19690,202 @@
    "blockers": []
   },
   {
+   "id": "infra_612s_assoc",
+   "label": "Prop 6.12 (scheme): associativity (actual µ-types)",
+   "section": 6,
+   "file": "AEC/Section6/infra_612s_assoc.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2733 'Finite products associate'. Port of infra_612_tied_assoc_copies.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12 (scheme): associativity (actual µ-types)",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_612s_base_change",
+   "label": "Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels",
+   "section": 6,
+   "file": "AEC/Section6/infra_612s_base_change.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2733 'Furthermore (p ⊗ q)^B = p_B ⊗ q^B. These assertions hold across eligible levels when all originating arities and uniform testing costs are bounded at the smallest level.' Port of infra_612_tied_base_change_copies.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_612s_exist",
+   "label": "Prop 6.12 (scheme): existence of p ⊗ q",
+   "section": 6,
+   "file": "AEC/Section6/infra_612s_exist.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2733 'For bounded types p(x), q(y) over A, realize p in an extension B ≥ A and then realize q^B in a further extension.' Port of infra_612_tied_exists.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12 (scheme): existence of p ⊗ q",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_612s_indep",
+   "label": "Prop 6.12 (scheme): independence of choices (actual µ-types)",
+   "section": 6,
+   "file": "AEC/Section6/infra_612s_indep.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2733 'The joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices.' Port of infra_612_tied_indep_copies.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12 (scheme): independence of choices (actual µ-types)",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_612s_perm",
+   "label": "Prop 6.12 (scheme): permutation invariance of finite products",
+   "section": 6,
+   "file": "AEC/Section6/infra_612s_perm.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2733 'Finite products associate, are permutation invariant'. Port of infra_612_tied_finite_perm_level.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12 (scheme): permutation invariance of finite products",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_612s_proj",
+   "label": "Prop 6.12 (scheme): finite products commute with coordinate projections",
+   "section": 6,
+   "file": "AEC/Section6/infra_612s_proj.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2733 '... and commute with coordinate projections.' Port of infra_612_tied_finite_proj_level.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12 (scheme): finite products commute with coordinate projections",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_612s_symm",
+   "label": "Prop 6.12 (scheme): symmetry (actual µ-types)",
+   "section": 6,
+   "file": "AEC/Section6/infra_612s_symm.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2733 'Binary products are symmetric, with the indicated permutation of coordinates.' Port of infra_612_tied_symm_copies.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.12 (scheme): symmetry (actual µ-types)",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
    "id": "infra_613_freeFrom_trans",
    "label": "Infra: IsFreeFrom transitivity",
    "section": 6,
@@ -23225,9 +23476,9 @@
    "label": "Thm 7.13 (scheme): finite projections of the lift are products",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift_proj.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3075 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types.'",
+   "detail": "TRANSITIVE-BLOCKED on general_proposition_6_12_scheme. aec.tex 3075 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23236,9 +23487,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_6_12_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_proposition_6_12_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -63074,6 +63329,46 @@
   {
    "from": "infra_82_pointed_general",
    "to": "infra_82_mixed_reflect_types",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_exist",
+   "to": "general_proposition_6_12_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_indep",
+   "to": "general_proposition_6_12_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_symm",
+   "to": "general_proposition_6_12_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_assoc",
+   "to": "general_proposition_6_12_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_perm",
+   "to": "general_proposition_6_12_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_proj",
+   "to": "general_proposition_6_12_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_base_change",
+   "to": "general_proposition_6_12_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_6_12_scheme",
+   "to": "infra_713s_lift_proj",
    "kind": "hard"
   },
   {

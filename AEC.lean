@@ -346,6 +346,15 @@ public import AEC.Section4.BinaryTreeOrder
 public import AEC.Section4.BlockTransposition
 public import AEC.Section7.general_proposition_7_5_scheme_product_free
 public import AEC.Section6.general_theorem_6_10_scheme
+public import AEC.Section6.general_proposition_6_12_scheme
+public import AEC.Section6.infra_612s_base_change
+public import AEC.Section6.infra_612s_proj
+public import AEC.Section6.infra_612s_perm
+public import AEC.Section6.infra_612s_assoc
+public import AEC.Section6.infra_612s_symm
+public import AEC.Section6.infra_612s_indep
+public import AEC.Section6.infra_612s_exist
+public import AEC.Section6.ProductTiedScheme
 public import AEC.Section6.infra_610s_exist
 public import AEC.Section6.infra_610s_unique
 public import AEC.Section6.infra_67s_amalgam_at_mu

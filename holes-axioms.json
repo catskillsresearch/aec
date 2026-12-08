@@ -382,6 +382,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_proposition_6_12_scheme": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_proposition_6_15": [
    "propext",
    "Classical.choice",
@@ -2110,6 +2116,48 @@
   ],
   "infra_612_tied_symm_level_joints": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_612s_assoc": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_612s_base_change": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_612s_exist": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_612s_indep": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_612s_perm": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_612s_proj": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_612s_symm": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6584,7 +6632,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:38:54Z",
+ "generated": "2026-12-08T18:45:45Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6661,6 +6709,7 @@
   "general_lemma_7_2": "theorem",
   "general_lemma_7_6": "theorem",
   "general_levelClosure": "theorem",
+  "general_proposition_6_12_scheme": "theorem",
   "general_proposition_6_15": "theorem",
   "general_proposition_6_3": "theorem",
   "general_proposition_7_3": "theorem",
@@ -6987,6 +7036,13 @@
   "infra_612_tied_symm_copies": "theorem",
   "infra_612_tied_symm_core": "theorem",
   "infra_612_tied_symm_level_joints": "theorem",
+  "infra_612s_assoc": "theorem",
+  "infra_612s_base_change": "theorem",
+  "infra_612s_exist": "theorem",
+  "infra_612s_indep": "theorem",
+  "infra_612s_perm": "theorem",
+  "infra_612s_proj": "theorem",
+  "infra_612s_symm": "theorem",
   "infra_613_freeFrom_trans": "theorem",
   "infra_613s_bounded": "theorem",
   "infra_613s_local": "theorem",

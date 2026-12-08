@@ -3630,3 +3630,29 @@ changes. Lemma 8.2 itself is unchanged.
 - Board edges by the paper's citations in 3333: Theorem 6.6 (`general_theorem_6_6`), the mixed Lemma 7.2
   (`infra_72s_tied_of_isolated_mixed`, "Each list computes the free extension of its small type there"),
   the small pair isomorphism test (`infra_82_pointed_general`).
+
+### Proposition 6.12 for every working scheme pre-decomposed (Dec 8) — interpretation, NOT a repair
+- aec.tex 2733: "Proposition 6.12 (Products of bounded types). For bounded types p(x), q(y) over A, realize p
+  in an extension B ≥ A and then realize q^B in a further extension. The joint type of (x, y) over A, denoted
+  p ⊗ q, is independent of all choices. Binary products are symmetric, with the indicated permutation of
+  coordinates. Finite products associate, are permutation invariant, and commute with coordinate projections.
+  Furthermore (p ⊗ q)^B = p_B ⊗ q^B. These assertions hold across eligible levels when all originating
+  arities and uniform testing costs are bounded at the smallest level."
+- `general_proposition_6_12_scheme` (AEC/Section6): the seven clauses of the single-model `proposition_6_12`
+  (ProductTied.lean) with `P.scheme ↦ W`, assembled from the stubs `infra_612s_exist`, `_indep`, `_symm`,
+  `_assoc`, `_perm`, `_proj`, `_base_change` (one per clause, levels intersected as in Convention 5.3).
+- Interpretation 1 (realizations): `General.IsProductTied` (existing vocabulary) — "realize q^B" is the tied
+  free lift `General.IsTiedFreeMixed` of Theorem 6.10, with the realization of p and the lift of q at any
+  eligible levels ("across eligible levels").
+- Interpretation 2 (strength of "independent of all choices" across levels): the joint type over A is its
+  actual µ-type, compared on level-µ copies, per 2664 (Cor 6.7) "Types of tuples of length less than ν over A
+  obtained in a larger object are actual ν-types". This is the full English claim: a Galois type over A is
+  determined by its µ-copy; the paper makes no claim of a literal amalgam between two hosts above µ (the
+  scheme's `SameGaloisType` is a literal amalgam, transitive only at one level, BoundedProducts.lean
+  `SameGaloisType.trans_via`). Same strength as the single-model clause 2; nothing dropped relative to 2733.
+- Interpretation 3 (arities): "bounded types", "arities ... bounded at the smallest level" read as `#idx < µ`
+  at the level µ of A, as in `general_theorem_6_10_scheme` (2710 "the costs must remain below the level of A").
+- Interpretation 4 (associativity, finite clauses): intermediate products are types over A, so they are taken
+  at level µ (`pq.ν = µ`, `General.IsFiniteProductTiedLevel`), as in the single-model clauses 4–6.
+- Board: edge `general_proposition_6_12_scheme → infra_713s_lift_proj` (3075 "The finite projections of a free
+  lift are the free lifts of the finite projections, by Proposition 6.12").

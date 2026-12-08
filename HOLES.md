@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:38:54Z\
-**`sorry` tokens in `AEC/`:** 60 · 49 open · 52 blocked · 0 idk · 1430 done + 122 provisional · 1653 nodes.
+**Updated:** 2026-12-08T18:45:45Z\
+**`sorry` tokens in `AEC/`:** 67 · 55 open · 53 blocked · 0 idk · 1430 done + 123 provisional · 1661 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_713s_lift_proj` | open | blocked |
+| `general_proposition_6_12_scheme` | open | provisional |
 
 ## Open now
 
@@ -43,11 +46,17 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
+| `infra_612s_assoc` | infra | Prop 6.12 (scheme): associativity (actual µ-types) | `AEC/Section6/infra_612s_assoc.lean` |  |
+| `infra_612s_base_change` | infra | Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels | `AEC/Section6/infra_612s_base_change.lean` |  |
+| `infra_612s_exist` | infra | Prop 6.12 (scheme): existence of p ⊗ q | `AEC/Section6/infra_612s_exist.lean` |  |
+| `infra_612s_indep` | infra | Prop 6.12 (scheme): independence of choices (actual µ-types) | `AEC/Section6/infra_612s_indep.lean` |  |
+| `infra_612s_perm` | infra | Prop 6.12 (scheme): permutation invariance of finite products | `AEC/Section6/infra_612s_perm.lean` |  |
+| `infra_612s_proj` | infra | Prop 6.12 (scheme): finite products commute with coordinate projections | `AEC/Section6/infra_612s_proj.lean` |  |
+| `infra_612s_symm` | infra | Prop 6.12 (scheme): symmetry (actual µ-types) | `AEC/Section6/infra_612s_symm.lean` |  |
 | `infra_67s_amalgam_at_mu` | infra | Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A | `AEC/Section6/infra_67s_amalgam_at_mu.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
 | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections | `AEC/Section7/infra_713s_lift_det.lean` |  |
-| `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products | `AEC/Section7/infra_713s_lift_proj.lean` |  |
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme | `AEC/Section7/infra_72s_tied_of_isolated_mixed.lean` |  |
@@ -162,6 +171,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
+| provisional | `general_proposition_6_12_scheme` | Prop 6.12 (products of bounded types), arbitrary working scheme | `AEC/Section6/general_proposition_6_12_scheme.lean` | `infra_612s_assoc`, `infra_612s_base_change`, `infra_612s_exist`, `infra_612s_indep`, `infra_612s_perm`, `infra_612s_proj`, `infra_612s_symm` |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section6/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
@@ -391,6 +401,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
 | done | `fid_67_general_package` | fid | Sections 6.15–7.13 package (Path A scope) |  |
 | done | `general_lemma_6_1_scheme` | goal | Lemma 6.1 for a working scheme (with specified maps) |  |
+| provisional | `general_proposition_6_12_scheme` | goal | Prop 6.12 (products of bounded types), arbitrary working scheme | `infra_612s_assoc`, `infra_612s_base_change`, `infra_612s_exist`, `infra_612s_indep`, `infra_612s_perm`, `infra_612s_proj`, `infra_612s_symm` |
 | done | `general_theorem_6_10_scheme` | goal | Thm 6.10 (scheme): stationary free extension, mixed levels |  |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
@@ -467,6 +478,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_tied_symm_core` | infra | Symmetry core (diagram-form joint hypotheses) |  |
 | done | `infra_612_tied_symm_level_joints` | infra | Prop 6.12 (3) symmetry, joints at A's level (tied) |  |
 | done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
+| open | `infra_612s_assoc` | infra | Prop 6.12 (scheme): associativity (actual µ-types) |  |
+| open | `infra_612s_base_change` | infra | Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels |  |
+| open | `infra_612s_exist` | infra | Prop 6.12 (scheme): existence of p ⊗ q |  |
+| open | `infra_612s_indep` | infra | Prop 6.12 (scheme): independence of choices (actual µ-types) |  |
+| open | `infra_612s_perm` | infra | Prop 6.12 (scheme): permutation invariance of finite products |  |
+| open | `infra_612s_proj` | infra | Prop 6.12 (scheme): finite products commute with coordinate projections |  |
+| open | `infra_612s_symm` | infra | Prop 6.12 (scheme): symmetry (actual µ-types) |  |
 | done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
 | done | `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size |  |
 | done | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage |  |
@@ -616,7 +634,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_whole` |
 | blocked | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `infra_713s_lift_det`, `infra_713s_lift_proj` |
 | open | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections |  |
-| open | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products |  |
+| blocked | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products | `general_proposition_6_12_scheme` |
 | blocked | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `infra_713s_witness`, `infra_713s_witness_unique` |
 | open | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist |  |
 | open | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |
