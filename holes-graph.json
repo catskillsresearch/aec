@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:42:20Z",
+ "updated": "2026-12-08T16:42:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 1391,
+ "sorryCount": 66,
+ "doneCount": 1392,
  "counts": {
-  "open": 51,
+  "open": 50,
   "blocked": 55,
   "provisional": 125,
-  "done": 1391,
+  "done": 1392,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 51,
+  "open": 50,
   "blocked": 47,
   "provisional": 92,
-  "done": 1234,
+  "done": 1235,
   "idk": 0
  },
  "legend": {
@@ -44,13 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_li_root",
+   "id": "infra_11_5_comp",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_10_tb_leaf_iso",
-   "from": "blocked",
    "to": "done"
   }
  ],
@@ -12825,7 +12820,7 @@
    "label": "Lemma 11.5: arrows compose",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_comp.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4362 \"Arrows compose\"; 4366 \"Composition follows from the relative independence criterion.\"",
    "path": "main",
@@ -12838,11 +12833,12 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "lemma_11_4"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47763,7 +47759,6 @@
    ],
    "blockers": [
     "infra_11_5_coherence",
-    "infra_11_5_comp",
     "infra_11_5_glue"
    ],
    "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
@@ -61849,6 +61844,11 @@
   {
    "from": "lemma_11_4",
    "to": "infra_11_5_union_system",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_4",
+   "to": "infra_11_5_comp",
    "kind": "hard"
   },
   {
