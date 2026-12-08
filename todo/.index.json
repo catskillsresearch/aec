@@ -5,471 +5,748 @@
    "hole": "AEC.infra_82_mark_push_tied",
    "orig": "AEC/Section8/infra_82_mark_push_tied.lean",
    "line": 24,
-   "lines": 677,
-   "nfull": 25,
-   "nstmt": 0
+   "lines": 2342,
+   "nfull": 96,
+   "nstmt": 26,
+   "flags": []
   },
   {
    "file": "infra_9_3_succ.lean",
    "hole": "AEC.infra_9_3_succ",
    "orig": "AEC/Section9/infra_9_3_succ.lean",
    "line": 23,
-   "lines": 2348,
-   "nfull": 110,
-   "nstmt": 22
+   "lines": 2542,
+   "nfull": 114,
+   "nstmt": 23,
+   "flags": [
+    "cites Theorem 8.6, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_10_1_moved_realization.lean",
    "hole": "AEC.infra_10_1_moved_realization",
    "orig": "AEC/Section10/infra_10_1_moved_realization.lean",
    "line": 23,
-   "lines": 923,
-   "nfull": 32,
-   "nstmt": 0
+   "lines": 1789,
+   "nfull": 73,
+   "nstmt": 22,
+   "flags": [
+    "needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case"
+   ]
   },
   {
    "file": "infra_9_1_above.lean",
    "hole": "AEC.infra_9_1_above",
    "orig": "AEC/Section9/infra_9_1_above.lean",
    "line": 23,
-   "lines": 1076,
+   "lines": 1078,
    "nfull": 42,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_10_8_prescription.lean",
    "hole": "AEC.infra_10_8_prescription",
    "orig": "AEC/Section10/infra_10_8_prescription.lean",
    "line": 23,
-   "lines": 488,
+   "lines": 527,
    "nfull": 14,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_82_mixed_mark_pos.lean",
    "hole": "AEC.infra_82_mixed_mark_pos",
    "orig": "AEC/Section8/infra_82_mixed_mark_pos.lean",
    "line": 23,
-   "lines": 1234,
-   "nfull": 50,
-   "nstmt": 0
+   "lines": 2477,
+   "nfull": 104,
+   "nstmt": 26,
+   "flags": []
   },
   {
    "file": "infra_9_6_above.lean",
    "hole": "AEC.infra_9_6_above",
    "orig": "AEC/Section9/infra_9_6_above.lean",
    "line": 23,
-   "lines": 961,
+   "lines": 963,
    "nfull": 36,
-   "nstmt": 1
+   "nstmt": 1,
+   "flags": []
+  },
+  {
+   "file": "infra_79s_m76_restrict.lean",
+   "hole": "AEC.infra_79s_m76_restrict",
+   "orig": "AEC/Section7/infra_79s_m76_restrict.lean",
+   "line": 23,
+   "lines": 989,
+   "nfull": 37,
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_85_core.lean",
    "hole": "AEC.infra_85_core",
    "orig": "AEC/Section8/infra_85_core.lean",
    "line": 23,
-   "lines": 1171,
+   "lines": 1173,
    "nfull": 45,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "infra_79s_m76_marginal.lean",
+   "hole": "AEC.infra_79s_m76_marginal",
+   "orig": "AEC/Section7/infra_79s_m76_marginal.lean",
+   "line": 23,
+   "lines": 1018,
+   "nfull": 38,
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "infra_79s_galois_trans.lean",
+   "hole": "AEC.infra_79s_galois_trans",
+   "orig": "AEC/Section7/infra_79s_galois_trans.lean",
+   "line": 23,
+   "lines": 2472,
+   "nfull": 106,
+   "nstmt": 24,
+   "flags": [
+    "needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case"
+   ]
   },
   {
    "file": "infra_9_7_above.lean",
    "hole": "AEC.infra_9_7_above",
    "orig": "AEC/Section9/infra_9_7_above.lean",
    "line": 23,
-   "lines": 991,
+   "lines": 993,
    "nfull": 39,
-   "nstmt": 1
+   "nstmt": 1,
+   "flags": []
   },
   {
    "file": "infra_11_12_finite_bound.lean",
    "hole": "AEC.infra_11_12_finite_bound",
    "orig": "AEC/Section11/infra_11_12_finite_bound.lean",
    "line": 23,
-   "lines": 647,
-   "nfull": 36,
-   "nstmt": 0
+   "lines": 2173,
+   "nfull": 99,
+   "nstmt": 23,
+   "flags": []
   },
   {
    "file": "infra_11_9_extend.lean",
    "hole": "AEC.infra_11_9_extend",
    "orig": "AEC/Section11/infra_11_9_extend.lean",
    "line": 23,
-   "lines": 573,
+   "lines": 612,
    "nfull": 30,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_10_9_bad_pair.lean",
    "hole": "AEC.infra_10_9_bad_pair",
    "orig": "AEC/Section10/infra_10_9_bad_pair.lean",
    "line": 23,
-   "lines": 429,
+   "lines": 468,
    "nfull": 16,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "infra_79s_lift_free.lean",
+   "hole": "AEC.infra_79s_lift_free",
+   "orig": "AEC/Section7/infra_79s_lift_free.lean",
+   "line": 23,
+   "lines": 1909,
+   "nfull": 80,
+   "nstmt": 22,
+   "flags": [
+    "needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case"
+   ]
   },
   {
    "file": "infra_9_2_above.lean",
    "hole": "AEC.infra_9_2_above",
    "orig": "AEC/Section9/infra_9_2_above.lean",
    "line": 23,
-   "lines": 829,
-   "nfull": 29,
-   "nstmt": 0
+   "lines": 1153,
+   "nfull": 43,
+   "nstmt": 2,
+   "flags": [
+    "cites Proposition 9.1, which is still OPEN in the repo"
+   ]
+  },
+  {
+   "file": "infra_713s_unique.lean",
+   "hole": "AEC.infra_713s_unique",
+   "orig": "AEC/Section7/infra_713s_unique.lean",
+   "line": 26,
+   "lines": 2910,
+   "nfull": 125,
+   "nstmt": 26,
+   "flags": [
+    "needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case"
+   ]
   },
   {
    "file": "infra_11_11_free_lift.lean",
    "hole": "AEC.infra_11_11_free_lift",
    "orig": "AEC/Section11/infra_11_11_free_lift.lean",
    "line": 23,
-   "lines": 1159,
-   "nfull": 50,
-   "nstmt": 1
+   "lines": 1499,
+   "nfull": 69,
+   "nstmt": 1,
+   "flags": []
   },
   {
    "file": "infra_12_6_above.lean",
    "hole": "AEC.infra_12_6_above",
    "orig": "AEC/Section12/infra_12_6_above.lean",
    "line": 23,
-   "lines": 502,
+   "lines": 504,
    "nfull": 16,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_10_2_type.lean",
    "hole": "AEC.infra_10_2_type",
    "orig": "AEC/Section10/infra_10_2_type.lean",
    "line": 23,
-   "lines": 282,
-   "nfull": 10,
-   "nstmt": 0
+   "lines": 976,
+   "nfull": 38,
+   "nstmt": 4,
+   "flags": []
   },
   {
-   "file": "infra_14_4_zero.lean",
-   "hole": "AEC.infra_14_4_zero",
-   "orig": "AEC/Section14/infra_14_4_zero.lean",
-   "line": 24,
-   "lines": 560,
-   "nfull": 28,
-   "nstmt": 0
+   "file": "infra_79s_m76_approx.lean",
+   "hole": "AEC.infra_79s_m76_approx",
+   "orig": "AEC/Section7/infra_79s_m76_approx.lean",
+   "line": 23,
+   "lines": 1017,
+   "nfull": 38,
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_83_values_general.lean",
    "hole": "AEC.infra_83_values_general",
    "orig": "AEC/Section8/infra_83_values_general.lean",
    "line": 23,
-   "lines": 1164,
-   "nfull": 46,
-   "nstmt": 0
+   "lines": 1260,
+   "nfull": 48,
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "infra_14_2_su_ls_closure.lean",
+   "hole": "AEC.infra_14_2_su_ls_closure",
+   "orig": "AEC/Section14/infra_14_2_su_ls_closure.lean",
+   "line": 34,
+   "lines": 894,
+   "nfull": 37,
+   "nstmt": 1,
+   "flags": [
+    "cites Lemma 14.2, which is still OPEN in the repo"
+   ]
+  },
+  {
+   "file": "infra_14_2_su_small.lean",
+   "hole": "AEC.infra_14_2_su_small",
+   "orig": "AEC/Section14/infra_14_2_su_small.lean",
+   "line": 32,
+   "lines": 972,
+   "nfull": 37,
+   "nstmt": 3,
+   "flags": [
+    "cites Lemma 14.2, which is still OPEN in the repo",
+    "cites Corollary 10.10, which is still OPEN in the repo"
+   ]
+  },
+  {
+   "file": "infra_10_7_st_chain.lean",
+   "hole": "AEC.infra_10_7_st_chain",
+   "orig": "AEC/Section10/infra_10_7_st_chain.lean",
+   "line": 23,
+   "lines": 3231,
+   "nfull": 133,
+   "nstmt": 29,
+   "flags": []
+  },
+  {
+   "file": "infra_79s_tied_congr.lean",
+   "hole": "AEC.infra_79s_tied_congr",
+   "orig": "AEC/Section7/infra_79s_tied_congr.lean",
+   "line": 23,
+   "lines": 985,
+   "nfull": 37,
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_84_core.lean",
    "hole": "AEC.infra_84_core",
    "orig": "AEC/Section8/infra_84_core.lean",
    "line": 23,
-   "lines": 1241,
+   "lines": 1243,
    "nfull": 47,
-   "nstmt": 1
+   "nstmt": 1,
+   "flags": []
   },
   {
    "file": "infra_11_12_chosen.lean",
    "hole": "AEC.infra_11_12_chosen",
    "orig": "AEC/Section11/infra_11_12_chosen.lean",
    "line": 23,
-   "lines": 648,
+   "lines": 687,
    "nfull": 37,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_11_6_pointed.lean",
    "hole": "AEC.infra_11_6_pointed",
    "orig": "AEC/Section11/infra_11_6_pointed.lean",
    "line": 23,
-   "lines": 546,
+   "lines": 585,
    "nfull": 28,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_82_mixed_reflect_types.lean",
    "hole": "AEC.infra_82_mixed_reflect_types",
    "orig": "AEC/Section8/infra_82_mixed_reflect_types.lean",
    "line": 23,
-   "lines": 1198,
+   "lines": 1200,
    "nfull": 48,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_14_3_step.lean",
    "hole": "AEC.infra_14_3_step",
    "orig": "AEC/Section14/infra_14_3_step.lean",
    "line": 23,
-   "lines": 637,
-   "nfull": 31,
-   "nstmt": 0
+   "lines": 739,
+   "nfull": 33,
+   "nstmt": 1,
+   "flags": [
+    "cites Theorem 12.2, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_11_12_bounded.lean",
    "hole": "AEC.infra_11_12_bounded",
    "orig": "AEC/Section11/infra_11_12_bounded.lean",
    "line": 23,
-   "lines": 646,
+   "lines": 685,
    "nfull": 37,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "infra_11_11_type_bridge.lean",
+   "hole": "AEC.infra_11_11_type_bridge",
+   "orig": "AEC/Section11/infra_11_11_type_bridge.lean",
+   "line": 26,
+   "lines": 1545,
+   "nfull": 67,
+   "nstmt": 1,
+   "flags": [
+    "cites Proposition 11.7, which is still OPEN in the repo"
+   ]
+  },
+  {
+   "file": "infra_14_2_su_system.lean",
+   "hole": "AEC.infra_14_2_su_system",
+   "orig": "AEC/Section14/infra_14_2_su_system.lean",
+   "line": 37,
+   "lines": 941,
+   "nfull": 38,
+   "nstmt": 2,
+   "flags": [
+    "cites Lemma 14.2, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_82_mixed_preserve_compute_type.lean",
    "hole": "AEC.infra_82_mixed_preserve_compute_type",
    "orig": "AEC/Section8/infra_82_mixed_preserve_compute_type.lean",
    "line": 23,
-   "lines": 1285,
+   "lines": 1287,
    "nfull": 52,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_12_3_above.lean",
    "hole": "AEC.infra_12_3_above",
    "orig": "AEC/Section12/infra_12_3_above.lean",
    "line": 23,
-   "lines": 695,
+   "lines": 734,
    "nfull": 32,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "general_proposition_7_5_scheme_embed.lean",
+   "hole": "AEC.general_proposition_7_5_scheme_embed",
+   "orig": "AEC/Section7/general_proposition_7_5_scheme_embed.lean",
+   "line": 31,
+   "lines": 2648,
+   "nfull": 110,
+   "nstmt": 26,
+   "flags": [
+    "needs general-scheme Theorem 7.9; repo has only the one-vertex / single-model case"
+   ]
   },
   {
    "file": "infra_11_10_tree.lean",
    "hole": "AEC.infra_11_10_tree",
    "orig": "AEC/Section11/infra_11_10_tree.lean",
    "line": 23,
-   "lines": 699,
-   "nfull": 39,
-   "nstmt": 0
+   "lines": 777,
+   "nfull": 41,
+   "nstmt": 0,
+   "flags": []
   },
   {
-   "file": "infra_14_2_subcubes.lean",
-   "hole": "AEC.infra_14_2_subcubes",
-   "orig": "AEC/Section14/infra_14_2_subcubes.lean",
+   "file": "infra_79s_tied_type.lean",
+   "hole": "AEC.infra_79s_tied_type",
+   "orig": "AEC/Section7/infra_79s_tied_type.lean",
    "line": 23,
-   "lines": 677,
-   "nfull": 32,
-   "nstmt": 0
+   "lines": 2477,
+   "nfull": 106,
+   "nstmt": 24,
+   "flags": [
+    "needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case"
+   ]
+  },
+  {
+   "file": "infra_79s_identify.lean",
+   "hole": "AEC.infra_79s_identify",
+   "orig": "AEC/Section7/infra_79s_identify.lean",
+   "line": 27,
+   "lines": 1039,
+   "nfull": 38,
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_14_5_point.lean",
    "hole": "AEC.infra_14_5_point",
    "orig": "AEC/Section14/infra_14_5_point.lean",
-   "line": 24,
-   "lines": 402,
-   "nfull": 15,
-   "nstmt": 0
+   "line": 28,
+   "lines": 2163,
+   "nfull": 80,
+   "nstmt": 11,
+   "flags": [
+    "cites Proposition 10.6, which is still OPEN in the repo",
+    "cites Proposition 10.2, which is still OPEN in the repo",
+    "cites Corollary 14.4, which is still OPEN in the repo",
+    "cites Corollary 10.10, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_11_13_embed.lean",
    "hole": "AEC.infra_11_13_embed",
    "orig": "AEC/Section11/infra_11_13_embed.lean",
    "line": 23,
-   "lines": 1141,
-   "nfull": 51,
-   "nstmt": 0
+   "lines": 1971,
+   "nfull": 90,
+   "nstmt": 2,
+   "flags": [
+    "cites Claim 11.11, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_11_12_finite_hull.lean",
    "hole": "AEC.infra_11_12_finite_hull",
    "orig": "AEC/Section11/infra_11_12_finite_hull.lean",
    "line": 23,
-   "lines": 640,
-   "nfull": 36,
-   "nstmt": 0
+   "lines": 2950,
+   "nfull": 130,
+   "nstmt": 26,
+   "flags": []
+  },
+  {
+   "file": "infra_79s_retraction_pair.lean",
+   "hole": "AEC.infra_79s_retraction_pair",
+   "orig": "AEC/Section7/infra_79s_retraction_pair.lean",
+   "line": 24,
+   "lines": 825,
+   "nfull": 28,
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_82_mixed_preserve_lift_list.lean",
    "hole": "AEC.infra_82_mixed_preserve_lift_list",
    "orig": "AEC/Section8/infra_82_mixed_preserve_lift_list.lean",
    "line": 23,
-   "lines": 1247,
-   "nfull": 50,
-   "nstmt": 0
+   "lines": 2490,
+   "nfull": 104,
+   "nstmt": 26,
+   "flags": []
   },
   {
-   "file": "infra_11_11_dominated.lean",
-   "hole": "AEC.infra_11_11_dominated",
-   "orig": "AEC/Section11/infra_11_11_dominated.lean",
-   "line": 23,
-   "lines": 1391,
-   "nfull": 62,
-   "nstmt": 1
+   "file": "infra_713_prime_hull.lean",
+   "hole": "AEC.infra_713_prime_hull",
+   "orig": "AEC/Section7/infra_713_prime_hull.lean",
+   "line": 31,
+   "lines": 1862,
+   "nfull": 71,
+   "nstmt": 7,
+   "flags": [
+    "cites Proposition 10.7, which is still OPEN in the repo"
+   ]
+  },
+  {
+   "file": "infra_11_10_zero_ktype.lean",
+   "hole": "AEC.infra_11_10_zero_ktype",
+   "orig": "AEC/Section11/infra_11_10_zero_ktype.lean",
+   "line": 29,
+   "lines": 2091,
+   "nfull": 83,
+   "nstmt": 9,
+   "flags": [
+    "cites Proposition 10.7, which is still OPEN in the repo",
+    "cites Corollary 10.10, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_11_10_separating.lean",
    "hole": "AEC.infra_11_10_separating",
    "orig": "AEC/Section11/infra_11_10_separating.lean",
    "line": 23,
-   "lines": 657,
-   "nfull": 35,
-   "nstmt": 0
+   "lines": 737,
+   "nfull": 37,
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "infra_10_7_st_local.lean",
+   "hole": "AEC.infra_10_7_st_local",
+   "orig": "AEC/Section10/infra_10_7_st_local.lean",
+   "line": 23,
+   "lines": 2341,
+   "nfull": 93,
+   "nstmt": 26,
+   "flags": []
   },
   {
    "file": "infra_12_5_raw.lean",
    "hole": "AEC.infra_12_5_raw",
    "orig": "AEC/Section12/infra_12_5_raw.lean",
    "line": 23,
-   "lines": 552,
+   "lines": 554,
    "nfull": 19,
-   "nstmt": 0
-  },
-  {
-   "file": "infra_82_finite_realization.lean",
-   "hole": "AEC.infra_82_finite_realization",
-   "orig": "AEC/Section8/infra_82_finite_realization.lean",
-   "line": 23,
-   "lines": 1162,
-   "nfull": 45,
-   "nstmt": 1
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_11_9_amalgam.lean",
    "hole": "AEC.infra_11_9_amalgam",
    "orig": "AEC/Section11/infra_11_9_amalgam.lean",
    "line": 23,
-   "lines": 595,
+   "lines": 634,
    "nfull": 31,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_86_scheme.lean",
    "hole": "AEC.infra_86_scheme",
    "orig": "AEC/Section8/infra_86_scheme.lean",
    "line": 23,
-   "lines": 1224,
+   "lines": 1250,
    "nfull": 48,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_82_orbit_same_level_image_test.lean",
    "hole": "AEC.infra_82_orbit_same_level_image_test",
    "orig": "AEC/Section8/infra_82_orbit_same_level_image_test.lean",
    "line": 23,
-   "lines": 1268,
+   "lines": 1270,
    "nfull": 50,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
+  },
+  {
+   "file": "infra_713s_continuity.lean",
+   "hole": "AEC.infra_713s_continuity",
+   "orig": "AEC/Section7/infra_713s_continuity.lean",
+   "line": 26,
+   "lines": 2624,
+   "nfull": 117,
+   "nstmt": 24,
+   "flags": []
   },
   {
    "file": "infra_11_11_product_pos.lean",
    "hole": "AEC.infra_11_11_product_pos",
    "orig": "AEC/Section11/infra_11_11_product_pos.lean",
    "line": 23,
-   "lines": 1289,
-   "nfull": 56,
-   "nstmt": 1
+   "lines": 2474,
+   "nfull": 109,
+   "nstmt": 6,
+   "flags": [
+    "cites Claim 11.10, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_11_7_objects.lean",
    "hole": "AEC.infra_11_7_objects",
    "orig": "AEC/Section11/infra_11_7_objects.lean",
    "line": 24,
-   "lines": 1172,
-   "nfull": 53,
-   "nstmt": 0
+   "lines": 2124,
+   "nfull": 92,
+   "nstmt": 25,
+   "flags": [
+    "cites Proposition 11.6, which is still OPEN in the repo"
+   ]
   },
   {
    "file": "infra_9_8_above.lean",
    "hole": "AEC.infra_9_8_above",
    "orig": "AEC/Section9/infra_9_8_above.lean",
    "line": 23,
-   "lines": 964,
+   "lines": 966,
    "nfull": 37,
-   "nstmt": 1
+   "nstmt": 1,
+   "flags": []
+  },
+  {
+   "file": "infra_79s_lift_base.lean",
+   "hole": "AEC.infra_79s_lift_base",
+   "orig": "AEC/Section7/infra_79s_lift_base.lean",
+   "line": 23,
+   "lines": 801,
+   "nfull": 28,
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_12_2_step.lean",
    "hole": "AEC.infra_12_2_step",
    "orig": "AEC/Section12/infra_12_2_step.lean",
    "line": 23,
-   "lines": 604,
+   "lines": 643,
    "nfull": 31,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
-   "file": "infra_10_5_omit_union.lean",
-   "hole": "AEC.infra_10_5_omit_union",
-   "orig": "AEC/Section10/infra_10_5_omit_union.lean",
-   "line": 23,
-   "lines": 445,
-   "nfull": 17,
-   "nstmt": 0
+   "file": "general_proposition_7_8_scheme.lean",
+   "hole": "AEC.general_proposition_7_8_scheme",
+   "orig": "AEC/Section7/general_proposition_7_8_scheme.lean",
+   "line": 30,
+   "lines": 2619,
+   "nfull": 112,
+   "nstmt": 27,
+   "flags": []
   },
   {
    "file": "infra_82_mark_reflect_general.lean",
    "hole": "AEC.infra_82_mark_reflect_general",
    "orig": "AEC/Section8/ReflectGeneral.lean",
    "line": 174,
-   "lines": 1205,
+   "lines": 1207,
    "nfull": 48,
-   "nstmt": 0
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_83_from_values.lean",
    "hole": "AEC.infra_83_from_values",
    "orig": "AEC/Section8/infra_83_from_values.lean",
    "line": 24,
-   "lines": 1252,
-   "nfull": 48,
-   "nstmt": 0
+   "lines": 1330,
+   "nfull": 49,
+   "nstmt": 0,
+   "flags": []
   },
   {
    "file": "infra_11_13_dominated.lean",
    "hole": "AEC.infra_11_13_dominated",
    "orig": "AEC/Section11/infra_11_13_dominated.lean",
    "line": 23,
-   "lines": 1340,
-   "nfull": 62,
-   "nstmt": 0
+   "lines": 1967,
+   "nfull": 89,
+   "nstmt": 2,
+   "flags": [
+    "cites Claim 11.11, which is still OPEN in the repo"
+   ]
   },
   {
-   "file": "infra_10_6_pB.lean",
-   "hole": "AEC.infra_10_6_pB",
-   "orig": "AEC/Section10/infra_10_6_pB.lean",
-   "line": 24,
-   "lines": 1123,
-   "nfull": 40,
-   "nstmt": 2
-  },
-  {
-   "file": "infra_14_2_plus.lean",
-   "hole": "AEC.infra_14_2_plus",
-   "orig": "AEC/Section14/infra_14_2_plus.lean",
+   "file": "infra_79s_m76_fragment.lean",
+   "hole": "AEC.infra_79s_m76_fragment",
+   "orig": "AEC/Section7/infra_79s_m76_fragment.lean",
    "line": 23,
-   "lines": 613,
-   "nfull": 30,
-   "nstmt": 0
+   "lines": 2233,
+   "nfull": 95,
+   "nstmt": 25,
+   "flags": []
   },
   {
    "file": "infra_11_10_orbit_bound.lean",
    "hole": "AEC.infra_11_10_orbit_bound",
    "orig": "AEC/Section11/infra_11_10_orbit_bound.lean",
    "line": 23,
-   "lines": 641,
-   "nfull": 36,
-   "nstmt": 0
+   "lines": 1102,
+   "nfull": 48,
+   "nstmt": 3,
+   "flags": []
   },
   {
    "file": "infra_10_6_scheme.lean",
    "hole": "AEC.infra_10_6_scheme",
    "orig": "AEC/Section10/infra_10_6_scheme.lean",
    "line": 23,
-   "lines": 977,
-   "nfull": 33,
-   "nstmt": 2
-  }
- ],
- "skipped": [
-  {
-   "hole": "AEC.infra_11_10_zero",
-   "orig": "AEC/Section11/infra_11_10_zero.lean",
-   "line": 23
+   "lines": 1702,
+   "nfull": 61,
+   "nstmt": 6,
+   "flags": []
   },
   {
-   "hole": "AEC.infra_10_7_same_type",
-   "orig": "AEC/Section10/infra_10_7_same_type.lean",
-   "line": 34
+   "file": "infra_713s_lift.lean",
+   "hole": "AEC.infra_713s_lift",
+   "orig": "AEC/Section7/infra_713s_lift.lean",
+   "line": 26,
+   "lines": 2408,
+   "nfull": 98,
+   "nstmt": 23,
+   "flags": [
+    "needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case"
+   ]
+  },
+  {
+   "file": "infra_79s_lift_continuity.lean",
+   "hole": "AEC.infra_79s_lift_continuity",
+   "orig": "AEC/Section7/infra_79s_lift_continuity.lean",
+   "line": 23,
+   "lines": 2483,
+   "nfull": 109,
+   "nstmt": 24,
+   "flags": []
+  },
+  {
+   "file": "infra_10_6_pB_lift.lean",
+   "hole": "AEC.infra_10_6_pB_lift",
+   "orig": "AEC/Section10/infra_10_6_pB_lift.lean",
+   "line": 24,
+   "lines": 1861,
+   "nfull": 70,
+   "nstmt": 6,
+   "flags": []
   }
- ]
+ ],
+ "skipped": []
 }

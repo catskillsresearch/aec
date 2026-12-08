@@ -4,7 +4,7 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_82_mark_reflect_general
   Original    : AEC/Section8/ReflectGeneral.lean, line 174
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
@@ -13,6 +13,8 @@ in dependency order, with the original namespaces, `open`s, `variable`s and univ
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -329,26 +331,6 @@ structure TermTemplate (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) w
     (x : ((present I).obj v).carrier),
     (onOrder (f.trans g)).onVertex v x =
       (onOrder g).onVertex v ((onOrder f).onVertex v x)
-
-end
-end AEC
-end
-
--- from AEC/Section5/EligibleSubclass.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-
-/-- A class of cardinals is closed under strictly increasing countable suprema. -/
-class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
-  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
-
-/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
-subclass `T` closed under suprema of strictly increasing countable sequences. -/
-def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
-  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
 
 end
 end AEC
@@ -991,6 +973,83 @@ end
 end AEC
 end
 
+-- from AEC/Section5/EligibleSubclass.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- A class of cardinals is closed under strictly increasing countable suprema. -/
+class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
+  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
+
+/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
+subclass `T` closed under suprema of strictly increasing countable sequences. -/
+def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
+
+end
+end AEC
+end
+
+-- from AEC/Section7/GeneralVocabulary.lean
+section
+universe u
+open Cardinal FirstOrder
+namespace AEC.General
+noncomputable section
+variable {K : AbstractElementaryClass.{u}}
+
+/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
+def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
+    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
+    (val : yIdx → Occurrence K S XY)
+    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
+  | Sum.inl i => val (e i)
+  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
+
+/-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
+answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
+def infra_78_isMoveMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    {q : TupleOver K S W hν A}
+    (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
+  ∀ i : seq.κIndex,
+    W.DiagramEq (X := A) (Y := B)
+      (seqJoint (seq.family i) Z0)
+      (seqJoint
+        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
+        Z)
+
+/-- **Mixed-level tied freeness**: `IsTiedFree` with the base `A` at level `ν` and `B` at level
+`μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
+`IsTiedFree`. -/
+def IsTiedFreeMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (q : TupleOver K S W hν A)
+    (qB : TupleOver K S W hμ B)
+    (eB : q.idx ≃ qB.idx) : Prop :=
+  ∀ (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
+    seq.τ + ℵ₀ < #(seq.κIndex) →
+    #ι ≤ seq.τ → #ι < ν →
+    infra_78_isMoveMixed f seq Z Z0 →
+    W.DiagramEq (X := q.host) (Y := qB.host)
+      (typeJoint (p := q) Z0)
+      (infra_612_anchored eB qB.incl qB.val Z)
+
+end
+end AEC.General
+end
+
 -- from AEC/Section8/StationaryPrescription.lean
 section
 namespace AEC
@@ -1082,63 +1141,6 @@ structure MarkedArrow (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
 
 end
 end AEC
-end
-
--- from AEC/Section7/GeneralVocabulary.lean
-section
-universe u
-open Cardinal FirstOrder
-namespace AEC.General
-noncomputable section
-variable {K : AbstractElementaryClass.{u}}
-
-/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
-def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
-    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
-    (val : yIdx → Occurrence K S XY)
-    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
-  | Sum.inl i => val (e i)
-  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
-
-/-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
-answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
-def infra_78_isMoveMixed
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
-    {A : W.Object ν hν} {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {q : TupleOver K S W hν A}
-    (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
-  ∀ i : seq.κIndex,
-    W.DiagramEq (X := A) (Y := B)
-      (seqJoint (seq.family i) Z0)
-      (seqJoint
-        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
-        Z)
-
-/-- **Mixed-level tied freeness**: `IsTiedFree` with the base `A` at level `ν` and `B` at level
-`μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
-`IsTiedFree`. -/
-def IsTiedFreeMixed
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
-    {A : W.Object ν hν} {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    (q : TupleOver K S W hν A)
-    (qB : TupleOver K S W hμ B)
-    (eB : q.idx ≃ qB.idx) : Prop :=
-  ∀ (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
-    seq.τ + ℵ₀ < #(seq.κIndex) →
-    #ι ≤ seq.τ → #ι < ν →
-    infra_78_isMoveMixed f seq Z Z0 →
-    W.DiagramEq (X := q.host) (Y := qB.host)
-      (typeJoint (p := q) Z0)
-      (infra_612_anchored eB qB.incl qB.val Z)
-
-end
-end AEC.General
 end
 
 -- from AEC/Section8/ReflectGeneral.lean

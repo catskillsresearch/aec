@@ -4,15 +4,17 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_83_values_general
   Original    : AEC/Section8/infra_83_values_general.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 46 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 48 repo definitions / structures / instances / abbrevs, with full bodies;
   * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -469,24 +471,6 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       (xs : ∀ i, α → Occurrence K S (asSystem (hμ i) (X i))),
       (∀ i, #α < μ i) →
       (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
-
-end
-end AEC
-end
-
--- from AEC/Section5/NamedWorkingScheme.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-
-/-- Image of an occurrence under a system arrow. -/
-def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
-    (x : Occurrence K S X) : Occurrence K S Y :=
-  ⟨x.1, f.onVertex x.1 x.2⟩
 
 end
 end AEC
@@ -989,6 +973,24 @@ end
 end AEC
 end
 
+-- from AEC/Section5/NamedWorkingScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+
+/-- Image of an occurrence under a system arrow. -/
+def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
+    (x : Occurrence K S X) : Occurrence K S Y :=
+  ⟨x.1, f.onVertex x.1 x.2⟩
+
+end
+end AEC
+end
+
 -- from AEC/Section6/Results.lean
 section
 namespace AEC
@@ -1010,6 +1012,8 @@ section
 namespace AEC
 section
 universe u
+
+-- cited by the proof (Definition 8.1): AEC/Section8/StationaryPrescription.lean
 
 /-- **Definition 8.1.** A stationary finite prescription assigns to every object the type of one
 finite tuple, so that the assignment along any arrow, including a mixed-level arrow, is the free
@@ -1105,6 +1109,8 @@ def Section8Arrows {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
     W.permitted (X := X) (Y := Y) f ↔ (∀ v, K.Strong (f.onVertex v)) ∧ D.Preserves f
 
+-- cited by the proof (Definition 8.1): AEC/Section8/MarkedPair.lean
+
 /-- **Definition 8.1.** An object of the marked scheme `C_b` at level `μ` is a triple `(X, Y, b)`
 with `b` realizing the prescribed type and `Y` all-dominated over `X + b`. -/
 structure MarkedPair (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
@@ -1124,6 +1130,83 @@ structure MarkedPair (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
   realizes : SameGaloisType (asTuple incl incl_arrow b) (P.assign hμ X) realEq (Equiv.refl _)
   dominated : AllDominated incl incl_arrow bIdx b
 
+/-- An arrow of marked pairs is a commuting pair of arrows carrying the mark to the mark.
+English (Definition 8.1): "An arrow is a commuting pair of componentwise strong embeddings taking
+the mark to the mark." The mark is a tuple, so the arrow carries it entrywise: `markMap` matches
+the list positions (cycle 95; it was setwise `∀ i, ∃ j`, which is weaker than the English when
+mark values repeat). -/
+structure MarkedArrow (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (M N : MarkedPair K S W P) where
+  onX : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X)
+  onY : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem N.hμ N.Y)
+  onX_arrow : W.permitted (X := M.X) (Y := N.X) onX
+  onY_arrow : W.permitted (X := M.Y) (Y := N.Y) onY
+  comm : SystemArrow.comp M.incl onY = SystemArrow.comp onX N.incl
+  markMap : M.bIdx ≃ N.bIdx
+  preserves_mark : ∀ i,
+    (⟨(M.b i).1, onY.onVertex (M.b i).1 (M.b i).2⟩ :
+      Occurrence K S (W.asSystem N.hμ N.Y)) = N.b (markMap i)
+
+end
+end AEC
+end
+
+-- from AEC/Section8/MarkedPairScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+-- cited by the proof (Definition 8.1): AEC/Section8/MarkedPairScheme.lean
+
+/-- **Definition 8.1** as a working scheme of shape `S.doubled` presented by marked pairs. -/
+structure MarkedPairScheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) where
+  scheme : WorkingScheme K S.doubled
+  /-- The marked pair `(X, Y, b)` presenting an object. -/
+  pres : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible}, scheme.Object μ hμ → MarkedPair K S W P
+  pres_level : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} (X' : scheme.Object μ hμ),
+    (pres X').μ = μ
+  /-- The lower copy of vertex `v` is `X_v`. -/
+  isoX : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} (X' : scheme.Object μ hμ) (v : S.Vertex),
+    ((scheme.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
+      ((W.asSystem (pres X').hμ (pres X').X).obj v).carrier
+  /-- The upper copy of vertex `v` is `Y_v`. -/
+  isoY : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} (X' : scheme.Object μ hμ) (v : S.Vertex),
+    ((scheme.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
+      ((W.asSystem (pres X').hμ (pres X').Y).obj v).carrier
+  /-- The specified maps of the lower copy are those of `X`. -/
+  isoX_edge : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} (X' : scheme.Object μ hμ)
+    {i j : S.Vertex} (h : S.specified i j) (x),
+    isoX X' j ((scheme.asSystem hμ X').edge (i := Sum.inl i) (j := Sum.inl j) h x) =
+      (W.asSystem (pres X').hμ (pres X').X).edge h (isoX X' i x)
+  /-- The specified maps of the upper copy are those of `Y`. -/
+  isoY_edge : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} (X' : scheme.Object μ hμ)
+    {i j : S.Vertex} (h : S.specified i j) (x),
+    isoY X' j ((scheme.asSystem hμ X').edge (i := Sum.inr i) (j := Sum.inr j) h x) =
+      (W.asSystem (pres X').hμ (pres X').Y).edge h (isoY X' i x)
+  /-- The vertical specified map is the inclusion `X ≤ Y` ("The inclusions ... are part of the
+  structure"). -/
+  isoIncl : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} (X' : scheme.Object μ hμ)
+    (v : S.Vertex) (x),
+    isoY X' v ((scheme.asSystem hμ X').edge (i := Sum.inl v) (j := Sum.inr v) rfl x) =
+      (pres X').incl.onVertex v (isoX X' v x)
+  /-- Every marked pair at a level of the scheme is an object up to isomorphism of marked pairs. -/
+  covers : ∀ (M : MarkedPair K S W P) (h : M.μ ∈ scheme.eligible),
+    ∃ (X' : scheme.Object M.μ h) (a : MarkedArrow K S W P M (pres X')),
+      (∀ v, Function.Bijective (a.onX.onVertex v)) ∧ ∀ v, Function.Bijective (a.onY.onVertex v)
+  /-- Permitted arrows are exactly the marked arrows read through the presentations ("An arrow
+  is a commuting pair of componentwise strong embeddings taking the mark to the mark"). -/
+  permitted_iff : ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ scheme.eligible} {hν : ν ∈ scheme.eligible}
+    (X' : scheme.Object μ hμ) (Y' : scheme.Object ν hν)
+    (f : SystemArrow K S.doubled (scheme.asSystem hμ X') (scheme.asSystem hν Y')),
+    scheme.permitted (X := X') (Y := Y') f ↔
+      ∃ a : MarkedArrow K S W P (pres X') (pres Y'),
+        (∀ v x, a.onX.onVertex v (isoX X' v x) = isoX Y' v (f.onVertex (Sum.inl v) x)) ∧
+        (∀ v x, a.onY.onVertex v (isoY X' v x) = isoY Y' v (f.onVertex (Sum.inr v) x))
+
 end
 end AEC
 end
@@ -1140,6 +1223,19 @@ open FirstOrder Cardinal
 -- TARGET HOLE: AEC.infra_83_values_general
 -- original file: AEC/Section8/infra_83_values_general.lean, line 23
 -- ======================================================================
+
+/-
+Cited results and their scope (results the paper excerpt below cites; each is
+included above, lemmas as statements proved `by admit`, definitions in full):
+
+* Definition 8.1:
+  - `AEC.MarkedPair` (induct, given in full above, AEC/Section8/MarkedPair.lean).
+    Doc: **Definition 8.1.** An object of the marked scheme `C_b` at level `μ` is a triple `(X, Y, b)` with `b` realizing the prescribed type and `Y` all-dominated over `X + b`.
+  - `AEC.MarkedPairScheme` (induct, given in full above, AEC/Section8/MarkedPairScheme.lean).
+    Doc: **Definition 8.1** as a working scheme of shape `S.doubled` presented by marked pairs.
+  - `AEC.StationaryPrescription` (induct, given in full above, AEC/Section8/StationaryPrescription.lean).
+    Doc: **Definition 8.1.** A stationary finite prescription assigns to every object the type of one finite tuple, so that the assignment along any arrow, including a mixed-level arrow, is the free extension.
+-/
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)

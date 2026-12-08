@@ -4,15 +4,20 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_9_2_above
   Original    : AEC/Section9/infra_9_2_above.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 29 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 43 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 2 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
+
+WARNING:
+  * cites Proposition 9.1, which is still OPEN in the repo
 -/
 import Mathlib
 
@@ -709,6 +714,237 @@ end
 end AEC
 end
 
+-- from AEC/Section6/TupleOver.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder
+
+/-- A tuple in an extension of a scheme object `base`. The extension may sit at another
+eligible level. This is the data of an actual type `tp(v/A)` before identifying two such
+presentations. -/
+structure TupleOver (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
+    (base : W.Object μ hμ) where
+  ν : Cardinal.{u}
+  hν : ν ∈ W.eligible
+  host : W.Object ν hν
+  incl : SystemArrow K S (W.asSystem hμ base) (W.asSystem hν host)
+  incl_arrow : W.permitted (X := base) (Y := host) incl
+  idx : Type u
+  val : idx → Occurrence K S (W.asSystem hν host)
+
+/-- **Theorem 6.6.** Two equally indexed tuples over the same base have the same Galois type
+when some pair of arrows into a common object identifies them and commutes with the inclusions
+of the base. -/
+def SameGaloisType {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {base : W.Object μ hμ} {idx : Type u}
+    (t1 t2 : TupleOver K S W hμ base) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx) : Prop :=
+  ∃ (ρ : Cardinal.{u}) (hρ : ρ ∈ W.eligible) (top : W.Object ρ hρ)
+    (f1 : SystemArrow K S (W.asSystem t1.hν t1.host) (W.asSystem hρ top))
+    (f2 : SystemArrow K S (W.asSystem t2.hν t2.host) (W.asSystem hρ top)),
+    W.permitted (X := t1.host) (Y := top) f1 ∧
+    W.permitted (X := t2.host) (Y := top) f2 ∧
+    (∀ v, (f1.onVertex v).comp (t1.incl.onVertex v) =
+      (f2.onVertex v).comp (t2.incl.onVertex v)) ∧
+    ∀ i : idx,
+      (⟨(t1.val (e1.symm i)).1,
+          f1.onVertex (t1.val (e1.symm i)).1 (t1.val (e1.symm i)).2⟩ :
+        Occurrence K S (W.asSystem hρ top)) =
+      ⟨(t2.val (e2.symm i)).1,
+          f2.onVertex (t2.val (e2.symm i)).1 (t2.val (e2.symm i)).2⟩
+
+end
+end AEC
+end
+
+-- from AEC/Section6/ApproximationSequence.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+    {μ : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible}
+    {base : W.Object μ hμ}
+
+/-- The joint list of a tuple in `X` with an enumerated parameter set in `X`. -/
+def seqJoint {idx ι : Type u} {X : SystemObject K S}
+    (v : idx → Occurrence K S X) (Z : ι → Occurrence K S X) :
+    idx ⊕ ι → Occurrence K S X
+  | Sum.inl i => v i
+  | Sum.inr j => Z j
+
+/-- The joint list of an actual type with parameters from its base, pushed along the inclusion. -/
+def typeJoint {p : TupleOver K S W hμ base} {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ base)) :
+    p.idx ⊕ ι → Occurrence K S (W.asSystem p.hν p.host)
+  | Sum.inl i => p.val i
+  | Sum.inr j => ⟨(Z j).1, p.incl.onVertex (Z j).1 (Z j).2⟩
+
+/-- **Definition 6.8.** An approximation sequence for `p = tp(v/A)` at query size `τ` is an
+indexed family `(vᵢ : i < κ)` in `A`, each of the same index set as `v`, with bounded
+concatenation, such that for every parameter enumeration `Z` of size at most `τ` the set of
+indices whose joint diagram with `Z` differs from `p ↾ Z` has size at most `|Z| + ℵ₀`.
+The same bound holds for every subtuple of the displayed tuple
+(`ApproximationSequence.subtuple_uniform`). -/
+structure ApproximationSequence (p : TupleOver K S W hμ base) where
+  τ : Cardinal.{u}
+  κIndex : Type u
+  family : κIndex → p.idx → Occurrence K S (W.asSystem hμ base)
+  concat_bounded : #(κIndex × p.idx) < μ
+  few_exceptions : ∀ {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ base)),
+    #ι ≤ τ →
+    # {i : κIndex // ¬ W.DiagramEq (X := p.host) (Y := base)
+        (typeJoint Z) (seqJoint (family i) Z)} ≤ #ι + aleph0
+
+end
+end AEC
+end
+
+-- from AEC/Section6/MajorityValue.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+    {μ : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible}
+    {base : W.Object μ hμ}
+    {p : TupleOver K S W hμ base}
+
+/-- **Definition 6.8.** A diagram is the majority value of an approximation sequence on `Z`
+when it disagrees with the sequence on at most `|Z| + ℵ₀` indices. Whenever the index is
+longer than that, the value is unique. -/
+def IsMajorityValue (A : ApproximationSequence p) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ base))
+    {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (repr : W.Object ν hν)
+    (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem hν repr)) : Prop :=
+  # {i : A.κIndex // ¬ W.DiagramEq (X := base) (Y := repr)
+      (seqJoint (A.family i) Z) xs} ≤ #ι + aleph0
+
+end
+end AEC
+end
+
+-- from AEC/Section6/FreeExtension.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+
+/-- The same tuple, read over the source of an arrow `A → B` by composing inclusions. -/
+def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (q : TupleOver K S W hν B) : TupleOver K S W hμ A where
+  ν := q.ν
+  hν := q.hν
+  host := q.host
+  incl := SystemArrow.comp f q.incl
+  incl_arrow := W.comp f q.incl hf q.incl_arrow
+  idx := q.idx
+  val := q.val
+
+/-- **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some
+approximation sequence for `p` has a majority value on every query from `B` of size at most
+`I.τ`.
+
+The majority answer is the Prop 4.9–reflected joint `eB ∘ qPres` (freeness with identical
+params on the majority clause). Same Galois type is Thm 6.6 amalgam via the Lem 6.4 / Prop 4.9
+placement root (`infra_610_place_z_as_free_lift`, chart-root tests). -/
+def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (e : p.idx ≃ q.idx) : Prop :=
+  SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) ∧
+  ∃ I : ApproximationSequence p,
+    ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hν B)),
+      #ι ≤ I.τ →
+      ∃ (Z0 : ι → Occurrence K S (W.asSystem hμ A))
+        (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem q.hν q.host)),
+        IsMajorityValue I Z0 q.hν q.host xs
+
+end
+end AEC
+end
+
+-- from AEC/Section6/ProductType.lean
+section
+namespace AEC
+section
+universe u
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+    {μ : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible}
+    {A : W.Object μ hμ}
+
+/-- The concatenation of a tuple `x` over `A` with a tuple `y` over the host of `x`. -/
+def TupleOver.join (x : TupleOver K S W hμ A) (y : TupleOver K S W x.hν x.host) :
+    TupleOver K S W hμ A where
+  ν := y.ν
+  hν := y.hν
+  host := y.host
+  incl := SystemArrow.comp x.incl y.incl
+  incl_arrow := W.comp x.incl y.incl x.incl_arrow y.incl_arrow
+  idx := x.idx ⊕ y.idx
+  val := fun i =>
+    match i with
+    | Sum.inl i => ⟨(x.val i).1, y.incl.onVertex (x.val i).1 (x.val i).2⟩
+    | Sum.inr j => y.val j
+
+/-- **Proposition 6.12.** `joint` is the product `p ⊗ q` when it is the joint type, over `A`, of a
+realization of `p` followed by a free lift of `q`. -/
+def IsProduct (p q joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) : Prop :=
+  ∃ (x : TupleOver K S W hμ A) (ex : p.idx ≃ x.idx),
+    SameGaloisType p x ex (Equiv.refl x.idx) ∧ x.ν = μ ∧
+    ∃ (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx),
+      IsFreeLift q y x.incl x.incl_arrow ey ∧ y.ν = μ ∧ joint.ν = μ ∧
+      SameGaloisType joint (x.join y)
+        (e.symm.trans (Equiv.sumCongr ex ey)) (Equiv.refl (x.idx ⊕ y.idx))
+
+end
+end AEC
+end
+
+-- from AEC/Section6/Results.lean
+section
+namespace AEC
+section
+universe u
+set_option linter.unusedVariables false
+open FirstOrder Cardinal
+
+/-- `T` is an unbounded subclass of the eligible levels. -/
+def Tail (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T
+
+theorem Tail.mem {S T : Set Cardinal.{u}} (h : Tail S T) {μ : Cardinal.{u}}
+    (hμ : μ ∈ T) : μ ∈ S := by
+  admit -- proved in repo: AEC/Section6/Results.lean
+
+end
+end AEC
+end
+
 -- from AEC/Section9/Projection.lean
 section
 namespace AEC
@@ -782,7 +1018,86 @@ def Comparison : Prop :=
     (C.DiagramEq (X := X) (Y := Y) (P.full xs) (P.full ys) ↔
       D.DiagramEq (X := P.obj X) (Y := P.obj Y) (P.proj xs) (P.proj ys))
 
+/-- A tuple over a `C`-object whose entries lie in retained sorts. -/
+structure RetainedOver {μ : Cardinal.{u}} (hμ : μ ∈ C.eligible) (X : C.Object μ hμ) where
+  ν : Cardinal.{u}
+  hν : ν ∈ C.eligible
+  host : C.Object ν hν
+  incl : SystemArrow K S (C.asSystem hμ X) (C.asSystem hν host)
+  incl_arrow : C.permitted (X := X) (Y := host) incl
+  idx : Type u
+  val : P.Retained host idx
+
+/-- The `C`-type it determines (parameters: all of `X`, forgotten components included). -/
+def RetainedOver.toFull {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ}
+    (p : P.RetainedOver hμ X) : TupleOver K S C hμ X :=
+  ⟨p.ν, p.hν, p.host, p.incl, p.incl_arrow, p.idx, P.full p.val⟩
+
+/-- Its projection: a `D`-type over `P X`. -/
+def RetainedOver.toProj {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ}
+    (p : P.RetainedOver hμ X) : TupleOver K S' D (P.levels hμ) (P.obj X) :=
+  ⟨p.ν, P.levels p.hν, P.obj p.host, P.arr X p.host p.incl p.incl_arrow,
+    P.arr_permitted X p.host p.incl p.incl_arrow, p.idx, P.proj p.val⟩
+
 end SchemeProjection
+end
+end AEC
+end
+
+-- from AEC/Section9/Results.lean
+section
+namespace AEC
+section
+universe u
+set_option linter.unusedVariables false
+open FirstOrder Cardinal
+
+/-- **Proposition 9.1** (Type correspondence under projection). Let `P : C → D` forget some
+components, both schemes working packages, `P` taking objects and arrows (including mixed) to
+objects and arrows, and the diagram comparison holding on bounded retained tuples. At
+sufficiently closed levels, restriction induces a bijection `tp_C(v/X) ↦ tp_D(v/PX)` on types of
+bounded tuples in retained sorts, commuting with restriction, isomorphisms, and free lifting
+along arrows (including mixed), and taking witnessed free products to their projected witnessed
+free products.
+
+**Statement (restated, honest form, open):** the projection is explicit
+(`AEC/Section9/Projection.lean`, `SchemeProjection`, `Comparison`). On a tail `T`:
+(1) injectivity + well-definedness: two bounded retained tuples over `X` have the same `C`-type
+iff their projections have the same `D`-type over `P X`; (2) surjectivity: every bounded `D`-type
+over `P X` is the projection of a retained `C`-type over `X`; (3) free lifts correspond along
+permitted arrows between levels of `T` with arities below the smaller level (includes
+isomorphisms and restriction along arrows); (4) witnessed free products (`IsProduct`)
+correspond under projection (`fid_91_free_products`). The former statement had no projection
+(it only restated `diagram_preserved`) and was degenerate. -/
+theorem proposition_9_1 {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+    (C : WorkingScheme K S) (D : WorkingScheme K S')
+    (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
+    (P : SchemeProjection C D) (hP : P.Comparison) :
+    ∃ T, ∃ hT : Tail C.eligible T,
+      (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
+        (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
+        (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
+          SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
+      (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
+        ∃ (p : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx),
+          SameGaloisType p.toProj q e (Equiv.refl _)) ∧
+      (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
+        (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
+        (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
+        (hf : C.permitted (X := X) (Y := Y) f)
+        (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
+        (e : p.idx ≃ q.idx), #q.idx < min μ ν →
+        (IsFreeLift p.toFull q.toFull f hf e ↔
+          IsFreeLift p.toProj q.toProj (P.arr X Y f hf) (P.arr_permitted X Y f hf) e)) ∧
+      -- (4) witnessed free products project (`fid_91_free_products`)
+      (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
+        (p q joint : P.RetainedOver (Tail.mem hT hμ) X)
+        (e : p.idx ⊕ q.idx ≃ joint.idx), #p.idx < μ → #q.idx < μ →
+        (IsProduct p.toFull q.toFull joint.toFull e ↔
+          IsProduct p.toProj q.toProj joint.toProj e)) := by
+  admit -- cited by the proof; OPEN in repo (sorry): AEC/Section9/Results.lean
+
 end
 end AEC
 end
@@ -799,6 +1114,15 @@ open FirstOrder Cardinal
 -- TARGET HOLE: AEC.infra_9_2_above
 -- original file: AEC/Section9/infra_9_2_above.lean, line 23
 -- ======================================================================
+
+/-
+Cited results and their scope (results the paper excerpt below cites; each is
+included above, lemmas as statements proved `by admit`, definitions in full):
+
+* Proposition 9.1:
+  - `AEC.proposition_9_1` (OPEN in repo (sorry), AEC/Section9/Results.lean).
+    Doc: **Proposition 9.1** (Type correspondence under projection). Let `P : C → D` forget some components, both schemes working packages, `P` taking objects and arrows (including mixed) to objects and arrows, and the diagram comparison holding on bounded retained tuples. At sufficiently closed levels, restriction induces a bijection `tp_C(v/X) ↦ tp_D(v/PX)` on types of bounded tuples in retained sorts, commuting with restriction, isomorphisms, and free lifting along arrows (including mixed), and taking witnessed free products to their projected witnessed free products.
+-/
 
 /-!
 - result: Corollary 9.2 (Lifting an extension of a projection)

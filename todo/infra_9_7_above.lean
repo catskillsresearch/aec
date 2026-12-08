@@ -4,7 +4,7 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_9_7_above
   Original    : AEC/Section9/infra_9_7_above.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
@@ -13,6 +13,8 @@ in dependency order, with the original namespaces, `open`s, `variable`s and univ
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -334,25 +336,6 @@ end
 end AEC
 end
 
--- from AEC/Section5/EligibleLevel.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-
-/-- An eligible level is an infinite cardinal at which the construction under
-consideration has been established. The working levels used after the preliminary
-arguments are strong limits of countable cofinality. -/
-class IsWorkingLevel (μ : Cardinal.{u}) : Prop where
-  infinite : aleph0 ≤ μ
-  strongLimit : μ.IsStrongLimit
-  countableCof : Ordinal.cof μ.ord = aleph0
-
-end
-end AEC
-end
-
 -- from AEC/Section5/WorkingScheme.lean
 section
 namespace AEC
@@ -488,24 +471,6 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       (xs : ∀ i, α → Occurrence K S (asSystem (hμ i) (X i))),
       (∀ i, #α < μ i) →
       (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
-
-end
-end AEC
-end
-
--- from AEC/Section5/NamedWorkingScheme.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-
-/-- Image of an occurrence under a system arrow. -/
-def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
-    (x : Occurrence K S X) : Occurrence K S Y :=
-  ⟨x.1, f.onVertex x.1 x.2⟩
 
 end
 end AEC
@@ -741,6 +706,43 @@ def IsWorkingPackage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) : Prop :=
   HasChainUnions W ∧ HasMixedDownward W ∧ IsSaturated W ∧ SatisfiesExhaustion W ∧
     HasTermPresentations W
+
+end
+end AEC
+end
+
+-- from AEC/Section5/EligibleLevel.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- An eligible level is an infinite cardinal at which the construction under
+consideration has been established. The working levels used after the preliminary
+arguments are strong limits of countable cofinality. -/
+class IsWorkingLevel (μ : Cardinal.{u}) : Prop where
+  infinite : aleph0 ≤ μ
+  strongLimit : μ.IsStrongLimit
+  countableCof : Ordinal.cof μ.ord = aleph0
+
+end
+end AEC
+end
+
+-- from AEC/Section5/NamedWorkingScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+
+/-- Image of an occurrence under a system arrow. -/
+def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
+    (x : Occurrence K S X) : Occurrence K S Y :=
+  ⟨x.1, f.onVertex x.1 x.2⟩
 
 end
 end AEC

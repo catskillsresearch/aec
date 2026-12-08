@@ -4,15 +4,17 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_11_10_tree
   Original    : AEC/Section11/infra_11_10_tree.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 39 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 41 repo definitions / structures / instances / abbrevs, with full bodies;
   * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -353,6 +355,34 @@ end
 end AEC
 end
 
+-- from AEC/Section11/JointFreshness.lean
+section
+namespace AEC
+section
+universe u v
+open Cardinal
+
+/-- **Definition 11.8** for an index of any cardinality. A `List` is finite, while a bounded
+fresh list in the claims may have any size below the level. The entries lie in the
+complementary pieces of some extension of the pieces of `X`, and they are distinct occurrences:
+aec.tex 4458 "is jointly fresh over X if it is a *sublist* of the complementary pieces";
+"Coordinates are regarded as occurrences in their designated vertex sorts." Without
+distinctness a repeated entry `(a, a)` and a distinct pair `(c, d)` would both be fresh, and
+Claim 11.10 would be false (no injective amalgam identifies them). -/
+def JointlyFreshIndexed {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
+    (f : GeometricArrow K X Y) {ι : Type v} (label : ι → Finset (Fin n))
+    (active : ∀ i, label i ∈ L) (val : ∀ i, (Y.vertex (label i)).carrier) : Prop :=
+  (∃ extra : ∀ s (_hs : s ∈ L), Set (Y.vertex s).carrier,
+    (∀ s hs, Disjoint (f.onVertex s '' X.piece s hs) (extra s hs)) ∧
+    (∀ s hs, f.onVertex s '' X.piece s hs ∪ extra s hs = Y.piece s hs) ∧
+    ∀ i, val i ∈ extra (label i) (active i)) ∧
+  Function.Injective (fun i => (⟨label i, val i⟩ : Σ t : Finset (Fin n), (Y.vertex t).carrier))
+
+end
+end AEC
+end
+
 -- from AEC/Section10/MinimalData.lean
 section
 namespace AEC
@@ -392,33 +422,24 @@ structure MinimalData (K : AbstractElementaryClass.{u}) where
     (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
     ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
       (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-      K.Mem N ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
+      K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
   /-- The stabilized diagram `Δ` of a fixed enumeration of `M₀`. -/
   Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop
   Delta_base : Delta M0 (Language.Embedding.refl K.τ M0.carrier)
-
-end
-end AEC
-end
-
--- from AEC/Section11/JointFreshness.lean
-section
-namespace AEC
-section
-universe u v
-open Cardinal
-
-/-- **Definition 11.8** for an index of any cardinality. A `List` is finite, while a bounded
-fresh list in the claims may have any size below the level. The entries lie in the
-complementary pieces of some extension of the pieces of `X`. -/
-def JointlyFreshIndexed {K : AbstractElementaryClass.{u}} {n : ℕ}
-    {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
-    (f : GeometricArrow K X Y) {ι : Type v} (label : ι → Finset (Fin n))
-    (active : ∀ i, label i ∈ L) (val : ∀ i, (Y.vertex (label i)).carrier) : Prop :=
-  ∃ extra : ∀ s (_hs : s ∈ L), Set (Y.vertex s).carrier,
-    (∀ s hs, Disjoint (f.onVertex s '' X.piece s hs) (extra s hs)) ∧
-    (∀ s hs, f.onVertex s '' X.piece s hs ∪ extra s hs = Y.piece s hs) ∧
-    ∀ i, val i ∈ extra (label i) (active i)
+  /-- `Δ` is a diagram of the enumeration, so strong embeddings retain it (aec.tex 4140: "The
+  enumeration of its distinguished M₀ retains the fixed stabilized diagram ∆ under the strong
+  colimit embeddings"; Proposition 10.6, aec.tex 4066: arrows of pointed models are strong
+  embeddings preserving the copy). -/
+  Delta_strong : ∀ (M N : Model K.τ) (c : Language.Embedding K.τ M0.carrier M.carrier)
+    (g : Language.Embedding K.τ M.carrier N.carrier), K.Mem M → K.Mem N → K.Strong g →
+    Delta M c → Delta N (g.comp c)
+  /-- `Δ` restricts to strong submodels containing the copy: Corollary 10.10's proof, aec.tex
+  4157 "The point diagram restricts correctly to them"; `Δ` is the stabilized diagram of the
+  enumeration (4064), and stabilized diagrams have "restriction compatibility, and preservation
+  under strong maps" (aec.tex 2190, Proposition 4.2). -/
+  Delta_reflect : ∀ (N M : Model K.τ) (c : Language.Embedding K.τ M0.carrier N.carrier)
+    (i : Language.Embedding K.τ N.carrier M.carrier), K.Strong i →
+    Delta M (i.comp c) → Delta N c
 
 end
 end AEC
@@ -476,7 +497,12 @@ paper (Definition 10.3 and the remarks after it):
 * `step`: (singleton-to-pair extension, definition of the product) if `xs` is a product in a
   section `N` of size `λ₀` and, in a strong extension `N'` of `N`, the point `x` realizes `p₀`
   and lies outside `N`, then `xs ++ [x]` is a product in `N'` (its type over `N` is the unique
-  nonalgebraic extension of `p₀`, Proposition 10.2).
+  nonalgebraic extension of `p₀`, Proposition 10.2);
+* `tower`: conversely, a product `xs ++ [x]` is realized, up to an amalgam over `M₀`, by `x`
+  outside a model of size `λ₀` containing `M₀` and `xs` (Proposition 6.12's construction of
+  `p ⊗ q`). Without it, "duplicate-free realizations of `p₀`" satisfies the other clauses in
+  any AEC, e.g. ℚ-vector spaces, where `[a, b]` would count as independent although `{a, b}`
+  forces `a + b`, refuting Lemma 10.4.
 
 They exclude the abstract counterexamples `AEC.Audit.lemma_10_4_false` / `theorem_10_5_false`
 (`noPairs`, violates `step`) and `AEC.Audit.proposition_10_7_false` (violates `nodup`). -/
@@ -497,6 +523,24 @@ structure MinimalData.ProductAxioms {K : AbstractElementaryClass.{u}} (D : Minim
     K.Mem N → K.Mem N' → K.Strong f → K.Strong g → Model.card N = D.lam0 →
     D.productCopies N f xs → D.realizes N' (g.comp f) x → (∀ y, g y ≠ x) →
     D.productCopies N' (g.comp f) (xs.map g ++ [x])
+  /-- (the construction of a product, Proposition 6.12, aec.tex 2733: "For bounded types p(x),
+  q(y) over A, realize p in an extension B ≥ A and then realize q^B in a further extension. The
+  joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices"; with
+  `q = p₀` and `q^B` the free lift, the unique nonalgebraic extension of `p₀` over `B`,
+  Proposition 10.2). A product `xs ++ [x]` in a section `N` of size `λ₀` is the type
+  `tp(xs/M₀) ⊗ p₀`: up to an identification of copies of the type over `M₀`, witnessed in an
+  amalgam `W` (Definition 10.3: "an identification of two copies of that type is witnessed in an
+  amalgam"), the entries `xs` lie in a model `B` with `M₀ ≤_K B` of size `λ₀` and `x` lies
+  outside `B`. Converse of `step`. -/
+  tower : ∀ (N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier N.carrier)
+    (xs : List N.carrier) (x : N.carrier),
+    K.Mem N → K.Strong f → Model.card N = D.lam0 → D.productCopies N f (xs ++ [x]) →
+    ∃ (W : Model K.τ) (h : Language.Embedding K.τ N.carrier W.carrier)
+      (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+      (dW : Language.Embedding K.τ B.carrier W.carrier),
+      K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+      Model.card W = D.lam0 ∧ Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
+      (∀ y ∈ xs, ∃ d, dW d = h y) ∧ ∀ d, dW d ≠ h x
 
 /-- Finite independence on `P(M)` read as a predicate on sets (Definition 10.3). -/
 def pointIndep {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
@@ -559,6 +603,40 @@ def GLCategoricalAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : �
     X.UniformAt μ → Y.UniformAt μ →
     ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧ ∀ t, Function.Bijective (f.onVertex t)
 
+/-- `R` is a witnessing partition of `X` (Definition 11.1): the pieces are disjoint in the top,
+their union is independent there, and every `P(X_t)` is the closure of the pieces below `t`.
+aec.tex 4332: "The basis partition witnesses the definition; it is not named in the system
+structure." -/
+def GeometricSystem.IsWitnessingPartition {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} (X : GeometricSystem K n L)
+    (R : ∀ s, s ∈ L → Set (X.vertex s).carrier) : Prop :=
+  (∀ s (hs : s ∈ L) t (ht : t ∈ L), s ≠ t →
+    Disjoint (X.le (Finset.subset_univ s) '' R s hs) (X.le (Finset.subset_univ t) '' R t ht)) ∧
+  (∀ F : Set (X.vertex Finset.univ).carrier, F.Finite →
+    F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ R s hs ∧ X.le (Finset.subset_univ s) z = y} →
+    X.indep Finset.univ F) ∧
+  ∀ t, X.inP t = PointClosureOf (X.indep t)
+    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ R s hs ∧ X.le hst z = y}
+
+/-- **An arrow of `G_L` as in the paper** (aec.tex 4338): "An arrow X → Y is a commuting family
+of pointed strong embeddings for which a witnessing partition for X extends to a witnessing
+partition for Y." The partitions are not the named pieces (aec.tex 4332). `GeometricArrow`
+additionally carries the named pieces into the named pieces; it is the arrow used once pieces
+have been chosen ("Choose pieces of X, extend them to pieces of Y", Theorem 11.9(2)). Types
+over a base are computed with these maps. -/
+structure PointedSystemMap {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+    {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
+    (PX : X.IsPointed D) (PY : Y.IsPointed D) where
+  onVertex : ∀ t, Language.Embedding K.τ (X.vertex t).carrier (Y.vertex t).carrier
+  onVertex_strong : ∀ t, K.Strong (onVertex t)
+  comm : ∀ {s t : Finset (Fin n)} (h : s ⊆ t),
+    (onVertex t).comp (X.le h) = (Y.le h).comp (onVertex s)
+  pointed : ∀ t, (onVertex t).comp (PX.copy t) = PY.copy t
+  extends_witness : ∃ (R : ∀ s, s ∈ L → Set (X.vertex s).carrier)
+    (Q : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
+    X.IsWitnessingPartition R ∧ Y.IsWitnessingPartition Q ∧
+      ∀ s (hs : s ∈ L), onVertex s '' R s hs ⊆ Q s hs
+
 end
 end AEC
 end
@@ -606,8 +684,9 @@ def SameOrbit {D : MinimalData K} {U : GeometricSystem K n L} (PU : U.IsPointed 
     (∀ i, g.onVertex (c.label i) (c.val i) = c.val i) ∧
     (∀ i, g.onVertex (label i) (a.val i) = b.val i)
 
-/-- The diagrams of `(f, b⁰)` and `(f, b¹)` differ: no pointed amalgam fixes the image of `f`
-and identifies the fresh tuples. Agreement is required only on `f`, not on the rest of `X`. -/
+/-- The diagrams of `(f, b⁰)` and `(f, b¹)` differ: no pointed amalgam (arrows of `G_L`,
+`PointedSystemMap`) fixes the image of `f` and identifies the fresh tuples. Agreement is
+required only on `f`, not on the rest of `X`. -/
 def DiagramsDiffer {D : MinimalData K} {k : ℕ} {X Y0 Y1 : GeometricSystem K n L}
     (P0 : Y0.IsPointed D) (P1 : Y1.IsPointed D)
     (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1)
@@ -616,8 +695,7 @@ def DiagramsDiffer {D : MinimalData K} {k : ℕ} {X Y0 Y1 : GeometricSystem K n 
     (b1 : ∀ i, (Y1.vertex (labs i)).carrier)
     (t : BaseTuple X) : Prop :=
   ¬ ∃ (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
-      (g0 : GeometricArrow K Y0 Z) (g1 : GeometricArrow K Y1 Z),
-      g0.IsPointed P0 PZ ∧ g1.IsPointed P1 PZ ∧
+      (g0 : PointedSystemMap P0 PZ) (g1 : PointedSystemMap P1 PZ),
       (∀ i, g0.onVertex (t.label i) (f0.onVertex (t.label i) (t.val i)) =
         g1.onVertex (t.label i) (f1.onVertex (t.label i) (t.val i))) ∧
       ∀ i, g0.onVertex (labs i) (b0 i) = g1.onVertex (labs i) (b1 i)

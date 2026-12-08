@@ -2,17 +2,19 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_10_6_pB
-  Original    : AEC/Section10/infra_10_6_pB.lean, line 24
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Target      : AEC.infra_79s_lift_base
+  Original    : AEC/Section7/infra_79s_lift_base.lean, line 23
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 40 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 2 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 28 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -233,54 +235,6 @@ end
 end AEC
 end
 
--- from AEC/Section10/MinimalData.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder Cardinal
-
-/-- **Proposition 10.2** and **Definition 10.3.** The chosen minimal type: a model `M₀` of size
-`λ₀` and a nonalgebraic singleton type `p₀` over it with exactly one nonalgebraic extension to
-any model of size `λ₀`. `realizes` is membership in `P`, read in the model where the point lives.
-`productCopies` is a finite product of copies of `p₀`. -/
-structure MinimalData (K : AbstractElementaryClass.{u}) where
-  lam0 : Cardinal.{u}
-  M0 : Model K.τ
-  inM0 : K.Mem M0
-  card_eq : Model.card M0 = lam0
-  realizes : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → M.carrier → Prop
-  productCopies : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier →
-    List M.carrier → Prop
-  nonalgebraic : ∀ a : M0.carrier, ¬ realizes M0 (Language.Embedding.refl K.τ M0.carrier) a
-  singleton : ∀ (M : Model K.τ) (f : Language.Embedding K.τ M0.carrier M.carrier) (a : M.carrier),
-    productCopies M f [a] ↔ realizes M f a
-  empty : ∀ (M : Model K.τ) (f : Language.Embedding K.τ M0.carrier M.carrier),
-    productCopies M f []
-  exists_ext : ∀ (A : Model K.τ) (f : Language.Embedding K.τ M0.carrier A.carrier),
-    K.Mem A → K.Strong f → Model.card A = lam0 →
-    ∃ (N : Model K.τ) (g : Language.Embedding K.τ A.carrier N.carrier) (a : N.carrier),
-      K.Mem N ∧ K.Strong g ∧ Model.card N = lam0 ∧ realizes N (g.comp f) a ∧ ∀ b, g b ≠ a
-  unique_ext : ∀ (A : Model K.τ) (f : Language.Embedding K.τ M0.carrier A.carrier)
-    (N1 N2 : Model K.τ)
-    (g1 : Language.Embedding K.τ A.carrier N1.carrier)
-    (g2 : Language.Embedding K.τ A.carrier N2.carrier)
-    (a1 : N1.carrier) (a2 : N2.carrier),
-    K.Mem A → K.Strong f → Model.card A = lam0 →
-    K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
-    realizes N1 (g1.comp f) a1 → realizes N2 (g2.comp f) a2 →
-    (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
-    ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
-      (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-      K.Mem N ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
-  /-- The stabilized diagram `Δ` of a fixed enumeration of `M₀`. -/
-  Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop
-  Delta_base : Delta M0 (Language.Embedding.refl K.τ M0.carrier)
-
-end
-end AEC
-end
-
 -- from AEC/Section2/SupportTerm.lean
 section
 namespace AEC
@@ -294,52 +248,6 @@ structure SupportTerm (lab : Type u) (arity : lab → ℕ) (I : Type u) [LinearO
   label : lab
   pos : Fin (arity label) → I
   increasing : StrictMono pos
-
-end
-end AEC
-end
-
--- from AEC/Section10/ProductAxioms.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder Cardinal
-
-/-- **Definition 10.3, product clauses.** The paper defines `productCopies` semantically: a list
-has, over `M₀`, the product type of the corresponding copies of `p₀`, i.e. each entry realizes
-the unique nonalgebraic extension of `p₀` over a model containing `M₀` and the earlier entries.
-`MinimalData.productCopies` is abstract, so these are the facts of that definition used in the
-paper (Definition 10.3 and the remarks after it):
-
-* `nodup`: a product of copies of a nonalgebraic type has distinct entries;
-* `perm`: products are permutation invariant;
-* `sublist`: a sublist of a product is a product (restriction of parameters);
-* `map_strong`: strong embeddings over `M₀` preserve and reflect products (types over `M₀`);
-* `step`: (singleton-to-pair extension, definition of the product) if `xs` is a product in a
-  section `N` of size `λ₀` and, in a strong extension `N'` of `N`, the point `x` realizes `p₀`
-  and lies outside `N`, then `xs ++ [x]` is a product in `N'` (its type over `N` is the unique
-  nonalgebraic extension of `p₀`, Proposition 10.2).
-
-They exclude the abstract counterexamples `AEC.Audit.lemma_10_4_false` / `theorem_10_5_false`
-(`noPairs`, violates `step`) and `AEC.Audit.proposition_10_7_false` (violates `nodup`). -/
-structure MinimalData.ProductAxioms {K : AbstractElementaryClass.{u}} (D : MinimalData K) :
-    Prop where
-  nodup : ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (xs : List M.carrier), D.productCopies M f xs → xs.Nodup
-  perm : ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (xs ys : List M.carrier), xs.Perm ys → D.productCopies M f xs → D.productCopies M f ys
-  sublist : ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (xs ys : List M.carrier), xs.Sublist ys → D.productCopies M f ys → D.productCopies M f xs
-  map_strong : ∀ (M N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (g : Language.Embedding K.τ M.carrier N.carrier) (xs : List M.carrier),
-    K.Mem M → K.Mem N → K.Strong f → K.Strong g →
-    (D.productCopies M f xs ↔ D.productCopies N (g.comp f) (xs.map g))
-  step : ∀ (N N' : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier N.carrier)
-    (g : Language.Embedding K.τ N.carrier N'.carrier) (xs : List N.carrier) (x : N'.carrier),
-    K.Mem N → K.Mem N' → K.Strong f → K.Strong g → Model.card N = D.lam0 →
-    D.productCopies N f xs → D.realizes N' (g.comp f) x → (∀ y, g y ≠ x) →
-    D.productCopies N' (g.comp f) (xs.map g ++ [x])
 
 end
 end AEC
@@ -837,240 +745,27 @@ end
 end AEC
 end
 
--- from AEC/Section5/SingleModelScheme.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder Cardinal
-
-/-- The system shape with a single vertex and no specified map. -/
-def oneVertexShape : SystemShape.{u} := ⟨PUnit, inferInstance, fun _ _ => False⟩
-
-instance : Nonempty (oneVertexShape.{u}).Vertex := by
-  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
-
-instance : Subsingleton (oneVertexShape.{u}).Vertex := by
-  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
-
-end
-end AEC
-end
-
--- from AEC/Section6/TupleOver.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder
-
-/-- A tuple in an extension of a scheme object `base`. The extension may sit at another
-eligible level. This is the data of an actual type `tp(v/A)` before identifying two such
-presentations. -/
-structure TupleOver (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
-    (base : W.Object μ hμ) where
-  ν : Cardinal.{u}
-  hν : ν ∈ W.eligible
-  host : W.Object ν hν
-  incl : SystemArrow K S (W.asSystem hμ base) (W.asSystem hν host)
-  incl_arrow : W.permitted (X := base) (Y := host) incl
-  idx : Type u
-  val : idx → Occurrence K S (W.asSystem hν host)
-
-/-- **Theorem 6.6.** Two equally indexed tuples over the same base have the same Galois type
-when some pair of arrows into a common object identifies them and commutes with the inclusions
-of the base. -/
-def SameGaloisType {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ} {idx : Type u}
-    (t1 t2 : TupleOver K S W hμ base) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx) : Prop :=
-  ∃ (ρ : Cardinal.{u}) (hρ : ρ ∈ W.eligible) (top : W.Object ρ hρ)
-    (f1 : SystemArrow K S (W.asSystem t1.hν t1.host) (W.asSystem hρ top))
-    (f2 : SystemArrow K S (W.asSystem t2.hν t2.host) (W.asSystem hρ top)),
-    W.permitted (X := t1.host) (Y := top) f1 ∧
-    W.permitted (X := t2.host) (Y := top) f2 ∧
-    (∀ v, (f1.onVertex v).comp (t1.incl.onVertex v) =
-      (f2.onVertex v).comp (t2.incl.onVertex v)) ∧
-    ∀ i : idx,
-      (⟨(t1.val (e1.symm i)).1,
-          f1.onVertex (t1.val (e1.symm i)).1 (t1.val (e1.symm i)).2⟩ :
-        Occurrence K S (W.asSystem hρ top)) =
-      ⟨(t2.val (e2.symm i)).1,
-          f2.onVertex (t2.val (e2.symm i)).1 (t2.val (e2.symm i)).2⟩
-
-end
-end AEC
-end
-
--- from AEC/Section6/ApproximationSequence.lean
+-- from AEC/Section5/EligibleSubclass.lean
 section
 namespace AEC
 section
 universe u
 open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ}
 
-/-- The joint list of a tuple in `X` with an enumerated parameter set in `X`. -/
-def seqJoint {idx ι : Type u} {X : SystemObject K S}
-    (v : idx → Occurrence K S X) (Z : ι → Occurrence K S X) :
-    idx ⊕ ι → Occurrence K S X
-  | Sum.inl i => v i
-  | Sum.inr j => Z j
+/-- A class of cardinals is closed under strictly increasing countable suprema. -/
+class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
+  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
 
-/-- The joint list of an actual type with parameters from its base, pushed along the inclusion. -/
-def typeJoint {p : TupleOver K S W hμ base} {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ base)) :
-    p.idx ⊕ ι → Occurrence K S (W.asSystem p.hν p.host)
-  | Sum.inl i => p.val i
-  | Sum.inr j => ⟨(Z j).1, p.incl.onVertex (Z j).1 (Z j).2⟩
-
-/-- **Definition 6.8.** An approximation sequence for `p = tp(v/A)` at query size `τ` is an
-indexed family `(vᵢ : i < κ)` in `A`, each of the same index set as `v`, with bounded
-concatenation, such that for every parameter enumeration `Z` of size at most `τ` the set of
-indices whose joint diagram with `Z` differs from `p ↾ Z` has size at most `|Z| + ℵ₀`.
-The same bound holds for every subtuple of the displayed tuple
-(`ApproximationSequence.subtuple_uniform`). -/
-structure ApproximationSequence (p : TupleOver K S W hμ base) where
-  τ : Cardinal.{u}
-  κIndex : Type u
-  family : κIndex → p.idx → Occurrence K S (W.asSystem hμ base)
-  concat_bounded : #(κIndex × p.idx) < μ
-  few_exceptions : ∀ {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ base)),
-    #ι ≤ τ →
-    # {i : κIndex // ¬ W.DiagramEq (X := p.host) (Y := base)
-        (typeJoint Z) (seqJoint (family i) Z)} ≤ #ι + aleph0
+/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
+subclass `T` closed under suprema of strictly increasing countable sequences. -/
+def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
 
 end
 end AEC
 end
 
--- from AEC/Section6/MajorityValue.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ}
-    {p : TupleOver K S W hμ base}
-
-/-- **Definition 6.8.** A diagram is the majority value of an approximation sequence on `Z`
-when it disagrees with the sequence on at most `|Z| + ℵ₀` indices. Whenever the index is
-longer than that, the value is unique. -/
-def IsMajorityValue (A : ApproximationSequence p) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ base))
-    {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (repr : W.Object ν hν)
-    (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem hν repr)) : Prop :=
-  # {i : A.κIndex // ¬ W.DiagramEq (X := base) (Y := repr)
-      (seqJoint (A.family i) Z) xs} ≤ #ι + aleph0
-
-end
-end AEC
-end
-
--- from AEC/Section6/FreeExtension.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-
-/-- The same tuple, read over the source of an arrow `A → B` by composing inclusions. -/
-def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hν B) : TupleOver K S W hμ A where
-  ν := q.ν
-  hν := q.hν
-  host := q.host
-  incl := SystemArrow.comp f q.incl
-  incl_arrow := W.comp f q.incl hf q.incl_arrow
-  idx := q.idx
-  val := q.val
-
-/-- **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some
-approximation sequence for `p` has a majority value on every query from `B` of size at most
-`I.τ`.
-
-The majority answer is the Prop 4.9–reflected joint `eB ∘ qPres` (freeness with identical
-params on the majority clause). Same Galois type is Thm 6.6 amalgam via the Lem 6.4 / Prop 4.9
-placement root (`infra_610_place_z_as_free_lift`, chart-root tests). -/
-def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (e : p.idx ≃ q.idx) : Prop :=
-  SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) ∧
-  ∃ I : ApproximationSequence p,
-    ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hν B)),
-      #ι ≤ I.τ →
-      ∃ (Z0 : ι → Occurrence K S (W.asSystem hμ A))
-        (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem q.hν q.host)),
-        IsMajorityValue I Z0 q.hν q.host xs
-
-end
-end AEC
-end
-
--- from AEC/Section10/ResultsSupport.lean
-section
-namespace AEC
-section
-universe u
-set_option linter.unusedVariables false
-open FirstOrder Cardinal
-
-/-- **Proposition 10.6** ("Arrows preserve the indicated copy pointwise"): a choice of the
-distinguished strong copy of `M₀` in every object of a one-vertex scheme, with diagram `Δ`,
-preserved pointwise by permitted arrows (including mixed arrows between levels). -/
-structure PointedCopies {K : AbstractElementaryClass.{u}} (D : MinimalData K)
-    (W : WorkingScheme K oneVertexShape.{u}) where
-  copy : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ),
-    Language.Embedding K.τ D.M0.carrier ((W.asSystem hμ X).obj PUnit.unit).carrier
-  strong : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ), K.Strong (copy X)
-  delta : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ),
-    D.Delta ((W.asSystem hμ X).obj PUnit.unit) (copy X)
-  arrow : ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    (X : W.Object μ hμ) (Y : W.Object ν hν)
-    (f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hν Y)),
-    W.permitted (X := X) (Y := Y) f → ∀ a, f.onVertex PUnit.unit (copy X a) = copy Y a
-
-/-- A tuple over an object is nonalgebraic: no entry lies in the image of the base. -/
-def TupleOver.NonAlg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {B : W.Object μ hμ}
-    (q : TupleOver K S W hμ B) : Prop :=
-  ∀ i (x : ((W.asSystem hμ B).obj (q.val i).1).carrier), q.incl.onVertex (q.val i).1 x ≠ (q.val i).2
-
-/-- Each entry of a tuple over a pointed object `B` realizes `p₀` over the copy of `M₀` carried
-into the host: the tuple extends copies of `p₀`. -/
-def TupleOver.ExtendsP0 {K : AbstractElementaryClass.{u}} (D : MinimalData K)
-    {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {B : W.Object μ hμ}
-    (q : TupleOver K oneVertexShape.{u} W hμ B) : Prop :=
-  ∀ i, D.realizes ((W.asSystem q.hν q.host).obj PUnit.unit)
-    ((q.incl.onVertex PUnit.unit).comp (C.copy B)) (q.val i).2
-
-end
-end AEC
-end
-
--- from AEC/Section10/infra_10_6_pB.lean
+-- from AEC/Section7/infra_79s_lift_base.lean
 section
 namespace AEC
 section
@@ -1079,43 +774,26 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_10_6_pB
--- original file: AEC/Section10/infra_10_6_pB.lean, line 24
+-- TARGET HOLE: AEC.infra_79s_lift_base
+-- original file: AEC/Section7/infra_79s_lift_base.lean, line 23
 -- ======================================================================
 
 /-!
-- result: Proposition 10.6 (Pointed working levels)
-- source: AEC/Section10/text.md:82
-- step: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift.
-- note: stated for the pointed scheme of Proposition 10.6 (aec.tex:4066), with `p₀` from `D` (`D.M0`, `D.realizes`): only tuples over pointed objects at its levels whose entries realize `p₀` over the indicated copy. It was stated for an arbitrary working package with an unrelated `p₀`, and claimed every nonalgebraic singleton is a free lift of it, which the paper does not claim.
-- excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.
+- result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
+- step: a level-ν object has a permitted arrow into a level-λ object (λ > ν)
+- excerpt: aec.tex 3010 "Choose a much larger eligible λ > ν and lift the type to a level-λ base by a presentation arrow."
+- note: piece of `infra_79s_lift`.
 -/
 
-theorem infra_10_6_pB (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
-    (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
-    (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) :
-    -- existence of `p^B` over each pointed object
-    (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
-      ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
-        Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
-    -- uniqueness of the nonalgebraic extension of `p₀` over the whole base
-    (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
-      (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
-      Nonempty (q₁.idx ≃ PUnit.{u + 1}) →
-      q₁.NonAlg → q₂.NonAlg → q₁.ExtendsP0 D C → q₂.ExtendsP0 D C →
-      SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) ∧
-    -- the family lifts freely along pointed arrows, including permitted mixed arrows
-    (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
-      (B : W.Object μ hμ) (B' : W.Object ν hν)
-      (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
-      (hf : W.permitted (X := B) (Y := B') f)
-      (q : TupleOver K oneVertexShape.{u} W hμ B),
-      Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
-      ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
-        q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
+/-- An object at level `ν` has a permitted arrow into an object at any larger level of the tail. -/
+theorem infra_79s_lift_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧
+      ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
+      ∀ (X : W.Object ν hν),
+        ∃ (B : W.Object l hl) (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B)),
+          W.permitted (X := X) (Y := B) ι := by
   sorry
 
 end

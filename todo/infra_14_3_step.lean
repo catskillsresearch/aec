@@ -4,15 +4,20 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_14_3_step
   Original    : AEC/Section14/infra_14_3_step.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 31 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 33 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 1 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
+
+WARNING:
+  * cites Theorem 12.2, which is still OPEN in the repo
 -/
 import Mathlib
 
@@ -356,30 +361,6 @@ end
 end AEC
 end
 
--- from AEC/Section12/PrescribedBoundaryIso.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder
-
-/-- **Definition 12.1.** A prescribed boundary isomorphism is a family of pointed isomorphisms
-`h_s : X_s⁻ → X_s⁺` for proper faces `s`, commuting with the displayed inclusions. -/
-structure PrescribedBoundaryIso (K : AbstractElementaryClass.{u}) {n : ℕ}
-    {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L) where
-  onFace : ∀ (s : Finset (Fin n)), s ≠ Finset.univ →
-    (X.vertex s).carrier ≃[K.τ] (Y.vertex s).carrier
-  onFace_strong : ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ),
-    K.Strong (onFace s hs).toEmbedding
-  comm : ∀ (s t : Finset (Fin n)) (hs : s ≠ Finset.univ) (ht : t ≠ Finset.univ)
-    (hst : s ⊆ t),
-    (onFace t ht).toEmbedding.comp (X.le hst) =
-      (Y.le hst).comp (onFace s hs).toEmbedding
-
-end
-end AEC
-end
-
 -- from AEC/Section10/MinimalData.lean
 section
 namespace AEC
@@ -419,10 +400,24 @@ structure MinimalData (K : AbstractElementaryClass.{u}) where
     (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
     ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
       (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-      K.Mem N ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
+      K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
   /-- The stabilized diagram `Δ` of a fixed enumeration of `M₀`. -/
   Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop
   Delta_base : Delta M0 (Language.Embedding.refl K.τ M0.carrier)
+  /-- `Δ` is a diagram of the enumeration, so strong embeddings retain it (aec.tex 4140: "The
+  enumeration of its distinguished M₀ retains the fixed stabilized diagram ∆ under the strong
+  colimit embeddings"; Proposition 10.6, aec.tex 4066: arrows of pointed models are strong
+  embeddings preserving the copy). -/
+  Delta_strong : ∀ (M N : Model K.τ) (c : Language.Embedding K.τ M0.carrier M.carrier)
+    (g : Language.Embedding K.τ M.carrier N.carrier), K.Mem M → K.Mem N → K.Strong g →
+    Delta M c → Delta N (g.comp c)
+  /-- `Δ` restricts to strong submodels containing the copy: Corollary 10.10's proof, aec.tex
+  4157 "The point diagram restricts correctly to them"; `Δ` is the stabilized diagram of the
+  enumeration (4064), and stabilized diagrams have "restriction compatibility, and preservation
+  under strong maps" (aec.tex 2190, Proposition 4.2). -/
+  Delta_reflect : ∀ (N M : Model K.τ) (c : Language.Embedding K.τ M0.carrier N.carrier)
+    (i : Language.Embedding K.τ N.carrier M.carrier), K.Strong i →
+    Delta M (i.comp c) → Delta N c
 
 end
 end AEC
@@ -480,7 +475,12 @@ paper (Definition 10.3 and the remarks after it):
 * `step`: (singleton-to-pair extension, definition of the product) if `xs` is a product in a
   section `N` of size `λ₀` and, in a strong extension `N'` of `N`, the point `x` realizes `p₀`
   and lies outside `N`, then `xs ++ [x]` is a product in `N'` (its type over `N` is the unique
-  nonalgebraic extension of `p₀`, Proposition 10.2).
+  nonalgebraic extension of `p₀`, Proposition 10.2);
+* `tower`: conversely, a product `xs ++ [x]` is realized, up to an amalgam over `M₀`, by `x`
+  outside a model of size `λ₀` containing `M₀` and `xs` (Proposition 6.12's construction of
+  `p ⊗ q`). Without it, "duplicate-free realizations of `p₀`" satisfies the other clauses in
+  any AEC, e.g. ℚ-vector spaces, where `[a, b]` would count as independent although `{a, b}`
+  forces `a + b`, refuting Lemma 10.4.
 
 They exclude the abstract counterexamples `AEC.Audit.lemma_10_4_false` / `theorem_10_5_false`
 (`noPairs`, violates `step`) and `AEC.Audit.proposition_10_7_false` (violates `nodup`). -/
@@ -501,6 +501,24 @@ structure MinimalData.ProductAxioms {K : AbstractElementaryClass.{u}} (D : Minim
     K.Mem N → K.Mem N' → K.Strong f → K.Strong g → Model.card N = D.lam0 →
     D.productCopies N f xs → D.realizes N' (g.comp f) x → (∀ y, g y ≠ x) →
     D.productCopies N' (g.comp f) (xs.map g ++ [x])
+  /-- (the construction of a product, Proposition 6.12, aec.tex 2733: "For bounded types p(x),
+  q(y) over A, realize p in an extension B ≥ A and then realize q^B in a further extension. The
+  joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices"; with
+  `q = p₀` and `q^B` the free lift, the unique nonalgebraic extension of `p₀` over `B`,
+  Proposition 10.2). A product `xs ++ [x]` in a section `N` of size `λ₀` is the type
+  `tp(xs/M₀) ⊗ p₀`: up to an identification of copies of the type over `M₀`, witnessed in an
+  amalgam `W` (Definition 10.3: "an identification of two copies of that type is witnessed in an
+  amalgam"), the entries `xs` lie in a model `B` with `M₀ ≤_K B` of size `λ₀` and `x` lies
+  outside `B`. Converse of `step`. -/
+  tower : ∀ (N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier N.carrier)
+    (xs : List N.carrier) (x : N.carrier),
+    K.Mem N → K.Strong f → Model.card N = D.lam0 → D.productCopies N f (xs ++ [x]) →
+    ∃ (W : Model K.τ) (h : Language.Embedding K.τ N.carrier W.carrier)
+      (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+      (dW : Language.Embedding K.τ B.carrier W.carrier),
+      K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+      Model.card W = D.lam0 ∧ Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
+      (∀ y ∈ xs, ∃ d, dW d = h y) ∧ ∀ d, dW d ≠ h x
 
 /-- Finite independence on `P(M)` read as a predicate on sets (Definition 10.3). -/
 def pointIndep {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
@@ -543,6 +561,36 @@ structure GeometricSystem.IsPointed {K : AbstractElementaryClass.{u}} (D : Minim
     F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ X.piece s hs ∧ X.le (Finset.subset_univ s) z = y} →
     pointIndep D (X.vertex Finset.univ) (copy Finset.univ) F
 
+/-- A geometric system is uniform at level `μ` (Definition 11.1): its level is `μ` and every
+active piece has rank `μ`. Section 14 systems carry a cardinal assignment instead. -/
+def GeometricSystem.UniformAt {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (μ : Cardinal.{u}) : Prop :=
+  X.level = μ ∧ ∀ s (hs : s ∈ L), X.pieceRank s hs = μ
+
+end
+end AEC
+end
+
+-- from AEC/Section12/PrescribedBoundaryIso.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder
+
+/-- **Definition 12.1.** A prescribed boundary isomorphism is a family of pointed isomorphisms
+`h_s : X_s⁻ → X_s⁺` for proper faces `s`, commuting with the displayed inclusions. -/
+structure PrescribedBoundaryIso (K : AbstractElementaryClass.{u}) {n : ℕ}
+    {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L) where
+  onFace : ∀ (s : Finset (Fin n)), s ≠ Finset.univ →
+    (X.vertex s).carrier ≃[K.τ] (Y.vertex s).carrier
+  onFace_strong : ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ),
+    K.Strong (onFace s hs).toEmbedding
+  comm : ∀ (s t : Finset (Fin n)) (hs : s ≠ Finset.univ) (ht : t ≠ Finset.univ)
+    (hst : s ⊆ t),
+    (onFace t ht).toEmbedding.comp (X.le hst) =
+      (Y.le hst).comp (onFace s hs).toEmbedding
+
 end
 end AEC
 end
@@ -561,6 +609,51 @@ def PrescribedBoundaryIso.IsPointed {K : AbstractElementaryClass.{u}} {D : Minim
     (PX : X.IsPointed D) (PY : Y.IsPointed D) (h : PrescribedBoundaryIso K X Y) : Prop :=
   ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (a : D.M0.carrier),
     h.onFace s hs (PX.copy s a) = PY.copy s a
+
+/-- Exact geometric boundary lifting (the conclusion of Theorem 12.2) for pointed systems of one
+shape at level `μ`: every pointed prescribed boundary isomorphism extends to a pointed
+isomorphism of all vertices commuting with the inclusions. -/
+def ExactBoundaryLiftingAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+    (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
+  ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+    X.UniformAt μ → Y.UniformAt μ →
+    ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+      ∃ e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier,
+        (∀ t, K.Strong (e t).toEmbedding) ∧
+        (∀ t a, e t (PX.copy t a) = PY.copy t a) ∧
+        (∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (X.vertex s).carrier),
+          e s x = h.onFace s hs x) ∧
+        ∀ (s t : Finset (Fin n)) (hst : s ⊆ t) (x : (X.vertex s).carrier),
+          e t (X.le hst x) = Y.le hst (e s x)
+
+end
+end AEC
+end
+
+-- from AEC/Section12/Results.lean
+section
+namespace AEC
+section
+universe u
+set_option linter.unusedVariables false
+open FirstOrder Cardinal
+
+/-- **Theorem 12.2** (Exact geometric boundary lifting). For every finite allowed shape, at all
+sufficiently closed uniform levels, every prescribed boundary isomorphism between two systems of
+that shape extends to a pointed isomorphism of their tops; the top isomorphism with its
+prescribed restrictions is an isomorphism of the systems.
+
+**Statement (restated, honest form, open):** systems are pointed geometric systems of the
+minimal type `D` (standing hypotheses added), the boundary isomorphism is pointed, levels range
+over an unbounded class `T` of uniform levels, and the conclusion is `ExactBoundaryLiftingAt`
+(a pointed system isomorphism agreeing with `h`). The former statement for arbitrary systems was
+false (`AEC.Audit.theorem_12_2_arbitrary_false`). -/
+theorem theorem_12_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+      ∀ μ ∈ T, ExactBoundaryLiftingAt D n L μ := by
+  admit -- cited by the proof; OPEN in repo (sorry): AEC/Section12/Results.lean
 
 end
 end AEC
@@ -602,6 +695,15 @@ open FirstOrder Cardinal
 -- TARGET HOLE: AEC.infra_14_3_step
 -- original file: AEC/Section14/infra_14_3_step.lean, line 23
 -- ======================================================================
+
+/-
+Cited results and their scope (results the paper excerpt below cites; each is
+included above, lemmas as statements proved `by admit`, definitions in full):
+
+* Theorem 12.2:
+  - `AEC.theorem_12_2` (OPEN in repo (sorry), AEC/Section12/Results.lean).
+    Doc: **Theorem 12.2** (Exact geometric boundary lifting). For every finite allowed shape, at all sufficiently closed uniform levels, every prescribed boundary isomorphism between two systems of that shape extends to a pointed isomorphism of their tops; the top isomorphism with its prescribed restrictions is an isomorphism of the systems.
+-/
 
 /-!
 - result: Theorem 14.3 (Exact lifting at every larger cardinal)

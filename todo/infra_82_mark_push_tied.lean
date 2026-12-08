@@ -4,15 +4,17 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_82_mark_push_tied
   Original    : AEC/Section8/infra_82_mark_push_tied.lean, line 24
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 25 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 96 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 26 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -194,6 +196,299 @@ structure AbstractElementaryClass where
     ∃ N : Model τ, ∃ f : Language.Embedding τ N.carrier M.carrier,
       Mem N ∧ Strong f ∧ (∀ a ∈ A, ∃ n, f n = a) ∧
       Model.card N ≤ mk A + lsBound
+
+end
+end AEC
+end
+
+-- from AEC/Section1/Categorical.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- `K` is categorical in `κ` when it has a model of cardinality `κ` and any two
+models of that cardinality are isomorphic. -/
+class Categorical (K : AbstractElementaryClass.{u}) (κ : Cardinal.{u}) : Prop where
+  exists_model : ∃ M : Model K.τ, K.Mem M ∧ Model.card M = κ
+  unique_model : ∀ M N : Model K.τ, K.Mem M → K.Mem N →
+    Model.card M = κ → Model.card N = κ → Nonempty (M.carrier ≃[K.τ] N.carrier)
+
+end
+end AEC
+end
+
+-- from AEC/Section1/LoewenheimSkolem.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- `ℓ` is a Löwenheim–Skolem bound for `K`: `ℓ ≥ |τ| + ℵ₀`, and every set `A` in a model
+sits in a strong submodel of cardinality at most `|A| + ℓ`. -/
+def isLSBound (K : AbstractElementaryClass.{u}) (ℓ : Cardinal.{u}) : Prop :=
+  aleph0 ≤ ℓ ∧ K.τ.card + aleph0 ≤ ℓ ∧
+    ∀ M : Model K.τ, K.Mem M → ∀ A : Set M.carrier,
+      ∃ N : Model K.τ, ∃ f : Language.Embedding K.τ N.carrier M.carrier,
+        K.Mem N ∧ K.Strong f ∧ (∀ a ∈ A, ∃ n, f n = a) ∧
+        Model.card N ≤ mk A + ℓ
+
+/-- The Löwenheim–Skolem number `LS(K)`, the least such bound. -/
+noncomputable def ls (K : AbstractElementaryClass.{u}) : Cardinal.{u} :=
+  sInf {ℓ | isLSBound K ℓ}
+
+end
+end AEC
+end
+
+-- from AEC/Section1/UnboundedCategoricity.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- Categoricity in unboundedly many cardinals: above every cardinal there is a
+larger categoricity cardinal. -/
+class CategoricalUnbounded (K : AbstractElementaryClass.{u}) : Prop where
+  unbounded : ∀ κ : Cardinal.{u}, ∃ μ : Cardinal.{u}, κ ≤ μ ∧ Categorical K μ
+
+end
+end AEC
+end
+
+-- from AEC/Section2/SupportTerm.lean
+section
+namespace AEC
+section
+universe u
+
+/-- A term in an order presentation: one label of positive finite arity, applied to a
+strictly increasing finite list of positions from the index order. -/
+@[ext]
+structure SupportTerm (lab : Type u) (arity : lab → ℕ) (I : Type u) [LinearOrder I] where
+  label : lab
+  pos : Fin (arity label) → I
+  increasing : StrictMono pos
+
+end
+end AEC
+end
+
+-- from AEC/Section2/OrderPresentation.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- **Theorem 2.6.** An Ehrenfeucht–Mostowski order presentation for an AEC with
+arbitrarily large models. `E` sends a nonempty linear order to a model, and an order
+embedding to a strong map, by substituting indices in finitely supported labeled terms. -/
+structure OrderPresentation (K : AbstractElementaryClass.{u}) where
+  ell : Cardinal.{u}
+  ell_eq : ell = ls K
+  lab : Type u
+  lab_small : #lab ≤ ell
+  arity : lab → ℕ
+  arity_pos : ∀ a, 0 < arity a
+  obj : (I : Type u) → [LinearOrder I] → [Nonempty I] → Model K.τ
+  map : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J],
+    (I ↪o J) → Language.Embedding K.τ (obj I).carrier (obj J).carrier
+  map_strong : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
+    (f : I ↪o J), K.Strong (map f)
+  map_id : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
+    map (OrderIso.refl I).toOrderEmbedding = Language.Embedding.refl K.τ (obj I).carrier
+  map_comp : ∀ {I J P : Type u} [LinearOrder I] [LinearOrder J] [LinearOrder P]
+    [Nonempty I] [Nonempty J] [Nonempty P] (f : I ↪o J) (g : J ↪o P),
+    map (f.trans g) = (map g).comp (map f)
+  realize : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
+    SupportTerm lab arity I → (obj I).carrier
+  realize_surjective : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
+    Function.Surjective (realize (I := I))
+  /-- Realization is natural in the index order: substituting along an order embedding
+  commutes with the induced strong map of models. -/
+  realize_map : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
+    (f : I ↪o J) (t : SupportTerm lab arity I),
+    map f (realize t) =
+      realize ⟨t.label, f ∘ t.pos, f.strictMono.comp t.increasing⟩
+  /-- Equality of realized elements, and the value of every function and relation symbol
+  on them, depends only on the labels and the order/equality pattern of the indices. -/
+  pattern_determines : ∀ {I : Type u} [LinearOrder I] [Nonempty I] {n : ℕ}
+    (t s : Fin n → SupportTerm lab arity I)
+    (hlabel : ∀ i, (t i).label = (s i).label),
+    (∀ i j (a : Fin (arity (t i).label)) (b : Fin (arity (t j).label)),
+      (t i).pos a = (t j).pos b ↔
+        (s i).pos (Fin.cast (congrArg arity (hlabel i)) a) =
+          (s j).pos (Fin.cast (congrArg arity (hlabel j)) b)) →
+    (∀ i j (a : Fin (arity (t i).label)) (b : Fin (arity (t j).label)),
+      (t i).pos a < (t j).pos b ↔
+        (s i).pos (Fin.cast (congrArg arity (hlabel i)) a) <
+          (s j).pos (Fin.cast (congrArg arity (hlabel j)) b)) →
+    (∀ i j, realize (t i) = realize (t j) ↔ realize (s i) = realize (s j)) ∧
+    (∀ {k} (f : K.τ.Functions k) (idx : Fin k → Fin n) (j : Fin n),
+      Language.Structure.funMap f (fun a => realize (t (idx a))) = realize (t j) ↔
+        Language.Structure.funMap f (fun a => realize (s (idx a))) = realize (s j)) ∧
+    (∀ {k₁ k₂ : ℕ} (f₁ : K.τ.Functions k₁) (f₂ : K.τ.Functions k₂)
+      (idx₁ : Fin k₁ → Fin n) (idx₂ : Fin k₂ → Fin n),
+      Language.Structure.funMap f₁ (fun a => realize (t (idx₁ a))) =
+          Language.Structure.funMap f₂ (fun a => realize (t (idx₂ a))) ↔
+        Language.Structure.funMap f₁ (fun a => realize (s (idx₁ a))) =
+          Language.Structure.funMap f₂ (fun a => realize (s (idx₂ a)))) ∧
+    (∀ {k} (r : K.τ.Relations k) (idx : Fin k → Fin n),
+      Language.Structure.RelMap r (fun a => realize (t (idx a))) ↔
+        Language.Structure.RelMap r (fun a => realize (s (idx a))))
+  skeleton : ∀ {I : Type u} [LinearOrder I] [Nonempty I], I ↪ (obj I).carrier
+  skeleton_natural : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J]
+    [Nonempty I] [Nonempty J] (f : I ↪o J) (i : I),
+    map f (skeleton i) = skeleton (f i)
+  sub : ∀ {I : Type u} [LinearOrder I] [Nonempty I], Finset I → Model K.τ
+  sub_incl : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (s : Finset I),
+    s.Nonempty → Language.Embedding K.τ (sub s).carrier (obj I).carrier
+  sub_strong : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (s : Finset I) (hs : s.Nonempty),
+    K.Strong (sub_incl s hs)
+  sub_card : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (s : Finset I),
+    s.Nonempty → Model.card (sub s) ≤ ell
+  sub_mono : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (s t : Finset I)
+    (hs : s.Nonempty) (ht : t.Nonempty), s ⊆ t →
+    ∃ g : Language.Embedding K.τ (sub s).carrier (sub t).carrier,
+      K.Strong g ∧ (sub_incl t ht).comp g = sub_incl s hs
+  sub_cover : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (x : (obj I).carrier),
+    ∃ s : Finset I, ∃ hs : s.Nonempty, ∃ y : (sub s).carrier, sub_incl s hs y = x
+  card_lower : ∀ {I : Type u} [LinearOrder I] [Nonempty I], #I ≤ Model.card (obj I)
+  card_upper : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
+    Model.card (obj I) ≤ #I + ell
+
+end
+end AEC
+end
+
+-- from AEC/Section4/StableDiagram.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- A stable-diagram function in the sense of Proposition 4.2. `t` is a nondecreasing
+cardinal function, `t(σ)` is a categoricity cardinal above `ℓ + σ`, and `same σ xs ys`
+is equality of the canonical diagrams `D(xs; M) = D(ys; N)` for tuples of length at most `σ`.
+
+The operational clauses `of_strong`, `to_strong`, and `realize_joint` are Prop 4.2’s
+Lean conjuncts (1)–(3); `to_strong` is the realize API needed by Prop 4.3
+(`infra_stable_diagram_realize`). `trans` records that `same` is an equality of diagrams
+(Prop 4.2 (2)); it does not follow from the other clauses, which relate models of different
+sizes only through `of_strong`. -/
+structure StableDiagram (K : AbstractElementaryClass.{u}) where
+  t : Cardinal.{u} → Cardinal.{u}
+  mono : ∀ σ τ, σ ≤ τ → t σ ≤ t τ
+  above : ∀ σ, aleph0 ≤ σ → K.τ.card + σ < t σ
+  categoricity : ∀ σ, aleph0 ≤ σ → Categorical K (t σ)
+  same : ∀ {σ : Cardinal.{u}} {α : Type u} {M N : Model K.τ},
+    #α ≤ σ → K.Mem M → K.Mem N → t σ ≤ Model.card M → t σ ≤ Model.card N →
+    (α → M.carrier) → (α → N.carrier) → Prop
+  refl : ∀ {σ α M} (hα : #α ≤ σ) (hM : K.Mem M) (hcard : t σ ≤ Model.card M)
+    (xs : α → M.carrier), same hα hM hM hcard hcard xs xs
+  symm : ∀ {σ α M N} (hα : #α ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
+    (hMcard : t σ ≤ Model.card M) (hNcard : t σ ≤ Model.card N)
+    (xs : α → M.carrier) (ys : α → N.carrier),
+    same hα hM hN hMcard hNcard xs ys → same hα hN hM hNcard hMcard ys xs
+  /-- Diagram equality is an equality of canonical diagrams (Prop 4.2 (2)), hence transitive,
+  also across ambient models of different sizes. Needed by Prop 4.3 to move a match between
+  the `ζ`-models and their strong `t(σ)`-hulls. -/
+  trans : ∀ {σ α M N P} (hα : #α ≤ σ) (hM : K.Mem M) (hN : K.Mem N) (hP : K.Mem P)
+    (hMcard : t σ ≤ Model.card M) (hNcard : t σ ≤ Model.card N) (hPcard : t σ ≤ Model.card P)
+    (xs : α → M.carrier) (ys : α → N.carrier) (zs : α → P.carrier),
+    same hα hM hN hMcard hNcard xs ys → same hα hN hP hNcard hPcard ys zs →
+    same hα hM hP hMcard hPcard xs zs
+  preserves_atomic : ∀ {σ α M N} (hα : #α ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
+    (hMcard : t σ ≤ Model.card M) (hNcard : t σ ≤ Model.card N)
+    (xs : α → M.carrier) (ys : α → N.carrier),
+    same hα hM hN hMcard hNcard xs ys →
+      ∀ i j, xs i = xs j ↔ ys i = ys j
+  /-- Strong embeddings preserve diagram equality. -/
+  of_strong : ∀ {σ : Cardinal.{u}} {α : Type u} {M N : Model K.τ} (hα : #α ≤ σ)
+    (hM : K.Mem M) (hN : K.Mem N)
+    (hMcard : t σ ≤ Model.card M) (hNcard : t σ ≤ Model.card N)
+    (xs : α → M.carrier) (ys : α → N.carrier)
+    (f : Language.Embedding K.τ M.carrier N.carrier),
+    aleph0 ≤ σ → K.Strong f → (∀ i, f (xs i) = ys i) →
+    same hα hM hN hMcard hNcard xs ys
+  /-- **Infra: D.same ⇒ strong map.** At equal categoricity size, diagram equality is
+  implemented by a strong embedding matching the tuples. -/
+  to_strong : ∀ {σ : Cardinal.{u}} {α : Type u} {M N : Model K.τ} (hα : #α ≤ σ)
+    (hM : K.Mem M) (hN : K.Mem N)
+    (xs : α → M.carrier) (ys : α → N.carrier),
+    aleph0 ≤ σ → Categorical K (Model.card M) →
+    Model.card M = Model.card N →
+    (hMcard : t σ ≤ Model.card M) → (hNcard : t σ ≤ Model.card N) →
+    same hα hM hN hMcard hNcard xs ys →
+    ∃ f : Language.Embedding K.τ M.carrier N.carrier,
+      K.Strong f ∧ ∀ i, f (xs i) = ys i
+  /-- A possible joint diagram `(a, c)` realizes over a matching parameter tuple. -/
+  realize_joint : ∀ {σ : Cardinal.{u}} {α γ : Type u} {M N : Model K.τ}
+    (hαγ : #(α ⊕ γ) ≤ σ) (hα : #α ≤ σ)
+    (hM : K.Mem M) (hN : K.Mem N)
+    (hMcard : t σ ≤ Model.card M) (hNcard : t σ ≤ Model.card N)
+    (ac : α ⊕ γ → M.carrier) (a : α → N.carrier),
+    aleph0 ≤ σ → Categorical K (Model.card N) →
+    same hαγ hM hM hMcard hMcard ac ac →
+    same hα hM hN hMcard hNcard (fun i => ac (Sum.inl i)) a →
+    ∃ (Q : Model K.τ) (f : Language.Embedding K.τ N.carrier Q.carrier)
+      (c : γ → Q.carrier) (hQ : K.Mem Q) (hQcard : t σ ≤ Model.card Q),
+      K.Strong f ∧
+      same hαγ hM hQ hMcard hQcard ac (Sum.elim (fun i => f (a i)) c)
+
+end
+end AEC
+end
+
+-- from AEC/Section2/DirectedLimit.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+attribute [local instance] Classical.propDecidable
+
+/-- A structure isomorphism out of a member of `K` is a strong embedding. -/
+lemma strong_of_equiv (K : AbstractElementaryClass.{u}) {M N : Model K.τ}
+    (e : M.carrier ≃[K.τ] N.carrier) (hM : K.Mem M) : K.Strong e.toEmbedding := by
+  admit -- proved in repo: AEC/Section2/DirectedLimit.lean
+
+end
+end AEC
+end
+
+-- from AEC/Section4/NaturalDiagram.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- Push a support term along an order embedding by substituting positions. -/
+def SupportTerm.along {lab : Type u} {arity : lab → ℕ} {I J : Type u}
+    [LinearOrder I] [LinearOrder J] (f : I ↪o J) (t : SupportTerm lab arity I) :
+    SupportTerm lab arity J where
+  label := t.label
+  pos := fun a => f (t.pos a)
+  increasing := f.strictMono.comp t.increasing
+
+/-- **Definition 4.4.** Two term lists have the same natural diagram when their
+realizations have the same stable diagram in some common extension of the index orders
+past the diagram threshold. -/
+def SameNaturalDiagram (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+    (D : StableDiagram K) {I I' : Type u} [LinearOrder I] [LinearOrder I']
+    [Nonempty I] [Nonempty I'] {α : Type u} (σ : Cardinal.{u}) (hσ : #α ≤ σ)
+    (t : α → SupportTerm E.lab E.arity I) (s : α → SupportTerm E.lab E.arity I') : Prop :=
+  ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J) (f : I ↪o J) (g : I' ↪o J)
+    (hcard : D.t σ ≤ Model.card (E.obj J)) (hM : K.Mem (E.obj J)),
+    D.same hσ (M := E.obj J) (N := E.obj J) hM hM hcard hcard
+      (fun a => E.realize (SupportTerm.along f (t a)))
+      (fun a => E.realize (SupportTerm.along g (s a)))
 
 end
 end AEC
@@ -452,23 +747,249 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       (∀ i, #α < μ i) →
       (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
 
+/-- Ordinary schemes: structural isomorphism is vertexwise bijectivity. -/
+abbrev bijectiveStructIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {eligible : Set Cardinal.{u}}
+    {Object : ∀ μ : Cardinal.{u}, μ ∈ eligible → Type u}
+    (asSystem : ∀ {μ} (h : μ ∈ eligible), Object μ h → SystemObject K S)
+    {μ : Cardinal.{u}} {hμ : μ ∈ eligible} (X Y : Object μ hμ)
+    (f : SystemArrow K S (asSystem hμ X) (asSystem hμ Y)) : Prop :=
+  ∀ v, Function.Bijective (f.onVertex v)
+
 end
 end AEC
 end
 
--- from AEC/Section5/NamedWorkingScheme.lean
+-- from AEC/Section5/PresentationClause.lean
 section
 namespace AEC
 section
 universe u
 open FirstOrder Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
 
-/-- Image of an occurrence under a system arrow. -/
-def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
-    (x : Occurrence K S X) : Occurrence K S Y :=
-  ⟨x.1, f.onVertex x.1 x.2⟩
+/-- **Finite-support term data of a template** (Definition 5.2(2)). At each vertex `v`, the
+elements of `F(I)` are realizations of labels `Lab v` applied to finite increasing lists from
+`I` (surjectively); substitution along an order embedding is `F(f)`; equality, the function and
+relation symbols, and the specified maps are evaluated from the labels and the order and
+equality pattern of the positions used. -/
+structure TermTemplate.FiniteSupport {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (F : TermTemplate K S) where
+  Lab : S.Vertex → Type u
+  arity : ∀ v, Lab v → ℕ
+  realize : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex),
+    SupportTerm (Lab v) (arity v) I → ((F.present I).obj v).carrier
+  realize_surjective : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex),
+    Function.Surjective (realize (I := I) v)
+  /-- Substitution of positions along an order embedding is `F(f)`. -/
+  realize_map : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
+    (f : I ↪o J) (v : S.Vertex) (t : SupportTerm (Lab v) (arity v) I),
+    (F.onOrder f).onVertex v (realize v t) =
+      realize v ⟨t.label, f ∘ t.pos, f.strictMono.comp t.increasing⟩
+  /-- Equality and the symbols of the vertex structures are evaluated from the labels and the
+  order and equality pattern. -/
+  pattern_vertex : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex) {n : ℕ}
+    (t s : Fin n → SupportTerm (Lab v) (arity v) I)
+    (hlabel : ∀ i, (t i).label = (s i).label),
+    (∀ i j (a : Fin (arity v (t i).label)) (b : Fin (arity v (t j).label)),
+      (t i).pos a = (t j).pos b ↔
+        (s i).pos (Fin.cast (congrArg (arity v) (hlabel i)) a) =
+          (s j).pos (Fin.cast (congrArg (arity v) (hlabel j)) b)) →
+    (∀ i j (a : Fin (arity v (t i).label)) (b : Fin (arity v (t j).label)),
+      (t i).pos a < (t j).pos b ↔
+        (s i).pos (Fin.cast (congrArg (arity v) (hlabel i)) a) <
+          (s j).pos (Fin.cast (congrArg (arity v) (hlabel j)) b)) →
+    (∀ i j, realize v (t i) = realize v (t j) ↔ realize v (s i) = realize v (s j)) ∧
+    (∀ {k} (f : K.τ.Functions k) (idx : Fin k → Fin n) (j : Fin n),
+      Language.Structure.funMap f (fun a => realize v (t (idx a))) = realize v (t j) ↔
+        Language.Structure.funMap f (fun a => realize v (s (idx a))) = realize v (s j)) ∧
+    (∀ {k₁ k₂ : ℕ} (f₁ : K.τ.Functions k₁) (f₂ : K.τ.Functions k₂)
+      (idx₁ : Fin k₁ → Fin n) (idx₂ : Fin k₂ → Fin n),
+      Language.Structure.funMap f₁ (fun a => realize v (t (idx₁ a))) =
+          Language.Structure.funMap f₂ (fun a => realize v (t (idx₂ a))) ↔
+        Language.Structure.funMap f₁ (fun a => realize v (s (idx₁ a))) =
+          Language.Structure.funMap f₂ (fun a => realize v (s (idx₂ a)))) ∧
+    (∀ {k} (r : K.τ.Relations k) (idx : Fin k → Fin n),
+      Language.Structure.RelMap r (fun a => realize v (t (idx a))) ↔
+        Language.Structure.RelMap r (fun a => realize v (s (idx a))))
+  /-- The specified maps are evaluated from the labels and the joint order and equality
+  pattern of the two position lists. -/
+  pattern_edge : ∀ {I : Type u} [LinearOrder I] [Nonempty I] {i j : S.Vertex}
+    (h : S.specified i j) (a : Lab i) (b : Lab j)
+    (p p' : Fin (arity i a) → I) (q q' : Fin (arity j b) → I)
+    (hp : StrictMono p) (hp' : StrictMono p') (hq : StrictMono q) (hq' : StrictMono q'),
+    (∀ x y, (p x = q y ↔ p' x = q' y) ∧ (p x < q y ↔ p' x < q' y) ∧
+      (q y < p x ↔ q' y < p' x)) →
+    ((F.present I).edge h (realize i ⟨a, p, hp⟩) = realize j ⟨b, q, hq⟩ ↔
+      (F.present I).edge h (realize i ⟨a, p', hp'⟩) = realize j ⟨b, q', hq'⟩)
+
+/-- **Definition 5.2(2), the presentation clause** for a working scheme `W` and its template
+`F = W.template`: `F` is a finite-support term template; for every well-order `I` of eligible
+cardinality `µ`, `F(I)` is an object of `C_µ` (an object `pres I` with vertexwise identifications
+commuting with the specified maps); substitution along an order embedding of such well-orders
+induces an arrow, also between different eligible levels; and every object at a level is
+isomorphic (by a structural isomorphism) to a well-ordered presentation; and (Definition 5.2(3)) diagrams of
+term lists are natural, also between eligible levels. -/
+class HasTermPresentations {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop where
+  finiteSupport : Nonempty W.template.FiniteSupport
+  present : ∃ (fs : W.template.FiniteSupport) (pres : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+        [WellFoundedLT I] [Nonempty I], #I = μ → W.Object μ hμ)
+      (e : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+        [WellFoundedLT I] [Nonempty I] (hI : #I = μ) (v : S.Vertex),
+        ((W.template.present I).obj v).carrier ≃[K.τ]
+          ((W.asSystem hμ (pres hμ I hI)).obj v).carrier),
+      (∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I]
+          [WellFoundedLT I] [Nonempty I] (hI : #I = μ) {i j : S.Vertex}
+          (h : S.specified i j) (x : ((W.template.present I).obj i).carrier),
+          (W.asSystem hμ (pres hμ I hI)).edge h (e hμ I hI i x) =
+            e hμ I hI j ((W.template.present I).edge h x)) ∧
+      (∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+          (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+          [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν)
+          (f : I ↪o J),
+          ∃ arr : SystemArrow K S (W.asSystem hμ (pres hμ I hI)) (W.asSystem hν (pres hν J hJ)),
+            W.permitted (X := pres hμ I hI) (Y := pres hν J hJ) arr ∧
+            ∀ v x, arr.onVertex v (e hμ I hI v x) =
+              e hν J hJ v ((W.template.onOrder f).onVertex v x)) ∧
+      (∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
+          ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I)
+            (hI : #I = μ)
+            (φ : SystemArrow K S (W.asSystem hμ (pres hμ I hI)) (W.asSystem hμ X)),
+            W.IsStructIso (X := pres hμ I hI) (Y := X) φ) ∧
+      -- Definition 5.2(3): "On term lists diagrams are natural: they depend only on labels and the
+      -- order and equality pattern of all positions used, including in comparisons between eligible
+      -- levels." Terms `t` on `I` and the same labels on positions moved by an order embedding `ρ` of a
+      -- set `U ⊇` all positions used into `J` (same order and equality pattern) have equal diagrams.
+      (∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+          (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+          [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν)
+          {α : Type u} (_hαμ : #α < μ) (_hαν : #α < ν) (v : α → S.Vertex)
+          (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
+          (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J),
+          W.DiagramEq (X := pres hμ I hI) (Y := pres hν J hJ)
+            (fun i => ⟨v i, e hμ I hI (v i) (fs.realize (v i) (t i))⟩)
+            (fun i => ⟨v i, e hν J hJ (v i) (fs.realize (v i)
+              ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
+                fun _ _ h => ρ.strictMono ((t i).increasing h)⟩)⟩))
+
+end
+end AEC
+end
+
+-- from AEC/Section5/PackageClauses.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- Definition 5.2(1), unions. Paper (aec.tex 2383): "For an increasing nonempty chain of objects at level
+`µ`, whose union has total cardinality `µ`, the union is an object at that level and the inclusions into it are
+arrows. If all members of the chain map by the inclusions into one object `Z` at an eligible level `ν ≥ µ`,
+then the inclusion of the union into `Z` is an arrow."
+
+The chain is indexed by a nonempty linear order, with arrows `le i j` only for `i ≤ j` (identity at `i = i`,
+composing along `i ≤ j ≤ k`). "whose union has total cardinality `µ`": at each vertex a set `A` of at most `µ` elements
+of the members represents every element up to the chain identifications. The union `U` receives permitted
+arrows `incl i` forming a cocone that jointly covers `U` (it is the union, not a larger object); a cocone of
+permitted arrows into `Z` at `ν ≥ µ` factors through `U` by a permitted arrow. -/
+class HasChainUnions {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop where
+  union : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (index : Type u) [LinearOrder index]
+    [Nonempty index] (obj : index → W.Object μ hμ)
+    (le : ∀ i j : index, i ≤ j → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ (obj j)))
+    (_le_arrow : ∀ i j h, W.permitted (X := obj i) (Y := obj j) (le i j h)),
+    (∀ i, le i i le_rfl = SystemArrow.refl _) →
+    (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
+      SystemArrow.comp (le i j hij) (le j k hjk) = le i k (hij.trans hjk)) →
+    (∀ v, ∃ A : Set (Σ i, ((W.asSystem hμ (obj i)).obj v).carrier), #A ≤ μ ∧
+      ∀ i (x : ((W.asSystem hμ (obj i)).obj v).carrier), ∃ p, p ∈ A ∧ ∃ (k : index) (hik : i ≤ k)
+        (hpk : p.1 ≤ k), (le i k hik).onVertex v x = (le p.1 k hpk).onVertex v p.2) →
+    ∃ U : W.Object μ hμ,
+      ∃ incl : (i : index) → SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hμ U),
+        (∀ i, W.permitted (X := obj i) (Y := U) (incl i)) ∧
+        (∀ i j (h : i ≤ j), SystemArrow.comp (le i j h) (incl j) = incl i) ∧
+        (∀ v (x : ((W.asSystem hμ U).obj v).carrier), ∃ i y, (incl i).onVertex v y = x) ∧
+        ∀ {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (Z : W.Object ν hν)
+          (toZ : (i : index) →
+            SystemArrow K S (W.asSystem hμ (obj i)) (W.asSystem hν Z)),
+          (∀ i, W.permitted (X := obj i) (Y := Z) (toZ i)) →
+          (∀ i j (h : i ≤ j), SystemArrow.comp (le i j h) (toZ j) = toZ i) →
+          μ ≤ ν →
+          ∃ toU : SystemArrow K S (W.asSystem hμ U) (W.asSystem hν Z),
+            W.permitted (X := U) (Y := Z) toU ∧
+            ∀ i, SystemArrow.comp (incl i) toU = toZ i
+
+/-- Definition 5.2(2), mixed downward closure. At most `ν` vertex occurrences in a level-`μ`
+object sit in an arrow image of some level-`ν` object. -/
+class HasMixedDownward {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop where
+  downward : ∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    (X : W.Object μ hμ) (ι : Type u)
+    (occ : ι → Occurrence K S (W.asSystem hμ X)),
+    ν ≤ μ → #ι ≤ ν →
+    ∃ Y : W.Object ν hν,
+      ∃ f : SystemArrow K S (W.asSystem hν Y) (W.asSystem hμ X),
+        W.permitted (X := Y) (Y := X) f ∧
+        ∀ i, ∃ y : Occurrence K S (W.asSystem hν Y),
+          occ i = ⟨y.1, f.onVertex y.1 y.2⟩
+
+/-- Definition 5.2(3), saturation. A joint diagram of bounded length that extends the diagram
+of an actual bounded list, and is witnessed in any eligible object, is realized over that list at
+its own level.
+
+The witness `ext` extends the list `base` whose diagram is that of the actual list `xs`
+(`ext ∘ Sum.inl = base`). Without this link the clause would ask for a realization of an
+arbitrary list `ext` over `xs`, which fails already for `ext` constant and `xs` injective. -/
+class IsSaturated {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop where
+  saturated : ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {α β : Type u} (X : W.Object μ hμ) (Y : W.Object ν hν)
+    (xs : α → Occurrence K S (W.asSystem hμ X))
+    (base : α → Occurrence K S (W.asSystem hν Y))
+    (ext : α ⊕ β → Occurrence K S (W.asSystem hν Y)),
+    #α < μ → #β < μ →
+    (∀ i, ext (Sum.inl i) = base i) →
+    W.DiagramEq (X := X) (Y := Y) xs base →
+    ∃ (Z : W.Object μ hμ)
+      (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z))
+      (zs : α ⊕ β → Occurrence K S (W.asSystem hμ Z)),
+      W.permitted (X := X) (Y := Z) f ∧
+      (∀ i, zs (Sum.inl i) = ⟨(xs i).1, f.onVertex (xs i).1 (xs i).2⟩) ∧
+      W.DiagramEq (X := Z) (Y := Y) zs ext
+
+/-- Definition 5.2(4), paper form (`AEC/Section5/text.md` clause 4 / aec.tex 2389).
+
+A `SystemArrow` (strong vertex maps + edge commutation) is `permitted` when it arises from
+compatible `DiagramEq` matches on an **increasing `ℕ`-chain of bounded lists that exhaust the
+domain**. Component strongness is already the `onVertex_strong` field; concluding `permitted` is
+the additional scheme condition.
+
+The previous Lean form (DiagramEq on **every** list of size `< μ`) was strictly stronger than the
+paper and blocked `general_615_tower_exhaust`: at `cf μ = ω`, a countable list can meet every stage
+of a countable exhaustion, so the tower supplies no match for that list. -/
+class SatisfiesExhaustion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop where
+  exhaustion : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    (X Y : W.Object μ hμ)
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    {α : ℕ → Type u}
+    (xs : ∀ n, α n → Occurrence K S (W.asSystem hμ X))
+    (_hα : ∀ n, #(α n) < μ)
+    (_hmono : ∀ n, ∃ e : α n → α (n + 1), ∀ i, xs (n + 1) (e i) = xs n i)
+    (_hcov : ∀ o : Occurrence K S (W.asSystem hμ X), ∃ n i, xs n i = o)
+    (_hdiag : ∀ n, W.DiagramEq (X := X) (Y := Y) (xs n)
+      (fun i => ⟨(xs n i).1, f.onVertex (xs n i).1 (xs n i).2⟩)),
+    W.permitted (X := X) (Y := Y) f
+
+/-- **Definition 5.2**: the working-package clauses beyond the scheme data, including the
+presentation clause of 5.2(2) (`HasTermPresentations`: finite-support term template, `F(I)`
+objects, substitution arrows also across levels, every object isomorphic to a well-ordered
+presentation). -/
+def IsWorkingPackage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : Prop :=
+  HasChainUnions W ∧ HasMixedDownward W ∧ IsSaturated W ∧ SatisfiesExhaustion W ∧
+    HasTermPresentations W
 
 end
 end AEC
@@ -494,6 +1015,27 @@ structure TupleOver (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
   incl_arrow : W.permitted (X := base) (Y := host) incl
   idx : Type u
   val : idx → Occurrence K S (W.asSystem hν host)
+
+/-- **Theorem 6.6.** Two equally indexed tuples over the same base have the same Galois type
+when some pair of arrows into a common object identifies them and commutes with the inclusions
+of the base. -/
+def SameGaloisType {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {base : W.Object μ hμ} {idx : Type u}
+    (t1 t2 : TupleOver K S W hμ base) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx) : Prop :=
+  ∃ (ρ : Cardinal.{u}) (hρ : ρ ∈ W.eligible) (top : W.Object ρ hρ)
+    (f1 : SystemArrow K S (W.asSystem t1.hν t1.host) (W.asSystem hρ top))
+    (f2 : SystemArrow K S (W.asSystem t2.hν t2.host) (W.asSystem hρ top)),
+    W.permitted (X := t1.host) (Y := top) f1 ∧
+    W.permitted (X := t2.host) (Y := top) f2 ∧
+    (∀ v, (f1.onVertex v).comp (t1.incl.onVertex v) =
+      (f2.onVertex v).comp (t2.incl.onVertex v)) ∧
+    ∀ i : idx,
+      (⟨(t1.val (e1.symm i)).1,
+          f1.onVertex (t1.val (e1.symm i)).1 (t1.val (e1.symm i)).2⟩ :
+        Occurrence K S (W.asSystem hρ top)) =
+      ⟨(t2.val (e2.symm i)).1,
+          f2.onVertex (t2.val (e2.symm i)).1 (t2.val (e2.symm i)).2⟩
 
 end
 end AEC
@@ -526,6 +1068,17 @@ def typeJoint {p : TupleOver K S W hμ base} {ι : Type u}
   | Sum.inl i => p.val i
   | Sum.inr j => ⟨(Z j).1, p.incl.onVertex (Z j).1 (Z j).2⟩
 
+/-- The subtuple (coordinate reindexing) of an actual type. -/
+def TupleOver.reindex {ι : Type u} (p : TupleOver K S W hμ base) (ρ : ι → p.idx) :
+    TupleOver K S W hμ base where
+  ν := p.ν
+  hν := p.hν
+  host := p.host
+  incl := p.incl
+  incl_arrow := p.incl_arrow
+  idx := ι
+  val := fun j => p.val (ρ j)
+
 /-- **Definition 6.8.** An approximation sequence for `p = tp(v/A)` at query size `τ` is an
 indexed family `(vᵢ : i < κ)` in `A`, each of the same index set as `v`, with bounded
 concatenation, such that for every parameter enumeration `Z` of size at most `τ` the set of
@@ -542,6 +1095,161 @@ structure ApproximationSequence (p : TupleOver K S W hμ base) where
     #ι ≤ τ →
     # {i : κIndex // ¬ W.DiagramEq (X := p.host) (Y := base)
         (typeJoint Z) (seqJoint (family i) Z)} ≤ #ι + aleph0
+
+end
+end AEC
+end
+
+-- from AEC/Section6/MajorityValue.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+    {μ : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible}
+    {base : W.Object μ hμ}
+    {p : TupleOver K S W hμ base}
+
+/-- **Definition 6.8.** A diagram is the majority value of an approximation sequence on `Z`
+when it disagrees with the sequence on at most `|Z| + ℵ₀` indices. Whenever the index is
+longer than that, the value is unique. -/
+def IsMajorityValue (A : ApproximationSequence p) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ base))
+    {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (repr : W.Object ν hν)
+    (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem hν repr)) : Prop :=
+  # {i : A.κIndex // ¬ W.DiagramEq (X := base) (Y := repr)
+      (seqJoint (A.family i) Z) xs} ≤ #ι + aleph0
+
+end
+end AEC
+end
+
+-- from AEC/Section6/FreeExtension.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+
+/-- The same tuple, read over the source of an arrow `A → B` by composing inclusions. -/
+def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (q : TupleOver K S W hν B) : TupleOver K S W hμ A where
+  ν := q.ν
+  hν := q.hν
+  host := q.host
+  incl := SystemArrow.comp f q.incl
+  incl_arrow := W.comp f q.incl hf q.incl_arrow
+  idx := q.idx
+  val := q.val
+
+/-- **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some
+approximation sequence for `p` has a majority value on every query from `B` of size at most
+`I.τ`.
+
+The majority answer is the Prop 4.9–reflected joint `eB ∘ qPres` (freeness with identical
+params on the majority clause). Same Galois type is Thm 6.6 amalgam via the Lem 6.4 / Prop 4.9
+placement root (`infra_610_place_z_as_free_lift`, chart-root tests). -/
+def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (e : p.idx ≃ q.idx) : Prop :=
+  SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) ∧
+  ∃ I : ApproximationSequence p,
+    ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hν B)),
+      #ι ≤ I.τ →
+      ∃ (Z0 : ι → Occurrence K S (W.asSystem hμ A))
+        (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem q.hν q.host)),
+        IsMajorityValue I Z0 q.hν q.host xs
+
+end
+end AEC
+end
+
+-- from AEC/Section7/RelativeIsolation.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+    {μ : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible}
+    {base : W.Object μ hμ}
+
+/-- Reindex a joint list along an identification of the tuple coordinates. -/
+def alignJoint {idx idx' ι : Type u} {X : SystemObject K S} (e : idx ≃ idx')
+    (xs : idx ⊕ ι → Occurrence K S X) : idx' ⊕ ι → Occurrence K S X
+  | Sum.inl i => xs (Sum.inl (e.symm i))
+  | Sum.inr j => xs (Sum.inr j)
+
+/-- The marginal of a concatenated tuple on the first summand. -/
+def TupleOver.marginal {uIdx cIdx : Type u} (q : TupleOver K S W hμ base)
+    (e : q.idx ≃ uIdx ⊕ cIdx) : TupleOver K S W hμ base where
+  ν := q.ν
+  hν := q.hν
+  host := q.host
+  incl := q.incl
+  incl_arrow := q.incl_arrow
+  idx := uIdx
+  val i := q.val (e.symm (Sum.inl i))
+
+/-- Coordinate map keeping `u` and `c₀` from a three-way split. -/
+def projectUC0ρ {uIdx c0Idx c1Idx idx : Type u}
+    (e : idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) : uIdx ⊕ c0Idx → idx
+  | Sum.inl i => e.symm (Sum.inl i)
+  | Sum.inr j => e.symm (Sum.inr (Sum.inl j))
+
+/-- Projection of `tp(u, c₀, c₁/A)` onto `tp(u, c₀/A)`. -/
+def TupleOver.projectUC0 {uIdx c0Idx c1Idx : Type u} (q : TupleOver K S W hμ base)
+    (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) : TupleOver K S W hμ base :=
+  q.reindex (projectUC0ρ e)
+
+/-- Decomposition of the projected tuple as `u ⊕ c₀`. -/
+def projectDecomp {uIdx c0Idx : Type u} : uIdx ⊕ c0Idx ≃ uIdx ⊕ c0Idx :=
+  Equiv.refl _
+
+/-- **Definition 7.1.** `q = tp(u, c/A)` is isolated relative to `u` when some bounded
+`Z ⊆ A` isolates it: any same-level `q'` with the same marginal on `u` and the same diagram
+over `Z` equals `q`. The set `Z` is an isolating fragment.
+
+Path A packaging: displayed types sit at one eligible level (`q'.ν = μ`), matching the
+convention of Section 6 (`p.ν = μ`) and the English “one eligible level” rule. -/
+def IsRelativelyIsolated (q : TupleOver K S W hμ base) {uIdx cIdx : Type u}
+    (e : q.idx ≃ uIdx ⊕ cIdx) : Prop :=
+  ∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ base)),
+    #ι < μ ∧
+    ∀ (q' : TupleOver K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
+      q'.ν = μ →
+      SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
+      W.DiagramEq (X := q.host) (Y := q'.host)
+        (alignJoint e (typeJoint (p := q) Z)) (alignJoint e' (typeJoint (p := q') Z)) →
+      SameGaloisType q q' e e'
+
+/-- A parameter enumeration witnessing relative isolation. -/
+def IsIsolatingFragment (q : TupleOver K S W hμ base) {uIdx cIdx : Type u}
+    (e : q.idx ≃ uIdx ⊕ cIdx) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ base)) : Prop :=
+  #ι < μ ∧
+    ∀ (q' : TupleOver K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
+      q'.ν = μ →
+      SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
+      W.DiagramEq (X := q.host) (Y := q'.host)
+        (alignJoint e (typeJoint (p := q) Z)) (alignJoint e' (typeJoint (p := q') Z)) →
+      SameGaloisType q q' e e'
 
 end
 end AEC
@@ -571,6 +1279,870 @@ def asTuple {X Y : W.Object μ hμ}
   incl_arrow := hincl
   idx := idx
   val := val
+
+end
+end AEC
+end
+
+-- from AEC/Section4/UniformTesting.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+section
+variable {lab : Type u}
+    {arity : lab → ℕ}
+    {I : Type u}
+    [LinearOrder I]
+
+/-- The finite set of positions used by a term. -/
+def termSupport (t : SupportTerm lab arity I) : Set I :=
+  Set.range t.pos
+
+end
+end
+end AEC
+end
+
+-- from AEC/Section4/CompactPlacement.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- A placement of an `α`-tuple over `I`: an extension `f : I ↪o J` of the index order together
+with a list of terms over `J`. -/
+structure Placement (lab : Type u) (arity : lab → ℕ) (I : Type u) [LinearOrder I]
+    (α : Type u) where
+  /-- The extended index order. -/
+  J : Type u
+  [ord : LinearOrder J]
+  /-- The inclusion of the old positions. -/
+  f : I ↪o J
+  /-- The terms of the placed tuple. -/
+  z : α → SupportTerm lab arity J
+attribute [instance] Placement.ord
+
+end
+end AEC
+end
+
+-- from AEC/Section4/CompactPlacement.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+namespace Placement
+variable {lab : Type u}
+    {arity : lab → ℕ}
+    {I : Type u}
+    [LinearOrder I]
+    {α : Type u}
+    (P : Placement lab arity I α)
+
+instance [Nonempty I] : Nonempty P.J := by
+  admit -- proved in repo: AEC/Section4/CompactPlacement.lean
+
+/-- The placed tuple together with a list of parameters given by terms over `I`. -/
+def joint {β : Type u} (par : β → SupportTerm lab arity I) :
+    α ⊕ β → SupportTerm lab arity P.J :=
+  Sum.elim P.z (fun b => SupportTerm.along P.f (par b))
+
+end Placement
+end
+end AEC
+end
+
+-- from AEC/Section4/PlacedTesting.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+section
+variable {K : AbstractElementaryClass.{u}}
+    (E : OrderPresentation K)
+    (D : StableDiagram K)
+
+/-- **Agreement on `X`.** The placements `P`, `P'` over `I` have the same natural diagram with
+every list of parameters supported in the set `X` of positions. For `X = Set.univ` this says
+that `P` and `P'` have the same placed comparison over `E(I)`. -/
+def Placement.AgreeOn {I : Type u} [LinearOrder I] [Nonempty I] {α : Type u}
+    (P P' : Placement E.lab E.arity I α) (X : Set I) : Prop :=
+  ∀ ⦃β : Type u⦄ (par : β → SupportTerm E.lab E.arity I) (τ : Cardinal.{u}) (_ : aleph0 ≤ τ)
+    (hj : #(α ⊕ β) ≤ τ), (∀ b, termSupport (par b) ⊆ X) →
+    SameNaturalDiagram K E D τ hj (P.joint par) (P'.joint par)
+
+/-- **Proposition 4.8, as a property of `g`.** Over every well-order `I`, two placements of a
+tuple of length at most an infinite `σ` whose natural diagrams agree over every set of at
+most `g σ` positions of `I` have the same placed comparison over all of `E(I)`. -/
+def PlacedTester (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+    (D : StableDiagram K) (g : Cardinal.{u} → Cardinal.{u}) : Prop :=
+  ∀ ⦃I : Type u⦄ [LinearOrder I] [Nonempty I] [WellFoundedLT I] ⦃α : Type u⦄
+    (σ : Cardinal.{u}), aleph0 ≤ σ → #α ≤ σ → ∀ P P' : Placement E.lab E.arity I α,
+      (∀ X : Set I, #X ≤ g σ → P.AgreeOn E D P' X) → P.AgreeOn E D P' Set.univ
+
+end
+end
+end AEC
+end
+
+-- from AEC/Section5/StrictClosure.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- `μ` is strictly closed under a cardinal function `u` when `u(θ) < μ` for every
+infinite `θ < μ`. -/
+class StrictlyClosed (u : Cardinal.{u} → Cardinal.{u}) (μ : Cardinal.{u}) : Prop where
+  below : ∀ θ : Cardinal.{u}, aleph0 ≤ θ → θ < μ → u θ < μ
+
+end
+end AEC
+end
+
+-- from AEC/Section5/EligibleLevel.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- An eligible level is an infinite cardinal at which the construction under
+consideration has been established. The working levels used after the preliminary
+arguments are strong limits of countable cofinality. -/
+class IsWorkingLevel (μ : Cardinal.{u}) : Prop where
+  infinite : aleph0 ≤ μ
+  strongLimit : μ.IsStrongLimit
+  countableCof : Ordinal.cof μ.ord = aleph0
+
+end
+end AEC
+end
+
+-- from AEC/Section4/CountableClosure.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- A closure point in the sense of the construction after Proposition 4.3:
+a strong limit of countable cofinality, strictly closed under each listed bound. -/
+class IsClosurePoint (bounds : Set (Cardinal.{u} → Cardinal.{u})) (μ : Cardinal.{u}) : Prop where
+  working : IsWorkingLevel μ
+  closed : ∀ u ∈ bounds, StrictlyClosed u μ
+
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- The system shape with a single vertex and no specified map. -/
+def oneVertexShape : SystemShape.{u} := ⟨PUnit, inferInstance, fun _ _ => False⟩
+
+instance : Nonempty (oneVertexShape.{u}).Vertex := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+instance : Subsingleton (oneVertexShape.{u}).Vertex := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+
+/-- A single `K`-model as a system of shape `oneVertexShape`. -/
+def oneVertexObject (K : AbstractElementaryClass.{u}) (M : Model K.τ) (hM : K.Mem M) :
+    SystemObject K oneVertexShape :=
+  ⟨fun _ => M, fun _ => hM, fun h => h.elim, fun h => h.elim⟩
+
+/-- A strong map as an arrow of one-vertex systems. -/
+def oneVertexArrow {M N : Model K.τ} {hM : K.Mem M} {hN : K.Mem N}
+    (f : Language.Embedding K.τ M.carrier N.carrier) (hf : K.Strong f) :
+    SystemArrow K oneVertexShape (oneVertexObject K M hM) (oneVertexObject K N hN) :=
+  ⟨fun _ => f, fun _ => hf, fun h => h.elim⟩
+
+/-- The element under an occurrence of a one-vertex system. -/
+def oneVertexVal {M : Model K.τ} {hM : K.Mem M}
+    (x : Occurrence K oneVertexShape (oneVertexObject K M hM)) : M.carrier :=
+  x.2
+
+/-- An element as an occurrence of a one-vertex system. -/
+def oneVertexOcc {M : Model K.τ} {hM : K.Mem M} (a : M.carrier) :
+    Occurrence K oneVertexShape (oneVertexObject K M hM) :=
+  ⟨PUnit.unit, a⟩
+
+/-- The term template of an order presentation: `I ↦ E(I)`, with `E.map` on order embeddings. -/
+def orderPresentationTemplate (E : OrderPresentation K)
+    (hE : ∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Mem (E.obj I)) :
+    TermTemplate K oneVertexShape where
+  present I := oneVertexObject K (E.obj I) (hE I)
+  onOrder f := oneVertexArrow (E.map f) (E.map_strong f)
+  onOrder_id := fun {I} _ _ v x => by
+    change E.map (OrderIso.refl I).toOrderEmbedding x = x
+    rw [E.map_id]
+    rfl
+  onOrder_comp := fun {I J P} _ _ _ _ _ _ f g v x => by
+    change E.map (f.trans g) x = E.map g (E.map f x)
+    rw [E.map_comp]
+    rfl
+
+/-- `D`-diagram equality of two lists at the canonical bound `#α ⊔ ℵ₀`, in models above the
+threshold `t(#α ⊔ ℵ₀)`. -/
+def StableDiagram.SameD (D : StableDiagram K) {α : Type u} (M N : Model K.τ)
+    (xs : α → M.carrier) (ys : α → N.carrier) : Prop :=
+  ∃ (hM : K.Mem M) (hN : K.Mem N) (hMc : D.t (max #α ℵ₀) ≤ Model.card M)
+    (hNc : D.t (max #α ℵ₀) ≤ Model.card N),
+    D.same (le_max_left _ _) hM hN hMc hNc xs ys
+
+/-- A `K`-model of cardinality `μ`, coded as a structure on the carrier `μ.ord.ToType`. -/
+def SMObject (K : AbstractElementaryClass.{u}) (μ : Cardinal.{u}) : Type u :=
+  { s : K.τ.Structure μ.ord.ToType // K.Mem ⟨μ.ord.ToType, s⟩ }
+
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+namespace SMObject
+variable {μ : Cardinal.{u}}
+
+/-- The model under a coded object. -/
+def model (X : SMObject K μ) : Model K.τ := ⟨μ.ord.ToType, X.1⟩
+
+theorem mem (X : SMObject K μ) : K.Mem X.model := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+theorem card (X : SMObject K μ) : Model.card X.model = μ := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- The one-vertex system of a coded object. -/
+def system (X : SMObject K μ) : SystemObject K oneVertexShape :=
+  oneVertexObject K X.model X.mem
+
+/-- The element under an occurrence. -/
+def val (X : SMObject K μ) (x : Occurrence K oneVertexShape X.system) : X.model.carrier :=
+  oneVertexVal x
+
+/-- An element as an occurrence. -/
+def occ (X : SMObject K μ) (a : X.model.carrier) : Occurrence K oneVertexShape X.system :=
+  oneVertexOcc a
+
+end SMObject
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+
+/-- A nonempty well-order of cardinality `μ` (for `μ ≥ 1`). -/
+abbrev lvlOrder (μ : Cardinal.{u}) : Type u := (max μ 1).ord.ToType
+
+instance (μ : Cardinal.{u}) : Nonempty (lvlOrder μ) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- For `μ ≤ ρ`, the well-order of `μ` is an initial segment of the well-order of `ρ`. -/
+noncomputable def lvlSeg {μ ρ : Cardinal.{u}} (h : μ ≤ ρ) : lvlOrder μ ≤i lvlOrder ρ :=
+  Classical.choice
+    ((Ordinal.type_le_iff (r := ((· < ·) : lvlOrder μ → lvlOrder μ → Prop))
+      (s := ((· < ·) : lvlOrder ρ → lvlOrder ρ → Prop))).mp (by
+        rw [Ordinal.type_toType, Ordinal.type_toType]
+        exact Cardinal.ord_le_ord.mpr (max_le_max h le_rfl)))
+
+/-- The order embedding of the well-order of `μ` into the well-order of `ρ ≥ μ`. -/
+noncomputable def lvlEmb {μ ρ : Cardinal.{u}} (h : μ ≤ ρ) : lvlOrder μ ↪o lvlOrder ρ :=
+  (lvlSeg h).toOrderEmbedding
+
+/-- The data of the single-model scheme of Proposition 5.6: a stable-diagram function, a bound
+`g`, and an order presentation. The bound `g` is required to be a `PlacedTester` so closed
+levels (`ClosedLevel K E D g μ`) are available at every eligible `μ` (Thm 4.11 / 6.6). -/
+structure SingleModelData (K : AbstractElementaryClass.{u}) where
+  /-- The stable-diagram function of Proposition 4.2. -/
+  D : StableDiagram K
+  /-- A further bound under which the levels are closed. -/
+  g : Cardinal.{u} → Cardinal.{u}
+  /-- The order presentation of Theorem 2.6. -/
+  E : OrderPresentation K
+  /-- The presentations are models of `K`. -/
+  hE : ∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Mem (E.obj I)
+  /-- `g` is a placed testing bound (Proposition 4.8). -/
+  tester : PlacedTester K E D g
+
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+namespace SingleModelData
+variable (P : SingleModelData K)
+
+/-- The levels: closure points of `{D.t, g}` above `ℓ = LS(K)`. -/
+def eligible : Set Cardinal.{u} := {μ | IsClosurePoint {P.D.t, P.g} μ ∧ ls K < μ}
+
+end SingleModelData
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+namespace SingleModelData
+variable (P : SingleModelData K)
+variable {P}
+variable {μ ν ρ κ : Cardinal.{u}}
+
+theorem aleph0_le (hμ : μ ∈ P.eligible) : ℵ₀ ≤ μ := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The levels are unbounded (the countable closure construction after Proposition 4.3). -/
+theorem exists_ge (κ : Cardinal.{u}) : ∃ μ, κ ≤ μ ∧ μ ∈ P.eligible := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+theorem sameD_refl (hρ : ρ ∈ P.eligible) {M : Model K.τ} (hM : K.Mem M)
+    (hc : Model.card M = ρ) {α : Type u} (xs : α → M.carrier) (hα : #α < ρ) :
+    P.D.SameD M M xs xs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The presentation `E(μ)` on the well-order of the level `μ`. -/
+noncomputable def G (μ : Cardinal.{u}) : Model K.τ := P.E.obj (lvlOrder μ)
+
+variable (P) in
+theorem mem_G (μ : Cardinal.{u}) : K.Mem (P.G μ) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- `‖E(μ)‖ = μ` at a level: `μ ≤ ‖E(μ)‖ ≤ μ + ℓ` and `ℓ < μ`. -/
+theorem card_G (hμ : μ ∈ P.eligible) : Model.card (P.G μ) = μ := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The order arrow `E(μ) → E(ρ)` for levels `μ ≤ ρ`. -/
+noncomputable def lift (h : μ ≤ ρ) :
+    Language.Embedding K.τ (P.G μ).carrier (P.G ρ).carrier :=
+  P.E.map (lvlEmb h)
+
+/-- Categoricity at a level: every object is isomorphic to the presentation at that level. -/
+theorem exists_chart (hμ : μ ∈ P.eligible) (X : SMObject K μ) :
+    Nonempty (X.model.carrier ≃[K.τ] (P.G μ).carrier) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- A chart of an object: an isomorphism with the presentation at its level. -/
+noncomputable def chart (hμ : μ ∈ P.eligible) (X : SMObject K μ) :
+    X.model.carrier ≃[K.τ] (P.G μ).carrier :=
+  Classical.choice (exists_chart hμ X)
+
+/-- The chart of an object followed by the order arrow into the presentation at a level
+`ρ ≥ μ`. -/
+noncomputable def push (hμ : μ ∈ P.eligible) (h : μ ≤ ρ) (X : SMObject K μ) :
+    Language.Embedding K.τ X.model.carrier (P.G ρ).carrier :=
+  (P.lift h).comp (chart hμ X).toEmbedding
+
+/-- Equality of `D`-diagrams of a list of an object at `μ` and a list of an object at `ν`:
+at every level `ρ ≥ μ, ν` at which the lists are bounded, their images in the presentation
+`E(ρ)` under the charts have the same `D`-diagram. For lists bounded at `μ` and `ν` this is
+`D.same` in the two models themselves (`diagramEq_iff_sameD`). -/
+def DiagramEq {α : Type u} (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible)
+    (X : SMObject K μ) (Y : SMObject K ν)
+    (xs : α → X.model.carrier) (ys : α → Y.model.carrier) : Prop :=
+  ∀ ρ (_ : ρ ∈ P.eligible) (hμρ : μ ≤ ρ) (hνρ : ν ≤ ρ), #α < ρ →
+    P.D.SameD (P.G ρ) (P.G ρ) (fun i => push hμ hμρ X (xs i)) (fun i => push hν hνρ Y (ys i))
+
+theorem diagramEq_refl {α : Type u} (hμ : μ ∈ P.eligible) (X : SMObject K μ)
+    (xs : α → X.model.carrier) : DiagramEq hμ hμ X X xs xs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+theorem DiagramEq.symm {α : Type u} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
+    {X : SMObject K μ} {Y : SMObject K ν}
+    {xs : α → X.model.carrier} {ys : α → Y.model.carrier}
+    (h : DiagramEq hμ hν X Y xs ys) : DiagramEq hν hμ Y X ys xs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Diagram equality is transitive, for lists of every length: compare the three lists at a
+level above the three objects. -/
+theorem DiagramEq.trans {α : Type u} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
+    {hκ : κ ∈ P.eligible} {X : SMObject K μ} {Y : SMObject K ν} {Z : SMObject K κ}
+    {xs : α → X.model.carrier} {ys : α → Y.model.carrier} {zs : α → Z.model.carrier}
+    (h₁ : DiagramEq hμ hν X Y xs ys) (h₂ : DiagramEq hν hκ Y Z ys zs) :
+    DiagramEq hμ hκ X Z xs zs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Diagram equality passes to sublists and reindexings: compare at a level at which the
+original lists are bounded. -/
+theorem DiagramEq.comp {α γ : Type u} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
+    {X : SMObject K μ} {Y : SMObject K ν}
+    {xs : α → X.model.carrier} {ys : α → Y.model.carrier}
+    (h : DiagramEq hμ hν X Y xs ys) (ι : γ → α) :
+    DiagramEq hμ hν X Y (fun c => xs (ι c)) (fun c => ys (ι c)) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Strong maps preserve the diagrams of lists bounded at both levels (Proposition 4.2). -/
+theorem diagramEq_of_strong {α : Type u} (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible)
+    (X : SMObject K μ) (Y : SMObject K ν)
+    (f : Language.Embedding K.τ X.model.carrier Y.model.carrier) (hf : K.Strong f)
+    (xs : α → X.model.carrier) (hαμ : #α < μ) (hαν : #α < ν) :
+    DiagramEq hμ hν X Y xs (fun i => f (xs i)) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Homogeneity (Proposition 4.3): at one level, two bounded lists have the same diagram
+exactly when an isomorphism of their models takes one to the other. -/
+theorem diagramEq_iff_equiv {α : Type u} (hμ : μ ∈ P.eligible) (X Y : SMObject K μ)
+    (xs : α → X.model.carrier) (ys : α → Y.model.carrier) (hα : #α < μ) :
+    DiagramEq hμ hμ X Y xs ys ↔
+      ∃ e : X.model.carrier ≃[K.τ] Y.model.carrier, ∀ i, e (xs i) = ys i := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The term template of the scheme: the order presentation `E`. -/
+def template : TermTemplate K oneVertexShape := orderPresentationTemplate P.E P.hE
+
+/-- Definition 5.2(3): the number of `D`-diagrams of lists of a fixed arity has a set-sized bound
+independent of the level. Distinct diagrams of a family are separated at one large enough level
+`ρ` (`DiagramEq.of_level`); there they are distinct strong-map classes of `E(ρ)`, whose number is
+at most `B(ℓ, σ)` (`mk_strongClassQuotient_le`, Proposition 4.2). -/
+theorem count_bound (α : Type u) : ∃ B : Cardinal.{u},
+    ∀ {ι : Type u} (μ : ι → Cardinal.{u}) (hμ : ∀ i, μ i ∈ P.eligible)
+      (X : ∀ i, SMObject K (μ i)) (xs : ∀ i, α → (X i).model.carrier),
+      (∀ i, #α < μ i) →
+      (∀ i j, i ≠ j → ¬ DiagramEq (hμ i) (hμ j) (X i) (X j) (xs i) (xs j)) → #ι ≤ B := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- **The single-model working scheme** (Proposition 5.6). Levels: the closure points of
+`{D.t, g}` above `ℓ`. Objects at `μ`: the `K`-models coded on `μ.ord.ToType`. Arrows: all
+strong maps. Structural isomorphisms: the bijective ones. Diagrams: `D.same`. -/
+noncomputable def scheme : WorkingScheme K oneVertexShape where
+  eligible := P.eligible
+  eligible_unbounded := P.exists_ge
+  eligible_infinite := fun _ h => aleph0_le h
+  Object := fun μ _ => SMObject K μ
+  asSystem := fun _ X => X.system
+  vertex_card := fun _ X _ => X.card
+  template := P.template
+  permitted := fun _ _ _ => True
+  IsStructIso := fun {μ} {hμ} X Y f =>
+    bijectiveStructIso (K := K) (S := oneVertexShape) (eligible := P.eligible)
+      (Object := fun μ _ => SMObject K μ) (fun _ X => X.system) (hμ := hμ) X Y f
+  isStructIso_bijective := fun _ _ _ h => h
+  isStructIso_refl := fun _ _ => Function.bijective_id
+  structural_iso := fun _ _ _ _ => trivial
+  comp := fun _ _ _ _ => trivial
+  coherent := fun _ _ _ _ _ _ => trivial
+  DiagramEq := fun {α μ ν} {hμ} {hν} X Y xs ys =>
+    DiagramEq hμ hν X Y (fun i => X.val (xs i)) (fun i => Y.val (ys i))
+  diagram_refl := fun {α μ} {hμ} X xs => diagramEq_refl hμ X _
+  diagram_symm := fun _ _ _ _ h => h.symm
+  diagram_trans := fun _ _ _ _ _ _ h₁ h₂ => h₁.trans h₂
+  diagram_empty := fun {μ ν} {hμ} {hν} X Y => by
+    intro ρ hρ hμρ hνρ hα
+    have he : (fun i : PEmpty.{u + 1} => push hμ hμρ X (X.val (i.elim))) =
+        (fun i : PEmpty.{u + 1} => push hν hνρ Y (Y.val (i.elim))) :=
+      funext fun i => i.elim
+    rw [he]
+    exact sameD_refl hρ (P.mem_G ρ) (card_G hρ) _ hα
+  diagram_preserved := fun {α μ ν} {hμ} {hν} X Y f _ xs hαμ hαν =>
+    diagramEq_of_strong hμ hν X Y (f.onVertex PUnit.unit) (f.onVertex_strong PUnit.unit)
+      (fun i => X.val (xs i)) hαμ hαν
+  diagram_reindex := fun {α β μ ν} {hμ} {hν} X Y e xs ys =>
+    ⟨fun h => h.comp e.symm, fun h => by simpa using h.comp e⟩
+  diagram_restrict := fun _ _ _ _ _ _ h => ⟨h.comp Sum.inl, h.comp Sum.inr⟩
+  diagram_iso := fun {α μ} {hμ} X Y xs ys hα => by
+    constructor
+    · intro h
+      obtain ⟨e, he⟩ := (diagramEq_iff_equiv hμ X Y _ _ hα).mp h
+      refine ⟨oneVertexArrow e.toEmbedding (strong_of_equiv K e X.mem),
+        fun _ => e.bijective, fun i => ?_⟩
+      exact (congrArg Y.occ (he i)).symm
+    · rintro ⟨f, -, hf⟩
+      have h := diagramEq_of_strong hμ hμ X Y (f.onVertex PUnit.unit)
+        (f.onVertex_strong PUnit.unit) (fun i => X.val (xs i)) hα hα
+      have he : (fun i => Y.val (ys i)) =
+          fun i => f.onVertex PUnit.unit (X.val (xs i)) :=
+        funext fun i => congrArg Y.val (hf i)
+      rw [he]
+      exact h
+  diagram_count_bound := fun α => by
+    obtain ⟨B, hB⟩ := count_bound (P := P) α
+    exact ⟨B, fun {ι} μ hμ X xs hα hne =>
+      hB μ hμ X (fun i a => (X i).val (xs i a)) hα hne⟩
+
+end SingleModelData
+end
+end AEC
+end
+
+-- from AEC/Section5/EligibleSubclass.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- A class of cardinals is closed under strictly increasing countable suprema. -/
+class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
+  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
+
+/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
+subclass `T` closed under suprema of strictly increasing countable sequences. -/
+def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
+
+end
+end AEC
+end
+
+-- from AEC/Section5/NamedWorkingScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+
+/-- Image of an occurrence under a system arrow. -/
+def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
+    (x : Occurrence K S X) : Occurrence K S Y :=
+  ⟨x.1, f.onVertex x.1 x.2⟩
+
+end
+end AEC
+end
+
+-- from AEC/Section6/BoundedProducts.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal FirstOrder
+variable {K : AbstractElementaryClass.{u}}
+
+/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
+def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K oneVertexShape}
+    (e : qIdx ≃ yIdx) (incl : SystemArrow K oneVertexShape XB XY)
+    (val : yIdx → Occurrence K oneVertexShape XY)
+    (Z : ι → Occurrence K oneVertexShape XB) : qIdx ⊕ ι → Occurrence K oneVertexShape XY
+  | Sum.inl i => val (e i)
+  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
+
+end
+end AEC
+end
+
+-- from AEC/Section6/Results.lean
+section
+namespace AEC
+section
+universe u
+set_option linter.unusedVariables false
+open FirstOrder Cardinal
+
+/-- `T` is an unbounded subclass of the eligible levels. -/
+def Tail (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T
+
+theorem Tail.mem {S T : Set Cardinal.{u}} (h : Tail S T) {μ : Cardinal.{u}}
+    (hμ : μ ∈ T) : μ ∈ S := by
+  admit -- proved in repo: AEC/Section6/Results.lean
+
+end
+end AEC
+end
+
+-- from AEC/Section7/RelativeIsolationProof.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal FirstOrder Function
+attribute [local instance] Classical.propDecidable
+noncomputable section
+variable {K : AbstractElementaryClass.{u}}
+
+def pushParams {P : SingleModelData K} {μ ν : Cardinal.{u}}
+    {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
+    {A : P.scheme.Object μ hμ} {H : P.scheme.Object ν hν}
+    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hν H))
+    {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)) :
+    ι → Occurrence K oneVertexShape (P.scheme.asSystem hν H)
+  | j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
+
+end
+end
+end AEC
+end
+
+-- from AEC/Section7/RelativeIsolationTransfer.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal FirstOrder Function
+attribute [local instance] Classical.propDecidable
+noncomputable section
+variable {K : AbstractElementaryClass.{u}}
+
+/-- Competitors over `B` that match the pushed fragment have the same restriction Galois
+type as the free lift (English uniqueness through restrictions). -/
+def IsRestrictIsolatingFragment
+    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
+    {A B : P.scheme.Object μ hμ}
+    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
+    (hf : P.scheme.permitted (X := A) (Y := B) f)
+    (qB : TupleOver K oneVertexShape P.scheme hμ B) {uIdx cIdx ι : Type u}
+    (e : qB.idx ≃ uIdx ⊕ cIdx)
+    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) : Prop :=
+  #ι < μ ∧
+    ∀ (qB' : TupleOver K oneVertexShape P.scheme hμ B) (e' : qB'.idx ≃ uIdx ⊕ cIdx),
+      qB'.ν = μ →
+      SameGaloisType (qB.marginal e) (qB'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
+      P.scheme.DiagramEq (X := qB.host) (Y := qB'.host)
+        (alignJoint e (typeJoint (p := qB) Z)) (alignJoint e' (typeJoint (p := qB') Z)) →
+      SameGaloisType (qB.restrict f hf) (qB'.restrict f hf) e e'
+
+/-- **Lemma 7.2** packaging. Extension of `q` packages the English “actual coupling”.
+Clause 2 isolation is recorded as restrict-Galois uniqueness for competitors matching the
+pushed fragment (English uniqueness through restrictions; full over-`B` Galois identity
+needs demoted same-head). -/
+theorem infra_72_lemma (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
+    ∃ T, ∃ hT : Tail P.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
+        {uIdx c0Idx c1Idx : Type u}
+        (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
+        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
+        IsRelativelyIsolated q e →
+        IsRelativelyIsolated (q.projectUC0 e)
+            (projectDecomp (uIdx := uIdx) (c0Idx := c0Idx)) ∧
+          ∀ (B : P.scheme.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K oneVertexShape
+              (P.scheme.asSystem (Tail.mem hT hμ) A)
+              (P.scheme.asSystem (Tail.mem hT hμ) B))
+            (hf : P.scheme.permitted (X := A) (Y := B) f)
+            (qB : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B)
+            (eB : q.idx ≃ qB.idx),
+            qB.ν = μ →
+            SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
+            IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
+              (Equiv.refl uIdx) →
+            IsFreeLift q qB f hf eB ∧
+              ∃ (ι : Type u)
+                (Ziso : ι → Occurrence K oneVertexShape
+                  (P.scheme.asSystem (Tail.mem hT hμ) A)),
+                IsIsolatingFragment q e Ziso ∧
+                  IsRestrictIsolatingFragment f hf qB (eB.symm.trans e)
+                    (pushParams f Ziso) := by
+  admit -- cited by the proof; proved in repo: AEC/Section7/RelativeIsolationTransfer.lean
+
+end
+end
+end AEC
+end
+
+-- from AEC/Section7/IsolationBound.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal FirstOrder Function
+attribute [local instance] Classical.propDecidable
+noncomputable section
+variable {K : AbstractElementaryClass.{u}}
+
+/-- A parameter list `Z` in `B` is a sequence-move of `Z₀` in `A` when every copy of the
+approximation family keeps its diagram. -/
+def infra_73_isMove
+    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
+    {A B : P.scheme.Object μ hμ}
+    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
+    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
+    (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)) : Prop :=
+  ∀ i : seq.κIndex,
+    P.scheme.DiagramEq (X := A) (Y := B)
+      (seqJoint (seq.family i) Z0)
+      (seqJoint
+        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
+        Z)
+
+/-- English free evaluation: on a long approximation sequence, every small sequence-move
+`Z` of `Z₀` is answered by `q` on `Z₀`. The moved list `pushParams f Z₀` is what an
+extension automatically matches; the clause here is the original query `Z`.
+
+`SameDiagramAt` does not concatenate. A `DiagramEq` is one strong map of the hulls
+matching that list (`SameStrongClass`), and `preserves_atomic` sees equalities only
+inside the list. Separate equalities of a head and a tail therefore do not yield the
+joint, so `DiagramEq (Sum.elim xs xs') (Sum.elim ys ys')` is not available from
+`DiagramEq xs ys` and `DiagramEq xs' ys'`. The gap in `IsTiedFree` is exactly that
+joint: `hExt` matches `typeJoint q Z₀` with `anchored (pushParams f Z₀)`, while a
+sequence-move only identifies the parameter lists `Z₀` and `Z`. -/
+def IsTiedFree
+    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
+    {A B : P.scheme.Object μ hμ}
+    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
+    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (eB : q.idx ≃ qB.idx) : Prop :=
+  ∀ (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
+    (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
+    seq.τ + ℵ₀ < #(seq.κIndex) →
+    #ι ≤ seq.τ → #ι < μ →
+    infra_73_isMove f seq Z Z0 →
+    P.scheme.DiagramEq (X := q.host) (Y := qB.host)
+      (typeJoint (p := q) Z0)
+      (infra_612_anchored eB qB.incl qB.val Z)
+
+/-- **Lemma 7.2 (English form).** Projection of a relatively isolated type stays relatively
+isolated; an extension `qB` of `q` whose `u`-marginal is tied free (the English free
+extension `tp(u/A)_{B^{fr}}`) is itself tied free (`IsTiedFree`, the actual joint is the
+free lift on every sequence-move) and is relatively isolated over `B`. -/
+theorem infra_72_lemma_tied (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
+    ∃ T, ∃ hT : Tail P.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
+        {uIdx c0Idx c1Idx : Type u}
+        (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
+        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
+        IsRelativelyIsolated q e →
+        IsRelativelyIsolated (q.projectUC0 e)
+            (projectDecomp (uIdx := uIdx) (c0Idx := c0Idx)) ∧
+          ∀ (B : P.scheme.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K oneVertexShape
+              (P.scheme.asSystem (Tail.mem hT hμ) A)
+              (P.scheme.asSystem (Tail.mem hT hμ) B))
+            (hf : P.scheme.permitted (X := A) (Y := B) f)
+            (qB : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B)
+            (eB : q.idx ≃ qB.idx),
+            qB.ν = μ →
+            SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
+            IsTiedFree f (q.marginal e) (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
+            IsTiedFree f q qB eB ∧ IsRelativelyIsolated qB (eB.symm.trans e) := by
+  admit -- cited by the proof; proved in repo: AEC/Section7/IsolationBound.lean
+
+end
+end
+end AEC
+end
+
+-- from AEC/Section7/Results.lean
+section
+namespace AEC
+section
+universe u
+set_option linter.unusedVariables false
+open Cardinal
+
+/-- **Lemma 7.2.** A projection of a relatively isolated type is relatively isolated, and if
+`q = tp(u,c/A)` is isolated relative to `u` and `q_B` is an extension of `q` over `B` with free
+`u`-marginal, then the joint is the free lift of `q`. Competitors over `B` that match the
+pushed isolating fragment have the same restriction Galois type as the lift (English uniqueness
+through restrictions / Prop 7.3 “extension of `q`”).
+
+Path A packaging: `SingleModelData`, recursion-closed levels, same-level hosts `ν = μ`.
+Full `IsRelativelyIsolated qB` over `B` needs a tied-free `u`-marginal; see `lemma_7_2_tied`. -/
+theorem lemma_7_2 {K : AbstractElementaryClass.{u}} (P : SingleModelData K)
+    (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
+    ∃ T, ∃ hT : Tail P.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
+        {uIdx c0Idx c1Idx : Type u}
+        (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
+        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
+        IsRelativelyIsolated q e →
+        IsRelativelyIsolated (q.projectUC0 e)
+            (projectDecomp (uIdx := uIdx) (c0Idx := c0Idx)) ∧
+          ∀ (B : P.scheme.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K oneVertexShape
+              (P.scheme.asSystem (Tail.mem hT hμ) A)
+              (P.scheme.asSystem (Tail.mem hT hμ) B))
+            (hf : P.scheme.permitted (X := A) (Y := B) f)
+            (qB : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B)
+            (eB : q.idx ≃ qB.idx),
+            qB.ν = μ →
+            SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
+            IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
+              (Equiv.refl uIdx) →
+            IsFreeLift q qB f hf eB ∧
+              ∃ (ι : Type u)
+                (Ziso : ι → Occurrence K oneVertexShape
+                  (P.scheme.asSystem (Tail.mem hT hμ) A)),
+                IsIsolatingFragment q e Ziso ∧
+                  IsRestrictIsolatingFragment f hf qB (eB.symm.trans e)
+                    (pushParams f Ziso) := by
+  admit -- cited by the proof; proved in repo: AEC/Section7/Results.lean
+
+/-- **Lemma 7.2 (English-complete form).** Clause 1 as in `lemma_7_2`. Clause 2 with the
+English free-extension hypothesis: if the `u`-marginal of `q_B` is tied free (the actual
+answer on every sequence-move is the free evaluation), then `q_B` itself is tied free and is
+relatively isolated over `B` (`infra_72_over_B_isolation`, by the pushed fragment). The
+untied `IsFreeLift` marginal hypothesis of `lemma_7_2` is too weak for clause 2: it follows
+from `hExt` alone. -/
+theorem lemma_7_2_tied {K : AbstractElementaryClass.{u}} (P : SingleModelData K)
+    (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
+    ∃ T, ∃ hT : Tail P.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
+        {uIdx c0Idx c1Idx : Type u}
+        (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
+        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
+        IsRelativelyIsolated q e →
+        IsRelativelyIsolated (q.projectUC0 e)
+            (projectDecomp (uIdx := uIdx) (c0Idx := c0Idx)) ∧
+          ∀ (B : P.scheme.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K oneVertexShape
+              (P.scheme.asSystem (Tail.mem hT hμ) A)
+              (P.scheme.asSystem (Tail.mem hT hμ) B))
+            (hf : P.scheme.permitted (X := A) (Y := B) f)
+            (qB : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B)
+            (eB : q.idx ≃ qB.idx),
+            qB.ν = μ →
+            SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
+            IsTiedFree f (q.marginal e) (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
+            IsTiedFree f q qB eB ∧ IsRelativelyIsolated qB (eB.symm.trans e) := by
+  admit -- cited by the proof; proved in repo: AEC/Section7/Results.lean
 
 end
 end AEC
@@ -629,8 +2201,84 @@ def IsTiedFreeMixed
       (typeJoint (p := q) Z0)
       (infra_612_anchored eB qB.incl qB.val Z)
 
+def pushParams {S : SystemShape.{u}} {W : WorkingScheme K S} {μ ν : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {H : W.Object ν hν}
+    (incl : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν H))
+    {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ A)) :
+    ι → Occurrence K S (W.asSystem hν H)
+  | j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
+
+/-- Competitors over `B` that match the pushed fragment have the same restriction Galois
+type as the free lift (English uniqueness through restrictions). -/
+def IsRestrictIsolatingFragment
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (qB : TupleOver K S W hμ B) {uIdx cIdx ι : Type u}
+    (e : qB.idx ≃ uIdx ⊕ cIdx)
+    (Z : ι → Occurrence K S (W.asSystem hμ B)) : Prop :=
+  #ι < μ ∧
+    ∀ (qB' : TupleOver K S W hμ B) (e' : qB'.idx ≃ uIdx ⊕ cIdx),
+      qB'.ν = μ →
+      SameGaloisType (qB.marginal e) (qB'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
+      W.DiagramEq (X := qB.host) (Y := qB'.host)
+        (alignJoint e (typeJoint (p := qB) Z)) (alignJoint e' (typeJoint (p := qB') Z)) →
+      SameGaloisType (qB.restrict f hf) (qB'.restrict f hf) e e'
+
 end
 end AEC.General
+end
+
+-- from AEC/Section7/GeneralPackage.lean
+section
+universe u
+open Cardinal FirstOrder
+namespace AEC
+variable {K : AbstractElementaryClass.{u}}
+
+/-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.2.** A projection of a relatively isolated type is relatively isolated, and if
+`q = tp(u,c/A)` is isolated relative to `u` and `q_B` is an extension of `q` over `B` with free
+`u`-marginal, then the joint is the free lift of `q`. Competitors over `B` that match the
+pushed isolating fragment have the same restriction Galois type as the lift (English uniqueness
+through restrictions / Prop 7.3 “extension of `q`”).
+
+Full `IsRelativelyIsolated qB` over `B` needs a tied-free `u`-marginal; see `lemma_7_2_tied`. -/
+theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
+      ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
+        (q : TupleOver K S W (Tail.mem hT hμ) A)
+        {uIdx c0Idx c1Idx : Type u}
+        (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
+        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
+        IsRelativelyIsolated q e →
+        IsRelativelyIsolated (q.projectUC0 e)
+            (projectDecomp (uIdx := uIdx) (c0Idx := c0Idx)) ∧
+          ∀ (B : W.Object μ (Tail.mem hT hμ))
+            (f : SystemArrow K S
+              (W.asSystem (Tail.mem hT hμ) A)
+              (W.asSystem (Tail.mem hT hμ) B))
+            (hf : W.permitted (X := A) (Y := B) f)
+            (qB : TupleOver K S W (Tail.mem hT hμ) B)
+            (eB : q.idx ≃ qB.idx),
+            qB.ν = μ →
+            SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
+            IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
+              (Equiv.refl uIdx) →
+            IsFreeLift q qB f hf eB ∧
+              ∃ (ι : Type u)
+                (Ziso : ι → Occurrence K S
+                  (W.asSystem (Tail.mem hT hμ) A)),
+                IsIsolatingFragment q e Ziso ∧
+                  General.IsRestrictIsolatingFragment f hf qB (eB.symm.trans e)
+                    (General.pushParams f Ziso) := by
+  admit -- cited by the proof; proved in repo: AEC/Section7/GeneralPackage.lean
+
+end AEC
 end
 
 -- from AEC/Section8/infra_82_mark_push_tied.lean
@@ -645,6 +2293,23 @@ open FirstOrder Cardinal
 -- TARGET HOLE: AEC.infra_82_mark_push_tied
 -- original file: AEC/Section8/infra_82_mark_push_tied.lean, line 24
 -- ======================================================================
+
+/-
+Cited results and their scope (results the paper excerpt below cites; each is
+included above, lemmas as statements proved `by admit`, definitions in full):
+
+* Lemma 7.2:
+  - `AEC.lemma_7_2` (proved in repo, AEC/Section7/Results.lean); stated only for oneVertexShape / SingleModelData, while this hole is for a general system shape S.
+    Doc: **Lemma 7.2.** A projection of a relatively isolated type is relatively isolated, and if `q = tp(u,c/A)` is isolated relative to `u` and `q_B` is an extension of `q` over `B` with free `u`-marginal, then the joint is the free lift of `q`. Competitors over `B` that match the pushed isolating fragment have the same restriction Galois type as the lift (English uniqueness through restrictions / Prop 7.3 “extension of `q`”).
+  - `AEC.general_lemma_7_2` (proved in repo, AEC/Section7/GeneralPackage.lean).
+    Doc: **General-scheme port (`fid_67_general_package`).** **Lemma 7.2.** A projection of a relatively isolated type is relatively isolated, and if `q = tp(u,c/A)` is isolated relative to `u` and `q_B` is an extension of `q` over `B` with free `u`-marginal, then the joint is the free lift of `q`. Competitors over `B` that match the pushed isolating fragment have the same restriction Galois type as the lift (English uniqueness through restrictions / Prop 7.3 “extension of `q`”).
+  - `AEC.lemma_7_2_tied` (proved in repo, AEC/Section7/Results.lean); stated only for oneVertexShape / SingleModelData, while this hole is for a general system shape S.
+    Doc: **Lemma 7.2 (English-complete form).** Clause 1 as in `lemma_7_2`. Clause 2 with the English free-extension hypothesis: if the `u`-marginal of `q_B` is tied free (the actual answer on every sequence-move is the free evaluation), then `q_B` itself is tied free and is relatively isolated over `B` (`infra_72_over_B_isolation`, by the pushed fragment). The untied `IsFreeLift` marginal hypothesis of `lemma_7_2` is too weak for clause 2: it follows from `hExt` alone.
+  - `AEC.infra_72_lemma` (proved in repo, AEC/Section7/RelativeIsolationTransfer.lean); stated only for oneVertexShape / SingleModelData, while this hole is for a general system shape S.
+    Doc: **Lemma 7.2** packaging. Extension of `q` packages the English “actual coupling”. Clause 2 isolation is recorded as restrict-Galois uniqueness for competitors matching the pushed fragment (English uniqueness through restrictions; full over-`B` Galois identity needs demoted same-head).
+  - `AEC.infra_72_lemma_tied` (proved in repo, AEC/Section7/IsolationBound.lean); stated only for oneVertexShape / SingleModelData, while this hole is for a general system shape S.
+    Doc: **Lemma 7.2 (English form).** Projection of a relatively isolated type stays relatively isolated; an extension `qB` of `q` whose `u`-marginal is tied free (the English free extension `tp(u/A)_{B^{fr}}`) is itself tied free (`IsTiedFree`, the actual joint is the free lift on every sequence-move) and is relatively isolated over `B`.
+-/
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)

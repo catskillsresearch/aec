@@ -2,17 +2,22 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_14_2_subcubes
-  Original    : AEC/Section14/infra_14_2_subcubes.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Target      : AEC.infra_14_2_su_ls_closure
+  Original    : AEC/Section14/infra_14_2_su_ls_closure.lean, line 34
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 32 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 37 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 1 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
+
+WARNING:
+  * cites Lemma 14.2, which is still OPEN in the repo
 -/
 import Mathlib
 
@@ -217,6 +222,30 @@ end
 end AEC
 end
 
+-- from AEC/Section1/LoewenheimSkolem.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- `ℓ` is a Löwenheim–Skolem bound for `K`: `ℓ ≥ |τ| + ℵ₀`, and every set `A` in a model
+sits in a strong submodel of cardinality at most `|A| + ℓ`. -/
+def isLSBound (K : AbstractElementaryClass.{u}) (ℓ : Cardinal.{u}) : Prop :=
+  aleph0 ≤ ℓ ∧ K.τ.card + aleph0 ≤ ℓ ∧
+    ∀ M : Model K.τ, K.Mem M → ∀ A : Set M.carrier,
+      ∃ N : Model K.τ, ∃ f : Language.Embedding K.τ N.carrier M.carrier,
+        K.Mem N ∧ K.Strong f ∧ (∀ a ∈ A, ∃ n, f n = a) ∧
+        Model.card N ≤ mk A + ℓ
+
+/-- The Löwenheim–Skolem number `LS(K)`, the least such bound. -/
+noncomputable def ls (K : AbstractElementaryClass.{u}) : Cardinal.{u} :=
+  sInf {ℓ | isLSBound K ℓ}
+
+end
+end AEC
+end
+
 -- from AEC/Section1/UnboundedCategoricity.lean
 section
 namespace AEC
@@ -371,30 +400,6 @@ end
 end AEC
 end
 
--- from AEC/Section12/PrescribedBoundaryIso.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder
-
-/-- **Definition 12.1.** A prescribed boundary isomorphism is a family of pointed isomorphisms
-`h_s : X_s⁻ → X_s⁺` for proper faces `s`, commuting with the displayed inclusions. -/
-structure PrescribedBoundaryIso (K : AbstractElementaryClass.{u}) {n : ℕ}
-    {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L) where
-  onFace : ∀ (s : Finset (Fin n)), s ≠ Finset.univ →
-    (X.vertex s).carrier ≃[K.τ] (Y.vertex s).carrier
-  onFace_strong : ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ),
-    K.Strong (onFace s hs).toEmbedding
-  comm : ∀ (s t : Finset (Fin n)) (hs : s ≠ Finset.univ) (ht : t ≠ Finset.univ)
-    (hst : s ⊆ t),
-    (onFace t ht).toEmbedding.comp (X.le hst) =
-      (Y.le hst).comp (onFace s hs).toEmbedding
-
-end
-end AEC
-end
-
 -- from AEC/Section10/MinimalData.lean
 section
 namespace AEC
@@ -434,10 +439,24 @@ structure MinimalData (K : AbstractElementaryClass.{u}) where
     (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
     ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
       (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-      K.Mem N ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
+      K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)
   /-- The stabilized diagram `Δ` of a fixed enumeration of `M₀`. -/
   Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop
   Delta_base : Delta M0 (Language.Embedding.refl K.τ M0.carrier)
+  /-- `Δ` is a diagram of the enumeration, so strong embeddings retain it (aec.tex 4140: "The
+  enumeration of its distinguished M₀ retains the fixed stabilized diagram ∆ under the strong
+  colimit embeddings"; Proposition 10.6, aec.tex 4066: arrows of pointed models are strong
+  embeddings preserving the copy). -/
+  Delta_strong : ∀ (M N : Model K.τ) (c : Language.Embedding K.τ M0.carrier M.carrier)
+    (g : Language.Embedding K.τ M.carrier N.carrier), K.Mem M → K.Mem N → K.Strong g →
+    Delta M c → Delta N (g.comp c)
+  /-- `Δ` restricts to strong submodels containing the copy: Corollary 10.10's proof, aec.tex
+  4157 "The point diagram restricts correctly to them"; `Δ` is the stabilized diagram of the
+  enumeration (4064), and stabilized diagrams have "restriction compatibility, and preservation
+  under strong maps" (aec.tex 2190, Proposition 4.2). -/
+  Delta_reflect : ∀ (N M : Model K.τ) (c : Language.Embedding K.τ M0.carrier N.carrier)
+    (i : Language.Embedding K.τ N.carrier M.carrier), K.Strong i →
+    Delta M (i.comp c) → Delta N c
 
 end
 end AEC
@@ -495,7 +514,12 @@ paper (Definition 10.3 and the remarks after it):
 * `step`: (singleton-to-pair extension, definition of the product) if `xs` is a product in a
   section `N` of size `λ₀` and, in a strong extension `N'` of `N`, the point `x` realizes `p₀`
   and lies outside `N`, then `xs ++ [x]` is a product in `N'` (its type over `N` is the unique
-  nonalgebraic extension of `p₀`, Proposition 10.2).
+  nonalgebraic extension of `p₀`, Proposition 10.2);
+* `tower`: conversely, a product `xs ++ [x]` is realized, up to an amalgam over `M₀`, by `x`
+  outside a model of size `λ₀` containing `M₀` and `xs` (Proposition 6.12's construction of
+  `p ⊗ q`). Without it, "duplicate-free realizations of `p₀`" satisfies the other clauses in
+  any AEC, e.g. ℚ-vector spaces, where `[a, b]` would count as independent although `{a, b}`
+  forces `a + b`, refuting Lemma 10.4.
 
 They exclude the abstract counterexamples `AEC.Audit.lemma_10_4_false` / `theorem_10_5_false`
 (`noPairs`, violates `step`) and `AEC.Audit.proposition_10_7_false` (violates `nodup`). -/
@@ -516,11 +540,48 @@ structure MinimalData.ProductAxioms {K : AbstractElementaryClass.{u}} (D : Minim
     K.Mem N → K.Mem N' → K.Strong f → K.Strong g → Model.card N = D.lam0 →
     D.productCopies N f xs → D.realizes N' (g.comp f) x → (∀ y, g y ≠ x) →
     D.productCopies N' (g.comp f) (xs.map g ++ [x])
+  /-- (the construction of a product, Proposition 6.12, aec.tex 2733: "For bounded types p(x),
+  q(y) over A, realize p in an extension B ≥ A and then realize q^B in a further extension. The
+  joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices"; with
+  `q = p₀` and `q^B` the free lift, the unique nonalgebraic extension of `p₀` over `B`,
+  Proposition 10.2). A product `xs ++ [x]` in a section `N` of size `λ₀` is the type
+  `tp(xs/M₀) ⊗ p₀`: up to an identification of copies of the type over `M₀`, witnessed in an
+  amalgam `W` (Definition 10.3: "an identification of two copies of that type is witnessed in an
+  amalgam"), the entries `xs` lie in a model `B` with `M₀ ≤_K B` of size `λ₀` and `x` lies
+  outside `B`. Converse of `step`. -/
+  tower : ∀ (N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier N.carrier)
+    (xs : List N.carrier) (x : N.carrier),
+    K.Mem N → K.Strong f → Model.card N = D.lam0 → D.productCopies N f (xs ++ [x]) →
+    ∃ (W : Model K.τ) (h : Language.Embedding K.τ N.carrier W.carrier)
+      (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+      (dW : Language.Embedding K.τ B.carrier W.carrier),
+      K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+      Model.card W = D.lam0 ∧ Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
+      (∀ y ∈ xs, ∃ d, dW d = h y) ∧ ∀ d, dW d ≠ h x
 
 /-- Finite independence on `P(M)` read as a predicate on sets (Definition 10.3). -/
 def pointIndep {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) : Set M.carrier → Prop :=
   fun s => ∃ ys : List M.carrier, FiniteIndependent D M incl ys ∧ ∀ z, z ∈ s ↔ z ∈ ys
+
+end
+end AEC
+end
+
+-- from AEC/Section10/PointedModel.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder
+
+/-- **Proposition 10.6.** A pointed model is a model with a distinguished strong copy of `M₀`
+whose enumeration has the fixed diagram `Δ`. -/
+structure PointedModel (K : AbstractElementaryClass.{u}) (D : MinimalData K) where
+  M : Model K.τ
+  copy : Language.Embedding K.τ D.M0.carrier M.carrier
+  copy_strong : K.Strong copy
+  hasDiagram : D.Delta M copy
 
 end
 end AEC
@@ -568,6 +629,52 @@ end
 end AEC
 end
 
+-- from AEC/Section14/BasisPartition.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- The pieces `H` are pairwise disjoint in the top and their union there is independent in the
+sense of Definition 10.3 (every finite subset is finitely independent). -/
+def GeometricSystem.IsPointed.IsBasisPartition {K : AbstractElementaryClass.{u}}
+    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L}
+    (PX : X.IsPointed D) (H : ∀ s, s ∈ L → Set (X.vertex s).carrier) : Prop :=
+  (∀ s (hs : s ∈ L) t (ht : t ∈ L), s ≠ t →
+    Disjoint (X.le (Finset.subset_univ s) '' H s hs) (X.le (Finset.subset_univ t) '' H t ht)) ∧
+  ∀ F : Set (X.vertex Finset.univ).carrier, F.Finite →
+    F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ H s hs ∧ X.le (Finset.subset_univ s) z = y} →
+    pointIndep D (X.vertex Finset.univ) (PX.copy Finset.univ) F
+
+end
+end AEC
+end
+
+-- from AEC/Section12/PrescribedBoundaryIso.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder
+
+/-- **Definition 12.1.** A prescribed boundary isomorphism is a family of pointed isomorphisms
+`h_s : X_s⁻ → X_s⁺` for proper faces `s`, commuting with the displayed inclusions. -/
+structure PrescribedBoundaryIso (K : AbstractElementaryClass.{u}) {n : ℕ}
+    {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L) where
+  onFace : ∀ (s : Finset (Fin n)), s ≠ Finset.univ →
+    (X.vertex s).carrier ≃[K.τ] (Y.vertex s).carrier
+  onFace_strong : ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ),
+    K.Strong (onFace s hs).toEmbedding
+  comm : ∀ (s t : Finset (Fin n)) (hs : s ≠ Finset.univ) (ht : t ≠ Finset.univ)
+    (hst : s ⊆ t),
+    (onFace t ht).toEmbedding.comp (X.le hst) =
+      (Y.le hst).comp (onFace s hs).toEmbedding
+
+end
+end AEC
+end
+
 -- from AEC/Section12/ResultsSupport.lean
 section
 namespace AEC
@@ -587,7 +694,151 @@ end
 end AEC
 end
 
--- from AEC/Section14/infra_14_2_subcubes.lean
+-- from AEC/Section11/Repiece.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {n : ℕ}
+    {L : Set (Finset (Fin n))}
+
+/-- `Y` with its pieces replaced by `P`. -/
+def GeometricSystem.repiece (Y : GeometricSystem K n L)
+    (P : ∀ s, s ∈ L → Set (Y.vertex s).carrier) : GeometricSystem K n L where
+  admissible := Y.admissible
+  level := Y.level
+  vertex := Y.vertex
+  inK := Y.inK
+  le := Y.le
+  le_strong := Y.le_strong
+  le_refl := Y.le_refl
+  le_trans := Y.le_trans
+  indep := Y.indep
+  inP t := PointClosureOf (Y.indep t)
+    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ P s hs ∧ Y.le hst z = y}
+  piece := P
+  pieceRank s hs := #(P s hs)
+  piece_card _ _ := rfl
+  span _ := rfl
+
+end
+end AEC
+end
+
+-- from AEC/Section14/Results.lean
+section
+namespace AEC
+section
+universe u
+set_option linter.unusedVariables false
+open FirstOrder Cardinal
+
+/-- **Lemma 14.2** (Choosing subcubes with prescribed supports). Suppose two systems `X⁻` and
+`X⁺` have the same cardinal assignment, and prescribed isomorphisms `hₜ` on their proper
+faces. Suppose their top is active and put `κ = max κₛ` and `Q = {s ∈ L : κₛ = κ}`. One can
+choose witnessing global basis partitions `(Hₛ⁻)` and `(Hₛ⁺)` such that `hₛ[Hₛ⁻] = Hₛ⁺` for
+`s ∈ L` proper. Fix such partitions. Let `χ` be a cardinal with `γ ≤ χ < κ` which bounds all
+`κₛ < κ`. Given at most `χ` requested elements in the finitely many vertices on both sides,
+there are subsystems `U±` inside `X±` whose requested elements lie in the indicated vertices,
+whose vertices of size `< κ` are retained in full, whose pieces equal `Hₛ` off `Q` and have
+size `χ` on `Q`, and which satisfy `hₜ[Uₜ⁻] = Uₜ⁺` on every proper face. Old subsystems of
+size at most `χ` whose pieces lie in these partitions can be included among the requests, and
+then each `s ∈ Q` gains exactly `χ` fresh basis coordinates. The inclusions are system arrows.
+
+**Statement (restated, grokbot_01, open):** all systems, the boundary isomorphism and all arrows
+are pointed for the minimal type `D` (standing hypotheses added), and the chosen partitions
+`HX`, `HY` are witnessing (they span `P` at every vertex). Without pointedness the subsystems
+could be re-pieced copies of `X`, `Y` (a degenerate route via `GeometricSystem.repiece`).
+`hγ : ℵ₀ ≤ γ` is Section 14's standing choice of `γ` (aec.tex: "Fix a common uniform level γ
+from Theorem 13.5 ... In particular γ > λ₀"), as in `theorem_14_3`. `hγ0 : λ₀ < γ` is the
+same standing choice ("In particular γ > λ₀"); the subcube construction needs it: "Their sizes
+are at most χ: the LS bound, point, retained smaller vertices, and requested data all fit within
+that cardinal" (the point `M₀` has size `λ₀`). `hγbasis` (interpretation, not a repair) is the
+same standing choice of `γ` (aec.tex 5266: "Choose it strictly above the no-growth threshold λ of
+Corollary 10.10 ... In every pointed model of cardinality at least γ, model cardinality equals the
+cardinality of a basis of its point geometry"), in the form of Corollary 10.10's rank clause; the
+subcube construction uses it through (16) to bound the retained smaller vertices by `χ`. -/
+theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
+    (A : CardinalAssignment n L γ)
+    (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
+    (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
+    (hassign : ∀ s (hs : s ∈ L),
+      X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
+      ∀ Q : Set M.M.carrier,
+        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+        #Q = Model.card M.M)
+    (hχ : γ ≤ χ) (hχκ : χ < κ)
+    (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
+    (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
+    (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
+    (reqY : ∀ t : Finset (Fin n), Set (Y.vertex t).carrier)
+    (hreqX : #(Σ t, {x // x ∈ reqX t}) ≤ χ)
+    (hreqY : #(Σ t, {x // x ∈ reqY t}) ≤ χ) :
+    ∃ (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
+      (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
+      (∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s ∧ #(HY s hs) = A.kappa s) ∧
+      (∀ t, X.inP t = PointClosureOf (X.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}) ∧
+      (∀ t, Y.inP t = PointClosureOf (Y.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y}) ∧
+      PX.IsBasisPartition HX ∧ PY.IsBasisPartition HY ∧
+      (∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
+        (h.onFace s ht).toEmbedding '' HX s hs = HY s hs) ∧
+      ∃ (UX UY : GeometricSystem K n L) (PUX : UX.IsPointed D) (PUY : UY.IsPointed D)
+        (intoX : GeometricArrow K UX (X.repiece HX)) (intoY : GeometricArrow K UY (Y.repiece HY)),
+        (∀ t, (intoX.onVertex t).comp (PUX.copy t) = PX.copy t) ∧
+      (∀ t, (intoY.onVertex t).comp (PUY.copy t) = PY.copy t) ∧
+        (∀ t, Function.Injective (intoX.onVertex t)) ∧
+        (∀ t, Function.Injective (intoY.onVertex t)) ∧
+        (∀ t x, x ∈ reqX t → ∃ y, intoX.onVertex t y = x) ∧
+        (∀ t y, y ∈ reqY t → ∃ z, intoY.onVertex t z = y) ∧
+        (∀ t, Model.card (X.vertex t) < κ → Function.Surjective (intoX.onVertex t)) ∧
+        (∀ t, Model.card (Y.vertex t) < κ → Function.Surjective (intoY.onVertex t)) ∧
+        (∀ s (hs : s ∈ L),
+          intoX.onVertex s '' UX.piece s hs ⊆ HX s hs ∧
+          intoY.onVertex s '' UY.piece s hs ⊆ HY s hs ∧
+          (A.kappa s < κ →
+            intoX.onVertex s '' UX.piece s hs = HX s hs ∧
+            intoY.onVertex s '' UY.piece s hs = HY s hs) ∧
+          (A.kappa s = κ → #(UX.piece s hs) = χ ∧ #(UY.piece s hs) = χ)) ∧
+        (∀ s (ht : s ≠ Finset.univ),
+          (h.onFace s ht).toEmbedding '' Set.range (intoX.onVertex s) =
+            Set.range (intoY.onVertex s)) ∧
+        ∀ (OldX OldY : GeometricSystem K n L) (POX : OldX.IsPointed D) (POY : OldY.IsPointed D)
+          (oldX : GeometricArrow K OldX (X.repiece HX)) (oldY : GeometricArrow K OldY (Y.repiece HY)),
+          (∀ t, (oldX.onVertex t).comp (POX.copy t) = PX.copy t) →
+        (∀ t, (oldY.onVertex t).comp (POY.copy t) = PY.copy t) →
+          (∀ t, Model.card (OldX.vertex t) ≤ χ) →
+          (∀ t, Model.card (OldY.vertex t) ≤ χ) →
+          (∀ s (hs : s ∈ L), oldX.onVertex s '' OldX.piece s hs ⊆ HX s hs) →
+          (∀ s (hs : s ∈ L), oldY.onVertex s '' OldY.piece s hs ⊆ HY s hs) →
+          (∀ t x, x ∈ Set.range (oldX.onVertex t) → x ∈ reqX t) →
+          (∀ t y, y ∈ Set.range (oldY.onVertex t) → y ∈ reqY t) →
+          ∃ (keepX : GeometricArrow K OldX UX) (keepY : GeometricArrow K OldY UY),
+            keepX.IsPointed POX PUX ∧ keepY.IsPointed POY PUY ∧
+            (∀ t, (intoX.onVertex t).comp (keepX.onVertex t) = oldX.onVertex t) ∧
+            (∀ t, (intoY.onVertex t).comp (keepY.onVertex t) = oldY.onVertex t) ∧
+            ∀ s (hs : s ∈ L), A.kappa s = κ →
+              ∃ freshX : Set (X.vertex s).carrier, ∃ freshY : Set (Y.vertex s).carrier,
+                #freshX = χ ∧ #freshY = χ ∧
+                freshX ⊆ intoX.onVertex s '' UX.piece s hs ∧
+                freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
+                (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
+                (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
+  admit -- cited by the proof; OPEN in repo (sorry): AEC/Section14/Results.lean
+
+end
+end AEC
+end
+
+-- from AEC/Section14/infra_14_2_su_ls_closure.lean
 section
 namespace AEC
 section
@@ -596,80 +847,46 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_14_2_subcubes
--- original file: AEC/Section14/infra_14_2_subcubes.lean, line 23
+-- TARGET HOLE: AEC.infra_14_2_su_ls_closure
+-- original file: AEC/Section14/infra_14_2_su_ls_closure.lean, line 34
 -- ======================================================================
 
-/-!
-- result: Lemma 14.2 (Choosing subcubes with prescribed supports)
-- source: AEC/Section14/text.md:40
-- step: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices.
-- excerpt: We construct the desired subsystems by a countable closure process, on both sides and at all the finitely many vertices. Begin with the requested sets, the fixed point, and any specified old subsystems. At every growing active label s ∈ Q, also request χ basis coordinates. In the extension version choose these outside the old selected piece.
+/-
+Cited results and their scope (results the paper excerpt below cites; each is
+included above, lemmas as statements proved `by admit`, definitions in full):
+
+* Lemma 14.2:
+  - `AEC.lemma_14_2` (OPEN in repo (sorry), AEC/Section14/Results.lean).
+    Doc: **Lemma 14.2** (Choosing subcubes with prescribed supports). Suppose two systems `X⁻` and `X⁺` have the same cardinal assignment, and prescribed isomorphisms `hₜ` on their proper faces. Suppose their top is active and put `κ = max κₛ` and `Q = {s ∈ L : κₛ = κ}`. One can choose witnessing global basis partitions `(Hₛ⁻)` and `(Hₛ⁺)` such that `hₛ[Hₛ⁻] = Hₛ⁺` for `s ∈ L` proper. Fix such partitions. Let `χ` be a cardinal with `γ ≤ χ < κ` which bounds all `κₛ < κ`. Given at most `χ` requested elements in the finitely many vertices on both sides, there are subsystems `U±` inside `X±` whose requested elements lie in the indicated vertices, whose vertices of size `< κ` are retained in full, whose pieces equal `Hₛ` off `Q` and have size `χ` on `Q`, and which satisfy `hₜ[Uₜ⁻] = Uₜ⁺` on every proper face. Old subsystems of size at most `χ` whose pieces lie in these partitions can be included among the requests, and then each `s ∈ Q` gains exactly `χ` fresh basis coordinates. The inclusions are system arrows.
 -/
 
-theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
-    (A : CardinalAssignment n L γ)
-    (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
-    (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
-    (hassign : ∀ s (hs : s ∈ L),
-      X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hχ : γ ≤ χ) (hχκ : χ < κ)
-    (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
-    (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
-    (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
-    (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
-    (hcard : ∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s ∧ #(HY s hs) = A.kappa s)
-    (hspanX : ∀ t, X.inP t = PointClosureOf (X.indep t)
-      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y})
-    (hspanY : ∀ t, Y.inP t = PointClosureOf (Y.indep t)
-      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y})
-    (hface : ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
-      (h.onFace s ht).toEmbedding '' HX s hs = HY s hs)
-    (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
-    (reqY : ∀ t : Finset (Fin n), Set (Y.vertex t).carrier)
-    (hreqX : #(Σ t, {x // x ∈ reqX t}) ≤ χ)
-    (hreqY : #(Σ t, {x // x ∈ reqY t}) ≤ χ) :
-    ∃ (UX UY : GeometricSystem K n L) (PUX : UX.IsPointed D) (PUY : UY.IsPointed D)
-      (intoX : GeometricArrow K UX X) (intoY : GeometricArrow K UY Y),
-      intoX.IsPointed PUX PX ∧ intoY.IsPointed PUY PY ∧
-      (∀ t, Function.Injective (intoX.onVertex t)) ∧
-      (∀ t, Function.Injective (intoY.onVertex t)) ∧
-      (∀ t x, x ∈ reqX t → ∃ y, intoX.onVertex t y = x) ∧
-      (∀ t y, y ∈ reqY t → ∃ z, intoY.onVertex t z = y) ∧
-      (∀ t, Model.card (X.vertex t) < κ → Function.Surjective (intoX.onVertex t)) ∧
-      (∀ t, Model.card (Y.vertex t) < κ → Function.Surjective (intoY.onVertex t)) ∧
-      (∀ s (hs : s ∈ L),
-        intoX.onVertex s '' UX.piece s hs ⊆ HX s hs ∧
-        intoY.onVertex s '' UY.piece s hs ⊆ HY s hs ∧
-        (A.kappa s < κ →
-          intoX.onVertex s '' UX.piece s hs = HX s hs ∧
-          intoY.onVertex s '' UY.piece s hs = HY s hs) ∧
-        (A.kappa s = κ → #(UX.piece s hs) = χ ∧ #(UY.piece s hs) = χ)) ∧
-      (∀ s (ht : s ≠ Finset.univ),
-        (h.onFace s ht).toEmbedding '' Set.range (intoX.onVertex s) =
-          Set.range (intoY.onVertex s)) ∧
-      ∀ (OldX OldY : GeometricSystem K n L) (POX : OldX.IsPointed D) (POY : OldY.IsPointed D)
-        (oldX : GeometricArrow K OldX X) (oldY : GeometricArrow K OldY Y),
-        oldX.IsPointed POX PX → oldY.IsPointed POY PY →
-        (∀ t, Model.card (OldX.vertex t) ≤ χ) →
-        (∀ t, Model.card (OldY.vertex t) ≤ χ) →
-        (∀ s (hs : s ∈ L), oldX.onVertex s '' OldX.piece s hs ⊆ HX s hs) →
-        (∀ s (hs : s ∈ L), oldY.onVertex s '' OldY.piece s hs ⊆ HY s hs) →
-        (∀ t x, x ∈ Set.range (oldX.onVertex t) → x ∈ reqX t) →
-        (∀ t y, y ∈ Set.range (oldY.onVertex t) → y ∈ reqY t) →
-        ∃ (keepX : GeometricArrow K OldX UX) (keepY : GeometricArrow K OldY UY),
-          keepX.IsPointed POX PUX ∧ keepY.IsPointed POY PUY ∧
-          (∀ t, (intoX.onVertex t).comp (keepX.onVertex t) = oldX.onVertex t) ∧
-          (∀ t, (intoY.onVertex t).comp (keepY.onVertex t) = oldY.onVertex t) ∧
-          ∀ s (hs : s ∈ L), A.kappa s = κ →
-            ∃ freshX : Set (X.vertex s).carrier, ∃ freshY : Set (Y.vertex s).carrier,
-              #freshX = χ ∧ #freshY = χ ∧
-              freshX ⊆ intoX.onVertex s '' UX.piece s hs ∧
-              freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
-              (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
-              (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
+/-!
+# Hole tip `infra_14_2_su_ls_closure` (Lemma 14.2, the countable closure process)
+
+aec.tex 5302–5312 (Lemma 14.2, proof): "We construct the desired subsystems by a countable
+closure process, on both sides and at all the finitely many vertices. ... At each finite stage
+choose, by the Löwenheim–Skolem axiom, strong submodels of the ambient vertices containing all
+requests so far. Their sizes are at most χ ... At the next stage make the following further
+requests. ... Also retain all previous requests and chosen models. These operations make at most
+χ requests at each stage. ... Take the unions of the chosen models through the countable
+process."
+
+Abstract form: finitely many ambient models `M j` (both sides, all vertices), a seed of at most
+`χ` requests, and a request rule `R` making finitely many further requests from each chosen
+element (inclusions, `h_t` and its inverse, finite supports). The result is a strong submodel
+`U j ≤_K M j` at every index, of size at most `χ`, containing the seed and closed under `R`.
+-/
+
+theorem infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [Finite ι]
+    (M : ι → Model K.τ) (hM : ∀ j, K.Mem (M j)) (χ : Cardinal.{u}) (hχ : aleph0 ≤ χ)
+    (hls : ls K ≤ χ)
+    (R : (Σ j, (M j).carrier) → Set (Σ j, (M j).carrier)) (hR : ∀ x, (R x).Finite)
+    (seed : Set (Σ j, (M j).carrier)) (hseed : #seed ≤ χ) :
+    ∃ (U : ι → Model K.τ) (i : ∀ j, Language.Embedding K.τ (U j).carrier (M j).carrier),
+      (∀ j, K.Mem (U j)) ∧ (∀ j, K.Strong (i j)) ∧
+      (∀ x ∈ seed, ∃ y, i x.1 y = x.2) ∧
+      (∀ j y, ∀ x ∈ R ⟨j, i j y⟩, ∃ y', i x.1 y' = x.2) ∧
+      ∀ j, Model.card (U j) ≤ χ := by
   sorry
 
 end

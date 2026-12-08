@@ -2,17 +2,19 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_82_finite_realization
-  Original    : AEC/Section8/infra_82_finite_realization.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Target      : AEC.infra_79s_m76_restrict
+  Original    : AEC/Section7/infra_79s_m76_restrict.lean, line 23
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 45 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 1 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 37 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -199,6 +201,40 @@ end
 end AEC
 end
 
+-- from AEC/Section1/Categorical.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+
+/-- `K` is categorical in `κ` when it has a model of cardinality `κ` and any two
+models of that cardinality are isomorphic. -/
+class Categorical (K : AbstractElementaryClass.{u}) (κ : Cardinal.{u}) : Prop where
+  exists_model : ∃ M : Model K.τ, K.Mem M ∧ Model.card M = κ
+  unique_model : ∀ M N : Model K.τ, K.Mem M → K.Mem N →
+    Model.card M = κ → Model.card N = κ → Nonempty (M.carrier ≃[K.τ] N.carrier)
+
+end
+end AEC
+end
+
+-- from AEC/Section1/UnboundedCategoricity.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- Categoricity in unboundedly many cardinals: above every cardinal there is a
+larger categoricity cardinal. -/
+class CategoricalUnbounded (K : AbstractElementaryClass.{u}) : Prop where
+  unbounded : ∀ κ : Cardinal.{u}, ∃ μ : Cardinal.{u}, κ ≤ μ ∧ Categorical K μ
+
+end
+end AEC
+end
+
 -- from AEC/Section2/SupportTerm.lean
 section
 namespace AEC
@@ -330,45 +366,6 @@ structure TermTemplate (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) w
     (onOrder (f.trans g)).onVertex v x =
       (onOrder g).onVertex v ((onOrder f).onVertex v x)
 
-end
-end AEC
-end
-
--- from AEC/Section5/EligibleSubclass.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-
-/-- A class of cardinals is closed under strictly increasing countable suprema. -/
-class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
-  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
-
-/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
-subclass `T` closed under suprema of strictly increasing countable sequences. -/
-def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
-  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
-
-end
-end AEC
-end
-
--- from AEC/Section5/EligibleSubclass.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-namespace EligibleSubclass
-
-/-- A subclass of an eligible subclass, eligible over the intermediate class, is eligible
-over the original class. -/
-theorem trans {S T U : Set Cardinal.{u}} (hTU : EligibleSubclass T U)
-    (hST : EligibleSubclass S T) : EligibleSubclass S U := by
-  admit -- proved in repo: AEC/Section5/EligibleSubclass.lean
-
-end EligibleSubclass
 end
 end AEC
 end
@@ -508,24 +505,6 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       (xs : ∀ i, α → Occurrence K S (asSystem (hμ i) (X i))),
       (∀ i, #α < μ i) →
       (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
-
-end
-end AEC
-end
-
--- from AEC/Section5/NamedWorkingScheme.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-
-/-- Image of an occurrence under a system arrow. -/
-def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
-    (x : Occurrence K S X) : Occurrence K S Y :=
-  ⟨x.1, f.onVertex x.1 x.2⟩
 
 end
 end AEC
@@ -860,34 +839,6 @@ end
 end AEC
 end
 
--- from AEC/Section6/MajorityValue.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ}
-    {p : TupleOver K S W hμ base}
-
-/-- **Definition 6.8.** A diagram is the majority value of an approximation sequence on `Z`
-when it disagrees with the sequence on at most `|Z| + ℵ₀` indices. Whenever the index is
-longer than that, the value is unique. -/
-def IsMajorityValue (A : ApproximationSequence p) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ base))
-    {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (repr : W.Object ν hν)
-    (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem hν repr)) : Prop :=
-  # {i : A.κIndex // ¬ W.DiagramEq (X := base) (Y := repr)
-      (seqJoint (A.family i) Z) xs} ≤ #ι + aleph0
-
-end
-end AEC
-end
-
 -- from AEC/Section6/FreeExtension.lean
 section
 namespace AEC
@@ -912,216 +863,88 @@ def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : �
   idx := q.idx
   val := q.val
 
-/-- **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some
-approximation sequence for `p` has a majority value on every query from `B` of size at most
-`I.τ`.
-
-The majority answer is the Prop 4.9–reflected joint `eB ∘ qPres` (freeness with identical
-params on the majority clause). Same Galois type is Thm 6.6 amalgam via the Lem 6.4 / Prop 4.9
-placement root (`infra_610_place_z_as_free_lift`, chart-root tests). -/
-def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (e : p.idx ≃ q.idx) : Prop :=
-  SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) ∧
-  ∃ I : ApproximationSequence p,
-    ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hν B)),
-      #ι ≤ I.τ →
-      ∃ (Z0 : ι → Occurrence K S (W.asSystem hμ A))
-        (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem q.hν q.host)),
-        IsMajorityValue I Z0 q.hν q.host xs
-
 end
 end AEC
 end
 
--- from AEC/Section7/RelativeIsolation.lean
+-- from AEC/Section5/EligibleSubclass.lean
 section
 namespace AEC
 section
 universe u
 open Cardinal
+
+/-- A class of cardinals is closed under strictly increasing countable suprema. -/
+class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
+  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
+
+/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
+subclass `T` closed under suprema of strictly increasing countable sequences. -/
+def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
+
+end
+end AEC
+end
+
+-- from AEC/Section7/GeneralVocabulary.lean
+section
+universe u
+open Cardinal FirstOrder
+namespace AEC.General
+noncomputable section
 variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ}
 
-/-- Reindex a joint list along an identification of the tuple coordinates. -/
-def alignJoint {idx idx' ι : Type u} {X : SystemObject K S} (e : idx ≃ idx')
-    (xs : idx ⊕ ι → Occurrence K S X) : idx' ⊕ ι → Occurrence K S X
-  | Sum.inl i => xs (Sum.inl (e.symm i))
-  | Sum.inr j => xs (Sum.inr j)
+/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
+def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
+    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
+    (val : yIdx → Occurrence K S XY)
+    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
+  | Sum.inl i => val (e i)
+  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
 
-/-- The marginal of a concatenated tuple on the first summand. -/
-def TupleOver.marginal {uIdx cIdx : Type u} (q : TupleOver K S W hμ base)
-    (e : q.idx ≃ uIdx ⊕ cIdx) : TupleOver K S W hμ base where
-  ν := q.ν
-  hν := q.hν
-  host := q.host
-  incl := q.incl
-  incl_arrow := q.incl_arrow
-  idx := uIdx
-  val i := q.val (e.symm (Sum.inl i))
+/-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
+answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
+def infra_78_isMoveMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    {q : TupleOver K S W hν A}
+    (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
+  ∀ i : seq.κIndex,
+    W.DiagramEq (X := A) (Y := B)
+      (seqJoint (seq.family i) Z0)
+      (seqJoint
+        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
+        Z)
 
-/-- **Definition 7.1.** `q = tp(u, c/A)` is isolated relative to `u` when some bounded
-`Z ⊆ A` isolates it: any same-level `q'` with the same marginal on `u` and the same diagram
-over `Z` equals `q`. The set `Z` is an isolating fragment.
-
-Path A packaging: displayed types sit at one eligible level (`q'.ν = μ`), matching the
-convention of Section 6 (`p.ν = μ`) and the English “one eligible level” rule. -/
-def IsRelativelyIsolated (q : TupleOver K S W hμ base) {uIdx cIdx : Type u}
-    (e : q.idx ≃ uIdx ⊕ cIdx) : Prop :=
-  ∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ base)),
-    #ι < μ ∧
-    ∀ (q' : TupleOver K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
-      q'.ν = μ →
-      SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
-      W.DiagramEq (X := q.host) (Y := q'.host)
-        (alignJoint e (typeJoint (p := q) Z)) (alignJoint e' (typeJoint (p := q') Z)) →
-      SameGaloisType q q' e e'
-
-end
-end AEC
-end
-
--- from AEC/Section7/AllDominated.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-
-/-- View a list of occurrences in `Y` as a tuple over `X` along an arrow `X → Y`. -/
-def asTuple {X Y : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl) {idx : Type u}
-    (val : idx → Occurrence K S (W.asSystem hμ Y)) : TupleOver K S W hμ X where
-  ν := μ
-  hν := hμ
-  host := Y
-  incl := incl
-  incl_arrow := hincl
-  idx := idx
-  val := val
-
-/-- **Definition 7.4.** `Y` is all-dominated over `X + b` when, for every bounded tuple `c`
-from `Y`, `tp(b, c/X)` is isolated relative to `b`. -/
-def AllDominated {X Y : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl) (bIdx : Type u)
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y)) : Prop :=
-  ∀ (cIdx : Type u) (c : cIdx → Occurrence K S (W.asSystem hμ Y)),
-    #cIdx < μ →
-    IsRelativelyIsolated (uIdx := bIdx) (cIdx := cIdx)
-      (asTuple incl hincl (seqJoint b c)) (Equiv.refl (bIdx ⊕ cIdx))
+/-- **Mixed-level tied freeness**: `IsTiedFree` with the base `A` at level `ν` and `B` at level
+`μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
+`IsTiedFree`. -/
+def IsTiedFreeMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (q : TupleOver K S W hν A)
+    (qB : TupleOver K S W hμ B)
+    (eB : q.idx ≃ qB.idx) : Prop :=
+  ∀ (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
+    seq.τ + ℵ₀ < #(seq.κIndex) →
+    #ι ≤ seq.τ → #ι < ν →
+    infra_78_isMoveMixed f seq Z Z0 →
+    W.DiagramEq (X := q.host) (Y := qB.host)
+      (typeJoint (p := q) Z0)
+      (infra_612_anchored eB qB.incl qB.val Z)
 
 end
-end AEC
+end AEC.General
 end
 
--- from AEC/Section8/StationaryPrescription.lean
-section
-namespace AEC
-section
-universe u
-
-/-- **Definition 8.1.** A stationary finite prescription assigns to every object the type of one
-finite tuple, so that the assignment along any arrow, including a mixed-level arrow, is the free
-extension. -/
-structure StationaryPrescription (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) where
-  n : ℕ
-  assign : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
-    TupleOver K S W hμ X
-  arity : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
-    (assign hμ X).idx ≃ Fin n
-  along : ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {X : W.Object μ hμ} {Y : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
-    (hf : W.permitted (X := X) (Y := Y) f),
-    ∃ e : (assign hμ X).idx ≃ (assign hν Y).idx,
-      IsFreeLift (assign hμ X) (assign hν Y) f hf e
-
-/-- **Definition 8.1, "commutes with isomorphisms"** (cycle 95; a hypothesis predicate on the
-prescription, not a field). English: "A stationary finite prescription for C assigns to every
-object X a type pX of a finite tuple, with specified component sorts. The assignment commutes with
-isomorphisms, and, for every arrow X → X′, including an arrow between eligible levels, pX′ is the
-free extension of pX, after identifying the base by that arrow." For a structural isomorphism
-`e : X ≅ X′` (a vertexwise bijective permitted arrow at one level), `p_{X′}` read back along `e`
-has the type of `p_X`, position by position: `p_X` is the type of a finite tuple with specified
-component sorts, so the coordinates are matched through `arity` (cycle 96; previously an arbitrary
-permutation `κ` of the coordinates was allowed, which is weaker than the English when entries of
-the prescribed tuple are interchangeable). -/
-def StationaryPrescription.CommutesWithIso {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} {W : WorkingScheme K S} (Pr : StationaryPrescription K S W) : Prop :=
-  ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X X' : W.Object μ hμ)
-    (e : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ X'))
-    (he : W.permitted (X := X) (Y := X') e),
-    (∀ v, Function.Bijective (e.onVertex v)) →
-    SameGaloisType (Pr.assign hμ X) ((Pr.assign hμ X').restrict e he)
-      ((Pr.arity hμ X).trans (Pr.arity hμ X').symm) (Equiv.refl _)
-
-end
-end AEC
-end
-
--- from AEC/Section8/MarkedPair.lean
-section
-namespace AEC
-section
-universe u
-
-/-- The **distinguished data** of a working scheme (Section 8 convention; Definition 5.2(2):
-"Fixed distinguished data are included in this request"): at each object a family of
-occurrences, each carrying a label. For the input scheme `C` with no marks the family is empty
-(`DistinguishedData.none`); for a marked scheme it is the mark, all positions carrying one label
-(Definition 8.1: "The inclusions and the mark are part of the structure"); for the pointed
-scheme of Proposition 10.6 it is the enumeration of the copy of `M₀`, labelled by position
-("Arrows preserve the indicated copy pointwise"). -/
-structure DistinguishedData {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) where
-  Label : Type u
-  idx : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}, W.Object μ hμ → Type u
-  dat : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ),
-    idx X → Occurrence K S (W.asSystem hμ X)
-  lab : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ), idx X → Label
-
-/-- A system arrow preserves the distinguished data: it carries the data of the source,
-entry by entry, onto the data of the target, matching labels (a bijection of the index
-families, as "taking the mark to the mark" matches the mark's positions). -/
-def DistinguishedData.Preserves {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (D : DistinguishedData W)
-    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {X : W.Object μ hμ} {Y : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)) : Prop :=
-  ∃ σ : D.idx X ≃ D.idx Y, ∀ i, D.lab Y (σ i) = D.lab X i ∧ f.mapOcc (D.dat X i) = D.dat Y (σ i)
-
-/-- **Standing convention of Section 8.** English: "Throughout this Section, C is a
-working scheme whose arrows are precisely the componentwise strong embeddings preserving its
-specified maps and distinguished data. In particular, there is no additional condition on
-intersections or on bases." (`SystemArrow` already preserves the specified maps.) A hypothesis,
-not a `WorkingScheme` field; `D` is the scheme's distinguished data. -/
-def Section8Arrows {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (D : DistinguishedData W) : Prop :=
-  ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    (X : W.Object μ hμ) (Y : W.Object ν hν)
-    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
-    W.permitted (X := X) (Y := Y) f ↔ (∀ v, K.Strong (f.onVertex v)) ∧ D.Preserves f
-
-end
-end AEC
-end
-
--- from AEC/Section8/infra_82_finite_realization.lean
+-- from AEC/Section7/infra_79s_m76_restrict.lean
 section
 namespace AEC
 section
@@ -1130,31 +953,35 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_82_finite_realization
--- original file: AEC/Section8/infra_82_finite_realization.lean, line 23
+-- TARGET HOLE: AEC.infra_79s_m76_restrict
+-- original file: AEC/Section7/infra_79s_m76_restrict.lean, line 23
 -- ======================================================================
 
 /-!
-- result: Lemma 8.2 (The pair isomorphism test)
-- source: AEC/Section8/text.md:28
-- step: Existence is Theorem 7.9 applied to the finite prescription.
-- excerpt: Proof. Existence is Theorem 7.9 applied to the finite prescription. The pointed existence and uniqueness assertions follow from Proposition 7.5: its back-and-forth form retains prescribed bounded tuples with the same type together with the mark. Necessity of the displayed type condition follows from invariance.
+- result: Lemma 7.6 (descent of isolation), mixed levels, arbitrary working scheme
+- step: restriction to A of an identification of the lifts identifies the types over A
+- excerpt: aec.tex 2922 "Isolation of q_B identifies the free lifts, and restriction identifies q_{A'} with q_A. Every approximation and comparison here has size below ν; no approximation to the whole of B is used."
+- note: piece of `infra_79s_mixed_76`; single-model source `the closing block of infra_78_tied_descent_mixed (infra_78_sameGalois_of_diagramEq)`.
 -/
 
-theorem infra_82_finite_realization {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ T, ∃ hE : EligibleSubclass R T,
-      ∀ μ (hμ : μ ∈ T)
-        (X : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ))
-        (p : TupleOver K S W ((EligibleSubclass.trans hE hR).1 hμ) X), Finite p.idx →
-        ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ))
-          (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-          (hf : W.permitted (X := X) (Y := Y) f)
-          (b : p.idx → Occurrence K S (W.asSystem _ Y)),
-          AllDominated f hf p.idx b ∧
-          SameGaloisType p (asTuple f hf b) (Equiv.refl _) (Equiv.refl _) := by
+/-- If two lifts along `f` have the same type over `B`, the types over `A` they extend are equal. -/
+theorem infra_79s_m76_restrict {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧
+      ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
+      ∀ {A : W.Object ν hν} {B : W.Object l hl}
+        (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
+        (hf : W.permitted (X := A) (Y := B) f)
+        (qA qA' : TupleOver K S W hν A) (qB qB' : TupleOver K S W hl B)
+        (e : qA.idx ≃ qB.idx) (e' : qA'.idx ≃ qB'.idx) {uIdx cIdx : Type u}
+        (eA : qA.idx ≃ uIdx ⊕ cIdx) (eA' : qA'.idx ≃ uIdx ⊕ cIdx),
+        qA.ν = ν → qA'.ν = ν → qB.ν = l → qB'.ν = l → #qA.idx < ν →
+        SameGaloisType qA (qB.restrict f hf) e (Equiv.refl qB.idx) →
+        SameGaloisType qA' (qB'.restrict f hf) e' (Equiv.refl qB'.idx) →
+        General.IsTiedFreeMixed f qA qB e → General.IsTiedFreeMixed f qA' qB' e' →
+        SameGaloisType qB qB' (e.symm.trans eA) (e'.symm.trans eA') →
+        SameGaloisType qA qA' eA eA' := by
   sorry
 
 end

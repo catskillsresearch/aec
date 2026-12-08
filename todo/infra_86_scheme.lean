@@ -4,7 +4,7 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_86_scheme
   Original    : AEC/Section8/infra_86_scheme.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
@@ -13,6 +13,8 @@ in dependency order, with the original namespaces, `open`s, `variable`s and univ
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -334,26 +336,6 @@ end
 end AEC
 end
 
--- from AEC/Section5/EligibleSubclass.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-
-/-- A class of cardinals is closed under strictly increasing countable suprema. -/
-class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
-  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
-
-/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
-subclass `T` closed under suprema of strictly increasing countable sequences. -/
-def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
-  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
-
-end
-end AEC
-end
-
 -- from AEC/Section5/WorkingScheme.lean
 section
 namespace AEC
@@ -489,24 +471,6 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       (xs : ∀ i, α → Occurrence K S (asSystem (hμ i) (X i))),
       (∀ i, #α < μ i) →
       (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
-
-end
-end AEC
-end
-
--- from AEC/Section5/NamedWorkingScheme.lean
-section
-namespace AEC
-section
-universe u
-open FirstOrder Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-
-/-- Image of an occurrence under a system arrow. -/
-def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
-    (x : Occurrence K S X) : Occurrence K S Y :=
-  ⟨x.1, f.onVertex x.1 x.2⟩
 
 end
 end AEC
@@ -1009,11 +973,53 @@ end
 end AEC
 end
 
+-- from AEC/Section5/EligibleSubclass.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- A class of cardinals is closed under strictly increasing countable suprema. -/
+class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
+  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
+
+-- cited by the proof (Convention 5.3): AEC/Section5/EligibleSubclass.lean
+
+/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
+subclass `T` closed under suprema of strictly increasing countable sequences. -/
+def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
+
+end
+end AEC
+end
+
+-- from AEC/Section5/NamedWorkingScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+
+/-- Image of an occurrence under a system arrow. -/
+def SystemArrow.mapOcc {X Y : SystemObject K S} (f : SystemArrow K S X Y)
+    (x : Occurrence K S X) : Occurrence K S Y :=
+  ⟨x.1, f.onVertex x.1 x.2⟩
+
+end
+end AEC
+end
+
 -- from AEC/Section8/StationaryPrescription.lean
 section
 namespace AEC
 section
 universe u
+
+-- cited by the proof (Definition 8.1): AEC/Section8/StationaryPrescription.lean
 
 /-- **Definition 8.1.** A stationary finite prescription assigns to every object the type of one
 finite tuple, so that the assignment along any arrow, including a mixed-level arrow, is the free
@@ -1090,6 +1096,8 @@ def Section8Arrows {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
     W.permitted (X := X) (Y := Y) f ↔ (∀ v, K.Strong (f.onVertex v)) ∧ D.Preserves f
 
+-- cited by the proof (Definition 8.1): AEC/Section8/MarkedPair.lean
+
 /-- **Definition 8.1.** An object of the marked scheme `C_b` at level `μ` is a triple `(X, Y, b)`
 with `b` realizing the prescribed type and `Y` all-dominated over `X + b`. -/
 structure MarkedPair (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
@@ -1137,6 +1145,8 @@ namespace AEC
 section
 universe u
 open FirstOrder Cardinal
+
+-- cited by the proof (Definition 8.1): AEC/Section8/MarkedPairScheme.lean
 
 /-- **Definition 8.1** as a working scheme of shape `S.doubled` presented by marked pairs. -/
 structure MarkedPairScheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -1200,6 +1210,22 @@ open FirstOrder Cardinal
 -- TARGET HOLE: AEC.infra_86_scheme
 -- original file: AEC/Section8/infra_86_scheme.lean, line 23
 -- ======================================================================
+
+/-
+Cited results and their scope (results the paper excerpt below cites; each is
+included above, lemmas as statements proved `by admit`, definitions in full):
+
+* Definition 8.1:
+  - `AEC.MarkedPair` (induct, given in full above, AEC/Section8/MarkedPair.lean).
+    Doc: **Definition 8.1.** An object of the marked scheme `C_b` at level `μ` is a triple `(X, Y, b)` with `b` realizing the prescribed type and `Y` all-dominated over `X + b`.
+  - `AEC.MarkedPairScheme` (induct, given in full above, AEC/Section8/MarkedPairScheme.lean).
+    Doc: **Definition 8.1** as a working scheme of shape `S.doubled` presented by marked pairs.
+  - `AEC.StationaryPrescription` (induct, given in full above, AEC/Section8/StationaryPrescription.lean).
+    Doc: **Definition 8.1.** A stationary finite prescription assigns to every object the type of one finite tuple, so that the assignment along any arrow, including a mixed-level arrow, is the free extension.
+* Convention 5.3:
+  - `AEC.EligibleSubclass` (def, given in full above, AEC/Section5/EligibleSubclass.lean).
+    Doc: **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded subclass `T` closed under suprema of strictly increasing countable sequences.
+-/
 
 /-!
 - result: Theorem 8.6 (The marked-increment working package)

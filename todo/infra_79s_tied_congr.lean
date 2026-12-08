@@ -2,17 +2,19 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_11_11_dominated
-  Original    : AEC/Section11/infra_11_11_dominated.lean, line 23
-  Snapshot    : commit 04e27013b3 plus the working tree at extraction time
+  Target      : AEC.infra_79s_tied_congr
+  Original    : AEC/Section7/infra_79s_tied_congr.lean, line 23
+  Snapshot    : commit 21cf6809a8
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 62 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 1 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 37 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 0 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
+Results the paper's proof cites are included too; see "Cited results and their scope"
+just above the target.
 -/
 import Mathlib
 
@@ -199,121 +201,35 @@ end
 end AEC
 end
 
--- from AEC/Section11/AdmissibleFamily.lean
-section
-namespace AEC
-section
-universe u
-
-/-- Push a label along the inclusion of the first `n` axes into `n + 1` axes. -/
-def castUp (n : ℕ) (s : Finset (Fin n)) : Finset (Fin (n + 1)) :=
-  s.map Fin.castSuccEmb
-
-/-- Add the new last axis to a label. -/
-def withLast (n : ℕ) (s : Finset (Fin n)) : Finset (Fin (n + 1)) :=
-  insert (Fin.last n) (s.map Fin.castSuccEmb)
-
-/-- `Q` is upward closed in `L`. -/
-def UpwardClosed {n : ℕ} (L Q : Set (Finset (Fin n))) : Prop :=
-  ∀ s t, s ∈ Q → s ⊆ t → t ∈ L → t ∈ Q
-
-/-- The family obtained by adding a last axis, with new labels `s ∪ {k}` for `s ∈ Q`. -/
-def extendFamily (n : ℕ) (L Q : Set (Finset (Fin n))) : Set (Finset (Fin (n + 1))) :=
-  {t | ∃ s, s ∈ L ∧ t = castUp n s} ∪ {t | ∃ s, s ∈ Q ∧ t = withLast n s}
-
-/-- **Definition 11.1.** An admissible family of active labels. On no axes the family is `{∅}`.
-At a new last axis one chooses an upward closed subset `Q` of the previous family and adds
-`s ∪ {k}` for each `s ∈ Q`. -/
-inductive Admissible : (n : ℕ) → Set (Finset (Fin n)) → Prop
-  | nil : Admissible 0 ({∅} : Set (Finset (Fin 0)))
-  | step {n : ℕ} {L Q : Set (Finset (Fin n))} :
-      Admissible n L → Q ⊆ L → UpwardClosed L Q →
-      Admissible (n + 1) (extendFamily n L Q)
-
-end
-end AEC
-end
-
--- from AEC/Section10/GeomClosure.lean
-section
-namespace AEC
-section
-universe u
-
-/-- `x` independently extends `S` when it lies outside `S` and `S ∪ {x}` is independent. -/
-def IndependentlyExtends {α : Type u} (indep : Set α → Prop) (x : α) (S : Set α) : Prop :=
-  x ∉ S ∧ indep (insert x S)
-
-/-- `S` is a maximal independent subset of `F`. -/
-def MaximallyIndependent {α : Type u} (indep : Set α → Prop) (F S : Set α) : Prop :=
-  S ⊆ F ∧ indep S ∧ ∀ y ∈ F, ¬ IndependentlyExtends indep y S
-
-/-- **Theorem 10.5.** For finite `F`, `x ∈ cl(F)` when `x` does not independently extend some
-maximal independent subset of `F`. -/
-def InFiniteClosure {α : Type u} (indep : Set α → Prop) (F : Set α) (x : α) : Prop :=
-  ∃ S : Set α, MaximallyIndependent indep F S ∧ ¬ IndependentlyExtends indep x S
-
-/-- Closure of an arbitrary set is the union of the closures of its finite subsets.
-A non-point lies in every bare closure: it cannot independently extend the empty set. -/
-def InClosure {α : Type u} (indep : Set α → Prop) (A : Set α) (x : α) : Prop :=
-  ∃ F : Set α, F ⊆ A ∧ F.Finite ∧ InFiniteClosure indep F x
-
-/-- Closure computed inside the point set of `indep`. Membership `indep {x}` is the
-point predicate; the bare `InClosure` also contains every non-point. -/
-def PointClosureOf {α : Type u} (indep : Set α → Prop) (A : Set α) : Set α :=
-  {x | indep {x} ∧ InClosure indep A x}
-
-end
-end AEC
-end
-
--- from AEC/Section11/GeometricSystem.lean
+-- from AEC/Section1/Categorical.lean
 section
 namespace AEC
 section
 universe u
 open FirstOrder Cardinal
 
-/-- **Definition 11.1.** A geometric system of shape `L`: pointed models `X_t` for each subset
-of the axes, strong along inclusions, with a witnessing basis partition `(H_s)` of the top such
-that `P(X_t)` is the closure of the pieces `H_s` for `s ⊆ t`. `pieceRank s` is the cardinality
-of the active piece at `s`. At a uniform level every piece rank equals `level`. -/
-structure GeometricSystem (K : AbstractElementaryClass.{u}) (n : ℕ)
-    (L : Set (Finset (Fin n))) where
-  admissible : Admissible n L
-  level : Cardinal.{u}
-  vertex : Finset (Fin n) → Model K.τ
-  inK : ∀ t, K.Mem (vertex t)
-  le : ∀ {s t : Finset (Fin n)}, s ⊆ t →
-    Language.Embedding K.τ (vertex s).carrier (vertex t).carrier
-  le_strong : ∀ {s t : Finset (Fin n)} (h : s ⊆ t), K.Strong (le h)
-  le_refl : ∀ s, le (Finset.Subset.refl s) = Language.Embedding.refl K.τ (vertex s).carrier
-  le_trans : ∀ {s t u : Finset (Fin n)} (hst : s ⊆ t) (htu : t ⊆ u),
-    le (hst.trans htu) = (le htu).comp (le hst)
-  indep : (t : Finset (Fin n)) → Set (vertex t).carrier → Prop
-  inP : (t : Finset (Fin n)) → Set (vertex t).carrier
-  piece : ∀ s, s ∈ L → Set (vertex s).carrier
-  pieceRank : ∀ s, s ∈ L → Cardinal.{u}
-  piece_card : ∀ s (hs : s ∈ L), #(piece s hs) = pieceRank s hs
-  /-- `P(X_t)` is the closure of the pieces below `t`, computed inside the point set.
-  The bare `InClosure` also contains every non-point. -/
-  span : ∀ t, inP t = PointClosureOf (indep t)
-    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ piece s hs ∧ le hst z = y}
+/-- `K` is categorical in `κ` when it has a model of cardinality `κ` and any two
+models of that cardinality are isomorphic. -/
+class Categorical (K : AbstractElementaryClass.{u}) (κ : Cardinal.{u}) : Prop where
+  exists_model : ∃ M : Model K.τ, K.Mem M ∧ Model.card M = κ
+  unique_model : ∀ M N : Model K.τ, K.Mem M → K.Mem N →
+    Model.card M = κ → Model.card N = κ → Nonempty (M.carrier ≃[K.τ] N.carrier)
 
-/-- An arrow of geometric systems is a commuting family of strong embeddings carrying a
-witnessing partition of the domain into a witnessing partition of the codomain. Independence
-of finite sets is preserved and reflected along each vertex map, so relative-span calculations
-transport (Lemma 11.4). -/
-structure GeometricArrow (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset (Fin n))}
-    (X Y : GeometricSystem K n L) where
-  onVertex : ∀ t, Language.Embedding K.τ (X.vertex t).carrier (Y.vertex t).carrier
-  onVertex_strong : ∀ t, K.Strong (onVertex t)
-  comm : ∀ {s t : Finset (Fin n)} (h : s ⊆ t),
-    (onVertex t).comp (X.le h) = (Y.le h).comp (onVertex s)
-  extends_piece : ∀ s (hs : s ∈ L),
-    onVertex s '' X.piece s hs ⊆ Y.piece s hs
-  indep_image : ∀ t (S : Set (X.vertex t).carrier),
-    X.indep t S ↔ Y.indep t (onVertex t '' S)
+end
+end AEC
+end
+
+-- from AEC/Section1/UnboundedCategoricity.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- Categoricity in unboundedly many cardinals: above every cardinal there is a
+larger categoricity cardinal. -/
+class CategoricalUnbounded (K : AbstractElementaryClass.{u}) : Prop where
+  unbounded : ∀ κ : Cardinal.{u}, ∃ μ : Cardinal.{u}, κ ≤ μ ∧ Categorical K μ
 
 end
 end AEC
@@ -332,42 +248,6 @@ structure SupportTerm (lab : Type u) (arity : lab → ℕ) (I : Type u) [LinearO
   label : lab
   pos : Fin (arity label) → I
   increasing : StrictMono pos
-
-end
-end AEC
-end
-
--- from AEC/Section11/JointFreshness.lean
-section
-namespace AEC
-section
-universe u v
-open Cardinal
-
-/-- A coordinate in a designated vertex. -/
-structure Coordinate {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    (Y : GeometricSystem K n L) where
-  label : Finset (Fin n)
-  active : label ∈ L
-  val : (Y.vertex label).carrier
-
-/-- Transport an element along an equality of vertex labels. -/
-def castCarrier {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} {s t : Finset (Fin n)} (h : s = t)
-    (x : (Y.vertex s).carrier) : (Y.vertex t).carrier :=
-  (congrArg (fun u => (Y.vertex u).carrier) h) ▸ x
-
-/-- **Definition 11.8** for an index of any cardinality. A `List` is finite, while a bounded
-fresh list in the claims may have any size below the level. The entries lie in the
-complementary pieces of some extension of the pieces of `X`. -/
-def JointlyFreshIndexed {K : AbstractElementaryClass.{u}} {n : ℕ}
-    {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
-    (f : GeometricArrow K X Y) {ι : Type v} (label : ι → Finset (Fin n))
-    (active : ∀ i, label i ∈ L) (val : ∀ i, (Y.vertex (label i)).carrier) : Prop :=
-  ∃ extra : ∀ s (_hs : s ∈ L), Set (Y.vertex s).carrier,
-    (∀ s hs, Disjoint (f.onVertex s '' X.piece s hs) (extra s hs)) ∧
-    (∀ s hs, f.onVertex s '' X.piece s hs ∪ extra s hs = Y.piece s hs) ∧
-    ∀ i, val i ∈ extra (label i) (active i)
 
 end
 end AEC
@@ -959,34 +839,6 @@ end
 end AEC
 end
 
--- from AEC/Section6/MajorityValue.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ}
-    {p : TupleOver K S W hμ base}
-
-/-- **Definition 6.8.** A diagram is the majority value of an approximation sequence on `Z`
-when it disagrees with the sequence on at most `|Z| + ℵ₀` indices. Whenever the index is
-longer than that, the value is unique. -/
-def IsMajorityValue (A : ApproximationSequence p) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ base))
-    {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (repr : W.Object ν hν)
-    (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem hν repr)) : Prop :=
-  # {i : A.κIndex // ¬ W.DiagramEq (X := base) (Y := repr)
-      (seqJoint (A.family i) Z) xs} ≤ #ι + aleph0
-
-end
-end AEC
-end
-
 -- from AEC/Section6/FreeExtension.lean
 section
 namespace AEC
@@ -1011,355 +863,88 @@ def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : �
   idx := q.idx
   val := q.val
 
-/-- **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some
-approximation sequence for `p` has a majority value on every query from `B` of size at most
-`I.τ`.
-
-The majority answer is the Prop 4.9–reflected joint `eB ∘ qPres` (freeness with identical
-params on the majority clause). Same Galois type is Thm 6.6 amalgam via the Lem 6.4 / Prop 4.9
-placement root (`infra_610_place_z_as_free_lift`, chart-root tests). -/
-def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (e : p.idx ≃ q.idx) : Prop :=
-  SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) ∧
-  ∃ I : ApproximationSequence p,
-    ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hν B)),
-      #ι ≤ I.τ →
-      ∃ (Z0 : ι → Occurrence K S (W.asSystem hμ A))
-        (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem q.hν q.host)),
-        IsMajorityValue I Z0 q.hν q.host xs
-
 end
 end AEC
 end
 
--- from AEC/Section6/ProductType.lean
-section
-namespace AEC
-section
-universe u
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ}
-
-/-- The concatenation of a tuple `x` over `A` with a tuple `y` over the host of `x`. -/
-def TupleOver.join (x : TupleOver K S W hμ A) (y : TupleOver K S W x.hν x.host) :
-    TupleOver K S W hμ A where
-  ν := y.ν
-  hν := y.hν
-  host := y.host
-  incl := SystemArrow.comp x.incl y.incl
-  incl_arrow := W.comp x.incl y.incl x.incl_arrow y.incl_arrow
-  idx := x.idx ⊕ y.idx
-  val := fun i =>
-    match i with
-    | Sum.inl i => ⟨(x.val i).1, y.incl.onVertex (x.val i).1 (x.val i).2⟩
-    | Sum.inr j => y.val j
-
-/-- **Proposition 6.12.** `joint` is the product `p ⊗ q` when it is the joint type, over `A`, of a
-realization of `p` followed by a free lift of `q`. -/
-def IsProduct (p q joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) : Prop :=
-  ∃ (x : TupleOver K S W hμ A) (ex : p.idx ≃ x.idx),
-    SameGaloisType p x ex (Equiv.refl x.idx) ∧ x.ν = μ ∧
-    ∃ (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx),
-      IsFreeLift q y x.incl x.incl_arrow ey ∧ y.ν = μ ∧ joint.ν = μ ∧
-      SameGaloisType joint (x.join y)
-        (e.symm.trans (Equiv.sumCongr ex ey)) (Equiv.refl (x.idx ⊕ y.idx))
-
-/-- The joint type of a finite list of bounded types, by iterating `⊗`. -/
-def IsFiniteProduct : (n : ℕ) → (Fin n → TupleOver K S W hμ A) →
-    TupleOver K S W hμ A → Prop
-  | 0, _, joint => IsEmpty joint.idx
-  | n + 1, b, joint =>
-      ∃ left : TupleOver K S W hμ A,
-        IsFiniteProduct n (fun i => b i.castSucc) left ∧
-        ∃ e : left.idx ⊕ (b (Fin.last n)).idx ≃ joint.idx,
-          IsProduct left (b (Fin.last n)) joint e
-
-end
-end AEC
-end
-
--- from AEC/Section7/RelativeIsolation.lean
+-- from AEC/Section5/EligibleSubclass.lean
 section
 namespace AEC
 section
 universe u
 open Cardinal
+
+/-- A class of cardinals is closed under strictly increasing countable suprema. -/
+class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
+  sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
+
+/-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
+subclass `T` closed under suprema of strictly increasing countable sequences. -/
+def EligibleSubclass (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T
+
+end
+end AEC
+end
+
+-- from AEC/Section7/GeneralVocabulary.lean
+section
+universe u
+open Cardinal FirstOrder
+namespace AEC.General
+noncomputable section
 variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ}
 
-/-- Reindex a joint list along an identification of the tuple coordinates. -/
-def alignJoint {idx idx' ι : Type u} {X : SystemObject K S} (e : idx ≃ idx')
-    (xs : idx ⊕ ι → Occurrence K S X) : idx' ⊕ ι → Occurrence K S X
-  | Sum.inl i => xs (Sum.inl (e.symm i))
-  | Sum.inr j => xs (Sum.inr j)
+/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
+def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
+    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
+    (val : yIdx → Occurrence K S XY)
+    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
+  | Sum.inl i => val (e i)
+  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
 
-/-- The marginal of a concatenated tuple on the first summand. -/
-def TupleOver.marginal {uIdx cIdx : Type u} (q : TupleOver K S W hμ base)
-    (e : q.idx ≃ uIdx ⊕ cIdx) : TupleOver K S W hμ base where
-  ν := q.ν
-  hν := q.hν
-  host := q.host
-  incl := q.incl
-  incl_arrow := q.incl_arrow
-  idx := uIdx
-  val i := q.val (e.symm (Sum.inl i))
+/-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
+answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
+def infra_78_isMoveMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    {q : TupleOver K S W hν A}
+    (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
+  ∀ i : seq.κIndex,
+    W.DiagramEq (X := A) (Y := B)
+      (seqJoint (seq.family i) Z0)
+      (seqJoint
+        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
+        Z)
 
-/-- **Definition 7.1.** `q = tp(u, c/A)` is isolated relative to `u` when some bounded
-`Z ⊆ A` isolates it: any same-level `q'` with the same marginal on `u` and the same diagram
-over `Z` equals `q`. The set `Z` is an isolating fragment.
-
-Path A packaging: displayed types sit at one eligible level (`q'.ν = μ`), matching the
-convention of Section 6 (`p.ν = μ`) and the English “one eligible level” rule. -/
-def IsRelativelyIsolated (q : TupleOver K S W hμ base) {uIdx cIdx : Type u}
-    (e : q.idx ≃ uIdx ⊕ cIdx) : Prop :=
-  ∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ base)),
-    #ι < μ ∧
-    ∀ (q' : TupleOver K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
-      q'.ν = μ →
-      SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
-      W.DiagramEq (X := q.host) (Y := q'.host)
-        (alignJoint e (typeJoint (p := q) Z)) (alignJoint e' (typeJoint (p := q') Z)) →
-      SameGaloisType q q' e e'
-
-end
-end AEC
-end
-
--- from AEC/Section7/AllDominated.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-
-/-- View a list of occurrences in `Y` as a tuple over `X` along an arrow `X → Y`. -/
-def asTuple {X Y : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl) {idx : Type u}
-    (val : idx → Occurrence K S (W.asSystem hμ Y)) : TupleOver K S W hμ X where
-  ν := μ
-  hν := hμ
-  host := Y
-  incl := incl
-  incl_arrow := hincl
-  idx := idx
-  val := val
-
-/-- **Definition 7.4.** `Y` is all-dominated over `X + b` when, for every bounded tuple `c`
-from `Y`, `tp(b, c/X)` is isolated relative to `b`. -/
-def AllDominated {X Y : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl) (bIdx : Type u)
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y)) : Prop :=
-  ∀ (cIdx : Type u) (c : cIdx → Occurrence K S (W.asSystem hμ Y)),
-    #cIdx < μ →
-    IsRelativelyIsolated (uIdx := bIdx) (cIdx := cIdx)
-      (asTuple incl hincl (seqJoint b c)) (Equiv.refl (bIdx ⊕ cIdx))
+/-- **Mixed-level tied freeness**: `IsTiedFree` with the base `A` at level `ν` and `B` at level
+`μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
+`IsTiedFree`. -/
+def IsTiedFreeMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (q : TupleOver K S W hν A)
+    (qB : TupleOver K S W hμ B)
+    (eB : q.idx ≃ qB.idx) : Prop :=
+  ∀ (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
+    seq.τ + ℵ₀ < #(seq.κIndex) →
+    #ι ≤ seq.τ → #ι < ν →
+    infra_78_isMoveMixed f seq Z Z0 →
+    W.DiagramEq (X := q.host) (Y := qB.host)
+      (typeJoint (p := q) Z0)
+      (infra_612_anchored eB qB.incl qB.val Z)
 
 end
-end AEC
+end AEC.General
 end
 
--- from AEC/Section6/Results.lean
-section
-namespace AEC
-section
-universe u
-set_option linter.unusedVariables false
-open FirstOrder Cardinal
-
-/-- `T` is an unbounded subclass of the eligible levels. -/
-def Tail (S T : Set Cardinal.{u}) : Prop :=
-  T ⊆ S ∧ ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T
-
-theorem Tail.mem {S T : Set Cardinal.{u}} (h : Tail S T) {μ : Cardinal.{u}}
-    (hμ : μ ∈ T) : μ ∈ S := by
-  admit -- proved in repo: AEC/Section6/Results.lean
-
-end
-end AEC
-end
-
--- from AEC/Section11/ResultsSupport.lean
-section
-namespace AEC
-section
-universe u
-set_option linter.unusedVariables false
-open FirstOrder Cardinal
-
-/-- A scheme object read as a geometric system, vertex by vertex. -/
-structure SchemeFace {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
-    {n : ℕ} {L : Set (Finset (Fin n))} (G : GeometricSystem K n L) where
-  vertex : S.Vertex ≃ Finset (Fin n)
-  carrier : ∀ v, ((W.asSystem hμ X).obj v).carrier ≃ (G.vertex (vertex v)).carrier
-
-/-- The scheme occurrence of a geometric coordinate. -/
-def SchemeFace.toOccurrence {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ}
-    {n : ℕ} {L : Set (Finset (Fin n))} {G : GeometricSystem K n L}
-    (F : SchemeFace W hμ X G) (c : Coordinate G) :
-    Occurrence K S (W.asSystem hμ X) :=
-  ⟨F.vertex.symm c.label,
-    (F.carrier (F.vertex.symm c.label)).symm
-      (castCarrier (F.vertex.apply_symm_apply c.label).symm c.val)⟩
-
-/-- The scheme arrow and the geometric arrow are the same map of vertices. -/
-def SchemeFacesAgree {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {X : W.Object μ hμ} {Y : W.Object ν hν} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Gx Gy : GeometricSystem K n L} (f : GeometricArrow K Gx Gy)
-    (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
-    (Fx : SchemeFace W hμ X Gx) (Fy : SchemeFace W hν Y Gy) : Prop :=
-  ∀ v, ∃ h : Fx.vertex v = Fy.vertex v, ∀ x,
-    Fy.carrier v (sf.onVertex v x) =
-      castCarrier h (f.onVertex (Fx.vertex v) (Fx.carrier v x))
-
-end
-end AEC
-end
-
--- from AEC/Section11/Claim1111.lean
-section
-namespace AEC
-section
-universe u
-set_option linter.unusedVariables false
-open FirstOrder Cardinal
-variable (K : AbstractElementaryClass.{u})
-    (S : SystemShape.{u})
-    (W : WorkingScheme K S)
-    {n : ℕ}
-    {L : Set (Finset (Fin n))}
-
-/-- The free lift of a fresh singleton at an active label stays fresh. -/
-abbrev FreeLiftFresh (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
-  ∀ μ (hμ : μ ∈ T) (X V : W.Object μ (Tail.mem hT hμ))
-    (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ V))
-    (hf : W.permitted (X := X) (Y := V) f)
-    (p : TupleOver K S W (Tail.mem hT hμ) X)
-    (q : TupleOver K S W (Tail.mem hT hμ) V)
-    (e : p.idx ≃ q.idx) (ep : p.idx ≃ PUnit.{u+1})
-    (s : Finset (Fin n)) (hs : s ∈ L)
-    (GX GV GP GQ : GeometricSystem K n L)
-    (geoXV : GeometricArrow K GX GV) (geoXP : GeometricArrow K GX GP)
-    (geoVQ : GeometricArrow K GV GQ)
-    (FX : SchemeFace W (Tail.mem hT hμ) X GX)
-    (FV : SchemeFace W (Tail.mem hT hμ) V GV)
-    (FP : SchemeFace W p.hν p.host GP)
-    (FQ : SchemeFace W q.hν q.host GQ),
-    GX.level = μ → GV.level = μ → GP.level = p.ν → GQ.level = q.ν →
-    IsFreeLift p q f hf e →
-    SchemeFacesAgree geoXV f FX FV →
-    SchemeFacesAgree geoXP p.incl FX FP →
-    SchemeFacesAgree geoVQ q.incl FV FQ →
-    (∃ hvt : FP.vertex ((p.val (ep.symm PUnit.unit)).1) = s,
-      JointlyFreshIndexed geoXP (fun _ : PUnit.{u+1} => s) (fun _ => hs)
-        (fun _ => castCarrier hvt
-          (FP.carrier ((p.val (ep.symm PUnit.unit)).1)
-            ((p.val (ep.symm PUnit.unit)).2)))) →
-    ∃ hvt : FQ.vertex ((q.val (e (ep.symm PUnit.unit))).1) = s,
-      JointlyFreshIndexed geoVQ (fun _ : PUnit.{u+1} => s) (fun _ => hs)
-        (fun _ => castCarrier hvt
-          (FQ.carrier ((q.val (e (ep.symm PUnit.unit))).1)
-            ((q.val (e (ep.symm PUnit.unit))).2)))
-
-/-- A finite jointly fresh tuple is the product of its fresh singletons. -/
-abbrev FiniteFreshProduct (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
-  ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
-    (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-    (hsf : W.permitted (X := X) (Y := Y) sf)
-    (GX GY : GeometricSystem K n L) (geo : GeometricArrow K GX GY)
-    (FX : SchemeFace W (Tail.mem hT hμ) X GX)
-    (FY : SchemeFace W (Tail.mem hT hμ) Y GY)
-    (k : ℕ) (labs : Fin k → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-    (b : ∀ i, (GY.vertex (labs i)).carrier),
-    GX.level = μ → GY.level = μ →
-    SchemeFacesAgree geo sf FX FY →
-    JointlyFreshIndexed geo labs hlabs b →
-    ∃ p : Fin k → TupleOver K S W (Tail.mem hT hμ) X,
-      (∀ i, ∃ (e : (p i).idx ≃ PUnit.{u+1}) (GP : GeometricSystem K n L)
-          (FP : SchemeFace W (p i).hν (p i).host GP)
-          (geoP : GeometricArrow K GX GP),
-          GP.level = (p i).ν ∧
-          SchemeFacesAgree geoP (p i).incl FX FP ∧
-          ∃ hvt : FP.vertex ((p i).val (e.symm PUnit.unit)).1 = labs i,
-            JointlyFreshIndexed geoP (fun _ : PUnit.{u+1} => labs i) (fun _ => hlabs i)
-              (fun _ => castCarrier hvt
-                (FP.carrier ((p i).val (e.symm PUnit.unit)).1
-                  ((p i).val (e.symm PUnit.unit)).2))) ∧
-      ∃ joint : TupleOver K S W (Tail.mem hT hμ) X,
-        ∃ e : ULift.{u} (Fin k) ≃ joint.idx,
-          IsFiniteProduct k p joint ∧
-          SameGaloisType
-            (asTuple sf hsf (fun i : ULift.{u} (Fin k) =>
-              FY.toOccurrence (⟨labs i.down, hlabs i.down, b i.down⟩ : Coordinate GY)))
-            joint e (Equiv.refl joint.idx) ∧
-          ∀ i : Fin k, ∃ e' : (p i).idx ≃ PUnit.{u+1},
-            SameGaloisType (p i)
-              (asTuple sf hsf (fun _ : PUnit.{u+1} =>
-                FY.toOccurrence (⟨labs i, hlabs i, b i⟩ : Coordinate GY)))
-              e' (Equiv.refl _)
-
-/-- A bounded jointly fresh list has one type over the base and an all-dominated hull. -/
-abbrev BoundedFreshHull (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
-  ∀ μ (hμ : μ ∈ T) (X Y0 Y1 : W.Object μ (Tail.mem hT hμ)) {ι : Type u}
-    (sf0 : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y0))
-    (hf0 : W.permitted (X := X) (Y := Y0) sf0)
-    (sf1 : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y1))
-    (hf1 : W.permitted (X := X) (Y := Y1) sf1)
-    (GX GY0 GY1 : GeometricSystem K n L)
-    (g0 : GeometricArrow K GX GY0) (g1 : GeometricArrow K GX GY1)
-    (FX : SchemeFace W (Tail.mem hT hμ) X GX)
-    (FY0 : SchemeFace W (Tail.mem hT hμ) Y0 GY0)
-    (FY1 : SchemeFace W (Tail.mem hT hμ) Y1 GY1)
-    (labs : ι → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-    (b0 : ∀ i, (GY0.vertex (labs i)).carrier)
-    (b1 : ∀ i, (GY1.vertex (labs i)).carrier),
-    #ι < μ → GX.level = μ → GY0.level = μ → GY1.level = μ →
-    SchemeFacesAgree g0 sf0 FX FY0 →
-    SchemeFacesAgree g1 sf1 FX FY1 →
-    JointlyFreshIndexed g0 labs hlabs b0 →
-    JointlyFreshIndexed g1 labs hlabs b1 →
-    SameGaloisType
-      (asTuple sf0 hf0 (fun i =>
-        FY0.toOccurrence (⟨labs i, hlabs i, b0 i⟩ : Coordinate GY0)))
-      (asTuple sf1 hf1 (fun i =>
-        FY1.toOccurrence (⟨labs i, hlabs i, b1 i⟩ : Coordinate GY1)))
-      (Equiv.refl ι) (Equiv.refl ι) ∧
-    ∃ (Z : W.Object μ (Tail.mem hT hμ))
-      (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Z))
-      (hincl : W.permitted (X := X) (Y := Z) incl)
-      (c : ι → Occurrence K S (W.asSystem _ Z)),
-      AllDominated incl hincl ι c ∧
-      SameGaloisType
-        (asTuple sf0 hf0 (fun i =>
-          FY0.toOccurrence (⟨labs i, hlabs i, b0 i⟩ : Coordinate GY0)))
-        (asTuple incl hincl c) (Equiv.refl ι) (Equiv.refl ι)
-
-end
-end AEC
-end
-
--- from AEC/Section11/infra_11_11_dominated.lean
+-- from AEC/Section7/infra_79s_tied_congr.lean
 section
 namespace AEC
 section
@@ -1368,22 +953,31 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_11_11_dominated
--- original file: AEC/Section11/infra_11_11_dominated.lean, line 23
+-- TARGET HOLE: AEC.infra_79s_tied_congr
+-- original file: AEC/Section7/infra_79s_tied_congr.lean, line 23
 -- ======================================================================
 
 /-!
-- result: Claim 11.11 (Free lifts preserve freshness)
-- source: AEC/Section11/text.md:200
-- step: A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13.
-- excerpt: A bounded jointly fresh list is consequently product-independent in the sense of Theorem 7.13. That theorem gives its unique whole type and its witnessing free chains; its all-dominated-hull conclusion gives existence over the list.
+- result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
+- step: tied freeness of a lift depends only on the type it lifts
+- excerpt: aec.tex 3010 "Choose a much larger eligible λ > ν and lift the type to a level-λ base by a presentation arrow."
+- note: piece of `infra_79s_lift`: the lift is tied free over the type `p`, read as the restriction of the realization.
 -/
 
-theorem infra_11_11_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
-    {L : Set (Finset (Fin n))} (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
-    (hprod : FiniteFreshProduct K S W (n := n) (L := L) T hT) :
-    BoundedFreshHull K S W (n := n) (L := L) T hT := by
+/-- Tied freeness over `A` is a property of the type over `A`: a lift tied free over `q` is tied free over its own restriction to `A`. -/
+theorem infra_79s_tied_congr {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧
+      ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
+      ∀ {A : W.Object ν hν} {B : W.Object l hl}
+        (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
+        (hf : W.permitted (X := A) (Y := B) f)
+        (q : TupleOver K S W hν A) (qB : TupleOver K S W hl B) (e : q.idx ≃ qB.idx),
+        qB.ν = l → #q.idx < ν →
+        SameGaloisType q (qB.restrict f hf) e (Equiv.refl _) →
+        General.IsTiedFreeMixed f q qB e →
+        General.IsTiedFreeMixed f (qB.restrict f hf) qB (Equiv.refl _) := by
   sorry
 
 end
