@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:13:11Z\
-**`sorry` tokens in `AEC/`:** 54 · 44 open · 51 blocked · 0 idk · 1453 done + 129 provisional · 1677 nodes.
+**Updated:** 2026-12-08T20:14:02Z\
+**`sorry` tokens in `AEC/`:** 54 · 43 open · 52 blocked · 0 idk · 1453 done + 129 provisional · 1677 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_lift_proj_mixed` | open | done |
+| `infra_713s_witness` | open | blocked |
 
 ## Open now
 
@@ -46,7 +46,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
-| `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
 | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
@@ -631,7 +630,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products |  |
 | done | `infra_713s_lift_proj_mixed` | infra | Thm 7.13 (scheme): finite projections of a tied free lift are products, mixed levels |  |
 | blocked | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `infra_713s_witness`, `infra_713s_witness_unique` |
-| open | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist |  |
+| blocked | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `general_theorem_7_9_scheme` |
 | open | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |
 | done | `infra_72_marginal_galois` | infra | Lem 7.2 marginal Galois type along the move |  |
 | done | `infra_72_mixed_differing_test` | infra | Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B) |  |

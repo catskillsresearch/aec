@@ -3844,3 +3844,8 @@ single-model proof. No hypothesis added.
   product on a level copy at the base level µ (`infra_713s_finite_to_level`) and base-changes it to µ'
   (`infra_713s_finite_base_change_mixed`); helper `infra_713s_tiedFree_base_sameGalois_mixed`.
   `infra_713s_cont_whole` now waits only on `infra_713s_lift_det` → `infra_713s_unique` (Lemma 7.12 witnesses).
+- `infra_713s_witness` (Lemma 7.12(1), any scheme): board edges added following the citation, no code change.
+  aec.tex 3054 "At stage i, finite domination makes the actual b_i free over M_i from A ... Theorem 7.9 supplies an
+  all-dominated realization over M_i + b_i. Primeness embeds it into a compatible actual ambient over this tuple" —
+  edges `general_theorem_7_9_scheme` → witness and `lemma_7_11` (finite domination) → witness. The any-scheme
+  Theorem 7.9 (`infra_79s_*`) is open, so the witness is blocked on it.
