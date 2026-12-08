@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:10:52Z\
-**`sorry` tokens in `AEC/`:** 58 · 47 open · 53 blocked · 0 idk · 1448 done + 129 provisional · 1677 nodes.
+**Updated:** 2026-12-08T20:11:13Z\
+**`sorry` tokens in `AEC/`:** 57 · 46 open · 53 blocked · 0 idk · 1449 done + 129 provisional · 1677 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_75s_type_amalgam` | open | done |
+| `infra_75s_target_push` | open | done |
 
 ## Open now
 
@@ -52,7 +52,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
 | `infra_75s_base_congr` | infra | Prop 7.5(3) (scheme): tied freeness depends on the base tuple only through bounded diagrams | `AEC/Section7/infra_75s_base_congr.lean` |  |
 | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
-| `infra_75s_target_push` | infra | Prop 7.5(3) (scheme): tied freeness pushed along the host of the free lift | `AEC/Section7/infra_75s_target_push.lean` |  |
 | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `AEC/Section7/infra_78s_engine.lean` |  |
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
 | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `AEC/Section7/infra_78s_stage.lean` |  |
@@ -693,10 +692,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_75s_embed_section` | infra | Prop 7.5(1) (scheme): level-μ section of a larger target through which X → N factors |  |
 | done | `infra_75s_es_lists` | infra | Prop 7.5 proof (scheme): exhausting lists and union-to-arrow |  |
 | done | `infra_75s_es_step` | infra | Prop 7.5 proof (scheme): recursion step |  |
-| blocked | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `infra_75s_base_congr`, `infra_75s_target_push` |
+| blocked | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `infra_75s_base_congr` |
 | open | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection |  |
 | done | `infra_75s_pf_tests` | infra | Prop 7.5 (3) (scheme): testing theorem for tied freeness |  |
-| open | `infra_75s_target_push` | infra | Prop 7.5(3) (scheme): tied freeness pushed along the host of the free lift |  |
+| done | `infra_75s_target_push` | infra | Prop 7.5(3) (scheme): tied freeness pushed along the host of the free lift |  |
 | done | `infra_75s_type_amalgam` | infra | Prop 7.5(3) (scheme): type-identifying amalgamation at one level |  |
 | done | `infra_76_arbitrary_fragment` | infra | Infra 7.6 arbitrary W descent |  |
 | done | `infra_78_anchor_answers` | infra | Prop 7.8: same approximation answers on restriction (two base arrows agreeing on the anchors) |  |

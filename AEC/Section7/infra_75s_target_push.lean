@@ -33,7 +33,22 @@ theorem infra_75s_target_push {K : AbstractElementaryClass.{u}} {S : SystemShape
     General.IsTiedFreeMixed f p (⟨μ, hμ, T, SystemArrow.comp qB.incl g,
         W.comp qB.incl g qB.incl_arrow hg, p.idx,
         fun k => g.mapOcc (qB.val (eB k))⟩ : TupleOver K S W hμ B) (Equiv.refl _) := by
-  sorry
+  intro seq ι Z Z0 hlong hι hιμ hmv
+  have T0 := hT seq Z Z0 hlong hι hιμ hmv
+  have hα : #(p.idx ⊕ ι) < μ := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hpμ hιμ
+  have hp := W.diagram_preserved qB.host T g hg
+    (General.infra_612_anchored eB qB.incl qB.val Z) (by rw [hqBν]; exact hα) hα
+  have hpush : (fun t => (⟨(General.infra_612_anchored eB qB.incl qB.val Z t).1,
+      g.onVertex _ (General.infra_612_anchored eB qB.incl qB.val Z t).2⟩ :
+        Occurrence K S (W.asSystem hμ T))) =
+      General.infra_612_anchored (Equiv.refl _) (SystemArrow.comp qB.incl g)
+        (fun k => g.mapOcc (qB.val (eB k))) Z := by
+    funext t
+    cases t <;> rfl
+  rw [hpush] at hp
+  exact W.diagram_trans _ _ _ _ _ _ T0 hp
 
 end
 end AEC
