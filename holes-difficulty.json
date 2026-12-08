@@ -7834,5 +7834,53 @@
   "score": 20,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_713s_unique": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Lemma 7.12 witnessing chains and witnessed uniqueness for an arbitrary scheme.",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_713s_lift": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Proposition 6.12 for the finite projections of a tied free lift, then witnessed uniqueness at B.",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_713s_continuity": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Definition 7.7 from finite data, local character and transitivity, plus clause (1).",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "general_theorem_7_13_scheme": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly from the 7.13 stubs and general_theorem_7_9_scheme.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }

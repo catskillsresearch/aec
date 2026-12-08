@@ -2322,3 +2322,12 @@ closed levels, which the paper never has. Changes:
    B's level (`known_product` provides it). `same_type` now calls `infra_10_7_st_testing_level`
    directly, and the large-host stub `infra_10_7_st_testing` is deleted (obsolete). The converse
    nodes (`from_*`) stay for extensions of any size.
+
+### `infra_10_6_pB_testing` DONE (Dec 8)
+
+aec.tex 4070 "The bounded testing theorem gives equality over B": with both realizations at B's
+level, `infra_10_7_st_testing_level` (Theorem 4.11(2)) amalgamates the host vertices over B in a
+model N' of size µ identifying the two points. N' with the copy carried through is a pointed model
+(Δ kept by `Delta_strong`), so by `IsPointedScheme` it is copy-isomorphic to an object X at µ; the
+two maps into X preserve the indicated copy, hence are arrows of the pointed scheme ("Arrows
+preserve the indicated copy pointwise", 4066). That is `SameGaloisType`.

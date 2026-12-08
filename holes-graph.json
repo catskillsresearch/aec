@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T12:19:11Z",
+ "updated": "2026-12-08T12:22:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 1263,
+ "sorryCount": 65,
+ "doneCount": 1265,
  "counts": {
-  "open": 61,
+  "open": 63,
   "blocked": 13,
   "provisional": 152,
-  "done": 1263,
+  "done": 1265,
   "idk": 0
  },
  "goalCounts": {
   "open": 1,
-  "blocked": 2,
+  "blocked": 3,
   "provisional": 37,
   "done": 152,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
-  "blocked": 11,
+  "open": 62,
+  "blocked": 10,
   "provisional": 115,
-  "done": 1111,
+  "done": 1113,
   "idk": 0
  },
  "legend": {
@@ -48,14 +48,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 7,
-   "T4": 44,
+   "T4": 45,
    "T5": 8
   },
   "blocked": {
    "T1": 0,
-   "T2": 4,
+   "T2": 5,
    "T3": 1,
-   "T4": 4,
+   "T4": 5,
    "T5": 1
   },
   "idk": {
@@ -4038,6 +4038,56 @@
    "column": 1
   },
   {
+   "id": "general_theorem_7_13_scheme",
+   "label": "Theorem 7.13, arbitrary working scheme",
+   "section": 7,
+   "file": "AEC/Section7/GeneralTheorem713Scheme.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "aec.tex 3270, all clauses for any working scheme (aec.tex 2802). Assembled from infra_713s_unique/lift/continuity; clause (3) from general_theorem_7_9_scheme (bounded marginal satisfying Def 7.7, and its Prop 7.5 embedding into the list's host).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Theorem 7.13, arbitrary working scheme",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "general_theorem_7_9_scheme",
+    "infra_713s_continuity",
+    "infra_713s_lift",
+    "infra_713s_unique"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_theorem_7_9_scheme",
+    "infra_713s_continuity",
+    "infra_713s_lift",
+    "infra_713s_unique"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly from the 7.13 stubs and general_theorem_7_9_scheme.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
    "id": "general_theorem_7_9",
    "label": "Thm 7.9 (Path A only)",
    "section": 8,
@@ -6705,8 +6755,7 @@
    "holes": [],
    "blockers": [
     "infra_10_6_pB_exist",
-    "infra_10_6_pB_lift",
-    "infra_10_6_pB_testing"
+    "infra_10_6_pB_lift"
    ],
    "declKind": "theorem",
    "deps": [
@@ -6848,7 +6897,7 @@
    "label": "10.6 uniqueness: bounded testing gives equality over B",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_pB_testing.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4070 'Their diagrams on Z are consequently equal. The bounded testing theorem gives equality over B.' Tests of size g(ℵ₀)+LS(K) < λ₀; same nature as infra_10_7_st_testing.",
    "path": "main",
@@ -6856,15 +6905,16 @@
    "paperGoal": false,
    "paper": "10.6 uniqueness: bounded testing gives equality over B",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_7_st_testing_level"
+   ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9539,7 +9589,7 @@
    "label": "Claim 11.11 dominated hull",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_dominated.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "On a tail where finite fresh tuples are products, a bounded jointly fresh list has one type and an all-dominated hull.",
    "path": "main",
@@ -9550,9 +9600,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_theorem_7_13_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_theorem_7_13_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -9572,7 +9626,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_11_11_free_lift",
@@ -13343,7 +13397,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_14_2_remaining",
@@ -19794,6 +19848,126 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_713s_continuity",
+   "label": "Theorem 7.13 (2), arbitrary scheme",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_continuity.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3077: 'For continuity, take the actual coupled chain in Definition 7.7 … By the first assertion they determine its whole type at the union.' General-scheme version of infra_713_continuity_same_level / _up.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 7.13 (2), arbitrary scheme",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Definition 7.7 from finite data, local character and transitivity, plus clause (1).",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_713s_lift",
+   "label": "Theorem 7.13 (1b), arbitrary scheme",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_lift.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3075: 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12 … Applying witnessed uniqueness at the receiving base proves the first assertion.' General-scheme version of infra_713_lift.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 7.13 (1b), arbitrary scheme",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Proposition 6.12 for the finite projections of a tied free lift, then witnessed uniqueness at B.",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_713s_unique",
+   "label": "Theorem 7.13 (1a), arbitrary scheme",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_unique.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3075: 'Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types.' General-scheme version of infra_713_unique.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 7.13 (1a), arbitrary scheme",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Lemma 7.12 witnessing chains and witnessed uniqueness for an arbitrary scheme.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_72_ext_align_mixed",
@@ -43200,7 +43374,7 @@
    "label": "Thm 10.5 augmentation (Steinitz)",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
    "path": "main",
@@ -43211,9 +43385,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_pm_indep_insert"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_pm_indep_insert"
@@ -43225,7 +43397,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_pm_closure",
@@ -43244,8 +43416,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_pm_augment",
-    "infra_pm_indep_insert"
+    "infra_pm_augment"
    ],
    "declKind": "theorem",
    "deps": [
@@ -43259,7 +43430,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_pm_closure_map",
@@ -43287,7 +43458,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_pm_cube_assemble",
@@ -43323,7 +43494,7 @@
    "label": "Thm 10.5 exchange for one new point",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4026 Thm 10.5(1): over a finite independent F, insert x F is independent iff x is not in cl(F).",
    "path": "main",
@@ -43340,7 +43511,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43351,7 +43521,7 @@
    "label": "Def 10.3 independence along strong maps",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4012: Strong embeddings over M0 preserve and reflect both membership in P and finite independence.",
    "path": "main",
@@ -43362,9 +43532,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_pm_indep_insert"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_pm_indep_insert"
@@ -43376,7 +43544,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_pm_skew",
@@ -56753,6 +56921,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_st_testing_level",
+   "to": "infra_10_6_pB_testing",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_unique",
+   "to": "general_theorem_7_13_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_lift",
+   "to": "general_theorem_7_13_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_continuity",
+   "to": "general_theorem_7_13_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_9_scheme",
+   "to": "general_theorem_7_13_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_13_scheme",
+   "to": "infra_11_11_dominated",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -56894,7 +57092,6 @@
   "infra_10_5_omit_union",
   "infra_10_6_pB_exist",
   "infra_10_6_pB_lift",
-  "infra_10_6_pB_testing",
   "infra_10_6_scheme",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
@@ -56902,7 +57099,6 @@
   "infra_11_10_separating",
   "infra_11_10_tree",
   "infra_11_10_zero_ktype",
-  "infra_11_11_dominated",
   "infra_11_11_free_lift",
   "infra_11_11_product_pos",
   "infra_11_12_bounded",
@@ -56941,7 +57137,7 @@
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above",
-  "infra_pm_indep_insert"
+  "infra_pm_augment"
  ],
- "columnCount": 5
+ "columnCount": 6
 }
