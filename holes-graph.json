@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:21:55Z",
+ "updated": "2026-12-08T15:21:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
- "doneCount": 1350,
+ "sorryCount": 69,
+ "doneCount": 1351,
  "counts": {
   "open": 60,
-  "blocked": 37,
+  "blocked": 36,
   "provisional": 135,
-  "done": 1350,
+  "done": 1351,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 60,
-  "blocked": 30,
+  "blocked": 29,
   "provisional": 98,
-  "done": 1198,
+  "done": 1199,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_1_move",
+   "id": "infra_61s_profile_embed",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_10_1_move_query",
+   "id": "infra_61s_same_profile_diag",
    "from": "blocked",
    "to": "open"
   }
@@ -18776,7 +18776,7 @@
   {
    "id": "infra_61s_profile_embed",
    "label": "Lemma 6.1 (scheme): one profile = order embedding fixing P",
-   "status": "open",
+   "status": "done",
    "file": "AEC/Section6/infra_61s_profile_embed.lean",
    "section": 6,
    "path": "off",
@@ -18792,7 +18792,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18802,7 +18801,7 @@
   {
    "id": "infra_61s_same_profile_diag",
    "label": "Lemma 6.1 (scheme): one profile = one diagram",
-   "status": "blocked",
+   "status": "open",
    "file": "AEC/Section6/infra_61s_same_profile_diag.lean",
    "section": 6,
    "path": "off",
@@ -18817,9 +18816,7 @@
    "deps": [
     "infra_61s_profile_embed"
    ],
-   "blockers": [
-    "infra_61s_profile_embed"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
