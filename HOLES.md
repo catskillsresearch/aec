@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:56:51Z\
-**`sorry` tokens in `AEC/`:** 64 · 52 open · 48 blocked · 0 idk · 1440 done + 123 provisional · 1663 nodes.
+**Updated:** 2026-12-08T18:59:25Z\
+**`sorry` tokens in `AEC/`:** 63 · 51 open · 48 blocked · 0 idk · 1441 done + 123 provisional · 1663 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_67s_amalgam_at_mu` | blocked | done |
-| `infra_67s_realize_larger` | blocked | done |
-| `infra_67s_strip_embed` | open | done |
-| `infra_79s_id_testing` | blocked | done |
-| `infra_79s_identify` | blocked | done |
-| `infra_79s_lift_free` | blocked | done |
-| `infra_79s_m76_free_lift` | blocked | done |
+| `infra_612s_symm` | open | done |
 
 ## Open now
 
@@ -55,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_612s_base_change` | infra | Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels | `AEC/Section6/infra_612s_base_change.lean` |  |
 | `infra_612s_perm` | infra | Prop 6.12 (scheme): permutation invariance of finite products | `AEC/Section6/infra_612s_perm.lean` |  |
 | `infra_612s_proj` | infra | Prop 6.12 (scheme): finite products commute with coordinate projections | `AEC/Section6/infra_612s_proj.lean` |  |
-| `infra_612s_symm` | infra | Prop 6.12 (scheme): symmetry (actual µ-types) | `AEC/Section6/infra_612s_symm.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
 | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections | `AEC/Section7/infra_713s_lift_det.lean` |  |
@@ -173,7 +166,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
-| provisional | `general_proposition_6_12_scheme` | Prop 6.12 (products of bounded types), arbitrary working scheme | `AEC/Section6/general_proposition_6_12_scheme.lean` | `infra_612s_assoc`, `infra_612s_base_change`, `infra_612s_perm`, `infra_612s_proj`, `infra_612s_symm` |
+| provisional | `general_proposition_6_12_scheme` | Prop 6.12 (products of bounded types), arbitrary working scheme | `AEC/Section6/general_proposition_6_12_scheme.lean` | `infra_612s_assoc`, `infra_612s_base_change`, `infra_612s_perm`, `infra_612s_proj` |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section6/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
@@ -403,7 +396,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
 | done | `fid_67_general_package` | fid | Sections 6.15–7.13 package (Path A scope) |  |
 | done | `general_lemma_6_1_scheme` | goal | Lemma 6.1 for a working scheme (with specified maps) |  |
-| provisional | `general_proposition_6_12_scheme` | goal | Prop 6.12 (products of bounded types), arbitrary working scheme | `infra_612s_assoc`, `infra_612s_base_change`, `infra_612s_perm`, `infra_612s_proj`, `infra_612s_symm` |
+| provisional | `general_proposition_6_12_scheme` | goal | Prop 6.12 (products of bounded types), arbitrary working scheme | `infra_612s_assoc`, `infra_612s_base_change`, `infra_612s_perm`, `infra_612s_proj` |
 | done | `general_theorem_6_10_scheme` | goal | Thm 6.10 (scheme): stationary free extension, mixed levels |  |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
@@ -486,7 +479,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612s_indep` | infra | Prop 6.12 (scheme): independence of choices (actual µ-types) |  |
 | open | `infra_612s_perm` | infra | Prop 6.12 (scheme): permutation invariance of finite products |  |
 | open | `infra_612s_proj` | infra | Prop 6.12 (scheme): finite products commute with coordinate projections |  |
-| open | `infra_612s_symm` | infra | Prop 6.12 (scheme): symmetry (actual µ-types) |  |
+| done | `infra_612s_symm` | infra | Prop 6.12 (scheme): symmetry (actual µ-types) |  |
 | done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
 | done | `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size |  |
 | done | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage |  |
