@@ -6123,6 +6123,36 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "general_lemma_6_1_scheme": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_61s_profile_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_61s_profile_embed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_61s_same_profile_diag": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_strong_part": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-08T15:09:44Z",
@@ -7314,6 +7344,11 @@
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
-  "tpB_coherent_colors_formula2_demand": "theorem"
+  "tpB_coherent_colors_formula2_demand": "theorem",
+  "general_lemma_6_1_scheme": "theorem",
+  "infra_61s_profile_card": "theorem",
+  "infra_61s_profile_embed": "theorem",
+  "infra_61s_same_profile_diag": "theorem",
+  "infra_11_10_strong_part": "theorem"
  }
 }

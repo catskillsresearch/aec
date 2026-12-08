@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T15:15:43Z",
+ "updated": "2026-12-08T15:16:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 64,
- "doneCount": 1351,
+ "doneCount": 1347,
  "counts": {
-  "open": 54,
-  "blocked": 33,
+  "open": 55,
+  "blocked": 36,
   "provisional": 134,
-  "done": 1351,
+  "done": 1347,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 6,
+  "blocked": 7,
   "provisional": 36,
-  "done": 154,
+  "done": 153,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
-  "blocked": 27,
+  "open": 55,
+  "blocked": 29,
   "provisional": 98,
-  "done": 1197,
+  "done": 1194,
   "idk": 0
  },
  "legend": {
@@ -42,20 +42,46 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "general_lemma_6_1_scheme",
+   "from": "done",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_10_orbit_bound",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_61s_profile_card",
+   "from": "done",
+   "to": "open"
+  },
+  {
+   "id": "infra_61s_profile_embed",
+   "from": "done",
+   "to": "open"
+  },
+  {
+   "id": "infra_61s_same_profile_diag",
+   "from": "done",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 4,
-   "T4": 24,
+   "T4": 23,
    "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 4,
-   "T4": 16,
+   "T4": 17,
    "T5": 2
   },
   "idk": {
@@ -3235,7 +3261,7 @@
   {
    "id": "general_lemma_6_1_scheme",
    "label": "Lemma 6.1 for a working scheme (with specified maps)",
-   "status": "done",
+   "status": "blocked",
    "file": "AEC/Section6/general_lemma_6_1_scheme.lean",
    "section": 6,
    "path": "off",
@@ -3251,13 +3277,18 @@
     "infra_61s_profile_card",
     "infra_61s_same_profile_diag"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_61s_profile_card",
+    "infra_61s_same_profile_diag"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "declKind": "theorem"
+   "declKind": "theorem",
+   "column": 11
   },
   {
    "id": "general_lemma_6_4",
@@ -9762,9 +9793,9 @@
    "label": "Claim 11.10 orbit bound",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_orbit_bound.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Lemma 6.1 in the working scheme G_L (restated Dec 8): over at most χ reserved parameters, the images of f in U have at most χ D-diagrams, χ > labels + σ (aec.tex 4502).",
+   "detail": "TRANSITIVE-BLOCKED on general_lemma_6_1_scheme. Lemma 6.1 in the working scheme G_L (restated Dec 8): over at most χ reserved parameters, the images of f in U have at most χ D-diagrams, χ > labels + σ (aec.tex 4502).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9773,7 +9804,9 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_lemma_6_1_scheme"
+   ],
    "declKind": "theorem",
    "deps": [
     "general_lemma_6_1_scheme"
@@ -18451,7 +18484,7 @@
   {
    "id": "infra_61s_profile_card",
    "label": "Lemma 6.1 (scheme): at most χ profiles",
-   "status": "done",
+   "status": "open",
    "file": "AEC/Section6/infra_61s_profile_card.lean",
    "section": 6,
    "path": "off",
@@ -18467,15 +18500,17 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "declKind": "theorem"
+   "declKind": "theorem",
+   "column": 10
   },
   {
    "id": "infra_61s_profile_embed",
    "label": "Lemma 6.1 (scheme): one profile = order embedding fixing P",
-   "status": "done",
+   "status": "open",
    "file": "AEC/Section6/infra_61s_profile_embed.lean",
    "section": 6,
    "path": "off",
@@ -18491,15 +18526,17 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "declKind": "theorem"
+   "declKind": "theorem",
+   "column": 9
   },
   {
    "id": "infra_61s_same_profile_diag",
    "label": "Lemma 6.1 (scheme): one profile = one diagram",
-   "status": "done",
+   "status": "blocked",
    "file": "AEC/Section6/infra_61s_same_profile_diag.lean",
    "section": 6,
    "path": "off",
@@ -18514,13 +18551,17 @@
    "deps": [
     "infra_61s_profile_embed"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_61s_profile_embed"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "declKind": "theorem"
+   "declKind": "theorem",
+   "column": 10
   },
   {
    "id": "infra_69_anchor_bound",

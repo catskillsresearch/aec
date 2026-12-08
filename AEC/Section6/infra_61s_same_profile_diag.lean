@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section6.GeneralParameterOrbits
+public import AEC.Section6.infra_61s_profile_embed
 
 /-!
 - result: Lemma 6.1 (parameter orbits for a scheme), general working scheme
