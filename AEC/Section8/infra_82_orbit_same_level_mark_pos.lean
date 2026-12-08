@@ -22,7 +22,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_mark_pos {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ θ : Cardinal.{u},
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
@@ -40,7 +40,7 @@ theorem infra_82_orbit_same_level_mark_pos {K : AbstractElementaryClass.{u}}
   have hsame : hν = hμ := proof_irrel hν hμ
   subst hsame
   rcases f with ⟨onX, onY, onX_arrow, onY_arrow, comm, markMap, preserves_mark⟩
-  exact infra_82_mark_push_tied P incl hincl inclN hinclN onX onX_arrow onY onY_arrow
+  exact infra_82_mark_push_tied P hTA incl hincl inclN hinclN onX onX_arrow onY onY_arrow
     comm b bN markMap realEq realizes realEqN realizesN preserves_mark
 
 end

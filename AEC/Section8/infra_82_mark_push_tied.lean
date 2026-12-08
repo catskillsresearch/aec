@@ -3,6 +3,7 @@ module
 public import AEC.Section7.AllDominated
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section8.StationaryPrescription
+public import AEC.Section8.infra_82_mark_tied_general
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
@@ -29,9 +30,16 @@ realizes p_X"), and `p_B` is the free extension of `p_A` along the arrow ("for e
 ... p_X′ is the free extension of p_X", `P.along`). The earlier stub quantified over arbitrary
 tuples `b` of `HA` with no realization hypothesis, which the English step does not cover; the only
 caller (`infra_82_orbit_same_level_mark_pos`) has both realizations, so they are now hypotheses.
-The second mark is `bN` read through the mark matching `σ` ("taking the mark to the mark"). -/
+The second mark is `bN` read through the mark matching `σ` ("taking the mark to the mark").
+
+Interpretation (Dec 8, not a repair): the prescription is a Definition 8.1 prescription in the
+tied reading `TiedAlongGeneral` (aec.tex 3303 "for every arrow X → X', including an arrow between
+eligible levels, p_{X'} is the free extension of p_X"), as in `infra_82_mark_reflect_general` and
+the single-model `infra_82_mark_tied_along_single`; the structure field `P.along` is the untied
+`IsFreeLift`, which does not give tied freeness. Proof: `infra_82_mark_tied_general` at `ν = μ`. -/
 theorem infra_82_mark_push_tied {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (P : StationaryPrescription K S W) {μ : Cardinal.{u}}
+    {W : WorkingScheme K S} (P : StationaryPrescription K S W) (hTA : P.TiedAlongGeneral)
+    {μ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible}
     {A B HA HB : W.Object μ hμ}
     (inclA : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ HA))
@@ -51,8 +59,9 @@ theorem infra_82_mark_push_tied {K : AbstractElementaryClass.{u}} {S : SystemSha
     (_hB : SameGaloisType (asTuple inclB hinclB bN) (P.assign hμ B) eB (Equiv.refl _))
     (_hcarry : ∀ i, fY.mapOcc (b i) = bN (σ i)) :
     General.IsTiedFreeMixed fX (asTuple inclA hinclA b)
-      (asTuple inclB hinclB (fun k => bN (σ k))) (Equiv.refl idx) := by
-  sorry
+      (asTuple inclB hinclB (fun k => bN (σ k))) (Equiv.refl idx) :=
+  infra_82_mark_tied_general P hTA le_rfl inclA hinclA inclB hinclB fX _hfX fY _hfY _hcomm b bN σ
+    eA _hA eB _hB _hcarry
 
 end
 end AEC

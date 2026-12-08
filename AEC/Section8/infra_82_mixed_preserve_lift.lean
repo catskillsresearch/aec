@@ -26,7 +26,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ θ : Cardinal.{u},
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
@@ -48,7 +48,7 @@ theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
                 (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
               (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) := by
   obtain ⟨θ, hrest⟩ :=
-    infra_82_mixed_preserve_lift_rest W P hpack harr hiso R hR
+    infra_82_mixed_preserve_lift_rest W P hpack harr hiso hTA R hR
   refine ⟨θ, ?_⟩
   intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt ι t₁ t₂ hι σ α hασ hαt
   by_cases hιE : IsEmpty ι

@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T17:36:02Z",
+ "updated": "2026-12-08T17:38:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
+ "sorryCount": 70,
  "doneCount": 1402,
  "counts": {
-  "open": 56,
-  "blocked": 57,
+  "open": 55,
+  "blocked": 59,
   "provisional": 125,
   "done": 1402,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
-  "blocked": 50,
+  "open": 55,
+  "blocked": 52,
   "provisional": 92,
   "done": 1244,
   "idk": 0
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_610s_tied_at",
+   "id": "infra_82_mark_push_tied",
    "from": "open",
    "to": "blocked"
   },
   {
-   "id": "infra_610s_ta_place",
+   "id": "infra_82_mixed_mark_pos",
    "from": "open",
    "to": "blocked"
   }
@@ -59,14 +59,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 19,
+   "T4": 17,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 6,
-   "T4": 16,
+   "T4": 18,
    "T5": 3
   },
   "idk": {
@@ -18786,7 +18786,7 @@
    "file": "AEC/Section6/infra_610s_ta_place.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_610s_ta_answer, infra_610s_ta_chart, infra_610s_ta_good, infra_610s_ta_move. eventual.pdf p.45 'In a well-ordered chart of B prescribe the majority answers on every query of size at most τ. For each single query these are realized by some v_i ∈ A ⊆ B, since fewer than κ indices are exceptional. Thus they have local placements. Lemma 6.4 gives a placement realizing all of them in an order enlargement of B.'",
+   "detail": "eventual.pdf p.45 'In a well-ordered chart of B prescribe the majority answers on every query of size at most τ. For each single query these are realized by some v_i ∈ A ⊆ B, since fewer than κ indices are exceptional. Thus they have local placements. Lemma 6.4 gives a placement realizing all of them in an order enlargement of B.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -18825,7 +18825,7 @@
    "file": "AEC/Section6/infra_610s_tied_at.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_610s_ta_place. aec.tex 2710 'it is computed by transporting sufficiently long approximations in A ... in a mixed-level use the costs must remain below the level of A'; 2701 Lemma 6.9 sequences. General infra_78_tied_at_mixed.",
+   "detail": "aec.tex 2710 'it is computed by transporting sufficiently long approximations in A ... in a mixed-level use the costs must remain below the level of A'; 2701 Lemma 6.9 sequences. General infra_78_tied_at_mixed.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30222,9 +30222,9 @@
    "label": "Lem 8.2 carried tuple is tied free",
    "section": 8,
    "file": "AEC/Section8/infra_82_mark_push_tied.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "An arrow that carries a tuple, with the inclusions commuting, sends the tuple to a tied-free extension.",
+   "detail": "TRANSITIVE-BLOCKED on infra_82_mark_tied_general. An arrow that carries a tuple, with the inclusions commuting, sends the tuple to a tied-free extension.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30233,9 +30233,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mark_tied_general"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_mark_tied_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -30361,6 +30365,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_82_mark_tied_general",
+   "label": "Lem 8.2 the carried mark is tied free (any levels)",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mark_tied_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3327 'The prescribed type of the mark in the second base is the free extension of its type in the first base'; 3329 'Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2'; Definition 8.1 (3303) 'for every arrow X → X′, including an arrow between eligible levels, p_X′ is the free extension of p_X'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 the carried mark is tied free (any levels)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 12
   },
   {
    "id": "infra_82_mark_transport_cross_single",
@@ -30539,9 +30571,9 @@
    "label": "Lem 8.2 nonempty mixed mark",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_mark_pos.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A nonempty mark is tied-free along a mixed-level marked arrow.",
+   "detail": "TRANSITIVE-BLOCKED on infra_82_mark_tied_general. A nonempty mark is tied-free along a mixed-level marked arrow.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30550,9 +30582,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mark_tied_general"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_mark_tied_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -62554,6 +62590,16 @@
   {
    "from": "lemma_6_4",
    "to": "infra_610s_ta_place",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_tied_general",
+   "to": "infra_82_mark_push_tied",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_tied_general",
+   "to": "infra_82_mixed_mark_pos",
    "kind": "hard"
   },
   {

@@ -4,6 +4,7 @@ public import AEC.Section8.Lemma82PointedGeneralSupport
 public import AEC.Section8.ComparisonSingle
 public import AEC.Section7.RelativeIsolation
 public import AEC.Section7.MixedLevel
+public import AEC.Section8.TiedAlongGeneral
 
 @[expose] public section
 
@@ -155,21 +156,6 @@ theorem infra_82_sgt_trans_amalg_general {K : AbstractElementaryClass.{u}} {S : 
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32) :
     SameGaloisType t1 t3 e12 e32 :=
   General.isolation_trans hpack hap hν1 hν2 hν3 h12 h32
-
-/-- **Definition 8.1, tied free extension along arrows (general `W`).** "for every arrow X → X',
-including an arrow between eligible levels, p_{X'} is the free extension of p_X, after identifying
-the base by that arrow", in the tied reading of `StationaryPrescription.TiedAlong` (cycle 97/98
-audit), now with the general mixed tied freeness `General.IsTiedFreeMixed`. -/
-def StationaryPrescription.TiedAlongGeneral {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (P : StationaryPrescription K S W) : Prop :=
-  ∀ {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
-    (X : W.Object ν hν) (Y : W.Object μ hμ)
-    (f : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ Y))
-    (hf : W.permitted (X := X) (Y := Y) f),
-    SameGaloisType (P.assign hν X) ((P.assign hμ Y).restrict f hf)
-      ((P.arity hν X).trans (P.arity hμ Y).symm) (Equiv.refl _) ∧
-    General.IsTiedFreeMixed f (P.assign hν X) (P.assign hμ Y)
-      ((P.arity hν X).trans (P.arity hμ Y).symm)
 
 /-- Marks reflect from a larger level (general `W`; mark marginal of mixed reflection).
 Lemma 8.2 (aec.tex 3313, 3323): "After a further closure refinement, …  comparisons of bounded

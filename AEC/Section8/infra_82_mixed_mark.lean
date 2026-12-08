@@ -21,7 +21,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_mixed_mark {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ θ : Cardinal.{u},
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
@@ -31,7 +31,7 @@ theorem infra_82_mixed_mark {K : AbstractElementaryClass.{u}}
           (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
           (Equiv.refl M.bIdx) := by
   obtain ⟨θ, hpos⟩ :=
-    infra_82_mixed_mark_pos W P hpack harr hiso R hR
+    infra_82_mixed_mark_pos W P hpack harr hiso hTA R hR
   refine ⟨θ, ?_⟩
   intro M N f hMR _hθ hNR hlt
   by_cases hE : IsEmpty M.bIdx

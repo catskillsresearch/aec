@@ -30,7 +30,7 @@ open FirstOrder Cardinal
 theorem infra_82_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -79,10 +79,10 @@ theorem infra_82_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   obtain ⟨T2, hE2, hIso⟩ :=
     infra_82_iso_extend_eligible W P hpack harr hiso hord hElig T1 h01
   have h02 : EligibleSubclass W.eligible T2 := EligibleSubclass.trans hE2 h01
-  obtain ⟨T3, hE3, hOrb⟩ := infra_82_orbit_same_level_general W P hpack harr hiso T2 h02
+  obtain ⟨T3, hE3, hOrb⟩ := infra_82_orbit_same_level_general W P hpack harr hiso hTA T2 h02
   have h03 : EligibleSubclass W.eligible T3 := EligibleSubclass.trans hE3 h02
   obtain ⟨T4, hE4, hPres⟩ :=
-    infra_82_mixed_preserve_general W P hpack harr hiso hord hElig T3 h03
+    infra_82_mixed_preserve_general W P hpack harr hiso hTA hord hElig T3 h03
   have h04 : EligibleSubclass W.eligible T4 := EligibleSubclass.trans hE4 h03
   obtain ⟨T5, hE5, hRefl⟩ := infra_82_mixed_reflect_general W P hpack harr hiso T4 h04
   have hE : EligibleSubclass W.eligible T5 := EligibleSubclass.trans hE5 h04

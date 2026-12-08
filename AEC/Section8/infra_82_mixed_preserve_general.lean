@@ -21,7 +21,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
@@ -35,7 +35,7 @@ theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
           (PairOrbitEq M₁ M₂ σ t₁ t₂ →
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i))) :=
-  infra_82_mixed_preserve_above W P hpack harr hiso hord hElig R hR
+  infra_82_mixed_preserve_above W P hpack harr hiso hTA hord hElig R hR
 
 end
 end AEC

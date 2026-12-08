@@ -3422,3 +3422,27 @@ changes. Lemma 8.2 itself is unchanged.
 - Lists in `Req2`, `Dich`, `Isolated` have length ≤ λ (= μ), as in the paper (not ≤ θ as in the
   single-model `infra_78_candS θ`).
 - `infra_610s_tied_at` (Theorem 6.10 for any scheme, the majority placement) pre-decomposed along eventual.pdf p. 45 ("Use τ = c(σ) and κ = τ⁺. In a well-ordered chart of B prescribe the majority answers on every query of size at most τ. For each single query these are realized by some v_i ∈ A ⊆ B, since fewer than κ indices are exceptional. Thus they have local placements. Lemma 6.4 gives a placement realizing all of them in an order enlargement of B") and assembled: the size is the power-closed bound τ = 2^(lam + ℵ₀ + b + σ) below ν ("For a larger desired bounded query size τ′, repeat with a power closed bound at least c(σ, τ′)"), with a Lemma 6.9 sequence at exactly that size; stub `infra_610s_ta_place` (Lemma 6.4 = `General.general_64_wellOrdered` at χ = τ) with stubs `infra_610s_ta_move` ("saturation moves it into A over the entire sequence"), `infra_610s_ta_good` ("fewer than κ indices are exceptional"), `infra_610s_ta_answer` ("this definition is independent of the chosen Z0"), `infra_610s_ta_chart` ("In a well-ordered chart of B"). Theorem 6.6 uniqueness is not needed by this node's statement (it is `infra_610s_unique`). Not an interpretation, not a repair.
+
+### Lemma 8.2: Definition 8.1 tied freeness threaded; `infra_82_mark_tied_general` (Dec 8) — interpretation, NOT a repair
+- Paper, Definition 8.1 (aec.tex 3303): "The assignment commutes with isomorphisms, and, for every
+  arrow X → X′, including an arrow between eligible levels, p_X′ is the free extension of p_X, after
+  identifying the base by that arrow." Lemma 8.2 proof (3327): "The prescribed type of the mark in
+  the second base is the free extension of its type in the first base"; (3329) "Their joint types
+  with the marks lift freely by the mixed-level form of Lemma 7.2."
+- The field `StationaryPrescription.along` is the untied `IsFreeLift` (its majority clause does not
+  mention the extension), so it cannot give `General.IsTiedFreeMixed`, which `infra_82_mark_push_tied`
+  and `infra_82_mixed_mark_pos` conclude. "Free extension" in the paper is Theorem 6.10's (tied)
+  free extension (same ruling as Lemma 10.1 and the cycle 97/98 audit of `TiedAlong`).
+- Decision: `StationaryPrescription.TiedAlongGeneral` (moved unchanged from ReflectGeneral.lean to
+  the new AEC/Section8/TiedAlongGeneral.lean) is a hypothesis of `lemma_8_2` and of the 8.2 chain
+  (`infra_82_assemble`, `infra_82_remaining`, `infra_82_orbit_same_level_{general,above,mark,mark_pos}`,
+  `infra_82_mixed_preserve_{general,above,lift,lift_rest}`, `infra_82_mixed_mark{,_pos}`,
+  `infra_82_mark_push_tied`). It is exactly Definition 8.1's clause (positional extension + tied
+  freeness, every permitted arrow, same or mixed level), as the single-model `TiedAlong`.
+  `lemma_8_2` has no Lean callers outside Section 8 docstrings.
+- Alternative considered: make the tied clause a field of `StationaryPrescription` (definition
+  fix). Not done now because the one construction (`zeroPrescription`, Section 9) would need a
+  tied-freeness lift through the zero scheme; recorded for the Section 9 pass.
+- New node `infra_82_mark_tied_general` (levels ν ≤ μ): realizations of `p_A`, `p_B` by the marks,
+  a commuting pair carrying the mark to the mark ⇒ the carried mark is tied free over `A`.
+  `mark_push_tied` is the case ν = μ; `mixed_mark_pos` the case `M.μ < N.μ` with θ = 0.

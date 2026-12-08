@@ -44,7 +44,7 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
-    (_hiso : P.CommutesWithIso) (_hord : IsOrdinaryScheme W)
+    (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (_hord : IsOrdinaryScheme W)
     (_hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
       -- marked pairs exist over every object
@@ -90,7 +90,7 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           ∀ σ : M₁.bIdx ≃ M₂.bIdx,
           (PairOrbitEq M₁ M₂ σ t₁ t₂ ↔
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap)) (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)))) :=
-  infra_82_assemble W P _hpack _harr _hiso _hord _hElig
+  infra_82_assemble W P _hpack _harr _hiso hTA _hord _hElig
 /-- English (Lemma 8.3): assemble the marked-pair template conclusion from the
 English proof-step tips. Calls each leaf; remaining hole is packaging into
 `Lemma83Conclusion`. Path A `infra_83_lemma_8_3_full_single` is a board predecessor. -/
