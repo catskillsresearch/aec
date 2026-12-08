@@ -30,24 +30,28 @@ private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : Minimal
   simpa [hcomp0, hb0, D.singleton] using hright
 
 theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
+    (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
+    (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
+    (C : PointedCopies D W) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        K.Mem B.M → K.Mem N → K.Strong g → lam ≤ Model.card B.M →
+        C.IsLargeObject lam B → K.Mem B.M → K.Mem N → K.Strong g →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
             IsProductOverBase D B N g xs := by
-  obtain ⟨lam, hlam, hfree⟩ := infra_10_7_free K D hD hls0
+  obtain ⟨lam, hlam, hfree⟩ := infra_10_7_free K D hD hls0 W hW hlev hne C
   refine ⟨lam, hlam, ?_⟩
-  intro B N g hB hN hg hcard xs hpts hindep
+  intro B N g hBW hB hN hg xs hpts hindep
   refine ⟨fun x hx => realizes_of_point D hD N (g.comp B.copy) hN (hpts x hx), ?_⟩
   intro i
   by_cases hxs : xs = []
   · subst hxs
     exact Fin.elim0 i
-  · exact hfree B N g hB hN hg hcard xs hxs hpts hindep i
+  · exact hfree B N g hBW hB hN hg xs hxs hpts hindep i
 
 end
 end AEC

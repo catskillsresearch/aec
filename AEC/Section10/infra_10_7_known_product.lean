@@ -26,9 +26,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
+    (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
+    (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
+    (C : PointedCopies D W) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
-      ∀ (B : PointedModel K D), K.Mem B.M → lam ≤ Model.card B.M → ∀ n : ℕ,
+      ∀ (B : PointedModel K D), C.IsLargeObject lam B → K.Mem B.M → ∀ n : ℕ,
         ∃ (N₀ : Model K.τ) (g₀ : Language.Embedding K.τ B.M.carrier N₀.carrier)
           (ys : List N₀.carrier),
           K.Mem N₀ ∧ K.Strong g₀ ∧ ys.length = n ∧

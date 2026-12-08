@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:45:38Z",
+ "updated": "2026-12-08T04:51:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 55,
  "doneCount": 1250,
@@ -44039,7 +44039,7 @@
    "file": "AEC/Section10/Results.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_10_7 := infra_10_7_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. Old Lean compared independence over M0 with productCopies over M0 (not the English change of base) and was false ([a,a], AEC.Audit.proposition_10_7_false; setsMinimal violates ProductAxioms.nodup). Honest form: threshold lam > lam0; B pointed, g : B -> N strong, xs points of N; (forall finite independent F in P(B), F.map g ++ xs independent) iff IsProductOverBase (successive realizations of p0 outside strong submodels containing B and earlier entries, in strong extensions). Blocked on theorem_10_5, Thm 7.13, Prop 6.12.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_10_7 := infra_10_7_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. Old Lean compared independence over M0 with productCopies over M0 (not the English change of base) and was false ([a,a], AEC.Audit.proposition_10_7_false; setsMinimal violates ProductAxioms.nodup). Honest form: threshold lam > lam0; B pointed, g : B -> N strong, xs points of N; (forall finite independent F in P(B), F.map g ++ xs independent) iff IsProductOverBase (successive realizations of p0 outside strong submodels containing B and earlier entries, in strong extensions). Blocked on theorem_10_5, Thm 7.13, Prop 6.12. RESTATED (Dec 7): B is an object of the pointed scheme W of Prop 10.6 at an eligible level mu >= lam > lam0 with its copy of M0 from C : PointedCopies D W (PointedCopies.IsLargeObject; aec.tex 4074 'a pointed model at a sufficiently closed level much larger than λ0'). W, C come from proposition_10_6 in infra_10_7_assemble.",
    "restated": true,
    "path": "main",
    "kind": "goal",

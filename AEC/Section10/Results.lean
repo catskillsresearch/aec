@@ -317,10 +317,12 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   infra_10_6_assemble K D hD
 theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+    ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
+      (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        K.Mem B.M → K.Mem N → K.Strong g → lam ≤ Model.card B.M →
+        C.IsLargeObject lam B → K.Mem B.M → K.Mem N → K.Strong g →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
@@ -330,7 +332,8 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_7_key_estimate
   have := infra_10_7_coherence
   have := infra_10_7_closure
-  exact infra_10_7_remaining K D hD hls0
+  obtain ⟨W, hW, hlev, hne, -, -, -, -, C, -⟩ := proposition_10_6 K D hD
+  exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hls0 W hW hlev hne C⟩
 /-- **Proposition 10.7** (Change of base for the geometry). Let `B` be a pointed model at a
 sufficiently closed level much larger than `λ₀`. A finite list of points in an extension of `B`
 is independent over the closed set `P(B)` iff its type over `B` is the product of the
@@ -341,13 +344,19 @@ former abstract form was false: `AEC.Audit.proposition_10_7_false`, `[a, a]`); t
 compared independence over `M₀` inside `B` with `productCopies` over `M₀` (not the English
 claim). Now: `xs` lives in a strong extension `g : B → N`; "independent over `P(B)`" means
 `F.map g ++ xs` is independent for every finite independent `F ⊆ P(B)`; the product over `B` is
-`IsProductOverBase`. -/
+`IsProductOverBase`. `B` is "a pointed model at a sufficiently closed level much larger than λ₀"
+(aec.tex 4074): an object of the pointed scheme `W` of Proposition 10.6 at an eligible level
+`μ ≥ lam` with `lam > λ₀`, with its indicated copy of `M₀` from `C : PointedCopies D W`
+(`PointedCopies.IsLargeObject`). The former form took an arbitrary pointed model of size `≥ lam`,
+outside the scheme whose saturation and bounded testing the converse uses. -/
 theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+    ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
+      (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        K.Mem B.M → K.Mem N → K.Strong g → lam ≤ Model.card B.M →
+        C.IsLargeObject lam B → K.Mem B.M → K.Mem N → K.Strong g →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔

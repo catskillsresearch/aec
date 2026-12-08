@@ -1972,3 +1972,13 @@ product-independent list of finite tuples has total length **strictly below**
 with `Cl.P.scheme`. The product, continuity and realization arguments for
 arbitrary working schemes remain unproved; they are not part of the completed
 scoped package.
+
+### Proposition 10.7 base (Dec 7)
+
+`proposition_10_7` and the forward chain (`infra_10_7_remaining`, `to_product`, `free`,
+`free_later`, `free_later_long`, `known_product`, `same_type`) take `B` as an object of the pointed
+scheme of Proposition 10.6 (`PointedCopies.IsLargeObject C lam B`: an object at an eligible level
+`μ ≥ lam`, with its copy from `C`), per aec.tex 4074 "Let B be a pointed model at a sufficiently
+closed level much larger than λ₀". `W` and `C` come from `proposition_10_6` in
+`infra_10_7_assemble` only. The converse nodes (`from_product`, `from_pos`, `from_long`) dropped
+an unused `hfwd` hypothesis and stay general.

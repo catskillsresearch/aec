@@ -22,11 +22,15 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_7_free_later_long (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
+    (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
+    (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
+    (C : PointedCopies D W) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        K.Mem B.M → K.Mem N → K.Strong g → lam ≤ Model.card B.M →
+        C.IsLargeObject lam B → K.Mem B.M → K.Mem N → K.Strong g →
         ∀ xs : List N.carrier, 2 ≤ xs.length → (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
@@ -38,14 +42,14 @@ theorem infra_10_7_free_later_long (K : AbstractElementaryClass.{u}) [Categorica
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  obtain ⟨l1, hl1, hkp⟩ := infra_10_7_known_product K D hD hls0
-  obtain ⟨l2, hl2, hst⟩ := infra_10_7_same_type K D hD hls0
+  obtain ⟨l1, hl1, hkp⟩ := infra_10_7_known_product K D hD hls0 W hW hlev hne C
+  obtain ⟨l2, hl2, hst⟩ := infra_10_7_same_type K D hD hls0 W hW hlev hne C
   refine ⟨max l1 l2, lt_max_of_lt_left hl1, ?_⟩
-  intro B N g hB hN hg hcard xs hlen hpts hindep i hi
+  intro B N g hBW hB hN hg xs hlen hpts hindep i hi
   obtain ⟨N₀, g₀, ys, hN₀, hg₀, hlen', hreal, hwit⟩ :=
-    hkp B hB ((le_max_left _ _).trans hcard) xs.length
+    hkp B (hBW.mono (le_max_left _ _)) hB xs.length
   obtain ⟨N', h, h₀, hN', hh, hh₀, hcomm, hmap⟩ :=
-    hst B N g hB hN hg ((le_max_right _ _).trans hcard) xs hpts hindep N₀ g₀ ys hN₀ hg₀ hlen'
+    hst B N g (hBW.mono (le_max_right _ _)) hB hN hg xs hpts hindep N₀ g₀ ys hN₀ hg₀ hlen'
       hreal hwit
   have key : ∀ j : Fin xs.length, h (xs.get j) = h₀ (ys.get (Fin.cast hlen'.symm j)) := by
     intro j

@@ -22,14 +22,7 @@ open FirstOrder Cardinal
 
 theorem infra_10_7_from_pos (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {lam : Cardinal.{u}} (hlam : D.lam0 < lam)
-    (hls0 : ls K ≤ D.lam0)
-    (hfwd : ∀ (B : PointedModel K D) (N : Model K.τ)
-        (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        K.Mem B.M → K.Mem N → K.Strong g → lam ≤ Model.card B.M →
-        ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
-          (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
-              FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
-            IsProductOverBase D B N g xs) :
+    (hls0 : ls K ≤ D.lam0) :
     ∀ (B : PointedModel K D) (N : Model K.τ)
       (g : Language.Embedding K.τ B.M.carrier N.carrier),
       K.Mem B.M → K.Mem N → K.Strong g → lam ≤ Model.card B.M →
@@ -41,7 +34,7 @@ theorem infra_10_7_from_pos (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   by_cases hlen : xs.length = 1
   · exact infra_10_7_from_one K D hD hls0 B N g hB hN hg
       ((le_of_lt hlam).trans hBcard) xs hlen hpts hprod F hF
-  · exact infra_10_7_from_long K D hD hlam hls0 hfwd B N g hB hN hg hBcard xs hne hlen
+  · exact infra_10_7_from_long K D hD hlam hls0 B N g hB hN hg hBcard xs hne hlen
       hpts hprod F hF
 
 end
