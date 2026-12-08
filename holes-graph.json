@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:19:54Z",
+ "updated": "2026-12-08T15:21:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 72,
- "doneCount": 1348,
+ "sorryCount": 71,
+ "doneCount": 1349,
  "counts": {
-  "open": 61,
+  "open": 60,
   "blocked": 38,
   "provisional": 135,
-  "done": 1348,
+  "done": 1349,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 61,
+  "open": 60,
   "blocked": 31,
   "provisional": 98,
-  "done": 1196,
+  "done": 1197,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_1_diag_eq_transfer",
+   "id": "infra_11_5_maps",
    "from": "open",
    "to": "done"
   }
@@ -12016,15 +12016,15 @@
    "label": "Lemma 11.5: last axis on maps",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_maps.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4480 \"This produces the desired isomorphism of the two-layer systems by Lemma 11.5.\"",
+   "detail": "aec.tex 4480 \"This produces the desired isomorphism of the two-layer systems by Lemma 11.5.\" PROVED (Dec 8): glued vertex map by cases on the last axis; comm across layers from the layer-commuting hypothesis.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 11.5: last axis on maps",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -12033,7 +12033,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46618,7 +46617,6 @@
     "infra_11_5_coherence",
     "infra_11_5_comp",
     "infra_11_5_glue",
-    "infra_11_5_maps",
     "infra_11_5_restrict",
     "infra_11_5_split",
     "infra_11_5_union"

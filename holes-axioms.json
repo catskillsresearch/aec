@@ -1227,7 +1227,6 @@
   ],
   "infra_11_5_maps": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6209,7 +6208,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:19:54Z",
+ "generated": "2026-12-08T15:21:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
