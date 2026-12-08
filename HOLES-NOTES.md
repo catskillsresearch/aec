@@ -3064,3 +3064,11 @@ Carries out the plan of the fidelity check above (618b9e7).
   that order (proved glue).
 - Board: paper citations added: `general_proposition_7_5_scheme_embed → infra_11_12_finite_hull`;
   `general_theorem_7_13_scheme`, `proposition_6_13`, `proposition_6_12 → infra_11_12_fb_product`.
+
+### `infra_11_12_fb_dominated` is Proposition 7.5(3) for `G_L` (Dec 8) — finding, no statement change
+- aec.tex 4534 "Domination of U over X + d now makes tp(a_n/U) free from X" is exactly Prop 7.5(3), 2888 "In an actual
+  coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free from X" (Y = U all-dominated over
+  X + d, b = d, x = a_n). The repo proves 7.5(3) only for single-model schemes (`general_75_product_free`,
+  `proposition_7_5_product_free`, `oneVertexShape`, `W = C.P.scheme`). An any-scheme Prop 7.5(3) (proof 2888: symmetry,
+  type-identifying amalgamation, Lemma 7.2, testing theorem) is not on the board; it belongs to the Section 7 general
+  port. Once it exists, `infra_11_12_fb_dominated` is an instance of it at the levels of `G_L`.

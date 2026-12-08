@@ -8,6 +8,10 @@ public import AEC.Section11.Claim1112
 - step: "Domination of U over X + d now makes tp(a_n/U) free from X."
 - From the product of `a_k` and `d` over `X` and `U` all-dominated over `X + d` (Definition 7.4):
   the realized type of `a_k` over `U` is the tied free lift of its type over `X`.
+- This is Proposition 7.5(3) (aec.tex 2888 "In an actual coupling, if a bounded tuple x has product with
+  b over X, then tp(x/Y) is free from X") for the scheme `G_L`, with `Y = U`, `b = d`, `x = a_k`. The
+  repo has 7.5(3) only for single-model schemes (`general_75_product_free`, `oneVertexShape`); the
+  any-scheme form is a Section 7 general port.
 -/
 
 @[expose] public section
