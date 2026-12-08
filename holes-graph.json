@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:17:45Z",
+ "updated": "2026-12-08T15:19:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 74,
- "doneCount": 1346,
+ "sorryCount": 73,
+ "doneCount": 1347,
  "counts": {
-  "open": 63,
+  "open": 62,
   "blocked": 38,
   "provisional": 135,
-  "done": 1346,
+  "done": 1347,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
+  "open": 62,
   "blocked": 31,
   "provisional": 98,
-  "done": 1194,
+  "done": 1195,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_1_moved_realization",
+   "id": "infra_61s_profile_card",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_1_move_query",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -3263,7 +3258,6 @@
     "infra_61s_same_profile_diag"
    ],
    "blockers": [
-    "infra_61s_profile_card",
     "infra_61s_same_profile_diag"
    ],
    "axioms": [
@@ -5006,7 +5000,7 @@
    "file": "AEC/Section10/infra_10_1_move_query.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_1_move. aec.tex 3988 'over enough of the chosen approximations for p': one move over the concatenated sequence is a sequence-move (General.infra_78_isMoveMixed).",
+   "detail": "aec.tex 3988 'over enough of the chosen approximations for p': one move over the concatenated sequence is a sequence-move (General.infra_78_isMoveMixed).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5038,7 +5032,7 @@
    "file": "AEC/Section10/infra_10_1_moved_realization.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_1_diag_eq_transfer, infra_10_1_move_query. Theorem 6.10 moves a realization of the free lift from B into A. Restated Dec 8 (interpretation): tied free lift General.IsTiedFreeMixed with a long approximation sequence (Thm 6.10, aec.tex 2710); levels ν ≤ μ.",
+   "detail": "Theorem 6.10 moves a realization of the free lift from B into A. Restated Dec 8 (interpretation): tied free lift General.IsTiedFreeMixed with a long approximation sequence (Thm 6.10, aec.tex 2710); levels ν ≤ μ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -18758,7 +18752,7 @@
   {
    "id": "infra_61s_profile_card",
    "label": "Lemma 6.1 (scheme): at most χ profiles",
-   "status": "open",
+   "status": "done",
    "file": "AEC/Section6/infra_61s_profile_card.lean",
    "section": 6,
    "path": "off",
@@ -18774,7 +18768,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
