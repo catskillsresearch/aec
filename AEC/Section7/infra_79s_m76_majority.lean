@@ -44,7 +44,36 @@ theorem infra_79s_m76_majority {K : AbstractElementaryClass.{u}} {S : SystemShap
         W.DiagramEq (X := qA.host) (Y := qB.host)
           (typeJoint (p := qA) (Sq.family k))
           (General.infra_612_anchored e qB.incl qB.val Y) := by
-  sorry
+  classical
+  let Q : TupleOver K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
+    W.structural_iso B B (SystemArrow.refl _) (W.isStructIso_refl B), β, Y⟩
+  let FAM : seq.κIndex × qA.idx → Occurrence K S (W.asSystem hν A) :=
+    fun x => seq.family x.1 x.2
+  obtain ⟨Y0, hmove0⟩ := infra_610s_ta_move hW f hf hνl seq Y hβν
+  have hans := hT seq Y Y0 hlong hβτ hβν hmove0
+  let E : Set Sq.κIndex := {k | ¬ W.DiagramEq (X := (Q.restrict f hf).host) (Y := A)
+    (typeJoint (p := Q.restrict f hf) FAM) (seqJoint (Sq.family k) FAM)}
+  refine ⟨E, Sq.few_exceptions FAM hS, fun k hk => ?_⟩
+  have hk : W.DiagramEq (X := (Q.restrict f hf).host) (Y := A)
+      (typeJoint (p := Q.restrict f hf) FAM) (seqJoint (Sq.family k) FAM) := not_not.mp hk
+  have hmove1 : General.infra_78_isMoveMixed f seq Y (Sq.family k) := by
+    intro i
+    let ρ : qA.idx ⊕ β → β ⊕ (seq.κIndex × qA.idx) := Sum.elim (fun a => Sum.inr (i, a)) Sum.inl
+    have hρ : Function.Injective ρ := by
+      rintro (a | a) (c | c) h <;> simp_all [ρ]
+    have h := W.diagram_symm _ _ _ _
+      (WorkingScheme.diagramEq_precomp (W := W) _ _ _ _ ρ hρ hk)
+    have hx : (fun j => seqJoint (Sq.family k) FAM (ρ j)) = seqJoint (seq.family i) (Sq.family k) := by
+      funext t; rcases t with t | t <;> rfl
+    have hy : (fun j => typeJoint (p := Q.restrict f hf) FAM (ρ j)) =
+        seqJoint (fun j => (⟨(seq.family i j).1, f.onVertex (seq.family i j).1
+          (seq.family i j).2⟩ : Occurrence K S (W.asSystem hl B))) Y := by
+      funext t; rcases t with t | t <;> rfl
+    rw [hx, hy] at h
+    exact h
+  have hβκ : #β + ℵ₀ < #seq.κIndex := (add_le_add hβτ le_rfl).trans_lt hlong
+  have hagree := infra_72_moves_agree_scheme f seq Y Y0 (Sq.family k) hmove0 hmove1 hβτ hβκ
+  exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hagree) hans
 
 end
 end AEC

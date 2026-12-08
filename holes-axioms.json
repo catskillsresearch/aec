@@ -3760,13 +3760,11 @@
   ],
   "infra_79s_m76_majority": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_79s_m76_marginal": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6698,7 +6696,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:21:13Z",
+ "generated": "2026-12-08T20:25:32Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
