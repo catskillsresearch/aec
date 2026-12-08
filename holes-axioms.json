@@ -761,6 +761,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_7_st_uniq_amalg": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_uniq_fresh": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_uniq_section": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_to_product": [
    "propext",
    "sorryAx",
@@ -5613,7 +5631,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T11:43:17Z",
+ "generated": "2026-12-08T11:49:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -5758,6 +5776,9 @@
   "infra_10_7_st_tail": "theorem",
   "infra_10_7_st_testing": "theorem",
   "infra_10_7_st_uniq": "theorem",
+  "infra_10_7_st_uniq_amalg": "theorem",
+  "infra_10_7_st_uniq_fresh": "theorem",
+  "infra_10_7_st_uniq_section": "theorem",
   "infra_10_7_to_product": "theorem",
   "infra_10_8_assemble": "theorem",
   "infra_10_8_bounds": "theorem",

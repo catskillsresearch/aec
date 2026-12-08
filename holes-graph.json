@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T11:43:17Z",
+ "updated": "2026-12-08T11:49:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
+ "sorryCount": 59,
  "doneCount": 1254,
  "counts": {
-  "open": 56,
-  "blocked": 4,
+  "open": 58,
+  "blocked": 5,
   "provisional": 152,
   "done": 1254,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
-  "blocked": 4,
+  "open": 58,
+  "blocked": 5,
   "provisional": 115,
   "done": 1102,
   "idk": 0
@@ -47,7 +47,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 7,
+   "T3": 9,
    "T4": 42,
    "T5": 7
   },
@@ -55,7 +55,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 1,
-   "T4": 1,
+   "T4": 2,
    "T5": 1
   },
   "idk": {
@@ -6576,7 +6576,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6961,7 +6961,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -7218,7 +7218,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 a known product of copies of p^B",
    "sectionTitle": "Section 10",
@@ -7368,7 +7368,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -7456,7 +7456,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -7496,7 +7496,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: θ copies of x inside B by saturation",
    "sectionTitle": "Section 10",
@@ -7575,7 +7575,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -7642,7 +7642,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: bounded testing over B",
    "sectionTitle": "Section 10",
@@ -7673,9 +7673,57 @@
    "label": "10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀)",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_uniq.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "aec.tex 4084: 'In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).' (uniqueness of products, Prop 6.12) Dec 8: assembled from st_uniq_section (λ₀-sections of both hosts containing C ⊆ B with M₀, Z), amalgamation over C at λ₀, st_uniq_fresh (a product w over the amalgam) and st_uniq_amalg (u ~ w over A, v ~ w over A'); joint diagrams below λ₀ chained by StableDiagram.of_strong/trans.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 2,
+   "paperGoal": false,
+   "paper": "10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [
+    "infra_10_7_st_uniq_amalg",
+    "infra_10_7_st_uniq_fresh",
+    "infra_10_7_st_uniq_section"
+   ],
+   "blockers": [
+    "infra_10_7_st_uniq_amalg",
+    "infra_10_7_st_uniq_fresh",
+    "infra_10_7_st_uniq_section"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Uniqueness of products over M₀ (Prop 6.12): joint diagram with Z determined by p₀ and tp(Z/M₀).",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard theorem"
+   }
+  },
+  {
+   "id": "infra_10_7_st_uniq_amalg",
+   "label": "10.7 converse: products over one λ₀-model amalgamate",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_uniq_amalg.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 4084: 'In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).' (uniqueness of products, Prop 6.12)",
+   "detail": "aec.tex 3988 (Prop 10.2) 'over every M₀ ≤_K A ∈ K of size λ₀, there is exactly one nonalgebraic extension of p₀'; induction on the list with a fresh realization and amalgamation at λ₀.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
@@ -7684,7 +7732,7 @@
    "idk": false,
    "column": 1,
    "paperGoal": false,
-   "paper": "10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀)",
+   "paper": "10.7 converse: products over one λ₀-model amalgamate",
    "sectionTitle": "Section 10",
    "verified": false,
    "axioms": [
@@ -7702,10 +7750,90 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Uniqueness of products over M₀ (Prop 6.12): joint diagram with Z determined by p₀ and tp(Z/M₀).",
-    "score": 70,
+    "reason": "Induction on the list: fresh realization over the merged λ₀-section, two applications of Prop 10.2 uniqueness, amalgamation at λ₀.",
+    "score": 60,
     "tier": "T4",
     "tierName": "hard theorem"
+   }
+  },
+  {
+   "id": "infra_10_7_st_uniq_fresh",
+   "label": "10.7 converse: a fresh product of n copies of p₀ over a λ₀-model",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_uniq_fresh.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4076 'A product can be witnessed by successive free realizations in models containing all preceding entries' (MinimalData.exists_ext n times).",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: a fresh product of n copies of p₀ over a λ₀-model",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "n successive applications of MinimalData.exists_ext.",
+    "score": 35,
+    "tier": "T3",
+    "tierName": "routine construction"
+   }
+  },
+  {
+   "id": "infra_10_7_st_uniq_section",
+   "label": "10.7 converse: a product is a product in a λ₀-section",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_uniq_section.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4054 'These definitions do not depend on the section. Two sections lie in a third section of size λ₀'.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: a product is a product in a λ₀-section",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Löwenheim–Skolem hull of base, list, witnesses and Ext; coherence; realizes reflected by strong maps.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "routine construction"
    }
   },
   {
@@ -55764,6 +55892,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_st_uniq_amalg",
+   "to": "infra_10_7_st_uniq",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_uniq_section",
+   "to": "infra_10_7_st_uniq",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_uniq_fresh",
+   "to": "infra_10_7_st_uniq",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -55903,13 +56046,10 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_5_omit_union",
-  "infra_10_6_pB",
   "infra_10_6_scheme",
-  "infra_10_7_st_chain",
-  "infra_10_7_st_copies",
-  "infra_10_7_st_local",
-  "infra_10_7_st_testing",
-  "infra_10_7_st_uniq",
+  "infra_10_7_st_uniq_amalg",
+  "infra_10_7_st_uniq_fresh",
+  "infra_10_7_st_uniq_section",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",
@@ -55957,5 +56097,5 @@
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 3
+ "columnCount": 4
 }

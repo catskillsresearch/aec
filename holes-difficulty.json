@@ -7666,5 +7666,41 @@
   "score": 52,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_10_7_st_uniq_amalg": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Induction on the list: fresh realization over the merged \u03bb\u2080-section, two applications of Prop 10.2 uniqueness, amalgamation at \u03bb\u2080.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard theorem"
+ },
+ "infra_10_7_st_uniq_section": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "L\u00f6wenheim\u2013Skolem hull of base, list, witnesses and Ext; coherence; realizes reflected by strong maps.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "routine construction"
+ },
+ "infra_10_7_st_uniq_fresh": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "n successive applications of MinimalData.exists_ext.",
+  "score": 35,
+  "tier": "T3",
+  "tierName": "routine construction"
  }
 }
