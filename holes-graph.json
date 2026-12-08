@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T13:10:36Z",
+ "updated": "2026-12-08T13:14:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
+ "sorryCount": 68,
  "doneCount": 1294,
  "counts": {
-  "open": 66,
+  "open": 67,
   "blocked": 17,
   "provisional": 139,
   "done": 1294,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
+  "open": 65,
   "blocked": 14,
   "provisional": 102,
   "done": 1142,
@@ -46,7 +46,7 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 6,
    "T4": 42,
    "T5": 7
@@ -8037,6 +8037,46 @@
     "score": 75,
     "tier": "T4",
     "tierName": "hard theorem"
+   }
+  },
+  {
+   "id": "infra_10_7_st_copies_step",
+   "label": "10.7: one successor choice by saturation (copy of x over bounded parameters inside B)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_copies_step.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4080 'Saturation realizes its joint diagram inside B. Diagram equality is witnessed by an isomorphism ... The total parameters at every choice are bounded at the level of B': for Par ⊆ B with |Par| < µ = |B| (single-model level), a list y in B and strong k : B → N equal to g on Par with k[y] = xs. Via a µ-hull of g[B] ∪ xs in N and Prop 4.3 (sameD_of_strong, sameD_equiv).",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7: one successor choice by saturation (copy of x over bounded parameters inside B)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "strong hull of size µ, sameD_of_strong, sameD_equiv (Prop 4.3), pull back the list.",
+    "score": 25,
+    "tier": "T2",
+    "tierName": "medium"
    }
   },
   {
@@ -57939,6 +57979,7 @@
   }
  ],
  "frontier": [
+  "infra_10_7_st_copies_step",
   "infra_11_10_orbit_bound",
   "infra_11_10_separating",
   "infra_11_10_tree",

@@ -2555,3 +2555,10 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
 - Theorem 7.9 lift (aec.tex 3010): `infra_79s_lift_base` (presentation arrow to level λ),
   `infra_79s_lift_free` (tied-free lift realized at λ), `infra_79s_tied_congr` (tied freeness over
   the type, read as the restriction), `infra_79s_lift_continuity` (Def 7.7, 2928).
+
+### infra_10_7_st_copies (Prop 10.7 converse, aec.tex 4080) — decomposition
+
+Quote: "To make the successor choice, include in the bounded match the entire enumeration of M₀, Z, and all earlier copies. The original x, being independent over P (B), is independent from those earlier copies. Saturation realizes its joint diagram inside B. Diagram equality is witnessed by an isomorphism, so it preserves every finite independence comparison over M₀. The total parameters at every choice are bounded at the level of B."
+
+- New stub `infra_10_7_st_copies_step`: one successor choice. For a parameter set Par ⊆ B of size < µ = |B| (a single-model level), a list y in B and a strong k : B → N with k = g on Par and k[y] = xs. Proof plan: a strong hull N' ⊆ N of size µ through g[B] ∪ xs; Prop 4.3 (`sameD_of_strong`, `sameD_equiv`) gives an isomorphism B ≅ N' over Par; pull xs back. The isomorphism is recorded as the map k, which is how "it preserves every finite independence comparison over M₀" is used (strong maps over M₀ reflect finite independence of points).
+- `infra_10_7_st_copies` then by well-founded recursion on θ.ord.ToType, parameters M₀ ∪ Z ∪ earlier copies (size ≤ λ₀ < µ), independence of a finite family by induction on its largest index (hypothesis "x independent over P(B)" applied to the earlier copies, reflected along k), and permutation invariance of products.

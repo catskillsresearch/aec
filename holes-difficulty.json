@@ -7954,5 +7954,17 @@
   "score": 20,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_10_7_st_copies_step": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "strong hull of size \u00b5, sameD_of_strong, sameD_equiv (Prop 4.3), pull back the list.",
+  "score": 25,
+  "tier": "T2",
+  "tierName": "medium"
  }
 }

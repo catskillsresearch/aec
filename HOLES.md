@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:10:36Z\
-**`sorry` tokens in `AEC/`:** 67 · 66 open · 17 blocked · 0 idk · 1294 done + 139 provisional · 1516 nodes.
+**Updated:** 2026-12-08T13:14:58Z\
+**`sorry` tokens in `AEC/`:** 68 · 67 open · 17 blocked · 0 idk · 1294 done + 139 provisional · 1517 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -30,6 +30,7 @@ _None._
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_copies` | infra | 10.7 converse: θ copies of x inside B by saturation | `AEC/Section10/infra_10_7_st_copies.lean` |  |
+| `infra_10_7_st_copies_step` | infra | 10.7: one successor choice by saturation (copy of x over bounded parameters inside B) | `AEC/Section10/infra_10_7_st_copies_step.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
@@ -1653,6 +1654,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
 | open | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section |  |
 | open | `infra_10_7_st_copies` | infra | 10.7 converse: θ copies of x inside B by saturation |  |
+| open | `infra_10_7_st_copies_step` | infra | 10.7: one successor choice by saturation (copy of x over bounded parameters inside B) |  |
 | done | `infra_10_7_st_known` | infra | 10.7 converse: a known product has product with Z over M₀ |  |
 | open | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change |  |
 | done | `infra_10_7_st_tail` | infra | 10.7 converse: the sufficiently closed levels T |  |
