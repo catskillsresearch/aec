@@ -38,7 +38,13 @@ theorem infra_75s_embed_down {K : AbstractElementaryClass.{u}} {S : SystemShape.
       (Equiv.refl p.idx) (Equiv.refl p.idx)) :
     SameGaloisType p (⟨μ, hμ, N0, g0, hg0, p.idx, b0⟩ : TupleOver K S W hμ X)
       (Equiv.refl p.idx) (Equiv.refl p.idx) := by
-  sorry
+  have hb' : b' = fun i => k.mapOcc (b0 i) := funext fun i => (hb i).symm
+  subst hb' hgk
+  rcases h with ⟨ρ, hρ, top, f1, f2, h1, h2, hc, hv⟩
+  refine ⟨ρ, hρ, top, f1, SystemArrow.comp k f2, h1, W.comp k f2 hk h2, fun v => ?_, fun i => ?_⟩
+  · rw [hc v]
+    rfl
+  · exact hv i
 
 end
 end AEC

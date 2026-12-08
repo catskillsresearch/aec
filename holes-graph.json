@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:16:16Z",
+ "updated": "2026-12-08T14:18:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 80,
- "doneCount": 1322,
+ "sorryCount": 79,
+ "doneCount": 1323,
  "counts": {
-  "open": 66,
+  "open": 65,
   "blocked": 40,
   "provisional": 137,
-  "done": 1322,
+  "done": 1323,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 66,
+  "open": 65,
   "blocked": 34,
   "provisional": 101,
-  "done": 1169,
+  "done": 1170,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "general_proposition_7_5_scheme_embed",
+   "id": "infra_75s_embed_down",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -3798,7 +3798,7 @@
    "file": "AEC/Section7/general_proposition_7_5_scheme_embed.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_75s_embed_down, infra_75s_embed_same, infra_75s_embed_section. aec.tex 3163: an all-dominated Y over X + b embeds over X into any extension N containing b' of the same type, also at a larger eligible level. Arbitrary working scheme; general_proposition_7_5 is the Path-A packaging.",
+   "detail": "aec.tex 3163: an all-dominated Y over X + b embeds over X into any extension N containing b' of the same type, also at a larger eligible level. Arbitrary working scheme; general_proposition_7_5 is the Path-A packaging.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3808,7 +3808,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_75s_embed_down",
     "infra_75s_embed_same",
     "infra_75s_embed_section"
    ],
@@ -23042,7 +23041,7 @@
    "label": "Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section",
    "section": 7,
    "file": "AEC/Section7/infra_75s_embed_down.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2900 'If an extension N of X contains a tuple b' of the same type over X'.",
    "path": "main",
@@ -23050,16 +23049,15 @@
    "paperGoal": false,
    "paper": "Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": "theorem",
+   "declKind": null,
    "deps": [],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

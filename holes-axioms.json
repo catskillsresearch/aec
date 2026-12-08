@@ -6115,6 +6115,11 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_75s_embed_down": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-08T14:16:02Z",
