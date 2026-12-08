@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T19:04:47Z\
-**`sorry` tokens in `AEC/`:** 62 · 50 open · 48 blocked · 0 idk · 1442 done + 123 provisional · 1663 nodes.
+**Updated:** 2026-12-08T19:12:30Z\
+**`sorry` tokens in `AEC/`:** 61 · 49 open · 48 blocked · 0 idk · 1443 done + 123 provisional · 1663 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_612s_base_change` | open | done |
+| `infra_612s_assoc` | open | done |
 
 ## Open now
 
@@ -45,7 +45,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_612s_assoc` | infra | Prop 6.12 (scheme): associativity (actual µ-types) | `AEC/Section6/infra_612s_assoc.lean` |  |
 | `infra_612s_perm` | infra | Prop 6.12 (scheme): permutation invariance of finite products | `AEC/Section6/infra_612s_perm.lean` |  |
 | `infra_612s_proj` | infra | Prop 6.12 (scheme): finite products commute with coordinate projections | `AEC/Section6/infra_612s_proj.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
@@ -165,7 +164,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
-| provisional | `general_proposition_6_12_scheme` | Prop 6.12 (products of bounded types), arbitrary working scheme | `AEC/Section6/general_proposition_6_12_scheme.lean` | `infra_612s_assoc`, `infra_612s_perm`, `infra_612s_proj` |
+| provisional | `general_proposition_6_12_scheme` | Prop 6.12 (products of bounded types), arbitrary working scheme | `AEC/Section6/general_proposition_6_12_scheme.lean` | `infra_612s_perm`, `infra_612s_proj` |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section6/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
@@ -395,7 +394,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
 | done | `fid_67_general_package` | fid | Sections 6.15–7.13 package (Path A scope) |  |
 | done | `general_lemma_6_1_scheme` | goal | Lemma 6.1 for a working scheme (with specified maps) |  |
-| provisional | `general_proposition_6_12_scheme` | goal | Prop 6.12 (products of bounded types), arbitrary working scheme | `infra_612s_assoc`, `infra_612s_perm`, `infra_612s_proj` |
+| provisional | `general_proposition_6_12_scheme` | goal | Prop 6.12 (products of bounded types), arbitrary working scheme | `infra_612s_perm`, `infra_612s_proj` |
 | done | `general_theorem_6_10_scheme` | goal | Thm 6.10 (scheme): stationary free extension, mixed levels |  |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
@@ -472,7 +471,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_tied_symm_core` | infra | Symmetry core (diagram-form joint hypotheses) |  |
 | done | `infra_612_tied_symm_level_joints` | infra | Prop 6.12 (3) symmetry, joints at A's level (tied) |  |
 | done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
-| open | `infra_612s_assoc` | infra | Prop 6.12 (scheme): associativity (actual µ-types) |  |
+| done | `infra_612s_assoc` | infra | Prop 6.12 (scheme): associativity (actual µ-types) |  |
 | done | `infra_612s_base_change` | infra | Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels |  |
 | done | `infra_612s_exist` | infra | Prop 6.12 (scheme): existence of p ⊗ q |  |
 | done | `infra_612s_indep` | infra | Prop 6.12 (scheme): independence of choices (actual µ-types) |  |
@@ -545,19 +544,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -877,6 +863,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

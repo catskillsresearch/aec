@@ -3688,3 +3688,10 @@ changes. Lemma 8.2 itself is unchanged.
   `infra_612s_isProductTied_copy`, the latter from Theorem 6.10 at µ' and `infra_612s_indep`).
   The single model's `infra_73_scheme_comp` (restriction of diagrams along any map) is replaced by the
   scheme's restriction along injective maps (`WorkingScheme.diagramEq_precomp`); both uses are injective.
+- `infra_612s_assoc` proved (Dec 8) — port of `infra_612_tied_assoc_level_joints` / `_copies`, not a repair.
+  2733 "Finite products associate ... These assertions hold across eligible levels when all originating arities
+  and uniform testing costs are bounded at the smallest level." Three-dimensional array D(a_i, b_j, c_k) over A:
+  `(p ⊗ q) ⊗ r` is read k, then j, then i, and `p ⊗ (q ⊗ r)` is read i, then k, then j
+  (`infra_612s_product_entry`); the sequences are longer than a, so a common good triple exists
+  (`infra_612s_exists_outside_union`); Theorem 6.6 closes. Intermediate products at the level of A
+  (interpretation already recorded for `IsFiniteProductTiedLevel`).

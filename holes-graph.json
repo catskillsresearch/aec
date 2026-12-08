@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T19:04:47Z",
+ "updated": "2026-12-08T19:12:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
- "doneCount": 1442,
+ "sorryCount": 61,
+ "doneCount": 1443,
  "counts": {
-  "open": 50,
+  "open": 49,
   "blocked": 48,
   "provisional": 123,
-  "done": 1442,
+  "done": 1443,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 50,
+  "open": 49,
   "blocked": 42,
   "provisional": 89,
-  "done": 1283,
+  "done": 1284,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_612s_base_change",
+   "id": "infra_612s_assoc",
    "from": "open",
    "to": "done"
   }
@@ -3662,7 +3662,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_612s_assoc",
     "infra_612s_perm",
     "infra_612s_proj"
    ],
@@ -19684,7 +19683,7 @@
    "label": "Prop 6.12 (scheme): associativity (actual µ-types)",
    "section": 6,
    "file": "AEC/Section6/infra_612s_assoc.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2733 'Finite products associate'. Port of infra_612_tied_assoc_copies.",
    "path": "main",
@@ -19692,16 +19691,21 @@
    "paperGoal": false,
    "paper": "Prop 6.12 (scheme): associativity (actual µ-types)",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_610s_exist",
+    "infra_612s_base_change",
+    "infra_612s_indep",
+    "infra_612s_symm",
+    "infra_69s_exists_seq"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -63501,6 +63505,31 @@
   {
    "from": "infra_79s_tied_congr",
    "to": "infra_612s_base_change",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_612s_assoc",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_exist",
+   "to": "infra_612s_assoc",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_indep",
+   "to": "infra_612s_assoc",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_symm",
+   "to": "infra_612s_assoc",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_base_change",
+   "to": "infra_612s_assoc",
    "kind": "hard"
   },
   {
