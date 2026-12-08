@@ -38,7 +38,7 @@ structure MinimalData (K : AbstractElementaryClass.{u}) where
     (g2 : Language.Embedding K.τ A.carrier N2.carrier)
     (a1 : N1.carrier) (a2 : N2.carrier),
     K.Mem A → K.Strong f → Model.card A = lam0 →
-    K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+    K.Mem N1 → K.Mem N2 → Model.card N1 = lam0 → Model.card N2 = lam0 → K.Strong g1 → K.Strong g2 →
     realizes N1 (g1.comp f) a1 → realizes N2 (g2.comp f) a2 →
     (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
     ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)

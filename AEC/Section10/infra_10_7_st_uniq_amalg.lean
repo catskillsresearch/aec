@@ -77,7 +77,7 @@ theorem infra_10_7_st_uniq_amalg (K : AbstractElementaryClass.{u}) [CategoricalU
       have eu2 : ((ι.comp p).comp ku).comp (bu.comp fa) = ι.comp ((p.comp a).comp fa) := by
         ext m; simp [hkbu]
       obtain ⟨W1, g1, g2, hW1, hg1, hg2, hg12, hagr1⟩ := D.unique_ext Mu (bu.comp fa) P R
-        (p.comp ku) ((ι.comp p).comp ku) (p u[k]) z hMu (K.strong_trans _ _ hfa hbu) hMuc hP hR
+        (p.comp ku) ((ι.comp p).comp ku) (p u[k]) z hMu (K.strong_trans _ _ hfa hbu) hMuc hP hR hPc hRc
         (K.strong_trans _ _ hku hp) (K.strong_trans _ _ hku (K.strong_trans _ _ hp hι))
         (by rw [eu1]; exact hxr) (by rw [eu2]; exact hz)
         (fun y h => houtu y (p.injective (by simpa using h)))
@@ -87,7 +87,7 @@ theorem infra_10_7_st_uniq_amalg (K : AbstractElementaryClass.{u}) [CategoricalU
       have ew2 : ((ι.comp q).comp kw).comp (bw.comp fa) = ι.comp ((p.comp a).comp fa) := by
         ext m; simp [hkbw, hpq]
       obtain ⟨W2, g1', g2', hW2, hg1', hg2', hg12', hagr2⟩ := D.unique_ext Mw (bw.comp fa) P R
-        (q.comp kw) ((ι.comp q).comp kw) (q w[k]) z hMw (K.strong_trans _ _ hfa hbw) hMwc hP hR
+        (q.comp kw) ((ι.comp q).comp kw) (q w[k]) z hMw (K.strong_trans _ _ hfa hbw) hMwc hP hR hPc hRc
         (K.strong_trans _ _ hkw hq) (K.strong_trans _ _ hkw (K.strong_trans _ _ hq hι))
         (by rw [ew1]; exact hyr) (by rw [ew2]; exact hz)
         (fun y h => houtw y (q.injective (by simpa using h)))

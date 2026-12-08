@@ -96,7 +96,7 @@ noncomputable abbrev setsMinimal : MinimalData allSetsAEC.{u} where
       trivial, trivial, card_option hA, ?_, fun b h => by cases h⟩
     rintro ⟨x, hx⟩
     cases hx
-  unique_ext A f N1 N2 g1 g2 a1 a2 _ _ _ _ _ _ _ _ _ hn1 hn2 := by
+  unique_ext A f N1 N2 g1 g2 a1 a2 _ _ _ _ _ _ _ _ _ _ _ hn1 hn2 := by
     classical
     let N : Model eL.{u} := ⟨amalgCarrier (N1 := N1.carrier) g2 a2, eStr _⟩
     refine ⟨N, embOf (M := N1) (N := N) Sum.inl Sum.inl_injective,

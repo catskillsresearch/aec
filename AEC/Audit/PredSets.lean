@@ -336,7 +336,7 @@ noncomputable abbrev predMinimal : MinimalData predAEC.{u} where
     · rw [Pm_pModel]
       rintro ⟨b, hb, -⟩
       cases hb
-  unique_ext A f N1 N2 g1 g2 a1 a2 _ _ _ _ _ _ _ hr1 hr2 hn1 hn2 := by
+  unique_ext A f N1 N2 g1 g2 a1 a2 _ _ _ _ _ _ _ _ _ hr1 hr2 hn1 hn2 := by
     classical
     let S : Set (amalgCarrier (N1 := N1.carrier) g2 a2) :=
       {z | Sum.elim (Pm N1) (fun y => Pm N2 y.1) z}

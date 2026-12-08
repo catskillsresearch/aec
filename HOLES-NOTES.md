@@ -2694,3 +2694,20 @@ Now N1, N2 have B's size (`Model.card N1 = Model.card B.M`, same for N2) in `inf
 `infra_10_6_unique_amalg` (from `IsPointedScheme` + `infra_10_6_pB_testing`), removed from the
 open construction stub `infra_10_6_scheme`. No consumer used the unbounded form. (Lemma 10.8's
 statement has a similar unbounded amalgam clause; not touched here.)
+
+### `MinimalData.unique_ext` at level λ₀ (Dec 8) — interpretation, NOT a repair
+- Paper: Prop 10.2 (aec.tex 3990) "over every M₀ ≤_K A ∈ K of size λ₀, there is exactly one
+  nonalgebraic extension of p₀"; Galois types are "defined by identification in an amalgam over A"
+  (2655, Theorem 6.6) and Theorem 4.11 amalgamates only at the closed level; 2802 "A type over an
+  object at a smaller eligible level is computed in a section of that level"; Def 10.3 (4010)
+  "in a strong section N ≤_K M of size λ₀ containing M₀ ∪ {a}, the type tp(a/M₀) is p₀".
+- `unique_ext` (and `infra_10_2_type`) identified realizations in hosts N₁, N₂ of *any* size by an
+  amalgam of N₁ and N₂ over A. That asks for amalgamation of arbitrary-size models over a λ₀-model,
+  which the paper never proves (it amalgamates large hosts nowhere, 457). The field now takes
+  `Model.card N₁ = λ₀`, `Model.card N₂ = λ₀`: the type over A is computed at λ₀.
+- Users: `infra_10_7_st_uniq_amalg` already worked at λ₀ (passes its sizes). `infra_10_6_pB_restrict`
+  (statement unchanged) now cuts both hosts to λ₀-sections containing A and the realization
+  (2802), applies `unique_ext` there, and moves the joint diagrams back to the hosts along the
+  strong section maps (`JointAgree.of_strong`) — exactly 4070 "Both types restrict to nonalgebraic
+  extensions of p₀ over A and are equal there by Proposition 10.2. Their diagrams on Z are
+  consequently equal." Audit witnesses take the two extra hypotheses.

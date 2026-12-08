@@ -60,28 +60,93 @@ theorem infra_10_6_pB_restrict (K : AbstractElementaryClass.{u}) [CategoricalUnb
   let ι₂ := q₂.incl.onVertex PUnit.unit
   have hι₁ : K.Strong ι₁ := q₁.incl.onVertex_strong _
   have hι₂ : K.Strong ι₂ := q₂.incl.onVertex_strong _
-  have e1 : (ι₁.comp sA).comp fa = ι₁.comp (C.copy B) := by ext m; simp [hfam]
-  have e2 : (ι₂.comp sA).comp fa = ι₂.comp (C.copy B) := by ext m; simp [hfam]
-  obtain ⟨N, h1, h2, hN, hh1, hh2, hx, hagr⟩ := D.unique_ext A fa H₁ H₂ (ι₁.comp sA) (ι₂.comp sA)
-    (q₁.val i).2 (q₂.val (e i)).2 hA hfa hAc hH₁ hH₂ (K.strong_trans _ _ hsA hι₁)
-    (K.strong_trans _ _ hsA hι₂) (by rw [e1]; exact hx1 i) (by rw [e2]; exact hx2 (e i))
-    (fun y => hn1 i (sA y)) (fun y => hn2 (e i) (sA y))
-  have hZ : ∀ z, h1 (ι₁ (Z z)) = h2 (ι₂ (Z z)) := by
-    intro z
-    obtain ⟨y, hy⟩ := hcov _ (Or.inr ⟨z, rfl⟩)
-    have := hagr y
-    simpa [hy] using this
   have hH₁c : D.lam0 ≤ Model.card H₁ := by
     rw [show Model.card H₁ = q₁.ν from W.vertex_card q₁.hν q₁.host PUnit.unit]
     exact (hlev _ q₁.hν).le
-  have hNc : D.lam0 ≤ Model.card N := hH₁c.trans (Cardinal.mk_le_of_injective h1.injective)
-  have J1 := JointAgree.of_strong (SD := (singleModelData_of_categorical K).D) D.lam0 h1 hh1
-    (fun _ : Fin 1 => (q₁.val i).2) (fun _ : Fin 1 => h1 (q₁.val i).2) (fun _ => rfl)
-    (ι₁ ∘ Z) (fun z => h1 (ι₁ (Z z))) (fun z => rfl)
-  have J2 := JointAgree.of_strong (SD := (singleModelData_of_categorical K).D) D.lam0 h2 hh2
-    (fun _ : Fin 1 => (q₂.val (e i)).2) (fun _ : Fin 1 => h1 (q₁.val i).2) (fun _ => hx.symm)
-    (ι₂ ∘ Z) (fun z => h1 (ι₁ (Z z))) (fun z => (hZ z).symm)
-  exact J1.trans hN (fun ρ h0 hρ => (hD0.closedLevel.t_lt h0 hρ).le.trans hNc) J2.symm
+  have hH₂c : D.lam0 ≤ Model.card H₂ := by
+    rw [show Model.card H₂ = q₂.ν from W.vertex_card q₂.hν q₂.host PUnit.unit]
+    exact (hlev _ q₂.hν).le
+  -- λ₀-sections of the hosts containing the image of `A` and the realization (aec.tex 2802: "A
+  -- type over an object at a smaller eligible level is computed in a section of that level")
+  have hsec : ∀ (H : Model K.τ) (hH : K.Mem H) (hHc : D.lam0 ≤ Model.card H)
+      (ι : Language.Embedding K.τ Bm.carrier H.carrier) (hι : K.Strong ι) (x : H.carrier),
+      ∃ (S : Model K.τ) (t : Language.Embedding K.τ S.carrier H.carrier)
+        (k : Language.Embedding K.τ A.carrier S.carrier) (x' : S.carrier),
+        K.Mem S ∧ K.Strong t ∧ Model.card S = D.lam0 ∧ t.comp k = ι.comp sA ∧ t x' = x ∧
+          K.Strong k := by
+    intro H hH hHc ι hι x
+    obtain ⟨S, t, hS, ht, hSc, hcovS⟩ := exists_strong_hull_exact_card K D.lam0 hls0 hinf H hH hHc
+      (Set.range (ι.comp sA) ∪ {x}) (by
+        refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hinf ?_ ?_)
+        · exact Cardinal.mk_range_le.trans hAc.le
+        · rw [Cardinal.mk_singleton]; exact Cardinal.one_le_aleph0.trans hinf)
+    have hk : ∀ y, ∃ z, t z = (ι.comp sA) y := fun y => hcovS _ (Or.inl ⟨y, rfl⟩)
+    obtain ⟨x', hx'⟩ := hcovS x (Or.inr rfl)
+    exact ⟨S, t, factorEmbedding (ι.comp sA) t hk, x', hS, ht, hSc, factorEmbedding_comp _ _ hk,
+      hx', strongFactorEmbedding (ι.comp sA) t (K.strong_trans _ _ hsA hι) ht hk⟩
+  obtain ⟨S₁, t₁, k₁, x₁, hS₁, ht₁, hS₁c, hk₁, hx₁, hk₁s⟩ := hsec H₁ hH₁ hH₁c ι₁ hι₁ (q₁.val i).2
+  obtain ⟨S₂, t₂, k₂, x₂, hS₂, ht₂, hS₂c, hk₂, hx₂, hk₂s⟩ :=
+    hsec H₂ hH₂ hH₂c ι₂ hι₂ (q₂.val (e i)).2
+  have hreal : ∀ (H S : Model K.τ) (hH : K.Mem H) (hS : K.Mem S)
+      (t : Language.Embedding K.τ S.carrier H.carrier) (ht : K.Strong t)
+      (k : Language.Embedding K.τ A.carrier S.carrier) (hks : K.Strong k)
+      (ι : Language.Embedding K.τ Bm.carrier H.carrier) (hk : t.comp k = ι.comp sA)
+      (x : H.carrier) (x' : S.carrier) (hx : t x' = x),
+      D.realizes H (ι.comp (C.copy B)) x → D.realizes S (k.comp fa) x' := by
+    intro H S hH hS t ht k hks ι hk x x' hx hr
+    have e : t.comp (k.comp fa) = ι.comp (C.copy B) := by
+      ext m
+      have h1 := congrArg (fun f => f (fa m)) hk
+      simp only [Language.Embedding.comp_apply] at h1 ⊢
+      rw [h1, hfam]
+    rw [← e, ← hx] at hr
+    exact (D.realizes_strong hD (k.comp fa) t hS hH (K.strong_trans _ _ hfa hks) ht x').mp hr
+  have r1 := hreal H₁ S₁ hH₁ hS₁ t₁ ht₁ k₁ hk₁s ι₁ hk₁ _ x₁ hx₁ (hx1 i)
+  have r2 := hreal H₂ S₂ hH₂ hS₂ t₂ ht₂ k₂ hk₂s ι₂ hk₂ _ x₂ hx₂ (hx2 (e i))
+  have o1 : ∀ y, k₁ y ≠ x₁ := by
+    intro y hy
+    apply hn1 i (sA y)
+    have h1 := congrArg (fun f => f y) hk₁
+    simp only [Language.Embedding.comp_apply] at h1
+    show ι₁ (sA y) = _
+    rw [← h1, hy, hx₁]
+  have o2 : ∀ y, k₂ y ≠ x₂ := by
+    intro y hy
+    apply hn2 (e i) (sA y)
+    have h1 := congrArg (fun f => f y) hk₂
+    simp only [Language.Embedding.comp_apply] at h1
+    show ι₂ (sA y) = _
+    rw [← h1, hy, hx₂]
+  obtain ⟨N, h1, h2, hN, hh1, hh2, hx, hagr⟩ := D.unique_ext A fa S₁ S₂ k₁ k₂ x₁ x₂ hA hfa hAc
+    hS₁ hS₂ hS₁c hS₂c hk₁s hk₂s r1 r2 o1 o2
+  -- the test `Z` lies in the image of `A`
+  have hZA : ∀ z, ∃ y, sA y = Z z := fun z => hcov _ (Or.inr ⟨z, rfl⟩)
+  let zA : β → A.carrier := fun z => Classical.choose (hZA z)
+  have hzA : ∀ z, sA (zA z) = Z z := fun z => Classical.choose_spec (hZA z)
+  have hSc : ∀ (S : Model K.τ), Model.card S = D.lam0 →
+      ∀ ρ, aleph0 ≤ ρ → ρ < D.lam0 → (singleModelData_of_categorical K).D.t ρ ≤ Model.card S :=
+    fun S hS ρ h0 hρ => hS ▸ (hD0.closedLevel.t_lt h0 hρ).le
+  have hNc : D.lam0 ≤ Model.card N := hS₁c.symm.le.trans (Cardinal.mk_le_of_injective h1.injective)
+  have JA := JointAgree.of_strong (SD := (singleModelData_of_categorical K).D) D.lam0 t₁ ht₁
+    (fun _ : Fin 1 => x₁) (fun _ : Fin 1 => (q₁.val i).2) (fun _ => hx₁)
+    (k₁ ∘ zA) (ι₁ ∘ Z) (fun z => by
+      have h := congrArg (fun f => f (zA z)) hk₁
+      simp only [Language.Embedding.comp_apply, Function.comp_apply] at h ⊢
+      rw [h, hzA])
+  have JB := JointAgree.of_strong (SD := (singleModelData_of_categorical K).D) D.lam0 h1 hh1
+    (fun _ : Fin 1 => x₁) (fun _ : Fin 1 => h1 x₁) (fun _ => rfl)
+    (k₁ ∘ zA) (fun z => h1 (k₁ (zA z))) (fun z => rfl)
+  have JC := JointAgree.of_strong (SD := (singleModelData_of_categorical K).D) D.lam0 h2 hh2
+    (fun _ : Fin 1 => x₂) (fun _ : Fin 1 => h1 x₁) (fun _ => hx.symm)
+    (k₂ ∘ zA) (fun z => h1 (k₁ (zA z))) (fun z => (hagr (zA z)).symm)
+  have JD := JointAgree.of_strong (SD := (singleModelData_of_categorical K).D) D.lam0 t₂ ht₂
+    (fun _ : Fin 1 => x₂) (fun _ : Fin 1 => (q₂.val (e i)).2) (fun _ => hx₂)
+    (k₂ ∘ zA) (ι₂ ∘ Z) (fun z => by
+      have h := congrArg (fun f => f (zA z)) hk₂
+      simp only [Language.Embedding.comp_apply, Function.comp_apply] at h ⊢
+      rw [h, hzA])
+  have JBC := JB.trans hN (fun ρ h0 hρ => (hD0.closedLevel.t_lt h0 hρ).le.trans hNc) JC.symm
+  exact (JA.symm.trans hS₁ (hSc S₁ hS₁c) JBC).trans hS₂ (hSc S₂ hS₂c) JD
 
 end
 end AEC

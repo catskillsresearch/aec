@@ -3218,6 +3218,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_82_mark_reflect_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_82_mark_reflect_single": [
    "propext",
    "Classical.choice",
@@ -5988,15 +5994,9 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "infra_82_mark_reflect_general": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:48:46Z",
+ "generated": "2026-12-08T13:53:56Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6615,6 +6615,7 @@
   "infra_82_lemma_8_2_single": "theorem",
   "infra_82_mark_positional_mixed": "theorem",
   "infra_82_mark_push_tied": "theorem",
+  "infra_82_mark_reflect_general": "theorem",
   "infra_82_mark_reflect_single": "theorem",
   "infra_82_mark_tied_along_mixed": "theorem",
   "infra_82_mark_tied_along_single": "theorem",
