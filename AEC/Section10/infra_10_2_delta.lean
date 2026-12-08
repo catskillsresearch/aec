@@ -22,8 +22,11 @@ open FirstOrder Cardinal
 /-- Place an enumeration of `M₀` in an order presentation and record its stabilized diagram. -/
 theorem infra_10_2_delta (K : AbstractElementaryClass.{u}) (M0 : Model K.τ) (hM : K.Mem M0) :
     ∃ Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop,
-      Delta M0 (Language.Embedding.refl K.τ M0.carrier) :=
-  ⟨fun _ _ => True, trivial⟩
+      Delta M0 (Language.Embedding.refl K.τ M0.carrier) ∧
+      ∀ (M N : Model K.τ) (c : Language.Embedding K.τ M0.carrier M.carrier)
+        (g : Language.Embedding K.τ M.carrier N.carrier), K.Mem M → K.Mem N → K.Strong g →
+        Delta M c → Delta N (g.comp c) :=
+  ⟨fun _ _ => True, trivial, fun _ _ _ _ _ _ _ _ => trivial⟩
 
 end
 end AEC

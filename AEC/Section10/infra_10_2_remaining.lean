@@ -29,7 +29,7 @@ theorem infra_10_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   obtain ⟨lam0, hlam, hcl, M0, hM, hcard⟩ := infra_10_2_base K
   obtain ⟨realizes, hnon, hex, huniq⟩ := infra_10_2_type K hcl hM hcard
   obtain ⟨productCopies, hsing, hempty⟩ := infra_10_2_product K realizes
-  obtain ⟨Delta, hDelta⟩ := infra_10_2_delta K M0 hM
+  obtain ⟨Delta, hDelta, hDeltaS⟩ := infra_10_2_delta K M0 hM
   exact ⟨
     { lam0 := lam0
       M0 := M0
@@ -43,7 +43,8 @@ theorem infra_10_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       exists_ext := hex
       unique_ext := huniq
       Delta := Delta
-      Delta_base := hDelta },
+      Delta_base := hDelta
+      Delta_strong := hDeltaS },
     hlam, hcl⟩
 
 end

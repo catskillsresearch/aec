@@ -66,7 +66,7 @@ def GLCategoricalAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : �
 
 /-- `R` is a witnessing partition of `X` (Definition 11.1): the pieces are disjoint in the top,
 their union is independent there, and every `P(X_t)` is the closure of the pieces below `t`.
-aec.tex 4324: "The basis partition witnesses the definition; it is not named in the system
+aec.tex 4332: "The basis partition witnesses the definition; it is not named in the system
 structure." -/
 def GeometricSystem.IsWitnessingPartition {K : AbstractElementaryClass.{u}} {n : ℕ}
     {L : Set (Finset (Fin n))} (X : GeometricSystem K n L)
@@ -86,9 +86,9 @@ theorem GeometricSystem.IsPointed.piece_witnessing {K : AbstractElementaryClass.
   ⟨PX.piece_disjoint, fun F hF hsub => (PX.indep_eq _ F).mpr (PX.piece_indep F hF hsub),
     X.span⟩
 
-/-- **An arrow of `G_L` as in the paper** (aec.tex 4332): "An arrow X → Y is a commuting family
+/-- **An arrow of `G_L` as in the paper** (aec.tex 4338): "An arrow X → Y is a commuting family
 of pointed strong embeddings for which a witnessing partition for X extends to a witnessing
-partition for Y." The partitions are not the named pieces (aec.tex 4324). `GeometricArrow`
+partition for Y." The partitions are not the named pieces (aec.tex 4332). `GeometricArrow`
 additionally carries the named pieces into the named pieces; it is the arrow used once pieces
 have been chosen ("Choose pieces of X, extend them to pieces of Y", Theorem 11.9(2)). Types
 over a base are computed with these maps. -/

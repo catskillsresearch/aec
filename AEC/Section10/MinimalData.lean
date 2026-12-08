@@ -47,6 +47,13 @@ structure MinimalData (K : AbstractElementaryClass.{u}) where
   /-- The stabilized diagram `Δ` of a fixed enumeration of `M₀`. -/
   Delta : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → Prop
   Delta_base : Delta M0 (Language.Embedding.refl K.τ M0.carrier)
+  /-- `Δ` is a diagram of the enumeration, so strong embeddings retain it (aec.tex 4140: "The
+  enumeration of its distinguished M₀ retains the fixed stabilized diagram ∆ under the strong
+  colimit embeddings"; Proposition 10.6, aec.tex 4066: arrows of pointed models are strong
+  embeddings preserving the copy). -/
+  Delta_strong : ∀ (M N : Model K.τ) (c : Language.Embedding K.τ M0.carrier M.carrier)
+    (g : Language.Embedding K.τ M.carrier N.carrier), K.Mem M → K.Mem N → K.Strong g →
+    Delta M c → Delta N (g.comp c)
 
 end
 end AEC

@@ -2132,7 +2132,7 @@ already fixes the point."):
 1. **Types use the paper's arrows.** `SamePointedGeometricType` / `DiagramsDiffer` now amalgamate
    by `PointedSystemMap` (new, PointedSystem.lean): "An arrow X → Y is a commuting family of
    pointed strong embeddings for which a witnessing partition for X extends to a witnessing
-   partition for Y" (aec.tex 4332), with `GeometricSystem.IsWitnessingPartition`; aec.tex 4324:
+   partition for Y" (aec.tex 4338), with `GeometricSystem.IsWitnessingPartition`; aec.tex 4332:
    "The basis partition witnesses the definition; it is not named in the system structure." The
    old form used `GeometricArrow`, which carries the *named* pieces into the *named* pieces of
    the amalgam; that made a type identification demand a free amalgam of two whole bases, which
@@ -2152,3 +2152,18 @@ Pre-decomposed: `infra_11_10_zero` (assembled, no own sorry) = `infra_11_10_zero
 of the roots over X_∅ identifying the tuples, from 10.7 at its levels) + `infra_11_10_zero_lift`
 (that amalgam is a pointed zero-axis type identification: copy, Δ, basis of the point set, both
 maps extend bases).
+
+### `infra_11_10_zero_lift` DONE (Dec 8); `MinimalData.Delta_strong` — interpretation, NOT a repair
+
+`MinimalData` gains `Delta_strong`: strong embeddings retain Δ. aec.tex 4140: "The enumeration of
+its distinguished M₀ retains the fixed stabilized diagram ∆ under the strong colimit
+embeddings"; 4064 "Fix the stabilized diagram ∆ of this entire enumeration" (a diagram of the
+enumeration, so an invariant of its type, preserved by strong embeddings). Without it Δ was an
+arbitrary predicate and a K-amalgam of pointed models need not be pointed, contradicting 4486
+"an amalgam or type identification over that base already fixes the point". Supplied by
+`infra_10_2_delta` (still proved) and the audit witnesses (Δ = True).
+`infra_11_10_zero_lift` proved: the amalgam N with copy `h₀ ∘ copy`, and a basis of `P(N)`
+extending each image of named pieces (`exists_point_basis`, new PointBasis.lean: Zorn + finite
+character + `infra_10_5_indep_subset`; images independent by `infra_10_7_image`), is a pointed
+zero-axis system and both maps are `PointedSystemMap`s. The lift takes `hls0` and `λ₀ ≤ ‖Y_t‖`
+(from the uniform level μ > λ₀, which `zero_ktype` now also states for its class T).

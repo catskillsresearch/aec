@@ -30,13 +30,21 @@ theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
       ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
         n = 0 → FreshUniqueness K D (n := n) (L := L) μ := by
-  obtain ⟨T, hT, hk⟩ := infra_11_10_zero_ktype K D hD hD0 hls0 hL
+  obtain ⟨T, hT, hTlam, hk⟩ := infra_11_10_zero_ktype K D hD hD0 hls0 hL
   refine ⟨T, hT, fun μ hμ hSL hcat hn => ?_⟩
   intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
   obtain ⟨N, h0, h1, hN, hh0, hh1, hcomm, hb⟩ :=
     hk μ hμ hn X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
-  exact infra_11_10_zero_lift K D hD hL hn X Y0 Y1 PX P0 P1 f0 f1 hf0 hf1 labs b0 b1
-    N h0 h1 hN hh0 hh1 hcomm hb
-
+  -- every vertex carries a piece of size `μ > λ₀` (uniform level; zero axes: one vertex)
+  have hcard : ∀ (Y : GeometricSystem K n L), Y.UniformAt μ →
+      ∀ t, D.lam0 ≤ Model.card (Y.vertex t) := by
+    intro Y hY t
+    subst hn
+    obtain rfl : t = ∅ := Subsingleton.elim _ _
+    have hpc := Y.piece_card ∅ hL.empty_mem
+    rw [hY.2 ∅ hL.empty_mem] at hpc
+    exact (hTlam μ hμ).le.trans (hpc ▸ Cardinal.mk_set_le _)
+  exact infra_11_10_zero_lift K D hD hls0 hL hn X Y0 Y1 PX P0 P1 f0 f1 hf0 hf1
+    (hcard Y0 hY0) (hcard Y1 hY1) labs b0 b1 N h0 h1 hN hh0 hh1 hcomm hb
 end
 end AEC

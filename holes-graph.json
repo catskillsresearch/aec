@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T11:23:33Z",
+ "updated": "2026-12-08T11:31:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1253,
+ "sorryCount": 57,
+ "doneCount": 1254,
  "counts": {
-  "open": 57,
+  "open": 56,
   "blocked": 4,
   "provisional": 152,
-  "done": 1253,
+  "done": 1254,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 56,
   "blocked": 4,
   "provisional": 115,
-  "done": 1101,
+  "done": 1102,
   "idk": 0
  },
  "legend": {
@@ -42,12 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_10_zero_lift",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 8,
+   "T3": 7,
    "T4": 42,
    "T5": 7
   },
@@ -8912,8 +8918,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_zero_ktype",
-    "infra_11_10_zero_lift"
+    "infra_11_10_zero_ktype"
    ],
    "declKind": "theorem",
    "deps": [
@@ -8986,7 +8991,7 @@
    "label": "Claim 11.10 at zero axes: a K-amalgam over X_∅ is a pointed-scheme type identification",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zero_lift.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.' The amalgam carries the copy of M₀; with a basis of its point set it is a pointed zero-axis system, and both maps are G_∅ arrows (aec.tex 4332; Lemma 11.4).",
    "path": "main",
@@ -9003,7 +9008,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -55918,7 +55922,6 @@
   "infra_11_10_separating",
   "infra_11_10_tree",
   "infra_11_10_zero_ktype",
-  "infra_11_10_zero_lift",
   "infra_11_11_dominated",
   "infra_11_11_free_lift",
   "infra_11_11_product_pos",

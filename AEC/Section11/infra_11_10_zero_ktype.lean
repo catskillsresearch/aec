@@ -30,6 +30,7 @@ theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnb
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
+      (∀ μ ∈ T, D.lam0 < μ) ∧
       ∀ μ ∈ T, n = 0 →
       ∀ (X Y0 Y1 : GeometricSystem K n L) (PX : X.IsPointed D) (P0 : Y0.IsPointed D)
         (P1 : Y1.IsPointed D),

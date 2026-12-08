@@ -111,6 +111,7 @@ noncomputable abbrev setsMinimal : MinimalData allSetsAEC.{u} where
       rw [dite_eq_right (hn2 x), dite_eq_left hx, g2.injective (Classical.choose_spec hx)]
   Delta _ _ := True
   Delta_base := trivial
+  Delta_strong _ _ _ _ _ _ _ _ := trivial
 
 /-- Points of `setsMinimal` are exactly the elements outside the copy of `M₀`. -/
 theorem inPointSet_iff (M : Model eL.{u})

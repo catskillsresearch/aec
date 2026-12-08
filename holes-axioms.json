@@ -862,7 +862,6 @@
   ],
   "infra_11_10_zero_lift": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5614,7 +5613,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T11:23:19Z",
+ "generated": "2026-12-08T11:31:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
