@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:02:35Z",
+ "updated": "2026-12-08T18:05:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 1412,
+ "sorryCount": 66,
+ "doneCount": 1413,
  "counts": {
-  "open": 52,
+  "open": 51,
   "blocked": 59,
   "provisional": 122,
-  "done": 1412,
+  "done": 1413,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
+  "open": 51,
   "blocked": 52,
   "provisional": 89,
-  "done": 1254,
+  "done": 1255,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_610s_ta_good",
+   "id": "infra_610s_ta_answer",
    "from": "open",
    "to": "done"
   }
@@ -18667,7 +18667,7 @@
    "label": "Thm 6.10 (scheme): the majority answer is independent of the move",
    "section": 6,
    "file": "AEC/Section6/infra_610s_ta_answer.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "eventual.pdf p.45 'Equation (3) preserves every entry of the sequence, so this definition is independent of the chosen Z0 and retains the same exception estimate.'",
    "path": "main",
@@ -18684,7 +18684,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18789,7 +18788,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_610s_ta_answer",
     "infra_610s_ta_chart"
    ],
    "declKind": "theorem",
@@ -62875,7 +62873,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_610s_ta_answer",
   "infra_610s_ta_chart",
   "infra_713_prime_hull",
   "infra_9_6_above",

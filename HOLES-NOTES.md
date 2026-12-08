@@ -3522,3 +3522,4 @@ changes. Lemma 8.2 itself is unchanged.
   queries are `infra_610s_ta_move` (saturation) at one level; one index outside both exception sets
   identifies the two answers. No level hypothesis.
 - `infra_610s_ta_good` proved: Stub refinement before filling (not an interpretation of the paper): one row good for two queries of size ≤ τ, needed for coherence of the prescriptions under reindexing ('It also proves coherence under restrictions and reindexing of queries'). The two exception sets have size ≤ τ + ℵ₀ < κ. Not a repair.
+- `infra_610s_ta_answer` proved: Stub refinement before filling (not an interpretation of the paper): on a move Z0 of Z, two rows answering Z0 as p have the same diagram with Z in B (Equation (3) at both rows). This form avoids restricting a mixed-level move along a non-injective reindexing. Not a repair.
