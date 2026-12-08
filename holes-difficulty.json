@@ -7571,18 +7571,6 @@
   "tier": "T3",
   "tierName": "medium"
  },
- "infra_10_7_st_testing": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Bounded testing over B at a closed level with extensions of arbitrary size (Theorem 6.6 / Cor 6.7 single-model form).",
-  "score": 75,
-  "tier": "T4",
-  "tierName": "hard theorem"
- },
  "infra_10_7_st_copies": {
   "features": {
    "hardDeclaredDeps": 0,

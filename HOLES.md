@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:14:37Z\
-**`sorry` tokens in `AEC/`:** 70 · 64 open · 14 blocked · 0 idk · 1260 done + 152 provisional · 1490 nodes.
+**Updated:** 2026-12-08T12:19:07Z\
+**`sorry` tokens in `AEC/`:** 66 · 61 open · 13 blocked · 0 idk · 1263 done + 152 provisional · 1489 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_79s_rename` | open | done |
+| `infra_pm_cube_assemble` | blocked | done |
+| `infra_pm_skew` | open | done |
 
 ## Open now
 
@@ -33,7 +37,6 @@ _None._
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_copies` | infra | 10.7 converse: θ copies of x inside B by saturation | `AEC/Section10/infra_10_7_st_copies.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
-| `infra_10_7_st_testing` | infra | 10.7 converse: bounded testing over B | `AEC/Section10/infra_10_7_st_testing.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
 | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound | `AEC/Section11/infra_11_10_orbit_bound.lean` |  |
@@ -64,7 +67,6 @@ _None._
 | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `AEC/Section7/infra_79s_identify.lean` |  |
 | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `AEC/Section7/infra_79s_lift_isolate.lean` |  |
 | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `AEC/Section7/infra_79s_mixed_76.lean` |  |
-| `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X | `AEC/Section7/infra_79s_rename.lean` |  |
 | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair | `AEC/Section7/infra_79s_retraction_pair.lean` |  |
 | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `AEC/Section8/infra_82_mark_push_tied.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
@@ -85,7 +87,6 @@ _None._
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
 | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps | `AEC/Section10/PointMatroid.lean` |  |
 | `infra_pm_indep_insert` | infra | Thm 10.5 exchange for one new point | `AEC/Section10/PointMatroid.lean` |  |
-| `infra_pm_skew` | infra | Lem 11.4 skew transfer (matroid) | `AEC/Section10/PointMatroid.lean` |  |
 
 ## Blocked (IDK)
 
@@ -188,7 +189,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_theorem_7_13` | Thm 7.13 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_theorem_7_9` | Thm 7.9 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_theorem_7_9_scheme` | Theorem 7.9 (any working scheme) | `AEC/Section7/GeneralTheorem79Scheme.lean` | `general_proposition_7_5_scheme_embed`, `general_theorem_7_9_scheme_exists` |
-| blocked | `general_theorem_7_9_scheme_exists` | 7.9 (any scheme) existence | `AEC/Section7/GeneralTheorem79Scheme.lean` | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate`, `infra_79s_rename`, `infra_79s_retraction_pair` |
+| blocked | `general_theorem_7_9_scheme_exists` | 7.9 (any scheme) existence | `AEC/Section7/GeneralTheorem79Scheme.lean` | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate`, `infra_79s_retraction_pair` |
 | provisional | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` | `infra_10_1_assemble` |
 | provisional | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` | `infra_10_4_assemble` |
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
@@ -527,7 +528,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_79_clauses` | fid | fid_79_clauses |  |
 | open | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding |  |
 | blocked | `general_theorem_7_9_scheme` | goal | Theorem 7.9 (any working scheme) | `general_proposition_7_5_scheme_embed`, `general_theorem_7_9_scheme_exists` |
-| blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate`, `infra_79s_rename`, `infra_79s_retraction_pair` |
+| blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate`, `infra_79s_retraction_pair` |
 | done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
 | done | `infra_711_limit` | infra | Lemma 7.11 limit step |  |
 | done | `infra_711_successor` | infra | Lemma 7.11 successor step |  |
@@ -764,7 +765,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X |  |
 | open | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate |  |
 | open | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) |  |
-| open | `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X |  |
+| done | `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X |  |
 | open | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
 | done | `lemma_7_11` | goal | Lem 7.11 |  |
@@ -1623,14 +1624,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
 | provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
-| blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain`, `infra_10_7_st_copies`, `infra_10_7_st_local`, `infra_10_7_st_testing` |
+| blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain`, `infra_10_7_st_copies`, `infra_10_7_st_local` |
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
 | open | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section |  |
 | open | `infra_10_7_st_copies` | infra | 10.7 converse: θ copies of x inside B by saturation |  |
 | done | `infra_10_7_st_known` | infra | 10.7 converse: a known product has product with Z over M₀ |  |
 | open | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change |  |
 | done | `infra_10_7_st_tail` | infra | 10.7 converse: the sufficiently closed levels T |  |
-| open | `infra_10_7_st_testing` | infra | 10.7 converse: bounded testing over B |  |
 | done | `infra_10_7_st_testing_level` | infra | 10.7 converse: bounded testing at level μ (Thm 4.11(2)) |  |
 | done | `infra_10_7_st_uniq` | infra | 10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀) |  |
 | done | `infra_10_7_st_uniq_amalg` | infra | 10.7 converse: products over one λ₀-model amalgamate |  |
@@ -1659,10 +1659,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) | `infra_pm_indep_insert` |
 | blocked | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure | `infra_pm_augment`, `infra_pm_indep_insert` |
 | open | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps |  |
-| blocked | `infra_pm_cube_assemble` | infra | Lem 11.4 bases over relative spans assemble | `infra_pm_skew` |
+| done | `infra_pm_cube_assemble` | infra | Lem 11.4 bases over relative spans assemble |  |
 | open | `infra_pm_indep_insert` | infra | Thm 10.5 exchange for one new point |  |
 | blocked | `infra_pm_indep_map` | infra | Def 10.3 independence along strong maps | `infra_pm_indep_insert` |
-| open | `infra_pm_skew` | infra | Lem 11.4 skew transfer (matroid) |  |
+| done | `infra_pm_skew` | infra | Lem 11.4 skew transfer (matroid) |  |
 | provisional | `lemma_10_1` | goal | Lem 10.1 | `infra_10_1_assemble` |
 | provisional | `lemma_10_4` | goal | Lem 10.4 | `infra_10_4_assemble` |
 | provisional | `lemma_10_8` | goal | Lem 10.8 | `infra_10_8_assemble` |
@@ -1826,7 +1826,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
 | done | `infra_14_2_minus` | infra | Lem 14.2 pieces on the minus side |  |
 | provisional | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions | `infra_14_2_plus` |
-| blocked | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `infra_pm_closure`, `infra_pm_closure_map`, `infra_pm_cube_assemble`, `infra_pm_indep_map`, `infra_pm_skew` |
+| blocked | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `infra_pm_closure`, `infra_pm_closure_map`, `infra_pm_indep_map` |
 | provisional | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `infra_14_2_partitions`, `infra_14_2_subcubes` |
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
 | open | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |

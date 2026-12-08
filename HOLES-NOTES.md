@@ -2316,3 +2316,9 @@ closed levels, which the paper never has. Changes:
    states the change of level ("including the permitted mixed arrows").
 3. `infra_10_7_known_product` gives `Model.card N₀ = Model.card B.M`.
 4. (next commit) the 10.7 forward chain takes the extension N at B's level.
+4. DONE: the 10.7 forward chain (`same_type`, `free_later_long`, `free_later`, `free`, `to_product`,
+   `remaining`, `infra_10_7_assemble`, `proposition_10_7`) takes `Model.card N = Model.card B.M`
+   (the extension is at B's level, per 2802 above); `same_type` takes the known product's host at
+   B's level (`known_product` provides it). `same_type` now calls `infra_10_7_st_testing_level`
+   directly, and the large-host stub `infra_10_7_st_testing` is deleted (obsolete). The converse
+   nodes (`from_*`) stay for extensions of any size.

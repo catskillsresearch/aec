@@ -790,12 +790,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_10_7_st_testing": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_10_7_st_testing_level": [
    "propext",
    "Classical.choice",
@@ -2865,7 +2859,6 @@
   ],
   "infra_79s_rename": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5203,7 +5196,6 @@
   ],
   "infra_pm_cube_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5221,7 +5213,6 @@
   ],
   "infra_pm_skew": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5751,7 +5742,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T12:14:36Z",
+ "generated": "2026-12-08T12:19:07Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -5901,7 +5892,6 @@
   "infra_10_7_st_known": "theorem",
   "infra_10_7_st_local": "theorem",
   "infra_10_7_st_tail": "theorem",
-  "infra_10_7_st_testing": "theorem",
   "infra_10_7_st_testing_level": "theorem",
   "infra_10_7_st_uniq": "theorem",
   "infra_10_7_st_uniq_amalg": "theorem",

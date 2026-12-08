@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T12:14:37Z",
+ "updated": "2026-12-08T12:19:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
- "doneCount": 1260,
+ "sorryCount": 66,
+ "doneCount": 1263,
  "counts": {
-  "open": 64,
-  "blocked": 14,
+  "open": 61,
+  "blocked": 13,
   "provisional": 152,
-  "done": 1260,
+  "done": 1263,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
-  "blocked": 12,
+  "open": 60,
+  "blocked": 11,
   "provisional": 115,
-  "done": 1108,
+  "done": 1111,
   "idk": 0
  },
  "legend": {
@@ -42,13 +42,29 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_79s_rename",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_pm_cube_assemble",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_pm_skew",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 8,
-   "T4": 45,
+   "T3": 7,
+   "T4": 44,
    "T5": 8
   },
   "blocked": {
@@ -4148,7 +4164,6 @@
     "infra_79s_descent",
     "infra_79s_identify",
     "infra_79s_lift_isolate",
-    "infra_79s_rename",
     "infra_79s_retraction_pair"
    ],
    "declKind": "theorem",
@@ -7679,14 +7694,12 @@
     "infra_10_7_st_known",
     "infra_10_7_st_local",
     "infra_10_7_st_tail",
-    "infra_10_7_st_testing",
     "infra_10_7_st_uniq"
    ],
    "blockers": [
     "infra_10_7_st_chain",
     "infra_10_7_st_copies",
-    "infra_10_7_st_local",
-    "infra_10_7_st_testing"
+    "infra_10_7_st_local"
    ],
    "difficulty": {
     "features": {
@@ -7920,48 +7933,6 @@
    ],
    "deps": [],
    "blockers": []
-  },
-  {
-   "id": "infra_10_7_st_testing",
-   "label": "10.7 converse: bounded testing over B",
-   "section": 10,
-   "file": "AEC/Section10/infra_10_7_st_testing.lean",
-   "status": "open",
-   "blocker": null,
-   "detail": "aec.tex 4090: 'Bounded testing makes their full types equal.' Joint diagrams with every test Z ⊆ B of size g(ℵ₀)+LS(K) agree ⇒ amalgam over B sending one list to the other.",
-   "path": "main",
-   "kind": "infra",
-   "sorryCount": 1,
-   "holes": [],
-   "declKind": "theorem",
-   "idk": false,
-   "column": 2,
-   "paperGoal": false,
-   "paper": "10.7 converse: bounded testing over B",
-   "sectionTitle": "Section 10",
-   "verified": false,
-   "axioms": [
-    "propext",
-    "sorryAx",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "deps": [
-    "infra_10_7_st_testing_level"
-   ],
-   "blockers": [],
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Bounded testing over B at a closed level with extensions of arbitrary size (Theorem 6.6 / Cor 6.7 single-model form).",
-    "score": 75,
-    "tier": "T4",
-    "tierName": "hard theorem"
-   }
   },
   {
    "id": "infra_10_7_st_testing_level",
@@ -13359,9 +13330,7 @@
    "blockers": [
     "infra_pm_closure",
     "infra_pm_closure_map",
-    "infra_pm_cube_assemble",
-    "infra_pm_indep_map",
-    "infra_pm_skew"
+    "infra_pm_indep_map"
    ],
    "declKind": "theorem",
    "deps": [
@@ -25085,9 +25054,9 @@
    "label": "7.9 (any scheme) transport along A' ≃ X",
    "section": 7,
    "file": "AEC/Section7/infra_79s_rename.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 3026: 'Transport gives the required object over X.' All-domination is preserved when the base is renamed along a structural isomorphism.",
+   "detail": "aec.tex 3026: 'Transport gives the required object over X.' All-domination is preserved when the base is renamed along a structural isomorphism. Proved: the inverse of a structural isomorphism is a permitted arrow (AEC coherence for strongness, scheme coherence for permittedness); fragments are moved along it and Galois types are compared by restricting along φ and its inverse.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25102,7 +25071,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43342,7 +43310,7 @@
    "label": "Lem 11.4 bases over relative spans assemble",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4356: For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X.",
    "path": "main",
@@ -43353,9 +43321,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_pm_skew"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_pm_skew"
@@ -43363,7 +43329,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43434,7 +43399,7 @@
    "label": "Lem 11.4 skew transfer (matroid)",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Matroid calculus for Lemma 11.4: J+W independent, J,W disjoint, B independent in cl(J) => B+W independent and disjoint.",
    "path": "main",
@@ -43451,7 +43416,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -56640,11 +56604,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_10_7_st_testing",
-   "to": "infra_10_7_same_type",
-   "kind": "hard"
-  },
-  {
    "from": "infra_10_7_st_copies",
    "to": "infra_10_7_same_type",
    "kind": "hard"
@@ -56712,11 +56671,6 @@
   {
    "from": "infra_10_6_pB_restrict",
    "to": "infra_10_6_pB",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_10_7_st_testing_level",
-   "to": "infra_10_7_st_testing",
    "kind": "hard"
   },
   {
