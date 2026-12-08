@@ -4033,3 +4033,20 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   unchanged.
 - `infra_78s_es_present` proved (Dec 8): aec.tex 2942 "Extend X by a presentation arrow to a level-κ object X_0"; chart X ≅ G(λ) (empty diagram, Lemma 5.4) followed by the presentation arrow of the initial-segment embedding of the level orders λ ↪ κ (Definition 5.2(2) "including when the source and target levels differ"). Not a repair.
 - `infra_78s_es_galois` proved (Dec 8): aec.tex 2942 "containing a realization b of the free lift of p" with 2710 "free lift, extending p". A level-λ copy of the κ-hosted tuple (Definition 5.2(2) mixed downward closure, `infra_713s_level_copy`) has the bounded diagrams of p, hence the type p by the testing theorem at λ (`infra_72_differing_test`, aec.tex 2643); the witness is compressed to level λ (`infra_79s_compress`) and amalgamated with the large host over the copy at κ (Corollary 6.7 placement, `infra_67s_amalgam_at_mu`). Interpretation (not a repair): "realization of the free lift of p" includes tp(b/X) = p for b hosted at κ.
+- `infra_73s_br_core` pre-decomposed and assembled (Dec 8, aec.tex 2866-2874) over three stubs:
+  `infra_73s_br_seq` (2866/2868: a sublist of (τ+ℵ₀)⁺ rows of an approximation list is one, so "Its size has
+  a bound depending only on σ"), `infra_73s_br_place` (2870 "By Lemma 6.4, give both types placements over
+  the displayed presentation of A": `General.general_64_wellOrdered` over A ≅ F(Bk ×ₗ M)) and
+  `infra_73s_br_moved` (2872 "No position of either candidate separates the interior of J, so the move
+  preserves the natural diagram with either candidate": port of `infra_73_moved_answer` with
+  `natDiag_pattern`). Inline: the chart A ≅ F((σ⁺).ord ×ₗ µ) by `W.diagram_iso` on the empty list, J_0 =
+  list supports ∪ a χ⁺ reservoir in every block, Z_0 = term values on J_0, the clean block
+  (`infra_73_clean_block`), A_* = F(J_0 ∪ J) with A_* → A by `N.arrow` and the chart, and the testing
+  theorem over A_* (`infra_72_differing_test`) with the reservoir move (`infra_73_mv`). Bounds, all
+  functions of σ = |q| + ℵ₀: τ = max(c(σ), σ, ℵ₀); χ = 2^max(g(σ), σ, b) (aec.tex 2630 "χ > b + σ, χ^σ = χ";
+  2866 "χ large enough for the testing theorem at arity σ"); h = max(|labels|, ℵ₀, (τ+ℵ₀)⁺, χ⁺) (2880
+  "Choose h(σ) to bound the size of Z_0 for these uniform choices"); levels: the testing tail ∩ the
+  approximation-list class ∩ the levels closed under these (`testingClosed`). interpretation (already noted
+  for this node): uniformity in σ as one `h` and one eligible subclass for each bound `c`. Not a repair.
+  Design note: the parent plan's six stubs (present/frag/place/clean/moved/testing) were merged into three;
+  the presentation, fragment, clean block and testing steps are short enough to run inline.

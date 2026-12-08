@@ -433,3 +433,6 @@ public import AEC.Section7.infra_73s_alt2_of_block
 public import AEC.Section7.infra_73s_block_restrict
 public import AEC.Section7.infra_73s_br_core
 public import AEC.Section7.infra_73s_br_fix
+public import AEC.Section7.infra_73s_br_seq
+public import AEC.Section7.infra_73s_br_place
+public import AEC.Section7.infra_73s_br_moved

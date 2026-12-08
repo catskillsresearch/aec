@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T21:53:38Z",
+ "updated": "2026-12-08T21:57:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
+ "sorryCount": 50,
  "doneCount": 1495,
  "counts": {
-  "open": 38,
+  "open": 40,
   "blocked": 49,
-  "provisional": 133,
+  "provisional": 134,
   "done": 1495,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 40,
   "blocked": 41,
-  "provisional": 92,
+  "provisional": 93,
   "done": 1345,
   "idk": 0
  },
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_en_seed",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_78s_es_galois",
+   "id": "infra_73s_br_core",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -25037,22 +25032,29 @@
    "label": "Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor",
    "section": 7,
    "file": "AEC/Section7/infra_73s_br_core.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "aec.tex 2866-2874 'Present A = F (I) on a well-order ... Let Z_0 be the set of all term values on J_0 ... By Lemma 6.4, give both types placements ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... The testing theorem proves equality over A_*.'",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2866-2874 'Present A = F (I) on a well-order ... Let Z_0 be the set of all term values on J_0 ... By Lemma 6.4, give both types placements ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... The testing theorem proves equality over A_*.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_73s_br_moved",
+    "infra_73s_br_place",
+    "infra_73s_br_seq"
+   ],
    "declKind": "theorem",
    "deps": [
     "general_64_wellOrdered",
-    "infra_69s_exists_seq"
+    "infra_69s_exists_seq",
+    "infra_73s_br_moved",
+    "infra_73s_br_place",
+    "infra_73s_br_seq"
    ],
    "idk": false,
    "axioms": [
@@ -25085,6 +25087,94 @@
    "idk": false,
    "axioms": [
     "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_73s_br_moved",
+   "label": "Prop 7.3 (scheme): q answers a test and its block-moved copy alike",
+   "section": 7,
+   "file": "AEC/Section7/infra_73s_br_moved.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2872 'No position of either candidate separates the interior of J, so the move preserves the natural diagram with either candidate.'; port of infra_73_moved_answer via natDiag_pattern.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.3 (scheme): q answers a test and its block-moved copy alike",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_73_block_restriction"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_73s_br_place",
+   "label": "Prop 7.3 (scheme): a Lemma 6.4 placement of q over F(I) ≅ A",
+   "section": 7,
+   "file": "AEC/Section7/infra_73s_br_place.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2870 'By Lemma 6.4, give both types placements over the displayed presentation of A'; general_64_wellOrdered.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.3 (scheme): a Lemma 6.4 placement of q over F(I) ≅ A",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "general_64_wellOrdered"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_73s_br_seq",
+   "label": "Prop 7.3 (scheme): a sublist of length (τ+ℵ₀)⁺ of an approximation list is one",
+   "section": 7,
+   "file": "AEC/Section7/infra_73s_br_seq.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2866 'Increasing χ if necessary, all the supports in the chosen approximation lists have cardinality at most χ'; 2868 'Its size has a bound depending only on σ.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.3 (scheme): a sublist of length (τ+ℵ₀)⁺ of an approximation list is one",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -65755,6 +65845,31 @@
    "kind": "hard"
   },
   {
+   "from": "infra_73s_br_seq",
+   "to": "infra_73s_br_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_73s_br_place",
+   "to": "infra_73s_br_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_73s_br_moved",
+   "to": "infra_73s_br_core",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_wellOrdered",
+   "to": "infra_73s_br_place",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_73_block_restriction",
+   "to": "infra_73s_br_moved",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -65895,7 +66010,9 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_713_prime_hull",
-  "infra_73s_br_core",
+  "infra_73s_br_moved",
+  "infra_73s_br_place",
+  "infra_73s_br_seq",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

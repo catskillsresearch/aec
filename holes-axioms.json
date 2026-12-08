@@ -2993,6 +2993,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_73s_br_moved": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_73s_br_place": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_73s_br_seq": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_73s_exclusive": [
    "propext",
    "Classical.choice",
@@ -6880,7 +6898,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:53:38Z",
+ "generated": "2026-12-08T21:57:21Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7458,6 +7476,9 @@
   "infra_73s_block_restrict": "theorem",
   "infra_73s_br_core": "theorem",
   "infra_73s_br_fix": "theorem",
+  "infra_73s_br_moved": "theorem",
+  "infra_73s_br_place": "theorem",
+  "infra_73s_br_seq": "theorem",
   "infra_73s_exclusive": "theorem",
   "infra_73s_restrict_fixed": "theorem",
   "infra_73s_tied_of_fixed": "theorem",
