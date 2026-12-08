@@ -75,7 +75,7 @@ theorem infra_11_10_tree (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     let ρ : ULift.{u} (Fin k) ⊕ β → β ⊕ (treeLevels sc × ULift.{u} (Fin k)) :=
       Sum.elim (fun i => Sum.inr (η, i)) Sum.inl
     have hρ : Function.Injective ρ := by
-      rintro (i | j) (i' | j') h <;> simp [ρ] at h ⊢ <;> first | exact h | exact ULift.ext _ _ h
+      rintro (i | j) (i' | j') h <;> simp [ρ] at h ⊢ <;> exact h
     have hsub := W.diagramEq_precomp F.U F.U _ _ ρ hρ hDE
     have h12 : W.DiagramEq (X := U) (Y := U) (Sum.elim (c η) (fB e1)) (Sum.elim (c η) (fB e2)) := by
       convert hsub using 1 <;> funext t <;> rcases t with i | j <;> rfl
