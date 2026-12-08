@@ -28,7 +28,16 @@ theorem infra_610s_ta_chart {K : AbstractElementaryClass.{u}} {S : SystemShape.{
       (_ : WellFoundedLT I) (hI : #I = μ)
       (ψ : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ ((tail.N.atLevel hμ).pres I hI))),
       W.IsStructIso (X := B) (Y := (tail.N.atLevel hμ).pres I hI) ψ := by
-  sorry
+  classical
+  have hμinf := W.eligible_infinite μ hμ
+  have hR := retWell_card hμinf
+  haveI : Fact (IsPadded (RetWell μ)) := ⟨ret_padded _⟩
+  haveI hne : Nonempty (RetWell μ) :=
+    mk_ne_zero_iff.mp (by rw [hR]; exact (aleph0_pos.trans_le hμinf).ne')
+  have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans_le hμinf
+  let P := (tail.N.atLevel hμ).pres (RetWell μ) hR
+  obtain ⟨ψ, hψ, -⟩ := (W.diagram_iso B P _ _ h0).1 (W.diagram_empty B P)
+  exact ⟨RetWell μ, inferInstance, hne, inferInstance, inferInstance, hR, ψ, hψ⟩
 
 end
 end AEC
