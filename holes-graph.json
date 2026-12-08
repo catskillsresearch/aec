@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T13:44:13Z",
+ "updated": "2026-12-08T13:46:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
+ "sorryCount": 72,
  "doneCount": 1310,
  "counts": {
-  "open": 70,
+  "open": 71,
   "blocked": 22,
   "provisional": 136,
   "done": 1310,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 69,
+  "open": 70,
   "blocked": 17,
   "provisional": 100,
   "done": 1157,
@@ -42,28 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_10_6_pB",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_6_pB_lift",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_6_pB_lift_tied",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_known_product",
-   "from": "blocked",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -7248,7 +7227,8 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_6_scheme"
+    "infra_10_6_scheme",
+    "infra_10_6_unique_amalg"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -7265,7 +7245,8 @@
    },
    "deps": [
     "infra_10_6_pB",
-    "infra_10_6_scheme"
+    "infra_10_6_scheme",
+    "infra_10_6_unique_amalg"
    ],
    "column": 33,
    "axioms": [
@@ -7349,6 +7330,37 @@
     "tierName": "medium"
    },
    "column": 34
+  },
+  {
+   "id": "infra_10_6_unique_amalg",
+   "label": "10.6: two nonalgebraic extensions of p₀ over B at B's level are identified in an amalgam",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_unique_amalg.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4066 'For a pointed model B at such a level, p₀ has a unique nonalgebraic extension p^B over B'; 4070 'The bounded testing theorem gives equality over B'; 2802; 457",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6: two nonalgebraic extensions of p₀ over B at B's level are identified in an amalgam",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_6_pB_restrict",
+    "infra_10_6_pB_testing"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 8
   },
   {
    "id": "infra_10_7_assemble",
@@ -58622,6 +58634,21 @@
   {
    "from": "infra_713s_lift_det",
    "to": "infra_713s_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_unique_amalg",
+   "to": "infra_10_6_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_testing",
+   "to": "infra_10_6_unique_amalg",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_restrict",
+   "to": "infra_10_6_unique_amalg",
    "kind": "hard"
   },
   {

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:44:13Z\
-**`sorry` tokens in `AEC/`:** 71 · 70 open · 22 blocked · 0 idk · 1310 done + 136 provisional · 1538 nodes.
+**Updated:** 2026-12-08T13:46:37Z\
+**`sorry` tokens in `AEC/`:** 72 · 71 open · 22 blocked · 0 idk · 1310 done + 136 provisional · 1539 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,12 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_10_6_pB` | blocked | done |
-| `infra_10_6_pB_lift` | blocked | done |
-| `infra_10_6_pB_lift_tied` | open | done |
-| `infra_10_7_known_product` | blocked | done |
+_None._
 
 ## Open now
 
@@ -31,6 +26,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
+| `infra_10_6_unique_amalg` | infra | 10.6: two nonalgebraic extensions of p₀ over B at B's level are identified in an amalgam | `AEC/Section10/infra_10_6_unique_amalg.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
@@ -1656,9 +1652,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_6_pB_seed` | infra | 10.6: a realization of p₀ outside a pointed base at its level |  |
 | done | `infra_10_6_pB_seed_lift` | infra | 10.6: mixed free extension of tp(a/A), outside the base (Thm 6.10 + Lemma 10.1) |  |
 | done | `infra_10_6_pB_testing` | infra | 10.6 uniqueness: bounded testing gives equality over B |  |
-| provisional | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `infra_10_6_scheme` |
+| provisional | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `infra_10_6_scheme`, `infra_10_6_unique_amalg` |
 | open | `infra_10_6_scheme` | infra | 10.6 pointed working scheme |  |
 | done | `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions |  |
+| open | `infra_10_6_unique_amalg` | infra | 10.6: two nonalgebraic extensions of p₀ over B at B's level are identified in an amalgam |  |
 | provisional | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_remaining`, `proposition_10_6` |
 | done | `infra_10_7_closure` | infra | proposition_10_7: closure / packaging into the stated conclusion |  |
 | done | `infra_10_7_coherence` | infra | proposition_10_7: coherence / arrows / diagrams |  |

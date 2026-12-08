@@ -2680,3 +2680,17 @@ over an object at a smaller eligible level is computed in a section of that leve
   given bijection, as in "any actual list with the specified finite products".
 - `infra_713s_lift` (aec.tex 3075) pre-decomposed: `infra_713s_lift_proj` (Prop 6.12 finite
   projections) and `infra_713s_lift_det` (witnessed uniqueness at the receiving base).
+
+### Prop 10.6 uniqueness amalgam: extensions at B's level; split out of `infra_10_6_scheme` (Dec 8) — interpretation, NOT a repair
+
+Paper: aec.tex 4066 "For a pointed model B at such a level, p₀ has a unique nonalgebraic extension
+p^B over B"; 4070 "The bounded testing theorem gives equality over B"; 2802 "All objects and
+extensions in a displayed type are at one eligible level, unless a change of level is stated";
+457 "No amalgamation ... hypothesis is assumed". The last clause of `infra_10_6_scheme` asked for a
+strong amalgam over B of two realizations in extensions N1, N2 of *any* size — amalgamation above
+closed levels, which the paper never has (the repo has only `ClosedLevel.amalgamation` at one level).
+Now N1, N2 have B's size (`Model.card N1 = Model.card B.M`, same for N2) in `infra_10_6_remaining`,
+`infra_10_6_assemble`, `proposition_10_6`, and the clause is a separate node
+`infra_10_6_unique_amalg` (from `IsPointedScheme` + `infra_10_6_pB_testing`), removed from the
+open construction stub `infra_10_6_scheme`. No consumer used the unbounded form. (Lemma 10.8's
+statement has a similar unbounded amalgam clause; not touched here.)

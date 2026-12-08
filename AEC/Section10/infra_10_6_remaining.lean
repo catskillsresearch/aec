@@ -2,6 +2,7 @@ module
 
 public import AEC.Section10.ResultsSupport
 public import AEC.Section10.infra_10_6_scheme
+public import AEC.Section10.infra_10_6_unique_amalg
 public import AEC.Section10.infra_10_6_pB
 
 /-!
@@ -42,7 +43,8 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
           (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
           (a2 : N2.carrier),
-          K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+          K.Mem N1 → K.Mem N2 → Model.card N1 = Model.card B.M → Model.card N2 = Model.card B.M →
+          K.Strong g1 → K.Strong g2 →
           D.realizes N1 (g1.comp B.copy) a1 → D.realizes N2 (g2.comp B.copy) a2 →
           (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
           ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
@@ -70,7 +72,8 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             q'.ν = ν ∧ q'.NonAlg ∧ q'.ExtendsP0 D C ∧ General.IsTiedFreeMixed f q q' e ∧
             ∃ (r : TupleOver K oneVertexShape.{u} W hμ B) (er : r.idx ≃ q'.idx),
               TupleOver.SectionRestrictOf f q' r er ∧ SameGaloisType q r (e.trans er.symm) (Equiv.refl r.idx)) := by
-  obtain ⟨W, hW, hlev, hne, hT5, hpt, ⟨C, hPS⟩, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
+  obtain ⟨W, hW, hlev, hne, hT5, hpt, ⟨C, hPS⟩, hcat, hiso⟩ := infra_10_6_scheme K D hD
+  have hamalg := infra_10_6_unique_amalg K D hD hD0 W hW hlev hne C hPS
   exact ⟨W, hW, hlev, hne, hT5, hpt, hcat, hiso, hamalg, C, hPS, infra_10_6_pB K D hD hD0 W hW hlev hne C hPS⟩
 
 end

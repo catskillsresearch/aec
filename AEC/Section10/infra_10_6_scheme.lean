@@ -36,17 +36,7 @@ theorem infra_10_6_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
           ∀ a, e (P.copy a) = Q.copy a) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ),
         ∃ f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y),
-          W.IsStructIso (X := X) (Y := Y) f) ∧
-      (∀ (B : PointedModel K D), (∃ μ, μ ∈ W.eligible ∧ Model.card B.M = μ) →
-        ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
-          (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
-          (a2 : N2.carrier),
-          K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
-          D.realizes N1 (g1.comp B.copy) a1 → D.realizes N2 (g2.comp B.copy) a2 →
-          (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
-          ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
-            (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-            K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) := by
+          W.IsStructIso (X := X) (Y := Y) f) := by
   sorry
 
 end

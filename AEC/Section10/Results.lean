@@ -226,7 +226,8 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
           (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
           (a2 : N2.carrier),
-          K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+          K.Mem N1 → K.Mem N2 → Model.card N1 = Model.card B.M → Model.card N2 = Model.card B.M →
+          K.Strong g1 → K.Strong g2 →
           D.realizes N1 (g1.comp B.copy) a1 → D.realizes N2 (g2.comp B.copy) a2 →
           (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
           ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
@@ -302,7 +303,8 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
           (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (a1 : N1.carrier)
           (a2 : N2.carrier),
-          K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+          K.Mem N1 → K.Mem N2 → Model.card N1 = Model.card B.M → Model.card N2 = Model.card B.M →
+          K.Strong g1 → K.Strong g2 →
           D.realizes N1 (g1.comp B.copy) a1 → D.realizes N2 (g2.comp B.copy) a2 →
           (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
           ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
