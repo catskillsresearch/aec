@@ -63,7 +63,36 @@ theorem infra_79s_identify {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
             (asTuple (SystemArrow.comp φ incl')
               (W.comp φ incl' (W.structural_iso X A' φ hφ) hincl') b')
             (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  obtain ⟨T1, h1, Hseq⟩ := infra_79s_id_seq W hW T5 hT5
+  obtain ⟨T2, h2, Htest⟩ := infra_79s_id_testing W hW T5 hT5
+  obtain ⟨T3, h3, Htrans⟩ := infra_79s_galois_trans W hW T5 hT5
+  refine ⟨T1 ∩ T2 ∩ T3, (h1.inter h2).inter h3, ?_⟩
+  rintro ν l ⟨⟨n1, n2⟩, n3⟩ ⟨⟨l1, l2⟩, l3⟩ hν hl hνl X p hidx B U ι hι f hf bU hgal hT
+    A' U' toA toU incl' htoA htoU hincl' hsq b' hbU hX
+  let q : TupleOver K S W hl B := asTuple f hf bU
+  obtain ⟨τ0, hτ0, htest⟩ := Htest ν l n2 l2 hν hl hνl #p.idx hidx
+  obtain ⟨seq, hτ, hlen⟩ := Hseq ν l n1 l1 hν hl hνl ι hι q rfl hidx τ0 hτ0
+  obtain ⟨φ, hφ, hans⟩ :=
+    infra_79s_anchor_transport ι toA hι htoA q hT seq hX hidx hνl hlen
+  have hc := W.comp φ toA (W.structural_iso X A' φ hφ) htoA
+  have h12 : SameGaloisType (q.restrict ι hι) (q.restrict (SystemArrow.comp φ toA) hc)
+      (Equiv.refl _) (Equiv.refl _) := by
+    refine htest X (q.restrict ι hι) (q.restrict (SystemArrow.comp φ toA) hc) (Equiv.refl _) rfl rfl le_rfl (fun {β} Z0 hβ => ?_)
+    have d := hans Z0 (hβ.trans hτ) (hβ.trans_lt hτ0)
+    have e : alignJoint (Equiv.refl _) (typeJoint (p := q.restrict ι hι) Z0) =
+        typeJoint (p := q.restrict ι hι) Z0 := by
+      funext t
+      rcases t with k | x <;> rfl
+    exact e ▸ d
+  have h32 := infra_79s_id_section φ hφ toA toU incl' f hf htoA htoU hincl' hsq bU b' hbU
+  have hp2 := Htrans ν l n3 l3 hν hl hνl X p (q.restrict ι hι)
+    (q.restrict (SystemArrow.comp φ toA) hc) (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
+    rfl hidx hgal h12
+  exact ⟨φ, hφ, Htrans ν l n3 l3 hν hl hνl X p
+    (q.restrict (SystemArrow.comp φ toA) hc)
+    (asTuple (SystemArrow.comp φ incl') (W.comp φ incl' (W.structural_iso X A' φ hφ) hincl') b')
+    (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
+    rfl hidx hp2 h32.symm⟩
 
 end
 end AEC
