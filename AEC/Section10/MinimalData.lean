@@ -54,6 +54,13 @@ structure MinimalData (K : AbstractElementaryClass.{u}) where
   Delta_strong : ∀ (M N : Model K.τ) (c : Language.Embedding K.τ M0.carrier M.carrier)
     (g : Language.Embedding K.τ M.carrier N.carrier), K.Mem M → K.Mem N → K.Strong g →
     Delta M c → Delta N (g.comp c)
+  /-- `Δ` restricts to strong submodels containing the copy: Corollary 10.10's proof, aec.tex
+  4157 "The point diagram restricts correctly to them"; `Δ` is the stabilized diagram of the
+  enumeration (4064), and stabilized diagrams have "restriction compatibility, and preservation
+  under strong maps" (aec.tex 2190, Proposition 4.2). -/
+  Delta_reflect : ∀ (N M : Model K.τ) (c : Language.Embedding K.τ M0.carrier N.carrier)
+    (i : Language.Embedding K.τ N.carrier M.carrier), K.Strong i →
+    Delta M (i.comp c) → Delta N c
 
 end
 end AEC

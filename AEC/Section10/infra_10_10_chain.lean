@@ -35,6 +35,13 @@ def DiagramRestricts {K : AbstractElementaryClass.{u}} (D : MinimalData K) : Pro
     ∀ himg : ∀ x, ∃ y, i y = c x,
     D.Delta N (factorEmbedding c i himg)
 
+/-- `Δ` restricts to strong submodels containing the copy (`MinimalData.Delta_reflect`). -/
+theorem MinimalData.diagramRestricts {K : AbstractElementaryClass.{u}} (D : MinimalData K) :
+    DiagramRestricts D := by
+  intro N M c i hc hi himg
+  refine D.Delta_reflect N M _ i hi ?_
+  rwa [factorEmbedding_comp]
+
 /-- The natural number represented by an ordinal below `ω`. -/
 noncomputable def chainNatOf (i : Ordinal.{u}) (hi : i < Ordinal.omega0) : ℕ :=
   Classical.choose (Ordinal.lt_omega0.mp hi)

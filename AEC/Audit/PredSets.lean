@@ -372,6 +372,7 @@ noncomputable abbrev predMinimal : MinimalData predAEC.{u} where
   Delta _ _ := True
   Delta_base := trivial
   Delta_strong _ _ _ _ _ _ _ _ := trivial
+  Delta_reflect _ _ _ _ _ _ := trivial
 
 /-- A pointed model: `ℕ ⊕ X` with predicate `S` on `X`. -/
 noncomputable def ptdP (X : Type u) (S : Set X) : PointedModel predAEC.{u} predMinimal.{u} where

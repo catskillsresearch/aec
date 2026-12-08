@@ -2348,3 +2348,15 @@ preserve the indicated copy pointwise", 4066). That is `SameGaloisType`.
   closed levels. `infra_11_11_remaining` only needs `∃ T`, so the repair is to let the dominated step
   shrink the tail (intersect with the 7.13 subclass; `FreeLiftFresh`/`FiniteFreshProduct` are
   `∀ μ ∈ T` statements and pass to subtails). Not yet done.
+
+### Corollary 10.10 without the extra `DiagramRestricts` hypothesis (Dec 8) — fidelity fix, NOT a repair
+
+`corollary_10_10` carried `hΔ : DiagramRestricts D`, a hypothesis the paper does not state. Its
+proof uses it at aec.tex 4157 "The point diagram restricts correctly to them": Δ is "the stabilized
+diagram of this entire enumeration" (4064), and stabilized diagrams have "restriction
+compatibility, and preservation under strong maps" (2190, Prop 4.2). So it is a property of the
+fixed Δ, like `Delta_strong`: new `MinimalData.Delta_reflect` (Δ reflects along strong maps),
+supplied by `infra_10_2_delta` (still proved) and the audit witnesses (Δ = True);
+`MinimalData.diagramRestricts` derives `DiagramRestricts D`. `corollary_10_10` and
+`infra_10_10_assemble` drop `hΔ`. This unblocks the uses of Cor 10.10 in Sections 11 and 14
+(`infra_11_10_zero_ktype`, `infra_14_4_zero`), whose statements have no such hypothesis.

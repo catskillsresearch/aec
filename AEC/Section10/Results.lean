@@ -514,8 +514,7 @@ theorem theorem_10_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
         Function.Surjective f :=
   infra_10_9_assemble K D hD
 theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    (hΔ : DiagramRestricts D) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -528,7 +527,7 @@ theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have := infra_10_10_key_estimate
   have := infra_10_10_coherence
   have := infra_10_10_closure
-  exact infra_10_10_remaining K D hD hls0 hΔ
+  exact infra_10_10_remaining K D hD hls0 D.diagramRestricts
 /-- **Corollary 10.10** (No-growth and rank on the entire tail). Above a threshold, a strong
 inclusion of pointed models with the same point set is an isomorphism, and a pointed model
 larger than the threshold has point-set cardinality equal to its own cardinality.
@@ -542,8 +541,7 @@ say that the points are unchanged and is refuted in the AEC of all sets
 The level `λ₀` is at least `LS(K)`, so a point in the image of a strong map has a section of
 size `λ₀` inside the domain. -/
 theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    (hΔ : DiagramRestricts D) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -551,7 +549,7 @@ theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         Function.Bijective f) ∧
       ∀ M : PointedModel K D, lam < Model.card M.M →
         #{x | InPointSet D M.M M.copy x} = Model.card M.M :=
-  infra_10_10_assemble K D hD hls0 hΔ
+  infra_10_10_assemble K D hD hls0
 
 end
 end AEC
