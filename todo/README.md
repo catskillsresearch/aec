@@ -1,6 +1,6 @@
 # todo/ — standalone hole files
 
-One file per open `sorry` in the repo (catskillsresearch/aec), cut from commit `21cf6809a8`
+One file per open `sorry` in the repo (catskillsresearch/aec), cut from commit `b8d1cbb43e`
 on 2026-12-08 (ET). Each file:
 
 * imports only `Mathlib`;
@@ -34,11 +34,11 @@ exactly the same type as in the repo.
 | file | original location | lines | defs (full) | lemmas (admit) | compiles | cited-result warnings |
 |---|---|---:|---:|---:|---|---|
 | `general_proposition_7_5_scheme_embed.lean` | `AEC/Section7/general_proposition_7_5_scheme_embed.lean`:31 | 2648 | 110 | 26 | yes | needs general-scheme Theorem 7.9; repo has only the one-vertex / single-model case |
-| `general_proposition_7_8_scheme.lean` | `AEC/Section7/general_proposition_7_8_scheme.lean`:30 | 2619 | 112 | 27 | yes | — |
 | `infra_10_1_moved_realization.lean` | `AEC/Section10/infra_10_1_moved_realization.lean`:23 | 1789 | 73 | 22 | yes | needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case |
 | `infra_10_2_type.lean` | `AEC/Section10/infra_10_2_type.lean`:23 | 976 | 38 | 4 | yes | — |
-| `infra_10_6_pB_lift.lean` | `AEC/Section10/infra_10_6_pB_lift.lean`:24 | 1861 | 70 | 6 | yes | — |
-| `infra_10_6_scheme.lean` | `AEC/Section10/infra_10_6_scheme.lean`:23 | 1702 | 61 | 6 | yes | — |
+| `infra_10_6_pB_lift_section.lean` | `AEC/Section10/infra_10_6_pB_lift_section.lean`:26 | 1791 | 67 | 6 | yes | — |
+| `infra_10_6_pB_lift_tied.lean` | `AEC/Section10/infra_10_6_pB_lift_tied.lean`:24 | 2426 | 98 | 28 | yes | — |
+| `infra_10_6_scheme.lean` | `AEC/Section10/infra_10_6_scheme.lean`:23 | 1735 | 63 | 6 | yes | — |
 | `infra_10_7_st_chain.lean` | `AEC/Section10/infra_10_7_st_chain.lean`:23 | 3231 | 133 | 29 | yes | — |
 | `infra_10_7_st_local.lean` | `AEC/Section10/infra_10_7_st_local.lean`:23 | 2341 | 93 | 26 | yes | — |
 | `infra_10_8_prescription.lean` | `AEC/Section10/infra_10_8_prescription.lean`:23 | 527 | 14 | 0 | yes | — |
@@ -64,15 +64,15 @@ exactly the same type as in the repo.
 | `infra_12_3_above.lean` | `AEC/Section12/infra_12_3_above.lean`:23 | 734 | 32 | 0 | yes | — |
 | `infra_12_5_raw.lean` | `AEC/Section12/infra_12_5_raw.lean`:23 | 554 | 19 | 0 | yes | — |
 | `infra_12_6_above.lean` | `AEC/Section12/infra_12_6_above.lean`:23 | 504 | 16 | 0 | yes | — |
-| `infra_14_2_su_ls_closure.lean` | `AEC/Section14/infra_14_2_su_ls_closure.lean`:34 | 894 | 37 | 1 | yes | cites Lemma 14.2, which is still OPEN in the repo |
-| `infra_14_2_su_small.lean` | `AEC/Section14/infra_14_2_su_small.lean`:32 | 972 | 37 | 3 | yes | cites Lemma 14.2, which is still OPEN in the repo; cites Corollary 10.10, which is still OPEN in the repo |
-| `infra_14_2_su_system.lean` | `AEC/Section14/infra_14_2_su_system.lean`:37 | 941 | 38 | 2 | yes | cites Lemma 14.2, which is still OPEN in the repo |
 | `infra_14_3_step.lean` | `AEC/Section14/infra_14_3_step.lean`:23 | 739 | 33 | 1 | yes | cites Theorem 12.2, which is still OPEN in the repo |
-| `infra_14_5_point.lean` | `AEC/Section14/infra_14_5_point.lean`:28 | 2163 | 80 | 11 | yes | cites Proposition 10.6, which is still OPEN in the repo; cites Proposition 10.2, which is still OPEN in the repo; cites Corollary 14.4, which is still OPEN in the repo; cites Corollary 10.10, which is still OPEN in the repo |
+| `infra_14_5_point.lean` | `AEC/Section14/infra_14_5_point.lean`:28 | 2181 | 83 | 11 | yes | cites Proposition 10.6, which is still OPEN in the repo; cites Proposition 10.2, which is still OPEN in the repo; cites Corollary 14.4, which is still OPEN in the repo; cites Corollary 10.10, which is still OPEN in the repo |
 | `infra_713_prime_hull.lean` | `AEC/Section7/infra_713_prime_hull.lean`:31 | 1862 | 71 | 7 | yes | cites Proposition 10.7, which is still OPEN in the repo |
-| `infra_713s_continuity.lean` | `AEC/Section7/infra_713s_continuity.lean`:26 | 2624 | 117 | 24 | yes | — |
+| `infra_713s_cont_finite.lean` | `AEC/Section7/infra_713s_cont_finite.lean`:24 | 2642 | 118 | 24 | yes | — |
+| `infra_713s_cont_whole.lean` | `AEC/Section7/infra_713s_cont_whole.lean`:24 | 2641 | 118 | 24 | yes | — |
 | `infra_713s_lift.lean` | `AEC/Section7/infra_713s_lift.lean`:26 | 2408 | 98 | 23 | yes | needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case |
 | `infra_713s_unique.lean` | `AEC/Section7/infra_713s_unique.lean`:26 | 2910 | 125 | 26 | yes | needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case |
+| `infra_78s_pair.lean` | `AEC/Section7/infra_78s_pair.lean`:23 | 1768 | 74 | 2 | yes | — |
+| `infra_78s_rename_iso.lean` | `AEC/Section7/infra_78s_rename_iso.lean`:23 | 901 | 31 | 0 | yes | — |
 | `infra_79s_galois_trans.lean` | `AEC/Section7/infra_79s_galois_trans.lean`:23 | 2472 | 106 | 24 | yes | needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case |
 | `infra_79s_identify.lean` | `AEC/Section7/infra_79s_identify.lean`:27 | 1039 | 38 | 0 | yes | — |
 | `infra_79s_lift_base.lean` | `AEC/Section7/infra_79s_lift_base.lean`:23 | 801 | 28 | 0 | yes | — |
@@ -115,10 +115,6 @@ exactly the same type as in the repo.
 * `infra_11_13_dominated`: cites Claim 11.11, which is still OPEN in the repo
 * `infra_11_13_embed`: cites Claim 11.11, which is still OPEN in the repo
 * `infra_11_7_objects`: cites Proposition 11.6, which is still OPEN in the repo
-* `infra_14_2_su_ls_closure`: cites Lemma 14.2, which is still OPEN in the repo
-* `infra_14_2_su_small`: cites Lemma 14.2, which is still OPEN in the repo
-* `infra_14_2_su_small`: cites Corollary 10.10, which is still OPEN in the repo
-* `infra_14_2_su_system`: cites Lemma 14.2, which is still OPEN in the repo
 * `infra_14_3_step`: cites Theorem 12.2, which is still OPEN in the repo
 * `infra_14_5_point`: cites Proposition 10.6, which is still OPEN in the repo
 * `infra_14_5_point`: cites Proposition 10.2, which is still OPEN in the repo

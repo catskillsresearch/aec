@@ -4,11 +4,11 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_14_5_point
   Original    : AEC/Section14/infra_14_5_point.lean, line 28
-  Snapshot    : commit 21cf6809a8
+  Snapshot    : commit b8d1cbb43e
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 80 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 83 repo definitions / structures / instances / abbrevs, with full bodies;
   * 11 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
@@ -1293,83 +1293,6 @@ end
 end AEC
 end
 
--- from AEC/Section6/MajorityValue.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-    {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible}
-    {base : W.Object μ hμ}
-    {p : TupleOver K S W hμ base}
-
-/-- **Definition 6.8.** A diagram is the majority value of an approximation sequence on `Z`
-when it disagrees with the sequence on at most `|Z| + ℵ₀` indices. Whenever the index is
-longer than that, the value is unique. -/
-def IsMajorityValue (A : ApproximationSequence p) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ base))
-    {ν : Cardinal.{u}} (hν : ν ∈ W.eligible) (repr : W.Object ν hν)
-    (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem hν repr)) : Prop :=
-  # {i : A.κIndex // ¬ W.DiagramEq (X := base) (Y := repr)
-      (seqJoint (A.family i) Z) xs} ≤ #ι + aleph0
-
-end
-end AEC
-end
-
--- from AEC/Section6/FreeExtension.lean
-section
-namespace AEC
-section
-universe u
-open Cardinal
-variable {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}}
-    {W : WorkingScheme K S}
-
-/-- The same tuple, read over the source of an arrow `A → B` by composing inclusions. -/
-def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hν B) : TupleOver K S W hμ A where
-  ν := q.ν
-  hν := q.hν
-  host := q.host
-  incl := SystemArrow.comp f q.incl
-  incl_arrow := W.comp f q.incl hf q.incl_arrow
-  idx := q.idx
-  val := q.val
-
-/-- **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some
-approximation sequence for `p` has a majority value on every query from `B` of size at most
-`I.τ`.
-
-The majority answer is the Prop 4.9–reflected joint `eB ∘ qPres` (freeness with identical
-params on the majority clause). Same Galois type is Thm 6.6 amalgam via the Lem 6.4 / Prop 4.9
-placement root (`infra_610_place_z_as_free_lift`, chart-root tests). -/
-def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (e : p.idx ≃ q.idx) : Prop :=
-  SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) ∧
-  ∃ I : ApproximationSequence p,
-    ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hν B)),
-      #ι ≤ I.τ →
-      ∃ (Z0 : ι → Occurrence K S (W.asSystem hμ A))
-        (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem q.hν q.host)),
-        IsMajorityValue I Z0 q.hν q.host xs
-
-end
-end AEC
-end
-
 -- from AEC/Section4/UniformTesting.lean
 section
 namespace AEC
@@ -1637,6 +1560,14 @@ universe u
 open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}}
 
+/-- `D`-diagram equality of two lists at the canonical bound `#α ⊔ ℵ₀`, in models above the
+threshold `t(#α ⊔ ℵ₀)`. -/
+def StableDiagram.SameD (D : StableDiagram K) {α : Type u} (M N : Model K.τ)
+    (xs : α → M.carrier) (ys : α → N.carrier) : Prop :=
+  ∃ (hM : K.Mem M) (hN : K.Mem N) (hMc : D.t (max #α ℵ₀) ≤ Model.card M)
+    (hNc : D.t (max #α ℵ₀) ≤ Model.card N),
+    D.same (le_max_left _ _) hM hN hMc hNc xs ys
+
 /-- The data of the single-model scheme of Proposition 5.6: a stable-diagram function, a bound
 `g`, and an order presentation. The bound `g` is required to be a `PlacedTester` so closed
 levels (`ClosedLevel K E D g μ`) are available at every eligible `μ` (Thm 4.11 / 6.6). -/
@@ -1811,6 +1742,51 @@ def closureTail (P : SingleModelData K) (T : Set Cardinal.{u}) : Set Cardinal.{u
   {μ | μ ∈ T ∧ (∀ σ, ℵ₀ ≤ σ → σ < μ → μ ∈ infra_73_tailSet P σ) ∧
     ∀ θ, θ < μ → ∃ ℓ, ℓ ∈ T ∧ θ < ℓ ∧ ℓ < μ}
 
+/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
+def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
+    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
+    (val : yIdx → Occurrence K S XY)
+    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
+  | Sum.inl i => val (e i)
+  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
+
+/-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
+answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
+def infra_78_isMoveMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    {q : TupleOver K S W hν A}
+    (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
+  ∀ i : seq.κIndex,
+    W.DiagramEq (X := A) (Y := B)
+      (seqJoint (seq.family i) Z0)
+      (seqJoint
+        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
+        Z)
+
+/-- **Mixed-level tied freeness**: `IsTiedFree` with the base `A` at level `ν` and `B` at level
+`μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
+`IsTiedFree`. -/
+def IsTiedFreeMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (q : TupleOver K S W hν A)
+    (qB : TupleOver K S W hμ B)
+    (eB : q.idx ≃ qB.idx) : Prop :=
+  ∀ (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
+    seq.τ + ℵ₀ < #(seq.κIndex) →
+    #ι ≤ seq.τ → #ι < ν →
+    infra_78_isMoveMixed f seq Z Z0 →
+    W.DiagramEq (X := q.host) (Y := qB.host)
+      (typeJoint (p := q) Z0)
+      (infra_612_anchored eB qB.incl qB.val Z)
+
 end
 end AEC.General
 end
@@ -1885,6 +1861,30 @@ def TupleOver.NonAlg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (q : TupleOver K S W hμ B) : Prop :=
   ∀ i (x : ((W.asSystem hμ B).obj (q.val i).1).carrier), q.incl.onVertex (q.val i).1 x ≠ (q.val i).2
 
+/-- A list of occurrences of a pointed object, preceded by the enumeration of the indicated copy
+of `M₀` (aec.tex 4068 "including the enumeration in every relevant diagram"). -/
+def PointedCopies.pointedList {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+    {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ) {α : Type u}
+    (xs : α → Occurrence K oneVertexShape (W.asSystem hμ X)) :
+    D.M0.carrier ⊕ α → ((W.asSystem hμ X).obj PUnit.unit).carrier :=
+  Sum.elim (C.copy X) (fun i => (xs i).2)
+
+/-- `r` is the restriction of `q'` (a tuple over `B'`) along `f : B → B'`, computed in a section at
+the level of `B` (aec.tex 2802: "All objects and extensions in a displayed type are at one eligible
+level, unless a change of level is stated ... A type over an object at a smaller eligible level is
+computed in a section of that level"): the host of `r` is at `B`'s level and maps by an arrow into
+the host of `q'`, over `f`, carrying `r`'s entries to those of `q'`. -/
+def TupleOver.SectionRestrictOf {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {B : W.Object μ hμ} {B' : W.Object ν hν}
+    (f : SystemArrow K S (W.asSystem hμ B) (W.asSystem hν B'))
+    (q' : TupleOver K S W hν B') (r : TupleOver K S W hμ B) (er : r.idx ≃ q'.idx) : Prop :=
+  r.ν = μ ∧ ∃ s : SystemArrow K S (W.asSystem r.hν r.host) (W.asSystem q'.hν q'.host),
+    W.permitted (X := r.host) (Y := q'.host) s ∧
+    (∀ v, (s.onVertex v).comp (r.incl.onVertex v) = (q'.incl.onVertex v).comp (f.onVertex v)) ∧
+    ∀ i, (⟨(r.val i).1, s.onVertex (r.val i).1 (r.val i).2⟩ : Occurrence K S _) = q'.val (er i)
+
 -- cited by the proof (Proposition 10.6): AEC/Section10/ResultsSupport.lean
 
 /-- **Proposition 10.6**'s pointed scheme (aec.tex 4066): "At all sufficiently closed levels µ above
@@ -1896,19 +1896,35 @@ diagram ∆ form a categorical working scheme. Arrows preserve the indicated cop
    preamble, aec.tex 3984 "a level is eligible for the single-model working scheme and for the
    refinements of the calculus that are explicitly invoked", here Theorem 6.10's mixed free
    extension, aec.tex 4070; they are Theorem 4.11 levels, `LamClosedLevel.closedLevel`);
-2. at one level, the arrows are exactly the strong maps preserving the indicated copy pointwise;
-3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ.
+2. the arrows, at one level and between levels (the "permitted mixed arrows" of aec.tex 4066), are
+   exactly the strong maps preserving the indicated copy pointwise (aec.tex 4066 "Arrows preserve the
+   indicated copy pointwise"; in the single-model scheme every strong map is an arrow,
+   Proposition 5.6);
+3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ;
+4. the scheme's diagrams are the single-model diagrams with the enumeration of the copy included
+   (aec.tex 4068 "The pointed version of the working package follows by reserving its supporting
+   positions and including the enumeration in every relevant diagram, as in Proposition 5.7"):
+   for lists bounded at both levels, `W.DiagramEq xs ys` is `D.SameD` of `m̄₀ ⊕ xs` and `m̄₀ ⊕ ys`
+   (`PointedCopies.pointedList`).
 INTERPRETATION (Dec 8), not a repair of the English proof: the paper's uniqueness and lifting
-claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies. -/
+claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies.
+Clauses 2 (mixed levels) and 4 added Dec 8 (interpretation, not a repair): without 4 the scheme's
+`DiagramEq` was unconstrained, so tied freeness (`General.IsTiedFreeMixed`, stated with
+`W.DiagramEq`) of `p^B` said nothing about the single-model diagrams the paper computes with. -/
 def PointedCopies.IsPointedScheme {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {D : MinimalData K} {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W) : Prop :=
   (∀ μ ∈ W.eligible, LamClosedLevel K μ) ∧
-  (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
-    (f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y)),
+  (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
+    (f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hν Y)),
     W.permitted (X := X) (Y := Y) f ↔ ∀ a, f.onVertex PUnit.unit (C.copy X a) = C.copy Y a) ∧
   (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), K.Mem P.M → Model.card P.M = μ →
     ∃ (X : W.Object μ hμ) (e : P.M.carrier ≃[K.τ] ((W.asSystem hμ X).obj PUnit.unit).carrier),
-      ∀ a, e (P.copy a) = C.copy X a)
+      ∀ a, e (P.copy a) = C.copy X a) ∧
+  (∀ {α : Type u} μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ)
+    (Y : W.Object ν hν) (xs : α → Occurrence K oneVertexShape (W.asSystem hμ X))
+    (ys : α → Occurrence K oneVertexShape (W.asSystem hν Y)), #α < μ → #α < ν →
+    (W.DiagramEq (X := X) (Y := Y) xs ys ↔
+      (singleModelData_of_categorical K).D.SameD _ _ (C.pointedList X xs) (C.pointedList Y ys)))
 
 /-- Each entry of a tuple over a pointed object `B` realizes `p₀` over the copy of `M₀` carried
 into the host: the tuple extends copies of `p₀`. -/
@@ -2032,9 +2048,11 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
           (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
           (hf : W.permitted (X := B) (Y := B') f)
           (q : TupleOver K oneVertexShape.{u} W hμ B),
-          Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
+          Nonempty (q.idx ≃ PUnit.{u + 1}) → q.ν = μ → q.NonAlg → q.ExtendsP0 D C →
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
-            q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
+            q'.ν = ν ∧ q'.NonAlg ∧ q'.ExtendsP0 D C ∧ General.IsTiedFreeMixed f q q' e ∧
+            ∃ (r : TupleOver K oneVertexShape.{u} W hμ B) (er : r.idx ≃ q'.idx),
+              TupleOver.SectionRestrictOf f q' r er ∧ SameGaloisType q r (e.trans er.symm) (Equiv.refl r.idx)) := by
   admit -- cited by the proof; OPEN in repo (sorry): AEC/Section10/Results.lean
 
 /-- **Corollary 10.10** (No-growth and rank on the entire tail). Above a threshold, a strong
@@ -2120,7 +2138,7 @@ included above, lemmas as statements proved `by admit`, definitions in full):
   - `AEC.proposition_10_6` (OPEN in repo (sorry), AEC/Section10/Results.lean).
     Doc: **Proposition 10.6** (Pointed working levels). At all sufficiently closed levels above the bounds for `|m̄₀| = λ₀`, models with a distinguished strong copy of `M₀` whose enumeration has diagram `Δ` form a categorical working scheme; `p₀` has a unique nonalgebraic extension `p^B` over each pointed model at such a level, and that extension is its free lift. The family lifts freely along pointed arrows, including permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.
   - `AEC.PointedCopies.IsPointedScheme` (def, given in full above, AEC/Section10/ResultsSupport.lean).
-    Doc: **Proposition 10.6**'s pointed scheme (aec.tex 4066): "At all sufficiently closed levels µ above the bounds for |m̄₀| = λ₀, models with a distinguished strong copy of M₀ whose enumeration has diagram ∆ form a categorical working scheme. Arrows preserve the indicated copy pointwise." `C.IsPointedScheme` records what the scheme `W` with indicated copies `C` *is*: 1. its levels are sufficiently closed single-model levels (`LamClosedLevel`, the closure tail of the single-model data, as for λ₀; aec.tex 4066 "At all sufficiently closed levels µ"; Section 10 preamble, aec.tex 3984 "a level is eligible for the single-model working scheme and for the refinements of the calculus that are explicitly invoked", here Theorem 6.10's mixed free extension, aec.tex 4070; they are Theorem 4.11 levels, `LamClosedLevel.closedLevel`); 2. at one level, the arrows are exactly the strong maps preserving the indicated copy pointwise; 3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ. INTERPRETATION (Dec 8), not a repair of the English proof: the paper's uniqueness and lifting claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies.
+    Doc: **Proposition 10.6**'s pointed scheme (aec.tex 4066): "At all sufficiently closed levels µ above the bounds for |m̄₀| = λ₀, models with a distinguished strong copy of M₀ whose enumeration has diagram ∆ form a categorical working scheme. Arrows preserve the indicated copy pointwise." `C.IsPointedScheme` records what the scheme `W` with indicated copies `C` *is*: 1. its levels are sufficiently closed single-model levels (`LamClosedLevel`, the closure tail of the single-model data, as for λ₀; aec.tex 4066 "At all sufficiently closed levels µ"; Section 10 preamble, aec.tex 3984 "a level is eligible for the single-model working scheme and for the refinements of the calculus that are explicitly invoked", here Theorem 6.10's mixed free extension, aec.tex 4070; they are Theorem 4.11 levels, `LamClosedLevel.closedLevel`); 2. the arrows, at one level and between levels (the "permitted mixed arrows" of aec.tex 4066), are exactly the strong maps preserving the indicated copy pointwise (aec.tex 4066 "Arrows preserve the indicated copy pointwise"; in the single-model scheme every strong map is an arrow, Proposition 5.6); 3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ; 4. the scheme's diagrams are the single-model diagrams with the enumeration of the copy included (aec.tex 4068 "The pointed version of the working package follows by reserving its supporting positions and including the enumeration in every relevant diagram, as in Proposition 5.7"): for lists bounded at both levels, `W.DiagramEq xs ys` is `D.SameD` of `m̄₀ ⊕ xs` and `m̄₀ ⊕ ys` (`PointedCopies.pointedList`). INTERPRETATION (Dec 8), not a repair of the English proof: the paper's uniqueness and lifting claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies. Clauses 2 (mixed levels) and 4 added Dec 8 (interpretation, not a repair): without 4 the scheme's `DiagramEq` was unconstrained, so tied freeness (`General.IsTiedFreeMixed`, stated with `W.DiagramEq`) of `p^B` said nothing about the single-model diagrams the paper computes with.
   - `AEC.PointedModel` (induct, given in full above, AEC/Section10/PointedModel.lean).
     Doc: **Proposition 10.6.** A pointed model is a model with a distinguished strong copy of `M₀` whose enumeration has the fixed diagram `Δ`.
   - `AEC.PointedCopies` (induct, given in full above, AEC/Section10/ResultsSupport.lean).

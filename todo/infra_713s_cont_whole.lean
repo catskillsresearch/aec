@@ -2,13 +2,13 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_713s_continuity
-  Original    : AEC/Section7/infra_713s_continuity.lean, line 26
-  Snapshot    : commit 21cf6809a8
+  Target      : AEC.infra_713s_cont_whole
+  Original    : AEC/Section7/infra_713s_cont_whole.lean, line 24
+  Snapshot    : commit b8d1cbb43e
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 117 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 118 repo definitions / structures / instances / abbrevs, with full bodies;
   * 24 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
@@ -1068,6 +1068,17 @@ def typeJoint {p : TupleOver K S W hμ base} {ι : Type u}
   | Sum.inl i => p.val i
   | Sum.inr j => ⟨(Z j).1, p.incl.onVertex (Z j).1 (Z j).2⟩
 
+/-- The subtuple (coordinate reindexing) of an actual type. -/
+def TupleOver.reindex {ι : Type u} (p : TupleOver K S W hμ base) (ρ : ι → p.idx) :
+    TupleOver K S W hμ base where
+  ν := p.ν
+  hν := p.hν
+  host := p.host
+  incl := p.incl
+  incl_arrow := p.incl_arrow
+  idx := ι
+  val := fun j => p.val (ρ j)
+
 /-- **Definition 6.8.** An approximation sequence for `p = tp(v/A)` at query size `τ` is an
 indexed family `(vᵢ : i < κ)` in `A`, each of the same index set as `v`, with bounded
 concatenation, such that for every parameter enumeration `Z` of size at most `τ` the set of
@@ -1742,8 +1753,6 @@ open Cardinal
 /-- A class of cardinals is closed under strictly increasing countable suprema. -/
 class CountablySupClosed (T : Set Cardinal.{u}) : Prop where
   sup : ∀ f : ℕ → Cardinal.{u}, (∀ n, f n ∈ T) → StrictMono f → sSup (Set.range f) ∈ T
-
--- cited by the proof (Convention 5.3): AEC/Section5/EligibleSubclass.lean
 
 /-- **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded
 subclass `T` closed under suprema of strictly increasing countable sequences. -/
@@ -2563,7 +2572,7 @@ end
 end AEC.General
 end
 
--- from AEC/Section7/infra_713s_continuity.lean
+-- from AEC/Section7/infra_713s_cont_whole.lean
 section
 namespace AEC
 section
@@ -2572,8 +2581,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_713s_continuity
--- original file: AEC/Section7/infra_713s_continuity.lean, line 26
+-- TARGET HOLE: AEC.infra_713s_cont_whole
+-- original file: AEC/Section7/infra_713s_cont_whole.lean, line 24
 -- ======================================================================
 
 /-
@@ -2591,24 +2600,18 @@ included above, lemmas as statements proved `by admit`, definitions in full):
     Doc: **Definition 7.7 gives the continuity oracle (proved, cycle 93).** For a mark `p` satisfying Definition 7.7 (`SatisfiesContinuityTied`), there is a tail `T` such that at every recursion level `κ ∈ T` above `|p|`'s level: for every same-level chain at `κ` and every bounded realization `b` over its union whose stage-`0` restriction is the (mixed) tied free lift of `p` along a base embedding `A → X₀`, if every stage restriction is tied free from a base `X_b → X₀` (and so is the stage-`0` restriction), then `b` is tied free from `X₀` over the union. Stage freeness from `X₀` comes from cancellation (`infra_78_chain_stage_free`). This discharges the `hF` hypothesis of `infra_78_matrix_limit_step_gen` (with `i = 0`) once the matrix supplies the stage-`0` seed.
   - `AEC.SatisfiesContinuity` (def, given in full above, AEC/Section7/ContinuityCondition.lean).
     Doc: **Definition 7.7.** A bounded marginal type `p` satisfies the continuity condition when, at a level to which it has been freely lifted, a realization that is free from the first stage of a chain at every stage is free from that first stage over the union.
-* Convention 5.3:
-  - `AEC.EligibleSubclass` (def, given in full above, AEC/Section5/EligibleSubclass.lean).
-    Doc: **Convention 5.3.** The input eligible class `S` contains a fixed definable unbounded subclass `T` closed under suprema of strictly increasing countable sequences.
 -/
 
 /-!
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme
-- source: aec.tex:3077 ("For continuity, take the actual coupled chain in Definition 7.7. Each finite sublist of the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union by local character and transitivity. These finite data are precisely the finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type at the union.")
-- step: For continuity, take the actual coupled chain in Definition 7.7. Each finite sublist of the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union by local character and transitivity. By the first assertion they determine its whole type at the union.
-- note: general-scheme version of `infra_713_continuity_same_level` / `infra_713_continuity_up` (single-model, used by `general_theorem_7_13`).
-  "Sufficiently closed" is read as an eligible subclass of the Convention 5.3 class `T5`
-  (aec.tex 2132).
-- excerpt: For continuity, take the actual coupled chain in Definition 7.7. Each finite sublist of the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union by local character and transitivity. By the first assertion they determine its whole type at the union.
+- step: the finite data determine the whole tied-free type at the union
+- excerpt: aec.tex 3077 "These finite data are precisely the finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type at the union."
+- note: piece of `infra_713s_continuity`; the chain, arrow and lift are those of Definition 7.7
+  (`General.SatisfiesContinuityTied`), at every level of the closure tail.
 -/
 
-/-- **Theorem 7.13 (2) (arbitrary scheme).** The marked marginal `tp(b/X)` of a bounded
-product-independent list of finite tuples satisfies Definition 7.7. -/
-theorem infra_713s_continuity {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+/-- If every finite sublist of the mark is tied free over the union, the whole mark is. -/
+theorem infra_713s_cont_whole {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
@@ -2616,7 +2619,21 @@ theorem infra_713s_continuity {K : AbstractElementaryClass.{u}} {S : SystemShape
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
         General.ProductIndependentTied L → #(Σ i, L.indexAt i) < μ →
-        General.SatisfiesContinuityTied Cl L.whole := by
+      ∀ μ' (hμ' : μ' ∈ W.eligible), μ' ∈ Cl.tail → μ ≤ μ' →
+      ∀ (C' : General.SameLevelChain W hμ')
+        (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ' (C'.obj 0 C'.hlim.1)))
+        (_hg : W.permitted (X := X) (Y := C'.obj 0 C'.hlim.1) g)
+        (b : TupleOver K S W hμ' C'.unionObj) (e : L.whole.idx ≃ b.idx),
+        b.ν = μ' →
+        General.IsTiedFreeMixed g L.whole
+          (b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)) e →
+        (∀ (ι : Type u) [Finite ι] (ix : ι → b.idx), Function.Injective ix →
+          General.IsTiedFree (C'.toUnion 0 C'.hlim.1)
+            ((b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)).reindex ix)
+            (b.reindex ix) (Equiv.refl _)) →
+        General.IsTiedFree (C'.toUnion 0 C'.hlim.1)
+          (b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)) b
+          (Equiv.refl _) := by
   sorry
 
 end

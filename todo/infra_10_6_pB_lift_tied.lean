@@ -2,14 +2,14 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_10_6_pB_lift
-  Original    : AEC/Section10/infra_10_6_pB_lift.lean, line 24
-  Snapshot    : commit 21cf6809a8
+  Target      : AEC.infra_10_6_pB_lift_tied
+  Original    : AEC/Section10/infra_10_6_pB_lift_tied.lean, line 24
+  Snapshot    : commit b8d1cbb43e
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
-  * 70 repo definitions / structures / instances / abbrevs, with full bodies;
-  * 6 repo lemmas, as statements only (proof replaced by `by admit`, marked
+  * 98 repo definitions / structures / instances / abbrevs, with full bodies;
+  * 28 repo lemmas, as statements only (proof replaced by `by admit`, marked
     `-- proved in repo: <file>`).
 The target theorem is at the end, after the paper excerpt its sorry is about.
 Fill the target's `sorry`; keep its statement and all definitions unchanged.
@@ -196,6 +196,21 @@ structure AbstractElementaryClass where
     ∃ N : Model τ, ∃ f : Language.Embedding τ N.carrier M.carrier,
       Mem N ∧ Strong f ∧ (∀ a ∈ A, ∃ n, f n = a) ∧
       Model.card N ≤ mk A + lsBound
+
+end
+end AEC
+end
+
+-- from AEC/Section1/ArbitrarilyLarge.lean
+section
+namespace AEC
+section
+universe u
+open Cardinal
+
+/-- `K` has arbitrarily large models: above every cardinal there is a larger model. -/
+class ArbitrarilyLarge (K : AbstractElementaryClass.{u}) : Prop where
+  large : ∀ κ : Cardinal.{u}, ∃ M : Model K.τ, K.Mem M ∧ κ ≤ Model.card M
 
 end
 end AEC
@@ -595,6 +610,23 @@ end
 end AEC
 end
 
+-- from AEC/Section2/DirectedLimit.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+attribute [local instance] Classical.propDecidable
+
+/-- A structure isomorphism out of a member of `K` is a strong embedding. -/
+lemma strong_of_equiv (K : AbstractElementaryClass.{u}) {M N : Model K.τ}
+    (e : M.carrier ≃[K.τ] N.carrier) (hM : K.Mem M) : K.Strong e.toEmbedding := by
+  admit -- proved in repo: AEC/Section2/DirectedLimit.lean
+
+end
+end AEC
+end
+
 -- from AEC/Section4/NaturalDiagram.lean
 section
 namespace AEC
@@ -879,6 +911,15 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       (xs : ∀ i, α → Occurrence K S (asSystem (hμ i) (X i))),
       (∀ i, #α < μ i) →
       (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
+
+/-- Ordinary schemes: structural isomorphism is vertexwise bijectivity. -/
+abbrev bijectiveStructIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {eligible : Set Cardinal.{u}}
+    {Object : ∀ μ : Cardinal.{u}, μ ∈ eligible → Type u}
+    (asSystem : ∀ {μ} (h : μ ∈ eligible), Object μ h → SystemObject K S)
+    {μ : Cardinal.{u}} {hμ : μ ∈ eligible} (X Y : Object μ hμ)
+    (f : SystemArrow K S (asSystem hμ X) (asSystem hμ Y)) : Prop :=
+  ∀ v, Function.Bijective (f.onVertex v)
 
 end
 end AEC
@@ -1265,6 +1306,8 @@ def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : �
   idx := q.idx
   val := q.val
 
+-- cited by the proof (Theorem 6.10): AEC/Section6/FreeExtension.lean
+
 /-- **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some
 approximation sequence for `p` has a majority value on every query from `B` of size at most
 `I.τ`.
@@ -1510,6 +1553,51 @@ end
 end AEC
 end
 
+-- from AEC/Section4/Prop43BAF.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal Function
+
+/-- **Proposition 4.3**, hull back-and-forth form. -/
+theorem prop43_hull_back_and_forth (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
+    (D : StableDiagram K)
+    (ζ : Cardinal.{u}) (hζ : ls K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
+    (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ) :
+    Categorical K ζ ∧
+    ∀ {α : Type u} (M N : Model K.τ) (xs : α → M.carrier) (ys : α → N.carrier)
+      (hM : K.Mem M) (hN : K.Mem N),
+      #α < ζ → Model.card M = ζ → Model.card N = ζ →
+      (∃ σ, ∃ hα : #α ≤ σ, ∃ _hσ : aleph0 ≤ σ,
+          ∃ hMcard : D.t σ ≤ Model.card M, ∃ hNcard : D.t σ ≤ Model.card N,
+        D.same hα hM hN hMcard hNcard xs ys) →
+      ∃ e : M.carrier ≃[K.τ] N.carrier, ∀ i, e (xs i) = ys i := by
+  admit -- cited by the proof; proved in repo: AEC/Section4/Prop43BAF.lean
+
+end
+end AEC
+end
+
+-- from AEC/Section4/ClosedLevels.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+
+/-- **Proposition 4.3 at a closure point.** `K` is categorical at every closure point above
+`ℓ`. -/
+theorem categorical_of_closurePoint [CategoricalUnbounded K] (D : StableDiagram K)
+    {g : Cardinal.{u} → Cardinal.{u}} {μ : Cardinal.{u}} (hμ : IsClosurePoint {D.t, g} μ)
+    (hℓ : ls K < μ) : Categorical K μ := by
+  admit -- cited by the proof; proved in repo: AEC/Section4/ClosedLevels.lean
+
+end
+end AEC
+end
+
 -- from AEC/Section4/Results.lean
 section
 namespace AEC
@@ -1524,6 +1612,32 @@ canonical diagrams together with Prop 4.2’s operational clauses (`trans`, `of_
 theorem proposition_4_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     Nonempty (StableDiagram K) := by
   admit -- proved in repo: AEC/Section4/Results.lean
+
+/-- **Proposition 4.3** (Categoricity at countably cofinal closure points). A cardinal `ζ > ℓ`
+of countable cofinality strictly above `t(σ)` for every infinite `σ < ζ` is a categoricity
+cardinal, and a diagram match of bounded tuples extends to an isomorphism.
+
+English proof (text.md): countable alternating back-and-forth using Prop 4.2 at sizes
+`t(σ) < ζ`, then union of partial strong matches.
+
+Existence at `ζ` is `exists_model_of_card_gt_ls` (`infra_zeta_model_existence`), under
+`ArbitrarilyLarge`. Uniqueness and the extension clause are the hull back-and-forth of
+`Prop43BAF.lean` (`prop43_hull_back_and_forth`): stages are partial matches carried by a
+common strong hull of size `t(σ) < ζ` (`HullMatch`), extended by `D.to_strong` between hulls;
+no strong embedding of the full `ζ`-models is used. -/
+theorem proposition_4_3 (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
+    (D : StableDiagram K)
+    (ζ : Cardinal.{u}) (hζ : ls K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
+    (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ) :
+    Categorical K ζ ∧
+    ∀ {α : Type u} (M N : Model K.τ) (xs : α → M.carrier) (ys : α → N.carrier)
+      (hM : K.Mem M) (hN : K.Mem N),
+      #α < ζ → Model.card M = ζ → Model.card N = ζ →
+      (∃ σ, ∃ hα : #α ≤ σ, ∃ _hσ : aleph0 ≤ σ,
+          ∃ hMcard : D.t σ ≤ Model.card M, ∃ hNcard : D.t σ ≤ Model.card N,
+        D.same hα hM hN hMcard hNcard xs ys) →
+      ∃ e : M.carrier ≃[K.τ] N.carrier, ∀ i, e (xs i) = ys i := by
+  admit -- cited by the proof; proved in repo: AEC/Section4/Results.lean
 
 end
 end AEC
@@ -1557,6 +1671,120 @@ universe u
 open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}}
 
+/-- A single `K`-model as a system of shape `oneVertexShape`. -/
+def oneVertexObject (K : AbstractElementaryClass.{u}) (M : Model K.τ) (hM : K.Mem M) :
+    SystemObject K oneVertexShape :=
+  ⟨fun _ => M, fun _ => hM, fun h => h.elim, fun h => h.elim⟩
+
+/-- A strong map as an arrow of one-vertex systems. -/
+def oneVertexArrow {M N : Model K.τ} {hM : K.Mem M} {hN : K.Mem N}
+    (f : Language.Embedding K.τ M.carrier N.carrier) (hf : K.Strong f) :
+    SystemArrow K oneVertexShape (oneVertexObject K M hM) (oneVertexObject K N hN) :=
+  ⟨fun _ => f, fun _ => hf, fun h => h.elim⟩
+
+/-- The element under an occurrence of a one-vertex system. -/
+def oneVertexVal {M : Model K.τ} {hM : K.Mem M}
+    (x : Occurrence K oneVertexShape (oneVertexObject K M hM)) : M.carrier :=
+  x.2
+
+/-- An element as an occurrence of a one-vertex system. -/
+def oneVertexOcc {M : Model K.τ} {hM : K.Mem M} (a : M.carrier) :
+    Occurrence K oneVertexShape (oneVertexObject K M hM) :=
+  ⟨PUnit.unit, a⟩
+
+/-- The term template of an order presentation: `I ↦ E(I)`, with `E.map` on order embeddings. -/
+def orderPresentationTemplate (E : OrderPresentation K)
+    (hE : ∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Mem (E.obj I)) :
+    TermTemplate K oneVertexShape where
+  present I := oneVertexObject K (E.obj I) (hE I)
+  onOrder f := oneVertexArrow (E.map f) (E.map_strong f)
+  onOrder_id := fun {I} _ _ v x => by
+    change E.map (OrderIso.refl I).toOrderEmbedding x = x
+    rw [E.map_id]
+    rfl
+  onOrder_comp := fun {I J P} _ _ _ _ _ _ f g v x => by
+    change E.map (f.trans g) x = E.map g (E.map f x)
+    rw [E.map_comp]
+    rfl
+
+/-- `D`-diagram equality of two lists at the canonical bound `#α ⊔ ℵ₀`, in models above the
+threshold `t(#α ⊔ ℵ₀)`. -/
+def StableDiagram.SameD (D : StableDiagram K) {α : Type u} (M N : Model K.τ)
+    (xs : α → M.carrier) (ys : α → N.carrier) : Prop :=
+  ∃ (hM : K.Mem M) (hN : K.Mem N) (hMc : D.t (max #α ℵ₀) ≤ Model.card M)
+    (hNc : D.t (max #α ℵ₀) ≤ Model.card N),
+    D.same (le_max_left _ _) hM hN hMc hNc xs ys
+
+/-- A `K`-model of cardinality `μ`, coded as a structure on the carrier `μ.ord.ToType`. -/
+def SMObject (K : AbstractElementaryClass.{u}) (μ : Cardinal.{u}) : Type u :=
+  { s : K.τ.Structure μ.ord.ToType // K.Mem ⟨μ.ord.ToType, s⟩ }
+
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+namespace SMObject
+variable {μ : Cardinal.{u}}
+
+/-- The model under a coded object. -/
+def model (X : SMObject K μ) : Model K.τ := ⟨μ.ord.ToType, X.1⟩
+
+theorem mem (X : SMObject K μ) : K.Mem X.model := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+theorem card (X : SMObject K μ) : Model.card X.model = μ := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- The one-vertex system of a coded object. -/
+def system (X : SMObject K μ) : SystemObject K oneVertexShape :=
+  oneVertexObject K X.model X.mem
+
+/-- The element under an occurrence. -/
+def val (X : SMObject K μ) (x : Occurrence K oneVertexShape X.system) : X.model.carrier :=
+  oneVertexVal x
+
+/-- An element as an occurrence. -/
+def occ (X : SMObject K μ) (a : X.model.carrier) : Occurrence K oneVertexShape X.system :=
+  oneVertexOcc a
+
+end SMObject
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+
+/-- A nonempty well-order of cardinality `μ` (for `μ ≥ 1`). -/
+abbrev lvlOrder (μ : Cardinal.{u}) : Type u := (max μ 1).ord.ToType
+
+instance (μ : Cardinal.{u}) : Nonempty (lvlOrder μ) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- For `μ ≤ ρ`, the well-order of `μ` is an initial segment of the well-order of `ρ`. -/
+noncomputable def lvlSeg {μ ρ : Cardinal.{u}} (h : μ ≤ ρ) : lvlOrder μ ≤i lvlOrder ρ :=
+  Classical.choice
+    ((Ordinal.type_le_iff (r := ((· < ·) : lvlOrder μ → lvlOrder μ → Prop))
+      (s := ((· < ·) : lvlOrder ρ → lvlOrder ρ → Prop))).mp (by
+        rw [Ordinal.type_toType, Ordinal.type_toType]
+        exact Cardinal.ord_le_ord.mpr (max_le_max h le_rfl)))
+
+/-- The order embedding of the well-order of `μ` into the well-order of `ρ ≥ μ`. -/
+noncomputable def lvlEmb {μ ρ : Cardinal.{u}} (h : μ ≤ ρ) : lvlOrder μ ↪o lvlOrder ρ :=
+  (lvlSeg h).toOrderEmbedding
+
 /-- The data of the single-model scheme of Proposition 5.6: a stable-diagram function, a bound
 `g`, and an order presentation. The bound `g` is required to be a `PlacedTester` so closed
 levels (`ClosedLevel K E D g μ`) are available at every eligible `μ` (Thm 4.11 / 6.6). -/
@@ -1588,6 +1816,197 @@ variable (P : SingleModelData K)
 
 /-- The levels: closure points of `{D.t, g}` above `ℓ = LS(K)`. -/
 def eligible : Set Cardinal.{u} := {μ | IsClosurePoint {P.D.t, P.g} μ ∧ ls K < μ}
+
+end SingleModelData
+end
+end AEC
+end
+
+-- from AEC/Section5/SingleModelScheme.lean
+section
+namespace AEC
+section
+universe u
+open FirstOrder Cardinal
+variable {K : AbstractElementaryClass.{u}}
+namespace SingleModelData
+variable (P : SingleModelData K)
+variable {P}
+variable {μ ν ρ κ : Cardinal.{u}}
+
+theorem aleph0_le (hμ : μ ∈ P.eligible) : ℵ₀ ≤ μ := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The levels are unbounded (the countable closure construction after Proposition 4.3). -/
+theorem exists_ge (κ : Cardinal.{u}) : ∃ μ, κ ≤ μ ∧ μ ∈ P.eligible := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+theorem sameD_refl (hρ : ρ ∈ P.eligible) {M : Model K.τ} (hM : K.Mem M)
+    (hc : Model.card M = ρ) {α : Type u} (xs : α → M.carrier) (hα : #α < ρ) :
+    P.D.SameD M M xs xs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The presentation `E(μ)` on the well-order of the level `μ`. -/
+noncomputable def G (μ : Cardinal.{u}) : Model K.τ := P.E.obj (lvlOrder μ)
+
+variable (P) in
+theorem mem_G (μ : Cardinal.{u}) : K.Mem (P.G μ) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- `‖E(μ)‖ = μ` at a level: `μ ≤ ‖E(μ)‖ ≤ μ + ℓ` and `ℓ < μ`. -/
+theorem card_G (hμ : μ ∈ P.eligible) : Model.card (P.G μ) = μ := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The order arrow `E(μ) → E(ρ)` for levels `μ ≤ ρ`. -/
+noncomputable def lift (h : μ ≤ ρ) :
+    Language.Embedding K.τ (P.G μ).carrier (P.G ρ).carrier :=
+  P.E.map (lvlEmb h)
+
+/-- Categoricity at a level: every object is isomorphic to the presentation at that level. -/
+theorem exists_chart (hμ : μ ∈ P.eligible) (X : SMObject K μ) :
+    Nonempty (X.model.carrier ≃[K.τ] (P.G μ).carrier) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- A chart of an object: an isomorphism with the presentation at its level. -/
+noncomputable def chart (hμ : μ ∈ P.eligible) (X : SMObject K μ) :
+    X.model.carrier ≃[K.τ] (P.G μ).carrier :=
+  Classical.choice (exists_chart hμ X)
+
+/-- The chart of an object followed by the order arrow into the presentation at a level
+`ρ ≥ μ`. -/
+noncomputable def push (hμ : μ ∈ P.eligible) (h : μ ≤ ρ) (X : SMObject K μ) :
+    Language.Embedding K.τ X.model.carrier (P.G ρ).carrier :=
+  (P.lift h).comp (chart hμ X).toEmbedding
+
+/-- Equality of `D`-diagrams of a list of an object at `μ` and a list of an object at `ν`:
+at every level `ρ ≥ μ, ν` at which the lists are bounded, their images in the presentation
+`E(ρ)` under the charts have the same `D`-diagram. For lists bounded at `μ` and `ν` this is
+`D.same` in the two models themselves (`diagramEq_iff_sameD`). -/
+def DiagramEq {α : Type u} (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible)
+    (X : SMObject K μ) (Y : SMObject K ν)
+    (xs : α → X.model.carrier) (ys : α → Y.model.carrier) : Prop :=
+  ∀ ρ (_ : ρ ∈ P.eligible) (hμρ : μ ≤ ρ) (hνρ : ν ≤ ρ), #α < ρ →
+    P.D.SameD (P.G ρ) (P.G ρ) (fun i => push hμ hμρ X (xs i)) (fun i => push hν hνρ Y (ys i))
+
+theorem diagramEq_refl {α : Type u} (hμ : μ ∈ P.eligible) (X : SMObject K μ)
+    (xs : α → X.model.carrier) : DiagramEq hμ hμ X X xs xs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+theorem DiagramEq.symm {α : Type u} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
+    {X : SMObject K μ} {Y : SMObject K ν}
+    {xs : α → X.model.carrier} {ys : α → Y.model.carrier}
+    (h : DiagramEq hμ hν X Y xs ys) : DiagramEq hν hμ Y X ys xs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Diagram equality is transitive, for lists of every length: compare the three lists at a
+level above the three objects. -/
+theorem DiagramEq.trans {α : Type u} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
+    {hκ : κ ∈ P.eligible} {X : SMObject K μ} {Y : SMObject K ν} {Z : SMObject K κ}
+    {xs : α → X.model.carrier} {ys : α → Y.model.carrier} {zs : α → Z.model.carrier}
+    (h₁ : DiagramEq hμ hν X Y xs ys) (h₂ : DiagramEq hν hκ Y Z ys zs) :
+    DiagramEq hμ hκ X Z xs zs := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Diagram equality passes to sublists and reindexings: compare at a level at which the
+original lists are bounded. -/
+theorem DiagramEq.comp {α γ : Type u} {hμ : μ ∈ P.eligible} {hν : ν ∈ P.eligible}
+    {X : SMObject K μ} {Y : SMObject K ν}
+    {xs : α → X.model.carrier} {ys : α → Y.model.carrier}
+    (h : DiagramEq hμ hν X Y xs ys) (ι : γ → α) :
+    DiagramEq hμ hν X Y (fun c => xs (ι c)) (fun c => ys (ι c)) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Strong maps preserve the diagrams of lists bounded at both levels (Proposition 4.2). -/
+theorem diagramEq_of_strong {α : Type u} (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible)
+    (X : SMObject K μ) (Y : SMObject K ν)
+    (f : Language.Embedding K.τ X.model.carrier Y.model.carrier) (hf : K.Strong f)
+    (xs : α → X.model.carrier) (hαμ : #α < μ) (hαν : #α < ν) :
+    DiagramEq hμ hν X Y xs (fun i => f (xs i)) := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- Homogeneity (Proposition 4.3): at one level, two bounded lists have the same diagram
+exactly when an isomorphism of their models takes one to the other. -/
+theorem diagramEq_iff_equiv {α : Type u} (hμ : μ ∈ P.eligible) (X Y : SMObject K μ)
+    (xs : α → X.model.carrier) (ys : α → Y.model.carrier) (hα : #α < μ) :
+    DiagramEq hμ hμ X Y xs ys ↔
+      ∃ e : X.model.carrier ≃[K.τ] Y.model.carrier, ∀ i, e (xs i) = ys i := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+variable (P) in
+/-- The term template of the scheme: the order presentation `E`. -/
+def template : TermTemplate K oneVertexShape := orderPresentationTemplate P.E P.hE
+
+/-- Definition 5.2(3): the number of `D`-diagrams of lists of a fixed arity has a set-sized bound
+independent of the level. Distinct diagrams of a family are separated at one large enough level
+`ρ` (`DiagramEq.of_level`); there they are distinct strong-map classes of `E(ρ)`, whose number is
+at most `B(ℓ, σ)` (`mk_strongClassQuotient_le`, Proposition 4.2). -/
+theorem count_bound (α : Type u) : ∃ B : Cardinal.{u},
+    ∀ {ι : Type u} (μ : ι → Cardinal.{u}) (hμ : ∀ i, μ i ∈ P.eligible)
+      (X : ∀ i, SMObject K (μ i)) (xs : ∀ i, α → (X i).model.carrier),
+      (∀ i, #α < μ i) →
+      (∀ i j, i ≠ j → ¬ DiagramEq (hμ i) (hμ j) (X i) (X j) (xs i) (xs j)) → #ι ≤ B := by
+  admit -- proved in repo: AEC/Section5/SingleModelScheme.lean
+
+/-- **The single-model working scheme** (Proposition 5.6). Levels: the closure points of
+`{D.t, g}` above `ℓ`. Objects at `μ`: the `K`-models coded on `μ.ord.ToType`. Arrows: all
+strong maps. Structural isomorphisms: the bijective ones. Diagrams: `D.same`. -/
+noncomputable def scheme : WorkingScheme K oneVertexShape where
+  eligible := P.eligible
+  eligible_unbounded := P.exists_ge
+  eligible_infinite := fun _ h => aleph0_le h
+  Object := fun μ _ => SMObject K μ
+  asSystem := fun _ X => X.system
+  vertex_card := fun _ X _ => X.card
+  template := P.template
+  permitted := fun _ _ _ => True
+  IsStructIso := fun {μ} {hμ} X Y f =>
+    bijectiveStructIso (K := K) (S := oneVertexShape) (eligible := P.eligible)
+      (Object := fun μ _ => SMObject K μ) (fun _ X => X.system) (hμ := hμ) X Y f
+  isStructIso_bijective := fun _ _ _ h => h
+  isStructIso_refl := fun _ _ => Function.bijective_id
+  structural_iso := fun _ _ _ _ => trivial
+  comp := fun _ _ _ _ => trivial
+  coherent := fun _ _ _ _ _ _ => trivial
+  DiagramEq := fun {α μ ν} {hμ} {hν} X Y xs ys =>
+    DiagramEq hμ hν X Y (fun i => X.val (xs i)) (fun i => Y.val (ys i))
+  diagram_refl := fun {α μ} {hμ} X xs => diagramEq_refl hμ X _
+  diagram_symm := fun _ _ _ _ h => h.symm
+  diagram_trans := fun _ _ _ _ _ _ h₁ h₂ => h₁.trans h₂
+  diagram_empty := fun {μ ν} {hμ} {hν} X Y => by
+    intro ρ hρ hμρ hνρ hα
+    have he : (fun i : PEmpty.{u + 1} => push hμ hμρ X (X.val (i.elim))) =
+        (fun i : PEmpty.{u + 1} => push hν hνρ Y (Y.val (i.elim))) :=
+      funext fun i => i.elim
+    rw [he]
+    exact sameD_refl hρ (P.mem_G ρ) (card_G hρ) _ hα
+  diagram_preserved := fun {α μ ν} {hμ} {hν} X Y f _ xs hαμ hαν =>
+    diagramEq_of_strong hμ hν X Y (f.onVertex PUnit.unit) (f.onVertex_strong PUnit.unit)
+      (fun i => X.val (xs i)) hαμ hαν
+  diagram_reindex := fun {α β μ ν} {hμ} {hν} X Y e xs ys =>
+    ⟨fun h => h.comp e.symm, fun h => by simpa using h.comp e⟩
+  diagram_restrict := fun _ _ _ _ _ _ h => ⟨h.comp Sum.inl, h.comp Sum.inr⟩
+  diagram_iso := fun {α μ} {hμ} X Y xs ys hα => by
+    constructor
+    · intro h
+      obtain ⟨e, he⟩ := (diagramEq_iff_equiv hμ X Y _ _ hα).mp h
+      refine ⟨oneVertexArrow e.toEmbedding (strong_of_equiv K e X.mem),
+        fun _ => e.bijective, fun i => ?_⟩
+      exact (congrArg Y.occ (he i)).symm
+    · rintro ⟨f, -, hf⟩
+      have h := diagramEq_of_strong hμ hμ X Y (f.onVertex PUnit.unit)
+        (f.onVertex_strong PUnit.unit) (fun i => X.val (xs i)) hα hα
+      have he : (fun i => Y.val (ys i)) =
+          fun i => f.onVertex PUnit.unit (X.val (xs i)) :=
+        funext fun i => congrArg Y.val (hf i)
+      rw [he]
+      exact h
+  diagram_count_bound := fun α => by
+    obtain ⟨B, hB⟩ := count_bound (P := P) α
+    exact ⟨B, fun {ι} μ hμ X xs hα hne =>
+      hB μ hμ X (fun i a => (X i).val (xs i a)) hα hne⟩
 
 end SingleModelData
 end
@@ -1669,6 +2088,58 @@ end
 end AEC
 end
 
+-- from AEC/Section6/Results.lean
+section
+namespace AEC
+section
+universe u
+set_option linter.unusedVariables false
+open FirstOrder Cardinal
+
+/-- `T` is an unbounded subclass of the eligible levels. -/
+def Tail (S T : Set Cardinal.{u}) : Prop :=
+  T ⊆ S ∧ ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T
+
+theorem Tail.mem {S T : Set Cardinal.{u}} (h : Tail S T) {μ : Cardinal.{u}}
+    (hμ : μ ∈ T) : μ ∈ S := by
+  admit -- proved in repo: AEC/Section6/Results.lean
+
+/-- **Theorem 6.10** (Stationary free extension). See `StationaryFreeExtension.lean` for the
+English gloss. Clauses:
+
+1. (Existence) At sufficiently closed levels, `p = tp(v/A)` with `#p.idx ≤ σ` has a free lift
+   `p_B` over `B` along `A → B`.
+2. (Transport) Bounded query/testing costs at `A` are computed by transporting long approximation
+   sequences in `A` (`IsFreeLift` / `IsMajorityValue`).
+3. (Scope) Single-level: every bounded query size; mixed-level: costs below the level of `A`
+   (English uses Corollary 6.7 for the actual ν-restriction).
+4. (Code / free-from) A Lemma 6.9 code at `c(σ)` transports under arrows; `IsFreeFrom` means the
+   type is the free lift of its restriction to `A`.
+
+**Statement repair.** Same packaging as Lemma 6.9: `SingleModelData` at recursion-closed levels,
+same-level host `p.ν = μ`. Cross-scheme transfer is not used.
+
+**Pinned.** Packaging calls `stationary_free_extension_exists` (E5e reflected Galois tests;
+majority-only `IsFreeLift`). Move-query, place packaging, and majority uniqueness from
+`few_exceptions` are proved. Scheme `SameGaloisType` amalgam is retained but deferred from
+`IsFreeLift`. -/
+theorem theorem_6_10 {K : AbstractElementaryClass.{u}}
+    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
+    ∃ T, ∃ hT : Tail P.eligible T,
+      ∀ μ (hμ : μ ∈ T) (A B : P.scheme.Object μ (Tail.mem hT hμ))
+        (f : SystemArrow K oneVertexShape
+          (P.scheme.asSystem _ A) (P.scheme.asSystem _ B))
+        (hf : P.scheme.permitted (X := A) (Y := B) f)
+        (p : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A),
+        p.ν = μ → #p.idx ≤ σ → #p.idx < μ →
+        ∃ q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B,
+          ∃ e : p.idx ≃ q.idx, IsFreeLift p q f hf e := by
+  admit -- cited by the proof; proved in repo: AEC/Section6/Results.lean
+
+end
+end AEC
+end
+
 -- from AEC/Section7/IsolationBound.lean
 section
 namespace AEC
@@ -1710,6 +2181,51 @@ and limits of members of `T`: the refined subclass of the second paragraph of Co
 def closureTail (P : SingleModelData K) (T : Set Cardinal.{u}) : Set Cardinal.{u} :=
   {μ | μ ∈ T ∧ (∀ σ, ℵ₀ ≤ σ → σ < μ → μ ∈ infra_73_tailSet P σ) ∧
     ∀ θ, θ < μ → ∃ ℓ, ℓ ∈ T ∧ θ < ℓ ∧ ℓ < μ}
+
+/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
+def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
+    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
+    (val : yIdx → Occurrence K S XY)
+    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
+  | Sum.inl i => val (e i)
+  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
+
+/-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
+answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
+def infra_78_isMoveMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    {q : TupleOver K S W hν A}
+    (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
+  ∀ i : seq.κIndex,
+    W.DiagramEq (X := A) (Y := B)
+      (seqJoint (seq.family i) Z0)
+      (seqJoint
+        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
+        Z)
+
+/-- **Mixed-level tied freeness**: `IsTiedFree` with the base `A` at level `ν` and `B` at level
+`μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
+`IsTiedFree`. -/
+def IsTiedFreeMixed
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (q : TupleOver K S W hν A)
+    (qB : TupleOver K S W hμ B)
+    (eB : q.idx ≃ qB.idx) : Prop :=
+  ∀ (seq : ApproximationSequence q) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
+    seq.τ + ℵ₀ < #(seq.κIndex) →
+    #ι ≤ seq.τ → #ι < ν →
+    infra_78_isMoveMixed f seq Z Z0 →
+    W.DiagramEq (X := q.host) (Y := qB.host)
+      (typeJoint (p := q) Z0)
+      (infra_612_anchored eB qB.incl qB.val Z)
 
 end
 end AEC.General
@@ -1783,6 +2299,15 @@ def TupleOver.NonAlg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (q : TupleOver K S W hμ B) : Prop :=
   ∀ i (x : ((W.asSystem hμ B).obj (q.val i).1).carrier), q.incl.onVertex (q.val i).1 x ≠ (q.val i).2
 
+/-- A list of occurrences of a pointed object, preceded by the enumeration of the indicated copy
+of `M₀` (aec.tex 4068 "including the enumeration in every relevant diagram"). -/
+def PointedCopies.pointedList {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+    {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ) {α : Type u}
+    (xs : α → Occurrence K oneVertexShape (W.asSystem hμ X)) :
+    D.M0.carrier ⊕ α → ((W.asSystem hμ X).obj PUnit.unit).carrier :=
+  Sum.elim (C.copy X) (fun i => (xs i).2)
+
 /-- **Proposition 10.6**'s pointed scheme (aec.tex 4066): "At all sufficiently closed levels µ above
 the bounds for |m̄₀| = λ₀, models with a distinguished strong copy of M₀ whose enumeration has
 diagram ∆ form a categorical working scheme. Arrows preserve the indicated copy pointwise."
@@ -1792,19 +2317,35 @@ diagram ∆ form a categorical working scheme. Arrows preserve the indicated cop
    preamble, aec.tex 3984 "a level is eligible for the single-model working scheme and for the
    refinements of the calculus that are explicitly invoked", here Theorem 6.10's mixed free
    extension, aec.tex 4070; they are Theorem 4.11 levels, `LamClosedLevel.closedLevel`);
-2. at one level, the arrows are exactly the strong maps preserving the indicated copy pointwise;
-3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ.
+2. the arrows, at one level and between levels (the "permitted mixed arrows" of aec.tex 4066), are
+   exactly the strong maps preserving the indicated copy pointwise (aec.tex 4066 "Arrows preserve the
+   indicated copy pointwise"; in the single-model scheme every strong map is an arrow,
+   Proposition 5.6);
+3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ;
+4. the scheme's diagrams are the single-model diagrams with the enumeration of the copy included
+   (aec.tex 4068 "The pointed version of the working package follows by reserving its supporting
+   positions and including the enumeration in every relevant diagram, as in Proposition 5.7"):
+   for lists bounded at both levels, `W.DiagramEq xs ys` is `D.SameD` of `m̄₀ ⊕ xs` and `m̄₀ ⊕ ys`
+   (`PointedCopies.pointedList`).
 INTERPRETATION (Dec 8), not a repair of the English proof: the paper's uniqueness and lifting
-claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies. -/
+claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies.
+Clauses 2 (mixed levels) and 4 added Dec 8 (interpretation, not a repair): without 4 the scheme's
+`DiagramEq` was unconstrained, so tied freeness (`General.IsTiedFreeMixed`, stated with
+`W.DiagramEq`) of `p^B` said nothing about the single-model diagrams the paper computes with. -/
 def PointedCopies.IsPointedScheme {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {D : MinimalData K} {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W) : Prop :=
   (∀ μ ∈ W.eligible, LamClosedLevel K μ) ∧
-  (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
-    (f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y)),
+  (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
+    (f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hν Y)),
     W.permitted (X := X) (Y := Y) f ↔ ∀ a, f.onVertex PUnit.unit (C.copy X a) = C.copy Y a) ∧
   (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), K.Mem P.M → Model.card P.M = μ →
     ∃ (X : W.Object μ hμ) (e : P.M.carrier ≃[K.τ] ((W.asSystem hμ X).obj PUnit.unit).carrier),
-      ∀ a, e (P.copy a) = C.copy X a)
+      ∀ a, e (P.copy a) = C.copy X a) ∧
+  (∀ {α : Type u} μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ)
+    (Y : W.Object ν hν) (xs : α → Occurrence K oneVertexShape (W.asSystem hμ X))
+    (ys : α → Occurrence K oneVertexShape (W.asSystem hν Y)), #α < μ → #α < ν →
+    (W.DiagramEq (X := X) (Y := Y) xs ys ↔
+      (singleModelData_of_categorical K).D.SameD _ _ (C.pointedList X xs) (C.pointedList Y ys)))
 
 /-- Each entry of a tuple over a pointed object `B` realizes `p₀` over the copy of `M₀` carried
 into the host: the tuple extends copies of `p₀`. -/
@@ -1819,7 +2360,7 @@ end
 end AEC
 end
 
--- from AEC/Section10/infra_10_6_pB_lift.lean
+-- from AEC/Section10/infra_10_6_pB_lift_tied.lean
 section
 namespace AEC
 section
@@ -1828,32 +2369,56 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_10_6_pB_lift
--- original file: AEC/Section10/infra_10_6_pB_lift.lean, line 24
+-- TARGET HOLE: AEC.infra_10_6_pB_lift_tied
+-- original file: AEC/Section10/infra_10_6_pB_lift_tied.lean, line 24
 -- ======================================================================
+
+/-
+Cited results and their scope (results the paper excerpt below cites; each is
+included above, lemmas as statements proved `by admit`, definitions in full):
+
+* Theorem 6.10:
+  - `AEC.theorem_6_10` (proved in repo, AEC/Section6/Results.lean).
+    Doc: **Theorem 6.10** (Stationary free extension). See `StationaryFreeExtension.lean` for the English gloss. Clauses:
+  - `AEC.IsFreeLift` (def, given in full above, AEC/Section6/FreeExtension.lean).
+    Doc: **Theorem 6.10.** `q` over `B` is the free lift of `p` along `A → B` when some approximation sequence for `p` has a majority value on every query from `B` of size at most `I.τ`.
+* Proposition 4.3:
+  - `AEC.proposition_4_3` (proved in repo, AEC/Section4/Results.lean).
+    Doc: **Proposition 4.3** (Categoricity at countably cofinal closure points). A cardinal `ζ > ℓ` of countable cofinality strictly above `t(σ)` for every infinite `σ < ζ` is a categoricity cardinal, and a diagram match of bounded tuples extends to an isomorphism.
+  - `AEC.categorical_of_closurePoint` (proved in repo, AEC/Section4/ClosedLevels.lean).
+    Doc: **Proposition 4.3 at a closure point.** `K` is categorical at every closure point above `ℓ`.
+  - `AEC.prop43_hull_back_and_forth` (proved in repo, AEC/Section4/Prop43BAF.lean).
+    Doc: **Proposition 4.3**, hull back-and-forth form.
+-/
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
 - source: AEC/Section10/text.md:82
-- step: Uniqueness and transitivity of free extension prove the assertion for pointed arrows.
-- note: lifting clause of Proposition 10.6 (aec.tex 4066, 4070): p^B lifts freely along pointed arrows, including the permitted mixed arrows.
-- excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows. Naming further bounded data of a fixed diagram within the base does not change type computation over the whole base.
+- step: p^{B'} is the tied free lift of p^B along a pointed arrow B → B' (Theorem 6.10's evaluation rule, mixed levels).
+- note: lifting clause of Proposition 10.6 (aec.tex 4070): every bounded query Z ⊆ B' moved to Z₀ ⊆ B (same diagram over the indicated copy) is answered alike by p^{B'} and p^B: restrict to a section of B' at B's level through Z, carry it onto B by bounded-diagram homogeneity (Proposition 4.3, aec.tex 4068 'carries it between any two instances of ∆ by an isomorphism of the entire models') and apply uniqueness of p^B
+- excerpt: For a pointed model B at such a level, $ p_{0} $ has a unique nonalgebraic extension $ p^{B} $ over B; it is its free lift. This family lifts freely along pointed arrows, including the permitted mixed arrows.
 -/
 
-theorem infra_10_6_pB_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+/-- **Proposition 10.6, lifting clause: tied freeness** (aec.tex 4066 "This family lifts freely along
+pointed arrows, including the permitted mixed arrows"; aec.tex 4070 "Uniqueness and transitivity of
+free extension prove the assertion for pointed arrows"). The nonalgebraic extension `q'` of `p₀` over
+`B'` is a tied free lift of the one over `B` (`General.IsTiedFreeMixed`, Theorem 6.10 across levels):
+on a moved query its diagram is the one of `q`. -/
+theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (C : PointedCopies D W) (hPS : C.IsPointedScheme) :
-    (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
+    ∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
       (B : W.Object μ hμ) (B' : W.Object ν hν)
       (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
       (hf : W.permitted (X := B) (Y := B') f)
-      (q : TupleOver K oneVertexShape.{u} W hμ B),
-      Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
-      ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
-        q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
+      (q : TupleOver K oneVertexShape.{u} W hμ B) (q' : TupleOver K oneVertexShape.{u} W hν B')
+      (e : q.idx ≃ q'.idx),
+      Nonempty (q.idx ≃ PUnit.{u + 1}) → q.ν = μ → q'.ν = ν → q.NonAlg → q'.NonAlg →
+      q.ExtendsP0 D C → q'.ExtendsP0 D C →
+      General.IsTiedFreeMixed f q q' e := by
   sorry
 
 end

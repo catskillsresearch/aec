@@ -4,7 +4,7 @@ Standalone extract of one open hole from the Lean formalization of aec.tex.
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
   Target      : AEC.infra_12_3_above
   Original    : AEC/Section12/infra_12_3_above.lean, line 23
-  Snapshot    : commit 21cf6809a8
+  Snapshot    : commit b8d1cbb43e
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
 in dependency order, with the original namespaces, `open`s, `variable`s and universes:
