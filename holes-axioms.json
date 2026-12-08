@@ -526,7 +526,6 @@
   ],
   "infra_10_2_chain": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6141,7 +6140,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:46:47Z",
+ "generated": "2026-12-08T14:47:53Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

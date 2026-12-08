@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:47:23Z",
+ "updated": "2026-12-08T14:47:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 1334,
+ "sorryCount": 68,
+ "doneCount": 1335,
  "counts": {
   "open": 59,
-  "blocked": 39,
+  "blocked": 38,
   "provisional": 136,
-  "done": 1334,
+  "done": 1335,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 59,
-  "blocked": 33,
+  "blocked": 32,
   "provisional": 100,
-  "done": 1181,
+  "done": 1182,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_zero_card",
+   "id": "infra_10_2_chain",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
+  },
+  {
+   "id": "infra_10_2_level",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -5124,7 +5129,7 @@
    "label": "10.2 continuous chain of fans",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_chain.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Construct a continuous chain (A_i : i ≤ ϵ) of models of size λ₀ and types over A_i; unions at limits (aec.tex 3998-4004).",
    "path": "main",
@@ -5132,15 +5137,16 @@
    "paperGoal": false,
    "paper": "10.2 continuous chain of fans",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_78_coherent_chain_engine"
+   ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5350,7 +5356,7 @@
    "label": "10.2 splitting level",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_level.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "At a successor step, split every current p_η over a model extending A_i; one next base of size λ₀ (aec.tex 4002).",
    "path": "main",
@@ -5361,9 +5367,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_2_chain"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_2_chain",
@@ -10050,7 +10054,7 @@
    "file": "AEC/Section11/infra_11_10_zero_card.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on corollary_10_10. aec.tex 4316 'All model sizes exceed the threshold of Corollary 10.10 ... At an eligible uniform level µ, all vertices have size µ'; 4146 '|P(M)| = rk(P(M)) = ‖M‖': the single piece is a point basis of size µ, so Cor 10.10's rank clause gives ‖X_∅‖ = µ.",
+   "detail": "aec.tex 4316 'All model sizes exceed the threshold of Corollary 10.10 ... At an eligible uniform level µ, all vertices have size µ'; 4146 '|P(M)| = rk(P(M)) = ‖M‖': the single piece is a point basis of size µ, so Cor 10.10's rank clause gives ‖X_∅‖ = µ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -59876,6 +59880,11 @@
   {
    "from": "corollary_10_10",
    "to": "infra_11_10_zero_card",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78_coherent_chain_engine",
+   "to": "infra_10_2_chain",
    "kind": "hard"
   },
   {

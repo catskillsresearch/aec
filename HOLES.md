@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:47:23Z\
-**`sorry` tokens in `AEC/`:** 69 · 59 open · 39 blocked · 0 idk · 1334 done + 136 provisional · 1568 nodes.
+**Updated:** 2026-12-08T14:47:53Z\
+**`sorry` tokens in `AEC/`:** 68 · 59 open · 38 blocked · 0 idk · 1335 done + 136 provisional · 1568 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,14 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_10_zero_card` | open | blocked |
+| `infra_10_2_chain` | open | done |
+| `infra_10_2_level` | blocked | open |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
-| `infra_10_2_chain` | infra | 10.2 continuous chain of fans | `AEC/Section10/infra_10_2_chain.lean` |  |
+| `infra_10_2_level` | infra | 10.2 splitting level | `AEC/Section10/infra_10_2_level.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
@@ -1597,14 +1598,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `infra_10_2_remaining`, `lemma_10_1` |
 | done | `infra_10_2_base` | infra | 10.2 closed level and model |  |
-| open | `infra_10_2_chain` | infra | 10.2 continuous chain of fans |  |
+| done | `infra_10_2_chain` | infra | 10.2 continuous chain of fans |  |
 | done | `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion |  |
 | done | `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams |  |
 | done | `infra_10_2_count` | infra | 10.2 type bound contradiction |  |
 | done | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ |  |
 | done | `infra_10_2_free_ext` | infra | 10.2 nonalgebraic free extension |  |
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
-| blocked | `infra_10_2_level` | infra | 10.2 splitting level | `infra_10_2_chain` |
+| open | `infra_10_2_level` | infra | 10.2 splitting level |  |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
 | provisional | `infra_10_2_minimal` | infra | 10.2 a minimal type exists | `infra_10_2_level` |
 | done | `infra_10_2_nonalg` | infra | 10.2 a nonalgebraic type exists |  |
