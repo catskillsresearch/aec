@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:01:46Z",
+ "updated": "2026-12-08T18:02:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 68,
- "doneCount": 1411,
+ "sorryCount": 67,
+ "doneCount": 1412,
  "counts": {
-  "open": 53,
+  "open": 52,
   "blocked": 59,
   "provisional": 122,
-  "done": 1411,
+  "done": 1412,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 53,
+  "open": 52,
   "blocked": 52,
   "provisional": 89,
-  "done": 1253,
+  "done": 1254,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_613s_trans",
+   "id": "infra_610s_ta_good",
    "from": "open",
    "to": "done"
   }
@@ -18723,7 +18723,7 @@
    "label": "Thm 6.10 (scheme): a long sequence has a good row on each query",
    "section": 6,
    "file": "AEC/Section6/infra_610s_ta_good.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "eventual.pdf p.45 'realized by some v_i ∈ A ⊆ B, since fewer than κ indices are exceptional.'",
    "path": "main",
@@ -18740,7 +18740,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -18791,8 +18790,7 @@
    "holes": [],
    "blockers": [
     "infra_610s_ta_answer",
-    "infra_610s_ta_chart",
-    "infra_610s_ta_good"
+    "infra_610s_ta_chart"
    ],
    "declKind": "theorem",
    "deps": [
@@ -62879,7 +62877,6 @@
   "infra_12_6_above",
   "infra_610s_ta_answer",
   "infra_610s_ta_chart",
-  "infra_610s_ta_good",
   "infra_713_prime_hull",
   "infra_9_6_above",
   "infra_9_7_above",

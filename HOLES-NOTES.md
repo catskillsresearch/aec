@@ -3521,3 +3521,4 @@ changes. Lemma 8.2 itself is unchanged.
   sequence for `q ↾ X` is one for `q ↾ A` (first hypothesis at query sizes `≤ |Z|`); moves of bounded
   queries are `infra_610s_ta_move` (saturation) at one level; one index outside both exception sets
   identifies the two answers. No level hypothesis.
+- `infra_610s_ta_good` proved: Stub refinement before filling (not an interpretation of the paper): one row good for two queries of size ≤ τ, needed for coherence of the prescriptions under reindexing ('It also proves coherence under restrictions and reindexing of queries'). The two exception sets have size ≤ τ + ℵ₀ < κ. Not a repair.
