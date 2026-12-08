@@ -16,7 +16,8 @@ public import AEC.Section11.infra_11_12_ch_union
   (`infra_11_12_ch_support`) and includes them (`infra_11_12_ch_include`); the union of the rounds
   (`infra_11_12_ch_union`) at the levels of the limit step (`infra_11_12_bd_limit`).
 - Interpretation (aec.tex 4536 "κ = max(τ, ℵ₀) < µ"): the levels are refined to `µ > ℵ₀`, so that
-  `κ < µ` also for finite `d`.
+  `κ < µ` also for finite `d`; and to `µ ≥ λ₀` (aec.tex 4316 "All model sizes exceed the threshold
+  of Corollary 10.10"), used by the span calculation of the union (`infra_11_12_ch_union`).
 -/
 
 @[expose] public section
@@ -41,14 +42,15 @@ theorem infra_11_12_chosen (K : AbstractElementaryClass.{u}) (S : SystemShape.{u
       ChosenRankCost K S W Gd T' hT' := by
   classical
   obtain ⟨T2, hE2, hT2, hlim⟩ := infra_11_12_bd_limit K S W hpack Gd hD hls0 T hTe hT
-  have hE3 : EligibleSubclass T (eligibleTail T2 (Order.succ ℵ₀)) :=
+  have hE3 : EligibleSubclass T (eligibleTail T2 (Order.succ ℵ₀ ⊔ D.lam0)) :=
     EligibleSubclass.tail hE2 _
-  have hT3 : Tail W.eligible (eligibleTail T2 (Order.succ ℵ₀)) :=
+  have hT3 : Tail W.eligible (eligibleTail T2 (Order.succ ℵ₀ ⊔ D.lam0)) :=
     ⟨fun μ hμ => hT2.1 hμ.1, hE3.2.1⟩
   refine ⟨_, hE3, hT3, ?_⟩
   intro μ hμ X Y sf hsf f hfa Q hQ hfQ ι d hι
   have hμ2 : μ ∈ T2 := hμ.1
-  have hℵμ : ℵ₀ < μ := Order.succ_le_iff.mp hμ.2
+  have hℵμ : ℵ₀ < μ := Order.succ_le_iff.mp (le_sup_left.trans hμ.2)
+  have hlam0 : D.lam0 ≤ μ := le_sup_right.trans hμ.2
   have hκ : ℵ₀ ≤ max #ι ℵ₀ := le_max_right _ _
   have hκμ : max #ι ℵ₀ < μ := max_lt hι hℵμ
   obtain ⟨U0, sg0, hsg0, sh0, hsh0, g0, h0, extra0, hsub0, hcov0, htot0⟩ :=
@@ -70,7 +72,7 @@ theorem infra_11_12_chosen (K : AbstractElementaryClass.{u}) (S : SystemShape.{u
   let seq : ℕ → {a : GLSubext Gd sf f // complementTotal a.extra ≤ max #ι ℵ₀} :=
     fun m => Nat.rec a0 (fun _ a => nxt a) m
   obtain ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, hcov, htot, hQ'⟩ :=
-    infra_11_12_ch_union K S W Gd hD T2 hT2 hlim μ hμ2 X Y sf hsf f hfa Q hQ hfQ hκ hκμ
+    infra_11_12_ch_union K S W Gd hD hls0 T2 hT2 hlim μ hμ2 hlam0 X Y sf hsf f hfa Q hQ hfQ hκ hκμ
       (fun m => (seq m).1) (fun m => R (seq m))
       (fun m => (hR (seq m)).2.1) (fun m => (hR (seq m)).1.1) (fun m => (hR (seq m)).1.2.1)
       (fun m => (hR (seq m)).1.2.2) (fun m => (hR (seq m)).2.2)

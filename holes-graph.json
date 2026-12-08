@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T16:56:30Z",
+ "updated": "2026-12-08T16:59:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
+ "sorryCount": 67,
  "doneCount": 1395,
  "counts": {
-  "open": 49,
-  "blocked": 58,
+  "open": 51,
+  "blocked": 59,
   "provisional": 125,
   "done": 1395,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 49,
-  "blocked": 50,
+  "open": 51,
+  "blocked": 51,
   "provisional": 92,
   "done": 1238,
   "idk": 0
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_glue",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_5_glue_pointed",
+   "id": "infra_11_12_ch_union",
    "from": "open",
    "to": "blocked"
   }
@@ -11459,9 +11454,9 @@
    "label": "Claim 11.12 chosen: the union and its pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_ch_union.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_12_cu_indep, infra_11_12_cu_reflect, infra_11_12_cu_span. aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11470,10 +11465,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_12_cu_indep",
+    "infra_11_12_cu_reflect",
+    "infra_11_12_cu_span"
+   ],
    "declKind": "theorem",
    "deps": [
-    "infra_11_12_bd_limit"
+    "infra_11_12_bd_limit",
+    "infra_11_12_cu_indep",
+    "infra_11_12_cu_reflect",
+    "infra_11_12_cu_span"
    ],
    "idk": false,
    "axioms": [
@@ -11598,6 +11600,90 @@
     "tierName": "medium"
    },
    "column": 52
+  },
+  {
+   "id": "infra_11_12_cu_indep",
+   "label": "Claim 11.12 chosen: the new pieces are independent",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_cu_indep.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4542 'These sets are independent, together with the pieces of X, because they are subsets of the target partition.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 chosen: the new pieces are independent",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 13
+  },
+  {
+   "id": "infra_11_12_cu_reflect",
+   "label": "Claim 11.12 chosen: spans reflect along the union map",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_cu_reflect.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4542 'an element occurs at a stage, is spanned there by the gained pieces and the old pieces, and the finite target supports of those gained pieces were requested at the next stage'; 4012 'Strong embeddings over M₀ preserve and reflect both membership in P and finite independence'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 chosen: spans reflect along the union map",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 13
+  },
+  {
+   "id": "infra_11_12_cu_span",
+   "label": "Claim 11.12 chosen: span identities in both directions",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_cu_span.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4542 'Conversely the closed P-set of each union vertex contains all the indicated coordinates below its label. Thus the span identities hold in both directions.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.12 chosen: span identities in both directions",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 13
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -62073,6 +62159,21 @@
   {
    "from": "infra_79s_galois_trans",
    "to": "general_proposition_7_5_scheme_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_cu_indep",
+   "to": "infra_11_12_ch_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_cu_reflect",
+   "to": "infra_11_12_ch_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_cu_span",
+   "to": "infra_11_12_ch_union",
    "kind": "hard"
   },
   {

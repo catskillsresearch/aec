@@ -1208,6 +1208,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_12_cu_indep": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_cu_reflect": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_cu_span": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_12_fb_contra": [
    "propext",
    "Classical.choice",
@@ -6463,7 +6481,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:56:30Z",
+ "generated": "2026-12-08T16:59:54Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6696,6 +6714,9 @@
   "infra_11_12_ch_support": "theorem",
   "infra_11_12_ch_union": "theorem",
   "infra_11_12_chosen": "theorem",
+  "infra_11_12_cu_indep": "theorem",
+  "infra_11_12_cu_reflect": "theorem",
+  "infra_11_12_cu_span": "theorem",
   "infra_11_12_fb_contra": "theorem",
   "infra_11_12_fb_dominated": "theorem",
   "infra_11_12_fb_product": "theorem",
