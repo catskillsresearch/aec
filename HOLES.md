@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T19:59:35Z\
-**`sorry` tokens in `AEC/`:** 57 · 47 open · 50 blocked · 0 idk · 1445 done + 129 provisional · 1671 nodes.
+**Updated:** 2026-12-08T20:02:08Z\
+**`sorry` tokens in `AEC/`:** 56 · 46 open · 50 blocked · 0 idk · 1446 done + 129 provisional · 1671 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,19 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `fid_67_general_package` | done | provisional |
-| `general_75_embed` | done | blocked |
-| `general_75_iso` | done | blocked |
-| `general_75_place` | done | blocked |
-| `general_lemma_7_11` | done | provisional |
-| `general_lemma_7_12` | done | provisional |
-| `general_lemma_7_6` | done | provisional |
-| `general_proposition_7_3` | done | provisional |
-| `general_proposition_7_5` | done | provisional |
-| `general_proposition_7_8` | done | provisional |
-| `general_theorem_7_13` | done | provisional |
-| `general_theorem_7_9` | done | provisional |
-| `infra_73s_uniform_fragment` | open | blocked |
+| `infra_73s_exclusive` | open | done |
 
 ## Open now
 
@@ -62,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
-| `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 | `AEC/Section7/infra_73s_exclusive.lean` |  |
 | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `AEC/Section7/infra_75s_pf_product.lean` |  |
 | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
 | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `AEC/Section7/infra_78s_engine.lean` |  |
@@ -177,7 +164,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_proposition_6_12_scheme` | Prop 6.12 (products of bounded types), arbitrary working scheme | `AEC/Section6/general_proposition_6_12_scheme.lean` |  |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section6/General615.lean` |  |
-| provisional | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/general_proposition_7_3.lean` | `infra_73s_alt2_exists`, `infra_73s_exclusive` |
+| provisional | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/general_proposition_7_3.lean` | `infra_73s_alt2_exists` |
 | provisional | `general_proposition_7_5` | Prop 7.5 (Path A only) | `AEC/Section7/GeneralPackage.lean` | `general_75_embed`, `general_75_iso`, `general_proposition_7_3` |
 | done | `general_proposition_7_5_scheme_embed` | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` |  |
 | blocked | `general_proposition_7_5_scheme_product_free` | Prop 7.5 (3) (scheme): product with the mark gives freeness over Y | `AEC/Section7/general_proposition_7_5_scheme_product_free.lean` | `infra_75s_pf_product`, `infra_75s_pf_project` |
@@ -661,8 +648,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
 | open | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) |  |
-| open | `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 |  |
-| blocked | `infra_73s_uniform_fragment` | infra | Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ) | `general_proposition_7_3`, `infra_73s_exclusive` |
+| done | `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 |  |
+| blocked | `infra_73s_uniform_fragment` | infra | Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ) | `general_proposition_7_3` |
 | done | `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing |  |
 | done | `infra_75_back` | infra | Prop 7.5(2) back step |  |
 | done | `infra_75_back_base` | infra | 7.5 back step along the base arrow |  |
@@ -971,7 +958,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
 | done | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) |  |
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
-| provisional | `general_proposition_7_3` | goal | general Prop 7.3 | `infra_73s_alt2_exists`, `infra_73s_exclusive` |
+| provisional | `general_proposition_7_3` | goal | general Prop 7.3 | `infra_73s_alt2_exists` |
 | provisional | `general_proposition_7_5` | goal | Prop 7.5 (Path A only) | `general_75_embed`, `general_75_iso`, `general_proposition_7_3` |
 | provisional | `general_proposition_7_8` | goal | Prop 7.8 (Path A only) | `general_lemma_7_6`, `general_proposition_7_3` |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |

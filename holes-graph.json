@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T19:59:35Z",
+ "updated": "2026-12-08T20:02:08Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
- "doneCount": 1445,
+ "sorryCount": 56,
+ "doneCount": 1446,
  "counts": {
-  "open": 47,
+  "open": 46,
   "blocked": 50,
   "provisional": 129,
-  "done": 1445,
+  "done": 1446,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 47,
+  "open": 46,
   "blocked": 41,
   "provisional": 88,
-  "done": 1296,
+  "done": 1297,
   "idk": 0
  },
  "legend": {
@@ -44,69 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_67_general_package",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_75_embed",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "general_75_iso",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "general_75_place",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "general_lemma_7_11",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_lemma_7_12",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_lemma_7_6",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_proposition_7_3",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_proposition_7_5",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_proposition_7_8",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_theorem_7_13",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "general_theorem_7_9",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_73s_uniform_fragment",
+   "id": "infra_73s_exclusive",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -3878,8 +3818,7 @@
     "infra_73s_exclusive"
    ],
    "blockers": [
-    "infra_73s_alt2_exists",
-    "infra_73s_exclusive"
+    "infra_73s_alt2_exists"
    ],
    "difficulty": {
     "score": 85,
@@ -24459,7 +24398,7 @@
    "label": "Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2",
    "section": 7,
    "file": "AEC/Section7/infra_73s_exclusive.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2880 'Lemma 7.2 excludes the second alternative when q is isolated, even if an initially given isolating fragment was larger.'",
    "path": "main",
@@ -24478,7 +24417,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24491,7 +24429,7 @@
    "file": "AEC/Section7/infra_73s_uniform_fragment.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_3, infra_73s_exclusive. aec.tex 2852 'There is a bound function h, depending only on the fixed working scheme ... precisely one of the following alternatives holds for q = tp(u, c/A): 1. q is isolated relative to u by a fragment of size at most h(σ); 2. ...'",
+   "detail": "aec.tex 2852 'There is a bound function h, depending only on the fixed working scheme ... precisely one of the following alternatives holds for q = tp(u, c/A): 1. q is isolated relative to u by a fragment of size at most h(σ); 2. ...'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24501,8 +24439,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "general_proposition_7_3",
-    "infra_73s_exclusive"
+    "general_proposition_7_3"
    ],
    "declKind": "theorem",
    "deps": [
@@ -64139,7 +64076,6 @@
   "infra_12_6_above",
   "infra_713_prime_hull",
   "infra_73s_alt2_exists",
-  "infra_73s_exclusive",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

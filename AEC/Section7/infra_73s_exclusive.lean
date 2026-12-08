@@ -45,7 +45,11 @@ theorem infra_73s_exclusive {K : AbstractElementaryClass.{u}} {S : SystemShape.{
           General.IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))
             (Equiv.refl uIdx) ∧
           ¬ General.IsTiedFreeMixed f q qB eB) := by
-  sorry
+  obtain ⟨T, hT, h72⟩ := infra_72_tied_of_isolated_scheme W hW T5 hT5
+  refine ⟨T, hT, ?_⟩
+  rintro μ hμT hμ A q uIdx cIdx e hq hidx ⟨ι, Z, hZ⟩ ⟨B, f, hf, qB, eB, hB, hExt, hMarg, hnot⟩
+  exact hnot (h72 A B f hf q qB eB e rfl hμT hidx hq hB (IsRelativelyIsolated.of_fragment hZ)
+    hExt hMarg)
 
 end
 end AEC

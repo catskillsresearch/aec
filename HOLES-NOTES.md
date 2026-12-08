@@ -3785,3 +3785,5 @@ alternative when q is isolated, even if an initially given isolating fragment wa
 `infra_73s_alt2_exists` (the block restriction, 2868-2878; single-model `infra_73_block_restriction`,
 `infra_73_alt2_tied`). `infra_73s_uniform_fragment` (2864 "In particular, every relatively isolated type has
 an isolating fragment bounded by h(σ)") is assembled from the two.
+- `infra_73s_exclusive` proved (Dec 8), not a repair: the same-level `infra_72_tied_of_isolated_scheme`
+  (Lemma 7.2(2)) applied to the second alternative contradicts its failure of tied freeness.
