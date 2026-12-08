@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:05:56Z\
-**`sorry` tokens in `AEC/`:** 75 · 64 open · 36 blocked · 0 idk · 1316 done + 136 provisional · 1552 nodes.
+**Updated:** 2026-12-08T14:06:11Z\
+**`sorry` tokens in `AEC/`:** 74 · 63 open · 36 blocked · 0 idk · 1317 done + 136 provisional · 1552 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_79s_anchor_answers` | open | done |
-| `infra_79s_anchor_transport` | blocked | open |
+| `infra_79s_id_section` | open | done |
 
 ## Open now
 
@@ -61,7 +60,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
 | `infra_78s_rename_iso` | infra | Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation | `AEC/Section7/infra_78s_rename_iso.lean` |  |
 | `infra_79s_anchor_transport` | infra | Thm 7.9 (scheme): the iso A' ≃ X carries the anchors and keeps the answers | `AEC/Section7/infra_79s_anchor_transport.lean` |  |
-| `infra_79s_id_section` | infra | Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type | `AEC/Section7/infra_79s_id_section.lean` |  |
 | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark | `AEC/Section7/infra_79s_id_seq.lean` |  |
 | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level | `AEC/Section7/infra_79s_id_testing.lean` |  |
 | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ | `AEC/Section7/infra_79s_lift_base.lean` |  |
@@ -800,10 +798,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_79s_anchor_transport` | infra | Thm 7.9 (scheme): the iso A' ≃ X carries the anchors and keeps the answers |  |
 | blocked | `infra_79s_descent` | infra | 7.9 (any scheme) descent | `infra_79s_mixed_76` |
 | blocked | `infra_79s_galois_trans` | infra | Types over X compose through a level-λ tuple | `general_proposition_7_8_scheme` |
-| open | `infra_79s_id_section` | infra | Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type |  |
+| done | `infra_79s_id_section` | infra | Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type |  |
 | open | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark |  |
 | open | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level |  |
-| blocked | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `infra_79s_anchor_transport`, `infra_79s_galois_trans`, `infra_79s_id_section`, `infra_79s_id_seq`, `infra_79s_id_testing` |
+| blocked | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `infra_79s_anchor_transport`, `infra_79s_galois_trans`, `infra_79s_id_seq`, `infra_79s_id_testing` |
 | blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_base`, `infra_79s_lift_continuity`, `infra_79s_lift_free`, `infra_79s_tied_congr` |
 | open | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
 | open | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |

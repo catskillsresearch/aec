@@ -44,7 +44,14 @@ theorem infra_79s_id_section {K : AbstractElementaryClass.{u}} {S : SystemShape.
       ((asTuple f hf bU).restrict (SystemArrow.comp φ toA)
         (W.comp φ toA (W.structural_iso X A' φ hφ) htoA))
       (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  refine ⟨l, hl, U, toU, SystemArrow.refl _, htoU,
+    W.structural_iso U U _ (W.isStructIso_refl U), fun v => ?_, fun k => ?_⟩
+  · ext x
+    have := DFunLike.congr_fun (hsq v) (φ.onVertex v x)
+    simp only [SystemArrow.comp, TupleOver.restrict, asTuple, SystemArrow.refl,
+      Language.Embedding.comp_apply] at this ⊢
+    exact this.symm
+  · exact (hb k).symm
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:05:56Z",
+ "updated": "2026-12-08T14:06:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
- "doneCount": 1316,
+ "sorryCount": 74,
+ "doneCount": 1317,
  "counts": {
-  "open": 64,
+  "open": 63,
   "blocked": 36,
   "provisional": 136,
-  "done": 1316,
+  "done": 1317,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
+  "open": 62,
   "blocked": 31,
   "provisional": 100,
-  "done": 1163,
+  "done": 1164,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_79s_anchor_answers",
+   "id": "infra_79s_id_section",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_79s_anchor_transport",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -26351,7 +26346,7 @@
    "label": "Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type",
    "section": 7,
    "file": "AEC/Section7/infra_79s_id_section.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3026 'Transport gives the required object over X.' General form of infra_78_marginal_section.",
    "path": "main",
@@ -26359,7 +26354,7 @@
    "paperGoal": false,
    "paper": "Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -26368,7 +26363,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -26449,7 +26443,6 @@
    "blockers": [
     "infra_79s_anchor_transport",
     "infra_79s_galois_trans",
-    "infra_79s_id_section",
     "infra_79s_id_seq",
     "infra_79s_id_testing"
    ],
