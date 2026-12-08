@@ -3726,3 +3726,6 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
 `infra_72s_mixed_answer` (answer carried back along `C → host(qB)`). No hypothesis added.
 - `infra_72s_mixed_ext` proved (Dec 8), not a repair: the witnesses of `hExt` with the second arrow
   precomposed by `C → host(qB)`; the square `B₀ → C → host(qB) = B₀ → B → host(qB)` and `f = f₀ ≫ j`.
+- `infra_72s_mixed_marg` proved (Dec 8), not a repair: a move along `f₀` pushed along `j` is a mixed move
+  along `f` (diagram preservation along `j`); `hMarg` answers it; diagram preservation along
+  `C → host(qB)` identifies the section answer.

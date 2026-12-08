@@ -47,7 +47,46 @@ theorem infra_72s_mixed_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.
     General.IsTiedFreeMixed f₀ (q.marginal e)
       ((⟨ν, hν, C, inc', hinc', qB.idx, val'⟩ : TupleOver K S W hν B₀).marginal
         (eB.symm.trans e)) (Equiv.refl uIdx) := by
-  sorry
+  intro seq ι Z Z0 hlong hιτ hιν hmv
+  have hcard : #(uIdx ⊕ ι) < ν := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt (W.eligible_infinite ν hν) huν hιν
+  have hmv' : General.infra_78_isMoveMixed f seq (General.pushParams j Z) Z0 := by
+    intro i
+    have hp := W.diagram_preserved B₀ B j hj
+      (seqJoint (fun k => ⟨(seq.family i k).1, f₀.onVertex (seq.family i k).1
+        (seq.family i k).2⟩) Z) hcard (hcard.trans_le hνμ)
+    have hpush : (fun t => (⟨(seqJoint (fun k => ⟨(seq.family i k).1,
+        f₀.onVertex (seq.family i k).1 (seq.family i k).2⟩) Z t).1,
+        j.onVertex _ (seqJoint (fun k => ⟨(seq.family i k).1,
+        f₀.onVertex (seq.family i k).1 (seq.family i k).2⟩) Z t).2⟩ :
+          Occurrence K S (W.asSystem hμ B))) =
+        seqJoint (fun k => ⟨(seq.family i k).1, f.onVertex (seq.family i k).1
+          (seq.family i k).2⟩) (General.pushParams j Z) := by
+      funext t
+      rcases t with k | k
+      · rw [← hcomp]; rfl
+      · rfl
+    rw [hpush] at hp
+    exact W.diagram_trans _ _ _ _ _ _ (hmv i) hp
+  have d1 := hMarg seq (General.pushParams j Z) Z0 hlong hιτ hιν hmv'
+  have hp := W.diagram_preserved C qB.host jC hjC
+    (General.infra_612_anchored (Equiv.refl uIdx) inc'
+      (fun i => val' ((eB.symm.trans e).symm (Sum.inl i))) Z) hcard (hcard.trans_le hBν)
+  have hpush : (fun t => (⟨(General.infra_612_anchored (Equiv.refl uIdx) inc'
+      (fun i => val' ((eB.symm.trans e).symm (Sum.inl i))) Z t).1,
+      jC.onVertex _ (General.infra_612_anchored (Equiv.refl uIdx) inc'
+      (fun i => val' ((eB.symm.trans e).symm (Sum.inl i))) Z t).2⟩ :
+        Occurrence K S (W.asSystem qB.hν qB.host))) =
+      General.infra_612_anchored (Equiv.refl uIdx) qB.incl
+        (fun i => qB.val ((eB.symm.trans e).symm (Sum.inl i))) (General.pushParams j Z) := by
+    funext t
+    rcases t with k | k
+    · exact hval _
+    · have hs := DFunLike.congr_fun (congrArg (fun g => g.onVertex (Z k).1) hsq) (Z k).2
+      exact congrArg (fun y => (⟨(Z k).1, y⟩ : Occurrence K S (W.asSystem qB.hν qB.host))) hs
+  rw [hpush] at hp
+  exact W.diagram_trans _ _ _ _ _ _ d1 (W.diagram_symm _ _ _ _ hp)
 
 end
 end AEC
