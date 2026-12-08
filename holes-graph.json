@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:53:25Z",
+ "updated": "2026-12-08T14:54:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 1336,
+ "sorryCount": 66,
+ "doneCount": 1337,
  "counts": {
-  "open": 59,
+  "open": 58,
   "blocked": 37,
   "provisional": 136,
-  "done": 1336,
+  "done": 1337,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 59,
+  "open": 58,
   "blocked": 31,
   "provisional": 100,
-  "done": 1183,
+  "done": 1184,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_79s_m76_restrict",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -27203,7 +27209,7 @@
    "label": "Lemma 7.6 mixed: restriction identifies q_A' with q_A",
    "section": 7,
    "file": "AEC/Section7/infra_79s_m76_restrict.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2922 'Isolation of q_B identifies the free lifts, and restriction identifies q_{A'} with q_A.'",
    "path": "main",
@@ -27211,16 +27217,17 @@
    "paperGoal": false,
    "paper": "Lemma 7.6 mixed: restriction identifies q_A' with q_A",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_79s_galois_trans"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -27246,8 +27253,7 @@
     "infra_79s_m76_approx",
     "infra_79s_m76_fragment",
     "infra_79s_m76_free_lift",
-    "infra_79s_m76_marginal",
-    "infra_79s_m76_restrict"
+    "infra_79s_m76_marginal"
    ],
    "declKind": "theorem",
    "deps": [
@@ -59862,6 +59868,11 @@
   {
    "from": "infra_78_coherent_chain_engine",
    "to": "infra_10_2_chain",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "infra_79s_m76_restrict",
    "kind": "hard"
   },
   {
