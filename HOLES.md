@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:29:17Z\
-**`sorry` tokens in `AEC/`:** 65 · 58 open · 34 blocked · 0 idk · 1365 done + 126 provisional · 1583 nodes.
+**Updated:** 2026-12-08T15:30:02Z\
+**`sorry` tokens in `AEC/`:** 64 · 57 open · 34 blocked · 0 idk · 1366 done + 126 provisional · 1583 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,16 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_1_assemble` | provisional | done |
-| `infra_10_1_moved_realization` | open | done |
-| `infra_10_1_remaining` | provisional | done |
-| `infra_10_2_assemble` | provisional | done |
-| `infra_10_4_assemble` | provisional | done |
-| `infra_10_5_assemble` | provisional | done |
-| `lemma_10_1` | provisional | done |
-| `lemma_10_4` | provisional | done |
-| `proposition_10_2` | provisional | done |
-| `theorem_10_5` | provisional | done |
+| `infra_11_10_orbit_bound` | open | done |
 
 ## Open now
 
@@ -38,7 +29,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
-| `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound | `AEC/Section11/infra_11_10_orbit_bound.lean` |  |
 | `infra_11_10_separating` | infra | Claim 11.10 bounded testing | `AEC/Section11/infra_11_10_separating.lean` |  |
 | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass | `AEC/Section11/infra_11_10_strong_part.lean` |  |
 | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
@@ -534,19 +524,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -849,6 +826,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1762,8 +1752,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams |  |
 | done | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
 | done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
-| open | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
-| provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_orbit_bound`, `infra_11_10_separating`, `infra_11_10_strong_part`, `infra_11_10_tree`, `infra_11_10_zero` |
+| done | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
+| provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_separating`, `infra_11_10_strong_part`, `infra_11_10_tree`, `infra_11_10_zero` |
 | open | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
 | open | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |

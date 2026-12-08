@@ -981,7 +981,6 @@
   ],
   "infra_11_10_orbit_bound": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

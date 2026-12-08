@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:29:17Z",
+ "updated": "2026-12-08T15:30:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 1365,
+ "sorryCount": 64,
+ "doneCount": 1366,
  "counts": {
-  "open": 58,
+  "open": 57,
   "blocked": 34,
   "provisional": 126,
-  "done": 1365,
+  "done": 1366,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
+  "open": 57,
   "blocked": 28,
   "provisional": 93,
-  "done": 1208,
+  "done": 1209,
   "idk": 0
  },
  "legend": {
@@ -44,53 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_1_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_moved_realization",
+   "id": "infra_11_10_orbit_bound",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_1_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "lemma_10_1",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "lemma_10_4",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "proposition_10_2",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "theorem_10_5",
-   "from": "provisional",
    "to": "done"
   }
  ],
@@ -99,7 +54,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 4,
-   "T4": 23,
+   "T4": 22,
    "T5": 5
   },
   "blocked": {
@@ -9884,7 +9839,7 @@
    "label": "Claim 11.10 orbit bound",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_orbit_bound.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 6.1 in the working scheme G_L (restated Dec 8): over at most χ reserved parameters, the images of f in U have at most χ D-diagrams, χ > labels + σ (aec.tex 4502).",
    "path": "main",
@@ -9903,7 +9858,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9938,7 +9892,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_10_orbit_bound",
     "infra_11_10_separating",
     "infra_11_10_strong_part",
     "infra_11_10_tree",

@@ -32,8 +32,9 @@ theorem infra_11_10_orbit_bound {S : SystemShape.{u}} {K : AbstractElementaryCla
     (F : OrbitFamily W hμ sc ι) :
     ∃ reps : Set (ι → Occurrence K S (W.asSystem hμ F.U)), #reps ≤ sc.χ ∧
       ∀ xs, ∃ ys ∈ reps, W.DiagramEq (X := F.U) (Y := F.U) (Sum.elim xs F.param)
-        (Sum.elim ys F.param) := by
-  sorry
+        (Sum.elim ys F.param) :=
+  general_lemma_6_1_scheme W Pd sc.σ sc.χ _ sc.sigma_inf sc.chi_pow hlab le_rfl μ hμ sc.chi_lt
+    F.U hι F.paramCard F.param
 
 end
 end AEC
