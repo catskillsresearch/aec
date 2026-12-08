@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T15:37:39Z",
+ "updated": "2026-12-08T15:38:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
+ "sorryCount": 65,
  "doneCount": 1368,
  "counts": {
   "open": 55,
-  "blocked": 38,
+  "blocked": 39,
   "provisional": 126,
   "done": 1368,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 55,
-  "blocked": 32,
+  "blocked": 33,
   "provisional": 93,
   "done": 1211,
   "idk": 0
@@ -44,17 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_finite_bound",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_12_finite_hull",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_12_fb_product",
+   "id": "infra_11_9_first_step",
    "from": "open",
    "to": "blocked"
   }
@@ -11213,7 +11203,7 @@
    "file": "AEC/Section11/infra_11_12_fb_product.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_theorem_7_13_scheme. aec.tex 4528-4534: witnessing chain of Thm 7.13 inside U, Prop 6.13 at cofinality ω, base change Prop 6.12: a_n and d have product over X (General.IsProductTied).",
+   "detail": "aec.tex 4528-4534: witnessing chain of Thm 7.13 inside U, Prop 6.13 at cofinality ω, base change Prop 6.12: a_n and d have product over X (General.IsProductTied).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11293,7 +11283,7 @@
    "file": "AEC/Section11/infra_11_12_finite_bound.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_12_fb_contra, infra_11_12_fb_dominated, infra_11_12_fb_product. Restated Dec 8 per aec.tex 4528-4534 (interpretation): X → U → Y, finite d in U, U all-dominated over X + d ⇒ every complementary piece of U is finite (FiniteComplementBound); proved from fb_product, fb_dominated, fb_contra, finite_chain.",
+   "detail": "Restated Dec 8 per aec.tex 4528-4534 (interpretation): X → U → Y, finite d in U, U all-dominated over X + d ⇒ every complementary piece of U is finite (FiniteComplementBound); proved from fb_product, fb_dominated, fb_contra, finite_chain.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11381,7 +11371,7 @@
    "file": "AEC/Section11/infra_11_12_finite_hull.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_embed. Restated Dec 8 for G_L: all-dominated object over X + d embedded into Y by Prop 7.5 (4528), image a GLSubextension (FiniteHullEmbeds).",
+   "detail": "Restated Dec 8 for G_L: all-dominated object over X + d embedded into Y by Prop 7.5 (4528), image a GLSubextension (FiniteHullEmbeds).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12043,6 +12033,34 @@
     "tierName": "medium"
    },
    "column": 54
+  },
+  {
+   "id": "infra_11_4_replace_root",
+   "label": "Lemma 11.4: replacing the root basis by its image under a root isomorphism",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_replace_root.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4354 \"For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X\"; used at 4480 \"replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any prescribed nonroot piece\".",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4: replacing the root basis by its image under a root isomorphism",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 11
   },
   {
    "id": "infra_11_5_coherence",
@@ -13019,9 +13037,9 @@
    "label": "Theorem 11.9 first assertion at the next axis",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_first_step.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4551 'apply the first assertion for L to its lower layers and then the second assertion for L to its upper layers ... by Lemma 11.5 ... Lemma 11.4 permits that replacement'.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_4_replace_root. aec.tex 4551 'apply the first assertion for L to its lower layers and then the second assertion for L to its upper layers ... by Lemma 11.5 ... Lemma 11.4 permits that replacement'. Pre-decomposed (Dec 8): takes the standing hD, hls0 (4316); route = split both systems (infra_11_5_split), replace the target root basis (infra_11_4_replace_root, 4480), first assertion on lower layers, second on upper layers, glue (infra_11_5_maps).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13030,9 +13048,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_4_replace_root"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_4_replace_root",
+    "infra_11_5_maps",
+    "infra_11_5_split"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -60514,6 +60538,21 @@
   {
    "from": "proposition_6_12",
    "to": "infra_11_12_fb_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_replace_root",
+   "to": "infra_11_9_first_step",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_split",
+   "to": "infra_11_9_first_step",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_maps",
+   "to": "infra_11_9_first_step",
    "kind": "hard"
   },
   {

@@ -37,7 +37,7 @@ theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     exact ⟨T', EligibleSubclass.trans hT' hT, fun μ hμ => ⟨h1 μ (hT'.1 hμ), h2 μ hμ⟩⟩
   | step hL hQ hup ih =>
     obtain ⟨T, hT, h12⟩ := ih
-    obtain ⟨T1, hT1, h1⟩ := infra_11_9_first_step K D hL hQ hup T hT h12
+    obtain ⟨T1, hT1, h1⟩ := infra_11_9_first_step K D hD hls0 hL hQ hup T hT h12
     have hT1' : EligibleSubclass Set.univ T1 := EligibleSubclass.trans hT1 hT
     obtain ⟨T2, hT2, h2⟩ :=
       infra_11_9_second K D hD hD0 hls0 (Admissible.step hL hQ hup) T1 hT1' h1

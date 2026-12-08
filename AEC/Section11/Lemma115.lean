@@ -130,6 +130,51 @@ def GeometricSystem.layerMap (hL : Admissible n L) (hQ : Q ⊆ L)
       ((Z.upperLayer hL hQ).vertex s).carrier :=
   Z.le (castUp_subset_withLast s)
 
+/-- Composition of piece-preserving geometric arrows (used once pieces have been chosen,
+Theorem 11.9(2)). Formerly stated as `lemma_11_5`. -/
+theorem GeometricArrow.exists_comp (K : AbstractElementaryClass.{u}) {n : ℕ}
+    {L : Set (Finset (Fin n))}
+    (X Y Z : GeometricSystem K n L) (f : GeometricArrow K X Y) (g : GeometricArrow K Y Z) :
+    ∃ h : GeometricArrow K X Z,
+      ∀ t, h.onVertex t = (g.onVertex t).comp (f.onVertex t) := by
+  refine ⟨{
+    onVertex := fun t => (g.onVertex t).comp (f.onVertex t)
+    onVertex_strong := fun t =>
+      K.strong_trans (f.onVertex t) (g.onVertex t) (f.onVertex_strong t) (g.onVertex_strong t)
+    comm := by
+      intro s t h
+      ext x
+      have hf := DFunLike.congr_fun (f.comm h) x
+      have hg := DFunLike.congr_fun (g.comm h) (f.onVertex s x)
+      simp only [Language.Embedding.comp_apply] at hf hg ⊢
+      rw [hf]
+      exact hg
+    extends_piece := by
+      intro s hs z hz
+      obtain ⟨x, hx, hxz⟩ := hz
+      have hxY : f.onVertex s x ∈ Y.piece s hs :=
+        f.extends_piece s hs ⟨x, hx, rfl⟩
+      have hzZ : g.onVertex s (f.onVertex s x) ∈ Z.piece s hs :=
+        g.extends_piece s hs ⟨f.onVertex s x, hxY, rfl⟩
+      simpa only [Language.Embedding.comp_apply] using hxz ▸ hzZ
+    indep_image := by
+      intro t S
+      have himg :
+          (fun x => (g.onVertex t).comp (f.onVertex t) x) '' S =
+            g.onVertex t '' (f.onVertex t '' S) := by
+        ext z
+        simp [Set.mem_image, Language.Embedding.comp_apply]
+      constructor
+      · intro hS
+        have hY : Y.indep t (f.onVertex t '' S) := (f.indep_image t S).mp hS
+        have hZ : Z.indep t (g.onVertex t '' (f.onVertex t '' S)) :=
+          (g.indep_image t _).mp hY
+        simpa [himg] using hZ
+      · intro hS
+        have hZ : Z.indep t (g.onVertex t '' (f.onVertex t '' S)) := by
+          simpa [himg] using hS
+        exact (f.indep_image t S).mpr ((g.indep_image t _).mpr hZ)
+  }, fun _ => rfl⟩
 /-! ## The clauses of Lemma 11.5 at a level `μ`
 
 aec.tex 4362–4364, Lemma 11.5 (Structural properties and the last-axis description): "Arrows

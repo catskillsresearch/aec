@@ -93,51 +93,6 @@ theorem lemma_11_4 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset 
   obtain ⟨r, hrt, v, hv, rfl⟩ := hw
   refine ⟨r, hrt, f.onVertex r v, inP_image r ⟨v, hv, rfl⟩, ?_⟩
   exact (DFunLike.congr_fun (f.comm (le_of_lt hrt)) v).symm
-/-- Composition of piece-preserving geometric arrows (used once pieces have been chosen,
-Theorem 11.9(2)). Formerly stated as `lemma_11_5`. -/
-theorem GeometricArrow.exists_comp (K : AbstractElementaryClass.{u}) {n : ℕ}
-    {L : Set (Finset (Fin n))}
-    (X Y Z : GeometricSystem K n L) (f : GeometricArrow K X Y) (g : GeometricArrow K Y Z) :
-    ∃ h : GeometricArrow K X Z,
-      ∀ t, h.onVertex t = (g.onVertex t).comp (f.onVertex t) := by
-  refine ⟨{
-    onVertex := fun t => (g.onVertex t).comp (f.onVertex t)
-    onVertex_strong := fun t =>
-      K.strong_trans (f.onVertex t) (g.onVertex t) (f.onVertex_strong t) (g.onVertex_strong t)
-    comm := by
-      intro s t h
-      ext x
-      have hf := DFunLike.congr_fun (f.comm h) x
-      have hg := DFunLike.congr_fun (g.comm h) (f.onVertex s x)
-      simp only [Language.Embedding.comp_apply] at hf hg ⊢
-      rw [hf]
-      exact hg
-    extends_piece := by
-      intro s hs z hz
-      obtain ⟨x, hx, hxz⟩ := hz
-      have hxY : f.onVertex s x ∈ Y.piece s hs :=
-        f.extends_piece s hs ⟨x, hx, rfl⟩
-      have hzZ : g.onVertex s (f.onVertex s x) ∈ Z.piece s hs :=
-        g.extends_piece s hs ⟨f.onVertex s x, hxY, rfl⟩
-      simpa only [Language.Embedding.comp_apply] using hxz ▸ hzZ
-    indep_image := by
-      intro t S
-      have himg :
-          (fun x => (g.onVertex t).comp (f.onVertex t) x) '' S =
-            g.onVertex t '' (f.onVertex t '' S) := by
-        ext z
-        simp [Set.mem_image, Language.Embedding.comp_apply]
-      constructor
-      · intro hS
-        have hY : Y.indep t (f.onVertex t '' S) := (f.indep_image t S).mp hS
-        have hZ : Z.indep t (g.onVertex t '' (f.onVertex t '' S)) :=
-          (g.indep_image t _).mp hY
-        simpa [himg] using hZ
-      · intro hS
-        have hZ : Z.indep t (g.onVertex t '' (f.onVertex t '' S)) := by
-          simpa [himg] using hS
-        exact (f.indep_image t S).mpr ((g.indep_image t _).mpr hZ)
-  }, fun _ => rfl⟩
 /-- **Lemma 11.5** (Structural properties and the last-axis description), aec.tex 4362–4364:
 "Arrows compose and satisfy coherence. Same-level chains of total size the level have unions in
 G_L, with the common-upperbound clause also for arrows into a larger eligible level. Restriction

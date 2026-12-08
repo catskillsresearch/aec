@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:37:39Z\
-**`sorry` tokens in `AEC/`:** 64 · 55 open · 38 blocked · 0 idk · 1368 done + 126 provisional · 1587 nodes.
+**Updated:** 2026-12-08T15:38:16Z\
+**`sorry` tokens in `AEC/`:** 65 · 55 open · 39 blocked · 0 idk · 1368 done + 126 provisional · 1588 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_finite_bound` | open | blocked |
-| `infra_11_12_finite_hull` | open | blocked |
-| `infra_11_12_fb_product` | open | blocked |
+| `infra_11_9_first_step` | open | blocked |
 
 ## Open now
 
@@ -40,13 +38,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) | `AEC/Section11/infra_11_12_fb_dominated.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
+| `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism | `AEC/Section11/infra_11_4_replace_root.lean` |  |
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
 | `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes | `AEC/Section11/infra_11_5_restrict.lean` |  |
 | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `AEC/Section11/infra_11_5_union.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
-| `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis | `AEC/Section11/infra_11_9_first_step.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
@@ -1811,6 +1809,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
 | provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
+| open | `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism |  |
 | open | `infra_11_5_coherence` | infra | Lemma 11.5: coherence |  |
 | open | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
 | open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
@@ -1838,7 +1837,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining`, `lemma_11_5` |
 | done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
 | done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
-| open | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
+| blocked | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis | `infra_11_4_replace_root` |
 | done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
 | done | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
 | done | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |

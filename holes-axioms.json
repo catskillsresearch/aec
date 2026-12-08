@@ -1223,6 +1223,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_4_replace_root": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_5_coherence": [
    "propext",
    "sorryAx",
@@ -6225,7 +6231,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:37:39Z",
+ "generated": "2026-12-08T15:38:16Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6459,6 +6465,7 @@
   "infra_11_13_embed": "theorem",
   "infra_11_13_enum_fresh": "theorem",
   "infra_11_13_remaining": "theorem",
+  "infra_11_4_replace_root": "theorem",
   "infra_11_5_coherence": "theorem",
   "infra_11_5_comp": "theorem",
   "infra_11_5_glue": "theorem",

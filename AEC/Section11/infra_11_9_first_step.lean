@@ -1,6 +1,9 @@
 module
 
 public import AEC.Section11.Theorem119
+public import AEC.Section11.infra_11_5_split
+public import AEC.Section11.infra_11_5_maps
+public import AEC.Section11.infra_11_4_replace_root
 
 /-!
 - result: Theorem 11.9 (Classification with prescribed basis maps), first assertion, next axis
@@ -27,7 +30,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_9_first_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) {n : ℕ} {L Q : Set (Finset (Fin n))} (hL : Admissible n L)
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    {L Q : Set (Finset (Fin n))} (hL : Admissible n L)
     (hQ : Q ⊆ L) (hup : UpwardClosed L Q) (T : Set Cardinal.{u})
     (hT : EligibleSubclass Set.univ T)
     (h : ∀ μ ∈ T, ClassifyExtend D n L μ ∧ ClassifyAmalgam D n L μ) :
