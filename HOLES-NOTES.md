@@ -2693,7 +2693,7 @@ Now N1, N2 have B's size (`Model.card N1 = Model.card B.M`, same for N2) in `inf
 `infra_10_6_assemble`, `proposition_10_6`, and the clause is a separate node
 `infra_10_6_unique_amalg` (from `IsPointedScheme` + `infra_10_6_pB_testing`), removed from the
 open construction stub `infra_10_6_scheme`. No consumer used the unbounded form. (Lemma 10.8's
-statement has a similar unbounded amalgam clause; not touched here.)
+statement had a similar unbounded amalgam clause; fixed Dec 8, see "Lemma 10.8 at the paper's levels".)
 
 ### `MinimalData.unique_ext` at level λ₀ (Dec 8) — interpretation, NOT a repair
 - Paper: Prop 10.2 (aec.tex 3990) "over every M₀ ≤_K A ∈ K of size λ₀, there is exactly one
@@ -2799,3 +2799,22 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
 - `infra_11_13_above` (θ-threshold form) deleted as obsolete. New stubs: `infra_11_13_enum_fresh`,
   `infra_11_13_dom_hull_embed` (Claim 11.11 hull + Theorem 7.9 embedding), `infra_11_13_dom_onto` (4546 V = U),
   `infra_11_13_dom_transport` (all-domination along the onto arrow).
+
+### Lemma 10.8 at the paper's levels (Dec 8) — interpretation, NOT a repair of the English proof
+- Paper: aec.tex 4094 "If A is a sufficiently closed pointed model and r is a nonalgebraic singleton type
+  over A ... (1) ... defines a unique nonalgebraic singleton type r^B over every sufficiently closed model B
+  having that named diagram; (2) ... lifts freely along arrows preserving the names, including across
+  eligible levels; (3) the prescription occurs at arbitrarily large eligible single-model levels"; 2802 "All
+  objects and extensions in a displayed type are at one eligible level, unless a change of level is
+  stated"; 457 "No amalgamation ... hypothesis is assumed".
+- Defect: clause (1)'s uniqueness amalgamated two realizations over `B` in hosts `N1`, `N2` of *any* size
+  (same defect as the old Prop 10.6 clause). The paper amalgamates only at closed levels; over a model
+  that is merely large (`lam ≤ ‖B‖`) even same-size amalgamation is not available.
+- Fix (`lemma_10_8`, `infra_10_8_assemble`, `infra_10_8_remaining`, `infra_10_8_prescription`):
+  "sufficiently closed" is an existential class `T` of levels, unbounded, countably sup-closed (the shape of
+  Convention 5.3's eligible subclasses) and above `lam`; `A`, `B`, `B'` have sizes in `T`; clause (1)'s
+  existence host and both uniqueness hosts have `B`'s size; clause (3)'s recurring models have sizes in `T`.
+  No consumer used the old form (`infra_10_9_assemble` cites `lemma_10_8` only as a board edge).
+  `infra_10_8_prescription` stays open: it is the approximation-list construction of 4104–4116 (Thm 6.10's
+  majority approximations, query matching, Prop 5.7), not reachable from the present infra.
+  `todo/infra_10_8_prescription.lean` is now stale (regenerate with todo-gen).

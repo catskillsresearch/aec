@@ -398,38 +398,41 @@ theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   infra_10_7_assemble K D hD hD0 hls0
 theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
-    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
+    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam, ∃ T : Set Cardinal.{u},
+      (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
       ∀ (A : PointedModel K D) (A' : Model K.τ)
         (gA : Language.Embedding K.τ A.M.carrier A'.carrier) (a : A'.carrier)
-        (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M),
+        (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M) (hAT : Model.card A.M ∈ T),
         K.Mem A' → K.Strong gA → (∀ x, gA x ≠ a) →
         ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β)
           (R : (B : PointedModel K D) → (N : Model K.τ) →
             Language.Embedding K.τ B.M.carrier N.carrier → N.carrier → Prop),
           R A A' gA a ∧
           (∀ (B : PointedModel K D) (cB : ι → B.M.carrier) (hB : K.Mem B.M)
-              (hBcard : lam ≤ Model.card B.M),
+              (hBcard : lam ≤ Model.card B.M) (hBT : Model.card B.M ∈ T),
               SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
                 (Sum.elim c A.copy) (Sum.elim cB B.copy) →
               (∃ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
-                K.Mem N ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
+                K.Mem N ∧ Model.card N = Model.card B.M ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
               ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
                 (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (b1 : N1.carrier)
                 (b2 : N2.carrier),
-                K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+                K.Mem N1 → K.Mem N2 → Model.card N1 = Model.card B.M → Model.card N2 = Model.card B.M →
+                K.Strong g1 → K.Strong g2 →
                 (∀ x, g1 x ≠ b1) → (∀ x, g2 x ≠ b2) → R B N1 g1 b1 → R B N2 g2 b2 →
                 ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
                   (h2 : Language.Embedding K.τ N2.carrier N.carrier),
                   K.Mem N ∧ h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
           (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
             (h : Language.Embedding K.τ B.M.carrier B'.M.carrier),
+            Model.card B.M ∈ T → Model.card B'.M ∈ T →
             K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
             ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
               R B' N g b → R B N (g.comp h) b) ∧
           -- (3) named diagram recurs at arbitrarily large closed levels
           ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
             (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
-            κ ≤ Model.card B.M ∧
+            Model.card B.M ∈ T ∧ κ ≤ Model.card B.M ∧
             SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
               (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
   have := infra_10_8_setup
@@ -454,41 +457,52 @@ existence and uniqueness (amalgamation identifying any two `R`-realizations) ove
 `R`-realizations over `B'` to `R`-realizations over `B` (free lifts restrict to the original);
 (3) for every `κ` there is a pointed `B` of size `≥ max(κ, lam)` carrying the same named diagram
 (`fid_108_clause3`; `lam` is the closed-level threshold already in the statement). The former
-conclusion ignored `c` and `β` (`AEC.Audit.lemma_10_8_statement_defect`). -/
+conclusion ignored `c` and `β` (`AEC.Audit.lemma_10_8_statement_defect`).
+
+**Levels (Dec 8, interpretation, NOT a repair of the English proof).** "sufficiently closed" is an
+unbounded, countably sup-closed class `T` of levels above `lam` (Convention 5.3's shape); `A`, `B`, `B'` are
+at levels in `T` and the recurrence (3) is at levels in `T`. The type `r^B` is computed at `B`'s level:
+aec.tex 2802 "All objects and extensions in a displayed type are at one eligible level, unless a change of
+level is stated"; 457 no amalgamation hypothesis above closed levels. The old uniqueness clause amalgamated
+realizations in hosts `N1`, `N2` of any size over `B`, which the paper never proves; now
+`Model.card N1 = Model.card N2 = Model.card B.M`, and the existence witness is at that level too. -/
 theorem lemma_10_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
-    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,
+    ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam, ∃ T : Set Cardinal.{u},
+      (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
       ∀ (A : PointedModel K D) (A' : Model K.τ)
         (gA : Language.Embedding K.τ A.M.carrier A'.carrier) (a : A'.carrier)
-        (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M),
+        (hA : K.Mem A.M) (hAcard : lam ≤ Model.card A.M) (hAT : Model.card A.M ∈ T),
         K.Mem A' → K.Strong gA → (∀ x, gA x ≠ a) →
         ∃ (ι : Type u) (c : ι → A.M.carrier) (hι : #(ι ⊕ D.M0.carrier) ≤ β)
           (R : (B : PointedModel K D) → (N : Model K.τ) →
             Language.Embedding K.τ B.M.carrier N.carrier → N.carrier → Prop),
           R A A' gA a ∧
           (∀ (B : PointedModel K D) (cB : ι → B.M.carrier) (hB : K.Mem B.M)
-              (hBcard : lam ≤ Model.card B.M),
+              (hBcard : lam ≤ Model.card B.M) (hBT : Model.card B.M ∈ T),
               SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
                 (Sum.elim c A.copy) (Sum.elim cB B.copy) →
               (∃ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier) (b : N.carrier),
-                K.Mem N ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
+                K.Mem N ∧ Model.card N = Model.card B.M ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧ R B N g b) ∧
               ∀ (N1 N2 : Model K.τ) (g1 : Language.Embedding K.τ B.M.carrier N1.carrier)
                 (g2 : Language.Embedding K.τ B.M.carrier N2.carrier) (b1 : N1.carrier)
                 (b2 : N2.carrier),
-                K.Mem N1 → K.Mem N2 → K.Strong g1 → K.Strong g2 →
+                K.Mem N1 → K.Mem N2 → Model.card N1 = Model.card B.M → Model.card N2 = Model.card B.M →
+                K.Strong g1 → K.Strong g2 →
                 (∀ x, g1 x ≠ b1) → (∀ x, g2 x ≠ b2) → R B N1 g1 b1 → R B N2 g2 b2 →
                 ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
                   (h2 : Language.Embedding K.τ N2.carrier N.carrier),
                   K.Mem N ∧ h1 b1 = h2 b2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
           (∀ (B B' : PointedModel K D) (cB : ι → B.M.carrier) (cB' : ι → B'.M.carrier)
             (h : Language.Embedding K.τ B.M.carrier B'.M.carrier),
+            Model.card B.M ∈ T → Model.card B'.M ∈ T →
             K.Strong h → h.comp B.copy = B'.copy → (∀ i, h (cB i) = cB' i) →
             ∀ (N : Model K.τ) (g : Language.Embedding K.τ B'.M.carrier N.carrier) (b : N.carrier),
               R B' N g b → R B N (g.comp h) b) ∧
           -- (3) named diagram recurs at arbitrarily large closed levels
           ∀ (κ : Cardinal.{u}), ∃ (B : PointedModel K D) (cB : ι → B.M.carrier)
             (hB : K.Mem B.M) (hBcard : lam ≤ Model.card B.M),
-            κ ≤ Model.card B.M ∧
+            Model.card B.M ∈ T ∧ κ ≤ Model.card B.M ∧
             SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
               (Sum.elim c A.copy) (Sum.elim cB B.copy) :=
   infra_10_8_assemble K D hD SD
