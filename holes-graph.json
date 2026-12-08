@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:39:45Z",
+ "updated": "2026-12-08T16:40:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
- "doneCount": 1385,
+ "sorryCount": 70,
+ "doneCount": 1386,
  "counts": {
-  "open": 54,
+  "open": 53,
   "blocked": 58,
   "provisional": 125,
-  "done": 1385,
+  "done": 1386,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 53,
   "blocked": 50,
   "provisional": 92,
-  "done": 1228,
+  "done": 1229,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_5_union_upper",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -13031,8 +13037,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_5_union_system",
-    "infra_11_5_union_upper"
+    "infra_11_5_union_system"
    ],
    "declKind": "theorem",
    "deps": [
@@ -13111,7 +13116,7 @@
    "label": "Lemma 11.5: the union maps by an arrow into a common upper bound",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_union_upper.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4378 'If each stage maps by an arrow into Z, a finite tuple independent over the lower span of the union is independent over the lower span at any stage containing it ... The componentwise AEC common-upper-bound axiom supplies the strong maps, so the union map is an arrow. This argument also permits a larger level for Z.'",
    "path": "main",
@@ -13125,12 +13130,12 @@
    "blockers": [],
    "declKind": "theorem",
    "deps": [
-    "lemma_11_4"
+    "lemma_11_4",
+    "lemma_2_1"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -61835,6 +61840,11 @@
   {
    "from": "general_theorem_6_6",
    "to": "infra_610s_exist",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_2_1",
+   "to": "infra_11_5_union_upper",
    "kind": "hard"
   },
   {

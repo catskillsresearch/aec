@@ -120,7 +120,7 @@ theorem infra_11_4_replace_one (K : AbstractElementaryClass.{u}) [CategoricalUnb
   set N := T.contract C
   have hN1 : N.Indep (Js ∪ W) := (hCI.contract_indep_iff).2
     ⟨Set.disjoint_union_left.2 ⟨hJsC, hWC⟩,
-      hAll.subset (Set.union_subset (Set.union_subset hJsAll Set.diff_subset) hCAll)⟩
+      hAll.subset (Set.union_subset (Set.union_subset hJsAll Set.sdiff_subset) hCAll)⟩
   have hN2 : N.Indep B' := (hCI.contract_indep_iff).2 ⟨hB'C, hB'CI⟩
   have hN3 : B' ⊆ N.closure Js := by
     rw [Matroid.contract_closure_eq]

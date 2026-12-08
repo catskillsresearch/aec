@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:39:45Z\
-**`sorry` tokens in `AEC/`:** 71 · 54 open · 58 blocked · 0 idk · 1385 done + 125 provisional · 1622 nodes.
+**Updated:** 2026-12-08T16:40:16Z\
+**`sorry` tokens in `AEC/`:** 70 · 53 open · 58 blocked · 0 idk · 1386 done + 125 provisional · 1622 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_5_union_upper` | open | done |
 
 ## Open now
 
@@ -38,7 +40,6 @@ _None._
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
 | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces | `AEC/Section11/infra_11_5_union_system.lean` |  |
-| `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound | `AEC/Section11/infra_11_5_union_upper.lean` |  |
 | `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
 | `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` |  |
@@ -1848,10 +1849,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible |  |
 | done | `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows |  |
 | done | `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow |  |
-| blocked | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `infra_11_5_union_system`, `infra_11_5_union_upper` |
+| blocked | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `infra_11_5_union_system` |
 | done | `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain |  |
 | open | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
-| open | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound |  |
+| done | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound |  |
 | open | `infra_11_6_arrows` | infra | infra_11_6_arrows |  |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_arrows`, `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich`, `infra_11_6_template` |
 | open | `infra_11_6_presents` | infra | infra_11_6_presents |  |

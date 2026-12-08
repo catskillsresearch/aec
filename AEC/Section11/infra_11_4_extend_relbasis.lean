@@ -32,7 +32,7 @@ theorem infra_11_4_extend_relbasis (K : AbstractElementaryClass.{u}) [Categorica
   obtain ⟨B, hBase, hFB⟩ := ((PX.indepOver_iff hD hls0 hX t F).1 hF).exists_isBase_superset
   have hBind : X.IndepOver t B := (PX.indepOver_iff hD hls0 hX t B).2 hBase.indep
   refine ⟨B, hFB, hBind, ?_⟩
-  have hBE : B ⊆ M.E := hBase.subset_ground.trans Set.diff_subset
+  have hBE : B ⊆ M.E := hBase.subset_ground.trans Set.sdiff_subset
   rw [PX.pcl_eq hD hls0 hX t (by rw [← PX.mat_E hD hls0 hX t]; exact Set.union_subset hBE hDE),
     ← PX.mat_E hD hls0 hX t]
   refine (M.closure_subset_ground _).antisymm' fun x hx => ?_
