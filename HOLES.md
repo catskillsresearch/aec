@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:23:24Z\
-**`sorry` tokens in `AEC/`:** 78 · 57 open · 58 blocked · 0 idk · 1374 done + 126 provisional · 1615 nodes.
+**Updated:** 2026-12-08T16:25:04Z\
+**`sorry` tokens in `AEC/`:** 77 · 56 open · 58 blocked · 0 idk · 1375 done + 126 provisional · 1615 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_6_rank` | open | blocked |
-| `infra_11_6_arrows` | open | blocked |
-| `infra_11_6_rich` | open | blocked |
+| `infra_11_12_bd_recursion` | open | done |
 
 ## Open now
 
@@ -34,7 +32,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` |  |
 | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U | `AEC/Section11/infra_11_10_tb_leaf_iso.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
-| `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting | `AEC/Section11/infra_11_12_bd_recursion.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
@@ -1800,9 +1797,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
 | blocked | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) | `infra_11_5_union` |
-| open | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting |  |
+| done | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting |  |
 | done | `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step |  |
-| blocked | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `infra_11_12_bd_limit`, `infra_11_12_bd_recursion` |
+| blocked | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `infra_11_12_bd_limit` |
 | open | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces |  |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |

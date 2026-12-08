@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:23:24Z",
+ "updated": "2026-12-08T16:25:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 78,
- "doneCount": 1374,
+ "sorryCount": 77,
+ "doneCount": 1375,
  "counts": {
-  "open": 57,
+  "open": 56,
   "blocked": 58,
   "provisional": 126,
-  "done": 1374,
+  "done": 1375,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 56,
   "blocked": 50,
   "provisional": 92,
-  "done": 1218,
+  "done": 1219,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_6_rank",
+   "id": "infra_11_12_bd_recursion",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_6_arrows",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_6_rich",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -11258,7 +11248,7 @@
    "label": "Claim 11.12 bounded: transfinite recursion and counting",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_bd_recursion.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4536 'There are finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ coordinates in total.'",
    "path": "main",
@@ -11266,7 +11256,7 @@
    "paperGoal": false,
    "paper": "Claim 11.12 bounded: transfinite recursion and counting",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -11275,7 +11265,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11325,8 +11314,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_12_bd_limit",
-    "infra_11_12_bd_recursion"
+    "infra_11_12_bd_limit"
    ],
    "declKind": "theorem",
    "deps": [
@@ -13016,7 +13004,7 @@
    "section": 11,
    "file": "AEC/Section11/infra_11_6_arrows.lean",
    "status": "blocked",
-   "detail": "TRANSITIVE-BLOCKED on lemma_11_4. Prop 11.6(2): order embeddings of tiles and buffers induce G_L arrows, also between levels (aec.tex 4397, 4418; Lemma 11.4).",
+   "detail": "Prop 11.6(2): order embeddings of tiles and buffers induce G_L arrows, also between levels (aec.tex 4397, 4418; Lemma 11.4).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13131,7 +13119,7 @@
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rank.lean",
    "status": "blocked",
-   "detail": "TRANSITIVE-BLOCKED on corollary_10_10. Prop 11.6(1): every active relative piece has rank mu (aec.tex 4396, 4414: omit T_t, adjoin mu tile points; Corollary 10.10; fresh-skeleton observation 4413).",
+   "detail": "Prop 11.6(1): every active relative piece has rank mu (aec.tex 4396, 4414: omit T_t, adjoin mu tile points; Corollary 10.10; fresh-skeleton observation 4413).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13162,7 +13150,7 @@
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rich.lean",
    "status": "blocked",
-   "detail": "TRANSITIVE-BLOCKED on infra_11_6_arrows, lemma_11_4. Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
+   "detail": "Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
