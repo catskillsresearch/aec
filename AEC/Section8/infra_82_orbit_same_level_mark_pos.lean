@@ -33,15 +33,15 @@ theorem infra_82_orbit_same_level_mark_pos {K : AbstractElementaryClass.{u}}
           (Equiv.refl M.bIdx) := by
   refine ⟨0, ?_⟩
   intro M N f _hMR _hθ hlev _hne
-  rcases M with ⟨μ, hμ, _X, _Y, incl, hincl, _bIdx, b, _realEq, _realizes, _dominated⟩
-  rcases N with ⟨ν, hν, _XN, _YN, inclN, hinclN, _bIdxN, bN, _realEqN, _realizesN, _dominatedN⟩
+  rcases M with ⟨μ, hμ, _X, _Y, incl, hincl, _bIdx, b, realEq, realizes, _dominated⟩
+  rcases N with ⟨ν, hν, _XN, _YN, inclN, hinclN, _bIdxN, bN, realEqN, realizesN, _dominatedN⟩
   dsimp at hlev
   subst hlev
   have hsame : hν = hμ := proof_irrel hν hμ
   subst hsame
   rcases f with ⟨onX, onY, onX_arrow, onY_arrow, comm, markMap, preserves_mark⟩
-  exact infra_82_mark_push_tied incl hincl inclN hinclN onX onX_arrow onY onY_arrow
-    comm b (fun k => bN (markMap k)) preserves_mark
+  exact infra_82_mark_push_tied P incl hincl inclN hinclN onX onX_arrow onY onY_arrow
+    comm b bN markMap realEq realizes realEqN realizesN preserves_mark
 
 end
 end AEC

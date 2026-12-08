@@ -3091,6 +3091,28 @@ aec.tex 4524: "Let X → Y be an arrow. A finite tuple d of Y is contained in a 
 ### infra_11_12_finite_hull decomposition (Dec 8)
 Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d and embed it into Y by Proposition 7.5") and `infra_11_12_fh_image` (4528 "Call its image U"; interpretation: U is the G_L object (4332 realize) on Z's system with pieces extending those of X).
 
+### Lemma 11.5 glue: plan for `infra_11_5_glue_pointed` (Dec 8) — not yet filled
+
+`infra_11_5_glue_system` (281d021) builds the glued system `Z` (lower layer = image of `X` in `Y`,
+identified with `X` by `a s`; upper layer `Y` via `b s`), aec.tex 4372. The remaining stub
+`infra_11_5_glue_pointed` should be filled as follows (fill only, no statement change):
+- copies: `copy t := (Z.le (castUp n ∅ ⊆ t)).comp ((a ∅).toEmbedding.comp (PX.copy ∅))`.
+  `copy_strong`: `PX.copy_strong ∅`, `strong_of_equiv K (a ∅) (X.inK ∅)`, `Z.le_strong`.
+  `copy_delta`: `D.Delta_strong` twice from `PX.copy_delta ∅`. `copy_comm`: `Z.le_trans`.
+- identities: `copy (castUp s) = (a s).toEmbedding.comp (PX.copy s)` (from the `a`/`le`
+  compatibility and `PX.copy_comm`); `copy (withLast s) = (b s).toEmbedding.comp (PY.copy s)` (from
+  `hfP`, the layer-map identity `b s (f x) = Z.layerMap (a s x)`, and `Z.le_trans`). The first gives
+  the conclusion `a s (PX.copy s c) = PZ.copy (castUp n s) c`.
+- every `t` is `castUp n (toOld n t)` or `withLast n (toOld n t)`; `inP_eq`/`indep_eq` transport
+  along the isomorphisms with `point_image` (both directions, via `e.symm`) and
+  `pointIndep_map_iff` (aec.tex 4031 relative closedness; `hcard : D.lam0 ≤ card` from the copy of
+  `M₀` being injective and `D.card_eq`).
+- top: `withLast n univ = univ`; `ι := (Z.le _).comp (b univ).toEmbedding : Y_univ ≅ Z_univ`
+  (bijective by `Glue115.le_surjective`). Pieces of `Z` in the top are `ι '' (Y.le _ '' (f '' H_s))`
+  at `castUp s` and `ι '' (Y.le _ '' C_s)` at `withLast s`. `piece_disjoint` then follows from
+  `PY.piece_disjoint`, `f.extends_piece` and `(hC s hs).1`; `piece_indep` from `PY.piece_indep`
+  pulled back along `ι` and `pointIndep_map_iff` (with `ι ∘ PY.copy univ = copy univ`).
+
 ### Lemma 11.4 restated with all three assertions (Dec 8) — interpretation, NOT a repair
 - Paper (aec.tex 4354–4356): "Suppose X is a geometric system. For each active s, choose any basis
   B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X. A componentwise strong
@@ -3331,3 +3353,14 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
 - Planned statement change (interpretation, not a repair): add `hls0 : ls K ≤ D.lam0` to
   `infra_11_10_tb_build` and update its call in `infra_11_10_tree_leaves` (4316 "All model sizes
   exceed the threshold of Corollary 10.10"; needed by `pointIndep_map_iff` and Lemma 11.5 unions).
+
+
+### Lemma 8.2 stub `infra_82_mark_push_tied` (Dec 8) — REPAIR OF STUB DECOMPOSITION, not of the English proof
+The step is aec.tex Lemma 8.2 proof, "The prescribed type of the mark in the second base is the
+free extension of its type in the first base." The stub quantified over arbitrary tuples `b` of
+`HA` with no realization hypothesis, which the English step does not cover (it is about marks:
+Definition 8.1 "b ∈ Y realizes p_X", and "for every arrow X → X′ ... p_X′ is the free extension of
+p_X"). It now also takes the prescription `P`, the realizations of `p_A` by `b` and of `p_B` by
+`bN`, and the mark matching `σ` ("taking the mark to the mark"). Its only caller,
+`infra_82_orbit_same_level_mark_pos`, already had these from the marked pairs, so nothing above
+changes. Lemma 8.2 itself is unchanged.

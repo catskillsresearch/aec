@@ -2,6 +2,7 @@ module
 
 public import AEC.Section7.AllDominated
 public import AEC.Section7.GeneralVocabulary
+public import AEC.Section8.StationaryPrescription
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
@@ -21,8 +22,17 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- REPAIR OF STUB DECOMPOSITION (not of the paper): the step quoted above, aec.tex Lemma 8.2
+proof, "The prescribed type of the mark in the second base is the free extension of its type in
+the first base", is about marks: `b` realizes `p_A` and `b'` realizes `p_B` (Definition 8.1, "b ∈ Y
+realizes p_X"), and `p_B` is the free extension of `p_A` along the arrow ("for every arrow X → X′
+... p_X′ is the free extension of p_X", `P.along`). The earlier stub quantified over arbitrary
+tuples `b` of `HA` with no realization hypothesis, which the English step does not cover; the only
+caller (`infra_82_orbit_same_level_mark_pos`) has both realizations, so they are now hypotheses.
+The second mark is `bN` read through the mark matching `σ` ("taking the mark to the mark"). -/
 theorem infra_82_mark_push_tied {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {W : WorkingScheme K S} (P : StationaryPrescription K S W) {μ : Cardinal.{u}}
+    {hμ : μ ∈ W.eligible}
     {A B HA HB : W.Object μ hμ}
     (inclA : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ HA))
     (hinclA : W.permitted (X := A) (Y := HA) inclA)
@@ -33,11 +43,15 @@ theorem infra_82_mark_push_tied {K : AbstractElementaryClass.{u}} {S : SystemSha
     (fY : SystemArrow K S (W.asSystem hμ HA) (W.asSystem hμ HB))
     (_hfY : W.permitted (X := HA) (Y := HB) fY)
     (_hcomm : SystemArrow.comp inclA fY = SystemArrow.comp fX inclB)
-    {idx : Type u} (b : idx → Occurrence K S (W.asSystem hμ HA))
-    (b' : idx → Occurrence K S (W.asSystem hμ HB))
-    (_hcarry : ∀ i, fY.mapOcc (b i) = b' i) :
-    General.IsTiedFreeMixed fX (asTuple inclA hinclA b) (asTuple inclB hinclB b')
-      (Equiv.refl idx) := by
+    {idx idxN : Type u} (b : idx → Occurrence K S (W.asSystem hμ HA))
+    (bN : idxN → Occurrence K S (W.asSystem hμ HB)) (σ : idx ≃ idxN)
+    (eA : idx ≃ (P.assign hμ A).idx)
+    (_hA : SameGaloisType (asTuple inclA hinclA b) (P.assign hμ A) eA (Equiv.refl _))
+    (eB : idxN ≃ (P.assign hμ B).idx)
+    (_hB : SameGaloisType (asTuple inclB hinclB bN) (P.assign hμ B) eB (Equiv.refl _))
+    (_hcarry : ∀ i, fY.mapOcc (b i) = bN (σ i)) :
+    General.IsTiedFreeMixed fX (asTuple inclA hinclA b)
+      (asTuple inclB hinclB (fun k => bN (σ k))) (Equiv.refl idx) := by
   sorry
 
 end
