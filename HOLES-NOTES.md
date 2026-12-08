@@ -2167,3 +2167,26 @@ extending each image of named pieces (`exists_point_basis`, new PointBasis.lean:
 character + `infra_10_5_indep_subset`; images independent by `infra_10_7_image`), is a pointed
 zero-axis system and both maps are `PointedSystemMap`s. The lift takes `hls0` and `λ₀ ≤ ‖Y_t‖`
 (from the uniform level μ > λ₀, which `zero_ktype` now also states for its class T).
+
+### `infra_11_10_zero_ktype` — what remains (Dec 8, notes for the next fill)
+
+Paper: aec.tex 4486 "At zero axes this is the base-change calculation of Proposition 10.7 ...
+All objects at the level have full P-rank by Corollary 10.10." The fill needs, in order:
+1. **Root size = μ.** aec.tex 4316: "All model sizes exceed the threshold of Corollary 10.10.
+   ... At an eligible uniform level µ, all vertices have size µ." This is a *consequence* of
+   Cor 10.10's rank clause ("|P(M)| = rk(P(M)) = ‖M‖"), not part of Definition 11.1. Lean's
+   `corollary_10_10` gives only `#P(M) = ‖M‖` (and carries an extra `DiagramRestricts`
+   hypothesis), and `UniformAt` does not bound vertex sizes. Tried adding "every vertex has size
+   μ" to `UniformAt`: it breaks the proved `infra_14_3_base` (pieces of size γ, vertex sizes not
+   given), so it was reverted. The right fix is Cor 10.10's rank clause plus the Section 11
+   standing hypothesis "All model sizes exceed the threshold of Corollary 10.10".
+2. **Freshness ⇒ independence over the base.** Zero-axis fresh `b` lies in `H_Y \ f(H_X)`, so
+   for every finite independent `F ⊆ P(X_∅)`, `F.map f ++ b` is independent (exchange in the
+   pregeometry of Theorem 10.5; `infra_10_5_exch_finite`, `infra_10_5_indep_subset`).
+3. **Transport to a 10.7 object.** `PointedCopies.IsLargeObject` asks `B = C.toPointed X`
+   literally; use Prop 10.6's clause "every pointed model of size μ is copy-isomorphic to an
+   object" and transport along the isomorphism.
+4. **Product types are unique.** 10.7 (forward) makes both tuples `IsProductOverBase`; the
+   K-amalgam identifying two products over the same base is the same core fact as
+   `infra_10_7_st_uniq` / `infra_10_6_pB` uniqueness (successive applications of 10.6's unique
+   nonalgebraic extension). Fill those first.
