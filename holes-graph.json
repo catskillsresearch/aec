@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T15:26:51Z",
+ "updated": "2026-12-08T15:26:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 1353,
+ "sorryCount": 66,
+ "doneCount": 1355,
  "counts": {
   "open": 59,
-  "blocked": 36,
+  "blocked": 34,
   "provisional": 135,
-  "done": 1353,
+  "done": 1355,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 7,
+  "blocked": 6,
   "provisional": 37,
-  "done": 152,
+  "done": 153,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 59,
-  "blocked": 29,
+  "blocked": 28,
   "provisional": 98,
-  "done": 1201,
+  "done": 1202,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_79s_id_seq",
+   "id": "general_lemma_6_1_scheme",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_10_orbit_bound",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_61s_same_profile_diag",
    "from": "open",
    "to": "done"
   }
@@ -54,14 +64,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 4,
-   "T4": 23,
+   "T4": 24,
    "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 4,
-   "T4": 17,
+   "T4": 16,
    "T5": 2
   },
   "idk": {
@@ -3241,7 +3251,7 @@
   {
    "id": "general_lemma_6_1_scheme",
    "label": "Lemma 6.1 for a working scheme (with specified maps)",
-   "status": "blocked",
+   "status": "done",
    "file": "AEC/Section6/general_lemma_6_1_scheme.lean",
    "section": 6,
    "path": "off",
@@ -3257,12 +3267,9 @@
     "infra_61s_profile_card",
     "infra_61s_same_profile_diag"
    ],
-   "blockers": [
-    "infra_61s_same_profile_diag"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9856,7 +9863,7 @@
    "label": "Claim 11.10 orbit bound",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_orbit_bound.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Lemma 6.1 in the working scheme G_L (restated Dec 8): over at most χ reserved parameters, the images of f in U have at most χ D-diagrams, χ > labels + σ (aec.tex 4502).",
    "path": "main",
@@ -9867,9 +9874,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "general_lemma_6_1_scheme"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_lemma_6_1_scheme"
@@ -18793,7 +18798,7 @@
   {
    "id": "infra_61s_same_profile_diag",
    "label": "Lemma 6.1 (scheme): one profile = one diagram",
-   "status": "open",
+   "status": "done",
    "file": "AEC/Section6/infra_61s_same_profile_diag.lean",
    "section": 6,
    "path": "off",
@@ -18811,7 +18816,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

@@ -339,7 +339,6 @@
   ],
   "general_lemma_6_1_scheme": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1924,7 +1923,6 @@
   ],
   "infra_61s_same_profile_diag": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
