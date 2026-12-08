@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:39:48Z\
-**`sorry` tokens in `AEC/`:** 63 · 54 open · 38 blocked · 0 idk · 1370 done + 126 provisional · 1588 nodes.
+**Updated:** 2026-12-08T15:40:07Z\
+**`sorry` tokens in `AEC/`:** 62 · 53 open · 38 blocked · 0 idk · 1371 done + 126 provisional · 1588 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_10_separating` | blocked | done |
+| `infra_11_12_fb_contra` | open | done |
 
 ## Open now
 
@@ -33,7 +33,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
-| `infra_11_12_fb_contra` | infra | 11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L) | `AEC/Section11/infra_11_12_fb_contra.lean` |  |
 | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) | `AEC/Section11/infra_11_12_fb_dominated.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
@@ -1784,11 +1783,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces |  |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
-| open | `infra_11_12_fb_contra` | infra | 11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L) |  |
+| done | `infra_11_12_fb_contra` | infra | 11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L) |  |
 | open | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) |  |
 | blocked | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `general_theorem_7_13_scheme` |
 | provisional | `infra_11_12_finite` | infra | Claim 11.12 finite cost | `infra_11_12_finite_bound`, `infra_11_12_finite_hull` |
-| blocked | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `infra_11_12_fb_contra`, `infra_11_12_fb_dominated`, `infra_11_12_fb_product` |
+| blocked | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `infra_11_12_fb_dominated`, `infra_11_12_fb_product` |
 | done | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
 | blocked | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `general_proposition_7_5_scheme_embed` |
 | done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |

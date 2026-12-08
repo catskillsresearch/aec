@@ -1130,7 +1130,6 @@
   ],
   "infra_11_12_fb_contra": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6229,7 +6228,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:39:16Z",
+ "generated": "2026-12-08T15:40:07Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

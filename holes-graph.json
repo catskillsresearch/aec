@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:39:48Z",
+ "updated": "2026-12-08T15:40:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1370,
+ "sorryCount": 62,
+ "doneCount": 1371,
  "counts": {
-  "open": 54,
+  "open": 53,
   "blocked": 38,
   "provisional": 126,
-  "done": 1370,
+  "done": 1371,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 53,
   "blocked": 32,
   "provisional": 93,
-  "done": 1213,
+  "done": 1214,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_separating",
-   "from": "blocked",
+   "id": "infra_11_12_fb_contra",
+   "from": "open",
    "to": "done"
   }
  ],
@@ -11138,7 +11138,7 @@
    "label": "11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_contra.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4534 'This is impossible by Claim 11.11: the free lift of its fresh singleton marginal must be fresh over U, whereas a_n ∈ P(U_s)': FreeLiftFresh along X → U, freshness over U through the identity.",
    "path": "main",
@@ -11155,7 +11155,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11286,7 +11285,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_12_fb_contra",
     "infra_11_12_fb_dominated",
     "infra_11_12_fb_product"
    ],

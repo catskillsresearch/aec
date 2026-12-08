@@ -41,7 +41,59 @@ theorem infra_11_12_fb_contra (K : AbstractElementaryClass.{u}) (S : SystemShape
     (hset : FreshSequenceSetting K S W Gd sf sg hsg sh f g h extra dU s hs a) (k : ℕ) :
     ¬ General.IsTiedFree sg (singleOver sg hsg (seqOcc K S W Gd hs a k))
       (selfTuple W U (seqOcc K S W Gd hs a k)) (Equiv.refl _) := by
-  sorry
+  classical
+  intro hk
+  obtain ⟨hf, hfa, hsub, -, -, ha, hfr⟩ := hset
+  obtain ⟨-, hagg, -, hgP, -, -, -, hpiece⟩ := hsub
+  -- the identity arrow of `U`'s face
+  let idG : GeometricArrow K (Gd.G U) (Gd.G U) :=
+    { onVertex := fun t => Language.Embedding.refl K.τ ((Gd.G U).vertex t).carrier
+      onVertex_strong := fun t => K.strong_refl _ ((Gd.G U).inK t)
+      comm := fun _ => by ext; rfl
+      extends_piece := fun s hs => by
+        rintro _ ⟨z, hz, rfl⟩
+        exact hz
+      indep_image := fun t S => iff_of_eq (congrArg ((Gd.G U).indep t) (Set.image_id S).symm) }
+  have hidP : idG.IsPointed (Gd.P U) (Gd.P U) := fun t => by ext; rfl
+  have hidA : SchemeFacesAgree idG (SystemArrow.refl _) (Gd.F U) (Gd.F U) :=
+    fun v => ⟨rfl, fun x => rfl⟩
+  have cc : ∀ {s t : Finset (Fin n)} (h : s = t) (x : ((Gd.G U).vertex t).carrier),
+      castCarrier h (castCarrier h.symm x) = x := by
+    intro s t h x; subst h; rfl
+  have hvt : (Gd.F U).vertex ((Gd.F U).vertex.symm s) = s := (Gd.F U).vertex.apply_symm_apply s
+  have hval : ∀ (hv : (Gd.F U).vertex ((Gd.F U).vertex.symm s) = s),
+      castCarrier hv ((Gd.F U).carrier ((Gd.F U).vertex.symm s)
+        (((Gd.F U).carrier ((Gd.F U).vertex.symm s)).symm
+          (castCarrier ((Gd.F U).vertex.apply_symm_apply s).symm (a k)))) = a k := by
+    intro hv
+    rw [((Gd.F U).carrier ((Gd.F U).vertex.symm s)).apply_symm_apply
+      (castCarrier ((Gd.F U).vertex.apply_symm_apply s).symm (a k))]
+    exact cc hv (a k)
+  have hfr1 : JointlyFreshIndexed g (fun _ : PUnit.{u + 1} => s) (fun _ => hs)
+      (fun _ => a k) :=
+    JointlyFreshIndexed.comp hfr (fun _ : PUnit.{u + 1} => k) (fun _ _ _ => Subsingleton.elim _ _)
+  have hpre : ∃ hv : (Gd.F U).vertex ((seqOcc K S W Gd hs a k).1) = s,
+      JointlyFreshIndexed g (fun _ : PUnit.{u + 1} => s) (fun _ => hs)
+        (fun _ => castCarrier hv ((Gd.F U).carrier ((seqOcc K S W Gd hs a k).1)
+          ((seqOcc K S W Gd hs a k).2))) := by
+    refine ⟨hvt, ?_⟩
+    have : (fun _ : PUnit.{u + 1} => castCarrier hvt ((Gd.F U).carrier
+        ((seqOcc K S W Gd hs a k).1) ((seqOcc K S W Gd hs a k).2))) = fun _ => a k :=
+      funext fun _ => hval hvt
+    convert hfr1 using 1
+    exact this
+  obtain ⟨hv', ⟨extra', hdisj, -, hmem⟩, -⟩ :=
+    hfresh μ hμ X U sg hsg (singleOver sg hsg (seqOcc K S W Gd hs a k))
+      (selfTuple W U (seqOcc K S W Gd hs a k)) (Equiv.refl _) (Equiv.refl _) s hs g g idG
+      hgP hgP hidP hk hagg hagg hidA hpre
+  have h1 := hmem PUnit.unit
+  have h1' : a k ∈ extra' s hs := by
+    exact (hval hv') ▸ h1
+  have h2 : a k ∈ idG.onVertex s '' (Gd.G U).piece s hs := by
+    refine ⟨a k, ?_, rfl⟩
+    rw [← (hpiece s hs).2]
+    exact Or.inr (ha k)
+  exact Set.disjoint_left.mp (hdisj s hs) h2 h1'
 
 end
 end AEC
