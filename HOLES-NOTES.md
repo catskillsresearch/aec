@@ -2074,3 +2074,20 @@ exposes "λ₀ is a sufficiently closed single-model level" (e.g. `ClosedLevel K
 and `D.lam0 ∈ infra_73_tailSet P σ` for the relevant σ, P = `singleModelData_of_categorical K`),
 and 10.6/10.7 take it alongside `hls0`. This reads the paper's own choice of λ₀; it is not a
 repair of the English proof. `same_type` and `infra_11_10_zero` stay out of `todo/` until then.
+
+### λ₀ sufficiently closed — DONE (Dec 8, approved by Lars) — interpretation, NOT a repair
+
+`LamClosedLevel K lam0` (ResultsSupport): `ℵ₀ < lam0 ∧ lam0 ∈ General.closureTail
+(singleModelData_of_categorical K) Set.univ` — closure point of the fixed single-model bounds
+(stable diagram, placed testing bound: `LamClosedLevel.closedLevel`), closed under the profile
+recursion at every smaller test size (`infra_73_tailSet`, used by local character), and a limit
+of levels (so a regular θ with |Z| < θ < λ₀ exists). `MinimalData.LamClosed D := LamClosedLevel K
+D.lam0`. Quotes: aec.tex 3990 "There is a sufficiently closed single-model level λ₀"; 3992 "We
+may require at the outset strict closure under all the fixed bounds used below for finite tuples
+and their bounded tests"; 4078 "We may and do choose λ₀ closed enough that the comparisons and
+local-character bounds used here fit below it"; 4070 "A distinguishing test for singleton types
+may be chosen with a fixed bound below λ₀."
+- `infra_10_2_base` (still proved) picks such a λ₀ (`exists_lamClosedLevel`, from
+  `general_closedTail_under`); `infra_10_2_type` takes it; `proposition_10_2` now gives
+  `∃ D, aleph0 ≤ D.lam0 ∧ D.LamClosed`.
+- `infra_10_6_pB`, the 10.6 chain and the whole 10.7 chain take `hD0 : D.LamClosed`.

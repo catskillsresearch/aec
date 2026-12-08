@@ -10,6 +10,7 @@ public import AEC.Section4.StableDiagram
 public import AEC.Section6.Results
 public import AEC.Section5.Results
 public import AEC.Section1.Categorical
+public import AEC.Section7.GeneralPackage
 
 @[expose] public section
 
@@ -182,6 +183,44 @@ theorem infra_10_10_coherence : True := trivial
 /-- English proof step for `corollary_10_10`: closure / packaging into the stated conclusion. -/
 theorem infra_10_10_closure : True := trivial
 
+
+/-- **λ₀ is a sufficiently closed single-model level** (Proposition 10.2, aec.tex 3990: "There is
+a sufficiently closed single-model level λ₀"; aec.tex 3992: "We may require at the outset strict
+closure under all the fixed bounds used below for finite tuples and their bounded tests"; aec.tex
+4078: "We may and do choose λ₀ closed enough that the comparisons and local-character bounds used
+here fit below it"). `λ₀ > ℵ₀` lies in the closure tail of the fixed single-model data
+(`singleModelData_of_categorical K`: stable diagram, order presentation, placed testing bound):
+it is a closure point of those bounds, closed under the profile recursion at every smaller test
+size (`infra_73_tailSet`), and a limit of levels. -/
+def LamClosedLevel (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (lam0 : Cardinal.{u}) : Prop :=
+  ℵ₀ < lam0 ∧ lam0 ∈ General.closureTail (singleModelData_of_categorical K) Set.univ
+
+/-- Sufficiently closed single-model levels are unbounded (`general_closedTail_under`). -/
+theorem exists_lamClosedLevel (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (κ : Cardinal.{u}) : ∃ lam0, κ ≤ lam0 ∧ LamClosedLevel K lam0 := by
+  have hsup : CountablySupClosed (Set.univ : Set Cardinal.{u}) := ⟨fun _ _ _ => trivial⟩
+  obtain ⟨μ, hκ, hcl, h0, -⟩ := general_closedTail_under (singleModelData_of_categorical K)
+    Set.univ (fun κ => ⟨κ, le_rfl, trivial⟩) hsup id κ
+  exact ⟨μ, hκ, h0, hcl⟩
+
+/-- A sufficiently closed single-model level is a closed level of the single-model data. -/
+theorem LamClosedLevel.closedLevel {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {lam0 : Cardinal.{u}} (h : LamClosedLevel K lam0) :
+    ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D
+      (singleModelData_of_categorical K).g lam0 := by
+  have hm := ((h.2.2.1 ℵ₀ le_rfl h.1).1).1
+  exact ClosedLevel.of_closurePoint (singleModelData_of_categorical K).tester hm.1 hm.2
+
+/-- `K` is categorical at a sufficiently closed single-model level. -/
+theorem LamClosedLevel.categorical {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {lam0 : Cardinal.{u}} (h : LamClosedLevel K lam0) : Categorical K lam0 :=
+  h.closedLevel.cat
+
+/-- The distinguished level `λ₀` of minimal data is sufficiently closed (Proposition 10.2). -/
+def MinimalData.LamClosed {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    (D : MinimalData K) : Prop :=
+  LamClosedLevel K D.lam0
 
 /-- **Proposition 10.6** ("Arrows preserve the indicated copy pointwise"): a choice of the
 distinguished strong copy of `M₀` in every object of a one-vertex scheme, with diagram `Δ`,

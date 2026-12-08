@@ -23,7 +23,7 @@ open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_10_6_assemble`. -/
 theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
@@ -69,7 +69,7 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
             q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
   obtain ⟨W, hW, hlev, hne, hT5, hpt, ⟨C⟩, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
-  exact ⟨W, hW, hlev, hne, hT5, hpt, hcat, hiso, hamalg, C, infra_10_6_pB K D hD W hW hlev hne C⟩
+  exact ⟨W, hW, hlev, hne, hT5, hpt, hcat, hiso, hamalg, C, infra_10_6_pB K D hD hD0 W hW hlev hne C⟩
 
 end
 end AEC

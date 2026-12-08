@@ -30,7 +30,7 @@ private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : Minimal
   simpa [hcomp0, hb0, D.singleton] using hright
 
 theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
@@ -43,7 +43,7 @@ theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbo
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
             IsProductOverBase D B N g xs := by
-  obtain ⟨lam, hlam, T, hT, hfree⟩ := infra_10_7_free K D hD hls0 W hW hlev hne C hT5
+  obtain ⟨lam, hlam, T, hT, hfree⟩ := infra_10_7_free K D hD hD0 hls0 W hW hlev hne C hT5
   refine ⟨lam, hlam, T, hT, ?_⟩
   intro B N g hBW hB hN hg xs hpts hindep
   refine ⟨fun x hx => realizes_of_point D hD N (g.comp B.copy) hN (hpts x hx), ?_⟩

@@ -74,7 +74,7 @@ theorem lemma_10_1 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       q.incl.onVertex (q.val j).1 y ≠ (q.val j).2 :=
   infra_10_1_assemble W hW f hf p q e hsingle hp hlift
 theorem infra_10_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
-    ∃ D : MinimalData K, aleph0 ≤ D.lam0 := by
+    ∃ D : MinimalData K, aleph0 ≤ D.lam0 ∧ D.LamClosed := by
   have := infra_10_2_setup
   have := infra_10_2_main_construction
   have := infra_10_2_key_estimate
@@ -89,7 +89,7 @@ extension to any model of size `λ₀`.
 The unconditional form is false (`AEC.Audit.proposition_10_2_unconditional_false`: an AEC
 whose models have at most one element). -/
 theorem proposition_10_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
-    ∃ D : MinimalData K, aleph0 ≤ D.lam0 :=
+    ∃ D : MinimalData K, aleph0 ≤ D.lam0 ∧ D.LamClosed :=
   infra_10_2_assemble K
 theorem infra_10_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D : MinimalData K)
     (hD : D.ProductAxioms)
@@ -201,7 +201,7 @@ theorem theorem_10_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (∀ F : Set M.carrier, F ⊆ P → #(cl F) ≤ #F + D.lam0) :=
   infra_10_5_assemble K D hD M incl hM hstrong hcard hls0
 theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
@@ -252,7 +252,7 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_6_key_estimate
   have := infra_10_6_coherence
   have := infra_10_6_closure
-  exact infra_10_6_remaining K D hD
+  exact infra_10_6_remaining K D hD hD0
 /-- **Proposition 10.6** (Pointed working levels). At all sufficiently closed levels above the
 bounds for `|m̄₀| = λ₀`, models with a distinguished strong copy of `M₀` whose enumeration has
 diagram `Δ` form a categorical working scheme; `p₀` has a unique nonalgebraic extension `p^B`
@@ -275,7 +275,7 @@ extension `p^B`, and its free lifting along permitted (mixed) arrows. The free-l
 stated for an unrelated `p₀` and for every nonalgebraic singleton, more than the paper claims.
 The former statement was proved degenerately with `WorkingScheme.emptied`. -/
 theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
@@ -321,9 +321,9 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
           Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
             q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) :=
-  infra_10_6_assemble K D hD
+  infra_10_6_assemble K D hD hD0
 theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
       ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
@@ -340,8 +340,8 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_7_key_estimate
   have := infra_10_7_coherence
   have := infra_10_7_closure
-  obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, -⟩ := proposition_10_6 K D hD
-  exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hls0 W hW hlev hne C hT5⟩
+  obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, -⟩ := proposition_10_6 K D hD hD0
+  exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hD0 hls0 W hW hlev hne C hT5⟩
 /-- **Proposition 10.7** (Change of base for the geometry). Let `B` be a pointed model at a
 sufficiently closed level much larger than `λ₀`. A finite list of points in an extension of `B`
 is independent over the closed set `P(B)` iff its type over `B` is the product of the
@@ -364,7 +364,7 @@ closure tail of `general_tail_closed_under` built from Prop 10.6's eligible subc
 5.3, aec.tex 2130), `C.IsLargeObject T lam B`; see HOLES-NOTES). The former form took an arbitrary pointed model of size `≥ lam`,
 outside the scheme whose saturation and bounded testing the converse uses. -/
 theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
       ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
@@ -376,7 +376,7 @@ theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
             IsProductOverBase D B N g xs) :=
-  infra_10_7_assemble K D hD hls0
+  infra_10_7_assemble K D hD hD0 hls0
 theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam,

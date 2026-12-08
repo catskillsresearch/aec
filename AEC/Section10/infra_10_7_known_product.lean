@@ -111,7 +111,7 @@ private theorem successive (K : AbstractElementaryClass.{u}) [CategoricalUnbound
           exact hout y (by simpa using hy)
 
 theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
@@ -129,7 +129,7 @@ theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalU
               K.Mem M' ∧ K.Strong k ∧ K.Strong b ∧ (∀ x, k (b x) = g₀ x) ∧
               (∀ j : Fin ys.length, j < i → ∃ y, k y = ys.get j) ∧
               ∀ y, k y ≠ ys.get i := by
-  obtain ⟨hP, -, -⟩ := infra_10_6_pB K D hD W hW hlev hne C
+  obtain ⟨hP, -, -⟩ := infra_10_6_pB K D hD hD0 W hW hlev hne C
   refine ⟨2 ^ D.lam0, Cardinal.cantor _, ?_⟩
   intro T B hBW hB n
   obtain ⟨μ, hμ, X, -, -, rfl⟩ := hBW

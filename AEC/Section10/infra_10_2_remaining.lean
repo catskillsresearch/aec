@@ -25,9 +25,9 @@ open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_10_2_assemble`. -/
 theorem infra_10_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
-    ∃ D : MinimalData K, aleph0 ≤ D.lam0 := by
-  obtain ⟨lam0, hlam, M0, hM, hcard⟩ := infra_10_2_base K
-  obtain ⟨realizes, hnon, hex, huniq⟩ := infra_10_2_type K hM hcard
+    ∃ D : MinimalData K, aleph0 ≤ D.lam0 ∧ D.LamClosed := by
+  obtain ⟨lam0, hlam, hcl, M0, hM, hcard⟩ := infra_10_2_base K
+  obtain ⟨realizes, hnon, hex, huniq⟩ := infra_10_2_type K hcl hM hcard
   obtain ⟨productCopies, hsing, hempty⟩ := infra_10_2_product K realizes
   obtain ⟨Delta, hDelta⟩ := infra_10_2_delta K M0 hM
   exact ⟨
@@ -44,7 +44,7 @@ theorem infra_10_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       unique_ext := huniq
       Delta := Delta
       Delta_base := hDelta },
-    hlam⟩
+    hlam, hcl⟩
 
 end
 end AEC

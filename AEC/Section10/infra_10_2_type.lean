@@ -23,7 +23,8 @@ open FirstOrder Cardinal
 /-- The splitting construction: some nonalgebraic type over `M₀` has exactly one nonalgebraic
 extension to every model of size `λ₀`, and that extension is realized by a fresh element. -/
 theorem infra_10_2_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {lam0 : Cardinal.{u}} {M0 : Model K.τ} (hM : K.Mem M0) (hcard : Model.card M0 = lam0) :
+    {lam0 : Cardinal.{u}} (hlam0 : LamClosedLevel K lam0) {M0 : Model K.τ} (hM : K.Mem M0)
+    (hcard : Model.card M0 = lam0) :
     ∃ realizes : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → M.carrier → Prop,
       (∀ a : M0.carrier, ¬ realizes M0 (Language.Embedding.refl K.τ M0.carrier) a) ∧
       (∀ (A : Model K.τ) (f : Language.Embedding K.τ M0.carrier A.carrier),

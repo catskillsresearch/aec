@@ -22,7 +22,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_7_free_later_long (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
@@ -42,8 +42,8 @@ theorem infra_10_7_free_later_long (K : AbstractElementaryClass.{u}) [Categorica
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  obtain ⟨l1, hl1, hkp⟩ := infra_10_7_known_product K D hD hls0 W hW hlev hne C
-  obtain ⟨l2, hl2, T, hT, hst⟩ := infra_10_7_same_type K D hD hls0 W hW hlev hne C hT5
+  obtain ⟨l1, hl1, hkp⟩ := infra_10_7_known_product K D hD hD0 hls0 W hW hlev hne C
+  obtain ⟨l2, hl2, T, hT, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
   refine ⟨max l1 l2, lt_max_of_lt_left hl1, T, hT, ?_⟩
   intro B N g hBW hB hN hg xs hlen hpts hindep i hi
   obtain ⟨N₀, g₀, ys, hN₀, hg₀, hlen', hreal, hwit⟩ :=

@@ -20,7 +20,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_7_free_later (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
@@ -40,7 +40,7 @@ theorem infra_10_7_free_later (K : AbstractElementaryClass.{u}) [CategoricalUnbo
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  obtain ⟨lam, hlam, T, hT, hlong⟩ := infra_10_7_free_later_long K D hD hls0 W hW hlev hne C hT5
+  obtain ⟨lam, hlam, T, hT, hlong⟩ := infra_10_7_free_later_long K D hD hD0 hls0 W hW hlev hne C hT5
   refine ⟨lam, hlam, T, hT, ?_⟩
   intro B N g hBW hB hN hg xs _hne hpts hindep i hi
   by_cases hshort : xs.length ≤ 1
