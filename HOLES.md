@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:12:37Z\
-**`sorry` tokens in `AEC/`:** 75 · 56 open · 55 blocked · 0 idk · 1379 done + 127 provisional · 1617 nodes.
+**Updated:** 2026-12-08T16:14:04Z\
+**`sorry` tokens in `AEC/`:** 74 · 55 open · 55 blocked · 0 idk · 1380 done + 127 provisional · 1617 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_bounded` | open | blocked |
-| `infra_11_12_bd_limit` | open | blocked |
+| `infra_11_12_bd_succ` | open | done |
 
 ## Open now
 
@@ -34,7 +33,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U | `AEC/Section11/infra_11_10_tb_leaf_iso.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting | `AEC/Section11/infra_11_12_bd_recursion.lean` |  |
-| `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step | `AEC/Section11/infra_11_12_bd_succ.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
@@ -1799,8 +1797,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
 | blocked | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) | `infra_11_5_union` |
 | open | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting |  |
-| open | `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step |  |
-| blocked | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `infra_11_12_bd_limit`, `infra_11_12_bd_recursion`, `infra_11_12_bd_succ` |
+| done | `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step |  |
+| blocked | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `infra_11_12_bd_limit`, `infra_11_12_bd_recursion` |
 | open | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces |  |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |

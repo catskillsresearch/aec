@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:12:37Z",
+ "updated": "2026-12-08T16:14:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
- "doneCount": 1379,
+ "sorryCount": 74,
+ "doneCount": 1380,
  "counts": {
-  "open": 56,
+  "open": 55,
   "blocked": 55,
   "provisional": 127,
-  "done": 1379,
+  "done": 1380,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
+  "open": 55,
   "blocked": 47,
   "provisional": 93,
-  "done": 1223,
+  "done": 1224,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_bounded",
+   "id": "infra_11_12_bd_succ",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_12_bd_limit",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -11223,7 +11218,7 @@
    "file": "AEC/Section11/infra_11_12_bd_limit.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_5_union. aec.tex 4536 'and take unions at limit stages'; Lemma 11.5, 4362 'Same-level chains of total size the level have unions in G_L, with the common-upperbound clause'; 4368 'extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages'",
+   "detail": "aec.tex 4536 'and take unions at limit stages'; Lemma 11.5, 4362 'Same-level chains of total size the level have unions in G_L, with the common-upperbound clause'; 4368 'extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11281,7 +11276,7 @@
    "label": "Claim 11.12 bounded: successor step",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_bd_succ.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4536 'include its entries successively by this finite construction, with the preceding subextension as base'",
    "path": "main",
@@ -11289,7 +11284,7 @@
    "paperGoal": false,
    "paper": "Claim 11.12 bounded: successor step",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -11298,7 +11293,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11311,7 +11305,7 @@
    "file": "AEC/Section11/infra_11_12_bounded.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_12_bd_limit, infra_11_12_bd_recursion, infra_11_12_bd_succ. A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
+   "detail": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11322,8 +11316,7 @@
    "holes": [],
    "blockers": [
     "infra_11_12_bd_limit",
-    "infra_11_12_bd_recursion",
-    "infra_11_12_bd_succ"
+    "infra_11_12_bd_recursion"
    ],
    "declKind": "theorem",
    "deps": [
