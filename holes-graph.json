@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:03:39Z",
+ "updated": "2026-12-08T13:04:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1290,
+ "sorryCount": 62,
+ "doneCount": 1291,
  "counts": {
-  "open": 62,
+  "open": 61,
   "blocked": 16,
   "provisional": 139,
-  "done": 1290,
+  "done": 1291,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
+  "open": 59,
   "blocked": 13,
   "provisional": 102,
-  "done": 1138,
+  "done": 1139,
   "idk": 0
  },
  "legend": {
@@ -44,55 +44,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_exch_finite",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_pregeom",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_pregeom_exch",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_partitions",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_plus",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_4_basis",
+   "id": "infra_14_4_zero_system",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_pm_augment",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_pm_closure",
-   "from": "provisional",
    "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 6,
    "T4": 44,
    "T5": 7
@@ -14498,12 +14458,11 @@
    "paperGoal": false,
    "paper": "Cor 14.4 zero-axis system",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "corollary_10_10",
-    "infra_14_4_zero_system"
+    "corollary_10_10"
    ],
    "declKind": "theorem",
    "deps": [
@@ -14537,15 +14496,15 @@
    "label": "14.4 a pointed model with a basis is a zero-axis pointed system",
    "section": 14,
    "file": "AEC/Section14/infra_14_4_zero_system.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 5352 'On zero axes the only active piece is a basis of the whole point geometry': vertex M, piece Q, rank |Q|.",
+   "detail": "aec.tex 5352 'On zero axes the only active piece is a basis of the whole point geometry': vertex M, piece Q, rank |Q|. DONE: constant zero-axis system (Admissible.nil) with vertex M, identity inclusions, one piece Q; pointed by M.copy.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "14.4 a pointed model with a basis is a zero-axis pointed system",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -14554,7 +14513,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

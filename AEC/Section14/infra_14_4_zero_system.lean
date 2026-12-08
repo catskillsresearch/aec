@@ -30,7 +30,44 @@ theorem infra_14_4_zero_system (K : AbstractElementaryClass.{u}) (D : MinimalDat
       HEq (PX.copy Finset.univ) M.copy ∧
       ∀ (hs : (∅ : Finset (Fin 0)) ∈ ({∅} : Set (Finset (Fin 0)))),
         X.pieceRank ∅ hs = #Q := by
-  sorry
+  have hM : K.Mem M.M := K.strong_mem_cod M.copy M.copy_strong
+  have hlow : ∀ t : Finset (Fin 0),
+      {y : M.M.carrier | ∃ s, ∃ hs : s ∈ ({∅} : Set (Finset (Fin 0))), ∃ hst : s ⊆ t, ∃ z,
+        z ∈ Q ∧ (Language.Embedding.refl K.τ M.M.carrier) z = y} = Q := by
+    intro t
+    ext y
+    constructor
+    · rintro ⟨s, hs, hst, z, hz, rfl⟩; exact hz
+    · intro hy; exact ⟨∅, rfl, Finset.empty_subset t, y, hy, rfl⟩
+  let X : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0))) :=
+    { admissible := Admissible.nil
+      level := Model.card M.M
+      vertex := fun _ => M.M
+      inK := fun _ => hM
+      le := fun _ => Language.Embedding.refl K.τ M.M.carrier
+      le_strong := fun _ => K.strong_refl M.M hM
+      le_refl := fun _ => rfl
+      le_trans := fun _ _ => by ext; rfl
+      indep := fun _ => pointIndep D M.M M.copy
+      inP := fun _ => {x | InPointSet D M.M M.copy x}
+      piece := fun _ _ => Q
+      pieceRank := fun _ _ => #Q
+      piece_card := fun _ _ => rfl
+      span := fun t => by
+        change {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) _
+        rw [hlow t]; exact hspan }
+  let PX : X.IsPointed D :=
+    { copy := fun _ => M.copy
+      copy_strong := fun _ => M.copy_strong
+      copy_delta := fun _ => M.hasDiagram
+      copy_comm := fun _ => by ext; rfl
+      inP_eq := fun _ => rfl
+      indep_eq := fun _ _ => Iff.rfl
+      piece_disjoint := fun s hs t ht hst => (hst (hs.trans ht.symm)).elim
+      piece_indep := fun F hF hFsub => hQ F hF (fun y hy => by
+        obtain ⟨s, hs, z, hz, rfl⟩ := hFsub hy
+        exact hz) }
+  exact ⟨X, PX, rfl, HEq.rfl, fun _ => rfl⟩
 
 end
 end AEC

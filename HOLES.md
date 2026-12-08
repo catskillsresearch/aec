@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:03:39Z\
-**`sorry` tokens in `AEC/`:** 63 · 62 open · 16 blocked · 0 idk · 1290 done + 139 provisional · 1507 nodes.
+**Updated:** 2026-12-08T13:04:09Z\
+**`sorry` tokens in `AEC/`:** 62 · 61 open · 16 blocked · 0 idk · 1291 done + 139 provisional · 1507 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,15 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_5_exch_finite` | provisional | done |
-| `infra_10_5_pregeom` | provisional | done |
-| `infra_10_5_pregeom_exch` | provisional | done |
-| `infra_10_5_remaining` | provisional | done |
-| `infra_14_2_partitions` | provisional | done |
-| `infra_14_2_plus` | provisional | done |
-| `infra_14_4_basis` | open | done |
-| `infra_pm_augment` | provisional | done |
-| `infra_pm_closure` | provisional | done |
+| `infra_14_4_zero_system` | open | done |
 
 ## Open now
 
@@ -67,7 +59,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes | `AEC/Section14/infra_14_2_subcubes.lean` |  |
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
-| `infra_14_4_zero_system` | infra | 14.4 a pointed model with a basis is a zero-axis pointed system | `AEC/Section14/infra_14_4_zero_system.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
 | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `AEC/Section7/infra_713s_continuity.lean` |  |
 | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `AEC/Section7/infra_713s_lift.lean` |  |
@@ -1872,8 +1863,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_4_main_construction` | infra | corollary_14_4: main construction or reduction from English |  |
 | provisional | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `infra_14_3_remaining`, `infra_14_4_zero` |
 | done | `infra_14_4_setup` | infra | corollary_14_4: setup / hypotheses / standing conventions |  |
-| blocked | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `corollary_10_10`, `infra_14_4_zero_system` |
-| open | `infra_14_4_zero_system` | infra | 14.4 a pointed model with a basis is a zero-axis pointed system |  |
+| blocked | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `corollary_10_10` |
+| done | `infra_14_4_zero_system` | infra | 14.4 a pointed model with a basis is a zero-axis pointed system |  |
 | provisional | `infra_14_5_assemble` | infra | theorem_14_5 assemble | `corollary_14_4`, `infra_14_5_remaining` |
 | done | `infra_14_5_closure` | infra | theorem_14_5: closure / packaging into the stated conclusion |  |
 | done | `infra_14_5_coherence` | infra | theorem_14_5: coherence / arrows / diagrams |  |

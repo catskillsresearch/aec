@@ -5808,7 +5808,6 @@
   ],
   "infra_14_4_zero_system": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ]
