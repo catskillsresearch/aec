@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:49:21Z",
+ "updated": "2026-12-08T21:50:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 51,
- "doneCount": 1486,
+ "sorryCount": 50,
+ "doneCount": 1492,
  "counts": {
-  "open": 41,
-  "blocked": 54,
+  "open": 40,
+  "blocked": 49,
   "provisional": 134,
-  "done": 1486,
+  "done": 1492,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 41,
-  "blocked": 46,
+  "open": 40,
+  "blocked": 41,
   "provisional": 93,
-  "done": 1336,
+  "done": 1342,
   "idk": 0
  },
  "legend": {
@@ -44,13 +44,33 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wu_good",
+   "id": "infra_713s_witness_unique",
    "from": "blocked",
-   "to": "open"
+   "to": "done"
   },
   {
-   "id": "infra_713s_wu_stable_R",
+   "id": "infra_713s_wu_common",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wu_good",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wu_long",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wu_recursion",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wu_short",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -23783,8 +23803,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_witness",
-    "infra_713s_witness_unique"
+    "infra_713s_witness"
    ],
    "declKind": "theorem",
    "deps": [
@@ -23850,7 +23869,7 @@
    "label": "Lemma 7.12 (scheme): witnessed lists have one whole type",
    "section": 7,
    "file": "AEC/Section7/infra_713s_witness_unique.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075 '... and identifies their whole types'; general-scheme form of general_lemma_7_12 (uniqueness).",
    "path": "main",
@@ -23861,9 +23880,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wu_common"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_6_6",
@@ -23872,7 +23889,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23940,7 +23956,7 @@
    "label": "Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_common.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... The final common ambient identifies every mark.'",
    "path": "main",
@@ -23951,10 +23967,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wu_long",
-    "infra_713s_wu_short"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wu_long",
@@ -23963,7 +23976,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23974,7 +23986,7 @@
    "label": "Lemma 7.12(2) (scheme): the common-object recursion is valid at every stage",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_recursion.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3056-3060 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... At limits, coherent unions give the required arrows.'",
    "path": "main",
@@ -23998,7 +24010,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24063,7 +24074,7 @@
    "label": "Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object)",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_long.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3051 'For a list of total length at most the level, the assertion means that one amalgam identifies the entire lists'; 3058 'At limits, coherent unions give the required arrows.'",
    "path": "main",
@@ -24074,9 +24085,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wu_recursion"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wu_recursion"
@@ -24084,7 +24093,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24151,7 +24159,7 @@
    "label": "Lemma 7.12(2) (scheme): the common object for chains of any length (the recursion at the last stage)",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_recursion.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3060 'The final common ambient identifies every mark.'; 3051 'This assertion also permits bounded, rather than finite, individual tuples'",
    "path": "main",
@@ -24162,9 +24170,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wu_good"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wu_good",
@@ -24173,7 +24179,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24184,7 +24189,7 @@
    "label": "Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps)",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_short.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3036 'In uses at level µ, the chain has total size µ, in particular |δ| ≤ µ'; 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i ... At limits, coherent unions give the required arrows. The final common ambient identifies every mark.'",
    "path": "main",
@@ -24195,9 +24200,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wu_recursion"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wu_recursion"
@@ -24205,7 +24208,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
