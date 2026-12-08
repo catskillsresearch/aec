@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma82StepsSupport
+public import AEC.Section7.GeneralTheorem79Scheme
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
@@ -20,8 +21,12 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Existence is the finite clause of Theorem 7.9 (`general_theorem_7_9_scheme`) for the
+working scheme `W`, on the eligible subclass `R`. `CategoricalUnbounded K` is the paper's standing
+hypothesis (aec.tex 489: "it suffices to fix one AEC K categorical in unboundedly many cardinals"),
+already carried by `lemma_8_2`. -/
 theorem infra_82_finite_realization {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
@@ -34,7 +39,9 @@ theorem infra_82_finite_realization {K : AbstractElementaryClass.{u}} {S : Syste
           (b : p.idx → Occurrence K S (W.asSystem _ Y)),
           AllDominated f hf p.idx b ∧
           SameGaloisType p (asTuple f hf b) (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  obtain ⟨Cl⟩ := general_levelClosure W _hpack R hR
+  obtain ⟨T, hE, h⟩ := general_theorem_7_9_scheme W _hpack R hR Cl
+  exact ⟨T, hE, fun μ hμ X p hfin => (h μ hμ X p).1 hfin⟩
 
 end
 end AEC

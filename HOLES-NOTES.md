@@ -2279,3 +2279,9 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
   `infra_79s_rename` (transport), and `general_proposition_7_5_scheme_embed` (Prop 7.5 (1), the
   embedding clause). The assembly `general_theorem_7_9_scheme_exists` and the theorem are proved
   from these.
+- `infra_82_finite_realization` proved from the finite clause of `general_theorem_7_9_scheme`
+  (aec.tex 3529 "Existence is Theorem 7.9 applied to the finite prescription"). Interpretation, not
+  a repair: `[CategoricalUnbounded K]` added to it and to `infra_82_exists_eligible` /
+  `infra_82_exists_general`; it is the paper's standing hypothesis (aec.tex 489: "it suffices to
+  fix one AEC K categorical in unboundedly many cardinals") and `lemma_8_2` already carries it.
+  Its todo/ extract is deleted; the open work is now the six `infra_79s_*` / 7.5(1) stubs.

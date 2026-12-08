@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T12:06:10Z",
+ "updated": "2026-12-08T12:08:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
+ "sorryCount": 62,
  "doneCount": 1262,
  "counts": {
   "open": 61,
@@ -42,23 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_82_finite_realization",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "general_theorem_7_9_scheme_exists",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "general_theorem_7_9_scheme",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -4093,7 +4077,7 @@
    "file": "AEC/Section7/GeneralTheorem79Scheme.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_embed, general_theorem_7_9_scheme_exists. aec.tex 3217 for an arbitrary shape and working scheme (Section 7 preamble 2802: 'C is a working scheme in the sense of Definition 5.2'): existence for finite and Def 7.7 bounded marginals, and the Prop 7.5 embedding.",
+   "detail": "aec.tex 3217 for an arbitrary shape and working scheme (Section 7 preamble 2802: 'C is a working scheme in the sense of Definition 5.2'): existence for finite and Def 7.7 bounded marginals, and the Prop 7.5 embedding.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -4127,7 +4111,7 @@
    "file": "AEC/Section7/GeneralTheorem79Scheme.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_descent, infra_79s_identify, infra_79s_lift_isolate, infra_79s_rename, infra_79s_retraction_pair. Existence clauses of Theorem 7.9 for an arbitrary working scheme, assembled from lift_isolate, retraction_pair, descent, identify and rename (aec.tex 3008–3026).",
+   "detail": "Existence clauses of Theorem 7.9 for an arbitrary working scheme, assembled from lift_isolate, retraction_pair, descent, identify and rename (aec.tex 3008–3026).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -25420,7 +25404,7 @@
    "file": "AEC/Section8/infra_82_finite_realization.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_theorem_7_9_scheme. Finite tuples are realized in same-level all-dominated extensions on an arbitrary working scheme.",
+   "detail": "Proved from the finite clause of general_theorem_7_9_scheme (aec.tex 'Existence is Theorem 7.9 applied to the finite prescription').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
