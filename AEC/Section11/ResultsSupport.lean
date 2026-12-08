@@ -70,22 +70,6 @@ def SchemeFacesAgreeP {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     Fy.carrier v (sf.onVertex v x) =
       castCarrier h (f.onVertex (Fx.vertex v) (Fx.carrier v x))
 
-/-! English proof-step infra for `proposition_11_6` -/
-/-- English proof step for `proposition_11_6`: setup / hypotheses / standing conventions. -/
-theorem infra_11_6_setup : True := trivial
-
-/-- English proof step for `proposition_11_6`: main construction or reduction from English. -/
-theorem infra_11_6_main_construction : True := trivial
-
-/-- English proof step for `proposition_11_6`: key estimate / bound / isolation step. -/
-theorem infra_11_6_key_estimate : True := trivial
-
-/-- English proof step for `proposition_11_6`: coherence / arrows / diagrams. -/
-theorem infra_11_6_coherence : True := trivial
-
-/-- English proof step for `proposition_11_6`: closure / packaging into the stated conclusion. -/
-theorem infra_11_6_closure : True := trivial
-
 /-! English proof-step infra for `proposition_11_7` -/
 /-- English proof step for `proposition_11_7`: setup / hypotheses / standing conventions. -/
 theorem infra_11_7_setup : True := trivial

@@ -2015,66 +2015,6 @@
   "tier": "T3",
   "tierName": "medium"
  },
- "infra_11_6_closure": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "English proof-step stub for proposition_11_6: closure / packaging into the stated conclusion.",
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_11_6_coherence": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "English proof-step stub for proposition_11_6: coherence / arrows / diagrams.",
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_11_6_key_estimate": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "English proof-step stub for proposition_11_6: key estimate / bound / isolation step.",
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_11_6_main_construction": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "English proof-step stub for proposition_11_6: main construction or reduction from English.",
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium"
- },
- "infra_11_6_setup": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "English proof-step stub for proposition_11_6: setup / hypotheses / standing conventions.",
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium"
- },
  "infra_11_7_assemble": {
   "features": {
    "hardDeclaredDeps": 0,
@@ -5339,18 +5279,6 @@
    "unfinishedBlockers": 0
   }
  },
- "infra_11_6_remaining": {
-  "score": 50,
-  "tier": "T3",
-  "tierName": "medium",
-  "reason": "Tip-only sorry extracted from `infra_11_6_assemble`.",
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  }
- },
  "infra_12_6_remaining": {
   "score": 50,
   "tier": "T3",
@@ -6130,30 +6058,6 @@
   "score": 40,
   "tier": "T3",
   "tierName": "medium"
- },
- "infra_11_6_realize": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Theorem 2.6 on the tiled orders: uniform systems of size \u03bc whose active pieces all have size \u03bc.",
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard"
- },
- "infra_11_6_pointed": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Existence of a uniform pointed system: one coherent copy of M\u2080, Definition 10.3 independence, and disjoint independent pieces of size \u03bc.",
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard"
  },
  "infra_11_7_objects": {
   "features": {

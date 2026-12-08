@@ -3187,3 +3187,38 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
 - Threaded: `infra_79s_lift_isolate` (`p.ν ≤ l` → `p.ν = ν`), `infra_79s_lift` (new `p.ν = ν`), `infra_79s_lift_free` (new `qA.ν = ν`, which is what `infra_610s_exist` needs), `infra_79s_identify` (`p.ν ≤ l` → `p.ν = ν`). `infra_79s_galois_trans` keeps its general hypotheses `p.ν ≤ l`, `r2.ν ≤ l` (a composition lemma; it is applied with `p.ν = ν ≤ l`).
 - Users: `GeneralTheorem713Scheme` passes `rfl` (`TupleList.whole` is hosted at the list's level). `infra_82_finite_realization` takes `p.ν = μ`; `infra_82_exists_eligible` gets it from a new field `StationaryPrescription.assign_level` (aec.tex 3556 "A stationary finite prescription for C assigns to every object X a type p_X of a finite tuple", read with 2802 as a type computed at X's level; interpretation). The only constructor, `zeroPrescription` (Section 9), inherits it.
 - `infra_79s_lift_free` DONE modulo `infra_610s_exist` (aec.tex 3010 "lift the type to a level-λ base by a presentation arrow"; 2920 "Lift q_{A'} freely to B"): the tied free lift qB of qA along f (Theorem 6.10, 2710), realized in its level-l host (Y := host, g := incl); "extending p" (bounded diagrams over A agree) plus `infra_79s_id_testing` (2802 "A type over an object at a smaller eligible level is computed in a section of that level; Corollary 6.7 makes this independent of the section") gives SameGaloisType qA (lift ↾ A). Interpretation only (qA.ν = ν), no repair.
+
+### Proposition 11.6 restated with all its clauses (Dec 8) — interpretation, NOT a repair
+- Paper: aec.tex 4388 "Proposition 11.6 (Tiled presentations). ... The order template E gives a
+  presentation in G_L as follows. Choose a fixed initial order carrying the whole enumeration of
+  M_0. For each active label t, choose a tile T_t, preceded by a buffer B_t, and concatenate these
+  finitely many pairs after the initial order, in any fixed order. Every tile and buffer is a dense
+  linear order without endpoints of size µ. In vertex s retain the initial order, all buffers, and
+  just the tiles with labels t ⊆ s."; clauses 4396–4400 "1. Each active relative piece has rank µ.
+  2. Order embeddings of the corresponding tiles and buffers, fixing the initial pointed data,
+  induce arrows, including between different eligible levels. 3. A presentation has an extension by
+  an arrow gaining µ independent complementary coordinates at every active label simultaneously.
+  4. Tiles may be chosen with µ pairwise disjoint convex substrips, each of size µ. ..."; 4402 "No
+  categoricity assumption about G_L is used here."
+- The former statement only said a pointed uniform system exists. New definitions, each in its own
+  file: `TiledOrders` (tiles, buffers, fixed concatenation order σ, retained suborders `I_s`,
+  `IsAt µ`), `TiledOrders.Embedding` (order embeddings of tiles and buffers, induced `I_s ↪ I'_s`),
+  `PointedOrderTemplate` (Theorem 2.6's `OrderPresentation` with an initial order `J₀` carrying a
+  pointed strong copy of `M₀`, 4406 "The initial order was chosen to contain the supports of the
+  fixed enumeration of M_0"), `TiledPresentation` (vertex isos `X_s ≅ E(I_s)` commuting with the
+  inclusions `E(I_s ⊆ I_t)` and with the pointed copies). Clauses: `Prop116Presents`, `Prop116Rank`,
+  `Prop116Arrows`, `Prop116Rich`, `Prop116Strips` (`Proposition116Clauses.lean`).
+- Interpretations: "X_s = E(I_s)" up to vertex isomorphisms commuting with inclusions and copies;
+  "relative piece" = basis of P(X_s) over D_s(X) (Lemma 11.4, 4356); clause (3) holds for any
+  chosen old pieces (4420 "The preceding arrow assertion allows any old pieces to extend") and the
+  arrow is induced by an enlargement of the tiles (4420 "enlarge all tiles with µ fresh points");
+  clause (4)'s "Further insertions ... preserve the preceding assertions" is automatic because
+  (1)–(3) are stated for every tiled datum at µ, and naturalness is built into `TiledPresentation`
+  (4422 "the entire system was obtained by designated term subcollections of the single template E").
+- `proposition_11_6` moved to `AEC/Section11/Proposition116.lean` (so Claim 11.10 can cite it);
+  pre-decomposed into stubs `infra_11_6_template`, `infra_11_6_presents`, `infra_11_6_rank`,
+  `infra_11_6_arrows`, `infra_11_6_rich`, `infra_11_6_strips`. Deleted obsolete nodes: the five
+  `True` placeholders, `infra_11_6_remaining`, `infra_11_6_pointed`, and the degenerate
+  `infra_11_6_realize` (constant system). Citation edges moved to the stubs: Thm 2.6 → template;
+  Thm 10.5, Lemma 11.2 → presents; Cor 10.10 → rank (4414); Lemma 11.4 → arrows (4418), rich (4420);
+  arrows → rich (4420).

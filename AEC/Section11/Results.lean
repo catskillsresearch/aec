@@ -6,7 +6,7 @@ public import AEC.Section11.infra_11_11_remaining
 public import AEC.Section11.infra_11_12_remaining
 public import AEC.Section11.infra_11_13_remaining
 public import AEC.Section11.Claim1113
-public import AEC.Section11.infra_11_6_remaining
+public import AEC.Section11.Proposition116
 public import AEC.Section11.infra_11_7_remaining
 public import AEC.Section11.infra_11_9_remaining
 public import AEC.Section11.infra_11_5_comp
@@ -115,35 +115,6 @@ theorem lemma_11_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
   exact ⟨h1 μ hμ1, h2 μ hμ2, h3 μ hμ3, h4 μ hμ4, fun Q hQ hup =>
     ⟨h5 μ hμ5 Q hQ hup, h6 μ hμ6 Q hQ hup, infra_11_5_maps K hL hQ⟩⟩
 
-theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ →
-      ∃ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ ∧
-        ∀ s (hs : s ∈ L), #(X.piece s hs) = μ := by
-  have := infra_11_6_setup
-  have := infra_11_6_main_construction
-  have := infra_11_6_key_estimate
-  have := infra_11_6_coherence
-  have := infra_11_6_closure
-  exact infra_11_6_remaining K D hD hL
-/-- **Proposition 11.6** (Tiled presentations). For an admissible shape `L` and `μ` sufficiently
-large for the pointed pregeometry and the no-proper-pair conclusion, the order template gives a
-presentation in `G_L`: a geometric system of level `μ` in which every active piece has size `μ`.
-
-**Statement (restated, honest form, open):** the system is a *pointed* geometric system of the
-minimal type `D` (`GeometricSystem.IsPointed`: vertices are pointed models, `P` and independence
-are those of Definition 10.3, pieces partition a basis, uniform level). Standing hypotheses
-`[CategoricalUnbounded K]`, `D.ProductAxioms`. The former statement allowed an unconstrained
-`indep` and was proved degenerately by a constant system. The tiled-presentation details (the
-template `E`, tiles and buffers) are not part of the Lean conclusion. -/
-theorem proposition_11_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ →
-      ∃ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ ∧
-        ∀ s (hs : s ∈ L), #(X.piece s hs) = μ :=
-  infra_11_6_assemble K D hD hL
 theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:20:34Z",
+ "updated": "2026-12-08T16:23:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 73,
- "doneCount": 1380,
+ "sorryCount": 78,
+ "doneCount": 1374,
  "counts": {
-  "open": 55,
-  "blocked": 55,
-  "provisional": 127,
-  "done": 1380,
+  "open": 57,
+  "blocked": 58,
+  "provisional": 126,
+  "done": 1374,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
-  "blocked": 47,
-  "provisional": 93,
-  "done": 1224,
+  "open": 57,
+  "blocked": 50,
+  "provisional": 92,
+  "done": 1218,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_bd_succ",
+   "id": "infra_11_6_rank",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_6_arrows",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_6_rich",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -54,7 +64,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 21,
+   "T4": 20,
    "T5": 4
   },
   "blocked": {
@@ -12468,7 +12478,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_11_4_extend_of_preserves",
@@ -12503,7 +12513,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_11_4_extend_relbasis",
@@ -12531,7 +12541,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 6
   },
   {
    "id": "infra_11_4_lower_span",
@@ -12588,7 +12598,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 6
   },
   {
    "id": "infra_11_4_replace_one",
@@ -13001,10 +13011,41 @@
    "column": 10
   },
   {
+   "id": "infra_11_6_arrows",
+   "label": "infra_11_6_arrows",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_6_arrows.lean",
+   "status": "blocked",
+   "detail": "TRANSITIVE-BLOCKED on lemma_11_4. Prop 11.6(2): order embeddings of tiles and buffers induce G_L arrows, also between levels (aec.tex 4397, 4418; Lemma 11.4).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_6_arrows",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "lemma_11_4"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "lemma_11_4"
+   ],
+   "idk": false,
+   "column": 8,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
    "id": "infra_11_6_assemble",
    "label": "proposition_11_6 assemble",
    "section": 11,
-   "file": "AEC/Section11/Results.lean",
+   "file": "AEC/Section11/Proposition116.lean",
    "status": "provisional",
    "blocker": null,
    "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_11_6; paper goal is glue with no sorry.",
@@ -13017,20 +13058,20 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "corollary_10_10",
-    "infra_11_6_closure",
-    "infra_11_6_coherence",
-    "infra_11_6_key_estimate",
-    "infra_11_6_main_construction",
-    "infra_11_6_remaining",
-    "infra_11_6_setup",
-    "infra_11_pointed_system",
-    "lemma_11_2",
-    "theorem_10_5"
+    "infra_11_6_arrows",
+    "infra_11_6_presents",
+    "infra_11_6_rank",
+    "infra_11_6_rich",
+    "infra_11_6_strips",
+    "infra_11_6_template"
    ],
    "blockers": [
-    "corollary_10_10",
-    "infra_11_6_remaining"
+    "infra_11_6_arrows",
+    "infra_11_6_presents",
+    "infra_11_6_rank",
+    "infra_11_6_rich",
+    "infra_11_6_strips",
+    "infra_11_6_template"
    ],
    "axioms": [
     "propext",
@@ -13054,297 +13095,155 @@
    "column": 44
   },
   {
-   "id": "infra_11_6_closure",
-   "label": "proposition_11_6: closure / packaging into the stated conclusion",
+   "id": "infra_11_6_presents",
+   "label": "infra_11_6_presents",
    "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_6: closure / packaging into the stated conclusion.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_6: closure / packaging into the stated conclusion",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_6: closure / packaging into the stated conclusion.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 44
-  },
-  {
-   "id": "infra_11_6_coherence",
-   "label": "proposition_11_6: coherence / arrows / diagrams",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_6: coherence / arrows / diagrams.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_6: coherence / arrows / diagrams",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_6: coherence / arrows / diagrams.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 44
-  },
-  {
-   "id": "infra_11_6_key_estimate",
-   "label": "proposition_11_6: key estimate / bound / isolation step",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_6: key estimate / bound / isolation step.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_6: key estimate / bound / isolation step",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_6: key estimate / bound / isolation step.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 44
-  },
-  {
-   "id": "infra_11_6_main_construction",
-   "label": "proposition_11_6: main construction or reduction from English",
-   "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_6: main construction or reduction from English.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "proposition_11_6: main construction or reduction from English",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
-   "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_6: main construction or reduction from English.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 44
-  },
-  {
-   "id": "infra_11_6_pointed",
-   "label": "11.6 pointed uniform system",
-   "section": 11,
-   "file": "AEC/Section11/infra_11_6_pointed.lean",
+   "file": "AEC/Section11/infra_11_6_presents.lean",
    "status": "open",
-   "blocker": null,
-   "detail": "There is a uniform pointed geometric system: one coherent copy of M₀, Definition 10.3 for P and independence, and disjoint independent pieces of size μ. An arbitrary uniform system need not be pointed.",
+   "detail": "Prop 11.6: tiled orders at mu present objects of G_L uniform at mu (aec.tex 4406-4412: X_s = E(I_s); relative bases H_s independent by the circuit/buffer argument; Theorem 10.5).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "11.6 pointed uniform system",
+   "paper": "infra_11_6_presents",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
-   "axioms": [
-    "propext",
-    "sorryAx",
-    "Classical.choice",
-    "Quot.sound"
+   "deps": [
+    "infra_11_pointed_system",
+    "lemma_11_2",
+    "theorem_10_5"
    ],
    "idk": false,
    "column": 9,
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Existence of a uniform pointed system: one coherent copy of M₀, Definition 10.3 independence, and disjoint independent pieces of size μ.",
-    "score": 68,
-    "tier": "T4",
-    "tierName": "hard"
-   }
-  },
-  {
-   "id": "infra_11_6_realize",
-   "label": "11.6 tiled orders realized by Theorem 2.6",
-   "section": 11,
-   "file": "AEC/Section11/infra_11_6_realize.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "At all large μ the tiled orders are a uniform geometric system with pieces of size μ.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "11.6 tiled orders realized by Theorem 2.6",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "idk": false,
-   "column": 42,
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Theorem 2.6 on the tiled orders: uniform systems of size μ whose active pieces all have size μ.",
-    "score": 68,
-    "tier": "T4",
-    "tierName": "hard"
-   }
-  },
-  {
-   "id": "infra_11_6_remaining",
-   "label": "infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble",
-   "section": 11,
-   "file": "AEC/Section11/infra_11_6_remaining.lean",
-   "status": "provisional",
-   "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "infra_11_6_remaining: remaining hole upstream of infra_11_6_assemble",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [
-    "infra_11_6_pointed"
-   ],
-   "declKind": "theorem",
-   "difficulty": {
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "Tip-only sorry extracted from `infra_11_6_assemble`.",
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    }
-   },
-   "deps": [
-    "infra_11_6_pointed"
-   ],
-   "column": 43,
    "axioms": [
     "propext",
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ],
-   "idk": false
+   ]
   },
   {
-   "id": "infra_11_6_setup",
-   "label": "proposition_11_6: setup / hypotheses / standing conventions",
+   "id": "infra_11_6_rank",
+   "label": "infra_11_6_rank",
    "section": 11,
-   "file": "AEC/Section11/Results.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "English proof-step stub for proposition_11_6: setup / hypotheses / standing conventions.",
+   "file": "AEC/Section11/infra_11_6_rank.lean",
+   "status": "blocked",
+   "detail": "TRANSITIVE-BLOCKED on corollary_10_10. Prop 11.6(1): every active relative piece has rank mu (aec.tex 4396, 4414: omit T_t, adjoin mu tile points; Corollary 10.10; fresh-skeleton observation 4413).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "proposition_11_6: setup / hypotheses / standing conventions",
+   "paper": "infra_11_6_rank",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
-   "blockers": [],
-   "axioms": [],
+   "blockers": [
+    "corollary_10_10"
+   ],
    "declKind": "theorem",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "English proof-step stub for proposition_11_6: setup / hypotheses / standing conventions.",
-    "score": 50,
-    "tier": "T3",
-    "tierName": "medium"
-   },
-   "column": 44
+   "deps": [
+    "corollary_10_10"
+   ],
+   "idk": false,
+   "column": 9,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_11_6_rich",
+   "label": "infra_11_6_rich",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_6_rich.lean",
+   "status": "blocked",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_6_arrows, lemma_11_4. Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_6_rich",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_6_arrows",
+    "lemma_11_4"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_6_arrows",
+    "lemma_11_4"
+   ],
+   "idk": false,
+   "column": 9,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_11_6_strips",
+   "label": "infra_11_6_strips",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_6_strips.lean",
+   "status": "open",
+   "detail": "Prop 11.6(4): a tile at mu with mu pairwise disjoint convex substrips of size mu (aec.tex 4400, 4422: lexicographic sum).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_6_strips",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "column": 9,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_11_6_template",
+   "label": "infra_11_6_template",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_6_template.lean",
+   "status": "open",
+   "detail": "Prop 11.6: the fixed pointed order template (aec.tex 4388 'Choose a fixed initial order carrying the whole enumeration of M_0'; 4406 'using the literal embeddings supplied by Theorem 2.6').",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_6_template",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "theorem_2_6"
+   ],
+   "idk": false,
+   "column": 9,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_11_7_assemble",
@@ -49217,10 +49116,10 @@
    "id": "proposition_11_6",
    "label": "Prop 11.6",
    "section": 11,
-   "file": "AEC/Section11/Results.lean",
+   "file": "AEC/Section11/Proposition116.lean",
    "status": "provisional",
    "blocker": "theorem_10_5",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_11_6 := infra_11_6_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.2), open with sorry. Honest form: +D, ProductAxioms; exists mu0, for mu >= mu0 a POINTED geometric system (GeometricSystem.IsPointed D) of level mu with every active piece of size mu. Constant-system degenerate proof retired (a constant pointed system cannot have independent nonroot pieces). Tiled-presentation details (template E, tiles, buffers) not in the conclusion. Blocked on theorem_10_5 / corollary_10_10 (pointed pregeometry, no-proper-pair) and Section 4 templates.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). RESTATED with all clauses (Dec 8, interpretation, not a repair): exists a pointed order template T (Theorem 2.6 + initial order carrying M0) and mu0 such that for mu >= mu0: Prop116Presents (every tiled datum at mu presents a pointed system uniform at mu, vertices of size mu), Prop116Rank (1: every relative basis of P(X_s) over D_s(X) has size mu), Prop116Rich (3: rich extension of a presentation with any pieces, to a presentation of enlarged tiles), Prop116Strips (4: mu disjoint convex substrips of size mu); Prop116Arrows (2) between any two levels >= mu0. New definitions: TiledOrders, TiledOrders.Embedding, PointedOrderTemplate, TiledPresentation (own files). aec.tex 4388-4422. Assembled from stubs infra_11_6_template/presents/rank/arrows/rich/strips.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -58923,51 +58822,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_6_setup",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_6_main_construction",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_6_key_estimate",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_6_coherence",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_6_closure",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "corollary_10_10",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_pointed_system",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "lemma_11_2",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "theorem_10_5",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "infra_11_6_assemble",
    "to": "proposition_11_6",
    "kind": "hard"
@@ -59443,11 +59297,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_6_remaining",
-   "to": "infra_11_6_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "infra_12_6_remaining",
    "to": "infra_12_6_assemble",
    "kind": "hard"
@@ -59680,11 +59529,6 @@
   {
    "from": "infra_82_finite_realization",
    "to": "infra_82_exists_general",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_6_pointed",
-   "to": "infra_11_6_remaining",
    "kind": "hard"
   },
   {
@@ -61684,6 +61528,76 @@
   {
    "from": "infra_79s_id_testing",
    "to": "infra_79s_lift_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_template",
+   "to": "infra_11_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_presents",
+   "to": "infra_11_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_rank",
+   "to": "infra_11_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_arrows",
+   "to": "infra_11_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_rich",
+   "to": "infra_11_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_strips",
+   "to": "infra_11_6_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "theorem_2_6",
+   "to": "infra_11_6_template",
+   "kind": "hard"
+  },
+  {
+   "from": "theorem_10_5",
+   "to": "infra_11_6_presents",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_pointed_system",
+   "to": "infra_11_6_presents",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_2",
+   "to": "infra_11_6_presents",
+   "kind": "hard"
+  },
+  {
+   "from": "corollary_10_10",
+   "to": "infra_11_6_rank",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_4",
+   "to": "infra_11_6_arrows",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_4",
+   "to": "infra_11_6_rich",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_arrows",
+   "to": "infra_11_6_rich",
    "kind": "hard"
   },
   {
