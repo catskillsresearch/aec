@@ -321,7 +321,16 @@ theorem infra_713s_wu_trivial_R (β k : WithTop L.δ) (hβ : β ⋖ k) (s : infr
 /-- **The base state (any scheme).** `M_0 = A` on both chains: the inverse inclusions. -/
 theorem infra_713s_wu_base_R (k : WithTop L.δ) (hk : IsMin k) :
     ∃ s, infra_713s_wuOK C C' e ei k s := by
-  sorry
+  have hk' : ∀ j, k ≤ j := fun j => (le_total k j).elim id (fun h => hk h)
+  have hE : ∀ j, e.withTopCongr k ≤ j := fun j => by
+    obtain ⟨i, rfl⟩ := e.withTopCongr.surjective j
+    exact e.withTopCongr.monotone (hk' i)
+  obtain ⟨r, hr, hr1, -⟩ := infra_713s_wu_into_inverse C k hk'
+  obtain ⟨r', hr', hr1', -⟩ := infra_713s_wu_into_inverse C' _ hE
+  refine ⟨(A, infra_713s_wuPack r, infra_713s_wuPack r'), infra_713s_wuIsArr.of_arrow r hr,
+    infra_713s_wuIsArr.of_arrow r' hr', fun o => ?_, fun m hm => absurd hm (not_lt.2 (hk' _))⟩
+  show infra_713s_wuPack r ⟨_, _⟩ = infra_713s_wuPack r' ⟨_, _⟩
+  rw [infra_713s_wuPack_apply, infra_713s_wuPack_apply, hr1, hr1']
 
 /-- **Validity at a limit (any scheme).** -/
 theorem infra_713s_wu_limit_finish (k : WithTop L.δ) (hs : ∀ i, ¬ i ⋖ k) (hne : ∃ i, i < k)
