@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T16:15:38Z",
+ "updated": "2026-12-08T16:20:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 74,
+ "sorryCount": 73,
  "doneCount": 1380,
  "counts": {
   "open": 55,
@@ -19781,7 +19781,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 5
+   "column": 1
   },
   {
    "id": "infra_69_anchor_bound",
@@ -28298,7 +28298,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 2
   },
   {
    "id": "infra_79s_identify",
@@ -28452,21 +28452,23 @@
    "file": "AEC/Section7/infra_79s_lift_free.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3010 / 2920 'Lift q_{A'} freely to B.' Theorem 6.10 at mixed levels, realized at the larger level.",
+   "detail": "aec.tex 3010 / 2920 'Lift q_{A'} freely to B.' Theorem 6.10 at mixed levels, realized at the larger level. Filled (Dec 8): tied free lift of qA (infra_610s_exist, Thm 6.10, 2710) realized at its level-l host; restriction identified with qA by infra_79s_id_testing (Cor 6.7 / Thm 6.6, 2802). Interpretation: qA.ν = ν (2802, 3008).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Tied-free lift across levels (any scheme)",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "general_theorem_6_10_scheme"
+    "general_theorem_6_10_scheme",
+    "infra_79s_id_testing"
    ],
    "declKind": "theorem",
    "deps": [
-    "general_theorem_6_10_scheme"
+    "general_theorem_6_10_scheme",
+    "infra_79s_id_testing"
    ],
    "idk": false,
    "axioms": [
@@ -61680,6 +61682,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_79s_id_testing",
+   "to": "infra_79s_lift_free",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -61821,6 +61828,7 @@
   "infra_12_6_above",
   "infra_610s_exist",
   "infra_610s_unique",
+  "infra_67s_realize_larger",
   "infra_713_prime_hull",
   "infra_9_6_above",
   "infra_9_7_above",

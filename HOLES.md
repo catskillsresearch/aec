@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:15:38Z\
-**`sorry` tokens in `AEC/`:** 74 · 55 open · 55 blocked · 0 idk · 1380 done + 127 provisional · 1617 nodes.
+**Updated:** 2026-12-08T16:20:34Z\
+**`sorry` tokens in `AEC/`:** 73 · 55 open · 55 blocked · 0 idk · 1380 done + 127 provisional · 1617 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -800,7 +800,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity`, `infra_79s_lift_free` |
 | done | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
 | blocked | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `general_theorem_6_10_scheme` |
-| blocked | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) | `general_theorem_6_10_scheme` |
+| blocked | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) | `general_theorem_6_10_scheme`, `infra_79s_id_testing` |
 | blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme`, `infra_79s_lift` |
 | blocked | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `general_theorem_6_10_scheme` |
 | open | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B |  |

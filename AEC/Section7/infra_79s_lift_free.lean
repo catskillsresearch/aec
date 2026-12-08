@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_610s_exist
+public import AEC.Section7.infra_79s_id_testing
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
@@ -34,7 +36,26 @@ theorem infra_79s_lift_free {K : AbstractElementaryClass.{u}} {S : SystemShape.{
           (hg : W.permitted (X := B) (Y := Y) g) (bq : qA.idx → Occurrence K S (W.asSystem hl Y)),
           SameGaloisType qA ((asTuple g hg bq).restrict f hf) (Equiv.refl _) (Equiv.refl _) ∧
           General.IsTiedFreeMixed f qA (asTuple g hg bq) (Equiv.refl _) := by
-  sorry
+  classical
+  obtain ⟨T1, h1, H1⟩ := infra_610s_exist W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_79s_id_testing W hW T5 hT5
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro ν l ⟨n1, n2⟩ ⟨l1, l2⟩ hν hl hνl A B f hf qA hqν hlen
+  -- Theorem 6.10 (aec.tex 2710): the tied free lift `qB` of `qA` along `f`, hosted at `l`.
+  obtain ⟨qB, eB, hqB, hdiag, htied⟩ := H1 ν l n1 l1 hν hl hνl f hf qA hqν hlen
+  obtain ⟨l', hl', host, incl, hincl, idx, val⟩ := qB
+  dsimp only at hqB eB hdiag htied
+  subst hqB
+  refine ⟨host, incl, hincl, fun i => val (eB i), ?_, ?_⟩
+  · -- "extending p": bounded diagrams over `A` agree, so Corollary 6.7 / Theorem 6.6
+    -- (`infra_79s_id_testing`, aec.tex 2802) identify the restriction with `qA`.
+    obtain ⟨τ0, hτ0, Htest⟩ := H2 ν l' n2 l2 hν hl' hνl (#qA.idx) hlen
+    refine SameGaloisType.symm (Htest A ((asTuple incl hincl fun i => val (eB i)).restrict f hf)
+      qA (Equiv.refl _) rfl hqν le_rfl (fun {β} Z0 hβ => ?_))
+    have hd := W.diagram_symm _ _ _ _ (hdiag Z0 (hβ.trans_lt hτ0))
+    exact hd
+  · intro seq ι Z Z0 hlong hι hιν hmove
+    exact htied seq Z Z0 hlong hι hιν hmove
 
 end
 end AEC
