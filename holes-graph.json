@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T22:25:39Z",
+ "updated": "2026-12-08T22:34:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1520,
+ "sorryCount": 46,
+ "doneCount": 1524,
  "counts": {
-  "open": 37,
+  "open": 36,
   "blocked": 42,
-  "provisional": 124,
-  "done": 1520,
+  "provisional": 121,
+  "done": 1524,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 36,
   "blocked": 38,
-  "provisional": 91,
-  "done": 1359,
+  "provisional": 88,
+  "done": 1363,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,23 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_sb_regular",
+   "id": "infra_78s_sb_chain",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_78s_sb_step",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_78s_sh_build",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_78s_shrink",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -29862,8 +29877,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_78s_engine",
-    "infra_78s_shrink"
+    "infra_78s_engine"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29943,9 +29957,9 @@
    "label": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain",
    "section": 7,
    "file": "AEC/Section7/infra_78s_sb_chain.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2987-2995 'Construct increasing pairs A_α ≤ U_α (α < θ^+) of level-λ subobjects inside R_i, S_i. ... At successor stage α + 1, take a tuple enumerating U_α. By the second closure requirement it has λ approximation copies in R_i. Include every coordinate of these copies in A_{α+1}, and include A_α, U_α in the next pair, using the first closure requirement. ... Regularity of θ^+ puts (b, c) inside some U_α.'",
+   "detail": "aec.tex 2987-2995 'Construct increasing pairs A_α ≤ U_α (α < θ^+) of level-λ subobjects inside R_i, S_i. ... At successor stage α + 1, take a tuple enumerating U_α. By the second closure requirement it has λ approximation copies in R_i. Include every coordinate of these copies in A_{α+1}, and include A_α, U_α in the next pair, using the first closure requirement. ... Regularity of θ^+ puts (b, c) inside some U_α.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -29954,9 +29968,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_78s_sb_step"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_78s_sb_regular",
@@ -29965,7 +29977,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30030,7 +30041,7 @@
    "label": "Prop 7.8 (scheme): one step of the θ⁺-chain — a level-λ pair inside R_i, S_i holding the requested sets, with λ copies in its base of every bounded list from the requested top set",
    "section": 7,
    "file": "AEC/Section7/infra_78s_sb_step.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2988-2990 'At successor stage α + 1, take a tuple enumerating U_α. By the second closure requirement it has λ approximation copies in R_i. Include every coordinate of these copies in A_{α+1}, and include A_α, U_α in the next pair, using the first closure requirement. The requests have cardinality λ.'",
    "path": "main",
@@ -30038,16 +30049,17 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): one step of the θ⁺-chain — a level-λ pair inside R_i, S_i holding the requested sets, with λ copies in its base of every bounded list from the requested top set",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_69_subtuple_uniform"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30087,9 +30099,9 @@
    "label": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A",
    "section": 7,
    "file": "AEC/Section7/infra_78s_sh_build.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2987-2995 'Build a θ^+-chain of level-λ pairs A_α ≤ U_α inside X_i ≤ Y_i ... Requirement 2 puts each requested list in a later U_α. Requirement 1 supplies μ copies of every small subtuple in a later A_α, with bounded exceptions. Their union A ≤ U is still level λ, because θ^+ < λ.'",
+   "detail": "aec.tex 2987-2995 'Build a θ^+-chain of level-λ pairs A_α ≤ U_α inside X_i ≤ Y_i ... Requirement 2 puts each requested list in a later U_α. Requirement 1 supplies μ copies of every small subtuple in a later A_α, with bounded exceptions. Their union A ≤ U is still level λ, because θ^+ < λ.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30098,9 +30110,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_78s_sb_chain"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_78s_sb_chain",
@@ -30110,7 +30120,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30151,9 +30160,9 @@
    "label": "Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A",
    "section": 7,
    "file": "AEC/Section7/infra_78s_shrink.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2985-2999 'We next shrink ... tp(b, c/X_i) = tp(b, c/A)^fr_{X_i} ... so Lemma 7.6 gives isolation over A.'",
+   "detail": "aec.tex 2985-2999 'We next shrink ... tp(b, c/X_i) = tp(b, c/A)^fr_{X_i} ... so Lemma 7.6 gives isolation over A.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30162,9 +30171,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_78s_sh_build"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_78s_sh_build",
@@ -30173,7 +30180,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -65987,6 +65993,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_69_subtuple_uniform",
+   "to": "infra_78s_sb_step",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66128,7 +66139,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_en_build",
-  "infra_78s_sb_step",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

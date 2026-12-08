@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T22:25:39Z\
-**`sorry` tokens in `AEC/`:** 47 · 37 open · 42 blocked · 0 idk · 1520 done + 124 provisional · 1723 nodes.
+**Updated:** 2026-12-08T22:34:31Z\
+**`sorry` tokens in `AEC/`:** 46 · 36 open · 42 blocked · 0 idk · 1524 done + 121 provisional · 1723 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_sb_regular` | open | done |
+| `infra_78s_sb_chain` | provisional | done |
+| `infra_78s_sb_step` | open | done |
+| `infra_78s_sh_build` | provisional | done |
+| `infra_78s_shrink` | provisional | done |
 
 ## Open now
 
@@ -48,7 +51,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
-| `infra_78s_sb_step` | infra | Prop 7.8 (scheme): one step of the θ⁺-chain — a level-λ pair inside R_i, S_i holding the requested sets, with λ copies in its base of every bounded list from the requested top set | `AEC/Section7/infra_78s_sb_step.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -823,17 +825,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `infra_78s_en_build` |
 | done | `infra_78s_es_galois` | infra | Prop 7.8 (scheme): a tuple over X hosted at κ with the bounded diagrams of p has the type p (the free lift extends p) |  |
 | done | `infra_78s_es_present` | infra | Prop 7.8 (scheme): the presentation arrow X → X_0 to the larger level κ |  |
-| blocked | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `infra_78s_engine`, `infra_78s_shrink` |
+| blocked | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `infra_78s_engine` |
 | done | `infra_78s_rename_iso` | infra | Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation |  |
 | done | `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p |  |
-| provisional | `infra_78s_sb_chain` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain | `infra_78s_sb_step` |
+| done | `infra_78s_sb_chain` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain |  |
 | done | `infra_78s_sb_regular` | infra | Prop 7.8 (scheme): regularity of θ⁺ — at most θ stages are bounded |  |
 | done | `infra_78s_sb_select` | infra | Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ |  |
-| open | `infra_78s_sb_step` | infra | Prop 7.8 (scheme): one step of the θ⁺-chain — a level-λ pair inside R_i, S_i holding the requested sets, with λ copies in its base of every bounded list from the requested top set |  |
+| done | `infra_78s_sb_step` | infra | Prop 7.8 (scheme): one step of the θ⁺-chain — a level-λ pair inside R_i, S_i holding the requested sets, with λ copies in its base of every bounded list from the requested top set |  |
 | done | `infra_78s_sb_union` | infra | Prop 7.8 (scheme): the union pair A ≤ U of an increasing chain of level-λ pairs inside X_i ≤ Y_i |  |
-| provisional | `infra_78s_sh_build` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A | `infra_78s_sb_chain` |
+| done | `infra_78s_sh_build` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A |  |
 | done | `infra_78s_sh_majority` | infra | Prop 7.8 (scheme): majority characterization of free extension at mixed level (tp(b, c/X_i) = tp(b, c/A)^fr_{X_i}) |  |
-| provisional | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `infra_78s_sh_build` |
+| done | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A |  |
 | done | `infra_78s_st_fodor` | infra | Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor) |  |
 | done | `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix |  |
 | done | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix |  |
