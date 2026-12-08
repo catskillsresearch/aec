@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T04:54:00Z",
+ "updated": "2026-12-08T05:01:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
- "doneCount": 1250,
+ "sorryCount": 53,
+ "doneCount": 1251,
  "counts": {
-  "open": 53,
+  "open": 52,
   "blocked": 2,
   "provisional": 152,
-  "done": 1250,
+  "done": 1251,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 53,
+  "open": 52,
   "blocked": 2,
   "provisional": 115,
-  "done": 1098,
+  "done": 1099,
   "idk": 0
  },
  "legend": {
@@ -44,16 +44,16 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_known_product",
+   "id": "infra_86_arrows",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 9,
+   "T3": 8,
    "T4": 38,
    "T5": 6
   },
@@ -7217,7 +7217,7 @@
    "file": "AEC/Section10/infra_10_7_known_product.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB. A product can be witnessed by successive free realizations in models containing all preceding entries (a known product of p^B over a large pointed B, all witnesses inside one extension).",
+   "detail": "A product can be witnessed by successive free realizations in models containing all preceding entries (a known product of p^B over a large pointed B, all witnesses inside one extension).",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
@@ -39632,7 +39632,7 @@
    "label": "8.6 arrows of C^b preserve its data",
    "section": 8,
    "file": "AEC/Section8/infra_86_arrows.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The arrows of C^b are exactly the componentwise strong embeddings preserving its distinguished data, from permitted_iff and C's Section 8 convention.",
    "path": "main",
@@ -39640,7 +39640,7 @@
    "paperGoal": false,
    "paper": "8.6 arrows of C^b preserve its data",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -39649,7 +39649,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -40102,7 +40101,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_86_arrows",
     "infra_86_scheme"
    ],
    "declKind": "theorem",
@@ -55543,7 +55541,6 @@
   "infra_83_values_general",
   "infra_84_core",
   "infra_85_core",
-  "infra_86_arrows",
   "infra_86_scheme",
   "infra_9_1_above",
   "infra_9_2_above",

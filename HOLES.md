@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T04:54:00Z\
-**`sorry` tokens in `AEC/`:** 54 · 53 open · 2 blocked · 0 idk · 1250 done + 152 provisional · 1457 nodes.
+**Updated:** 2026-12-08T05:01:53Z\
+**`sorry` tokens in `AEC/`:** 53 · 52 open · 2 blocked · 0 idk · 1251 done + 152 provisional · 1457 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_7_known_product` | open | blocked |
+| `infra_86_arrows` | open | done |
 
 ## Open now
 
@@ -69,7 +69,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
-| `infra_86_arrows` | infra | 8.6 arrows of C^b preserve its data | `AEC/Section8/infra_86_arrows.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
 | `infra_9_2_above` | infra | Cor 9.2 above a threshold | `AEC/Section9/infra_9_2_above.lean` |  |
@@ -1420,7 +1419,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) |  |
 | provisional | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `infra_85_core` |
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
-| open | `infra_86_arrows` | infra | 8.6 arrows of C^b preserve its data |  |
+| done | `infra_86_arrows` | infra | 8.6 arrows of C^b preserve its data |  |
 | provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
 | done | `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence |  |
@@ -1431,7 +1430,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
 | provisional | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |
 | provisional | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 | `lemma_8_5` |
-| provisional | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `infra_86_arrows`, `infra_86_scheme` |
+| provisional | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `infra_86_scheme` |
 | open | `infra_86_scheme` | infra | Thm 8.6 doubled scheme |  |
 | provisional | `lemma_8_2` | goal | Lem 8.2 | `infra_82_assemble` |
 | provisional | `lemma_8_3` | goal | Lem 8.3 | `infra_83_assemble` |

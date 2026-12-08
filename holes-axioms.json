@@ -4857,7 +4857,6 @@
   ],
   "infra_86_arrows": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5563,7 +5562,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T04:54:00Z",
+ "generated": "2026-12-08T05:01:52Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
