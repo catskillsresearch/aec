@@ -38,7 +38,18 @@ theorem infra_713s_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           General.ProductIndependentTied L' →
           (∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _)) →
           SameGaloisType L.whole L'.whole (Equiv.sigmaCongr e ei) (Equiv.refl _) := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_713s_witness W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_713s_witness_unique W hW T5 hT5
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro μ ⟨m1, m2⟩ hμ X L _ _ _ hPI hsz L' _ e ei hPI' hone
+  -- order `L'.δ` along `e` (aec.tex 3075: "any actual list with the specified finite products")
+  letI : LinearOrder L'.δ := LinearOrder.lift' e.symm e.symm.injective
+  let eo : L.δ ≃o L'.δ := ⟨e, by intro a b; change e.symm (e a) ≤ e.symm (e b) ↔ a ≤ b; simp⟩
+  haveI : WellFoundedLT L'.δ := ⟨((InvImage.wf e.symm wellFounded_lt).mono (fun a b h => h)).apply⟩
+  have hsz' : #(Σ i, L'.indexAt i) < μ :=
+    (Cardinal.mk_congr (Equiv.sigmaCongr e ei)).symm.trans_lt hsz
+  exact H2 μ m2 hμ X L L' eo ei (fun i => L.finite_each i) hsz
+    (H1 μ m1 hμ X L hPI hsz) (H1 μ m1 hμ X L' hPI' hsz') hone
 
 end
 end AEC
