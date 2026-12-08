@@ -774,7 +774,6 @@
   ],
   "infra_10_7_st_uniq_section": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5630,7 +5629,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T11:51:09Z",
+ "generated": "2026-12-08T11:53:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

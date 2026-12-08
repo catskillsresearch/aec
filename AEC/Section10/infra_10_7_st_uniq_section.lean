@@ -37,7 +37,73 @@ theorem infra_10_7_st_uniq_section (K : AbstractElementaryClass.{u}) [Categorica
       (a' : Language.Embedding K.τ A.carrier S.carrier) (u' : List S.carrier),
       K.Mem S ∧ K.Strong s ∧ K.Strong a' ∧ Model.card S = D.lam0 ∧ (∀ x, s (a' x) = a x) ∧
       u'.map s = u ∧ IsProductOverModel D fa a' u' ∧ ∀ y ∈ Ext, ∃ x, s x = y := by
-  sorry
+  classical
+  have hinf : aleph0 ≤ D.lam0 := hD0.1.le
+  obtain ⟨hreal, hwit⟩ := hu
+  choose M' k b hM' hk hb hM'c hkb hprev hout using hwit
+  let T : Set X.carrier := ((Set.range a ∪ ⋃ i : ULift.{u} (Fin u.length), Set.range (k i.down)) ∪ {y | y ∈ u}) ∪ Ext
+  have hU : #(⋃ i : ULift.{u} (Fin u.length), Set.range (k i.down)) ≤ D.lam0 := by
+    refine (Cardinal.mk_iUnion_le _).trans ?_
+    refine (mul_le_mul' (b := D.lam0) (d := D.lam0) ?_ ?_).trans
+      (Cardinal.mul_eq_self hinf).le
+    · exact Cardinal.mk_le_aleph0.trans hinf
+    · exact ciSup_le' fun i => Cardinal.mk_range_le.trans (hM'c i.down).le
+  have hT : #T ≤ D.lam0 := by
+    refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hinf ?_ hExt)
+    refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hinf ?_ ?_)
+    · refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hinf ?_ hU)
+      exact Cardinal.mk_range_le.trans hAc.le
+    · exact (List.finite_toSet u).lt_aleph0.le.trans hinf
+  have hXc : D.lam0 ≤ Model.card X := by
+    rw [← hAc]; exact Cardinal.mk_le_of_injective a.injective
+  obtain ⟨S, s, hS, hs, hSc, hcov⟩ := exists_strong_hull_exact_card K D.lam0 hls0 hinf X hX hXc
+    T hT
+  have ca : ∀ x, ∃ y, s y = a x := fun x => hcov _ (Or.inl (Or.inl (Or.inl ⟨x, rfl⟩)))
+  have ck : ∀ i x, ∃ y, s y = k i x := fun i x =>
+    hcov _ (Or.inl (Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨⟨i⟩, x, rfl⟩))))
+  have cu : ∀ y ∈ u, ∃ x, s x = y := fun y hy => hcov _ (Or.inl (Or.inr hy))
+  let a' := factorEmbedding a s ca
+  have ha' : K.Strong a' := strongFactorEmbedding a s ha hs ca
+  have has : ∀ x, s (a' x) = a x := fun x => congrArg (fun e => e x) (factorEmbedding_comp a s ca)
+  let k' : ∀ i, Language.Embedding K.τ (M' i).carrier S.carrier := fun i =>
+    factorEmbedding (k i) s (ck i)
+  have hk' : ∀ i, K.Strong (k' i) := fun i => strongFactorEmbedding (k i) s (hk i) hs (ck i)
+  have hks : ∀ i x, s (k' i x) = k i x := fun i x =>
+    congrArg (fun e => e x) (factorEmbedding_comp (k i) s (ck i))
+  let u' : List S.carrier := u.attach.map fun y => Classical.choose (cu y.1 y.2)
+  have hu'm : u'.map s = u := by
+    simp only [u', List.map_map]
+    conv_rhs => rw [← List.attach_map_subtype_val u]
+    exact List.map_congr_left fun y _ => Classical.choose_spec (cu y.1 y.2)
+  have hlen : u'.length = u.length := by simp [u']
+  have hget : ∀ (j : ℕ) (h1 : j < u'.length) (h2 : j < u.length), s u'[j] = u[j] := by
+    intro j h1 h2
+    have := List.getElem_of_eq hu'm (by simpa using h1)
+    simpa using this
+  refine ⟨S, s, a', u', hS, hs, ha', hSc, has, hu'm, ⟨?_, ?_⟩, fun y hy => hcov _ (Or.inr hy)⟩
+  · intro x hx
+    have hfa' : K.Strong (a'.comp fa) := K.strong_trans _ _ hfa ha'
+    refine (D.realizes_strong hD (a'.comp fa) s hS hX hfa' hs x).mp ?_
+    have h1 : s.comp (a'.comp fa) = a.comp fa := by ext m; simp [has]
+    rw [h1]
+    exact hreal (s x) (by rw [← hu'm]; exact List.mem_map_of_mem hx)
+  · intro i
+    let i' : Fin u.length := Fin.cast hlen i
+    refine ⟨M' i', k' i', b i', hM' i', hk' i', hb i', hM'c i', ?_, ?_, ?_⟩
+    · intro x; apply s.injective; rw [hks, has, hkb]
+    · intro j hj
+      obtain ⟨y, hy⟩ := hprev i' (Fin.cast hlen j) (Fin.lt_def.mpr (Fin.lt_def.mp hj))
+      refine ⟨y, s.injective ?_⟩
+      rw [hks, hy]
+      simp only [List.get_eq_getElem, Fin.val_cast]
+      exact (hget _ _ _).symm
+    · intro y hy
+      apply hout i' y
+      have := congrArg s hy
+      rw [hks] at this
+      rw [this]
+      simp only [List.get_eq_getElem, Fin.val_cast]
+      exact hget _ _ _
 
 end
 end AEC

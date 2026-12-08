@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T11:51:09Z",
+ "updated": "2026-12-08T11:53:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1255,
+ "sorryCount": 57,
+ "doneCount": 1256,
  "counts": {
-  "open": 57,
+  "open": 56,
   "blocked": 5,
   "provisional": 152,
-  "done": 1255,
+  "done": 1256,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 56,
   "blocked": 5,
   "provisional": 115,
-  "done": 1103,
+  "done": 1104,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_st_uniq_fresh",
+   "id": "infra_10_7_st_uniq_section",
    "from": "open",
    "to": "done"
   }
@@ -53,7 +53,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 8,
+   "T3": 7,
    "T4": 42,
    "T5": 7
   },
@@ -7705,8 +7705,7 @@
     "infra_10_7_st_uniq_section"
    ],
    "blockers": [
-    "infra_10_7_st_uniq_amalg",
-    "infra_10_7_st_uniq_section"
+    "infra_10_7_st_uniq_amalg"
    ],
    "difficulty": {
     "features": {
@@ -7805,7 +7804,7 @@
    "label": "10.7 converse: a product is a product in a λ₀-section",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_uniq_section.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4054 'These definitions do not depend on the section. Two sections lie in a third section of size λ₀'.",
    "path": "main",
@@ -7818,10 +7817,9 @@
    "paperGoal": false,
    "paper": "10.7 converse: a product is a product in a λ₀-section",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -56052,7 +56050,6 @@
   "infra_10_5_omit_union",
   "infra_10_6_scheme",
   "infra_10_7_st_uniq_amalg",
-  "infra_10_7_st_uniq_section",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",
