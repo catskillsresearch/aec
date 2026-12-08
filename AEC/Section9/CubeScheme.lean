@@ -34,6 +34,9 @@ structure CubeScheme (K : AbstractElementaryClass.{u}) (n : ℕ) where
     (W.asSystem hμ X).edge (i := ⟨s⟩) (j := ⟨r⟩) (hst.trans htr) =
       ((W.asSystem hμ X).edge (i := ⟨t⟩) (j := ⟨r⟩) htr).comp
         ((W.asSystem hμ X).edge (i := ⟨s⟩) (j := ⟨t⟩) hst)
+  /-- The scheme's *specified distinguished data*: the marks of `C_n` (aec.tex 3624). A `0`-cube
+  has none; the increment `C_{n+1} = (C_n)^b` carries its axis marks (`Increment`). -/
+  markData : DistinguishedData W
 
 /-- The face family (projections and their inclusions) of an object of a cube scheme. -/
 def CubeScheme.faces {K : AbstractElementaryClass.{u}} {n : ℕ} (C : CubeScheme K n)
@@ -55,9 +58,13 @@ structure CubeScheme.IsMarked {K : AbstractElementaryClass.{u}} {n : ℕ}
   package : IsWorkingPackage C.W
   nonempty : ∀ μ (hμ : μ ∈ C.W.eligible), Nonempty (C.W.Object μ hμ)
   working : ∀ μ ∈ C.W.eligible, IsWorkingLevel μ
-  /-- Section 9 preamble: "We work with schemes whose arrows are componentwise strong system
-  embeddings, preserving the specified distinguished data." For `C_n` the data are its marks. -/
-  arrows : ∃ D : DistinguishedData C.W, Section8Arrows C.W D
+  /-- Section 9 preamble (aec.tex 3624): "We work with schemes whose arrows are componentwise
+  strong system embeddings, preserving the specified distinguished data." The data are the
+  scheme's *specified* marks `C.markData`, not merely "some data that happens to work": in the
+  iterated increment `C_{n+1} = (C_n)^b` these are the axis marks `(axis A).mark` of `Increment`
+  (`IteratedIncrement.lean`), whose preservation is exactly the arrow law `Increment.arrows`. A
+  `0`-cube has `DistinguishedData.none`. -/
+  arrows : Section8Arrows C.W C.markData
 
 /-- A boundary occurrence of a cube-scheme object: an element of a proper projection, read as
 an occurrence of the system. -/
