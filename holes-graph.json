@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T04:43:14Z",
+ "updated": "2026-12-08T04:45:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
+ "sorryCount": 55,
  "doneCount": 1250,
  "counts": {
-  "open": 53,
+  "open": 54,
   "blocked": 1,
   "provisional": 152,
   "done": 1250,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 53,
+  "open": 54,
   "blocked": 1,
   "provisional": 115,
   "done": 1098,
@@ -47,7 +47,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 8,
+   "T3": 9,
    "T4": 39,
    "T5": 6
   },
@@ -39618,6 +39618,46 @@
    "column": 10
   },
   {
+   "id": "infra_86_arrows",
+   "label": "8.6 arrows of C^b preserve its data",
+   "section": 8,
+   "file": "AEC/Section8/infra_86_arrows.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The arrows of C^b are exactly the componentwise strong embeddings preserving its distinguished data, from permitted_iff and C's Section 8 convention.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.6 arrows of C^b preserve its data",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "The arrows of C^b are exactly the componentwise strong embeddings preserving its distinguished data, from permitted_iff and C's Section 8 convention.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   },
+   "column": 1
+  },
+  {
    "id": "infra_86_assemble",
    "label": "theorem_8_6 assemble English steps",
    "section": 8,
@@ -40052,6 +40092,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
+    "infra_86_arrows",
     "infra_86_scheme"
    ],
    "declKind": "theorem",
@@ -40068,6 +40109,7 @@
     }
    },
    "deps": [
+    "infra_86_arrows",
     "infra_86_correspond",
     "infra_86_scheme"
    ],
@@ -55301,6 +55343,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_86_arrows",
+   "to": "infra_86_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -55483,6 +55530,7 @@
   "infra_83_values_general",
   "infra_84_core",
   "infra_85_core",
+  "infra_86_arrows",
   "infra_86_scheme",
   "infra_9_1_above",
   "infra_9_2_above",

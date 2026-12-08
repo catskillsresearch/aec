@@ -28,7 +28,6 @@ theorem infra_86_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ W' : MarkedPairScheme W P,
       IsWorkingPackage W'.scheme ∧ EligibleSubclass R W'.scheme.eligible ∧
-      Section8Arrows W'.scheme (W'.data DD) ∧
       ∀ μ (hμ : μ ∈ W'.scheme.eligible), Nonempty (W'.scheme.Object μ hμ) := by
   sorry
 

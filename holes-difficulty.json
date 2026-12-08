@@ -7558,5 +7558,17 @@
   "score": 85,
   "tier": "T5",
   "tierName": "major theorem"
+ },
+ "infra_86_arrows": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "The arrows of C^b are exactly the componentwise strong embeddings preserving its distinguished data, from permitted_iff and C's Section 8 convention.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

@@ -4855,6 +4855,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_86_arrows": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_86_assemble": [
    "propext",
    "sorryAx",
@@ -5557,7 +5563,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T04:43:14Z",
+ "generated": "2026-12-08T04:45:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6505,6 +6511,7 @@
   "infra_85_mark_continuity_general": "theorem",
   "infra_85_remaining": "theorem",
   "infra_85_small_pair_system_general": "theorem",
+  "infra_86_arrows": "theorem",
   "infra_86_assemble": "theorem",
   "infra_86_componentwise_coherence": "theorem",
   "infra_86_correspond": "theorem",

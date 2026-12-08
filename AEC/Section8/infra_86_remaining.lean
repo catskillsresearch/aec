@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.infra_86_correspond
+public import AEC.Section8.infra_86_arrows
 
 /-!
 # Hole tip `infra_86_remaining`
@@ -27,7 +28,8 @@ theorem infra_86_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     Theorem86Conclusion W DD P R := by
-  obtain ⟨W', hpack, hsub, harr', hne'⟩ := infra_86_scheme W hW harr hne P R hR
+  obtain ⟨W', hpack, hsub, hne'⟩ := infra_86_scheme W hW harr hne P R hR
+  have harr' : Section8Arrows W'.scheme (W'.data DD) := infra_86_arrows W P harr W'
   obtain ⟨hobj, hpair, harr2⟩ := infra_86_correspond W P W'
   exact ⟨W', hpack, hsub, harr', hne', hobj, hpair, harr2⟩
 
