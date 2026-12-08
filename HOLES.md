@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:40:49Z\
-**`sorry` tokens in `AEC/`:** 71 · 70 open · 24 blocked · 0 idk · 1306 done + 136 provisional · 1536 nodes.
+**Updated:** 2026-12-08T13:43:10Z\
+**`sorry` tokens in `AEC/`:** 73 · 71 open · 25 blocked · 0 idk · 1306 done + 136 provisional · 1538 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_713s_lift` | open | blocked |
 
 ## Open now
 
@@ -57,7 +59,8 @@ _None._
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `AEC/Section7/infra_713s_cont_finite.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
-| `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `AEC/Section7/infra_713s_lift.lean` |  |
+| `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections | `AEC/Section7/infra_713s_lift_det.lean` |  |
+| `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products | `AEC/Section7/infra_713s_lift_proj.lean` |  |
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
@@ -606,7 +609,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union |  |
 | open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
 | blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_finite`, `infra_713s_cont_whole` |
-| open | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme |  |
+| blocked | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `infra_713s_lift_det`, `infra_713s_lift_proj` |
+| open | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections |  |
+| open | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products |  |
 | blocked | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `infra_713s_witness`, `infra_713s_witness_unique` |
 | open | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist |  |
 | open | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |

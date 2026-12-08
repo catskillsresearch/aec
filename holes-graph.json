@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T13:40:49Z",
+ "updated": "2026-12-08T13:43:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
+ "sorryCount": 73,
  "doneCount": 1306,
  "counts": {
-  "open": 70,
-  "blocked": 24,
+  "open": 71,
+  "blocked": 25,
   "provisional": 136,
   "done": 1306,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 69,
-  "blocked": 19,
+  "open": 70,
+  "blocked": 20,
   "provisional": 100,
   "done": 1153,
   "idk": 0
@@ -42,20 +42,26 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_713s_lift",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 6,
-   "T4": 36,
+   "T4": 35,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 9,
+   "T4": 10,
    "T5": 2
   },
   "idk": {
@@ -20582,9 +20588,9 @@
    "label": "Theorem 7.13 (1b), arbitrary scheme",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3075: 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12 … Applying witnessed uniqueness at the receiving base proves the first assertion.' General-scheme version of infra_713_lift.",
+   "detail": "TRANSITIVE-BLOCKED on infra_713s_lift_det, infra_713s_lift_proj. aec.tex 3075: 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12 … Applying witnessed uniqueness at the receiving base proves the first assertion.' General-scheme version of infra_713_lift.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20593,9 +20599,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_713s_lift_det",
+    "infra_713s_lift_proj"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_713s_lift_det",
+    "infra_713s_lift_proj"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -20616,6 +20628,62 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_713s_lift_det",
+   "label": "Thm 7.13 (scheme): the lift is determined by its finite projections",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_lift_det.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3075 'Applying witnessed uniqueness at the receiving base proves the first assertion'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 7.13 (scheme): the lift is determined by its finite projections",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6
+  },
+  {
+   "id": "infra_713s_lift_proj",
+   "label": "Thm 7.13 (scheme): finite projections of the lift are products",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_lift_proj.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3075 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 7.13 (scheme): finite projections of the lift are products",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6
   },
   {
    "id": "infra_713s_unique",
@@ -58541,6 +58609,16 @@
   {
    "from": "infra_713s_witness_unique",
    "to": "infra_713s_unique",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_lift_proj",
+   "to": "infra_713s_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_lift_det",
+   "to": "infra_713s_lift",
    "kind": "hard"
   },
   {

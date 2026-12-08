@@ -2678,3 +2678,5 @@ over an object at a smaller eligible level is computed in a section of that leve
 - `infra_713s_unique` (aec.tex 3075) pre-decomposed: `infra_713s_witness` and
   `infra_713s_witness_unique` (Lemma 7.12 for any scheme). The second list is ordered along the
   given bijection, as in "any actual list with the specified finite products".
+- `infra_713s_lift` (aec.tex 3075) pre-decomposed: `infra_713s_lift_proj` (Prop 6.12 finite
+  projections) and `infra_713s_lift_det` (witnessed uniqueness at the receiving base).
