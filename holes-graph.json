@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T15:54:35Z",
+ "updated": "2026-12-08T15:55:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
+ "sorryCount": 74,
  "doneCount": 1370,
  "counts": {
   "open": 59,
@@ -42,18 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_12_fb_dominated",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "general_proposition_7_5_scheme_product_free",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -3877,7 +3866,7 @@
    "file": "AEC/Section7/general_proposition_7_5_scheme_product_free.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_75s_pf_product, infra_75s_pf_project, infra_75s_pf_tests. aec.tex 2888 'In an actual coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free from X.' Any working scheme; assembled from infra_75s_pf_tests/product/project (2904). Interpretation.",
+   "detail": "aec.tex 2888 'In an actual coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free from X.' Any working scheme; assembled from infra_75s_pf_tests/product/project (2904). Interpretation.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -11332,7 +11321,7 @@
    "file": "AEC/Section11/infra_11_12_fb_dominated.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_product_free. aec.tex 4534 'Domination of U over X + d now makes tp(a_n/U) free from X': product over X + AllDominated over X + d gives General.IsTiedFree of the realized type of a_n over U.",
+   "detail": "aec.tex 4534 'Domination of U over X + d now makes tp(a_n/U) free from X': product over X + AllDominated over X + d gives General.IsTiedFree of the realized type of a_n over U.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
