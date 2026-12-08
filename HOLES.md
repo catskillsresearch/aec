@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:00:02Z\
-**`sorry` tokens in `AEC/`:** 76 · 58 open · 55 blocked · 0 idk · 1371 done + 127 provisional · 1611 nodes.
+**Updated:** 2026-12-08T16:00:40Z\
+**`sorry` tokens in `AEC/`:** 75 · 57 open · 54 blocked · 0 idk · 1373 done + 127 provisional · 1611 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_10_tb_common` | open | done |
+| `infra_11_5_restrict_admissible` | open | done |
+| `infra_11_5_restrict_systems` | blocked | open |
 
 ## Open now
 
@@ -28,7 +32,6 @@ _None._
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` |  |
-| `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates | `AEC/Section11/infra_11_10_tb_common.lean` |  |
 | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U | `AEC/Section11/infra_11_10_tb_leaf_iso.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
@@ -43,7 +46,7 @@ _None._
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
-| `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible | `AEC/Section11/infra_11_5_restrict_admissible.lean` |  |
+| `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows | `AEC/Section11/infra_11_5_restrict_systems.lean` |  |
 | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `AEC/Section11/infra_11_5_union.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
@@ -526,6 +529,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -834,19 +850,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1767,11 +1770,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
 | open | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves |  |
-| open | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
+| done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
 | open | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U |  |
 | blocked | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels | `proposition_11_6` |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |
-| blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build`, `infra_11_10_tb_common`, `infra_11_10_tb_leaf_iso` |
+| blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build`, `infra_11_10_tb_leaf_iso` |
 | blocked | `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `infra_11_10_zero_card`, `infra_11_10_zero_ktype` |
 | blocked | `infra_11_10_zero_card` | infra | Claim 11.10 zero axes: vertex size is the level | `corollary_10_10` |
 | blocked | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `corollary_10_10`, `infra_10_7_same_type`, `infra_11_10_zero_card`, `proposition_10_7` |
@@ -1838,9 +1841,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
 | open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
 | done | `infra_11_5_maps` | infra | Lemma 11.5: last axis on maps |  |
-| blocked | `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes | `infra_11_5_restrict_admissible`, `infra_11_5_restrict_systems` |
-| open | `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible |  |
-| blocked | `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows | `infra_11_5_restrict_admissible` |
+| blocked | `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes | `infra_11_5_restrict_systems` |
+| done | `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible |  |
+| open | `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows |  |
 | done | `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow |  |
 | open | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound |  |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `infra_11_6_remaining` |

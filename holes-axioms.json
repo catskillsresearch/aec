@@ -1025,7 +1025,6 @@
   ],
   "infra_11_10_tb_common": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1352,7 +1351,6 @@
   ],
   "infra_11_5_restrict_admissible": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6366,7 +6364,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:58:55Z",
+ "generated": "2026-12-08T16:00:40Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

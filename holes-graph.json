@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:00:02Z",
+ "updated": "2026-12-08T16:00:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 76,
- "doneCount": 1371,
+ "sorryCount": 75,
+ "doneCount": 1373,
  "counts": {
-  "open": 58,
-  "blocked": 55,
+  "open": 57,
+  "blocked": 54,
   "provisional": 127,
-  "done": 1371,
+  "done": 1373,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
-  "blocked": 47,
+  "open": 57,
+  "blocked": 46,
   "provisional": 93,
-  "done": 1215,
+  "done": 1217,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,23 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_10_tb_common",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_5_restrict_admissible",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_5_restrict_systems",
+   "from": "blocked",
+   "to": "open"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -10152,7 +10168,7 @@
    "label": "Claim 11.10: common system U with reserved coordinates",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_common.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4498: a root-rich extension U of X ('present any system and make a rich extension, transporting it over X using categoricity') with a jointly fresh list of reserved coordinates c_η, at most χ of them.",
    "path": "main",
@@ -10169,7 +10185,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10297,7 +10312,6 @@
    "holes": [],
    "blockers": [
     "infra_11_10_tb_build",
-    "infra_11_10_tb_common",
     "infra_11_10_tb_leaf_iso"
    ],
    "declKind": "theorem",
@@ -12686,7 +12700,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_5_restrict_admissible",
     "infra_11_5_restrict_systems"
    ],
    "declKind": "theorem",
@@ -12708,7 +12721,7 @@
    "label": "Lemma 11.2: restriction of an admissible family is admissible",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_restrict_admissible.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4344 'Its restriction to any subset of the axes is admissible, with the inherited order'; 4348 'Restriction to a set of axes replaces L and Q, at every retained step, by their restrictions. The restricted Q is upward closed in the restricted L. Steps on discarded axes make no contribution.'",
    "path": "main",
@@ -12725,7 +12738,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12736,7 +12748,7 @@
    "label": "Lemma 11.5: restriction of systems and arrows",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_restrict_systems.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4371 'On restricting to axes B ⊆ A, retain the pieces whose labels are contained in B. They are a basis of P(X_B) and satisfy the required span identities. For a retained vertex all its proper subsets are still retained; its relative independence test is therefore exactly the old test.'",
    "path": "main",
@@ -12747,9 +12759,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_5_restrict_admissible"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_5_restrict_admissible"
