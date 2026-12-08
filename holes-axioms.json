@@ -3255,13 +3255,11 @@
   ],
   "infra_79s_tied_type": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_79s_transport": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6137,7 +6135,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:57:22Z",
+ "generated": "2026-12-08T14:59:44Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

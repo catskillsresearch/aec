@@ -201,7 +201,6 @@ general_proposition_7_5_scheme_embed --> general_theorem_7_9_scheme
 general_proposition_7_8 --> fid_67_general_package
 general_proposition_7_8 --> general_theorem_7_9
 general_proposition_7_8_scheme --> infra_79s_lift_isolate
-general_proposition_7_8_scheme --> infra_79s_tied_type
 general_tail_closed_under --> general_proposition_6_15
 general_tail_pad_closed --> general_64_frozen
 general_tail_pad_closed --> general_lemma_6_5
@@ -1212,6 +1211,7 @@ infra_79s_retraction_pair --> general_theorem_7_9_scheme_exists
 infra_79s_rp_closure --> infra_79s_retraction_pair
 infra_79s_rp_family --> infra_79s_retraction_pair
 infra_79s_tied_congr --> infra_79s_lift
+infra_79s_tied_congr --> infra_79s_tied_type
 infra_79s_tied_type --> infra_79s_transport
 infra_79s_transport --> infra_79s_lift_isolate
 infra_7_10_list_chain --> infra_711_tied_chain
