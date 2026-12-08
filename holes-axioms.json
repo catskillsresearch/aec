@@ -2210,6 +2210,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_67s_amalgam_at_mu": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_67s_realize_back": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_67s_realize_larger": [
    "propext",
    "sorryAx",
@@ -6578,7 +6590,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:26:49Z",
+ "generated": "2026-12-08T18:28:19Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7000,6 +7012,8 @@
   "infra_61s_profile_card": "theorem",
   "infra_61s_profile_embed": "theorem",
   "infra_61s_same_profile_diag": "theorem",
+  "infra_67s_amalgam_at_mu": "theorem",
+  "infra_67s_realize_back": "theorem",
   "infra_67s_realize_larger": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",

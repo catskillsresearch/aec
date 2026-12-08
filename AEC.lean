@@ -348,6 +348,15 @@ public import AEC.Section7.general_proposition_7_5_scheme_product_free
 public import AEC.Section6.general_theorem_6_10_scheme
 public import AEC.Section6.infra_610s_exist
 public import AEC.Section6.infra_610s_unique
+public import AEC.Section6.infra_67s_amalgam_at_mu
+public import AEC.Section6.infra_67s_realize_back
+public import AEC.Section6.infra_67s_realize_larger
+public import AEC.Section6.infra_610s_tied_at
+public import AEC.Section6.infra_610s_ta_place
+public import AEC.Section6.infra_610s_ta_move
+public import AEC.Section6.infra_610s_ta_good
+public import AEC.Section6.infra_610s_ta_chart
+public import AEC.Section6.infra_610s_ta_answer
 public import AEC.Section7.infra_72_marginal_sequence
 public import AEC.Section7.infra_75s_pf_product
 public import AEC.Section7.infra_75s_pf_project

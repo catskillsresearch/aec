@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T18:26:50Z",
+ "updated": "2026-12-08T18:28:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
+ "sorryCount": 63,
  "doneCount": 1424,
  "counts": {
-  "open": 51,
-  "blocked": 54,
+  "open": 52,
+  "blocked": 55,
   "provisional": 122,
   "done": 1424,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 51,
-  "blocked": 48,
+  "open": 52,
+  "blocked": 49,
   "provisional": 89,
   "done": 1265,
   "idk": 0
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_613s_bounded",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_613s_trap",
+   "id": "infra_67s_realize_larger",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -3901,7 +3896,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "general_proposition_7_8",
@@ -3980,7 +3975,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 7
   },
   {
    "id": "general_tail_closed_under",
@@ -4248,7 +4243,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4338,7 +4333,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4388,7 +4383,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7743,7 +7738,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8072,7 +8067,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 7,
+   "column": 8,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8475,7 +8470,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 7,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8559,7 +8554,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 6,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8718,7 +8713,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 6,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -9256,7 +9251,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9427,7 +9422,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10203,7 +10198,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_11_10_tb_common",
@@ -10292,7 +10287,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_11_10_tree",
@@ -10336,7 +10331,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10370,7 +10365,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_11_10_zero",
@@ -10418,7 +10413,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10450,7 +10445,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10492,7 +10487,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10822,7 +10817,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_11_free_lift",
@@ -10862,7 +10857,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -11047,7 +11042,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 11,
+   "column": 12,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11480,7 +11475,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_11_12_chosen",
@@ -11527,7 +11522,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_12_closure",
@@ -11623,7 +11618,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_12_cu_reflect",
@@ -11651,7 +11646,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_12_cu_span",
@@ -11679,7 +11674,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -11738,7 +11733,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_11_12_fb_product",
@@ -11772,7 +11767,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_11_12_fh_image",
@@ -11800,7 +11795,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_11_12_fh_scheme",
@@ -11830,7 +11825,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_11_12_finite",
@@ -11924,7 +11919,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12009,7 +12004,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12307,7 +12302,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_13_dom_onto",
@@ -12340,7 +12335,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -12417,7 +12412,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_11_13_embed",
@@ -12464,7 +12459,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -12960,7 +12955,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_11_5_glue_pointed",
@@ -12990,7 +12985,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_5_glue_system",
@@ -13300,7 +13295,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 8,
+   "column": 9,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13383,7 +13378,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 9,
+   "column": 10,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13414,7 +13409,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 9,
+   "column": 10,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13446,7 +13441,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 9,
+   "column": 10,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13501,7 +13496,7 @@
     "theorem_2_6"
    ],
    "idk": false,
-   "column": 9,
+   "column": 10,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13726,7 +13721,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14149,7 +14144,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_11_9_setup",
@@ -14509,7 +14504,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_12_3_above",
@@ -16317,7 +16312,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_14_4_assemble",
@@ -16668,7 +16663,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_14_4_zero_system",
@@ -16942,7 +16937,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_14_5_remaining",
@@ -19698,7 +19693,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_613s_local",
@@ -19731,7 +19726,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_613s_trans",
@@ -20276,16 +20271,16 @@
    "column": 6
   },
   {
-   "id": "infra_67s_realize_larger",
-   "label": "Cor 6.7 (scheme): realization into a larger level",
+   "id": "infra_67s_amalgam_at_mu",
+   "label": "Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A",
    "status": "open",
-   "file": "AEC/Section6/infra_67s_realize_larger.lean",
+   "file": "AEC/Section6/infra_67s_amalgam_at_mu.lean",
    "section": 6,
    "path": "off",
-   "detail": "aec.tex 2664 'Let ν < µ be sufficiently closed eligible levels. If A → B are ν-objects and A → N is an arrow into a µ-object, then there is an arrow B → N extending the given arrow on A.' First assertion, arbitrary working scheme; replaces the deleted infra_79s_mixed_amalgam (2802, 457). Interpretation.",
+   "detail": "eventual.pdf p.43 'Use the countable exhaustion in the preceding proof, with all source lists and testing thresholds below ν. Perform the compact placement in a chart of N. ... For component strongness, first place the source object at level µ by a presentation arrow.'",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Cor 6.7 (scheme): realization into a larger level",
+   "paper": "Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A",
    "sectionTitle": "Section 6",
    "verified": false,
    "sorryCount": 1,
@@ -20300,6 +20295,64 @@
    ],
    "declKind": "theorem",
    "column": 1
+  },
+  {
+   "id": "infra_67s_realize_back",
+   "label": "Cor 6.7 (scheme): saturation at µ returns the amalgam to N",
+   "status": "open",
+   "file": "AEC/Section6/infra_67s_realize_back.lean",
+   "section": 6,
+   "path": "off",
+   "detail": "eventual.pdf p.43 'The placed tuple, all of A, and the previously assigned list together have cardinality at most ν, which is bounded at µ. Saturation at µ therefore realizes their whole joint diagram back in the actual N, fixing the existing parameters.'",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Cor 6.7 (scheme): saturation at µ returns the amalgam to N",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_67s_realize_larger",
+   "label": "Cor 6.7 (scheme): realization into a larger level",
+   "status": "blocked",
+   "file": "AEC/Section6/infra_67s_realize_larger.lean",
+   "section": 6,
+   "path": "off",
+   "detail": "TRANSITIVE-BLOCKED on infra_67s_amalgam_at_mu, infra_67s_realize_back. aec.tex 2664 'Let ν < µ be sufficiently closed eligible levels. If A → B are ν-objects and A → N is an arrow into a µ-object, then there is an arrow B → N extending the given arrow on A.' First assertion, arbitrary working scheme; replaces the deleted infra_79s_mixed_amalgam (2802, 457). Interpretation.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Cor 6.7 (scheme): realization into a larger level",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_67s_amalgam_at_mu",
+    "infra_67s_realize_back"
+   ],
+   "blockers": [
+    "infra_67s_amalgam_at_mu",
+    "infra_67s_realize_back"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 2
   },
   {
    "id": "infra_69_anchor_bound",
@@ -23030,7 +23083,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_713s_cont_whole",
@@ -23058,7 +23111,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_713s_continuity",
@@ -23092,7 +23145,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23138,7 +23191,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23178,7 +23231,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_713s_lift_proj",
@@ -23206,7 +23259,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_713s_unique",
@@ -23240,7 +23293,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23280,7 +23333,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_713s_witness_unique",
@@ -23308,7 +23361,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_72_ext_align_mixed",
@@ -23719,7 +23772,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_73_alt2_tied_marginal",
@@ -23819,7 +23872,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_74_alldom_reindex",
@@ -25233,7 +25286,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_75s_pf_project",
@@ -25261,7 +25314,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_75s_pf_tests",
@@ -28180,7 +28233,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_78s_pair",
@@ -28218,7 +28271,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 6
   },
   {
    "id": "infra_78s_rename_iso",
@@ -28302,7 +28355,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_78s_stage",
@@ -28330,7 +28383,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_79_assemble",
@@ -29020,7 +29073,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -29146,7 +29199,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_79s_identify",
@@ -29182,7 +29235,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -29230,7 +29283,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_79s_lift_base",
@@ -29289,7 +29342,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 6
   },
   {
    "id": "infra_79s_lift_free",
@@ -29322,7 +29375,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_79s_lift_isolate",
@@ -29357,7 +29410,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -29399,7 +29452,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_79s_m76_fragment",
@@ -29431,7 +29484,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_79s_m76_free_lift",
@@ -29463,7 +29516,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_79s_m76_marginal",
@@ -29493,7 +29546,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_79s_m76_restrict",
@@ -29561,7 +29614,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -30248,7 +30301,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -30436,7 +30489,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_82_mark_positional_mixed",
@@ -30538,7 +30591,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 10
   },
   {
    "id": "infra_82_mark_reflect_single",
@@ -31001,7 +31054,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -31175,7 +31228,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -31606,7 +31659,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -32047,7 +32100,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -36040,7 +36093,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -42879,7 +42932,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_83_values_realize_down",
@@ -43388,7 +43441,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -45159,7 +45212,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -46013,7 +46066,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_9_1_above",
@@ -46053,7 +46106,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_9_1_assemble",
@@ -46363,7 +46416,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_9_2_assemble",
@@ -46929,7 +46982,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 11,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -62998,6 +63051,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_67s_amalgam_at_mu",
+   "to": "infra_67s_realize_larger",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_67s_realize_back",
+   "to": "infra_67s_realize_larger",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -63137,11 +63200,12 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_67s_realize_larger",
+  "infra_67s_amalgam_at_mu",
+  "infra_67s_realize_back",
   "infra_713_prime_hull",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 16
+ "columnCount": 17
 }
