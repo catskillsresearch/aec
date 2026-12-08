@@ -29,17 +29,15 @@ sufficiently closed, `LS(K) ≤ λ₀`), as the base change of 10.7 requires. -/
 theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
-      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+    ∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
+      ∀ μ ∈ T, GLCategoricalAt D n L μ →
         n = 0 → FreshUniqueness K D (n := n) (L := L) μ := by
   obtain ⟨T, hT, hTlam, hk⟩ := infra_11_10_zero_ktype K D hD hD0 hls0 hL
   -- aec.tex 4316 "All model sizes exceed the threshold of Corollary 10.10"
   obtain ⟨lam, hlam0, hsize⟩ := infra_11_10_zero_card K D hD hls0
-  refine ⟨{μ | μ ∈ T ∧ lam < μ}, fun κ => ?_, fun μ hμ' hSL hcat hn => ?_⟩
-  · obtain ⟨μ, hκμ, hμT, hSL⟩ := hT (max κ (Order.succ lam))
-    exact ⟨μ, (le_max_left _ _).trans hκμ,
-      ⟨hμT, lt_of_lt_of_le (Order.lt_succ lam) ((le_max_right _ _).trans hκμ)⟩, hSL⟩
-  obtain ⟨hμ, hlamμ⟩ := hμ'
+  refine ⟨eligibleTail T (Order.succ lam), hT.tail _, fun μ hμ' hcat hn => ?_⟩
+  obtain ⟨hμ, hlamμ'⟩ := hμ'
+  have hlamμ : lam < μ := Order.succ_le_iff.mp hlamμ'
   intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
   obtain ⟨N, h0, h1, hN, hh0, hh1, hcomm, hb⟩ :=
     hk μ hμ hn X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1

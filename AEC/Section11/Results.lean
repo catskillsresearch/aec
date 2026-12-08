@@ -308,8 +308,8 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
 theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
-      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+    ∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
+      ∀ μ ∈ T, GLCategoricalAt D n L μ →
         FreshUniqueness K D (n := n) (L := L) μ := by
   have := infra_11_10_setup
   have := infra_11_10_main_construction
@@ -323,14 +323,16 @@ list of active labels, all jointly fresh tuples with those labels have the same 
 **Statement (restated, honest form, open):** all systems and arrows are pointed for the minimal
 type `D` (fixed pregeometry), standing hypotheses added, and the common type is witnessed in a
 pointed system (`SamePointedGeometricType`). The former statement for arbitrary systems was false
-(`AEC.Audit.claim_11_10_arbitrary_false`: unconstrained `indep`). In the paper this claim sits in
+(`AEC.Audit.claim_11_10_arbitrary_false`: unconstrained `indep`). The levels form an eligible
+subclass of the strong limits (Convention 5.3; aec.tex 4466 "at all sufficiently closed uniform levels
+µ"; interpretation, not a repair, Dec 8). In the paper this claim sits in
 the proof of Theorem 11.9 after Proposition 11.7, so `G_L` categoricity at the level is assumed.
 The level is a strong limit, so a cardinal `χ < μ` with `χ ^ (|f| + ℵ₀) = χ` and `2^χ < μ` exists. -/
 theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
-      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+    ∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
+      ∀ μ ∈ T, GLCategoricalAt D n L μ →
         FreshUniqueness K D (n := n) (L := L) μ :=
   infra_11_10_assemble K D hD hD0 hls0 hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})

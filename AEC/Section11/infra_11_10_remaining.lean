@@ -35,16 +35,15 @@ strong limit, which is the closure the tree uses: below `μ` there is `χ` with
 theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
-      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+    ∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
+      ∀ μ ∈ T, GLCategoricalAt D n L μ →
         FreshUniqueness K D (n := n) (L := L) μ := by
   obtain ⟨T0, hT0, hZero⟩ := infra_11_10_zero K D hD hD0 hls0 hL
-  refine ⟨{μ | μ ∈ T0 ∧ Order.succ ℵ₀ ≤ μ}, fun κ => ?_, ?_⟩
-  · obtain ⟨μ, hκμ, hμT, hSL⟩ := hT0 (max κ (Order.succ ℵ₀))
-    exact ⟨μ, (le_max_left _ _).trans hκμ, ⟨hμT, (le_max_right _ _).trans hκμ⟩, hSL⟩
-  rintro μ ⟨hμT, hμ0⟩ hSL hcat
+  refine ⟨eligibleTail T0 (Order.succ ℵ₀), hT0.tail _, ?_⟩
+  rintro μ ⟨hμT, hμ0⟩ hcat
+  have hSL : μ.IsStrongLimit := hT0.1 hμT
   by_cases hn : n = 0
-  · exact hZero μ hμT hSL hcat hn
+  · exact hZero μ hμT hcat hn
   · intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
     by_cases hsame : SamePointedGeometricType D μ P0 P1 f0 f1 labs b0 b1
     · exact hsame

@@ -2835,3 +2835,15 @@ Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rule
   level, the limit-point condition, lower bounds) passes to the supremum; the supremum of an ω-sequence
   has countable cofinality (`cof_iSup_nat_of_strictMono`). Needed so that Claim 11.10's level class is an
   eligible subclass (4466 "at all sufficiently closed uniform levels µ").
+
+### Claim 11.10's levels are an eligible subclass of the strong limits (Dec 8) — interpretation, NOT a repair
+- Paper: aec.tex 4466 (Theorem 11.9) "at all sufficiently closed uniform levels µ"; 4482 "Refine the levels
+  using Proposition 11.7"; 2130 (Convention 5.3) eligible subclasses are unbounded and "closed under suprema
+  of strictly increasing countable sequences"; the proof of 11.10 uses strong limits (tree of extensions,
+  4494).
+- `claim_11_10`, `infra_11_10_assemble`, `infra_11_10_remaining`, `infra_11_10_zero`, `infra_11_10_zero_ktype`
+  now output `EligibleSubclass {μ | μ.IsStrongLimit} T` instead of "unboundedly many strong limits in T";
+  the redundant hypothesis `μ.IsStrongLimit →` is dropped (it follows from `T ⊆ S`). Built from Prop 10.7's
+  class (now countably sup-closed, previous entry) by the threshold refinement (`EligibleSubclass.tail`),
+  with new helpers `infra_11_10_strongLimit_sup` and `infra_11_10_level_eligible` in
+  `infra_11_10_zero_ktype.lean`. No other consumer of `claim_11_10`.
