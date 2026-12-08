@@ -309,7 +309,116 @@ theorem infra_713s_wu_succ_R (Hs : infra_713s_wuSuccHyp W μ hμ) (hap : General
     (β k : WithTop L.δ) (hβ : β ⋖ k) (s : infra_713s_wuState W μ hμ)
     (hs : infra_713s_wuOK C C' e ei β s) :
     ∃ R, infra_713s_wuSuccSpec C C' e ei β k s R := by
-  sorry
+  classical
+  have hβt : β ≠ ⊤ := fun h => by
+    subst h
+    exact not_top_lt hβ.lt
+  obtain ⟨j, rfl⟩ := WithTop.ne_top_iff_exists.1 hβt
+  obtain ⟨hG, hG', hA, hmk⟩ := hs
+  let g := hG.arr
+  let g' := hG'.arr
+  have hcomm : SystemArrow.comp (C.into (j : WithTop L.δ)) g =
+      SystemArrow.comp (C'.into ((e j : L'.δ) : WithTop L'.δ)) g' :=
+    infra_713s_wu_arrow_eq fun o => infra_713s_wu_occ_inj (by
+      have := hA o
+      rw [hG.arr_apply, hG'.arr_apply] at this
+      exact this)
+  have hidx : #(L.indexAt j) < μ := lt_of_le_of_lt (Cardinal.mk_le_of_injective
+    (f := fun a => (⟨j, a⟩ : Σ i, L.indexAt i)) (fun a b h => eq_of_heq (Sigma.mk.inj_iff.mp h).2))
+    hsz
+  let q := asTuple (C.step (le_top : (j : WithTop L.δ) ≤ ⊤)) (C.step_arrow _)
+    (C.mark j ⊤ (WithTop.coe_lt_top j))
+  let q' := asTuple (C'.step (le_top : ((e j : L'.δ) : WithTop L'.δ) ≤ ⊤)) (C'.step_arrow _)
+    (C'.mark (e j) ⊤ (WithTop.coe_lt_top (e j)))
+  let qr := q.restrict (C.into (j : WithTop L.δ)) (C.into_arrow _)
+  let q'r := q'.restrict (C'.into ((e j : L'.δ) : WithTop L'.δ)) (C'.into_arrow _)
+  -- the chains' ambients identify the marks with the list entries
+  have M1 : SameGaloisType (L.one j) qr (Equiv.refl _) (Equiv.refl _) := by
+    refine ⟨μ, hμ, C.top, C.listToTop, C.toTop, C.listToTop_arrow, C.toTop_arrow, fun v => ?_,
+      fun a => (C.mark_spec j a).symm⟩
+    show (C.listToTop.onVertex v).comp (L.incl.onVertex v) =
+      (C.toTop.onVertex v).comp (((C.step _).onVertex v).comp ((C.into _).onVertex v))
+    rw [C.into_step]
+    exact (C.comm_A v).symm
+  have M2 : SameGaloisType q'r (L'.one (e j)) (Equiv.refl _) (Equiv.refl _) := by
+    refine ⟨μ, hμ, C'.top, C'.toTop, C'.listToTop, C'.toTop_arrow, C'.listToTop_arrow,
+      fun v => ?_, fun a => C'.mark_spec (e j) a⟩
+    show (C'.toTop.onVertex v).comp (((C'.step _).onVertex v).comp ((C'.into _).onVertex v)) =
+      (C'.listToTop.onVertex v).comp (L'.incl.onVertex v)
+    rw [C'.into_step]
+    exact C'.comm_A v
+  have sg_congr : ∀ {t1 t2 : TupleOver K S W hμ A} {ι : Type u} {f f' : t1.idx ≃ ι}
+      {g g' : t2.idx ≃ ι}, SameGaloisType t1 t2 f g → f = f' → g = g' →
+      SameGaloisType t1 t2 f' g' := by
+    intro _ _ _ _ _ _ _ h hf hg
+    subst hf
+    subst hg
+    exact h
+  have tr_eq : ∀ {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u} {e1 : t1.idx ≃ ι}
+      {e2 : t2.idx ≃ ι}, SameGaloisType t1 t2 e1 e2 → ∀ g : ι ≃ ι',
+      SameGaloisType t1 t2 (e1.trans g) (e2.trans g) := by
+    rintro _ _ _ _ _ _ ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩ g
+    exact ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun i => hv (g.symm i)⟩
+  -- the next marks have the same type over `A` (transitivity, aec.tex 3058)
+  have T1 : SameGaloisType q'r (L.one j) (ei j).symm (Equiv.refl _) :=
+    infra_79s_trans_at hW hap (r1 := L'.one (e j)) rfl le_rfl le_rfl
+      (sg_congr (tr_eq M2 (ei j).symm) (Equiv.refl_trans _) (Equiv.refl_trans _))
+      (sg_congr (tr_eq (hone j).symm (ei j).symm) (Equiv.refl_trans _) (Equiv.self_trans_symm _))
+  have T2 : SameGaloisType q'r qr (ei j).symm (Equiv.refl _) :=
+    infra_79s_trans_at hW hap (r1 := L.one j) rfl le_rfl le_rfl T1 M1
+  obtain ⟨N₁, h, kk, kk', hh, hkk, hkk', H1, H2, H3⟩ := Hs (C.into (j : WithTop L.δ))
+    (C'.into ((e j : L'.δ) : WithTop L'.δ)) g g' (C.into_arrow _) (C'.into_arrow _)
+    hG.arr_perm hG'.arr_perm hcomm q q' rfl rfl hidx (C.free j) (C'.free (e j)) (ei j).symm T2
+  have KK : ∀ y, kk.mapOcc ((C.step (le_top : (j : WithTop L.δ) ≤ ⊤)).mapOcc y) =
+      h.mapOcc (g.mapOcc y) := fun y => congrArg (fun F => SystemArrow.mapOcc F y) H1
+  have KK' : ∀ y, kk'.mapOcc ((C'.step (le_top : ((e j : L'.δ) : WithTop L'.δ) ≤ ⊤)).mapOcc y) =
+      h.mapOcc (g'.mapOcc y) := fun y => congrArg (fun F => SystemArrow.mapOcc F y) H2
+  let G₁ := SystemArrow.comp (C.step (le_top : k ≤ ⊤)) kk
+  let G₁' := SystemArrow.comp (C'.step (le_top : e.withTopCongr k ≤ ⊤)) kk'
+  refine ⟨((N₁, infra_713s_wuPack G₁, infra_713s_wuPack G₁'), infra_713s_wuPack h),
+    ⟨infra_713s_wuIsArr.of_arrow G₁ (W.comp _ _ (C.step_arrow _) hkk),
+      infra_713s_wuIsArr.of_arrow G₁' (W.comp _ _ (C'.step_arrow _) hkk'), fun o => ?_,
+      fun m hm a => ?_⟩, infra_713s_wuIsArr.of_arrow h hh, fun hjk => ⟨fun o => ?_, fun o => ?_⟩⟩
+  · dsimp only
+    rw [infra_713s_wuPack_apply, infra_713s_wuPack_apply]
+    refine congrArg (Sigma.mk N₁) ?_
+    show kk.mapOcc ((C.step _).mapOcc ((C.into k).mapOcc o)) =
+      kk'.mapOcc ((C'.step _).mapOcc ((C'.into _).mapOcc o))
+    rw [infra_713s_wu_into_mapOcc, infra_713s_wu_into_mapOcc,
+      ← infra_713s_wu_into_mapOcc C (le_top : (j : WithTop L.δ) ≤ ⊤),
+      ← infra_713s_wu_into_mapOcc C' (le_top : ((e j : L'.δ) : WithTop L'.δ) ≤ ⊤), KK, KK']
+    exact congrArg (fun F => SystemArrow.mapOcc h (SystemArrow.mapOcc F o)) hcomm
+  · dsimp only
+    rw [infra_713s_wuPack_apply, infra_713s_wuPack_apply]
+    refine congrArg (Sigma.mk N₁) ?_
+    have hle : (m : WithTop L.δ) ≤ j := by
+      by_contra hc
+      exact hβ.2 (lt_of_not_ge hc) hm
+    have inner : kk.mapOcc (C.mark m ⊤ (WithTop.coe_lt_top m) a) =
+        kk'.mapOcc (C'.mark (e m) ⊤ (WithTop.coe_lt_top (e m)) (ei m a)) := by
+      rcases hle.lt_or_eq with hlt | heq
+      · have := hmk m hlt a
+        rw [hG.arr_apply, hG'.arr_apply] at this
+        refine (congrArg kk.mapOcc (C.mark_step m hlt (le_top : (j : WithTop L.δ) ≤ ⊤) a).symm).trans
+          ((KK _).trans ((congrArg h.mapOcc (infra_713s_wu_occ_inj this)).trans ?_))
+        refine (KK' _).symm.trans (congrArg kk'.mapOcc ?_)
+        exact C'.mark_step (e m) (e.withTopCongr.strictMono hlt)
+          (le_top : ((e j : L'.δ) : WithTop L'.δ) ≤ ⊤) (ei m a)
+      · have hj : m = j := WithTop.coe_injective heq
+        subst hj
+        exact H3 a
+    exact (congrArg kk.mapOcc (C.mark_step m hm (le_top : k ≤ ⊤) a)).trans (inner.trans
+      (congrArg kk'.mapOcc (C'.mark_step (e m) (e.withTopCongr.strictMono hm)
+        (le_top : e.withTopCongr k ≤ ⊤) (ei m a))).symm)
+  · dsimp only
+    rw [infra_713s_wuPack_apply, hG.arr_apply, infra_713s_wuPack_apply]
+    refine congrArg (Sigma.mk N₁) ?_
+    exact (congrArg kk.mapOcc (infra_713s_wu_step_mapOcc C hjk (le_top : k ≤ ⊤) o)).trans (KK o)
+  · dsimp only
+    rw [infra_713s_wuPack_apply, hG'.arr_apply, infra_713s_wuPack_apply]
+    refine congrArg (Sigma.mk N₁) ?_
+    exact (congrArg kk'.mapOcc (infra_713s_wu_step_mapOcc C' (e.withTopCongr.monotone hjk)
+      (le_top : e.withTopCongr k ≤ ⊤) o)).trans (KK' o)
 
 /-- **Trivial successor step, packed (any scheme).** Empty entry and onto steps: keep the
 state ("Retain the old common object throughout", aec.tex 3058). -/
