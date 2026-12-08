@@ -1051,6 +1051,7 @@
     "infra_713s_finite_base_change",
     "infra_713s_lift_det",
     "infra_713s_cf_project_mixed",
-    "infra_713s_finite_base_change_mixed"
+    "infra_713s_finite_base_change_mixed",
+    "infra_713s_lift_proj_mixed"
   ]
 }

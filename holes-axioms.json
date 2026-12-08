@@ -2766,7 +2766,6 @@
   ],
   "infra_713s_lift_proj_mixed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6695,7 +6694,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:11:54Z",
+ "generated": "2026-12-08T20:13:11Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

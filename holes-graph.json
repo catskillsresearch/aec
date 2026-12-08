@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:11:54Z",
+ "updated": "2026-12-08T20:13:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 55,
- "doneCount": 1452,
+ "sorryCount": 54,
+ "doneCount": 1453,
  "counts": {
-  "open": 45,
+  "open": 44,
   "blocked": 51,
   "provisional": 129,
-  "done": 1452,
+  "done": 1453,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 45,
+  "open": 44,
   "blocked": 42,
   "provisional": 88,
-  "done": 1303,
+  "done": 1304,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_finite_base_change_mixed",
+   "id": "infra_713s_lift_proj_mixed",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_713s_lift_proj_mixed",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -23476,8 +23471,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_lift_det",
-    "infra_713s_lift_proj_mixed"
+    "infra_713s_lift_det"
    ],
    "declKind": "theorem",
    "deps": [
@@ -23745,7 +23739,7 @@
    "label": "Thm 7.13 (scheme): finite projections of a tied free lift are products, mixed levels",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift_proj_mixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075 'They are therefore the required products of the lifted marginal types. Applying witnessed uniqueness at the receiving base proves the first assertion, including its mixed-level interpretation.' Mixed-level form of infra_713s_lift_proj.",
    "path": "main",
@@ -23753,7 +23747,7 @@
    "paperGoal": false,
    "paper": "Thm 7.13 (scheme): finite projections of a tied free lift are products, mixed levels",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -23767,7 +23761,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

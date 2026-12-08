@@ -3837,3 +3837,10 @@ single-model proof. No hypothesis added.
   "... including its mixed-level interpretation." Binary case (helper `infra_713s_product_base_change_mixed`) from
   Proposition 6.12 `infra_612s_base_change`, which is already stated across levels ν ≤ µ; finite case by induction,
   the partial product lifted by Theorem 6.10 across levels.
+- `infra_713s_lift_proj_mixed` proved (Dec 8) — label: interpretation. 3075 "The finite projections of a free lift
+  are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the
+  lifted marginal types. ... including its mixed-level interpretation." Mixed form of `infra_713s_lift_proj`: the
+  projections are tied free lifts (`infra_713s_cf_project_mixed`); helper `infra_713s_pi_core_mixed` reads the PI
+  product on a level copy at the base level µ (`infra_713s_finite_to_level`) and base-changes it to µ'
+  (`infra_713s_finite_base_change_mixed`); helper `infra_713s_tiedFree_base_sameGalois_mixed`.
+  `infra_713s_cont_whole` now waits only on `infra_713s_lift_det` → `infra_713s_unique` (Lemma 7.12 witnesses).
