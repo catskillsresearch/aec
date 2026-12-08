@@ -2408,3 +2408,23 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   for the Section 11 scheme (pointed systems, Claim 11.10). `infra_11_11_fresh_one` (uniqueness of
   the fresh singleton type) may be unprovable at that generality; it is the paper's use of Claim
   11.10 (11.10's nodes belong to the other agent).
+- `infra_10_10_rank` DONE: a basis consists of points; P(M) ⊆ cl_M(Q) so ‖M‖ = |P(M)| ≤ |Q| + λ₀
+  (`infra_10_5_card`, Theorem 10.5(3)); |Q| ≤ |P(M)|; and ‖M‖ > λ > λ₀ forces |Q| = ‖M‖.
+
+### `infra_79s_lift_isolate` pre-decomposed; general Proposition 7.8 stated (Dec 8)
+- aec.tex 3008–3011: "Choose a much larger eligible λ > ν and lift the type to a level-λ base by a
+  presentation arrow. Apply Proposition 7.8 at level λ with θ = ν. We obtain a pair A ≤ U of level λ
+  such that every tuple of length at most ν in U, jointly with b, has isolation relative to b over A."
+- New: `general_proposition_7_8_scheme` (Prop 7.8 for every working scheme, same two clauses as
+  `proposition_7_8`, "sufficiently closed" = eligible subclass of T5), `infra_79s_lift` (the lift,
+  mixed tied free, keeping Def 7.7: "at every sufficiently closed eligible level to which p is freely
+  lifted"), `infra_79s_transport` (7.8's realization has the lifted type, so the same restriction and
+  tied freeness over X). `infra_79s_lift_isolate` is proved from these.
+- Port scope (for the next rounds): the single-model 7.8 proof (Bookkeeping, Matrix*, ChainEngine,
+  RecursionOutputs, IsolatedStage, ThetaShrink, IsolationTransfer, Prop78General, MixedDescent ...)
+  is ~15k lines over `P : SingleModelData K`. The P-specific inputs are the block presentation
+  `A ≅ E(σ⁺ ×ₗ μ)` (`infra_73_block_restriction`), the single-model approximation sequences
+  (`infra_78_sequence_mixed`), mixed tied free lift existence (`infra_78_tied_free_lift_mixed`),
+  `infra_73_differing_test` and the Fodor/ρ⁺ matrix. General counterparts exist for Prop 7.3, 6.15,
+  6.16, 6.17 and 7.2 (`GeneralPackage.lean`) and for same-level isolation transfer
+  (`GeneralIsolation.lean`); the mixed-level and matrix layers do not yet.

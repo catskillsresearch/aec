@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-08T12:39:01Z",
+ "updated": "2026-12-08T12:47:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1269,
+ "sorryCount": 65,
+ "doneCount": 1270,
  "counts": {
-  "open": 62,
-  "blocked": 11,
+  "open": 63,
+  "blocked": 12,
   "provisional": 155,
-  "done": 1269,
+  "done": 1270,
   "idk": 0
  },
  "goalCounts": {
-  "open": 1,
+  "open": 2,
   "blocked": 3,
   "provisional": 37,
   "done": 152,
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 61,
-  "blocked": 8,
+  "blocked": 9,
   "provisional": 118,
-  "done": 1117,
+  "done": 1118,
   "idk": 0
  },
  "legend": {
@@ -42,21 +42,27 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_10_rank",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 7,
    "T4": 45,
-   "T5": 8
+   "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 1,
    "T4": 4,
-   "T5": 1
+   "T5": 2
   },
   "idk": {
    "T1": 0,
@@ -3870,6 +3876,34 @@
    "column": 1
   },
   {
+   "id": "general_proposition_7_8_scheme",
+   "label": "Prop 7.8 (arbitrary working scheme)",
+   "section": 7,
+   "file": "AEC/Section7/general_proposition_7_8_scheme.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex Prop 7.8 'Let λ be a sufficiently closed eligible level ... For every infinite θ < λ there is a same-level extension X ≤ U containing a realization of p such that tp(b, c/X) is isolated relative to b for every c ∈ U with |c| ≤ θ. More generally ... a bounded mark b satisfying Definition 7.7, with |b| ≤ θ.' For every working scheme (2802). Port of proposition_7_8 (single-model).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.8 (arbitrary working scheme)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "general_tail_closed_under",
    "label": "general: closure tail closed under a bound g (Convention 5.3)",
    "section": 8,
@@ -4257,7 +4291,6 @@
     "theorem_10_9"
    ],
    "blockers": [
-    "infra_10_10_rank",
     "infra_10_10_remaining",
     "theorem_10_9"
    ],
@@ -4540,7 +4573,7 @@
    "label": "Corollary 10.10 rank clause: |P(M)| = rk(P(M)) = ‖M‖",
    "section": 10,
    "file": "AEC/Section10/infra_10_10_rank.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4164-4168: 'If H is a basis of P (M), the closure bound gives κ = |P (M)| = |cl_M(H)| ≤ |H| + λ₀. Since κ > λ ≥ λ₀, it follows that |H| = κ.'",
    "path": "main",
@@ -4548,7 +4581,7 @@
    "paperGoal": false,
    "paper": "Corollary 10.10 rank clause: |P(M)| = rk(P(M)) = ‖M‖",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -4559,7 +4592,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -25246,13 +25278,41 @@
    }
   },
   {
+   "id": "infra_79s_lift",
+   "label": "Thm 7.9 (scheme) lift to level λ",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_lift.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3008 'lift the type to a level-λ base by a presentation arrow': mixed tied free lift realized at λ, keeping Definition 7.7.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 7.9 (scheme) lift to level λ",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_79s_lift_isolate",
    "label": "7.9 (any scheme) lift and isolate",
    "section": 7,
    "file": "AEC/Section7/infra_79s_lift_isolate.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3008: lift to a much larger λ by a presentation arrow and apply Proposition 7.8 at λ with θ = ν; every tuple of length ≤ ν jointly with b is isolated relative to b over A. Needs Prop 7.8 for an arbitrary working scheme.",
+   "detail": "aec.tex 3008: lift to a much larger λ by a presentation arrow and apply Proposition 7.8 at λ with θ = ν; every tuple of length ≤ ν jointly with b is isolated relative to b over A. Needs Prop 7.8 for an arbitrary working scheme. Proved (Dec 8) from infra_79s_lift, general_proposition_7_8_scheme (θ = ν) and infra_79s_transport, following aec.tex 3008-3011.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25261,9 +25321,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_7_8_scheme",
+    "infra_79s_lift",
+    "infra_79s_transport"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_proposition_7_8_scheme",
+    "infra_79s_lift",
+    "infra_79s_transport"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -25403,6 +25471,34 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_79s_transport",
+   "label": "Thm 7.9 (scheme) transport to 7.8's realization",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_transport.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A realization of the lifted type's Galois type over B restricts to p and is tied-free over X (Thm 6.6 diagrams).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 7.9 (scheme) transport to 7.8's realization",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_7_10_list_chain",
@@ -57112,6 +57208,21 @@
    "kind": "hard"
   },
   {
+   "from": "general_proposition_7_8_scheme",
+   "to": "infra_79s_lift_isolate",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_lift",
+   "to": "infra_79s_lift_isolate",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_transport",
+   "to": "infra_79s_lift_isolate",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -57248,7 +57359,7 @@
   }
  ],
  "frontier": [
-  "infra_10_10_rank",
+  "general_proposition_7_8_scheme",
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_5_omit_union",
@@ -57281,7 +57392,9 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
+  "infra_79s_lift",
   "infra_79s_mixed_76",
+  "infra_79s_transport",
   "infra_82_mark_push_tied",
   "infra_82_mixed_mark_pos",
   "infra_82_mixed_preserve_compute_type",

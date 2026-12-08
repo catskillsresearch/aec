@@ -408,6 +408,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_proposition_7_8_scheme": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_tail_closed_under": [
    "propext",
    "Classical.choice",
@@ -474,7 +480,6 @@
   ],
   "infra_10_10_rank": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2890,6 +2895,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_79s_lift": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_79s_lift_isolate": [
    "propext",
    "sorryAx",
@@ -2908,6 +2919,12 @@
    "Quot.sound"
   ],
   "infra_79s_retraction_pair": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_transport": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -5784,7 +5801,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T12:39:01Z",
+ "generated": "2026-12-08T12:47:21Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -5866,6 +5883,7 @@
   "general_proposition_7_5": "theorem",
   "general_proposition_7_5_scheme_embed": "theorem",
   "general_proposition_7_8": "theorem",
+  "general_proposition_7_8_scheme": "theorem",
   "general_tail_closed_under": "theorem",
   "general_tail_pad_closed": "theorem",
   "general_theorem_6_6": "theorem",
@@ -6339,10 +6357,12 @@
   "infra_79_tiedFreeMixed_right_congr": "theorem",
   "infra_79s_descent": "theorem",
   "infra_79s_identify": "theorem",
+  "infra_79s_lift": "theorem",
   "infra_79s_lift_isolate": "theorem",
   "infra_79s_mixed_76": "theorem",
   "infra_79s_rename": "theorem",
   "infra_79s_retraction_pair": "theorem",
+  "infra_79s_transport": "theorem",
   "infra_82_amalgam_eligible": "theorem",
   "infra_82_assemble": "theorem",
   "infra_82_base_homogeneity_cross_single": "theorem",

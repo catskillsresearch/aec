@@ -33,7 +33,32 @@ theorem infra_10_10_rank (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
       {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
       #Q = Model.card M.M := by
-  sorry
+  classical
+  intro M hM hc Q hQ hspan
+  have hcardM : D.lam0 ≤ Model.card M.M := (hlam.trans hc).le
+  obtain ⟨-, hbound⟩ := infra_10_5_card K D hD M.M M.copy hM M.copy_strong hcardM hls0
+  -- a basis consists of points
+  have hQP : Q ⊆ {x | InPointSet D M.M M.copy x} := by
+    intro q hq
+    obtain ⟨ys, hys, hmem⟩ := hQ {q} (Set.finite_singleton q) (Set.singleton_subset_iff.mpr hq)
+    exact hys.inP q ((hmem q).mp (Set.mem_singleton q))
+  -- `P(M) = cl_M(H)`
+  have hsub : {x | InPointSet D M.M M.copy x} ⊆ pointClosure D M.M M.copy Q := by
+    intro x hx
+    have hx' : x ∈ PointClosureOf (pointIndep D M.M M.copy) Q := hspan ▸ hx
+    exact ⟨hx, hx'.2⟩
+  -- κ = |P(M)| = |cl_M(H)| ≤ |H| + λ₀
+  have hle1 : Model.card M.M ≤ #Q + D.lam0 := by
+    rw [← hP M hc]
+    exact (Cardinal.mk_le_mk_of_subset hsub).trans (hbound Q hQP)
+  have hle2 : #Q ≤ Model.card M.M := by
+    rw [← hP M hc]
+    exact Cardinal.mk_le_mk_of_subset hQP
+  refine le_antisymm hle2 (not_lt.mp fun hlt => ?_)
+  -- since κ > λ ≥ λ₀, |H| = κ
+  have hinf : ℵ₀ ≤ Model.card M.M :=
+    ((isLSBound_ls K).1.trans hls0).trans hcardM
+  exact absurd hle1 (not_le.mpr (Cardinal.add_lt_of_lt hinf hlt (hlam.trans hc)))
 
 end
 end AEC
