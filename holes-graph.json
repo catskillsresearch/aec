@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:19:17Z",
+ "updated": "2026-12-08T15:19:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 73,
- "doneCount": 1347,
+ "sorryCount": 72,
+ "doneCount": 1348,
  "counts": {
-  "open": 62,
+  "open": 61,
   "blocked": 38,
   "provisional": 135,
-  "done": 1347,
+  "done": 1348,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 62,
+  "open": 61,
   "blocked": 31,
   "provisional": 98,
-  "done": 1195,
+  "done": 1196,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_61s_profile_card",
+   "id": "infra_10_1_diag_eq_transfer",
    "from": "open",
    "to": "done"
   }
@@ -4874,7 +4874,7 @@
    "label": "10.1 equal diagrams agree on equalities of entries",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_diag_eq_transfer.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3988 'Its value is then the value of equality with an element of A': equal diagrams of bounded lists agree on which entries coincide (diagram_iso at one level, mixed downward clause).",
    "path": "main",
@@ -4890,7 +4890,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5042,7 +5041,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_10_1_diag_eq_transfer",
     "infra_10_1_move_query"
    ],
    "declKind": "theorem",

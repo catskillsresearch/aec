@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:19:17Z\
-**`sorry` tokens in `AEC/`:** 73 · 62 open · 38 blocked · 0 idk · 1347 done + 135 provisional · 1582 nodes.
+**Updated:** 2026-12-08T15:19:54Z\
+**`sorry` tokens in `AEC/`:** 72 · 61 open · 38 blocked · 0 idk · 1348 done + 135 provisional · 1582 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_61s_profile_card` | open | done |
+| `infra_10_1_diag_eq_transfer` | open | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
-| `infra_10_1_diag_eq_transfer` | infra | 10.1 equal diagrams agree on equalities of entries | `AEC/Section10/infra_10_1_diag_eq_transfer.lean` |  |
 | `infra_10_1_move` | infra | 10.1 move a bounded query from B into A (any working scheme) | `AEC/Section10/infra_10_1_move.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
@@ -1598,12 +1597,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_1_assemble` | infra | lemma_10_1 assemble | `infra_10_1_remaining` |
 | done | `infra_10_1_closure` | infra | lemma_10_1: closure / packaging into the stated conclusion |  |
 | done | `infra_10_1_coherence` | infra | lemma_10_1: coherence / arrows / diagrams |  |
-| open | `infra_10_1_diag_eq_transfer` | infra | 10.1 equal diagrams agree on equalities of entries |  |
+| done | `infra_10_1_diag_eq_transfer` | infra | 10.1 equal diagrams agree on equalities of entries |  |
 | done | `infra_10_1_key_estimate` | infra | lemma_10_1: key estimate / bound / isolation step |  |
 | done | `infra_10_1_main_construction` | infra | lemma_10_1: main construction or reduction from English |  |
 | open | `infra_10_1_move` | infra | 10.1 move a bounded query from B into A (any working scheme) |  |
 | blocked | `infra_10_1_move_query` | infra | 10.1 sequence-move of a query over the approximation sequence | `infra_10_1_move` |
-| blocked | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `infra_10_1_diag_eq_transfer`, `infra_10_1_move_query` |
+| blocked | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `infra_10_1_move_query` |
 | provisional | `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble | `infra_10_1_moved_realization` |
 | done | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `lemma_10_1` |
