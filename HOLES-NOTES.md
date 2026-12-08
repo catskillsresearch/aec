@@ -2285,3 +2285,34 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
   `infra_82_exists_general`; it is the paper's standing hypothesis (aec.tex 489: "it suffices to
   fix one AEC K categorical in unboundedly many cardinals") and `lemma_8_2` already carries it.
   Its todo/ extract is deleted; the open work is now the six `infra_79s_*` / 7.5(1) stubs.
+- `infra_79s_descent` proved from Lemma 6.17 and a new stub `infra_79s_mixed_76` (mixed-level
+  Lemma 7.6 for an arbitrary scheme, aec.tex 3177). To use Lemma 6.17 on an eligible subclass, its
+  body is factored out as `general_lemma_6_17_at` (levels in `testingClosed C Order.succ`, which is
+  countably sup-closed by `testingClosed_countablySupClosed`); `general_lemma_6_17` is unchanged.
+
+### Large hosts resolved: types over B at B's level; 10.6's scheme characterized (Dec 8) — interpretation, NOT a repair
+
+Paper: Section 10 opens "Throughout this Section, a level is eligible for the single-model working
+scheme" (aec.tex 3984); Prop 10.6 (4066) "models with a distinguished strong copy of M₀ ... form a
+categorical working scheme. Arrows preserve the indicated copy pointwise. For a pointed model B at
+such a level, p₀ has a unique nonalgebraic extension p^B over B"; the scheme calculus convention
+(aec.tex 2802) "All objects and extensions in a displayed type are at one eligible level, unless a
+change of level is stated ... A type over an object at a smaller eligible level is computed in a
+section of that level"; Theorem 6.6 (2643) "At sufficiently closed levels, C has amalgamation";
+aec.tex 457 "No amalgamation ... hypothesis is assumed". Neither 4070 ("The bounded testing
+theorem gives equality over B") nor 4090 ("Bounded testing makes their full types equal") changes
+level, so the two compared types over B live in extensions at B's level, where Theorem 4.11(2) /
+6.6 apply. The Lean asked for strong maps of hosts of any size into one model — amalgamation above
+closed levels, which the paper never has. Changes:
+1. `PointedCopies.IsPointedScheme` (ResultsSupport): W's levels are Theorem 4.11 closed levels; at
+   one level the permitted arrows are exactly the strong maps preserving the indicated copy; every
+   pointed model of size µ is copy-isomorphic to an object at µ. `infra_10_6_scheme` (open) now
+   gives `∃ C, C.IsPointedScheme` (was `Nonempty (PointedCopies D W)`), and the pB family takes it:
+   pB's claims are about the 10.6 scheme, not an arbitrary working scheme with copies (for an
+   arbitrary W, K-diagram agreement says nothing about W's permitted arrows, so `pB_testing` was
+   unprovable).
+2. 10.6 existence of p^B is realized at B's level (`q.ν = μ`), uniqueness compares realizations at
+   B's level (`q₁.ν = μ → q₂.ν = μ`). Lifting along (mixed) arrows is unchanged — there the paper
+   states the change of level ("including the permitted mixed arrows").
+3. `infra_10_7_known_product` gives `Model.card N₀ = Model.card B.M`.
+4. (next commit) the 10.7 forward chain takes the extension N at B's level.

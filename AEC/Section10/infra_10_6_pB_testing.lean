@@ -27,10 +27,10 @@ theorem infra_10_6_pB_testing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) :
+    (C : PointedCopies D W) (hPS : C.IsPointedScheme) :
     ∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
       (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
-      Nonempty (q₁.idx ≃ PUnit.{u + 1}) →
+      Nonempty (q₁.idx ≃ PUnit.{u + 1}) → q₁.ν = μ → q₂.ν = μ →
       q₁.NonAlg → q₂.NonAlg → q₁.ExtendsP0 D C → q₂.ExtendsP0 D C →
       (∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K →
         ∀ (Z : β → ((W.asSystem hμ B).obj PUnit.unit).carrier) (i : q₁.idx),

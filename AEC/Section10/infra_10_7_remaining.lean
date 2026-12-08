@@ -28,7 +28,7 @@ theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
+    (C : PointedCopies D W) (hPS : C.IsPointedScheme) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
@@ -37,7 +37,7 @@ theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
             IsProductOverBase D B N g xs) := by
-  obtain ⟨lam, hlam, T, hT, hfwd⟩ := infra_10_7_to_product K D hD hD0 hls0 W hW hlev hne C hT5
+  obtain ⟨lam, hlam, T, hT, hfwd⟩ := infra_10_7_to_product K D hD hD0 hls0 W hW hlev hne C hPS hT5
   have hrev := infra_10_7_from_product K D hD hlam hls0
   refine ⟨lam, hlam, T, hT, fun B N g hBW hB hN hg xs hxs => ?_⟩
   constructor

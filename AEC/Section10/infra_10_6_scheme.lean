@@ -29,7 +29,7 @@ theorem infra_10_6_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
       (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
-      Nonempty (PointedCopies D W) ∧
+      (∃ C : PointedCopies D W, C.IsPointedScheme) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), Model.card P.M = μ →
         ∃ (X : W.Object μ hμ) (Q : PointedModel K D)
           (hQ : Q.M = (W.asSystem hμ X).obj PUnit.unit) (e : P.M.carrier ≃[K.τ] Q.M.carrier),

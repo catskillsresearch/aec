@@ -227,15 +227,15 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
       -- free-lift clauses for `p^B` (`fid_106_freelift`)
-      ∃ C : PointedCopies D W,
+      ∃ C : PointedCopies D W, C.IsPointedScheme ∧
         -- existence of `p^B` over each pointed object
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
           ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
-            Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
+            q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
         -- uniqueness of the nonalgebraic extension of `p₀` over the whole base
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
           (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
-          Nonempty (q₁.idx ≃ PUnit.{u + 1}) →
+          Nonempty (q₁.idx ≃ PUnit.{u + 1}) → q₁.ν = μ → q₂.ν = μ →
           q₁.NonAlg → q₂.NonAlg → q₁.ExtendsP0 D C → q₂.ExtendsP0 D C →
           SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) ∧
         -- the family lifts freely along pointed arrows, including permitted mixed arrows
@@ -301,15 +301,15 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
       -- free-lift clauses for `p^B` (`fid_106_freelift`)
-      ∃ C : PointedCopies D W,
+      ∃ C : PointedCopies D W, C.IsPointedScheme ∧
         -- existence of `p^B` over each pointed object
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
           ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
-            Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
+            q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
         -- uniqueness of the nonalgebraic extension of `p₀` over the whole base
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
           (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
-          Nonempty (q₁.idx ≃ PUnit.{u + 1}) →
+          Nonempty (q₁.idx ≃ PUnit.{u + 1}) → q₁.ν = μ → q₂.ν = μ →
           q₁.NonAlg → q₂.NonAlg → q₁.ExtendsP0 D C → q₂.ExtendsP0 D C →
           SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) ∧
         -- the family lifts freely along pointed arrows, including permitted mixed arrows
@@ -340,8 +340,8 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_7_key_estimate
   have := infra_10_7_coherence
   have := infra_10_7_closure
-  obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, -⟩ := proposition_10_6 K D hD hD0
-  exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hD0 hls0 W hW hlev hne C hT5⟩
+  obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, hPS, -⟩ := proposition_10_6 K D hD hD0
+  exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hD0 hls0 W hW hlev hne C hPS hT5⟩
 /-- **Proposition 10.7** (Change of base for the geometry). Let `B` be a pointed model at a
 sufficiently closed level much larger than `λ₀`. A finite list of points in an extension of `B`
 is independent over the closed set `P(B)` iff its type over `B` is the product of the

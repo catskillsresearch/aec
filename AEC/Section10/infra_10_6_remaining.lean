@@ -48,15 +48,15 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
-      ∃ C : PointedCopies D W,
+      ∃ C : PointedCopies D W, C.IsPointedScheme ∧
         -- existence of `p^B` over each pointed object
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
           ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
-            Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
+            q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
         -- uniqueness of the nonalgebraic extension of `p₀` over the whole base
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
           (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
-          Nonempty (q₁.idx ≃ PUnit.{u + 1}) →
+          Nonempty (q₁.idx ≃ PUnit.{u + 1}) → q₁.ν = μ → q₂.ν = μ →
           q₁.NonAlg → q₂.NonAlg → q₁.ExtendsP0 D C → q₂.ExtendsP0 D C →
           SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) ∧
         -- the family lifts freely along pointed arrows, including permitted mixed arrows
@@ -68,8 +68,8 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
             q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
-  obtain ⟨W, hW, hlev, hne, hT5, hpt, ⟨C⟩, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
-  exact ⟨W, hW, hlev, hne, hT5, hpt, hcat, hiso, hamalg, C, infra_10_6_pB K D hD hD0 W hW hlev hne C⟩
+  obtain ⟨W, hW, hlev, hne, hT5, hpt, ⟨C, hPS⟩, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
+  exact ⟨W, hW, hlev, hne, hT5, hpt, hcat, hiso, hamalg, C, hPS, infra_10_6_pB K D hD hD0 W hW hlev hne C hPS⟩
 
 end
 end AEC

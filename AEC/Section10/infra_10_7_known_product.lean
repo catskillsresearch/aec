@@ -43,12 +43,12 @@ private theorem successive (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     (W : WorkingScheme K oneVertexShape.{u}) (C : PointedCopies D W)
     (hP : ∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
       ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
-        Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) :
+        q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) :
     ∀ (n : ℕ) (ν : Cardinal.{u}) (hν : ν ∈ W.eligible) (H : W.Object ν hν),
       ∃ (N₀ : Model K.τ)
         (g₀ : Language.Embedding K.τ ((W.asSystem hν H).obj PUnit.unit).carrier N₀.carrier)
         (ys : List N₀.carrier),
-        K.Mem N₀ ∧ K.Strong g₀ ∧ ys.length = n ∧
+        K.Mem N₀ ∧ K.Strong g₀ ∧ Model.card N₀ = ν ∧ ys.length = n ∧
         (∀ y ∈ ys, D.realizes N₀ (g₀.comp (C.copy H)) y) ∧
         ∀ i : Fin ys.length,
           ∃ (M' : Model K.τ) (k : Language.Embedding K.τ M'.carrier N₀.carrier)
@@ -61,13 +61,13 @@ private theorem successive (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   | zero =>
     intro ν hν H
     have hM : K.Mem ((W.asSystem hν H).obj PUnit.unit) := (W.asSystem hν H).inK PUnit.unit
-    refine ⟨_, Language.Embedding.refl K.τ _, [], hM, K.strong_refl _ hM, rfl, by simp, ?_⟩
+    refine ⟨_, Language.Embedding.refl K.τ _, [], hM, K.strong_refl _ hM, W.vertex_card hν H PUnit.unit, rfl, by simp, ?_⟩
     intro i
     exact absurd i.isLt (by simp)
   | succ n ih =>
     intro ν hν H
-    obtain ⟨q, ⟨eq⟩, hna, hext⟩ := hP ν hν H
-    obtain ⟨N₀, g₁, ys', hN₀, hg₁, hlen, hreal, hwit⟩ := ih q.ν q.hν q.host
+    obtain ⟨q, hqν, ⟨eq⟩, hna, hext⟩ := hP ν hν H
+    obtain ⟨N₀, g₁, ys', hN₀, hg₁, hcN₀, hlen, hreal, hwit⟩ := ih q.ν q.hν q.host
     have hH : K.Mem ((W.asSystem hν H).obj PUnit.unit) := (W.asSystem hν H).inK PUnit.unit
     have hH₁ : K.Mem ((W.asSystem q.hν q.host).obj PUnit.unit) :=
       (W.asSystem q.hν q.host).inK PUnit.unit
@@ -80,7 +80,7 @@ private theorem successive (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     have hy0 : D.realizes _ ((q.incl.onVertex PUnit.unit).comp (C.copy H)) y0 := hext i0
     have hout0 : ∀ x, q.incl.onVertex PUnit.unit x ≠ y0 := hna i0
     refine ⟨N₀, g₁.comp (q.incl.onVertex PUnit.unit), g₁ y0 :: ys', hN₀,
-      K.strong_trans _ _ ha hg₁, by simp [hlen], ?_, ?_⟩
+      K.strong_trans _ _ ha hg₁, hcN₀.trans hqν, by simp [hlen], ?_, ?_⟩
     · intro y hy
       rcases List.mem_cons.mp hy with rfl | hy
       · have := realizes_map D hD _ N₀ _ g₁ hH₁ hN₀
@@ -115,13 +115,13 @@ theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalU
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) :
+    (C : PointedCopies D W) (hPS : C.IsPointedScheme) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ (T : Set Cardinal.{u}) (B : PointedModel K D), C.IsLargeObject T lam B → K.Mem B.M →
         ∀ n : ℕ,
         ∃ (N₀ : Model K.τ) (g₀ : Language.Embedding K.τ B.M.carrier N₀.carrier)
           (ys : List N₀.carrier),
-          K.Mem N₀ ∧ K.Strong g₀ ∧ ys.length = n ∧
+          K.Mem N₀ ∧ K.Strong g₀ ∧ Model.card N₀ = Model.card B.M ∧ ys.length = n ∧
           (∀ y ∈ ys, D.realizes N₀ (g₀.comp B.copy) y) ∧
           ∀ i : Fin ys.length,
             ∃ (M' : Model K.τ) (k : Language.Embedding K.τ M'.carrier N₀.carrier)
@@ -129,11 +129,12 @@ theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalU
               K.Mem M' ∧ K.Strong k ∧ K.Strong b ∧ (∀ x, k (b x) = g₀ x) ∧
               (∀ j : Fin ys.length, j < i → ∃ y, k y = ys.get j) ∧
               ∀ y, k y ≠ ys.get i := by
-  obtain ⟨hP, -, -⟩ := infra_10_6_pB K D hD hD0 W hW hlev hne C
+  obtain ⟨hP, -, -⟩ := infra_10_6_pB K D hD hD0 W hW hlev hne C hPS
   refine ⟨2 ^ D.lam0, Cardinal.cantor _, ?_⟩
   intro T B hBW hB n
   obtain ⟨μ, hμ, X, -, -, rfl⟩ := hBW
-  exact successive K D hD W C hP n μ hμ X
+  obtain ⟨N₀, g₀, ys, h1, h2, h3, h4⟩ := successive K D hD W C hP n μ hμ X
+  exact ⟨N₀, g₀, ys, h1, h2, h3.trans (W.vertex_card hμ X PUnit.unit).symm, h4⟩
 
 end
 end AEC

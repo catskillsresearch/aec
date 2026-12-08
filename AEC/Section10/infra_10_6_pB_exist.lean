@@ -26,10 +26,10 @@ theorem infra_10_6_pB_exist (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) :
+    (C : PointedCopies D W) (hPS : C.IsPointedScheme) :
     (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
       ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
-        Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) := by
+        q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) := by
   sorry
 
 end

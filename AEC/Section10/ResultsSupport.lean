@@ -313,6 +313,27 @@ def TupleOver.NonAlg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (q : TupleOver K S W hμ B) : Prop :=
   ∀ i (x : ((W.asSystem hμ B).obj (q.val i).1).carrier), q.incl.onVertex (q.val i).1 x ≠ (q.val i).2
 
+/-- **Proposition 10.6**'s pointed scheme (aec.tex 4066): "At all sufficiently closed levels µ above
+the bounds for |m̄₀| = λ₀, models with a distinguished strong copy of M₀ whose enumeration has
+diagram ∆ form a categorical working scheme. Arrows preserve the indicated copy pointwise."
+`C.IsPointedScheme` records what the scheme `W` with indicated copies `C` *is*:
+1. its levels are sufficiently closed single-model levels (Theorem 4.11 levels; Proposition 5.6,
+   aec.tex 2186 "The levels can be refined to those required in Theorem 4.11");
+2. at one level, the arrows are exactly the strong maps preserving the indicated copy pointwise;
+3. every pointed model of size µ is, by a copy-preserving isomorphism, an object at level µ.
+INTERPRETATION (Dec 8), not a repair of the English proof: the paper's uniqueness and lifting
+claims for `p^B` are about this scheme, not about an arbitrary working scheme with copies. -/
+def PointedCopies.IsPointedScheme {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {D : MinimalData K} {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W) : Prop :=
+  (∀ μ ∈ W.eligible, ClosedLevel K (singleModelData_of_categorical K).E
+    (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ) ∧
+  (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
+    (f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y)),
+    W.permitted (X := X) (Y := Y) f ↔ ∀ a, f.onVertex PUnit.unit (C.copy X a) = C.copy Y a) ∧
+  (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), K.Mem P.M → Model.card P.M = μ →
+    ∃ (X : W.Object μ hμ) (e : P.M.carrier ≃[K.τ] ((W.asSystem hμ X).obj PUnit.unit).carrier),
+      ∀ a, e (P.copy a) = C.copy X a)
+
 /-- Each entry of a tuple over a pointed object `B` realizes `p₀` over the copy of `M₀` carried
 into the host: the tuple extends copies of `p₀`. -/
 def TupleOver.ExtendsP0 {K : AbstractElementaryClass.{u}} (D : MinimalData K)

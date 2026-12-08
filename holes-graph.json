@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T12:08:40Z",
+ "updated": "2026-12-08T12:14:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
- "doneCount": 1262,
+ "sorryCount": 70,
+ "doneCount": 1260,
  "counts": {
-  "open": 61,
-  "blocked": 8,
-  "provisional": 151,
-  "done": 1262,
+  "open": 64,
+  "blocked": 14,
+  "provisional": 152,
+  "done": 1260,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
-  "blocked": 6,
-  "provisional": 114,
-  "done": 1110,
+  "open": 63,
+  "blocked": 12,
+  "provisional": 115,
+  "done": 1108,
   "idk": 0
  },
  "legend": {
@@ -42,20 +42,61 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_14_2_partitions",
+   "from": "done",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_14_2_plus",
+   "from": "done",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_descent",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_mixed_76",
+   "from": "done",
+   "to": "open"
+  },
+  {
+   "id": "infra_pm_augment",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_pm_closure",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_pm_indep_map",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_pm_cube_assemble",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 7,
-   "T4": 41,
-   "T5": 7
+   "T3": 8,
+   "T4": 45,
+   "T5": 8
   },
   "blocked": {
    "T1": 0,
-   "T2": 1,
+   "T2": 4,
    "T3": 1,
-   "T4": 3,
+   "T4": 4,
    "T5": 1
   },
   "idk": {
@@ -3811,7 +3852,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Back-and-forth exhaustion with saturation and relative isolation, map criterion of the working package.",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "general_proposition_7_8",
@@ -4102,7 +4155,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly from its stubs.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "general_theorem_7_9_scheme_exists",
@@ -4142,7 +4207,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly from its stubs.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "infra_10_10_assemble",
@@ -13264,9 +13341,9 @@
    "label": "Lem 14.2 matched basis partitions",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_partitions.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Witnessing partitions matched on proper faces: choose the minus pieces, then assemble the plus side by Lemma 11.4.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Witnessing partitions matched on proper faces: choose the minus pieces, then assemble the plus side by Lemma 11.4.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13275,7 +13352,9 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_14_2_plus"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_14_2_minus",
@@ -13284,6 +13363,7 @@
    "idk": false,
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13306,7 +13386,7 @@
    "label": "Lem 14.2 assemble the plus side",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_plus.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
    "path": "main",
@@ -13317,12 +13397,25 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_pm_closure",
+    "infra_pm_closure_map",
+    "infra_pm_cube_assemble",
+    "infra_pm_indep_map",
+    "infra_pm_skew"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_pm_closure",
+    "infra_pm_closure_map",
+    "infra_pm_cube_assemble",
+    "infra_pm_indep_map",
+    "infra_pm_skew"
+   ],
    "idk": false,
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13338,7 +13431,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 4
   },
   {
    "id": "infra_14_2_remaining",
@@ -13357,6 +13450,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
+    "infra_14_2_partitions",
     "infra_14_2_subcubes"
    ],
    "declKind": "theorem",
@@ -24868,9 +24962,9 @@
    "label": "7.9 (any scheme) descent",
    "section": 7,
    "file": "AEC/Section7/infra_79s_descent.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3022: Lemma 6.17 gives tp(b,d/A) = tp(b,d/A')^fr_A; downward transfer (mixed Lemma 7.6) gives isolation over A'. Thus U' is all-dominated over A' + b.",
+   "detail": "TRANSITIVE-BLOCKED on infra_79s_mixed_76. aec.tex 3022: Lemma 6.17 gives tp(b,d/A) = tp(b,d/A')^fr_A; downward transfer (mixed Lemma 7.6) gives isolation over A'. Thus U' is all-dominated over A' + b. Proved from general_lemma_6_17_at (Lemma 6.17 on testingClosed C succ) and infra_79s_mixed_76 (downward transfer).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24879,9 +24973,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_79s_mixed_76"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_79s_mixed_76"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -24889,7 +24987,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly from its stubs.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "infra_79s_identify",
@@ -24917,7 +25027,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Bounded diagram homogeneity with retained anchors; transport of approximation evaluations.",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_79s_lift_isolate",
@@ -24945,7 +25067,59 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Proposition 7.8 (matrix argument) for an arbitrary working scheme at level λ, plus the presentation lift.",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "very hard"
+   }
+  },
+  {
+   "id": "infra_79s_mixed_76",
+   "label": "Lemma 7.6 mixed levels (any scheme)",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_mixed_76.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3177: for A ≤ B at levels ν ≤ µ and |u,c| < ν, if the free lift q_B is isolated relative to u then so is q_A; ν sufficiently closed. General-scheme mixed-level form of infra_78_tied_descent_mixed.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 7.6 mixed levels (any scheme)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Mixed-level Lemma 7.6 for an arbitrary scheme: Prop 7.3 large-base fragment and tied freeness across levels.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_79s_rename",
@@ -24973,7 +25147,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Bookkeeping: inverse of a structural isomorphism (coherence), fragments moved along it.",
+    "score": 30,
+    "tier": "T3",
+    "tierName": "medium"
+   }
   },
   {
    "id": "infra_79s_retraction_pair",
@@ -25001,7 +25187,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Corollary 6.16 retractions (Infra72TestingTail) and the countable mixed Löwenheim–Skolem closure (6).",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_7_10_list_chain",
@@ -25427,7 +25625,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -43087,6 +43285,220 @@
    "blockers": []
   },
   {
+   "id": "infra_pm_augment",
+   "label": "Thm 10.5 augmentation (Steinitz)",
+   "section": 10,
+   "file": "AEC/Section10/PointMatroid.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_pm_indep_insert. aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 10.5 augmentation (Steinitz)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_pm_indep_insert"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_pm_indep_insert"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_pm_closure",
+   "label": "Thm 10.5 matroid closure = point closure",
+   "section": 10,
+   "file": "AEC/Section10/PointMatroid.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_pm_augment, infra_pm_indep_insert. aec.tex 4026: the point geometry as a finitary Mathlib matroid; its closure is cl_M.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 10.5 matroid closure = point closure",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_pm_augment",
+    "infra_pm_indep_insert"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_pm_augment",
+    "infra_pm_indep_insert"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_pm_closure_map",
+   "label": "Thm 10.5(2) closure along strong maps",
+   "section": 10,
+   "file": "AEC/Section10/PointMatroid.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4031: Strong embeddings over M0 preserve and reflect finite closure (arbitrary sets by finite character).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 10.5(2) closure along strong maps",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_pm_cube_assemble",
+   "label": "Lem 11.4 bases over relative spans assemble",
+   "section": 10,
+   "file": "AEC/Section10/PointMatroid.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_pm_skew. aec.tex 4356: For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 11.4 bases over relative spans assemble",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_pm_skew"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_pm_skew"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_pm_indep_insert",
+   "label": "Thm 10.5 exchange for one new point",
+   "section": 10,
+   "file": "AEC/Section10/PointMatroid.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4026 Thm 10.5(1): over a finite independent F, insert x F is independent iff x is not in cl(F).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 10.5 exchange for one new point",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_pm_indep_map",
+   "label": "Def 10.3 independence along strong maps",
+   "section": 10,
+   "file": "AEC/Section10/PointMatroid.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_pm_indep_insert. aec.tex 4012: Strong embeddings over M0 preserve and reflect both membership in P and finite independence.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Def 10.3 independence along strong maps",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_pm_indep_insert"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_pm_indep_insert"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_pm_skew",
+   "label": "Lem 11.4 skew transfer (matroid)",
+   "section": 10,
+   "file": "AEC/Section10/PointMatroid.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Matroid calculus for Lemma 11.4: J+W independent, J,W disjoint, B independent in cl(J) => B+W independent and disjoint.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 11.4 skew transfer (matroid)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "infra_rank_slice",
    "label": "Infra: rank-slice V_β",
    "section": 4,
@@ -56389,6 +56801,61 @@
    "kind": "hard"
   },
   {
+   "from": "infra_79s_mixed_76",
+   "to": "infra_79s_descent",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_indep_insert",
+   "to": "infra_pm_augment",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_augment",
+   "to": "infra_pm_closure",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_indep_insert",
+   "to": "infra_pm_closure",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_indep_insert",
+   "to": "infra_pm_indep_map",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_skew",
+   "to": "infra_pm_cube_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_closure",
+   "to": "infra_14_2_plus",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_indep_map",
+   "to": "infra_14_2_plus",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_closure_map",
+   "to": "infra_14_2_plus",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_cube_assemble",
+   "to": "infra_14_2_plus",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_skew",
+   "to": "infra_14_2_plus",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -56559,11 +57026,7 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_79s_descent",
-  "infra_79s_identify",
-  "infra_79s_lift_isolate",
-  "infra_79s_rename",
-  "infra_79s_retraction_pair",
+  "infra_79s_mixed_76",
   "infra_82_mark_push_tied",
   "infra_82_mixed_mark_pos",
   "infra_82_mixed_preserve_compute_type",
@@ -56580,7 +57043,8 @@
   "infra_9_3_succ",
   "infra_9_6_above",
   "infra_9_7_above",
-  "infra_9_8_above"
+  "infra_9_8_above",
+  "infra_pm_indep_insert"
  ],
- "columnCount": 4
+ "columnCount": 5
 }

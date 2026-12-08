@@ -26,7 +26,7 @@ theorem infra_10_6_pB_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) :
+    (C : PointedCopies D W) (hPS : C.IsPointedScheme) :
     (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
       (B : W.Object μ hμ) (B' : W.Object ν hν)
       (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))

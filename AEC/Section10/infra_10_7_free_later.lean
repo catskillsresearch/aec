@@ -24,7 +24,7 @@ theorem infra_10_7_free_later (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
+    (C : PointedCopies D W) (hPS : C.IsPointedScheme) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
@@ -40,7 +40,7 @@ theorem infra_10_7_free_later (K : AbstractElementaryClass.{u}) [CategoricalUnbo
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  obtain ⟨lam, hlam, T, hT, hlong⟩ := infra_10_7_free_later_long K D hD hD0 hls0 W hW hlev hne C hT5
+  obtain ⟨lam, hlam, T, hT, hlong⟩ := infra_10_7_free_later_long K D hD hD0 hls0 W hW hlev hne C hPS hT5
   refine ⟨lam, hlam, T, hT, ?_⟩
   intro B N g hBW hB hN hg xs _hne hpts hindep i hi
   by_cases hshort : xs.length ≤ 1

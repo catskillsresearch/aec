@@ -7738,5 +7738,113 @@
   "score": 75,
   "tier": "T4",
   "tierName": "hard theorem"
+ },
+ "infra_79s_lift_isolate": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Proposition 7.8 (matrix argument) for an arbitrary working scheme at level \u03bb, plus the presentation lift.",
+  "score": 85,
+  "tier": "T5",
+  "tierName": "very hard"
+ },
+ "infra_79s_retraction_pair": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Corollary 6.16 retractions (Infra72TestingTail) and the countable mixed L\u00f6wenheim\u2013Skolem closure (6).",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_79s_identify": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Bounded diagram homogeneity with retained anchors; transport of approximation evaluations.",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_79s_rename": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Bookkeeping: inverse of a structural isomorphism (coherence), fragments moved along it.",
+  "score": 30,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "general_proposition_7_5_scheme_embed": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Back-and-forth exhaustion with saturation and relative isolation, map criterion of the working package.",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_79s_mixed_76": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Mixed-level Lemma 7.6 for an arbitrary scheme: Prop 7.3 large-base fragment and tied freeness across levels.",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_79s_descent": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly from its stubs.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "general_theorem_7_9_scheme_exists": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly from its stubs.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "general_theorem_7_9_scheme": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly from its stubs.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }
