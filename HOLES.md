@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:04:26Z\
-**`sorry` tokens in `AEC/`:** 74 · 56 open · 53 blocked · 0 idk · 1375 done + 127 provisional · 1611 nodes.
+**Updated:** 2026-12-08T16:05:24Z\
+**`sorry` tokens in `AEC/`:** 76 · 56 open · 56 blocked · 0 idk · 1375 done + 127 provisional · 1614 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_5_union` | open | blocked |
+| `infra_11_5_union_pieces` | open | blocked |
+| `infra_11_5_union_upper` | open | blocked |
 
 ## Open now
 
@@ -42,7 +46,7 @@ _None._
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
-| `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `AEC/Section11/infra_11_5_union.lean` |  |
+| `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces | `AEC/Section11/infra_11_5_union_system.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
@@ -1840,7 +1844,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible |  |
 | done | `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows |  |
 | done | `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow |  |
-| open | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound |  |
+| blocked | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `infra_11_5_union_pieces`, `infra_11_5_union_system`, `infra_11_5_union_upper` |
+| blocked | `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain | `lemma_11_4` |
+| open | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
+| blocked | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound | `lemma_11_4` |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `infra_11_6_remaining` |
 | done | `infra_11_6_closure` | infra | proposition_11_6: closure / packaging into the stated conclusion |  |
 | done | `infra_11_6_coherence` | infra | proposition_11_6: coherence / arrows / diagrams |  |

@@ -1,6 +1,8 @@
 module
 
-public import AEC.Section11.Lemma115
+public import AEC.Section11.infra_11_5_union_pieces
+public import AEC.Section11.infra_11_5_union_system
+public import AEC.Section11.infra_11_5_union_upper
 
 /-!
 - result: Lemma 11.5 (Structural properties and the last-axis description), unions of same-level chains and the common upper bound
@@ -22,7 +24,12 @@ theorem infra_11_5_union (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → Lemma115Union D n L μ := by
-  sorry
+  refine ⟨D.lam0, fun μ hμ I _ _ _ hI X P hX f hf => ?_⟩
+  obtain ⟨R, hR, hRf⟩ := infra_11_5_union_pieces K D hD hls0 hL μ hμ I hI X P hX f hf
+  obtain ⟨U, PU, g, hU, hg, hcov, hpiece⟩ :=
+    infra_11_5_union_system K D hD hls0 hL μ hμ I hI X P hX f hf R hR hRf
+  exact ⟨U, PU, g, hU, hg, hcov,
+    infra_11_5_union_upper K D hD hls0 hL μ hμ I hI X P hX f hf R hR hRf U PU g hU hg hcov hpiece⟩
 
 end
 end AEC

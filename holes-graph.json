@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T16:04:26Z",
+ "updated": "2026-12-08T16:05:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 74,
+ "sorryCount": 76,
  "doneCount": 1375,
  "counts": {
   "open": 56,
-  "blocked": 53,
+  "blocked": 56,
   "provisional": 127,
   "done": 1375,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 56,
-  "blocked": 45,
+  "blocked": 48,
   "provisional": 93,
   "done": 1219,
   "idk": 0
@@ -44,14 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_restrict",
-   "from": "blocked",
-   "to": "done"
+   "id": "infra_11_5_union",
+   "from": "open",
+   "to": "blocked"
   },
   {
-   "id": "infra_11_5_restrict_systems",
+   "id": "infra_11_5_union_pieces",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_5_union_upper",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -12352,7 +12357,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 11
   },
   {
    "id": "infra_11_4_criterion_fwd",
@@ -12382,7 +12387,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 12
   },
   {
    "id": "infra_11_4_extend_of_preserves",
@@ -12418,7 +12423,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 12
   },
   {
    "id": "infra_11_4_extend_relbasis",
@@ -12446,7 +12451,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 11
   },
   {
    "id": "infra_11_4_lower_span",
@@ -12503,7 +12508,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 11
   },
   {
    "id": "infra_11_4_replace_one",
@@ -12533,7 +12538,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 10
   },
   {
    "id": "infra_11_4_replace_root",
@@ -12796,13 +12801,81 @@
    "label": "Lemma 11.5: chain unions and common upper bound",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_union.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4362 \"Same-level chains of total size the level have unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level\"; 4368-4370.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_5_union_pieces, infra_11_5_union_system, infra_11_5_union_upper. aec.tex 4362 \"Same-level chains of total size the level have unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level\"; 4368-4370.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 11.5: chain unions and common upper bound",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_5_union_pieces",
+    "infra_11_5_union_system",
+    "infra_11_5_union_upper"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_5_union_pieces",
+    "infra_11_5_union_system",
+    "infra_11_5_union_upper"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 14
+  },
+  {
+   "id": "infra_11_5_union_pieces",
+   "label": "Lemma 11.5: compatible witnessing partitions along a chain",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_union_pieces.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_11_4. aec.tex 4376 'For a continuous chain, extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages ... For a chain which is not initially continuous, insert its earlier unions: the preceding construction applies recursively'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: compatible witnessing partitions along a chain",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "lemma_11_4"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "lemma_11_4"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 13
+  },
+  {
+   "id": "infra_11_5_union_system",
+   "label": "Lemma 11.5: the componentwise union with union pieces",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_union_system.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4376 'The resulting union pieces are independent and span every vertex of the componentwise union. Each contains µ elements from the first stage and has size at most µ, so all pieces still have size µ.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: the componentwise union with union pieces",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
@@ -12817,7 +12890,39 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 13
+  },
+  {
+   "id": "infra_11_5_union_upper",
+   "label": "Lemma 11.5: the union maps by an arrow into a common upper bound",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_union_upper.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on lemma_11_4. aec.tex 4378 'If each stage maps by an arrow into Z, a finite tuple independent over the lower span of the union is independent over the lower span at any stage containing it ... The componentwise AEC common-upper-bound axiom supplies the strong maps, so the union map is an arrow. This argument also permits a larger level for Z.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: the union maps by an arrow into a common upper bound",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "lemma_11_4"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "lemma_11_4"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 13
   },
   {
    "id": "infra_11_6_assemble",
@@ -61456,6 +61561,31 @@
   {
    "from": "infra_11_5_restrict_admissible",
    "to": "infra_11_5_restrict_systems",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_union_pieces",
+   "to": "infra_11_5_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_union_system",
+   "to": "infra_11_5_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_union_upper",
+   "to": "infra_11_5_union",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_4",
+   "to": "infra_11_5_union_pieces",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_4",
+   "to": "infra_11_5_union_upper",
    "kind": "hard"
   },
   {
