@@ -2625,3 +2625,12 @@ pull-back of closure along `i_t` (`su_inClosure_preimage`); ⊇ since points tra
 (`point_image` / `point_of_image`). Old subsystems inside the `U_t` factor; their arrows keep the
 relative independence ("Being subsets of the same global basis proves the relative independence
 requirement for their inclusions").
+
+#### `infra_14_2_su_small` DONE; Lemma 14.2 sorry-free (Dec 8)
+(16) at a vertex `t` with `γ ≤ ‖X_t‖`: the lower pieces `⋃_{s ⊆ t} X.le(H_s)` are independent
+(transport from the top, `infra_pm_indep_map`, and the basis partition) and span `P(X_t)`, so
+`hγbasis` gives `‖X_t‖ = |⋃ H_s|`. If `‖X_t‖ < κ` then every `κ_s < κ` (s ⊆ t), hence `≤ χ`, and
+the finite union has size `≤ χ`. With this, `infra_14_2_subcubes`, `infra_14_2_remaining`,
+`infra_14_2_assemble` and `lemma_14_2` are sorry-free: `#print axioms lemma_14_2` = propext,
+Classical.choice, Quot.sound. Open consumer note: `theorem_14_3` must discharge `hγbasis` by
+choosing γ above Corollary 10.10's λ (Cor 10.10's rank clause).

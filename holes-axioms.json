@@ -1223,7 +1223,6 @@
   ],
   "infra_14_2_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1244,7 +1243,6 @@
   ],
   "infra_14_2_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1255,7 +1253,6 @@
   ],
   "infra_14_2_su_small": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1271,7 +1268,6 @@
   ],
   "infra_14_2_subcubes": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5478,7 +5474,6 @@
   ],
   "lemma_14_2": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5935,7 +5930,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:28:01Z",
+ "generated": "2026-12-08T13:29:56Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

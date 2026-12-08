@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:28:01Z",
+ "updated": "2026-12-08T13:29:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 1300,
+ "sorryCount": 68,
+ "doneCount": 1303,
  "counts": {
-  "open": 68,
-  "blocked": 21,
-  "provisional": 139,
-  "done": 1300,
+  "open": 67,
+  "blocked": 20,
+  "provisional": 138,
+  "done": 1303,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 66,
-  "blocked": 17,
-  "provisional": 102,
-  "done": 1148,
+  "open": 65,
+  "blocked": 16,
+  "provisional": 101,
+  "done": 1151,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,18 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_2_su_system",
+   "id": "infra_14_2_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_2_su_small",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_2_subcubes",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -61,7 +71,7 @@
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 7,
+   "T4": 6,
    "T5": 2
   },
   "idk": {
@@ -13435,7 +13445,7 @@
    "paperGoal": false,
    "paper": "lemma_14_2 assemble",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -13450,12 +13460,10 @@
     "theorem_13_5"
    ],
    "blockers": [
-    "infra_14_2_remaining",
     "lemma_12_6"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13742,20 +13750,18 @@
    "label": "infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). §14.2 assemble residual; English steps not ported.",
+   "detail": "§14.2 assemble residual; English steps not ported.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_14_2_subcubes"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -13776,7 +13782,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13850,7 +13855,7 @@
    "label": "Lem 14.2 subcubes: retained vertices fit in χ",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_su_small.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Their sizes are at most χ: the LS bound, point, retained smaller vertices, and requested data all fit within that cardinal (aec.tex 5306), by (16): Corollary 10.10 shows that the same formula gives ‖X_t‖ (5274). Uses hγbasis, Section 14's choice of γ above Cor 10.10's threshold (5266).",
    "path": "main",
@@ -13858,16 +13863,17 @@
    "paperGoal": false,
    "paper": "Lem 14.2 subcubes: retained vertices fit in χ",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_pm_indep_map"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13934,7 +13940,7 @@
    "label": "Lem 14.2 subcubes",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_subcubes.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions. Takes the witnessing basis partitions (IsBasisPartition, aec.tex 5278 'Fix such partitions'; proof: 'subsets of the single global independent basis and hence are independent together') and LS(K) ≤ λ₀ < γ ≤ χ ('the LS bound, point, ... all fit within that cardinal'; 'In particular γ > λ₀'). Arrows now land in X.repiece HX / Y.repiece HY (Def 14.1 'The bases are not named'; 'Their witnessing pieces are subsets I_s± ⊆ H_s±'); the old target X forced HX ⊆ X.piece. Pre-decomposed (Dec 8): assembled from infra_14_2_su_small, infra_14_2_su_ls_closure (with infra_14_2_su_union) and infra_14_2_su_system. hγbasis added (aec.tex 5266 'In every pointed model of cardinality at least γ, model cardinality equals the cardinality of a basis of its point geometry'; interpretation, not a repair).",
    "path": "main",
@@ -13942,12 +13948,10 @@
    "paperGoal": false,
    "paper": "Lem 14.2 subcubes",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_14_2_su_small"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_14_2_su_ls_closure",
@@ -13957,7 +13961,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -45266,7 +45269,7 @@
    "paperGoal": true,
    "paper": "Lem 14.2",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -45277,7 +45280,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -58239,6 +58241,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_pm_indep_map",
+   "to": "infra_14_2_su_small",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -58395,7 +58402,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_14_2_su_small",
   "infra_14_3_step",
   "infra_14_5_point",
   "infra_713_prime_hull",
