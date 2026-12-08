@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:46:52Z\
-**`sorry` tokens in `AEC/`:** 54 · 42 open · 56 blocked · 0 idk · 1483 done + 134 provisional · 1715 nodes.
+**Updated:** 2026-12-08T21:47:41Z\
+**`sorry` tokens in `AEC/`:** 53 · 41 open · 56 blocked · 0 idk · 1484 done + 134 provisional · 1715 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_wu_cof_R` | blocked | open |
-| `infra_713s_wu_limit_finish` | open | done |
+| `infra_713s_wu_cof_R` | open | done |
 
 ## Open now
 
@@ -48,7 +47,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
-| `infra_713s_wu_cof_R` | infra | Lemma 7.12(2) (scheme): the limit step by a coherent union over a cofinal set of at most µ stages | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_713s_wu_stable_side` | infra | Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_73s_br_core` | infra | Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor | `AEC/Section7/infra_73s_br_core.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
@@ -633,9 +631,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `general_theorem_7_9_scheme` |
 | blocked | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `infra_713s_wu_common` |
 | done | `infra_713s_wu_base_R` | infra | Lemma 7.12(2) (scheme): the base state of the common-object recursion at the least stage |  |
-| open | `infra_713s_wu_cof_R` | infra | Lemma 7.12(2) (scheme): the limit step by a coherent union over a cofinal set of at most µ stages |  |
+| done | `infra_713s_wu_cof_R` | infra | Lemma 7.12(2) (scheme): the limit step by a coherent union over a cofinal set of at most µ stages |  |
 | blocked | `infra_713s_wu_common` | infra | Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark | `infra_713s_wu_long`, `infra_713s_wu_short` |
-| blocked | `infra_713s_wu_good` | infra | Lemma 7.12(2) (scheme): the common-object recursion is valid at every stage | `infra_713s_wu_cof_R`, `infra_713s_wu_stable_R` |
+| blocked | `infra_713s_wu_good` | infra | Lemma 7.12(2) (scheme): the common-object recursion is valid at every stage | `infra_713s_wu_stable_R` |
 | done | `infra_713s_wu_limit` | infra | Lemma 7.12(2) (scheme): limit step of the common objects (coherent unions) |  |
 | done | `infra_713s_wu_limit_finish` | infra | Lemma 7.12(2) (scheme): a limit state receiving both stages, from coherent arrows at earlier stages |  |
 | blocked | `infra_713s_wu_long` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object) | `infra_713s_wu_recursion` |

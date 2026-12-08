@@ -503,7 +503,56 @@ theorem infra_713s_wu_cof_R (hW : IsWorkingPackage W) (k : WithTop L.δ)
     (H : infra_713s_wuLimHyp C C' e ei k cf mf)
     (HC : ∃ D : Set (Set.Iio k), #D ≤ μ ∧ ∀ i, ∃ d ∈ D, i ≤ d) :
     ∃ R, infra_713s_wuLimSpec C C' e ei k cf mf R := by
-  sorry
+  obtain ⟨hs, hne, hok, hn, hnid, hntr, hnG, hnG'⟩ := H
+  let n : ∀ i j : Set.Iio k, i ≤ j →
+      SystemArrow K S (W.asSystem hμ (cf i).1) (W.asSystem hμ (cf j).1) :=
+    fun i j h => (hn i j h).arr
+  have hnapp : ∀ i j (h : i ≤ j) o, mf i j ⟨(cf i).1, o⟩ = ⟨(cf j).1, (n i j h).mapOcc o⟩ :=
+    fun i j h o => (hn i j h).arr_apply o
+  have hid : ∀ i, n i i le_rfl = SystemArrow.refl _ := fun i =>
+    infra_713s_wu_arrow_eq fun o => infra_713s_wu_occ_inj ((hnapp i i le_rfl o).symm.trans (hnid i o))
+  have hcomp : ∀ i j l (hij : i ≤ j) (hjl : j ≤ l),
+      SystemArrow.comp (n i j hij) (n j l hjl) = n i l (hij.trans hjl) :=
+    fun i j l hij hjl => infra_713s_wu_arrow_eq fun o => infra_713s_wu_occ_inj (by
+      have := hntr i j l hij hjl o
+      rw [hnapp i l (hij.trans hjl), hnapp i j hij, hnapp j l hjl] at this
+      exact this.symm)
+  let G : ∀ i : Set.Iio k, SystemArrow K S (W.asSystem hμ (C.stage i)) (W.asSystem hμ (cf i).1) :=
+    fun i => (hok i).1.arr
+  let G' : ∀ i : Set.Iio k,
+      SystemArrow K S (W.asSystem hμ (C'.stage (e.withTopCongr i))) (W.asSystem hμ (cf i).1) :=
+    fun i => (hok i).2.1.arr
+  have hnGa : ∀ i j (h : i ≤ j), SystemArrow.comp (G i) (n i j h) =
+      SystemArrow.comp (C.step (show i.1 ≤ j.1 from h)) (G j) :=
+    fun i j h => infra_713s_wu_arrow_eq fun o => infra_713s_wu_occ_inj (by
+      have := hnG i j h o
+      rw [(hok i).1.arr_apply, hnapp i j h, (hok j).1.arr_apply] at this
+      exact this)
+  have hnGa' : ∀ i j (h : i ≤ j), SystemArrow.comp (G' i) (n i j h) =
+      SystemArrow.comp (C'.step (e.withTopCongr.monotone (show i.1 ≤ j.1 from h))) (G' j) :=
+    fun i j h => infra_713s_wu_arrow_eq fun o => infra_713s_wu_occ_inj (by
+      have := hnG' i j h o
+      rw [(hok i).2.1.arr_apply, hnapp i j h, (hok j).2.1.arr_apply] at this
+      exact this)
+  obtain ⟨U, l, Gk, Gk', hl, hGk, hGk', hlc, hGkc, hGkc'⟩ := infra_713s_wu_limit hW C C'
+    e.withTopCongr k hs hne HC (fun i => (cf i).1) n (fun i j h => (hn i j h).arr_perm) hid hcomp
+    G G' (fun i => (hok i).1.arr_perm) (fun i => (hok i).2.1.arr_perm) hnGa hnGa'
+  have H1 : ∀ i o, infra_713s_wuPack Gk ⟨C.stage k, (C.step (le_of_lt i.2)).mapOcc o⟩ =
+      infra_713s_wuPack (l i) ((cf i).2.1 ⟨C.stage i.1, o⟩) := fun i o => by
+    rw [infra_713s_wuPack_apply, (hok i).1.arr_apply, infra_713s_wuPack_apply]
+    exact congrArg (Sigma.mk U) (congrArg (fun F => SystemArrow.mapOcc F o) (hGkc i))
+  have H2 : ∀ i o, infra_713s_wuPack Gk' ⟨C'.stage (e.withTopCongr k),
+      (C'.step (e.withTopCongr.monotone (le_of_lt i.2))).mapOcc o⟩ =
+      infra_713s_wuPack (l i) ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩) := fun i o => by
+    rw [infra_713s_wuPack_apply, (hok i).2.1.arr_apply, infra_713s_wuPack_apply]
+    exact congrArg (Sigma.mk U) (congrArg (fun F => SystemArrow.mapOcc F o) (hGkc' i))
+  refine ⟨((U, infra_713s_wuPack Gk, infra_713s_wuPack Gk'), fun i => infra_713s_wuPack (l i)),
+    infra_713s_wu_limit_finish C C' e ei k hs hne cf hok _ _
+      (infra_713s_wuIsArr.of_arrow Gk hGk) (infra_713s_wuIsArr.of_arrow Gk' hGk') H1 H2,
+    fun i => infra_713s_wuIsArr.of_arrow (l i) (hl i), fun i j h o => ?_, H1, H2⟩
+  show infra_713s_wuPack (l j) (mf i j ⟨(cf i).1, o⟩) = infra_713s_wuPack (l i) ⟨(cf i).1, o⟩
+  rw [hnapp i j h, infra_713s_wuPack_apply, infra_713s_wuPack_apply]
+  exact congrArg (Sigma.mk U) (congrArg (fun F => SystemArrow.mapOcc F o) (hlc i j h))
 
 /-- One side of the stable limit: the function on `M_κ` is the one on `M_{φ b}` after the
 inverse of the onto step `φ b → κ`. -/
