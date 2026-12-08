@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:38:30Z",
+ "updated": "2026-12-08T20:40:08Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1459,
+ "sorryCount": 57,
+ "doneCount": 1460,
  "counts": {
   "open": 45,
-  "blocked": 54,
+  "blocked": 53,
   "provisional": 130,
-  "done": 1459,
+  "done": 1460,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 45,
-  "blocked": 46,
+  "blocked": 45,
   "provisional": 89,
-  "done": 1309,
+  "done": 1310,
   "idk": 0
  },
  "legend": {
@@ -43,6 +43,16 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
  "statusChanges": [
+  {
+   "id": "infra_78s_tied_base_mono",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_78s_tied_restrict",
+   "from": "open",
+   "to": "done"
+  },
   {
    "id": "infra_713s_witness_unique",
    "from": "open",
@@ -23852,7 +23862,7 @@
    "file": "AEC/Section7/infra_713s_witness_unique.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_wu_common. aec.tex 3075 '... and identifies their whole types'; general-scheme form of general_lemma_7_12 (uniqueness).",
+   "detail": "aec.tex 3075 '... and identifies their whole types'; general-scheme form of general_lemma_7_12 (uniqueness).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23885,7 +23895,7 @@
    "file": "AEC/Section7/infra_713s_wu_common.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_wu_limit, infra_713s_wu_succ. aec.tex 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... The final common ambient identifies every mark.'",
+   "detail": "aec.tex 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... The final common ambient identifies every mark.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -29279,8 +29289,7 @@
    "holes": [],
    "blockers": [
     "infra_78s_st_union",
-    "infra_78s_tied_base_mono",
-    "infra_78s_tied_restrict"
+    "infra_78s_tied_base_mono"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29368,7 +29377,7 @@
    "label": "Prop 7.8 (scheme): base monotonicity of tied freeness",
    "section": 7,
    "file": "AEC/Section7/infra_78s_tied_base_mono.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 2983 'Local character makes its type free from some X_j. Its restrictions at every later successor are then free from their preceding base'; port of infra_78_tiedFree_base_mono with Lemma 6.9 at the level.",
    "path": "main",
@@ -29379,9 +29388,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_78s_tied_restrict"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_610s_ta_move",
@@ -29432,7 +29439,7 @@
    "label": "Prop 7.8 (scheme): restriction of tied freeness along X → A → B",
    "section": 7,
    "file": "AEC/Section7/infra_78s_tied_restrict.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2983 'Its restrictions at every later successor are then free from their preceding base'; port of infra_78_tiedFree_restrict.",
    "path": "main",
@@ -29440,7 +29447,7 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): restriction of tied freeness along X → A → B",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -29449,7 +29456,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64894,7 +64900,6 @@
   "infra_12_6_above",
   "infra_713_prime_hull",
   "infra_73s_alt2_exists",
-  "infra_78s_tied_restrict",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

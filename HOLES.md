@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:38:30Z\
-**`sorry` tokens in `AEC/`:** 58 · 45 open · 54 blocked · 0 idk · 1459 done + 130 provisional · 1688 nodes.
+**Updated:** 2026-12-08T20:40:08Z\
+**`sorry` tokens in `AEC/`:** 57 · 45 open · 53 blocked · 0 idk · 1460 done + 130 provisional · 1688 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_witness_unique` | open | blocked |
-| `infra_713s_wu_common` | open | blocked |
+| `infra_78s_tied_base_mono` | blocked | open |
+| `infra_78s_tied_restrict` | open | done |
 
 ## Open now
 
@@ -55,8 +55,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
 | `infra_78s_st_fodor` | infra | Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor) | `AEC/Section7/infra_78s_st_fodor.lean` |  |
 | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix | `AEC/Section7/infra_78s_st_union.lean` |  |
+| `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness | `AEC/Section7/infra_78s_tied_base_mono.lean` |  |
 | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing | `AEC/Section7/infra_78s_tied_reindex.lean` |  |
-| `infra_78s_tied_restrict` | infra | Prop 7.8 (scheme): restriction of tied freeness along X → A → B | `AEC/Section7/infra_78s_tied_restrict.lean` |  |
 | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
@@ -813,12 +813,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p |  |
 | open | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A |  |
 | open | `infra_78s_st_fodor` | infra | Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor) |  |
-| blocked | `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix | `infra_78s_st_union`, `infra_78s_tied_base_mono`, `infra_78s_tied_restrict` |
+| blocked | `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix | `infra_78s_st_union`, `infra_78s_tied_base_mono` |
 | open | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix |  |
 | provisional | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `infra_78s_st_fodor`, `infra_78s_st_free`, `infra_78s_tied_reindex` |
-| blocked | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness | `infra_78s_tied_restrict` |
+| open | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness |  |
 | open | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing |  |
-| open | `infra_78s_tied_restrict` | infra | Prop 7.8 (scheme): restriction of tied freeness along X → A → B |  |
+| done | `infra_78s_tied_restrict` | infra | Prop 7.8 (scheme): restriction of tied freeness along X → A → B |  |
 | done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
 | done | `infra_79_descent` | infra | Thm 7.9 descent: isolation over A descends to A' (Lemma 6.17 + mixed Lemma 7.6) |  |
 | done | `infra_79_descent_bounded` | infra | Thm 7.9 descent step for a bounded mark |  |
