@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T19:53:00Z",
+ "updated": "2026-12-08T19:53:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1455,
+ "sorryCount": 57,
+ "doneCount": 1457,
  "counts": {
-  "open": 48,
-  "blocked": 46,
+  "open": 47,
+  "blocked": 45,
   "provisional": 120,
-  "done": 1455,
+  "done": 1457,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 48,
-  "blocked": 40,
+  "open": 47,
+  "blocked": 39,
   "provisional": 87,
-  "done": 1295,
+  "done": 1297,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_finite_to_level",
+   "id": "infra_713s_finite_base_change",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_lift_proj",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -23467,7 +23472,7 @@
    "label": "Thm 7.13 (scheme): base change of level finite products",
    "section": 7,
    "file": "AEC/Section7/infra_713s_finite_base_change.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075 '... by Proposition 6.12. They are therefore the required products of the lifted marginal types.'; 2733 '(p ⊗ q)^B = p_B ⊗ q^B'. Port of infra_713_finite_base_change.",
    "path": "main",
@@ -23475,7 +23480,7 @@
    "paperGoal": false,
    "paper": "Thm 7.13 (scheme): base change of level finite products",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -23487,7 +23492,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23537,8 +23541,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_lift_det",
-    "infra_713s_lift_proj"
+    "infra_713s_lift_det"
    ],
    "declKind": "theorem",
    "deps": [
@@ -23599,7 +23602,7 @@
    "label": "Thm 7.13 (scheme): finite projections of the lift are products",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift_proj.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types.'",
    "path": "main",
@@ -23610,9 +23613,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_finite_base_change"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_proposition_6_12_scheme",
@@ -23623,7 +23624,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

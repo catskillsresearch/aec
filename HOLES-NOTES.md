@@ -3750,3 +3750,9 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
   product relations pull back along the copy's host arrow (`infra_713s_productTied_pull_left/_joint`). Serves 3075
   "by Proposition 6.12": Proposition 6.12's finite clauses are stated for level products (2664 "Types of tuples of
   length less than ν over A obtained in a larger object are actual ν-types").
+- `infra_713s_finite_base_change` proved (Dec 8) — label: interpretation (not a REPAIR OF ENGLISH PROOF, not a
+  REPAIR OF STUB DECOMPOSITION). Port of `infra_713_finite_base_change` / `infra_713_productTied_base_change`.
+  2733 "Furthermore (p ⊗ q)^B = p_B ⊗ q^B": the binary step (`infra_713s_product_base_change`) realizes the
+  product of the lifted factors as `p_B` joined with a Theorem 6.10 lift of `q_B` over the host of `p_B`
+  (`infra_610s_exist`), and `infra_612s_base_change` identifies it with the lift of `p ⊗ q`; induction on the
+  number of factors with Theorem 6.10 lifts of the partial products.
