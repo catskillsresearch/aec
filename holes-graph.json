@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T22:02:18Z",
+ "updated": "2026-12-08T22:04:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1497,
+ "sorryCount": 47,
+ "doneCount": 1517,
  "counts": {
-  "open": 38,
-  "blocked": 49,
-  "provisional": 134,
-  "done": 1497,
+  "open": 37,
+  "blocked": 42,
+  "provisional": 122,
+  "done": 1517,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 8,
-  "provisional": 41,
-  "done": 150,
+  "blocked": 5,
+  "provisional": 33,
+  "done": 161,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
-  "blocked": 41,
-  "provisional": 93,
-  "done": 1347,
+  "open": 37,
+  "blocked": 37,
+  "provisional": 89,
+  "done": 1356,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,103 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_73s_br_place",
+   "id": "fid_67_general_package",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_75_embed",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "general_75_iso",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "general_75_place",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "general_lemma_7_11",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_lemma_7_12",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_lemma_7_6",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_proposition_7_3",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_proposition_7_5",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_proposition_7_8",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_theorem_7_13",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "general_theorem_7_9",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_73s_alt2_exists",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_73s_block_restrict",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_73s_br_core",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_73s_br_moved",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_73s_uniform_fragment",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_79s_descent",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_79s_m76_fragment",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_79s_mixed_76",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -59,9 +154,9 @@
   },
   "blocked": {
    "T1": 0,
-   "T2": 5,
-   "T3": 7,
-   "T4": 16,
+   "T2": 4,
+   "T3": 6,
+   "T4": 13,
    "T5": 3
   },
   "idk": {
@@ -1786,9 +1881,9 @@
    "label": "Sections 6.15–7.13 package (Path A scope)",
    "section": 6,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Aggregate of the twelve numbered declarations and general_levelClosure, each at its stated scope. 6.15–6.17 and the restriction/untied/pushed-fragment forms of 7.2, 7.3 and 7.6 admit arbitrary W. The other six require oneVertexShape and W = Cl.P.scheme. No common tail or arbitrary-W assembly is asserted. The unrestricted Section 8 requirement remains unproved as unrestricted general-scheme Sections 6–7 calculus.",
+   "detail": "Aggregate of the twelve numbered declarations and general_levelClosure, each at its stated scope. 6.15–6.17 and the restriction/untied/pushed-fragment forms of 7.2, 7.3 and 7.6 admit arbitrary W. The other six require oneVertexShape and W = Cl.P.scheme. No common tail or arbitrary-W assembly is asserted. The unrestricted Section 8 requirement remains unproved as unrestricted general-scheme Sections 6–7 calculus.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
@@ -1812,16 +1907,7 @@
     "general_theorem_7_13",
     "general_theorem_7_9"
    ],
-   "blockers": [
-    "general_lemma_7_11",
-    "general_lemma_7_12",
-    "general_lemma_7_6",
-    "general_proposition_7_3",
-    "general_proposition_7_5",
-    "general_proposition_7_8",
-    "general_theorem_7_13",
-    "general_theorem_7_9"
-   ]
+   "blockers": []
   },
   {
    "id": "fid_72_mixed_sentence",
@@ -3001,7 +3087,7 @@
    "label": "Prop 7.5 clause 1 embed (general ordinary scheme)",
    "section": 8,
    "file": "AEC/Section7/GeneralPrimeness.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "English Prop 7.5(1) on a shared closed tail: embed Y→N over X sending b↦b' (incl. prescribed bounded match rider). Built by ω-exhaustion from general_75_place, then Def 5.2(4).",
    "path": "main",
@@ -3017,9 +3103,7 @@
    "deps": [
     "general_75_place"
    ],
-   "blockers": [
-    "general_75_place"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -3045,7 +3129,7 @@
    "label": "Prop 7.5 clause 2 iso (general ordinary scheme)",
    "section": 8,
    "file": "AEC/Section7/GeneralPrimeness.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "English Prop 7.5(2) on a shared closed tail: two all-dominated objects over X+b are structurally isomorphic over those data (incl. prescribed bounded match). Back-and-forth of the clause-1 construction; needs IsOrdinaryScheme.",
    "path": "main",
@@ -3061,9 +3145,7 @@
    "deps": [
     "general_75_place"
    ],
-   "blockers": [
-    "general_75_place"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -3089,7 +3171,7 @@
    "label": "Prop 7.5 place/saturation step (general ordinary scheme)",
    "section": 8,
    "file": "AEC/Section7/GeneralPrimeness.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "English Prop 7.5 proof: one saturation/isolation place step extending a correct match of (b,c_n) by an isolating fragment for (b,c_{n+1}). Feeds the ω-exhaustion for clauses 1–2.",
    "path": "main",
@@ -3105,9 +3187,7 @@
    "deps": [
     "general_proposition_7_3"
    ],
-   "blockers": [
-    "general_proposition_7_3"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -3413,9 +3493,9 @@
    "label": "Lem 7.11 (Path A only)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, a finite same-level x whose joint with each finite injective selection of marks is a tied product over A is tied-free from A over M_delta. The all-dominated-increment General.TiedListWitnessingChain is retained field for field; eligibility bounds the wide test arity below μ and closure gives both recursion bounds for infra_711_at_level. The tied successor and limit arguments for arbitrary schemes remain unported.",
+   "detail": "Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, a finite same-level x whose joint with each finite injective selection of marks is a tied product over A is tied-free from A over M_delta. The all-dominated-increment General.TiedListWitnessingChain is retained field for field; eligibility bounds the wide test arity below μ and closure gives both recursion bounds for infra_711_at_level. The tied successor and limit arguments for arbitrary schemes remain unported.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3436,9 +3516,7 @@
     "infra_711_induction",
     "infra_711_successor"
    ],
-   "blockers": [
-    "general_theorem_7_9"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 86,
     "tier": "T5",
@@ -3458,9 +3536,9 @@
    "label": "Lem 7.12 (Path A only)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, each well-ordered product-independent list of finite tuples with |δ| ≤ μ admits an all-dominated-increment tied chain coupled to the given ambient. For two witnessed lists of bounded entries, each of total length ≤ μ, matching successive marginals gives a single amalgam of the whole lists, not uniqueness of the chains. The chain construction and common-object recursion for arbitrary working schemes remain unported.",
+   "detail": "Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, each well-ordered product-independent list of finite tuples with |δ| ≤ μ admits an all-dominated-increment tied chain coupled to the given ambient. For two witnessed lists of bounded entries, each of total length ≤ μ, matching successive marginals gives a single amalgam of the whole lists, not uniqueness of the chains. The chain construction and common-object recursion for arbitrary working schemes remain unported.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3481,9 +3559,7 @@
     "infra_712u_marks",
     "lemma_7_12_existence"
    ],
-   "blockers": [
-    "general_lemma_7_11"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 90,
     "tier": "T5",
@@ -3544,9 +3620,9 @@
    "label": "general Lemma 7.6",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 7.6 for an arbitrary working scheme: descent of isolation to the fragment pushed along f. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
+   "detail": "Lemma 7.6 for an arbitrary working scheme: descent of isolation to the fragment pushed along f. Statement is the single-scheme statement with P.scheme->W, oneVertexShape->S, P.eligible->W.eligible, under IsWorkingPackage W; vocabulary ported in AEC/Section7/GeneralVocabulary.lean.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3565,9 +3641,7 @@
     "general_levelClosure",
     "general_proposition_7_5"
    ],
-   "blockers": [
-    "general_proposition_7_5"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 80,
     "tier": "T4",
@@ -3794,9 +3868,9 @@
    "label": "general Prop 7.3",
    "section": 8,
    "file": "AEC/Section7/general_proposition_7_3.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2852 'Proposition 7.3. There is a bound function h, depending only on the fixed working scheme, with the following property. Put σ = |u, c| + ℵ_0. At sufficiently closed eligible levels, precisely one of the following alternatives holds for q = tp(u, c/A): 1. q is isolated relative to u by a fragment of size at most h(σ); 2. there are an extension A ≤ B at the same level and an extension q_B of q such that q_B ≠ q_{B^fr}, q_B ↾ u = tp(u/A)_{B^fr}.' (restated Dec 8 to the paper's statement)",
+   "detail": "aec.tex 2852 'Proposition 7.3. There is a bound function h, depending only on the fixed working scheme, with the following property. Put σ = |u, c| + ℵ_0. At sufficiently closed eligible levels, precisely one of the following alternatives holds for q = tp(u, c/A): 1. q is isolated relative to u by a fragment of size at most h(σ); 2. there are an extension A ≤ B at the same level and an extension q_B of q such that q_B ≠ q_{B^fr}, q_B ↾ u = tp(u/A)_{B^fr}.' (restated Dec 8 to the paper's statement)",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3807,7 +3881,6 @@
    "holes": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -3817,9 +3890,7 @@
     "infra_73s_alt2_exists",
     "infra_73s_exclusive"
    ],
-   "blockers": [
-    "infra_73s_alt2_exists"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 85,
     "tier": "T5",
@@ -3839,9 +3910,9 @@
    "label": "Prop 7.5 (Path A only)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Path A only: IsOrdinaryScheme W, oneVertexShape and W = C.P.scheme, with same-level targets, C.tail membership and the additional wide bound for product freeness. Ordinariness alone does not give this theorem.",
+   "detail": "Path A only: IsOrdinaryScheme W, oneVertexShape and W = C.P.scheme, with same-level targets, C.tail membership and the additional wide bound for product freeness. Ordinariness alone does not give this theorem.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3864,11 +3935,7 @@
     "general_levelClosure",
     "general_proposition_7_3"
    ],
-   "blockers": [
-    "general_75_embed",
-    "general_75_iso",
-    "general_proposition_7_3"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 88,
     "tier": "T5",
@@ -3963,9 +4030,9 @@
    "label": "Prop 7.8 (Path A only)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Demoted to Path A (oneVertexShape, W = Cl.P.scheme). Both English clauses hold on Cl.tail inside T5, chosen before the mark and θ. The mark may have any host; U is at the base level. For |b| ≤ θ the hypothesis remains General.SatisfiesContinuityTied Cl p: its witness tail and chains give single-model Definition 7.7. The matrix proof for an arbitrary working scheme has not been ported.",
+   "detail": "Demoted to Path A (oneVertexShape, W = Cl.P.scheme). Both English clauses hold on Cl.tail inside T5, chosen before the mark and θ. The mark may have any host; U is at the base level. For |b| ≤ θ the hypothesis remains General.SatisfiesContinuityTied Cl p: its witness tail and chains give single-model Definition 7.7. The matrix proof for an arbitrary working scheme has not been ported.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3987,10 +4054,7 @@
     "infra_78_general",
     "infra_78_marginal_general_level"
    ],
-   "blockers": [
-    "general_lemma_7_6",
-    "general_proposition_7_3"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 90,
     "tier": "T5",
@@ -4022,8 +4086,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_78s_pair",
-    "infra_79s_mixed_76"
+    "infra_78s_pair"
    ],
    "declKind": "theorem",
    "deps": [
@@ -4038,7 +4101,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 3
   },
   {
    "id": "general_tail_closed_under",
@@ -4197,9 +4260,9 @@
    "label": "Thm 7.13 (Path A only)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, bounded product-independent well-ordered lists of finite tuples are determined by their marginals; their tied lifts along permitted same-level extensions preserve finite products and are determined by finite coordinate types. Definition 7.7 holds on that same tail at equal and higher receiving levels. The all-dominated realization and original list agree over the base in a common same-level ambient. The arbitrary-working-scheme theorem is still still needed for unrestricted general-scheme Sections 6–7 calculus.",
+   "detail": "Path A only (oneVertexShape, W = Cl.P.scheme). On Cl.tail inside T5, bounded product-independent well-ordered lists of finite tuples are determined by their marginals; their tied lifts along permitted same-level extensions preserve finite products and are determined by finite coordinate types. Definition 7.7 holds on that same tail at equal and higher receiving levels. The all-dominated realization and original list agree over the base in a common same-level ambient. The arbitrary-working-scheme theorem is still still needed for unrestricted general-scheme Sections 6–7 calculus.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -4223,9 +4286,7 @@
     "infra_713_realize",
     "infra_713_unique_long"
    ],
-   "blockers": [
-    "general_lemma_7_12"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -4308,7 +4369,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4327,9 +4388,9 @@
    "label": "Thm 7.9 (Path A only)",
    "section": 8,
    "file": "AEC/Section7/GeneralPackage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Path A only (oneVertexShape, W = Cl.P.scheme), as in Proposition 7.8. On Cl.tail inside T5 every finite mark, and every bounded mark satisfying General.SatisfiesContinuityTied Cl p, has a same-level all-dominated realization. The input may have any host. Every all-dominated realization embeds over the base and marked occurrences into any realizing ambient at an eligible ν ≥ μ. The closure bound and Definition 7.7 transfer on their original tails. The isolation, retraction-pair and primeness arguments for arbitrary schemes remain unported.",
+   "detail": "Path A only (oneVertexShape, W = Cl.P.scheme), as in Proposition 7.8. On Cl.tail inside T5 every finite mark, and every bounded mark satisfying General.SatisfiesContinuityTied Cl p, has a same-level all-dominated realization. The input may have any host. Every all-dominated realization embeds over the base and marked occurrences into any realizing ambient at an eligible ν ≥ μ. The closure bound and Definition 7.7 transfer on their original tails. The isolation, retraction-pair and primeness arguments for arbitrary schemes remain unported.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -4352,9 +4413,7 @@
     "infra_79_existence_general",
     "infra_79_primeness_mixed_bounded"
    ],
-   "blockers": [
-    "general_proposition_7_8"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 92,
     "tier": "T5",
@@ -4400,7 +4459,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4431,7 +4490,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_79s_descent",
     "infra_79s_lift_isolate"
    ],
    "declKind": "theorem",
@@ -4449,7 +4507,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7804,7 +7862,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 11,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8133,7 +8191,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 11,
+   "column": 9,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8536,7 +8594,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 10,
+   "column": 8,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8620,7 +8678,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 9,
+   "column": 7,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8779,7 +8837,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 9,
+   "column": 7,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -9317,7 +9375,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 11,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9488,7 +9546,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 11,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10264,7 +10322,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 10
   },
   {
    "id": "infra_11_10_tb_common",
@@ -10353,7 +10411,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 12
   },
   {
    "id": "infra_11_10_tree",
@@ -10397,7 +10455,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 12
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10431,7 +10489,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 11
   },
   {
    "id": "infra_11_10_zero",
@@ -10479,7 +10537,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 12
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10511,7 +10569,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 10
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10553,7 +10611,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10883,7 +10941,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 13
   },
   {
    "id": "infra_11_11_free_lift",
@@ -10923,7 +10981,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 13
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -11108,7 +11166,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 15,
+   "column": 13,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11541,7 +11599,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_11_12_chosen",
@@ -11588,7 +11646,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 15
   },
   {
    "id": "infra_11_12_closure",
@@ -11684,7 +11742,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 15
+   "column": 13
   },
   {
    "id": "infra_11_12_cu_reflect",
@@ -11712,7 +11770,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 15
+   "column": 13
   },
   {
    "id": "infra_11_12_cu_span",
@@ -11740,7 +11798,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 15
+   "column": 13
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -11797,7 +11855,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_11_12_fb_product",
@@ -11831,7 +11889,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_11_12_fh_image",
@@ -11859,7 +11917,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_11_12_fh_scheme",
@@ -11889,7 +11947,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_11_12_finite",
@@ -11983,7 +12041,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 15
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12068,7 +12126,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 15
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12366,7 +12424,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 15
+   "column": 13
   },
   {
    "id": "infra_11_13_dom_onto",
@@ -12399,7 +12457,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 15
+   "column": 13
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -12476,7 +12534,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_11_13_embed",
@@ -12523,7 +12581,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 15
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13019,7 +13077,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 18
+   "column": 16
   },
   {
    "id": "infra_11_5_glue_pointed",
@@ -13049,7 +13107,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 15
   },
   {
    "id": "infra_11_5_glue_system",
@@ -13359,7 +13417,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 12,
+   "column": 10,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13442,7 +13500,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 13,
+   "column": 11,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13473,7 +13531,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 13,
+   "column": 11,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13505,7 +13563,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 13,
+   "column": 11,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13560,7 +13618,7 @@
     "theorem_2_6"
    ],
    "idk": false,
-   "column": 13,
+   "column": 11,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13785,7 +13843,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 14,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14208,7 +14266,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 18
+   "column": 16
   },
   {
    "id": "infra_11_9_setup",
@@ -14568,7 +14626,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 16
   },
   {
    "id": "infra_12_3_above",
@@ -16376,7 +16434,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 19
+   "column": 17
   },
   {
    "id": "infra_14_4_assemble",
@@ -16727,7 +16785,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 19
+   "column": 17
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17001,7 +17059,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 20
+   "column": 18
   },
   {
    "id": "infra_14_5_remaining",
@@ -23483,7 +23541,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 10
   },
   {
    "id": "infra_713s_continuity",
@@ -23516,7 +23574,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23649,7 +23707,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23695,7 +23753,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 9
   },
   {
    "id": "infra_713s_lift_proj",
@@ -23792,7 +23850,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23837,7 +23895,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_713s_witness_unique",
@@ -24933,9 +24991,9 @@
    "label": "Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction)",
    "section": 7,
    "file": "AEC/Section7/infra_73s_alt2_exists.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2868-2878 'Present A = F(I) on a well-order of the level cardinality µ ... Set A_* = F(J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... This is the second alternative.'",
+   "detail": "aec.tex 2868-2878 'Present A = F(I) on a well-order of the level cardinality µ ... Set A_* = F(J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... This is the second alternative.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24944,9 +25002,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_73s_block_restrict"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_73s_alt2_of_block",
@@ -24955,7 +25011,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24999,9 +25054,9 @@
    "label": "Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor",
    "section": 7,
    "file": "AEC/Section7/infra_73s_block_restrict.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2866-2876 'Present A = F (I) on a well-order ... more than σ disjoint consecutive blocks ... Let Z_0 be the set of all term values on J_0 ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... an isomorphism f: A_* ≃ A may be chosen to fix those bounded lists'; port of infra_73_block_restriction to the General presentation API.",
+   "detail": "aec.tex 2866-2876 'Present A = F (I) on a well-order ... more than σ disjoint consecutive blocks ... Let Z_0 be the set of all term values on J_0 ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... an isomorphism f: A_* ≃ A may be chosen to fix those bounded lists'; port of infra_73_block_restriction to the General presentation API.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25010,9 +25065,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_73s_br_core"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_73s_br_core",
@@ -25021,7 +25074,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -25032,9 +25084,9 @@
    "label": "Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor",
    "section": 7,
    "file": "AEC/Section7/infra_73s_br_core.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2866-2874 'Present A = F (I) on a well-order ... Let Z_0 be the set of all term values on J_0 ... By Lemma 6.4, give both types placements ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... The testing theorem proves equality over A_*.'",
+   "detail": "aec.tex 2866-2874 'Present A = F (I) on a well-order ... Let Z_0 be the set of all term values on J_0 ... By Lemma 6.4, give both types placements ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... The testing theorem proves equality over A_*.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25043,9 +25095,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_73s_br_moved"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_64_wellOrdered",
@@ -25057,7 +25107,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -25095,7 +25144,7 @@
    "label": "Prop 7.3 (scheme): q answers a test and its block-moved copy alike",
    "section": 7,
    "file": "AEC/Section7/infra_73s_br_moved.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2872 'No position of either candidate separates the interior of J, so the move preserves the natural diagram with either candidate.'; port of infra_73_moved_answer via natDiag_pattern.",
    "path": "main",
@@ -25104,7 +25153,7 @@
    "paper": "Prop 7.3 (scheme): q answers a test and its block-moved copy alike",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -25114,7 +25163,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -25267,7 +25315,7 @@
    "label": "Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ)",
    "section": 7,
    "file": "AEC/Section7/infra_73s_uniform_fragment.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2852 'There is a bound function h, depending only on the fixed working scheme ... precisely one of the following alternatives holds for q = tp(u, c/A): 1. q is isolated relative to u by a fragment of size at most h(σ); 2. ...'",
    "path": "main",
@@ -25278,9 +25326,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "general_proposition_7_3"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_proposition_7_3",
@@ -25289,7 +25335,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -29744,7 +29789,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 1
   },
   {
    "id": "infra_78s_en_levels",
@@ -29930,7 +29975,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 2
   },
   {
    "id": "infra_78s_rename_iso",
@@ -30014,7 +30059,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 1
   },
   {
    "id": "infra_78s_sh_majority",
@@ -30951,7 +30996,7 @@
    "label": "7.9 (any scheme) descent",
    "section": 7,
    "file": "AEC/Section7/infra_79s_descent.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3022: Lemma 6.17 gives tp(b,d/A) = tp(b,d/A')^fr_A; downward transfer (mixed Lemma 7.6) gives isolation over A'. Thus U' is all-dominated over A' + b. Proved from general_lemma_6_17_at (Lemma 6.17 on testingClosed C succ) and infra_79s_mixed_76 (downward transfer).",
    "path": "main",
@@ -30962,9 +31007,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_79s_mixed_76"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_79s_mixed_76"
@@ -30972,7 +31015,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -31299,7 +31341,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -31351,7 +31393,7 @@
    "label": "Lemma 7.6 mixed: bounded isolating fragment of q_B",
    "section": 7,
    "file": "AEC/Section7/infra_79s_m76_fragment.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2914 'By Proposition 7.3, choose a large-base isolating fragment W ⊆ B with |W| ≤ h(|u, c| + ℵ₀) < ν.'",
    "path": "main",
@@ -31362,9 +31404,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_73s_uniform_fragment"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_73s_uniform_fragment"
@@ -31372,7 +31412,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -31502,7 +31541,7 @@
    "label": "Lemma 7.6 mixed levels (any scheme)",
    "section": 7,
    "file": "AEC/Section7/infra_79s_mixed_76.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3177: for A ≤ B at levels ν ≤ µ and |u,c| < ν, if the free lift q_B is isolated relative to u then so is q_A; ν sufficiently closed. General-scheme mixed-level form of infra_78_tied_descent_mixed.",
    "path": "main",
@@ -31513,9 +31552,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_79s_m76_fragment"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_79s_m76_approx",
@@ -31527,7 +31564,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -32274,7 +32310,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -33022,7 +33058,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9,
+   "column": 7,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -33619,7 +33655,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -34060,7 +34096,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9,
+   "column": 7,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -38053,7 +38089,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -44892,7 +44928,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_83_values_realize_down",
@@ -45401,7 +45437,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -47172,7 +47208,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -48026,7 +48062,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_9_1_above",
@@ -48066,7 +48102,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 7
   },
   {
    "id": "infra_9_1_assemble",
@@ -48376,7 +48412,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 8
   },
   {
    "id": "infra_9_2_assemble",
@@ -48942,7 +48978,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -66006,10 +66042,11 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_713_prime_hull",
-  "infra_73s_br_moved",
+  "infra_78s_en_build",
+  "infra_78s_sh_build",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 20
+ "columnCount": 18
 }

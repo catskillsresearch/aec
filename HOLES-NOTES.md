@@ -4057,3 +4057,8 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   arrow `ψ ; q.incl`, prescription `q.val` (coherence is reflexivity of the reindexed list), and term
   representatives of the placed tuple (`exists_termRep`). aec.tex 2870 "By Lemma 6.4, give both types
   placements over the displayed presentation of A". Not a repair.
+- `infra_73s_br_moved` proved (Dec 8): both placed joints are lists of terms over J' (`pushOcc_term`); the
+  moved list has the same order pattern against the placement positions (`infra_73_not_meets`, since none
+  meets block b) and among itself (`mv` strictly monotone), so `natDiag_pattern` gives equal diagrams in
+  F(J'), and the placement transfers both answers to q. aec.tex 2872 "the move preserves the natural
+  diagram with either candidate". Not a repair.

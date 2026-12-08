@@ -399,7 +399,6 @@
   ],
   "general_proposition_7_3": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2967,7 +2966,6 @@
   ],
   "infra_73s_alt2_exists": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2978,13 +2976,11 @@
   ],
   "infra_73s_block_restrict": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_73s_br_core": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2995,7 +2991,6 @@
   ],
   "infra_73s_br_moved": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3026,7 +3021,6 @@
   ],
   "infra_73s_uniform_fragment": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3877,7 +3871,6 @@
   ],
   "infra_79s_descent": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3939,7 +3932,6 @@
   ],
   "infra_79s_m76_fragment": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3965,7 +3957,6 @@
   ],
   "infra_79s_mixed_76": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6896,7 +6887,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T22:02:18Z",
+ "generated": "2026-12-08T22:04:36Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
