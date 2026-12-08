@@ -1,6 +1,9 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_6_pB_exist
+public import AEC.Section10.infra_10_6_pB_lift
+public import AEC.Section10.infra_10_6_pB_testing
+public import AEC.Section10.infra_10_6_pB_restrict
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
@@ -46,7 +49,15 @@ theorem infra_10_6_pB (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
       ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
         q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
-  sorry
+  refine ⟨infra_10_6_pB_exist K D hD hD0 W hW hlev hne C, ?_,
+    infra_10_6_pB_lift K D hD hD0 W hW hlev hne C⟩
+  intro μ hμ B q₁ q₂ e hsing hn1 hn2 hx1 hx2
+  -- the uniform comparison size fits below λ₀ (aec.tex 4070 "a fixed bound below λ₀")
+  have hsz : (singleModelData_of_categorical K).g aleph0 + ls K < D.lam0 :=
+    Cardinal.add_lt_of_lt (hD0.1.le) (hD0.closedLevel.g_lt le_rfl hD0.1) hD0.closedLevel.ls_lt
+  exact infra_10_6_pB_testing K D hD hD0 W hW hlev hne C μ hμ B q₁ q₂ e hsing hn1 hn2 hx1 hx2
+    (fun β hβ Z i => infra_10_6_pB_restrict K D hD hD0 hD0.closedLevel.ls_lt.le W hlev C μ hμ B q₁ q₂ e hn1 hn2 hx1
+      hx2 β (hβ.trans_lt hsz) Z i)
 
 end
 end AEC

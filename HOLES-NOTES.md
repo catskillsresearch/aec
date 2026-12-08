@@ -2207,3 +2207,18 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
    "tp(v/A; B), defined by identification in an amalgam over A"; amalgams in an AEC are strong
    embeddings. The field (and `infra_10_2_type`, open) only gave plain embeddings, which say
    nothing about diagrams. The audit witnesses have `Strong := True`.
+
+### `infra_10_7_st_uniq` DONE; `infra_10_6_pB` pre-decomposed (Dec 8)
+
+- `st_uniq` (aec.tex 4084) is proved from `st_uniq_section` (4054 sections), amalgamation over a
+  λ₀-section `C ⊆ B` at the closed level λ₀ (Thm 4.11(1)), `st_uniq_fresh` (4076) and
+  `st_uniq_amalg` (Prop 10.2 uniqueness by induction along the list). All four sorry-free.
+- `infra_10_6_pB` (aec.tex 4066–4070) is now assembled from `pB_exist` (open: "Existence of p^B is
+  mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity"), `pB_lift` (open: "Uniqueness
+  and transitivity of free extension prove the assertion for pointed arrows"), `pB_restrict`
+  (proved: restriction to a λ₀-section A ⊆ B containing M₀ and Z, Prop 10.2 identifies the two
+  singletons, so their diagrams on Z agree) and `pB_testing` (open: "The bounded testing theorem
+  gives equality over B", tests of size g(ℵ₀)+LS(K) < λ₀). `pB_testing` and
+  `infra_10_7_st_testing` are the same core (bounded testing over a pointed base); fill them
+  together. `hls0` for `pB_restrict` comes from λ₀ being a closed level (`ls_lt`), so
+  `infra_10_6_pB`'s statement is unchanged.

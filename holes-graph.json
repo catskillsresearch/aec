@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T11:55:16Z",
+ "updated": "2026-12-08T11:59:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 56,
- "doneCount": 1258,
+ "sorryCount": 58,
+ "doneCount": 1259,
  "counts": {
-  "open": 55,
-  "blocked": 4,
+  "open": 57,
+  "blocked": 5,
   "provisional": 152,
-  "done": 1258,
+  "done": 1259,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
-  "blocked": 4,
+  "open": 57,
+  "blocked": 5,
   "provisional": 115,
-  "done": 1106,
+  "done": 1107,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_st_uniq",
-   "from": "blocked",
-   "to": "done"
+   "id": "infra_10_6_pB",
+   "from": "open",
+   "to": "blocked"
   },
   {
-   "id": "infra_10_7_st_uniq_amalg",
+   "id": "infra_10_6_pB_restrict",
    "from": "open",
    "to": "done"
   }
@@ -59,14 +59,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 7,
-   "T4": 41,
+   "T4": 43,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 1,
-   "T4": 1,
+   "T4": 2,
    "T5": 1
   },
   "idk": {
@@ -6566,13 +6566,62 @@
    "label": "10.6 free lift p^B",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_pB.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Unique nonalgebraic extension of p₀ over a pointed model, free along pointed arrows.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB_exist, infra_10_6_pB_lift, infra_10_6_pB_testing. Unique nonalgebraic extension of p₀ over a pointed model, free along pointed arrows.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.6 free lift p^B",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_10_6_pB_exist",
+    "infra_10_6_pB_lift",
+    "infra_10_6_pB_testing"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_6_pB_exist",
+    "infra_10_6_pB_lift",
+    "infra_10_6_pB_restrict",
+    "infra_10_6_pB_testing"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 2,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Existence, uniqueness, and free lifting of p^B, including mixed arrows and naming data already in the base.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_10_6_pB_exist",
+   "label": "10.6: existence of p^B (mixed free extension + Lemma 10.1)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_pB_exist.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6: existence of p^B (mixed free extension + Lemma 10.1)",
    "sectionTitle": "Section 10",
    "verified": false,
    "sorryCount": 1,
@@ -6595,10 +6644,117 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Existence, uniqueness, and free lifting of p^B, including mixed arrows and naming data already in the base.",
-    "score": 60,
+    "reason": "Mixed free extension of p0 over a pointed object (Theorem 6.10 / Cor 6.7) plus Lemma 10.1.",
+    "score": 65,
     "tier": "T4",
-    "tierName": "hard"
+    "tierName": "hard theorem"
+   }
+  },
+  {
+   "id": "infra_10_6_pB_lift",
+   "label": "10.6: p^B lifts freely along pointed arrows",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_pB_lift.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4070 'Uniqueness and transitivity of free extension prove the assertion for pointed arrows.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6: p^B lifts freely along pointed arrows",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Free lift along permitted arrows from uniqueness and transitivity of free extension.",
+    "score": 65,
+    "tier": "T4",
+    "tierName": "hard theorem"
+   }
+  },
+  {
+   "id": "infra_10_6_pB_restrict",
+   "label": "10.6 uniqueness: restriction to a λ₀-section A ⊆ B, equal by Prop 10.2",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_pB_restrict.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 4070 'choose M₀ ≤_K A ≤_K B of size λ₀ containing Z. Both types restrict to nonalgebraic extensions of p₀ over A and are equal there by Proposition 10.2. Their diagrams on Z are consequently equal.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6 uniqueness: restriction to a λ₀-section A ⊆ B, equal by Prop 10.2",
+   "sectionTitle": "Section 10",
+   "verified": true,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
+  },
+  {
+   "id": "infra_10_6_pB_testing",
+   "label": "10.6 uniqueness: bounded testing gives equality over B",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_pB_testing.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4070 'Their diagrams on Z are consequently equal. The bounded testing theorem gives equality over B.' Tests of size g(ℵ₀)+LS(K) < λ₀; same nature as infra_10_7_st_testing.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6 uniqueness: bounded testing gives equality over B",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Bounded testing over a pointed base in the scheme W; same core as infra_10_7_st_testing.",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard theorem"
    }
   },
   {
@@ -6972,7 +7128,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -7229,7 +7385,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 a known product of copies of p^B",
    "sectionTitle": "Section 10",
@@ -7379,7 +7535,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -7466,7 +7622,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -7506,7 +7662,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: θ copies of x inside B by saturation",
    "sectionTitle": "Section 10",
@@ -7585,7 +7741,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -7652,7 +7808,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: bounded testing over B",
    "sectionTitle": "Section 10",
@@ -7696,7 +7852,7 @@
    "paperGoal": false,
    "paper": "10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀)",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
     "Classical.choice",
@@ -55909,6 +56065,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_6_pB_exist",
+   "to": "infra_10_6_pB",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_lift",
+   "to": "infra_10_6_pB",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_testing",
+   "to": "infra_10_6_pB",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_restrict",
+   "to": "infra_10_6_pB",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -56048,12 +56224,10 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_5_omit_union",
-  "infra_10_6_pB",
+  "infra_10_6_pB_exist",
+  "infra_10_6_pB_lift",
+  "infra_10_6_pB_testing",
   "infra_10_6_scheme",
-  "infra_10_7_st_chain",
-  "infra_10_7_st_copies",
-  "infra_10_7_st_local",
-  "infra_10_7_st_testing",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",
@@ -56101,5 +56275,5 @@
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 3
+ "columnCount": 4
 }

@@ -7702,5 +7702,41 @@
   "score": 35,
   "tier": "T3",
   "tierName": "routine construction"
+ },
+ "infra_10_6_pB_exist": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Mixed free extension of p0 over a pointed object (Theorem 6.10 / Cor 6.7) plus Lemma 10.1.",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard theorem"
+ },
+ "infra_10_6_pB_lift": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Free lift along permitted arrows from uniqueness and transitivity of free extension.",
+  "score": 65,
+  "tier": "T4",
+  "tierName": "hard theorem"
+ },
+ "infra_10_6_pB_testing": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Bounded testing over a pointed base in the scheme W; same core as infra_10_7_st_testing.",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard theorem"
  }
 }

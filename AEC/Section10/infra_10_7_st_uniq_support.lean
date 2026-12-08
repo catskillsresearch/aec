@@ -41,6 +41,19 @@ theorem MinimalData.realizes_strong {K : AbstractElementaryClass.{u}} (D : Minim
   rw [← D.singleton N, ← D.singleton M]
   exact h.symm
 
+theorem JointAgree.of_strong {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
+    (lam : Cardinal.{u}) {n : ℕ} {β : Type u} {M N : Model K.τ}
+    (f : Language.Embedding K.τ M.carrier N.carrier) (hf : K.Strong f)
+    (x : Fin n → M.carrier) (y : Fin n → N.carrier) (hxy : ∀ i, f (x i) = y i)
+    (Zm : β → M.carrier) (Zn : β → N.carrier) (hZ : ∀ b, f (Zm b) = Zn b) :
+    JointAgree SD lam x y Zm Zn := by
+  intro ρ h0 hρ hj hM hN hc1 hc2
+  refine SD.of_strong hj hM hN hc1 hc2 _ _ f h0 hf ?_
+  intro i
+  cases i with
+  | inl i => simp [hxy]
+  | inr b => simp [hZ]
+
 theorem JointAgree.of_strong_list {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
     (lam : Cardinal.{u}) {n : ℕ} {β : Type u} {M N : Model K.τ}
     (f : Language.Embedding K.τ M.carrier N.carrier) (hf : K.Strong f)
