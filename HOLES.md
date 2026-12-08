@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T17:16:38Z\
+**Updated:** 2026-12-08T17:19:33Z\
 **`sorry` tokens in `AEC/`:** 64 · 49 open · 57 blocked · 0 idk · 1399 done + 125 provisional · 1630 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,10 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_75s_embed_same` | open | blocked |
-| `infra_75s_es_step` | open | done |
+_None._
 
 ## Open now
 
@@ -87,22 +84,22 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 |---|---|---|---|---|
 | done | `AllDominated.append` | Prop 7.5 riders: all-dominated over X+b gives all-dominated over X+(b,x) for bounded x (prescribed bounded tuple match in clauses 1-2) | `AEC/Section7/PrescribedMatch.lean` |  |
 | done | `NatRel.exists_placedTester` | Prop 4.8/6.3 placed tester for an abstract natural diagram relation (port of PlacedTesting) | `AEC/Section7/GeneralPlacedTesting.lean` |  |
-| done | `NaturalPresentation.exists_adm_hull` | Admissible size-mu enlargement carrying a bounded placement (adm_mono) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.exists_ext` | Admissible extension of any order (adm_padded: append a well-order of eligible size) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.exists_termRep` | Every occurrence of N(M) is a realized term (Def 5.2(2), realize_surjective) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_along` | NatDiag preserved along order embeddings | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_block` | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_of_along` | NatDiag reflected along order embeddings | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_of_diagramEq` | Diagram equality in one admissible presentation gives NatDiag | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_of_repeatsAlong` | Lemma 4.6 orbit argument for N (1826) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_param_count_wo` | Lemma 6.1 (first sentence) over a well-order: <= chi parameter patterns, pigeonhole via natDiag_pattern (2578) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_pattern` | NatDiag depends only on the order pattern (Def 5.2(3), 2387) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_refl` | NatDiag reflexive | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_reindex` | NatDiag passes to reindexed sublists | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_symm` | NatDiag symmetric | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_trans` | NatDiag transitive | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.natDiag_transfer` | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section7/General615.lean` |  |
-| done | `NaturalPresentation.param_count` | Lemma 6.1 (first sentence) for N: two of > chi tuples have one diagram over <= chi parameters (2578) | `AEC/Section7/General615.lean` |  |
+| done | `NaturalPresentation.exists_adm_hull` | Admissible size-mu enlargement carrying a bounded placement (adm_mono) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.exists_ext` | Admissible extension of any order (adm_padded: append a well-order of eligible size) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.exists_termRep` | Every occurrence of N(M) is a realized term (Def 5.2(2), realize_surjective) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_along` | NatDiag preserved along order embeddings | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_block` | Lemma 4.6 for a scheme: disjoint block transpositions for NatDiag (1818) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_of_along` | NatDiag reflected along order embeddings | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_of_diagramEq` | Diagram equality in one admissible presentation gives NatDiag | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_of_repeatsAlong` | Lemma 4.6 orbit argument for N (1826) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_param_count_wo` | Lemma 6.1 (first sentence) over a well-order: <= chi parameter patterns, pigeonhole via natDiag_pattern (2578) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_pattern` | NatDiag depends only on the order pattern (Def 5.2(3), 2387) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_refl` | NatDiag reflexive | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_reindex` | NatDiag passes to reindexed sublists | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_symm` | NatDiag symmetric | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_trans` | NatDiag transitive | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.natDiag_transfer` | Natural diagram independent of the admissible presentation used (from N.natural) | `AEC/Section6/General615.lean` |  |
+| done | `NaturalPresentation.param_count` | Lemma 6.1 (first sentence) for N: two of > chi tuples have one diagram over <= chi parameters (2578) | `AEC/Section6/General615.lean` |  |
 | done | `PlacementRel.compact_placement` | PlacementRel: compact placement over a well-ordered base (Prop 4.9 / Lemma 6.4 argument) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.noEvent` | PlacementRel: no-event comparison (aec.tex 1854) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.normalForm` | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
@@ -122,32 +119,32 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `corollary_6_16` | Cor 6.16 | `AEC/Section6/Results.lean` |  |
 | done | `corollary_6_7` | Cor 6.7 | `AEC/Section6/Results.lean` |  |
 | provisional | `corollary_9_2` | Cor 9.2 | `AEC/Section9/Results.lean` | `infra_9_2_assemble` |
-| done | `diagEq_entry_eq` | diagram equality transports entry equalities (diagram_iso) | `AEC/Section7/General615.lean` |  |
+| done | `diagEq_entry_eq` | diagram equality transports entry equalities (diagram_iso) | `AEC/Section6/General615.lean` |  |
 | done | `exists_split` | Prop 5.7 proof: every increasing list on J ⊕ₗ H splits as fixed J-positions then H-positions (SplitLabel, splitPos, splitPos_strictMono, sumLexEmbedRight_splitPos); first piece of the split-label finite supports of F(J+H) | `AEC/Section5/FixedSupportTerms.lean` |  |
 | done | `general_54_directed_union` | Lemma 5.4 directed unions (scheme) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_padded_arrow` | Lemma 5.4 arrows between padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_padded_natural` | Lemma 5.4 naturality on padded orders | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_padded_object` | Lemma 5.4 padded F(I) is an object | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_54_wellOrdered_directed` | Lemma 5.4 well-ordered subsets directed | `AEC/Section7/GeneralPresentationF.lean` |  |
-| done | `general_615_move_tests` | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section7/General615.lean` |  |
-| done | `general_615_realize_in_substrip` | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `AEC/Section7/General615.lean` |  |
-| done | `general_615_realize_over_S` | general 6.15: saturation in E(S u V) realizes z* over all terms on S | `AEC/Section7/General615.lean` |  |
-| done | `general_615_saturated_in_object` | general 6.15: bounded saturation realized inside the object | `AEC/Section7/General615.lean` |  |
-| done | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section7/General615.lean` |  |
-| done | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section7/General615.lean` |  |
-| done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section7/General615.lean` |  |
-| done | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section7/General615.lean` |  |
-| done | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section7/General615.lean` |  |
-| done | `general_64_frozen` | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `AEC/Section7/General615.lean` |  |
-| done | `general_64_frozen_local` | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple | `AEC/Section7/General615.lean` |  |
-| done | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section7/General615.lean` |  |
-| done | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section7/General615.lean` |  |
-| done | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section7/General615.lean` |  |
-| done | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section7/General615.lean` |  |
-| done | `general_65_testing_wellOrdered` | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section7/General615.lean` |  |
-| done | `general_66_amalgamation` | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section7/General615.lean` |  |
-| done | `general_66_necessity` | Theorem 6.6, types: identification implies agreement (2643) | `AEC/Section7/General615.lean` |  |
-| done | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section7/General615.lean` |  |
+| done | `general_615_move_tests` | general 6.15: support closure S moving tests, keeping order pattern and side of V (Lemma 6.14) | `AEC/Section6/General615.lean` |  |
+| done | `general_615_realize_in_substrip` | general 6.15 step 1: realize a bounded tuple in a substrip of G(Jt) | `AEC/Section6/General615.lean` |  |
+| done | `general_615_realize_over_S` | general 6.15: saturation in E(S u V) realizes z* over all terms on S | `AEC/Section6/General615.lean` |  |
+| done | `general_615_saturated_in_object` | general 6.15: bounded saturation realized inside the object | `AEC/Section6/General615.lean` |  |
+| done | `general_615_shift_to_star` | general 6.15: Lemma 12.6 chain D(z,q) = D(z,q') = D(z*,q') = D(z*,q) at one test size | `AEC/Section6/General615.lean` |  |
+| done | `general_615_shift_to_substrip` | general 6.15 step 1b: shift a placed tuple into a substrip (Lemma 12.6 analog) | `AEC/Section6/General615.lean` |  |
+| done | `general_615_supports` | general 6.15: supporting positions of a bounded tuple of G(J) | `AEC/Section6/General615.lean` |  |
+| done | `general_615_tower_exhaust` | general 6.15 step 3: tower exhaustion with edge naturality | `AEC/Section6/General615.lean` |  |
+| done | `general_615_tower_step` | general 6.15 step 2: omega-tower step on bounded lists | `AEC/Section6/General615.lean` |  |
+| done | `general_64_frozen` | Lemma 6.4 with bounded frozen data, with retention (2630, 4905) | `AEC/Section6/General615.lean` |  |
+| done | `general_64_frozen_local` | Lemma 6.4 frozen data: local diagrams over G(I) and the frozen tuple | `AEC/Section6/General615.lean` |  |
+| done | `general_64_local` | Lemma 6.4 local placements by saturation in X (3640) | `AEC/Section6/General615.lean` |  |
+| done | `general_64_padded` | general Lemma 6.4, padded clause (base not well-ordered) | `AEC/Section6/General615.lean` |  |
+| done | `general_64_wellOrdered` | general Lemma 6.4, well-ordered base | `AEC/Section6/General615.lean` |  |
+| done | `general_65_testing_padded` | Lemma 6.5 testing sentence over an admissible (padded) base: reduction to well-ordered bases | `AEC/Section6/General615.lean` |  |
+| done | `general_65_testing_wellOrdered` | Lemma 6.5 testing sentence over a well-ordered base (from placed 6.3 + 6.4) | `AEC/Section6/General615.lean` |  |
+| done | `general_66_amalgamation` | Theorem 6.6, amalgamation clause for a scheme (2643) | `AEC/Section6/General615.lean` |  |
+| done | `general_66_necessity` | Theorem 6.6, types: identification implies agreement (2643) | `AEC/Section6/General615.lean` |  |
+| done | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section6/General615.lean` |  |
 | done | `general_75_closed_tail` | Prop 7.5 closed eligible tail (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_75_embed` | Prop 7.5 clause 1 embed (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_75_iso` | Prop 7.5 clause 2 iso (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
@@ -156,9 +153,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_1_scheme` | Lemma 6.1 for a working scheme (with specified maps) | `AEC/Section6/general_lemma_6_1_scheme.lean` |  |
-| done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
-| done | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` |  |
-| done | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` |  |
+| done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section6/General615.lean` |  |
+| done | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section6/General615.lean` |  |
+| done | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section6/General615.lean` |  |
 | done | `general_lemma_7_11` | Lem 7.11 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_7_12` | Lem 7.12 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` |  |
@@ -166,17 +163,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
-| done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
+| done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section6/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_7_5` | Prop 7.5 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_proposition_7_5_scheme_embed` | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` | `infra_75s_embed_same` |
 | blocked | `general_proposition_7_5_scheme_product_free` | Prop 7.5 (3) (scheme): product with the mark gives freeness over Y | `AEC/Section7/general_proposition_7_5_scheme_product_free.lean` | `infra_75s_pf_product`, `infra_75s_pf_project`, `infra_75s_pf_tests` |
 | done | `general_proposition_7_8` | Prop 7.8 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_proposition_7_8_scheme` | Prop 7.8 (arbitrary working scheme) | `AEC/Section7/general_proposition_7_8_scheme.lean` | `infra_78s_pair`, `infra_79s_mixed_76` |
-| done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
-| done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
+| done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section6/General615.lean` |  |
+| done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section6/General615.lean` |  |
 | blocked | `general_theorem_6_10_scheme` | Thm 6.10 (scheme): stationary free extension, mixed levels | `AEC/Section6/general_theorem_6_10_scheme.lean` | `infra_610s_exist` |
-| done | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section7/General615.lean` |  |
+| done | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section6/General615.lean` |  |
 | done | `general_theorem_7_13` | Thm 7.13 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_theorem_7_13_prime_avoid` | Thm 7.13 primeness, avoiding form (model level) | `AEC/Section7/general_theorem_7_13_prime_avoid.lean` | `infra_713_prime_hull` |
 | blocked | `general_theorem_7_13_scheme` | Theorem 7.13, arbitrary working scheme | `AEC/Section7/GeneralTheorem713Scheme.lean` | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |

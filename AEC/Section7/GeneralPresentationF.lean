@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section7.General615
+public import AEC.Section6.General615
 public import AEC.Section5.Results
 
 /-!

@@ -3379,3 +3379,4 @@ changes. Lemma 8.2 itself is unchanged.
   `infra_75s_dEq_sub` (sublists), `infra_75s_sat_pull`, all proved.
 - Board: added the missing edges `infra_75s_es_step`, `infra_75s_es_lists` → `infra_75s_embed_same`
   (its proof cites both).
+- File move only (no proof or statement change): `General615.lean` (any-scheme Prop 6.3, Lemmas 6.4/6.5, Theorem 6.6 necessity/sufficiency/amalgamation, Prop 6.15 machinery) moved from AEC/Section7 to AEC/Section6 (Lars t319u). Importer `GeneralPresentationF` and AEC.lean updated; board paths updated. `GeneralPackage.lean` (Section 7) still mixes general Prop 6.15 / Cor 6.16 / Lemma 6.17 with 7.x results; not split (would move statements between modules).
