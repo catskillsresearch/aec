@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:22:38Z\
-**`sorry` tokens in `AEC/`:** 65 · 63 open · 13 blocked · 0 idk · 1265 done + 152 provisional · 1493 nodes.
+**Updated:** 2026-12-08T12:23:39Z\
+**`sorry` tokens in `AEC/`:** 65 · 62 open · 12 blocked · 0 idk · 1265 done + 154 provisional · 1493 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_pm_augment` | blocked | provisional |
+| `infra_pm_closure` | blocked | provisional |
 
 ## Open now
 
@@ -82,7 +85,6 @@ _None._
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
 | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
-| `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) | `AEC/Section10/PointMatroid.lean` |  |
 | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps | `AEC/Section10/PointMatroid.lean` |  |
 | `infra_pm_indep_map` | infra | Def 10.3 independence along strong maps | `AEC/Section10/PointMatroid.lean` |  |
 
@@ -521,19 +523,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -798,6 +787,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1659,8 +1661,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair` |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
-| open | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) |  |
-| blocked | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure | `infra_pm_augment` |
+| provisional | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) | `infra_10_5_exch_finite`, `infra_10_5_pregeom_idem` |
+| provisional | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure | `infra_pm_augment` |
 | open | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps |  |
 | done | `infra_pm_cube_assemble` | infra | Lem 11.4 bases over relative spans assemble |  |
 | done | `infra_pm_indep_insert` | infra | Thm 10.5 exchange for one new point |  |

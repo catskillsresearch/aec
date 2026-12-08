@@ -38,27 +38,6 @@ theorem pointClosureOf_pointIndep {K : AbstractElementaryClass.{u}} (D : Minimal
   simp only [PointClosureOf, pointClosure, Set.mem_ofPred_eq,
     pointIndep_singleton_iff D hD M incl hM x]
 
-/-- **Exchange for one new point** (aec.tex 4026, Theorem 10.5(1)). Over a finite independent set, adding a point
-outside it keeps independence exactly when the point is not in the closure. -/
-theorem infra_pm_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) {F : Set M.carrier} (hF : pointIndep D M incl F)
-    {x : M.carrier} (hx : InPointSet D M incl x) (hxF : x ∉ F) :
-    pointIndep D M incl (insert x F) ↔ x ∉ pointClosure D M incl F := by
-  sorry
-
-/-- **Augmentation** (Steinitz exchange in the pregeometry of Theorem 10.5). -/
-theorem infra_pm_augment (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) {I J : Set M.carrier} (hI : pointIndep D M incl I)
-    (hJ : pointIndep D M incl J) (hlt : I.ncard < J.ncard) :
-    ∃ e ∈ J, e ∉ I ∧ pointIndep D M incl (insert e I) := by
-  sorry
-
 /-- Sets of points all of whose finite subsets are finitely independent. -/
 def PointIndepSet {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (I : Set M.carrier) : Prop :=
@@ -76,6 +55,131 @@ theorem pointIndep_finite {K : AbstractElementaryClass.{u}} {D : MinimalData K} 
     (h : pointIndep D M incl S) : S.Finite := by
   obtain ⟨ys, -, hys⟩ := h
   exact (List.finite_toSet ys).subset fun z hz => (hys z).1 hz
+
+/-- **Exchange for one new point** (aec.tex 4026, Theorem 10.5(1)). Over a finite independent set, adding a point
+outside it keeps independence exactly when the point is not in the closure. -/
+theorem infra_pm_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms)
+    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) {F : Set M.carrier} (hF : pointIndep D M incl F)
+    {x : M.carrier} (hx : InPointSet D M incl x) (hxF : x ∉ F) :
+    pointIndep D M incl (insert x F) ↔ x ∉ pointClosure D M incl F := by
+  have hsub := fun {A B : Set M.carrier} (hAB : A ⊆ B) (hB : pointIndep D M incl B) =>
+    infra_10_5_indep_subset K D hD M incl hM hstrong hcard hls0 hAB hB
+  constructor
+  · rintro hins ⟨-, G, hGF, -, S, ⟨hSG, -, hSmax⟩, hnot⟩
+    have hGS : G ⊆ S := by
+      intro y hy
+      by_contra hyS
+      exact hSmax y hy ⟨hyS, hsub (Set.insert_subset (hGF hy) (hSG.trans hGF)) hF⟩
+    exact hnot ⟨fun hxS => hxF (hGF (hSG hxS)),
+      hsub (Set.insert_subset_insert (hSG.trans hGF)) hins⟩
+  · intro hncl
+    by_contra hdep
+    exact hncl ⟨hx, F, subset_rfl, pointIndep_finite hF, F,
+      ⟨subset_rfl, hF, fun y hy h => h.1 hy⟩, fun h => hdep h.2⟩
+
+/-- **Steinitz exchange** in the point pregeometry: a finite independent set inside the closure
+of a finite independent set `I` has at most `|I|` elements. -/
+theorem pm_steinitz (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms)
+    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) {J : Set M.carrier} (hJ : pointIndep D M incl J) :
+    ∀ (k : ℕ) (I : Set M.carrier), (I \ J).ncard = k → pointIndep D M incl I →
+      J ⊆ pointClosure D M incl I → J.ncard ≤ I.ncard := by
+  have hsub := fun {A B : Set M.carrier} (hAB : A ⊆ B) (hB : pointIndep D M incl B) =>
+    infra_10_5_indep_subset K D hD M incl hM hstrong hcard hls0 hAB hB
+  have hP : ∀ {A : Set M.carrier}, pointIndep D M incl A → A ⊆ {x | InPointSet D M incl x} := by
+    rintro A ⟨ys, hys, hmem⟩ x hx
+    exact hys.inP x ((hmem x).1 hx)
+  have hJfin := pointIndep_finite hJ
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro I hk hI hJI
+  have hIfin := pointIndep_finite hI
+  by_cases hIJ : I \ J = ∅
+  · have hIJ' : I ⊆ J := Set.sdiff_eq_empty.1 hIJ
+    have hJI' : J ⊆ I := by
+      intro e he
+      by_contra heI
+      have hins : pointIndep D M incl (insert e I) := hsub (Set.insert_subset he hIJ') hJ
+      exact ((infra_pm_indep_insert K D hD M incl hM hstrong hcard hls0 hI (hP hJ he) heI).1
+        hins) (hJI he)
+    exact Set.ncard_le_ncard hJI' hIfin
+  · obtain ⟨f, hfI, hfJ⟩ := Set.nonempty_iff_ne_empty.2 hIJ
+    set I' := I \ {f} with hI'
+    have hI'ind : pointIndep D M incl I' := hsub Set.sdiff_subset hI
+    have hI'fin : I'.Finite := hIfin.sdiff
+    have hlt : (I' \ J).ncard < k := by
+      rw [← hk]
+      apply Set.ncard_lt_ncard _ (hIfin.sdiff)
+      refine ⟨fun x hx => ⟨hx.1.1, hx.2⟩, fun h => ?_⟩
+      exact (h ⟨hfI, hfJ⟩).1.2 rfl
+    by_cases hcase : J ⊆ pointClosure D M incl I'
+    · exact (ih _ hlt I' rfl hI'ind hcase).trans (Set.ncard_le_ncard Set.sdiff_subset hIfin)
+    · obtain ⟨e, heJ, hecl⟩ := Set.not_subset.1 hcase
+      have hePt : InPointSet D M incl e := hP hJ heJ
+      have hfPt : InPointSet D M incl f := hP hI hfI
+      have heI' : e ∉ I' := fun h => hecl
+        (infra_10_5_pregeom_ext K D hD M incl hM hstrong hcard I' (hP hI'ind) h)
+      have hfI' : f ∉ I' := fun h => h.2 rfl
+      have hinsf : insert f I' = I := (by rw [Set.insert_sdiff_singleton, Set.insert_eq_of_mem hfI])
+      have hecl' : e ∈ pointClosure D M incl (insert f I') := hinsf ▸ hJI heJ
+      have hfcl : f ∈ pointClosure D M incl (insert e I') :=
+        infra_10_5_exch_finite K D hD M incl hM hstrong hcard hls0 I' hI'fin (hP hI'ind) e f
+          hePt hfPt hfI' hecl' hecl
+      have hI''ind : pointIndep D M incl (insert e I') :=
+        (infra_pm_indep_insert K D hD M incl hM hstrong hcard hls0 hI'ind hePt heI').2 hecl
+      have hI''P := hP hI''ind
+      have hIcl : I ⊆ pointClosure D M incl (insert e I') := by
+        intro y hy
+        by_cases hyf : y = f
+        · exact hyf ▸ hfcl
+        · exact infra_10_5_pregeom_ext K D hD M incl hM hstrong hcard _ hI''P
+            (Or.inr ⟨hy, hyf⟩)
+      have hJI'' : J ⊆ pointClosure D M incl (insert e I') := by
+        intro y hy
+        have h1 := infra_10_5_pregeom_mono K D hD M incl hM hstrong hcard _ _ hIcl (hJI hy)
+        exact infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard _ hI''P h1
+      have hcardeq : (insert e I').ncard = I.ncard := by
+        rw [Set.ncard_insert_of_notMem heI' hI'fin, hI', Set.ncard_sdiff_singleton_of_mem hfI]
+        have : 0 < I.ncard := Set.ncard_pos hIfin |>.2 ⟨f, hfI⟩
+        omega
+      have hlt' : (insert e I' \ J).ncard < k := by
+        have : insert e I' \ J = I' \ J := by
+          ext x; simp only [Set.mem_sdiff, Set.mem_insert_iff]
+          constructor
+          · rintro ⟨rfl | hx, hxJ⟩
+            · exact absurd heJ hxJ
+            · exact ⟨hx, hxJ⟩
+          · rintro ⟨hx, hxJ⟩; exact ⟨Or.inr hx, hxJ⟩
+        rw [this]; exact hlt
+      exact hcardeq ▸ ih _ hlt' _ rfl hI''ind hJI''
+
+/-- **Augmentation** (Steinitz exchange in the pregeometry of Theorem 10.5). -/
+theorem infra_pm_augment (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms)
+    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) {I J : Set M.carrier} (hI : pointIndep D M incl I)
+    (hJ : pointIndep D M incl J) (hlt : I.ncard < J.ncard) :
+    ∃ e ∈ J, e ∉ I ∧ pointIndep D M incl (insert e I) := by
+  have hP : ∀ {A : Set M.carrier}, pointIndep D M incl A → A ⊆ {x | InPointSet D M incl x} := by
+    rintro A ⟨ys, hys, hmem⟩ x hx
+    exact hys.inP x ((hmem x).1 hx)
+  by_contra hcon
+  push Not at hcon
+  have hJI : J ⊆ pointClosure D M incl I := by
+    intro e he
+    by_cases heI : e ∈ I
+    · exact infra_10_5_pregeom_ext K D hD M incl hM hstrong hcard I (hP hI) heI
+    · by_contra hncl
+      exact hcon e he heI
+        ((infra_pm_indep_insert K D hD M incl hM hstrong hcard hls0 hI (hP hJ he) heI).2 hncl)
+  exact absurd (pm_steinitz K D hD M incl hM hstrong hcard hls0 hJ _ I rfl hI hJI) (not_le.2 hlt)
 
 /-- The point geometry of `M` as a finitary matroid on the point set (Theorem 10.5). -/
 noncomputable def pointMatroid (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
@@ -131,7 +235,49 @@ theorem infra_pm_closure (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
     (hls0 : ls K ≤ D.lam0) {S : Set M.carrier} (hS : S ⊆ {x | InPointSet D M incl x}) :
     (pointMatroid K D hD M incl hM hstrong hcard hls0).closure S = pointClosure D M incl S := by
-  sorry
+  set Mt := pointMatroid K D hD M incl hM hstrong hcard hls0
+  have hsub := fun {A B : Set M.carrier} (hAB : A ⊆ B) (hB : pointIndep D M incl B) =>
+    infra_10_5_indep_subset K D hD M incl hM hstrong hcard hls0 hAB hB
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨I, hIS⟩ := Mt.exists_isBasis S hS
+    rw [← hIS.closure_eq_closure] at hx
+    have hxE : x ∈ Mt.E := Mt.closure_subset_ground I hx
+    by_cases hxI : x ∈ I
+    · exact infra_10_5_pregeom_ext K D hD M incl hM hstrong hcard S hS (hIS.subset hxI)
+    · have hnot : ¬ Mt.Indep (insert x I) := fun h =>
+        ((hIS.indep.insert_indep_iff_of_notMem hxI).1 h).2 hx
+      have hIind : PointIndepSet D M incl I := hIS.indep
+      have : ¬ (∀ J ⊆ insert x I, J.Finite → pointIndep D M incl J) := fun h =>
+        hnot ⟨Set.insert_subset hxE hIind.1, h⟩
+      push Not at this
+      obtain ⟨J', hJ'sub, hJ'fin, hJ'dep⟩ := this
+      have hxJ' : x ∈ J' := by
+        by_contra hxJ'
+        exact hJ'dep (hIind.2 J' (fun y hy => (hJ'sub hy).resolve_left
+          (fun h => hxJ' (h ▸ hy))) hJ'fin)
+      set F := J' \ {x}
+      have hFI : F ⊆ I := fun y hy => (hJ'sub hy.1).resolve_left hy.2
+      have hFind : pointIndep D M incl F := hIind.2 F hFI (hJ'fin.sdiff)
+      have hdep : ¬ pointIndep D M incl (insert x F) := by
+        rwa [Set.insert_sdiff_singleton, Set.insert_eq_of_mem hxJ']
+      have hxcl : x ∈ pointClosure D M incl F := by
+        by_contra h
+        exact hdep ((infra_pm_indep_insert K D hD M incl hM hstrong hcard hls0 hFind hxE
+          (fun h => h.2 rfl)).2 h)
+      exact infra_10_5_pregeom_mono K D hD M incl hM hstrong hcard F S
+        (hFI.trans hIS.subset) hxcl
+  · rintro ⟨hxP, G, hGS, hGfin, S0, ⟨hS0G, hS0ind, -⟩, hnot⟩
+    have hS0P : S0 ⊆ {x | InPointSet D M incl x} := hS0G.trans (hGS.trans hS)
+    have hS0M : Mt.Indep S0 := ⟨hS0P, fun J hJ _ => hsub hJ hS0ind⟩
+    apply Mt.closure_subset_closure (hS0G.trans hGS)
+    by_cases hxS0 : x ∈ S0
+    · exact Mt.subset_closure S0 hS0P hxS0
+    · have hni : ¬ Mt.Indep (insert x S0) := fun h =>
+        hnot ⟨hxS0, h.2 _ subset_rfl ((hGfin.subset hS0G).insert x)⟩
+      by_contra hxcl
+      exact hni ((hS0M.insert_indep_iff_of_notMem hxS0).2 ⟨hxP, hxcl⟩)
 
 /-- **Strong embeddings over `M₀` preserve and reflect independence** (aec.tex 4012). -/
 theorem infra_pm_indep_map (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]

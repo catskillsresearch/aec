@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T12:22:38Z",
+ "updated": "2026-12-08T12:23:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 65,
  "doneCount": 1265,
  "counts": {
-  "open": 63,
-  "blocked": 13,
-  "provisional": 152,
+  "open": 62,
+  "blocked": 12,
+  "provisional": 154,
   "done": 1265,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 62,
-  "blocked": 10,
-  "provisional": 115,
+  "open": 61,
+  "blocked": 9,
+  "provisional": 117,
   "done": 1113,
   "idk": 0
  },
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_pm_augment",
+   "from": "blocked",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_pm_closure",
+   "from": "blocked",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -13397,7 +13408,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_14_2_remaining",
@@ -43374,20 +43385,25 @@
    "label": "Thm 10.5 augmentation (Steinitz)",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 10.5 augmentation (Steinitz)",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_5_exch_finite",
+    "infra_10_5_pregeom_idem"
+   ],
    "declKind": "theorem",
    "deps": [
+    "infra_10_5_exch_finite",
+    "infra_10_5_pregeom_idem",
     "infra_pm_indep_insert"
    ],
    "idk": false,
@@ -43397,23 +43413,23 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_pm_closure",
    "label": "Thm 10.5 matroid closure = point closure",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "aec.tex 4026: the point geometry as a finitary Mathlib matroid; its closure is cl_M.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4026: the point geometry as a finitary Mathlib matroid; its closure is cl_M.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Thm 10.5 matroid closure = point closure",
    "sectionTitle": "Section 10",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [
     "infra_pm_augment"
@@ -43430,7 +43446,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_pm_closure_map",
@@ -43458,7 +43474,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_pm_cube_assemble",
@@ -43544,7 +43560,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_pm_skew",
@@ -56951,6 +56967,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_5_exch_finite",
+   "to": "infra_pm_augment",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_pregeom_idem",
+   "to": "infra_pm_augment",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -57137,7 +57163,8 @@
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above",
-  "infra_pm_augment"
+  "infra_pm_closure_map",
+  "infra_pm_indep_map"
  ],
  "columnCount": 6
 }
