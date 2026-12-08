@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T03:54:05Z",
+ "updated": "2026-12-08T04:08:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1245,
+ "sorryCount": 57,
+ "doneCount": 1246,
  "counts": {
-  "open": 57,
+  "open": 56,
   "blocked": 0,
   "provisional": 153,
-  "done": 1245,
+  "done": 1246,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 56,
   "blocked": 0,
   "provisional": 116,
-  "done": 1093,
+  "done": 1094,
   "idk": 0
  },
  "legend": {
@@ -42,12 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_82_amalgam_eligible",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 11,
+   "T3": 10,
    "T4": 41,
    "T5": 5
   },
@@ -24093,7 +24099,7 @@
    "label": "8.2 amalgamation tail is eligible",
    "section": 8,
    "file": "AEC/Section8/infra_82_amalgam_eligible.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Inside an eligible subclass, the levels where bounded amalgamation holds form an eligible subclass.",
    "path": "main",
@@ -24101,16 +24107,17 @@
    "paperGoal": false,
    "paper": "8.2 amalgamation tail is eligible",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_66_amalgamation"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -26914,7 +26921,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_82_amalgam_eligible",
     "infra_82_finite_realization",
     "infra_82_mixed_preserve_general",
     "infra_82_mixed_reflect_general",
@@ -55256,6 +55262,11 @@
    "kind": "hard"
   },
   {
+   "from": "general_66_amalgamation",
+   "to": "infra_82_amalgam_eligible",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -55427,7 +55438,6 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_82_amalgam_eligible",
   "infra_82_finite_realization",
   "infra_82_mark_push_tied",
   "infra_82_mixed_mark_pos",
