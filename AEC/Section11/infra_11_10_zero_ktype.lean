@@ -4,7 +4,7 @@ public import AEC.Section11.Claim1110
 public import AEC.Section10.Results
 public import AEC.Section10.infra_10_7_same_type
 public import AEC.Section10.infra_10_7_known_product
-public import AEC.Section11.infra_11_10_zk_root_card
+public import AEC.Section11.infra_11_10_zero_card
 public import AEC.Section11.infra_11_10_zk_fresh_indep
 public import AEC.Section11.infra_11_10_zk_transport
 public import AEC.Section11.infra_11_10_zk_glue
@@ -57,7 +57,7 @@ theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnb
   obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, hPS, -⟩ := proposition_10_6 K D hD hD0
   obtain ⟨lam1, -, T1, hT1, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
   obtain ⟨lam2, -, hkp⟩ := infra_10_7_known_product K D hD hD0 hls0 W hW hlev hne C hPS
-  obtain ⟨lam3, -, hrc⟩ := infra_11_10_zk_root_card K D hD hD0 hls0
+  obtain ⟨lam3, -, hrc⟩ := infra_11_10_zero_card K D hD hls0
   refine ⟨{μ | μ ∈ T1 ∧ max lam1 (max lam2 lam3) < μ}, ?_, ?_, ?_⟩
   · intro κ
     obtain ⟨μ, hκμ, hμT, hsl⟩ := hT1.2 (max κ (Order.succ (max lam1 (max lam2 lam3))))
@@ -70,9 +70,9 @@ theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnb
   have hl1 : lam1 < μ := lt_of_le_of_lt (le_max_left _ _) hΛμ
   have hl2 : lam2 < μ := lt_of_le_of_lt (le_trans (le_max_left _ _) (le_max_right _ _)) hΛμ
   have hl3 : lam3 < μ := lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_right _ _)) hΛμ
-  have hcX := hrc X PX μ hl3 hX
-  have hc0 := hrc Y0 P0 μ hl3 hY0
-  have hc1 := hrc Y1 P1 μ hl3 hY1
+  have hcX := hrc μ hl3 X PX hX rfl ∅
+  have hc0 := hrc μ hl3 Y0 P0 hY0 rfl ∅
+  have hc1 := hrc μ hl3 Y1 P1 hY1 rfl ∅
   let B0 : PointedModel K D := ⟨X.vertex ∅, PX.copy ∅, PX.copy_strong ∅, PX.copy_delta ∅⟩
   obtain ⟨Xo, eX, heX⟩ := hPS.2.2.1 μ hμW B0 (X.inK ∅) hcX
   have hBL1 : C.IsLargeObject T1 lam1 (C.toPointed Xo) := ⟨μ, hμW, Xo, hμT, hl1.le, rfl⟩

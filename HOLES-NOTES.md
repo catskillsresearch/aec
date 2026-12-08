@@ -2721,7 +2721,7 @@ statement has a similar unbounded amalgam clause; not touched here.)
   the identification chain ends at the level-ν section host).
 
 ### `infra_11_10_zero_ktype` — decomposition (Dec 8)
-INTERPRETATION, not a repair of the English proof. aec.tex 4486: "At zero axes this is the base-change calculation of Proposition 10.7 ... an amalgam or type identification over that base already fixes the point. All objects at the level have full P-rank by Corollary 10.10." The levels T are the strong-limit levels of Prop 10.7's class above its thresholds and Cor 10.10's. The root `X_∅` (size μ by `infra_11_10_zk_root_card`) is copy-isomorphic to an object of the pointed scheme (IsPointedScheme clause 3), giving a large base `B`; each jointly fresh tuple is a list of points independent over `B` (`infra_11_10_zk_fresh_indep`, moved along the isomorphism by `infra_11_10_zk_transport`), so `infra_10_7_same_type` identifies it with the known product of `infra_10_7_known_product`; the two amalgams are glued over that product at the closed level μ (`infra_11_10_zk_glue`; amalgamation is only used at closed levels, aec.tex 457).
+INTERPRETATION, not a repair of the English proof. aec.tex 4486: "At zero axes this is the base-change calculation of Proposition 10.7 ... an amalgam or type identification over that base already fixes the point. All objects at the level have full P-rank by Corollary 10.10." The levels T are the strong-limit levels of Prop 10.7's class above its thresholds and Cor 10.10's. The root `X_∅` (size μ by `infra_11_10_zero_card`) is copy-isomorphic to an object of the pointed scheme (IsPointedScheme clause 3), giving a large base `B`; each jointly fresh tuple is a list of points independent over `B` (`infra_11_10_zk_fresh_indep`, moved along the isomorphism by `infra_11_10_zk_transport`), so `infra_10_7_same_type` identifies it with the known product of `infra_10_7_known_product`; the two amalgams are glued over that product at the closed level μ (`infra_11_10_zk_glue`; amalgamation is only used at closed levels, aec.tex 457).
 
 ### Claim 11.10's type read in G_L; Prop 11.7's arrows are Definition 11.1's (Dec 8) — interpretation, NOT a repair
 - Stumped point: `infra_11_11_type_bridge` had to turn Claim 11.10's `SamePointedGeometricType`
@@ -2774,3 +2774,12 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
   `infra_75s_embed_down` (type of `b'` computed in the section), `infra_75s_embed_same` (the
   recursive copy construction at one level). Interpretation: "also into a larger target" (2900)
   is read through the mixed downward clause of Def 5.2(2).
+
+### Duplicate merged: `infra_11_10_zk_root_card` deleted, `infra_11_10_zero_card` kept (Dec 8) — bookkeeping, not a repair
+- Both proved "the root of a zero-axis pointed system uniform at µ has size µ" from Corollary 10.10's
+  rank clause (aec.tex 4146 "for every pointed model M with ‖M‖ > λ, |P(M)| = rk(P(M)) = ‖M‖";
+  4316 "At an eligible uniform level µ, all vertices have size µ"; 4486 "All objects at the level
+  have full P-rank by Corollary 10.10"). `infra_11_10_zero_card` is the more general one (every
+  vertex, no `LamClosed` hypothesis), so `infra_11_10_zero_ktype` now cites it and the node and file
+  `infra_11_10_zk_root_card` are deleted. (The `infra_11_10_zero_ktype` decomposition note above
+  that mentions `zk_root_card` now refers to `infra_11_10_zero_card`.)

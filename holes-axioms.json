@@ -1040,12 +1040,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_11_10_zk_root_card": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_11_10_zk_transport": [
    "propext",
    "Classical.choice",
@@ -6133,7 +6127,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:20:52Z",
+ "generated": "2026-12-08T14:21:55Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6332,7 +6326,6 @@
   "infra_11_10_zero_shrink": "theorem",
   "infra_11_10_zk_fresh_indep": "theorem",
   "infra_11_10_zk_glue": "theorem",
-  "infra_11_10_zk_root_card": "theorem",
   "infra_11_10_zk_transport": "theorem",
   "infra_11_11_assemble": "theorem",
   "infra_11_11_dominated": "theorem",
