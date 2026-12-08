@@ -3744,3 +3744,9 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
   Prop 6.12 2733 "(p ⊗ q)^B = p_B ⊗ q^B", port of `infra_713_finite_base_change`) makes the projection of `q` the
   product. Assembly helpers proved here: `infra_713s_pi_core`, `infra_713s_tiedFree_base_sameGalois`,
   `infra_713s_level_copy`, `infra_713s_sameGalois_pull`, `infra_713s_productTied_pull_left/_joint`.
+- `infra_713s_finite_to_level` proved (Dec 8) — label: interpretation (not a REPAIR OF ENGLISH PROOF, not a REPAIR
+  OF STUB DECOMPOSITION). Port of `infra_712_finiteProduct_toLevel`: induction on the number of factors; each
+  partial product is replaced by a level-µ copy (`infra_713s_level_copy`, mixed downward closure 5.2(2)), and the
+  product relations pull back along the copy's host arrow (`infra_713s_productTied_pull_left/_joint`). Serves 3075
+  "by Proposition 6.12": Proposition 6.12's finite clauses are stated for level products (2664 "Types of tuples of
+  length less than ν over A obtained in a larger object are actual ν-types").

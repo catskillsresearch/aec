@@ -139,8 +139,35 @@ theorem infra_713s_finite_to_level {K : AbstractElementaryClass.{u}} {S : System
       ∀ (j' : TupleOver K S W hμ A) (eJ : j'.idx ≃ j.idx)
         (r : SystemArrow K S (W.asSystem j'.hν j'.host) (W.asSystem j.hν j.host)),
         W.permitted (X := j'.host) (Y := j.host) r → General.HostRel713 j' j r eJ →
-        General.IsFiniteProductTiedLevel n b j' (E.trans eJ.symm) := by
-  sorry
+        General.IsFiniteProductTiedLevel n b j' (E.trans eJ.symm)
+  | 0, _, _, _, _, h, _, eJ, _, _, _ => ⟨fun k => h.false (eJ k)⟩
+  | n + 1, b, hb, j, E, h, j', eJ, r, hr, hR => by
+    obtain ⟨left, El, hL, e, hP, h1, h2⟩ := h
+    have hfin : Finite left.idx := by
+      have : Finite (Σ i : Fin n, (b i.castSucc).idx) := by
+        have := fun i : Fin n => hb i.castSucc
+        exact inferInstance
+      exact Finite.of_equiv _ El
+    obtain ⟨left', eL, rL, hν, hrL, hRL⟩ := infra_713s_level_copy hW left
+      ((Cardinal.lt_aleph0_of_finite _).le.trans (W.eligible_infinite _ hμ))
+    have hIH : General.IsFiniteProductTiedLevel n (fun i => b i.castSucc) left'
+        (El.trans eL.symm) :=
+      infra_713s_finite_to_level hW n (fun i => b i.castSucc) (fun i => hb _) left El hL left'
+        eL rL hrL hRL
+    have hP1 : General.IsProductTied left' (b (Fin.last n)) j
+        ((Equiv.sumCongr eL (Equiv.refl _)).trans e) :=
+      infra_713s_productTied_pull_left (p := left) (p' := left') (q := b (Fin.last n)) (j := j)
+        (e := e) hrL hRL hP
+    have hP2 : General.IsProductTied left' (b (Fin.last n)) j'
+        (((Equiv.sumCongr eL (Equiv.refl _)).trans e).trans eJ.symm) :=
+      infra_713s_productTied_pull_joint (p := left') (q := b (Fin.last n)) (j := j) (j' := j')
+        (e := (Equiv.sumCongr eL (Equiv.refl _)).trans e) hr hR hP1
+    refine ⟨left', El.trans eL.symm, hν, hIH,
+      ((Equiv.sumCongr eL (Equiv.refl _)).trans e).trans eJ.symm, hP2, fun i k => ?_, fun k => ?_⟩
+    · show eJ.symm (E ⟨i.castSucc, k⟩) = eJ.symm (e (Sum.inl (eL (eL.symm (El ⟨i, k⟩)))))
+      rw [Equiv.apply_symm_apply, h1]
+    · show eJ.symm (E ⟨Fin.last n, k⟩) = eJ.symm (e (Sum.inr k))
+      rw [h2]
 
 end
 end AEC
