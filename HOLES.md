@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:05:15Z\
-**`sorry` tokens in `AEC/`:** 52 · 41 open · 51 blocked · 0 idk · 1471 done + 130 provisional · 1693 nodes.
+**Updated:** 2026-12-08T21:06:16Z\
+**`sorry` tokens in `AEC/`:** 53 · 42 open · 52 blocked · 0 idk · 1471 done + 130 provisional · 1695 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_wu_common` | blocked | open |
-| `infra_713s_wu_limit` | open | done |
+| `infra_713s_wu_common` | open | blocked |
 
 ## Open now
 
@@ -48,7 +47,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
-| `infra_713s_wu_common` | infra | Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark | `AEC/Section7/infra_713s_wu_common.lean` |  |
+| `infra_713s_wu_long` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object) | `AEC/Section7/infra_713s_wu_long.lean` |  |
+| `infra_713s_wu_short` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps) | `AEC/Section7/infra_713s_wu_short.lean` |  |
 | `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor | `AEC/Section7/infra_73s_block_restrict.lean` |  |
 | `infra_73s_restrict_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q | `AEC/Section7/infra_73s_restrict_fixed.lean` |  |
 | `infra_73s_tied_of_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list makes q tied free along it | `AEC/Section7/infra_73s_tied_of_fixed.lean` |  |
@@ -631,8 +631,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `infra_713s_witness`, `infra_713s_witness_unique` |
 | blocked | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `general_theorem_7_9_scheme` |
 | blocked | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `infra_713s_wu_common` |
-| open | `infra_713s_wu_common` | infra | Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark |  |
+| blocked | `infra_713s_wu_common` | infra | Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark | `infra_713s_wu_long`, `infra_713s_wu_short` |
 | done | `infra_713s_wu_limit` | infra | Lemma 7.12(2) (scheme): limit step of the common objects (coherent unions) |  |
+| open | `infra_713s_wu_long` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object) |  |
+| open | `infra_713s_wu_short` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps) |  |
 | done | `infra_713s_wu_succ` | infra | Lemma 7.12(2) (scheme): successor step of the common objects (free lift over N_i, two amalgamations identifying the marks with c) |  |
 | done | `infra_72_marginal_galois` | infra | Lem 7.2 marginal Galois type along the move |  |
 | done | `infra_72_mixed_differing_test` | infra | Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B) |  |

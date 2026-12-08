@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T21:05:15Z",
+ "updated": "2026-12-08T21:06:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
+ "sorryCount": 53,
  "doneCount": 1471,
  "counts": {
-  "open": 41,
-  "blocked": 51,
+  "open": 42,
+  "blocked": 52,
   "provisional": 130,
   "done": 1471,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 41,
-  "blocked": 43,
+  "open": 42,
+  "blocked": 44,
   "provisional": 89,
   "done": 1321,
   "idk": 0
@@ -45,13 +45,8 @@
  "statusChanges": [
   {
    "id": "infra_713s_wu_common",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_713s_wu_limit",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -23883,9 +23878,9 @@
    "label": "Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_common.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... The final common ambient identifies every mark.'",
+   "detail": "TRANSITIVE-BLOCKED on infra_713s_wu_long, infra_713s_wu_short. aec.tex 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... The final common ambient identifies every mark.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23894,11 +23889,14 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_713s_wu_long",
+    "infra_713s_wu_short"
+   ],
    "declKind": "theorem",
    "deps": [
-    "infra_713s_wu_limit",
-    "infra_713s_wu_succ"
+    "infra_713s_wu_long",
+    "infra_713s_wu_short"
    ],
    "idk": false,
    "axioms": [
@@ -23931,6 +23929,68 @@
    "idk": false,
    "axioms": [
     "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_713s_wu_long",
+   "label": "Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object)",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_wu_long.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3051 'For a list of total length at most the level, the assertion means that one amalgam identifies the entire lists'; 3058 'At limits, coherent unions give the required arrows.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_713s_wu_limit",
+    "infra_713s_wu_succ"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_713s_wu_short",
+   "label": "Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps)",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_wu_short.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3036 'In uses at level µ, the chain has total size µ, in particular |δ| ≤ µ'; 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i ... At limits, coherent unions give the required arrows. The final common ambient identifies every mark.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_713s_wu_limit",
+    "infra_713s_wu_succ"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64850,16 +64910,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_713s_wu_succ",
-   "to": "infra_713s_wu_common",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_713s_wu_limit",
-   "to": "infra_713s_wu_common",
-   "kind": "hard"
-  },
-  {
    "from": "infra_713s_wu_common",
    "to": "infra_713s_witness_unique",
    "kind": "hard"
@@ -64962,6 +65012,36 @@
   {
    "from": "general_64_wellOrdered",
    "to": "infra_73s_block_restrict",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_wu_succ",
+   "to": "infra_713s_wu_short",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_wu_succ",
+   "to": "infra_713s_wu_long",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_wu_limit",
+   "to": "infra_713s_wu_short",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_wu_limit",
+   "to": "infra_713s_wu_long",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_wu_short",
+   "to": "infra_713s_wu_common",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_wu_long",
+   "to": "infra_713s_wu_common",
    "kind": "hard"
   },
   {

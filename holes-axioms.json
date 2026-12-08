@@ -2797,6 +2797,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_713s_wu_long": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_short": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_713s_wu_succ": [
    "propext",
    "Classical.choice",
@@ -6772,7 +6784,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:05:15Z",
+ "generated": "2026-12-08T21:06:16Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7311,6 +7323,8 @@
   "infra_713s_witness_unique": "theorem",
   "infra_713s_wu_common": "theorem",
   "infra_713s_wu_limit": "theorem",
+  "infra_713s_wu_long": "theorem",
+  "infra_713s_wu_short": "theorem",
   "infra_713s_wu_succ": "theorem",
   "infra_72_ext_align_mixed": "theorem",
   "infra_72_level_hull": "theorem",

@@ -8,7 +8,7 @@ public import AEC.Section7.infra_79s_galois_trans
 - step: Lemma 7.12, witnessed lists with the same singleton types have the same whole type
 - excerpt: aec.tex 3075 "Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types."
 - note: piece of `infra_713s_unique`; general-scheme form of `general_lemma_7_12` (one-vertex).
-- proof: aec.tex 3046 "Two lists supplied with witnessing chains have a unique whole amalgamation
+- proof: aec.tex 3051 "Two lists supplied with witnessing chains have a unique whole amalgamation
   type over A, determined by the successive marginal types over A", 3058 "The final common
   ambient identifies every mark." The common object of `infra_713s_wu_common` identifies the two
   chains' marks; each chain's ambient `top` identifies its marks with its list; the three

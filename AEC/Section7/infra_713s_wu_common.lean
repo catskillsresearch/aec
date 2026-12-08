@@ -1,16 +1,16 @@
 module
 
-public import AEC.Section7.infra_713s_wu_succ
-public import AEC.Section7.infra_713s_wu_limit
+public import AEC.Section7.infra_713s_wu_short
+public import AEC.Section7.infra_713s_wu_long
 
 /-!
 - result: Lemma 7.12(2) (uniqueness), arbitrary working scheme
 - step: the common objects `N_i` and the final common ambient
 - excerpt: aec.tex 3056-3058 "For uniqueness, let M_i^0, M_i^1 be the two witnessing chains. Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... At limits, coherent unions give the required arrows. The final common ambient identifies every mark."
 - note: piece of `infra_713s_witness_unique`; general-scheme port of `infra_712u_common`
-  (`infra_712u_common_short`, `infra_712u_common_long`). The recursion along `j ≤ δ` uses
-  `infra_713s_wu_succ` at successors and `infra_713s_wu_limit` at limits. Interpretation, not a
-  repair.
+  (`infra_712u_common_of_parts`): the case `|δ| ≤ µ` (`infra_713s_wu_short`) and the case
+  `|δ| > µ` (`infra_713s_wu_long`). REPAIR OF STUB DECOMPOSITION (split of the recursion stub);
+  interpretation, not a repair of the English proof.
 -/
 
 @[expose] public section
@@ -46,7 +46,13 @@ theorem infra_713s_wu_common {K : AbstractElementaryClass.{u}} {S : SystemShape.
           ∀ (i : L.δ) (a : L.indexAt i),
             g.mapOcc (C.mark i ⊤ (WithTop.coe_lt_top i) a) =
               g'.mapOcc (C'.mark (e i) ⊤ (WithTop.coe_lt_top (e i)) (ei i a)) := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_713s_wu_short W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_713s_wu_long W hW T5 hT5
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro μ ⟨m1, m2⟩ hμ X L L' _ _ _ _ e ei hfin hsz C C' hone
+  rcases le_or_gt #L.δ μ with hδ | hδ
+  · exact H1 μ m1 hμ X L L' e ei hfin hsz hδ C C' hone
+  · exact H2 μ m2 hμ X L L' e ei hfin hsz hδ C C' hone
 
 end
 end AEC
