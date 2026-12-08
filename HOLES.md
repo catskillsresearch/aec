@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:57:38Z\
-**`sorry` tokens in `AEC/`:** 50 · 39 open · 51 blocked · 0 idk · 1470 done + 129 provisional · 1689 nodes.
+**Updated:** 2026-12-08T21:01:43Z\
+**`sorry` tokens in `AEC/`:** 53 · 41 open · 52 blocked · 0 idk · 1470 done + 130 provisional · 1693 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_st_free` | open | done |
-| `infra_78s_stage` | provisional | done |
+| `infra_73s_alt2_exists` | open | provisional |
+| `infra_73s_alt2_of_block` | open | blocked |
 
 ## Open now
 
@@ -49,7 +49,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_wu_limit` | infra | Lemma 7.12(2) (scheme): limit step of the common objects (coherent unions) | `AEC/Section7/infra_713s_wu_limit.lean` |  |
-| `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
+| `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor | `AEC/Section7/infra_73s_block_restrict.lean` |  |
+| `infra_73s_restrict_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q | `AEC/Section7/infra_73s_restrict_fixed.lean` |  |
+| `infra_73s_tied_of_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list makes q tied free along it | `AEC/Section7/infra_73s_tied_of_fixed.lean` |  |
 | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `AEC/Section7/infra_78s_engine.lean` |  |
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
@@ -647,8 +649,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
-| open | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) |  |
+| provisional | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `infra_73s_alt2_of_block`, `infra_73s_block_restrict` |
+| blocked | `infra_73s_alt2_of_block` | infra | Prop 7.3 (scheme): the second alternative from a block arrow | `infra_73s_restrict_fixed`, `infra_73s_tied_of_fixed` |
+| open | `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor |  |
 | done | `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 |  |
+| open | `infra_73s_restrict_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q |  |
+| open | `infra_73s_tied_of_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list makes q tied free along it |  |
 | blocked | `infra_73s_uniform_fragment` | infra | Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ) | `general_proposition_7_3` |
 | done | `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing |  |
 | done | `infra_75_back` | infra | Prop 7.5(2) back step |  |

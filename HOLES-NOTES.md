@@ -3923,3 +3923,34 @@ the lifted type along `B → X₀` is the free lift of `p` along `X → B → X�
 - `infra_78s_st_union` proved (Dec 8): aec.tex 2973-2983 ("At limits use the working scheme's unions ... All these unions have size κ, since ρ^+ < κ. ... In the final union"): Lemma 5.4 unions (`General.general_54_directed_union`) of both ρ⁺-chains (cover bound ρ⁺·κ = κ), and `X_∞ → Y_∞` from the union property of `X_∞`. Not a repair.
 - `infra_78s_st_fodor` proved (Dec 8): aec.tex 2977-2981 ("Because S_i is continuous and |d_i| ≤ λ < cf(i), there is j(i) < i with d_i ⊆ S_{j(i)}. Fodor's pressing-down argument [Fod56] makes j(i) constant on a stationary subset. ... There are at most ρ^λ = ρ possible lists in the resulting fixed S_j. Partitioning the stationary subset into these ρ possibilities retains a stationary piece"): continuity of S_i with the cofinality bound, `infra_78_stationary_high_cof` and `infra_78_stationary_fixed_list`; the count is 2^λ·ρ^λ = ρ. Interpretation (stub restated before filling): the fixed list is indexed by a subset of λ (lists counted up to reindexing; the index type stays in universe u). `infra_78s_stage` adjusted to it.
 - `infra_78s_st_free` proved (Dec 8): aec.tex 2983 ("In the final union, the tuple (b, d) has length at most λ < ρ^+. Local character makes its type free from some X_j. Its restrictions at every later successor are then free from their preceding base"): the final union as a `SameLevelChain`, Proposition 6.13 (`infra_613s_local`), base monotonicity, restriction, and the reading of the type over `X_k` in `Y_k` (`infra_78s_tied_host_pull`). Not a repair.
+
+### Proposition 7.3 for every working scheme: `infra_73s_alt2_exists` pre-decomposed (Dec 8)
+
+Route. No any-scheme form of the block presentation existed (the single-model `BlockRestriction.lean` /
+`AltTwoTied.lean` run on `SingleModelData` order presentations `P.E`, `Placement.Lifts` and `P.D`). The
+General API has everything the paper's construction needs: the well-ordered presentations of Definition
+5.2(2) with naturality across moved positions (`TermPresentationData` / `General.NaturalPresentation`:
+`pres`, `natural`, `arrow`), Lemma 6.4 (`General.general_64_wellOrdered`), bounded diagram homogeneity
+(`W.diagram_iso`), the testing theorem (`infra_72_differing_test`), approximation lists (`infra_69s_exists_seq`)
+and Theorem 6.10 (`infra_610s_exist`, `infra_610s_unique`). So the single-model files are ported onto it,
+copying their structure; the order combinatorics of `BlockRestriction.lean` (`Infra73MeetsBlock`,
+`infra_73_clean_block`, `infra_73_mv`, `infra_73_reservoir`) are order-generic and are reused as they are.
+
+`infra_73s_alt2_exists` (aec.tex 2866-2878) is assembled, sorry-free, from:
+- `infra_73s_block_restrict` (2866-2876: "Present A = F (I) on a well-order ... Let Z_0 be the set of all term
+  values on J_0 ... Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... an
+  isomorphism f: A_* ≃ A may be chosen to fix those bounded lists"); A_* ≤ A followed by f is one arrow
+  g: A → A fixing the approximation list pointwise, as in the single-model `Infra73BlockRestriction`.
+- `infra_73s_alt2_of_block` (2878: "Transport the inclusion A_* ≤ A along f ... This is the second
+  alternative"), port of `infra_73_alt2_tied`, with its pieces `infra_73s_restrict_fixed` and
+  `infra_73s_tied_of_fixed` (2876: "Their majority evaluations show that q^0 and p over A are free from A_*
+  ... The transport assertion for free types then gives f q^0 ↾ A_* = q"), ports of `infra_73_restrict_fixed`
+  and `infra_73_tied_of_fixed`.
+- The competitor q^1 (2870: "Choose q^1 ≠ q^0 = q with the same marginal p and the same diagram on Z_0") is
+  the failure of `IsIsolatingFragment` on Z_0, inline.
+- interpretation (not a repair): "Choose an infinite χ large enough for the testing theorem at arity σ, for
+  the approximation lists for q and its marginal p, and for the finitely many joint comparisons made below.
+  These choices are uniform in σ" (2866) is a bound function `c` produced by `infra_73s_alt2_of_block` (the
+  testing / Theorem 6.10 bound) and consumed by `infra_73s_block_restrict`, which for every such `c` gives one
+  `h` and one eligible subclass serving every σ below the level, with an approximation list of length at
+  least `c(σ)`.

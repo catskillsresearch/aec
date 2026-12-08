@@ -402,3 +402,7 @@ public import AEC.Section7.infra_713s_lift_proj_mixed
 public import AEC.Section7.infra_713s_wu_common
 public import AEC.Section7.infra_713s_wu_limit
 public import AEC.Section7.infra_713s_wu_succ
+public import AEC.Section7.infra_73s_restrict_fixed
+public import AEC.Section7.infra_73s_tied_of_fixed
+public import AEC.Section7.infra_73s_alt2_of_block
+public import AEC.Section7.infra_73s_block_restrict

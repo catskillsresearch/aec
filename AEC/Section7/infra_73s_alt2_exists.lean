@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section7.infra_72_tied_of_isolated_scheme
+public import AEC.Section7.infra_73s_alt2_of_block
+public import AEC.Section7.infra_73s_block_restrict
 
 /-!
 - result: Proposition 7.3 (isolation dichotomy), arbitrary working scheme
@@ -17,7 +18,13 @@ public import AEC.Section7.infra_72_tied_of_isolated_scheme
   ... Set A_* = F(J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... Transport
   the inclusion A_* ≤ A along f ... This is the second alternative."
 - note: piece of `general_proposition_7_3`; single-model source `infra_73_block_restriction`
-  (BlockRestriction.lean) and `infra_73_alt2_tied` (AltTwoTied.lean). Not a repair.
+  (BlockRestriction.lean) and `infra_73_alt2_tied` (AltTwoTied.lean). Assembled (Dec 8) from
+  `infra_73s_block_restrict` (2866-2876, the fragment Z_0 and the block arrow) and
+  `infra_73s_alt2_of_block` (2878, the second alternative); the competitor q^1 ("Choose q^1 ≠ q^0 = q with
+  the same marginal p and the same diagram on Z_0") is the failure of `IsIsolatingFragment`. The bound `c`
+  of `infra_73s_alt2_of_block` is fed to `infra_73s_block_restrict` ("Choose an infinite χ large enough for
+  the testing theorem at arity σ"). Route: port of the single-model files to the General presentation
+  API (no any-scheme block presentation existed). Not a repair.
 -/
 
 @[expose] public section
@@ -48,7 +55,25 @@ theorem infra_73s_alt2_exists {K : AbstractElementaryClass.{u}} {S : SystemShape
           General.IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))
             (Equiv.refl uIdx) ∧
           ¬ General.IsTiedFreeMixed f q qB eB) := by
-  sorry
+  obtain ⟨c, T4, h4, H4⟩ := infra_73s_alt2_of_block W hW T5 hT5
+  obtain ⟨h, T6, h6, H6⟩ := infra_73s_block_restrict W hW T5 hT5 c
+  refine ⟨h, T4 ∩ T6, h4.inter h6, ?_⟩
+  rintro μ ⟨m4, m6⟩ hμ A q uIdx cIdx e hq hidx hnot
+  obtain ⟨seq, hc, hτμ, hlong, ι, Z, hι, hιμ, hZ⟩ := H6 μ m6 hμ q e hq hidx
+  have hnF : ¬ IsIsolatingFragment q e Z := fun hF => hnot ⟨ι, Z, hι, hF⟩
+  have hforall : ¬ ∀ (q' : TupleOver K S W hμ A) (e' : q'.idx ≃ uIdx ⊕ cIdx),
+      q'.ν = μ →
+      SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
+      W.DiagramEq (X := q.host) (Y := q'.host)
+        (alignJoint e (typeJoint (p := q) Z)) (alignJoint e' (typeJoint (p := q') Z)) →
+      SameGaloisType q q' e e' := fun hall => hnF ⟨hιμ, hall⟩
+  obtain ⟨q', hq'⟩ := not_forall.mp hforall
+  obtain ⟨e', he'⟩ := not_forall.mp hq'
+  obtain ⟨hq'ν, he'⟩ := not_imp.mp he'
+  obtain ⟨hm, he'⟩ := not_imp.mp he'
+  obtain ⟨hde, hneq⟩ := not_imp.mp he'
+  obtain ⟨g, hg, hfix, hres⟩ := hZ q' e' hq'ν hm hde
+  exact H4 μ m4 hμ q e hq hidx seq hc hτμ hlong q' e' hq'ν hm hneq g hg hfix hres
 
 end
 end AEC
