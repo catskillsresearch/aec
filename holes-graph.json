@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T17:03:04Z",
+ "updated": "2026-12-08T17:04:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 66,
  "doneCount": 1396,
@@ -42,18 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_5_glue_pointed",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_5_glue_system",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -4070,7 +4059,7 @@
    "id": "general_theorem_6_10_scheme",
    "label": "Thm 6.10 (scheme): stationary free extension, mixed levels",
    "section": 7,
-   "file": "AEC/Section7/general_theorem_6_10_scheme.lean",
+   "file": "AEC/Section6/general_theorem_6_10_scheme.lean",
    "status": "blocked",
    "blocker": null,
    "detail": "aec.tex 2710 'There is a specified actual type p_B over B, called its free lift, extending p ... computed by transporting sufficiently long approximations in A.' Any working scheme; existence and uniqueness of the tied free lift. Interpretation.",
@@ -18617,7 +18606,7 @@
    "id": "infra_610s_exist",
    "label": "Thm 6.10 (scheme): existence of the tied free lift",
    "section": 7,
-   "file": "AEC/Section7/infra_610s_exist.lean",
+   "file": "AEC/Section6/infra_610s_exist.lean",
    "status": "blocked",
    "blocker": null,
    "detail": "aec.tex 2710 'There is a specified actual type p_B over B, called its free lift, extending p.' Mixed levels, general infra_78_tied_free_lift_mixed. Filled (Dec 8) from infra_610s_tied_at and infra_610s_move_mixed: placements answer covered queries on every move as p (common moves, majority uniqueness); two placements have one type over B by the any-scheme differing test (Thm 6.6, infra_72_differing_test); tied freeness, and 'extending p' on the trivial move f Z. Port of infra_78_tied_free_lift_mixed. Interpretation only.",
@@ -18651,7 +18640,7 @@
    "id": "infra_610s_move_mixed",
    "label": "Thm 6.10 (scheme): moving a bounded query into A",
    "section": 7,
-   "file": "AEC/Section7/infra_610s_move_mixed.lean",
+   "file": "AEC/Section6/infra_610s_move_mixed.lean",
    "status": "done",
    "blocker": null,
    "detail": "aec.tex 2710 'computed by transporting sufficiently long approximations in A'; Def 5.2(3) saturation. General infra_78_move_mixed. Filled (Dec 8): saturation (Def 5.2(3)) realizes the joint diagram of (f xs, Z) over xs at level ν; the one-level diagram criterion gives a structural isomorphism A ≃ extension matching xs; pull Z back along it.",
@@ -18678,7 +18667,7 @@
    "id": "infra_610s_tied_at",
    "label": "Thm 6.10 (scheme): majority placement over B",
    "section": 7,
-   "file": "AEC/Section7/infra_610s_tied_at.lean",
+   "file": "AEC/Section6/infra_610s_tied_at.lean",
    "status": "blocked",
    "blocker": null,
    "detail": "aec.tex 2710 'it is computed by transporting sufficiently long approximations in A ... in a mixed-level use the costs must remain below the level of A'; 2701 Lemma 6.9 sequences. General infra_78_tied_at_mixed.",
@@ -18710,7 +18699,7 @@
    "id": "infra_610s_unique",
    "label": "Thm 6.10 (scheme): two tied free lifts have one type",
    "section": 7,
-   "file": "AEC/Section7/infra_610s_unique.lean",
+   "file": "AEC/Section6/infra_610s_unique.lean",
    "status": "blocked",
    "blocker": null,
    "detail": "aec.tex 2710 'a specified actual type p_B over B'. Filled (Dec 8): otherwise Theorem 6.6's differing test at μ (infra_72_differing_test) gives a separating query of size ≤ g(|v|+ℵ₀) in B; both tied free lifts answer it as p on one move into A of a long approximation sequence (infra_69s_exists_seq, infra_610s_move_mixed).",
@@ -20006,7 +19995,7 @@
    "id": "infra_67s_realize_larger",
    "label": "Cor 6.7 (scheme): realization into a larger level",
    "status": "open",
-   "file": "AEC/Section7/infra_67s_realize_larger.lean",
+   "file": "AEC/Section6/infra_67s_realize_larger.lean",
    "section": 6,
    "path": "off",
    "detail": "aec.tex 2664 'Let ν < µ be sufficiently closed eligible levels. If A → B are ν-objects and A → N is an arrow into a µ-object, then there is an arrow B → N extending the given arrow on A.' First assertion, arbitrary working scheme; replaces the deleted infra_79s_mixed_amalgam (2802, 457). Interpretation.",
@@ -20943,7 +20932,7 @@
    "id": "infra_69s_exists_seq",
    "label": "Lemma 6.9 (scheme): long approximation sequences",
    "section": 7,
-   "file": "AEC/Section7/infra_69s_exists_seq.lean",
+   "file": "AEC/Section6/infra_69s_exists_seq.lean",
    "status": "open",
    "blocker": null,
    "detail": "aec.tex 2701 'At sufficiently closed levels there are approximation sequences for p = tp(v/A) at size τ, of every prescribed bounded infinite length κ.' General SingleModelData.exists_approximationSequence / infra_78_exists_seq_ge.",

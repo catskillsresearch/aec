@@ -2,7 +2,7 @@ module
 
 public import AEC.Section7.infra_72_differing_test
 public import AEC.Section7.infra_79s_galois_trans
-public import AEC.Section7.infra_67s_realize_larger
+public import AEC.Section6.infra_67s_realize_larger
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme

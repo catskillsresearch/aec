@@ -1,8 +1,8 @@
 module
 
 public import AEC.Section7.GeneralPackage
-public import AEC.Section7.infra_610s_move_mixed
-public import AEC.Section7.infra_610s_tied_at
+public import AEC.Section6.infra_610s_move_mixed
+public import AEC.Section6.infra_610s_tied_at
 public import AEC.Section7.infra_72_differing_test
 public import AEC.Section7.infra_72_moves_agree_scheme
 public import AEC.Section7.infra_79s_tied_congr

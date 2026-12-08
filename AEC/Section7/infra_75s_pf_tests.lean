@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section7.infra_610s_exist
+public import AEC.Section6.infra_610s_exist
 public import AEC.Section7.infra_79s_id_testing
 public import AEC.Section7.infra_79s_tied_type
 

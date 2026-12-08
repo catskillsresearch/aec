@@ -3302,3 +3302,4 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
 - Interpretation: `ls K ≤ λ₀` and `λ₀ ≤ µ` are hypotheses of `infra_11_12_ch_union` (aec.tex 4316
   "All model sizes exceed the threshold of Corollary 10.10"); `infra_11_12_chosen` now takes the tail
   of the limit step's levels above `max(ℵ₁, λ₀)` (it already assumed `ls K ≤ λ₀`).
+- File move only (no proof or statement change): the any-scheme Section 6 ports `general_theorem_6_10_scheme`, `infra_610s_{exist,unique,tied_at,move_mixed}`, `infra_67s_realize_larger`, `infra_69s_exists_seq` moved from AEC/Section7 to AEC/Section6 (Lars t319u: Section 6 results belong in Section 6). Imports updated in AEC.lean and in the importers `infra_75s_pf_tests`, `infra_79s_id_testing`, `infra_79s_lift_free`; board file paths updated. All future Section 6 ports go in AEC/Section6. Not an interpretation, not a repair.
