@@ -415,7 +415,6 @@
   ],
   "general_proposition_7_5_scheme_product_free": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3111,7 +3110,6 @@
   ],
   "infra_75s_pf_project": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6694,7 +6692,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:14:02Z",
+ "generated": "2026-12-08T20:14:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

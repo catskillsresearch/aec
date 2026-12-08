@@ -3849,3 +3849,13 @@ single-model proof. No hypothesis added.
   all-dominated realization over M_i + b_i. Primeness embeds it into a compatible actual ambient over this tuple" —
   edges `general_theorem_7_9_scheme` → witness and `lemma_7_11` (finite domination) → witness. The any-scheme
   Theorem 7.9 (`infra_79s_*`) is open, so the witness is blocked on it.
+
+### Proposition 7.5(3) free evaluation for every working scheme filled (Dec 8) — interpretation, NOT a repair
+
+`infra_75s_pf_project` (aec.tex 2904 "Symmetry and projection give the free evaluation of x on every bounded
+test c from Y."). Statement unchanged. Port of the single-model `infra_75_eval_one`: symmetry of the
+level-joint product (Proposition 6.12, `infra_612s_symm`) of `x ↾ X` with the marks `(b, c)`, against the
+product built from a tied free lift `y` of `x ↾ X` into the host of `x` (Theorem 6.10), makes `x` the free
+side; "projection" is read as restriction of the aligned diagram to the coordinates of `c` (reindexing), as in
+the single-model proof; `y` and the given tied free lift `qB` then answer the test alike on one sequence-move
+(`infra_69s_exists_seq`, `infra_610s_ta_move`). Interpretation of "projection". No hypothesis added.
