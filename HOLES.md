@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:45:25Z\
-**`sorry` tokens in `AEC/`:** 64 · 48 open · 55 blocked · 0 idk · 1395 done + 125 provisional · 1623 nodes.
+**Updated:** 2026-12-08T16:46:35Z\
+**`sorry` tokens in `AEC/`:** 63 · 47 open · 56 blocked · 0 idk · 1395 done + 125 provisional · 1623 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_bd_limit` | open | done |
-| `infra_11_12_bounded` | blocked | done |
-| `infra_11_12_ch_union` | blocked | open |
+| `infra_11_13_dom_onto` | open | blocked |
 
 ## Open now
 
@@ -36,7 +34,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_ch_union` | infra | Claim 11.12 chosen: the union and its pieces | `AEC/Section11/infra_11_12_ch_union.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
-| `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
 | `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
@@ -1822,7 +1819,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
 | done | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
 | open | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U |  |
-| open | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U |  |
+| blocked | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `corollary_10_10` |
 | done | `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow |  |
 | blocked | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `claim_11_11`, `infra_11_13_dom_hull_embed`, `infra_11_13_dom_onto` |
 | blocked | `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `claim_11_11`, `infra_11_13_dominated` |

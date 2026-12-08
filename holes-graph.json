@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T16:45:25Z",
+ "updated": "2026-12-08T16:46:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
+ "sorryCount": 63,
  "doneCount": 1395,
  "counts": {
-  "open": 48,
-  "blocked": 55,
+  "open": 47,
+  "blocked": 56,
   "provisional": 125,
   "done": 1395,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 48,
-  "blocked": 47,
+  "open": 47,
+  "blocked": 48,
   "provisional": 92,
   "done": 1238,
   "idk": 0
@@ -44,19 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_bd_limit",
+   "id": "infra_11_13_dom_onto",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_bounded",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_ch_union",
-   "from": "blocked",
-   "to": "open"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -12238,9 +12228,9 @@
    "label": "Claim 11.13: the image of the hull is all of U",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_dom_onto.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4546 'Relative closedness and the span identity imply P(V_t) = P(U_t) for every t. The no-proper-pair conclusion then gives V_t = U_t for every vertex. Thus V = U'.",
+   "detail": "TRANSITIVE-BLOCKED on corollary_10_10. aec.tex 4546 'Relative closedness and the span identity imply P(V_t) = P(U_t) for every t. The no-proper-pair conclusion then gives V_t = U_t for every vertex. Thus V = U'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12249,9 +12239,14 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "corollary_10_10"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "corollary_10_10",
+    "theorem_10_5"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -61920,6 +61915,16 @@
   {
    "from": "infra_11_5_union_upper",
    "to": "infra_11_12_bd_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "corollary_10_10",
+   "to": "infra_11_13_dom_onto",
+   "kind": "hard"
+  },
+  {
+   "from": "theorem_10_5",
+   "to": "infra_11_13_dom_onto",
    "kind": "hard"
   },
   {
