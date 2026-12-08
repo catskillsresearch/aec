@@ -4031,3 +4031,4 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   subclasses. Interpretation (not a repair): "a realization b of the free lift of p" is read as the tied free
   lift (`General.IsTiedFreeMixed`) realized in Y_0 ≥ X_0, with tp(b/X) = p ("extending p"). Statement
   unchanged.
+- `infra_78s_es_present` proved (Dec 8): aec.tex 2942 "Extend X by a presentation arrow to a level-κ object X_0"; chart X ≅ G(λ) (empty diagram, Lemma 5.4) followed by the presentation arrow of the initial-segment embedding of the level orders λ ↪ κ (Definition 5.2(2) "including when the source and target levels differ"). Not a repair.

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:50:09Z",
+ "updated": "2026-12-08T21:51:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 50,
- "doneCount": 1492,
+ "sorryCount": 49,
+ "doneCount": 1493,
  "counts": {
-  "open": 40,
+  "open": 39,
   "blocked": 49,
   "provisional": 134,
-  "done": 1492,
+  "done": 1493,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 40,
+  "open": 39,
   "blocked": 41,
   "provisional": 93,
-  "done": 1342,
+  "done": 1343,
   "idk": 0
  },
  "legend": {
@@ -44,33 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_witness_unique",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wu_common",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wu_good",
+   "id": "infra_78s_es_present",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wu_long",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wu_recursion",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wu_short",
-   "from": "blocked",
    "to": "done"
   }
  ],
@@ -29724,8 +29699,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_78s_es_galois",
-    "infra_78s_es_present"
+    "infra_78s_es_galois"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29813,7 +29787,7 @@
    "label": "Prop 7.8 (scheme): the presentation arrow X → X_0 to the larger level κ",
    "section": 7,
    "file": "AEC/Section7/infra_78s_es_present.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2942 'Extend X by a presentation arrow to a level-κ object X_0'; Definition 5.2(2) (eventual.pdf p.30) 'Substitution of positions along an order embedding induces an arrow, including when the source and target levels differ'.",
    "path": "main",
@@ -29821,7 +29795,7 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): the presentation arrow X → X_0 to the larger level κ",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -29830,7 +29804,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

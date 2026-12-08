@@ -3670,7 +3670,6 @@
   ],
   "infra_78s_es_present": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6883,7 +6882,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:50:09Z",
+ "generated": "2026-12-08T21:51:19Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
