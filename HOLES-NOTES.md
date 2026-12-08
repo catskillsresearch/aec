@@ -2519,3 +2519,16 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   case — with the same joint diagrams below λ₀ over A), Proposition 10.2 existence over A, and bounded
   testing at the closed level λ₀ (Theorem 4.11(2)) to identify the lift's restriction to A with tp(a/A),
   so the lift realizes p₀ (Definition 10.3).
+
+### Corollary 14.4 zero-axis step pre-decomposed; `LS(K) ≤ λ₀` threaded (Dec 8) — interpretation, NOT a repair
+
+- `infra_14_4_zero` (aec.tex 5352: "On zero axes the only active piece is a basis of the whole
+  point geometry. Its size is the model cardinality by Corollary 10.10") is now proved from two new
+  stubs and `corollary_10_10`'s rank clause:
+  `infra_14_4_basis` (Theorem 10.5: "In particular bases exist") and `infra_14_4_zero_system`
+  (the zero-axis pointed system with the basis as its one piece).
+- The basis needs Theorem 10.5's setting `LS(K) ≤ λ₀`. λ₀ is "a sufficiently closed single-model
+  level", Proposition 10.2, and `corollary_10_10` already assumes it. So `hls0` is added to
+  `infra_14_4_zero`, `infra_14_4_remaining`, `infra_14_4_assemble` and `corollary_14_4`. The open
+  hole `infra_14_5_point` now also records `ls K ≤ D.lam0` for its minimal data, which comes from
+  Proposition 10.2. `K.Mem M.M` follows from `M.copy_strong`, so no membership hypothesis is needed.

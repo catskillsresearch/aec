@@ -5802,6 +5802,18 @@
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_14_4_basis": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_4_zero_system": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-08T12:47:21Z",

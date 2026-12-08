@@ -25,14 +25,14 @@ theorem no_proper_zero (s : Finset (Fin 0)) (hs : s ≠ Finset.univ) : False :=
   hs (Subsingleton.elim s _)
 
 theorem infra_14_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
       ∀ M N : PointedModel K D, Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp M.copy = N.copy := by
   obtain ⟨γ₀, _, hlift⟩ := infra_14_3_remaining K D hD
   -- Cor 14.4 uses Cor 10.10 for the basis size, so the tail starts above its threshold.
-  obtain ⟨lam, hzero⟩ := infra_14_4_zero K D hD
+  obtain ⟨lam, hzero⟩ := infra_14_4_zero K D hD hls0
   refine ⟨max γ₀ (Order.succ lam), ?_⟩
   intro κ hκ' M N hM hN
   have hκ : γ₀ ≤ κ := (le_max_left _ _).trans hκ'

@@ -227,7 +227,7 @@ theorem theorem_14_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 Y.le (Finset.subset_univ s) (h.onFace s hs x) :=
   infra_14_3_assemble K D hD
 theorem infra_14_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
       ∀ M N : PointedModel K D, Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
@@ -237,21 +237,24 @@ theorem infra_14_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_14_4_key_estimate
   have := infra_14_4_coherence
   have := infra_14_4_closure
-  exact infra_14_4_remaining K D hD
+  exact infra_14_4_remaining K D hD hls0
 /-- **Corollary 14.4** (Pointed categoricity on a tail). Above a threshold `γ`, any two models
 of a given cardinality that carry the fixed point pattern are pointedly isomorphic.
 
 **Statement change:** now assumes the paper's standing hypothesis `CategoricalUnbounded K`.
 The unconditional form is false (`AEC.Audit.Pred.corollary_14_4_unconditional_false`: sets with
 a unary predicate, which are categorical in no infinite cardinal). grokbot_01: the product clauses
-`D.ProductAxioms` of Definition 10.3 are now explicit. -/
+`D.ProductAxioms` of Definition 10.3 are now explicit. `LS(K) ≤ λ₀`: λ₀ is "a sufficiently
+closed single-model level" (Proposition 10.2); the proof's basis of the point geometry and
+Corollary 10.10 ("Its size is the model cardinality by Corollary 10.10") need Theorem 10.5's
+setting. -/
 theorem corollary_14_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
       ∀ M N : PointedModel K D, Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp M.copy = N.copy :=
-  infra_14_4_assemble K D hD
+  infra_14_4_assemble K D hD hls0
 theorem infra_14_5_assemble (K : AbstractElementaryClass.{u}) :
     CategoricalUnbounded K → CategoricalOnTail K := by
   have := infra_14_5_setup

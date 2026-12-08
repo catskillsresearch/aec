@@ -7930,5 +7930,29 @@
   "score": 55,
   "tier": "T4",
   "tierName": "hard"
+ },
+ "infra_14_4_basis": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Base of the finitary point matroid; matroid closure = point closure (infra_pm_closure).",
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_14_4_zero_system": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Constant zero-axis system on M with one piece Q.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }

@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T12:59:05Z",
+ "updated": "2026-12-08T13:03:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
+ "sorryCount": 65,
  "doneCount": 1281,
  "counts": {
-  "open": 62,
-  "blocked": 15,
+  "open": 63,
+  "blocked": 16,
   "provisional": 147,
   "done": 1281,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
-  "blocked": 12,
+  "open": 61,
+  "blocked": 13,
   "provisional": 110,
   "done": 1129,
   "idk": 0
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_6_pB_exist",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_6_pB_seed",
+   "id": "infra_14_4_zero",
    "from": "open",
    "to": "blocked"
   }
@@ -57,15 +52,15 @@
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
-   "T3": 7,
+   "T2": 2,
+   "T3": 6,
    "T4": 44,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
-   "T3": 2,
+   "T3": 3,
    "T4": 5,
    "T5": 2
   },
@@ -4896,7 +4891,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -5399,7 +5394,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6909,7 +6904,7 @@
    "file": "AEC/Section10/infra_10_6_pB_exist.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB_seed. aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity.' Assembled from infra_10_6_pB_seed: the extension with the carried copy is a pointed model, copy-isomorphic to an object (IsPointedScheme clause 3), and the map preserves the copy, so it is a scheme arrow (aec.tex 4066). Provisional on the seed.",
+   "detail": "aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity.' Assembled from infra_10_6_pB_seed: the extension with the carried copy is a pointed model, copy-isomorphic to an object (IsPointedScheme clause 3), and the map preserves the copy, so it is a scheme arrow (aec.tex 4066). Provisional on the seed.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7020,7 +7015,7 @@
    "file": "AEC/Section10/infra_10_6_pB_seed.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB_seed_lift. aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity': over a model at a sufficiently closed level µ > λ₀ with a strong copy of M₀, a realization of p₀ outside it in an extension at level µ. Via a λ₀-section A, Prop 10.2 existence over A, infra_10_6_pB_seed_lift, and bounded testing at λ₀ (Thm 4.11(2)).",
+   "detail": "aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity': over a model at a sufficiently closed level µ > λ₀ with a strong copy of M₀, a realization of p₀ outside it in an extension at level µ. Via a λ₀-section A, Prop 10.2 existence over A, infra_10_6_pB_seed_lift, and bounded testing at λ₀ (Thm 4.11(2)).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -7210,7 +7205,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8658,7 +8653,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8829,7 +8824,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14211,6 +14206,46 @@
    "column": 70
   },
   {
+   "id": "infra_14_4_basis",
+   "label": "14.4 a basis of the point geometry of a pointed model",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_4_basis.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Theorem 10.5 (aec.tex 4026) 'In particular bases exist': Q with every finite subset independent and P(M) = cl(Q).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "14.4 a basis of the point geometry of a pointed model",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": null,
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Base of the finitary point matroid; matroid closure = point closure (infra_pm_closure).",
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
    "id": "infra_14_4_closure",
    "label": "corollary_14_4: closure / packaging into the stated conclusion",
    "section": 14,
@@ -14431,9 +14466,9 @@
    "label": "Cor 14.4 zero-axis system",
    "section": 14,
    "file": "AEC/Section14/infra_14_4_zero.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A pointed model is a zero-axis geometric system whose one piece is a basis of the point set, of the model's cardinality.",
+   "detail": "TRANSITIVE-BLOCKED on corollary_10_10, infra_14_4_basis, infra_14_4_zero_system. Proved from stubs infra_14_4_basis, infra_14_4_zero_system and corollary_10_10's rank clause (aec.tex 5352 'Its size is the model cardinality by Corollary 10.10'); takes LS(K) ≤ λ₀.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14442,9 +14477,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "corollary_10_10",
+    "infra_14_4_basis",
+    "infra_14_4_zero_system"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "corollary_10_10",
+    "infra_14_4_basis",
+    "infra_14_4_zero_system"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -14464,7 +14507,47 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 7
+  },
+  {
+   "id": "infra_14_4_zero_system",
+   "label": "14.4 a pointed model with a basis is a zero-axis pointed system",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_4_zero_system.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 5352 'On zero axes the only active piece is a basis of the whole point geometry': vertex M, piece Q, rank |Q|.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "14.4 a pointed model with a basis is a zero-axis pointed system",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": null,
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Constant zero-axis system on M with one piece Q.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "infra_14_5_assemble",
@@ -26095,7 +26178,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26307,7 +26390,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -26596,7 +26679,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -26728,7 +26811,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -26897,7 +26980,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -27325,7 +27408,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -27767,7 +27850,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -31766,7 +31849,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -38605,7 +38688,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_83_values_realize_down",
@@ -39114,7 +39197,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -40885,7 +40968,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -41739,7 +41822,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_9_1_above",
@@ -41779,7 +41862,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_9_1_assemble",
@@ -42085,7 +42168,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_9_2_assemble",
@@ -42647,7 +42730,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -42738,7 +42821,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_9_6_assemble",
@@ -43044,7 +43127,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_9_7_assemble",
@@ -43349,7 +43432,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 6
   },
   {
    "id": "infra_9_8_assemble",
@@ -57414,6 +57497,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_4_basis",
+   "to": "infra_14_4_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_4_zero_system",
+   "to": "infra_14_4_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "corollary_10_10",
+   "to": "infra_14_4_zero",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -57551,12 +57649,7 @@
  ],
  "frontier": [
   "general_proposition_7_8_scheme",
-  "infra_10_1_moved_realization",
-  "infra_10_2_type",
   "infra_10_6_pB_seed_lift",
-  "infra_10_6_scheme",
-  "infra_10_8_prescription",
-  "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",
   "infra_11_10_separating",
   "infra_11_10_tree",
@@ -57579,28 +57672,10 @@
   "infra_12_6_above",
   "infra_14_2_subcubes",
   "infra_14_3_step",
-  "infra_14_4_zero",
   "infra_14_5_point",
   "infra_79s_lift",
   "infra_79s_mixed_76",
-  "infra_79s_transport",
-  "infra_82_mark_push_tied",
-  "infra_82_mixed_mark_pos",
-  "infra_82_mixed_preserve_compute_type",
-  "infra_82_mixed_preserve_lift_list",
-  "infra_82_mixed_reflect_types",
-  "infra_82_orbit_same_level_image_test",
-  "infra_83_from_values",
-  "infra_83_values_general",
-  "infra_84_core",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above",
-  "infra_9_2_above",
-  "infra_9_3_succ",
-  "infra_9_6_above",
-  "infra_9_7_above",
-  "infra_9_8_above"
+  "infra_79s_transport"
  ],
- "columnCount": 6
+ "columnCount": 7
 }
