@@ -56,14 +56,6 @@ def GeometricArrow.ReflectsPieces {K : AbstractElementaryClass.{u}} {n : ℕ}
     {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} (h : GeometricArrow K U Y) : Prop :=
   ∀ s (hs : s ∈ L), h.onVertex s '' U.piece s hs = Y.piece s hs ∩ Set.range (h.onVertex s)
 
-/-- `G_L` is categorical at `μ`: any two pointed systems of level `μ` are isomorphic by a pointed
-arrow that is bijective at every vertex. -/
-def GLCategoricalAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
-    (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
-  ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-    X.UniformAt μ → Y.UniformAt μ →
-    ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧ ∀ t, Function.Bijective (f.onVertex t)
-
 /-- `R` is a witnessing partition of `X` (Definition 11.1): the pieces are disjoint in the top,
 their union is independent there, and every `P(X_t)` is the closure of the pieces below `t`.
 aec.tex 4332: "The basis partition witnesses the definition; it is not named in the system
@@ -104,6 +96,31 @@ structure PointedSystemMap {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     (Q : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
     X.IsWitnessingPartition R ∧ Y.IsWitnessingPartition Q ∧
       ∀ s (hs : s ∈ L), onVertex s '' R s hs ⊆ Q s hs
+
+/-- `G_L` is categorical at `μ`: any two pointed systems uniform at `μ` are isomorphic in `G_L`,
+by an arrow of `G_L` (`PointedSystemMap`, Definition 11.1, aec.tex 4338) that is bijective at every
+vertex.
+
+aec.tex 447 "The class is categorical in κ if it has a model of cardinality κ and all its models of
+that cardinality are isomorphic"; Theorem 11.9(1), 4471 "an isomorphism e_∅ : X_∅ ≃ Y_∅ and
+arbitrary bijections between the chosen nonroot pieces of X and Y extend to a system isomorphism
+X ≃ Y. In particular G_L is categorical at these levels"; Prop 11.7, 4426 "with its actual system
+isomorphisms and its arrows from Definition 11.1".
+
+**Interpretation, not a repair of the English proof (Dec 8).** The isomorphism is an isomorphism of
+`G_L`, whose objects do not name a basis partition (4332 "The basis partition witnesses the
+definition; it is not named in the system structure"). The former version asked for a
+piece-preserving `GeometricArrow`, i.e. an isomorphism carrying the chosen pieces of `X` into the
+chosen pieces of `Y`; Theorem 11.9(1) does not give that, since the prescribed root isomorphism is
+arbitrary and the proof replaces the target root basis instead (4480 "If an auxiliary root basis
+has been chosen, replace the target root basis by its image under the prescribed root isomorphism;
+Lemma 11.4 permits that replacement"). The inverse of a vertex-bijective arrow is again an arrow
+(Lemma 11.4: the image of a witnessing partition is one), so this is the paper's isomorphism. -/
+def GLCategoricalAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+    (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
+  ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+    X.UniformAt μ → Y.UniformAt μ →
+    ∃ f : PointedSystemMap PX PY, ∀ t, Function.Bijective (f.onVertex t)
 
 /-- Same type of finite labeled tuples over `X` in the scheme `G_L` at level `μ`: a pair of
 arrows of `G_L` (`PointedSystemMap`, partitions not named, aec.tex 4338) into a common pointed

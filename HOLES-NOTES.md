@@ -2905,3 +2905,19 @@ Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rule
   `W.DiagramEq` over the reserved parameters (an equivalence, so `infra_11_10_orbit_equiv` is trivial);
   `exists_treeScale_of_strongLimit` takes a lower bound for χ; `orbit_bound` is then general Lemma 6.1 for `W` and
   `separating` is general Theorem 6.6 for `W`.
+
+### `GLCategoricalAt` is categoricity by isomorphisms of G_L (Dec 8) — interpretation, NOT a repair of the English proof
+- Paper: aec.tex 447 "The class is categorical in κ if it has a model of cardinality κ and all its models of that
+  cardinality are isomorphic"; Theorem 11.9(1), 4471 "an isomorphism e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between
+  the chosen nonroot pieces of X and Y extend to a system isomorphism X ≃ Y. In particular G_L is categorical at these
+  levels"; 4426 (Prop 11.7) "with its actual system isomorphisms and its arrows from Definition 11.1"; 4332 "The basis
+  partition witnesses the definition; it is not named in the system structure"; 4338 arrows.
+- Old: `GLCategoricalAt` asked for a vertex-bijective piece-preserving `GeometricArrow` (named pieces into named
+  pieces). That is stronger than categoricity of `G_L`: Theorem 11.9(1) only yields a `PointedSystemMap` and the proof
+  replaces the target root basis (4480 "If an auxiliary root basis has been chosen, replace the target root basis by its
+  image under the prescribed root isomorphism; Lemma 11.4 permits that replacement").
+- New: `∃ f : PointedSystemMap PX PY, ∀ t, Function.Bijective (f.onVertex t)` (`AEC/Section11/PointedSystem.lean`).
+- Users: Prop 11.7 (`infra_11_7_objects`/`_remaining`/`proposition_11_7`/`infra_11_7_assemble`), Claim 11.10
+  (`infra_11_10_zero`, `_remaining`, `_separating`, `_tree`, `_orbit_bound`), Claim 11.12 (all `infra_11_12_*`) take it as
+  a hypothesis and only pass it on; no proof unfolded it, so no call site changed. Note for the 11.10 positive-axis
+  work: `hcat` now yields a `PointedSystemMap` iso.
