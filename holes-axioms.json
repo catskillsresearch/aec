@@ -5549,7 +5549,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T04:16:28Z",
+ "generated": "2026-12-08T04:19:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

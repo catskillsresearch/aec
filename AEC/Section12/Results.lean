@@ -104,27 +104,7 @@ theorem lemma_12_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) :=
   infra_12_3_assemble K D hD SD hL
 theorem infra_12_5_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) :
-    ∃ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
-      (∀ σ τ σ' τ', σ ≤ σ' → τ ≤ τ' → g σ τ ≤ g σ' τ') ∧
-      ∀ {I Istar : Type u} [LinearOrder I] [Nonempty I] [LinearOrder Istar] [Nonempty Istar]
-        (incl : I ↪o Istar) {α β : Type u}
-        (σ τ : Cardinal.{u}) (hσ : #α ≤ σ) (hτ : #β ≤ τ)
-        (t s : α → SupportTerm E.lab E.arity Istar) (c : β → SupportTerm E.lab E.arity I),
-        (∀ (ι : Type u) (q : ι → SupportTerm E.lab E.arity I) (hq : #ι ≤ g σ τ)
-            (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + g σ τ),
-          SameNaturalDiagram K E D (σ + τ + g σ τ) hquery
-            (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i)))
-            (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i)))) →
-        ∀ (κ : Cardinal.{u}) (ι : Type u) (q : ι → SupportTerm E.lab E.arity I)
-          (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ),
-          SameNaturalDiagram K E D (σ + τ + κ) hquery
-            (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i)))
-            (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i))) := by
+    (D : StableDiagram K) : Lemma125Conclusion K E D := by
   have := infra_12_5_setup
   have := infra_12_5_main_construction
   have := infra_12_5_key_estimate
@@ -136,38 +116,13 @@ theorem infra_12_5_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresenta
 with a fixed tuple `c` of length at most `τ`, have the same comparison over the parameter layout
 together with `c` once they agree on every parameter query of size at most `g(σ, τ)`.
 
-**Statement (restated, honest form, open):** the candidates `t`, `s` now live in an order
-enlargement `incl : I ↪o Istar` (as in the English; with candidates inside `E(I)` the query could
-contain the candidates themselves), queries and `c` come from `E(I)`, and the conclusion is the
-whole comparison over the layout: agreement on *every* bounded query (the former conclusion only
-compared `(t, c)` with `(s, c)`). The query type is quantified inside the hypothesis (the
-original form was false, `AEC.Audit.lemma_12_5_original_false`).
-**Caveat:** the layout is all of `E(I)` for an arbitrary order `I`, which generalizes the
-English rationally tiled layouts `J₀ + Σ Hᵢ × ℚ`; if this is too strong it must be specialized to
-tiled orders. `StableDiagram` has no restriction / arity-monotonicity clauses, which the proof
-will need (Proposition 4.2 natural-diagram calculus). -/
+**Statement (paper form, open):** `Lemma125Conclusion`. The parameter layout is the rationally
+tiled order `J = J₀ + Σ Hᵢ × ℚ` and the queries come from `B = ⋃_{A ∈ 𝒜} E(J_A)`, at levels
+`µ = |J|` of an unbounded class above `σ, τ, |J₀|` and the bound. The former statement used all of
+`E(I)` for an arbitrary order `I`, which is stronger than the English (the proof uses the `Q`
+fibers). The earlier original form is refuted in `AEC.Audit.lemma_12_5_original_false`. -/
 theorem lemma_12_5 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) :
-    ∃ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
-      (∀ σ τ σ' τ', σ ≤ σ' → τ ≤ τ' → g σ τ ≤ g σ' τ') ∧
-      ∀ {I Istar : Type u} [LinearOrder I] [Nonempty I] [LinearOrder Istar] [Nonempty Istar]
-        (incl : I ↪o Istar) {α β : Type u}
-        (σ τ : Cardinal.{u}) (hσ : #α ≤ σ) (hτ : #β ≤ τ)
-        (t s : α → SupportTerm E.lab E.arity Istar) (c : β → SupportTerm E.lab E.arity I),
-        (∀ (ι : Type u) (q : ι → SupportTerm E.lab E.arity I) (hq : #ι ≤ g σ τ)
-            (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + g σ τ),
-          SameNaturalDiagram K E D (σ + τ + g σ τ) hquery
-            (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i)))
-            (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i)))) →
-        ∀ (κ : Cardinal.{u}) (ι : Type u) (q : ι → SupportTerm E.lab E.arity I)
-          (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ),
-          SameNaturalDiagram K E D (σ + τ + κ) hquery
-            (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i)))
-            (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along incl (q i))) :=
+    (D : StableDiagram K) : Lemma125Conclusion K E D :=
   infra_12_5_assemble K E D
 theorem infra_12_6_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
