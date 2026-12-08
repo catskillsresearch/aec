@@ -3753,7 +3753,6 @@
   ],
   "infra_82_mark_push_tied": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3780,7 +3779,6 @@
   ],
   "infra_82_mark_tied_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3811,13 +3809,11 @@
   ],
   "infra_82_mixed_mark": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_82_mixed_mark_pos": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4004,7 +4000,6 @@
   ],
   "infra_82_orbit_same_level_mark": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4015,7 +4010,6 @@
   ],
   "infra_82_orbit_same_level_mark_pos": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6540,7 +6534,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T17:41:42Z",
+ "generated": "2026-12-08T17:44:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

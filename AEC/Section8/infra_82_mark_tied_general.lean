@@ -55,7 +55,77 @@ theorem infra_82_mark_tied_general {K : AbstractElementaryClass.{u}} {S : System
     (hcarry : ∀ i, fY.mapOcc (b i) = bN (σ i)) :
     General.IsTiedFreeMixed fX (asTuple inclA hinclA b)
       (asTuple inclB hinclB (fun k => bN (σ k))) (Equiv.refl idx) := by
-  sorry
+  classical
+  obtain ⟨hT1, hT2⟩ := hTA A B fX hfX
+  have hinf : ℵ₀ ≤ ν := W.eligible_infinite ν hν
+  have hfin : Finite idx := Finite.of_equiv _ (eA.trans (P.arity hν A)).symm
+  have hidx : #idx < ν := (Cardinal.lt_aleph0_of_finite idx).trans_le hinf
+  have hfinA : Finite (P.assign hν A).idx := Finite.of_equiv _ (P.arity hν A).symm
+  have hidxA : #(P.assign hν A).idx < ν := (Cardinal.lt_aleph0_of_finite _).trans_le hinf
+  -- `tp(bN∘σ / B) = p_B`, matched through `(eB.symm.trans σ.symm)`
+  have hS : SameGaloisType (P.assign hμ B) (asTuple inclB hinclB (fun k => bN (σ k))) (eB.symm.trans σ.symm) (Equiv.refl _) := by
+    obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hval⟩ := hB
+    refine ⟨ρ, hρ, top, f2, f1, hf2, hf1, fun v => (hc v).symm, fun j => ?_⟩
+    have h := hval (eB (σ j))
+    erw [Equiv.symm_apply_apply] at h
+    simp only [Equiv.symm_trans_apply, Equiv.symm_symm, Equiv.refl_symm, Equiv.refl_apply]
+    exact h.symm
+  -- move the upper tuple from `p_B` to the carried mark
+  have hpBν : ν ≤ (P.assign hμ B).ν := by rw [P.assign_level hμ B]; exact hνμ
+  have H1 := infra_79s_tiedFreeMixed_right_congr fX (q := (P.assign hν A)) (qB := P.assign hμ B) (qB' := asTuple inclB hinclB (fun k => bN (σ k)))
+    ((P.arity hν A).trans (P.arity hμ B).symm) (eB.symm.trans σ.symm) hT2 hS hidxA hpBν hνμ
+  -- restriction of `hS` to `A`
+  have hSr : SameGaloisType ((P.assign hμ B).restrict fX hfX) ((asTuple inclB hinclB (fun k => bN (σ k))).restrict fX hfX) (eB.symm.trans σ.symm) (Equiv.refl _) := by
+    obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hval⟩ := hS
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, fun v => ?_, hval⟩
+    ext x
+    exact DFunLike.congr_fun (hc v) (fX.onVertex v x)
+  -- the mark of `HA`, read over `A`, is the carried mark restricted along `fX`
+  have hext : SameGaloisType (asTuple inclA hinclA b) ((asTuple inclB hinclB (fun k => bN (σ k))).restrict fX hfX) (Equiv.refl _) (Equiv.refl _) := by
+    refine ⟨μ, hμ, HB, fY, SystemArrow.refl _, hfY,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => ?_, fun i => ?_⟩
+    · have h := congrArg (fun g => SystemArrow.onVertex g v) hcomm
+      change (fY.onVertex v).comp (inclA.onVertex v) =
+        (Language.Embedding.refl K.τ _).comp ((inclB.onVertex v).comp (fX.onVertex v))
+      rw [Language.Embedding.refl_comp]
+      exact h
+    · have h := hcarry i
+      change (⟨(b i).1, fY.onVertex (b i).1 (b i).2⟩ : Occurrence K S (W.asSystem hμ HB)) =
+        ⟨(bN (σ i)).1, (Language.Embedding.refl K.τ _) (bN (σ i)).2⟩
+      exact h
+  -- `tp(b/A)` agrees with `p_A` read through `((P.arity hν A).trans (P.arity hμ B).symm).trans (eB.symm.trans σ.symm)`, on bounded queries (diagram level)
+  have hD : ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν A)), #β < ν →
+      W.DiagramEq (X := (asTuple inclA hinclA b).host) (Y := (P.assign hν A).host)
+        (typeJoint (p := asTuple inclA hinclA b) Z) (fun s => typeJoint (p := (P.assign hν A)) Z
+          (Sum.map (((P.arity hν A).trans (P.arity hμ B).symm).trans (eB.symm.trans σ.symm)).symm id s)) := by
+    intro β Z hβ
+    have hs : #(idx ⊕ β) < ν := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt hinf hidx hβ
+    have hsB : #((P.assign hμ B).idx ⊕ β) < ν := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mk_congr (eB.symm.trans σ.symm)]
+      exact Cardinal.add_lt_of_lt hinf hidx hβ
+    have hpA : ν ≤ (P.assign hν A).ν := le_of_eq (P.assign_level hν A).symm
+    have D1 := infra_79s_diagramEq_of_sameGalois hext Z hs (hs.trans_le hνμ)
+    have D2 := W.diagram_symm _ _ _ _ (infra_79s_diagramEq_of_sameGalois hSr Z
+      (hs.trans_le hpBν) (hs.trans_le hνμ))
+    have D3 := W.diagram_symm _ _ _ _ (infra_79s_diagramEq_of_sameGalois hT1 Z
+      (hsB.trans_le hpA) (hsB.trans_le hpBν))
+    have D3' := infra_79s_dEq_transport D3 (Equiv.sumCongr (eB.symm.trans σ.symm).symm (Equiv.refl β))
+      (xs' := alignJoint (eB.symm.trans σ.symm) (typeJoint (p := (P.assign hμ B).restrict fX hfX) Z))
+      (ys' := alignJoint (((P.arity hν A).trans (P.arity hμ B).symm).trans (eB.symm.trans σ.symm)) (typeJoint (p := (P.assign hν A)) Z))
+      (by rintro (k | x) <;> rfl)
+      (by
+        rintro (k | x)
+        · change (P.assign hν A).val ((((P.arity hν A).trans (P.arity hμ B).symm).trans (eB.symm.trans σ.symm)).symm k) = (P.assign hν A).val (((P.arity hν A).trans (P.arity hμ B).symm).symm ((eB.symm.trans σ.symm).symm k)); rfl
+        · rfl)
+    have D := W.diagram_trans _ _ _ _ _ _ (W.diagram_trans _ _ _ _ _ _ D1 D2) D3'
+    exact infra_79s_dEq_transport D (Equiv.refl _) (by rintro (k | x) <;> rfl)
+      (by rintro (k | x) <;> rfl)
+  have H2 := infra_79s_tiedFreeMixed_left_congr fX (q := (P.assign hν A)) (q' := (asTuple inclA hinclA b)) (qB := (asTuple inclB hinclB (fun k => bN (σ k))))
+    (((P.arity hν A).trans (P.arity hμ B).symm).trans (eB.symm.trans σ.symm)) (((P.arity hν A).trans (P.arity hμ B).symm).trans (eB.symm.trans σ.symm)).symm H1 hD
+  exact (Equiv.symm_trans_self
+    (((P.arity hν A).trans (P.arity hμ B).symm).trans (eB.symm.trans σ.symm))) ▸ H2
 
 end
 end AEC

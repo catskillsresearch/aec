@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T17:41:42Z\
-**`sorry` tokens in `AEC/`:** 70 · 55 open · 59 blocked · 0 idk · 1402 done + 125 provisional · 1641 nodes.
+**Updated:** 2026-12-08T17:44:27Z\
+**`sorry` tokens in `AEC/`:** 69 · 54 open · 57 blocked · 0 idk · 1408 done + 122 provisional · 1641 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_82_mark_push_tied` | blocked | done |
+| `infra_82_mark_tied_general` | open | done |
+| `infra_82_mixed_mark` | provisional | done |
+| `infra_82_mixed_mark_pos` | blocked | done |
+| `infra_82_orbit_same_level_mark` | provisional | done |
+| `infra_82_orbit_same_level_mark_pos` | provisional | done |
 
 ## Open now
 
@@ -64,7 +71,6 @@ _None._
 | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `AEC/Section7/infra_78s_stage.lean` |  |
 | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B | `AEC/Section7/infra_79s_m76_fragment.lean` |  |
 | `infra_82_mark_reflect_general` | infra | Lem 8.2 reflection, mark marginal (general W) | `AEC/Section8/ReflectGeneral.lean` |  |
-| `infra_82_mark_tied_general` | infra | Lem 8.2 the carried mark is tied free (any levels) | `AEC/Section8/infra_82_mark_tied_general.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_preserve_lift_list` | infra | Lem 8.2 nonempty mixed list | `AEC/Section8/infra_82_mixed_preserve_lift_list.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -535,19 +541,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -860,6 +853,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
@@ -980,19 +986,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_isolated_fixing_iso` | infra | Isolated types are invariant under base self-arrows fixing the fragment |  |
 | done | `infra_82_lemma_8_2_single` | infra | Lean lemma_8_2 statement for the Prop 5.6 scheme |  |
 | done | `infra_82_mark_positional_mixed` | infra | Mark map of a marked arrow is positional up to type (P.scheme, mixed levels) |  |
-| blocked | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `infra_82_mark_tied_general` |
+| done | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free |  |
 | open | `infra_82_mark_reflect_general` | infra | Lem 8.2 reflection, mark marginal (general W) |  |
 | done | `infra_82_mark_reflect_single` | infra | Lemma 8.2(5) reflection, mark marginal (P.scheme) |  |
 | done | `infra_82_mark_tied_along_mixed` | infra | Tied freeness of the mark along marked arrows, mixed levels (P.scheme) |  |
 | done | `infra_82_mark_tied_along_single` | infra | Tied freeness of the mark along same-level marked arrows (P.scheme) |  |
-| open | `infra_82_mark_tied_general` | infra | Lem 8.2 the carried mark is tied free (any levels) |  |
+| done | `infra_82_mark_tied_general` | infra | Lem 8.2 the carried mark is tied free (any levels) |  |
 | done | `infra_82_mark_transport_cross_single` | infra | Mark transport between two pairs at a larger level along a base isomorphism (P.scheme) |  |
 | done | `infra_82_mark_type_auto_single` | infra | Lemma 8.2(4) for P.scheme: base automorphisms keep tp(b/X) positionwise |  |
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
-| provisional | `infra_82_mixed_mark` | infra | Lem 8.2 mixed-level mark | `infra_82_mixed_mark_pos` |
-| blocked | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `infra_82_mark_tied_general` |
+| done | `infra_82_mixed_mark` | infra | Lem 8.2 mixed-level mark |  |
+| done | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark |  |
 | provisional | `infra_82_mixed_preserve_above` | infra | Lem 8.2 mixed preservation above a threshold | `infra_82_mixed_preserve_compute`, `infra_82_mixed_preserve_lift` |
 | provisional | `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types | `infra_82_mixed_preserve_compute_type` |
 | open | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type |  |
@@ -1001,7 +1007,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mixed_preserve_lift_empty` | infra | Lem 8.2 empty mixed lift |  |
 | open | `infra_82_mixed_preserve_lift_list` | infra | Lem 8.2 nonempty mixed list |  |
 | done | `infra_82_mixed_preserve_lift_mark` | infra | Lem 8.2 empty list is the mark |  |
-| provisional | `infra_82_mixed_preserve_lift_rest` | infra | Lem 8.2 nonempty mixed lift | `infra_82_mixed_mark`, `infra_82_mixed_preserve_lift_list` |
+| provisional | `infra_82_mixed_preserve_lift_rest` | infra | Lem 8.2 nonempty mixed lift | `infra_82_mixed_preserve_lift_list` |
 | done | `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists |  |
 | done | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level |  |
 | provisional | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `infra_82_mixed_reflect_types` |
@@ -1017,7 +1023,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_diagram_single` | infra | Lemma 8.2(4) for P.scheme: diagram transport (b', f t1, f Z) ~ (b', f t2, f alpha Z) |  |
 | done | `infra_82_orbit_preservation_of_tied_single` | infra | Lemma 8.2(4) for P.scheme given tied freeness of the mark and diagonal closure |  |
 | done | `infra_82_orbit_preservation_single` | infra | Lemma 8.2(4) for P.scheme: same-level arrows preserve bounded pair orbits |  |
-| provisional | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold | `infra_82_orbit_same_level_image`, `infra_82_orbit_same_level_mark` |
+| provisional | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold | `infra_82_orbit_same_level_image` |
 | provisional | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `infra_82_orbit_same_level_above` |
 | provisional | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `infra_82_orbit_same_level_image_pos` |
 | done | `infra_82_orbit_same_level_image_empty` | infra | Lem 8.2 empty image orbit |  |
@@ -1028,9 +1034,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_same_level_joint_empty` | infra | Lem 8.2 empty joint |  |
 | done | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint |  |
 | done | `infra_82_orbit_same_level_lists` | infra | Lem 8.2 match approximation lists |  |
-| provisional | `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension | `infra_82_orbit_same_level_mark_pos` |
+| done | `infra_82_orbit_same_level_mark` | infra | Lem 8.2 mark is a free extension |  |
 | done | `infra_82_orbit_same_level_mark_empty` | infra | Lem 8.2 empty mark |  |
-| provisional | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark | `infra_82_mark_push_tied` |
+| done | `infra_82_orbit_same_level_mark_pos` | infra | Lem 8.2 nonempty mark |  |
 | done | `infra_82_orbit_tail_single` | infra | Lemma 8.2(4) for P.scheme: diagonal closure on the clause-(3) tail |  |
 | done | `infra_82_pair_extend` | infra | Lemma 8.2 (2) for the Prop 5.6 scheme: a base isomorphism extends to a marked-pair arrow |  |
 | done | `infra_82_pair_extend_mixed` | infra | Cross-level marked-pair extension for P.scheme |  |
