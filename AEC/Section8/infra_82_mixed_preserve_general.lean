@@ -21,7 +21,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :

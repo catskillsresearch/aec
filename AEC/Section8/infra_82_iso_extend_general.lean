@@ -31,7 +31,7 @@ along the free-extension identification from `P.along`. Prop 7.5(2) enters throu
 theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -88,7 +88,7 @@ theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : Syste
       let φ : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem N.hμ N.Y) :=
         ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
       refine ⟨N.μ, N.hμ, N.Y, φ, SystemArrow.refl _,
-        (harr (X := M.Y) (Y := N.Y) φ).mpr fun v => (hv ⟨v⟩).elim,
+        (harr (X := M.Y) (Y := N.Y) φ).mpr ⟨fun v => (hv ⟨v⟩).elim, DD.preserves_of_isEmpty hv φ⟩,
         W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => (hv ⟨v⟩).elim,
         fun i => (hv ⟨((asTuple M.incl M.incl_arrow (Sum.elim tEmpty M.b)).val
           ((Equiv.refl _).symm i)).1⟩).elim⟩
@@ -105,7 +105,7 @@ theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : Syste
 theorem infra_82_iso_extend_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
@@ -161,7 +161,7 @@ theorem infra_82_iso_extend_eligible {K : AbstractElementaryClass.{u}} {S : Syst
       let φ : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem N.hμ N.Y) :=
         ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
       refine ⟨N.μ, N.hμ, N.Y, φ, SystemArrow.refl _,
-        (harr (X := M.Y) (Y := N.Y) φ).mpr fun v => (hv ⟨v⟩).elim,
+        (harr (X := M.Y) (Y := N.Y) φ).mpr ⟨fun v => (hv ⟨v⟩).elim, DD.preserves_of_isEmpty hv φ⟩,
         W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => (hv ⟨v⟩).elim,
         fun i => (hv ⟨((asTuple M.incl M.incl_arrow (Sum.elim tEmpty M.b)).val
           ((Equiv.refl _).symm i)).1⟩).elim⟩

@@ -22,7 +22,7 @@ open FirstOrder Cardinal
 
 theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T,
       ∃ val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
           #I ∈ T → MarkedPair K S W P,

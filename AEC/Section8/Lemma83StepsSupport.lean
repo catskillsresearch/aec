@@ -91,7 +91,7 @@ one fixed set-sized finitary expansion." General-`W` port of the Path A sample /
 language package (`infra_83_samples`, `infra_83_pair_language`, …). -/
 theorem infra_83_samples_language_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ F₀ : TermTemplate K S, ∃ _expanded : TermTemplate K S.doubled, True := by
   exact ⟨W.template, infra_83_doubledTemplateGeneral W.template, trivial⟩
 
@@ -100,7 +100,7 @@ extraction used in Theorem 2.6 chooses compatible colors... Thus a single next
 color retains unbounded demands." -/
 theorem infra_83_homogeneous_hulls_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ _paletteBound : Cardinal.{u}, True := by
   exact ⟨ℵ₀, trivial⟩
 
@@ -109,7 +109,7 @@ computes the actual type over X with the majority estimate of Lemma 6.11. ...
 Apply Lemma 7.6 to (7)." Isolation for entries with finite horizontal support. -/
 theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -118,7 +118,7 @@ every bounded tuple of Y_H, with no arity restriction, has this property. Thus
 Y_H is all-dominated." -/
 theorem infra_83_remove_arity_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -128,7 +128,7 @@ exhaustive diagram match is ... a pair arrow." Port of
 `infra_83_order_arrows_mixed` / `infra_83_single_parts`. -/
 theorem infra_83_preclosure_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T,
       (∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
           [LinearOrder J] [WellFoundedLT J] [Nonempty J],

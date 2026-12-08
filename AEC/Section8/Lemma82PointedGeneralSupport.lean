@@ -316,7 +316,7 @@ theorem infra_82_pointed_necessity {K : AbstractElementaryClass.{u}} {S : System
 theorem infra_82_prop75_iso_pathA {K : AbstractElementaryClass.{u}}
     (P₀ : SingleModelData K)
     (P : StationaryPrescription K oneVertexShape P₀.scheme)
-    (_hpack : IsWorkingPackage P₀.scheme) (_harr : Section8Arrows P₀.scheme)
+    (_hpack : IsWorkingPackage P₀.scheme) {DD : DistinguishedData P₀.scheme} (_harr : Section8Arrows P₀.scheme DD)
     (_hiso : P.CommutesWithIso)
     {μ : Cardinal.{u}} {hμ : μ ∈ P₀.eligible}
     {X Y Y₂ : P₀.scheme.Object μ hμ}
@@ -351,7 +351,7 @@ Arbitrary-shape schemes: paper leaf `infra_75_iso_arbitrary`. -/
 theorem infra_82_prop75_iso_general {K : AbstractElementaryClass.{u}}
     (P₀ : SingleModelData K)
     (P : StationaryPrescription K oneVertexShape P₀.scheme)
-    (hpack : IsWorkingPackage P₀.scheme) (harr : Section8Arrows P₀.scheme)
+    (hpack : IsWorkingPackage P₀.scheme) {DD : DistinguishedData P₀.scheme} (harr : Section8Arrows P₀.scheme DD)
     (hiso : P.CommutesWithIso)
     {μ : Cardinal.{u}} {hμ : μ ∈ P₀.eligible}
     {X Y Y₂ : P₀.scheme.Object μ hμ}
@@ -420,7 +420,7 @@ first conjunct of `infra_75_iso_arbitrary` on a closed tail). Section 8 packagin
 (`Section8Arrows`) stays here, not on the Prop 7.5 leaf. -/
 theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    (harr : Section8Arrows W)
+    {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (M N : MarkedPair K S W P)
     (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
     (hbij : ∀ v, Function.Bijective (e.onVertex v))
@@ -469,7 +469,8 @@ theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
       W.comp e incl' he hincl'
     obtain ⟨g, heg, hge⟩ := infra_82_inverse_arrow_general e hbij
     have hgPerm : W.permitted (X := X') (Y := X) g :=
-      (harr (X := X') (Y := X) g).mpr (fun v => g.onVertex_strong v)
+      (harr (X := X') (Y := X) g).mpr ⟨fun v => g.onVertex_strong v,
+        DD.preserves_inverse e g hge ((harr (X := X) (Y := X') e).mp he).2⟩
     have hAll : AllDominated incl hincl (ι ⊕ bIdx) (Sum.elim t b) :=
       infra_82_allDominated_absorb_general incl hincl t b hdom hι
     have hAll₂ : AllDominated (SystemArrow.comp e incl') hg (ι ⊕ bIdx)
@@ -496,7 +497,7 @@ theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
     let φ : SystemArrow K S (W.asSystem M.hμ M.Y) (W.asSystem N.hμ N.Y) :=
       ⟨fun v => (hv ⟨v⟩).elim, fun v => (hv ⟨v⟩).elim, fun {i} _ _ => (hv ⟨i⟩).elim⟩
     have hφPerm : W.permitted (X := M.Y) (Y := N.Y) φ :=
-      (harr (X := M.Y) (Y := N.Y) φ).mpr (fun v => (hv ⟨v⟩).elim)
+      (harr (X := M.Y) (Y := N.Y) φ).mpr ⟨fun v => (hv ⟨v⟩).elim, DD.preserves_of_isEmpty hv φ⟩
     have hcomm : SystemArrow.comp M.incl φ = SystemArrow.comp e N.incl :=
       SystemArrow.ext fun v => (hv ⟨v⟩).elim
     have hmark : ∀ j, φ.mapOcc (M.b j) = N.b (σ j) := fun j => (hv ⟨(M.b j).1⟩).elim

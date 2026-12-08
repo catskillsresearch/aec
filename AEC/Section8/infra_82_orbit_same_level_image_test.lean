@@ -22,7 +22,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_image_test {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (_hv : Nonempty S.Vertex)
     (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N)
     (hlev : M.μ = N.μ)

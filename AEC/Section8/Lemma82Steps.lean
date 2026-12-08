@@ -32,7 +32,7 @@ and package the five conjuncts; arbitrary unbounded tails need not intersect. -/
 theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,

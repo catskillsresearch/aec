@@ -22,17 +22,20 @@ open FirstOrder Cardinal
 
 theorem infra_86_correspond_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    {R : Set Cardinal.{u}}
-    (W' : WorkingScheme K S.doubled) (_hpack : IsWorkingPackage W')
-    (_hsub : EligibleSubclass R W'.eligible) (_harr : Section8Arrows W')
-    (_hne : ∀ μ (hμ : μ ∈ W'.eligible), Nonempty (W'.Object μ hμ)) :
-    ∀ M : MarkedPair K S W P, ∀ hμ' : M.μ ∈ W'.eligible,
-      ∃ X' : W'.Object M.μ hμ',
-        (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inl v)).carrier ≃[K.τ]
+    (W' : MarkedPairScheme W P) :
+    ∀ M : MarkedPair K S W P, ∀ hμ' : M.μ ∈ W'.scheme.eligible,
+      ∃ X' : W'.scheme.Object M.μ hμ',
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ' X').obj (Sum.inl v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-        (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inr v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ' X').obj (Sum.inr v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.Y).obj v).carrier)) := by
-  sorry
+  intro M hμ'
+  obtain ⟨X', a, hX, hY⟩ := W'.covers M hμ'
+  exact ⟨X',
+    fun v => ⟨(MarkedPairScheme.equivOfBijective (a.onX.onVertex v) (hX v)).symm.comp
+      (W'.isoX X' v)⟩,
+    fun v => ⟨(MarkedPairScheme.equivOfBijective (a.onY.onVertex v) (hY v)).symm.comp
+      (W'.isoY X' v)⟩⟩
 
 end
 end AEC

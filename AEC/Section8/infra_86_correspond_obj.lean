@@ -22,17 +22,14 @@ open FirstOrder Cardinal
 
 theorem infra_86_correspond_obj {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    {R : Set Cardinal.{u}}
-    (W' : WorkingScheme K S.doubled) (_hpack : IsWorkingPackage W')
-    (_hsub : EligibleSubclass R W'.eligible) (_harr : Section8Arrows W')
-    (_hne : ∀ μ (hμ : μ ∈ W'.eligible), Nonempty (W'.Object μ hμ)) :
-    ∀ μ (hμ : μ ∈ W'.eligible) (X' : W'.Object μ hμ),
+    (W' : MarkedPairScheme W P) :
+    ∀ μ (hμ : μ ∈ W'.scheme.eligible) (X' : W'.scheme.Object μ hμ),
       ∃ M : MarkedPair K S W P, M.μ = μ ∧
-        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
-          ((W.asSystem M.hμ M.Y).obj v).carrier)) := by
-  sorry
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
+          ((W.asSystem M.hμ M.Y).obj v).carrier)) :=
+  fun _ _ X' => ⟨W'.pres X', W'.pres_level X', fun v => ⟨W'.isoX X' v⟩, fun v => ⟨W'.isoY X' v⟩⟩
 
 end
 end AEC

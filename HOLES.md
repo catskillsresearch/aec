@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T04:22:10Z\
-**`sorry` tokens in `AEC/`:** 56 · 55 open · 0 blocked · 0 idk · 1246 done + 153 provisional · 1454 nodes.
+**Updated:** 2026-12-08T04:33:48Z\
+**`sorry` tokens in `AEC/`:** 53 · 52 open · 0 blocked · 0 idk · 1250 done + 152 provisional · 1454 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_86_correspond` | provisional | done |
+| `infra_86_correspond_arrow` | open | done |
+| `infra_86_correspond_obj` | open | done |
+| `infra_86_correspond_pair` | open | done |
 
 ## Open now
 
@@ -67,9 +72,6 @@ _None._
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
-| `infra_86_correspond_arrow` | infra | 8.6 permitted arrow is a marked arrow | `AEC/Section8/infra_86_correspond_arrow.lean` |  |
-| `infra_86_correspond_obj` | infra | 8.6 doubled object is a marked pair | `AEC/Section8/infra_86_correspond_obj.lean` |  |
-| `infra_86_correspond_pair` | infra | 8.6 marked pair is a doubled object | `AEC/Section8/infra_86_correspond_pair.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
 | `infra_9_2_above` | infra | Cor 9.2 above a threshold | `AEC/Section9/infra_9_2_above.lean` |  |
@@ -509,19 +511,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -773,6 +762,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1422,15 +1424,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
 | provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
-| provisional | `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence | `infra_86_correspond_arrow`, `infra_86_correspond_obj`, `infra_86_correspond_pair` |
-| open | `infra_86_correspond_arrow` | infra | 8.6 permitted arrow is a marked arrow |  |
-| open | `infra_86_correspond_obj` | infra | 8.6 doubled object is a marked pair |  |
-| open | `infra_86_correspond_pair` | infra | 8.6 marked pair is a doubled object |  |
+| done | `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence |  |
+| done | `infra_86_correspond_arrow` | infra | 8.6 permitted arrow is a marked arrow |  |
+| done | `infra_86_correspond_obj` | infra | 8.6 doubled object is a marked pair |  |
+| done | `infra_86_correspond_pair` | infra | 8.6 marked pair is a doubled object |  |
 | done | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
 | provisional | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
 | provisional | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |
 | provisional | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 | `lemma_8_5` |
-| provisional | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `infra_86_correspond`, `infra_86_scheme` |
+| provisional | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `infra_86_scheme` |
 | open | `infra_86_scheme` | infra | Thm 8.6 doubled scheme |  |
 | provisional | `lemma_8_2` | goal | Lem 8.2 | `infra_82_assemble` |
 | provisional | `lemma_8_3` | goal | Lem 8.3 | `infra_83_assemble` |

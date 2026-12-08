@@ -22,13 +22,14 @@ open FirstOrder Cardinal
 
 theorem infra_86_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    Theorem86Conclusion W P R := by
-  obtain ⟨W', hpack, hsub, harr, hne'⟩ := infra_86_scheme W hW hne P R hR
-  obtain ⟨hobj, hpair, harr2⟩ := infra_86_correspond W P (R := R) W' hpack hsub harr hne'
-  exact ⟨W', hpack, hsub, harr, hne', hobj, hpair, harr2⟩
+    Theorem86Conclusion W DD P R := by
+  obtain ⟨W', hpack, hsub, harr', hne'⟩ := infra_86_scheme W hW harr hne P R hR
+  obtain ⟨hobj, hpair, harr2⟩ := infra_86_correspond W P W'
+  exact ⟨W', hpack, hsub, harr', hne', hobj, hpair, harr2⟩
 
 end
 end AEC

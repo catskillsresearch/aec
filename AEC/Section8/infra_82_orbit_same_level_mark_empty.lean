@@ -20,7 +20,7 @@ open FirstOrder Cardinal
 
 theorem infra_82_orbit_same_level_mark_empty {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
     ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
       M.μ ∈ R → M.μ ≤ N.μ → IsEmpty M.bIdx →

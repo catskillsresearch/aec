@@ -4856,25 +4856,21 @@
   ],
   "infra_86_correspond": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_86_correspond_arrow": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_86_correspond_obj": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_86_correspond_pair": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5549,7 +5545,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T04:22:10Z",
+ "generated": "2026-12-08T04:33:47Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

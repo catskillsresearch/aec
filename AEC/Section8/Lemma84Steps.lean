@@ -29,7 +29,7 @@ size ν. Given a questioned bounded tuple from C, include it over A in a level-�
 subobject V ≤ C." -/
 theorem infra_84_present_Fb_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -38,7 +38,7 @@ to obtain H'. ... The presentation-invariant universal-strip result embeds V ove
 A into A_{H'}." Port of `infra_84_strip_extension`. -/
 theorem infra_84_strip_extension_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -46,7 +46,7 @@ theorem infra_84_strip_extension_general {K : AbstractElementaryClass.{u}}
 copy of V." Port of `infra_84_strip_into_C`. -/
 theorem infra_84_strip_into_C_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -56,7 +56,7 @@ determines its joint type." Port of `infra_84_layout_diagrams_single` / layout
 family. -/
 theorem infra_84_layout_diagrams_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -66,7 +66,7 @@ a bound depending on the candidate arity and the fixed template." Port of
 `infra_84_local_realization_single` / `infra_84_two_segment_*`. -/
 theorem infra_84_placed_comparison_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
       ∀ ν, ν ∈ T → ∀ σ, σ < ν → k ν σ < ν := by
   refine ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, fun _ν σ => σ, ?_⟩
@@ -77,7 +77,7 @@ test, their placed comparisons disagree and yield a witness within that bound. .
 Close ν under the testing and placement costs." Port of `infra_84_thin_witness`. -/
 theorem infra_84_thin_witness_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 

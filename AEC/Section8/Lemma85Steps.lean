@@ -29,7 +29,7 @@ with cofinally many smaller levels at which Lemma 8.3 and the required underlyin
 results hold." -/
 theorem infra_85_fix_level_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -37,7 +37,7 @@ theorem infra_85_fix_level_general {K : AbstractElementaryClass.{u}}
 p_C: ... Proposition 6.13 gives stationary continuity for this finite tuple." -/
 theorem infra_85_mark_continuity_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -45,7 +45,7 @@ theorem infra_85_mark_continuity_general {K : AbstractElementaryClass.{u}}
 its type with b is isolated over C_i; Lemma 7.2 gives isolation over C." -/
 theorem infra_85_isolation_proper_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -53,7 +53,7 @@ theorem infra_85_isolation_proper_general {K : AbstractElementaryClass.{u}}
 A_i ≤ U_i inside the chain with maps into B satisfying (1)–(4). -/
 theorem infra_85_small_pair_system_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -61,7 +61,7 @@ theorem infra_85_small_pair_system_general {K : AbstractElementaryClass.{u}}
 upgrades this to all joint tests of size < ν." -/
 theorem infra_85_extend_via_84_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
@@ -69,7 +69,7 @@ theorem infra_85_extend_via_84_general {K : AbstractElementaryClass.{u}}
 are componentwise strong; common upper bound into a larger eligible level. -/
 theorem infra_85_limit_union_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso) :
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
     ∃ T, ∃ _hT : Tail W.eligible T, True := by
   exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 

@@ -23,17 +23,89 @@ def SystemShape.doubled (S : SystemShape.{u}) : SystemShape.{u} where
     | Sum.inl i, Sum.inr j => i = j
     | Sum.inr _, Sum.inl _ => False
 
+/-- The **distinguished data** of a working scheme (Section 8 convention; Definition 5.2(2):
+"Fixed distinguished data are included in this request"): at each object a family of
+occurrences, each carrying a label. For the input scheme `C` with no marks the family is empty
+(`DistinguishedData.none`); for a marked scheme it is the mark, all positions carrying one label
+(Definition 8.1: "The inclusions and the mark are part of the structure"); for the pointed
+scheme of Proposition 10.6 it is the enumeration of the copy of `M₀`, labelled by position
+("Arrows preserve the indicated copy pointwise"). -/
+structure DistinguishedData {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) where
+  Label : Type u
+  idx : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}, W.Object μ hμ → Type u
+  dat : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ),
+    idx X → Occurrence K S (W.asSystem hμ X)
+  lab : ∀ {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ), idx X → Label
+
+/-- No distinguished data. -/
+def DistinguishedData.none {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) : DistinguishedData W where
+  Label := PUnit
+  idx _ := PEmpty
+  dat _ i := i.elim
+  lab _ i := i.elim
+
+/-- A system arrow preserves the distinguished data: it carries the data of the source,
+entry by entry, onto the data of the target, matching labels (a bijection of the index
+families, as "taking the mark to the mark" matches the mark's positions). -/
+def DistinguishedData.Preserves {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (D : DistinguishedData W)
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {X : W.Object μ hμ} {Y : W.Object ν hν}
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)) : Prop :=
+  ∃ σ : D.idx X ≃ D.idx Y, ∀ i, D.lab Y (σ i) = D.lab X i ∧ f.mapOcc (D.dat X i) = D.dat Y (σ i)
+
+theorem DistinguishedData.preserves_none {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S}
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {X : W.Object μ hμ} {Y : W.Object ν hν}
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)) :
+    (DistinguishedData.none W).Preserves f :=
+  ⟨Equiv.refl _, fun i => i.elim⟩
+
 /-- **Standing convention of Section 8.** English: "Throughout this Section, C is a
 working scheme whose arrows are precisely the componentwise strong embeddings preserving its
 specified maps and distinguished data. In particular, there is no additional condition on
 intersections or on bases." (`SystemArrow` already preserves the specified maps.) A hypothesis,
-not a `WorkingScheme` field. -/
+not a `WorkingScheme` field; `D` is the scheme's distinguished data. -/
 def Section8Arrows {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) : Prop :=
+    (W : WorkingScheme K S) (D : DistinguishedData W) : Prop :=
   ∀ {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     (X : W.Object μ hμ) (Y : W.Object ν hν)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
-    W.permitted (X := X) (Y := Y) f ↔ ∀ v, K.Strong (f.onVertex v)
+    W.permitted (X := X) (Y := Y) f ↔ (∀ v, K.Strong (f.onVertex v)) ∧ D.Preserves f
+
+/-- With no vertices there are no occurrences, so every arrow preserves the distinguished data. -/
+theorem DistinguishedData.preserves_of_isEmpty {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} (D : DistinguishedData W)
+    (hv : ¬ Nonempty S.Vertex)
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {X : W.Object μ hμ} {Y : W.Object ν hν}
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)) : D.Preserves f := by
+  haveI : IsEmpty (D.idx X) := ⟨fun i => hv ⟨(D.dat X i).1⟩⟩
+  haveI : IsEmpty (D.idx Y) := ⟨fun i => hv ⟨(D.dat Y i).1⟩⟩
+  exact ⟨Equiv.equivOfIsEmpty _ _, fun i => isEmptyElim i⟩
+
+/-- A vertexwise inverse of a data-preserving arrow preserves the data. -/
+theorem DistinguishedData.preserves_inverse {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} (D : DistinguishedData W)
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {X : W.Object μ hμ} {Y : W.Object ν hν}
+    (e : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
+    (g : SystemArrow K S (W.asSystem hν Y) (W.asSystem hμ X))
+    (hge : ∀ v x, g.onVertex v (e.onVertex v x) = x) (he : D.Preserves e) :
+    D.Preserves g := by
+  obtain ⟨σ, hσ⟩ := he
+  refine ⟨σ.symm, fun j => ⟨?_, ?_⟩⟩
+  · have := (hσ (σ.symm j)).1
+    rw [Equiv.apply_symm_apply] at this
+    exact this.symm
+  · have h2 := (hσ (σ.symm j)).2
+    rw [Equiv.apply_symm_apply] at h2
+    rw [← h2]
+    obtain ⟨v, x⟩ := D.dat X (σ.symm j)
+    simp only [SystemArrow.mapOcc_mk, hge]
 
 /-- **Definition 8.1.** An object of the marked scheme `C_b` at level `μ` is a triple `(X, Y, b)`
 with `b` realizing the prescribed type and `Y` all-dominated over `X + b`. -/

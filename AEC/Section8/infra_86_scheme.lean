@@ -22,12 +22,14 @@ open FirstOrder Cardinal
 
 theorem infra_86_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (_hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ W' : WorkingScheme K S.doubled,
-      IsWorkingPackage W' ∧ EligibleSubclass R W'.eligible ∧ Section8Arrows W' ∧
-      ∀ μ (hμ : μ ∈ W'.eligible), Nonempty (W'.Object μ hμ) := by
+    ∃ W' : MarkedPairScheme W P,
+      IsWorkingPackage W'.scheme ∧ EligibleSubclass R W'.scheme.eligible ∧
+      Section8Arrows W'.scheme (W'.data DD) ∧
+      ∀ μ (hμ : μ ∈ W'.scheme.eligible), Nonempty (W'.scheme.Object μ hμ) := by
   sorry
 
 end

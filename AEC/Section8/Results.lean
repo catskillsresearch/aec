@@ -43,7 +43,7 @@ smaller level." (clauses 4 and 5, via `PairOrbitEq`). -/
 theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (_hord : IsOrdinaryScheme W)
     (_hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -96,7 +96,7 @@ English proof-step tips. Calls each leaf; remaining hole is packaging into
 `Lemma83Conclusion`. Path A `infra_83_lemma_8_3_full_single` is a board predecessor. -/
 theorem infra_83_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     Lemma83Conclusion W P := by
   have := infra_83_samples_language_general W P hpack harr hiso
   have := infra_83_homogeneous_hulls_general W P hpack harr hiso
@@ -113,13 +113,13 @@ Every marked pair at a level is isomorphic to a value of this template of that s
 Hypotheses: the Section 8 conventions. Glue over `infra_83_assemble` (no sorry on the paper goal). -/
 theorem lemma_8_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) : Lemma83Conclusion W P :=
   infra_83_assemble W P _hpack _harr _hiso
 /-- English (Lemma 8.4): assemble testing-beside-isolated-pair from English-step tips. -/
 theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     Lemma84Conclusion W P := by
   have := infra_84_present_Fb_general W P hpack harr hiso
   have := infra_84_strip_extension_general W P hpack harr hiso
@@ -145,13 +145,13 @@ read in `T` by `uT`, `cT` and in `T′` by `iso.onY ≫ uT'`, `cT'`. `k` is chos
 objects (uniformity). Hypotheses: the Section 8 conventions. Glue over `infra_84_assemble`. -/
 theorem lemma_8_4 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) : Lemma84Conclusion W P :=
   infra_84_assemble W P _hpack _harr _hiso
 /-- English (Lemma 8.5): assemble chain closure from English-step tips. -/
 theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     Lemma85Conclusion W P := by
   have := infra_85_fix_level_general W P hpack harr hiso
   have := infra_85_mark_continuity_general W P hpack harr hiso
@@ -162,30 +162,32 @@ theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   exact infra_85_remaining W P hpack harr hiso
 theorem lemma_8_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) : Lemma85Conclusion W P :=
   infra_85_assemble W P _hpack _harr _hiso
 /-- English (Theorem 8.6): assemble the marked-increment working package. -/
 theorem infra_86_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (_hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    Theorem86Conclusion W P R := by
+    Theorem86Conclusion W DD P R := by
   have := infra_86_from_lemma_8_2 W hW P
   have := infra_86_from_lemma_8_3 W hW P
   have := infra_86_from_lemma_8_5 W hW P
   have := infra_86_componentwise_coherence W hW P
   have := infra_86_eligible_subclass_retained W hW R hR
-  exact infra_86_remaining W hW _hne P R hR
+  exact infra_86_remaining W hW harr _hne P R hR
 /-- **Theorem 8.6** (The marked-increment working package). Glue over `infra_86_assemble`. -/
 theorem theorem_8_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    Theorem86Conclusion W P R :=
-  infra_86_assemble W hW hne P R hR
+    Theorem86Conclusion W DD P R :=
+  infra_86_assemble W hW harr hne P R hR
 
 end
 end AEC

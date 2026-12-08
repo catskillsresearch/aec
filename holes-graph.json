@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T04:22:10Z",
+ "updated": "2026-12-08T04:33:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 56,
- "doneCount": 1246,
+ "sorryCount": 53,
+ "doneCount": 1250,
  "counts": {
-  "open": 55,
+  "open": 52,
   "blocked": 0,
-  "provisional": 153,
-  "done": 1246,
+  "provisional": 152,
+  "done": 1250,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 52,
   "blocked": 0,
-  "provisional": 116,
-  "done": 1094,
+  "provisional": 115,
+  "done": 1098,
   "idk": 0
  },
  "legend": {
@@ -42,13 +42,34 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_86_correspond",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_correspond_arrow",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_correspond_obj",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_correspond_pair",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 9,
-   "T4": 41,
+   "T4": 38,
    "T5": 5
   },
   "blocked": {
@@ -39630,9 +39651,9 @@
    "label": "Thm 8.6 marked-pair correspondence",
    "section": 8,
    "file": "AEC/Section8/infra_86_correspond.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A doubled object, a marked pair, and a permitted arrow are separate tips.",
+   "detail": "A doubled object, a marked pair, and a permitted arrow are separate tips.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -39641,11 +39662,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_86_correspond_arrow",
-    "infra_86_correspond_obj",
-    "infra_86_correspond_pair"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_86_correspond_arrow",
@@ -39655,7 +39672,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39678,7 +39694,7 @@
    "label": "8.6 permitted arrow is a marked arrow",
    "section": 8,
    "file": "AEC/Section8/infra_86_correspond_arrow.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "A permitted arrow of the doubled scheme is a marked arrow between the corresponding marked pairs.",
    "path": "main",
@@ -39694,7 +39710,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39718,7 +39733,7 @@
    "label": "8.6 doubled object is a marked pair",
    "section": 8,
    "file": "AEC/Section8/infra_86_correspond_obj.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Every object of the doubled scheme is a marked pair, with matching carriers on each component.",
    "path": "main",
@@ -39734,7 +39749,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39758,7 +39772,7 @@
    "label": "8.6 marked pair is a doubled object",
    "section": 8,
    "file": "AEC/Section8/infra_86_correspond_pair.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Every marked pair is an object of the doubled scheme, with matching carriers on each component.",
    "path": "main",
@@ -39774,7 +39788,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39974,7 +39987,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_86_correspond",
     "infra_86_scheme"
    ],
    "declKind": "theorem",
@@ -55395,9 +55407,6 @@
   "infra_83_values_general",
   "infra_84_core",
   "infra_85_core",
-  "infra_86_correspond_arrow",
-  "infra_86_correspond_obj",
-  "infra_86_correspond_pair",
   "infra_86_scheme",
   "infra_9_1_above",
   "infra_9_2_above",

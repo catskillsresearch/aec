@@ -21,7 +21,7 @@ open FirstOrder Cardinal
 
 theorem infra_85_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     Lemma85Conclusion W P := by
   obtain ⟨θ, hθ⟩ := infra_85_core W P hpack harr hiso
   let T : Set Cardinal.{u} := {μ | μ ∈ W.eligible ∧ θ ≤ μ}

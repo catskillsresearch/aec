@@ -2,6 +2,7 @@ module
 
 public import AEC.Section5.EmptiedScheme
 public import AEC.Section8.MarkedPair
+public import AEC.Section8.MarkedPairScheme
 public import AEC.Section5.Results
 public import AEC.Section5.TermTemplate
 public import AEC.Section6.Results
@@ -263,38 +264,41 @@ def Lemma85Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
               SystemArrow.comp (incl i).onX toU.onX = (toZ i).onX ∧
               SystemArrow.comp (incl i).onY toU.onY = (toZ i).onY
 
-/-- **Theorem 8.6** conclusion (named so assemble can target it). -/
+/-- **Theorem 8.6** conclusion (named so assemble can target it): the marked scheme `C^b` of
+Definition 8.1, presented by marked pairs, is a working package on a further eligible subclass,
+with arrows the componentwise strong embeddings preserving its distinguished data. -/
 def Theorem86Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (W : WorkingScheme K S) (D : DistinguishedData W) (P : StationaryPrescription K S W)
     (R : Set Cardinal.{u}) : Prop :=
-  ∃ W' : WorkingScheme K S.doubled,
-    IsWorkingPackage W' ∧ EligibleSubclass R W'.eligible ∧ Section8Arrows W' ∧
-    (∀ μ (hμ : μ ∈ W'.eligible), Nonempty (W'.Object μ hμ)) ∧
-    (∀ μ (hμ : μ ∈ W'.eligible) (X' : W'.Object μ hμ),
+  ∃ W' : MarkedPairScheme W P,
+    IsWorkingPackage W'.scheme ∧ EligibleSubclass R W'.scheme.eligible ∧
+    Section8Arrows W'.scheme (W'.data D) ∧
+    (∀ μ (hμ : μ ∈ W'.scheme.eligible), Nonempty (W'.scheme.Object μ hμ)) ∧
+    (∀ μ (hμ : μ ∈ W'.scheme.eligible) (X' : W'.scheme.Object μ hμ),
       ∃ M : MarkedPair K S W P, M.μ = μ ∧
-        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.Y).obj v).carrier))) ∧
-    (∀ M : MarkedPair K S W P, ∀ hμ' : M.μ ∈ W'.eligible,
-      ∃ X' : W'.Object M.μ hμ',
-        (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inl v)).carrier ≃[K.τ]
+    (∀ M : MarkedPair K S W P, ∀ hμ' : M.μ ∈ W'.scheme.eligible,
+      ∃ X' : W'.scheme.Object M.μ hμ',
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ' X').obj (Sum.inl v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-        (∀ v, Nonempty (((W'.asSystem hμ' X').obj (Sum.inr v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ' X').obj (Sum.inr v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.Y).obj v).carrier))) ∧
-    (∀ μ ν (hμ : μ ∈ W'.eligible) (hν : ν ∈ W'.eligible)
-      (X' : W'.Object μ hμ) (Y' : W'.Object ν hν)
-      (f : SystemArrow K S.doubled (W'.asSystem hμ X') (W'.asSystem hν Y')),
-      W'.permitted (X := X') (Y := Y') f →
+    (∀ μ ν (hμ : μ ∈ W'.scheme.eligible) (hν : ν ∈ W'.scheme.eligible)
+      (X' : W'.scheme.Object μ hμ) (Y' : W'.scheme.Object ν hν)
+      (f : SystemArrow K S.doubled (W'.scheme.asSystem hμ X') (W'.scheme.asSystem hν Y')),
+      W'.scheme.permitted (X := X') (Y := Y') f →
       ∃ (M N : MarkedPair K S W P) (arr : MarkedArrow K S W P M N),
         M.μ = μ ∧ N.μ = ν ∧
-        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ X').obj (Sum.inl v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.X).obj v).carrier)) ∧
-        (∀ v, Nonempty (((W'.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hμ X').obj (Sum.inr v)).carrier ≃[K.τ]
           ((W.asSystem M.hμ M.Y).obj v).carrier)) ∧
-        (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inl v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hν Y').obj (Sum.inl v)).carrier ≃[K.τ]
           ((W.asSystem N.hμ N.X).obj v).carrier)) ∧
-        (∀ v, Nonempty (((W'.asSystem hν Y').obj (Sum.inr v)).carrier ≃[K.τ]
+        (∀ v, Nonempty (((W'.scheme.asSystem hν Y').obj (Sum.inr v)).carrier ≃[K.τ]
           ((W.asSystem N.hμ N.Y).obj v).carrier)))
 
 end

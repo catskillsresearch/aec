@@ -40,7 +40,7 @@ Section 8 hyps (`Section8Arrows`, prescription iso) stay on this tip; ordinary +
 package hyps on the leaf. Path A remains `infra_82_prop75_iso_general`. -/
 theorem infra_82_pointed_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hE : EligibleSubclass W.eligible T,
@@ -71,7 +71,7 @@ theorem infra_82_pointed_eligible {K : AbstractElementaryClass.{u}} {S : SystemS
 
 theorem infra_82_pointed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (harr : Section8Arrows W) (hiso : P.CommutesWithIso)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -100,7 +100,7 @@ the output subclass `T`: its least member would have no such witness.
 The working-package clauses alone do not supply a countably closed `R`. -/
 theorem infra_82_closure_bounds {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) (_harr : Section8Arrows W) (_hiso : P.CommutesWithIso)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (bound : Cardinal.{u} → Cardinal.{u}) :
     ∃ T, EligibleSubclass R T ∧
