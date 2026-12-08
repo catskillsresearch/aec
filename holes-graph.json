@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T16:33:58Z",
+ "updated": "2026-12-08T16:34:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 74,
+ "sorryCount": 75,
  "doneCount": 1382,
  "counts": {
   "open": 56,
-  "blocked": 57,
+  "blocked": 59,
   "provisional": 125,
   "done": 1382,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 56,
-  "blocked": 49,
+  "blocked": 51,
   "provisional": 92,
   "done": 1225,
   "idk": 0
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_ch_include",
+   "id": "infra_11_10_tb_leaf_iso",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_10_li_root",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -9871,6 +9876,65 @@
    "column": 48
   },
   {
+   "id": "infra_11_10_li_match",
+   "label": "infra_11_10_li_match",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_li_match.lean",
+   "status": "open",
+   "detail": "Claim 11.10 leaf iso: extend a match of fewer than mu coordinates to a bijection of sets of size mu (aec.tex 4500 'Extend that match to a bijection of root complements ... extend the prescribed matches of marked coordinates to bijections of the full pieces, whose sizes are µ').",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_10_li_match",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "column": 7,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_11_10_li_root",
+   "label": "infra_11_10_li_root",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_li_root.lean",
+   "status": "blocked",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_10_li_match. Claim 11.10 leaf iso: root isomorphism W_0 = U_0 over X_0 carrying the root marked coordinates, from the second assertion for zero axes on the restrictions to no axes (aec.tex 4500; Lemma 11.5 restriction 4364).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "infra_11_10_li_root",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_10_li_match"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_li_match",
+    "infra_11_5_restrict"
+   ],
+   "idk": false,
+   "column": 8,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
    "id": "infra_11_10_main_construction",
    "label": "claim_11_10: main construction or reduction from English",
    "section": 11,
@@ -10185,9 +10249,9 @@
    "label": "Claim 11.10: leaf isomorphism W ≃ U",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_leaf_iso.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4500: root complements of size µ, zero-axis second assertion (hamal0) at the root, first assertion for the shape (hext) at nonroot labels: a permitted arrow V → U carrying the marked coordinates to the reserved ones.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_10_li_match, infra_11_10_li_root. aec.tex 4500: root complements of size µ, zero-axis second assertion (hamal0) at the root, first assertion for the shape (hext) at nonroot labels: a permitted arrow V → U carrying the marked coordinates to the reserved ones.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10196,9 +10260,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_10_li_match",
+    "infra_11_10_li_root"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_10_li_match",
+    "infra_11_10_li_root"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -61758,6 +61828,26 @@
   {
    "from": "infra_11_12_bd_limit",
    "to": "infra_11_12_ch_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_li_match",
+   "to": "infra_11_10_tb_leaf_iso",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_li_root",
+   "to": "infra_11_10_tb_leaf_iso",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_li_match",
+   "to": "infra_11_10_li_root",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_restrict",
+   "to": "infra_11_10_li_root",
    "kind": "hard"
   },
   {

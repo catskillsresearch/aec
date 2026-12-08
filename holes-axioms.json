@@ -991,6 +991,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_li_match": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_li_root": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_orbit_bound": [
    "propext",
    "Classical.choice",
@@ -6434,7 +6446,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:33:58Z",
+ "generated": "2026-12-08T16:34:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6627,6 +6639,8 @@
   "infra_10_9_iso_preserves_points": "theorem",
   "infra_10_9_remaining": "theorem",
   "infra_11_10_assemble": "theorem",
+  "infra_11_10_li_match": "theorem",
+  "infra_11_10_li_root": "theorem",
   "infra_11_10_orbit_bound": "theorem",
   "infra_11_10_remaining": "theorem",
   "infra_11_10_sep_bridge": "theorem",

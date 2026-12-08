@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:33:58Z\
-**`sorry` tokens in `AEC/`:** 74 · 56 open · 57 blocked · 0 idk · 1382 done + 125 provisional · 1620 nodes.
+**Updated:** 2026-12-08T16:34:24Z\
+**`sorry` tokens in `AEC/`:** 75 · 56 open · 59 blocked · 0 idk · 1382 done + 125 provisional · 1622 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_ch_include` | open | done |
+| `infra_11_10_tb_leaf_iso` | open | blocked |
+| `infra_11_10_li_root` | open | blocked |
 
 ## Open now
 
@@ -29,8 +30,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
+| `infra_11_10_li_match` | infra | infra_11_10_li_match | `AEC/Section11/infra_11_10_li_match.lean` |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` |  |
-| `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U | `AEC/Section11/infra_11_10_tb_leaf_iso.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_12_ch_support` | infra | Claim 11.12 chosen: finite target supports of one round | `AEC/Section11/infra_11_12_ch_support.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
@@ -1761,6 +1762,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_closure` | infra | claim_11_10: closure / packaging into the stated conclusion |  |
 | done | `infra_11_10_coherence` | infra | claim_11_10: coherence / arrows / diagrams |  |
 | done | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
+| open | `infra_11_10_li_match` | infra | infra_11_10_li_match |  |
+| blocked | `infra_11_10_li_root` | infra | infra_11_10_li_root | `infra_11_10_li_match` |
 | done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
 | done | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
 | provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_tbc_rich`, `infra_11_10_tree`, `infra_11_10_zero` |
@@ -1770,7 +1773,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
 | open | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves |  |
 | done | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
-| open | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U |  |
+| blocked | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U | `infra_11_10_li_match`, `infra_11_10_li_root` |
 | blocked | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels | `proposition_11_6` |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |
 | blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build`, `infra_11_10_tb_leaf_iso` |
