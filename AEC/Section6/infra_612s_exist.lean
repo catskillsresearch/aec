@@ -1,11 +1,13 @@
 module
 
 public import AEC.Section6.ProductTiedScheme
+public import AEC.Section6.infra_610s_exist
 
 /-!
 - result: Proposition 6.12 (products of bounded types), arbitrary working scheme
 - step: existence of `p ⊗ q`
 - excerpt: aec.tex 2733 "For bounded types p(x), q(y) over A, realize p in an extension B ≥ A and then realize q^B in a further extension."
+- proof: realize p by itself and q^B by its tied free lift along `p.incl` (`infra_610s_exist`, Theorem 6.10); the joint is `p.join y`.
 - note: any-scheme port of the single-model `infra_612_tied_exists` (`AEC/Section6/ProductTied.lean`, clause of `proposition_6_12`); arities `< μ` (bounded at the smallest level, 2733), as in `general_theorem_6_10_scheme`. Piece of `general_proposition_6_12_scheme`.
 -/
 
@@ -28,7 +30,18 @@ theorem infra_612s_exist {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (A : W.Object μ hμ)
         (p q : TupleOver K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
         (∃ (joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx), General.IsProductTied p q joint e) := by
-  sorry
+  obtain ⟨U, hU, Hex⟩ := infra_610s_exist W hW T5 hT5
+  refine ⟨U, hU, ?_⟩
+  intro μ hμT hμ A p q hp hq hpμ hqμ
+  have hpT : p.ν ∈ U := by rw [hp]; exact hμT
+  obtain ⟨y, ey, -, -, hT⟩ :=
+    Hex μ p.ν hμT hpT hμ p.hν hp.ge p.incl p.incl_arrow q hq hqμ
+  refine ⟨p.join y, Equiv.sumCongr (Equiv.refl p.idx) ey, p, Equiv.refl _,
+    SameGaloisType.refl p, y, ey, hT, ?_⟩
+  have h : (Equiv.sumCongr (Equiv.refl p.idx) ey).symm.trans
+      (Equiv.sumCongr (Equiv.refl p.idx) ey) = Equiv.refl (p.idx ⊕ y.idx) :=
+    Equiv.symm_trans_self _
+  exact h ▸ SameGaloisType.refl (p.join y)
 
 end
 end AEC

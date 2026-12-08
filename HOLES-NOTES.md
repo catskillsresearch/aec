@@ -3656,3 +3656,7 @@ changes. Lemma 8.2 itself is unchanged.
   at level µ (`pq.ν = µ`, `General.IsFiniteProductTiedLevel`), as in the single-model clauses 4–6.
 - Board: edge `general_proposition_6_12_scheme → infra_713s_lift_proj` (3075 "The finite projections of a free
   lift are the free lifts of the finite projections, by Proposition 6.12").
+- `infra_612s_exist` proved (Dec 8) — port of `infra_612_tied_exists`, not a repair: p realizes itself,
+  q^B is the tied free lift of q along `p.incl` (`infra_610s_exist`, Theorem 6.10, 2710 "There is a specified
+  actual type p_B over B, called its free lift, extending p"), joint `p.join y` (2733 "realize p in an
+  extension B ≥ A and then realize q^B in a further extension").
