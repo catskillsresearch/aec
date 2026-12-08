@@ -3235,3 +3235,20 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   of the datum; `Prop116Rich` for X gives the rich extension. The former note (re-choosing pieces of
   the image by Lemma 11.4) is not needed because clause (3) is stated for any chosen pieces.
 - `infra_610s_exist` (Theorem 6.10, any scheme) pre-decomposed along the single-model `infra_78_tied_free_lift_mixed` (aec.tex 2710 "it is computed by transporting sufficiently long approximations in A"): new stubs `infra_610s_tied_at` (majority placement over B on moves of every covered query, with Lemma 6.9 sequences, 2701) and `infra_610s_move_mixed` (a bounded query from B moves into A over a bounded list, Definition 5.2(3) saturation). The identification of two placements uses the existing any-scheme differing test `infra_72_differing_test` (Theorem 6.6, 2643). Interpretation, not a repair.
+
+### `infra_11_12_chosen` pre-decomposed and assembled (Dec 8) — interpretation, NOT a repair
+- aec.tex 4538–4542 ("fix the target partition H_{s^X} ∪˙ C_{s^Y}. Starting with a bounded-rank
+  subextension containing d, repeat the following construction countably many times ... In the union
+  let C_s consist of the requested coordinates of label s").
+- New `Claim1112Chosen.lean`: `targetComplement` (C_{s^Y} = Q_s minus the old coordinates),
+  `targetLower`, `GLSubext.SupportedBy` (each gained basis element is in the closure, in `Y`, of the
+  old coordinates and the requested ones below its label).
+- Stubs: `infra_11_12_ch_support` (4540 finite target supports, at most κ requested),
+  `infra_11_12_ch_include` (4540 "include them in the next subextension using the bounded
+  construction just proved"), `infra_11_12_ch_union` (4542, the union of the ω rounds by the limit
+  step, re-pieced by the requested coordinates). `infra_11_12_chosen` is proved from them by
+  recursion on ℕ.
+- Interpretation: aec.tex 4536 "κ = max(τ, ℵ₀) < µ" — the levels are refined to µ > ℵ₀ (tail of the
+  limit step's levels above ℵ₁), so κ < µ also for finite d.
+- `BoundedLimitStep` now takes chains of at most µ stages (Lemma 11.5, 4362 "Same-level chains of
+  total size the level"), so the ω-chain of rounds is covered at every level.

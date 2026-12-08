@@ -124,7 +124,7 @@ theorem infra_11_12_bd_recursion (K : AbstractElementaryClass.{u}) (S : SystemSh
     (by
       intro I _ _ _ hI c hc hPc
       have hIμ : #I < μ := hI.trans_lt (by rw [Cardinal.mk_ord_toType]; exact hι)
-      obtain ⟨b, hb, hcover⟩ := hlim μ hμ X Y sf hsf f hfa I hIμ c hc
+      obtain ⟨b, hb, hcover⟩ := hlim μ hμ X Y sf hsf f hfa I hIμ.le c hc
       refine ⟨b, hb, complementTotal_le_of_forall _ hκ (fun s hs => ?_)⟩
       choose kk hkk using hb
       have hsub : b.extra s hs ⊆ ⋃ j, (kk j).onVertex s '' (c j).extra s hs := by

@@ -189,19 +189,32 @@ abbrev BoundedSuccStep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
 /-- **Limit step** (aec.tex 4536 "and take unions at limit stages"; Lemma 11.5, 4362 "Same-level
 chains of total size the level have unions in G_L, with the common-upperbound clause"; proof
 4368 "extend witnessing pieces successively using Lemma 11.4, and take their unions at limit
-stages"): a well-ordered chain of fewer than `µ` stages has an upper stage whose complementary
+stages"): a well-ordered chain of at most `µ` stages has an upper stage whose complementary
 pieces are the union of the images of the earlier ones. -/
 abbrev BoundedLimitStep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
     (hsf : W.permitted (X := X) (Y := Y) sf) (f : PointedSystemMap (Gd.P X) (Gd.P Y)),
     SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) →
-    ∀ (J : Type u) [LinearOrder J] [WellFoundedLT J] [Nonempty J], #J < μ →
+    ∀ (J : Type u) [LinearOrder J] [WellFoundedLT J] [Nonempty J], #J ≤ μ →
     ∀ c : J → GLSubext Gd sf f, (∀ i j, i ≤ j → (c i).Le (c j)) →
       ∃ b : GLSubext Gd sf f, (∀ j, (c j).Le b) ∧
         ∀ s hs y, y ∈ b.extra s hs → ∃ j, ∃ k : GeometricArrow K (Gd.G (c j).U) (Gd.G b.U),
           (∀ t, (b.h.onVertex t).comp (k.onVertex t) = (c j).h.onVertex t) ∧
             ∃ x ∈ (c j).extra s hs, k.onVertex s x = y
+
+
+variable {K S W Gd}
+
+theorem BoundedSuccStep.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
+    {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
+    (h : BoundedSuccStep K S W Gd T hT) : BoundedSuccStep K S W Gd T' hT' :=
+  fun μ hμ => h μ (hsub hμ)
+
+theorem BoundedLimitStep.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
+    {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
+    (h : BoundedLimitStep K S W Gd T hT) : BoundedLimitStep K S W Gd T' hT' :=
+  fun μ hμ => h μ (hsub hμ)
 
 end
 end AEC
