@@ -585,7 +585,6 @@
   ],
   "infra_10_2_transport": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6140,7 +6139,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:31:23Z",
+ "generated": "2026-12-08T14:33:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
