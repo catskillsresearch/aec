@@ -13457,22 +13457,24 @@
    "label": "Lem 14.2 assemble the plus side",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_plus.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 14.2 assemble the plus side",
    "sectionTitle": "Section 14",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [
+    "infra_pm_augment",
     "infra_pm_closure"
    ],
    "declKind": "theorem",
    "deps": [
+    "infra_pm_augment",
     "infra_pm_closure",
     "infra_pm_closure_map",
     "infra_pm_cube_assemble",
@@ -57256,6 +57258,11 @@
    "from": "infra_82_prop75_baf_arbitrary",
    "to": "infra_82_prop75_iso_arbitrary",
    "kind": "soft"
+  },
+  {
+   "from": "infra_pm_augment",
+   "to": "infra_14_2_plus",
+   "kind": "hard"
   }
  ],
  "frontier": [

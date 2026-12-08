@@ -2223,24 +2223,37 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
   together. `hls0` for `pB_restrict` comes from λ₀ being a closed level (`ls_lt`), so
   `infra_10_6_pB`'s statement is unchanged.
 
-### `infra_14_2_plus` DONE, `infra_14_2_partitions` done (Dec 8)
+### `infra_14_2_plus` re-proved with basis partitions; provisional on `infra_10_5_omit_union` (Dec 8)
 
-- Picked from `todo/` as the easiest hole whose cited results are all proved (it cites only
-  Lemma 11.4, proved; the proof did not even need it).
-- Proper faces: `HY s = h_s[HX s]` (aec.tex 5300 "Thus h_s[H_s⁻] is a relative basis at s"). A
-  strong isomorphism over the copy of `M₀` carries `P`, finite independence (Def 10.3) and
-  closures, so the minus-side span identity transports (`plus142_*` support lemmas in the file).
-- Top: the Lean statement only asks for a spanning family of size `κ_top` (card + span identity),
-  not the paper's independent "relative basis at its top". The union of all pieces of `Y` read
-  in the top spans `P(Y_top)` and has size `κ_top`. NOTE: this is weaker than the paper's
-  "witnessing global basis partitions"; the Lean 14.2 statement (pre-existing) has no independence
-  or disjointness clause for `HX`/`HY`, and `infra_14_2_subcubes` takes them as arbitrary spanning
-  families, so nothing downstream relies on independence.
-- Statement fix (interpretation, not a repair of the English proof): `hγ : ℵ₀ ≤ γ` added to
-  `infra_14_2_plus`, `infra_14_2_partitions`, `infra_14_2_remaining`, `infra_14_2_assemble` and
-  `lemma_14_2`. Section 14 fixes γ "from Theorem 13.5 ... In particular γ > λ₀", and
-  `theorem_14_3` already has `aleph0 ≤ γ`. Without it the top cardinality fails for finite ranks.
-  `lemma_14_2` has no users.
+- Picked from `todo/` as the easiest hole whose cited results are all proved (Lemma 11.4).
+- Fidelity fix (interpretation, matching the paper's statement): Lemma 14.2 (aec.tex 5278) chooses
+  "witnessing global basis partitions (H_s⁻) and (H_s⁺)". The first proof (8d5f71c) met only the
+  old Lean statement (card + span), using all pieces of `Y` as a spanning, non-independent top.
+  Now `PX.IsBasisPartition HX` / `PY.IsBasisPartition HY` (`AEC/Section14/BasisPartition.lean`:
+  pieces disjoint in the top, union finitely independent in the sense of Def 10.3) is a
+  hypothesis of `infra_14_2_plus` and a conclusion of `infra_14_2_minus`, `infra_14_2_plus`,
+  `infra_14_2_partitions`, `infra_14_2_remaining`, `infra_14_2_assemble` and `lemma_14_2`
+  (7423788). `hls0 : ls K ≤ D.lam0` was added with it (λ₀ is a closed level, aec.tex 3992/4078;
+  Theorem 10.5 needs it, and Sections 10 and 11 already carry it).
+- Proof (paper's route). Theorem 10.5 is packaged as a finitary Mathlib matroid
+  (`AEC/Section10/PointMatroid.lean`: `pointMatroid`, with `infra_pm_indep_insert`,
+  `infra_pm_augment` (Steinitz exchange `pm_steinitz`), `infra_pm_closure`, `infra_pm_indep_map`,
+  `infra_pm_closure_map`). Proper faces: `HY s = h_s[HX s]`, independent and spanning the lower
+  pieces at every proper face ("Thus h_s[H_s⁻] is a relative basis at s"). Lemma 11.4's
+  assembly is `infra_pm_cube_assemble` (induction on faces, contraction by the lower pieces). Top
+  ("Complete them by a relative basis at its top"): a basis `I` of `A ∪ T` containing the lower
+  union `A`, where `T` = all pieces of `Y`; `HY top = I \ A`. Card: `≤ |T| = κ_top` (uses hγ);
+  `≥` because `A ∪ H⁺_top` is independent (`infra_pm_skew`) and bases of `(M ／ A)` restricted to
+  `(A ∪ T) \ A` have one cardinality ("relative rank is invariant").
+- `#print axioms infra_14_2_plus`: only sorryAx, inherited solely from `infra_10_5_omit_union`
+  (open, via `infra_10_5_pregeom_idem` / `infra_10_5_exch_finite` in Theorem 10.5). So
+  `infra_14_2_plus`, `infra_pm_augment` and `infra_pm_closure` are provisional, and done once
+  `omit_union` is.
+- `hγ : ℵ₀ ≤ γ` (interpretation, from the first proof) is still needed: Section 14 fixes γ "from
+  Theorem 13.5 ... In particular γ > λ₀", as `theorem_14_3` has.
+- Note: `lemma_11_4`'s Lean statement is weaker than aec.tex 4356 ("For each active s, choose any
+  basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X");
+  `infra_pm_cube_assemble` has that content in matroid form.
 
 ### `infra_10_7_st_testing`: level-µ case proved; what remains (Dec 8)
 
