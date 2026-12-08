@@ -1025,6 +1025,7 @@
     "infra_79s_lift_free",
     "infra_11_12_bd_recursion",
     "infra_11_12_ch_include",
-    "infra_610s_move_mixed"
+    "infra_610s_move_mixed",
+    "infra_610s_exist"
   ]
 }
