@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:30:02Z",
+ "updated": "2026-12-08T15:30:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 1366,
+ "sorryCount": 63,
+ "doneCount": 1367,
  "counts": {
-  "open": 57,
+  "open": 56,
   "blocked": 34,
   "provisional": 126,
-  "done": 1366,
+  "done": 1367,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 56,
   "blocked": 28,
   "provisional": 93,
-  "done": 1209,
+  "done": 1210,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_orbit_bound",
+   "id": "infra_11_5_split",
    "from": "open",
    "to": "done"
   }
@@ -12044,15 +12044,15 @@
    "label": "Lemma 11.5: last axis, system to arrow",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_split.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4372 \"put X_s = Z_s and Y_s = Z_{s∪{k}}. A partition for Y is obtained by combining H_s with H_{s∪{k}} when s ∈ Q, and using H_s alone otherwise.\"",
+   "detail": "aec.tex 4372 \"put X_s = Z_s and Y_s = Z_{s∪{k}}. A partition for Y is obtained by combining H_s with H_{s∪{k}} when s ∈ Q, and using H_s alone otherwise.\" PROVED (Dec 8): threshold max(λ₀, ℵ₀); layers pointed via the copies of Z, independence moved along inclusions by pointIndep_map_iff; upper pieces H_s ∪ H_{s∪{k}} have size µ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 11.5: last axis, system to arrow",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -12061,7 +12061,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46611,7 +46610,6 @@
     "infra_11_5_comp",
     "infra_11_5_glue",
     "infra_11_5_restrict",
-    "infra_11_5_split",
     "infra_11_5_union"
    ],
    "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
