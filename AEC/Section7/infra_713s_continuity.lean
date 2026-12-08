@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_713s_cont_finite
+public import AEC.Section7.infra_713s_cont_whole
 
 /-!
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme

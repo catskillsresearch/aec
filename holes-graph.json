@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T13:25:42Z",
+ "updated": "2026-12-08T13:26:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
+ "sorryCount": 71,
  "doneCount": 1299,
  "counts": {
-  "open": 68,
-  "blocked": 20,
+  "open": 69,
+  "blocked": 21,
   "provisional": 139,
   "done": 1299,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 66,
-  "blocked": 16,
+  "open": 67,
+  "blocked": 17,
   "provisional": 102,
   "done": 1147,
   "idk": 0
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_2_su_ls_closure",
+   "id": "infra_713s_continuity",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -54,14 +54,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 6,
-   "T4": 40,
+   "T4": 39,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 6,
+   "T4": 7,
    "T5": 2
   },
   "idk": {
@@ -20420,13 +20420,69 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_713s_cont_finite",
+   "label": "Thm 7.13 continuity: finite sublists tied free at the union",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_cont_finite.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3077 'Each finite sublist of the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union by local character and transitivity.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 7.13 continuity: finite sublists tied free at the union",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
+  },
+  {
+   "id": "infra_713s_cont_whole",
+   "label": "Thm 7.13 continuity: finite data determine the whole lift",
+   "section": 7,
+   "file": "AEC/Section7/infra_713s_cont_whole.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3077 'These finite data are precisely the finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type at the union.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 7.13 continuity: finite data determine the whole lift",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
+  },
+  {
    "id": "infra_713s_continuity",
    "label": "Theorem 7.13 (2), arbitrary scheme",
    "section": 7,
    "file": "AEC/Section7/infra_713s_continuity.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3077: 'For continuity, take the actual coupled chain in Definition 7.7 … By the first assertion they determine its whole type at the union.' General-scheme version of infra_713_continuity_same_level / _up.",
+   "detail": "TRANSITIVE-BLOCKED on infra_713s_cont_finite, infra_713s_cont_whole. aec.tex 3077: 'For continuity, take the actual coupled chain in Definition 7.7 … By the first assertion they determine its whole type at the union.' General-scheme version of infra_713_continuity_same_level / _up.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -20435,9 +20491,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_713s_cont_finite",
+    "infra_713s_cont_whole"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_713s_cont_finite",
+    "infra_713s_cont_whole"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -58166,6 +58228,16 @@
   {
    "from": "infra_713_prime_hull",
    "to": "general_theorem_7_13_prime_avoid",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_cont_finite",
+   "to": "infra_713s_continuity",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_cont_whole",
+   "to": "infra_713s_continuity",
    "kind": "hard"
   },
   {

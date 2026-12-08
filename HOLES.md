@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:25:42Z\
-**`sorry` tokens in `AEC/`:** 69 · 68 open · 20 blocked · 0 idk · 1299 done + 139 provisional · 1526 nodes.
+**Updated:** 2026-12-08T13:26:31Z\
+**`sorry` tokens in `AEC/`:** 71 · 69 open · 21 blocked · 0 idk · 1299 done + 139 provisional · 1528 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_2_su_ls_closure` | open | done |
+| `infra_713s_continuity` | open | blocked |
 
 ## Open now
 
@@ -60,7 +60,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
-| `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `AEC/Section7/infra_713s_continuity.lean` |  |
+| `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `AEC/Section7/infra_713s_cont_finite.lean` |  |
+| `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
 | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `AEC/Section7/infra_713s_lift.lean` |  |
 | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `AEC/Section7/infra_713s_unique.lean` |  |
 | `infra_79s_galois_trans` | infra | Types over X compose through a level-λ tuple | `AEC/Section7/infra_79s_galois_trans.lean` |  |
@@ -603,7 +604,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713_tied_move_mixed` | infra | Mixed tied move (query copy over an approximation sequence, mu -> mu') |  |
 | done | `infra_713_unique_long` | infra | Thm 7.13 (1a) for |delta| > mu (bounded total) |  |
 | done | `infra_713_unique_short` | infra | Thm 7.13 (1a) for |delta| <= mu |  |
-| open | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme |  |
+| open | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union |  |
+| open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
+| blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_finite`, `infra_713s_cont_whole` |
 | open | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme |  |
 | open | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme |  |
 | done | `infra_72_marginal_galois` | infra | Lem 7.2 marginal Galois type along the move |  |

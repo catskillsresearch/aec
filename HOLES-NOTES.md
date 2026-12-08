@@ -2613,3 +2613,6 @@ Quote: "To make the successor choice, include in the bounded match the entire en
 Stages `T₀ = seed`, `T_{k+1} = T_k ∪ ranges of the LS hulls of T_k ∪ R(those ranges)`; each stage
 has size ≤ χ (finitely many indices, finite requests per element); per index the hulls increase,
 and `infra_14_2_su_union` gives the strong union (aec.tex 5304–5312).
+- `infra_713s_continuity` (aec.tex 3077) pre-decomposed: `infra_713s_cont_finite` (finite sublists
+  stay tied free at the union of a Def 7.7 chain) and `infra_713s_cont_whole` (finite data
+  determine the whole tied-free lift); the Def 7.7 tail is the closure tail `Cl.tail`.
