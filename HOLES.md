@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:58:36Z\
-**`sorry` tokens in `AEC/`:** 76 · 58 open · 53 blocked · 0 idk · 1371 done + 127 provisional · 1609 nodes.
+**Updated:** 2026-12-08T15:58:55Z\
+**`sorry` tokens in `AEC/`:** 77 · 58 open · 55 blocked · 0 idk · 1371 done + 127 provisional · 1611 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_5_restrict` | open | blocked |
+| `infra_11_5_restrict_systems` | open | blocked |
 
 ## Open now
 
@@ -43,7 +46,7 @@ _None._
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
-| `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes | `AEC/Section11/infra_11_5_restrict.lean` |  |
+| `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible | `AEC/Section11/infra_11_5_restrict_admissible.lean` |  |
 | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `AEC/Section11/infra_11_5_union.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
@@ -1838,7 +1841,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
 | open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
 | done | `infra_11_5_maps` | infra | Lemma 11.5: last axis on maps |  |
-| open | `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes |  |
+| blocked | `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes | `infra_11_5_restrict_admissible`, `infra_11_5_restrict_systems` |
+| open | `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible |  |
+| blocked | `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows | `infra_11_5_restrict_admissible` |
 | done | `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow |  |
 | open | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound |  |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `infra_11_6_remaining` |

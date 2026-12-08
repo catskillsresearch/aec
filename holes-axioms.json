@@ -1350,6 +1350,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_5_restrict_admissible": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_5_restrict_systems": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_5_split": [
    "propext",
    "Classical.choice",
@@ -6354,7 +6366,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:58:36Z",
+ "generated": "2026-12-08T15:58:55Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6610,6 +6622,8 @@
   "infra_11_5_glue": "theorem",
   "infra_11_5_maps": "theorem",
   "infra_11_5_restrict": "theorem",
+  "infra_11_5_restrict_admissible": "theorem",
+  "infra_11_5_restrict_systems": "theorem",
   "infra_11_5_split": "theorem",
   "infra_11_5_union": "theorem",
   "infra_11_6_assemble": "theorem",

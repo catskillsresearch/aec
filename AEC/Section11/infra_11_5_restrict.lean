@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section11.Lemma115
+public import AEC.Section11.infra_11_5_restrict_admissible
+public import AEC.Section11.infra_11_5_restrict_systems
 
 /-!
 - result: Lemma 11.5 (Structural properties and the last-axis description), restriction to a subset of the axes
@@ -21,8 +22,9 @@ open FirstOrder Cardinal
 theorem infra_11_5_restrict (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → Lemma115Restrict D n L μ := by
-  sorry
+    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → Lemma115Restrict D n L μ :=
+  ⟨D.lam0, fun μ hμ {m} ι => ⟨infra_11_5_restrict_admissible hL ι,
+    infra_11_5_restrict_systems K D hD hls0 hL ι (infra_11_5_restrict_admissible hL ι) μ hμ⟩⟩
 
 end
 end AEC
