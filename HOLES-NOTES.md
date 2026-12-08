@@ -3252,3 +3252,11 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   limit step's levels above ℵ₁), so κ < µ also for finite d.
 - `BoundedLimitStep` now takes chains of at most µ stages (Lemma 11.5, 4362 "Same-level chains of
   total size the level"), so the ω-chain of rounds is covered at every level.
+
+### Lemma 11.4 finished (Dec 8) — fills only, no statement change (not an interpretation, not a repair)
+- `infra_11_4_extend_relbasis` (4364 "Extend it to a relative basis"): base of the matroid contracted by D_t.
+- `infra_11_4_piece_relbasis` (4358 "D_s(X) = cl(⋃_{u⊊s} H_u)"): a piece is a relative basis.
+- `infra_11_4_criterion_fwd` (4362 "any finite independence calculation in a vertex over its lower
+  span is the same calculation using the corresponding pieces in the larger independent set"):
+  contraction by the pieces strictly below t, then `infra_pm_skew`.
+- `infra_11_4_extend_of_preserves` (4364): preserve, extend, assemble. `lemma_11_4` has no sorry.

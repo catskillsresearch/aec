@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:32:45Z\
-**`sorry` tokens in `AEC/`:** 76 · 55 open · 60 blocked · 0 idk · 1379 done + 126 provisional · 1620 nodes.
+**Updated:** 2026-12-08T16:33:23Z\
+**`sorry` tokens in `AEC/`:** 75 · 57 open · 57 blocked · 0 idk · 1381 done + 125 provisional · 1620 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_chosen` | open | blocked |
-| `infra_11_12_ch_union` | open | blocked |
+| `infra_11_4_extend_of_preserves` | open | done |
+| `infra_11_5_union_pieces` | blocked | open |
+| `infra_11_5_union_upper` | blocked | open |
+| `infra_11_6_arrows` | blocked | open |
+| `lemma_11_4` | provisional | done |
 
 ## Open now
 
@@ -38,11 +41,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
-| `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings | `AEC/Section11/infra_11_4_extend_of_preserves.lean` |  |
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
+| `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain | `AEC/Section11/infra_11_5_union_pieces.lean` |  |
 | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces | `AEC/Section11/infra_11_5_union_system.lean` |  |
+| `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound | `AEC/Section11/infra_11_5_union_upper.lean` |  |
+| `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
 | `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
@@ -193,8 +198,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` |  |
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
-| provisional | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` | `infra_11_4_extend_of_preserves` |
-| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union`, `lemma_11_4` |
+| done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
+| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union` |
 | provisional | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `infra_12_3_assemble` |
 | provisional | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `infra_12_5_assemble` |
 | provisional | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `infra_12_6_assemble` |
@@ -1836,7 +1841,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
 | done | `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition |  |
 | done | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence |  |
-| open | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings |  |
+| done | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings |  |
 | done | `infra_11_4_extend_relbasis` | infra | Lemma 11.4: extend a relatively independent set to a relative basis |  |
 | done | `infra_11_4_lower_span` | infra | Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces |  |
 | done | `infra_11_4_piece_relbasis` | infra | Lemma 11.4: pieces of a witnessing partition are relative bases |  |
@@ -1851,14 +1856,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows |  |
 | done | `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow |  |
 | blocked | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `infra_11_5_union_pieces`, `infra_11_5_union_system`, `infra_11_5_union_upper` |
-| blocked | `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain | `lemma_11_4` |
+| open | `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain |  |
 | open | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
-| blocked | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound | `lemma_11_4` |
-| blocked | `infra_11_6_arrows` | infra | infra_11_6_arrows | `lemma_11_4` |
+| open | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound |  |
+| open | `infra_11_6_arrows` | infra | infra_11_6_arrows |  |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_arrows`, `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich`, `infra_11_6_template` |
 | open | `infra_11_6_presents` | infra | infra_11_6_presents |  |
 | blocked | `infra_11_6_rank` | infra | infra_11_6_rank | `corollary_10_10` |
-| blocked | `infra_11_6_rich` | infra | infra_11_6_rich | `infra_11_6_arrows`, `lemma_11_4` |
+| blocked | `infra_11_6_rich` | infra | infra_11_6_rich | `infra_11_6_arrows` |
 | done | `infra_11_6_strips` | infra | infra_11_6_strips |  |
 | open | `infra_11_6_template` | infra | infra_11_6_template |  |
 | provisional | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `infra_11_7_remaining`, `proposition_11_6` |
@@ -1881,8 +1886,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
-| provisional | `lemma_11_4` | goal | Thm 11.4 | `infra_11_4_extend_of_preserves` |
-| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union`, `lemma_11_4` |
+| done | `lemma_11_4` | goal | Thm 11.4 |  |
+| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union` |
 | provisional | `proposition_11_6` | goal | Prop 11.6 | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | goal | Prop 11.7 | `infra_11_7_assemble` |
 | provisional | `theorem_11_9` | goal | Thm 11.9 | `infra_11_9_assemble` |

@@ -1319,7 +1319,6 @@
   ],
   "infra_11_4_extend_of_preserves": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5937,7 +5936,6 @@
   ],
   "lemma_11_4": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6437,7 +6435,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:32:45Z",
+ "generated": "2026-12-08T16:33:23Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

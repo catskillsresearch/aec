@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T16:32:45Z",
+ "updated": "2026-12-08T16:33:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 76,
- "doneCount": 1379,
+ "sorryCount": 75,
+ "doneCount": 1381,
  "counts": {
-  "open": 55,
-  "blocked": 60,
-  "provisional": 126,
-  "done": 1379,
+  "open": 57,
+  "blocked": 57,
+  "provisional": 125,
+  "done": 1381,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 8,
-  "provisional": 34,
-  "done": 156,
+  "provisional": 33,
+  "done": 157,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
-  "blocked": 52,
+  "open": 57,
+  "blocked": 49,
   "provisional": 92,
-  "done": 1223,
+  "done": 1224,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_chosen",
+   "id": "infra_11_4_extend_of_preserves",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   },
   {
-   "id": "infra_11_12_ch_union",
-   "from": "open",
-   "to": "blocked"
+   "id": "infra_11_5_union_pieces",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_5_union_upper",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_6_arrows",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "lemma_11_4",
+   "from": "provisional",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -11411,7 +11426,7 @@
    "file": "AEC/Section11/infra_11_12_ch_union.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_12_bd_limit. aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
+   "detail": "aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11443,7 +11458,7 @@
    "file": "AEC/Section11/infra_11_12_chosen.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_12_bd_limit, infra_11_12_ch_include, infra_11_12_ch_support, infra_11_12_ch_union. A bounded tuple sits in a subextension whose new pieces lie inside a chosen piece extension.",
+   "detail": "A bounded tuple sits in a subextension whose new pieces lie inside a chosen piece extension.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12575,7 +12590,7 @@
    "label": "Lemma 11.4: partitions extend along preserving embeddings",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_extend_of_preserves.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4364 'Preservation implies that B_s is independent over D_s(Y). Extend it to a relative basis ... The first assertion, applied to Y, says that these choices assemble into a witnessing partition of Y.'",
    "path": "main",
@@ -12596,7 +12611,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13008,7 +13022,7 @@
    "label": "Lemma 11.5: compatible witnessing partitions along a chain",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_union_pieces.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4376 'For a continuous chain, extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages ... For a chain which is not initially continuous, insert its earlier unions: the preceding construction applies recursively'.",
    "path": "main",
@@ -13019,9 +13033,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "lemma_11_4"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "lemma_11_4"
@@ -13068,7 +13080,7 @@
    "label": "Lemma 11.5: the union maps by an arrow into a common upper bound",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_union_upper.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4378 'If each stage maps by an arrow into Z, a finite tuple independent over the lower span of the union is independent over the lower span at any stage containing it ... The componentwise AEC common-upper-bound axiom supplies the strong maps, so the union map is an arrow. This argument also permits a larger level for Z.'",
    "path": "main",
@@ -13079,9 +13091,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "lemma_11_4"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "lemma_11_4"
@@ -13100,7 +13110,7 @@
    "label": "infra_11_6_arrows",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_arrows.lean",
-   "status": "blocked",
+   "status": "open",
    "detail": "Prop 11.6(2): order embeddings of tiles and buffers induce G_L arrows, also between levels (aec.tex 4397, 4418; Lemma 11.4).",
    "path": "main",
    "kind": "infra",
@@ -13110,9 +13120,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "lemma_11_4"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "lemma_11_4"
@@ -13256,8 +13264,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_6_arrows",
-    "lemma_11_4"
+    "infra_11_6_arrows"
    ],
    "declKind": "theorem",
    "deps": [
@@ -47675,7 +47682,7 @@
    "label": "Thm 11.4",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
    "path": "main",
    "kind": "goal",
@@ -47690,13 +47697,10 @@
     "infra_11_4_criterion_fwd",
     "infra_11_4_extend_of_preserves"
    ],
-   "blockers": [
-    "infra_11_4_extend_of_preserves"
-   ],
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all three assertions (4356): relative bases form a witnessing partition; the arrow criterion; extension of partitions along arrows. Pointed systems with vertices of size ≥ λ₀ (4316).",
+   "blockers": [],
+   "detail": "Restated (Dec 8, interpretation): all three assertions (4356): relative bases form a witnessing partition; the arrow criterion; extension of partitions along arrows. Pointed systems with vertices of size ≥ λ₀ (4316).",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47731,8 +47735,7 @@
     "infra_11_5_coherence",
     "infra_11_5_comp",
     "infra_11_5_glue",
-    "infra_11_5_union",
-    "lemma_11_4"
+    "infra_11_5_union"
    ],
    "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
    "axioms": [
