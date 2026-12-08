@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:11:33Z",
+ "updated": "2026-12-08T20:11:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 56,
- "doneCount": 1451,
+ "sorryCount": 55,
+ "doneCount": 1452,
  "counts": {
   "open": 45,
-  "blocked": 52,
+  "blocked": 51,
   "provisional": 129,
-  "done": 1451,
+  "done": 1452,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 45,
-  "blocked": 43,
+  "blocked": 42,
   "provisional": 88,
-  "done": 1302,
+  "done": 1303,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75s_base_congr",
+   "id": "infra_713s_finite_base_change_mixed",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_75s_pf_product",
+   "id": "infra_713s_lift_proj_mixed",
    "from": "blocked",
-   "to": "done"
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -23576,7 +23576,7 @@
    "label": "Thm 7.13 (scheme): base change of level finite products, mixed levels",
    "section": 7,
    "file": "AEC/Section7/infra_713s_finite_base_change_mixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2733 '(p ⊗ q)^B = p_B ⊗ q^B'; 3075 '... including its mixed-level interpretation.' Mixed-level form of infra_713s_finite_base_change.",
    "path": "main",
@@ -23584,7 +23584,7 @@
    "paperGoal": false,
    "paper": "Thm 7.13 (scheme): base change of level finite products, mixed levels",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -23597,7 +23597,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23746,7 +23745,7 @@
    "label": "Thm 7.13 (scheme): finite projections of a tied free lift are products, mixed levels",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift_proj_mixed.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 3075 'They are therefore the required products of the lifted marginal types. Applying witnessed uniqueness at the receiving base proves the first assertion, including its mixed-level interpretation.' Mixed-level form of infra_713s_lift_proj.",
    "path": "main",
@@ -23757,9 +23756,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_finite_base_change_mixed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_cf_project_mixed",

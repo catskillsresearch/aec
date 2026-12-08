@@ -3821,3 +3821,19 @@ marginal is tied free (`infra_75s_target_push`, `infra_75s_base_congr`, stubs), 
 same-level `infra_72_tied_of_isolated_scheme`, with relative isolation of `tp(b, c/X)` from all-domination
 (Definition 7.4). Interpretation of the proof route (the "model W" is the host of `x` with `y_b`), as in the
 single-model proof. No hypothesis added.
+- `infra_713s_finite_base_change_mixed` proved (Dec 8) — label: interpretation. 2733 "(p ⊗ q)^B = p_B ⊗ q^B"; 3075
+  "... including its mixed-level interpretation." Binary case (helper `infra_713s_product_base_change_mixed`) from
+  Proposition 6.12 `infra_612s_base_change`, which is already stated across levels ν ≤ µ; finite case by induction,
+  the partial product lifted by Theorem 6.10 across levels.
+- `infra_713s_finite_base_change_mixed` proved (Dec 8) — label: interpretation. 2733 "(p ⊗ q)^B = p_B ⊗ q^B"; 3075
+  "... including its mixed-level interpretation." Binary case (helper `infra_713s_product_base_change_mixed`) from
+  Proposition 6.12 `infra_612s_base_change`, which is already stated across levels ν ≤ µ; finite case by induction,
+  the partial product lifted by Theorem 6.10 across levels.
+- `infra_713s_finite_base_change_mixed` proved (Dec 8) — label: interpretation. 2733 "(p ⊗ q)^B = p_B ⊗ q^B"; 3075
+  "... including its mixed-level interpretation." Binary case (helper `infra_713s_product_base_change_mixed`) from
+  Proposition 6.12 `infra_612s_base_change`, which is already stated across levels ν ≤ µ; finite case by induction,
+  the partial product lifted by Theorem 6.10 across levels.
+- `infra_713s_finite_base_change_mixed` proved (Dec 8) — label: interpretation. 2733 "(p ⊗ q)^B = p_B ⊗ q^B"; 3075
+  "... including its mixed-level interpretation." Binary case (helper `infra_713s_product_base_change_mixed`) from
+  Proposition 6.12 `infra_612s_base_change`, which is already stated across levels ν ≤ µ; finite case by induction,
+  the partial product lifted by Theorem 6.10 across levels.
