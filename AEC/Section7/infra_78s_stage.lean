@@ -67,20 +67,20 @@ theorem infra_78s_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     obtain ⟨J', d', hJ', hd', -, k, hk, hnf⟩ := hD i hi ⟨J, d, hJ, hd, hiso⟩
     exact ⟨J', d', hJ', hd', k, hk, hnf⟩
   -- Fodor and `ρ^λ = ρ`: one fixed list on a stationary set.
-  obtain ⟨j, c, w, hc, hstat⟩ := infra_78s_st_fodor M hμ0 hμρ hpow
+  obtain ⟨j, T, w, hstat⟩ := infra_78s_st_fodor M hμ0 hμρ hpow
     (fun i J d => ∃ k, ∃ hk : i ⋖ k, ¬ General.IsTiedFree (M.stX i k hk.le)
           ((asTuple (M.j k) (M.j_arrow k) ((M.stY i k hk.le).mapOcc ∘ seqJoint (M.b i) d)).restrict
             (M.stX i k hk.le) (M.stX_arrow i k hk.le))
           (asTuple (M.j k) (M.j_arrow k) ((M.stY i k hk.le).mapOcc ∘ seqJoint (M.b i) d))
           (Equiv.refl _)) hfail
-  have hcard : #c.ord.ToType ≤ μ := by rw [Cardinal.mk_ord_toType]; exact hc
+  have hcard : #T ≤ μ := (Cardinal.mk_set_le T).trans (Cardinal.mk_ord_toType μ).le
   -- "Local character makes its type free from some X_j."
   obtain ⟨jstar, hjs⟩ := Hf μ κ ρ hμ hκ hκT hμ0 hμρ hρκ X p seq M hp j w hcard
   obtain ⟨i, ⟨hji, -, J, e, k, hk, hnf⟩, hi⟩ := infra_78_stationary_unbounded hstat (max j jstar)
   -- "Its restrictions at every later successor are then free from their preceding base"
   apply hnf
   have hfree := hjs i k hji ((le_max_right _ _).trans hi) hk.le
-  have hidx : #(p.idx ⊕ c.ord.ToType) < κ := by
+  have hidx : #(p.idx ⊕ T) < κ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     have hμκ : μ < κ := hμρ.trans ((Order.lt_succ_of_not_isMax (not_isMax ρ)).trans hρκ)
     exact Cardinal.add_lt_of_lt (W.eligible_infinite κ hκ) (hp.trans hμκ) (hcard.trans_lt hμκ)

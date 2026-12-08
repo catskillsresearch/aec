@@ -3575,7 +3575,6 @@
   ],
   "infra_78s_st_fodor": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6752,7 +6751,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:53:09Z",
+ "generated": "2026-12-08T20:55:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
