@@ -2,7 +2,7 @@ module
 
 public import AEC.Section7.infra_72_differing_test
 public import AEC.Section7.infra_79s_galois_trans
-public import AEC.Section7.infra_79s_mixed_amalgam
+public import AEC.Section7.infra_67s_realize_larger
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
@@ -137,12 +137,17 @@ theorem infra_79s_tuple_section {K : AbstractElementaryClass.{u}} {S : SystemSha
   choose val' hval' using hv
   exact ⟨C, j, inc', val', hj, hinc', hc, hval'⟩
 
-/-- **Theorem 6.6 for mixed hosts.** At closed levels `ν ≤ l` of the tail and for each bounded
-size `σ < ν` there is a bounded testing size `τ0 < ν`: two tuples over a level-`ν` object, both
-hosted at level `l`, whose diagrams agree on every parameter query of size at most `τ0` have the
-same type over the base. Proof: level-`ν` sections of the hosts (aec.tex 2916), same-level
-Theorem 6.6 on the sections, and `infra_79s_mixed_amalgam` to carry the amalgam back to the
-hosts (interpretation, no repair). -/
+/-- **Theorem 6.6 for a host above the base level.** At closed levels `ν ≤ l` of the tail and
+for each bounded size `σ < ν` there is a bounded testing size `τ0 < ν`: a tuple `r1` over a
+level-`ν` object hosted at level `l` and a tuple `r2` hosted at the base level `ν` whose diagrams
+agree on every parameter query of size at most `τ0` have the same type over the base. Proof
+(aec.tex 2802 "A type over an object at a smaller eligible level is computed in a section of that
+level; Corollary 6.7 makes this independent of the section"): a level-`ν` section of the host of
+`r1` (aec.tex 2916), same-level Theorem 6.6 on the section and `r2` (`infra_79s_testing_level`,
+aec.tex 2643), and Corollary 6.7 (`infra_67s_realize_larger`, aec.tex 2664) to embed the level-`ν`
+amalgam into the host of `r1` over the section. Interpretation, not a repair: only one host lies
+above the base level, as in Corollary 6.7; no amalgamation of hosts above the base level is used
+(aec.tex 457). -/
 theorem infra_79s_id_testing {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
@@ -150,16 +155,16 @@ theorem infra_79s_id_testing {K : AbstractElementaryClass.{u}} {S : SystemShape.
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ σ, σ < ν → ∃ τ0, τ0 < ν ∧
       ∀ (X : W.Object ν hν) (r1 r2 : TupleOver K S W hν X) (e : r1.idx ≃ r2.idx),
-        r1.ν = l → r2.ν = l → #r1.idx ≤ σ →
+        r1.ν = l → r2.ν = ν → #r1.idx ≤ σ →
         (∀ {β : Type u} (Z0 : β → Occurrence K S (W.asSystem hν X)), #β ≤ τ0 →
           W.DiagramEq (X := r1.host) (Y := r2.host)
             (alignJoint e (typeJoint (p := r1) Z0)) (typeJoint (p := r2) Z0)) →
         SameGaloisType r1 r2 e (Equiv.refl _) := by
   classical
   obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
-  obtain ⟨Tm, hTm, hmix⟩ := infra_79s_mixed_amalgam W hW T5 hT5
-  refine ⟨tail.T ∩ Tm, tail.subclass.inter hTm, ?_⟩
-  rintro ν l ⟨hνT, hνm⟩ ⟨hlT, hlm⟩ hν hl hνl σ hσν
+  obtain ⟨Tc, hTc, hcor⟩ := infra_67s_realize_larger W hW T5 hT5
+  refine ⟨tail.T ∩ Tc, tail.subclass.inter hTc, ?_⟩
+  rintro ν l ⟨hνT, hνc⟩ ⟨hlT, hlc⟩ hν hl hνl σ hσν
   have hν0 : ℵ₀ < ν := (tail.mem hνT).2.1
   have hρν : max σ ℵ₀ < ν := max_lt hσν hν0
   refine ⟨tail.g (max σ ℵ₀), (tail.mem hνT).2.2 _ (le_max_right _ _) hρν, ?_⟩
@@ -167,24 +172,19 @@ theorem infra_79s_id_testing {K : AbstractElementaryClass.{u}} {S : SystemShape.
   have hσ2 : #r2.idx ≤ σ := (mk_congr e).symm.le.trans hσ
   obtain ⟨C1, j1, inc1, val1, hj1, hinc1, hc1, hv1⟩ := infra_79s_tuple_section hW r1.host r1.incl
     r1.incl_arrow r1.val (le_of_le_of_eq hνl h1.symm) (hσ.trans hσν.le)
-  obtain ⟨C2, j2, inc2, val2, hj2, hinc2, hc2, hv2⟩ := infra_79s_tuple_section hW r2.host r2.incl
-    r2.incl_arrow r2.val (le_of_le_of_eq hνl h2.symm) (hσ2.trans hσν.le)
   let s1 : TupleOver K S W hν X := ⟨ν, hν, C1, inc1, hinc1, r1.idx, val1⟩
-  let s2 : TupleOver K S W hν X := ⟨ν, hν, C2, inc2, hinc2, r2.idx, val2⟩
   have hνinf := W.eligible_infinite ν hν
   have hagree : ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X)),
       #β ≤ tail.g (max σ ℵ₀) →
-      W.DiagramEq (X := s1.host) (Y := s2.host)
-        (alignJoint e (typeJoint (p := s1) Z)) (typeJoint (p := s2) Z) := by
+      W.DiagramEq (X := s1.host) (Y := r2.host)
+        (alignJoint e (typeJoint (p := s1) Z)) (typeJoint (p := r2) Z) := by
     intro β Z hβ
     have hβν : #β < ν := hβ.trans_lt ((tail.mem hνT).2.2 _ (le_max_right _ _) hρν)
     have hcν : #(r2.idx ⊕ β) < ν := by
       rw [mk_sum, lift_id, lift_id]
       exact add_lt_of_lt hνinf (hσ2.trans_lt hσν) hβν
     have hc1l : #(r2.idx ⊕ β) < r1.ν := lt_of_lt_of_le hcν (le_of_le_of_eq hνl h1.symm)
-    have hc2l : #(r2.idx ⊕ β) < r2.ν := lt_of_lt_of_le hcν (le_of_le_of_eq hνl h2.symm)
     have dA := W.diagram_preserved C1 r1.host j1 hj1 (alignJoint e (typeJoint (p := s1) Z)) hcν hc1l
-    have dB := W.diagram_preserved C2 r2.host j2 hj2 (typeJoint (p := s2) Z) hcν hc2l
     have eA : (fun t => (⟨(alignJoint e (typeJoint (p := s1) Z) t).1,
         j1.onVertex _ (alignJoint e (typeJoint (p := s1) Z) t).2⟩ :
           Occurrence K S (W.asSystem r1.hν r1.host))) =
@@ -194,54 +194,41 @@ theorem infra_79s_id_testing {K : AbstractElementaryClass.{u}} {S : SystemShape.
       · exact hv1 (e.symm i)
       · show j1.mapOcc (inc1.mapOcc (Z k)) = r1.incl.mapOcc (Z k)
         rw [← SystemArrow.mapOcc_comp, hc1]
-    have eB : (fun t => (⟨(typeJoint (p := s2) Z t).1,
-        j2.onVertex _ (typeJoint (p := s2) Z t).2⟩ :
-          Occurrence K S (W.asSystem r2.hν r2.host))) = typeJoint (p := r2) Z := by
-      funext t
-      rcases t with i | k
-      · exact hv2 i
-      · show j2.mapOcc (inc2.mapOcc (Z k)) = r2.incl.mapOcc (Z k)
-        rw [← SystemArrow.mapOcc_comp, hc2]
     rw [eA] at dA
-    rw [eB] at dB
-    exact W.diagram_trans _ _ _ _ _ _ (W.diagram_trans _ _ _ _ _ _ dA (htest Z hβ))
-      (W.diagram_symm _ _ _ _ dB)
+    exact W.diagram_trans _ _ _ _ _ _ dA (htest Z hβ)
   obtain ⟨T0, g1, g2, hg1, hg2, hcomm, hvals⟩ :=
-    infra_79s_testing_level hW tail hνT s1 s2 e rfl rfl (le_max_right _ _) hρν
+    infra_79s_testing_level hW tail hνT s1 r2 e rfl h2 (le_max_right _ _) hρν
       (hσ.trans (le_max_left _ _)) hagree
-  have hb1 : r1.ν ∈ Tm := h1 ▸ hlm
-  have hb2 : r2.ν ∈ Tm := h2 ▸ hlm
-  obtain ⟨Z1, a1, b1, ha1, hb1', eq1⟩ := hmix ν r1.ν ν l hνm hb1 hνm hlm hν r1.hν hν hl
-    (le_of_le_of_eq hνl h1.symm) le_rfl (le_of_eq h1) hνl C1 r1.host T0 j1 g1 hj1 hg1
-  obtain ⟨Z, a2, c2, ha2, hc2', eq2⟩ := hmix ν r2.ν l l hνm hb2 hlm hlm hν r2.hν hl hl
-    (le_of_le_of_eq hνl h2.symm) hνl (le_of_eq h2) le_rfl C2 r2.host Z1 j2 (g2.comp b1) hj2
-    (W.comp _ _ hg2 hb1')
-  refine ⟨l, hl, Z, a1.comp c2, a2, W.comp _ _ ha1 hc2', ha2, ?_, ?_⟩
-  · intro v
-    ext x
-    have k1 := DFunLike.congr_fun (congrArg (fun z => z.onVertex v) eq1) (inc1.onVertex v x)
-    have k2 := DFunLike.congr_fun (congrArg (fun z => z.onVertex v) eq2) (inc2.onVertex v x)
-    have k3 := DFunLike.congr_fun (hcomm v) x
-    have r1e := DFunLike.congr_fun (congrArg (fun z => z.onVertex v) hc1) x
-    have r2e := DFunLike.congr_fun (congrArg (fun z => z.onVertex v) hc2) x
-    change a1.onVertex v (j1.onVertex v (inc1.onVertex v x)) =
-      b1.onVertex v (g1.onVertex v (inc1.onVertex v x)) at k1
-    change a2.onVertex v (j2.onVertex v (inc2.onVertex v x)) =
-      c2.onVertex v (b1.onVertex v (g2.onVertex v (inc2.onVertex v x))) at k2
-    change g1.onVertex v (inc1.onVertex v x) = g2.onVertex v (inc2.onVertex v x) at k3
-    change j1.onVertex v (inc1.onVertex v x) = r1.incl.onVertex v x at r1e
-    change j2.onVertex v (inc2.onVertex v x) = r2.incl.onVertex v x at r2e
-    change c2.onVertex v (a1.onVertex v (r1.incl.onVertex v x)) = a2.onVertex v (r2.incl.onVertex v x)
-    rw [← r1e, ← r2e, k1, k2, k3]
-  · intro i
-    have k1 := congrArg (fun z => z.mapOcc (val1 (e.symm i))) eq1
-    have k2 := congrArg (fun z => z.mapOcc (val2 i)) eq2
-    have k3 := hvals i
-    change a1.mapOcc (j1.mapOcc (val1 (e.symm i))) = b1.mapOcc (g1.mapOcc (val1 (e.symm i))) at k1
-    change a2.mapOcc (j2.mapOcc (val2 i)) = c2.mapOcc (b1.mapOcc (g2.mapOcc (val2 i))) at k2
-    change g1.mapOcc (val1 (e.symm i)) = g2.mapOcc (val2 i) at k3
-    change c2.mapOcc (a1.mapOcc (r1.val (e.symm i))) = a2.mapOcc (r2.val i)
-    rw [← hv1 (e.symm i), ← hv2 i, k1, k2, k3]
+  rcases hνl.lt_or_eq with hlt | heq
+  · -- Corollary 6.7: the level-`ν` amalgam embeds into the host of `r1` over the section.
+    have hr1l : r1.ν ∈ Tc := h1 ▸ hlc
+    obtain ⟨k, hk, hgk⟩ := hcor ν r1.ν hνc hr1l hν r1.hν (lt_of_lt_of_eq hlt h1.symm)
+      C1 T0 r1.host g1 j1 hg1 hj1
+    refine ⟨r1.ν, r1.hν, r1.host, SystemArrow.refl _, g2.comp k,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), W.comp _ _ hg2 hk, fun v => ?_, fun i => ?_⟩
+    · ext x
+      have k1 := DFunLike.congr_fun (hcomm v) x
+      have k2 := DFunLike.congr_fun (congrArg (fun z => z.onVertex v) hgk) (inc1.onVertex v x)
+      have k3 := DFunLike.congr_fun (congrArg (fun z => z.onVertex v) hc1) x
+      change g1.onVertex v (inc1.onVertex v x) = g2.onVertex v (r2.incl.onVertex v x) at k1
+      change k.onVertex v (g1.onVertex v (inc1.onVertex v x)) = j1.onVertex v (inc1.onVertex v x)
+        at k2
+      change j1.onVertex v (inc1.onVertex v x) = r1.incl.onVertex v x at k3
+      change r1.incl.onVertex v x = k.onVertex v (g2.onVertex v (r2.incl.onVertex v x))
+      rw [← k1, k2, k3]
+    · have k1 := hvals i
+      have k2 := congrArg (fun z => z.mapOcc (val1 (e.symm i))) hgk
+      change g1.mapOcc (val1 (e.symm i)) = g2.mapOcc (r2.val i) at k1
+      change k.mapOcc (g1.mapOcc (val1 (e.symm i))) = j1.mapOcc (val1 (e.symm i)) at k2
+      change (⟨(r1.val (e.symm i)).1, (r1.val (e.symm i)).2⟩ : Occurrence K S _) =
+        k.mapOcc (g2.mapOcc (r2.val i))
+      rw [← k1, k2, hv1 (e.symm i)]
+  · -- Same level: Theorem 6.6 directly on the two hosts.
+    have h1' : r1.ν = ν := h1.trans heq.symm
+    obtain ⟨T1, f1, f2, hf1, hf2, hc, hd⟩ :=
+      infra_79s_testing_level hW tail hνT r1 r2 e h1' h2 (le_max_right _ _) hρν
+        (hσ.trans (le_max_left _ _)) (fun Z hZ => htest Z hZ)
+    exact ⟨ν, hν, T1, f1, f2, hf1, hf2, hc, fun i => hd i⟩
 
 end
 end AEC

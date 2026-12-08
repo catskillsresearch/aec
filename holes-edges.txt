@@ -747,6 +747,7 @@ infra_615_terminal --> proposition_6_15
 infra_61s_profile_card --> general_lemma_6_1_scheme
 infra_61s_profile_embed --> infra_61s_same_profile_diag
 infra_61s_same_profile_diag --> general_lemma_6_1_scheme
+infra_67s_realize_larger --> infra_79s_id_testing
 infra_69_anchor_bound --> infra_69_slot_assignment
 infra_69_assemble --> lemma_6_9
 infra_69_chart_iso --> infra_69_place_type
@@ -1245,7 +1246,6 @@ infra_79s_m76_marginal --> infra_79s_mixed_76
 infra_79s_m76_restrict --> infra_79s_mixed_76
 infra_79s_mixed_76 --> general_proposition_7_8_scheme
 infra_79s_mixed_76 --> infra_79s_descent
-infra_79s_mixed_amalgam --> infra_79s_id_testing
 infra_79s_rename --> general_theorem_7_9_scheme_exists
 infra_79s_rename --> infra_78s_rename_iso
 infra_79s_rename --> infra_79s_lift_base

@@ -4,6 +4,7 @@ public import AEC.Section7.infra_79s_anchor_transport
 public import AEC.Section7.infra_79s_id_section
 public import AEC.Section7.infra_79s_id_seq
 public import AEC.Section7.infra_79s_id_testing
+public import AEC.Section7.infra_79s_tied_congr
 public import AEC.Section7.infra_79s_galois_trans
 
 /-!
@@ -27,6 +28,13 @@ universe u
 set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
+
+/-- Aligning along the identity does nothing. -/
+theorem infra_79s_alignJoint_refl {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {idx ι : Type u} {X : SystemObject K S} (xs : idx ⊕ ι → Occurrence K S X) :
+    alignJoint (Equiv.refl idx) xs = xs := by
+  funext t
+  rcases t with i | j <;> rfl
 
 /-- **Theorem 7.9, identification (arbitrary scheme).** Let `bU` over `B` (level `λ`) realize
 the tied-free lift along `ι : X → B` of a bounded `p` over `X` (level `ν ≤ λ`, sufficiently
@@ -75,24 +83,32 @@ theorem infra_79s_identify {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   obtain ⟨φ, hφ, hans⟩ :=
     infra_79s_anchor_transport ι toA hι htoA q hT seq hX hidx hνl hlen
   have hc := W.comp φ toA (W.structural_iso X A' φ hφ) htoA
-  have h12 : SameGaloisType (q.restrict ι hι) (q.restrict (SystemArrow.comp φ toA) hc)
-      (Equiv.refl _) (Equiv.refl _) := by
-    refine htest X (q.restrict ι hι) (q.restrict (SystemArrow.comp φ toA) hc) (Equiv.refl _) rfl rfl le_rfl (fun {β} Z0 hβ => ?_)
-    have d := hans Z0 (hβ.trans hτ) (hβ.trans_lt hτ0)
-    have e : alignJoint (Equiv.refl _) (typeJoint (p := q.restrict ι hι) Z0) =
-        typeJoint (p := q.restrict ι hι) Z0 := by
-      funext t
-      rcases t with k | x <;> rfl
-    exact e ▸ d
+  -- `final`: the mark `b'` over `X` through `φ` and `A' ≤ U'`, hosted at the base level `ν`.
   have h32 := infra_79s_id_section φ hφ toA toU incl' f hf htoA htoU hincl' hsq bU b' hbU
-  have hp2 := Htrans ν l n3 l3 hν hl hνl X p (q.restrict ι hι)
-    (q.restrict (SystemArrow.comp φ toA) hc) (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
-    rfl hpl le_rfl hidx hgal h12
-  exact ⟨φ, hφ, Htrans ν l n3 l3 hν hl hνl X p
-    (q.restrict (SystemArrow.comp φ toA) hc)
+  -- Bounded diagram homogeneity (aec.tex 3026): the level-`l` restriction along `ι` and the
+  -- level-`ν` tuple `b'` over `φ` agree on all small queries, so Theorem 6.6 with one host at the
+  -- base level (`infra_79s_id_testing`, Corollary 6.7) identifies them.
+  have h13 : SameGaloisType (q.restrict ι hι)
+      (asTuple (SystemArrow.comp φ incl')
+        (W.comp φ incl' (W.structural_iso X A' φ hφ) hincl') b')
+      (Equiv.refl _) (Equiv.refl _) := by
+    refine htest X (q.restrict ι hι)
+      (asTuple (SystemArrow.comp φ incl')
+        (W.comp φ incl' (W.structural_iso X A' φ hφ) hincl') b')
+      (Equiv.refl _) rfl rfl le_rfl (fun {β} Z0 hβ => ?_)
+    have hβν : #β < ν := hβ.trans_lt hτ0
+    have d1 := hans Z0 (hβ.trans hτ) hβν
+    have hsum : #(p.idx ⊕ β) < ν := by
+      rw [mk_sum, lift_id, lift_id]
+      exact add_lt_of_lt (W.eligible_infinite ν hν) hidx hβν
+    have d2 := infra_79s_diagramEq_of_sameGalois h32 Z0 hsum (hsum.trans_le hνl)
+    rw [infra_79s_alignJoint_refl] at d2
+    have d2' := (infra_79s_alignJoint_refl _) ▸ d2
+    have key := W.diagram_trans _ _ _ _ _ _ d1 (W.diagram_symm _ _ _ _ d2')
+    exact (infra_79s_alignJoint_refl (typeJoint (p := q.restrict ι hι) Z0)).symm ▸ key
+  exact ⟨φ, hφ, Htrans ν l n3 l3 hν hl hνl X p (q.restrict ι hι)
     (asTuple (SystemArrow.comp φ incl') (W.comp φ incl' (W.structural_iso X A' φ hφ) hincl') b')
-    (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
-    rfl hpl hνl hidx hp2 h32.symm⟩
+    (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) rfl hpl hνl hidx hgal h13⟩
 
 end
 end AEC

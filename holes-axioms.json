@@ -1005,6 +1005,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_tb_build": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_common": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_tb_leaf_iso": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_tree": [
    "propext",
    "sorryAx",
@@ -2004,6 +2022,12 @@
   ],
   "infra_61s_same_profile_diag": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_67s_realize_larger": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3366,12 +3390,6 @@
    "Quot.sound"
   ],
   "infra_79s_mixed_76": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_79s_mixed_amalgam": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6287,27 +6305,9 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "infra_11_10_tb_build": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_11_10_tb_common": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_11_10_tb_leaf_iso": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:50:08Z",
+ "generated": "2026-12-08T15:52:53Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6503,6 +6503,9 @@
   "infra_11_10_sep_bridge": "theorem",
   "infra_11_10_separating": "theorem",
   "infra_11_10_strong_part": "theorem",
+  "infra_11_10_tb_build": "theorem",
+  "infra_11_10_tb_common": "theorem",
+  "infra_11_10_tb_leaf_iso": "theorem",
   "infra_11_10_tree": "theorem",
   "infra_11_10_tree_leaves": "theorem",
   "infra_11_10_zero": "theorem",
@@ -6688,6 +6691,7 @@
   "infra_61s_profile_card": "theorem",
   "infra_61s_profile_embed": "theorem",
   "infra_61s_same_profile_diag": "theorem",
+  "infra_67s_realize_larger": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",
   "infra_69_chart_iso": "theorem",
@@ -6957,7 +6961,6 @@
   "infra_79s_m76_marginal": "theorem",
   "infra_79s_m76_restrict": "theorem",
   "infra_79s_mixed_76": "theorem",
-  "infra_79s_mixed_amalgam": "theorem",
   "infra_79s_rename": "theorem",
   "infra_79s_restrict_type": "theorem",
   "infra_79s_retraction_pair": "theorem",
@@ -7526,9 +7529,6 @@
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
-  "tpB_coherent_colors_formula2_demand": "theorem",
-  "infra_11_10_tb_build": "theorem",
-  "infra_11_10_tb_common": "theorem",
-  "infra_11_10_tb_leaf_iso": "theorem"
+  "tpB_coherent_colors_formula2_demand": "theorem"
  }
 }

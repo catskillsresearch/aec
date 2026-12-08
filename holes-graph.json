@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:52:20Z",
+ "updated": "2026-12-08T15:52:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 72,
  "doneCount": 1370,
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_10_tree_leaves",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -10188,7 +10182,7 @@
    "file": "AEC/Section11/infra_11_10_tree_leaves.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_10_tb_build, infra_11_10_tb_common, infra_11_10_tb_leaf_iso. aec.tex 4494-4502: assembled from infra_11_10_tb_build, infra_11_10_tb_common, infra_11_10_tb_leaf_iso: for each branch b and level η, D(c_η, f_b) = D(b^{b η}, f) (leaf isomorphisms preserve diagrams).",
+   "detail": "aec.tex 4494-4502: assembled from infra_11_10_tb_build, infra_11_10_tb_common, infra_11_10_tb_leaf_iso: for each branch b and level η, D(c_η, f_b) = D(b^{b η}, f) (leaf isomorphisms preserve diagrams).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19363,6 +19357,32 @@
    "column": 6
   },
   {
+   "id": "infra_67s_realize_larger",
+   "label": "Cor 6.7 (scheme): realization into a larger level",
+   "status": "open",
+   "file": "AEC/Section7/infra_67s_realize_larger.lean",
+   "section": 6,
+   "path": "off",
+   "detail": "aec.tex 2664 'Let ν < µ be sufficiently closed eligible levels. If A → B are ν-objects and A → N is an arrow into a µ-object, then there is an arrow B → N extending the given arrow on A.' First assertion, arbitrary working scheme; replaces the deleted infra_79s_mixed_amalgam (2802, 457). Interpretation.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Cor 6.7 (scheme): realization into a larger level",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 3
+  },
+  {
    "id": "infra_69_anchor_bound",
    "label": "Infra: anchor bound",
    "section": 6,
@@ -27681,7 +27701,7 @@
    "file": "AEC/Section7/infra_79s_galois_trans.lean",
    "status": "done",
    "blocker": null,
-   "detail": "aec.tex 3010: Prop 7.8 realizes the lifted type itself; transitivity of tp(-/X) through hosts at level λ.",
+   "detail": "aec.tex 3010 (Thm 7.9 proof; 7.8 is cited at the parent step infra_79s_lift_isolate, 'Apply Proposition 7.8 at level λ with θ = ν'): transitivity of tp(-/X) through hosts at level λ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -27762,7 +27782,7 @@
    "file": "AEC/Section7/infra_79s_id_testing.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2643 'an amalgam over A identifying v_0 and v_1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)'; 2916 'The type tp(w/A) is a small-level type, computed by taking a level-ν section containing A and w.'",
+   "detail": "aec.tex 2643 'an amalgam over A identifying v_0 and v_1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)'; 2916 'The type tp(w/A) is a small-level type, computed by taking a level-ν section containing A and w.' Restated (Dec 8, interpretation): one host at l, the other at the base level ν; level-ν section, same-level Thm 6.6 (2643), Cor 6.7 (2664, 2802 'Corollary 6.7 makes this independent of the section').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -27772,12 +27792,12 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_79s_mixed_amalgam"
+    "infra_67s_realize_larger"
    ],
    "declKind": "theorem",
    "deps": [
-    "infra_79s_galois_trans",
-    "infra_79s_mixed_amalgam"
+    "infra_67s_realize_larger",
+    "infra_79s_galois_trans"
    ],
    "idk": false,
    "axioms": [
@@ -28201,34 +28221,6 @@
    }
   },
   {
-   "id": "infra_79s_mixed_amalgam",
-   "label": "Thm 7.9 (scheme): amalgamation with base and extensions at different closed levels",
-   "section": 7,
-   "file": "AEC/Section7/infra_79s_mixed_amalgam.lean",
-   "status": "open",
-   "blocker": null,
-   "detail": "aec.tex 2643 'At sufficiently closed levels, C has amalgamation.'; 2916 'computed by taking a level-ν section containing A and w'; 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension'. Needed because Lean SameGaloisType amalgamates whole hosts; same-level case is general_66_amalgamation.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Thm 7.9 (scheme): amalgamation with base and extensions at different closed levels",
-   "sectionTitle": "Section 7",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "idk": false,
-   "axioms": [
-    "propext",
-    "sorryAx",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "column": 3
-  },
-  {
    "id": "infra_79s_rename",
    "label": "7.9 (any scheme) transport along A' ≃ X",
    "section": 7,
@@ -28424,7 +28416,7 @@
    "file": "AEC/Section7/infra_79s_tied_type.lean",
    "status": "done",
    "blocker": null,
-   "detail": "aec.tex 3010: a realization of the same type over B is tied free over X.",
+   "detail": "aec.tex 3010 (Thm 7.9 proof; 7.8 is cited at the parent step infra_79s_lift_isolate): a realization of the same type over B is tied free over X.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -60892,11 +60884,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_79s_mixed_amalgam",
-   "to": "infra_79s_id_testing",
-   "kind": "hard"
-  },
-  {
    "from": "infra_79s_galois_trans",
    "to": "infra_79s_id_testing",
    "kind": "hard"
@@ -61044,6 +61031,11 @@
   {
    "from": "infra_11_10_tb_leaf_iso",
    "to": "infra_11_10_tree_leaves",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_67s_realize_larger",
+   "to": "infra_79s_id_testing",
    "kind": "hard"
   },
   {
