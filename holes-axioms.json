@@ -543,7 +543,6 @@
   ],
   "infra_10_2_free_ext": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6127,7 +6126,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:21:55Z",
+ "generated": "2026-12-08T14:23:14Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
