@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:42:56Z\
-**`sorry` tokens in `AEC/`:** 66 · 50 open · 55 blocked · 0 idk · 1392 done + 125 provisional · 1622 nodes.
+**Updated:** 2026-12-08T16:43:15Z\
+**`sorry` tokens in `AEC/`:** 65 · 49 open · 55 blocked · 0 idk · 1393 done + 125 provisional · 1622 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_5_comp` | open | done |
+| `infra_11_5_coherence` | open | done |
 
 ## Open now
 
@@ -35,7 +35,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
-| `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
 | `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
@@ -188,7 +187,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
-| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_glue` |
+| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_glue` |
 | provisional | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `infra_12_3_assemble` |
 | provisional | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `infra_12_5_assemble` |
 | provisional | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `infra_12_6_assemble` |
@@ -1838,7 +1837,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_4_piece_relbasis` | infra | Lemma 11.4: pieces of a witnessing partition are relative bases |  |
 | done | `infra_11_4_replace_one` | infra | Lemma 11.4: replacing one piece by a relative basis |  |
 | done | `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism |  |
-| open | `infra_11_5_coherence` | infra | Lemma 11.5: coherence |  |
+| done | `infra_11_5_coherence` | infra | Lemma 11.5: coherence |  |
 | done | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
 | open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
 | done | `infra_11_5_maps` | infra | Lemma 11.5: last axis on maps |  |
@@ -1878,7 +1877,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |
-| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_glue` |
+| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_glue` |
 | provisional | `proposition_11_6` | goal | Prop 11.6 | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | goal | Prop 11.7 | `infra_11_7_assemble` |
 | provisional | `theorem_11_9` | goal | Thm 11.9 | `infra_11_9_assemble` |

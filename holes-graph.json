@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:42:56Z",
+ "updated": "2026-12-08T16:43:15Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 1392,
+ "sorryCount": 65,
+ "doneCount": 1393,
  "counts": {
-  "open": 50,
+  "open": 49,
   "blocked": 55,
   "provisional": 125,
-  "done": 1392,
+  "done": 1393,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 50,
+  "open": 49,
   "blocked": 47,
   "provisional": 92,
-  "done": 1235,
+  "done": 1236,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_comp",
+   "id": "infra_11_5_coherence",
    "from": "open",
    "to": "done"
   }
@@ -12792,7 +12792,7 @@
    "label": "Lemma 11.5: coherence",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_coherence.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4366 \"For coherence, suppose X ⊆ Y, and both embed by arrows in Z ... Componentwise coherence is the AEC coherence axiom.\"",
    "path": "main",
@@ -12805,11 +12805,12 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "lemma_11_4"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47758,7 +47759,6 @@
     "lemma_11_4"
    ],
    "blockers": [
-    "infra_11_5_coherence",
     "infra_11_5_glue"
    ],
    "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
@@ -61849,6 +61849,11 @@
   {
    "from": "lemma_11_4",
    "to": "infra_11_5_comp",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_4",
+   "to": "infra_11_5_coherence",
    "kind": "hard"
   },
   {
