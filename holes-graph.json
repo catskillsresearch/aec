@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T22:37:51Z",
+ "updated": "2026-12-08T22:50:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
+ "sorryCount": 47,
  "doneCount": 1524,
  "counts": {
   "open": 36,
@@ -42,23 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_78s_en_build",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_78s_eb_req1",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_78s_eb_req2",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -29713,13 +29697,13 @@
    "file": "AEC/Section7/infra_78s_eb_req1.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_78s_eb_matrix. aec.tex 2969 'At a limit i of cofinality greater than λ, every requested list was contained at an earlier stage. ... The same cofinality argument places every small-hull request in an earlier closure.'",
+   "detail": "aec.tex 2969 'At a limit i of cofinality greater than λ, every requested list was contained at an earlier stage. ... The same cofinality argument places every small-hull request in an earlier closure.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): closure requirement 1 at stages of cofinality > λ",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
@@ -29732,7 +29716,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -29745,7 +29728,7 @@
    "file": "AEC/Section7/infra_78s_eb_req2.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_78s_eb_matrix. aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage. Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
+   "detail": "aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage. Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
