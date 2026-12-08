@@ -347,7 +347,14 @@ claim). Now: `xs` lives in a strong extension `g : B → N`; "independent over `
 `IsProductOverBase`. `B` is "a pointed model at a sufficiently closed level much larger than λ₀"
 (aec.tex 4074): an object of the pointed scheme `W` of Proposition 10.6 at an eligible level
 `μ ≥ lam` with `lam > λ₀`, with its indicated copy of `M₀` from `C : PointedCopies D W`
-(`PointedCopies.IsLargeObject`). The former form took an arbitrary pointed model of size `≥ lam`,
+(INTERPRETATION (Dec 8, NOT a repair of the English proof): "a sufficiently closed level much
+larger than λ₀" (aec.tex 4074) means Prop 6.15's "closed under the bounds below with that cardinal
+included in their fixed input data"; the converse ends "Bounded testing makes their full types
+equal" (aec.tex 4090), which needs the level closed under the testing bounds. The current
+`IsLargeObject lam B` (any eligible level ≥ lam) is therefore still too strong; the faithful form
+requires B's level to lie in an unbounded closure tail T ⊆ W.eligible above λ₀ (see HOLES-NOTES).
+
+`PointedCopies.IsLargeObject`). The former form took an arbitrary pointed model of size `≥ lam`,
 outside the scheme whose saturation and bounded testing the converse uses. -/
 theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :

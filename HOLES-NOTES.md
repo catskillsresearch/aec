@@ -1995,3 +1995,42 @@ its axis marks `(axis A).mark`, whose preservation is exactly `Increment.arrows`
 `infra_9_3_succ` (still open) builds the successor cube. Not a repair of the English proof: the
 paper already specifies the distinguished data; our definition now matches rather than existentially
 hiding it. Only constructor of a `CubeScheme` is `zeroCube`; re-proved. Clean build, no status change.
+
+### Proposition 10.7 "sufficiently closed level" (Dec 8) — NOT a repair of the English proof
+
+aec.tex 4074: "Let B be a pointed model at a sufficiently closed level much larger than λ₀."
+aec.tex 4090 (end of the converse): "Bounded testing makes their full types equal."
+Prop 6.15 (aec.tex 2761): levels "closed under the bounds below with that cardinal included in
+their fixed input data".
+
+Reading: "sufficiently closed" = 6.15's closure. The converse's bounded-testing step holds only
+at levels closed under the testing bounds (`TestingBoundAt` in General615.lean), so B's level must
+lie in an unbounded set `T ⊆ W.eligible` of levels above λ₀ closed under W's testing function — not
+merely be any eligible level ≥ a threshold. This is reading the paper's own closure hypothesis,
+**not** repairing a gap. The current Lean `PointedCopies.IsLargeObject lam B` (eligible level ≥ lam)
+is still too strong and must become the closure-tail form below.
+
+**Verified recipe for the T-class restatement (all cited lemmas exist and are sorry-free unless
+noted):**
+1. Prop 10.6 must also expose `∃ T5 : Set Cardinal, EligibleSubclass W.eligible T5` (its
+   "sufficiently closed levels µ" form an eligible subclass; lands in the open `infra_10_6_scheme`,
+   no regression). Thread it through `infra_10_6_remaining`, `infra_10_6_assemble`,
+   `proposition_10_6`, and the `proposition_10_6` destructure in `infra_10_7_assemble`.
+2. In `infra_10_7_assemble` build the closed tail T:
+   - `general_levelClosure W hW T5 hT5 : Nonempty (General.LevelClosure W T5)` → `Cl`.
+   - `General.general_presentationData_F W hW : ∃ fs, Nonempty (NaturalPresentation W fs IsPadded)`
+     → `fs, N`.
+   - `General.general_lemma_6_5_testing hW Cl fs N : ∃ g, ∀ hμ, TestingBoundAt W fs Cl g (N.atLevel hμ)`
+     → testing function `g`.
+   - `General.general_tail_closed_under hT5 Cl g : ∃ T, Tail W.eligible T ∧ T ⊆ Cl.tail ∧
+     ∀ μ ∈ T, ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ` → the unbounded closed `T`, `g`.
+   (Section 10 can import Section 7: Section 7 does not import Section 10/11.)
+3. Redefine `PointedCopies.IsLargeObject` to take `(T : Set Cardinal)` and require
+   `∃ μ hμ X, μ ∈ T ∧ C.toPointed X = B`; thread `T`, `g`, `hTsub : ∀ μ ∈ T, μ ∈ W.eligible`,
+   `hTg : ∀ μ ∈ T, ℵ₀ < μ ∧ (closed under g)` through the forward chain (remaining, to_product,
+   free, free_later, free_later_long, known_product, same_type). `D.lam0 ≤ Model.card B.M` comes
+   from `hTsub` + 10.6's `hlev`. `known_product` ignores T/g.
+4. `proposition_10_7` existentially provides `W, C, T, g` with these facts.
+5. Then pre-decompose `same_type` along aec.tex 4080–4090 (copies chosen in B by saturation;
+   Theorem 7.13 chain in a λ₀-section; local character + Prop 6.12 base change; the known product's
+   joint diagram; bounded testing closes it), using the carried `g`-closure of T.

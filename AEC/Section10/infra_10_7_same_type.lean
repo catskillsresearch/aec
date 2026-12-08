@@ -6,6 +6,14 @@ public import AEC.Section10.ResultsSupport
 - result: Proposition 10.7 (Change of base for the geometry)
 - source: aec.tex:4080-4090 (proof of Proposition 10.7, converse)
 - step: Since $ D^{K} $ (x, Z) \(= D^{K} (x_{j},\) Z), the two candidate types over B agree on every test of the uniform comparison size. Bounded testing makes their full types equal.
+- interpretation (Dec 8, NOT a repair of the English proof): "a sufficiently closed level much
+  larger than λ₀" (aec.tex 4074) is read as Prop 6.15's "closed under the bounds below with that
+  cardinal included in their fixed input data". The converse's last step "Bounded testing makes
+  their full types equal" (aec.tex 4090) needs the level closed under the testing bounds; our
+  bounded testing (`TestingBoundAt`) holds only on such levels. So B's level must lie in an
+  unbounded set T ⊆ W.eligible of levels above λ₀ closed under W's testing function
+  (`general_tail_closed_under`), NOT merely be any eligible level ≥ a threshold. This is reading
+  the paper's own closure condition, not patching a gap.
 - excerpt: For the converse let x be a finite list independent over P (B). Fix a parameter test Z ⊆ B large enough to be used in the uniform comparison of the type of x over B, but with |Z| < λ₀. ... A known product of the $ p^{B} $ has this same joint diagram with Z ... Since $ D^{K} $ (x, Z) \(= D^{K} (x_{j},\) Z), the two candidate types over B agree on every test of the uniform comparison size. Bounded testing makes their full types equal. This proves the converse.
 
 A list `xs` independent over `P(B)` has, over `B`, the type of a known product `ys` of copies of
