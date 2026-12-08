@@ -32,7 +32,7 @@ theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       ∀ μ ∈ T, ClassifyExtend D n L μ ∧ ClassifyAmalgam D n L μ := by
   induction hL with
   | nil =>
-    obtain ⟨T, hT, h1⟩ := infra_11_9_first_zero K D
+    obtain ⟨T, hT, h1⟩ := infra_11_9_first_zero K D hD hls0
     obtain ⟨T', hT', h2⟩ := infra_11_9_second K D hD hD0 hls0 Admissible.nil T hT h1
     exact ⟨T', EligibleSubclass.trans hT' hT, fun μ hμ => ⟨h1 μ (hT'.1 hμ), h2 μ hμ⟩⟩
   | step hL hQ hup ih =>

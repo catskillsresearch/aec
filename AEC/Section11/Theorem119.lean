@@ -23,7 +23,16 @@ open FirstOrder Cardinal
 
 /-- First assertion of Theorem 11.9 at `μ` (aec.tex 4470 "If X, Y ∈ G_L, an isomorphism
 e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a
-system isomorphism X ≃ Y"). -/
+system isomorphism X ≃ Y").
+
+**Interpretation, not a repair (Dec 8).** The system isomorphism is an isomorphism of `G_L`
+(`PointedSystemMap`, Definition 11.1 arrows, aec.tex 4338; "The basis partition witnesses the
+definition; it is not named in the system structure", 4332). It need not carry the chosen root
+piece of `X` into that of `Y`: the prescribed root isomorphism `e_∅` is arbitrary, and the proof
+says "If an auxiliary root basis has been chosen, replace the target root basis by its image under
+the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any
+prescribed nonroot piece" (4551). The former output, a piece-preserving `GeometricArrow` with root
+map `e_∅`, required `e_∅` to carry the chosen root basis into the chosen root basis. -/
 abbrev ClassifyExtend {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
     (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
   ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
@@ -31,7 +40,7 @@ abbrev ClassifyExtend {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n :
     ∀ (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier),
       (∀ a, e0 (PX.copy ∅ a) = PY.copy ∅ a) →
       ∀ (e : ∀ s (hs : s ∈ L), s ≠ ∅ → X.piece s hs ≃ Y.piece s hs),
-        ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧
+        ∃ f : PointedSystemMap PX PY,
           (∀ t, Function.Bijective (f.onVertex t)) ∧
           (∀ x, f.onVertex ∅ x = e0 x) ∧
           ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),

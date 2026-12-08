@@ -244,7 +244,7 @@ theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         ∀ (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier),
           (∀ a, e0 (PX.copy ∅ a) = PY.copy ∅ a) →
           ∀ (e : ∀ s (hs : s ∈ L), s ≠ ∅ → X.piece s hs ≃ Y.piece s hs),
-            ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧
+            ∃ f : PointedSystemMap PX PY,
               (∀ t, Function.Bijective (f.onVertex t)) ∧
               (∀ x, f.onVertex ∅ x = e0 x) ∧
               ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),
@@ -284,7 +284,12 @@ the two assertions in order, by the number of axes") that refines the levels at 
 "Refine the levels using Proposition 11.7"), and refinements of a merely unbounded class can be
 empty. The section's standing data (4316 "the distinguished model M_0 ... of Proposition 10.6 and
 Theorem 10.5. All model sizes exceed the threshold of Corollary 10.10") are the hypotheses
-`D.LamClosed` and `ls K ≤ D.lam0`, as in Claims 11.10 and 11.13. -/
+`D.LamClosed` and `ls K ≤ D.lam0`, as in Claims 11.10 and 11.13.
+
+**Isomorphisms of the first assertion (Dec 8, interpretation).** They are isomorphisms of `G_L`
+(`PointedSystemMap`, aec.tex 4338), not piece-preserving `GeometricArrow`s: `e_∅` is arbitrary
+and need not carry the chosen root basis to the chosen root basis (4551 "replace the target root
+basis by its image under the prescribed root isomorphism"); see `ClassifyExtend`. -/
 theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
@@ -294,7 +299,7 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
         ∀ (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier),
           (∀ a, e0 (PX.copy ∅ a) = PY.copy ∅ a) →
           ∀ (e : ∀ s (hs : s ∈ L), s ≠ ∅ → X.piece s hs ≃ Y.piece s hs),
-            ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧
+            ∃ f : PointedSystemMap PX PY,
               (∀ t, Function.Bijective (f.onVertex t)) ∧
               (∀ x, f.onVertex ∅ x = e0 x) ∧
               ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),

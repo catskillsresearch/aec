@@ -2863,3 +2863,14 @@ Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rule
 - Deleted: `infra_11_9_extend` (no induction, arbitrary `L`), `infra_11_9_amalgam` (was stated for an
   arbitrary unbounded `T`, i.e. at every unbounded class — false as stated relative to the paper's "refine").
 - `ClassifyExtend` / `ClassifyAmalgam` (`AEC/Section11/Theorem119.lean`) name the two assertions at one level.
+
+## Theorem 11.9 first assertion: isomorphism of G_L, not piece-preserving (Dec 8) — interpretation
+
+- `ClassifyExtend` and `theorem_11_9` (1) output a `PointedSystemMap` (Definition 11.1 arrow, aec.tex 4338)
+  with bijective vertex maps, root map `e_∅`, realizing the prescribed nonroot piece bijections. The former
+  `GeometricArrow` output also had to carry the chosen root piece into the chosen root piece, which an arbitrary
+  prescribed `e_∅` need not do; the paper replaces the target root basis instead: 4551 "If an auxiliary root basis
+  has been chosen, replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4
+  permits that replacement without changing any prescribed nonroot piece"; 4332 "The basis partition witnesses
+  the definition; it is not named in the system structure".
+- `infra_11_9_first_zero` takes the standing `hD`, `ls K ≤ D.lam0` (independence transfer along `e_∅`).
