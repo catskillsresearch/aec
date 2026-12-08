@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:23:14Z",
+ "updated": "2026-12-08T14:24:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 76,
- "doneCount": 1325,
+ "sorryCount": 75,
+ "doneCount": 1326,
  "counts": {
-  "open": 65,
+  "open": 64,
   "blocked": 37,
   "provisional": 137,
-  "done": 1325,
+  "done": 1326,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 65,
+  "open": 64,
   "blocked": 31,
   "provisional": 101,
-  "done": 1172,
+  "done": 1173,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_free_ext",
+   "id": "infra_10_2_nonalg",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_10_2_transport",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -5438,7 +5433,6 @@
    "blockers": [
     "infra_10_2_count",
     "infra_10_2_level",
-    "infra_10_2_nonalg",
     "infra_10_2_union"
    ],
    "declKind": "theorem",
@@ -5462,7 +5456,7 @@
    "label": "10.2 a nonalgebraic type exists",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_nonalg.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "There is a nonalgebraic singleton type at this level (aec.tex 3994).",
    "path": "main",
@@ -5470,7 +5464,7 @@
    "paperGoal": false,
    "paper": "10.2 a nonalgebraic type exists",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -5478,7 +5472,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

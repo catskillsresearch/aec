@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:23:14Z\
-**`sorry` tokens in `AEC/`:** 76 · 65 open · 37 blocked · 0 idk · 1325 done + 137 provisional · 1564 nodes.
+**Updated:** 2026-12-08T14:24:28Z\
+**`sorry` tokens in `AEC/`:** 75 · 64 open · 37 blocked · 0 idk · 1326 done + 137 provisional · 1564 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_2_free_ext` | open | done |
-| `infra_10_2_transport` | blocked | open |
+| `infra_10_2_nonalg` | open | done |
 
 ## Open now
 
@@ -28,7 +27,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_chain` | infra | 10.2 continuous chain of fans | `AEC/Section10/infra_10_2_chain.lean` |  |
 | `infra_10_2_count` | infra | 10.2 type bound contradiction | `AEC/Section10/infra_10_2_count.lean` |  |
-| `infra_10_2_nonalg` | infra | 10.2 a nonalgebraic type exists | `AEC/Section10/infra_10_2_nonalg.lean` |  |
 | `infra_10_2_transport` | infra | 10.2 minimal type over M₀ | `AEC/Section10/infra_10_2_transport.lean` |  |
 | `infra_10_2_union` | infra | 10.2 unions along branches | `AEC/Section10/infra_10_2_union.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
@@ -528,19 +526,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -842,6 +827,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1613,8 +1611,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
 | blocked | `infra_10_2_level` | infra | 10.2 splitting level | `infra_10_2_chain` |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
-| provisional | `infra_10_2_minimal` | infra | 10.2 a minimal type exists | `infra_10_2_count`, `infra_10_2_level`, `infra_10_2_nonalg`, `infra_10_2_union` |
-| open | `infra_10_2_nonalg` | infra | 10.2 a nonalgebraic type exists |  |
+| provisional | `infra_10_2_minimal` | infra | 10.2 a minimal type exists | `infra_10_2_count`, `infra_10_2_level`, `infra_10_2_union` |
+| done | `infra_10_2_nonalg` | infra | 10.2 a nonalgebraic type exists |  |
 | done | `infra_10_2_product` | infra | 10.2 products of copies of p₀ |  |
 | provisional | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_type` |
 | done | `infra_10_2_seed_at` | infra | 10.2 mixed free extension at a closed level λ₀ |  |
