@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T20:14:58Z",
+ "updated": "2026-12-08T20:21:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 53,
  "doneCount": 1455,
  "counts": {
   "open": 43,
-  "blocked": 50,
+  "blocked": 51,
   "provisional": 129,
   "done": 1455,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 43,
-  "blocked": 42,
+  "blocked": 43,
   "provisional": 88,
   "done": 1305,
   "idk": 0
@@ -44,19 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "general_proposition_7_5_scheme_product_free",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_fb_dominated",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_75s_pf_project",
+   "id": "infra_79s_m76_marginal",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -30287,13 +30277,43 @@
    "column": 6
   },
   {
+   "id": "infra_79s_m76_majority",
+   "label": "Lemma 7.6 mixed (scheme): majority evaluation of a query from B against a tied-free lift",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_m76_majority.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2920 'symmetry identifies the joint diagram with w by the majority evaluation of tp(w/A) against the candidate tuple. Thus all but the prescribed bounded number of i < τ give the diagram of that candidate with w.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 7.6 mixed (scheme): majority evaluation of a query from B against a tied-free lift",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_610s_ta_move"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "infra_79s_m76_marginal",
    "label": "Lemma 7.6 mixed: lifts keep the u-marginal",
    "section": 7,
    "file": "AEC/Section7/infra_79s_m76_marginal.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2920 'The marginal on u then agrees with the marginal of q_B.'",
+   "detail": "TRANSITIVE-BLOCKED on infra_79s_m76_majority. aec.tex 2920 'The marginal on u then agrees with the marginal of q_B.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30302,10 +30322,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_79s_m76_majority"
+   ],
    "declKind": "theorem",
    "deps": [
-    "general_theorem_6_10_scheme"
+    "general_theorem_6_10_scheme",
+    "infra_69s_exists_seq",
+    "infra_79s_id_seq",
+    "infra_79s_m76_majority"
    ],
    "idk": false,
    "axioms": [
@@ -64262,6 +64287,26 @@
   {
    "from": "infra_610s_ta_move",
    "to": "infra_75s_pf_project",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_m76_majority",
+   "to": "infra_79s_m76_marginal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_79s_m76_marginal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_id_seq",
+   "to": "infra_79s_m76_marginal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_ta_move",
+   "to": "infra_79s_m76_majority",
    "kind": "hard"
   },
   {

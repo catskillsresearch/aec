@@ -3859,3 +3859,16 @@ product built from a tied free lift `y` of `x ↾ X` into the host of `x` (Theor
 side; "projection" is read as restriction of the aligned diagram to the coordinates of `c` (reindexing), as in
 the single-model proof; `y` and the given tied free lift `qB` then answer the test alike on one sequence-move
 (`infra_69s_exists_seq`, `infra_610s_ta_move`). Interpretation of "projection". No hypothesis added.
+
+### Lemma 7.6 mixed, marginal step for every working scheme pre-decomposed and assembled (Dec 8) — interpretation, NOT a repair
+
+`infra_79s_m76_marginal` (aec.tex 2920 "Lift q_{A'} freely to B. The marginal on u then agrees with the
+marginal of q_B."). Statement unchanged. The paper gives no separate argument for this sentence; the proof is
+the single-model one (`infra_78_tied_descent_mixed`, marginal block), read off the same paragraph: if the
+`u`-marginals differed, Theorem 6.6 at `l` (`infra_72_differing_test`) gives a separating query `Y` from `B`
+of size below `ν` (the uniform test bound, aec.tex 2850); "the majority evaluation of tp(w/A) against the
+candidate tuple" (aec.tex 2920) is the new stub `infra_79s_m76_majority` (scheme form of
+`infra_78_tied_majority_mixed`; `tp(Y/A)` is the tuple `Y` over `B` hosted at `B`, restricted along `f`, and
+its approximation sequence inside `A` is `infra_79s_id_seq`, "computed by taking a level-ν section containing
+A and w", aec.tex 2916); "Choose one index outside the two exception sets" is `infra_76_two_good`; the equal
+marginals downstairs then give equal answers. Interpretation of the route. No hypothesis added.

@@ -373,6 +373,7 @@ public import AEC.Section7.infra_75s_type_amalgam
 public import AEC.Section7.infra_75s_pf_product
 public import AEC.Section7.infra_75s_pf_project
 public import AEC.Section7.infra_75s_pf_tests
+public import AEC.Section7.infra_79s_m76_majority
 public import AEC.Section7.infra_72s_mixed_answer
 public import AEC.Section7.infra_72s_mixed_move
 public import AEC.Section7.infra_72s_mixed_marg
