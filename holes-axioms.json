@@ -3767,7 +3767,6 @@
   ],
   "infra_79s_lift": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3778,7 +3777,6 @@
   ],
   "infra_79s_lift_continuity": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3867,7 +3865,6 @@
   ],
   "infra_79s_tied_trans": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6758,7 +6755,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:45:03Z",
+ "generated": "2026-12-08T20:46:14Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

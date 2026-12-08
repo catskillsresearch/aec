@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:45:03Z\
-**`sorry` tokens in `AEC/`:** 56 · 44 open · 54 blocked · 0 idk · 1461 done + 130 provisional · 1689 nodes.
+**Updated:** 2026-12-08T20:46:14Z\
+**`sorry` tokens in `AEC/`:** 55 · 43 open · 52 blocked · 0 idk · 1464 done + 130 provisional · 1689 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_wu_succ` | open | done |
+| `infra_79s_lift` | blocked | done |
+| `infra_79s_lift_continuity` | blocked | done |
+| `infra_79s_tied_trans` | open | done |
 
 ## Open now
 
@@ -55,7 +57,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix | `AEC/Section7/infra_78s_st_union.lean` |  |
 | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness | `AEC/Section7/infra_78s_tied_base_mono.lean` |  |
 | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing | `AEC/Section7/infra_78s_tied_reindex.lean` |  |
-| `infra_79s_tied_trans` | infra | Theorem 7.9 (scheme): transitivity of mixed tied freeness along X → A → B | `AEC/Section7/infra_79s_tied_trans.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -847,11 +848,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark |  |
 | done | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level |  |
 | done | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X |  |
-| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity` |
+| done | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ |  |
 | done | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
-| blocked | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `infra_79s_tied_trans` |
+| done | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |
 | done | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) |  |
-| blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme`, `infra_79s_lift` |
+| blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme` |
 | done | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W |  |
 | blocked | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B | `infra_73s_uniform_fragment` |
 | done | `infra_79s_m76_free_lift` | infra | Lemma 7.6 mixed: lift q_A' freely to B |  |
@@ -866,7 +867,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_rp_family` | infra | Thm 7.9 (scheme): ν approximate retractions (Cor 6.16) |  |
 | done | `infra_79s_seq_shrink` | infra | Lemma 7.6 mixed (scheme): an approximation sequence cut to length (τ+ℵ₀)⁺ |  |
 | done | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type |  |
-| open | `infra_79s_tied_trans` | infra | Theorem 7.9 (scheme): transitivity of mixed tied freeness along X → A → B |  |
+| done | `infra_79s_tied_trans` | infra | Theorem 7.9 (scheme): transitivity of mixed tied freeness along X → A → B |  |
 | done | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B |  |
 | done | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
