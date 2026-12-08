@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:39:29Z\
-**`sorry` tokens in `AEC/`:** 70 · 62 open · 37 blocked · 0 idk · 1332 done + 136 provisional · 1567 nodes.
+**Updated:** 2026-12-08T14:40:47Z\
+**`sorry` tokens in `AEC/`:** 69 · 61 open · 37 blocked · 0 idk · 1333 done + 136 provisional · 1567 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_79s_lift_base` | open | done |
 
 ## Open now
 
@@ -59,7 +61,6 @@ _None._
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
 | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark | `AEC/Section7/infra_79s_id_seq.lean` |  |
 | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level | `AEC/Section7/infra_79s_id_testing.lean` |  |
-| `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ | `AEC/Section7/infra_79s_lift_base.lean` |  |
 | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
 | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) | `AEC/Section7/infra_79s_lift_free.lean` |  |
 | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `AEC/Section7/infra_79s_m76_approx.lean` |  |
@@ -789,8 +790,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark |  |
 | open | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level |  |
 | blocked | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `infra_79s_galois_trans`, `infra_79s_id_seq`, `infra_79s_id_testing` |
-| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_base`, `infra_79s_lift_continuity`, `infra_79s_lift_free`, `infra_79s_tied_congr` |
-| open | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
+| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity`, `infra_79s_lift_free`, `infra_79s_tied_congr` |
+| done | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
 | open | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |
 | open | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) |  |
 | blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme`, `infra_79s_lift`, `infra_79s_transport` |

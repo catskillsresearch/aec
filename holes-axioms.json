@@ -3161,7 +3161,6 @@
   ],
   "infra_79s_lift_base": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6137,7 +6136,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:37:11Z",
+ "generated": "2026-12-08T14:40:47Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
