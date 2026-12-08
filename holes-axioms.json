@@ -3793,7 +3793,6 @@
   ],
   "infra_82_mark_positional_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3809,7 +3808,6 @@
   ],
   "infra_82_mark_reflect_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6590,7 +6588,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:28:19Z",
+ "generated": "2026-12-08T18:30:47Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
