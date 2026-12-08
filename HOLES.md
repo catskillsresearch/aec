@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:41:07Z\
-**`sorry` tokens in `AEC/`:** 69 · 52 open · 58 blocked · 0 idk · 1387 done + 125 provisional · 1622 nodes.
+**Updated:** 2026-12-08T16:41:48Z\
+**`sorry` tokens in `AEC/`:** 68 · 52 open · 56 blocked · 0 idk · 1389 done + 125 provisional · 1622 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_ch_support` | open | done |
+| `infra_11_12_bd_limit` | blocked | open |
+| `infra_11_5_union` | blocked | done |
+| `infra_11_5_union_system` | open | done |
 
 ## Open now
 
@@ -32,13 +34,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_10_li_root` | infra | infra_11_10_li_root | `AEC/Section11/infra_11_10_li_root.lean` |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
+| `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) | `AEC/Section11/infra_11_12_bd_limit.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
-| `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces | `AEC/Section11/infra_11_5_union_system.lean` |  |
 | `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
 | `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` |  |
@@ -190,7 +192,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
-| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union` |
+| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue` |
 | provisional | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `infra_12_3_assemble` |
 | provisional | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `infra_12_5_assemble` |
 | provisional | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `infra_12_6_assemble` |
@@ -1796,7 +1798,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
 | done | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
-| blocked | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) | `infra_11_5_union` |
+| open | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) |  |
 | done | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting |  |
 | done | `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step |  |
 | blocked | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `infra_11_12_bd_limit` |
@@ -1848,9 +1850,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible |  |
 | done | `infra_11_5_restrict_systems` | infra | Lemma 11.5: restriction of systems and arrows |  |
 | done | `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow |  |
-| blocked | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `infra_11_5_union_system` |
+| done | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound |  |
 | done | `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain |  |
-| open | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
+| done | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
 | done | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound |  |
 | open | `infra_11_6_arrows` | infra | infra_11_6_arrows |  |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_arrows`, `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich`, `infra_11_6_template` |
@@ -1880,7 +1882,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |
-| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_union` |
+| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue` |
 | provisional | `proposition_11_6` | goal | Prop 11.6 | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | goal | Prop 11.7 | `infra_11_7_assemble` |
 | provisional | `theorem_11_9` | goal | Thm 11.9 | `infra_11_9_assemble` |

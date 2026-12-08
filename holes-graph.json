@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:41:07Z",
+ "updated": "2026-12-08T16:41:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 1387,
+ "sorryCount": 68,
+ "doneCount": 1389,
  "counts": {
   "open": 52,
-  "blocked": 58,
+  "blocked": 56,
   "provisional": 125,
-  "done": 1387,
+  "done": 1389,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 52,
-  "blocked": 50,
+  "blocked": 48,
   "provisional": 92,
-  "done": 1230,
+  "done": 1232,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_ch_support",
+   "id": "infra_11_12_bd_limit",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_5_union",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_5_union_system",
    "from": "open",
    "to": "done"
   }
@@ -11277,7 +11287,7 @@
    "label": "Claim 11.12 bounded: limit step (unions of stages)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_bd_limit.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4536 'and take unions at limit stages'; Lemma 11.5, 4362 'Same-level chains of total size the level have unions in G_L, with the common-upperbound clause'; 4368 'extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages'",
    "path": "main",
@@ -11288,9 +11298,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_5_union"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_5_union"
@@ -13023,7 +13031,7 @@
    "label": "Lemma 11.5: chain unions and common upper bound",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_union.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4362 \"Same-level chains of total size the level have unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level\"; 4368-4370.",
    "path": "main",
@@ -13034,9 +13042,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_5_union_system"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_5_union_pieces",
@@ -13046,7 +13052,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13086,7 +13091,7 @@
    "label": "Lemma 11.5: the componentwise union with union pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_union_system.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4376 'The resulting union pieces are independent and span every vertex of the componentwise union. Each contains µ elements from the first stage and has size at most µ, so all pieces still have size µ.'",
    "path": "main",
@@ -13099,11 +13104,13 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "lemma_11_4",
+    "lemma_2_1"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47767,8 +47774,7 @@
    "blockers": [
     "infra_11_5_coherence",
     "infra_11_5_comp",
-    "infra_11_5_glue",
-    "infra_11_5_union"
+    "infra_11_5_glue"
    ],
    "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
    "axioms": [
@@ -61843,6 +61849,16 @@
   {
    "from": "lemma_2_1",
    "to": "infra_11_5_union_upper",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_2_1",
+   "to": "infra_11_5_union_system",
+   "kind": "hard"
+  },
+  {
+   "from": "lemma_11_4",
+   "to": "infra_11_5_union_system",
    "kind": "hard"
   },
   {
