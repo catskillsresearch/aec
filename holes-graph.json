@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:59:54Z",
+ "updated": "2026-12-08T17:03:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
- "doneCount": 1395,
+ "sorryCount": 66,
+ "doneCount": 1396,
  "counts": {
   "open": 51,
-  "blocked": 59,
+  "blocked": 58,
   "provisional": 125,
-  "done": 1395,
+  "done": 1396,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 51,
-  "blocked": 51,
+  "blocked": 50,
   "provisional": 92,
-  "done": 1238,
+  "done": 1239,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_ch_union",
+   "id": "infra_11_5_glue_pointed",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_5_glue_system",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -11456,7 +11461,7 @@
    "file": "AEC/Section11/infra_11_12_ch_union.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_12_cu_indep, infra_11_12_cu_reflect, infra_11_12_cu_span. aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
+   "detail": "aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12952,8 +12957,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_5_glue_pointed",
-    "infra_11_5_glue_system"
+    "infra_11_5_glue_pointed"
    ],
    "declKind": "theorem",
    "deps": [
@@ -12974,7 +12978,7 @@
    "label": "Lemma 11.5: last axis, glued system pointed",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_glue_pointed.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4372: the glued system carries the copies of M0 of its layers X and Y.",
    "path": "main",
@@ -12985,9 +12989,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_5_glue_system"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_5_glue_system"
@@ -13006,7 +13008,7 @@
    "label": "Lemma 11.5: last axis, glued system",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_glue_system.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4372: give the old pieces labels s and their complements labels s ∪ {k}, and use X and Y as the two layers. The span identities give a system of shape L'.",
    "path": "main",
@@ -13023,7 +13025,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
