@@ -357,67 +357,42 @@ private theorem retMoveRows {S : SystemShape.{u}} {W : WorkingScheme K S}
     | inr b => rfl
   · funext j; cases j <;> rfl
 
-/-- **General-scheme port (`fid_67_general_package`).** **Lemma 6.17** (Descent through approximate retractions). Let `A ≤ U` be objects at an
-eligible level `μ` and `A' ≤ U'` objects at an eligible level `ν ≤ μ`, with compatible arrows
-`A' ≤ A` and `U' ≤ U`. Suppose there are arrows `(rᵢ : U → A : i < ν)` such that every `a ∈ A`
-is fixed for all but finitely many `i`, and `rᵢ[U'] ⊆ A'` for all `i`. Then for every tuple `d`
-in `U'` of length less than `ν`, its actual type over `A` is the free lift of `tp(d/A'; U')`.
-
-"Free lift" is tied freeness across levels (`IsTiedFreeMixed toA (tp(d/A'; U')) (tp(d/A; U))`):
-on every long approximation sequence of `tp(d/A'; U')` and every bounded query of `A` with a
-mixed sequence-move into `A'`, the actual type over `A` answers with the type over `A'`
-(the untied `IsFreeLift` is vacuous, `AEC/Audit/FreeFromVacuous.lean`; the old wrapper is
-`lemma_6_17_untied`). For each bounded query choose more retractions than its exception
-bound, and use saturation to move the query over both the sequence and the retraction images. -/
-theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      T ⊆ T5 ∧
-      ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
-        (A : W.Object μ (Tail.mem hT hμ)) (U : W.Object μ (Tail.mem hT hμ))
-        (A' : W.Object ν (Tail.mem hT hν)) (U' : W.Object ν (Tail.mem hT hν))
-        (toA : SystemArrow K S
-          (W.asSystem _ A') (W.asSystem _ A))
-        (toU : SystemArrow K S
-          (W.asSystem _ U') (W.asSystem _ U))
-        (incl : SystemArrow K S
-          (W.asSystem _ A) (W.asSystem _ U))
-        (incl' : SystemArrow K S
-          (W.asSystem _ A') (W.asSystem _ U')),
-        ν ≤ μ →
-        (htoA : W.permitted (X := A') (Y := A) toA) →
-        (htoU : W.permitted (X := U') (Y := U) toU) →
-        (hincl : W.permitted (X := A) (Y := U) incl) →
-        (hincl' : W.permitted (X := A') (Y := U') incl') →
-        (∀ v, (incl.onVertex v).comp (toA.onVertex v) =
-          (toU.onVertex v).comp (incl'.onVertex v)) →
-        ∀ {ι : Type u}
-          (r : ι → SystemArrow K S
-            (W.asSystem _ U) (W.asSystem _ A)),
-          #ι = ν →
-          (∀ i, W.permitted (X := U) (Y := A) (r i)) →
-          (∀ a : Occurrence K S (W.asSystem _ A),
-            Finite {i : ι // (r i).onVertex a.1 (incl.onVertex a.1 a.2) ≠ a.2}) →
-          (∀ v i (x : ((W.asSystem _ U').obj v).carrier),
-            ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x)) →
-          ∀ {dIdx : Type u}
-            (d : dIdx → Occurrence K S (W.asSystem _ U')),
-            #dIdx < ν →
-            General.IsTiedFreeMixed toA (asTuple incl' hincl' d)
-              (asTuple incl hincl
-                (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
-              (Equiv.refl dIdx) := by
+/-- **Lemma 6.17 at one pair of levels.** The body of `general_lemma_6_17` for a fixed level
+closure `C` and a lower level `ν` in `testingClosed C Order.succ` (the class of
+`General.general_tail_closed_under`), so that callers can use it on an eligible subclass. -/
+theorem general_lemma_6_17_at {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (C : General.LevelClosure W T5) {μ ν : Cardinal.{u}} {hμe : μ ∈ W.eligible}
+    {hνe : ν ∈ W.eligible} (hνC : ν ∈ testingClosed C Order.succ)
+    (A : W.Object μ hμe) (U : W.Object μ hμe) (A' : W.Object ν hνe) (U' : W.Object ν hνe)
+    (toA : SystemArrow K S (W.asSystem _ A') (W.asSystem _ A))
+    (toU : SystemArrow K S (W.asSystem _ U') (W.asSystem _ U))
+    (incl : SystemArrow K S (W.asSystem _ A) (W.asSystem _ U))
+    (incl' : SystemArrow K S (W.asSystem _ A') (W.asSystem _ U'))
+    (hνμ : ν ≤ μ)
+    (htoA : W.permitted (X := A') (Y := A) toA)
+    (htoU : W.permitted (X := U') (Y := U) toU)
+    (hincl : W.permitted (X := A) (Y := U) incl)
+    (hincl' : W.permitted (X := A') (Y := U') incl')
+    (hsq : ∀ v, (incl.onVertex v).comp (toA.onVertex v) =
+      (toU.onVertex v).comp (incl'.onVertex v))
+    {ι : Type u} (r : ι → SystemArrow K S (W.asSystem _ U) (W.asSystem _ A))
+    (hι : #ι = ν) (hr : ∀ i, W.permitted (X := U) (Y := A) (r i))
+    (halmost : ∀ a : Occurrence K S (W.asSystem _ A),
+      Finite {i : ι // (r i).onVertex a.1 (incl.onVertex a.1 a.2) ≠ a.2})
+    (himg : ∀ v i (x : ((W.asSystem _ U').obj v).carrier),
+      ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x))
+    {dIdx : Type u} (d : dIdx → Occurrence K S (W.asSystem _ U')) (hd : #dIdx < ν) :
+    General.IsTiedFreeMixed toA (asTuple incl' hincl' d)
+      (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
+      (Equiv.refl dIdx) := by
   classical
-  obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
-  obtain ⟨T, hT, hTC, hclosed⟩ := General.general_tail_closed_under hT5 C Order.succ
-  refine ⟨T, hT, fun _ h => (hTC h).1, ?_⟩
-  intro μ hμ ν hν A U A' U' toA toU incl incl' hνμ htoA htoU hincl hincl' hsq
-    ι r hι hr halmost himg dIdx d hd seq β Z Z0 hlong hβτ hβν hmove
-  have hν0 := (hclosed ν hν).1
+  intro seq β Z Z0 hlong hβτ hβν hmove
+  have hν0 := hνC.2.1
   let χ := #β + ℵ₀
   have hχ0 : ℵ₀ ≤ χ := le_add_self
   have hχν : χ < ν := add_lt_of_lt hν0.le hβν hν0
-  have hκν := (hclosed ν hν).2 χ hχ0 hχν
+  have hκν := hνC.2.2 χ hχ0 hχν
   obtain ⟨κ, hκ, e, -⟩ := infra_617_pick_subindex hι hκν.le
   -- Pull the images of the short tuple back into A'; no restriction arrow on all of U' is needed.
   let I (k : κ) (j : dIdx) : Occurrence K S (W.asSystem _ A') :=
@@ -432,7 +407,7 @@ theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     apply add_lt_of_lt hν0.le seq.concat_bounded
     rw [mk_prod, lift_id, lift_id, hκ]
     exact mul_lt_of_lt hν0.le hκν hd
-  obtain ⟨Z1, hrows⟩ := retMoveRows (δ := dIdx) hW C (hTC hν) hν0 hνμ toA htoA xs Z hxs hβν
+  obtain ⟨Z1, hrows⟩ := retMoveRows (δ := dIdx) hW C hνC.1 hν0 hνμ toA htoA xs Z hxs hβν
   let p := asTuple incl' hincl' d
   -- A single approximation copy is good at both lower queries.
   let exc (Y : β → Occurrence K S (W.asSystem _ A')) : Set seq.κIndex :=
@@ -494,6 +469,65 @@ theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     funext fun j => by cases j <;> rfl
   exact W.diagram_trans _ _ _ _ _ _ lower (W.diagram_trans _ _ _ _ _ _ E
     (W.diagram_trans _ _ _ _ _ _ N (W.diagram_symm _ _ _ _ (hanch ▸ R))))
+
+/-- **General-scheme port (`fid_67_general_package`).** **Lemma 6.17** (Descent through approximate retractions). Let `A ≤ U` be objects at an
+eligible level `μ` and `A' ≤ U'` objects at an eligible level `ν ≤ μ`, with compatible arrows
+`A' ≤ A` and `U' ≤ U`. Suppose there are arrows `(rᵢ : U → A : i < ν)` such that every `a ∈ A`
+is fixed for all but finitely many `i`, and `rᵢ[U'] ⊆ A'` for all `i`. Then for every tuple `d`
+in `U'` of length less than `ν`, its actual type over `A` is the free lift of `tp(d/A'; U')`.
+
+"Free lift" is tied freeness across levels (`IsTiedFreeMixed toA (tp(d/A'; U')) (tp(d/A; U))`):
+on every long approximation sequence of `tp(d/A'; U')` and every bounded query of `A` with a
+mixed sequence-move into `A'`, the actual type over `A` answers with the type over `A'`
+(the untied `IsFreeLift` is vacuous, `AEC/Audit/FreeFromVacuous.lean`; the old wrapper is
+`lemma_6_17_untied`). For each bounded query choose more retractions than its exception
+bound, and use saturation to move the query over both the sequence and the retraction images. -/
+theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, ∃ hT : Tail W.eligible T,
+      T ⊆ T5 ∧
+      ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
+        (A : W.Object μ (Tail.mem hT hμ)) (U : W.Object μ (Tail.mem hT hμ))
+        (A' : W.Object ν (Tail.mem hT hν)) (U' : W.Object ν (Tail.mem hT hν))
+        (toA : SystemArrow K S
+          (W.asSystem _ A') (W.asSystem _ A))
+        (toU : SystemArrow K S
+          (W.asSystem _ U') (W.asSystem _ U))
+        (incl : SystemArrow K S
+          (W.asSystem _ A) (W.asSystem _ U))
+        (incl' : SystemArrow K S
+          (W.asSystem _ A') (W.asSystem _ U')),
+        ν ≤ μ →
+        (htoA : W.permitted (X := A') (Y := A) toA) →
+        (htoU : W.permitted (X := U') (Y := U) toU) →
+        (hincl : W.permitted (X := A) (Y := U) incl) →
+        (hincl' : W.permitted (X := A') (Y := U') incl') →
+        (∀ v, (incl.onVertex v).comp (toA.onVertex v) =
+          (toU.onVertex v).comp (incl'.onVertex v)) →
+        ∀ {ι : Type u}
+          (r : ι → SystemArrow K S
+            (W.asSystem _ U) (W.asSystem _ A)),
+          #ι = ν →
+          (∀ i, W.permitted (X := U) (Y := A) (r i)) →
+          (∀ a : Occurrence K S (W.asSystem _ A),
+            Finite {i : ι // (r i).onVertex a.1 (incl.onVertex a.1 a.2) ≠ a.2}) →
+          (∀ v i (x : ((W.asSystem _ U').obj v).carrier),
+            ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x)) →
+          ∀ {dIdx : Type u}
+            (d : dIdx → Occurrence K S (W.asSystem _ U')),
+            #dIdx < ν →
+            General.IsTiedFreeMixed toA (asTuple incl' hincl' d)
+              (asTuple incl hincl
+                (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
+              (Equiv.refl dIdx) := by
+  classical
+  obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
+  obtain ⟨T, hT, hTC, hclosed⟩ := General.general_tail_closed_under hT5 C Order.succ
+  refine ⟨T, hT, fun _ h => (hTC h).1, ?_⟩
+  intro μ hμ ν hν A U A' U' toA toU incl incl' hνμ htoA htoU hincl hincl' hsq
+    ι r hι hr halmost himg dIdx d hd
+  exact general_lemma_6_17_at hW C ⟨hTC hν, hclosed ν hν⟩ A U A' U' toA toU incl incl' hνμ
+    htoA htoU hincl hincl' hsq r hι hr halmost himg d hd
 
 /-- **General-scheme port (`fid_67_general_package`).** **Lemma 7.2.** A projection of a relatively isolated type is relatively isolated, and if
 `q = tp(u,c/A)` is isolated relative to `u` and `q_B` is an extension of `q` over `B` with free

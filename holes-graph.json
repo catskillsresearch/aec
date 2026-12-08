@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:14:13Z",
+ "updated": "2026-12-08T12:14:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 70,
  "doneCount": 1260,
@@ -42,48 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_14_2_partitions",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_14_2_plus",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_79s_descent",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_79s_mixed_76",
-   "from": "done",
-   "to": "open"
-  },
-  {
-   "id": "infra_pm_augment",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_pm_closure",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_pm_indep_map",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_pm_cube_assemble",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -24964,7 +24923,7 @@
    "file": "AEC/Section7/infra_79s_descent.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_mixed_76. aec.tex 3022: Lemma 6.17 gives tp(b,d/A) = tp(b,d/A')^fr_A; downward transfer (mixed Lemma 7.6) gives isolation over A'. Thus U' is all-dominated over A' + b. Proved from general_lemma_6_17_at (Lemma 6.17 on testingClosed C succ) and infra_79s_mixed_76 (downward transfer).",
+   "detail": "aec.tex 3022: Lemma 6.17 gives tp(b,d/A) = tp(b,d/A')^fr_A; downward transfer (mixed Lemma 7.6) gives isolation over A'. Thus U' is all-dominated over A' + b. Proved from general_lemma_6_17_at (Lemma 6.17 on testingClosed C succ) and infra_79s_mixed_76 (downward transfer).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43291,7 +43250,7 @@
    "file": "AEC/Section10/PointMatroid.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_pm_indep_insert. aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
+   "detail": "aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43323,7 +43282,7 @@
    "file": "AEC/Section10/PointMatroid.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_pm_augment, infra_pm_indep_insert. aec.tex 4026: the point geometry as a finitary Mathlib matroid; its closure is cl_M.",
+   "detail": "aec.tex 4026: the point geometry as a finitary Mathlib matroid; its closure is cl_M.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43385,7 +43344,7 @@
    "file": "AEC/Section10/PointMatroid.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_pm_skew. aec.tex 4356: For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X.",
+   "detail": "aec.tex 4356: For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43445,7 +43404,7 @@
    "file": "AEC/Section10/PointMatroid.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_pm_indep_insert. aec.tex 4012: Strong embeddings over M0 preserve and reflect both membership in P and finite independence.",
+   "detail": "aec.tex 4012: Strong embeddings over M0 preserve and reflect both membership in P and finite independence.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,

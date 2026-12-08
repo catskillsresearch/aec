@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_79s_mixed_76
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
@@ -57,7 +57,47 @@ theorem infra_79s_descent {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           IsRelativelyIsolated (uIdx := uIdx) (cIdx := J)
             (asTuple incl hincl (seqJoint bU c)) (Equiv.refl (uIdx ⊕ J))) →
         AllDominated incl' hincl' uIdx b' := by
-  sorry
+  classical
+  obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
+  obtain ⟨T6, h6, h76⟩ := infra_79s_mixed_76 W hW T5 hT5
+  have hS : EligibleSubclass T5 (testingClosed C Order.succ) := by
+    refine ⟨fun μ hμ => hμ.1.1, fun κ => ?_, testingClosed_countablySupClosed C hT5.2.2 _⟩
+    obtain ⟨μ, hκ, hcl, h0, hgμ⟩ := general_closedTail_under C.P T5 hT5.2.1 hT5.2.2 Order.succ κ
+    exact ⟨μ, hκ, hcl, h0, hgμ⟩
+  refine ⟨_, hS.inter h6, ?_⟩
+  intro ν l hνT hlT hν hl hνl A U A' U' toA toU incl incl' htoA htoU hincl hincl' hsq ιs r
+    hcard hr halmost himg uIdx b' bU hb hbU hiso cIdx c hc
+  have hν0 : ℵ₀ ≤ ν := W.eligible_infinite ν hν
+  let d : uIdx ⊕ cIdx → Occurrence K S (W.asSystem hν U') := seqJoint b' c
+  have hd : #(uIdx ⊕ cIdx) < ν := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt hν0 hb hc
+  -- Lemma 6.17: the actual type of `d` over `A` is the tied free lift of its type over `A'`.
+  have hT := general_lemma_6_17_at hW C hνT.1 A U A' U' toA toU incl incl' hνl htoA htoU
+    hincl hincl' hsq r hcard hr halmost himg d hd
+  have hGal : SameGaloisType (asTuple incl' hincl' d)
+      ((asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)).restrict
+        toA htoA) (Equiv.refl _) (Equiv.refl _) := by
+    refine ⟨l, hl, U, toU, SystemArrow.refl _, htoU,
+      W.structural_iso U U _ (W.isStructIso_refl U), ?_, ?_⟩
+    · intro v
+      simp only [SystemArrow.refl, TupleOver.restrict, SystemArrow.comp]
+      exact (hsq v).symm
+    · intro i
+      rfl
+  let c' : cIdx → Occurrence K S (W.asSystem hl U) :=
+    fun j => ⟨(c j).1, toU.onVertex (c j).1 (c j).2⟩
+  have hfun : (fun j => (⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩ :
+      Occurrence K S (W.asSystem hl U))) = seqJoint bU c' := by
+    funext j
+    rcases j with k | j
+    · exact (hbU k).symm
+    · rfl
+  have hI := hiso c' hc
+  rw [← hfun] at hI
+  -- Downward transfer (mixed Lemma 7.6).
+  exact h76 ν l hνT.2 hlT.2 hν hl hνl toA htoA (asTuple incl' hincl' d)
+    (asTuple incl hincl _) (Equiv.refl _) (Equiv.refl _) rfl rfl hd hGal hT hI
 
 end
 end AEC
