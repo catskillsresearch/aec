@@ -2241,3 +2241,20 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
   `lemma_14_2`. Section 14 fixes γ "from Theorem 13.5 ... In particular γ > λ₀", and
   `theorem_14_3` already has `aleph0 ≤ γ`. Without it the top cardinality fails for finite ranks.
   `lemma_14_2` has no users.
+
+### `infra_10_7_st_testing`: level-µ case proved; what remains (Dec 8)
+
+- `infra_10_7_st_testing_level` (proved): if both hosts have the base's size µ, agreement of the
+  joint diagrams below λ₀ with every test of size g(ℵ₀)+LS(K) gives an amalgam over B identifying
+  the lists. Diagram equality is lifted to every test size below µ by `StableDiagram.same_relevel`
+  (Prop 4.2), then Theorem 4.11(2) `ClosedLevel.exists_tuple_amalgam`. So the "below λ₀" reading
+  of the comparisons loses nothing.
+- Remaining gap in `st_testing` (and `pB_testing`): the hosts `N`, `N₀` have arbitrary size and the
+  conclusion asks for strong maps of the whole hosts into one model. The paper has no amalgamation
+  above closed levels (aec.tex 457). Cutting to µ-sections gives an amalgam of the sections only.
+  The consumer `infra_10_7_free_later_long` needs a strong extension of the given host `N`
+  (witness model for `xs_i` over `B ∪ xs_{<i}`). Next step: either restate `same_type`/`st_testing`
+  for µ-sized hosts and re-derive `free_later_long` from a µ-section of `N` (the witness model is
+  then strong in an extension of the section; check whether `free_later`/`from_long` only need the
+  witness inside an extension of some strong submodel of `N` containing `B` and `xs`), or find the
+  paper's route (Cor 6.7 "Types of tuples ... obtained in a larger object are actual ν-types").

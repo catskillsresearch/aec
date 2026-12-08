@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section10.infra_10_7_st_defs
+public import AEC.Section10.infra_10_7_st_testing_level
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry), converse

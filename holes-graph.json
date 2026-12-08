@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T12:00:22Z",
+ "updated": "2026-12-08T12:02:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
- "doneCount": 1261,
+ "doneCount": 1262,
  "counts": {
   "open": 56,
   "blocked": 5,
   "provisional": 151,
-  "done": 1261,
+  "done": 1262,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 56,
   "blocked": 5,
   "provisional": 114,
-  "done": 1109,
+  "done": 1110,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_2_partitions",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_plus",
+   "id": "infra_10_7_st_testing_level",
    "from": "open",
    "to": "done"
   }
@@ -7819,7 +7814,9 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
+   "deps": [
+    "infra_10_7_st_testing_level"
+   ],
    "blockers": [],
    "difficulty": {
     "features": {
@@ -7833,6 +7830,33 @@
     "tier": "T4",
     "tierName": "hard theorem"
    }
+  },
+  {
+   "id": "infra_10_7_st_testing_level",
+   "label": "10.7 converse: bounded testing at level μ (Thm 4.11(2))",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_testing_level.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 4090 'Bounded testing makes their full types equal', for hosts of the base's size μ: same_relevel (Prop 4.2) + ClosedLevel.exists_tuple_amalgam.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 2,
+   "paperGoal": false,
+   "paper": "10.7 converse: bounded testing at level μ (Thm 4.11(2))",
+   "sectionTitle": "Section 10",
+   "verified": true,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_10_7_st_uniq",
@@ -56077,6 +56101,11 @@
   {
    "from": "infra_10_6_pB_restrict",
    "to": "infra_10_6_pB",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_testing_level",
+   "to": "infra_10_7_st_testing",
    "kind": "hard"
   },
   {
