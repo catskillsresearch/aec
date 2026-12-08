@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:25:04Z",
+ "updated": "2026-12-08T16:25:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 77,
- "doneCount": 1375,
+ "sorryCount": 76,
+ "doneCount": 1376,
  "counts": {
-  "open": 56,
+  "open": 55,
   "blocked": 58,
   "provisional": 126,
-  "done": 1375,
+  "done": 1376,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
+  "open": 55,
   "blocked": 50,
   "provisional": 92,
-  "done": 1219,
+  "done": 1220,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_bd_recursion",
+   "id": "infra_11_6_strips",
    "from": "open",
    "to": "done"
   }
@@ -13058,7 +13058,6 @@
     "infra_11_6_presents",
     "infra_11_6_rank",
     "infra_11_6_rich",
-    "infra_11_6_strips",
     "infra_11_6_template"
    ],
    "axioms": [
@@ -13182,7 +13181,7 @@
    "label": "infra_11_6_strips",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_strips.lean",
-   "status": "open",
+   "status": "done",
    "detail": "Prop 11.6(4): a tile at mu with mu pairwise disjoint convex substrips of size mu (aec.tex 4400, 4422: lexicographic sum).",
    "path": "main",
    "kind": "infra",
@@ -13199,7 +13198,6 @@
    "column": 9,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]

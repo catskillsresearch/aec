@@ -1432,7 +1432,6 @@
   ],
   "infra_11_6_strips": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6411,7 +6410,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:25:04Z",
+ "generated": "2026-12-08T16:25:53Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

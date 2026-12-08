@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:25:04Z\
-**`sorry` tokens in `AEC/`:** 77 · 56 open · 58 blocked · 0 idk · 1375 done + 126 provisional · 1615 nodes.
+**Updated:** 2026-12-08T16:25:53Z\
+**`sorry` tokens in `AEC/`:** 76 · 55 open · 58 blocked · 0 idk · 1376 done + 126 provisional · 1615 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_bd_recursion` | open | done |
+| `infra_11_6_strips` | open | done |
 
 ## Open now
 
@@ -44,7 +44,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
 | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces | `AEC/Section11/infra_11_5_union_system.lean` |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
-| `infra_11_6_strips` | infra | infra_11_6_strips | `AEC/Section11/infra_11_6_strips.lean` |  |
 | `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
@@ -1850,11 +1849,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
 | blocked | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound | `lemma_11_4` |
 | blocked | `infra_11_6_arrows` | infra | infra_11_6_arrows | `lemma_11_4` |
-| provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_arrows`, `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich`, `infra_11_6_strips`, `infra_11_6_template` |
+| provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_arrows`, `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich`, `infra_11_6_template` |
 | open | `infra_11_6_presents` | infra | infra_11_6_presents |  |
 | blocked | `infra_11_6_rank` | infra | infra_11_6_rank | `corollary_10_10` |
 | blocked | `infra_11_6_rich` | infra | infra_11_6_rich | `infra_11_6_arrows`, `lemma_11_4` |
-| open | `infra_11_6_strips` | infra | infra_11_6_strips |  |
+| done | `infra_11_6_strips` | infra | infra_11_6_strips |  |
 | open | `infra_11_6_template` | infra | infra_11_6_template |  |
 | provisional | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `infra_11_7_remaining`, `proposition_11_6` |
 | done | `infra_11_7_closure` | infra | proposition_11_7: closure / packaging into the stated conclusion |  |
