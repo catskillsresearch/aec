@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:11:12Z\
-**`sorry` tokens in `AEC/`:** 79 · 66 open · 39 blocked · 0 idk · 1320 done + 137 provisional · 1562 nodes.
+**Updated:** 2026-12-08T14:13:09Z\
+**`sorry` tokens in `AEC/`:** 78 · 65 open · 39 blocked · 0 idk · 1321 done + 137 provisional · 1562 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_11_fresh_one` | blocked | done |
-| `infra_11_11_type_bridge` | open | done |
+| `infra_10_2_seed_at` | open | done |
 
 ## Open now
 
@@ -30,7 +29,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_2_chain` | infra | 10.2 continuous chain of fans | `AEC/Section10/infra_10_2_chain.lean` |  |
 | `infra_10_2_count` | infra | 10.2 type bound contradiction | `AEC/Section10/infra_10_2_count.lean` |  |
 | `infra_10_2_nonalg` | infra | 10.2 a nonalgebraic type exists | `AEC/Section10/infra_10_2_nonalg.lean` |  |
-| `infra_10_2_seed_at` | infra | 10.2 mixed free extension at a closed level λ₀ | `AEC/Section10/infra_10_2_seed_at.lean` |  |
 | `infra_10_2_testing_at` | infra | 10.2 bounded testing at a closed level λ₀ | `AEC/Section10/infra_10_2_testing_at.lean` |  |
 | `infra_10_2_union` | infra | 10.2 unions along branches | `AEC/Section10/infra_10_2_union.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
@@ -1607,7 +1605,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_2_coherence` | infra | proposition_10_2: coherence / arrows / diagrams |  |
 | open | `infra_10_2_count` | infra | 10.2 type bound contradiction |  |
 | done | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ |  |
-| blocked | `infra_10_2_free_ext` | infra | 10.2 nonalgebraic free extension | `infra_10_2_seed_at`, `infra_10_2_testing_at` |
+| blocked | `infra_10_2_free_ext` | infra | 10.2 nonalgebraic free extension | `infra_10_2_testing_at` |
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
 | blocked | `infra_10_2_level` | infra | 10.2 splitting level | `infra_10_2_chain`, `infra_10_2_free_ext` |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
@@ -1615,7 +1613,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_10_2_nonalg` | infra | 10.2 a nonalgebraic type exists |  |
 | done | `infra_10_2_product` | infra | 10.2 products of copies of p₀ |  |
 | provisional | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_type` |
-| open | `infra_10_2_seed_at` | infra | 10.2 mixed free extension at a closed level λ₀ |  |
+| done | `infra_10_2_seed_at` | infra | 10.2 mixed free extension at a closed level λ₀ |  |
 | done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
 | open | `infra_10_2_testing_at` | infra | 10.2 bounded testing at a closed level λ₀ |  |
 | blocked | `infra_10_2_transport` | infra | 10.2 minimal type over M₀ | `infra_10_2_free_ext` |

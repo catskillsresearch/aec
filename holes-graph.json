@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:11:12Z",
+ "updated": "2026-12-08T14:13:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 79,
- "doneCount": 1320,
+ "sorryCount": 78,
+ "doneCount": 1321,
  "counts": {
-  "open": 66,
+  "open": 65,
   "blocked": 39,
   "provisional": 137,
-  "done": 1320,
+  "done": 1321,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 65,
+  "open": 64,
   "blocked": 34,
   "provisional": 101,
-  "done": 1167,
+  "done": 1168,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_fresh_one",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_11_type_bridge",
+   "id": "infra_10_2_seed_at",
    "from": "open",
    "to": "done"
   }
@@ -5298,7 +5293,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_10_2_seed_at",
     "infra_10_2_testing_at"
    ],
    "declKind": "theorem",
@@ -5574,7 +5568,7 @@
    "label": "10.2 mixed free extension at a closed level λ₀",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_seed_at.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "infra_10_6_pB_seed_lift for any sufficiently closed level λ₀ (aec.tex 4002, Theorem 6.10).",
    "path": "main",
@@ -5582,15 +5576,16 @@
    "paperGoal": false,
    "paper": "10.2 mixed free extension at a closed level λ₀",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_6_pB_seed_lift"
+   ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -59622,6 +59617,11 @@
   {
    "from": "infra_10_2_transport",
    "to": "infra_10_2_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_seed_lift",
+   "to": "infra_10_2_seed_at",
    "kind": "hard"
   },
   {
