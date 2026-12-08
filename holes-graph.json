@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T19:12:30Z",
+ "updated": "2026-12-08T19:16:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 61,
- "doneCount": 1443,
+ "sorryCount": 60,
+ "doneCount": 1444,
  "counts": {
-  "open": 49,
+  "open": 48,
   "blocked": 48,
   "provisional": 123,
-  "done": 1443,
+  "done": 1444,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 49,
+  "open": 48,
   "blocked": 42,
   "provisional": 89,
-  "done": 1284,
+  "done": 1285,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_612s_assoc",
+   "id": "infra_612s_perm",
    "from": "open",
    "to": "done"
   }
@@ -3662,7 +3662,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_612s_perm",
     "infra_612s_proj"
    ],
    "declKind": "theorem",
@@ -19811,7 +19810,7 @@
    "label": "Prop 6.12 (scheme): permutation invariance of finite products",
    "section": 6,
    "file": "AEC/Section6/infra_612s_perm.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2733 'Finite products associate, are permutation invariant'. Port of infra_612_tied_finite_perm_level.",
    "path": "main",
@@ -19819,16 +19818,21 @@
    "paperGoal": false,
    "paper": "Prop 6.12 (scheme): permutation invariance of finite products",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_610s_exist",
+    "infra_612s_base_change",
+    "infra_612s_indep",
+    "infra_612s_symm",
+    "infra_69s_exists_seq"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -63530,6 +63534,31 @@
   {
    "from": "infra_612s_base_change",
    "to": "infra_612s_assoc",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_612s_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_exist",
+   "to": "infra_612s_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_indep",
+   "to": "infra_612s_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_symm",
+   "to": "infra_612s_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_base_change",
+   "to": "infra_612s_perm",
    "kind": "hard"
   },
   {

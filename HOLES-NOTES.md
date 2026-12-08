@@ -3695,3 +3695,11 @@ changes. Lemma 8.2 itself is unchanged.
   (`infra_612s_product_entry`); the sequences are longer than a, so a common good triple exists
   (`infra_612s_exists_outside_union`); Theorem 6.6 closes. Intermediate products at the level of A
   (interpretation already recorded for `IsFiniteProductTiedLevel`).
+- `infra_612s_perm` proved (Dec 8) — port of `infra_612_tied_finite_perm_level` / `infra_612_finiteLevel_copy`,
+  not a repair. 2733 "Finite products associate, are permutation invariant, and commute with coordinate
+  projections." n-dimensional array: increasing Lemma 6.9 sequences for the factors (`infra_612s_increasing_seqs`;
+  lengths separated by a finite supremum of chosen lengths below µ instead of successor cardinals, a proof
+  detail only), generic entries of a finite product (`infra_612s_finite_generic`, one factor at a time with
+  `infra_612s_product_entry`), an index tuple good for both orders (`infra_612s_comb`), Theorem 6.6 closes.
+  The common bound σ is the maximum of the finitely many arities and ℵ₀ (all `< µ`, 2733 "bounded at the
+  smallest level"). Level-µ copies of finite products are finite products (`infra_612s_finiteLevel_copy`).
