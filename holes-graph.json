@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:47:41Z",
+ "updated": "2026-12-08T21:48:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
- "doneCount": 1484,
+ "sorryCount": 52,
+ "doneCount": 1485,
  "counts": {
   "open": 41,
-  "blocked": 56,
+  "blocked": 55,
   "provisional": 134,
-  "done": 1484,
+  "done": 1485,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 41,
-  "blocked": 48,
+  "blocked": 47,
   "provisional": 93,
-  "done": 1334,
+  "done": 1335,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wu_cof_R",
+   "id": "infra_713s_wu_stable_R",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_713s_wu_stable_side",
    "from": "open",
    "to": "done"
   }
@@ -24213,7 +24218,7 @@
    "label": "Lemma 7.12(2) (scheme): the limit step where the common object is eventually constant (retained)",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_packed.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 3060 'Retain the old common object throughout. At limits, coherent unions give the required arrows.'",
    "path": "main",
@@ -24224,9 +24229,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wu_stable_side"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wu_limit_finish",
@@ -24246,7 +24249,7 @@
    "label": "Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_packed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3060 'Retain the old common object throughout. At limits, coherent unions give the required arrows.'",
    "path": "main",
@@ -24263,7 +24266,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

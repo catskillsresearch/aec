@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:47:41Z\
-**`sorry` tokens in `AEC/`:** 53 · 41 open · 56 blocked · 0 idk · 1484 done + 134 provisional · 1715 nodes.
+**Updated:** 2026-12-08T21:48:31Z\
+**`sorry` tokens in `AEC/`:** 52 · 41 open · 55 blocked · 0 idk · 1485 done + 134 provisional · 1715 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_wu_cof_R` | open | done |
+| `infra_713s_wu_stable_R` | blocked | open |
+| `infra_713s_wu_stable_side` | open | done |
 
 ## Open now
 
@@ -47,7 +48,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
-| `infra_713s_wu_stable_side` | infra | Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant | `AEC/Section7/infra_713s_wu_packed.lean` |  |
+| `infra_713s_wu_stable_R` | infra | Lemma 7.12(2) (scheme): the limit step where the common object is eventually constant (retained) | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_73s_br_core` | infra | Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor | `AEC/Section7/infra_73s_br_core.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
 | `infra_78s_es_galois` | infra | Prop 7.8 (scheme): a tuple over X hosted at κ with the bounded diagrams of p has the type p (the free lift extends p) | `AEC/Section7/infra_78s_es_galois.lean` |  |
@@ -641,8 +642,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713s_wu_nontriv_card` | infra | Lemma 7.12(2) (scheme): at most µ indices are nontrivial (nonempty entry or a non-onto step on either chain) |  |
 | blocked | `infra_713s_wu_recursion` | infra | Lemma 7.12(2) (scheme): the common object for chains of any length (the recursion at the last stage) | `infra_713s_wu_good` |
 | blocked | `infra_713s_wu_short` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps) | `infra_713s_wu_recursion` |
-| blocked | `infra_713s_wu_stable_R` | infra | Lemma 7.12(2) (scheme): the limit step where the common object is eventually constant (retained) | `infra_713s_wu_stable_side` |
-| open | `infra_713s_wu_stable_side` | infra | Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant |  |
+| open | `infra_713s_wu_stable_R` | infra | Lemma 7.12(2) (scheme): the limit step where the common object is eventually constant (retained) |  |
+| done | `infra_713s_wu_stable_side` | infra | Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant |  |
 | done | `infra_713s_wu_succ` | infra | Lemma 7.12(2) (scheme): successor step of the common objects (free lift over N_i, two amalgamations identifying the marks with c) |  |
 | done | `infra_713s_wu_succ_R` | infra | Lemma 7.12(2) (scheme): the successor step of the packed common-object recursion |  |
 | done | `infra_713s_wu_trivial_R` | infra | Lemma 7.12(2) (scheme): at a trivial successor (empty entry, onto steps) the common object is retained |  |

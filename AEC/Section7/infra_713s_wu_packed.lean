@@ -570,7 +570,21 @@ theorem infra_713s_wu_stable_side {A₀ : W.Object μ hμ} {L₀ : TupleList W h
     ∃ Gk, infra_713s_wuIsArr (D.stage κ) Nb Gk ∧
       ∀ i o, Gk ⟨D.stage κ, (D.step (le_of_lt (hφ i))).mapOcc o⟩ =
         (if i ≤ b then n i b else id) (G i ⟨D.stage (φ i), o⟩) := by
-  sorry
+  obtain ⟨ψ, hψ, hψ1, -⟩ := infra_713s_wu_step_inverse D (le_of_lt (hφ b)) hsk
+  refine ⟨G b ∘ infra_713s_wuPack ψ, (infra_713s_wuIsArr.of_arrow ψ hψ).comp hGb, fun i o => ?_⟩
+  show G b (infra_713s_wuPack ψ ⟨_, _⟩) = _
+  by_cases hib : i ≤ b
+  · rw [ite_eq_left hib, hnG i b hib o, ← infra_713s_wu_step_mapOcc D (hφm hib) (le_of_lt (hφ b)),
+      infra_713s_wuPack_apply, hψ1]
+  · have hbi : b ≤ i := le_of_lt (lt_of_not_ge hib)
+    rw [ite_eq_right hib]
+    obtain ⟨v, y⟩ := o
+    obtain ⟨x, rfl⟩ := hsb i hbi v y
+    have hx : (⟨v, (D.step (hφm hbi)).onVertex v x⟩ : Occurrence K S (W.asSystem hμ (D.stage (φ i))))
+        = (D.step (hφm hbi)).mapOcc ⟨v, x⟩ := rfl
+    rw [hx, infra_713s_wu_step_mapOcc, infra_713s_wuPack_apply, hψ1, ← hnG b i hbi ⟨v, x⟩]
+    refine (hnb i hbi _ ?_).symm
+    rw [hGb.arr_apply]
 
 /-- **7.12(2) limit, stable case (any scheme).** The system is constant from `b` on: keep
 `N_b` ("Retain the old common object throughout", aec.tex 3058). -/
