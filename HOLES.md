@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T23:17:55Z\
-**`sorry` tokens in `AEC/`:** 48 · 38 open · 42 blocked · 0 idk · 1525 done + 123 provisional · 1728 nodes.
+**Updated:** 2026-12-08T23:20:40Z\
+**`sorry` tokens in `AEC/`:** 47 · 37 open · 42 blocked · 0 idk · 1526 done + 123 provisional · 1728 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_eb_req2` | open | provisional |
+| `infra_78s_er_transfer` | open | done |
 
 ## Open now
 
@@ -49,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_78s_eb_matrix` | infra | Prop 7.8 (scheme): the ρ⁺ recursion — continuous pairs with bookkeeping sets and invariant (5), successor stages serving the requests of the preceding stage, and the successor dichotomy | `AEC/Section7/infra_78s_eb_matrix.lean` |  |
 | `infra_78s_er_local` | infra | Prop 7.8 (scheme): local character at a stage of cofinality > λ | `AEC/Section7/infra_78s_er_local.lean` |  |
-| `infra_78s_er_transfer` | infra | Prop 7.8 (scheme): free-extension transfer of copies to a larger base | `AEC/Section7/infra_78s_er_transfer.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -820,13 +819,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78s_anchors` | infra | Prop 7.8 (scheme): the anchor list I_p at a sufficient testing arity |  |
 | open | `infra_78s_eb_matrix` | infra | Prop 7.8 (scheme): the ρ⁺ recursion — continuous pairs with bookkeeping sets and invariant (5), successor stages serving the requests of the preceding stage, and the successor dichotomy |  |
 | done | `infra_78s_eb_req1` | infra | Prop 7.8 (scheme): closure requirement 1 at stages of cofinality > λ |  |
-| provisional | `infra_78s_eb_req2` | infra | Prop 7.8 (scheme): closure requirement 2 at stages of cofinality > λ | `infra_78s_er_local`, `infra_78s_er_transfer` |
+| provisional | `infra_78s_eb_req2` | infra | Prop 7.8 (scheme): closure requirement 2 at stages of cofinality > λ | `infra_78s_er_local` |
 | provisional | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `infra_78s_eb_matrix`, `infra_78s_eb_req2` |
 | done | `infra_78s_en_levels` | infra | Prop 7.8 (scheme): the levels λ < ρ = ρ^λ, ρ⁺ < κ |  |
 | done | `infra_78s_en_seed` | infra | Prop 7.8 (scheme): the seed X → X_0 ≤ Y_0 with a realization b of the tied free lift of p |  |
 | provisional | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `infra_78s_en_build` |
 | open | `infra_78s_er_local` | infra | Prop 7.8 (scheme): local character at a stage of cofinality > λ |  |
-| open | `infra_78s_er_transfer` | infra | Prop 7.8 (scheme): free-extension transfer of copies to a larger base |  |
+| done | `infra_78s_er_transfer` | infra | Prop 7.8 (scheme): free-extension transfer of copies to a larger base |  |
 | done | `infra_78s_es_galois` | infra | Prop 7.8 (scheme): a tuple over X hosted at κ with the bounded diagrams of p has the type p (the free lift extends p) |  |
 | done | `infra_78s_es_present` | infra | Prop 7.8 (scheme): the presentation arrow X → X_0 to the larger level κ |  |
 | blocked | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `infra_78s_engine` |

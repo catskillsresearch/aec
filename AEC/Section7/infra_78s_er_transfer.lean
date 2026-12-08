@@ -1,12 +1,14 @@
 module
 
 public import AEC.Section7.infra_78s_eb_matrix
+public import AEC.Section6.infra_613s_bounded
+public import AEC.Section7.infra_79s_tied_congr
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: the free-extension transfer: copies computing a list's type over a base A (tests below λ, exception estimate) still compute it over a larger base B, with the same estimate, when its type over B is free from A
 - excerpt: aec.tex 2969 "Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i."
-- note: piece of `infra_78s_eb_req2`. Planned proof: if `|κI| ≤ |Z| + ℵ₀` the bound is trivial; otherwise the copies form an approximation sequence over A at test size `|Z|` (the exception estimate, `|κI × J| < κ`), a query `Z` from B has a sequence-move `Z₀` in A (`infra_613s_common_move`), tied freeness answers `Z` as the type answers `Z₀`, and every copy good at `Z₀` is good at `Z` (the move, read in `Y_B` along `g`, `W.diagram_preserved`). Stub (Dec 8).
+- note: piece of `infra_78s_eb_req2`. Planned proof: if `|κI| ≤ |Z| + ℵ₀` the bound is trivial; otherwise the copies form an approximation sequence over A at test size `|Z|` (the exception estimate, `|κI × J| < κ`), a query `Z` from B has a sequence-move `Z₀` in A (`infra_613s_common_move`), tied freeness answers `Z` as the type answers `Z₀`, and every copy good at `Z₀` is good at `Z` (the move, read in `Y_B` along `g`, `W.diagram_preserved`). Proved (Dec 8) along this plan. Not a repair.
 -/
 
 @[expose] public section
@@ -43,7 +45,54 @@ theorem infra_78s_er_transfer {K : AbstractElementaryClass.{u}} {S : SystemShape
     #{l : κI // ¬ W.DiagramEq (X := YB) (Y := B)
       (typeJoint (p := asTuple jB hjB (g.mapOcc ∘ v)) Z) (seqJoint (f.mapOcc ∘ fam l) Z)} ≤
       #ι + ℵ₀ := by
-  sorry
+  classical
+  by_cases htriv : #κI ≤ #ι + ℵ₀
+  · exact (Cardinal.mk_subtype_le _).trans htriv
+  push Not at htriv
+  have hinf : ℵ₀ ≤ κ := W.eligible_infinite κ hκ
+  obtain ⟨l0⟩ := Cardinal.mk_ne_zero_iff.1 (pos_of_gt htriv).ne'
+  have hJ : #J < κ :=
+    (Cardinal.mk_le_of_injective (f := fun a : J => (l0, a)) (fun a b h => (Prod.mk.inj h).2)).trans_lt hcb
+  -- the copies' answers, read in `Y_B` along `g`
+  have hpush : ∀ {β : Type u} (Z0 : β → Occurrence K S (W.asSystem hκ A)), #β < μ → ∀ l,
+      W.DiagramEq (X := YA) (Y := A) (typeJoint (p := asTuple jA hjA v) Z0) (seqJoint (fam l) Z0) →
+      W.DiagramEq (X := YB) (Y := A)
+        (typeJoint (p := (asTuple jB hjB (g.mapOcc ∘ v)).restrict f hf) Z0) (seqJoint (fam l) Z0) := by
+    intro β Z0 hβ l h
+    have hc : #(J ⊕ β) < κ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt hinf hJ (hβ.trans_le hμκ)
+    have hp := W.diagram_preserved YA YB g hg (typeJoint (p := asTuple jA hjA v) Z0) hc hc
+    have heq : (fun i => (⟨(typeJoint (p := asTuple jA hjA v) Z0 i).1,
+          g.onVertex _ (typeJoint (p := asTuple jA hjA v) Z0 i).2⟩ :
+          Occurrence K S (W.asSystem hκ YB))) =
+        typeJoint (p := (asTuple jB hjB (g.mapOcc ∘ v)).restrict f hf) Z0 := by
+      funext x
+      cases x with
+      | inl a => rfl
+      | inr b =>
+        change _ = (⟨(Z0 b).1, (SystemArrow.comp f jB).onVertex (Z0 b).1 (Z0 b).2⟩ :
+          Occurrence K S (W.asSystem hκ YB))
+        rw [hsq]; rfl
+    rw [heq] at hp
+    exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hp) h
+  let seq0 : ApproximationSequence ((asTuple jB hjB (g.mapOcc ∘ v)).restrict f hf) :=
+    { τ := #ι
+      κIndex := κI
+      family := fam
+      concat_bounded := hcb
+      few_exceptions := fun Z' hZ' =>
+        (Cardinal.mk_subtype_mono (fun l hb hgd => hb (hpush Z' (hZ'.trans_lt hι) l hgd))).trans
+          (hexc Z' (hZ'.trans_lt hι)) }
+  obtain ⟨Z1, hm1, -⟩ := infra_613s_common_move hW f hf seq0 seq0 Z (hι.trans_le hμκ)
+  have hT := hfree seq0 Z Z1 htriv le_rfl (hι.trans_le hμκ) hm1
+  have hT' : W.DiagramEq (X := YB) (Y := YB)
+      (typeJoint (p := (asTuple jB hjB (g.mapOcc ∘ v)).restrict f hf) Z1)
+      (typeJoint (p := asTuple jB hjB (g.mapOcc ∘ v)) Z) := by
+    exact infra_79s_dEq_transport hT (Equiv.refl _) (fun b => rfl) (fun b => by cases b <;> rfl)
+  refine (Cardinal.mk_subtype_mono (fun l hbad hgd => hbad ?_)).trans (seq0.few_exceptions Z1 le_rfl)
+  exact W.diagram_trans _ _ _ _ _ _
+    (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hT') hgd) (hm1 l)
 
 end
 end AEC

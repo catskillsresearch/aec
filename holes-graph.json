@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T23:17:55Z",
+ "updated": "2026-12-08T23:20:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1525,
+ "sorryCount": 47,
+ "doneCount": 1526,
  "counts": {
-  "open": 38,
+  "open": 37,
   "blocked": 42,
   "provisional": 123,
-  "done": 1525,
+  "done": 1526,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 37,
   "blocked": 38,
   "provisional": 90,
-  "done": 1364,
+  "done": 1365,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_eb_req2",
+   "id": "infra_78s_er_transfer",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -29740,8 +29740,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_78s_er_local",
-    "infra_78s_er_transfer"
+    "infra_78s_er_local"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29918,7 +29917,7 @@
    "label": "Prop 7.8 (scheme): free-extension transfer of copies to a larger base",
    "section": 7,
    "file": "AEC/Section7/infra_78s_er_transfer.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2969 'Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
    "path": "main",
@@ -29926,16 +29925,17 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): free-extension transfer of copies to a larger base",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_79s_tied_congr"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66166,6 +66166,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_79s_tied_congr",
+   "to": "infra_78s_er_transfer",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66308,7 +66313,6 @@
   "infra_12_6_above",
   "infra_78s_eb_matrix",
   "infra_78s_er_local",
-  "infra_78s_er_transfer",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -4140,3 +4140,4 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   (`BkSucc2`) are moved to X_i. For λ = 0 the list is empty. REPAIR OF STUB DECOMPOSITION:
   `[CategoricalUnbounded K]` added to `infra_78s_eb_req2` (a standing assumption of `infra_78s_en_build`,
   needed by Proposition 6.13).
+- `infra_78s_er_transfer` proved (Dec 8): aec.tex 2969 "Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem." If |κI| ≤ |Z| + ℵ₀ the bound is trivial; otherwise the copies form an approximation sequence over A at test size |Z| (their exception estimate read in Y_B along g, `W.diagram_preserved`), Z has a sequence-move Z₀ in A (`infra_613s_common_move`), tied freeness answers Z as the type answers Z₀, and every copy good at Z₀ is good at Z. Not a repair.
