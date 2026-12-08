@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:05:24Z",
+ "updated": "2026-12-08T16:08:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 76,
- "doneCount": 1375,
+ "sorryCount": 75,
+ "doneCount": 1376,
  "counts": {
-  "open": 56,
-  "blocked": 56,
+  "open": 57,
+  "blocked": 54,
   "provisional": 127,
-  "done": 1375,
+  "done": 1376,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
-  "blocked": 48,
+  "open": 57,
+  "blocked": 46,
   "provisional": 93,
-  "done": 1219,
+  "done": 1220,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_union",
-   "from": "open",
-   "to": "blocked"
+   "id": "infra_11_4_assemble",
+   "from": "blocked",
+   "to": "open"
   },
   {
-   "id": "infra_11_5_union_pieces",
+   "id": "infra_11_4_replace_one",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   },
   {
-   "id": "infra_11_5_union_upper",
-   "from": "open",
-   "to": "blocked"
+   "id": "infra_11_4_replace_root",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -12332,7 +12332,7 @@
    "label": "Lemma 11.4 first assertion: relative bases form a witnessing partition",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_assemble.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4356 'For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X'; 4360 'Applying this replacement at the finitely many active labels gives the first assertion'.",
    "path": "main",
@@ -12343,9 +12343,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_4_replace_one"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_4_replace_one"
@@ -12515,7 +12513,7 @@
    "label": "Lemma 11.4: replacing one piece by a relative basis",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_replace_one.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4360 'Replacing H_s by any basis of the same flat over its lower span preserves both independence and the span of the union.'",
    "path": "main",
@@ -12534,7 +12532,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12545,7 +12542,7 @@
    "label": "Lemma 11.4: replacing the root basis by its image under a root isomorphism",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_replace_root.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4354 \"For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X\"; used at 4480 \"replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any prescribed nonroot piece\".",
    "path": "main",
@@ -12556,9 +12553,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_4_replace_one"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_4_replace_one"
@@ -12803,7 +12798,7 @@
    "file": "AEC/Section11/infra_11_5_union.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_5_union_pieces, infra_11_5_union_system, infra_11_5_union_upper. aec.tex 4362 \"Same-level chains of total size the level have unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level\"; 4368-4370.",
+   "detail": "aec.tex 4362 \"Same-level chains of total size the level have unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level\"; 4368-4370.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12839,7 +12834,7 @@
    "file": "AEC/Section11/infra_11_5_union_pieces.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on lemma_11_4. aec.tex 4376 'For a continuous chain, extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages ... For a chain which is not initially continuous, insert its earlier unions: the preceding construction applies recursively'.",
+   "detail": "aec.tex 4376 'For a continuous chain, extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages ... For a chain which is not initially continuous, insert its earlier unions: the preceding construction applies recursively'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12899,7 +12894,7 @@
    "file": "AEC/Section11/infra_11_5_union_upper.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on lemma_11_4. aec.tex 4378 'If each stage maps by an arrow into Z, a finite tuple independent over the lower span of the union is independent over the lower span at any stage containing it ... The componentwise AEC common-upper-bound axiom supplies the strong maps, so the union map is an arrow. This argument also permits a larger level for Z.'",
+   "detail": "aec.tex 4378 'If each stage maps by an arrow into Z, a finite tuple independent over the lower span of the union is independent over the lower span at any stage containing it ... The componentwise AEC common-upper-bound axiom supplies the strong maps, so the union map is an arrow. This argument also permits a larger level for Z.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,

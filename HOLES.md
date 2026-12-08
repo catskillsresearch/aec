@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:05:24Z\
-**`sorry` tokens in `AEC/`:** 76 · 56 open · 56 blocked · 0 idk · 1375 done + 127 provisional · 1614 nodes.
+**Updated:** 2026-12-08T16:08:49Z\
+**`sorry` tokens in `AEC/`:** 75 · 57 open · 54 blocked · 0 idk · 1376 done + 127 provisional · 1614 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_5_union` | open | blocked |
-| `infra_11_5_union_pieces` | open | blocked |
-| `infra_11_5_union_upper` | open | blocked |
+| `infra_11_4_assemble` | blocked | open |
+| `infra_11_4_replace_one` | open | done |
+| `infra_11_4_replace_root` | blocked | open |
 
 ## Open now
 
@@ -39,10 +39,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
+| `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition | `AEC/Section11/infra_11_4_assemble.lean` |  |
 | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence | `AEC/Section11/infra_11_4_criterion_fwd.lean` |  |
 | `infra_11_4_extend_relbasis` | infra | Lemma 11.4: extend a relatively independent set to a relative basis | `AEC/Section11/infra_11_4_extend_relbasis.lean` |  |
 | `infra_11_4_piece_relbasis` | infra | Lemma 11.4: pieces of a witnessing partition are relative bases | `AEC/Section11/infra_11_4_piece_relbasis.lean` |  |
-| `infra_11_4_replace_one` | infra | Lemma 11.4: replacing one piece by a relative basis | `AEC/Section11/infra_11_4_replace_one.lean` |  |
+| `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism | `AEC/Section11/infra_11_4_replace_root.lean` |  |
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
@@ -1828,14 +1829,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
 | provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
-| blocked | `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition | `infra_11_4_replace_one` |
+| open | `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition |  |
 | open | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence |  |
 | blocked | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings | `infra_11_4_assemble`, `infra_11_4_extend_relbasis`, `infra_11_4_piece_relbasis` |
 | open | `infra_11_4_extend_relbasis` | infra | Lemma 11.4: extend a relatively independent set to a relative basis |  |
 | done | `infra_11_4_lower_span` | infra | Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces |  |
 | open | `infra_11_4_piece_relbasis` | infra | Lemma 11.4: pieces of a witnessing partition are relative bases |  |
-| open | `infra_11_4_replace_one` | infra | Lemma 11.4: replacing one piece by a relative basis |  |
-| blocked | `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism | `infra_11_4_replace_one` |
+| done | `infra_11_4_replace_one` | infra | Lemma 11.4: replacing one piece by a relative basis |  |
+| open | `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism |  |
 | open | `infra_11_5_coherence` | infra | Lemma 11.5: coherence |  |
 | open | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
 | open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
