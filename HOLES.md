@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T19:49:11Z\
-**`sorry` tokens in `AEC/`:** 58 · 48 open · 45 blocked · 0 idk · 1454 done + 120 provisional · 1667 nodes.
+**Updated:** 2026-12-08T19:52:17Z\
+**`sorry` tokens in `AEC/`:** 59 · 49 open · 46 blocked · 0 idk · 1454 done + 120 provisional · 1669 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,12 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_72s_mixed_answer` | open | done |
-| `infra_72s_tied_of_isolated_mixed` | blocked | done |
-| `infra_82_mixed_preserve_lift` | provisional | done |
-| `infra_82_mixed_preserve_lift_list` | blocked | done |
-| `infra_82_mixed_preserve_lift_rest` | provisional | done |
-| `infra_82_mixed_reflect_types` | blocked | open |
+| `infra_713s_lift_proj` | open | blocked |
 
 ## Open now
 
@@ -52,8 +47,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
+| `infra_713s_finite_base_change` | infra | Thm 7.13 (scheme): base change of level finite products | `AEC/Section7/infra_713s_finite_base_change.lean` |  |
+| `infra_713s_finite_to_level` | infra | Thm 7.13 (scheme): plain finite products are level products on level copies | `AEC/Section7/infra_713s_to_level.lean` |  |
 | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections | `AEC/Section7/infra_713s_lift_det.lean` |  |
-| `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products | `AEC/Section7/infra_713s_lift_proj.lean` |  |
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_73s_uniform_fragment` | infra | Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ) | `AEC/Section7/infra_73s_uniform_fragment.lean` |  |
@@ -553,6 +549,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -631,9 +640,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union |  |
 | open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
 | blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_whole` |
+| open | `infra_713s_finite_base_change` | infra | Thm 7.13 (scheme): base change of level finite products |  |
+| open | `infra_713s_finite_to_level` | infra | Thm 7.13 (scheme): plain finite products are level products on level copies |  |
 | blocked | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `infra_713s_lift_det`, `infra_713s_lift_proj` |
 | open | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections |  |
-| open | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products |  |
+| blocked | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products | `infra_713s_finite_base_change`, `infra_713s_finite_to_level` |
 | blocked | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `infra_713s_witness`, `infra_713s_witness_unique` |
 | open | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist |  |
 | open | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |
@@ -871,19 +882,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

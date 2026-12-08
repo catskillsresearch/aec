@@ -2726,6 +2726,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_713s_finite_base_change": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_finite_to_level": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_713s_lift": [
    "propext",
    "sorryAx",
@@ -6644,7 +6656,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T19:49:11Z",
+ "generated": "2026-12-08T19:52:17Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7170,6 +7182,8 @@
   "infra_713s_cont_finite": "theorem",
   "infra_713s_cont_whole": "theorem",
   "infra_713s_continuity": "theorem",
+  "infra_713s_finite_base_change": "theorem",
+  "infra_713s_finite_to_level": "theorem",
   "infra_713s_lift": "theorem",
   "infra_713s_lift_det": "theorem",
   "infra_713s_lift_proj": "theorem",

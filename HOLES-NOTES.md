@@ -3733,3 +3733,14 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
   single-model step `hmv0`.
 - `infra_72s_mixed_answer` proved (Dec 8), not a repair: diagram preservation along `C → host(qB)`. With
   this `infra_72s_tied_of_isolated_mixed` (Lemma 7.2 mixed-level form, any working scheme) is sorry-free.
+- `infra_713s_lift_proj` pre-decomposed and assembled (Dec 8) — label: interpretation (not a REPAIR OF ENGLISH
+  PROOF, not a REPAIR OF STUB DECOMPOSITION). 3075 "The finite projections of a free lift are the free lifts of the
+  finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types."
+  Port of the single-model `infra_713_lift_pi_permitted` / `infra_713_pi_core`: the projections of `q` are tied free
+  lifts (`infra_713s_cf_project`, proved); the product given by product independence is read on a level-µ copy
+  (new stub `infra_713s_finite_to_level`, port of `infra_712_finiteProduct_toLevel`; copies by mixed downward
+  closure, Def 5.2(2), with the Galois identifications pulled back along the copy's host arrow inside one amalgam,
+  so no cross-level transitivity); base change of level finite products (new stub `infra_713s_finite_base_change`,
+  Prop 6.12 2733 "(p ⊗ q)^B = p_B ⊗ q^B", port of `infra_713_finite_base_change`) makes the projection of `q` the
+  product. Assembly helpers proved here: `infra_713s_pi_core`, `infra_713s_tiedFree_base_sameGalois`,
+  `infra_713s_level_copy`, `infra_713s_sameGalois_pull`, `infra_713s_productTied_pull_left/_joint`.

@@ -383,3 +383,6 @@ public import AEC.Section6.TiedFreeUpToScheme
 public import AEC.Section6.infra_613s_trap
 public import AEC.Section6.infra_613s_bounded
 public import AEC.Section6.infra_613s_upto
+public import AEC.Section7.infra_713s_to_level
+public import AEC.Section7.infra_713s_finite_base_change
+public import AEC.Section7.infra_713s_lift_proj
