@@ -7534,5 +7534,29 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
+ },
+ "infra_10_7_known_product": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A product can be witnessed by successive free realizations in models containing all preceding entries (a known product of p^B over a large pointed B, all witnesses inside one extension).",
+  "score": 62,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_10_7_same_type": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "A list independent over P(B) has over B the type of a known product of p^B of the same length (test Z, copies in B, Theorem 7.13 chain, local character, Prop 6.12 base change, bounded testing).",
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major theorem"
  }
 }

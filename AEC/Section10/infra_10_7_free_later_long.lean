@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_known_product
+public import AEC.Section10.infra_10_7_same_type
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry)
@@ -37,7 +38,31 @@ theorem infra_10_7_free_later_long (K : AbstractElementaryClass.{u}) [Categorica
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  sorry
+  obtain ⟨l1, hl1, hkp⟩ := infra_10_7_known_product K D hD hls0
+  obtain ⟨l2, hl2, hst⟩ := infra_10_7_same_type K D hD hls0
+  refine ⟨max l1 l2, lt_max_of_lt_left hl1, ?_⟩
+  intro B N g hB hN hg hcard xs hlen hpts hindep i hi
+  obtain ⟨N₀, g₀, ys, hN₀, hg₀, hlen', hreal, hwit⟩ :=
+    hkp B hB ((le_max_left _ _).trans hcard) xs.length
+  obtain ⟨N', h, h₀, hN', hh, hh₀, hcomm, hmap⟩ :=
+    hst B N g hB hN hg ((le_max_right _ _).trans hcard) xs hpts hindep N₀ g₀ ys hN₀ hg₀ hlen'
+      hreal hwit
+  have key : ∀ j : Fin xs.length, h (xs.get j) = h₀ (ys.get (Fin.cast hlen'.symm j)) := by
+    intro j
+    have := List.getElem_of_eq hmap (i := j.val) (by simp)
+    simpa using this
+  obtain ⟨M', k, b, hM', hk, hb, hkb, hprev, hout⟩ := hwit (Fin.cast hlen'.symm i)
+  refine ⟨N', h, M', h₀.comp k, b, hN', hM', hh, K.strong_trans k h₀ hk hh₀, hb, ?_, ?_, ?_⟩
+  · intro x
+    simp only [Language.Embedding.comp_apply, hkb, hcomm]
+  · intro j hj
+    obtain ⟨y, hy⟩ := hprev (Fin.cast hlen'.symm j) hj
+    exact ⟨y, by simp only [Language.Embedding.comp_apply, hy, key j]⟩
+  · intro y hy
+    apply hout y
+    apply h₀.injective
+    rw [← key i]
+    simpa only [Language.Embedding.comp_apply] using hy
 
 end
 end AEC
