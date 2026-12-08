@@ -943,12 +943,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_11_7_arrows": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_11_7_assemble": [
    "propext",
    "sorryAx",
@@ -5555,7 +5549,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T04:12:16Z",
+ "generated": "2026-12-08T04:16:28Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -5731,7 +5725,6 @@
   "infra_11_6_pointed": "theorem",
   "infra_11_6_realize": "theorem",
   "infra_11_6_remaining": "theorem",
-  "infra_11_7_arrows": "theorem",
   "infra_11_7_assemble": "theorem",
   "infra_11_7_objects": "theorem",
   "infra_11_7_remaining": "theorem",

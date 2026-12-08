@@ -6167,18 +6167,6 @@
   "tier": "T3",
   "tierName": "medium"
  },
- "infra_11_7_arrows": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Permitted scheme arrows, including mixed ones, are exactly the pointed geometric arrows.",
-  "score": 56,
-  "tier": "T3",
-  "tierName": "medium"
- },
  "infra_11_9_extend": {
   "features": {
    "hardDeclaredDeps": 0,

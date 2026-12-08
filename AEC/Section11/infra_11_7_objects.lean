@@ -6,6 +6,7 @@ public import AEC.Section11.ResultsSupport
 - result: Proposition 11.7 (Conditional working package)
 - source: AEC/Section11/text.md:114
 - step: Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity.
+- arrows: On an unbounded further class of sufficiently closed levels, it satisfies the full working package of Definition 5.2, with its actual system isomorphisms and its arrows from Definition 11.1. (The face `face X` is the scheme's own presentation of `X` as a pointed geometric system; permitted arrows are the pointed geometric arrows read through these faces.)
 - excerpt: Proof. The structural conditions are Lemma 11.5. Proposition 11.6 supplies term presentations and mixed presentation arrows before categoricity. By the assumed categoricity, every object at an input level is isomorphic to its presentation.
 -/
 
@@ -27,11 +28,17 @@ theorem infra_11_7_objects (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
     ∃ W : WorkingScheme K S, IsWorkingPackage W ∧ EligibleSubclass T W.eligible ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      ∃ face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L,
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
-        ∃ (G : GeometricSystem K n L) (PG : G.IsPointed D) (F : SchemeFace W hμ X G),
-          G.UniformAt μ ∧ F.vertex = V) ∧
+        (face μ hμ X).G.UniformAt μ ∧ (face μ hμ X).F.vertex = V) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L), G.IsPointed D → G.UniformAt μ →
-        ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) := by
+        ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) ∧
+      (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
+        (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
+        W.permitted (X := X) (Y := Y) sf ↔
+          ∃ f : GeometricArrow K (face μ hμ X).G (face ν hν Y).G,
+            f.IsPointed (face μ hμ X).PG (face ν hν Y).PG ∧
+            SchemeFacesAgree f sf (face μ hμ X).F (face ν hν Y).F) := by
   sorry
 
 end

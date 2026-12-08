@@ -165,17 +165,17 @@ theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
     ∃ W : WorkingScheme K S, IsWorkingPackage W ∧ EligibleSubclass T W.eligible ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      ∃ face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L,
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
-        ∃ (G : GeometricSystem K n L) (PG : G.IsPointed D) (F : SchemeFace W hμ X G),
-          G.UniformAt μ ∧ F.vertex = V) ∧
+        (face μ hμ X).G.UniformAt μ ∧ (face μ hμ X).F.vertex = V) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L), G.IsPointed D → G.UniformAt μ →
         ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) ∧
       (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
-        (GX GY : GeometricSystem K n L) (PX : GX.IsPointed D) (PY : GY.IsPointed D)
-        (FX : SchemeFace W hμ X GX) (FY : SchemeFace W hν Y GY)
         (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
         W.permitted (X := X) (Y := Y) sf ↔
-          ∃ f : GeometricArrow K GX GY, f.IsPointed PX PY ∧ SchemeFacesAgree f sf FX FY) := by
+          ∃ f : GeometricArrow K (face μ hμ X).G (face ν hν Y).G,
+            f.IsPointed (face μ hμ X).PG (face ν hν Y).PG ∧
+            SchemeFacesAgree f sf (face μ hμ X).F (face ν hν Y).F) := by
   have := infra_11_7_setup
   have := infra_11_7_main_construction
   have := infra_11_7_key_estimate
@@ -192,7 +192,9 @@ hypothesis.
 (`GLCategoricalAt` on an eligible subclass `T`), and the conclusion is a working package `W` on a
 shape with vertices `Finset (Fin n)` whose objects are exactly the pointed geometric systems of
 the level (each object is one, via `SchemeFace`, and each one is an object), with objects at every
-eligible level and permitted arrows = pointed geometric arrows. The former statement had no
+eligible level and permitted arrows = pointed geometric arrows. The arrow clause is read through
+the scheme's own face presentation `face X : GLFace` ("its actual system isomorphisms"); it was
+stated for arbitrary carrier bijections `SchemeFace`, which is stronger than the paper. The former statement had no
 categoricity hypothesis and was proved by the object-free `WorkingScheme.emptied` (degenerate). -/
 theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
@@ -201,17 +203,17 @@ theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
     ∃ W : WorkingScheme K S, IsWorkingPackage W ∧ EligibleSubclass T W.eligible ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      ∃ face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L,
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
-        ∃ (G : GeometricSystem K n L) (PG : G.IsPointed D) (F : SchemeFace W hμ X G),
-          G.UniformAt μ ∧ F.vertex = V) ∧
+        (face μ hμ X).G.UniformAt μ ∧ (face μ hμ X).F.vertex = V) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L), G.IsPointed D → G.UniformAt μ →
         ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) ∧
       (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
-        (GX GY : GeometricSystem K n L) (PX : GX.IsPointed D) (PY : GY.IsPointed D)
-        (FX : SchemeFace W hμ X GX) (FY : SchemeFace W hν Y GY)
         (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
         W.permitted (X := X) (Y := Y) sf ↔
-          ∃ f : GeometricArrow K GX GY, f.IsPointed PX PY ∧ SchemeFacesAgree f sf FX FY) :=
+          ∃ f : GeometricArrow K (face μ hμ X).G (face ν hν Y).G,
+            f.IsPointed (face μ hμ X).PG (face ν hν Y).PG ∧
+            SchemeFacesAgree f sf (face μ hμ X).F (face ν hν Y).F) :=
   infra_11_7_assemble K D hD hL S V E T hT hcat
 theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}

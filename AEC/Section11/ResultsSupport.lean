@@ -27,6 +27,15 @@ structure SchemeFace {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   vertex : S.Vertex ≃ Finset (Fin n)
   carrier : ∀ v, ((W.asSystem hμ X).obj v).carrier ≃ (G.vertex (vertex v)).carrier
 
+/-- **Proposition 11.7** ("with its actual system isomorphisms and its arrows from Definition
+11.1"): the scheme's own presentation of an object `X` as a pointed geometric system. -/
+structure GLFace {K : AbstractElementaryClass.{u}} (D : MinimalData K) {S : SystemShape.{u}}
+    (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
+    (n : ℕ) (L : Set (Finset (Fin n))) where
+  G : GeometricSystem K n L
+  PG : G.IsPointed D
+  F : SchemeFace W hμ X G
+
 /-- The scheme occurrence of a geometric coordinate. -/
 def SchemeFace.toOccurrence {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ}

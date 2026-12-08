@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T04:12:16Z",
+ "updated": "2026-12-08T04:16:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
+ "sorryCount": 56,
  "doneCount": 1246,
  "counts": {
-  "open": 56,
+  "open": 55,
   "blocked": 0,
   "provisional": 153,
   "done": 1246,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
+  "open": 55,
   "blocked": 0,
   "provisional": 116,
   "done": 1094,
@@ -47,7 +47,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 10,
+   "T3": 9,
    "T4": 41,
    "T5": 5
   },
@@ -10279,46 +10279,6 @@
    "column": 44
   },
   {
-   "id": "infra_11_7_arrows",
-   "label": "11.7 scheme arrows",
-   "section": 11,
-   "file": "AEC/Section11/infra_11_7_arrows.lean",
-   "status": "open",
-   "blocker": null,
-   "detail": "Permitted arrows are the pointed geometric arrows, including mixed levels.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "11.7 scheme arrows",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "axioms": [
-    "propext",
-    "sorryAx",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "idk": false,
-   "column": 1,
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Permitted scheme arrows, including mixed ones, are exactly the pointed geometric arrows.",
-    "score": 56,
-    "tier": "T3",
-    "tierName": "medium"
-   }
-  },
-  {
    "id": "infra_11_7_assemble",
    "label": "proposition_11_7 assemble",
    "section": 11,
@@ -10562,7 +10522,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_7_arrows",
     "infra_11_7_objects"
    ],
    "declKind": "theorem",
@@ -10579,7 +10538,6 @@
     }
    },
    "deps": [
-    "infra_11_7_arrows",
     "infra_11_7_objects"
    ],
    "column": 45,
@@ -54507,11 +54465,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_7_arrows",
-   "to": "infra_11_7_remaining",
-   "kind": "hard"
-  },
-  {
    "from": "infra_11_9_extend",
    "to": "infra_11_9_remaining",
    "kind": "hard"
@@ -55419,7 +55372,6 @@
   "infra_11_13_dominated",
   "infra_11_13_embed",
   "infra_11_6_pointed",
-  "infra_11_7_arrows",
   "infra_11_7_objects",
   "infra_11_9_amalgam",
   "infra_11_9_extend",
