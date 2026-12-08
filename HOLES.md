@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T04:51:45Z\
-**`sorry` tokens in `AEC/`:** 55 · 54 open · 1 blocked · 0 idk · 1250 done + 152 provisional · 1457 nodes.
+**Updated:** 2026-12-08T04:54:00Z\
+**`sorry` tokens in `AEC/`:** 54 · 53 open · 2 blocked · 0 idk · 1250 done + 152 provisional · 1457 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_7_known_product` | open | blocked |
 
 ## Open now
 
@@ -27,7 +29,6 @@ _None._
 | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `AEC/Section10/infra_10_5_omit_union.lean` |  |
 | `infra_10_6_pB` | infra | 10.6 free lift p^B | `AEC/Section10/infra_10_6_pB.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
-| `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B | `AEC/Section10/infra_10_7_known_product.lean` |  |
 | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `AEC/Section10/infra_10_7_same_type.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
@@ -1593,7 +1594,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_from_product` | infra | 10.7 product yields independence |  |
 | done | `infra_10_7_image` | infra | 10.7 strong images of independent lists |  |
 | done | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
-| open | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B |  |
+| blocked | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B | `infra_10_6_pB` |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
 | provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
