@@ -719,6 +719,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_6_unique_amalg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_assemble": [
    "propext",
    "sorryAx",
@@ -5985,7 +5990,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:46:37Z",
+ "generated": "2026-12-08T13:48:46Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6126,6 +6131,7 @@
   "infra_10_6_pB_testing": "theorem",
   "infra_10_6_remaining": "theorem",
   "infra_10_6_scheme": "theorem",
+  "infra_10_6_unique_amalg": "theorem",
   "infra_10_7_assemble": "theorem",
   "infra_10_7_free": "theorem",
   "infra_10_7_free_head": "theorem",
