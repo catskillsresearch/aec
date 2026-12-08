@@ -385,6 +385,8 @@ public import AEC.Section7.infra_78s_matrix
 public import AEC.Section7.infra_78s_pair
 public import AEC.Section7.infra_78s_rename_iso
 public import AEC.Section7.infra_78s_return
+public import AEC.Section7.infra_78s_sb_regular
+public import AEC.Section7.infra_78s_sb_step
 public import AEC.Section7.infra_78s_sb_chain
 public import AEC.Section7.infra_78s_sb_select
 public import AEC.Section7.infra_78s_sb_union

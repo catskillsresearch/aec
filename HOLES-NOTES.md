@@ -4107,3 +4107,12 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   `productCopies`) to the Galois types of the single-model data at λ₀, and placing λ₀ in the tail of
   `theorem_7_9` / `proposition_7_5`. Both are Section 10 work.
 - `infra_78s_sb_union` proved (Dec 8): aec.tex 2991-2993 "At proper limits take unions; the upper bound clause into X_i, Y_i keeps them strong there ... Both unions are level-λ objects, and the common upper bound clause gives A ≤ U". The chain arrows are the factorizations through the increasing images (coherence, `infra_79s_factorImage`); Definition 5.2(1) (aec.tex 2383) gives the unions of the A_α and of the U_α with arrows into X_i, Y_i, and A ≤ U is the union arrow of A into U for the cocone A_α ≤ U_α → U. Not a repair.
+- `infra_78s_sb_chain` pre-decomposed and assembled (Dec 8), sorry-free, by well-founded recursion on θ⁺: at
+  every stage α one step `infra_78s_sb_step` (aec.tex 2988-2990 "take a tuple enumerating U_α. By the second
+  closure requirement it has λ approximation copies in R_i. Include every coordinate of these copies in
+  A_{α+1}, and include A_α, U_α in the next pair, using the first closure requirement") is applied to
+  I_p ∪ (the earlier base images) and b ∪ (the earlier top images); bounded lists are placed by
+  `infra_78s_sb_regular` (2994 "Regularity of θ^+ puts (b, c) inside some U_α"). Interpretation (not a
+  repair): the chain records increasing images instead of taking scheme unions at limits; the unions are taken
+  once, in `infra_78s_sb_union` ("At proper limits take unions" is used only for the final union, which is
+  all that the copies clause needs).
