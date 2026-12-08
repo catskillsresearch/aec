@@ -1902,6 +1902,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_610s_move_mixed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_610s_tied_at": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_610s_unique": [
    "propext",
    "sorryAx",
@@ -6408,7 +6420,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:27:48Z",
+ "generated": "2026-12-08T16:28:44Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6767,6 +6779,8 @@
   "infra_610_tied_free_lift": "theorem",
   "infra_610_transport_joint": "theorem",
   "infra_610s_exist": "theorem",
+  "infra_610s_move_mixed": "theorem",
+  "infra_610s_tied_at": "theorem",
   "infra_610s_unique": "theorem",
   "infra_611_tied": "theorem",
   "infra_611_tied_mixed": "theorem",

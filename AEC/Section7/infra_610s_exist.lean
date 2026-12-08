@@ -1,12 +1,17 @@
 module
 
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_610s_move_mixed
+public import AEC.Section7.infra_610s_tied_at
+public import AEC.Section7.infra_72_differing_test
+public import AEC.Section7.infra_72_moves_agree_scheme
+public import AEC.Section7.infra_79s_tied_congr
 
 /-!
 - result: Theorem 6.10 (stationary free extension), arbitrary working scheme, mixed levels
 - step: existence of the tied free lift along a mixed-level arrow
 - excerpt: aec.tex 2710 "Theorem 6.10 (Stationary free extension). Let A → B be an arrow at a sufficiently closed level and let p = tp(v/A), where |v| ≤ σ. There is a specified actual type p_B over B, called its free lift, extending p. At every desired query size whose approximation and testing costs are bounded at the originating level, it is computed by transporting sufficiently long approximations in A. At one level this includes every bounded query size; in a mixed-level use the costs must remain below the level of A."
-- note: free lift = `General.IsTiedFreeMixed` (answers by transporting approximations, Def 6.8 / Lemma 6.9); "extending p" read as agreement of diagrams over queries in A below the level of A (2802 "A type over an object at a smaller eligible level is computed in a section of that level"); single-model sources `infra_78_tied_free_lift_mixed`, `theorem_6_10`. Interpretation, not a repair.
+- note: free lift = `General.IsTiedFreeMixed` (answers by transporting approximations, Def 6.8 / Lemma 6.9); "extending p" read as agreement of diagrams over queries in A below the level of A (2802 "A type over an object at a smaller eligible level is computed in a section of that level"); single-model sources `infra_78_tied_free_lift_mixed`, `theorem_6_10`. Interpretation, not a repair. Pre-decomposed along `infra_78_tied_free_lift_mixed`: `infra_610s_tied_at` (majority placement, Lemma 6.9 sequences) and `infra_610s_move_mixed` (moves of bounded queries into A); the differing test (`infra_72_differing_test`, Theorem 6.6) identifies two placements.
 -/
 
 @[expose] public section
