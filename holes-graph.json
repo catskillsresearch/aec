@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:39:16Z",
+ "updated": "2026-12-08T15:39:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 63,
- "doneCount": 1369,
+ "doneCount": 1370,
  "counts": {
   "open": 54,
-  "blocked": 39,
+  "blocked": 38,
   "provisional": 126,
-  "done": 1369,
+  "done": 1370,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 54,
-  "blocked": 33,
+  "blocked": 32,
   "provisional": 93,
-  "done": 1212,
+  "done": 1213,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_10_separating",
+   "from": "blocked",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -54,7 +60,7 @@
   "blocked": {
    "T1": 0,
    "T2": 5,
-   "T3": 7,
+   "T3": 6,
    "T4": 16,
    "T5": 2
   },
@@ -9886,7 +9892,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_10_separating",
     "infra_11_10_tree",
     "infra_11_10_zero"
    ],
@@ -9951,9 +9956,9 @@
    "label": "Claim 11.10 bounded testing",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_separating.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "Bounded testing (Thm 6.6) in G_L (restated Dec 8): on an eligible subclass (Convention 5.3 supply), different G_L types of finite tuples over X are separated by a bounded query's D-diagrams (aec.tex 4488). Same-level Theorem 6.6 (infra_79s_testing_level) + infra_11_10_sep_bridge.",
+   "detail": "Bounded testing (Thm 6.6) in G_L (restated Dec 8): on an eligible subclass (Convention 5.3 supply), different G_L types of finite tuples over X are separated by a bounded query's D-diagrams (aec.tex 4488). Proved from sorry-free same-level Theorem 6.6 (infra_79s_testing_level, declared in infra_79s_id_testing.lean; the cross-level infra_79s_id_testing is not used) + infra_11_10_sep_bridge.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9962,13 +9967,10 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_79s_id_testing"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
-    "infra_11_10_sep_bridge",
-    "infra_79s_id_testing"
+    "infra_11_10_sep_bridge"
    ],
    "idk": false,
    "axioms": [
@@ -60483,11 +60485,6 @@
   },
   {
    "from": "infra_11_10_sep_bridge",
-   "to": "infra_11_10_separating",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_79s_id_testing",
    "to": "infra_11_10_separating",
    "kind": "hard"
   },
