@@ -42,11 +42,12 @@ private theorem in_closure_of_finite {K : AbstractElementaryClass.{u}} (D : Mini
 private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     ∀ G : Set M.carrier, G.Finite → G ⊆ {z | InPointSet D M incl z} →
       ∀ z, InPointSet D M incl z →
         (z ∈ pointClosure D M incl G ↔ Forces D M incl G z) := by
-  simpa using infra_10_5_forces K D hD M incl hM hstrong hcard
+  simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
 
 theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
@@ -78,7 +79,7 @@ theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnb
       rcases hz with rfl | hz
       · exact hycl
       · exact infra_10_5_pregeom_ext K D hD M incl hM hstrong hcard F hFP hz
-    exact hnot ((infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard F hFP)
+    exact hnot ((infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard hls0 F hFP)
       (closure_mono D M incl hsub hxcl))
   obtain ⟨S, hmax⟩ := exists_maximal_independent D M incl F hFin
   have hySmem : y ∉ S := fun h => hyF (hmax.1 h)
@@ -120,7 +121,7 @@ theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnb
     · exact hy
     · exact hFP hz
   have hFor : Forces D M incl (insert y F) x :=
-    (closure_iff_forces K D hD M incl hM hstrong hcard (insert y F) (hFin.insert y) hinsP x hx).mp
+    (closure_iff_forces K D hD M incl hM hstrong hcard hls0 (insert y F) (hFin.insert y) hinsP x hx).mp
       hxcl
   have hxIns : x ∉ insert y F := by
     intro hxmem
@@ -133,7 +134,7 @@ theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnb
     have : y ∈ (∅ : Set M.carrier) := by simpa [h] using (Set.mem_insert y S)
     simp at this
   have hnotx : ¬ IndependentlyExtends (pointIndep D M incl) x (insert y S) :=
-    infra_10_5_maximal_extend K D hD M incl hM hstrong hcard (insert y F) (hFin.insert y) hinsP
+    infra_10_5_maximal_extend K D hD M incl hM hstrong hcard hls0 (insert y F) (hFin.insert y) hinsP
       x hx hFor (insert y S) hmaxy hxIns hSne
   have hdep : ¬ pointIndep D M incl (insert x (insert y S)) := by
     intro hI

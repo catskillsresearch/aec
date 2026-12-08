@@ -34,6 +34,7 @@ theorem infra_10_5_forced_retained (K : AbstractElementaryClass.{u}) [Categorica
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0)
     (xs : List M.carrier) (x : M.carrier) (hI : FiniteIndependent D M incl xs)
     (hx : InPointSet D M incl x)
     (hindep : IndependentlyExtends (pointIndep D M incl) x {y | y ∈ xs})
@@ -41,7 +42,7 @@ theorem infra_10_5_forced_retained (K : AbstractElementaryClass.{u}) [Categorica
     (hxG : x ∉ G) (hfor : ∀ y ∈ G, Forces D M incl {y | y ∈ xs} y) :
     ¬ Forces D M incl G x := by
   intro hFor
-  exact infra_10_5_omit_union K D hD M incl hM hstrong hcard xs x hI hx hindep G hG hGP hxG hfor
+  exact infra_10_5_omit_union K D hD M incl hM hstrong hcard hls0 xs x hI hx hindep G hG hGP hxG hfor
     (forces_mono D M incl Set.subset_union_left hFor)
 
 end

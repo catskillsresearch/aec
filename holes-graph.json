@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T12:48:01Z",
+ "updated": "2026-12-08T12:51:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 65,
  "doneCount": 1270,
  "counts": {
-  "open": 63,
-  "blocked": 12,
+  "open": 64,
+  "blocked": 13,
   "provisional": 155,
   "done": 1270,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 61,
-  "blocked": 9,
+  "open": 62,
+  "blocked": 10,
   "provisional": 118,
   "done": 1118,
   "idk": 0
@@ -42,20 +42,26 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_5_omit_union",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 0,
+   "T2": 2,
    "T3": 7,
-   "T4": 45,
+   "T4": 44,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 1,
-   "T4": 4,
+   "T4": 5,
    "T5": 2
   },
   "idk": {
@@ -5673,6 +5679,46 @@
    }
   },
   {
+   "id": "infra_10_4_pair_product",
+   "label": "10.4 S, x is a product in a section holding them",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_4_pair_product.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Definition 10.3 (4008/4012): if S ∪ {x} is independent with x ∉ S, the list S, x is a product of copies of p₀ in any section containing M₀, S and x ('Products are permutation invariant, so independence is a property of the underlying finite set').",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.4 S, x is a product in a section holding them",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": null,
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Pull the independent list back to the section and permute.",
+    "score": 20,
+    "tier": "T2",
+    "tierName": "easy"
+   }
+  },
+  {
    "id": "infra_10_4_remaining",
    "label": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
    "section": 10,
@@ -5716,6 +5762,46 @@
     "Quot.sound"
    ],
    "idk": false
+  },
+  {
+   "id": "infra_10_4_section",
+   "label": "10.4 one section of size λ₀ holds M₀ and a finite configuration",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_4_section.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Definition 10.3 (4012) 'Two sections lie in a third section of size λ₀, by the Löwenheim–Skolem axiom and coherence': M₀ ∪ F ∪ {x} lies in one strong section of size λ₀ (LS(K) ≤ λ₀).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.4 one section of size λ₀ holds M₀ and a finite configuration",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": null,
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Löwenheim–Skolem hull of M₀ ∪ F ∪ {x} plus coherence.",
+    "score": 15,
+    "tier": "T2",
+    "tierName": "easy"
+   }
   },
   {
    "id": "infra_10_4_setup",
@@ -6241,9 +6327,9 @@
    "label": "10.5 avoiding model of the independent list and the forced points",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_omit_union.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "An independent extension of xs has an avoiding model that contains xs together with a finite set of points forced by xs, and still omits x.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_4_pair_product, infra_10_4_section. Proved from stubs infra_10_4_section and infra_10_4_pair_product and ProductAxioms.tower (Proposition 6.12's construction of tp(S/M₀) ⊗ p₀, aec.tex 2733): the coupling contains S, hence the points G forced by S, and omits x (aec.tex 4024, 4040). Needs LS(K) ≤ λ₀ (Prop 10.2 'sufficiently closed').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6252,9 +6338,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_4_pair_product",
+    "infra_10_4_section"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_4_pair_product",
+    "infra_10_4_section"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -6262,7 +6354,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 2,
    "difficulty": {
     "score": 60,
     "tier": "T4",
@@ -57217,6 +57309,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_4_section",
+   "to": "infra_10_5_omit_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_4_pair_product",
+   "to": "infra_10_5_omit_union",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -57356,7 +57458,8 @@
   "general_proposition_7_8_scheme",
   "infra_10_1_moved_realization",
   "infra_10_2_type",
-  "infra_10_5_omit_union",
+  "infra_10_4_pair_product",
+  "infra_10_4_section",
   "infra_10_6_pB_exist",
   "infra_10_6_pB_lift",
   "infra_10_6_scheme",

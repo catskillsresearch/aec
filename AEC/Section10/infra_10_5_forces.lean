@@ -151,7 +151,8 @@ theorem exists_maximal_independent {K : AbstractElementaryClass.{u}} (D : Minima
 theorem infra_10_5_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     let P := {x | InPointSet D M incl x}
     let cl := pointClosure D M incl
     ∀ F : Set M.carrier, F.Finite → F ⊆ P → ∀ x, x ∈ P → (x ∈ cl F ↔ Forces D M incl F x) := by
@@ -198,7 +199,7 @@ theorem infra_10_5_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
             exact (hmax.2.2 y hy) (by simpa [hS0] using hyext)
           · have hF0 : F = ∅ := Set.not_nonempty_iff_eq_empty.mp hFe
             exact not_forces_empty D hD M incl hM hxP (by simpa [hF0] using hFor)
-        · exact infra_10_5_maximal_extend K D hD M incl hM hstrong hcard F hFin hFP x hxP
+        · exact infra_10_5_maximal_extend K D hD M incl hM hstrong hcard hls0 F hFin hFP x hxP
             hFor S hmax hxF hS0 hext
     have hmem : x ∈ pointClosure D M incl F :=
       ⟨hxP, ⟨F, subset_rfl, hFin, ⟨S, hmax, hnot⟩⟩⟩

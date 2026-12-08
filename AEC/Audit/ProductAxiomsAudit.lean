@@ -67,6 +67,21 @@ theorem setsProduct_productAxioms : setsProduct.{u}.ProductAxioms where
       · rw [List.mem_singleton] at hb
         subst hb
         exact hx
+  tower N f xs x _ _ hcN hprod := by
+    refine ⟨N, Language.Embedding.refl _ _, sectionOf N f xs,
+      embOf (M := natModel) (N := sectionOf N f xs) (fun n => ⟨f n, Or.inl ⟨n, rfl⟩⟩)
+        (fun a b h => f.injective (congrArg Subtype.val h)),
+      embOf (M := sectionOf N f xs) (N := N) Subtype.val Subtype.val_injective,
+      trivial, trivial, trivial, trivial, trivial, hcN, card_sectionOf N f xs, ?_, ?_, ?_⟩
+    · exact Language.Embedding.ext fun n => rfl
+    · intro y hy
+      exact ⟨⟨y, Or.inr hy⟩, rfl⟩
+    · rintro ⟨d, hd⟩ hdx
+      change d = x at hdx
+      subst hdx
+      rcases hd with hd | hd
+      · exact hprod.2 d (by simp) hd
+      · exact (List.nodup_append.mp hprod.1).2.2 d hd d (by simp) rfl
 
 /-- `Option natModel`, a model of size `ℵ₀` with one new element over `M₀`. -/
 noncomputable def optNat : Model eL.{u} := ⟨Option natModel.{u}.carrier, eStr _⟩

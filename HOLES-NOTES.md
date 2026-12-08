@@ -2428,3 +2428,35 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   `infra_73_differing_test` and the Fodor/ρ⁺ matrix. General counterparts exist for Prop 7.3, 6.15,
   6.16, 6.17 and 7.2 (`GeneralPackage.lean`) and for same-level isolation transfer
   (`GeneralIsolation.lean`); the mixed-level and matrix layers do not yet.
+
+### Lemma 10.4 converse / `infra_10_5_omit_union`: `ProductAxioms.tower` and `LS(K) ≤ λ₀` (Dec 8) — interpretation (definition fix), NOT a repair
+
+- **Under-strong definition found.** `MinimalData.ProductAxioms` only constrained products from
+  one side (`step`: a point outside a model is free over it). "Duplicate-free lists of
+  realizations of `p₀`" satisfies every clause (nodup, perm, sublist, map_strong, step) in any
+  AEC. In ℚ-vector spaces (generic type over `M₀`) that makes `[a, b]` independent although
+  `{a, b}` forces `a + b`, so `infra_10_5_omit_union` and Lemma 10.4's converse were unprovable.
+- **Fix: new clause `ProductAxioms.tower`** is the defining construction of a product, Proposition
+  6.12 (aec.tex 2733): "For bounded types p(x), q(y) over A, realize p in an extension B ≥ A and
+  then realize q^B in a further extension. The joint type of (x, y) over A, denoted p ⊗ q, is
+  independent of all choices". With `q = p₀`, `q^B` is the unique nonalgebraic extension (Prop.
+  10.2, "This extension is its free lift"). Copies of one type are identified in an amalgam
+  (Definition 10.3, 4014: "an identification of two copies of that type is witnessed in an
+  amalgam"). So a product `xs ++ [x]` in a size-`λ₀` section `N` has a strong extension `W` of
+  `N` (size `λ₀`) with a model `M₀ ≤_K B ≤_K W` of size `λ₀` holding `xs` but not `x`. The
+  audit witness `setsProduct` satisfies it (`AEC/Audit/ProductAxiomsAudit.lean`).
+- **`LS(K) ≤ λ₀` (`hls0`) added** to `infra_10_5_omit_union`, `infra_10_4_indep_to_omit`,
+  `infra_10_4_remaining`, `infra_10_4_assemble`, `lemma_10_4`, `infra_10_5_forced_retained`,
+  `infra_10_5_maximal_extend`, `infra_10_5_pregeom_idem`, `infra_10_5_forces` (Theorem 10.5
+  and the matroid layer already carry it). Prop. 10.2: "a sufficiently closed single-model level
+  λ₀"; Def. 10.3 (4012): "Two sections lie in a third section of size λ₀, by the
+  Löwenheim–Skolem axiom and coherence". Refuting `Forces` needs one section holding `S`, `G`
+  and `x` together.
+- **Route (paper's, 4022–4024 and 4040).** `infra_10_4_section` puts `S ∪ G ∪ {x}` and `M₀` in one
+  section `N`. `infra_10_4_pair_product`: there `S, x` is a product (Def 10.3: "Products are
+  permutation invariant, so independence is a property of the underlying finite set").
+  `tower` then gives "a coupling witnessing that S does not force x" (4024). Its model contains
+  `G` because `S` forces `G` ("It contains F by the preceding observation and omits x", 4040).
+  The paper reaches the avoiding model through Theorem 7.9 and Proposition 7.5. Here it is the
+  construction of `tp(S/M₀) ⊗ p₀` itself, and 7.9 is used only to make it all-dominated, which
+  the proof doesn't need.

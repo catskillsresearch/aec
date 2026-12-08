@@ -43,11 +43,12 @@ private theorem forces_mono {K : AbstractElementaryClass.{u}} (D : MinimalData K
 private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     ∀ F : Set M.carrier, F.Finite → F ⊆ {x | InPointSet D M incl x} →
       ∀ x, x ∈ {x | InPointSet D M incl x} →
         (x ∈ pointClosure D M incl F ↔ Forces D M incl F x) := by
-  simpa using infra_10_5_forces K D hD M incl hM hstrong hcard
+  simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
 
 private theorem point_extends_empty {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
@@ -76,7 +77,8 @@ private theorem point_not_closure_empty {K : AbstractElementaryClass.{u}} (D : M
 theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     ∀ F : Set M.carrier, F ⊆ {x | InPointSet D M incl x} →
       pointClosure D M incl (pointClosure D M incl F) ⊆ pointClosure D M incl F := by
   intro F hFP x hx
@@ -131,7 +133,7 @@ theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u}) [CategoricalUn
   have hxclH : x ∈ pointClosure D M incl H := by
     simpa [pointClosure] using And.intro hxpair.1 ⟨H, subset_rfl, hHfin, hHinf⟩
   have hForH : Forces D M incl H x :=
-    (closure_iff_forces K D hD M incl hM hstrong hcard H hHfin hHP x hxpair.1).mp hxclH
+    (closure_iff_forces K D hD M incl hM hstrong hcard hls0 H hHfin hHP x hxpair.1).mp hxclH
   obtain ⟨S, hmax⟩ := exists_maximal_independent D M incl U hUfin
   have hSne : S ≠ ∅ := by
     intro hS0
@@ -158,11 +160,11 @@ theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u}) [CategoricalUn
     have hyP : InPointSet D M incl y := hHP hy
     have hyU : y ∈ pointClosure D M incl U := hHu y hy
     have hForU : Forces D M incl U y :=
-      (closure_iff_forces K D hD M incl hM hstrong hcard U hUfin hUP y hyP).mp hyU
+      (closure_iff_forces K D hD M incl hM hstrong hcard hls0 U hUfin hUP y hyP).mp hyU
     have hnot : ¬ IndependentlyExtends (pointIndep D M incl) y S := by
       by_cases hyUm : y ∈ U
       · exact hmax.2.2 y hyUm
-      · exact infra_10_5_maximal_extend K D hD M incl hM hstrong hcard U hUfin hUP y hyP
+      · exact infra_10_5_maximal_extend K D hD M incl hM hstrong hcard hls0 U hUfin hUP y hyP
           hForU S hmax hyUm hSne
     have hnot' : ¬ IndependentlyExtends (pointIndep D M incl) y {z | z ∈ ys} := by
       simpa [hSeq] using hnot
@@ -173,7 +175,7 @@ theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u}) [CategoricalUn
     have hindep : IndependentlyExtends (pointIndep D M incl) x {y | y ∈ ys} := by
       simpa [hSeq] using hext
     have hnotFor : ¬ Forces D M incl (H ∪ {y | y ∈ ys}) x :=
-      infra_10_5_omit_union K D hD M incl hM hstrong hcard ys x hI hxpair.1 hindep H hHfin hHP
+      infra_10_5_omit_union K D hD M incl hM hstrong hcard hls0 ys x hI hxpair.1 hindep H hHfin hHP
         hxH hfor
     exact hnotFor (forces_mono D M incl Set.subset_union_left hForH)
   have hxU : x ∈ pointClosure D M incl U := by

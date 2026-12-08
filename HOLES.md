@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:48:01Z\
-**`sorry` tokens in `AEC/`:** 65 · 63 open · 12 blocked · 0 idk · 1270 done + 155 provisional · 1500 nodes.
+**Updated:** 2026-12-08T12:51:26Z\
+**`sorry` tokens in `AEC/`:** 65 · 64 open · 13 blocked · 0 idk · 1270 done + 155 provisional · 1502 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_5_omit_union` | open | blocked |
 
 ## Open now
 
@@ -26,7 +28,8 @@ _None._
 | `general_proposition_7_8_scheme` | goal | Prop 7.8 (arbitrary working scheme) | `AEC/Section7/general_proposition_7_8_scheme.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
-| `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `AEC/Section10/infra_10_5_omit_union.lean` |  |
+| `infra_10_4_pair_product` | infra | 10.4 S, x is a product in a section holding them | `AEC/Section10/infra_10_4_pair_product.lean` |  |
+| `infra_10_4_section` | infra | 10.4 one section of size λ₀ holds M₀ and a finite configuration | `AEC/Section10/infra_10_4_section.lean` |  |
 | `infra_10_6_pB_exist` | infra | 10.6: existence of p^B (mixed free extension + Lemma 10.1) | `AEC/Section10/infra_10_6_pB_exist.lean` |  |
 | `infra_10_6_pB_lift` | infra | 10.6: p^B lifts freely along pointed arrows | `AEC/Section10/infra_10_6_pB_lift.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
@@ -522,6 +525,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -790,19 +806,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1580,7 +1583,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step |  |
 | done | `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English |  |
 | done | `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence |  |
+| open | `infra_10_4_pair_product` | infra | 10.4 S, x is a product in a section holding them |  |
 | provisional | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `infra_10_4_indep_to_omit` |
+| open | `infra_10_4_section` | infra | 10.4 one section of size λ₀ holds M₀ and a finite configuration |  |
 | done | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `infra_10_5_remaining`, `lemma_10_4` |
 | done | `infra_10_5_card` | infra | 10.5 closure bounds |  |
@@ -1594,7 +1599,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
 | provisional | `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `infra_10_5_rel_closed` |
 | provisional | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced | `infra_10_5_forced_retained` |
-| open | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points |  |
+| blocked | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `infra_10_4_pair_product`, `infra_10_4_section` |
 | provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch`, `infra_10_5_pregeom_idem` |
 | provisional | `infra_10_5_pregeom_exch` | infra | 10.5 exchange | `infra_10_5_exch_finite` |
 | done | `infra_10_5_pregeom_ext` | infra | 10.5 extensivity |  |

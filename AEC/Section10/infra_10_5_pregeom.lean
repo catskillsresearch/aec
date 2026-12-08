@@ -52,7 +52,7 @@ theorem infra_10_5_pregeom (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   · simpa [P, cl] using
       infra_10_5_pregeom_mono K D hD M incl hM hstrong hcard
   · simpa [P, cl] using
-      infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard
+      infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard hls0
   · simpa [P, cl] using
       infra_10_5_pregeom_exch K D hD M incl hM hstrong hcard hls0
 

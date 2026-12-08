@@ -33,11 +33,12 @@ private theorem closure_mono {K : AbstractElementaryClass.{u}} (D : MinimalData 
 private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
+    (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0) :
     ∀ G : Set M.carrier, G.Finite → G ⊆ {z | InPointSet D M incl z} →
       ∀ z, InPointSet D M incl z →
         (z ∈ pointClosure D M incl G ↔ Forces D M incl G z) := by
-  simpa using infra_10_5_forces K D hD M incl hM hstrong hcard
+  simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
 
 private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
@@ -142,7 +143,7 @@ theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       simpa [pointClosure] using And.intro hxpair.1 ⟨H, Set.Subset.rfl, hHfin, hInf⟩
     exact closure_mono D M incl hHimg hxH
   have hFor : Forces D M incl (g '' Fset) x :=
-    (closure_iff_forces K D hD M incl hM hstrong hcard (g '' Fset) hGfin hGP x hxpair.1).mp hxclG
+    (closure_iff_forces K D hD M incl hM hstrong hcard hls0 (g '' Fset) hGfin hGP x hxpair.1).mp hxclG
   have hFin : Fset ⊆ Set.range iA := fun a ha => hcovA a (Or.inr ha)
   have hhit : ∀ a ∈ g '' Fset, ∀ c, e c = a → ∃ d, k d = c := by
     intro a ha c hc

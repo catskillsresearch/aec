@@ -7882,5 +7882,29 @@
   "score": 20,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_10_4_section": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "L\u00f6wenheim\u2013Skolem hull of M\u2080 \u222a F \u222a {x} plus coherence.",
+  "score": 15,
+  "tier": "T2",
+  "tierName": "easy"
+ },
+ "infra_10_4_pair_product": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Pull the independent list back to the section and permute.",
+  "score": 20,
+  "tier": "T2",
+  "tierName": "easy"
  }
 }

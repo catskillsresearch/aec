@@ -96,6 +96,7 @@ theorem infra_10_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hincl : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0)
     (xs : List M.carrier) (x : M.carrier) (hI : FiniteIndependent D M incl xs)
     (hx : InPointSet D M incl x) :
     ¬ Forces D M incl {y | y ∈ xs} x ↔
@@ -105,7 +106,7 @@ theorem infra_10_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_4_key_estimate
   have := infra_10_4_coherence
   have := infra_10_4_closure
-  exact infra_10_4_remaining K D hD M incl hM hincl hcard xs x hI hx
+  exact infra_10_4_remaining K D hD M incl hM hincl hcard hls0 xs x hI hx
 /-- **Lemma 10.4** (The containment test). For a finite independent set `S ⊆ P(M)` and
 `x ∈ P(M)`, `S` fails to force `x` if and only if `S ∪ {x}` is independent with `x ∉ S`.
 
@@ -113,16 +114,20 @@ theorem infra_10_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
 (`CategoricalUnbounded K`, `M₀ ≤_K M` with `‖M‖ ≥ λ₀`), the product clauses of Definition 10.3
 (`MinimalData.ProductAxioms`), and the missing hypothesis `x ∈ P(M)`. The former statement was
 false for the abstract `productCopies` (`AEC.Audit.lemma_10_4_false`, `noPairs`, which violates
-`ProductAxioms.step`). -/
+`ProductAxioms.step`). `LS(K) ≤ λ₀` (λ₀ is "a sufficiently closed single-model level",
+Proposition 10.2; Definition 10.3: "Two sections lie in a third section of size λ₀, by the
+Löwenheim–Skolem axiom and coherence") supplies the section holding `S` and `x` together; the
+converse uses `ProductAxioms.tower` (Proposition 6.12's construction of `tp(S/M₀) ⊗ p₀`). -/
 theorem lemma_10_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (D : MinimalData K)
     (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hincl : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0)
     (xs : List M.carrier) (x : M.carrier) (hI : FiniteIndependent D M incl xs)
     (hx : InPointSet D M incl x) :
     ¬ Forces D M incl {y | y ∈ xs} x ↔
       IndependentlyExtends (pointIndep D M incl) x {y | y ∈ xs} :=
-  infra_10_4_assemble K D hD M incl hM hincl hcard xs x hI hx
+  infra_10_4_assemble K D hD M incl hM hincl hcard hls0 xs x hI hx
 theorem infra_10_5_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)

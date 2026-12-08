@@ -5799,6 +5799,18 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_10_4_section": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_4_pair_product": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-08T12:47:21Z",

@@ -26,6 +26,7 @@ theorem infra_10_5_maximal_extend (K : AbstractElementaryClass.{u}) [Categorical
     (D : MinimalData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
+    (hls0 : ls K ≤ D.lam0)
     (F : Set M.carrier) (hFin : F.Finite) (hFP : F ⊆ {x | InPointSet D M incl x})
     (x : M.carrier) (hx : InPointSet D M incl x) (hFor : Forces D M incl F x)
     (S : Set M.carrier) (hmax : MaximallyIndependent (pointIndep D M incl) F S)
@@ -46,7 +47,7 @@ theorem infra_10_5_maximal_extend (K : AbstractElementaryClass.{u}) [Categorical
       ((infra_10_4_omit_to_indep K D hD M incl hM hstrong hcard ys y hI hyP).mt hnot)
   have hindep : IndependentlyExtends (pointIndep D M incl) x {y | y ∈ ys} := by
     simpa [hSeq] using hext
-  exact infra_10_5_forced_retained K D hD M incl hM hstrong hcard ys x hI hx
+  exact infra_10_5_forced_retained K D hD M incl hM hstrong hcard hls0 ys x hI hx
     hindep F hFin hFP hxF hfor hFor
 
 end

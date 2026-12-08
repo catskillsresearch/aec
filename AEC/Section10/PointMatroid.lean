@@ -143,7 +143,7 @@ theorem pm_steinitz (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       have hJI'' : J ⊆ pointClosure D M incl (insert e I') := by
         intro y hy
         have h1 := infra_10_5_pregeom_mono K D hD M incl hM hstrong hcard _ _ hIcl (hJI hy)
-        exact infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard _ hI''P h1
+        exact infra_10_5_pregeom_idem K D hD M incl hM hstrong hcard hls0 _ hI''P h1
       have hcardeq : (insert e I').ncard = I.ncard := by
         rw [Set.ncard_insert_of_notMem heI' hI'fin, hI', Set.ncard_sdiff_singleton_of_mem hfI]
         have : 0 < I.ncard := Set.ncard_pos hIfin |>.2 ⟨f, hfI⟩

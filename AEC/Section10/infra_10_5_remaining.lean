@@ -51,7 +51,7 @@ theorem infra_10_5_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   obtain ⟨hext, hmono, hidem, hexch⟩ := infra_10_5_pregeom K D hD M incl hM hstrong hcard hls0
   obtain ⟨hpres, hrel⟩ := infra_10_5_maps K D hD M incl hM hstrong hcard hls0
   obtain ⟨hfin, hinf⟩ := infra_10_5_card K D hD M incl hM hstrong hcard hls0
-  exact ⟨hext, hmono, hidem, hexch, infra_10_5_forces K D hD M incl hM hstrong hcard,
+  exact ⟨hext, hmono, hidem, hexch, infra_10_5_forces K D hD M incl hM hstrong hcard hls0,
     hpres, hrel, hfin, hinf⟩
 
 end
