@@ -1035,6 +1035,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_tbc_rich": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_tree": [
    "propext",
    "sorryAx",
@@ -6348,7 +6354,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:56:52Z",
+ "generated": "2026-12-08T15:58:36Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6549,6 +6555,7 @@
   "infra_11_10_tb_build": "theorem",
   "infra_11_10_tb_common": "theorem",
   "infra_11_10_tb_leaf_iso": "theorem",
+  "infra_11_10_tbc_rich": "theorem",
   "infra_11_10_tree": "theorem",
   "infra_11_10_tree_leaves": "theorem",
   "infra_11_10_zero": "theorem",

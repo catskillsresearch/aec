@@ -3162,3 +3162,4 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   at µ. New stub `infra_11_10_tbc_rich` (∃ µ0, at µ ≥ µ0 with G_L categorical, `RichExtensionsAt`), citing
   Proposition 11.6(3) (4399) and the transport of 4498; `infra_11_10_remaining` tails its levels above that µ0
   and passes `hrich` to the tree, the leaves, `tb_build` and `tb_common`.
+- `infra_75s_pf_tests` DONE modulo `infra_610s_exist` (aec.tex 2904 "The testing theorem identifies tp(x/Y) with the free lift of tp(x/X)"): take the tied free lift qB of q↾A (Theorem 6.10, 2710), test size τ0 = g(max σ ℵ₀) of the testing tail; agreement on tests ≤ τ0 gives SameGaloisType qB q by same-level Theorem 6.6 (`infra_79s_testing_level`, 2643), and tied freeness moves along the Galois identification (`infra_79s_tiedFreeMixed_right_congr`). Interpretation only, no repair.
