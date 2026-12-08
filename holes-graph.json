@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:48:52Z",
+ "updated": "2026-12-08T20:50:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
- "doneCount": 1465,
+ "sorryCount": 53,
+ "doneCount": 1466,
  "counts": {
-  "open": 42,
+  "open": 41,
   "blocked": 52,
   "provisional": 130,
-  "done": 1465,
+  "done": 1466,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 42,
+  "open": 41,
   "blocked": 44,
   "provisional": 89,
-  "done": 1315,
+  "done": 1316,
   "idk": 0
  },
  "legend": {
@@ -43,6 +43,11 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
  "statusChanges": [
+  {
+   "id": "infra_78s_tied_reindex",
+   "from": "open",
+   "to": "done"
+  },
   {
    "id": "infra_78s_tied_base_mono",
    "from": "open",
@@ -29336,8 +29341,7 @@
    "holes": [],
    "blockers": [
     "infra_78s_st_fodor",
-    "infra_78s_st_free",
-    "infra_78s_tied_reindex"
+    "infra_78s_st_free"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29391,7 +29395,7 @@
    "label": "Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing",
    "section": 7,
    "file": "AEC/Section7/infra_78s_tied_reindex.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2981 'There are at most ρ^λ = ρ possible lists in the resulting fixed S_j ... one fixed list d witnesses nonfree extensions at stationarily many stages' (lists counted up to reindexing).",
    "path": "main",
@@ -29399,7 +29403,7 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -29411,7 +29415,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

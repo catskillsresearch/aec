@@ -3604,7 +3604,6 @@
   ],
   "infra_78s_tied_reindex": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6754,7 +6753,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:48:52Z",
+ "generated": "2026-12-08T20:50:59Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
