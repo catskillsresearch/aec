@@ -3567,3 +3567,14 @@ changes. Lemma 8.2 itself is unchanged.
   `infra_78_tiedFree_of_upTo`), `infra_613s_trap` (port of `infra_613_trap_in_stage`, feeds `bounded`).
   New vocabulary `General.IsTiedFreeUpTo` (AEC/Section6/TiedFreeUpToScheme.lean, body of the single-model
   `IsTiedFreeUpTo` with `P.scheme ↦ W`).
+
+### `infra_79s_m76_fragment` assembled from Prop 7.3 for a scheme (Dec 8) — interpretation, NOT a repair
+- Paper, Lemma 7.6 proof (aec.tex 2914): "By Proposition 7.3, choose a large-base isolating fragment
+  W ⊆ B with |W| ≤ h(|u, c| + ℵ_0) < ν." New stub `infra_73s_uniform_fragment`: at sufficiently
+  closed levels a relatively isolated q has an isolating fragment of size ≤ h(|q| + ℵ₀), h fixed by
+  the scheme (Prop 7.3, 2852: alternative 2 contradicts isolation, so alternative 1 holds). The
+  existing `general_proposition_7_3` is the weak dichotomy (untied marginal, extension along the
+  tuple's own host) and does not give the uniform fragment; the scheme port of the paper's 7.3
+  (single-model `infra_73_uniform_of_block`, block restriction) is what remains.
+- `infra_79s_m76_fragment` is proved from it, with ν strictly closed under h (2804 "A source level
+  is required to be strictly closed under those bound functions"; `testingClosed`).

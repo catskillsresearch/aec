@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T18:20:52Z",
+ "updated": "2026-12-08T18:21:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 65,
  "doneCount": 1421,
  "counts": {
   "open": 53,
-  "blocked": 54,
+  "blocked": 55,
   "provisional": 122,
   "done": 1421,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 53,
-  "blocked": 48,
+  "blocked": 49,
   "provisional": 89,
   "done": 1262,
   "idk": 0
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_613s_local",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_613s_bounded",
+   "id": "infra_79s_m76_fragment",
    "from": "open",
    "to": "blocked"
   }
@@ -19677,7 +19672,7 @@
    "file": "AEC/Section6/infra_613s_bounded.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_613s_trap. aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local_bounded.",
+   "detail": "aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local_bounded.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19709,7 +19704,7 @@
    "file": "AEC/Section6/infra_613s_local.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_613s_bounded, infra_613s_upto. aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local.",
+   "detail": "aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23792,6 +23787,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_73s_uniform_fragment",
+   "label": "Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ)",
+   "section": 7,
+   "file": "AEC/Section7/infra_73s_uniform_fragment.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2852 'There is a bound function h, depending only on the fixed working scheme ... precisely one of the following alternatives holds for q = tp(u, c/A): 1. q is isolated relative to u by a fragment of size at most h(σ); 2. ...'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
   },
   {
    "id": "infra_74_alldom_reindex",
@@ -29378,9 +29401,9 @@
    "label": "Lemma 7.6 mixed: bounded isolating fragment of q_B",
    "section": 7,
    "file": "AEC/Section7/infra_79s_m76_fragment.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2914 'By Proposition 7.3, choose a large-base isolating fragment W ⊆ B with |W| ≤ h(|u, c| + ℵ₀) < ν.'",
+   "detail": "TRANSITIVE-BLOCKED on infra_73s_uniform_fragment. aec.tex 2914 'By Proposition 7.3, choose a large-base isolating fragment W ⊆ B with |W| ≤ h(|u, c| + ℵ₀) < ν.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -29389,9 +29412,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_73s_uniform_fragment"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_73s_uniform_fragment"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -62940,6 +62967,11 @@
   {
    "from": "infra_613s_trap",
    "to": "infra_613s_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_73s_uniform_fragment",
+   "to": "infra_79s_m76_fragment",
    "kind": "hard"
   },
   {

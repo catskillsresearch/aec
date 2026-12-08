@@ -1,12 +1,15 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_73s_uniform_fragment
+public import AEC.Section7.ClosureLevelT
 
 /-!
 - result: Lemma 7.6 (descent of isolation), mixed levels, arbitrary working scheme
 - step: a bounded isolating fragment of q_B, of size below ν (Proposition 7.3)
 - excerpt: aec.tex 2914 "By Proposition 7.3, choose a large-base isolating fragment W ⊆ B with |W| ≤ h(|u, c| + ℵ₀) < ν."
-- note: piece of `infra_79s_mixed_76`; single-model source `infra_73_uniform_of_block`.
+- note: piece of `infra_79s_mixed_76`; single-model source `infra_73_uniform_of_block`. Proved from
+  `infra_73s_uniform_fragment` (Prop 7.3 at the large level l) with ν strictly closed under h
+  (2804 "A source level is required to be strictly closed under those bound functions").
 -/
 
 @[expose] public section
@@ -32,7 +35,17 @@ theorem infra_79s_m76_fragment {K : AbstractElementaryClass.{u}} {S : SystemShap
         IsRelativelyIsolated qB eb →
         ∃ (ιW : Type u) (Wf : ιW → Occurrence K S (W.asSystem hl B)),
           #ιW < ν ∧ IsIsolatingFragment qB eb Wf := by
-  sorry
+  obtain ⟨h, T3, h3, H3⟩ := infra_73s_uniform_fragment W hW T5 hT5
+  obtain ⟨Cl⟩ := general_levelClosure W hW T5 hT5
+  have hS : EligibleSubclass T5 (testingClosed Cl h) := by
+    refine ⟨fun μ hμ => hμ.1.1, fun κ => ?_, testingClosed_countablySupClosed Cl hT5.2.2 h⟩
+    obtain ⟨μ, hκ, hcl, h0, hgμ⟩ := general_closedTail_under Cl.P T5 hT5.2.1 hT5.2.2 h κ
+    exact ⟨μ, hκ, hcl, h0, hgμ⟩
+  refine ⟨T3 ∩ testingClosed Cl h, h3.inter hS, ?_⟩
+  rintro ν l ⟨-, -, hν0, hνcl⟩ ⟨l3, -⟩ hν hl hνl B qB uIdx cIdx eb hq hidx hiso
+  have hσ : #qB.idx + ℵ₀ < ν := add_lt_of_lt hν0.le hidx hν0
+  obtain ⟨ι, Z, hι, hZ⟩ := H3 l l3 hl qB eb hq (hidx.trans_le hνl) hiso
+  exact ⟨ι, Z, hι.trans_lt (hνcl _ le_add_self hσ), hZ⟩
 
 end
 end AEC
