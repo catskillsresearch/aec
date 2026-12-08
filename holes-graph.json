@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T11:53:27Z",
+ "updated": "2026-12-08T11:55:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
- "doneCount": 1256,
+ "sorryCount": 56,
+ "doneCount": 1258,
  "counts": {
-  "open": 56,
-  "blocked": 5,
+  "open": 55,
+  "blocked": 4,
   "provisional": 152,
-  "done": 1256,
+  "done": 1258,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
-  "blocked": 5,
+  "open": 55,
+  "blocked": 4,
   "provisional": 115,
-  "done": 1104,
+  "done": 1106,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_st_uniq_section",
+   "id": "infra_10_7_st_uniq",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_7_st_uniq_amalg",
    "from": "open",
    "to": "done"
   }
@@ -54,14 +59,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 7,
-   "T4": 42,
+   "T4": 41,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 1,
-   "T4": 2,
+   "T4": 1,
    "T5": 1
   },
   "idk": {
@@ -6582,7 +6587,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6967,7 +6972,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -7224,7 +7229,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 a known product of copies of p^B",
    "sectionTitle": "Section 10",
@@ -7374,7 +7379,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -7398,8 +7403,7 @@
     "infra_10_7_st_chain",
     "infra_10_7_st_copies",
     "infra_10_7_st_local",
-    "infra_10_7_st_testing",
-    "infra_10_7_st_uniq"
+    "infra_10_7_st_testing"
    ],
    "difficulty": {
     "features": {
@@ -7462,7 +7466,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -7502,7 +7506,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: θ copies of x inside B by saturation",
    "sectionTitle": "Section 10",
@@ -7581,7 +7585,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -7648,7 +7652,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: bounded testing over B",
    "sectionTitle": "Section 10",
@@ -7679,7 +7683,7 @@
    "label": "10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀)",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_uniq.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4084: 'In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).' (uniqueness of products, Prop 6.12) Dec 8: assembled from st_uniq_section (λ₀-sections of both hosts containing C ⊆ B with M₀, Z), amalgamation over C at λ₀, st_uniq_fresh (a product w over the amalgam) and st_uniq_amalg (u ~ w over A, v ~ w over A'); joint diagrams below λ₀ chained by StableDiagram.of_strong/trans.",
    "path": "main",
@@ -7695,7 +7699,6 @@
    "verified": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7704,9 +7707,7 @@
     "infra_10_7_st_uniq_fresh",
     "infra_10_7_st_uniq_section"
    ],
-   "blockers": [
-    "infra_10_7_st_uniq_amalg"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7725,7 +7726,7 @@
    "label": "10.7 converse: products over one λ₀-model amalgamate",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_uniq_amalg.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3988 (Prop 10.2) 'over every M₀ ≤_K A ∈ K of size λ₀, there is exactly one nonalgebraic extension of p₀'; induction on the list with a fresh realization and amalgamation at λ₀.",
    "path": "main",
@@ -7738,10 +7739,9 @@
    "paperGoal": false,
    "paper": "10.7 converse: products over one λ₀-model amalgamate",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -56048,8 +56048,12 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_5_omit_union",
+  "infra_10_6_pB",
   "infra_10_6_scheme",
-  "infra_10_7_st_uniq_amalg",
+  "infra_10_7_st_chain",
+  "infra_10_7_st_copies",
+  "infra_10_7_st_local",
+  "infra_10_7_st_testing",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",
@@ -56097,5 +56101,5 @@
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 4
+ "columnCount": 3
 }
