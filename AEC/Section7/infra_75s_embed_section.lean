@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_79s_galois_trans
 
 /-!
 - result: Proposition 7.5 (1), arbitrary working scheme
@@ -36,7 +36,19 @@ theorem infra_75s_embed_section {K : AbstractElementaryClass.{u}} {S : SystemSha
           (b0 : I → Occurrence K S (W.asSystem hμ N0)),
           W.permitted (X := N0) (Y := N) k ∧ W.permitted (X := X) (Y := N0) g0 ∧
           SystemArrow.comp g0 k = g ∧ ∀ i, k.mapOcc (b0 i) = b' i := by
-  sorry
+  classical
+  refine ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, ?_⟩
+  intro μ hμT hμ ν hν hμν X N g hg I b' hI
+  -- request: the image of `X` and the entries of `b'` (aec.tex 2114)
+  let xs : Occurrence K S (W.asSystem hμ X) ⊕ I → Occurrence K S (W.asSystem hν N) :=
+    Sum.elim g.mapOcc b'
+  have hb : #(Occurrence K S (W.asSystem hμ X) ⊕ I) ≤ μ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact (add_le_add (General.cardOcc X) hI.le).trans (add_eq_self (W.eligible_infinite _ hμ)).le
+  obtain ⟨N0, k, hk, hkr⟩ := hW.2.1.downward hν hμ N _ xs hμν hb
+  obtain ⟨g0, hg0, hgc⟩ := infra_79s_factorImage g k hg hk (fun x => hkr (.inl x))
+  refine ⟨N0, k, g0, fun i => (hkr (.inr i)).choose, hk, hg0, hgc, fun i => ?_⟩
+  exact ((hkr (.inr i)).choose_spec).symm
 
 end
 end AEC
