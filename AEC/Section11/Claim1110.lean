@@ -297,8 +297,9 @@ theorem SameOrbit.refl {D : MinimalData K} {U : GeometricSystem K n L} (PU : U.I
   · intro i
     simp [GeometricArrow.refl, Language.Embedding.refl_apply]
 
-/-- The diagrams of `(f, b⁰)` and `(f, b¹)` differ: no pointed amalgam fixes the image of `f`
-and identifies the fresh tuples. Agreement is required only on `f`, not on the rest of `X`. -/
+/-- The diagrams of `(f, b⁰)` and `(f, b¹)` differ: no pointed amalgam (arrows of `G_L`,
+`PointedSystemMap`) fixes the image of `f` and identifies the fresh tuples. Agreement is
+required only on `f`, not on the rest of `X`. -/
 def DiagramsDiffer {D : MinimalData K} {k : ℕ} {X Y0 Y1 : GeometricSystem K n L}
     (P0 : Y0.IsPointed D) (P1 : Y1.IsPointed D)
     (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1)
@@ -307,8 +308,7 @@ def DiagramsDiffer {D : MinimalData K} {k : ℕ} {X Y0 Y1 : GeometricSystem K n 
     (b1 : ∀ i, (Y1.vertex (labs i)).carrier)
     (t : BaseTuple X) : Prop :=
   ¬ ∃ (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
-      (g0 : GeometricArrow K Y0 Z) (g1 : GeometricArrow K Y1 Z),
-      g0.IsPointed P0 PZ ∧ g1.IsPointed P1 PZ ∧
+      (g0 : PointedSystemMap P0 PZ) (g1 : PointedSystemMap P1 PZ),
       (∀ i, g0.onVertex (t.label i) (f0.onVertex (t.label i) (t.val i)) =
         g1.onVertex (t.label i) (f1.onVertex (t.label i) (t.val i))) ∧
       ∀ i, g0.onVertex (labs i) (b0 i) = g1.onVertex (labs i) (b1 i)

@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section11.Claim1110
+public import AEC.Section11.infra_11_10_zero_ktype
+public import AEC.Section11.infra_11_10_zero_lift
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
@@ -20,12 +21,22 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Zero axes. The levels are the sufficiently closed levels of Proposition 10.7 (aec.tex 4074),
+which contain strong limits cofinally; `D` is the minimal data of Proposition 10.2 (λ₀
+sufficiently closed, `LS(K) ≤ λ₀`), as the base change of 10.7 requires. -/
 theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → μ.IsStrongLimit → GLCategoricalAt D n L μ →
-      n = 0 → FreshUniqueness K D (n := n) (L := L) μ := by
-  sorry
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
+      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+        n = 0 → FreshUniqueness K D (n := n) (L := L) μ := by
+  obtain ⟨T, hT, hk⟩ := infra_11_10_zero_ktype K D hD hD0 hls0 hL
+  refine ⟨T, hT, fun μ hμ hSL hcat hn => ?_⟩
+  intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
+  obtain ⟨N, h0, h1, hN, hh0, hh1, hcomm, hb⟩ :=
+    hk μ hμ hn X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
+  exact infra_11_10_zero_lift K D hD hL hn X Y0 Y1 PX P0 P1 f0 f1 hf0 hf1 labs b0 b1
+    N h0 h1 hN hh0 hh1 hcomm hb
 
 end
 end AEC

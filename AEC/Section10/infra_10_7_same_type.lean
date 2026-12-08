@@ -44,7 +44,7 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (C : PointedCopies D W) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
         C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →

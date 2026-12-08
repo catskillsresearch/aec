@@ -64,8 +64,52 @@ def GLCategoricalAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : �
     X.UniformAt μ → Y.UniformAt μ →
     ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧ ∀ t, Function.Bijective (f.onVertex t)
 
-/-- Same type of finite labeled tuples over `X` inside pointed systems: a pair of pointed arrows
-into a common pointed system identifies them and commutes with the inclusions of `X`. -/
+/-- `R` is a witnessing partition of `X` (Definition 11.1): the pieces are disjoint in the top,
+their union is independent there, and every `P(X_t)` is the closure of the pieces below `t`.
+aec.tex 4324: "The basis partition witnesses the definition; it is not named in the system
+structure." -/
+def GeometricSystem.IsWitnessingPartition {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} (X : GeometricSystem K n L)
+    (R : ∀ s, s ∈ L → Set (X.vertex s).carrier) : Prop :=
+  (∀ s (hs : s ∈ L) t (ht : t ∈ L), s ≠ t →
+    Disjoint (X.le (Finset.subset_univ s) '' R s hs) (X.le (Finset.subset_univ t) '' R t ht)) ∧
+  (∀ F : Set (X.vertex Finset.univ).carrier, F.Finite →
+    F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ R s hs ∧ X.le (Finset.subset_univ s) z = y} →
+    X.indep Finset.univ F) ∧
+  ∀ t, X.inP t = PointClosureOf (X.indep t)
+    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ R s hs ∧ X.le hst z = y}
+
+/-- The named pieces of a pointed system are a witnessing partition. -/
+theorem GeometricSystem.IsPointed.piece_witnessing {K : AbstractElementaryClass.{u}}
+    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L}
+    (PX : X.IsPointed D) : X.IsWitnessingPartition X.piece :=
+  ⟨PX.piece_disjoint, fun F hF hsub => (PX.indep_eq _ F).mpr (PX.piece_indep F hF hsub),
+    X.span⟩
+
+/-- **An arrow of `G_L` as in the paper** (aec.tex 4332): "An arrow X → Y is a commuting family
+of pointed strong embeddings for which a witnessing partition for X extends to a witnessing
+partition for Y." The partitions are not the named pieces (aec.tex 4324). `GeometricArrow`
+additionally carries the named pieces into the named pieces; it is the arrow used once pieces
+have been chosen ("Choose pieces of X, extend them to pieces of Y", Theorem 11.9(2)). Types
+over a base are computed with these maps. -/
+structure PointedSystemMap {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+    {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
+    (PX : X.IsPointed D) (PY : Y.IsPointed D) where
+  onVertex : ∀ t, Language.Embedding K.τ (X.vertex t).carrier (Y.vertex t).carrier
+  onVertex_strong : ∀ t, K.Strong (onVertex t)
+  comm : ∀ {s t : Finset (Fin n)} (h : s ⊆ t),
+    (onVertex t).comp (X.le h) = (Y.le h).comp (onVertex s)
+  pointed : ∀ t, (onVertex t).comp (PX.copy t) = PY.copy t
+  extends_witness : ∃ (R : ∀ s, s ∈ L → Set (X.vertex s).carrier)
+    (Q : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
+    X.IsWitnessingPartition R ∧ Y.IsWitnessingPartition Q ∧
+      ∀ s (hs : s ∈ L), onVertex s '' R s hs ⊆ Q s hs
+
+/-- Same type of finite labeled tuples over `X` inside pointed systems: a pair of arrows of
+`G_L` (`PointedSystemMap`, partitions not named) into a common pointed system identifies them
+and commutes with the inclusions of `X`. aec.tex 4486: "Types in the pointed scheme over a whole
+pointed base are the underlying K-types: an amalgam or type identification over that base
+already fixes the point." -/
 def SamePointedGeometricType {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     {n : ℕ} {L : Set (Finset (Fin n))}
     {k : ℕ} {X Y0 Y1 : GeometricSystem K n L} (P0 : Y0.IsPointed D) (P1 : Y1.IsPointed D)
@@ -73,8 +117,7 @@ def SamePointedGeometricType {K : AbstractElementaryClass.{u}} (D : MinimalData 
     (b0 : ∀ i, (Y0.vertex (labs i)).carrier)
     (b1 : ∀ i, (Y1.vertex (labs i)).carrier) : Prop :=
   ∃ (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
-    (g0 : GeometricArrow K Y0 Z) (g1 : GeometricArrow K Y1 Z),
-    g0.IsPointed P0 PZ ∧ g1.IsPointed P1 PZ ∧
+    (g0 : PointedSystemMap P0 PZ) (g1 : PointedSystemMap P1 PZ),
     (∀ t, (g0.onVertex t).comp (f0.onVertex t) = (g1.onVertex t).comp (f1.onVertex t)) ∧
     ∀ i, g0.onVertex (labs i) (b0 i) = g1.onVertex (labs i) (b1 i)
 

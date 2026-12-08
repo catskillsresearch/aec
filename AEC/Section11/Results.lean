@@ -286,16 +286,17 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) :=
   infra_11_9_assemble K D hD hL
 theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → μ.IsStrongLimit → GLCategoricalAt D n L μ →
-      FreshUniqueness K D (n := n) (L := L) μ := by
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
+      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+        FreshUniqueness K D (n := n) (L := L) μ := by
   have := infra_11_10_setup
   have := infra_11_10_main_construction
   have := infra_11_10_key_estimate
   have := infra_11_10_coherence
   have := infra_11_10_closure
-  exact infra_11_10_remaining K D hD hL
+  exact infra_11_10_remaining K D hD hD0 hls0 hL
 /-- **Claim 11.10** (Uniqueness of finite fresh types). For a fixed base `X` and a finite ordered
 list of active labels, all jointly fresh tuples with those labels have the same type over `X`.
 
@@ -306,11 +307,12 @@ pointed system (`SamePointedGeometricType`). The former statement for arbitrary 
 the proof of Theorem 11.9 after Proposition 11.7, so `G_L` categoricity at the level is assumed.
 The level is a strong limit, so a cardinal `χ < μ` with `χ ^ (|f| + ℵ₀) = χ` and `2^χ < μ` exists. -/
 theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → μ.IsStrongLimit → GLCategoricalAt D n L μ →
-      FreshUniqueness K D (n := n) (L := L) μ :=
-  infra_11_10_assemble K D hD hL
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
+      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+        FreshUniqueness K D (n := n) (L := L) μ :=
+  infra_11_10_assemble K D hD hD0 hls0 hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
     {L : Set (Finset (Fin n))} :

@@ -327,7 +327,7 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
       ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
-      ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
+      ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
         C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
@@ -368,7 +368,7 @@ theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
       ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
-      ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
+      ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
         C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →

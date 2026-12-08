@@ -27,23 +27,28 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Remaining hole extracted from `infra_11_10_assemble`. The level is a strong limit, which is
-the closure the tree uses: below `μ` there is `χ` with `χ ^ (|f| + ℵ₀) = χ` and `2^χ < μ`. -/
+/-- Remaining hole extracted from `infra_11_10_assemble`. The levels form a class `T` of
+sufficiently closed levels containing strong limits cofinally (aec.tex 4466 "at all sufficiently
+closed uniform levels µ"); at zero axes they are the levels of Proposition 10.7. The level is a
+strong limit, which is the closure the tree uses: below `μ` there is `χ` with
+`χ ^ (|f| + ℵ₀) = χ` and `2^χ < μ`. -/
 theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → μ.IsStrongLimit → GLCategoricalAt D n L μ →
-      FreshUniqueness K D (n := n) (L := L) μ := by
-  obtain ⟨μZero, hZero⟩ := infra_11_10_zero K D hD hL
-  refine ⟨max μZero (Order.succ ℵ₀), ?_⟩
-  intro μ hμ hSL hcat
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ T : Set Cardinal.{u}, (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit) ∧
+      ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
+        FreshUniqueness K D (n := n) (L := L) μ := by
+  obtain ⟨T0, hT0, hZero⟩ := infra_11_10_zero K D hD hD0 hls0 hL
+  refine ⟨{μ | μ ∈ T0 ∧ Order.succ ℵ₀ ≤ μ}, fun κ => ?_, ?_⟩
+  · obtain ⟨μ, hκμ, hμT, hSL⟩ := hT0 (max κ (Order.succ ℵ₀))
+    exact ⟨μ, (le_max_left _ _).trans hκμ, ⟨hμT, (le_max_right _ _).trans hκμ⟩, hSL⟩
+  rintro μ ⟨hμT, hμ0⟩ hSL hcat
   by_cases hn : n = 0
-  · exact hZero μ ((le_max_left _ _).trans hμ) hSL hcat hn
+  · exact hZero μ hμT hSL hcat hn
   · intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
     by_cases hsame : SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1
     · exact hsame
-    · have hμ0 : Order.succ ℵ₀ ≤ μ := (le_max_right _ _).trans hμ
-      have hμω : ℵ₀ < μ := lt_of_lt_of_le (Order.lt_succ ℵ₀) hμ0
+    · have hμω : ℵ₀ < μ := lt_of_lt_of_le (Order.lt_succ ℵ₀) hμ0
       obtain ⟨t, hdiff⟩ :=
         infra_11_10_separating K D hD hL hn hμ0 hSL hcat X Y0 Y1 PX P0 P1
           hX hY0 hY1 f0 f1 hf0 hf1 labs hlabs b0 b1 hfr0 hfr1 hsame

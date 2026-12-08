@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T11:13:15Z",
+ "updated": "2026-12-08T11:23:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
+ "sorryCount": 58,
  "doneCount": 1253,
  "counts": {
-  "open": 56,
-  "blocked": 3,
+  "open": 57,
+  "blocked": 4,
   "provisional": 152,
   "done": 1253,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
-  "blocked": 3,
+  "open": 57,
+  "blocked": 4,
   "provisional": 115,
   "done": 1101,
   "idk": 0
@@ -48,12 +48,12 @@
    "T1": 0,
    "T2": 0,
    "T3": 8,
-   "T4": 41,
+   "T4": 42,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
-   "T2": 0,
+   "T2": 1,
    "T3": 1,
    "T4": 1,
    "T5": 1
@@ -8900,13 +8900,59 @@
    "label": "Claim 11.10 at zero axes",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zero.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "Zero axes: uniqueness of finite fresh types is the base-change calculation of Proposition 10.7.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Claim 11.10 at zero axes",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_10_zero_ktype",
+    "infra_11_10_zero_lift"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_10_zero_ktype",
+    "infra_11_10_zero_lift"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "difficulty": {
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "Assembled from infra_11_10_zero_ktype and infra_11_10_zero_lift.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 2
+  },
+  {
+   "id": "infra_11_10_zero_ktype",
+   "label": "Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zero_ktype.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'At zero axes this is the base-change calculation of Proposition 10.7.' A jointly fresh tuple on zero axes is independent over the whole pointed base X_∅; at the sufficiently closed levels of 10.7 it is a product of copies of p^{X_∅}, and products have one K-type: a K-amalgam of the roots over X_∅ identifies b⁰ and b¹.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change)",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
@@ -8921,19 +8967,59 @@
     "Classical.choice",
     "Quot.sound"
    ],
+   "column": 1,
    "difficulty": {
-    "score": 56,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "Zero-axis case of Claim 11.10: types over a pointed base are the underlying K-types (Proposition 10.7).",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
      "statementTokens": null,
      "unfinishedBlockers": 0
-    }
-   },
-   "column": 1
+    },
+    "reason": "Fresh zero-axis tuples are products over the pointed base (Prop 10.7 forward direction plus pregeometry), and products have one K-type (10.6 uniqueness, inductively).",
+    "score": 64,
+    "tier": "T4",
+    "tierName": "hard"
+   }
+  },
+  {
+   "id": "infra_11_10_zero_lift",
+   "label": "Claim 11.10 at zero axes: a K-amalgam over X_∅ is a pointed-scheme type identification",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zero_lift.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.' The amalgam carries the copy of M₀; with a basis of its point set it is a pointed zero-axis system, and both maps are G_∅ arrows (aec.tex 4332; Lemma 11.4).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 at zero axes: a K-amalgam over X_∅ is a pointed-scheme type identification",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Make a K-amalgam a pointed zero-axis system: copy commutes, Delta transported, a basis of the point set (Zorn, finite character), both maps extend bases.",
+    "score": 52,
+    "tier": "T3",
+    "tierName": "medium"
+   }
   },
   {
    "id": "infra_11_11_assemble",
@@ -55670,6 +55756,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_10_zero_ktype",
+   "to": "infra_11_10_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_zero_lift",
+   "to": "infra_11_10_zero",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -55821,7 +55917,8 @@
   "infra_11_10_orbit_bound",
   "infra_11_10_separating",
   "infra_11_10_tree",
-  "infra_11_10_zero",
+  "infra_11_10_zero_ktype",
+  "infra_11_10_zero_lift",
   "infra_11_11_dominated",
   "infra_11_11_free_lift",
   "infra_11_11_product_pos",

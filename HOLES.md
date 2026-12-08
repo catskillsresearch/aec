@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T11:13:15Z\
-**`sorry` tokens in `AEC/`:** 57 · 56 open · 3 blocked · 0 idk · 1253 done + 152 provisional · 1464 nodes.
+**Updated:** 2026-12-08T11:23:33Z\
+**`sorry` tokens in `AEC/`:** 58 · 57 open · 4 blocked · 0 idk · 1253 done + 152 provisional · 1466 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -37,7 +37,8 @@ _None._
 | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound | `AEC/Section11/infra_11_10_orbit_bound.lean` |  |
 | `infra_11_10_separating` | infra | Claim 11.10 bounded testing | `AEC/Section11/infra_11_10_separating.lean` |  |
 | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
-| `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `AEC/Section11/infra_11_10_zero.lean` |  |
+| `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `AEC/Section11/infra_11_10_zero_ktype.lean` |  |
+| `infra_11_10_zero_lift` | infra | Claim 11.10 at zero axes: a K-amalgam over X_∅ is a pointed-scheme type identification | `AEC/Section11/infra_11_10_zero_lift.lean` |  |
 | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `AEC/Section11/infra_11_11_dominated.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `AEC/Section11/infra_11_11_product_pos.lean` |  |
@@ -1656,7 +1657,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
 | open | `infra_11_10_tree` | infra | Claim 11.10 extension tree |  |
-| open | `infra_11_10_zero` | infra | Claim 11.10 at zero axes |  |
+| blocked | `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `infra_11_10_zero_ktype`, `infra_11_10_zero_lift` |
+| open | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) |  |
+| open | `infra_11_10_zero_lift` | infra | Claim 11.10 at zero axes: a K-amalgam over X_∅ is a pointed-scheme type identification |  |
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
 | done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
 | done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |

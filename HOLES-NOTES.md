@@ -2122,3 +2122,33 @@ the complementary pieces has no repeated occurrences. Without it Claim 11.10 (`F
 was false: `b⁰ = (a, a)` and a distinct `b¹ = (c, d)` from a complement of size ≥ 2 would both be
 fresh, and no pair of injective arrows identifies them. Proved users fixed: `infra_11_12_finite_chain`
 (the sequence comes from an embedding ℕ ↪ C_s), two audit witnesses (singleton / empty index).
+
+### Claim 11.10 restated for the zero-axis base change (Dec 8) — interpretation, NOT a repair
+
+Three statement changes, so that the zero-axis case is what aec.tex 4486 says it is ("At zero
+axes this is the base-change calculation of Proposition 10.7. Types in the pointed scheme over a
+whole pointed base are the underlying K-types: an amalgam or type identification over that base
+already fixes the point."):
+1. **Types use the paper's arrows.** `SamePointedGeometricType` / `DiagramsDiffer` now amalgamate
+   by `PointedSystemMap` (new, PointedSystem.lean): "An arrow X → Y is a commuting family of
+   pointed strong embeddings for which a witnessing partition for X extends to a witnessing
+   partition for Y" (aec.tex 4332), with `GeometricSystem.IsWitnessingPartition`; aec.tex 4324:
+   "The basis partition witnesses the definition; it is not named in the system structure." The
+   old form used `GeometricArrow`, which carries the *named* pieces into the *named* pieces of
+   the amalgam; that made a type identification demand a free amalgam of two whole bases, which
+   the zero-axis argument (an ordinary K-amalgam) does not give. `GeometricArrow` itself is
+   unchanged (it is the arrow once pieces are chosen, Theorem 11.9(2) "Choose pieces of X, extend
+   them to pieces of Y and Z").
+2. **Levels.** "at all sufficiently closed uniform levels µ" (aec.tex 4466): `claim_11_10` and its
+   chain now give `∃ T, (∀ κ, ∃ μ ≥ κ, μ ∈ T ∧ μ.IsStrongLimit) ∧ ∀ μ ∈ T, ...` instead of all
+   strong limits above a threshold; at zero axes `T` comes from Proposition 10.7. For that,
+   10.7's class is now `StrongTail W.eligible T` (Tail + strong limits cofinal): `st_tail` closes
+   the closure tail also under `σ ↦ 2^σ` (`general_closedTail_under`), aec.tex 4074 "a
+   sufficiently closed level". Threaded through the 10.7 chain with no proof changes.
+3. **Standing hypotheses.** The 11.10 chain takes `hD0 : D.LamClosed` and `hls0 : ls K ≤ D.lam0`:
+   D is the minimal data of Proposition 10.2 (aec.tex 3990 "There is a sufficiently closed
+   single-model level λ₀"), which 10.7 requires.
+Pre-decomposed: `infra_11_10_zero` (assembled, no own sorry) = `infra_11_10_zero_ktype` (K-amalgam
+of the roots over X_∅ identifying the tuples, from 10.7 at its levels) + `infra_11_10_zero_lift`
+(that amalgam is a pointed zero-axis type identification: copy, Δ, basis of the point set, both
+maps extend bases).

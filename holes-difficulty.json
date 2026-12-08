@@ -6240,10 +6240,10 @@
   }
  },
  "infra_11_10_zero": {
-  "score": 56,
-  "tier": "T3",
-  "tierName": "medium",
-  "reason": "Zero-axis case of Claim 11.10: types over a pointed base are the underlying K-types (Proposition 10.7).",
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "Assembled from infra_11_10_zero_ktype and infra_11_10_zero_lift.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -7642,5 +7642,29 @@
   "score": 70,
   "tier": "T4",
   "tierName": "hard theorem"
+ },
+ "infra_11_10_zero_ktype": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Fresh zero-axis tuples are products over the pointed base (Prop 10.7 forward direction plus pregeometry), and products have one K-type (10.6 uniqueness, inductively).",
+  "score": 64,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_10_zero_lift": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Make a K-amalgam a pointed zero-axis system: copy commutes, Delta transported, a basis of the point set (Zorn, finite character), both maps extend bases.",
+  "score": 52,
+  "tier": "T3",
+  "tierName": "medium"
  }
 }

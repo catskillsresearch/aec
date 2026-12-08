@@ -103,6 +103,14 @@ theorem infra_10_6_coherence : True := trivial
 /-- English proof step for `proposition_10_6`: closure / packaging into the stated conclusion. -/
 theorem infra_10_6_closure : True := trivial
 
+/-- An unbounded class `T ⊆ S` of sufficiently closed levels that contains strong limits
+cofinally: the closure tail of Proposition 10.7 (aec.tex 4074 "a sufficiently closed level
+much larger than λ₀") is closed under `σ ↦ 2^σ` as well as the fixed bounds, so its closure
+points are strong limits. Claim 11.10 (aec.tex 4484, inside Theorem 11.9 "at all sufficiently
+closed uniform levels µ") uses those levels. -/
+def StrongTail (S T : Set Cardinal.{u}) : Prop :=
+  Tail S T ∧ ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T ∧ μ.IsStrongLimit
+
 /-- The type of the list `xs` over the pointed model `B` (embedded by `g`) is the product of
 copies of `p^B`: each entry realizes `p₀` and, in some strong extension, lies outside a strong
 submodel containing `B` and the earlier entries (successive free nonalgebraic realizations). -/
