@@ -1,6 +1,9 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_79s_lift_base
+public import AEC.Section7.infra_79s_lift_free
+public import AEC.Section7.infra_79s_tied_congr
+public import AEC.Section7.infra_79s_lift_continuity
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme

@@ -2546,3 +2546,12 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   the arrows `intoX`, `intoY`, `oldX`, `oldY` now land in `X.repiece HX` and `Y.repiece HY`, which
   have the same vertices and inclusions as `X` and `Y` with the fixed partitions as pieces. Arrow
   pointedness is stated vertexwise: `(intoX.onVertex t).comp (PUX.copy t) = PX.copy t`.
+
+### `infra_79s_mixed_76` and `infra_79s_lift` pre-decomposed (Dec 8)
+- Lemma 7.6 mixed (aec.tex 2910-2922), any scheme: `infra_79s_m76_fragment` (Prop 7.3 fragment
+  below ν, 2914), `infra_79s_m76_free_lift` (2920, from `infra_79s_lift_free`),
+  `infra_79s_m76_marginal` (2920), `infra_79s_m76_approx` (2916-2922, approximation list inside A),
+  `infra_79s_m76_restrict` (2922). The mixed_76 proof composes them following 2922.
+- Theorem 7.9 lift (aec.tex 3010): `infra_79s_lift_base` (presentation arrow to level λ),
+  `infra_79s_lift_free` (tied-free lift realized at λ), `infra_79s_tied_congr` (tied freeness over
+  the type, read as the restriction), `infra_79s_lift_continuity` (Def 7.7, 2928).

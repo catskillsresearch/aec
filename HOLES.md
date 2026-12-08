@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:07:30Z\
-**`sorry` tokens in `AEC/`:** 61 · 60 open · 14 blocked · 0 idk · 1294 done + 139 provisional · 1507 nodes.
+**Updated:** 2026-12-08T13:09:27Z\
+**`sorry` tokens in `AEC/`:** 70 · 66 open · 17 blocked · 0 idk · 1294 done + 139 provisional · 1516 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_79s_lift` | open | blocked |
+| `infra_79s_mixed_76` | open | blocked |
+| `infra_79s_m76_free_lift` | open | blocked |
 
 ## Open now
 
@@ -61,9 +65,15 @@ _None._
 | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `AEC/Section7/infra_713s_lift.lean` |  |
 | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `AEC/Section7/infra_713s_unique.lean` |  |
 | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `AEC/Section7/infra_79s_identify.lean` |  |
-| `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `AEC/Section7/infra_79s_lift.lean` |  |
-| `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `AEC/Section7/infra_79s_mixed_76.lean` |  |
+| `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ | `AEC/Section7/infra_79s_lift_base.lean` |  |
+| `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
+| `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) | `AEC/Section7/infra_79s_lift_free.lean` |  |
+| `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `AEC/Section7/infra_79s_m76_approx.lean` |  |
+| `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B | `AEC/Section7/infra_79s_m76_fragment.lean` |  |
+| `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal | `AEC/Section7/infra_79s_m76_marginal.lean` |  |
+| `infra_79s_m76_restrict` | infra | Lemma 7.6 mixed: restriction identifies q_A' with q_A | `AEC/Section7/infra_79s_m76_restrict.lean` |  |
 | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair | `AEC/Section7/infra_79s_retraction_pair.lean` |  |
+| `infra_79s_tied_congr` | infra | Tied freeness depends only on the type | `AEC/Section7/infra_79s_tied_congr.lean` |  |
 | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization | `AEC/Section7/infra_79s_transport.lean` |  |
 | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `AEC/Section8/infra_82_mark_push_tied.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
@@ -766,11 +776,20 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79_tiedFreeMixed_right_congr` | infra | Mixed tied freeness transported along a Galois type of the upper tuple |  |
 | blocked | `infra_79s_descent` | infra | 7.9 (any scheme) descent | `infra_79s_mixed_76` |
 | open | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X |  |
-| open | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ |  |
+| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_base`, `infra_79s_lift_continuity`, `infra_79s_lift_free`, `infra_79s_tied_congr` |
+| open | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
+| open | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |
+| open | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) |  |
 | blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme`, `infra_79s_lift`, `infra_79s_transport` |
-| open | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) |  |
+| open | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W |  |
+| open | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B |  |
+| blocked | `infra_79s_m76_free_lift` | infra | Lemma 7.6 mixed: lift q_A' freely to B | `infra_79s_lift_free` |
+| open | `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal |  |
+| open | `infra_79s_m76_restrict` | infra | Lemma 7.6 mixed: restriction identifies q_A' with q_A |  |
+| blocked | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `infra_79s_m76_approx`, `infra_79s_m76_fragment`, `infra_79s_m76_free_lift`, `infra_79s_m76_marginal`, `infra_79s_m76_restrict` |
 | done | `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X |  |
 | open | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair |  |
+| open | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type |  |
 | open | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
 | done | `lemma_7_11` | goal | Lem 7.11 |  |

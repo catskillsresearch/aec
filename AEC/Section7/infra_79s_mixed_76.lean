@@ -1,6 +1,10 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_79s_m76_fragment
+public import AEC.Section7.infra_79s_m76_free_lift
+public import AEC.Section7.infra_79s_m76_marginal
+public import AEC.Section7.infra_79s_m76_approx
+public import AEC.Section7.infra_79s_m76_restrict
 
 /-!
 - result: Lemma 7.6 (descent of isolation), mixed levels, arbitrary working scheme
