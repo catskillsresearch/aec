@@ -5802,7 +5802,6 @@
   ],
   "infra_10_4_section": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

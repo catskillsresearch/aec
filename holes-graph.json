@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T12:51:26Z",
+ "updated": "2026-12-08T12:52:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 1270,
+ "sorryCount": 64,
+ "doneCount": 1271,
  "counts": {
-  "open": 64,
+  "open": 63,
   "blocked": 13,
   "provisional": 155,
-  "done": 1270,
+  "done": 1271,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 62,
+  "open": 61,
   "blocked": 10,
   "provisional": 118,
-  "done": 1118,
+  "done": 1119,
   "idk": 0
  },
  "legend": {
@@ -44,15 +44,15 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_5_omit_union",
+   "id": "infra_10_4_section",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 7,
    "T4": 44,
    "T5": 7
@@ -5768,15 +5768,15 @@
    "label": "10.4 one section of size λ₀ holds M₀ and a finite configuration",
    "section": 10,
    "file": "AEC/Section10/infra_10_4_section.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Definition 10.3 (4012) 'Two sections lie in a third section of size λ₀, by the Löwenheim–Skolem axiom and coherence': M₀ ∪ F ∪ {x} lies in one strong section of size λ₀ (LS(K) ≤ λ₀).",
+   "detail": "Definition 10.3 (4012) 'Two sections lie in a third section of size λ₀, by the Löwenheim–Skolem axiom and coherence': M₀ ∪ F ∪ {x} lies in one strong section of size λ₀ (LS(K) ≤ λ₀). DONE: Löwenheim–Skolem hull of range(incl) ∪ F ∪ {x} (exists_strong_hull_exact_card, LS(K) ≤ λ₀) and coherence for the factored copy of M₀.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.4 one section of size λ₀ holds M₀ and a finite configuration",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -5784,7 +5784,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6329,7 +6328,7 @@
    "file": "AEC/Section10/infra_10_5_omit_union.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_4_pair_product, infra_10_4_section. Proved from stubs infra_10_4_section and infra_10_4_pair_product and ProductAxioms.tower (Proposition 6.12's construction of tp(S/M₀) ⊗ p₀, aec.tex 2733): the coupling contains S, hence the points G forced by S, and omits x (aec.tex 4024, 4040). Needs LS(K) ≤ λ₀ (Prop 10.2 'sufficiently closed').",
+   "detail": "Proved from stubs infra_10_4_section and infra_10_4_pair_product and ProductAxioms.tower (Proposition 6.12's construction of tp(S/M₀) ⊗ p₀, aec.tex 2733): the coupling contains S, hence the points G forced by S, and omits x (aec.tex 4024, 4040). Needs LS(K) ≤ λ₀ (Prop 10.2 'sufficiently closed').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6339,8 +6338,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_10_4_pair_product",
-    "infra_10_4_section"
+    "infra_10_4_pair_product"
    ],
    "declKind": "theorem",
    "deps": [
@@ -57459,7 +57457,6 @@
   "infra_10_1_moved_realization",
   "infra_10_2_type",
   "infra_10_4_pair_product",
-  "infra_10_4_section",
   "infra_10_6_pB_exist",
   "infra_10_6_pB_lift",
   "infra_10_6_scheme",
