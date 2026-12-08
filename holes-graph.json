@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T18:34:06Z",
+ "updated": "2026-12-08T18:36:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 60,
  "doneCount": 1430,
  "counts": {
-  "open": 50,
-  "blocked": 51,
+  "open": 49,
+  "blocked": 52,
   "provisional": 122,
   "done": 1430,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 50,
-  "blocked": 45,
+  "open": 49,
+  "blocked": 46,
   "provisional": 89,
   "done": 1271,
   "idk": 0
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_67s_realize_back",
+   "id": "infra_82_mixed_reflect_types",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -54,14 +54,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 17,
+   "T4": 16,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 6,
-   "T4": 16,
+   "T4": 17,
    "T5": 3
   },
   "idk": {
@@ -31611,9 +31611,9 @@
    "label": "Lem 8.2 small pair isomorphism test",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_types.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.",
+   "detail": "TRANSITIVE-BLOCKED on infra_72s_tied_of_isolated_mixed. aec.tex 3333 'To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there, and the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.' REPAIR OF STUB DECOMPOSITION (Dec 8): takes the small isomorphism built in 3331 ('Small-level homogeneity extends this match to an isomorphism of the small bases'), i.e. e carrying the isolating fragment Z to its realized copy, and the large pair isomorphism beta by components; returns an eligible subclass of R; [CategoricalUnbounded K], hTA.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -31622,10 +31622,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_72s_tied_of_isolated_mixed"
+   ],
    "declKind": "theorem",
    "deps": [
-    "infra_82_mark_reflect_general"
+    "general_theorem_6_6",
+    "infra_72s_tied_of_isolated_mixed",
+    "infra_82_mark_reflect_general",
+    "infra_82_pointed_general"
    ],
    "idk": false,
    "axioms": [
@@ -63060,6 +63065,21 @@
   {
    "from": "infra_613s_trans",
    "to": "infra_613s_bounded",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_6",
+   "to": "infra_82_mixed_reflect_types",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72s_tied_of_isolated_mixed",
+   "to": "infra_82_mixed_reflect_types",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_pointed_general",
+   "to": "infra_82_mixed_reflect_types",
    "kind": "hard"
   },
   {

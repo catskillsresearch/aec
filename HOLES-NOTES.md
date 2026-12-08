@@ -3613,3 +3613,20 @@ changes. Lemma 8.2 itself is unchanged.
 - With `infra_613s_upto` this completes `infra_613s_local` (assembled in 04a6081), and so
   `infra_713s_cont_finite`.
 - `infra_67s_realize_back` proved: Saturation (Definition 5.2(3)) realizes the joint diagram of A and B in the amalgam Z over i(A) at level µ (all of A and B: at most ν < µ occurrences), pulled back into N by the homogeneity isomorphism N ≅ Z'; diagram_iso gives a structural isomorphism θ : Z ≅ N matching the enumerations, and g = k ≫ θ. Interpretation of the proof route (one saturation step for all of B), not a repair.
+
+### Lemma 8.2 mixed reflection, types step (Dec 8) — REPAIR OF STUB DECOMPOSITION
+- `infra_82_mixed_reflect_types` took an arbitrary base isomorphism `e` and only the orbit hypothesis,
+  so its conclusion was the whole reflection claim and `e` was unusable. The English (3333) "To check
+  that the small isomorphism transports the types ..." uses the small isomorphism of 3331 ("Small-level
+  homogeneity extends this match to an isomorphism of the small bases"), which carries the first small
+  approximation list (isolating fragment `Z` of `(b₁, t₁)`) to its realized copy `Wcopy` whose diagram
+  matches the transported list in `N₂.X` (3331 "realize a copy of this list over the second small
+  approximation list"). These, and the large pair isomorphism `β` by components, are now hypotheses;
+  the caller `infra_82_mixed_reflect_above` already builds all of them.
+- Shape: returns an eligible subclass of `R` (mixed Lemma 7.2 "at sufficiently closed eligible levels",
+  2816; `infra_82_mark_reflect_general`), with `[CategoricalUnbounded K]` and `hTA` (Definition 8.1,
+  3303). `infra_82_mixed_reflect_above` and `infra_82_mixed_reflect_general` now take the same and
+  return the subclass directly; callers `Lemma82Steps` and `infra_82_remaining` pass `hTA` (in scope).
+- Board edges by the paper's citations in 3333: Theorem 6.6 (`general_theorem_6_6`), the mixed Lemma 7.2
+  (`infra_72s_tied_of_isolated_mixed`, "Each list computes the free extension of its small type there"),
+  the small pair isomorphism test (`infra_82_pointed_general`).

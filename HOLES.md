@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:34:06Z\
-**`sorry` tokens in `AEC/`:** 60 · 50 open · 51 blocked · 0 idk · 1430 done + 122 provisional · 1653 nodes.
+**Updated:** 2026-12-08T18:36:53Z\
+**`sorry` tokens in `AEC/`:** 60 · 49 open · 52 blocked · 0 idk · 1430 done + 122 provisional · 1653 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_67s_realize_back` | open | done |
+| `infra_82_mixed_reflect_types` | open | blocked |
 
 ## Open now
 
@@ -63,7 +63,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `AEC/Section7/infra_79s_m76_approx.lean` |  |
 | `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal | `AEC/Section7/infra_79s_m76_marginal.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
-| `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
@@ -1018,7 +1017,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mixed_reflect_homo` | infra | Lem 8.2 small-base homogeneity |  |
 | done | `infra_82_mixed_reflect_realize` | infra | Lem 8.2 realize the list in the small base |  |
 | done | `infra_82_mixed_reflect_transport` | infra | Lem 8.2 transport the approximation list |  |
-| open | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test |  |
+| blocked | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `infra_72s_tied_of_isolated_mixed` |
 | done | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
 | done | `infra_82_orbit_base_auto_single` | infra | Lemma 8.2(4) for P.scheme: the base automorphism |  |
 | done | `infra_82_orbit_criterion_single` | infra | Lemma 8.2(4) reduction for P.scheme: base automorphism criterion |  |

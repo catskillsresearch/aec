@@ -22,15 +22,20 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Assembly of the reflection paragraph of Lemma 8.2 (aec.tex 3331, 3333).
+REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): returns an eligible subclass of `R` (the
+types step `infra_82_mixed_reflect_types` now does), with `[CategoricalUnbounded K]` and `hTA`; the
+types step receives the matched lists and the small isomorphism built here. -/
 theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
+    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    (P : StationaryPrescription K S W)
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
+    (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
           (f₂ : MarkedArrow K S W P M₂ N₂),
-        M₁.μ ∈ R → θ ≤ M₁.μ → M₁.μ = M₂.μ → N₁.μ ∈ R → θ ≤ N₁.μ → N₁.μ = N₂.μ →
-        M₁.μ < N₁.μ →
+        M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ → M₁.μ < N₁.μ →
         ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
           (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
           ∀ σ : M₁.bIdx ≃ M₂.bIdx,
@@ -40,19 +45,18 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
   obtain ⟨θTr, hTr⟩ := infra_82_mixed_reflect_transport W P _hpack _harr _hiso R hR
   obtain ⟨θRe, hRe⟩ := infra_82_mixed_reflect_realize W P _hpack _harr _hiso R hR
   obtain ⟨θHo, hHo⟩ := infra_82_mixed_reflect_homo W P _hpack _harr _hiso R hR
-  obtain ⟨θTy, hTy⟩ := infra_82_mixed_reflect_types W P _hpack _harr _hiso R hR
-  refine ⟨max θTr (max θRe (max θHo θTy)), ?_⟩
-  intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt ι t₁ t₂ hι σ horb
+  obtain ⟨Tty, hTty, hTy⟩ := infra_82_mixed_reflect_types W P _hpack _harr _hiso hTA R hR
+  refine ⟨eligibleTail Tty (max θTr (max θRe θHo)), EligibleSubclass.tail hTty _, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hM hMeq hN hNeq hlt ι t₁ t₂ hι σ horb
+  have hMR : M₁.μ ∈ R := hTty.1 hM.1
+  have hNR : N₁.μ ∈ R := hTty.1 hN.1
+  have hθ := hM.2
+  have hθN := hN.2
   have hθTr : θTr ≤ M₁.μ := le_trans (le_max_left _ _) hθ
   have hθRe : θRe ≤ M₁.μ := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hθ
-  have hθHo : θHo ≤ M₁.μ :=
-    le_trans (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) hθ
-  have hθTy : θTy ≤ M₁.μ :=
-    le_trans (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)) hθ
+  have hθHo : θHo ≤ M₁.μ := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hθ
   have hθTrN : θTr ≤ N₁.μ := le_trans (le_max_left _ _) hθN
   have hθReN : θRe ≤ N₁.μ := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hθN
-  have hθTyN : θTy ≤ N₁.μ :=
-    le_trans (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)) hθN
   obtain ⟨β, hβσ, hX, hY, hβt⟩ := horb
   obtain ⟨γ, Z, hZ⟩ :=
     IsIsolatingFragment.of_relativelyIsolated (M₁.dominated ι t₁ hι)
@@ -70,8 +74,8 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
   have hDiag := W.diagram_trans M₁.X N₂.X M₂.X Z
     (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j))) Wcopy hMid hBack
   obtain ⟨e, he, hbij, hmatch⟩ := hHo M₁ M₂ hMR hθHo hMeq Z Wcopy hγ hDiag
-  exact hTy M₁ M₂ N₁ N₂ f₁ f₂ hMR hθTy hMeq hNR hθTyN hNeq hlt t₁ t₂ hι σ
-    ⟨β, hβσ, hX, hY, hβt⟩ e he hbij
+  exact hTy M₁ M₂ N₁ N₂ f₁ f₂ hM.1 hMeq hN.1 hNeq hlt t₁ t₂ hι σ β hβσ hX hY hβt Z hZ
+    Wcopy hCopy e he hbij hmatch
 
 end
 end AEC
