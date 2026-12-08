@@ -377,6 +377,8 @@ public import AEC.Section7.infra_78s_anchors
 public import AEC.Section7.infra_78s_en_build
 public import AEC.Section7.infra_78s_engine
 public import AEC.Section7.infra_78s_en_levels
+public import AEC.Section7.infra_78s_es_present
+public import AEC.Section7.infra_78s_es_galois
 public import AEC.Section7.infra_78s_en_seed
 public import AEC.Section7.infra_78s_matrix
 public import AEC.Section7.infra_78s_pair

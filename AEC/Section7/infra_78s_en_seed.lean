@@ -1,12 +1,15 @@
 module
 
 public import AEC.Section7.infra_78s_matrix
+public import AEC.Section7.infra_78s_es_present
+public import AEC.Section7.infra_78s_es_galois
+public import AEC.Section6.infra_610s_exist
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: the seed (X_0, Y_0 and the mark b)
 - excerpt: aec.tex 2942 "Extend X by a presentation arrow to a level-κ object X_0, and choose Y_0 ≥ X_0 containing a realization b of the free lift of p."
-- note: piece of `infra_78s_engine` (input of `infra_78s_en_build`); general-scheme counterpart of SeedStage.lean. Interpretation: `p` is at `X`'s level (`p.ν = λ`, Section 7 preamble 2802 "All objects and extensions in a displayed type are at one eligible level"). Stub (Dec 8).
+- note: piece of `infra_78s_engine` (input of `infra_78s_en_build`); general-scheme counterpart of SeedStage.lean. Interpretation: `p` is at `X`'s level (`p.ν = λ`, Section 7 preamble 2802 "All objects and extensions in a displayed type are at one eligible level"). Assembled (Dec 8) from `infra_78s_es_present` (the presentation arrow X → X_0, Definition 5.2(2)), Theorem 6.10 existence across levels (`infra_610s_exist`, aec.tex 2710 "There is a specified actual type p_B over B, called its free lift, extending p") and `infra_78s_es_galois` (the realization has the type p over X). Interpretation (not a repair): "a realization b of the free lift of p" is the tied free lift (`General.IsTiedFreeMixed`) realized in Y_0 ≥ X_0, with tp(b/X) = p.
 -/
 
 @[expose] public section
@@ -37,7 +40,25 @@ theorem infra_78s_en_seed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           (b0 : p.idx → Occurrence K S (W.asSystem hκ Y0)),
           SameGaloisType p ((asTuple j0 hj0 b0).restrict ι0 hι0) (Equiv.refl _) (Equiv.refl _) ∧
           General.IsTiedFreeMixed ι0 p (asTuple j0 hj0 b0) (Equiv.refl _) := by
-  sorry
+  obtain ⟨Te, he, Hex⟩ := infra_610s_exist W hW T5 hT5
+  obtain ⟨Tg, hg, Hg⟩ := infra_78s_es_galois W hW T5 hT5
+  refine ⟨Te ∩ Tg, he.inter hg, ?_⟩
+  rintro μ κ ⟨me, mg⟩ ⟨ke, kg⟩ hμκ hμ hκ X p hidx hpν
+  -- "Extend X by a presentation arrow to a level-κ object X_0"
+  obtain ⟨X0, ι0, hι0⟩ := infra_78s_es_present W hW hμ hκ hμκ.le X
+  -- "choose Y_0 ≥ X_0 containing a realization b of the free lift of p" (Theorem 6.10)
+  obtain ⟨qB, eB, hqν, hD, hT⟩ := Hex μ κ me ke hμ hκ hμκ.le ι0 hι0 p hpν hidx
+  rcases qB with ⟨ν', hν', host, incl, hincl, idx, val⟩
+  dsimp only at hqν eB hD hT
+  subst hqν
+  refine ⟨X0, host, ι0, hι0, incl, hincl, fun a => val (eB a), ?_, ?_⟩
+  · -- the free lift extends p: the mark has the type p over X
+    apply Hg μ ν' mg kg hμκ hμ p ((asTuple incl hincl (fun a => val (eB a))).restrict ι0 hι0)
+      (Equiv.refl _) hpν rfl hidx
+    intro β Z hβ
+    refine infra_79s_dEq_transport (hD Z hβ) (Equiv.refl _) (fun _ => rfl) ?_
+    rintro (k | x) <;> rfl
+  · exact hT
 
 end
 end AEC
