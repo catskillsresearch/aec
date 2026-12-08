@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:03:10Z",
+ "updated": "2026-12-08T13:03:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 1281,
+ "sorryCount": 63,
+ "doneCount": 1290,
  "counts": {
-  "open": 63,
+  "open": 62,
   "blocked": 16,
-  "provisional": 147,
-  "done": 1281,
+  "provisional": 139,
+  "done": 1290,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 61,
+  "open": 60,
   "blocked": 13,
-  "provisional": 110,
-  "done": 1129,
+  "provisional": 102,
+  "done": 1138,
   "idk": 0
  },
  "legend": {
@@ -42,11 +42,57 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_5_exch_finite",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_pregeom",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_pregeom_exch",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_2_partitions",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_2_plus",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_14_4_basis",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_pm_augment",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_pm_closure",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 6,
    "T4": 44,
    "T5": 7
@@ -5849,7 +5895,6 @@
     "lemma_10_4"
    ],
    "blockers": [
-    "infra_10_5_remaining",
     "lemma_10_4"
    ],
    "axioms": [
@@ -5984,15 +6029,15 @@
    "label": "10.5 finite exchange",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_exch_finite.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Finite exchange follows once a subset of an independent set of points is independent.",
+   "detail": "Finite exchange follows once a subset of an independent set of points is independent.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 finite exchange",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [],
@@ -6002,7 +6047,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6340,9 +6384,9 @@
    "label": "10.5 pregeometry axioms",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_pregeom.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Monotonicity of cl_M is proved here. Extensivity, idempotence, and exchange are separate tips.",
+   "detail": "Monotonicity of cl_M is proved here. Extensivity, idempotence, and exchange are separate tips.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6351,9 +6395,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_pregeom_exch"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_pregeom_exch",
@@ -6385,27 +6427,24 @@
    "label": "10.5 exchange",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_pregeom_exch.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Exchange reduces to a finite witness. A point outside that witness drops out, and the finite exchange is a separate tip.",
+   "detail": "Exchange reduces to a finite witness. A point outside that witness drops out, and the finite exchange is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 exchange",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_exch_finite"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_exch_finite"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6579,9 +6618,9 @@
    "label": "infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6590,9 +6629,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_pregeom"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -13594,9 +13631,9 @@
    "label": "Lem 14.2 matched basis partitions",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_partitions.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Witnessing partitions matched on proper faces: choose the minus pieces, then assemble the plus side by Lemma 11.4.",
+   "detail": "Witnessing partitions matched on proper faces: choose the minus pieces, then assemble the plus side by Lemma 11.4.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13605,9 +13642,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_14_2_plus"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_14_2_minus",
@@ -13638,9 +13673,9 @@
    "label": "Lem 14.2 assemble the plus side",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_plus.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
+   "detail": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13649,10 +13684,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_pm_augment",
-    "infra_pm_closure"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_pm_augment",
@@ -13699,7 +13731,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_14_2_partitions",
     "infra_14_2_subcubes"
    ],
    "declKind": "theorem",
@@ -14204,15 +14235,15 @@
    "label": "14.4 a basis of the point geometry of a pointed model",
    "section": 14,
    "file": "AEC/Section14/infra_14_4_basis.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Theorem 10.5 (aec.tex 4026) 'In particular bases exist': Q with every finite subset independent and P(M) = cl(Q).",
+   "detail": "Theorem 10.5 (aec.tex 4026) 'In particular bases exist': Q with every finite subset independent and P(M) = cl(Q). DONE: a base of the finitary point matroid (pointMatroid); its closure is the ground set P(M), and the matroid closure is the point closure (infra_pm_closure).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "14.4 a basis of the point geometry of a pointed model",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -14221,7 +14252,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14473,7 +14503,6 @@
    "holes": [],
    "blockers": [
     "corollary_10_10",
-    "infra_14_4_basis",
     "infra_14_4_zero_system"
    ],
    "declKind": "theorem",
@@ -43836,9 +43865,9 @@
    "label": "Thm 10.5 augmentation (Steinitz)",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
+   "detail": "aec.tex 4026: finitary pregeometry; finite independent I, J with |I|<|J| give e in J \\ I with I+e independent.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43847,9 +43876,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_exch_finite"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_exch_finite",
@@ -43869,9 +43896,9 @@
    "label": "Thm 10.5 matroid closure = point closure",
    "section": 10,
    "file": "AEC/Section10/PointMatroid.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 4026: the point geometry as a finitary Mathlib matroid; its closure is cl_M.",
+   "detail": "aec.tex 4026: the point geometry as a finitary Mathlib matroid; its closure is cl_M.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43880,9 +43907,7 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_pm_augment"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_pm_augment",

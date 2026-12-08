@@ -28,7 +28,14 @@ theorem infra_14_4_basis (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     ∃ Q : Set M.M.carrier,
       (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) ∧
       {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q := by
-  sorry
+  have hM : K.Mem M.M := K.strong_mem_cod M.copy M.copy_strong
+  set Mt := pointMatroid K D hD M.M M.copy hM M.copy_strong hcard hls0
+  obtain ⟨B, hB⟩ := Mt.exists_isBase
+  have hBi : PointIndepSet D M.M M.copy B := hB.indep
+  refine ⟨B, fun F hF hFB => hBi.2 F hFB hF, ?_⟩
+  rw [pointClosureOf_pointIndep D hD M.M M.copy hM B,
+    ← infra_pm_closure K D hD M.M M.copy hM M.copy_strong hcard hls0 hBi.1, hB.closure_eq]
+  rfl
 
 end
 end AEC

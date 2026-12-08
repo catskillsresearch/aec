@@ -572,7 +572,6 @@
   ],
   "infra_10_5_exch_finite": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -613,7 +612,6 @@
   ],
   "infra_10_5_pregeom_exch": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5805,7 +5803,6 @@
   ],
   "infra_14_4_basis": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

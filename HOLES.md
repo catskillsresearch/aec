@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:03:10Z\
-**`sorry` tokens in `AEC/`:** 64 · 63 open · 16 blocked · 0 idk · 1281 done + 147 provisional · 1507 nodes.
+**Updated:** 2026-12-08T13:03:39Z\
+**`sorry` tokens in `AEC/`:** 63 · 62 open · 16 blocked · 0 idk · 1290 done + 139 provisional · 1507 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,17 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_5_exch_finite` | provisional | done |
+| `infra_10_5_pregeom` | provisional | done |
+| `infra_10_5_pregeom_exch` | provisional | done |
+| `infra_10_5_remaining` | provisional | done |
+| `infra_14_2_partitions` | provisional | done |
+| `infra_14_2_plus` | provisional | done |
+| `infra_14_4_basis` | open | done |
+| `infra_pm_augment` | provisional | done |
+| `infra_pm_closure` | provisional | done |
 
 ## Open now
 
@@ -57,7 +67,6 @@ _None._
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes | `AEC/Section14/infra_14_2_subcubes.lean` |  |
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
-| `infra_14_4_basis` | infra | 14.4 a basis of the point geometry of a pointed model | `AEC/Section14/infra_14_4_basis.lean` |  |
 | `infra_14_4_zero_system` | infra | 14.4 a pointed model with a basis is a zero-axis pointed system | `AEC/Section14/infra_14_4_zero_system.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
 | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `AEC/Section7/infra_713s_continuity.lean` |  |
@@ -1584,11 +1593,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble |  |
 | done | `infra_10_4_section` | infra | 10.4 one section of size λ₀ holds M₀ and a finite configuration |  |
 | done | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
-| provisional | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `infra_10_5_remaining`, `lemma_10_4` |
+| provisional | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `lemma_10_4` |
 | done | `infra_10_5_card` | infra | 10.5 closure bounds |  |
 | done | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
 | done | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
-| provisional | `infra_10_5_exch_finite` | infra | 10.5 finite exchange |  |
+| done | `infra_10_5_exch_finite` | infra | 10.5 finite exchange |  |
 | done | `infra_10_5_forced_retained` | infra | 10.5 avoiding model retains the forced points |  |
 | done | `infra_10_5_forces` | infra | 10.5 closure equals forcing |  |
 | done | `infra_10_5_indep_subset` | infra | 10.5 subsets of independent sets are independent |  |
@@ -1597,13 +1606,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_maps` | infra | 10.5 preservation and relative closure |  |
 | done | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced |  |
 | done | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points |  |
-| provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch` |
-| provisional | `infra_10_5_pregeom_exch` | infra | 10.5 exchange | `infra_10_5_exch_finite` |
+| done | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms |  |
+| done | `infra_10_5_pregeom_exch` | infra | 10.5 exchange |  |
 | done | `infra_10_5_pregeom_ext` | infra | 10.5 extensivity |  |
 | done | `infra_10_5_pregeom_idem` | infra | 10.5 idempotence |  |
 | done | `infra_10_5_pres` | infra | 10.5 strong maps preserve and reflect closure |  |
 | done | `infra_10_5_rel_closed` | infra | 10.5 relative closedness of the point set |  |
-| provisional | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `infra_10_5_pregeom` |
+| done | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble |  |
 | done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `infra_10_6_remaining`, `theorem_10_5` |
 | done | `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion |  |
@@ -1669,8 +1678,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair` |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
-| provisional | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) | `infra_10_5_exch_finite` |
-| provisional | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure | `infra_pm_augment` |
+| done | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) |  |
+| done | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure |  |
 | done | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps |  |
 | done | `infra_pm_cube_assemble` | infra | Lem 11.4 bases over relative spans assemble |  |
 | done | `infra_pm_indep_insert` | infra | Thm 10.5 exchange for one new point |  |
@@ -1841,9 +1850,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_key_estimate` | infra | lemma_14_2: key estimate / bound / isolation step |  |
 | done | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
 | done | `infra_14_2_minus` | infra | Lem 14.2 pieces on the minus side |  |
-| provisional | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions | `infra_14_2_plus` |
-| provisional | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `infra_pm_augment`, `infra_pm_closure` |
-| provisional | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `infra_14_2_partitions`, `infra_14_2_subcubes` |
+| done | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions |  |
+| done | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side |  |
+| provisional | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `infra_14_2_subcubes` |
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
 | open | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |
 | provisional | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining`, `lemma_14_2` |
@@ -1856,14 +1865,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_3_setup` | infra | theorem_14_3: setup / hypotheses / standing conventions |  |
 | open | `infra_14_3_step` | infra | Thm 14.3 cardinal step |  |
 | provisional | `infra_14_4_assemble` | infra | corollary_14_4 assemble | `infra_14_4_remaining`, `theorem_14_3` |
-| open | `infra_14_4_basis` | infra | 14.4 a basis of the point geometry of a pointed model |  |
+| done | `infra_14_4_basis` | infra | 14.4 a basis of the point geometry of a pointed model |  |
 | done | `infra_14_4_closure` | infra | corollary_14_4: closure / packaging into the stated conclusion |  |
 | done | `infra_14_4_coherence` | infra | corollary_14_4: coherence / arrows / diagrams |  |
 | done | `infra_14_4_key_estimate` | infra | corollary_14_4: key estimate / bound / isolation step |  |
 | done | `infra_14_4_main_construction` | infra | corollary_14_4: main construction or reduction from English |  |
 | provisional | `infra_14_4_remaining` | infra | infra_14_4_remaining: remaining hole upstream of infra_14_4_assemble | `infra_14_3_remaining`, `infra_14_4_zero` |
 | done | `infra_14_4_setup` | infra | corollary_14_4: setup / hypotheses / standing conventions |  |
-| blocked | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `corollary_10_10`, `infra_14_4_basis`, `infra_14_4_zero_system` |
+| blocked | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `corollary_10_10`, `infra_14_4_zero_system` |
 | open | `infra_14_4_zero_system` | infra | 14.4 a pointed model with a basis is a zero-axis pointed system |  |
 | provisional | `infra_14_5_assemble` | infra | theorem_14_5 assemble | `corollary_14_4`, `infra_14_5_remaining` |
 | done | `infra_14_5_closure` | infra | theorem_14_5: closure / packaging into the stated conclusion |  |
