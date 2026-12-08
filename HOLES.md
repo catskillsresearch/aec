@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:09:16Z\
-**`sorry` tokens in `AEC/`:** 57 · 46 open · 52 blocked · 0 idk · 1447 done + 129 provisional · 1674 nodes.
+**Updated:** 2026-12-08T20:10:25Z\
+**`sorry` tokens in `AEC/`:** 59 · 48 open · 53 blocked · 0 idk · 1447 done + 129 provisional · 1677 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_75s_pf_product` | open | blocked |
 
 ## Open now
 
@@ -48,8 +50,10 @@ _None._
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
-| `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `AEC/Section7/infra_75s_pf_product.lean` |  |
+| `infra_75s_base_congr` | infra | Prop 7.5(3) (scheme): tied freeness depends on the base tuple only through bounded diagrams | `AEC/Section7/infra_75s_base_congr.lean` |  |
 | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
+| `infra_75s_target_push` | infra | Prop 7.5(3) (scheme): tied freeness pushed along the host of the free lift | `AEC/Section7/infra_75s_target_push.lean` |  |
+| `infra_75s_type_amalgam` | infra | Prop 7.5(3) (scheme): type-identifying amalgamation at one level | `AEC/Section7/infra_75s_type_amalgam.lean` |  |
 | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `AEC/Section7/infra_78s_engine.lean` |  |
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
 | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `AEC/Section7/infra_78s_stage.lean` |  |
@@ -544,19 +548,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -697,14 +688,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_75_match_schedule` | infra | Prop 7.5(2) match schedule |  |
 | done | `infra_75_product_free_level` | infra | Prop 7.5(3) tied, actual coupling, level joints |  |
 | done | `infra_75_tests_reduction` | infra | Prop 7.5(3) level: testing reduction |  |
+| open | `infra_75s_base_congr` | infra | Prop 7.5(3) (scheme): tied freeness depends on the base tuple only through bounded diagrams |  |
 | done | `infra_75s_embed_down` | infra | Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section |  |
 | done | `infra_75s_embed_same` | infra | Prop 7.5(1) (scheme): recursive copy construction into a level-μ target |  |
 | done | `infra_75s_embed_section` | infra | Prop 7.5(1) (scheme): level-μ section of a larger target through which X → N factors |  |
 | done | `infra_75s_es_lists` | infra | Prop 7.5 proof (scheme): exhausting lists and union-to-arrow |  |
 | done | `infra_75s_es_step` | infra | Prop 7.5 proof (scheme): recursion step |  |
-| open | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y |  |
+| blocked | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `infra_75s_base_congr`, `infra_75s_target_push`, `infra_75s_type_amalgam` |
 | open | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection |  |
 | done | `infra_75s_pf_tests` | infra | Prop 7.5 (3) (scheme): testing theorem for tied freeness |  |
+| open | `infra_75s_target_push` | infra | Prop 7.5(3) (scheme): tied freeness pushed along the host of the free lift |  |
+| open | `infra_75s_type_amalgam` | infra | Prop 7.5(3) (scheme): type-identifying amalgamation at one level |  |
 | done | `infra_76_arbitrary_fragment` | infra | Infra 7.6 arbitrary W descent |  |
 | done | `infra_78_anchor_answers` | infra | Prop 7.8: same approximation answers on restriction (two base arrows agreeing on the anchors) |  |
 | done | `infra_78_anchor_iso` | infra | Prop 7.8: bounded diagram homogeneity A ~ X carrying the anchors I_p |  |
@@ -882,6 +876,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

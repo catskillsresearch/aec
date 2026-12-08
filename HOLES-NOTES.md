@@ -3806,3 +3806,18 @@ an isolating fragment bounded by h(σ)") is assembled from the two.
   bounded test at the receiving level µ (`infra_72_differing_test`) has size `g(max #ι ℵ₀) < ν` (ν testing-closed),
   so a long approximation sequence of the whole type at ν and a cross-level move (`infra_610s_ta_move`, ν ≤ µ)
   give the contradiction.
+
+### Proposition 7.5(3) product step for every working scheme pre-decomposed and assembled (Dec 8) — interpretation, NOT a repair
+
+`infra_75s_pf_product` (aec.tex 2904 "use symmetry and the definition of product to choose a model W ≥ X
+containing x over which b is free from X. Type-identifying amalgamation brings W and the actual coupling
+into a common extension, identifying x and b over X. For every bounded c in Y, Lemma 7.2 says that (b, c)/W
+is free from X. Hence x and (b, c) have product over X."). Statement unchanged. Port of the single-model
+`infra_75_product_extend`: the tied free lift `y_b` of the marks into the host of `x` is Theorem 6.10
+(`general_theorem_6_10_scheme`), the identification of `x ⊗ b` with `(x, y_b)` is Proposition 6.12
+independence (`infra_612s_indep`, proved), the common extension is `infra_75s_type_amalgam` (stub; the Galois
+witness compressed to the level of `X` by the mixed downward clause, as in `exists_level_copy`), the pushed
+marginal is tied free (`infra_75s_target_push`, `infra_75s_base_congr`, stubs), and Lemma 7.2 is the
+same-level `infra_72_tied_of_isolated_scheme`, with relative isolation of `tp(b, c/X)` from all-domination
+(Definition 7.4). Interpretation of the proof route (the "model W" is the host of `x` with `y_b`), as in the
+single-model proof. No hypothesis added.

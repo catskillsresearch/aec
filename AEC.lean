@@ -367,6 +367,9 @@ public import AEC.Section6.infra_610s_ta_good
 public import AEC.Section6.infra_610s_ta_chart
 public import AEC.Section6.infra_610s_ta_answer
 public import AEC.Section7.infra_72_marginal_sequence
+public import AEC.Section7.infra_75s_base_congr
+public import AEC.Section7.infra_75s_target_push
+public import AEC.Section7.infra_75s_type_amalgam
 public import AEC.Section7.infra_75s_pf_product
 public import AEC.Section7.infra_75s_pf_project
 public import AEC.Section7.infra_75s_pf_tests

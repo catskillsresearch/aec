@@ -3076,6 +3076,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_75s_base_congr": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_75s_embed_down": [
    "propext",
    "Classical.choice",
@@ -3115,6 +3121,18 @@
   ],
   "infra_75s_pf_tests": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75s_target_push": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_75s_type_amalgam": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6682,7 +6700,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:09:16Z",
+ "generated": "2026-12-08T20:10:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7276,6 +7294,7 @@
   "infra_75_match_chain": "theorem",
   "infra_75_match_schedule": "theorem",
   "infra_75_product_free_level": "theorem",
+  "infra_75s_base_congr": "theorem",
   "infra_75s_embed_down": "theorem",
   "infra_75s_embed_same": "theorem",
   "infra_75s_embed_section": "theorem",
@@ -7284,6 +7303,8 @@
   "infra_75s_pf_product": "theorem",
   "infra_75s_pf_project": "theorem",
   "infra_75s_pf_tests": "theorem",
+  "infra_75s_target_push": "theorem",
+  "infra_75s_type_amalgam": "theorem",
   "infra_78_anchor_answers": "theorem",
   "infra_78_anchor_iso": "theorem",
   "infra_78_anchor_transport": "theorem",

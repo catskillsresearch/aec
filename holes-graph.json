@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T20:09:16Z",
+ "updated": "2026-12-08T20:10:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
+ "sorryCount": 59,
  "doneCount": 1447,
  "counts": {
-  "open": 46,
-  "blocked": 52,
+  "open": 48,
+  "blocked": 53,
   "provisional": 129,
   "done": 1447,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 46,
-  "blocked": 43,
+  "open": 48,
+  "blocked": 44,
   "provisional": 88,
   "done": 1298,
   "idk": 0
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_75s_pf_product",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -25796,6 +25802,34 @@
    "blockers": []
   },
   {
+   "id": "infra_75s_base_congr",
+   "label": "Prop 7.5(3) (scheme): tied freeness depends on the base tuple only through bounded diagrams",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_base_congr.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2904 'For every bounded c in Y, Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(3) (scheme): tied freeness depends on the base tuple only through bounded diagrams",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
    "id": "infra_75s_embed_down",
    "label": "Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section",
    "section": 7,
@@ -25944,9 +25978,9 @@
    "label": "Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y",
    "section": 7,
    "file": "AEC/Section7/infra_75s_pf_product.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension ... Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
+   "detail": "TRANSITIVE-BLOCKED on infra_75s_base_congr, infra_75s_target_push, infra_75s_type_amalgam. aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension ... Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25955,10 +25989,20 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_75s_base_congr",
+    "infra_75s_target_push",
+    "infra_75s_type_amalgam"
+   ],
    "declKind": "theorem",
    "deps": [
-    "general_lemma_7_2"
+    "general_lemma_7_2",
+    "general_theorem_6_10_scheme",
+    "infra_612s_indep",
+    "infra_72_tied_of_isolated_scheme",
+    "infra_75s_base_congr",
+    "infra_75s_target_push",
+    "infra_75s_type_amalgam"
    ],
    "idk": false,
    "axioms": [
@@ -26026,6 +26070,62 @@
     "Quot.sound"
    ],
    "column": 12
+  },
+  {
+   "id": "infra_75s_target_push",
+   "label": "Prop 7.5(3) (scheme): tied freeness pushed along the host of the free lift",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_target_push.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(3) (scheme): tied freeness pushed along the host of the free lift",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_75s_type_amalgam",
+   "label": "Prop 7.5(3) (scheme): type-identifying amalgamation at one level",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_type_amalgam.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension, identifying x and b over X.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(3) (scheme): type-identifying amalgamation at one level",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
   },
   {
    "id": "infra_76_arbitrary_fragment",
@@ -64102,6 +64202,36 @@
   {
    "from": "infra_610s_unique",
    "to": "infra_713s_cont_whole",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_type_amalgam",
+   "to": "infra_75s_pf_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_target_push",
+   "to": "infra_75s_pf_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_base_congr",
+   "to": "infra_75s_pf_product",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_10_scheme",
+   "to": "infra_75s_pf_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_indep",
+   "to": "infra_75s_pf_product",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72_tied_of_isolated_scheme",
+   "to": "infra_75s_pf_product",
    "kind": "hard"
   },
   {
