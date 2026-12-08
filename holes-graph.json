@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:06:16Z",
+ "updated": "2026-12-08T21:07:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
- "doneCount": 1471,
+ "sorryCount": 52,
+ "doneCount": 1472,
  "counts": {
-  "open": 42,
+  "open": 41,
   "blocked": 52,
   "provisional": 130,
-  "done": 1471,
+  "done": 1472,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 42,
+  "open": 41,
   "blocked": 44,
   "provisional": 89,
-  "done": 1321,
+  "done": 1322,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wu_common",
+   "id": "infra_73s_restrict_fixed",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -23880,7 +23880,7 @@
    "file": "AEC/Section7/infra_713s_wu_common.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_wu_long, infra_713s_wu_short. aec.tex 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... The final common ambient identifies every mark.'",
+   "detail": "aec.tex 3056-3058 'Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. ... The final common ambient identifies every mark.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24676,7 +24676,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_73s_restrict_fixed",
     "infra_73s_tied_of_fixed"
    ],
    "declKind": "theorem",
@@ -24760,7 +24759,7 @@
    "label": "Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q",
    "section": 7,
    "file": "AEC/Section7/infra_73s_restrict_fixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2876 'The approximation lists for q^0 and p lie in A_*. Their majority evaluations show that q^0 and p over A are free from A_*. ... The transport assertion for free types then gives f q^0 ↾ A_* = q.'; port of infra_73_restrict_fixed.",
    "path": "main",
@@ -24769,7 +24768,7 @@
    "paper": "Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -24777,7 +24776,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -65185,7 +65183,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_713_prime_hull",
-  "infra_73s_restrict_fixed",
   "infra_73s_tied_of_fixed",
   "infra_9_6_above",
   "infra_9_7_above",
