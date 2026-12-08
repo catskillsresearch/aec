@@ -35,7 +35,13 @@ theorem infra_79s_anchor_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.
     ∃ φ : SystemArrow K S (W.asSystem hℓ X) (W.asSystem hℓ A),
       W.IsStructIso (X := X) (Y := A) φ ∧
       ∀ i, ys i = ⟨(xs i).1, φ.onVertex (xs i).1 (xs i).2⟩ := by
-  sorry
+  have h1 := W.diagram_preserved X C gX hgX xs hαℓ hαμ
+  have h2 := W.diagram_preserved A C gA hgA ys hαℓ hαμ
+  have he : (fun i => (⟨(xs i).1, gX.onVertex (xs i).1 (xs i).2⟩ :
+      Occurrence K S (W.asSystem hμ C))) = fun i => ⟨(ys i).1, gA.onVertex (ys i).1 (ys i).2⟩ :=
+    funext himg
+  rw [he] at h1
+  exact (W.diagram_iso X A xs ys hαℓ).1 (W.diagram_trans _ _ _ _ _ _ h1 (W.diagram_symm _ _ _ _ h2))
 
 end
 end AEC

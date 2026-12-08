@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:04:44Z\
-**`sorry` tokens in `AEC/`:** 77 · 65 open · 37 blocked · 0 idk · 1314 done + 136 provisional · 1552 nodes.
+**Updated:** 2026-12-08T14:05:40Z\
+**`sorry` tokens in `AEC/`:** 76 · 64 open · 37 blocked · 0 idk · 1315 done + 136 provisional · 1552 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_10_zk_root_card` | open | blocked |
+| `infra_79s_anchor_iso` | open | done |
 
 ## Open now
 
@@ -60,7 +60,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
 | `infra_78s_rename_iso` | infra | Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation | `AEC/Section7/infra_78s_rename_iso.lean` |  |
 | `infra_79s_anchor_answers` | infra | Thm 7.9 (scheme): an arrow agreeing on the anchors keeps the small-test answers | `AEC/Section7/infra_79s_anchor_answers.lean` |  |
-| `infra_79s_anchor_iso` | infra | Thm 7.9 (scheme): bounded diagram homogeneity gives an iso carrying anchors | `AEC/Section7/infra_79s_anchor_iso.lean` |  |
 | `infra_79s_id_section` | infra | Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type | `AEC/Section7/infra_79s_id_section.lean` |  |
 | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark | `AEC/Section7/infra_79s_id_seq.lean` |  |
 | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level | `AEC/Section7/infra_79s_id_testing.lean` |  |
@@ -783,8 +782,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79_tail` | infra | Thm 7.9 tail: closedTail of 7.8 meets the Section 6 closed levels unboundedly |  |
 | done | `infra_79_tiedFreeMixed_right_congr` | infra | Mixed tied freeness transported along a Galois type of the upper tuple |  |
 | open | `infra_79s_anchor_answers` | infra | Thm 7.9 (scheme): an arrow agreeing on the anchors keeps the small-test answers |  |
-| open | `infra_79s_anchor_iso` | infra | Thm 7.9 (scheme): bounded diagram homogeneity gives an iso carrying anchors |  |
-| blocked | `infra_79s_anchor_transport` | infra | Thm 7.9 (scheme): the iso A' ≃ X carries the anchors and keeps the answers | `infra_79s_anchor_answers`, `infra_79s_anchor_iso` |
+| done | `infra_79s_anchor_iso` | infra | Thm 7.9 (scheme): bounded diagram homogeneity gives an iso carrying anchors |  |
+| blocked | `infra_79s_anchor_transport` | infra | Thm 7.9 (scheme): the iso A' ≃ X carries the anchors and keeps the answers | `infra_79s_anchor_answers` |
 | blocked | `infra_79s_descent` | infra | 7.9 (any scheme) descent | `infra_79s_mixed_76` |
 | blocked | `infra_79s_galois_trans` | infra | Types over X compose through a level-λ tuple | `general_proposition_7_8_scheme` |
 | open | `infra_79s_id_section` | infra | Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type |  |
