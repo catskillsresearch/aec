@@ -2053,3 +2053,24 @@ Implemented the reading above (approved by Lars). Changes:
   `general_tail_closed_under` from `general_levelClosure`, `general_presentationData_F` and
   `general_lemma_6_5_testing`; it is not threaded as a parameter. `known_product` takes any `T`
   (it ignores it). `proposition_10_7` provides `W, C, lam, T` with `Tail W.eligible T`.
+
+### STOP (Dec 8): `infra_10_7_same_type` (and `infra_10_6_pB` uniqueness) need λ₀ closed — proposal pending Lars
+
+Before pre-decomposing `same_type` along aec.tex 4080–4090: the converse needs λ₀ itself to be
+closed under the comparison and local-character bounds, which the Lean `MinimalData` does not
+record (only `hls0 : ls K ≤ D.lam0`; `proposition_10_2` gives only `aleph0 ≤ D.lam0`).
+- aec.tex 4078: "Fix a parameter test Z ⊆ B large enough to be used in the uniform comparison of
+  the type of x over B, but with |Z| < λ₀. Choose a regular infinite θ < λ₀ with |Z| < θ. We may
+  and do choose λ₀ closed enough that the comparisons and local-character bounds used here fit
+  below it."
+- aec.tex 3990/3992 (Prop 10.2): "There is a sufficiently closed single-model level λ₀ ...
+  We may require at the outset strict closure under all the fixed bounds used below for finite
+  tuples and their bounded tests."
+- aec.tex 4070 (Prop 10.6 uniqueness, i.e. `infra_10_6_pB`): "A distinguishing test for singleton
+  types may be chosen with a fixed bound below λ₀."
+For an arbitrary `D` with small `lam0` the test set Z cannot sit in a λ₀-section with M₀ and the
+θ copies, so `same_type` as stated is stronger than the paper. Proposal (not done): Prop 10.2
+exposes "λ₀ is a sufficiently closed single-model level" (e.g. `ClosedLevel K P.E P.D P.g D.lam0`
+and `D.lam0 ∈ infra_73_tailSet P σ` for the relevant σ, P = `singleModelData_of_categorical K`),
+and 10.6/10.7 take it alongside `hls0`. This reads the paper's own choice of λ₀; it is not a
+repair of the English proof. `same_type` and `infra_11_10_zero` stay out of `todo/` until then.
