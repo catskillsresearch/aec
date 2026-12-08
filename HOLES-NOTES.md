@@ -2331,3 +2331,20 @@ model N' of size µ identifying the two points. N' with the copy carried through
 (Δ kept by `Delta_strong`), so by `IsPointedScheme` it is copy-isomorphic to an object X at µ; the
 two maps into X preserve the indicated copy, hence are arrows of the pointed scheme ("Arrows
 preserve the indicated copy pointwise", 4066). That is `SameGaloisType`.
+
+### Theorem 7.13 for an arbitrary working scheme (Dec 8)
+- `general_theorem_7_13` is Path-A only (`oneVertexShape`, `W = Cl.P.scheme`), but
+  `infra_11_11_dominated` needs it on the Section 11 scheme. Paper: "Theorem 7.13. Let b = (b_i)_{i < δ}
+  be a bounded product-independent list of finite tuples over X at a sufficiently closed eligible
+  level." (aec.tex 3270), and Section 7 is for any working scheme (aec.tex 2802).
+- New: `general_theorem_7_13_scheme` (AEC/Section7/GeneralTheorem713Scheme.lean), same four clauses
+  as the Path-A version, "sufficiently closed" read as an eligible subclass of `T5` (as for 7.9).
+  Stubs `infra_713s_unique` (1a), `infra_713s_lift` (1b), `infra_713s_continuity` (2). Clause (3) is
+  proved from `general_theorem_7_9_scheme` (aec.tex 3079: "We may now apply the general forms of
+  Proposition 7.8 and Theorem 7.9 … Primeness gives the assertion about the actual ambient"), with the
+  actual ambient the host of the list.
+- OPEN (interpretation needed downstream): `infra_11_11_dominated` asserts `BoundedFreshHull` on the
+  arbitrary tail `T` handed over by `infra_11_11_free_lift`, while 7.13 holds only at sufficiently
+  closed levels. `infra_11_11_remaining` only needs `∃ T`, so the repair is to let the dominated step
+  shrink the tail (intersect with the 7.13 subclass; `FreeLiftFresh`/`FiniteFreshProduct` are
+  `∀ μ ∈ T` statements and pass to subtails). Not yet done.

@@ -227,6 +227,7 @@ public import AEC.Section7.GeneralCompactPlacement
 public import AEC.Section7.General615
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.GeneralTheorem79Scheme
+public import AEC.Section7.GeneralTheorem713Scheme
 public import AEC.Section7.GeneralPresentationF
 public import AEC.Section8.Lemma83Samples
 public import AEC.Section8.Lemma83StripSat
