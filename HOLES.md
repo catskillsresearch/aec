@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:55:27Z\
-**`sorry` tokens in `AEC/`:** 51 · 40 open · 51 blocked · 0 idk · 1468 done + 130 provisional · 1689 nodes.
+**Updated:** 2026-12-08T20:57:38Z\
+**`sorry` tokens in `AEC/`:** 50 · 39 open · 51 blocked · 0 idk · 1470 done + 129 provisional · 1689 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_st_fodor` | open | done |
+| `infra_78s_st_free` | open | done |
+| `infra_78s_stage` | provisional | done |
 
 ## Open now
 
@@ -51,7 +52,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
 | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `AEC/Section7/infra_78s_engine.lean` |  |
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
-| `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix | `AEC/Section7/infra_78s_st_free.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -802,14 +802,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_tuple_amalgam_large_categorical` | infra | Thm 6.6 clause 2, large host of any categorical size |  |
 | done | `infra_78s_anchors` | infra | Prop 7.8 (scheme): the anchor list I_p at a sufficient testing arity |  |
 | open | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy |  |
-| blocked | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `infra_78s_engine`, `infra_78s_shrink`, `infra_78s_stage` |
+| blocked | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `infra_78s_engine`, `infra_78s_shrink` |
 | done | `infra_78s_rename_iso` | infra | Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation |  |
 | done | `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p |  |
 | open | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A |  |
 | done | `infra_78s_st_fodor` | infra | Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor) |  |
-| open | `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix |  |
+| done | `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix |  |
 | done | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix |  |
-| provisional | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `infra_78s_st_free` |
+| done | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) |  |
 | done | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness |  |
 | done | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing |  |
 | done | `infra_78s_tied_restrict` | infra | Prop 7.8 (scheme): restriction of tied freeness along X → A → B |  |

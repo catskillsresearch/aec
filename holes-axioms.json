@@ -3580,7 +3580,6 @@
   ],
   "infra_78s_st_free": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3591,7 +3590,6 @@
   ],
   "infra_78s_stage": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6751,7 +6749,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:55:27Z",
+ "generated": "2026-12-08T20:57:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:55:27Z",
+ "updated": "2026-12-08T20:57:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 51,
- "doneCount": 1468,
+ "sorryCount": 50,
+ "doneCount": 1470,
  "counts": {
-  "open": 40,
+  "open": 39,
   "blocked": 51,
-  "provisional": 130,
-  "done": 1468,
+  "provisional": 129,
+  "done": 1470,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 40,
+  "open": 39,
   "blocked": 43,
-  "provisional": 89,
-  "done": 1318,
+  "provisional": 88,
+  "done": 1320,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_st_fodor",
+   "id": "infra_78s_st_free",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_78s_st_free",
-   "from": "blocked",
-   "to": "open"
+   "id": "infra_78s_stage",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_78s_st_fodor",
+   "from": "open",
+   "to": "done"
   },
   {
    "id": "infra_78s_st_union",
@@ -29142,8 +29147,7 @@
    "holes": [],
    "blockers": [
     "infra_78s_engine",
-    "infra_78s_shrink",
-    "infra_78s_stage"
+    "infra_78s_shrink"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29278,7 +29282,7 @@
    "label": "Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix",
    "section": 7,
    "file": "AEC/Section7/infra_78s_st_free.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2983 'In the final union, the tuple (b, d) has length at most λ < ρ^+. Local character makes its type free from some X_j. Its restrictions at every later successor are then free from their preceding base'.",
    "path": "main",
@@ -29286,7 +29290,7 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -29296,12 +29300,13 @@
     "infra_69s_exists_seq",
     "infra_78s_st_union",
     "infra_78s_tied_base_mono",
-    "infra_78s_tied_restrict"
+    "infra_78s_tied_restrict",
+    "infra_79s_tied_congr",
+    "infra_79s_tied_type"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -29339,9 +29344,9 @@
    "label": "Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character)",
    "section": 7,
    "file": "AEC/Section7/infra_78s_stage.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2977-2985 'This process must reach an indicated stage at which every list in the second closure requirement is isolated jointly with b ... Fix a stage i at which all the required lists are isolated.'",
+   "detail": "aec.tex 2977-2985 'This process must reach an indicated stage at which every list in the second closure requirement is isolated jointly with b ... Fix a stage i at which all the required lists are isolated.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -29350,9 +29355,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_78s_st_free"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_78s_st_fodor",
@@ -29362,7 +29365,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64797,6 +64799,16 @@
   {
    "from": "infra_69s_exists_seq",
    "to": "infra_78s_tied_base_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_type",
+   "to": "infra_78s_st_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_congr",
+   "to": "infra_78s_st_free",
    "kind": "hard"
   },
   {
