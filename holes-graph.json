@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T15:55:49Z",
+ "updated": "2026-12-08T15:56:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 74,
- "doneCount": 1370,
+ "sorryCount": 76,
+ "doneCount": 1371,
  "counts": {
-  "open": 59,
-  "blocked": 49,
+  "open": 58,
+  "blocked": 52,
   "provisional": 127,
-  "done": 1370,
+  "done": 1371,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 7,
+  "blocked": 8,
   "provisional": 34,
   "done": 156,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 59,
-  "blocked": 42,
+  "open": 58,
+  "blocked": 44,
   "provisional": 93,
-  "done": 1214,
+  "done": 1215,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,58 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_4_criterion_fwd",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_4_lower_span",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_4_piece_relbasis",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_11_4_replace_one",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_75s_pf_tests",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_lift_continuity",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_lift_free",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_m76_approx",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_m76_marginal",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "general_theorem_6_10_scheme",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -3845,7 +3896,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -3893,7 +3944,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 11
   },
   {
    "id": "general_proposition_7_8",
@@ -3972,7 +4023,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "general_tail_closed_under",
@@ -4052,6 +4103,40 @@
      "sorryAxInAxioms": false
     }
    },
+   "column": 2
+  },
+  {
+   "id": "general_theorem_6_10_scheme",
+   "label": "Thm 6.10 (scheme): stationary free extension, mixed levels",
+   "section": 7,
+   "file": "AEC/Section7/general_theorem_6_10_scheme.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_610s_exist, infra_610s_unique. aec.tex 2710 'There is a specified actual type p_B over B, called its free lift, extending p ... computed by transporting sufficiently long approximations in A.' Any working scheme; existence and uniqueness of the tied free lift. Interpretation.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Thm 6.10 (scheme): stationary free extension, mixed levels",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_610s_exist",
+    "infra_610s_unique"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_610s_exist",
+    "infra_610s_unique"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "column": 2
   },
   {
@@ -4210,7 +4295,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4301,7 +4386,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4351,7 +4436,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7706,7 +7791,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8035,7 +8120,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 7,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8438,7 +8523,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 6,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8522,7 +8607,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 5,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8681,7 +8766,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 5,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -9219,7 +9304,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9390,7 +9475,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10109,7 +10194,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_11_10_tb_common",
@@ -10137,7 +10222,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_11_10_tb_leaf_iso",
@@ -10165,7 +10250,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_11_10_tree",
@@ -10209,7 +10294,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10245,7 +10330,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_11_10_zero",
@@ -10293,7 +10378,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10325,7 +10410,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10367,7 +10452,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10697,7 +10782,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_11_11_free_lift",
@@ -10737,7 +10822,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -10922,7 +11007,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 9,
+   "column": 11,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11177,7 +11262,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_12_chosen",
@@ -11217,7 +11302,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_12_closure",
@@ -11344,7 +11429,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_11_12_fb_product",
@@ -11378,7 +11463,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_11_12_fh_image",
@@ -11406,7 +11491,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_11_12_fh_scheme",
@@ -11438,7 +11523,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_11_12_finite",
@@ -11532,7 +11617,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -11617,7 +11702,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -11916,7 +12001,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_11_13_dom_onto",
@@ -11944,7 +12029,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -12021,7 +12106,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_11_13_embed",
@@ -12068,7 +12153,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -12275,14 +12360,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_4_criterion_fwd",
    "label": "Lemma 11.4: arrows preserve relative independence",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_criterion_fwd.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4362 'If pieces extend along an embedding, any finite independence calculation in a vertex over its lower span is the same calculation using the corresponding pieces in the larger independent set.'",
    "path": "main",
@@ -12293,9 +12378,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_4_lower_span"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_4_lower_span"
@@ -12307,7 +12390,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_4_extend_of_preserves",
@@ -12343,7 +12426,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_4_extend_relbasis",
@@ -12371,14 +12454,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_4_lower_span",
    "label": "Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_lower_span.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4358 'Fix a witnessing partition (H_s: s ∈ L) ... For active s, D_s(X) = cl(⋃_{u∈L, u⊊s} H_u).'",
    "path": "main",
@@ -12395,7 +12478,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12406,7 +12488,7 @@
    "label": "Lemma 11.4: pieces of a witnessing partition are relative bases",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_piece_relbasis.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4358 'D_s(X) = cl(⋃_{u⊊s} H_u)' with Equation (12) at s and independence of the whole partition.",
    "path": "main",
@@ -12417,9 +12499,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_4_lower_span"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_4_lower_span"
@@ -12431,14 +12511,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_4_replace_one",
    "label": "Lemma 11.4: replacing one piece by a relative basis",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_replace_one.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4360 'Replacing H_s by any basis of the same flat over its lower span preserves both independence and the span of the union.'",
    "path": "main",
@@ -12449,9 +12529,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_4_lower_span"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_4_lower_span"
@@ -12463,7 +12541,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 12
   },
   {
    "id": "infra_11_4_replace_root",
@@ -12495,7 +12573,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 13
   },
   {
    "id": "infra_11_5_coherence",
@@ -12523,7 +12601,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_5_comp",
@@ -12551,7 +12629,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_5_glue",
@@ -12579,7 +12657,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_5_maps",
@@ -12634,7 +12712,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_5_split",
@@ -12689,7 +12767,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_6_assemble",
@@ -12906,7 +12984,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -13254,7 +13332,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -13499,7 +13577,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_9_first_zero",
@@ -13681,7 +13759,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_11_9_setup",
@@ -14041,7 +14119,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 14
   },
   {
    "id": "infra_12_3_above",
@@ -15849,7 +15927,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "infra_14_4_assemble",
@@ -16200,7 +16278,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 15
   },
   {
    "id": "infra_14_4_zero_system",
@@ -16474,7 +16552,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 16
   },
   {
    "id": "infra_14_5_remaining",
@@ -18135,6 +18213,62 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_610s_exist",
+   "label": "Thm 6.10 (scheme): existence of the tied free lift",
+   "section": 7,
+   "file": "AEC/Section7/infra_610s_exist.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2710 'There is a specified actual type p_B over B, called its free lift, extending p.' Mixed levels, general infra_78_tied_free_lift_mixed.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 6.10 (scheme): existence of the tied free lift",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_610s_unique",
+   "label": "Thm 6.10 (scheme): two tied free lifts have one type",
+   "section": 7,
+   "file": "AEC/Section7/infra_610s_unique.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2710 'a specified actual type p_B over B'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Thm 6.10 (scheme): two tied free lifts have one type",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_611_tied",
    "label": "Lemma 6.11 same level (tied average criterion)",
    "section": 6,
@@ -19420,7 +19554,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_69_anchor_bound",
@@ -22084,7 +22218,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_713s_cont_whole",
@@ -22112,7 +22246,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_713s_continuity",
@@ -22146,7 +22280,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22192,7 +22326,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22232,7 +22366,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_713s_lift_proj",
@@ -22260,7 +22394,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_713s_unique",
@@ -22294,7 +22428,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -22334,7 +22468,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_713s_witness_unique",
@@ -22362,7 +22496,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_72_ext_align_mixed",
@@ -24112,7 +24246,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_75s_embed_section",
@@ -24171,7 +24305,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_75s_pf_project",
@@ -24199,16 +24333,16 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_75s_pf_tests",
    "label": "Prop 7.5 (3) (scheme): testing theorem for tied freeness",
    "section": 7,
    "file": "AEC/Section7/infra_75s_pf_tests.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2904 'The testing theorem identifies tp(x/Y) with the free lift of tp(x/X).' General infra_75_tiedFree_of_tests.",
+   "detail": "TRANSITIVE-BLOCKED on general_theorem_6_10_scheme. aec.tex 2904 'The testing theorem identifies tp(x/Y) with the free lift of tp(x/X).' General infra_75_tiedFree_of_tests.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24217,9 +24351,12 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_theorem_6_10_scheme"
+   ],
    "declKind": "theorem",
    "deps": [
+    "general_theorem_6_10_scheme",
     "general_theorem_6_6"
    ],
    "idk": false,
@@ -24229,7 +24366,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_76_arbitrary_fragment",
@@ -27089,7 +27226,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_78s_rename_iso",
@@ -27808,7 +27945,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -27934,7 +28071,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_identify",
@@ -27970,7 +28107,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -28018,7 +28155,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_lift_base",
@@ -28054,9 +28191,9 @@
    "label": "Def 7.7 continuity passes to the free lift",
    "section": 7,
    "file": "AEC/Section7/infra_79s_lift_continuity.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2928 'at every sufficiently closed eligible level to which p is freely lifted'.",
+   "detail": "TRANSITIVE-BLOCKED on general_theorem_6_10_scheme. aec.tex 2928 'at every sufficiently closed eligible level to which p is freely lifted'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -28065,9 +28202,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_theorem_6_10_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_theorem_6_10_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -28075,16 +28216,16 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_lift_free",
    "label": "Tied-free lift across levels (any scheme)",
    "section": 7,
    "file": "AEC/Section7/infra_79s_lift_free.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3010 / 2920 'Lift q_{A'} freely to B.' Theorem 6.10 at mixed levels, realized at the larger level.",
+   "detail": "TRANSITIVE-BLOCKED on general_theorem_6_10_scheme. aec.tex 3010 / 2920 'Lift q_{A'} freely to B.' Theorem 6.10 at mixed levels, realized at the larger level.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -28093,9 +28234,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_theorem_6_10_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_theorem_6_10_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -28103,7 +28248,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_79s_lift_isolate",
@@ -28138,7 +28283,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -28157,9 +28302,9 @@
    "label": "Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W",
    "section": 7,
    "file": "AEC/Section7/infra_79s_m76_approx.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2916-2922 approximation list (w_i)_{i<τ} inside A, Z = ⋃ ran(w_i); 'The candidates agree on w_i, because w_i lies in Z, so their free lifts agree on w.'",
+   "detail": "TRANSITIVE-BLOCKED on general_theorem_6_10_scheme. aec.tex 2916-2922 approximation list (w_i)_{i<τ} inside A, Z = ⋃ ran(w_i); 'The candidates agree on w_i, because w_i lies in Z, so their free lifts agree on w.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -28168,9 +28313,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_theorem_6_10_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_theorem_6_10_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -28178,7 +28327,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_79s_m76_fragment",
@@ -28206,7 +28355,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_79s_m76_free_lift",
@@ -28238,16 +28387,16 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_79s_m76_marginal",
    "label": "Lemma 7.6 mixed: lifts keep the u-marginal",
    "section": 7,
    "file": "AEC/Section7/infra_79s_m76_marginal.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2920 'The marginal on u then agrees with the marginal of q_B.'",
+   "detail": "TRANSITIVE-BLOCKED on general_theorem_6_10_scheme. aec.tex 2920 'The marginal on u then agrees with the marginal of q_B.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -28256,9 +28405,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_theorem_6_10_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_theorem_6_10_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -28266,7 +28419,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_79s_m76_restrict",
@@ -28334,7 +28487,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -29021,7 +29174,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -29233,7 +29386,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -29273,7 +29426,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_82_mark_reflect_single",
@@ -29550,7 +29703,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -29682,7 +29835,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -29851,7 +30004,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -30283,7 +30436,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -30725,7 +30878,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -34724,7 +34877,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -41563,7 +41716,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_83_values_realize_down",
@@ -42072,7 +42225,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -43843,7 +43996,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -44697,7 +44850,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_9_1_above",
@@ -44737,7 +44890,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_9_1_assemble",
@@ -45047,7 +45200,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 11
   },
   {
    "id": "infra_9_2_assemble",
@@ -45613,7 +45766,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -61197,6 +61350,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_610s_exist",
+   "to": "general_theorem_6_10_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_unique",
+   "to": "general_theorem_6_10_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_10_scheme",
+   "to": "infra_79s_lift_free",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_10_scheme",
+   "to": "infra_79s_lift_continuity",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_10_scheme",
+   "to": "infra_79s_m76_marginal",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_10_scheme",
+   "to": "infra_79s_m76_approx",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_10_scheme",
+   "to": "infra_75s_pf_tests",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -61336,11 +61524,12 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
+  "infra_610s_exist",
+  "infra_610s_unique",
   "infra_713_prime_hull",
-  "infra_79s_lift_free",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 14
+ "columnCount": 16
 }
