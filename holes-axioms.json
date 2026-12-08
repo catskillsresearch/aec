@@ -3834,7 +3834,6 @@
   ],
   "infra_82_mark_type_iso_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6580,7 +6579,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:23:58Z",
+ "generated": "2026-12-08T18:24:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

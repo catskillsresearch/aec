@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:23:58Z\
-**`sorry` tokens in `AEC/`:** 64 · 52 open · 55 blocked · 0 idk · 1422 done + 122 provisional · 1651 nodes.
+**Updated:** 2026-12-08T18:24:38Z\
+**`sorry` tokens in `AEC/`:** 63 · 51 open · 55 blocked · 0 idk · 1423 done + 122 provisional · 1651 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_613s_upto` | open | done |
+| `infra_82_mark_type_iso_general` | open | done |
 
 ## Open now
 
@@ -64,7 +64,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `AEC/Section7/infra_79s_m76_approx.lean` |  |
 | `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal | `AEC/Section7/infra_79s_m76_marginal.lean` |  |
 | `infra_82_mark_positional_general` | infra | Lem 8.2 mark map positional up to type (any scheme) | `AEC/Section8/infra_82_mark_positional_general.lean` |  |
-| `infra_82_mark_type_iso_general` | infra | Lem 8.2 base isomorphisms carry the mark type (any scheme) | `AEC/Section8/infra_82_mark_type_iso_general.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
@@ -989,14 +988,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_82_mark_positional_general` | infra | Lem 8.2 mark map positional up to type (any scheme) |  |
 | done | `infra_82_mark_positional_mixed` | infra | Mark map of a marked arrow is positional up to type (P.scheme, mixed levels) |  |
 | done | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free |  |
-| blocked | `infra_82_mark_reflect_general` | infra | Lem 8.2 reflection, mark marginal (general W) | `infra_82_mark_positional_general`, `infra_82_mark_type_iso_general` |
+| blocked | `infra_82_mark_reflect_general` | infra | Lem 8.2 reflection, mark marginal (general W) | `infra_82_mark_positional_general` |
 | done | `infra_82_mark_reflect_single` | infra | Lemma 8.2(5) reflection, mark marginal (P.scheme) |  |
 | done | `infra_82_mark_tied_along_mixed` | infra | Tied freeness of the mark along marked arrows, mixed levels (P.scheme) |  |
 | done | `infra_82_mark_tied_along_single` | infra | Tied freeness of the mark along same-level marked arrows (P.scheme) |  |
 | done | `infra_82_mark_tied_general` | infra | Lem 8.2 the carried mark is tied free (any levels) |  |
 | done | `infra_82_mark_transport_cross_single` | infra | Mark transport between two pairs at a larger level along a base isomorphism (P.scheme) |  |
 | done | `infra_82_mark_type_auto_single` | infra | Lemma 8.2(4) for P.scheme: base automorphisms keep tp(b/X) positionwise |  |
-| open | `infra_82_mark_type_iso_general` | infra | Lem 8.2 base isomorphisms carry the mark type (any scheme) |  |
+| done | `infra_82_mark_type_iso_general` | infra | Lem 8.2 base isomorphisms carry the mark type (any scheme) |  |
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |

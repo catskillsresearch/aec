@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:23:58Z",
+ "updated": "2026-12-08T18:24:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 1422,
+ "sorryCount": 63,
+ "doneCount": 1423,
  "counts": {
-  "open": 52,
+  "open": 51,
   "blocked": 55,
   "provisional": 122,
-  "done": 1422,
+  "done": 1423,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
+  "open": 51,
   "blocked": 49,
   "provisional": 89,
-  "done": 1263,
+  "done": 1264,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_613s_upto",
+   "id": "infra_82_mark_type_iso_general",
    "from": "open",
    "to": "done"
   }
@@ -30521,8 +30521,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_82_mark_positional_general",
-    "infra_82_mark_type_iso_general"
+    "infra_82_mark_positional_general"
    ],
    "declKind": "theorem",
    "deps": [
@@ -30698,7 +30697,7 @@
    "label": "Lem 8.2 base isomorphisms carry the mark type (any scheme)",
    "section": 8,
    "file": "AEC/Section8/infra_82_mark_type_iso_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Definition 8.1 (aec.tex 3303) 'The assignment commutes with isomorphisms'. General-W port of infra_82_mark_type_iso_single. Interpretation: compositions at an amalgamation level (Theorem 6.6, 2643 'At sufficiently closed levels, C has amalgamation').",
    "path": "main",
@@ -30717,7 +30716,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

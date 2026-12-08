@@ -86,7 +86,6 @@ exactly the same type as in the repo.
 | `infra_79s_rp_family.lean` | `AEC/Section7/infra_79s_rp_family.lean`:23 | 1764 | 72 | 24 | yes | — |
 | `infra_79s_tied_congr.lean` | `AEC/Section7/infra_79s_tied_congr.lean`:23 | 985 | 37 | 0 | yes | — |
 | `infra_79s_tied_type.lean` | `AEC/Section7/infra_79s_tied_type.lean`:23 | 2477 | 106 | 24 | yes | needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case (b) real gap: board edge general_proposition_7_8_scheme -> infra_79s_tied_type added |
-| `infra_82_mark_reflect_general.lean` | `AEC/Section8/ReflectGeneral.lean`:174 | 1207 | 48 | 0 | yes | — |
 | `infra_82_mixed_preserve_compute_type.lean` | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean`:23 | 1287 | 52 | 0 | yes | — |
 | `infra_82_mixed_preserve_lift_list.lean` | `AEC/Section8/infra_82_mixed_preserve_lift_list.lean`:23 | 2490 | 104 | 26 | yes | — |
 | `infra_82_mixed_reflect_types.lean` | `AEC/Section8/infra_82_mixed_reflect_types.lean`:23 | 1200 | 48 | 0 | yes | — |
