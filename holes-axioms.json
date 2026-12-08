@@ -3131,7 +3131,6 @@
   ],
   "infra_79s_galois_trans": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6140,7 +6139,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:49:46Z",
+ "generated": "2026-12-08T14:51:49Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
