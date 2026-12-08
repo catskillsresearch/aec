@@ -48,7 +48,15 @@ theorem infra_79s_transport {K : AbstractElementaryClass.{u}} {S : SystemShape.{
         SameGaloisType p ((asTuple f hf bU).restrict ι hι) (Equiv.refl _) (Equiv.refl _) ∧
         General.IsTiedFreeMixed ι ((asTuple f hf bU).restrict ι hι) (asTuple f hf bU)
           (Equiv.refl _) := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_79s_galois_trans W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_79s_tied_type W hW T5 hT5
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro ν l ⟨n1, n2⟩ ⟨l1, l2⟩ hν hl hνl X p hsmall B Y U ι hι g hg f hf bq bU hgal htied hBU
+  refine ⟨H1 ν l n1 l1 hν hl hνl.le X p ((asTuple g hg bq).restrict ι hι)
+    ((asTuple f hf bU).restrict ι hι) (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) rfl rfl
+    hsmall hgal (infra_79s_restrict_type ι hι hBU), ?_⟩
+  exact H2 ν l n2 l2 hν hl hνl.le ι hι (asTuple g hg bq) (asTuple f hf bU) (Equiv.refl _) rfl rfl
+    hsmall hBU htied
 
 end
 end AEC
