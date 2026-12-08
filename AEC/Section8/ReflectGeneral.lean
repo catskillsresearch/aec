@@ -156,17 +156,42 @@ theorem infra_82_sgt_trans_amalg_general {K : AbstractElementaryClass.{u}} {S : 
     SameGaloisType t1 t3 e12 e32 :=
   General.isolation_trans hpack hap hν1 hν2 hν3 h12 h32
 
-/-- Marks reflect from a larger level (general `W`; mark marginal of mixed reflection). -/
+/-- **Definition 8.1, tied free extension along arrows (general `W`).** "for every arrow X → X',
+including an arrow between eligible levels, p_{X'} is the free extension of p_X, after identifying
+the base by that arrow", in the tied reading of `StationaryPrescription.TiedAlong` (cycle 97/98
+audit), now with the general mixed tied freeness `General.IsTiedFreeMixed`. -/
+def StationaryPrescription.TiedAlongGeneral {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (P : StationaryPrescription K S W) : Prop :=
+  ∀ {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    (X : W.Object ν hν) (Y : W.Object μ hμ)
+    (f : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ Y))
+    (hf : W.permitted (X := X) (Y := Y) f),
+    SameGaloisType (P.assign hν X) ((P.assign hμ Y).restrict f hf)
+      ((P.arity hν X).trans (P.arity hμ Y).symm) (Equiv.refl _) ∧
+    General.IsTiedFreeMixed f (P.assign hν X) (P.assign hμ Y)
+      ((P.arity hν X).trans (P.arity hμ Y).symm)
+
+/-- Marks reflect from a larger level (general `W`; mark marginal of mixed reflection).
+Lemma 8.2 (aec.tex 3313, 3323): "After a further closure refinement, …  comparisons of bounded
+pair tuples are preserved and reflected when two pairs at one common small level are mapped to
+two pairs at a common larger eligible level. All tuple lengths and the bounds needed for the
+comparison are strictly below the smaller level." The prescription is a Definition 8.1
+prescription (`TiedAlongGeneral`, as `TiedAlong` in `infra_82_mark_reflect_single`), and the
+levels lie in a closure refinement `R` above a threshold `θ` (the general form of the
+single-model `recursionClosedLevels`, as in `infra_82_mixed_mark_pos`). -/
 theorem infra_82_mark_reflect_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} (_hpack : IsWorkingPackage W)
-    (hiso : P.CommutesWithIso) {M₁ M₂ N₁ N₂ : MarkedPair K S W P}
+    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    ∃ θ : Cardinal.{u}, ∀ {M₁ M₂ N₁ N₂ : MarkedPair K S W P}
     (f₁ : MarkedArrow K S W P M₁ N₁) (f₂ : MarkedArrow K S W P M₂ N₂)
     (β : MarkedArrow K S W P N₁ N₂) (σ : M₁.bIdx ≃ M₂.bIdx)
     (hβσ : β.markMap = f₁.markMap.symm.trans (σ.trans f₂.markMap))
     (hM : M₁.μ = M₂.μ) (hN : N₁.μ = N₂.μ) (hlev : M₁.μ ≤ N₁.μ)
+    (hMR : M₁.μ ∈ R) (hθ : θ ≤ M₁.μ) (hNR : N₁.μ ∈ R)
     (e : SystemArrow K S (W.asSystem M₁.hμ M₁.X) (W.asSystem M₂.hμ M₂.X))
     (he : W.permitted (X := M₁.X) (Y := M₂.X) e)
-    (hbij : ∀ v, Function.Bijective (e.onVertex v)) :
+    (hbij : ∀ v, Function.Bijective (e.onVertex v)),
     SameGaloisType (asTuple M₁.incl M₁.incl_arrow M₁.b)
       ((infra_82_markVia_general σ).restrict e he) (Equiv.refl _) (Equiv.refl _) := by
   sorry
