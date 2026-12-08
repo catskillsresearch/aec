@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:52:53Z\
-**`sorry` tokens in `AEC/`:** 72 · 57 open · 47 blocked · 0 idk · 1370 done + 127 provisional · 1601 nodes.
+**Updated:** 2026-12-08T15:54:35Z\
+**`sorry` tokens in `AEC/`:** 75 · 59 open · 49 blocked · 0 idk · 1370 done + 127 provisional · 1605 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_12_fb_dominated` | open | blocked |
+| `general_proposition_7_5_scheme_product_free` | open | blocked |
 
 ## Open now
 
@@ -33,7 +36,6 @@ _None._
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
-| `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) | `AEC/Section11/infra_11_12_fb_dominated.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
@@ -58,6 +60,9 @@ _None._
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_75s_embed_same` | infra | Prop 7.5(1) (scheme): recursive copy construction into a level-μ target | `AEC/Section7/infra_75s_embed_same.lean` |  |
+| `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `AEC/Section7/infra_75s_pf_product.lean` |  |
+| `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
+| `infra_75s_pf_tests` | infra | Prop 7.5 (3) (scheme): testing theorem for tied freeness | `AEC/Section7/infra_75s_pf_tests.lean` |  |
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
 | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
 | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) | `AEC/Section7/infra_79s_lift_free.lean` |  |
@@ -175,6 +180,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_7_5` | Prop 7.5 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_proposition_7_5_scheme_embed` | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` | `infra_75s_embed_same` |
+| blocked | `general_proposition_7_5_scheme_product_free` | Prop 7.5 (3) (scheme): product with the mark gives freeness over Y | `AEC/Section7/general_proposition_7_5_scheme_product_free.lean` | `infra_75s_pf_product`, `infra_75s_pf_project`, `infra_75s_pf_tests` |
 | done | `general_proposition_7_8` | Prop 7.8 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_proposition_7_8_scheme` | Prop 7.8 (arbitrary working scheme) | `AEC/Section7/general_proposition_7_8_scheme.lean` | `infra_78s_pair`, `infra_79s_mixed_76` |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
@@ -528,6 +534,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
 | done | `fid_79_clauses` | fid | fid_79_clauses |  |
 | blocked | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding | `infra_75s_embed_same` |
+| blocked | `general_proposition_7_5_scheme_product_free` | goal | Prop 7.5 (3) (scheme): product with the mark gives freeness over Y | `infra_75s_pf_product`, `infra_75s_pf_project`, `infra_75s_pf_tests` |
 | blocked | `general_proposition_7_8_scheme` | goal | Prop 7.8 (arbitrary working scheme) | `infra_78s_pair`, `infra_79s_mixed_76` |
 | blocked | `general_theorem_7_13_prime_avoid` | goal | Thm 7.13 primeness, avoiding form (model level) | `infra_713_prime_hull` |
 | blocked | `general_theorem_7_13_scheme` | goal | Theorem 7.13, arbitrary working scheme | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |
@@ -651,6 +658,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_75s_embed_down` | infra | Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section |  |
 | open | `infra_75s_embed_same` | infra | Prop 7.5(1) (scheme): recursive copy construction into a level-μ target |  |
 | done | `infra_75s_embed_section` | infra | Prop 7.5(1) (scheme): level-μ section of a larger target through which X → N factors |  |
+| open | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y |  |
+| open | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection |  |
+| open | `infra_75s_pf_tests` | infra | Prop 7.5 (3) (scheme): testing theorem for tied freeness |  |
 | done | `infra_76_arbitrary_fragment` | infra | Infra 7.6 arbitrary W descent |  |
 | done | `infra_78_anchor_answers` | infra | Prop 7.8: same approximation answers on restriction (two base arrows agreeing on the anchors) |  |
 | done | `infra_78_anchor_iso` | infra | Prop 7.8: bounded diagram homogeneity A ~ X carrying the anchors I_p |  |
@@ -1790,7 +1800,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
 | done | `infra_11_12_fb_contra` | infra | 11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L) |  |
-| open | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) |  |
+| blocked | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) | `general_proposition_7_5_scheme_product_free` |
 | blocked | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `general_theorem_7_13_scheme` |
 | open | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension |  |
 | blocked | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) | `general_proposition_7_5_scheme_embed` |

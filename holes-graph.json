@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-08T15:52:53Z",
+ "updated": "2026-12-08T15:54:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 72,
+ "sorryCount": 75,
  "doneCount": 1370,
  "counts": {
-  "open": 57,
-  "blocked": 47,
+  "open": 59,
+  "blocked": 49,
   "provisional": 127,
   "done": 1370,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 6,
+  "blocked": 7,
   "provisional": 34,
   "done": 156,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
-  "blocked": 41,
+  "open": 59,
+  "blocked": 42,
   "provisional": 93,
   "done": 1214,
   "idk": 0
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_12_fb_dominated",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "general_proposition_7_5_scheme_product_free",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -3858,6 +3869,42 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "general_proposition_7_5_scheme_product_free",
+   "label": "Prop 7.5 (3) (scheme): product with the mark gives freeness over Y",
+   "section": 7,
+   "file": "AEC/Section7/general_proposition_7_5_scheme_product_free.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_75s_pf_product, infra_75s_pf_project, infra_75s_pf_tests. aec.tex 2888 'In an actual coupling, if a bounded tuple x has product with b over X, then tp(x/Y) is free from X.' Any working scheme; assembled from infra_75s_pf_tests/product/project (2904). Interpretation.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.5 (3) (scheme): product with the mark gives freeness over Y",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_75s_pf_product",
+    "infra_75s_pf_project",
+    "infra_75s_pf_tests"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_75s_pf_product",
+    "infra_75s_pf_project",
+    "infra_75s_pf_tests"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 9
   },
   {
    "id": "general_proposition_7_8",
@@ -11283,9 +11330,9 @@
    "label": "11.12 domination makes tp(a_n/U) free from X (G_L)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_dominated.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4534 'Domination of U over X + d now makes tp(a_n/U) free from X': product over X + AllDominated over X + d gives General.IsTiedFree of the realized type of a_n over U.",
+   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_product_free. aec.tex 4534 'Domination of U over X + d now makes tp(a_n/U) free from X': product over X + AllDominated over X + d gives General.IsTiedFree of the realized type of a_n over U.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11294,9 +11341,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_7_5_scheme_product_free"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_proposition_7_5_scheme_product_free"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -24102,6 +24153,94 @@
     "Quot.sound"
    ],
    "column": 5
+  },
+  {
+   "id": "infra_75s_pf_product",
+   "label": "Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_pf_product.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2904 'Type-identifying amalgamation brings W and the actual coupling into a common extension ... Lemma 7.2 says that (b, c)/W is free from X. Hence x and (b, c) have product over X.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_2"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_75s_pf_project",
+   "label": "Prop 7.5 (3) (scheme): free evaluation by symmetry and projection",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_pf_project.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2904 'Symmetry and projection give the free evaluation of x on every bounded test c from Y.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5 (3) (scheme): free evaluation by symmetry and projection",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
+  },
+  {
+   "id": "infra_75s_pf_tests",
+   "label": "Prop 7.5 (3) (scheme): testing theorem for tied freeness",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_pf_tests.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2904 'The testing theorem identifies tp(x/Y) with the free lift of tp(x/X).' General infra_75_tiedFree_of_tests.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5 (3) (scheme): testing theorem for tied freeness",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "general_theorem_6_6"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 8
   },
   {
    "id": "infra_76_arbitrary_fragment",
@@ -61036,6 +61175,36 @@
   {
    "from": "infra_67s_realize_larger",
    "to": "infra_79s_id_testing",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_pf_tests",
+   "to": "general_proposition_7_5_scheme_product_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_pf_product",
+   "to": "general_proposition_7_5_scheme_product_free",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_pf_project",
+   "to": "general_proposition_7_5_scheme_product_free",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_2",
+   "to": "infra_75s_pf_product",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_6_6",
+   "to": "infra_75s_pf_tests",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_5_scheme_product_free",
+   "to": "infra_11_12_fb_dominated",
    "kind": "hard"
   },
   {
