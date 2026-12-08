@@ -33,7 +33,18 @@ theorem infra_11_13_embed (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}
     (hhull : BoundedFreshHull K S W Gd T hT) (hdom : ComplementsAllDominated K S W Gd T hT) :
     ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
       ComplementsEmbed K S W Gd T' hT' := by
-  sorry
+  obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
+  obtain ⟨T79, hE, h79⟩ := general_theorem_7_9_scheme W hpack T hTe Cl
+  have hE' : EligibleSubclass W.eligible T79 := EligibleSubclass.trans hE hTe
+  refine ⟨T79, hE, ⟨hE'.1, hE'.2.1⟩, ?_⟩
+  intro μ hμ X U sf hsf f hfp hfa ι label active b hcard henum Y sg hsg g c hgp hga hjf
+  have hjf0 := infra_11_13_enum_fresh f label active b henum
+  have hgal := (hhull μ (hE.1 hμ) X U Y sf hsf sg hsg f g label active b c hcard hfp hgp hfa hga
+    hjf0 hjf).1
+  have hAll := hdom μ (hE.1 hμ) X U sf hsf f hfp hfa label active b hcard henum
+  obtain ⟨sh, hsh, hcomp, hmap⟩ := (h79 μ hμ X (asTuple sf hsf _)).2.2 hcard U sf hsf _ hAll
+    (SameGaloisType.refl _) μ _ Y sg hsg _ le_rfl hgal
+  exact ⟨sh, hsh, hcomp, hmap⟩
 
 end
 end AEC
