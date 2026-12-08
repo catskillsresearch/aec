@@ -31,7 +31,8 @@ jointly fresh lists `mV`, `mU` of fewer than `μ` coordinates with the same labe
 scheme arrow `V → U` carries `mV` to `mU`. -/
 theorem infra_11_10_tb_leaf_iso (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
     (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
@@ -49,7 +50,7 @@ theorem infra_11_10_tb_leaf_iso (K : AbstractElementaryClass.{u}) [CategoricalUn
   have hinf : ℵ₀ ≤ μ := W.eligible_infinite μ hμ
   -- "The already proved second assertion for zero axes gives an isomorphism W_∅ ≃ U_∅ over X_∅
   -- carrying all root marked coordinates correctly."
-  obtain ⟨e0, he0c, -, he0m⟩ := infra_11_10_li_root K W hpack D hD hL Gb hμ hamal0 X V U gV gU
+  obtain ⟨e0, he0c, -, he0m⟩ := infra_11_10_li_root K W hpack D hD hls0 hL Gb hμ hamal0 X V U gV gU
     hpV hpU hrV hrU hι lab hlab mV mU hfV hfU
   have memV : ∀ i, mV i ∈ (Gb.G V).piece (lab i) (hlab i) := by
     intro i; obtain ⟨⟨extra, -, hun, hin⟩, -⟩ := hfV; rw [← hun]; exact Or.inr (hin i)

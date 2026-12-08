@@ -92,7 +92,7 @@ theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   have hlab : #(Σ v, Pd.fs.Lab v) + sc.σ < sc.χ := by rw [hscσ]; exact hscχ
   -- the tree (aec.tex 4494-4502) against the orbit bound of Lemma 6.1 (4502)
   obtain ⟨F, hcard, hsepF⟩ :=
-    infra_11_10_tree K W hpack D hD hL hn Gb hμ hSL hext hamal0
+    infra_11_10_tree K W hpack D hD hls0 hL hn Gb hμ hSL hext hamal0
       (hμ0 μ ((le_max_right _ _).trans hμlo') (W.eligible_infinite μ hμ) hcat) Xw Y0w Y1w sf0 hpf0 sf1 hpf1 f0 f1
       hf0 hf1 hag0 hag1 labs hlabs b0 b1 hfr0 hfr1 g hdiff sc hβσ
   exact orbitFamily_overflow F hcard hsepF (infra_11_10_orbit_bound W Pd hμ hlab hβσ F)

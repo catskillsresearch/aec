@@ -3262,3 +3262,13 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
 - `infra_11_4_extend_of_preserves` (4364): preserve, extend, assemble. `lemma_11_4` has no sorry.
 - `infra_610s_move_mixed` DONE, sorry-free (aec.tex 2710 "computed by transporting sufficiently long approximations in A"): Definition 5.2(3) saturation ("A joint diagram of bounded length that extends the diagram of an actual bounded list ... is realized over that list at its own level", `IsSaturated`) realizes (f xs, Z) over xs in an extension of A at level ν; the one-level criterion `diagram_iso` gives a structural isomorphism A ≃ that extension matching xs, and Z is pulled back. Port of `infra_78_move_mixed`. No repair.
 - `infra_610s_exist` DONE modulo `infra_610s_tied_at` (aec.tex 2710 "There is a specified actual type p_B over B, called its free lift, extending p. ... it is computed by transporting sufficiently long approximations in A"): a placement answers every covered query, on every move into A, as p (common moves from `infra_610s_move_mixed`, `infra_72_moves_agree_scheme`, majority uniqueness); two placements with testing size g(|v| + ℵ₀) have one type over B by the any-scheme differing test (`infra_72_differing_test`, Theorem 6.6, 2643 "if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + ℵ_0)"); so the first placement is tied free, and its restriction to A extends p (trivial move f Z). Board edge general_theorem_6_6 → infra_610s_exist. Interpretation only.
+
+### Claim 11.10 leaf isomorphism: standing threshold hls0 threaded (Dec 8) — interpretation, NOT a repair
+- Paper: aec.tex 4500 "The already proved second assertion for zero axes gives an isomorphism
+  W_∅ ≃ U_∅ over X_∅ carrying all root marked coordinates correctly." The zero-axis systems are the
+  restrictions to no axes (Lemma 11.5, 4364 "Restriction to any subset of axes preserves systems and
+  arrows"), which are pointed under the standing threshold (4316 "All model sizes exceed the
+  threshold of Corollary 10.10"; `GeometricSystem.IsPointed.restrictAxes` takes `ls K ≤ λ₀`).
+- `hls0 : ls K ≤ D.lam0` (already a hypothesis of `claim_11_10` and `infra_11_10_remaining`) is now a
+  hypothesis of `infra_11_10_li_root`, `infra_11_10_tb_leaf_iso`, `infra_11_10_tree_leaves`,
+  `infra_11_10_tree`.
