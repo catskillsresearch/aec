@@ -3590,3 +3590,12 @@ changes. Lemma 8.2 itself is unchanged.
   `≤ κ`). The testing size is `max (g (max κ ℵ₀)) ℵ₀` for the Theorem 6.6 bound `g` of the testing tail,
   which is not assumed monotone, so it is fixed by the exact arity ("the bounds below depend on fixed
   scheme data and bounded arities", 2557). `infra_613s_local` applies it at `κ = #p.idx`.
+
+### `infra_613s_trap` proved (Dec 8) — port, not a repair
+- aec.tex 2746 (Proposition 6.13): "If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free
+  from some A_i."
+- Port of `infra_613_trap_in_stage` (with `infra_613_bounded_in_stage`, `infra_613_pull_exceptions`) to
+  `General.SameLevelChain`: rows of fewer than cf(δ) points lie in one stage; either all rows (length < cf δ)
+  or, by pigeonhole along a cofinal spine (cf δ < length, length regular), a full-size set of rows lie in one
+  stage A_i, giving an approximation sequence of `p ↾ A_i`. Exceptions pull back by the scheme's
+  preservation axiom (`W.diagram_preserved`).

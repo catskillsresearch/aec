@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:24:38Z\
-**`sorry` tokens in `AEC/`:** 63 · 51 open · 55 blocked · 0 idk · 1423 done + 122 provisional · 1651 nodes.
+**Updated:** 2026-12-08T18:26:50Z\
+**`sorry` tokens in `AEC/`:** 62 · 51 open · 54 blocked · 0 idk · 1424 done + 122 provisional · 1651 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mark_type_iso_general` | open | done |
+| `infra_613s_bounded` | blocked | open |
+| `infra_613s_trap` | open | done |
 
 ## Open now
 
@@ -45,7 +46,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage | `AEC/Section6/infra_613s_trap.lean` |  |
+| `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size | `AEC/Section6/infra_613s_bounded.lean` |  |
 | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `AEC/Section6/infra_67s_realize_larger.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
@@ -472,10 +473,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_tied_symm_level_joints` | infra | Prop 6.12 (3) symmetry, joints at A's level (tied) |  |
 | done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
 | done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
-| blocked | `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size | `infra_613s_trap` |
+| open | `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size |  |
 | blocked | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage | `infra_613s_bounded` |
 | done | `infra_613s_trans` | infra | Prop 6.13 (scheme): transitivity of tied freeness |  |
-| open | `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage |  |
+| done | `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage |  |
 | done | `infra_613s_upto` | infra | Prop 6.13 (scheme): testing reduction for tied freeness |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |

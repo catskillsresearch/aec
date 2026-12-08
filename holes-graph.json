@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:24:38Z",
+ "updated": "2026-12-08T18:26:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1423,
+ "sorryCount": 62,
+ "doneCount": 1424,
  "counts": {
   "open": 51,
-  "blocked": 55,
+  "blocked": 54,
   "provisional": 122,
-  "done": 1423,
+  "done": 1424,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 51,
-  "blocked": 49,
+  "blocked": 48,
   "provisional": 89,
-  "done": 1264,
+  "done": 1265,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_mark_type_iso_general",
+   "id": "infra_613s_bounded",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_613s_trap",
    "from": "open",
    "to": "done"
   }
@@ -19670,7 +19675,7 @@
    "label": "Prop 6.13 (scheme): local character at a bounded query size",
    "section": 6,
    "file": "AEC/Section6/infra_613s_bounded.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local_bounded.",
    "path": "main",
@@ -19681,9 +19686,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_613s_trap"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_613s_trap"
@@ -19764,7 +19767,7 @@
    "label": "Prop 6.13 (scheme): long sequence trapped in one stage",
    "section": 6,
    "file": "AEC/Section6/infra_613s_trap.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2746 'Let (A_i : i < δ) be an increasing chain ... If ... |v| < cf(δ), then p is free from some A_i.' Port of infra_613_trap_in_stage.",
    "path": "main",
@@ -19772,7 +19775,7 @@
    "paperGoal": false,
    "paper": "Prop 6.13 (scheme): long sequence trapped in one stage",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -19781,7 +19784,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
