@@ -45,7 +45,22 @@ theorem infra_72s_mixed_ext {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     SameGaloisType q
       ((⟨ν, hν, C, inc', hinc', qB.idx, val'⟩ : TupleOver K S W hν B₀).restrict f₀ hf₀)
       eB (Equiv.refl qB.idx) := by
-  sorry
+  rcases hExt with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+  refine ⟨ρ, hρ, top, f1, jC.comp f2, hf1, W.comp jC f2 hjC hf2, fun v => ?_, fun k => ?_⟩
+  · have h1 := hc v
+    have hs := congrArg (fun g => g.onVertex v) hsq
+    have hj := congrArg (fun g => g.onVertex v) hcomp
+    simp only [SystemArrow.comp, TupleOver.restrict] at h1 hs hj ⊢
+    rw [h1, ← hj]
+    ext x
+    have := DFunLike.congr_fun hs (f₀.onVertex v x)
+    simp only [Language.Embedding.comp_apply] at this
+    exact congrArg (fun y => f2.onVertex v y) this.symm
+  · refine (hv k).trans ?_
+    change (⟨(qB.val k).1, f2.onVertex (qB.val k).1 (qB.val k).2⟩ :
+      Occurrence K S (W.asSystem hρ top)) = ⟨(val' k).1, f2.onVertex _ (jC.onVertex _ (val' k).2)⟩
+    rw [← hval k]
+    rfl
 
 end
 end AEC

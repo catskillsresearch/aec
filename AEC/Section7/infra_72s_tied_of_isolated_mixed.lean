@@ -65,8 +65,8 @@ theorem infra_72s_tied_of_isolated_mixed {K : AbstractElementaryClass.{u}}
         AEC.General.IsTiedFreeMixed f q qB eB := by
   obtain ⟨T, hT, hsame⟩ := infra_72_tied_of_isolated_scheme W hW R hR
   refine ⟨T, hT, ?_⟩
-  intro ν μ hν hμ A B f hf q qB eB uIdx cIdx e hνμ hνT hμT hidx hq hB hIso hExt hMarg
-  intro seq ι Z Z0 hlong hιτ hιν hmove
+  intro ν μ hν hμ A B f hf q qB eB uIdx cIdx e hνμ hνT hμT hidx hq hB hIso hExt hMarg seq ι Z Z0
+    hlong hιτ hιν hmove
   have hqBidx : #qB.idx < ν := by rw [← Cardinal.mk_congr eB]; exact hidx
   have huν : #uIdx < ν := by
     refine lt_of_le_of_lt ?_ hidx

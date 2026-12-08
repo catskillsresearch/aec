@@ -2835,7 +2835,6 @@
   ],
   "infra_72s_mixed_ext": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6652,7 +6651,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T19:40:54Z",
+ "generated": "2026-12-08T19:43:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

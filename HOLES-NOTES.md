@@ -3724,3 +3724,5 @@ this is the scheme form of the single-model route (`infra_72_level_hull`, `infra
 `infra_72s_mixed_ext` (the extension hypothesis in the sections), `infra_72s_mixed_marg` (the marginal
 hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a query of `B` read in `B₀`),
 `infra_72s_mixed_answer` (answer carried back along `C → host(qB)`). No hypothesis added.
+- `infra_72s_mixed_ext` proved (Dec 8), not a repair: the witnesses of `hExt` with the second arrow
+  precomposed by `C → host(qB)`; the square `B₀ → C → host(qB) = B₀ → B → host(qB)` and `f = f₀ ≫ j`.
