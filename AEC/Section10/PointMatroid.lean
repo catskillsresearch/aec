@@ -159,18 +159,64 @@ theorem infra_pm_closure_map (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (hx : x ∈ pointClosure D M incl S) : f x ∈ pointClosure D M' incl' (f '' S) := by
   sorry
 
+open Set in
 /-- **Skew transfer** (matroid calculus behind Lemma 11.4): if `J ∪ W` is independent with `J`,
 `W` disjoint, any independent `B` spanned by `J` stays independent together with `W`. -/
-theorem infra_pm_skew {α : Type*} (M : Matroid α) [M.Finitary] {B J W : Set α}
+theorem infra_pm_skew {α : Type*} (M : Matroid α) {B J W : Set α}
     (hB : M.Indep B) (hBJ : B ⊆ M.closure J) (hJW : M.Indep (J ∪ W)) (hdisj : Disjoint J W) :
     M.Indep (B ∪ W) ∧ Disjoint B W := by
-  sorry
+  have hJ : M.Indep J := hJW.subset subset_union_left
+  obtain ⟨B', hB'X, hBB'⟩ := hB.subset_isBasis_of_subset (subset_union_left : B ⊆ B ∪ J)
+    (union_subset hB.subset_ground hJ.subset_ground)
+  have hcl : M.closure B' = M.closure J := by
+    rw [hB'X.closure_eq_closure]
+    apply subset_antisymm
+    · exact M.closure_subset_closure_of_subset_closure
+        (union_subset hBJ (M.subset_closure J hJ.subset_ground))
+    · exact M.closure_subset_closure subset_union_right
+  have hWcl : Disjoint W (M.closure J) := by
+    rw [Set.disjoint_left]
+    intro e heW hecl
+    have heJ : e ∉ J := fun h => Set.disjoint_left.1 hdisj h heW
+    have hins : M.Indep (insert e J) :=
+      hJW.subset (insert_subset (Or.inr heW) subset_union_left)
+    exact ((hJ.insert_indep_iff_of_notMem heJ).1 hins).2 hecl
+  have h1 : (M.contract J).Indep W := (hJ.contract_indep_iff).2 ⟨hdisj.symm, by rwa [union_comm]⟩
+  have h2 : (M.contract (M.closure J)).Indep W := by
+    rw [Matroid.contract_closure_eq_contract_delete, Matroid.delete_indep_iff]
+    exact ⟨h1, hWcl.mono_right sdiff_subset⟩
+  rw [← hcl, Matroid.contract_closure_eq_contract_delete, Matroid.delete_indep_iff] at h2
+  have h3 := (hB'X.indep.contract_indep_iff).1 h2.1
+  refine ⟨h3.2.subset ?_, (h3.1.mono_right hBB').symm⟩
+  exact union_subset (hBB'.trans subset_union_right) subset_union_left
 
+open Set in
+/-- Closures of the assembled pieces over a downward closed set of faces. -/
+theorem pm_cube_closure {α : Type*} (M : Matroid α) {n : ℕ}
+    (Fs : Finset (Finset (Fin n))) (J B : Finset (Fin n) → Set α)
+    (hcl : ∀ t ∈ Fs, M.closure (⋃ r ∈ Fs.filter (· ⊆ t), B r) =
+      M.closure (⋃ r ∈ Fs.filter (· ⊆ t), J r))
+    (G : Finset (Finset (Fin n))) (hG : G ⊆ Fs) (hdown : ∀ t ∈ G, ∀ r ∈ Fs, r ⊆ t → r ∈ G) :
+    M.closure (⋃ r ∈ G, B r) = M.closure (⋃ r ∈ G, J r) := by
+  have key : ∀ X : Finset (Fin n) → Set α,
+      (⋃ r ∈ G, X r) = ⋃ t ∈ (G : Set (Finset (Fin n))), ⋃ r ∈ Fs.filter (· ⊆ t), X r := by
+    intro X
+    ext x
+    simp only [mem_iUnion, Finset.mem_filter, Finset.mem_coe, exists_prop]
+    constructor
+    · rintro ⟨r, hr, hx⟩
+      exact ⟨r, hr, r, ⟨hG hr, subset_rfl⟩, hx⟩
+    · rintro ⟨t, ht, r, ⟨hr, hrt⟩, hx⟩
+      exact ⟨r, hdown t ht r hr hrt, hx⟩
+  rw [key B, key J]
+  exact M.closure_biUnion_congr _ _ _ (fun t ht => hcl t (hG ht))
+
+open Set in
 /-- **Lemma 11.4, assembly of relative bases** (aec.tex 4356 "For each active s, choose any basis
 B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X."), in matroid form: pieces `B r` that,
 at every face `t`, give an independent family spanning the same closure as the witnessing pieces
 `J r` below `t`, assemble to an independent disjoint family with the same closure. -/
-theorem infra_pm_cube_assemble {α : Type*} (M : Matroid α) [M.Finitary] {n : ℕ}
+theorem infra_pm_cube_assemble {α : Type*} (M : Matroid α) {n : ℕ}
     (Fs : Finset (Finset (Fin n))) (J B : Finset (Fin n) → Set α)
     (hJ : M.Indep (⋃ r ∈ Fs, J r))
     (hJdisj : ∀ r ∈ Fs, ∀ t ∈ Fs, r ≠ t → Disjoint (J r) (J t))
@@ -180,7 +226,146 @@ theorem infra_pm_cube_assemble {α : Type*} (M : Matroid α) [M.Finitary] {n : �
     (hBdisj : ∀ t ∈ Fs, ∀ r ∈ Fs, r ⊆ t → r ≠ t → Disjoint (B r) (B t)) :
     M.Indep (⋃ r ∈ Fs, B r) ∧ M.closure (⋃ r ∈ Fs, B r) = M.closure (⋃ r ∈ Fs, J r) ∧
       ∀ r ∈ Fs, ∀ t ∈ Fs, r ≠ t → Disjoint (B r) (B t) := by
-  sorry
+  classical
+  have main : ∀ G : Finset (Finset (Fin n)), G ⊆ Fs → (∀ t ∈ G, ∀ r ∈ Fs, r ⊆ t → r ∈ G) →
+      M.Indep (⋃ r ∈ G, B r) ∧ ∀ r ∈ G, ∀ t ∈ G, r ≠ t → Disjoint (B r) (B t) := by
+    intro G
+    induction G using Finset.induction_on_max_value (fun r : Finset (Fin n) => r.card) with
+    | empty => intro _ _; simp
+    | insert t s hts hmax ih =>
+      intro hsub hdown
+      have hsFs : s ⊆ Fs := (Finset.subset_insert t s).trans hsub
+      have htFs : t ∈ Fs := hsub (Finset.mem_insert_self t s)
+      have hsdown : ∀ x ∈ s, ∀ r ∈ Fs, r ⊆ x → r ∈ s := by
+        intro x hx r hr hrx
+        rcases Finset.mem_insert.1 (hdown x (Finset.mem_insert_of_mem hx) r hr hrx) with h | h
+        · subst h
+          have hle := hmax x hx
+          have : r = x := Finset.eq_of_subset_of_card_le hrx hle
+          exact absurd (this ▸ hx) hts
+        · exact h
+      obtain ⟨hIs, hDs⟩ := ih hsFs hsdown
+      -- the faces strictly below `t`
+      set Lt := Fs.filter (fun r => r ⊆ t ∧ r ≠ t) with hLt
+      have hLts : Lt ⊆ s := by
+        intro r hr
+        obtain ⟨hrF, hrt, hrne⟩ := Finset.mem_filter.1 hr
+        rcases Finset.mem_insert.1 (hdown t (Finset.mem_insert_self t s) r hrF hrt) with h | h
+        · exact absurd h hrne
+        · exact h
+      have hLtdown : ∀ x ∈ Lt, ∀ r ∈ Fs, r ⊆ x → r ∈ Lt := by
+        intro x hx r hr hrx
+        obtain ⟨-, hxt, hxne⟩ := Finset.mem_filter.1 hx
+        refine Finset.mem_filter.2 ⟨hr, hrx.trans hxt, ?_⟩
+        rintro rfl
+        exact hxne (subset_antisymm hxt hrx)
+      set C := ⋃ r ∈ Lt, B r with hC
+      set UBs := ⋃ r ∈ s, B r with hUBs
+      set UJs := ⋃ r ∈ s, J r with hUJs
+      have hCs : C ⊆ UBs := biUnion_subset_biUnion_left (by exact_mod_cast hLts)
+      have hfullB : (⋃ r ∈ Fs.filter (· ⊆ t), B r) = B t ∪ C := by
+        ext x; simp only [mem_iUnion, Finset.mem_filter, mem_union, exists_prop, hC, hLt]
+        constructor
+        · rintro ⟨r, ⟨hr, hrt⟩, hx⟩
+          by_cases hrt' : r = t
+          · subst hrt'; exact Or.inl hx
+          · exact Or.inr ⟨r, ⟨hr, hrt, hrt'⟩, hx⟩
+        · rintro (hx | ⟨r, ⟨hr, hrt, -⟩, hx⟩)
+          · exact ⟨t, ⟨htFs, subset_rfl⟩, hx⟩
+          · exact ⟨r, ⟨hr, hrt⟩, hx⟩
+      have hfullJ : (⋃ r ∈ Fs.filter (· ⊆ t), J r) = J t ∪ ⋃ r ∈ Lt, J r := by
+        ext x; simp only [mem_iUnion, Finset.mem_filter, mem_union, exists_prop, hLt]
+        constructor
+        · rintro ⟨r, ⟨hr, hrt⟩, hx⟩
+          by_cases hrt' : r = t
+          · subst hrt'; exact Or.inl hx
+          · exact Or.inr ⟨r, ⟨hr, hrt, hrt'⟩, hx⟩
+        · rintro (hx | ⟨r, ⟨hr, hrt, -⟩, hx⟩)
+          · exact ⟨t, ⟨htFs, subset_rfl⟩, hx⟩
+          · exact ⟨r, ⟨hr, hrt⟩, hx⟩
+      have hBt : M.Indep (B t ∪ C) := hfullB ▸ hB t htFs
+      have hclt : M.closure (B t ∪ C) = M.closure (J t ∪ ⋃ r ∈ Lt, J r) := by
+        rw [← hfullB, ← hfullJ]; exact hcl t htFs
+      have hclC : M.closure C = M.closure (⋃ r ∈ Lt, J r) :=
+        pm_cube_closure M Fs J B hcl Lt (Finset.filter_subset _ _) hLtdown
+      have hclS : M.closure UBs = M.closure UJs := pm_cube_closure M Fs J B hcl s hsFs hsdown
+      have hJsub : UJs ∪ J t ⊆ ⋃ r ∈ Fs, J r := by
+        apply union_subset
+        · exact biUnion_subset_biUnion_left (by exact_mod_cast hsFs)
+        · exact subset_biUnion_of_mem (u := J) (show t ∈ (Fs : Set _) from htFs)
+      have hJsdisj : Disjoint UJs (J t) := by
+        rw [hUJs, Set.disjoint_iUnion₂_left]
+        intro r hr
+        exact hJdisj r (hsFs hr) t htFs (fun h => hts (h ▸ hr))
+      -- (a) the new witnessing piece stays independent over the assembled pieces
+      obtain ⟨ha, hadisj⟩ := infra_pm_skew M hIs
+        (hclS ▸ M.subset_closure UBs hIs.subset_ground) (hJ.subset hJsub) hJsdisj
+      -- (b) contract the pieces below `t`
+      have hCind : M.Indep C := hIs.subset hCs
+      have hBtC : Disjoint (B t) C := by
+        rw [hC, Set.disjoint_iUnion₂_right]
+        intro r hr
+        obtain ⟨hrF, hrt, hrne⟩ := Finset.mem_filter.1 hr
+        exact (hBdisj t htFs r hrF hrt hrne).symm
+      set W := UBs \ C with hW
+      have hJtC : Disjoint (J t) C := (hadisj.mono_left hCs).symm
+      have hN1 : (M.contract C).Indep (J t ∪ W) := by
+        rw [hCind.contract_indep_iff]
+        refine ⟨disjoint_union_left.2 ⟨hJtC, disjoint_sdiff_left⟩, ha.subset ?_⟩
+        intro x hx
+        rcases hx with (hx | hx) | hx
+        · exact Or.inr hx
+        · exact Or.inl hx.1
+        · exact Or.inl (hCs hx)
+      have hN2 : (M.contract C).Indep (B t) := hCind.contract_indep_iff.2 ⟨hBtC, hBt⟩
+      have hN3 : B t ⊆ (M.contract C).closure (J t) := by
+        rw [Matroid.contract_closure_eq]
+        intro x hx
+        refine ⟨?_, fun hxC => Set.disjoint_left.1 hBtC hx hxC⟩
+        have : M.closure (B t ∪ C) = M.closure (J t ∪ C) := by
+          rw [hclt]; exact (M.closure_union_congr_right hclC).symm
+        rw [← this]
+        exact M.subset_closure _ hBt.subset_ground (Or.inl hx)
+      have hJtW : Disjoint (J t) W := (hadisj.symm.mono_right sdiff_subset)
+      obtain ⟨hN4, hBtW⟩ := infra_pm_skew (M.contract C) hN2 hN3 hN1 hJtW
+      obtain ⟨-, hN5⟩ := hCind.contract_indep_iff.1 hN4
+      have hU : (⋃ r ∈ insert t s, B r) = (B t ∪ W) ∪ C := by
+        rw [Finset.set_biUnion_insert, hW]
+        ext x; constructor
+        · rintro (hx | hx)
+          · exact Or.inl (Or.inl hx)
+          · by_cases hxC : x ∈ C
+            · exact Or.inr hxC
+            · exact Or.inl (Or.inr ⟨hx, hxC⟩)
+        · rintro ((hx | hx) | hx)
+          · exact Or.inl hx
+          · exact Or.inr hx.1
+          · exact Or.inr (hCs hx)
+      refine ⟨hU ▸ hN5, ?_⟩
+      -- disjointness of the new piece from the old ones
+      have hnew : ∀ r ∈ s, Disjoint (B r) (B t) := by
+        intro r hr
+        by_cases hrL : r ∈ Lt
+        · obtain ⟨hrF, hrt, hrne⟩ := Finset.mem_filter.1 hrL
+          exact hBdisj t htFs r hrF hrt hrne
+        · have hrW : B r ⊆ W := by
+            intro x hx
+            refine ⟨subset_biUnion_of_mem (u := B) (show r ∈ (s : Set _) from hr) hx, ?_⟩
+            rw [hC]; simp only [mem_iUnion, exists_prop, not_exists, not_and]
+            intro r' hr' hxr'
+            have hne : r ≠ r' := fun h => hrL (h ▸ hr')
+            exact Set.disjoint_left.1 (hDs r hr r' (hLts hr') hne) hx hxr'
+          exact (hBtW.mono_right hrW).symm
+      intro r hr t' ht' hne
+      rcases Finset.mem_insert.1 hr with hrt | hrs
+      · rcases Finset.mem_insert.1 ht' with ht't | ht's
+        · exact absurd (hrt.trans ht't.symm) hne
+        · rw [hrt]; exact (hnew t' ht's).symm
+      · rcases Finset.mem_insert.1 ht' with ht't | ht's
+        · rw [ht't]; exact hnew r hrs
+        · exact hDs r hrs t' ht's hne
+  obtain ⟨h1, h2⟩ := main Fs subset_rfl (fun t _ r hr _ => hr)
+  exact ⟨h1, pm_cube_closure M Fs J B hcl Fs subset_rfl (fun t _ r hr _ => hr), h2⟩
 
 end
 end AEC
