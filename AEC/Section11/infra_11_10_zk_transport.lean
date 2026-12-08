@@ -28,7 +28,32 @@ theorem infra_11_10_zk_transport (K : AbstractElementaryClass.{u}) (D : MinimalD
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
     (he : e.toEmbedding.comp incl = incl') (F : List M.carrier) :
     FiniteIndependent D M incl F → FiniteIndependent D M' incl' (F.map e) := by
-  sorry
+  intro hF
+  have hes : K.Strong e.toEmbedding := strong_of_equiv K e hM
+  have hM' : K.Mem M' := K.strong_mem_cod _ hes
+  have hes' : K.Strong e.symm.toEmbedding := strong_of_equiv K e.symm hM'
+  refine ⟨hF.nodup.map e.injective, ?_, ?_⟩
+  · intro a ha
+    obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨N, f, g, b, hN, hf, hg, hc, hgf, hgb, hr⟩ := hF.inP x hx
+    refine ⟨N, f, e.toEmbedding.comp g, b, hN, hf, K.strong_trans _ _ hg hes, hc, ?_, ?_, hr⟩
+    · rw [← he, ← hgf]; rfl
+    · show e (g b) = e x
+      rw [hgb]
+  · intro N f g ys hN hf hg hc hgf hys
+    refine hF.product N f (e.symm.toEmbedding.comp g) ys hN hf (K.strong_trans _ _ hg hes') hc ?_ ?_
+    · ext a
+      have := congrArg (fun h => h a) hgf
+      simp only [Language.Embedding.comp_apply] at this ⊢
+      rw [this, ← he]
+      simp
+    · have hm : ∀ l : List N.carrier, l.map (e.symm.toEmbedding.comp g) = (l.map g).map e.symm :=
+        fun l => by
+          induction l with
+          | nil => rfl
+          | cons a l ih => exact congrArg _ ih
+      rw [hm, hys, List.map_map, show (⇑e.symm ∘ ⇑e) = id from funext e.symm_apply_apply,
+        List.map_id]
 
 end
 end AEC

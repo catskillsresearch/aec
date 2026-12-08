@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:00:35Z",
+ "updated": "2026-12-08T14:01:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 82,
- "doneCount": 1311,
+ "sorryCount": 81,
+ "doneCount": 1312,
  "counts": {
-  "open": 69,
+  "open": 68,
   "blocked": 36,
   "provisional": 136,
-  "done": 1311,
+  "done": 1312,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 68,
+  "open": 67,
   "blocked": 31,
   "provisional": 100,
-  "done": 1158,
+  "done": 1159,
   "idk": 0
  },
  "legend": {
@@ -44,54 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_11_product_pos",
+   "id": "infra_11_10_zk_transport",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_13_dominated",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_13_embed",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_7_objects",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_14_3_step",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_14_5_point",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_79s_galois_trans",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_79s_tied_type",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_2_above",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_9_3_succ",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -9834,7 +9789,6 @@
     "infra_11_10_zk_fresh_indep",
     "infra_11_10_zk_glue",
     "infra_11_10_zk_root_card",
-    "infra_11_10_zk_transport",
     "proposition_10_7"
    ],
    "declKind": "theorem",
@@ -10025,7 +9979,7 @@
    "label": "11.10 (zero axes): finite independence transports along a copy-preserving isomorphism",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zk_transport.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types'",
    "path": "main",
@@ -10033,7 +9987,7 @@
    "paperGoal": false,
    "paper": "11.10 (zero axes): finite independence transports along a copy-preserving isomorphism",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -10042,7 +9996,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10433,7 +10386,7 @@
    "file": "AEC/Section11/infra_11_11_product_pos.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_10. A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
+   "detail": "A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
@@ -11294,7 +11247,7 @@
    "file": "AEC/Section11/infra_11_13_dominated.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_11. Thus V = U, proving the domination assertion.",
+   "detail": "Thus V = U, proving the domination assertion.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11338,7 +11291,7 @@
    "file": "AEC/Section11/infra_11_13_embed.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_11. Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
+   "detail": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12062,7 +12015,7 @@
    "file": "AEC/Section11/infra_11_7_objects.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on proposition_11_6. Categorical geometric systems are the objects of the working scheme. Restated (Dec 8, interpretation): arrows are Definition 11.1's PointedSystemMap (4338 'a witnessing partition for X extends to a witnessing partition for Y'), every Def 11.1 arrow between objects is a scheme arrow, and every uniform pointed system is literally an object's face (4332 'The resulting scheme is denoted G_L').",
+   "detail": "Categorical geometric systems are the objects of the working scheme. Restated (Dec 8, interpretation): arrows are Definition 11.1's PointedSystemMap (4338 'a witnessing partition for X extends to a witnessing partition for Y'), every Def 11.1 arrow between objects is a scheme arrow, and every uniform pointed system is literally an object's face (4332 'The resulting scheme is denoted G_L').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14622,7 +14575,7 @@
    "file": "AEC/Section14/infra_14_3_step.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on theorem_12_2. Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
+   "detail": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -15242,7 +15195,7 @@
    "file": "AEC/Section14/infra_14_5_point.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on corollary_10_10, corollary_14_4, proposition_10_2, proposition_10_6. Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
+   "detail": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -26368,7 +26321,7 @@
    "file": "AEC/Section7/infra_79s_galois_trans.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_8_scheme. aec.tex 3010: Prop 7.8 realizes the lifted type itself; transitivity of tp(-/X) through hosts at level λ.",
+   "detail": "aec.tex 3010: Prop 7.8 realizes the lifted type itself; transitivity of tp(-/X) through hosts at level λ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -27098,7 +27051,7 @@
    "file": "AEC/Section7/infra_79s_tied_type.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_8_scheme. aec.tex 3010: a realization of the same type over B is tied free over X.",
+   "detail": "aec.tex 3010: a realization of the same type over B is tied free over X.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43573,7 +43526,7 @@
    "file": "AEC/Section9/infra_9_2_above.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on proposition_9_1. An arrow out of a projection lifts to an arrow of the original scheme.",
+   "detail": "An arrow out of a projection lifts to an arrow of the original scheme.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -44151,7 +44104,7 @@
    "file": "AEC/Section9/infra_9_3_succ.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on theorem_8_6. The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
+   "detail": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
