@@ -2996,7 +2996,6 @@
   ],
   "infra_78s_rename_iso": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6139,7 +6138,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:33:50Z",
+ "generated": "2026-12-08T14:34:46Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

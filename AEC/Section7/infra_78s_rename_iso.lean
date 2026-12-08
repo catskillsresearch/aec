@@ -33,7 +33,40 @@ theorem infra_78s_rename_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.
     IsRelativelyIsolated
       (asTuple (SystemArrow.comp φ incl) (W.comp φ incl (W.structural_iso X A φ hφ) hincl) v)
       (Equiv.refl _) := by
-  sorry
+  classical
+  have hb := W.isStructIso_bijective X A φ hφ
+  have hφp : W.permitted (X := X) (Y := A) φ := W.structural_iso X A φ hφ
+  let ψ := infra_79s_invArrow φ hb
+  have hψ : W.permitted (X := A) (Y := X) ψ := by
+    refine W.coherent ψ (SystemArrow.refl _) φ
+      (W.structural_iso A A _ (W.isStructIso_refl A)) hφp (fun w => ?_)
+    ext y
+    exact infra_79s_invArrow_right φ hb w y
+  obtain ⟨ι, Z, hι, hZ⟩ := h
+  let baseA := asTuple incl hincl v
+  let Z' : ι → Occurrence K S (W.asSystem hμ X) := fun j => ψ.mapOcc (Z j)
+  refine ⟨ι, Z', hι, ?_⟩
+  intro q' e' hq'ν hmarg hdiag
+  have hmarg' := infra_79s_sameGalois_unrestrict φ hφp ψ hψ (infra_79s_invArrow_right φ hb)
+    (t1 := baseA.marginal (Equiv.refl _)) (t2 := q'.marginal e') hmarg
+  have hdiag' : W.DiagramEq (X := baseA.host) (Y := (q'.restrict ψ hψ).host)
+      (alignJoint (Equiv.refl _) (typeJoint (p := baseA) Z))
+      (alignJoint e' (typeJoint (p := q'.restrict ψ hψ) Z)) := by
+    have hz : typeJoint (p := baseA.restrict φ hφp) Z' = typeJoint (p := baseA) Z := by
+      funext j
+      rcases j with k | j
+      · rfl
+      · change (⟨(Z j).1, incl.onVertex (Z j).1 (φ.onVertex (Z j).1
+          (ψ.onVertex (Z j).1 (Z j).2))⟩ : Occurrence K S (W.asSystem hμ U)) = _
+        rw [infra_79s_invArrow_right φ hb]
+        rfl
+    have hz' : typeJoint (p := q'.restrict ψ hψ) Z = typeJoint (p := q') Z' := by
+      funext j
+      rcases j with k | j <;> rfl
+    rw [hz', ← hz]
+    exact hdiag
+  have hA := hZ (q'.restrict ψ hψ) e' hq'ν hmarg' hdiag'
+  exact infra_79s_sameGalois_restrict_cancel φ hφp ψ hψ (infra_79s_invArrow_left φ hb) hA
 
 end
 end AEC

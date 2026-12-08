@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:33:50Z",
+ "updated": "2026-12-08T14:34:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 72,
- "doneCount": 1330,
+ "sorryCount": 71,
+ "doneCount": 1331,
  "counts": {
-  "open": 64,
+  "open": 63,
   "blocked": 37,
   "provisional": 136,
-  "done": 1330,
+  "done": 1331,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
+  "open": 63,
   "blocked": 31,
   "provisional": 100,
-  "done": 1177,
+  "done": 1178,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_78s_rename_iso",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -3894,7 +3900,6 @@
    "holes": [],
    "blockers": [
     "infra_78s_pair",
-    "infra_78s_rename_iso",
     "infra_79s_mixed_76"
    ],
    "declKind": "theorem",
@@ -26012,7 +26017,7 @@
    "label": "Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation",
    "section": 7,
    "file": "AEC/Section7/infra_78s_rename_iso.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3001 'Renaming U along this isomorphism gives the asserted extension of the original X.'",
    "path": "main",
@@ -26020,16 +26025,17 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_79s_rename"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -59814,6 +59820,11 @@
   {
    "from": "infra_11_13_enum_fresh",
    "to": "infra_11_13_dom_hull_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_rename",
+   "to": "infra_78s_rename_iso",
    "kind": "hard"
   },
   {

@@ -2818,3 +2818,7 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
   `infra_10_8_prescription` stays open: it is the approximation-list construction of 4104–4116 (Thm 6.10's
   majority approximations, query matching, Prop 5.7), not reachable from the present infra.
   `todo/infra_10_8_prescription.lean` is now stale (regenerate with todo-gen).
+
+### Section 7 general-scheme leaf stubs filled (Dec 8)
+Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rules (aec.tex 2802: "All objects and extensions in a displayed type are at one eligible level, unless a change of level is stated").
+- `infra_78s_rename_iso` DONE (aec.tex 3001 "Renaming U along this isomorphism gives the asserted extension of the original X"): the fragment is pulled back along the inverse arrow of the structural isomorphism (permitted by coherence), exactly as in `infra_79s_rename`. No statement change.
