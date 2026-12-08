@@ -39,7 +39,25 @@ theorem infra_72s_mixed_move {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (Z0 : ι → Occurrence K S (W.asSystem hν A))
     (hmove : General.infra_78_isMoveMixed f seq Z Z0) :
     General.infra_78_isMoveMixed f₀ seq Z₁ Z0 := by
-  sorry
+  intro i
+  have hcard : #(q.idx ⊕ ι) < ν := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt (W.eligible_infinite ν hν) hidx hι
+  have hp := W.diagram_preserved B₀ B j hj
+    (seqJoint (fun k => ⟨(seq.family i k).1, f₀.onVertex (seq.family i k).1
+      (seq.family i k).2⟩) Z₁) hcard (hcard.trans_le hνμ)
+  have hpush : (fun t => (⟨(seqJoint (fun k => ⟨(seq.family i k).1, f₀.onVertex (seq.family i k).1
+      (seq.family i k).2⟩) Z₁ t).1, j.onVertex _ (seqJoint (fun k => ⟨(seq.family i k).1,
+      f₀.onVertex (seq.family i k).1 (seq.family i k).2⟩) Z₁ t).2⟩ :
+        Occurrence K S (W.asSystem hμ B))) =
+      seqJoint (fun k => ⟨(seq.family i k).1, f.onVertex (seq.family i k).1
+        (seq.family i k).2⟩) Z := by
+    funext t
+    rcases t with k | k
+    · rw [← hcomp]; rfl
+    · exact hZ k
+  rw [hpush] at hp
+  exact W.diagram_trans _ _ _ _ _ _ (hmove i) (W.diagram_symm _ _ _ _ hp)
 
 end
 end AEC

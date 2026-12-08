@@ -3729,3 +3729,5 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
 - `infra_72s_mixed_marg` proved (Dec 8), not a repair: a move along `f₀` pushed along `j` is a mixed move
   along `f` (diagram preservation along `j`); `hMarg` answers it; diagram preservation along
   `C → host(qB)` identifies the section answer.
+- `infra_72s_mixed_move` proved (Dec 8), not a repair: diagram preservation along `B₀ → B`, as in the
+  single-model step `hmv0`.
