@@ -47,7 +47,16 @@ theorem infra_11_13_dom_hull_embed (K : AbstractElementaryClass.{u}) (S : System
             SystemArrow.comp incl emb = sf ∧
             ∀ i, emb.mapOcc (c i) =
               (Gd.F U).toOccurrence (⟨label i, active i, b i⟩ : Coordinate (Gd.G U)) := by
-  sorry
+  obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
+  obtain ⟨T79, hE, h79⟩ := general_theorem_7_9_scheme W hpack T hTe Cl
+  refine ⟨T79, hE, ?_⟩
+  intro μ hμ hμe X U sf hsf f hfp hfa ι label active b hcard henum
+  have hjf0 := infra_11_13_enum_fresh f label active b henum
+  obtain ⟨-, Z, incl, hincl, c, hAll, hgal⟩ :=
+    hhull μ (hE.1 hμ) X U U sf hsf sf hsf f f label active b b hcard hfp hfp hfa hfa hjf0 hjf0
+  obtain ⟨emb, hemb, hcomp, hmap⟩ := (h79 μ hμ X (asTuple incl hincl c)).2.2 hcard Z incl hincl c
+    hAll (SameGaloisType.refl _) μ _ U sf hsf _ le_rfl hgal.symm
+  exact ⟨Z, incl, hincl, c, emb, hAll, hemb, hcomp, hmap⟩
 
 end
 end AEC
