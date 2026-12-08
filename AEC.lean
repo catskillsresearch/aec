@@ -398,3 +398,6 @@ public import AEC.Section7.infra_713s_lift_det
 public import AEC.Section7.infra_713s_cf_project_mixed
 public import AEC.Section7.infra_713s_finite_base_change_mixed
 public import AEC.Section7.infra_713s_lift_proj_mixed
+public import AEC.Section7.infra_713s_wu_common
+public import AEC.Section7.infra_713s_wu_limit
+public import AEC.Section7.infra_713s_wu_succ

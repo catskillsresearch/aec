@@ -2786,6 +2786,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_713s_wu_common": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_limit": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_succ": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_72_ext_align_mixed": [
    "propext",
    "Classical.choice",
@@ -6736,7 +6754,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:35:42Z",
+ "generated": "2026-12-08T20:38:30Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7273,6 +7291,9 @@
   "infra_713s_unique": "theorem",
   "infra_713s_witness": "theorem",
   "infra_713s_witness_unique": "theorem",
+  "infra_713s_wu_common": "theorem",
+  "infra_713s_wu_limit": "theorem",
+  "infra_713s_wu_succ": "theorem",
   "infra_72_ext_align_mixed": "theorem",
   "infra_72_level_hull": "theorem",
   "infra_72_marginal_galois": "theorem",
