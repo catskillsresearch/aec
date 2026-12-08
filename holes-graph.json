@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:01:13Z",
+ "updated": "2026-12-08T16:01:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 75,
  "doneCount": 1373,
@@ -3872,7 +3872,7 @@
    "paperGoal": true,
    "paper": "Prop 7.5 (3) (scheme): product with the mark gives freeness over Y",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
@@ -4067,7 +4067,7 @@
    "paperGoal": true,
    "paper": "Thm 6.10 (scheme): stationary free extension, mixed levels",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
@@ -24391,7 +24391,7 @@
    "paperGoal": false,
    "paper": "Prop 7.5 (3) (scheme): testing theorem for tied freeness",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
