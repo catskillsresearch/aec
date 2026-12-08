@@ -2876,3 +2876,27 @@ Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rule
   permits that replacement without changing any prescribed nonroot piece"; 4332 "The basis partition witnesses
   the definition; it is not named in the system structure".
 - `infra_11_9_first_zero` takes the standing `hD`, `ls K ≤ D.lam0` (independence transfer along `e_∅`).
+
+### Claim 11.10 positive axes: fidelity check of `orbit_bound` / `separating` / `tree` (Dec 8) — finding, no change yet
+- Paper (4488–4501): "Bounded testing gives a bounded tuple f from X such that D(f, b⁰) ≠ D(f, b¹)";
+  "Choose a cardinal χ < µ large enough for the orbit bound at arity |f|, for the finite tuple lengths, and for
+  the template labels"; "the 2^ϵ images of f lie in different orbits over the fixed set of at most χ reserved
+  coordinates. The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at these arities";
+  4482 "Refine the levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull results are
+  then available for G_L"; Lemma 6.1 (2578) "at every sufficiently closed level greater than χ, there are at most
+  χ diagrams of σ-tuples over a fixed parameter tuple of length at most χ".
+- `infra_11_10_orbit_bound` is over-strong as stated: (a) it bounds `SameOrbit` classes (pointed, piece-preserving
+  *automorphisms* of `U` fixing the parameters), while the paper counts *diagrams* of the working scheme `G_L`;
+  (b) `TreeScale.χ` is any χ with `χ^(|f|+ℵ₀) = χ`, not "large enough for the orbit bound" (`χ > b + σ`); (c) `μ` is
+  only a strong limit with `G_L` categorical, not a sufficiently closed level of the scheme `G_L` (Prop 11.7).
+- `infra_11_10_separating` is bounded testing (Theorem 6.6, 2643) *in `G_L`*; it too needs `μ` to be a
+  sufficiently closed level of the `G_L` scheme.
+- Obstacle: the repo's `lemma_6_1` (`WorkingScheme.exists_parameter_orbit_reps`) has the extra hypothesis
+  `hedge : ∀ i j, ¬ S.specified i j` (no specified maps) and `AssemblesStructIso W b`; `G_L` has the inclusion maps
+  of its systems, and vertexwise Lemma 4.5 automorphisms need not commute with them. A paper-faithful Lemma 6.1
+  "for a scheme" (orbits through the scheme's presentation, so the automorphisms commute) is not in the repo.
+- Planned restatement (interpretation): the positive-axis part of Claim 11.10 takes Prop 11.7's `G_L` scheme
+  (`proposition_11_7` output, i.e. `GLSchemeData` without `fresh`) with `μ ∈ W.eligible`; `SameOrbit` becomes
+  `W.DiagramEq` over the reserved parameters (an equivalence, so `infra_11_10_orbit_equiv` is trivial);
+  `exists_treeScale_of_strongLimit` takes a lower bound for χ; `orbit_bound` is then general Lemma 6.1 for `W` and
+  `separating` is general Theorem 6.6 for `W`.
