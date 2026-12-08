@@ -1,12 +1,12 @@
 module
 
 public import AEC.Section8.Lemma82StepsSupport
+public import AEC.Section8.ReflectGeneral
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)
 - source: AEC/Section8/text.md:36
 - step: To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound.
-- excerpt: To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there, and the large pair isomorphism identifies the answers. Transport back to the small bases.
 -/
 
 @[expose] public section
