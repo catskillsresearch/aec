@@ -39,7 +39,7 @@ theorem infra_79s_lift_isolate {K : AbstractElementaryClass.{u}} {S : SystemShap
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
       ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X),
-        (Finite p.idx ∨ (#p.idx < ν ∧ General.SatisfiesContinuityTied Cl p)) →
+        (Finite p.idx ∨ (#p.idx < ν ∧ General.SatisfiesContinuityTied Cl p)) → p.ν ≤ l →
         ∃ (B U : W.Object l hl)
           (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
           (hι : W.permitted (X := X) (Y := B) ι)
@@ -56,7 +56,7 @@ theorem infra_79s_lift_isolate {K : AbstractElementaryClass.{u}} {S : SystemShap
   obtain ⟨T2, h2, H2⟩ := general_proposition_7_8_scheme W hW T5 hT5 Cl
   obtain ⟨T3, h3, H3⟩ := infra_79s_transport W hW T5 hT5
   refine ⟨T1 ∩ T2 ∩ T3, (h1.inter h2).inter h3, ?_⟩
-  rintro ν l ⟨⟨n1, n2⟩, n3⟩ ⟨⟨l1, l2⟩, l3⟩ hν hl hνl X p hp
+  rintro ν l ⟨⟨n1, n2⟩, n3⟩ ⟨⟨l1, l2⟩, l3⟩ hν hl hνl X p hp hpl
   obtain ⟨B, Y, ι, hι, g, hg, bq, hgal, htied, hcont⟩ := H1 ν l n1 l1 hν hl hνl X p hp
   have hsmall : #p.idx < ν := by
     rcases hp with hfin | ⟨hlt, -⟩
@@ -69,7 +69,7 @@ theorem infra_79s_lift_isolate {K : AbstractElementaryClass.{u}} {S : SystemShap
     · exact Or.inr ⟨hsmall.le, hc⟩
   obtain ⟨U, f, hf, bU, hgalU, hisoU⟩ := H2 l l2 hl B (asTuple g hg bq) ν
     (W.eligible_infinite ν hν) hνl h78
-  obtain ⟨hgal', htied'⟩ := H3 ν l n3 l3 hν hl hνl X p hsmall ι hι g hg f hf bq bU hgal htied hgalU
+  obtain ⟨hgal', htied'⟩ := H3 ν l n3 l3 hν hl hνl X p hsmall hpl ι hι g hg f hf bq bU hgal htied hgalU
   exact ⟨B, U, ι, hι, f, hf, bU, hgal', htied', fun c hc => hisoU c hc⟩
 
 end

@@ -37,7 +37,7 @@ theorem infra_79s_identify {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
-      ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X), #p.idx < ν →
+      ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X), #p.idx < ν → p.ν ≤ l →
       ∀ {B U : W.Object l hl}
         (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
         (hι : W.permitted (X := X) (Y := B) ι)
@@ -67,7 +67,7 @@ theorem infra_79s_identify {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   obtain ⟨T2, h2, Htest⟩ := infra_79s_id_testing W hW T5 hT5
   obtain ⟨T3, h3, Htrans⟩ := infra_79s_galois_trans W hW T5 hT5
   refine ⟨T1 ∩ T2 ∩ T3, (h1.inter h2).inter h3, ?_⟩
-  rintro ν l ⟨⟨n1, n2⟩, n3⟩ ⟨⟨l1, l2⟩, l3⟩ hν hl hνl X p hidx B U ι hι f hf bU hgal hT
+  rintro ν l ⟨⟨n1, n2⟩, n3⟩ ⟨⟨l1, l2⟩, l3⟩ hν hl hνl X p hidx hpl B U ι hι f hf bU hgal hT
     A' U' toA toU incl' htoA htoU hincl' hsq b' hbU hX
   let q : TupleOver K S W hl B := asTuple f hf bU
   obtain ⟨τ0, hτ0, htest⟩ := Htest ν l n2 l2 hν hl hνl #p.idx hidx
@@ -87,12 +87,12 @@ theorem infra_79s_identify {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   have h32 := infra_79s_id_section φ hφ toA toU incl' f hf htoA htoU hincl' hsq bU b' hbU
   have hp2 := Htrans ν l n3 l3 hν hl hνl X p (q.restrict ι hι)
     (q.restrict (SystemArrow.comp φ toA) hc) (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
-    rfl hidx hgal h12
+    rfl hpl le_rfl hidx hgal h12
   exact ⟨φ, hφ, Htrans ν l n3 l3 hν hl hνl X p
     (q.restrict (SystemArrow.comp φ toA) hc)
     (asTuple (SystemArrow.comp φ incl') (W.comp φ incl' (W.structural_iso X A' φ hφ) hincl') b')
     (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
-    rfl hidx hp2 h32.symm⟩
+    rfl hpl hνl hidx hp2 h32.symm⟩
 
 end
 end AEC

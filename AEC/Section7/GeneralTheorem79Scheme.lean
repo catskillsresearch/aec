@@ -71,19 +71,21 @@ theorem general_theorem_7_9_scheme_exists {K : AbstractElementaryClass.{u}} {S :
     rcases hcase with hfin | ⟨hlt, -⟩
     · exact (lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite μ hμe)
     · exact hlt
-  obtain ⟨l, hμl', hl⟩ := hE.2.1 (Order.succ μ)
-  have hμl : μ < l := (Order.lt_succ_of_not_isMax (not_isMax μ)).trans_le hμl'
+  obtain ⟨l, hμl', hl⟩ := hE.2.1 (max (Order.succ μ) p.ν)
+  have hμl : μ < l :=
+    (Order.lt_succ_of_not_isMax (not_isMax μ)).trans_le ((le_max_left _ _).trans hμl')
+  have hpl : p.ν ≤ l := (le_max_right _ _).trans hμl'
   have hle : (T1 ∩ T2 ∩ T3 ∩ T4) ⊆ T5 := hE.1
   have hle' : l ∈ W.eligible := hT5.1 (hE.1 hl)
   obtain ⟨⟨⟨hμ1, hμ2⟩, hμ3⟩, hμ4⟩ := hμ
   obtain ⟨⟨⟨hl1, hl2⟩, hl3⟩, hl4⟩ := hl
   obtain ⟨B, U, ι, hι, f, hf, bU, hseed, hT, hiso⟩ :=
-    hLift μ l hμ1 hl1 hμe hle' hμl X p hcase
+    hLift μ l hμ1 hl1 hμe hle' hμl X p hcase hpl
   obtain ⟨A', U', toA, toU, incl', b', ιs, r, htoA, htoU, hincl', hr, hsq, hbU, hX, hcard,
     halmost, himg⟩ := hPair μ l hμ2 hl2 hμe hle' hμl.le X B U ι hι f hf bU hbd
   have hdom := hDesc μ l hμ3 hl3 hμe hle' hμl.le B U A' U' toA toU f incl' htoA htoU hf hincl'
     hsq r hcard hr halmost himg b' bU hbd hbU (fun c hc => hiso c hc.le)
-  obtain ⟨φ, hφ, hgal⟩ := hIdent μ l hμ4 hl4 hμe hle' hμl.le X p hbd ι hι f hf bU hseed hT
+  obtain ⟨φ, hφ, hgal⟩ := hIdent μ l hμ4 hl4 hμe hle' hμl.le X p hbd hpl ι hι f hf bU hseed hT
     toA toU incl' htoA htoU hincl' hsq b' hbU hX
   exact ⟨U', _, _, b', infra_79s_rename φ hφ incl' hincl' b' hdom, hgal⟩
 
