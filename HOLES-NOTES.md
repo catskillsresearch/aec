@@ -3513,3 +3513,11 @@ changes. Lemma 8.2 itself is unchanged.
   Paper 2963 (closure requirement 1): "contained in a pair A ≤ V of level-λ subobjects of
   X_i ≤ Y_i" — subobjects are arrows (`Req1` already returns permitted `fv`).
 - `infra_78s_return` also takes `p.ν = μ` (2802, as for the other 7.8 nodes).
+
+### `infra_613s_trans` proved (Dec 8) — port, not a repair
+- aec.tex 2938: "local character for the finite tuple gives freeness from some earlier stage, and
+  transitivity gives freeness from X_0. This is a direct application of Proposition 6.13."
+- Port of `infra_78_tiedFree_trans` to an arbitrary working scheme: the image `g(x)` of an approximation
+  sequence for `q ↾ X` is one for `q ↾ A` (first hypothesis at query sizes `≤ |Z|`); moves of bounded
+  queries are `infra_610s_ta_move` (saturation) at one level; one index outside both exception sets
+  identifies the two answers. No level hypothesis.

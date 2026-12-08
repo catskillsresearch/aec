@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:00:41Z\
-**`sorry` tokens in `AEC/`:** 69 · 54 open · 59 blocked · 0 idk · 1410 done + 122 provisional · 1645 nodes.
+**Updated:** 2026-12-08T18:01:46Z\
+**`sorry` tokens in `AEC/`:** 68 · 53 open · 59 blocked · 0 idk · 1411 done + 122 provisional · 1645 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_613s_trans` | open | done |
 
 ## Open now
 
@@ -47,7 +49,6 @@ _None._
 | `infra_610s_ta_chart` | infra | Thm 6.10 (scheme): B has a well-ordered padded chart | `AEC/Section6/infra_610s_ta_chart.lean` |  |
 | `infra_610s_ta_good` | infra | Thm 6.10 (scheme): a long sequence has a good row on each query | `AEC/Section6/infra_610s_ta_good.lean` |  |
 | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage | `AEC/Section6/infra_613s_local.lean` |  |
-| `infra_613s_trans` | infra | Prop 6.13 (scheme): transitivity of tied freeness | `AEC/Section6/infra_613s_trans.lean` |  |
 | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `AEC/Section6/infra_67s_realize_larger.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cf_project` | infra | Thm 7.13 continuity: finite projections of a tied free lift | `AEC/Section7/infra_713s_cf_project.lean` |  |
@@ -474,7 +475,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
 | done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
 | open | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage |  |
-| open | `infra_613s_trans` | infra | Prop 6.13 (scheme): transitivity of tied freeness |  |
+| done | `infra_613s_trans` | infra | Prop 6.13 (scheme): transitivity of tied freeness |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
 | done | `infra_61s_profile_embed` | infra | Lemma 6.1 (scheme): one profile = order embedding fixing P |  |
@@ -611,7 +612,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713_unique_long` | infra | Thm 7.13 (1a) for |delta| > mu (bounded total) |  |
 | done | `infra_713_unique_short` | infra | Thm 7.13 (1a) for |delta| <= mu |  |
 | open | `infra_713s_cf_project` | infra | Thm 7.13 continuity: finite projections of a tied free lift |  |
-| blocked | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `infra_613s_local`, `infra_613s_trans`, `infra_713s_cf_project` |
+| blocked | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `infra_613s_local`, `infra_713s_cf_project` |
 | open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
 | blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_finite`, `infra_713s_cont_whole` |
 | blocked | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `infra_713s_lift_det`, `infra_713s_lift_proj` |
