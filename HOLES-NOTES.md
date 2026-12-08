@@ -3072,3 +3072,15 @@ Carries out the plan of the fidelity check above (618b9e7).
   `proposition_7_5_product_free`, `oneVertexShape`, `W = C.P.scheme`). An any-scheme Prop 7.5(3) (proof 2888: symmetry,
   type-identifying amalgamation, Lemma 7.2, testing theorem) is not on the board; it belongs to the Section 7 general
   port. Once it exists, `infra_11_12_fb_dominated` is an instance of it at the levels of `G_L`.
+
+### `infra_11_10_tree` pre-decomposed (Dec 8)
+- `infra_11_10_tree` is assembled (no own sorry) from the stub `infra_11_10_tree_leaves`: aec.tex 4502 "Two different
+  branches first separate at a level η; preservation of diagrams along their arrows gives different values of
+  D(f_W, c_η) after the two leaf isomorphisms. Thus the 2^ϵ images of f lie in different orbits over the fixed set of
+  at most χ reserved coordinates." Branches are `ε.out → Bool` (2^ε of them); the reserved parameters are
+  `ε.out × Fin k` (at most χ); separation restricts a `D`-diagram to `(c_η, f)` (`diagramEq_precomp`).
+- `infra_11_10_tree_leaves` (open) carries 4494-4500: the tree of extensions at level µ, rich leaves, the common U
+  with reserved `c_η`, and the leaf isomorphisms W ≃ U; its conclusion is what the leaf isomorphism gives on
+  diagrams: for each branch b and level η, `D(c_η, f_b) = D(b^{b η}, f)` (4494 "their diagrams with f have the two
+  specified different values"). Interpretation, not a repair. Further split (tree build 4494-4496; common U 4498;
+  leaf isomorphism 4500) still to do.

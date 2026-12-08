@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section11.Claim1110Pos
-public import AEC.Section11.Theorem119
+public import AEC.Section11.infra_11_10_tree_leaves
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
@@ -54,7 +54,39 @@ theorem infra_11_10_tree (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       ∀ b1 b2, b1 ≠ b2 →
         ¬ W.DiagramEq (X := F.U) (Y := F.U) (Sum.elim (F.image b1) F.param)
           (Sum.elim (F.image b2) F.param) := by
-  sorry
+  classical
+  obtain ⟨U, c, fB, hleaf⟩ := infra_11_10_tree_leaves K W hpack D hD hL hn Gb hμ hSL hext X Y0 Y1
+    sf0 hf0 sf1 hf1 g0 g1 hp0 hp1 hface0 hface1 labs hlabs b0 b1 hfr0 hfr1 f sc hβ
+  let F : OrbitFamily W hμ sc β :=
+    { U := U
+      ρ := treeLevels sc × ULift.{u} (Fin k)
+      param := fun p => c p.1 p.2
+      paramCard := by
+        rw [mk_prod, lift_id, lift_id, Cardinal.mk_out]
+        exact mul_le_of_le sc.chi_inf sc.eps_le
+          ((by simp : #(ULift.{u} (Fin k)) ≤ ℵ₀).trans sc.chi_inf)
+      Branch := treeLevels sc → Bool
+      image := fB }
+  refine ⟨F, ?_, fun e1 e2 hne hDE => ?_⟩
+  · show #(treeLevels sc → Bool) = 2 ^ sc.ε
+    rw [← Cardinal.mk_out sc.ε]
+    simp
+  · obtain ⟨η, hη⟩ := Function.ne_iff.mp hne
+    let ρ : ULift.{u} (Fin k) ⊕ β → β ⊕ (treeLevels sc × ULift.{u} (Fin k)) :=
+      Sum.elim (fun i => Sum.inr (η, i)) Sum.inl
+    have hρ : Function.Injective ρ := by
+      rintro (i | j) (i' | j') h <;> simp [ρ] at h ⊢ <;> first | exact h | exact ULift.ext _ _ h
+    have hsub := W.diagramEq_precomp F.U F.U _ _ ρ hρ hDE
+    have h12 : W.DiagramEq (X := U) (Y := U) (Sum.elim (c η) (fB e1)) (Sum.elim (c η) (fB e2)) := by
+      convert hsub using 1 <;> funext t <;> rcases t with i | j <;> rfl
+    cases h1 : e1 η <;> cases h2 : e2 η
+    · exact hη (h1.trans h2.symm)
+    · exact hdiff (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ ((hleaf e1 η).1 h1))
+        (W.diagram_trans _ _ _ _ _ _ h12 ((hleaf e2 η).2 h2)))
+    · exact hdiff (W.diagram_symm _ _ _ _ (W.diagram_trans _ _ _ _ _ _
+        (W.diagram_symm _ _ _ _ ((hleaf e1 η).2 h1))
+        (W.diagram_trans _ _ _ _ _ _ h12 ((hleaf e2 η).1 h2))))
+    · exact hη (h1.trans h2.symm)
 
 end
 end AEC
