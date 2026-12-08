@@ -3555,3 +3555,15 @@ changes. Lemma 8.2 itself is unchanged.
   p_X", are tied free lifts of `tp(b/M.X)`, so they agree by `infra_610s_unique`);
   `infra_82_mark_type_iso_general` (Definition 8.1 3303 "The assignment commutes with isomorphisms";
   interpretation: takes amalgamation at the level, as `infra_82_mark_type_auto`).
+
+### `infra_613s_local` pre-decomposed and assembled (Dec 8) — port, not a repair
+- aec.tex 2746 (Proposition 6.13): "If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free
+  from some A_i."; 2710 (Theorem 6.10): "At every desired query size whose approximation and testing costs
+  are bounded at the originating level, it is computed by transporting sufficiently long approximations".
+- Assembly as the single-model `infra_78_tied_local`: the testing size `τ₀ < µ` depends only on the level and
+  `|v|` (`infra_613s_upto`); local character at that size (`infra_613s_bounded`) gives a stage; the testing
+  reduction makes it full tied freeness.
+- Stubs: `infra_613s_bounded` (port of `infra_78_tied_local_bounded`), `infra_613s_upto` (port of
+  `infra_78_tiedFree_of_upTo`), `infra_613s_trap` (port of `infra_613_trap_in_stage`, feeds `bounded`).
+  New vocabulary `General.IsTiedFreeUpTo` (AEC/Section6/TiedFreeUpToScheme.lean, body of the single-model
+  `IsTiedFreeUpTo` with `P.scheme ↦ W`).

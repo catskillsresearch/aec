@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T18:17:56Z",
+ "updated": "2026-12-08T18:20:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
+ "sorryCount": 65,
  "doneCount": 1421,
  "counts": {
-  "open": 52,
-  "blocked": 52,
+  "open": 53,
+  "blocked": 54,
   "provisional": 122,
   "done": 1421,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
-  "blocked": 46,
+  "open": 53,
+  "blocked": 48,
   "provisional": 89,
   "done": 1262,
   "idk": 0
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_mark_reflect_general",
+   "id": "infra_613s_local",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_613s_bounded",
    "from": "open",
    "to": "blocked"
   }
@@ -19666,13 +19671,45 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_613s_bounded",
+   "label": "Prop 6.13 (scheme): local character at a bounded query size",
+   "section": 6,
+   "file": "AEC/Section6/infra_613s_bounded.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_613s_trap. aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local_bounded.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.13 (scheme): local character at a bounded query size",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_613s_trap"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_613s_trap"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6
+  },
+  {
    "id": "infra_613s_local",
    "label": "Prop 6.13 (scheme): local character, free from some stage",
    "section": 6,
    "file": "AEC/Section6/infra_613s_local.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local.",
+   "detail": "TRANSITIVE-BLOCKED on infra_613s_bounded, infra_613s_upto. aec.tex 2746 'If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free from some A_i.' Port of infra_78_tied_local.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -19681,9 +19718,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_613s_bounded",
+    "infra_613s_upto"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_613s_bounded",
+    "infra_613s_upto"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -19721,6 +19764,62 @@
     "Quot.sound"
    ],
    "column": 10
+  },
+  {
+   "id": "infra_613s_trap",
+   "label": "Prop 6.13 (scheme): long sequence trapped in one stage",
+   "section": 6,
+   "file": "AEC/Section6/infra_613s_trap.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2746 'Let (A_i : i < δ) be an increasing chain ... If ... |v| < cf(δ), then p is free from some A_i.' Port of infra_613_trap_in_stage.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.13 (scheme): long sequence trapped in one stage",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
+  },
+  {
+   "id": "infra_613s_upto",
+   "label": "Prop 6.13 (scheme): testing reduction for tied freeness",
+   "section": 6,
+   "file": "AEC/Section6/infra_613s_upto.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2710 'At every desired query size whose approximation and testing costs are bounded at the originating level, it is computed by transporting sufficiently long approximations in A.' Port of infra_78_tiedFree_of_upTo.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.13 (scheme): testing reduction for tied freeness",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6
   },
   {
    "id": "infra_615_gap_transfer_arbitrary",
@@ -30382,7 +30481,7 @@
    "file": "AEC/Section8/ReflectGeneral.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_mark_positional_general, infra_82_mark_type_iso_general. Lemma 8.2 (aec.tex 3323): 'Moreover, comparisons of bounded pair tuples are preserved and reflected when two pairs at one common small level are mapped to two pairs at a common larger eligible level.' Mark-marginal input of the reflection step (3331). REPAIR OF STUB DECOMPOSITION (Dec 8): returns an eligible subclass T of R (Theorem 6.10 uniqueness 2710 and Theorem 6.6 amalgamation 2643 'At sufficiently closed levels, C has amalgamation'), [CategoricalUnbounded K]. Assembled from infra_82_mark_positional_general, infra_82_mark_type_iso_general and General.isolation_trans.",
+   "detail": "Lemma 8.2 (aec.tex 3323): 'Moreover, comparisons of bounded pair tuples are preserved and reflected when two pairs at one common small level are mapped to two pairs at a common larger eligible level.' Mark-marginal input of the reflection step (3331). REPAIR OF STUB DECOMPOSITION (Dec 8): returns an eligible subclass T of R (Theorem 6.10 uniqueness 2710 and Theorem 6.6 amalgamation 2643 'At sufficiently closed levels, C has amalgamation'), [CategoricalUnbounded K]. Assembled from infra_82_mark_positional_general, infra_82_mark_type_iso_general and General.isolation_trans.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -62826,6 +62925,21 @@
   {
    "from": "general_66_amalgamation",
    "to": "infra_82_mark_type_iso_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_bounded",
+   "to": "infra_613s_local",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_upto",
+   "to": "infra_613s_local",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_trap",
+   "to": "infra_613s_bounded",
    "kind": "hard"
   },
   {

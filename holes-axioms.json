@@ -2118,6 +2118,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_613s_bounded": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_613s_local": [
    "propext",
    "sorryAx",
@@ -2126,6 +2132,18 @@
   ],
   "infra_613s_trans": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_613s_trap": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_613s_upto": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6557,7 +6575,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:17:56Z",
+ "generated": "2026-12-08T18:20:52Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6961,8 +6979,11 @@
   "infra_612_tied_symm_core": "theorem",
   "infra_612_tied_symm_level_joints": "theorem",
   "infra_613_freeFrom_trans": "theorem",
+  "infra_613s_bounded": "theorem",
   "infra_613s_local": "theorem",
   "infra_613s_trans": "theorem",
+  "infra_613s_trap": "theorem",
+  "infra_613s_upto": "theorem",
   "infra_615_gap_transfer_arbitrary": "theorem",
   "infra_615_order_amalgam": "theorem",
   "infra_615_realize_in_substrip": "theorem",
