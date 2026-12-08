@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:18:34Z",
+ "updated": "2026-12-08T14:20:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 78,
- "doneCount": 1323,
+ "sorryCount": 77,
+ "doneCount": 1324,
  "counts": {
   "open": 65,
-  "blocked": 40,
+  "blocked": 39,
   "provisional": 137,
-  "done": 1323,
+  "done": 1324,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 65,
-  "blocked": 34,
+  "blocked": 33,
   "provisional": 101,
-  "done": 1170,
+  "done": 1171,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_2_free_ext",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_10_2_testing_at",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -5282,7 +5293,7 @@
    "label": "10.2 nonalgebraic free extension",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_free_ext.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "A nonalgebraic type always has a nonalgebraic free extension by Lemma 10.1 (aec.tex 3996).",
    "path": "main",
@@ -5293,9 +5304,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_2_testing_at"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_2_seed_at",
@@ -5632,7 +5641,7 @@
    "label": "10.2 bounded testing at a closed level λ₀",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_testing_at.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "infra_10_7_st_testing_level for any sufficiently closed level λ₀ (aec.tex 3992, Theorem 4.11(2)).",
    "path": "main",
@@ -5640,15 +5649,16 @@
    "paperGoal": false,
    "paper": "10.2 bounded testing at a closed level λ₀",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_7_st_testing_level"
+   ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23047,7 +23057,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [],
    "idk": false,
    "axioms": [
@@ -59750,6 +59760,11 @@
   {
    "from": "infra_75s_embed_same",
    "to": "general_proposition_7_5_scheme_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_testing_level",
+   "to": "infra_10_2_testing_at",
    "kind": "hard"
   },
   {
