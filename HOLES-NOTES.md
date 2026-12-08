@@ -2769,3 +2769,8 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
   so `infra_pm_skew` keeps `f[F] ∪ {b_i}` independent; permutation invariance (`ProductAxioms.perm`)
   gives the listed order. The statement gains Claim 11.10's standing `hls0 : ls K ≤ λ₀` (already a
   hypothesis of `claim_11_10` and `infra_11_10_zero_ktype`; Theorem 10.5's pregeometry needs it).
+- `general_proposition_7_5_scheme_embed` (aec.tex 2900) pre-decomposed: `infra_75s_embed_section`
+  (mixed downward section of the larger target through which `X → N` factors, 2103/2114),
+  `infra_75s_embed_down` (type of `b'` computed in the section), `infra_75s_embed_same` (the
+  recursive copy construction at one level). Interpretation: "also into a larger target" (2900)
+  is read through the mixed downward clause of Def 5.2(2).

@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-08T14:16:03Z",
+ "updated": "2026-12-08T14:16:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 77,
+ "sorryCount": 80,
  "doneCount": 1322,
  "counts": {
-  "open": 64,
-  "blocked": 39,
+  "open": 66,
+  "blocked": 40,
   "provisional": 137,
   "done": 1322,
   "idk": 0
  },
  "goalCounts": {
-  "open": 1,
-  "blocked": 5,
+  "open": 0,
+  "blocked": 6,
   "provisional": 36,
   "done": 153,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
+  "open": 66,
   "blocked": 34,
   "provisional": 101,
   "done": 1169,
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_zk_fresh_indep",
+   "id": "general_proposition_7_5_scheme_embed",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -54,14 +54,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 4,
-   "T4": 25,
+   "T4": 24,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 4,
-   "T4": 17,
+   "T4": 18,
    "T5": 2
   },
   "idk": {
@@ -3796,9 +3796,9 @@
    "label": "Prop 7.5(1) (any scheme) embedding",
    "section": 7,
    "file": "AEC/Section7/general_proposition_7_5_scheme_embed.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3163: an all-dominated Y over X + b embeds over X into any extension N containing b' of the same type, also at a larger eligible level. Arbitrary working scheme; general_proposition_7_5 is the Path-A packaging.",
+   "detail": "TRANSITIVE-BLOCKED on infra_75s_embed_down, infra_75s_embed_same, infra_75s_embed_section. aec.tex 3163: an all-dominated Y over X + b embeds over X into any extension N containing b' of the same type, also at a larger eligible level. Arbitrary working scheme; general_proposition_7_5 is the Path-A packaging.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3807,9 +3807,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_75s_embed_down",
+    "infra_75s_embed_same",
+    "infra_75s_embed_section"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_75s_embed_down",
+    "infra_75s_embed_same",
+    "infra_75s_embed_section"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -23028,6 +23036,90 @@
     "infra_610_tied_free_lift"
    ],
    "blockers": []
+  },
+  {
+   "id": "infra_75s_embed_down",
+   "label": "Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_embed_down.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2900 'If an extension N of X contains a tuple b' of the same type over X'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 7
+  },
+  {
+   "id": "infra_75s_embed_same",
+   "label": "Prop 7.5(1) (scheme): recursive copy construction into a level-μ target",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_embed_same.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2900 'Choose increasing bounded lists c_n, n < ω, exhausting Y ... Saturation in N extends this bounded match ... Relative isolation makes its full type over X correct. Taking the union gives a map on all of Y fixing X ... the map criterion in the working package show that this map is an arrow.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(1) (scheme): recursive copy construction into a level-μ target",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 7
+  },
+  {
+   "id": "infra_75s_embed_section",
+   "label": "Prop 7.5(1) (scheme): level-μ section of a larger target through which X → N factors",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_embed_section.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2103 'If ν ≤ µ are eligible and A is a set of at most ν vertex occurrences in an object of level µ, there is an arrow inclusion of an object of level ν containing A.'; 2114 'If an already given small object is also to be included, put supports for all its occurrences into the request and use coherence.'; 2900 'also into a larger target because every saturation request is bounded at the source level.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5(1) (scheme): level-μ section of a larger target through which X → N factors",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 7
   },
   {
    "id": "infra_76_arbitrary_fragment",
@@ -59651,6 +59743,21 @@
   {
    "from": "infra_10_5_indep_subset",
    "to": "infra_11_10_zk_fresh_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_embed_section",
+   "to": "general_proposition_7_5_scheme_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_embed_down",
+   "to": "general_proposition_7_5_scheme_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_embed_same",
+   "to": "general_proposition_7_5_scheme_embed",
    "kind": "hard"
   },
   {
