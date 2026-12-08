@@ -3381,3 +3381,19 @@ changes. Lemma 8.2 itself is unchanged.
 - Board: added the missing edges `infra_75s_es_step`, `infra_75s_es_lists` → `infra_75s_embed_same`
   (its proof cites both).
 - File move only (no proof or statement change): `General615.lean` (any-scheme Prop 6.3, Lemmas 6.4/6.5, Theorem 6.6 necessity/sufficiency/amalgamation, Prop 6.15 machinery) moved from AEC/Section7 to AEC/Section6 (Lars t319u). Importer `GeneralPresentationF` and AEC.lean updated; board paths updated. `GeneralPackage.lean` (Section 7) still mixes general Prop 6.15 / Cor 6.16 / Lemma 6.17 with 7.x results; not split (would move statements between modules).
+
+### `infra_75s_es_lists` proved (Dec 8) — not a repair; levels refined (closed levels)
+- aec.tex 2900: "Choose increasing bounded lists c_n, n < ω, exhausting Y; include ... exhaustions of
+  every vertex by smaller strong submodels. ... Taking the union gives a map on all of Y fixing X:
+  whenever an entry of X occurs in a list, its equality with the corresponding parameter is part of
+  its full type. The strong-submodel exhaustions and the map criterion in the working package show
+  that this map is an arrow."
+- Levels: countable cofinality (`EligibleSubclass.countableCofinality`) above `(ls K)⁺`, a tail of
+  the given eligible subclass ("sufficiently closed eligible level", 2888); finitely many vertices,
+  each of size µ (`W.vertex_card`).
+- Lists: the stages of a countable strong tower at each vertex (`exists_strong_tower`); each stage
+  matched by a structural isomorphism Y ≃ N (one-level diagram criterion, Definition 5.2(3)); the
+  stage maps cohere and glue at each vertex (`exists_strong_of_nat_exhaustion`), commute with the
+  edges, and the union is permitted by Definition 5.2(4) (`SatisfiesExhaustion`). Fixing X and
+  b ↦ b' follow from the Galois identifications (equality is part of the full type).
+- `infra_75s_embed_same` (Prop 7.5(1) at one level) is now sorry-free.
