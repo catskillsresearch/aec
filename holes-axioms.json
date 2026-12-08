@@ -1250,7 +1250,6 @@
   ],
   "infra_14_2_su_ls_closure": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5925,7 +5924,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:23:46Z",
+ "generated": "2026-12-08T13:25:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

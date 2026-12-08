@@ -2608,3 +2608,8 @@ Quote: "To make the successor choice, include in the bounded match the entire en
 - `infra_14_2_su_union` DONE (Dec 8): the ω-chain of factor embeddings (strong by coherence),
   `K.chain_union` and `K.chain_upper`; the union's image is the union of the images by
   `ChainUnion.covers`.
+
+#### `infra_14_2_su_ls_closure` DONE (Dec 8)
+Stages `T₀ = seed`, `T_{k+1} = T_k ∪ ranges of the LS hulls of T_k ∪ R(those ranges)`; each stage
+has size ≤ χ (finitely many indices, finite requests per element); per index the hulls increase,
+and `infra_14_2_su_union` gives the strong union (aec.tex 5304–5312).
