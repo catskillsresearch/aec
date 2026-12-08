@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T15:35:45Z",
+ "updated": "2026-12-08T15:37:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
+ "sorryCount": 64,
  "doneCount": 1368,
  "counts": {
   "open": 55,
-  "blocked": 35,
+  "blocked": 38,
   "provisional": 126,
   "done": 1368,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 55,
-  "blocked": 29,
+  "blocked": 32,
   "provisional": 93,
   "done": 1211,
   "idk": 0
@@ -44,7 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_separating",
+   "id": "infra_11_12_finite_bound",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_12_finite_hull",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_12_fb_product",
    "from": "open",
    "to": "blocked"
   }
@@ -53,14 +63,14 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 3,
+   "T3": 1,
    "T4": 22,
    "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
-   "T3": 5,
+   "T3": 7,
    "T4": 16,
    "T5": 2
   },
@@ -1213,7 +1223,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_12 := infra_11_12_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows, G_L categorical at mu, subextension X -> U -> Y must be pointed and REFLECT pieces (IsPointedSubextension: h '' U.piece s = Y.piece s ∩ range h). Old degenerate proof (U := Y re-pieced, no complements) retired. Blocked on proposition_11_7 / Theorem 7.9 hulls.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_12 := infra_11_12_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows, G_L categorical at mu, subextension X -> U -> Y must be pointed and REFLECT pieces (IsPointedSubextension: h '' U.piece s = Y.piece s ∩ range h). Old degenerate proof (U := Y re-pieced, no complements) retired. Blocked on proposition_11_7 / Theorem 7.9 hulls. Restated Dec 8 for G_L (interpretation, not a repair): GLSchemeData, eligible subclass of refined levels (4482), FiniteRankCost/BoundedRankCost/ChosenRankCost, GLSubextension (Claim1112.lean).",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -9960,7 +9970,7 @@
    "file": "AEC/Section11/infra_11_10_separating.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_10_sep_bridge, infra_79s_id_testing. Bounded testing (Thm 6.6) in G_L (restated Dec 8): on an eligible subclass (Convention 5.3 supply), different G_L types of finite tuples over X are separated by a bounded query's D-diagrams (aec.tex 4488). Same-level Theorem 6.6 (infra_79s_testing_level) + infra_11_10_sep_bridge.",
+   "detail": "Bounded testing (Thm 6.6) in G_L (restated Dec 8): on an eligible subclass (Convention 5.3 supply), different G_L types of finite tuples over X are separated by a bounded query's D-diagrams (aec.tex 4488). Same-level Theorem 6.6 (infra_79s_testing_level) + infra_11_10_sep_bridge.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11141,6 +11151,96 @@
    "column": 52
   },
   {
+   "id": "infra_11_12_fb_contra",
+   "label": "11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fb_contra.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4534 'This is impossible by Claim 11.11: the free lift of its fresh singleton marginal must be fresh over U, whereas a_n ∈ P(U_s)': FreeLiftFresh along X → U, freshness over U through the identity.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L)",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 10
+  },
+  {
+   "id": "infra_11_12_fb_dominated",
+   "label": "11.12 domination makes tp(a_n/U) free from X (G_L)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fb_dominated.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4534 'Domination of U over X + d now makes tp(a_n/U) free from X': product over X + AllDominated over X + d gives General.IsTiedFree of the realized type of a_n over U.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.12 domination makes tp(a_n/U) free from X (G_L)",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 10
+  },
+  {
+   "id": "infra_11_12_fb_product",
+   "label": "11.12 some a_n and d have product over X (G_L)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fb_product.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on general_theorem_7_13_scheme. aec.tex 4528-4534: witnessing chain of Thm 7.13 inside U, Prop 6.13 at cofinality ω, base change Prop 6.12: a_n and d have product over X (General.IsProductTied).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.12 some a_n and d have product over X (G_L)",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "general_theorem_7_13_scheme"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_theorem_7_13_scheme",
+    "proposition_6_12",
+    "proposition_6_13"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 10
+  },
+  {
    "id": "infra_11_12_finite",
    "label": "Claim 11.12 finite cost",
    "section": 11,
@@ -11163,7 +11263,6 @@
    "declKind": "theorem",
    "deps": [
     "infra_11_12_finite_bound",
-    "infra_11_12_finite_chain",
     "infra_11_12_finite_hull"
    ],
    "idk": false,
@@ -11192,9 +11291,9 @@
    "label": "Claim 11.12 complements are finite",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_finite_bound.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Therefore every complementary piece of U is finite.",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_12_fb_contra, infra_11_12_fb_dominated, infra_11_12_fb_product. Restated Dec 8 per aec.tex 4528-4534 (interpretation): X → U → Y, finite d in U, U all-dominated over X + d ⇒ every complementary piece of U is finite (FiniteComplementBound); proved from fb_product, fb_dominated, fb_contra, finite_chain.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11203,9 +11302,18 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_12_fb_contra",
+    "infra_11_12_fb_dominated",
+    "infra_11_12_fb_product"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_12_fb_contra",
+    "infra_11_12_fb_dominated",
+    "infra_11_12_fb_product",
+    "infra_11_12_finite_chain"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -11271,9 +11379,9 @@
    "label": "Claim 11.12 finite hull",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_finite_hull.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U.",
+   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_embed. Restated Dec 8 for G_L: all-dominated object over X + d embedded into Y by Prop 7.5 (4528), image a GLSubextension (FiniteHullEmbeds).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11282,9 +11390,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_7_5_scheme_embed"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_proposition_7_5_scheme_embed"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -59015,11 +59127,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_12_finite_chain",
-   "to": "infra_11_12_finite",
-   "kind": "hard"
-  },
-  {
    "from": "infra_11_12_finite_bound",
    "to": "infra_11_12_finite",
    "kind": "hard"
@@ -60367,6 +60474,46 @@
   {
    "from": "infra_79s_id_testing",
    "to": "infra_11_10_separating",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fb_product",
+   "to": "infra_11_12_finite_bound",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fb_dominated",
+   "to": "infra_11_12_finite_bound",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fb_contra",
+   "to": "infra_11_12_finite_bound",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_finite_chain",
+   "to": "infra_11_12_finite_bound",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_5_scheme_embed",
+   "to": "infra_11_12_finite_hull",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_13_scheme",
+   "to": "infra_11_12_fb_product",
+   "kind": "hard"
+  },
+  {
+   "from": "proposition_6_13",
+   "to": "infra_11_12_fb_product",
+   "kind": "hard"
+  },
+  {
+   "from": "proposition_6_12",
+   "to": "infra_11_12_fb_product",
    "kind": "hard"
   },
   {

@@ -1,12 +1,14 @@
 module
 
-public import AEC.Section11.ResultsSupport
+public import AEC.Section11.Claim1112
 
 /-!
-- result: Claim 11.12 (Bounded rank cost and chosen coordinates)
-- source: AEC/Section11/text.md:218
-- step: For a bounded list of cardinality τ, include its entries successively by this finite construction, with the preceding subextension as base, and take unions at limit stages.
-- excerpt: For a bounded list of cardinality τ, include its entries successively by this finite construction, with the preceding subextension as base, and take unions at limit stages. There are finitely many labels. At most τ finite increments therefore add at most κ = max(τ, $ ℵ_{0}) < $ µ coordinates in total. All objects continue to have size µ, and their unions have total size µ.
+- result: Claim 11.12, second assertion, in `G_L`
+- source: aec.tex 4536
+- step: "For a bounded list of cardinality τ, include its entries successively by this finite
+  construction, with the preceding subextension as base, and take unions at limit stages. There are
+  finitely many labels. At most τ finite increments therefore add at most κ = max(τ, ℵ₀) < µ
+  coordinates in total. All objects continue to have size µ, and their unions have total size µ."
 -/
 
 @[expose] public section
@@ -20,20 +22,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_bounded (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ f : GeometricArrow K X Y, f.IsPointed PX PY →
-          ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < μ →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 := by
+/-- Claim 11.12, second assertion, from the first. -/
+theorem infra_11_12_bounded (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
+    (hfin : FiniteRankCost K S W Gd T hT) :
+    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
+      BoundedRankCost K S W Gd T' hT' := by
   sorry
 
 end

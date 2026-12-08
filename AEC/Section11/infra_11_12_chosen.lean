@@ -1,12 +1,14 @@
 module
 
-public import AEC.Section11.ResultsSupport
+public import AEC.Section11.Claim1112
 
 /-!
-- result: Claim 11.12 (Bounded rank cost and chosen coordinates)
-- source: AEC/Section11/text.md:206
-- step: If specified pieces of Y extend those of X, the subextension containing a bounded d can be chosen with all its complementary pieces subsets of the specified complementary pieces of Y, still of bounded total size.
-- excerpt: If specified pieces of Y extend those of X, the subextension containing a bounded d can be chosen with all its complementary pieces subsets of the specified complementary pieces of Y, still of bounded total size.
+- result: Claim 11.12, third assertion, in `G_L`
+- source: aec.tex 4538–4542
+- step: "For the final assertion fix the target partition ... Starting with a bounded-rank
+  subextension containing d, repeat the following construction countably many times. ... The C_s are
+  precisely complementary pieces of the union, have total size at most κ, and are subsets of the
+  prescribed C_{s^Y}."
 -/
 
 @[expose] public section
@@ -20,22 +22,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_chosen (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ f : GeometricArrow K X Y, f.IsPointed PX PY →
-          ∀ (C : ∀ s, s ∈ L → Set (Y.vertex s).carrier), IsPieceExtension f C →
-            ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-              #ι < μ →
-              ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-                (h : GeometricArrow K U Y)
-                (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-                U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-                CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 ∧
-                ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs := by
+/-- Claim 11.12, third assertion, from the second. -/
+theorem infra_11_12_chosen (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
+    (hbd : BoundedRankCost K S W Gd T hT) :
+    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
+      ChosenRankCost K S W Gd T' hT' := by
   sorry
 
 end

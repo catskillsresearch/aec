@@ -3032,3 +3032,35 @@ Carries out the plan of the fidelity check above (618b9e7).
   `infra_79s_id_testing.lean`, not edited) gives an amalgam at `μ` identifying the fresh tuples when all bounded
   queries agree; the new stub `infra_11_10_sep_bridge` reads that amalgam as a common pointed geometric type in
   `G_L` (`permitted_iff`: permitted arrows are Definition 11.1 arrows; `uniform`).
+
+### Claim 11.12 restated for G_L; `infra_11_12_finite_bound` per aec.tex 4528–4534 (Dec 8) — interpretation, NOT a repair of the English proof
+- Paper: aec.tex 4524 "Claim 11.12 (Bounded rank cost and chosen coordinates). Let X → Y be an arrow. A finite tuple d
+  of Y is contained in a subextension X → U → Y whose complementary pieces have finite sizes ..."; proof 4528 "For
+  finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U. Suppose
+  one complementary piece of U is infinite. ... Therefore every complementary piece of U is finite"; 4482 "Refine the
+  levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull results are then available for
+  G_L. The rest of the proof is given in four claims".
+- Old: `claim_11_12` and its stubs were stated for all levels `μ ≥ μ0` with only `GLCategoricalAt`, over bare
+  `GeometricSystem`s, not for the scheme `G_L`; `infra_11_12_finite_bound` assumed the conclusion of the chain step
+  (an infinite piece has a fresh sequence) and concluded finiteness, with no tuple `d` and no all-dominated `U`
+  (under-stated: nothing in it can yield the contradiction).
+- New (`AEC/Section11/Claim1112.lean`): as Claims 11.11/11.13, `claim_11_12` takes `GLSchemeData W D n L` and returns
+  an `EligibleSubclass W.eligible T` on which `FiniteRankCost`, `BoundedRankCost`, `ChosenRankCost` hold. Objects are
+  scheme objects at level `μ ∈ T` with their pointed faces; a subextension `X → U → Y` is `GLSubextension`: scheme arrows
+  composing to the given one, faces agreeing with geometric arrows, pointed, `U → Y` reflects the chosen pieces,
+  `extra` the complementary pieces of `X → U`. `UniformAt` hypotheses dropped (objects of `G_L` at level `μ`).
+- `infra_11_12_finite_bound` (`FiniteComplementBound`): `X → U → Y`, a finite tuple `dU` in `U` with `U` all-dominated
+  over `X + d` (`AllDominated sg hsg ι dU`) ⇒ every complementary piece of `U` is finite. Proved by contradiction from:
+  `infra_11_12_finite_chain` (re-stated as the pure geometric step "Choose a sequence (a_i : i < ω) from that piece.
+  It is jointly fresh", still proved), `infra_11_12_fb_product` (4530–4534: Theorem 7.13 chain inside `U`, Prop 6.13
+  at cofinality ω, Prop 6.12 base change ⇒ `General.IsProductTied` of `a_k` and `d` over `X`),
+  `infra_11_12_fb_dominated` (4534 "Domination of U over X + d now makes tp(a_n/U) free from X": the realized type
+  `selfTuple U a_k` is `General.IsTiedFree` over `singleOver X a_k`), `infra_11_12_fb_contra` (4534 "This is
+  impossible by Claim 11.11": `FreeLiftFresh` along `X → U`).
+- `infra_11_12_finite_hull` (`FiniteHullEmbeds`): the hull of Proposition 7.5 / Theorem 7.9 in `G_L` with `dU` over `d`.
+  `infra_11_12_finite` = hull + bound (proved glue). `infra_11_12_bounded` takes the first assertion
+  (4536 "include its entries successively by this finite construction"), `infra_11_12_chosen` the second (4538
+  "Starting with a bounded-rank subextension containing d"). `infra_11_12_remaining` refines Claim 11.11's levels in
+  that order (proved glue).
+- Board: paper citations added: `general_proposition_7_5_scheme_embed → infra_11_12_finite_hull`;
+  `general_theorem_7_13_scheme`, `proposition_6_13`, `proposition_6_12 → infra_11_12_fb_product`.

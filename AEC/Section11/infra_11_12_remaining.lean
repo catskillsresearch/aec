@@ -3,11 +3,13 @@ module
 public import AEC.Section11.infra_11_12_finite
 public import AEC.Section11.infra_11_12_bounded
 public import AEC.Section11.infra_11_12_chosen
+public import AEC.Section11.infra_11_11_remaining
 
 /-!
 # Hole tip `infra_11_12_remaining`
 
-Claim 11.12: finite cost, bounded cost, and cost inside a chosen piece extension.
+Claim 11.12 in `G_L`: the levels of Claim 11.11 (4482 "Refine the levels using Proposition 11.7"),
+refined for the finite, bounded and chosen assertions in order (4528, 4536, 4538).
 -/
 
 @[expose] public section
@@ -21,47 +23,21 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ f : GeometricArrow K X Y, f.IsPointed PX PY →
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < aleph0 →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ ∀ s hs, #(↥(extra s hs)) < aleph0) ∧
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < μ →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0) ∧
-          (∀ (C : ∀ s, s ∈ L → Set (Y.vertex s).carrier), IsPieceExtension f C →
-            ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-              #ι < μ →
-              ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-                (h : GeometricArrow K U Y)
-                (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-                U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-                CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 ∧
-                ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs) := by
-  obtain ⟨μF, hF⟩ := infra_11_12_finite K D hD hL
-  obtain ⟨μB, hB⟩ := infra_11_12_bounded K D hD hL
-  obtain ⟨μC, hC⟩ := infra_11_12_chosen K D hD hL
-  refine ⟨μF ⊔ μB ⊔ μC, ?_⟩
-  intro μ hμ hinf hcat X Y PX PY hX hY f hf
-  have hFμ : μF ≤ μ := (le_sup_left.trans le_sup_left).trans hμ
-  have hBμ : μB ≤ μ := (le_sup_right.trans le_sup_left).trans hμ
-  have hCμ : μC ≤ μ := le_sup_right.trans hμ
-  exact ⟨fun d hfin => hF μ hFμ hinf hcat X Y PX PY hX hY f hf d hfin,
-    fun d hcard => hB μ hBμ hinf hcat X Y PX PY hX hY f hf d hcard,
-    fun C hExt {ι} d hcard => hC μ hCμ hinf hcat X Y PX PY hX hY f hf C hExt d hcard⟩
+theorem infra_11_12_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
+      FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
+        ChosenRankCost K S W Gd T hT := by
+  obtain ⟨T1, hE1, hT1, hfresh, -, -⟩ := infra_11_11_remaining K S W hpack Gd
+  obtain ⟨T2, hE2, hT2, hfin⟩ := infra_11_12_finite K S W hpack Gd hD hls0 T1 hE1 hT1 hfresh
+  have hE2' : EligibleSubclass W.eligible T2 := EligibleSubclass.trans hE2 hE1
+  obtain ⟨T3, hE3, hT3, hbd⟩ := infra_11_12_bounded K S W hpack Gd hD hls0 T2 hE2' hT2 hfin
+  have hE3' : EligibleSubclass W.eligible T3 := EligibleSubclass.trans hE3 hE2'
+  obtain ⟨T4, hE4, hT4, hch⟩ := infra_11_12_chosen K S W hpack Gd hD hls0 T3 hE3' hT3 hbd
+  exact ⟨T4, EligibleSubclass.trans hE4 hE3', hT4,
+    hfin.mono (fun x hx => hE3.1 (hE4.1 hx)), hbd.mono hE4.1, hch⟩
 
 end
 end AEC

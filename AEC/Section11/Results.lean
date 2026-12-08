@@ -447,83 +447,40 @@ theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT :=
   infra_11_11_assemble K S W hpack Gd
-theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ f : GeometricArrow K X Y, f.IsPointed PX PY →
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < aleph0 →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ ∀ s hs, #(↥(extra s hs)) < aleph0) ∧
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < μ →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0) ∧
-          (∀ (C : ∀ s, s ∈ L → Set (Y.vertex s).carrier), IsPieceExtension f C →
-            ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-              #ι < μ →
-              ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-                (h : GeometricArrow K U Y)
-                (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-                U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-                CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 ∧
-                ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs) := by
+theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
+      FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
+        ChosenRankCost K S W Gd T hT := by
   have := infra_11_12_setup
   have := infra_11_12_main_construction
   have := infra_11_12_key_estimate
   have := infra_11_12_coherence
   have := infra_11_12_closure
-  exact infra_11_12_remaining K D hD hL
+  exact infra_11_12_remaining K S W hpack Gd hD hls0
 /-- **Claim 11.12** (Bounded rank cost and chosen coordinates). Let `X → Y` be an arrow. A finite
 tuple `d` of `Y` is contained in a subextension `X → U → Y` whose complementary pieces are finite;
 for a bounded `d` their total size is at most `max(|d|, ℵ₀)`; if a complementary partition of
 `X → Y` is specified, the pieces of `U` can be taken inside it.
 
-**Statement (restated, honest form, open):** all systems and arrows are pointed for `D`, and the
-subextension must reflect pieces (`IsPointedSubextension`: `h '' U.piece s = Y.piece s ∩ range h`),
-so the complementary pieces of `X → U` really bound the part of `Y` used. The former statement
-did not ask `U → Y` to reflect pieces and was proved degenerately (`U := Y` re-pieced by the image
-of `X`'s pieces, no complementary pieces). -/
-theorem claim_11_12 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ f : GeometricArrow K X Y, f.IsPointed PX PY →
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < aleph0 →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ ∀ s hs, #(↥(extra s hs)) < aleph0) ∧
-          (∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < μ →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0) ∧
-          (∀ (C : ∀ s, s ∈ L → Set (Y.vertex s).carrier), IsPieceExtension f C →
-            ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-              #ι < μ →
-              ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-                (h : GeometricArrow K U Y)
-                (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-                U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-                CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 ∧
-                ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs) :=
-  infra_11_12_assemble K D hD hL
+**Statement (restated Dec 8 for the scheme `G_L`, interpretation, NOT a repair of the English
+proof):** the claim sits in Theorem 11.9's proof after "Refine the levels using Proposition 11.7"
+(aec.tex 4482) and is stated, as Claims 11.11 and 11.13, for `GLSchemeData`: on an eligible
+subclass of refined levels, for scheme objects and arrows with their pointed faces
+(`FiniteRankCost`, `BoundedRankCost`, `ChosenRankCost`, `AEC/Section11/Claim1112.lean`). The
+subextension `X → U → Y` is one of scheme arrows whose faces are pointed and `U → Y` reflects the
+chosen pieces (`GLSubextension`). The former statement quantified over all levels above a
+threshold with only `GLCategoricalAt`, not over the levels of `G_L`. -/
+theorem claim_11_12 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
+      FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
+        ChosenRankCost K S W Gd T hT :=
+  infra_11_12_assemble K S W hpack Gd hD hls0
 theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)

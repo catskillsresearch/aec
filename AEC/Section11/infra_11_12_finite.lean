@@ -1,13 +1,12 @@
 module
 
 public import AEC.Section11.infra_11_12_finite_hull
-public import AEC.Section11.infra_11_12_finite_chain
 public import AEC.Section11.infra_11_12_finite_bound
 
 /-!
-Let X → Y be an arrow. A finite tuple d of Y is contained in a subextension X → U → Y whose complementary pieces have finite sizes.
-
-For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5. Call its image U. Suppose one complementary piece of U is infinite. Choose a sequence (aᵢ : i < ω) from that piece. It is jointly fresh and hence product-independent over X. The witnessing-chain assertion of Theorem 7.13 retains this configuration in a chain inside U. The tuple d is finite, so Proposition 6.13 at the limit of cofinality ω makes tp(d/V_ω; U) free from some Vₙ. Proposition 6.12 then gives that aₙ and d have product over X. Domination makes tp(aₙ/U) free from X. This is impossible by Claim 11.11. Therefore every complementary piece of U is finite.
+- result: Claim 11.12, first assertion, in `G_L`
+- source: aec.tex 4524 "A finite tuple d of Y is contained in a subextension X → U → Y whose
+  complementary pieces have finite sizes."; proof 4528–4534.
 -/
 
 @[expose] public section
@@ -21,33 +20,26 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_finite (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ f : GeometricArrow K X Y, f.IsPointed PX PY →
-          ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), (Y.vertex t).carrier),
-            #ι < aleph0 →
-            ∃ (U : GeometricSystem K n L) (g : GeometricArrow K X U)
-              (h : GeometricArrow K U Y)
-              (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-              U.UniformAt μ ∧ IsPointedSubextension D PX PY f g h extra ∧
-              CoordinatesInImage h d ∧ ∀ s hs, #(↥(extra s hs)) < aleph0 := by
-  obtain ⟨μH, hH⟩ := infra_11_12_finite_hull K D hD hL
-  obtain ⟨μC, hC⟩ := infra_11_12_finite_chain K D hD hL
-  obtain ⟨μB, hB⟩ := infra_11_12_finite_bound K D hD hL
-  refine ⟨max μH (max μC μB), ?_⟩
-  intro μ hμ hinf hcat X Y PX PY hX hY f hf ι d hfin
-  have hμH : μH ≤ μ := le_trans (le_max_left _ _) hμ
-  have hμC : μC ≤ μ := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hμ
-  have hμB : μB ≤ μ := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hμ
-  obtain ⟨U, g, h, extra, hU, hsub, himg⟩ :=
-    hH μ hμH hinf hcat X Y PX PY hX hY f hf d hfin
-  have hchain := hC μ hμC hinf hcat X Y U PX PY f g h extra hX hY hU hf hsub
-  have hfinPieces := hB μ hμB hinf hcat X Y U PX PY f g h extra hX hY hU hf hsub hchain
-  exact ⟨U, g, h, extra, hU, hsub, himg, hfinPieces⟩
+/-- Claim 11.12, first assertion. -/
+theorem infra_11_12_finite (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
+    (hfresh : FreeLiftFresh K S W Gd T hT) :
+    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
+      FiniteRankCost K S W Gd T' hT' := by
+  obtain ⟨T2, hE2, hT2, hhull⟩ := infra_11_12_finite_hull K S W hpack Gd hD hls0 T hTe hT
+  obtain ⟨T3, hE3, hT3, hbd⟩ := infra_11_12_finite_bound K S W hpack Gd hD hls0 T2
+    (EligibleSubclass.trans hE2 hTe) hT2 (hfresh.mono hE2.1)
+  refine ⟨T3, EligibleSubclass.trans hE3 hE2, hT3, ?_⟩
+  intro μ hμ X Y sf hsf f hf hfa ι d hd
+  obtain ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, dU, hdU, hdom⟩ :=
+    hhull μ (hE3.1 hμ) X Y sf hsf f hf hfa d hd
+  haveI : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hd
+  exact ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, fun i => ⟨dU i, hdU i⟩,
+    hbd μ hμ X U Y sf hsf sg hsg sh hsh f g h extra hf hfa hsub
+      (fun i => (Gd.F U).occOf (d i).1 (dU i)) hdom⟩
 
 end
 end AEC

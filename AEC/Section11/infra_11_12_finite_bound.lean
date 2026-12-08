@@ -1,12 +1,21 @@
 module
 
-public import AEC.Section11.ResultsSupport
+public import AEC.Section11.infra_11_12_fb_product
+public import AEC.Section11.infra_11_12_fb_dominated
+public import AEC.Section11.infra_11_12_fb_contra
+public import AEC.Section11.infra_11_12_finite_chain
 
 /-!
-- result: Claim 11.12 (Bounded rank cost and chosen coordinates)
-- source: AEC/Section11/text.md:214
-- step: The tuple d is finite, so Proposition 6.13 at the limit of cofinality ω makes the actual type $ tp(d/V_{ω}; $ U) free from some $ V_{n}. $
-- excerpt: The tuple d is finite, so Proposition 6.13 at the limit of cofinality ω makes the actual type $ tp(d/V_{ω}; $ U) free from some $ V_{n}. $ Hence d and $ a_{n} $ have product over $ V_{n}. $
+- result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
+- source: aec.tex 4528–4534
+- step: "For finite d, take an all-dominated object over X + d and embed it into Y by Proposition 7.5.
+  Call its image U. Suppose one complementary piece of U is infinite. ... Therefore every
+  complementary piece of U is finite."
+- `X → U → Y`, a finite tuple `d` in `U` with `U` all-dominated over `X + d`: every complementary
+  piece of `U` is finite. An infinite piece gives a jointly fresh `ω`-sequence
+  (`infra_11_12_finite_chain`); some `a_k` and `d` have product over `X` (`infra_11_12_fb_product`);
+  domination makes `tp(a_k/U)` free from `X` (`infra_11_12_fb_dominated`); Claim 11.11 forbids it
+  (`infra_11_12_fb_contra`).
 -/
 
 @[expose] public section
@@ -20,22 +29,29 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_finite_bound (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    (hL : Admissible n L) :
-    ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → aleph0 ≤ μ → GLCategoricalAt D n L μ →
-      ∀ (X Y U : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
-        (f : GeometricArrow K X Y) (g : GeometricArrow K X U) (h : GeometricArrow K U Y)
-        (extra : ∀ s, s ∈ L → Set (U.vertex s).carrier),
-        X.UniformAt μ → Y.UniformAt μ → U.UniformAt μ →
-        f.IsPointed PX PY →
-        IsPointedSubextension D PX PY f g h extra →
-        (∀ s hs, aleph0 ≤ #(↥(extra s hs)) →
-          ∃ b : ℕ → (U.vertex s).carrier,
-            (∀ i, b i ∈ extra s hs) ∧
-            JointlyFreshIndexed g (fun _ : ℕ => s) (fun _ => hs) b) →
-        ∀ s hs, #(↥(extra s hs)) < aleph0 := by
-  sorry
+/-- Every complementary piece of an all-dominated hull of a finite tuple is finite. -/
+theorem infra_11_12_finite_bound (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
+    (hfresh : FreeLiftFresh K S W Gd T hT) :
+    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
+      FiniteComplementBound K S W Gd T' hT' := by
+  obtain ⟨T2, hE2, hT2, hprod⟩ := infra_11_12_fb_product K S W hpack Gd hD hls0 T hTe hT
+  have hE2' : EligibleSubclass W.eligible T2 := EligibleSubclass.trans hE2 hTe
+  obtain ⟨T3, hE3, hT3, hfree⟩ :=
+    infra_11_12_fb_dominated K S W hpack Gd hD hls0 T2 hE2' hT2 hprod
+  refine ⟨T3, EligibleSubclass.trans hE3 hE2, hT3, ?_⟩
+  intro μ hμ X U Y sf hsf sg hsg sh hsh f g h extra hf hfa hsub ι _ dU hdom s hs
+  by_contra hinf
+  have hκ : ℵ₀ ≤ #(↥(extra s hs)) := not_lt.mp hinf
+  obtain ⟨a, ha, hfr⟩ := infra_11_12_finite_chain g extra hsub.2.2.2.2.2.2.2 s hs hκ
+  have hset : FreshSequenceSetting K S W Gd sf sg hsg sh f g h extra dU s hs a :=
+    ⟨hf, hfa, hsub, inferInstance, hdom, ha, hfr⟩
+  obtain ⟨k, hk⟩ := hfree μ hμ X U Y sf sg hsg sh f g h extra dU s hs a hset
+  exact infra_11_12_fb_contra K S W Gd T hT hfresh μ (hE2.1 (hE3.1 hμ)) X U Y sf sg hsg sh f g h
+    extra dU s hs a hset k hk
 
 end
 end AEC

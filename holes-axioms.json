@@ -990,6 +990,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_sep_bridge": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_separating": [
    "propext",
    "sorryAx",
@@ -1119,6 +1125,24 @@
    "Quot.sound"
   ],
   "infra_11_12_chosen": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_fb_contra": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_fb_dominated": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_12_fb_product": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6199,15 +6223,9 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "infra_11_10_sep_bridge": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:30:30Z",
+ "generated": "2026-12-08T15:37:39Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6400,6 +6418,7 @@
   "infra_11_10_assemble": "theorem",
   "infra_11_10_orbit_bound": "theorem",
   "infra_11_10_remaining": "theorem",
+  "infra_11_10_sep_bridge": "theorem",
   "infra_11_10_separating": "theorem",
   "infra_11_10_strong_part": "theorem",
   "infra_11_10_tree": "theorem",
@@ -6424,6 +6443,9 @@
   "infra_11_12_assemble": "theorem",
   "infra_11_12_bounded": "theorem",
   "infra_11_12_chosen": "theorem",
+  "infra_11_12_fb_contra": "theorem",
+  "infra_11_12_fb_dominated": "theorem",
+  "infra_11_12_fb_product": "theorem",
   "infra_11_12_finite": "theorem",
   "infra_11_12_finite_bound": "theorem",
   "infra_11_12_finite_chain": "theorem",
@@ -7411,7 +7433,6 @@
   "theorem_9_3": "theorem",
   "theorem_9_6": "theorem",
   "theorem_9_8": "theorem",
-  "tpB_coherent_colors_formula2_demand": "theorem",
-  "infra_11_10_sep_bridge": "theorem"
+  "tpB_coherent_colors_formula2_demand": "theorem"
  }
 }
