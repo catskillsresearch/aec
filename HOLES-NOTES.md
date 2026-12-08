@@ -3475,3 +3475,4 @@ changes. Lemma 8.2 itself is unchanged.
   `∃ T, EligibleSubclass R T` (as the same-level `infra_82_orbit_same_level_joint_pos`), and
   `infra_82_mixed_preserve_above` refines `R` by `lift` before `match`, `compute` and `test`.
   Lemma 8.2's statement is unchanged.
+- `infra_610s_ta_move` proved: infra_610s_move_mixed on the concatenated sequence, restricted to each row (as in infra_610s_unique). Not an interpretation, not a repair. Board: the Lemma 6.4 edge into infra_610s_ta_place now comes from general_lemma_6_4 (the scheme form used), not the single-model lemma_6_4.

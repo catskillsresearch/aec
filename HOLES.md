@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T17:50:01Z\
-**`sorry` tokens in `AEC/`:** 68 · 53 open · 58 blocked · 0 idk · 1409 done + 122 provisional · 1642 nodes.
+**Updated:** 2026-12-08T17:53:18Z\
+**`sorry` tokens in `AEC/`:** 67 · 52 open · 58 blocked · 0 idk · 1410 done + 122 provisional · 1642 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mixed_preserve_lift_list` | open | blocked |
+| `infra_610s_ta_move` | open | done |
 
 ## Open now
 
@@ -48,7 +48,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_610s_ta_answer` | infra | Thm 6.10 (scheme): the majority answer is independent of the move | `AEC/Section6/infra_610s_ta_answer.lean` |  |
 | `infra_610s_ta_chart` | infra | Thm 6.10 (scheme): B has a well-ordered padded chart | `AEC/Section6/infra_610s_ta_chart.lean` |  |
 | `infra_610s_ta_good` | infra | Thm 6.10 (scheme): a long sequence has a good row on each query | `AEC/Section6/infra_610s_ta_good.lean` |  |
-| `infra_610s_ta_move` | infra | Thm 6.10 (scheme): move a query of B into A over the whole sequence | `AEC/Section6/infra_610s_ta_move.lean` |  |
 | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `AEC/Section6/infra_67s_realize_larger.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `AEC/Section7/infra_713s_cont_finite.lean` |  |
@@ -438,8 +437,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_610s_ta_answer` | infra | Thm 6.10 (scheme): the majority answer is independent of the move |  |
 | open | `infra_610s_ta_chart` | infra | Thm 6.10 (scheme): B has a well-ordered padded chart |  |
 | open | `infra_610s_ta_good` | infra | Thm 6.10 (scheme): a long sequence has a good row on each query |  |
-| open | `infra_610s_ta_move` | infra | Thm 6.10 (scheme): move a query of B into A over the whole sequence |  |
-| blocked | `infra_610s_ta_place` | infra | Thm 6.10 (scheme): Lemma 6.4 realizes the majority prescriptions on a well-ordered chart of B | `infra_610s_ta_answer`, `infra_610s_ta_chart`, `infra_610s_ta_good`, `infra_610s_ta_move` |
+| done | `infra_610s_ta_move` | infra | Thm 6.10 (scheme): move a query of B into A over the whole sequence |  |
+| blocked | `infra_610s_ta_place` | infra | Thm 6.10 (scheme): Lemma 6.4 realizes the majority prescriptions on a well-ordered chart of B | `infra_610s_ta_answer`, `infra_610s_ta_chart`, `infra_610s_ta_good` |
 | blocked | `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B | `infra_610s_ta_place` |
 | done | `infra_610s_unique` | infra | Thm 6.10 (scheme): two tied free lifts have one type |  |
 | done | `infra_611_tied` | infra | Lemma 6.11 same level (tied average criterion) |  |

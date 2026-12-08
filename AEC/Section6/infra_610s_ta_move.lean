@@ -31,7 +31,15 @@ theorem infra_610s_ta_move {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     {p : TupleOver K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B)) (hι : #ι < ν) :
     ∃ Z0 : ι → Occurrence K S (W.asSystem hν A), General.infra_78_isMoveMixed f seq Z Z0 := by
-  sorry
+  classical
+  let xs : seq.κIndex × p.idx → Occurrence K S (W.asSystem hν A) := fun ij => seq.family ij.1 ij.2
+  obtain ⟨Z0, hZ0⟩ := infra_610s_move_mixed hW f hf hνμ xs Z seq.concat_bounded hι
+  refine ⟨Z0, fun i => ?_⟩
+  let ρ : p.idx ⊕ ι → (seq.κIndex × p.idx) ⊕ ι := Sum.map (fun j => (i, j)) id
+  have hρ : Function.Injective ρ := Sum.map_injective.mpr
+    ⟨fun a b h => (Prod.ext_iff.mp h).2, Function.injective_id⟩
+  have hpre := WorkingScheme.diagramEq_precomp (W := W) A B _ _ ρ hρ hZ0
+  convert hpre using 1 <;> funext t <;> cases t <;> rfl
 
 end
 end AEC

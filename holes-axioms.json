@@ -1970,7 +1970,6 @@
   ],
   "infra_610s_ta_move": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6539,7 +6538,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T17:50:01Z",
+ "generated": "2026-12-08T17:53:18Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

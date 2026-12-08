@@ -152,6 +152,7 @@ general_lemma_6_17 --> fid_67_general_package
 general_lemma_6_17 --> general_lemma_7_2
 general_lemma_6_17 --> general_theorem_7_9
 general_lemma_6_1_scheme --> infra_11_10_orbit_bound
+general_lemma_6_4 --> infra_610s_ta_place
 general_lemma_6_5 --> general_615_realize_in_substrip
 general_lemma_6_5 --> general_66_amalgamation
 general_lemma_6_5 --> general_66_sufficiency
@@ -2076,7 +2077,6 @@ lemma_6_14 --> infra_12_6_assemble
 lemma_6_14 --> proposition_6_15
 lemma_6_17 --> infra_79_descent
 lemma_6_17 --> theorem_7_9
-lemma_6_4 --> infra_610s_ta_place
 lemma_6_4 --> lemma_6_5
 lemma_6_5 --> infra_69_place_type
 lemma_6_5 --> infra_84_joint_tests_single
