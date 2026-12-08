@@ -3967,3 +3967,29 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   along g, so tied freeness of q^T answers Y as q does, a contradiction. Hence q^T = q and q is tied free along g
   (`infra_79s_tiedFreeMixed_right_congr`). aec.tex 2876 "Their majority evaluations show that q^0 and p over A
   are free from A_*". Not a repair.
+
+### Proposition 7.8 for every working scheme: `infra_78s_shrink` and `infra_78s_engine` pre-decomposed (Dec 8)
+
+- `infra_78s_shrink` (aec.tex 2987-2999) is now assembled, sorry-free, from two stubs: `infra_78s_sh_build`
+  (2987-2995 "Build a θ^+-chain of level-λ pairs A_α ≤ U_α inside X_i ≤ Y_i ... Their union A ≤ U is still
+  level λ"; outputs the union, the anchors, b with `fu ∘ b = M.b i`, `range fu ⊆ S_i`, and for every small
+  subtuple and every τ < λ a family of copies inside A computing the large-base type on tests of size ≤ τ
+  with ≤ |Z| + ℵ₀ exceptions — the content of "Requirement 1 supplies μ copies of every small subtuple in a
+  later A_α, with bounded exceptions") and `infra_78s_sh_majority` (2995-2997 "The majority characterization
+  of free extension now says that tp(b, c/X_i) = tp(b, c/A)^fr_{X_i}"). The same-type clause is the
+  restriction of the type along A ≤ U inside X_i ≤ Y_i; the isolation clause is the choice of i (2999 "The
+  large type is isolated by the choice of i"); the Lemma 7.6 transfer to A is downstream
+  (`general_proposition_7_8_scheme`). Statement unchanged. Not a repair.
+- `infra_78s_engine` (aec.tex 2938-2975) is now assembled, sorry-free, from three stubs:
+  `infra_78s_en_levels` (2940-2942 "Choose a much larger eligible level κ and a cardinal ρ such that
+  λ < ρ = ρ^λ, ρ^+ < κ ... first choose a sufficiently large power 2^ξ with ξ ≥ λ for ρ, and then choose an
+  eligible κ above ρ^+"), `infra_78s_en_seed` (2942 "Extend X by a presentation arrow to a level-κ object
+  X_0, and choose Y_0 ≥ X_0 containing a realization b of the free lift of p") and `infra_78s_en_build`
+  (2948-2975, the ρ⁺ recursion). κ is taken in T' ∩ (the seed's class) ∩ (the recursion's class), an
+  eligible subclass by `EligibleSubclass.inter` (2802 "every larger auxiliary sufficiently closed level
+  below is chosen in its unbounded refined subclass"). Interpretation: the engine now takes `p.ν = λ`
+  (p at X's level), already a hypothesis of `infra_78s_pair` (which now passes it) and of
+  `general_proposition_7_8_scheme` (2802 "All objects and extensions in a displayed type are at one
+  eligible level"); used for the free lift in the seed. Not a repair.
+- REPAIR OF STUB DECOMPOSITION (bookkeeping): all `infra_78s_*` files are now root-imported in AEC.lean
+  (earlier 78s commits relied on transitive imports through `infra_78s_pair`).

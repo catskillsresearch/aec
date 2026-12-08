@@ -83,7 +83,7 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨seq, hdet⟩ := Ha μ ma hμ X p θ hθ hθμ hpθ hpν
   -- levels, seed and the matrix
   obtain ⟨ρ, κ, hκ, ⟨kT', ks⟩, hμρ, hpow, hρκ, M, hM⟩ :=
-    He (T' ∩ Ts) (hT'.inter hs) μ me hμ X p θ hθ hθμ hp seq
+    He (T' ∩ Ts) (hT'.inter hs) μ me hμ X p θ hθ hθμ hp hpν seq
   -- "Fix a stage i at which all the required lists are isolated."
   obtain ⟨i, hi, hiso⟩ := Hs μ κ ρ hμ hκ ks (W.eligible_infinite μ hμ) hμρ hpow hρκ X p
     (hpθ.trans_lt hθμ) seq M (fun i h => (hM i h).2.2)

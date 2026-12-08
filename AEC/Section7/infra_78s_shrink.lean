@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section7.infra_78s_matrix
+public import AEC.Section7.infra_78s_sh_build
+public import AEC.Section7.infra_78s_sh_majority
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
@@ -14,7 +15,11 @@ public import AEC.Section7.infra_78s_matrix
   tp(b, c/X_i) = tp(b, c/A)^fr_{X_i}. ... The large type is isolated by the choice of i. Its
   uniform fragment has size at most h(|b,c| + ℵ_0) < λ, so Lemma 7.6 gives isolation over A."
 - note: piece of `infra_78s_pair`; general-scheme counterpart of `infra_78_isolation_over_A`
-  (ThetaShrink.lean, IsolationTransfer.lean).
+  (ThetaShrink.lean, IsolationTransfer.lean). Assembled (Dec 8) from `infra_78s_sh_build` (the θ⁺-chain
+  of pairs and its union, with bounded copies inside A) and `infra_78s_sh_majority` (the majority
+  characterization). The isolation over X_i is the choice of the stage (2999 "The large type is
+  isolated by the choice of i"); the transfer to A by Lemma 7.6 is done downstream
+  (`general_proposition_7_8_scheme`).
 -/
 
 @[expose] public section
@@ -59,7 +64,33 @@ theorem infra_78s_shrink {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
                 (asTuple (M.j i) (M.j_arrow i) (fu.mapOcc ∘ seqJoint b c)) (Equiv.refl _) ∧
               IsRelativelyIsolated (uIdx := p.idx) (cIdx := J)
                 (asTuple (M.j i) (M.j_arrow i) (fu.mapOcc ∘ seqJoint b c)) (Equiv.refl _) := by
-  sorry
+  obtain ⟨Tb, hb, Hb⟩ := infra_78s_sh_build W hW T5 hT5
+  refine ⟨Tb, hb, ?_⟩
+  intro μ hμT κ ρ hμ hκ hμρ hpow hρκ X p θ hθ hθμ hpθ seq M i hi h1 h2 hiso
+  obtain ⟨A, U, incl, hincl, fa, hfa, fu, hfu, b, hsq, hanch, hbm, hrange, hcop⟩ :=
+    Hb μ hμT κ ρ hμ hκ hμρ hpow hρκ X p θ hθ hθμ hpθ seq M i hi h1 h2
+  have hμκ : μ ≤ κ := hμρ.le.trans ((Order.le_succ ρ).trans hρκ.le)
+  refine ⟨A, U, incl, hincl, fa, hfa, fu, hfu, b, hsq, hanch, hbm, fun {J} c hJ => ⟨?_, ?_, ?_⟩⟩
+  · -- the type over A is the restriction of the type over X_i (A ≤ U inside X_i ≤ Y_i)
+    refine ⟨κ, hκ, M.Ys i, fu, SystemArrow.refl _, hfu,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => ?_, fun t => rfl⟩
+    exact congrArg (fun e => e.onVertex v) hsq
+  · -- "tp(b, c/X_i) = tp(b, c/A)^fr_{X_i}"
+    have hN : #(p.idx ⊕ J) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact (Cardinal.add_le_of_le hθ hpθ hJ).trans_lt hθμ
+    exact infra_78s_sh_majority hW hμκ incl hincl fa hfa fu hfu (M.j i) (M.j_arrow i) hsq
+      (seqJoint b c) hN (hcop c hJ)
+  · -- "The large type is isolated by the choice of i."
+    have hd := hiso (fu.mapOcc ∘ c) (hJ.trans hθμ.le) (fun a => hrange ⟨_, rfl⟩)
+    have heq : seqJoint (M.b i) (fu.mapOcc ∘ c) = fu.mapOcc ∘ seqJoint b c := by
+      funext t
+      rcases t with a | t
+      · exact (hbm a).symm
+      · rfl
+    simp only [General.Matrix78.joint] at hd
+    rw [heq] at hd
+    exact hd
 
 end
 end AEC
