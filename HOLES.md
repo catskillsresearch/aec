@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:25:32Z\
-**`sorry` tokens in `AEC/`:** 52 · 42 open · 50 blocked · 0 idk · 1457 done + 129 provisional · 1678 nodes.
+**Updated:** 2026-12-08T20:30:00Z\
+**`sorry` tokens in `AEC/`:** 52 · 42 open · 51 blocked · 0 idk · 1457 done + 129 provisional · 1679 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_79s_m76_majority` | open | done |
-| `infra_79s_m76_marginal` | blocked | done |
+| `infra_79s_m76_approx` | open | blocked |
 
 ## Open now
 
@@ -54,7 +53,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
 | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `AEC/Section7/infra_78s_stage.lean` |  |
 | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
-| `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `AEC/Section7/infra_79s_m76_approx.lean` |  |
+| `infra_79s_seq_shrink` | infra | Lemma 7.6 mixed (scheme): an approximation sequence cut to length (τ+ℵ₀)⁺ | `AEC/Section7/infra_79s_seq_shrink.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -842,7 +841,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |
 | done | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) |  |
 | blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme`, `infra_79s_lift` |
-| open | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W |  |
+| blocked | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W | `infra_79s_seq_shrink` |
 | blocked | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B | `infra_73s_uniform_fragment` |
 | done | `infra_79s_m76_free_lift` | infra | Lemma 7.6 mixed: lift q_A' freely to B |  |
 | done | `infra_79s_m76_majority` | infra | Lemma 7.6 mixed (scheme): majority evaluation of a query from B against a tied-free lift |  |
@@ -854,6 +853,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair |  |
 | done | `infra_79s_rp_closure` | infra | Thm 7.9 (scheme): closure construction for (6) |  |
 | done | `infra_79s_rp_family` | infra | Thm 7.9 (scheme): ν approximate retractions (Cor 6.16) |  |
+| open | `infra_79s_seq_shrink` | infra | Lemma 7.6 mixed (scheme): an approximation sequence cut to length (τ+ℵ₀)⁺ |  |
 | done | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type |  |
 | done | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B |  |
 | done | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization |  |

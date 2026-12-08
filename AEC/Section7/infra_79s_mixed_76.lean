@@ -56,14 +56,14 @@ theorem infra_79s_mixed_76 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     uIdx cIdx eA hAν hBν hlen hgal htied hiso
   have hlenB : #qB.idx < ν := (Cardinal.mk_congr e).symm.trans_lt hlen
   obtain ⟨ιW, Wf, hWν, hWf⟩ := H1 ν l n1 l1 hν hl hνl qB (e.symm.trans eA) hBν hlenB hiso
-  obtain ⟨ιZ, Z, hZν, hZ⟩ := H4 ν l n4 l4 hν hl hνl f hf Wf hWν
+  obtain ⟨ιZ, Z, hZν, hZ⟩ := H4 ν l n4 l4 hν hl hνl f hf Wf hWν (#qA.idx) hlen
   refine ⟨ιZ, Z, hZν, ?_⟩
   intro qA' eA' hA'ν hmarg hdiag
   have hlen' : #qA'.idx < ν := (Cardinal.mk_congr (eA.trans eA'.symm)).symm.trans_lt hlen
   obtain ⟨qB', e', hB'ν, hgal', htied'⟩ := H2 ν l n2 l2 hν hl hνl f hf qA' hA'ν hlen'
   have hmB := H3 ν l n3 l3 hν hl hνl f hf qA qA' qB qB' e e' eA eA' hAν hA'ν hBν hB'ν hlen
     hgal hgal' htied htied' hmarg
-  have hdB := hZ qA qA' qB qB' e e' eA eA' hAν hA'ν hBν hB'ν hlen hgal hgal' htied htied' hdiag
+  have hdB := hZ qA qA' qB qB' e e' eA eA' hAν hA'ν hBν hB'ν le_rfl hgal hgal' htied htied' hdiag
   have hBB := hWf.2 qB' (e'.symm.trans eA') hB'ν hmB hdB
   exact H6 ν l n6 l6 hν hl hνl f hf qA qA' qB qB' e e' eA eA' hAν hA'ν hBν hB'ν hlen
     hgal hgal' htied htied' hBB

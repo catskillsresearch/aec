@@ -3872,3 +3872,17 @@ candidate tuple" (aec.tex 2920) is the new stub `infra_79s_m76_majority` (scheme
 its approximation sequence inside `A` is `infra_79s_id_seq`, "computed by taking a level-ν section containing
 A and w", aec.tex 2916); "Choose one index outside the two exception sets" is `infra_76_two_good`; the equal
 marginals downstairs then give equal answers. Interpretation of the route. No hypothesis added.
+
+### Lemma 7.6 mixed, approximation step for every working scheme (Dec 8) — REPAIR OF STUB DECOMPOSITION
+
+`infra_79s_m76_approx` (aec.tex 2916-2922). The stub chose the fragment `Z ⊆ A` before any bound on the
+length of the tuples `q_A` (only `#qA.idx < ν`). The paper chooses the approximation list for the given
+`(u, c)`: aec.tex 2916 "Enlarge its testing bound to include the arities of w and (u, c) and choose τ larger
+than the two exception bounds that will occur below." The statement now reads `∀ σ < ν, ∃ Z, … #qA.idx ≤ σ
+→ …`; the only user, `infra_79s_mixed_76`, has `q_A` in hand and takes `σ = |q_A|` (its own statement is
+unchanged). No hypothesis added to any paper statement. Proof: `Z` is the concatenation of an approximation
+sequence of `tp(w/A)` inside `A` (`infra_79s_id_seq`, "a level-ν section containing A and w") at query size
+`(σ + |w| + ℵ₀)⁺`; sequences of `q_A`, `q_A'` cut to that length (`infra_69s_exists_seq` and the new stub
+`infra_79s_seq_shrink`) make both majority exception sets (`infra_79s_m76_majority`) smaller than the
+`w`-sequence; "Choose one index outside the two exception sets. The candidates agree on w_i, because w_i lies
+in Z, so their free lifts agree on w" (aec.tex 2920) is `infra_76_two_good` and the agreement over `Z`.
