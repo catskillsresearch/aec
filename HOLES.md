@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:48:39Z\
-**`sorry` tokens in `AEC/`:** 63 · 54 open · 40 blocked · 0 idk · 1371 done + 126 provisional · 1591 nodes.
+**Updated:** 2026-12-08T15:50:09Z\
+**`sorry` tokens in `AEC/`:** 70 · 55 open · 46 blocked · 0 idk · 1370 done + 127 provisional · 1598 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_12_fh_scheme` | open | blocked |
+| `infra_11_4_replace_root` | open | blocked |
+| `lemma_11_4` | done | provisional |
+| `infra_11_4_replace_one` | open | blocked |
+| `infra_11_4_assemble` | open | blocked |
+| `infra_11_4_piece_relbasis` | open | blocked |
+| `infra_11_4_criterion_fwd` | open | blocked |
+| `infra_11_4_extend_of_preserves` | open | blocked |
 
 ## Open now
 
@@ -37,7 +43,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
-| `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism | `AEC/Section11/infra_11_4_replace_root.lean` |  |
+| `infra_11_4_extend_relbasis` | infra | Lemma 11.4: extend a relatively independent set to a relative basis | `AEC/Section11/infra_11_4_extend_relbasis.lean` |  |
+| `infra_11_4_lower_span` | infra | Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces | `AEC/Section11/infra_11_4_lower_span.lean` |  |
 | `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
 | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
 | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
@@ -189,8 +196,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` |  |
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
-| done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
-| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_restrict`, `infra_11_5_union` |
+| provisional | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` | `infra_11_4_assemble`, `infra_11_4_criterion_fwd`, `infra_11_4_extend_of_preserves` |
+| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_restrict`, `infra_11_5_union`, `lemma_11_4` |
 | provisional | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `infra_12_3_assemble` |
 | provisional | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `infra_12_5_assemble` |
 | provisional | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `infra_12_6_assemble` |
@@ -521,6 +528,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -823,19 +843,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1811,7 +1818,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
 | provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
-| open | `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism |  |
+| blocked | `infra_11_4_assemble` | infra | Lemma 11.4 first assertion: relative bases form a witnessing partition | `infra_11_4_replace_one` |
+| blocked | `infra_11_4_criterion_fwd` | infra | Lemma 11.4: arrows preserve relative independence | `infra_11_4_lower_span` |
+| blocked | `infra_11_4_extend_of_preserves` | infra | Lemma 11.4: partitions extend along preserving embeddings | `infra_11_4_assemble`, `infra_11_4_extend_relbasis`, `infra_11_4_piece_relbasis` |
+| open | `infra_11_4_extend_relbasis` | infra | Lemma 11.4: extend a relatively independent set to a relative basis |  |
+| open | `infra_11_4_lower_span` | infra | Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces |  |
+| blocked | `infra_11_4_piece_relbasis` | infra | Lemma 11.4: pieces of a witnessing partition are relative bases | `infra_11_4_lower_span` |
+| blocked | `infra_11_4_replace_one` | infra | Lemma 11.4: replacing one piece by a relative basis | `infra_11_4_lower_span` |
+| blocked | `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism | `infra_11_4_replace_one` |
 | open | `infra_11_5_coherence` | infra | Lemma 11.5: coherence |  |
 | open | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
 | open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
@@ -1848,8 +1862,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
-| done | `lemma_11_4` | goal | Thm 11.4 |  |
-| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_restrict`, `infra_11_5_union` |
+| provisional | `lemma_11_4` | goal | Thm 11.4 | `infra_11_4_assemble`, `infra_11_4_criterion_fwd`, `infra_11_4_extend_of_preserves` |
+| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_restrict`, `infra_11_5_union`, `lemma_11_4` |
 | provisional | `proposition_11_6` | goal | Prop 11.6 | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | goal | Prop 11.7 | `infra_11_7_assemble` |
 | provisional | `theorem_11_9` | goal | Thm 11.9 | `infra_11_9_assemble` |

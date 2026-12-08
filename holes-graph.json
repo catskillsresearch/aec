@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-08T15:48:39Z",
+ "updated": "2026-12-08T15:50:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1371,
+ "sorryCount": 70,
+ "doneCount": 1370,
  "counts": {
-  "open": 54,
-  "blocked": 40,
-  "provisional": 126,
-  "done": 1371,
+  "open": 55,
+  "blocked": 46,
+  "provisional": 127,
+  "done": 1370,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 6,
-  "provisional": 33,
-  "done": 157,
+  "provisional": 34,
+  "done": 156,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
-  "blocked": 34,
+  "open": 55,
+  "blocked": 40,
   "provisional": 93,
   "done": 1214,
   "idk": 0
@@ -44,7 +44,37 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_fh_scheme",
+   "id": "infra_11_4_replace_root",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "lemma_11_4",
+   "from": "done",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_11_4_replace_one",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_4_assemble",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_4_piece_relbasis",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_4_criterion_fwd",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_4_extend_of_preserves",
    "from": "open",
    "to": "blocked"
   }
@@ -11289,7 +11319,7 @@
    "file": "AEC/Section11/infra_11_12_fh_scheme.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_embed. aec.tex 4528 'take an all-dominated object over X + d and embed it into Y by Proposition 7.5': Z all-dominated over X + b, sk : Z → Y over X with sk(b) = d (FiniteHullScheme).",
+   "detail": "aec.tex 4528 'take an all-dominated object over X + d and embed it into Y by Proposition 7.5': Z all-dominated over X + b, sk : Z → Y over X with sk(b) = d (FiniteHullScheme).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12120,13 +12150,233 @@
    "column": 54
   },
   {
+   "id": "infra_11_4_assemble",
+   "label": "Lemma 11.4 first assertion: relative bases form a witnessing partition",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_assemble.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_11_4_replace_one. aec.tex 4356 'For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X'; 4360 'Applying this replacement at the finitely many active labels gives the first assertion'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4 first assertion: relative bases form a witnessing partition",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_4_replace_one"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_4_replace_one"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 11
+  },
+  {
+   "id": "infra_11_4_criterion_fwd",
+   "label": "Lemma 11.4: arrows preserve relative independence",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_criterion_fwd.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_11_4_lower_span. aec.tex 4362 'If pieces extend along an embedding, any finite independence calculation in a vertex over its lower span is the same calculation using the corresponding pieces in the larger independent set.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4: arrows preserve relative independence",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_4_lower_span"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_4_lower_span"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 12
+  },
+  {
+   "id": "infra_11_4_extend_of_preserves",
+   "label": "Lemma 11.4: partitions extend along preserving embeddings",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_extend_of_preserves.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_11_4_assemble, infra_11_4_extend_relbasis, infra_11_4_piece_relbasis. aec.tex 4364 'Preservation implies that B_s is independent over D_s(Y). Extend it to a relative basis ... The first assertion, applied to Y, says that these choices assemble into a witnessing partition of Y.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4: partitions extend along preserving embeddings",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_4_assemble",
+    "infra_11_4_extend_relbasis",
+    "infra_11_4_piece_relbasis"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_4_assemble",
+    "infra_11_4_extend_relbasis",
+    "infra_11_4_piece_relbasis"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 12
+  },
+  {
+   "id": "infra_11_4_extend_relbasis",
+   "label": "Lemma 11.4: extend a relatively independent set to a relative basis",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_extend_relbasis.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4364 'Extend it to a relative basis B_s ∪ C_s of P(Y_s) over D_s(Y).'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4: extend a relatively independent set to a relative basis",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 11
+  },
+  {
+   "id": "infra_11_4_lower_span",
+   "label": "Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_lower_span.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4358 'Fix a witnessing partition (H_s: s ∈ L) ... For active s, D_s(X) = cl(⋃_{u∈L, u⊊s} H_u).'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4: the lower span D_s(X) is spanned by the lower pieces",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 9
+  },
+  {
+   "id": "infra_11_4_piece_relbasis",
+   "label": "Lemma 11.4: pieces of a witnessing partition are relative bases",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_piece_relbasis.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_11_4_lower_span. aec.tex 4358 'D_s(X) = cl(⋃_{u⊊s} H_u)' with Equation (12) at s and independence of the whole partition.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4: pieces of a witnessing partition are relative bases",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_4_lower_span"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_4_lower_span"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 11
+  },
+  {
+   "id": "infra_11_4_replace_one",
+   "label": "Lemma 11.4: replacing one piece by a relative basis",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_4_replace_one.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_11_4_lower_span. aec.tex 4360 'Replacing H_s by any basis of the same flat over its lower span preserves both independence and the span of the union.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.4: replacing one piece by a relative basis",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_4_lower_span"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_4_lower_span"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 10
+  },
+  {
    "id": "infra_11_4_replace_root",
    "label": "Lemma 11.4: replacing the root basis by its image under a root isomorphism",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_replace_root.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4354 \"For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X\"; used at 4480 \"replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any prescribed nonroot piece\".",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_4_replace_one. aec.tex 4354 \"For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X\"; used at 4480 \"replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any prescribed nonroot piece\".",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12135,9 +12385,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_4_replace_one"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_4_replace_one"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -46813,7 +47067,7 @@
    "label": "Thm 11.4",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
    "path": "main",
    "kind": "goal",
@@ -46823,11 +47077,20 @@
    "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "deps": [],
-   "blockers": [],
-   "detail": "",
+   "deps": [
+    "infra_11_4_assemble",
+    "infra_11_4_criterion_fwd",
+    "infra_11_4_extend_of_preserves"
+   ],
+   "blockers": [
+    "infra_11_4_assemble",
+    "infra_11_4_criterion_fwd",
+    "infra_11_4_extend_of_preserves"
+   ],
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all three assertions (4356): relative bases form a witnessing partition; the arrow criterion; extension of partitions along arrows. Pointed systems with vertices of size ≥ λ₀ (4316).",
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46863,7 +47126,8 @@
     "infra_11_5_comp",
     "infra_11_5_glue",
     "infra_11_5_restrict",
-    "infra_11_5_union"
+    "infra_11_5_union",
+    "lemma_11_4"
    ],
    "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
    "axioms": [
@@ -60648,6 +60912,61 @@
   {
    "from": "general_proposition_7_5_scheme_embed",
    "to": "infra_11_12_fh_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_assemble",
+   "to": "lemma_11_4",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_criterion_fwd",
+   "to": "lemma_11_4",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_extend_of_preserves",
+   "to": "lemma_11_4",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_lower_span",
+   "to": "infra_11_4_replace_one",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_lower_span",
+   "to": "infra_11_4_piece_relbasis",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_replace_one",
+   "to": "infra_11_4_assemble",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_replace_one",
+   "to": "infra_11_4_replace_root",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_assemble",
+   "to": "infra_11_4_extend_of_preserves",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_piece_relbasis",
+   "to": "infra_11_4_extend_of_preserves",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_extend_relbasis",
+   "to": "infra_11_4_extend_of_preserves",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_4_lower_span",
+   "to": "infra_11_4_criterion_fwd",
    "kind": "hard"
   },
   {

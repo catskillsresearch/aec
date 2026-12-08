@@ -16,6 +16,13 @@ public import AEC.Section11.infra_11_5_restrict
 public import AEC.Section11.infra_11_5_split
 public import AEC.Section11.infra_11_5_glue
 public import AEC.Section11.infra_11_5_maps
+public import AEC.Section11.infra_11_4_assemble
+public import AEC.Section11.infra_11_4_criterion_fwd
+public import AEC.Section11.infra_11_4_extend_of_preserves
+public import AEC.Section11.infra_11_4_lower_span
+public import AEC.Section11.infra_11_4_replace_one
+public import AEC.Section11.infra_11_4_piece_relbasis
+public import AEC.Section11.infra_11_4_extend_relbasis
 
 /-!
 # Parent module (assemble + paper goals)
@@ -47,52 +54,33 @@ theorem lemma_11_2 {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     (∀ s t, s ∈ L → t ∈ L → s ∪ t ∈ L) ∧
     (∀ t : Finset (Fin n), ∃ u, IsLargestActive L t u) :=
   ⟨⟨∅, hL.empty_mem, rfl⟩, fun s t hs ht => hL.union_mem hs ht, hL.exists_largest⟩
-/-- **Lemma 11.4** (Replacement and extension of relative bases). Any choice of bases of the
-active pieces over the relative spans is a witnessing partition, and an arrow extends a
-witnessing partition of its domain to one of its codomain. -/
-theorem lemma_11_4 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset (Fin n))}
-    (X Y : GeometricSystem K n L) (f : GeometricArrow K X Y) :
-    (∀ s (hs : s ∈ L), f.onVertex s '' X.piece s hs ⊆ Y.piece s hs) ∧
-    ∀ t, f.onVertex t '' RelativeSpan K X t ⊆ RelativeSpan K Y t := by
-  refine ⟨f.extends_piece, ?_⟩
-  intro t y hy
-  obtain ⟨x, hx, rfl⟩ := hy
-  -- Pieces extend, so lower piece-spans map into the corresponding lower spans of `Y`.
-  have lower_image : ∀ u, f.onVertex u '' X.lower u ⊆ Y.lower u := by
-    intro u z hz
-    obtain ⟨w, hw, rfl⟩ := hz
-    obtain ⟨s, hs, hsu, v, hv, rfl⟩ := hw
-    refine ⟨s, hs, hsu, f.onVertex s v, f.extends_piece s hs ⟨v, hv, rfl⟩, ?_⟩
-    exact (DFunLike.congr_fun (f.comm hsu) v).symm
-  -- Hence `inP` maps, by transporting finite independence along the arrow.
-  have inP_image : ∀ u, f.onVertex u '' X.inP u ⊆ Y.inP u := by
-    intro u z hz
-    obtain ⟨w, hw, rfl⟩ := hz
-    have hw' : w ∈ PointClosureOf (X.indep u) (X.lower u) := by
-      simpa [X.span_lower u] using hw
-    have hcl : f.onVertex u w ∈
-        PointClosureOf (Y.indep u) (f.onVertex u '' X.lower u) :=
-      PointClosureOf.image (f.onVertex u) (f.onVertex u).injective (f.indep_image u) hw'
-    have hsub : f.onVertex u '' X.lower u ⊆ Y.lower u := lower_image u
-    rw [Y.span_lower u]
-    simp only [PointClosureOf, Set.mem_ofPred] at hcl ⊢
-    exact ⟨hcl.1, InClosure.mono hsub hcl.2⟩
-  -- Relative-span generators are images of lower `inP`s; they map by `comm` and `inP_image`.
-  have hpt : X.indep t {x} ∧ InClosure (X.indep t)
-      {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ X.inP r ∧ X.le (le_of_lt hrt) z = y} x := by
-    simpa [RelativeSpan, PointClosureOf] using hx
-  have himg : f.onVertex t x ∈ PointClosureOf (Y.indep t)
-      (f.onVertex t ''
-        {y | ∃ r, ∃ hrt : r ⊂ t, ∃ z, z ∈ X.inP r ∧ X.le (le_of_lt hrt) z = y}) :=
-    PointClosureOf.image (f.onVertex t) (f.onVertex t).injective (f.indep_image t)
-      (by simpa [PointClosureOf] using hpt)
-  simp only [PointClosureOf, Set.mem_ofPred] at himg
-  refine ⟨himg.1, InClosure.mono ?_ himg.2⟩
-  intro z hz
-  obtain ⟨w, hw, rfl⟩ := hz
-  obtain ⟨r, hrt, v, hv, rfl⟩ := hw
-  refine ⟨r, hrt, f.onVertex r v, inP_image r ⟨v, hv, rfl⟩, ?_⟩
-  exact (DFunLike.congr_fun (f.comm (le_of_lt hrt)) v).symm
+/-- **Lemma 11.4** (Replacement and extension of relative bases), aec.tex 4354–4356: "Suppose X is
+a geometric system. For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s
+form a witnessing partition for X. A componentwise strong system embedding is an arrow precisely
+when it preserves the relative independence in Definition 11.1. For an arrow, every witnessing
+partition of its domain extends to one of its codomain."
+
+**Interpretation, not a repair of the English proof (Dec 8).** All three assertions are stated
+(`Lemma114Replace`, `Lemma114Criterion`, `Lemma114Extend`), for pointed systems with vertices of
+size at least λ₀ (4316). The former statement only said that a piece-preserving `GeometricArrow`
+carries pieces into pieces and relative spans into relative spans (now
+`GeometricArrow.image_relativeSpan`). -/
+theorem lemma_11_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    {L : Set (Finset (Fin n))} :
+    Lemma114Replace D n L ∧ Lemma114Criterion D n L ∧ Lemma114Extend D n L := by
+  refine ⟨infra_11_4_assemble K D hD hls0, ?_, ?_⟩
+  · intro X Y PX PY hX hY f
+    refine ⟨infra_11_4_criterion_fwd K D hD hls0 X Y PX PY hX hY f, fun hf => ?_⟩
+    obtain ⟨Q, hQ, hRQ⟩ := infra_11_4_extend_of_preserves K D hD hls0 X Y PX PY hX hY f hf
+      X.piece PX.piece_witnessing
+    exact ⟨X.piece, Q, PX.piece_witnessing, hQ, hRQ⟩
+  · intro X Y PX PY hX hY f R hR
+    have harr : f.toEmb.IsArrow := by
+      obtain ⟨R0, Q0, hR0, hQ0, h0⟩ := f.extends_witness
+      exact ⟨R0, Q0, hR0, hQ0, h0⟩
+    exact infra_11_4_extend_of_preserves K D hD hls0 X Y PX PY hX hY f.toEmb
+      (infra_11_4_criterion_fwd K D hD hls0 X Y PX PY hX hY f.toEmb harr) R hR
 /-- **Lemma 11.5** (Structural properties and the last-axis description), aec.tex 4362–4364:
 "Arrows compose and satisfy coherence. Same-level chains of total size the level have unions in
 G_L, with the common-upperbound clause also for arrows into a larger eligible level. Restriction

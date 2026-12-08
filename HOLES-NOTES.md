@@ -3090,3 +3090,24 @@ Carries out the plan of the fidelity check above (618b9e7).
 aec.tex 4524: "Let X → Y be an arrow. A finite tuple d of Y is contained in a subextension X → U → Y whose complementary pieces have finite sizes." The arrows of G_L are those of Definition 11.1 (aec.tex 4338), which do not name partitions (`PointedSystemMap`). The previous statement made `X → Y` and `U → Y` piece-preserving `GeometricArrow`s with `U → Y` reflecting pieces; then the proof's "Call its image U" (4528) would need Y's pieces restricted to the hull to span it, which the paper does not claim (it only claims that, with specified pieces, the subextension *can be chosen* inside them, 4526/4538–4542, proved from the first two assertions). Interpretation now: `f`, `h` are `PointedSystemMap`s agreeing with the scheme arrows (`SchemeFacesAgreeP`); `g : X → U` is a pointed `GeometricArrow` and `extra` its complementary pieces; `U → Y` factors `f`. Clause 3: "specified pieces of Y extend those of X" = a witnessing partition `Q` of `Y` with `f '' pieces(X) ⊆ Q`; conclusion `h '' extra ⊆ Q \ f '' pieces(X)`.
 ### infra_11_12_finite_hull decomposition (Dec 8)
 Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d and embed it into Y by Proposition 7.5") and `infra_11_12_fh_image` (4528 "Call its image U"; interpretation: U is the G_L object (4332 realize) on Z's system with pieces extending those of X).
+
+### Lemma 11.4 restated with all three assertions (Dec 8) — interpretation, NOT a repair
+- Paper (aec.tex 4354–4356): "Suppose X is a geometric system. For each active s, choose any basis
+  B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X. A componentwise strong
+  system embedding is an arrow precisely when it preserves the relative independence in Definition
+  11.1. For an arrow, every witnessing partition of its domain extends to one of its codomain."
+- The Lean `lemma_11_4` only said that a piece-preserving `GeometricArrow` maps pieces into pieces
+  and relative spans into relative spans (kept as `GeometricArrow.image_relativeSpan`).
+- New `AEC/Section11/Lemma114.lean`: `GeometricSystem.IndepOver` (F ⊆ P(X_t), disjoint from D_t(X),
+  every finite part independent together with every finite independent part of D_t(X): relative
+  independence in the pregeometry of Theorem 10.5), `IsRelBasis` (relatively independent and spans
+  P(X_t) with D_t(X)), `replacePiece`, `PointedSystemEmb` ("componentwise strong system embedding",
+  pointed), `IsArrow` (4338: a witnessing partition extends), `PreservesRelIndep` (4338 "each finite
+  tuple from P(X_t) independent over D_t(X) remains independent over D_t(Y)"), and the three clauses
+  `Lemma114Replace`, `Lemma114Criterion`, `Lemma114Extend`, for pointed systems whose vertices have
+  size ≥ λ₀ (4316 "All model sizes exceed the threshold of Corollary 10.10").
+- Stubs, following the proof (4358–4364): `infra_11_4_lower_span` (D_s = cl of lower pieces),
+  `infra_11_4_replace_one` (one replacement), `infra_11_4_assemble` (first assertion),
+  `infra_11_4_piece_relbasis`, `infra_11_4_extend_relbasis`, `infra_11_4_criterion_fwd`,
+  `infra_11_4_extend_of_preserves`. `lemma_11_4` is assembled from them (the converse of the
+  criterion and the third assertion both come from `extend_of_preserves`).
