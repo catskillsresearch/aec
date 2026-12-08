@@ -101,7 +101,7 @@ noncomputable abbrev setsMinimal : MinimalData allSetsAEC.{u} where
     let N : Model eL.{u} := ⟨amalgCarrier (N1 := N1.carrier) g2 a2, eStr _⟩
     refine ⟨N, embOf (M := N1) (N := N) Sum.inl Sum.inl_injective,
       embOf (M := N2) (N := N) (amalgRight g1 g2 a1 a2)
-        (amalgRight_inj g1 g2 a1 a2 g1.injective g2.injective hn1), trivial, ?_, fun x => ?_⟩
+        (amalgRight_inj g1 g2 a1 a2 g1.injective g2.injective hn1), trivial, trivial, trivial, ?_, fun x => ?_⟩
     · show Sum.inl a1 = amalgRight g1 g2 a1 a2 a2
       unfold amalgRight
       simp

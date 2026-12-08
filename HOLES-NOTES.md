@@ -2190,3 +2190,20 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
    K-amalgam identifying two products over the same base is the same core fact as
    `infra_10_7_st_uniq` / `infra_10_6_pB` uniqueness (successive applications of 10.6's unique
    nonalgebraic extension). Fill those first.
+
+### 10.7 converse: joint diagrams compared below λ₀; 10.2 types identified by strong amalgams (Dec 8) — interpretation, NOT a repair
+
+1. **Comparison size.** `JointAgree` in the 10.7 converse chain (`st_copies`, `st_uniq`,
+   `st_testing`, `same_type`) is now taken at every test size ρ < λ₀ instead of every ρ < μ.
+   aec.tex 4078 "We may and do choose λ₀ closed enough that the comparisons and local-character
+   bounds used here fit below it"; 4090 "the two candidate types over B agree on every test of the
+   uniform comparison size"; the uniform comparison size g(ℵ₀)+LS(K) is < λ₀ (`hsz` in
+   `same_type`). The ρ < μ form asked `st_uniq` for joint diagrams at sizes far above λ₀, where
+   the paper's argument (types over M₀ computed in λ₀-sections, 4098 "Their finite sublists have
+   product type over M₀") gives nothing, and it made `st_testing`'s hypothesis stronger than the
+   paper's. With ρ < λ₀, t(ρ) < λ₀ (λ₀ is a closed level), so all comparisons go through
+   λ₀-sections.
+2. **`MinimalData.unique_ext` maps are strong.** aec.tex 2655 (Galois type, from Thm 6.6):
+   "tp(v/A; B), defined by identification in an amalgam over A"; amalgams in an AEC are strong
+   embeddings. The field (and `infra_10_2_type`, open) only gave plain embeddings, which say
+   nothing about diagrams. The audit witnesses have `Strong := True`.

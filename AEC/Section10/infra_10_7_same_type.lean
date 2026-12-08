@@ -74,6 +74,9 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have hBc : ∀ ρ, aleph0 ≤ ρ → ρ < μ →
       (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
     fun ρ h0 hρ => hμ ▸ (hcl.t_lt h0 hρ).le
+  have hBl : ∀ ρ, aleph0 ≤ ρ → ρ < D.lam0 →
+      (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
+    fun ρ h0 hρ => (hD0.closedLevel.t_lt h0 hρ).le.trans hcardB.le
   -- the uniform comparison size fits below λ₀ (aec.tex 4078)
   have hls : aleph0 ≤ ls K := (isLSBound_ls K).1
   have hsz : (singleModelData_of_categorical K).g aleph0 + ls K < D.lam0 :=
@@ -84,7 +87,7 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have hθreg : (Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K)).IsRegular :=
     Cardinal.isRegular_succ (hls.trans le_add_self)
   have htest : ∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K →
-      ∀ Z : β → B.M.carrier, JointAgree (singleModelData_of_categorical K).D μ xs.get
+      ∀ Z : β → B.M.carrier, JointAgree (singleModelData_of_categorical K).D D.lam0 xs.get
         (ys.get ∘ Fin.cast hlen.symm) (g ∘ Z) (g₀ ∘ Z) := by
     intro β hβ Z
     have hβθ : #β < Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) :=
@@ -103,8 +106,7 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       (Language.Embedding.refl K.τ B.M.carrier) g₀ hB hN₀ (K.strong_refl _ hB) hg₀ (x j) ys
       xs.length (hx j) hlen β Z hj hk
     have hc := hagree j
-    rw [hμ] at hc
-    exact JointAgree.trans hB hBc hc.symm hu
+    exact JointAgree.trans hB hBl hc.symm hu
   obtain ⟨N', h, h₀, hN', hh, hh₀, hcomm, hmap⟩ :=
     infra_10_7_st_testing K D hD hD0 hls0 μ hcl B hμ hB N N₀ g g₀ hN hN₀ hg hg₀ xs.length
       xs.get (ys.get ∘ Fin.cast hlen.symm) htest

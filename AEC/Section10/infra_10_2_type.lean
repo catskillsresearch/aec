@@ -42,7 +42,7 @@ theorem infra_10_2_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         (∀ b, g1 b ≠ a1) → (∀ b, g2 b ≠ a2) →
         ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
           (h2 : Language.Embedding K.τ N2.carrier N.carrier),
-          K.Mem N ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) := by
+          K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) := by
   sorry
 
 end

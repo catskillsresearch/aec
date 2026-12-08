@@ -36,7 +36,7 @@ theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       ∀ (β : Type u) (Z : β → B.M.carrier) (θ : Cardinal.{u}), θ.IsRegular → #β < θ →
         θ < D.lam0 →
         ∃ x : θ.ord.ToType → List B.M.carrier, ∃ hx : ∀ i, (x i).length = xs.length,
-          (∀ i, JointAgree (singleModelData_of_categorical K).D (Model.card B.M) ((x i).get ∘ Fin.cast (hx i).symm)
+          (∀ i, JointAgree (singleModelData_of_categorical K).D D.lam0 ((x i).get ∘ Fin.cast (hx i).symm)
             (xs.get) Z (g ∘ Z)) ∧
           ∀ l : List θ.ord.ToType, l.Nodup →
             FiniteIndependent D B.M B.copy (l.flatMap x) := by

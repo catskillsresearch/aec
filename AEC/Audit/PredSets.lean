@@ -361,7 +361,7 @@ noncomputable abbrev predMinimal : MinimalData predAEC.{u} where
     refine ⟨N, embP (M := N1) (N := N) Sum.inl Sum.inl_injective
       (fun a => by rw [Pm_pModel]; exact Iff.rfl),
       embP (M := N2) (N := N) (amalgRight g1 g2 a1 a2)
-        (amalgRight_inj g1 g2 a1 a2 g1.injective g2.injective hn1) h2P, trivial, ?_, fun x => ?_⟩
+        (amalgRight_inj g1 g2 a1 a2 g1.injective g2.injective hn1) h2P, trivial, trivial, trivial, ?_, fun x => ?_⟩
     · show Sum.inl a1 = amalgRight g1 g2 a1 a2 a2
       unfold amalgRight
       simp

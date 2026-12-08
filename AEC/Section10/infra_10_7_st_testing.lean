@@ -33,7 +33,7 @@ theorem infra_10_7_st_testing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       K.Mem N → K.Mem N₀ → K.Strong g → K.Strong g₀ →
       ∀ (n : ℕ) (xs : Fin n → N.carrier) (ys : Fin n → N₀.carrier),
         (∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K → ∀ Z : β → B.M.carrier,
-          JointAgree (singleModelData_of_categorical K).D μ xs ys (g ∘ Z) (g₀ ∘ Z)) →
+          JointAgree (singleModelData_of_categorical K).D D.lam0 xs ys (g ∘ Z) (g₀ ∘ Z)) →
         ∃ (N' : Model K.τ) (h : Language.Embedding K.τ N.carrier N'.carrier)
           (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
           K.Mem N' ∧ K.Strong h ∧ K.Strong h₀ ∧ (∀ x, h (g x) = h₀ (g₀ x)) ∧
