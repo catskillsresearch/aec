@@ -3537,3 +3537,21 @@ changes. Lemma 8.2 itself is unchanged.
   test as `p` does; so `r` and the selection have one Galois type and the answers transfer
   (`infra_79s_diagramEq_of_sameGalois`). Levels: testing tail ∩ Lemma 6.9 levels ∩ Theorem 6.10 levels.
   Provisional on the board until `infra_610s_tied_at` (Theorem 6.10 existence) is done.
+
+### Lemma 8.2 reflection, mark marginal, any scheme (Dec 8) — REPAIR OF STUB DECOMPOSITION
+- `infra_82_mark_reflect_general` (AEC/Section8/ReflectGeneral.lean) restated: it returned levels "in R
+  above θ"; it now returns an eligible subclass `T` of `R` (same shape as `infra_82_mixed_preserve_lift_list`,
+  96ab7a5), with `[CategoricalUnbounded K]` (as `lemma_8_2`). Reason: the proof needs uniqueness of free
+  lifts (Theorem 6.10, 2710 "There is a specified actual type p_B over B, called its free lift", at "a
+  sufficiently closed level"; `infra_610s_unique`) and amalgamation (Theorem 6.6, 2643 "At sufficiently
+  closed levels, C has amalgamation"; `infra_79s_amalgam_subclass`), both of which narrow the levels.
+  Nothing in Lean called the old form. Not a repair of the English proof.
+- Assembly (port of `infra_82_mark_reflect_single`): positional step at `N₂` for `β ∘ f₁` and `f₂`,
+  Galois transitivity by `General.isolation_trans` at the amalgamation level `N₂.μ`, restriction along
+  `f₂.onX` and pull-back along `f₂.onY` (`infra_82_sgt_pull_mark_general`, no amalgamation needed),
+  restriction along `e`, the iso step, and a last `isolation_trans` at `M₁.μ`.
+- New stubs: `infra_82_mark_positional_general` (both the carried mark, `infra_82_mark_tied_general`, and
+  the target mark through the positional matching, Definition 8.1 3303 "p_{X'} is the free extension of
+  p_X", are tied free lifts of `tp(b/M.X)`, so they agree by `infra_610s_unique`);
+  `infra_82_mark_type_iso_general` (Definition 8.1 3303 "The assignment commutes with isomorphisms";
+  interpretation: takes amalgamation at the level, as `infra_82_mark_type_auto`).

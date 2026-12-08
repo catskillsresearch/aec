@@ -296,6 +296,8 @@ public import AEC.Section8.Results
 public import AEC.Section8.StationaryPrescription
 public import AEC.Section8.TiedAlongGeneral
 public import AEC.Section8.infra_82_mark_tied_general
+public import AEC.Section8.infra_82_mark_positional_general
+public import AEC.Section8.infra_82_mark_type_iso_general
 public import AEC.Section9.BoundaryMap
 public import AEC.Section9.CubeScheme
 public import AEC.Section9.Projection
