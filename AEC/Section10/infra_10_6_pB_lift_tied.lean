@@ -44,8 +44,7 @@ theorem infra_10_6_pB_lift_tied (K : AbstractElementaryClass.{u}) [CategoricalUn
       q.ExtendsP0 D C → q'.ExtendsP0 D C →
       General.IsTiedFreeMixed f q q' e := by
   classical
-  intro μ ν hμ hν B B' f hf q q' e hsing hqν hq'ν hq hq' hqx hq'x
-  intro seq ι Z Z0 hκ hιτ hιμ hmove
+  intro μ ν hμ hν B B' f hf q q' e hsing hqν hq'ν hq hq' hqx hq'x seq ι Z Z0 hκ hιτ hιμ hmove
   have hPS0 := hPS
   obtain ⟨hcl, hperm, honto, hdg⟩ := hPS
   set P := singleModelData_of_categorical K with hPdef

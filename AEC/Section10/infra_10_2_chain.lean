@@ -318,7 +318,7 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       intro _
       exact ⟨⟨_, (Classical.choose_spec h).1, (Classical.choose_spec h).2.1⟩, _, _,
         (Classical.choose_spec h).1, rfl, hm⟩
-    · simp only [sop, dif_neg h]
+    · simp only [sop, dite_eq_right h]
       rintro ⟨F, hF, -⟩; cases hF
   have hlop : ∀ (k : ι), ¬ IsMin k → (¬ ∃ β, β ⋖ k) →
       ∀ (cf : Set.Iio k → S) (mf : Set.Iio k → Set.Iio k → M),
@@ -335,7 +335,7 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       refine ⟨F, _, hF, rfl, ?_⟩
       rw [← Chain102.getD_of_eq (F0 := F0) hF]
       exact (Chain102.choose_maps _).1 j.1.1 j.2
-    · simp only [lop, dif_neg h]
+    · simp only [lop, dite_eq_right h]
       exact ⟨fun j hv => (by obtain ⟨F, hF, -⟩ := hv; cases hF), fun i j _ => rfl⟩
   have hEng := infra_78_coherent_chain_engine (some F0) Chain102.idMM Chain102.compMM sop lop
     Chain102.Arr Chain102.arr_id (fun h1 h2 => Chain102.arr_comp h1 h2) (fun _ => rfl)
@@ -426,7 +426,7 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     have hcond : ∃ F, c β = some F ∧ F.Valid ∧ β.1 < δ := ⟨F, hF, hv, hj⟩
     simp only [Fo, eo, mo, dite_eq_left hj.le, dite_eq_left hj1, dite_eq_left (And.intro hj.le hj1)]
     change Good j ((c β).getD F0) ((c kk).getD F0) (m β kk).1 (m β kk).2
-    rw [hs1, hs2 β, if_pos hβk.lt, hI β]
+    rw [hs1, hs2 β, ite_eq_left hβk.lt, hI β]
     simp only [sop, dite_eq_left hcond]
     rw [Chain102.getD_of_eq (Classical.choose_spec hcond).1]
     exact (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (step β.1

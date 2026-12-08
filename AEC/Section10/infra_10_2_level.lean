@@ -106,7 +106,7 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   have hηj : ∀ x, ηj (stage x) = x.1 := by
     intro x
     have h : ∃ y, stage y = stage x := ⟨x, rfl⟩
-    simp only [ηj, dif_pos h]
+    simp only [ηj, dite_eq_left h]
     rw [hstinj (Classical.choose_spec h)]
   let Good : Ordinal.{u} → TFan K lam0 Λ → TFan K lam0 Λ → (TCar lam0 → TCar lam0) →
       (Λ → TCar lam0 → TCar lam0) → Prop := fun j F F' e m =>
@@ -188,13 +188,13 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   have hSR : ∀ i k, i ≤ k → k ≤ lam0.ord → SR K (F i).sA (F k).sA (eI i k) := by
     intro i k hik hk
     rcases hik.lt_or_eq with hlt | rfl
-    · simp only [eI, if_pos hlt]; exact (hMap i k hlt hk).1
-    · simp only [eI, lt_irrefl, if_false]; exact Chain102.SR.id (hV i hk).1
+    · simp only [eI, ite_eq_left hlt]; exact (hMap i k hlt hk).1
+    · simp only [eI, lt_irrefl, ite_false]; exact Chain102.SR.id (hV i hk).1
   have hcohI : ∀ i k l, i ≤ k → k ≤ l → l ≤ lam0.ord → ∀ x, eI k l (eI i k x) = eI i l x := by
     intro i k l hik hkl hl x
     rcases hik.lt_or_eq with h1 | rfl
     · rcases hkl.lt_or_eq with h2 | rfl
-      · simp only [eI, if_pos h1, if_pos h2, if_pos (h1.trans h2)]; exact (hcoh i k l h1 h2 hl).1 x
+      · simp only [eI, ite_eq_left h1, ite_eq_left h2, ite_eq_left (h1.trans h2)]; exact (hcoh i k l h1 h2 hl).1 x
       · simp [eI, h1]
     · simp [eI]
   let Em : ∀ i k, i ≤ k → k ≤ lam0.ord → Language.Embedding K.τ (TM K (F i).sA).carrier
@@ -216,7 +216,7 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
           show (L k h2 η).g (Em i k h1 h2 x) = ((F k).ty η).g (Em i k h1 h2 x) from
             Level102.lam_g _ _ _, hEm i k h1 h2]
         refine (congrFun hM _).trans ?_
-        simp only [eI, if_pos hlt]; exact hmg x
+        simp only [eI, ite_eq_left hlt]; exact hmg x
       · show M ((F i).ty η).c = ((F k).ty η).c
         exact (congrFun hM _).trans hmc
     · refine LamType.WExt.toExtends ⟨Language.Embedding.refl K.τ _, K.strong_refl _ ((hV i h2).2 η).1,

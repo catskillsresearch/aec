@@ -137,14 +137,14 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     intro β H R hH hR
     have hdiff : χ ≤ #(↥(H \ R)) := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have h1 : #H ≤ #(↥((H \ R) ∪ R)) :=
         mk_le_mk_of_subset (fun x hx => by by_cases h : x ∈ R <;> simp [hx, h])
       have h2 := h1.trans (su_card_union hχ0 hlt.le hR)
       rw [hH] at h2
       exact absurd hχκ (not_lt.2 h2)
     obtain ⟨F, hF, hFc⟩ := Cardinal.le_mk_iff_exists_subset.mp hdiff
-    exact ⟨F, hF.trans Set.diff_subset, hFc,
+    exact ⟨F, hF.trans Set.sdiff_subset, hFc,
       Set.disjoint_left.2 fun a ha har => (hF ha).2 har⟩
   let FX : ∀ t, Set (X.vertex t).carrier := fun t =>
     if h : t ∈ L ∧ A.kappa t = κ then
@@ -199,7 +199,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         rintro a ⟨hs', -, ha⟩
         exact ha
       · have : {a : (X.vertex t).carrier | ∃ hs : t ∈ L, A.kappa t < κ ∧ a ∈ HX t hs} = ∅ := by
-          ext a; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+          ext a; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
           rintro ⟨hs', hk, -⟩; exact hs ⟨hs', hk⟩
         rw [this]; simp
   have hseedYc : ∀ t, #(seedY t) ≤ χ := by
@@ -217,7 +217,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         rintro a ⟨hs', -, ha⟩
         exact ha
       · have : {a : (Y.vertex t).carrier | ∃ hs : t ∈ L, A.kappa t < κ ∧ a ∈ HY t hs} = ∅ := by
-          ext a; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+          ext a; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
           rintro ⟨hs', hk, -⟩; exact hs ⟨hs', hk⟩
         rw [this]; simp
   -- both sides at all vertices
