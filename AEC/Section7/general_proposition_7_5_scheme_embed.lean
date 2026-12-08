@@ -57,7 +57,18 @@ theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
             W.permitted (X := Y) (Y := N) h ∧
             SystemArrow.comp f h = g ∧
             ∀ i, h.mapOcc (b i) = b' i := by
-  sorry
+  obtain ⟨T1, h1, Hsec⟩ := infra_75s_embed_section W hW T5 hT5
+  obtain ⟨T2, h2, Hsame⟩ := infra_75s_embed_same W hW T5 hT5
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro μ ⟨m1, m2⟩ hμ X Y p f hf b hb hAll hGal ν hν N g hg b' hμν hGal'
+  obtain ⟨N0, k, g0, b0, hk, hg0, hgk, hb0⟩ := Hsec μ m1 hμ hν hμν X N g hg b' hb
+  have hd := infra_75s_embed_down p g hg k g0 hk hg0 hgk b' b0 hb0 hGal'
+  obtain ⟨h0, hh0, hc0, hm0⟩ := Hsame μ m2 hμ X Y p f hf b hb hAll hGal N0 g0 hg0 b0 hd
+  refine ⟨SystemArrow.comp h0 k, W.comp h0 k hh0 hk, ?_, fun i => ?_⟩
+  · rw [← hgk, ← hc0]
+    rfl
+  · rw [← hb0 i, ← hm0 i]
+    rfl
 
 end
 end AEC
