@@ -2260,12 +2260,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_67s_chart_suborder": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_67s_realize_back": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_67s_realize_larger": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_67s_strip_embed": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6630,7 +6642,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:50:02Z",
+ "generated": "2026-12-08T18:52:08Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7061,8 +7073,10 @@
   "infra_61s_profile_embed": "theorem",
   "infra_61s_same_profile_diag": "theorem",
   "infra_67s_amalgam_at_mu": "theorem",
+  "infra_67s_chart_suborder": "theorem",
   "infra_67s_realize_back": "theorem",
   "infra_67s_realize_larger": "theorem",
+  "infra_67s_strip_embed": "theorem",
   "infra_69_anchor_bound": "theorem",
   "infra_69_assemble": "theorem",
   "infra_69_chart_iso": "theorem",
