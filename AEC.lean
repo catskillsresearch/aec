@@ -390,3 +390,6 @@ public import AEC.Section7.infra_713s_to_level
 public import AEC.Section7.infra_713s_finite_base_change
 public import AEC.Section7.infra_713s_lift_proj
 public import AEC.Section7.infra_713s_lift_det
+public import AEC.Section7.infra_713s_cf_project_mixed
+public import AEC.Section7.infra_713s_finite_base_change_mixed
+public import AEC.Section7.infra_713s_lift_proj_mixed

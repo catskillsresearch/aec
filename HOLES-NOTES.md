@@ -3787,3 +3787,16 @@ alternative when q is isolated, even if an initially given isolating fragment wa
 an isolating fragment bounded by h(σ)") is assembled from the two.
 - `infra_73s_exclusive` proved (Dec 8), not a repair: the same-level `infra_72_tied_of_isolated_scheme`
   (Lemma 7.2(2)) applied to the second alternative contradicts its failure of tied freeness.
+- `infra_713s_cont_whole` pre-decomposed and assembled (Dec 8). aec.tex 3077 "These finite data are precisely the
+  finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type
+  at the union."; 3075 "Applying witnessed uniqueness at the receiving base proves the first assertion, including its
+  mixed-level interpretation." Proof: the restriction p₀ of the mark to C₀ is a tied free lift of L from µ to µ', so
+  (new stub `infra_713s_lift_proj_mixed`, from new stubs `infra_713s_cf_project_mixed` and
+  `infra_713s_finite_base_change_mixed`, mixed-level forms of the proved one-level pieces — label: interpretation)
+  the list L₀ of its coordinates over C₀ is PI at µ'; a tied free lift q of p₀ along C₀ → ⋃ (Thm 6.10) has finite
+  projections equal to those of the mark (cf_project + uniqueness of tied free lifts), so by the first assertion
+  (`infra_713s_lift_det` at µ') q and the mark have the same type, and the mark is the tied free lift.
+  REPAIR OF STUB DECOMPOSITION: the stub quantified over every µ' of the closure tail, but the first assertion and
+  Thm 6.10 hold on eligible subclasses, so `µ' ∈ T` is added (as already in `infra_713s_cont_finite`); Definition 7.7
+  only asks for a tail ("every larger auxiliary sufficiently closed level below is chosen in its unbounded refined
+  subclass", 2802), and `infra_713s_continuity` now takes its tail inside T1 ∩ T2.

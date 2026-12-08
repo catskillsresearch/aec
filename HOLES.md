@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:02:08Z\
-**`sorry` tokens in `AEC/`:** 56 · 46 open · 50 blocked · 0 idk · 1446 done + 129 provisional · 1671 nodes.
+**Updated:** 2026-12-08T20:07:47Z\
+**`sorry` tokens in `AEC/`:** 58 · 47 open · 52 blocked · 0 idk · 1446 done + 129 provisional · 1674 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_73s_exclusive` | open | done |
+| `infra_713s_cont_whole` | open | blocked |
+| `infra_713s_lift_proj_mixed` | open | blocked |
 
 ## Open now
 
@@ -46,7 +47,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
-| `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
+| `infra_713s_cf_project_mixed` | infra | Thm 7.13 (scheme): finite projections of tied free lifts, mixed levels | `AEC/Section7/infra_713s_cf_project_mixed.lean` |  |
+| `infra_713s_finite_base_change_mixed` | infra | Thm 7.13 (scheme): base change of level finite products, mixed levels | `AEC/Section7/infra_713s_finite_base_change_mixed.lean` |  |
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
@@ -621,14 +623,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713_unique_long` | infra | Thm 7.13 (1a) for |delta| > mu (bounded total) |  |
 | done | `infra_713_unique_short` | infra | Thm 7.13 (1a) for |delta| <= mu |  |
 | done | `infra_713s_cf_project` | infra | Thm 7.13 continuity: finite projections of a tied free lift |  |
+| open | `infra_713s_cf_project_mixed` | infra | Thm 7.13 (scheme): finite projections of tied free lifts, mixed levels |  |
 | done | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union |  |
-| open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
+| blocked | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `infra_713s_lift_det`, `infra_713s_lift_proj_mixed` |
 | blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_whole` |
 | done | `infra_713s_finite_base_change` | infra | Thm 7.13 (scheme): base change of level finite products |  |
+| open | `infra_713s_finite_base_change_mixed` | infra | Thm 7.13 (scheme): base change of level finite products, mixed levels |  |
 | done | `infra_713s_finite_to_level` | infra | Thm 7.13 (scheme): plain finite products are level products on level copies |  |
 | blocked | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `infra_713s_lift_det` |
 | blocked | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections | `infra_713s_unique` |
 | done | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products |  |
+| blocked | `infra_713s_lift_proj_mixed` | infra | Thm 7.13 (scheme): finite projections of a tied free lift are products, mixed levels | `infra_713s_cf_project_mixed`, `infra_713s_finite_base_change_mixed` |
 | blocked | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `infra_713s_witness`, `infra_713s_witness_unique` |
 | open | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist |  |
 | open | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |
