@@ -46,7 +46,11 @@ theorem general_theorem_7_13_prime_avoid (K : AbstractElementaryClass.{u}) [Cate
       (b : Language.Embedding K.τ A.carrier M'.carrier),
       K.Mem M' ∧ K.Strong k ∧ K.Strong b ∧ Model.card M' = D.lam0 ∧
       (∀ x, k (b x) = a x) ∧ (∀ z ∈ ys, ∃ w, k w = z) ∧ ∀ w, k w ≠ y := by
-  sorry
+  obtain ⟨M', k, b, hM', hk, hb, hc, hkb, hys', hcl⟩ :=
+    infra_713_prime_hull K D hD hD0 hls0 N hN hNc A fa a hA hfa ha hAc ys hys
+  refine ⟨M', k, b, hM', hk, hb, hc, hkb, hys', fun w hw => ?_⟩
+  subst hw
+  exact hfree (hcl w hy)
 
 end
 end AEC

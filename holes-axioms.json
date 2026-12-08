@@ -5912,6 +5912,12 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "general_theorem_7_13_prime_avoid": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-08T13:22:18Z",
