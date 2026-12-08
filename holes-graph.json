@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T13:03:03Z",
+ "updated": "2026-12-08T13:03:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
+ "sorryCount": 64,
  "doneCount": 1281,
  "counts": {
   "open": 63,
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_14_4_zero",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -7015,13 +7009,13 @@
    "file": "AEC/Section10/infra_10_6_pB_seed.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity': over a model at a sufficiently closed level µ > λ₀ with a strong copy of M₀, a realization of p₀ outside it in an extension at level µ. Via a λ₀-section A, Prop 10.2 existence over A, infra_10_6_pB_seed_lift, and bounded testing at λ₀ (Thm 4.11(2)).",
+   "detail": "aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity': over a model at a sufficiently closed level µ > λ₀ with a strong copy of M₀, a realization of p₀ outside it in an extension at level µ. Via a λ₀-section A, Prop 10.2 existence over A, infra_10_6_pB_seed_lift, and bounded testing at λ₀ (Thm 4.11(2)). DONE (provisional on infra_10_6_pB_seed_lift): λ₀-section A ⊇ copy (exists_strong_hull_exact_card), Prop 10.2 existence over A (MinimalData.exists_ext), the lift, a λ₀-section H' of the extension holding A and b, bounded testing at the closed level λ₀ (infra_10_7_st_testing_level) identifies b with a over A, and realizes_strong carries p₀ across.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.6: a realization of p₀ outside a pointed base at its level",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
@@ -14468,7 +14462,7 @@
    "file": "AEC/Section14/infra_14_4_zero.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on corollary_10_10, infra_14_4_basis, infra_14_4_zero_system. Proved from stubs infra_14_4_basis, infra_14_4_zero_system and corollary_10_10's rank clause (aec.tex 5352 'Its size is the model cardinality by Corollary 10.10'); takes LS(K) ≤ λ₀.",
+   "detail": "Proved from stubs infra_14_4_basis, infra_14_4_zero_system and corollary_10_10's rank clause (aec.tex 5352 'Its size is the model cardinality by Corollary 10.10'); takes LS(K) ≤ λ₀.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
