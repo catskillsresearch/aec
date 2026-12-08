@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T19:55:38Z\
-**`sorry` tokens in `AEC/`:** 56 · 46 open · 46 blocked · 0 idk · 1457 done + 120 provisional · 1669 nodes.
+**Updated:** 2026-12-08T19:59:35Z\
+**`sorry` tokens in `AEC/`:** 57 · 47 open · 50 blocked · 0 idk · 1445 done + 129 provisional · 1671 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,19 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_lift_det` | open | blocked |
+| `fid_67_general_package` | done | provisional |
+| `general_75_embed` | done | blocked |
+| `general_75_iso` | done | blocked |
+| `general_75_place` | done | blocked |
+| `general_lemma_7_11` | done | provisional |
+| `general_lemma_7_12` | done | provisional |
+| `general_lemma_7_6` | done | provisional |
+| `general_proposition_7_3` | done | provisional |
+| `general_proposition_7_5` | done | provisional |
+| `general_proposition_7_8` | done | provisional |
+| `general_theorem_7_13` | done | provisional |
+| `general_theorem_7_9` | done | provisional |
+| `infra_73s_uniform_fragment` | open | blocked |
 
 ## Open now
 
@@ -49,7 +61,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
-| `infra_73s_uniform_fragment` | infra | Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ) | `AEC/Section7/infra_73s_uniform_fragment.lean` |  |
+| `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `AEC/Section7/infra_73s_alt2_exists.lean` |  |
+| `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 | `AEC/Section7/infra_73s_exclusive.lean` |  |
 | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `AEC/Section7/infra_75s_pf_product.lean` |  |
 | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
 | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `AEC/Section7/infra_78s_engine.lean` |  |
@@ -145,9 +158,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_66_necessity` | Theorem 6.6, types: identification implies agreement (2643) | `AEC/Section6/General615.lean` |  |
 | done | `general_66_sufficiency` | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) | `AEC/Section6/General615.lean` |  |
 | done | `general_75_closed_tail` | Prop 7.5 closed eligible tail (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
-| done | `general_75_embed` | Prop 7.5 clause 1 embed (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
-| done | `general_75_iso` | Prop 7.5 clause 2 iso (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
-| done | `general_75_place` | Prop 7.5 place/saturation step (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
+| blocked | `general_75_embed` | Prop 7.5 clause 1 embed (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` | `general_75_place` |
+| blocked | `general_75_iso` | Prop 7.5 clause 2 iso (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` | `general_75_place` |
+| blocked | `general_75_place` | Prop 7.5 place/saturation step (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` | `general_proposition_7_3` |
 | done | `general_75_product_free` | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
@@ -155,29 +168,29 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section6/General615.lean` |  |
 | done | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section6/General615.lean` |  |
 | done | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section6/General615.lean` |  |
-| done | `general_lemma_7_11` | Lem 7.11 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
-| done | `general_lemma_7_12` | Lem 7.12 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| provisional | `general_lemma_7_11` | Lem 7.11 (Path A only) | `AEC/Section7/GeneralPackage.lean` | `general_theorem_7_9` |
+| provisional | `general_lemma_7_12` | Lem 7.12 (Path A only) | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_11` |
 | done | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` |  |
-| done | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
+| provisional | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_5` |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
 | done | `general_proposition_6_12_scheme` | Prop 6.12 (products of bounded types), arbitrary working scheme | `AEC/Section6/general_proposition_6_12_scheme.lean` |  |
 | done | `general_proposition_6_15` | general Prop 6.15 (G natural across levels) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section6/General615.lean` |  |
-| done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
-| done | `general_proposition_7_5` | Prop 7.5 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| provisional | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/general_proposition_7_3.lean` | `infra_73s_alt2_exists`, `infra_73s_exclusive` |
+| provisional | `general_proposition_7_5` | Prop 7.5 (Path A only) | `AEC/Section7/GeneralPackage.lean` | `general_75_embed`, `general_75_iso`, `general_proposition_7_3` |
 | done | `general_proposition_7_5_scheme_embed` | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` |  |
 | blocked | `general_proposition_7_5_scheme_product_free` | Prop 7.5 (3) (scheme): product with the mark gives freeness over Y | `AEC/Section7/general_proposition_7_5_scheme_product_free.lean` | `infra_75s_pf_product`, `infra_75s_pf_project` |
-| done | `general_proposition_7_8` | Prop 7.8 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| provisional | `general_proposition_7_8` | Prop 7.8 (Path A only) | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_6`, `general_proposition_7_3` |
 | blocked | `general_proposition_7_8_scheme` | Prop 7.8 (arbitrary working scheme) | `AEC/Section7/general_proposition_7_8_scheme.lean` | `infra_78s_pair`, `infra_79s_mixed_76` |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section6/General615.lean` |  |
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section6/General615.lean` |  |
 | done | `general_theorem_6_10_scheme` | Thm 6.10 (scheme): stationary free extension, mixed levels | `AEC/Section6/general_theorem_6_10_scheme.lean` |  |
 | done | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section6/General615.lean` |  |
-| done | `general_theorem_7_13` | Thm 7.13 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| provisional | `general_theorem_7_13` | Thm 7.13 (Path A only) | `AEC/Section7/GeneralPackage.lean` | `general_lemma_7_12` |
 | blocked | `general_theorem_7_13_prime_avoid` | Thm 7.13 primeness, avoiding form (model level) | `AEC/Section7/general_theorem_7_13_prime_avoid.lean` | `infra_713_prime_hull` |
 | blocked | `general_theorem_7_13_scheme` | Theorem 7.13, arbitrary working scheme | `AEC/Section7/GeneralTheorem713Scheme.lean` | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |
-| done | `general_theorem_7_9` | Thm 7.9 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| provisional | `general_theorem_7_9` | Thm 7.9 (Path A only) | `AEC/Section7/GeneralPackage.lean` | `general_proposition_7_8` |
 | blocked | `general_theorem_7_9_scheme` | Theorem 7.9 (any working scheme) | `AEC/Section7/GeneralTheorem79Scheme.lean` | `general_theorem_7_9_scheme_exists` |
 | blocked | `general_theorem_7_9_scheme_exists` | 7.9 (any scheme) existence | `AEC/Section7/GeneralTheorem79Scheme.lean` | `infra_79s_descent`, `infra_79s_lift_isolate` |
 | done | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` |  |
@@ -389,7 +402,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `corollary_6_16` | goal | Cor 6.16 |  |
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
-| done | `fid_67_general_package` | fid | Sections 6.15–7.13 package (Path A scope) |  |
+| provisional | `fid_67_general_package` | fid | Sections 6.15–7.13 package (Path A scope) | `general_lemma_7_11`, `general_lemma_7_12`, `general_lemma_7_6`, `general_proposition_7_3`, `general_proposition_7_5`, `general_proposition_7_8`, `general_theorem_7_13`, `general_theorem_7_9` |
 | done | `general_lemma_6_1_scheme` | goal | Lemma 6.1 for a working scheme (with specified maps) |  |
 | done | `general_proposition_6_12_scheme` | goal | Prop 6.12 (products of bounded types), arbitrary working scheme |  |
 | done | `general_theorem_6_10_scheme` | goal | Thm 6.10 (scheme): stationary free extension, mixed levels |  |
@@ -647,7 +660,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
-| open | `infra_73s_uniform_fragment` | infra | Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ) |  |
+| open | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) |  |
+| open | `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 |  |
+| blocked | `infra_73s_uniform_fragment` | infra | Prop 7.3 (scheme): an isolated type has an isolating fragment of size at most h(σ) | `general_proposition_7_3`, `infra_73s_exclusive` |
 | done | `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing |  |
 | done | `infra_75_back` | infra | Prop 7.5(2) back step |  |
 | done | `infra_75_back_base` | infra | 7.5 back step along the base arrow |  |
@@ -939,31 +954,31 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_66_necessity` | goal | Theorem 6.6, types: identification implies agreement (2643) |  |
 | done | `general_66_sufficiency` | goal | Theorem 6.6, types: agreement at g implies an identifying amalgam (2643) |  |
 | done | `general_75_closed_tail` | goal | Prop 7.5 closed eligible tail (general ordinary scheme) |  |
-| done | `general_75_embed` | goal | Prop 7.5 clause 1 embed (general ordinary scheme) |  |
-| done | `general_75_iso` | goal | Prop 7.5 clause 2 iso (general ordinary scheme) |  |
-| done | `general_75_place` | goal | Prop 7.5 place/saturation step (general ordinary scheme) |  |
+| blocked | `general_75_embed` | goal | Prop 7.5 clause 1 embed (general ordinary scheme) | `general_75_place` |
+| blocked | `general_75_iso` | goal | Prop 7.5 clause 2 iso (general ordinary scheme) | `general_75_place` |
+| blocked | `general_75_place` | goal | Prop 7.5 place/saturation step (general ordinary scheme) | `general_proposition_7_3` |
 | done | `general_75_product_free` | goal | Prop 7.5 clause 3 product freeness (general ordinary scheme) |  |
 | done | `general_corollary_6_16` | goal | general Cor 6.16 |  |
 | done | `general_lemma_6_17` | goal | general Lemma 6.17 |  |
 | done | `general_lemma_6_4` | goal | general Lemma 6.4: compact placement for the template G |  |
 | done | `general_lemma_6_5` | goal | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement |  |
 | done | `general_lemma_6_5_testing` | goal | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels |  |
-| done | `general_lemma_7_11` | goal | Lem 7.11 (Path A only) |  |
-| done | `general_lemma_7_12` | goal | Lem 7.12 (Path A only) |  |
+| provisional | `general_lemma_7_11` | goal | Lem 7.11 (Path A only) | `general_theorem_7_9` |
+| provisional | `general_lemma_7_12` | goal | Lem 7.12 (Path A only) | `general_lemma_7_11` |
 | done | `general_lemma_7_2` | goal | general Lemma 7.2 |  |
-| done | `general_lemma_7_6` | goal | general Lemma 7.6 |  |
+| provisional | `general_lemma_7_6` | goal | general Lemma 7.6 | `general_proposition_7_5` |
 | done | `general_levelClosure` | goal | general level closure |  |
 | done | `general_presentationData_F` | goal | G = F presentation data (Lemma 5.4) |  |
 | done | `general_proposition_6_15` | goal | general Prop 6.15 (G natural across levels) |  |
 | done | `general_proposition_6_3` | goal | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) |  |
-| done | `general_proposition_7_3` | goal | general Prop 7.3 |  |
-| done | `general_proposition_7_5` | goal | Prop 7.5 (Path A only) |  |
-| done | `general_proposition_7_8` | goal | Prop 7.8 (Path A only) |  |
+| provisional | `general_proposition_7_3` | goal | general Prop 7.3 | `infra_73s_alt2_exists`, `infra_73s_exclusive` |
+| provisional | `general_proposition_7_5` | goal | Prop 7.5 (Path A only) | `general_75_embed`, `general_75_iso`, `general_proposition_7_3` |
+| provisional | `general_proposition_7_8` | goal | Prop 7.8 (Path A only) | `general_lemma_7_6`, `general_proposition_7_3` |
 | done | `general_tail_closed_under` | goal | general: closure tail closed under a bound g (Convention 5.3) |  |
 | done | `general_tail_pad_closed` | goal | tail levels are closed under the profile-count recursion (2761, Conv 5.3) |  |
 | done | `general_theorem_6_6` | goal | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) |  |
-| done | `general_theorem_7_13` | goal | Thm 7.13 (Path A only) |  |
-| done | `general_theorem_7_9` | goal | Thm 7.9 (Path A only) |  |
+| provisional | `general_theorem_7_13` | goal | Thm 7.13 (Path A only) | `general_lemma_7_12` |
+| provisional | `general_theorem_7_9` | goal | Thm 7.9 (Path A only) | `general_proposition_7_8` |
 | done | `infra_615_gap_transfer_arbitrary` | infra | 6.15 gap transfer for an arbitrary strip |  |
 | done | `infra_615_order_amalgam` | infra | infra 6.15: amalgam of two orders over a common suborder, of bounded size |  |
 | done | `infra_615_realize_in_substrip` | infra | 6.15 one-substrip realization (arbitrary convex substrip) |  |

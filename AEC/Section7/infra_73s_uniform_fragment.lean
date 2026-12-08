@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.general_proposition_7_3
 
 /-!
 - result: Proposition 7.3 (isolation dichotomy), arbitrary working scheme
@@ -12,9 +12,10 @@ public import AEC.Section7.GeneralPackage
   the same level and an extension q_B of q such that q_B ≠ q_{B^fr}, q_B ↾ u = tp(u/A)_{B^fr}."
 - note: the uniform-fragment consequence of Prop 7.3 used by Lemma 7.6 (2914 "By Proposition 7.3,
   choose a large-base isolating fragment W ⊆ B with |W| ≤ h(|u, c| + ℵ_0)"): a relatively isolated
-  q is not in alternative 2, so it is in alternative 1. `general_proposition_7_3` (GeneralPackage)
-  states only a weak dichotomy (untied marginal, extension along the host), which does not give
-  this; single-model source `infra_73_uniform_of_block` (AltTwoTied.lean, block restriction).
+  q is not in alternative 2, so it is in alternative 1 (aec.tex 2864 "In particular, every
+  relatively isolated type has an isolating fragment bounded by h(σ), uniformly in the level and in
+  the type"). Proof from the restated `general_proposition_7_3` and `infra_73s_exclusive`; port of
+  `infra_73_uniform_of_block` (AltTwoTied.lean). Not a repair.
 -/
 
 @[expose] public section
@@ -38,7 +39,13 @@ theorem infra_73s_uniform_fragment {K : AbstractElementaryClass.{u}} {S : System
         q.ν = μ → #q.idx < μ → IsRelativelyIsolated q e →
         ∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ A)),
           #ι ≤ h (#q.idx + ℵ₀) ∧ IsIsolatingFragment q e Z := by
-  sorry
+  obtain ⟨T1, h1, hex⟩ := infra_73s_exclusive W hW T5 hT5
+  obtain ⟨h, T2, h2, h73⟩ := general_proposition_7_3 W hW T5 hT5
+  refine ⟨h, T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro μ ⟨m1, m2⟩ hμ A q uIdx cIdx e hq hidx hIso
+  rcases h73 μ m2 hμ q e hq hidx with ⟨ha, -⟩ | ⟨hb, -⟩
+  · exact ha
+  · exact absurd hb (hex μ m1 hμ q e hq hidx (IsIsolatingFragment.of_relativelyIsolated hIso))
 
 end
 end AEC

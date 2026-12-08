@@ -579,59 +579,6 @@ theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   exact ⟨General.isolation_free hW f hf eB hq hB he (hret A) hσ hσμ hlen, β, Z, hZ,
     General.isolation_restrict hW hap f hf e eB hq hB hlen Z hZ he hm⟩
 
-/-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.3.** At recursion-closed levels there is a scheme-only bound `h` such that
-either `q` is isolated relative to `u` by a fragment of size at most `h(σ)`, or there is a
-same-level extension of `q` whose `u`-marginal is an untied free lift and whose joint fails
-tied freeness (`¬ IsTiedFree`).
-
-Here the marginal need only be an untied `IsFreeLift`, so one may take the extension
-to the tuple's own host. If this extension is tied free, the tuple already lies in the
-base and its coordinates isolate it, giving `h(σ) = σ`. This does not assert the stronger
-dichotomy with a tied-free marginal proved for single models by block restriction. -/
-theorem general_proposition_7_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
-    (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
-    ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, ∃ hT : Tail W.eligible T,
-      T ⊆ T5 ∧
-      ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K S W (Tail.mem hT hμ) A)
-        {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
-        q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
-        (∃ (ι : Type u)
-          (Z : ι → Occurrence K S
-            (W.asSystem (Tail.mem hT hμ) A)),
-          #ι ≤ h σ ∧ IsIsolatingFragment q e Z) ∨
-        (∃ (B : W.Object μ (Tail.mem hT hμ))
-          (f : SystemArrow K S
-            (W.asSystem _ A) (W.asSystem _ B))
-          (hf : W.permitted (X := A) (Y := B) f)
-          (qB : TupleOver K S W (Tail.mem hT hμ) B)
-          (eB : q.idx ≃ qB.idx),
-          SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧
-          IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
-            (Equiv.refl uIdx) ∧
-          ¬ General.IsTiedFree f q qB eB) := by
-  obtain ⟨T, hT, hsub, hlevel⟩ :=
-    retAmalgamationTail W hW _ (hT5.tail (Order.succ (Order.succ σ)))
-  refine ⟨id, T, hT, fun _ h => (hsub h).1, ?_⟩
-  rintro μ hμ A ⟨ν, _, H, i, hi, α, xs⟩ uIdx cIdx e hν hα hlen
-  dsimp at hν; subst ν
-  have hσμ := (Order.lt_succ (Order.succ σ)).trans_le (hsub hμ).2
-  have hret := (hlevel μ hμ).2 A
-  have hid := W.structural_iso H H _ (W.isStructIso_refl H)
-  let q := asTuple i hi xs
-  let r := asTuple (SystemArrow.refl _) hid xs
-  by_cases ht : General.IsTiedFree i q r (Equiv.refl α)
-  · obtain ⟨R⟩ := hret H i hi
-    obtain ⟨Z, hZ⟩ := General.base_values_of_tied_realization hi xs hid R hσ hσμ hα ht
-    exact Or.inl ⟨α, Z, hα, General.isolation_of_base_values hi xs e Z hZ hlen⟩
-  · have hm : #uIdx < μ :=
-      (mk_le_of_injective (f := fun a : uIdx => e.symm (.inl a))
-        (fun _ _ h => Sum.inl_injective (e.symm.injective h))).trans_lt hlen
-    exact Or.inr ⟨H, i, hi, r, Equiv.refl α, SameGaloisType.refl q,
-      General.isolation_free hW i hi (p := q.marginal e) (q := r.marginal e) (Equiv.refl uIdx) rfl rfl
-        (SameGaloisType.refl (q.marginal e)) hret hσ hσμ hm, ht⟩
-
 /-- **General-scheme port (`fid_67_general_package`).** **Proposition 7.5** (Path-A packaging).
 
 English Prop 7.5 on an ordinary scheme at `W = C.P.scheme` and levels in the closure tail

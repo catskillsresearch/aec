@@ -3764,3 +3764,24 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
   at `B` (`infra_713s_unique`, "witnessed uniqueness") gives the whole type. The proof has no sorry of its own; it
   waits on `infra_713s_witness` / `infra_713s_witness_unique` through `infra_713s_unique` (board edge added).
   Stale todo/infra_713s_lift.lean removed (both pieces of `infra_713s_lift` are filled).
+
+### Proposition 7.3 for every working scheme restated to the paper (Dec 8) — interpretation, NOT a repair
+
+aec.tex 2852 "Proposition 7.3. There is a bound function h, depending only on the fixed working scheme, with
+the following property. Put σ = |u, c| + ℵ_0. At sufficiently closed eligible levels, precisely one of the
+following alternatives holds for q = tp(u, c/A): 1. q is isolated relative to u by a fragment of size at most
+h(σ); 2. there are an extension A ≤ B at the same level and an extension q_B of q such that q_B ≠ q_{B^fr},
+q_B ↾ u = tp(u/A)_{B^fr}." The old `general_proposition_7_3` (GeneralPackage.lean) proved only a weak
+dichotomy (second alternative with an untied `IsFreeLift` marginal and the extension to the tuple's own
+host, `h = id` at levels depending on σ), which is weaker than the paper and does not give the uniform
+fragment. It is deleted and `general_proposition_7_3` is restated in `AEC/Section7/general_proposition_7_3.lean`:
+`Xor` of (1) an isolating fragment of size `≤ h(|q| + ℵ₀)` and (2) a same-level extension `qB` (host at the
+level of `A`, aec.tex 2802 "All objects and extensions in a displayed type are at one eligible level")
+with `SameGaloisType q (qB ↾ f)`, tied-free `u`-marginal and not tied free. `h` and the eligible subclass
+of the Convention 5.3 class `T5` do not depend on σ (2866 "These choices are uniform in σ"). Reading
+"q_{B^fr}" as the tied free lift is the Section 7 interpretation already recorded. No Lean declaration used the
+old statement (board edges only). Stubs: `infra_73s_exclusive` (2880 "Lemma 7.2 excludes the second
+alternative when q is isolated, even if an initially given isolating fragment was larger") and
+`infra_73s_alt2_exists` (the block restriction, 2868-2878; single-model `infra_73_block_restriction`,
+`infra_73_alt2_tied`). `infra_73s_uniform_fragment` (2864 "In particular, every relatively isolated type has
+an isolating fragment bounded by h(σ)") is assembled from the two.

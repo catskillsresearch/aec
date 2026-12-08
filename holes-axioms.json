@@ -399,6 +399,7 @@
   ],
   "general_proposition_7_3": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2868,6 +2869,18 @@
   ],
   "infra_73_tied_of_isolated": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_73s_alt2_exists": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_73s_exclusive": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6653,7 +6666,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T19:55:38Z",
+ "generated": "2026-12-08T19:59:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7207,6 +7220,8 @@
   "infra_72s_tied_of_isolated_mixed": "theorem",
   "infra_73_block_restriction": "theorem",
   "infra_73_tied_of_isolated": "theorem",
+  "infra_73s_alt2_exists": "theorem",
+  "infra_73s_exclusive": "theorem",
   "infra_73s_uniform_fragment": "theorem",
   "infra_74_alldom_reindex": "theorem",
   "infra_75_back": "theorem",
