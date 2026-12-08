@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:08:49Z",
+ "updated": "2026-12-08T16:10:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
- "doneCount": 1376,
+ "sorryCount": 74,
+ "doneCount": 1378,
  "counts": {
-  "open": 57,
-  "blocked": 54,
+  "open": 56,
+  "blocked": 53,
   "provisional": 127,
-  "done": 1376,
+  "done": 1378,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
-  "blocked": 46,
+  "open": 56,
+  "blocked": 45,
   "provisional": 93,
-  "done": 1220,
+  "done": 1222,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_4_assemble",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_4_replace_one",
+   "id": "infra_11_4_replace_root",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_11_4_replace_root",
+   "id": "infra_11_9_first_step",
    "from": "blocked",
-   "to": "open"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -12542,7 +12537,7 @@
    "label": "Lemma 11.4: replacing the root basis by its image under a root isomorphism",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_replace_root.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4354 \"For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X\"; used at 4480 \"replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any prescribed nonroot piece\".",
    "path": "main",
@@ -12561,7 +12556,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13700,7 +13694,7 @@
    "label": "Theorem 11.9 first assertion at the next axis",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_first_step.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Assembled (Dec 8): provisional on infra_11_4_replace_root. Split both systems, replace the target root basis by e_∅ of the source root basis, first assertion on lower layers, second on upper layers, glue by Lemma 11.5 on maps.",
    "path": "main",
@@ -13711,9 +13705,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_4_replace_root"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_4_replace_root",
@@ -13723,7 +13715,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13843,7 +13834,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_9_first_step",
     "infra_11_9_second"
    ],
    "declKind": "theorem",
