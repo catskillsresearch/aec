@@ -3222,3 +3222,15 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   `infra_11_6_realize` (constant system). Citation edges moved to the stubs: Thm 2.6 → template;
   Thm 10.5, Lemma 11.2 → presents; Cor 10.10 → rank (4414); Lemma 11.4 → arrows (4418), rich (4420);
   arrows → rich (4420).
+
+### infra_11_10_tbc_rich proved from Proposition 11.6 and G_L categoricity (Dec 8) — interpretation, NOT a repair
+- Paper: aec.tex 4496 "There is a common system U with the same property: present any system and
+  make a rich extension, transporting it over X using categoricity."; 4399 Prop 11.6(3) "A
+  presentation has an extension by an arrow gaining µ independent complementary coordinates at every
+  active label simultaneously."; 4420 "The preceding arrow assertion allows any old pieces to
+  extend".
+- Proof: tiles and buffers from Prop 11.6(4) give a tiled datum at µ, which presents an object P of
+  G_L at µ (`Prop116Presents`); `GLCategoricalAt` gives a vertex-bijective `PointedSystemMap X → P`,
+  whose vertex maps are K-isomorphisms, so X (with its own pieces) is itself a `TiledPresentation`
+  of the datum; `Prop116Rich` for X gives the rich extension. The former note (re-choosing pieces of
+  the image by Lemma 11.4) is not needed because clause (3) is stated for any chosen pieces.
