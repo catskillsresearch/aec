@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:33:02Z\
-**`sorry` tokens in `AEC/`:** 52 · 42 open · 51 blocked · 0 idk · 1476 done + 133 provisional · 1702 nodes.
+**Updated:** 2026-12-08T21:35:21Z\
+**`sorry` tokens in `AEC/`:** 51 · 41 open · 51 blocked · 0 idk · 1477 done + 133 provisional · 1702 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_73s_block_restrict` | open | provisional |
+| `infra_73s_br_fix` | open | done |
 
 ## Open now
 
@@ -50,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713s_wu_long` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object) | `AEC/Section7/infra_713s_wu_long.lean` |  |
 | `infra_713s_wu_short` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps) | `AEC/Section7/infra_713s_wu_short.lean` |  |
 | `infra_73s_br_core` | infra | Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor | `AEC/Section7/infra_73s_br_core.lean` |  |
-| `infra_73s_br_fix` | infra | Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy | `AEC/Section7/infra_73s_br_fix.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
 | `infra_78s_en_seed` | infra | Prop 7.8 (scheme): the seed X → X_0 ≤ Y_0 with a realization b of the tied free lift of p | `AEC/Section7/infra_78s_en_seed.lean` |  |
 | `infra_78s_sh_build` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A | `AEC/Section7/infra_78s_sh_build.lean` |  |
@@ -542,19 +541,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -666,9 +652,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
 | provisional | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `infra_73s_block_restrict` |
 | done | `infra_73s_alt2_of_block` | infra | Prop 7.3 (scheme): the second alternative from a block arrow |  |
-| provisional | `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor | `infra_73s_br_core`, `infra_73s_br_fix` |
+| provisional | `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor | `infra_73s_br_core` |
 | open | `infra_73s_br_core` | infra | Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor |  |
-| open | `infra_73s_br_fix` | infra | Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy |  |
+| done | `infra_73s_br_fix` | infra | Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy |  |
 | done | `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 |  |
 | done | `infra_73s_restrict_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q |  |
 | done | `infra_73s_tied_of_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list makes q tied free along it |  |
@@ -908,6 +894,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

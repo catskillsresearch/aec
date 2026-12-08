@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:33:02Z",
+ "updated": "2026-12-08T21:35:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
- "doneCount": 1476,
+ "sorryCount": 51,
+ "doneCount": 1477,
  "counts": {
-  "open": 42,
+  "open": 41,
   "blocked": 51,
   "provisional": 133,
-  "done": 1476,
+  "done": 1477,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 42,
+  "open": 41,
   "blocked": 43,
   "provisional": 92,
-  "done": 1326,
+  "done": 1327,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_73s_block_restrict",
+   "id": "infra_73s_br_fix",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -24708,8 +24708,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_73s_br_core",
-    "infra_73s_br_fix"
+    "infra_73s_br_core"
    ],
    "declKind": "theorem",
    "deps": [
@@ -24761,7 +24760,7 @@
    "label": "Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy",
    "section": 7,
    "file": "AEC/Section7/infra_73s_br_fix.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2876 'Also, an isomorphism f: A_* ≃ A may be chosen to fix those bounded lists, by bounded diagram homogeneity.'",
    "path": "main",
@@ -24770,7 +24769,7 @@
    "paper": "Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -24778,7 +24777,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -65451,7 +65449,6 @@
   "infra_12_6_above",
   "infra_713_prime_hull",
   "infra_73s_br_core",
-  "infra_73s_br_fix",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

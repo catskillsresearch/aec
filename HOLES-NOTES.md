@@ -4012,3 +4012,6 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   diagram homogeneity"); g = φ ≫ i, and the equal restrictions move along φ (`infra_79s_restrict_type`). Not a
   repair. `infra_73s_br_core` is the remaining combinatorial core (Lemma 6.4 placements over A ≅ F(Bk ×ₗ M),
   the clean block, the moved-query answer through `TermPresentationData.natural`, the testing theorem over A_*).
+- `infra_73s_br_fix` proved (Dec 8): arrows preserve bounded diagrams (Definition 5.2(3)), so the list in A_*
+  and its image in A have one diagram; `W.diagram_iso` gives a structural isomorphism A → A_* returning the
+  image to the list. aec.tex 2876 "by bounded diagram homogeneity". Not a repair.

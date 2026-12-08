@@ -33,7 +33,9 @@ theorem infra_73s_br_fix {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (hφ : W.permitted (X := A) (Y := Astar) φ),
       ∀ a, (⟨(xs a).1, φ.onVertex (xs a).1 (i.onVertex (xs a).1 (xs a).2)⟩ :
         Occurrence K S (W.asSystem hμ Astar)) = xs a := by
-  sorry
+  have hD := W.diagram_symm _ _ _ _ (W.diagram_preserved Astar A i hi xs hα hα)
+  obtain ⟨φ, hφ, hval⟩ := (W.diagram_iso A Astar _ xs hα).1 hD
+  exact ⟨φ, W.structural_iso A Astar φ hφ, fun a => (hval a).symm⟩
 
 end
 end AEC
