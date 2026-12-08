@@ -35,29 +35,15 @@ theorem infra_11_11_product_pos (K : AbstractElementaryClass.{u}) (S : SystemSha
       GX.level = μ → GY.level = μ →
       SchemeFacesAgree geo sf FX FY →
       JointlyFreshIndexed geo labs hlabs b →
-      ∃ p : Fin k → TupleOver K S W (Tail.mem hT hμ) X,
-        (∀ i, ∃ (e : (p i).idx ≃ PUnit.{u+1}) (GP : GeometricSystem K n L)
-            (FP : SchemeFace W (p i).hν (p i).host GP)
-            (geoP : GeometricArrow K GX GP),
-            GP.level = (p i).ν ∧
-            SchemeFacesAgree geoP (p i).incl FX FP ∧
-            ∃ hvt : FP.vertex ((p i).val (e.symm PUnit.unit)).1 = labs i,
-              JointlyFreshIndexed geoP (fun _ : PUnit.{u+1} => labs i) (fun _ => hlabs i)
-                (fun _ => castCarrier hvt
-                  (FP.carrier ((p i).val (e.symm PUnit.unit)).1
-                    ((p i).val (e.symm PUnit.unit)).2))) ∧
-        ∃ joint : TupleOver K S W (Tail.mem hT hμ) X,
-          ∃ e : ULift.{u} (Fin k) ≃ joint.idx,
-            IsFiniteProduct k p joint ∧
-            SameGaloisType
-              (asTuple sf hsf (fun i : ULift.{u} (Fin k) =>
-                FY.toOccurrence (⟨labs i.down, hlabs i.down, b i.down⟩ : Coordinate GY)))
-              joint e (Equiv.refl joint.idx) ∧
-            ∀ i : Fin k, ∃ e' : (p i).idx ≃ PUnit.{u+1},
-              SameGaloisType (p i)
-                (asTuple sf hsf (fun _ : PUnit.{u+1} =>
-                  FY.toOccurrence (⟨labs i, hlabs i, b i⟩ : Coordinate GY)))
-                e' (Equiv.refl _) := by
+      ∃ (joint : TupleOver K S W (Tail.mem hT hμ) X)
+        (E : (Σ i : Fin k, ((freshList sf hsf FY (fun j : ULift.{u} (Fin k) => labs j.down)
+            (fun j => hlabs j.down) (fun j => b j.down)).one (ULift.up i)).idx) ≃ joint.idx),
+        General.IsFiniteProductTied k (fun i => (freshList sf hsf FY
+            (fun j : ULift.{u} (Fin k) => labs j.down) (fun j => hlabs j.down)
+            (fun j => b j.down)).one (ULift.up i)) joint E ∧
+        SameGaloisType ((freshList sf hsf FY (fun j : ULift.{u} (Fin k) => labs j.down)
+            (fun j => hlabs j.down) (fun j => b j.down)).subConcat k ULift.up) joint E
+          (Equiv.refl joint.idx) := by
   sorry
 
 end

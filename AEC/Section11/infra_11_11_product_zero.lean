@@ -32,40 +32,20 @@ theorem infra_11_11_product_zero (K : AbstractElementaryClass.{u}) (S : SystemSh
     (_hX : GX.level = μ) (_hY : GY.level = μ)
     (_hface : SchemeFacesAgree geo sf FX FY)
     (_hfr : JointlyFreshIndexed geo labs hlabs b) :
-    ∃ p : Fin k → TupleOver K S W (Tail.mem hT hμ) X,
-      (∀ i, ∃ (e : (p i).idx ≃ PUnit.{u+1}) (GP : GeometricSystem K n L)
-          (FP : SchemeFace W (p i).hν (p i).host GP)
-          (geoP : GeometricArrow K GX GP),
-          GP.level = (p i).ν ∧
-          SchemeFacesAgree geoP (p i).incl FX FP ∧
-          ∃ hvt : FP.vertex ((p i).val (e.symm PUnit.unit)).1 = labs i,
-            JointlyFreshIndexed geoP (fun _ : PUnit.{u+1} => labs i) (fun _ => hlabs i)
-              (fun _ => castCarrier hvt
-                (FP.carrier ((p i).val (e.symm PUnit.unit)).1
-                  ((p i).val (e.symm PUnit.unit)).2))) ∧
-      ∃ joint : TupleOver K S W (Tail.mem hT hμ) X,
-        ∃ e : ULift.{u} (Fin k) ≃ joint.idx,
-          IsFiniteProduct k p joint ∧
-          SameGaloisType
-            (asTuple sf hsf (fun i : ULift.{u} (Fin k) =>
-              FY.toOccurrence (⟨labs i.down, hlabs i.down, b i.down⟩ : Coordinate GY)))
-            joint e (Equiv.refl joint.idx) ∧
-          ∀ i : Fin k, ∃ e' : (p i).idx ≃ PUnit.{u+1},
-            SameGaloisType (p i)
-              (asTuple sf hsf (fun _ : PUnit.{u+1} =>
-                FY.toOccurrence (⟨labs i, hlabs i, b i⟩ : Coordinate GY)))
-              e' (Equiv.refl _) := by
+    ∃ (joint : TupleOver K S W (Tail.mem hT hμ) X)
+      (E : (Σ i : Fin k, ((freshList sf hsf FY (fun j : ULift.{u} (Fin k) => labs j.down)
+          (fun j => hlabs j.down) (fun j => b j.down)).one (ULift.up i)).idx) ≃ joint.idx),
+      General.IsFiniteProductTied k (fun i => (freshList sf hsf FY
+          (fun j : ULift.{u} (Fin k) => labs j.down) (fun j => hlabs j.down)
+          (fun j => b j.down)).one (ULift.up i)) joint E ∧
+      SameGaloisType ((freshList sf hsf FY (fun j : ULift.{u} (Fin k) => labs j.down)
+          (fun j => hlabs j.down) (fun j => b j.down)).subConcat k ULift.up) joint E
+        (Equiv.refl joint.idx) := by
   subst hk
-  let emptyVal : ULift (Fin 0) → Occurrence K S (W.asSystem _ Y) :=
-    fun i => FY.toOccurrence (⟨labs i.down, hlabs i.down, b i.down⟩ : Coordinate GY)
-  let joint : TupleOver K S W (Tail.mem hT hμ) X := asTuple sf hsf emptyVal
-  have hempty : IsEmpty joint.idx := ⟨fun u => u.down.elim0⟩
-  refine ⟨fun i => i.elim0, fun i => i.elim0, joint, Equiv.refl _, hempty, ?_, fun i => i.elim0⟩
-  refine ⟨μ, Tail.mem hT hμ, Y, SystemArrow.refl _, SystemArrow.refl _,
-      W.structural_iso Y Y _ (W.isStructIso_refl Y),
-      W.structural_iso Y Y _ (W.isStructIso_refl Y), fun v => rfl, ?_⟩
-  intro i
-  exact i.down.elim0
+  refine ⟨(freshList sf hsf FY (fun j : ULift.{u} (Fin 0) => labs j.down)
+    (fun j => hlabs j.down) (fun j => b j.down)).subConcat 0 ULift.up, Equiv.refl _, ?_,
+    SameGaloisType.refl _⟩
+  exact ⟨fun p => p.1.elim0⟩
 
 end
 end AEC

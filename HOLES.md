@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:27:39Z\
-**`sorry` tokens in `AEC/`:** 63 · 60 open · 12 blocked · 0 idk · 1267 done + 154 provisional · 1493 nodes.
+**Updated:** 2026-12-08T12:34:36Z\
+**`sorry` tokens in `AEC/`:** 65 · 64 open · 12 blocked · 0 idk · 1267 done + 154 provisional · 1497 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -23,6 +23,7 @@ _None._
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` |  |
+| `infra_10_10_rank` | infra | Corollary 10.10 rank clause: |P(M)| = rk(P(M)) = ‖M‖ | `AEC/Section10/infra_10_10_rank.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
 | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `AEC/Section10/infra_10_5_omit_union.lean` |  |
@@ -39,6 +40,8 @@ _None._
 | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
 | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `AEC/Section11/infra_11_10_zero_ktype.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
+| `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique | `AEC/Section11/infra_11_11_fresh_one.lean` |  |
+| `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent | `AEC/Section11/infra_11_11_fresh_pi.lean` |  |
 | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `AEC/Section11/infra_11_11_product_pos.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
@@ -61,6 +64,7 @@ _None._
 | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `AEC/Section7/infra_713s_continuity.lean` |  |
 | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `AEC/Section7/infra_713s_lift.lean` |  |
 | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `AEC/Section7/infra_713s_unique.lean` |  |
+| `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing | `AEC/Section7/infra_74_alldom_reindex.lean` |  |
 | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `AEC/Section7/infra_79s_identify.lean` |  |
 | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `AEC/Section7/infra_79s_lift_isolate.lean` |  |
 | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `AEC/Section7/infra_79s_mixed_76.lean` |  |
@@ -601,6 +605,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
+| open | `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing |  |
 | done | `infra_75_back` | infra | Prop 7.5(2) back step |  |
 | done | `infra_75_back_base` | infra | 7.5 back step along the base arrow |  |
 | done | `infra_75_back_beyond` | infra | 7.5 back step off the current chains |  |
@@ -1535,7 +1540,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_105_clause2` | fid | fid_105_clause2 |  |
 | done | `fid_106_freelift` | fid | fid_106_freelift |  |
 | done | `fid_108_clause3` | fid | fid_108_clause3 |  |
-| provisional | `infra_10_10_assemble` | infra | corollary_10_10 assemble | `infra_10_10_remaining`, `theorem_10_9` |
+| provisional | `infra_10_10_assemble` | infra | corollary_10_10 assemble | `infra_10_10_rank`, `infra_10_10_remaining`, `theorem_10_9` |
 | done | `infra_10_10_chain` | infra | 10.10 Löwenheim–Skolem chain down to λ |  |
 | done | `infra_10_10_closure` | infra | corollary_10_10: closure / packaging into the stated conclusion |  |
 | done | `infra_10_10_coherence` | infra | corollary_10_10: coherence / arrows / diagrams |  |
@@ -1543,6 +1548,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_10_inPoint_down` | infra | 10.10 downward absoluteness of P |  |
 | done | `infra_10_10_key_estimate` | infra | corollary_10_10: key estimate / bound / isolation step |  |
 | done | `infra_10_10_main_construction` | infra | corollary_10_10: main construction or reduction from English |  |
+| open | `infra_10_10_rank` | infra | Corollary 10.10 rank clause: |P(M)| = rk(P(M)) = ‖M‖ |  |
 | provisional | `infra_10_10_remaining` | infra | infra_10_10_remaining: remaining hole upstream of infra_10_10_assemble | `infra_10_9_remaining` |
 | done | `infra_10_10_setup` | infra | corollary_10_10: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_1_assemble` | infra | lemma_10_1 assemble | `infra_10_1_remaining`, `theorem_9_8` |
@@ -1697,8 +1703,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
 | done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
 | done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
-| blocked | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `general_theorem_7_13_scheme` |
+| blocked | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `general_theorem_7_13_scheme`, `infra_11_11_fresh_one`, `infra_11_11_fresh_pi`, `infra_74_alldom_reindex` |
 | open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
+| open | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
+| open | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
 | done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
 | done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
 | provisional | `infra_11_11_product` | infra | Claim 11.11 finite product | `infra_11_11_product_pos` |

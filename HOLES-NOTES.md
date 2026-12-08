@@ -2360,3 +2360,38 @@ supplied by `infra_10_2_delta` (still proved) and the audit witnesses (Δ = True
 `MinimalData.diagramRestricts` derives `DiagramRestricts D`. `corollary_10_10` and
 `infra_10_10_assemble` drop `hΔ`. This unblocks the uses of Cor 10.10 in Sections 11 and 14
 (`infra_11_10_zero_ktype`, `infra_14_4_zero`), whose statements have no such hypothesis.
+
+### Corollary 10.10 rank clause added (Dec 8) — statement now matches the paper
+
+aec.tex 4146: "Moreover, for every pointed model M with ‖M‖ > λ, |P (M)| = rk(P (M)) = ‖M‖." The
+Lean had only |P(M)| = ‖M‖. New stub `infra_10_10_rank` (4164–4168 "If H is a basis of P (M), the
+closure bound gives κ = |P (M)| = |cl_M(H)| ≤ |H| + λ₀. Since κ > λ ≥ λ₀, it follows that |H| = κ"):
+every basis (finitely independent `Q` with `P(M) = PointClosureOf (pointIndep) Q`) has size ‖M‖.
+`corollary_10_10` / `infra_10_10_assemble` gain the clause (no users outside Section 10 yet; it is
+what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
+
+### Claim 11.11 restated: tied notions, bounded clause at 7.13's levels (Dec 8) — interpretation, NOT a repair
+- Paper: "Theorem 7.13. Let b = (b_i)_{i < δ} be a bounded product-independent list of finite tuples
+  over X at a sufficiently closed eligible level." (aec.tex 3270); Claim 11.11 proof (4520): "Realize a
+  finite product successively by free lifts along a chain of extensions ... A bounded jointly fresh list
+  is consequently product-independent in the sense of Theorem 7.13."
+- `infra_11_11_dominated` asserted the bounded clause on the arbitrary tail of the free-lift step. Now it
+  returns a subtail `T' ⊆ T` (Theorem 7.13's eligible subclass ∩ the fresh-singleton levels); the
+  free-lift and product clauses pass to `T'` (`FreeLiftFresh.mono`, `FiniteFreshProduct.mono`).
+  `infra_11_11_free_lift` (open) now also says its tail is an eligible subclass (Theorem 6.10's
+  "sufficiently closed" levels), so the intersection is still unbounded.
+- `FreeLiftFresh` / `FiniteFreshProduct` used the untied `IsFreeLift` / `IsFiniteProduct`, which are
+  degenerate (`AEC/Audit/FreeFromVacuous.lean`). They now use the repo's tied Theorem 6.10 / Prop 6.12
+  (`General.IsTiedFree`, `General.IsFiniteProductTied`); the finite clause is stated on the singleton
+  types of `freshList` ("Finite jointly fresh tuples have the product of their singleton types", 4506).
+  `[CategoricalUnbounded K]` added to claim_11_11 / assemble / remaining / dominated (aec.tex 489,
+  needed by Theorem 7.13).
+- Decomposition: `infra_11_11_fresh_pi` (the list is `General.ProductIndependentTied`),
+  `infra_11_11_fresh_one` (fresh singleton type unique per label, aec.tex 4504 "the unique fresh
+  singleton type given by the claim"), `infra_74_alldom_reindex` (Def 7.4 under reindexing).
+  `infra_11_11_dominated` is proved from these and `general_theorem_7_13_scheme` (1a) and (3).
+- OPEN fidelity question (not changed here): Claim 11.11 is stated for an arbitrary `WorkingScheme`
+  with arbitrary `SchemeFace` bijections, while the paper's claim sits inside Theorem 11.9's proof
+  for the Section 11 scheme (pointed systems, Claim 11.10). `infra_11_11_fresh_one` (uniqueness of
+  the fresh singleton type) may be unprovable at that generality; it is the paper's use of Claim
+  11.10 (11.10's nodes belong to the other agent).
