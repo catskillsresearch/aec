@@ -58,27 +58,28 @@ variable (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (S : SystemS
   (Gd : GLSchemeData W D n L)
 
 /-- `X → U → Y` is a subextension of `sf`/`f` in `G_L`: scheme arrows composing to `sf`, faces
-agreeing with the geometric arrows, both pointed, `U → Y` reflects pieces, and `extra` is a
-complementary partition of `X → U`. -/
+agreeing with the geometric arrows, both pointed, and `extra` is a complementary partition of `X → U`.
+Interpretation (aec.tex 4524 "Let X → Y be an arrow"): `X → Y` and `U → Y` are arrows of `G_L`
+(`PointedSystemMap`, Definition 11.1, aec.tex 4338), so `U` carries its own chosen pieces; only
+`X → U` is required to extend pieces (its complementary pieces are those of the claim). -/
 abbrev GLSubextension {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X U Y : W.Object μ hμ}
     (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
     (sg : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ U))
     (sh : SystemArrow K S (W.asSystem hμ U) (W.asSystem hμ Y))
-    (f : GeometricArrow K (Gd.G X) (Gd.G Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
-    (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+    (f : PointedSystemMap (Gd.P X) (Gd.P Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
+    (h : PointedSystemMap (Gd.P U) (Gd.P Y))
     (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier) : Prop :=
   SystemArrow.comp sg sh = sf ∧ SchemeFacesAgree g sg (Gd.F X) (Gd.F U) ∧
-    SchemeFacesAgree h sh (Gd.F U) (Gd.F Y) ∧ g.IsPointed (Gd.P X) (Gd.P U) ∧
-    h.IsPointed (Gd.P U) (Gd.P Y) ∧ h.ReflectsPieces ∧ FactorsThrough f g h ∧
-    IsPieceExtension g extra
+    SchemeFacesAgreeP h sh (Gd.F U) (Gd.F Y) ∧ g.IsPointed (Gd.P X) (Gd.P U) ∧
+    (∀ t, (h.onVertex t).comp (g.onVertex t) = f.onVertex t) ∧ IsPieceExtension g extra
 
 /-- First assertion: a finite tuple `d` of `Y` lies in a subextension with finite complementary
 pieces (aec.tex 4524). -/
 abbrev FiniteRankCost (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-    (hsf : W.permitted (X := X) (Y := Y) sf) (f : GeometricArrow K (Gd.G X) (Gd.G Y)),
-    f.IsPointed (Gd.P X) (Gd.P Y) → SchemeFacesAgree f sf (Gd.F X) (Gd.F Y) →
+    (hsf : W.permitted (X := X) (Y := Y) sf) (f : PointedSystemMap (Gd.P X) (Gd.P Y)),
+    SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) →
     ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier),
       #ι < ℵ₀ →
       ∃ (U : W.Object μ (Tail.mem hT hμ))
@@ -86,9 +87,9 @@ abbrev FiniteRankCost (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
         (hsg : W.permitted (X := X) (Y := U) sg)
         (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
         (hsh : W.permitted (X := U) (Y := Y) sh)
-        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : PointedSystemMap (Gd.P U) (Gd.P Y))
         (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier),
-        GLSubextension K S W Gd sf sg sh f g h extra ∧ CoordinatesInImage h d ∧
+        GLSubextension K S W Gd sf sg sh f g h extra ∧ (∀ i, ∃ x, h.onVertex (d i).1 x = (d i).2) ∧
           ∀ s hs, #(↥(extra s hs)) < ℵ₀
 
 /-- The hull step of the first assertion: an all-dominated object over `X + d`, embedded into `Y`
@@ -97,8 +98,8 @@ Proposition 7.5. Call its image U"). -/
 abbrev FiniteHullEmbeds (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-    (hsf : W.permitted (X := X) (Y := Y) sf) (f : GeometricArrow K (Gd.G X) (Gd.G Y)),
-    f.IsPointed (Gd.P X) (Gd.P Y) → SchemeFacesAgree f sf (Gd.F X) (Gd.F Y) →
+    (hsf : W.permitted (X := X) (Y := Y) sf) (f : PointedSystemMap (Gd.P X) (Gd.P Y)),
+    SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) →
     ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier),
       #ι < ℵ₀ →
       ∃ (U : W.Object μ (Tail.mem hT hμ))
@@ -106,7 +107,53 @@ abbrev FiniteHullEmbeds (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :
         (hsg : W.permitted (X := X) (Y := U) sg)
         (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
         (hsh : W.permitted (X := U) (Y := Y) sh)
-        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : PointedSystemMap (Gd.P U) (Gd.P Y))
+        (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier),
+        GLSubextension K S W Gd sf sg sh f g h extra ∧
+        ∃ dU : ∀ i, ((Gd.G U).vertex (d i).1).carrier,
+          (∀ i, h.onVertex (d i).1 (dU i) = (d i).2) ∧
+          AllDominated sg hsg ι (fun i => (Gd.F U).occOf (d i).1 (dU i))
+
+/-- Scheme half of the hull step: an all-dominated object `Z` over `X + d` (Theorem 7.9 for `G_L`)
+embedded into `Y` over `X` sending its copy of `d` to `d` (Proposition 7.5) (aec.tex 4528 "take an
+all-dominated object over X + d and embed it into Y by Proposition 7.5"). -/
+abbrev FiniteHullScheme (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
+  ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
+    (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+    (hsf : W.permitted (X := X) (Y := Y) sf)
+    {ι : Type u} (d : ι → Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier),
+      #ι < ℵ₀ →
+      ∃ (Z : W.Object μ (Tail.mem hT hμ))
+        (sz : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Z))
+        (hsz : W.permitted (X := X) (Y := Z) sz)
+        (sk : SystemArrow K S (W.asSystem _ Z) (W.asSystem _ Y))
+        (_ : W.permitted (X := Z) (Y := Y) sk)
+        (b : ι → Occurrence K S (W.asSystem _ Z)),
+        SystemArrow.comp sz sk = sf ∧ AllDominated sz hsz ι b ∧
+          ∀ i, sk.mapOcc (b i) = (Gd.F Y).occOf (d i).1 (d i).2
+
+/-- Geometric half of the hull step: "Call its image U" (aec.tex 4528). The embedded hull, with a
+chosen partition extending the pieces of `X`, is a subextension `X → U → Y` of `G_L` containing `d`
+and all-dominated over `X + d`. Interpretation: `U` is the object of `G_L` (aec.tex 4332, every
+pointed uniform system is an object) on the system of `Z` with pieces extending those of `X`. -/
+abbrev FiniteHullImage (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
+  ∀ μ (hμ : μ ∈ T) (X Z Y : W.Object μ (Tail.mem hT hμ))
+    (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+    (hsf : W.permitted (X := X) (Y := Y) sf)
+    (sz : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Z))
+    (hsz : W.permitted (X := X) (Y := Z) sz)
+    (sk : SystemArrow K S (W.asSystem _ Z) (W.asSystem _ Y))
+    (hsk : W.permitted (X := Z) (Y := Y) sk) (f : PointedSystemMap (Gd.P X) (Gd.P Y)),
+    SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) → SystemArrow.comp sz sk = sf →
+    ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier)
+      (b : ι → Occurrence K S (W.asSystem _ Z)),
+      AllDominated sz hsz ι b → (∀ i, sk.mapOcc (b i) = (Gd.F Y).occOf (d i).1 (d i).2) →
+      ∃ (U : W.Object μ (Tail.mem hT hμ))
+        (sg : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
+        (hsg : W.permitted (X := X) (Y := U) sg)
+        (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
+        (hsh : W.permitted (X := U) (Y := Y) sh)
+        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : PointedSystemMap (Gd.P U) (Gd.P Y))
         (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier),
         GLSubextension K S W Gd sf sg sh f g h extra ∧
         ∃ dU : ∀ i, ((Gd.G U).vertex (d i).1).carrier,
@@ -124,10 +171,10 @@ abbrev FiniteComplementBound (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : P
     (hsg : W.permitted (X := X) (Y := U) sg)
     (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
     (hsh : W.permitted (X := U) (Y := Y) sh)
-    (f : GeometricArrow K (Gd.G X) (Gd.G Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
-    (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+    (f : PointedSystemMap (Gd.P X) (Gd.P Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
+    (h : PointedSystemMap (Gd.P U) (Gd.P Y))
     (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier),
-    f.IsPointed (Gd.P X) (Gd.P Y) → SchemeFacesAgree f sf (Gd.F X) (Gd.F Y) →
+    SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) →
     GLSubextension K S W Gd sf sg sh f g h extra →
     ∀ {ι : Type u} [Finite ι] (dU : ι → Occurrence K S (W.asSystem _ U)),
       AllDominated sg hsg ι dU →
@@ -142,12 +189,12 @@ abbrev FreshSequenceSetting {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     (sg : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
     (hsg : W.permitted (X := X) (Y := U) sg)
     (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
-    (f : GeometricArrow K (Gd.G X) (Gd.G Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
-    (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+    (f : PointedSystemMap (Gd.P X) (Gd.P Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
+    (h : PointedSystemMap (Gd.P U) (Gd.P Y))
     (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier)
     {ι : Type u} (dU : ι → Occurrence K S (W.asSystem _ U))
     (s : Finset (Fin n)) (hs : s ∈ L) (a : ℕ → ((Gd.G U).vertex s).carrier) : Prop :=
-  f.IsPointed (Gd.P X) (Gd.P Y) ∧ SchemeFacesAgree f sf (Gd.F X) (Gd.F Y) ∧
+  SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) ∧
     GLSubextension K S W Gd sf sg sh f g h extra ∧ Finite ι ∧
     AllDominated sg hsg ι dU ∧ (∀ i, a i ∈ extra s hs) ∧
     JointlyFreshIndexed g (fun _ : ℕ => s) (fun _ => hs) a
@@ -168,8 +215,8 @@ abbrev FreshSequenceProduct (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Pr
     (sg : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
     (hsg : W.permitted (X := X) (Y := U) sg)
     (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
-    (f : GeometricArrow K (Gd.G X) (Gd.G Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
-    (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+    (f : PointedSystemMap (Gd.P X) (Gd.P Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
+    (h : PointedSystemMap (Gd.P U) (Gd.P Y))
     (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier)
     {ι : Type u} (dU : ι → Occurrence K S (W.asSystem _ U))
     (s : Finset (Fin n)) (hs : s ∈ L) (a : ℕ → ((Gd.G U).vertex s).carrier),
@@ -186,8 +233,8 @@ abbrev FreshSequenceFree (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop 
     (sg : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
     (hsg : W.permitted (X := X) (Y := U) sg)
     (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
-    (f : GeometricArrow K (Gd.G X) (Gd.G Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
-    (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+    (f : PointedSystemMap (Gd.P X) (Gd.P Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
+    (h : PointedSystemMap (Gd.P U) (Gd.P Y))
     (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier)
     {ι : Type u} (dU : ι → Occurrence K S (W.asSystem _ U))
     (s : Finset (Fin n)) (hs : s ∈ L) (a : ℕ → ((Gd.G U).vertex s).carrier),
@@ -200,8 +247,8 @@ abbrev FreshSequenceFree (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop 
 abbrev BoundedRankCost (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-    (hsf : W.permitted (X := X) (Y := Y) sf) (f : GeometricArrow K (Gd.G X) (Gd.G Y)),
-    f.IsPointed (Gd.P X) (Gd.P Y) → SchemeFacesAgree f sf (Gd.F X) (Gd.F Y) →
+    (hsf : W.permitted (X := X) (Y := Y) sf) (f : PointedSystemMap (Gd.P X) (Gd.P Y)),
+    SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) →
     ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier),
       #ι < μ →
       ∃ (U : W.Object μ (Tail.mem hT hμ))
@@ -209,19 +256,22 @@ abbrev BoundedRankCost (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
         (hsg : W.permitted (X := X) (Y := U) sg)
         (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
         (hsh : W.permitted (X := U) (Y := Y) sh)
-        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : PointedSystemMap (Gd.P U) (Gd.P Y))
         (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier),
-        GLSubextension K S W Gd sf sg sh f g h extra ∧ CoordinatesInImage h d ∧
+        GLSubextension K S W Gd sf sg sh f g h extra ∧ (∀ i, ∃ x, h.onVertex (d i).1 x = (d i).2) ∧
           complementTotal extra ≤ max (#ι) ℵ₀
 
 /-- Third assertion: with specified complementary pieces `C` of `Y` over `X`, the subextension can
-be taken with its pieces inside `C` (aec.tex 4526, 4538–4542). -/
+be taken with its pieces inside `C` (aec.tex 4526, 4538–4542). Interpretation: the specified pieces
+are a witnessing partition `Q` of `Y` into which `X → Y` maps the pieces of `X` ("specified pieces of
+Y extend those of X"); the specified complementary pieces are `Q \ f '' (pieces of X)`. -/
 abbrev ChosenRankCost (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-    (hsf : W.permitted (X := X) (Y := Y) sf) (f : GeometricArrow K (Gd.G X) (Gd.G Y)),
-    f.IsPointed (Gd.P X) (Gd.P Y) → SchemeFacesAgree f sf (Gd.F X) (Gd.F Y) →
-    ∀ (C : ∀ s, s ∈ L → Set ((Gd.G Y).vertex s).carrier), IsPieceExtension f C →
+    (hsf : W.permitted (X := X) (Y := Y) sf) (f : PointedSystemMap (Gd.P X) (Gd.P Y)),
+    SchemeFacesAgreeP f sf (Gd.F X) (Gd.F Y) →
+    ∀ (Q : ∀ s, s ∈ L → Set ((Gd.G Y).vertex s).carrier), (Gd.G Y).IsWitnessingPartition Q →
+    (∀ s hs, f.onVertex s '' (Gd.G X).piece s hs ⊆ Q s hs) →
     ∀ {ι : Type u} (d : ι → Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier),
       #ι < μ →
       ∃ (U : W.Object μ (Tail.mem hT hμ))
@@ -229,10 +279,10 @@ abbrev ChosenRankCost (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
         (hsg : W.permitted (X := X) (Y := U) sg)
         (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
         (hsh : W.permitted (X := U) (Y := Y) sh)
-        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+        (g : GeometricArrow K (Gd.G X) (Gd.G U)) (h : PointedSystemMap (Gd.P U) (Gd.P Y))
         (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier),
-        GLSubextension K S W Gd sf sg sh f g h extra ∧ CoordinatesInImage h d ∧
-          complementTotal extra ≤ max (#ι) ℵ₀ ∧ ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs
+        GLSubextension K S W Gd sf sg sh f g h extra ∧ (∀ i, ∃ x, h.onVertex (d i).1 x = (d i).2) ∧
+          complementTotal extra ≤ max (#ι) ℵ₀ ∧ ∀ s hs, h.onVertex s '' extra s hs ⊆ Q s hs \ f.onVertex s '' (Gd.G X).piece s hs
 
 variable {K S W Gd}
 
@@ -244,6 +294,16 @@ theorem FiniteRankCost.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
 theorem BoundedRankCost.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
     {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
     (h : BoundedRankCost K S W Gd T hT) : BoundedRankCost K S W Gd T' hT' :=
+  fun μ hμ => h μ (hsub hμ)
+
+theorem FiniteHullScheme.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
+    {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
+    (h : FiniteHullScheme K S W Gd T hT) : FiniteHullScheme K S W Gd T' hT' :=
+  fun μ hμ => h μ (hsub hμ)
+
+theorem FiniteHullImage.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
+    {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
+    (h : FiniteHullImage K S W Gd T hT) : FiniteHullImage K S W Gd T' hT' :=
   fun μ hμ => h μ (hsub hμ)
 
 theorem FiniteHullEmbeds.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}

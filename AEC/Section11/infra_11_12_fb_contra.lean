@@ -33,8 +33,8 @@ theorem infra_11_12_fb_contra (K : AbstractElementaryClass.{u}) (S : SystemShape
     (sg : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
     (hsg : W.permitted (X := X) (Y := U) sg)
     (sh : SystemArrow K S (W.asSystem _ U) (W.asSystem _ Y))
-    (f : GeometricArrow K (Gd.G X) (Gd.G Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
-    (h : GeometricArrow K (Gd.G U) (Gd.G Y))
+    (f : PointedSystemMap (Gd.P X) (Gd.P Y)) (g : GeometricArrow K (Gd.G X) (Gd.G U))
+    (h : PointedSystemMap (Gd.P U) (Gd.P Y))
     (extra : ∀ s, s ∈ L → Set ((Gd.G U).vertex s).carrier)
     {ι : Type u} (dU : ι → Occurrence K S (W.asSystem _ U))
     (s : Finset (Fin n)) (hs : s ∈ L) (a : ℕ → ((Gd.G U).vertex s).carrier)
@@ -43,8 +43,8 @@ theorem infra_11_12_fb_contra (K : AbstractElementaryClass.{u}) (S : SystemShape
       (selfTuple W U (seqOcc K S W Gd hs a k)) (Equiv.refl _) := by
   classical
   intro hk
-  obtain ⟨hf, hfa, hsub, -, -, ha, hfr⟩ := hset
-  obtain ⟨-, hagg, -, hgP, -, -, -, hpiece⟩ := hsub
+  obtain ⟨hfa, hsub, -, -, ha, hfr⟩ := hset
+  obtain ⟨-, hagg, -, hgP, -, hpiece⟩ := hsub
   -- the identity arrow of `U`'s face
   let idG : GeometricArrow K (Gd.G U) (Gd.G U) :=
     { onVertex := fun t => Language.Embedding.refl K.τ ((Gd.G U).vertex t).carrier

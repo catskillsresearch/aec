@@ -33,12 +33,12 @@ theorem infra_11_12_finite (K : AbstractElementaryClass.{u}) (S : SystemShape.{u
   obtain ⟨T3, hE3, hT3, hbd⟩ := infra_11_12_finite_bound K S W hpack Gd hD hls0 T2
     (EligibleSubclass.trans hE2 hTe) hT2 (hfresh.mono hE2.1)
   refine ⟨T3, EligibleSubclass.trans hE3 hE2, hT3, ?_⟩
-  intro μ hμ X Y sf hsf f hf hfa ι d hd
+  intro μ hμ X Y sf hsf f hfa ι d hd
   obtain ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, dU, hdU, hdom⟩ :=
-    hhull μ (hE3.1 hμ) X Y sf hsf f hf hfa d hd
+    hhull μ (hE3.1 hμ) X Y sf hsf f hfa d hd
   haveI : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hd
   exact ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, fun i => ⟨dU i, hdU i⟩,
-    hbd μ hμ X U Y sf hsf sg hsg sh hsh f g h extra hf hfa hsub
+    hbd μ hμ X U Y sf hsf sg hsg sh hsh f g h extra hfa hsub
       (fun i => (Gd.F U).occOf (d i).1 (dU i)) hdom⟩
 
 end

@@ -43,12 +43,12 @@ theorem infra_11_12_finite_bound (K : AbstractElementaryClass.{u}) (S : SystemSh
   obtain ⟨T3, hE3, hT3, hfree⟩ :=
     infra_11_12_fb_dominated K S W hpack Gd hD hls0 T2 hE2' hT2 hprod
   refine ⟨T3, EligibleSubclass.trans hE3 hE2, hT3, ?_⟩
-  intro μ hμ X U Y sf hsf sg hsg sh hsh f g h extra hf hfa hsub ι _ dU hdom s hs
+  intro μ hμ X U Y sf hsf sg hsg sh hsh f g h extra hfa hsub ι _ dU hdom s hs
   by_contra hinf
   have hκ : ℵ₀ ≤ #(↥(extra s hs)) := not_lt.mp hinf
-  obtain ⟨a, ha, hfr⟩ := infra_11_12_finite_chain g extra hsub.2.2.2.2.2.2.2 s hs hκ
+  obtain ⟨a, ha, hfr⟩ := infra_11_12_finite_chain g extra hsub.2.2.2.2.2 s hs hκ
   have hset : FreshSequenceSetting K S W Gd sf sg hsg sh f g h extra dU s hs a :=
-    ⟨hf, hfa, hsub, inferInstance, hdom, ha, hfr⟩
+    ⟨hfa, hsub, inferInstance, hdom, ha, hfr⟩
   obtain ⟨k, hk⟩ := hfree μ hμ X U Y sf sg hsg sh f g h extra dU s hs a hset
   exact infra_11_12_fb_contra K S W Gd T hT hfresh μ (hE2.1 (hE3.1 hμ)) X U Y sf sg hsg sh f g h
     extra dU s hs a hset k hk

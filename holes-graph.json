@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T15:44:29Z",
+ "updated": "2026-12-08T15:48:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
+ "sorryCount": 63,
  "doneCount": 1371,
  "counts": {
-  "open": 53,
-  "blocked": 39,
+  "open": 54,
+  "blocked": 40,
   "provisional": 126,
   "done": 1371,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 53,
-  "blocked": 33,
+  "open": 54,
+  "blocked": 34,
   "provisional": 93,
   "done": 1214,
   "idk": 0
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_12_fh_scheme",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -1207,7 +1213,7 @@
    "file": "AEC/Section11/Results.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_12 := infra_11_12_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows, G_L categorical at mu, subextension X -> U -> Y must be pointed and REFLECT pieces (IsPointedSubextension: h '' U.piece s = Y.piece s ∩ range h). Old degenerate proof (U := Y re-pieced, no complements) retired. Blocked on proposition_11_7 / Theorem 7.9 hulls. Restated Dec 8 for G_L (interpretation, not a repair): GLSchemeData, eligible subclass of refined levels (4482), FiniteRankCost/BoundedRankCost/ChosenRankCost, GLSubextension (Claim1112.lean).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: claim_11_12 := infra_11_12_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.10), open with sorry. Honest form: pointed systems/arrows, G_L categorical at mu, subextension X -> U -> Y must be pointed and REFLECT pieces (IsPointedSubextension: h '' U.piece s = Y.piece s ∩ range h). Old degenerate proof (U := Y re-pieced, no complements) retired. Blocked on proposition_11_7 / Theorem 7.9 hulls. Restated Dec 8 for G_L (interpretation, not a repair): GLSchemeData, eligible subclass of refined levels (4482), FiniteRankCost/BoundedRankCost/ChosenRankCost, GLSubextension (Claim1112.lean). REPAIR Dec 8 (second restatement): X → Y and U → Y are G_L arrows (PointedSystemMap, Def 11.1, aec.tex 4338/4524 'Let X → Y be an arrow'); U → Y no longer reflects pieces; clause 3 takes specified pieces Q of Y extending those of X.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -11249,6 +11255,66 @@
    "column": 10
   },
   {
+   "id": "infra_11_12_fh_image",
+   "label": "11.12 the image U is a G_L subextension",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fh_image.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4528 'Call its image U': re-piece Z to extend the pieces of X (object of G_L by 4332), giving X → U → Y with d in U and U all-dominated over X + d (FiniteHullImage).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.12 the image U is a G_L subextension",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 10
+  },
+  {
+   "id": "infra_11_12_fh_scheme",
+   "label": "11.12 all-dominated hull over X + d embedded into Y (scheme)",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_12_fh_scheme.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_embed. aec.tex 4528 'take an all-dominated object over X + d and embed it into Y by Proposition 7.5': Z all-dominated over X + b, sk : Z → Y over X with sk(b) = d (FiniteHullScheme).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.12 all-dominated hull over X + d embedded into Y (scheme)",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "general_proposition_7_5_scheme_embed"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_proposition_7_5_scheme_embed"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 10
+  },
+  {
    "id": "infra_11_12_finite",
    "label": "Claim 11.12 finite cost",
    "section": 11,
@@ -11388,7 +11454,7 @@
    "file": "AEC/Section11/infra_11_12_finite_hull.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Restated Dec 8 for G_L: all-dominated object over X + d embedded into Y by Prop 7.5 (4528), image a GLSubextension (FiniteHullEmbeds).",
+   "detail": "Glue Dec 8: fh_scheme (hull + Prop 7.5 embedding) then fh_image (the image U as a G_L subextension).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11398,11 +11464,13 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "general_proposition_7_5_scheme_embed"
+    "infra_11_12_fh_image",
+    "infra_11_12_fh_scheme"
    ],
    "declKind": "theorem",
    "deps": [
-    "general_proposition_7_5_scheme_embed"
+    "infra_11_12_fh_image",
+    "infra_11_12_fh_scheme"
    ],
    "idk": false,
    "axioms": [
@@ -60533,11 +60601,6 @@
    "kind": "hard"
   },
   {
-   "from": "general_proposition_7_5_scheme_embed",
-   "to": "infra_11_12_finite_hull",
-   "kind": "hard"
-  },
-  {
    "from": "general_theorem_7_13_scheme",
    "to": "infra_11_12_fb_product",
    "kind": "hard"
@@ -60570,6 +60633,21 @@
   {
    "from": "infra_11_10_tree_leaves",
    "to": "infra_11_10_tree",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fh_scheme",
+   "to": "infra_11_12_finite_hull",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_12_fh_image",
+   "to": "infra_11_12_finite_hull",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_5_scheme_embed",
+   "to": "infra_11_12_fh_scheme",
    "kind": "hard"
   },
   {

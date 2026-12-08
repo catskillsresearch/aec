@@ -3084,3 +3084,9 @@ Carries out the plan of the fidelity check above (618b9e7).
   diagrams: for each branch b and level η, `D(c_η, f_b) = D(b^{b η}, f)` (4494 "their diagrams with f have the two
   specified different values"). Interpretation, not a repair. Further split (tree build 4494-4496; common U 4498;
   leaf isomorphism 4500) still to do.
+
+
+### claim_11_12 second restatement (Dec 8) — REPAIR OF ENGLISH PROOF formalization (statement fidelity)
+aec.tex 4524: "Let X → Y be an arrow. A finite tuple d of Y is contained in a subextension X → U → Y whose complementary pieces have finite sizes." The arrows of G_L are those of Definition 11.1 (aec.tex 4338), which do not name partitions (`PointedSystemMap`). The previous statement made `X → Y` and `U → Y` piece-preserving `GeometricArrow`s with `U → Y` reflecting pieces; then the proof's "Call its image U" (4528) would need Y's pieces restricted to the hull to span it, which the paper does not claim (it only claims that, with specified pieces, the subextension *can be chosen* inside them, 4526/4538–4542, proved from the first two assertions). Interpretation now: `f`, `h` are `PointedSystemMap`s agreeing with the scheme arrows (`SchemeFacesAgreeP`); `g : X → U` is a pointed `GeometricArrow` and `extra` its complementary pieces; `U → Y` factors `f`. Clause 3: "specified pieces of Y extend those of X" = a witnessing partition `Q` of `Y` with `f '' pieces(X) ⊆ Q`; conclusion `h '' extra ⊆ Q \ f '' pieces(X)`.
+### infra_11_12_finite_hull decomposition (Dec 8)
+Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d and embed it into Y by Proposition 7.5") and `infra_11_12_fh_image` (4528 "Call its image U"; interpretation: U is the G_L object (4332 realize) on Z's system with pieces extending those of X).
