@@ -35,7 +35,18 @@ theorem infra_11_13_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape
     (hhull : BoundedFreshHull K S W Gd T hT) :
     ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
       ComplementsAllDominated K S W Gd T' hT' := by
-  sorry
+  obtain ⟨T1, hE1, hhe⟩ := infra_11_13_dom_hull_embed K S W hpack Gd T hTe hT hhull
+  obtain ⟨θ, honto⟩ := infra_11_13_dom_onto K S W Gd hD hls0
+  have hE : EligibleSubclass T (eligibleTail T1 θ) := hE1.tail θ
+  have hE' : EligibleSubclass W.eligible (eligibleTail T1 θ) := EligibleSubclass.trans hE hTe
+  refine ⟨eligibleTail T1 θ, hE, ⟨hE'.1, hE'.2.1⟩, ?_⟩
+  intro μ hμ X U sf hsf f hfp hfa ι label active b hcard henum
+  have hμe : μ ∈ W.eligible := hE'.1 hμ
+  obtain ⟨Z, incl, hincl, c, emb, hAll, hemb, hcomp, hmap⟩ :=
+    hhe μ hμ.1 hμe X U sf hsf f hfp hfa label active b hcard henum
+  have hsurj := honto μ hμe hμ.2 X U Z sf hsf f hfp hfa label active b henum incl c emb hemb
+    hcomp hmap
+  exact infra_11_13_dom_transport incl hincl sf hsf emb hemb hcomp hsurj hcard c _ hmap hAll
 
 end
 end AEC

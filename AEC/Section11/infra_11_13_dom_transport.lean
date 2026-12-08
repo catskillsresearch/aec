@@ -31,7 +31,7 @@ theorem infra_11_13_dom_transport {K : AbstractElementaryClass.{u}} {S : SystemS
     (hsf : W.permitted (X := X) (Y := U) sf)
     (emb : SystemArrow K S (W.asSystem hμ Z) (W.asSystem hμ U))
     (hemb : W.permitted (X := Z) (Y := U) emb) (hcomp : SystemArrow.comp incl emb = sf)
-    (hsurj : ∀ v, Function.Surjective (emb.onVertex v)) {ι : Type u}
+    (hsurj : ∀ v, Function.Surjective (emb.onVertex v)) {ι : Type u} (hι : #ι < μ)
     (c : ι → Occurrence K S (W.asSystem hμ Z)) (b : ι → Occurrence K S (W.asSystem hμ U))
     (hcb : ∀ i, emb.mapOcc (c i) = b i) (hdom : AllDominated incl hincl ι c) :
     AllDominated sf hsf ι b := by
