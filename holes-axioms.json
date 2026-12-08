@@ -992,13 +992,11 @@
   ],
   "infra_11_10_sep_bridge": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_10_separating": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

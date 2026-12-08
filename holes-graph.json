@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:38:16Z",
+ "updated": "2026-12-08T15:38:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 1368,
+ "sorryCount": 64,
+ "doneCount": 1369,
  "counts": {
-  "open": 55,
+  "open": 54,
   "blocked": 39,
   "provisional": 126,
-  "done": 1368,
+  "done": 1369,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 54,
   "blocked": 33,
   "provisional": 93,
-  "done": 1211,
+  "done": 1212,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_first_step",
+   "id": "infra_11_10_sep_bridge",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -9930,7 +9930,7 @@
    "label": "Claim 11.10: a level-μ amalgam is a G_L type",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_sep_bridge.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "A same-level amalgam in G_L (scheme arrows, permitted = Definition 11.1 arrows) identifying the fresh tuples is a common pointed geometric type at μ (aec.tex 4488, 4338, 4426).",
    "path": "main",
@@ -9947,7 +9947,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -9970,7 +9969,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_sep_bridge",
     "infra_79s_id_testing"
    ],
    "declKind": "theorem",
@@ -9981,7 +9979,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13039,7 +13036,7 @@
    "file": "AEC/Section11/infra_11_9_first_step.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_4_replace_root. aec.tex 4551 'apply the first assertion for L to its lower layers and then the second assertion for L to its upper layers ... by Lemma 11.5 ... Lemma 11.4 permits that replacement'. Pre-decomposed (Dec 8): takes the standing hD, hls0 (4316); route = split both systems (infra_11_5_split), replace the target root basis (infra_11_4_replace_root, 4480), first assertion on lower layers, second on upper layers, glue (infra_11_5_maps).",
+   "detail": "aec.tex 4551 'apply the first assertion for L to its lower layers and then the second assertion for L to its upper layers ... by Lemma 11.5 ... Lemma 11.4 permits that replacement'. Pre-decomposed (Dec 8): takes the standing hD, hls0 (4316); route = split both systems (infra_11_5_split), replace the target root basis (infra_11_4_replace_root, 4480), first assertion on lower layers, second on upper layers, glue (infra_11_5_maps).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,

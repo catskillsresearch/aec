@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:38:16Z\
-**`sorry` tokens in `AEC/`:** 65 · 55 open · 39 blocked · 0 idk · 1368 done + 126 provisional · 1588 nodes.
+**Updated:** 2026-12-08T15:38:39Z\
+**`sorry` tokens in `AEC/`:** 64 · 54 open · 39 blocked · 0 idk · 1369 done + 126 provisional · 1588 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_9_first_step` | open | blocked |
+| `infra_11_10_sep_bridge` | open | done |
 
 ## Open now
 
@@ -29,7 +29,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
-| `infra_11_10_sep_bridge` | infra | Claim 11.10: a level-μ amalgam is a G_L type | `AEC/Section11/infra_11_10_sep_bridge.lean` |  |
 | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
@@ -1752,8 +1751,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
 | done | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
 | provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_separating`, `infra_11_10_tree`, `infra_11_10_zero` |
-| open | `infra_11_10_sep_bridge` | infra | Claim 11.10: a level-μ amalgam is a G_L type |  |
-| blocked | `infra_11_10_separating` | infra | Claim 11.10 bounded testing | `infra_11_10_sep_bridge`, `infra_79s_id_testing` |
+| done | `infra_11_10_sep_bridge` | infra | Claim 11.10: a level-μ amalgam is a G_L type |  |
+| blocked | `infra_11_10_separating` | infra | Claim 11.10 bounded testing | `infra_79s_id_testing` |
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
 | open | `infra_11_10_tree` | infra | Claim 11.10 extension tree |  |
