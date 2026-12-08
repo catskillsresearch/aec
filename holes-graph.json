@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-08T13:30:41Z",
+ "updated": "2026-12-08T13:32:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 68,
+ "sorryCount": 70,
  "doneCount": 1305,
  "counts": {
-  "open": 67,
-  "blocked": 20,
+  "open": 68,
+  "blocked": 21,
   "provisional": 136,
   "done": 1305,
   "idk": 0
  },
  "goalCounts": {
-  "open": 2,
-  "blocked": 4,
+  "open": 1,
+  "blocked": 5,
   "provisional": 36,
   "done": 153,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 65,
+  "open": 67,
   "blocked": 16,
   "provisional": 100,
   "done": 1152,
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_2_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "lemma_14_2",
-   "from": "provisional",
-   "to": "done"
+   "id": "general_proposition_7_8_scheme",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -3822,7 +3817,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -3885,9 +3880,9 @@
    "label": "Prop 7.8 (arbitrary working scheme)",
    "section": 7,
    "file": "AEC/Section7/general_proposition_7_8_scheme.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex Prop 7.8 'Let λ be a sufficiently closed eligible level ... For every infinite θ < λ there is a same-level extension X ≤ U containing a realization of p such that tp(b, c/X) is isolated relative to b for every c ∈ U with |c| ≤ θ. More generally ... a bounded mark b satisfying Definition 7.7, with |b| ≤ θ.' For every working scheme (2802). Port of proposition_7_8 (single-model).",
+   "detail": "TRANSITIVE-BLOCKED on infra_78s_pair, infra_78s_rename_iso, infra_79s_mixed_76. aec.tex Prop 7.8 'Let λ be a sufficiently closed eligible level ... For every infinite θ < λ there is a same-level extension X ≤ U containing a realization of p such that tp(b, c/X) is isolated relative to b for every c ∈ U with |c| ≤ θ. More generally ... a bounded mark b satisfying Definition 7.7, with |b| ≤ θ.' For every working scheme (2802). Port of proposition_7_8 (single-model).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -3896,9 +3891,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_78s_pair",
+    "infra_78s_rename_iso",
+    "infra_79s_mixed_76"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_78s_pair",
+    "infra_78s_rename_iso",
+    "infra_79s_mixed_76"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -3906,7 +3909,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4
   },
   {
    "id": "general_tail_closed_under",
@@ -4144,7 +4147,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4235,7 +4238,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4286,7 +4289,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4928,7 +4931,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -5431,7 +5434,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6910,7 +6913,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6991,7 +6994,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7225,7 +7228,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7524,7 +7527,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 7,
+   "column": 8,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -7781,7 +7784,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 7,
    "paperGoal": false,
    "paper": "10.7 a known product of copies of p^B",
    "sectionTitle": "Section 10",
@@ -7931,7 +7934,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 7,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8015,7 +8018,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 6,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8174,7 +8177,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 6,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -8712,7 +8715,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8883,7 +8886,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9889,7 +9892,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_11_11_free_lift",
@@ -9961,7 +9964,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_11_11_fresh_pi",
@@ -10278,7 +10281,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 7
   },
   {
    "id": "infra_11_12_assemble",
@@ -14665,7 +14668,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 9
   },
   {
    "id": "infra_14_4_zero_system",
@@ -20437,7 +20440,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 6
   },
   {
    "id": "infra_713s_cont_whole",
@@ -20465,7 +20468,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 6
   },
   {
    "id": "infra_713s_continuity",
@@ -20499,7 +20502,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20539,7 +20542,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20579,7 +20582,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -25121,6 +25124,62 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_78s_pair",
+   "label": "Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_pair.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2948-3001: the continuous pairs X_i ≤ Y_i at level κ with invariant (5), the stationary stage where all lists are isolated, the shrink to level-λ A ≤ U with tp(b,c/X_i) = tp(b,c/A)^fr, and A ≃ X carrying tp(b/A) to p.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_78s_rename_iso",
+   "label": "Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_rename_iso.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3001 'Renaming U along this isomorphism gives the asserted extension of the original X.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
    "id": "infra_79_assemble",
    "label": "Thm 7.9 assembly from its parts",
    "section": 7,
@@ -25724,7 +25783,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -25764,7 +25823,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_79s_identify",
@@ -25792,7 +25851,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -25842,7 +25901,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_79s_lift_base",
@@ -25870,7 +25929,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_79s_lift_continuity",
@@ -25898,7 +25957,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_79s_lift_free",
@@ -25962,7 +26021,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26264,7 +26323,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26304,7 +26363,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_79s_tied_type",
@@ -26332,7 +26391,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_79s_transport",
@@ -26367,7 +26426,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_7_10_list_chain",
@@ -26793,7 +26852,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -27005,7 +27064,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -27294,7 +27353,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -27426,7 +27485,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -27595,7 +27654,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -28023,7 +28082,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -28465,7 +28524,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -32464,7 +32523,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -39303,7 +39362,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_83_values_realize_down",
@@ -39812,7 +39871,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -41583,7 +41642,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -42437,7 +42496,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_9_1_above",
@@ -42477,7 +42536,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_9_1_assemble",
@@ -42783,7 +42842,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_9_2_assemble",
@@ -43345,7 +43404,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -43436,7 +43495,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_9_6_assemble",
@@ -43742,7 +43801,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_9_7_assemble",
@@ -44047,7 +44106,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 8
   },
   {
    "id": "infra_9_8_assemble",
@@ -58230,6 +58289,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_78s_pair",
+   "to": "general_proposition_7_8_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_rename_iso",
+   "to": "general_proposition_7_8_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_mixed_76",
+   "to": "general_proposition_7_8_scheme",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -58391,5 +58465,5 @@
   "infra_713_prime_hull",
   "infra_79s_lift_free"
  ],
- "columnCount": 8
+ "columnCount": 9
 }

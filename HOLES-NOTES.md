@@ -2640,3 +2640,6 @@ Lemma 14.2's statement and proof (aec.tex 5278–5330) cite only Lemma 11.4 ("By
 relative bases assemble"; "using the criterion of Lemma 11.4") and Corollary 10.10 through (16);
 the Lean proof uses neither Lemma 12.6 nor anything downstream of it
 (`#print axioms lemma_14_2`: propext, Classical.choice, Quot.sound).
+- `general_proposition_7_8_scheme` (aec.tex 2948-3001) pre-decomposed: `infra_78s_pair` (matrix at
+  level κ, stationary isolation stage, shrink to A ≤ U, A ≃ X), then Lemma 7.6 mixed
+  (`infra_79s_mixed_76`, 3001 "so Lemma 7.6 gives isolation over A") and `infra_78s_rename_iso`.
