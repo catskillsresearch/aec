@@ -365,6 +365,7 @@ theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
       ∀ μ ∈ T, GLCategoricalAt D n L μ → n = 0 → FreshUniqueness K D (n := n) (L := L) μ) ∧
     ∀ (S : SystemShape.{u}) (W : WorkingScheme K S), IsWorkingPackage W →
+      (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) →
       ∀ Gb : GLSchemeBase W D n L, n ≠ 0 →
       ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧
         ∀ μ ∈ T, ClassifyExtend D n L μ → FreshUniqueness K D (n := n) (L := L) μ := by
@@ -394,13 +395,17 @@ results are then available for G_L"; 4488 "Bounded testing gives a bounded tuple
 in `G_L`); 4502 "The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at
 these arities" (orbits are `G_L`-diagrams over the reserved coordinates). The hypothesis is the
 first assertion of Theorem 11.9 for the shape (4553 "a fixed shape L whose first assertion has
-now been established"), which the tree uses (4500). Zero axes keep the levels of Proposition 10.7. -/
+now been established"), which the tree uses (4500). Zero axes keep the levels of Proposition 10.7 The supply of levels of `G_L` is
+Convention 5.3 (aec.tex 2130 "The input eligible class S must contain a fixed definable unbounded
+subclass T closed under suprema of strictly increasing countable sequences"; 2802 "We retain the
+eligible-subclass hypothesis of Convention 5.3"): without it no eligible subclass exists. -/
 theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     (∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
       ∀ μ ∈ T, GLCategoricalAt D n L μ → n = 0 → FreshUniqueness K D (n := n) (L := L) μ) ∧
     ∀ (S : SystemShape.{u}) (W : WorkingScheme K S), IsWorkingPackage W →
+      (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) →
       ∀ Gb : GLSchemeBase W D n L, n ≠ 0 →
       ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧
         ∀ μ ∈ T, ClassifyExtend D n L μ → FreshUniqueness K D (n := n) (L := L) μ :=

@@ -3019,3 +3019,16 @@ Carries out the plan of the fidelity check above (618b9e7).
   `infra_10_1_move` (general-scheme move of a bounded query from `B` into `A`: saturation then homogeneity),
   `infra_10_1_move_query` (one move over the concatenated sequence is a sequence-move); `_moved_realization` is the
   evaluation of the tied lift on the one-point query `c`.
+
+### Claim 11.10 positive axes: Convention 5.3 supply hypothesis added (Dec 8, interpretation, not a repair)
+- The positive-axis part of `claim_11_10` / `infra_11_10_assemble` / `infra_11_10_remaining` asserts an eligible
+  subclass of `W.eligible` for `G_L`. That is impossible for an arbitrary unbounded `W.eligible` (e.g. only
+  successor cardinals), so the restatement of 5270a04 was unprovable as it stood. Added the paper's standing
+  hypothesis `∃ T5, EligibleSubclass W.eligible T5`: aec.tex 2130 "The input eligible class S must contain a
+  fixed definable unbounded subclass T closed under suprema of strictly increasing countable sequences ...
+  arbitrary unboundedness of S does not imply it"; 2555/2802 "We retain the eligible-subclass hypothesis of
+  Convention 5.3". Section 8 and Proposition 10.7 take the same hypothesis (`hElig`, `hT5`).
+- `infra_11_10_separating` is now assembled (no own sorry): same-level Theorem 6.6 (`infra_79s_testing_level`, in
+  `infra_79s_id_testing.lean`, not edited) gives an amalgam at `μ` identifying the fresh tuples when all bounded
+  queries agree; the new stub `infra_11_10_sep_bridge` reads that amalgam as a common pointed geometric type in
+  `G_L` (`permitted_iff`: permitted arrows are Definition 11.1 arrows; `uniform`).

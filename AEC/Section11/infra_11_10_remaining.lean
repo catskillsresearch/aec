@@ -44,13 +44,14 @@ theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
       ∀ μ ∈ T, GLCategoricalAt D n L μ → n = 0 → FreshUniqueness K D (n := n) (L := L) μ) ∧
     ∀ (S : SystemShape.{u}) (W : WorkingScheme K S), IsWorkingPackage W →
+      (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) →
       ∀ Gb : GLSchemeBase W D n L, n ≠ 0 →
       ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧
         ∀ μ ∈ T, ClassifyExtend D n L μ → FreshUniqueness K D (n := n) (L := L) μ := by
-  refine ⟨infra_11_10_zero K D hD hD0 hls0 hL, fun S W hpack Gb hn => ?_⟩
+  refine ⟨infra_11_10_zero K D hD hD0 hls0 hL, fun S W hpack hT5 Gb hn => ?_⟩
   classical
   obtain ⟨Pd⟩ := hpack.presentations.exists_data
-  obtain ⟨T1, hT1, hsep⟩ := infra_11_10_separating K W hpack D hD hL Gb
+  obtain ⟨T1, hT1, hsep⟩ := infra_11_10_separating K W hpack D hD hL hT5 Gb
   have hT2 := hT1.tail (max (Order.succ ℵ₀) (Order.succ #(Σ v, Pd.fs.Lab v)))
   refine ⟨_, (infra_11_10_strong_part hT2).trans hT2, ?_⟩
   rintro μ ⟨⟨hμT1, hμlo⟩, hSL⟩ hext

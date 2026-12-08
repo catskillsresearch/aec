@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T15:31:28Z",
+ "updated": "2026-12-08T15:35:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 62,
  "doneCount": 1368,
  "counts": {
   "open": 55,
-  "blocked": 34,
+  "blocked": 35,
   "provisional": 126,
   "done": 1368,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 55,
-  "blocked": 28,
+  "blocked": 29,
   "provisional": 93,
   "done": 1211,
   "idk": 0
@@ -44,23 +44,23 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_strong_part",
+   "id": "infra_11_10_separating",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 4,
+   "T3": 3,
    "T4": 22,
    "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
-   "T3": 4,
+   "T3": 5,
    "T4": 16,
    "T5": 2
   },
@@ -9926,13 +9926,41 @@
    "idk": false
   },
   {
+   "id": "infra_11_10_sep_bridge",
+   "label": "Claim 11.10: a level-μ amalgam is a G_L type",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_sep_bridge.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A same-level amalgam in G_L (scheme arrows, permitted = Definition 11.1 arrows) identifying the fresh tuples is a common pointed geometric type at μ (aec.tex 4488, 4338, 4426).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: a level-μ amalgam is a G_L type",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 7
+  },
+  {
    "id": "infra_11_10_separating",
    "label": "Claim 11.10 bounded testing",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_separating.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Bounded testing (Thm 6.6) in G_L (restated Dec 8): different G_L types of finite tuples over X are separated by a bounded query's D-diagrams (aec.tex 4488).",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_10_sep_bridge, infra_79s_id_testing. Bounded testing (Thm 6.6) in G_L (restated Dec 8): on an eligible subclass (Convention 5.3 supply), different G_L types of finite tuples over X are separated by a bounded query's D-diagrams (aec.tex 4488). Same-level Theorem 6.6 (infra_79s_testing_level) + infra_11_10_sep_bridge.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9941,9 +9969,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_10_sep_bridge",
+    "infra_79s_id_testing"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_10_sep_bridge",
+    "infra_79s_id_testing"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -60323,6 +60357,16 @@
   {
    "from": "infra_79s_galois_trans",
    "to": "infra_79s_id_testing",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_sep_bridge",
+   "to": "infra_11_10_separating",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_id_testing",
+   "to": "infra_11_10_separating",
    "kind": "hard"
   },
   {
