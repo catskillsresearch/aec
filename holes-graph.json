@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:30:00Z",
+ "updated": "2026-12-08T20:32:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
- "doneCount": 1457,
+ "sorryCount": 51,
+ "doneCount": 1459,
  "counts": {
-  "open": 42,
-  "blocked": 51,
+  "open": 41,
+  "blocked": 50,
   "provisional": 129,
-  "done": 1457,
+  "done": 1459,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 42,
-  "blocked": 43,
+  "open": 41,
+  "blocked": 42,
   "provisional": 88,
-  "done": 1307,
+  "done": 1309,
   "idk": 0
  },
  "legend": {
@@ -45,8 +45,13 @@
  "statusChanges": [
   {
    "id": "infra_79s_m76_approx",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_79s_seq_shrink",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -30190,9 +30195,9 @@
    "label": "Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W",
    "section": 7,
    "file": "AEC/Section7/infra_79s_m76_approx.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_seq_shrink. aec.tex 2916-2922 approximation list (w_i)_{i<τ} inside A, Z = ⋃ ran(w_i); 'The candidates agree on w_i, because w_i lies in Z, so their free lifts agree on w.'",
+   "detail": "aec.tex 2916-2922 approximation list (w_i)_{i<τ} inside A, Z = ⋃ ran(w_i); 'The candidates agree on w_i, because w_i lies in Z, so their free lifts agree on w.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30201,9 +30206,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_79s_seq_shrink"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_6_10_scheme",
@@ -30215,7 +30218,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30389,7 +30391,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_79s_m76_approx",
     "infra_79s_m76_fragment"
    ],
    "declKind": "theorem",
@@ -30588,7 +30589,7 @@
    "label": "Lemma 7.6 mixed (scheme): an approximation sequence cut to length (τ+ℵ₀)⁺",
    "section": 7,
    "file": "AEC/Section7/infra_79s_seq_shrink.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2916 'Choose a sufficiently long bounded approximation list (w_i)_{i<τ} for this type inside A, where τ < ν.'",
    "path": "main",
@@ -30605,7 +30606,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

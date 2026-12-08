@@ -3743,7 +3743,6 @@
   ],
   "infra_79s_m76_approx": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3806,7 +3805,6 @@
   ],
   "infra_79s_seq_shrink": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6702,7 +6700,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:30:00Z",
+ "generated": "2026-12-08T20:32:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
