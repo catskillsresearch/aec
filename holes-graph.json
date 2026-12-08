@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:02:01Z",
+ "updated": "2026-12-08T16:02:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
- "doneCount": 1373,
+ "sorryCount": 74,
+ "doneCount": 1375,
  "counts": {
-  "open": 57,
-  "blocked": 54,
+  "open": 56,
+  "blocked": 53,
   "provisional": 127,
-  "done": 1373,
+  "done": 1375,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
-  "blocked": 46,
+  "open": 56,
+  "blocked": 45,
   "provisional": 93,
-  "done": 1217,
+  "done": 1219,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_5_restrict",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_5_restrict_systems",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -12672,7 +12683,7 @@
    "label": "Lemma 11.5: restriction to a subset of axes",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_restrict.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4364 \"Restriction to any subset of axes preserves systems and arrows\"; 4371.",
    "path": "main",
@@ -12683,9 +12694,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_5_restrict_systems"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_5_restrict_admissible",
@@ -12694,7 +12703,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12732,7 +12740,7 @@
    "label": "Lemma 11.5: restriction of systems and arrows",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_restrict_systems.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4371 'On restricting to axes B ⊆ A, retain the pieces whose labels are contained in B. They are a basis of P(X_B) and satisfy the required span identities. For a retained vertex all its proper subsets are still retained; its relative independence test is therefore exactly the old test.'",
    "path": "main",
@@ -12751,7 +12759,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47503,7 +47510,6 @@
     "infra_11_5_coherence",
     "infra_11_5_comp",
     "infra_11_5_glue",
-    "infra_11_5_restrict",
     "infra_11_5_union",
     "lemma_11_4"
    ],

@@ -1345,7 +1345,6 @@
   ],
   "infra_11_5_restrict": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1356,7 +1355,6 @@
   ],
   "infra_11_5_restrict_systems": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6364,7 +6362,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:01:57Z",
+ "generated": "2026-12-08T16:02:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
