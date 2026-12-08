@@ -3525,3 +3525,15 @@ changes. Lemma 8.2 itself is unchanged.
 - `infra_610s_ta_answer` proved: Stub refinement before filling (not an interpretation of the paper): on a move Z0 of Z, two rows answering Z0 as p have the same diagram with Z in B (Equation (3) at both rows). This form avoids restricting a mixed-level move along a non-injective reindexing. Not a repair.
 - `infra_610s_ta_chart` proved: The padded well-order RetWell μ of the natural presentation; Definition 5.2(3) homogeneity on the empty list gives the structural isomorphism B ≅ G(RetWell μ). Not an interpretation, not a repair.
 - `infra_610s_ta_place` proved: Prescription on each bounded chart list: the image of a good row on a move of the list into A; coherence by a common good row and one-level reindexing (diagEq_comp_map); General.general_64_wellOrdered at χ = τ; qB = the placed tuple in G(J') over B via chart ∘ enlargement arrow; every row good for the move is non-exceptional. Not an interpretation, not a repair.
+
+### `infra_713s_cf_project` proved (Dec 8) — port, not a repair
+- aec.tex 3075: "The finite projections of a free lift are the free lifts of the finite projections, by
+  Proposition 6.12."; 3077 "Its actual free evaluations at the proper stages".
+- Port of `infra_713_tiedFree_reindex` to an arbitrary working scheme at one level: a tied free lift `r` of
+  the selection (`infra_610s_exist`, Theorem 6.10); a differing bounded test would separate `r` from the
+  selection of `qB` (`infra_72_differing_test`, Theorem 6.6); a long approximation sequence of the whole
+  type (`infra_69s_exists_seq`, Lemma 6.9) with a saturation move (`infra_610s_ta_move`) restricts along the
+  selection (`infra_713s_seqProject`, `ApproximationSequence.subtuple_uniform`), and both lifts answer the
+  test as `p` does; so `r` and the selection have one Galois type and the answers transfer
+  (`infra_79s_diagramEq_of_sameGalois`). Levels: testing tail ∩ Lemma 6.9 levels ∩ Theorem 6.10 levels.
+  Provisional on the board until `infra_610s_tied_at` (Theorem 6.10 existence) is done.

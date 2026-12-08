@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:14:02Z",
+ "updated": "2026-12-08T18:16:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1420,
+ "sorryCount": 62,
+ "doneCount": 1421,
  "counts": {
-  "open": 52,
+  "open": 51,
   "blocked": 51,
   "provisional": 122,
-  "done": 1420,
+  "done": 1421,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
+  "open": 51,
   "blocked": 45,
   "provisional": 89,
-  "done": 1261,
+  "done": 1262,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_713s_cf_project",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -22866,7 +22872,7 @@
    "label": "Thm 7.13 continuity: finite projections of a tied free lift",
    "section": 7,
    "file": "AEC/Section7/infra_713s_cf_project.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12.' Port of infra_713_tiedFree_reindex.",
    "path": "main",
@@ -22874,16 +22880,20 @@
    "paperGoal": false,
    "paper": "Thm 7.13 continuity: finite projections of a tied free lift",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_610s_exist",
+    "infra_610s_ta_move",
+    "infra_69s_exists_seq",
+    "infra_79s_tied_congr"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -22906,8 +22916,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_613s_local",
-    "infra_713s_cf_project"
+    "infra_613s_local"
    ],
    "declKind": "theorem",
    "deps": [
@@ -62699,6 +62708,26 @@
   {
    "from": "infra_610s_ta_move",
    "to": "infra_613s_trans",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_exist",
+   "to": "infra_713s_cf_project",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_713s_cf_project",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_ta_move",
+   "to": "infra_713s_cf_project",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_congr",
+   "to": "infra_713s_cf_project",
    "kind": "hard"
   },
   {

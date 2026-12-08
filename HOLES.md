@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:14:02Z\
-**`sorry` tokens in `AEC/`:** 63 · 52 open · 51 blocked · 0 idk · 1420 done + 122 provisional · 1645 nodes.
+**Updated:** 2026-12-08T18:16:45Z\
+**`sorry` tokens in `AEC/`:** 62 · 51 open · 51 blocked · 0 idk · 1421 done + 122 provisional · 1645 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_713s_cf_project` | open | done |
 
 ## Open now
 
@@ -46,7 +48,6 @@ _None._
 | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage | `AEC/Section6/infra_613s_local.lean` |  |
 | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `AEC/Section6/infra_67s_realize_larger.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
-| `infra_713s_cf_project` | infra | Thm 7.13 continuity: finite projections of a tied free lift | `AEC/Section7/infra_713s_cf_project.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
 | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections | `AEC/Section7/infra_713s_lift_det.lean` |  |
 | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products | `AEC/Section7/infra_713s_lift_proj.lean` |  |
@@ -608,8 +609,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713_tied_move_mixed` | infra | Mixed tied move (query copy over an approximation sequence, mu -> mu') |  |
 | done | `infra_713_unique_long` | infra | Thm 7.13 (1a) for |delta| > mu (bounded total) |  |
 | done | `infra_713_unique_short` | infra | Thm 7.13 (1a) for |delta| <= mu |  |
-| open | `infra_713s_cf_project` | infra | Thm 7.13 continuity: finite projections of a tied free lift |  |
-| blocked | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `infra_613s_local`, `infra_713s_cf_project` |
+| done | `infra_713s_cf_project` | infra | Thm 7.13 continuity: finite projections of a tied free lift |  |
+| blocked | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `infra_613s_local` |
 | open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
 | blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_finite`, `infra_713s_cont_whole` |
 | blocked | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `infra_713s_lift_det`, `infra_713s_lift_proj` |
