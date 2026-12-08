@@ -3335,6 +3335,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_78s_anchors": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_engine": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_78s_pair": [
    "propext",
    "sorryAx",
@@ -3343,6 +3355,24 @@
   ],
   "infra_78s_rename_iso": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_return": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_shrink": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_stage": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6474,7 +6504,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T17:28:06Z",
+ "generated": "2026-12-08T17:30:34Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7119,8 +7149,13 @@
   "infra_78_tied_local_bounded": "theorem",
   "infra_78_tuple_amalgam_large_cat": "theorem",
   "infra_78_tuple_amalgam_large_categorical": "theorem",
+  "infra_78s_anchors": "theorem",
+  "infra_78s_engine": "theorem",
   "infra_78s_pair": "theorem",
   "infra_78s_rename_iso": "theorem",
+  "infra_78s_return": "theorem",
+  "infra_78s_shrink": "theorem",
+  "infra_78s_stage": "theorem",
   "infra_79_assemble": "theorem",
   "infra_79_descent": "theorem",
   "infra_79_descent_bounded": "theorem",

@@ -3397,3 +3397,27 @@ changes. Lemma 8.2 itself is unchanged.
   edges, and the union is permitted by Definition 5.2(4) (`SatisfiesExhaustion`). Fixing X and
   b ↦ b' follow from the Galois identifications (equality is part of the full type).
 - `infra_75s_embed_same` (Prop 7.5(1) at one level) is now sorry-free.
+
+### `infra_78s_pair` pre-decomposed and assembled (Dec 8) — interpretation, NOT a repair
+- Paper: Prop 7.8 proof, aec.tex 2938-3001 (quoted in each stub header).
+- New definitions (`AEC/Section7/infra_78s_matrix.lean`, no proof obligations): `General.Matrix78`
+  (continuous pairs `X_i ≤ Y_i`, `i < ρ⁺`, at level κ; arrows `X → X_i`; the fixed mark `b`;
+  bookkeeping sets `R_i ⊆ X_i`, `S_i ⊆ Y_i`, increasing, continuous, `≤ ρ`, `R_i ⊆ S_i`,
+  `I_p ⊆ R_i`, `b ⊆ S_i`; invariant (5)), `Req1` / `Req2` (the two closure requirements, 2963-2965,
+  verbatim), `Dich` (successor dichotomy, 2973: "if some list d of length at most λ from S_i makes
+  tp(b, d/X_i) nonisolated relative to b, apply Proposition 7.3 ... The new base is the extension
+  just chosen"), `Isolated` (2985 "a stage i at which all the required lists are isolated").
+- Stubs: `infra_78s_anchors` (2938 I_p), `infra_78s_engine` (levels ρ = ρ^λ, ρ⁺ < κ, seed,
+  recursion), `infra_78s_stage` (stationary set / Fodor / local character), `infra_78s_shrink`
+  (A ≤ U, freeness, Lemma 7.6 isolation), `infra_78s_return` (A ≃ X). `infra_78s_pair` is proved
+  from them.
+- Interpretation 1: (5) "tp(b/X_i) = tp(b/X_0)^fr_{X_i}" is carried over the original X along
+  `X → X_0 → X_i` (as the single-model `infra_78_stage_transport` does), together with
+  `mark_type` ("a realization b of the free lift of p", 2944).
+- Interpretation 2: in `infra_78s_pair` the class T' from which κ is drawn is now an eligible
+  subclass of T5 (was: merely unbounded; an arbitrary unbounded class need not meet the closure
+  levels Lemma 6.9 / Prop 7.3 need at κ). Quote, 2802: "every larger auxiliary sufficiently closed
+  level below is chosen in its unbounded refined subclass". The only caller,
+  `general_proposition_7_8_scheme`, already had that eligible subclass (`infra_79s_mixed_76`).
+- Lists in `Req2`, `Dich`, `Isolated` have length ≤ λ (= μ), as in the paper (not ≤ θ as in the
+  single-model `infra_78_candS θ`).

@@ -51,7 +51,7 @@ theorem general_proposition_7_8_scheme {K : AbstractElementaryClass.{u}} {S : Sy
   refine ⟨T1 ∩ T6, h1.inter h6, ?_⟩
   rintro μ ⟨m1, m6⟩ hμ X p θ hθ hθμ hp
   obtain ⟨κ, hκ, k6, hμκ, A, U, Xi, Yi, φ, hφ, incl, hincl, fa, hfa, fu, j, hj, b, -, hgal, hall⟩ :=
-    H1 T6 h6.2.1 μ m1 hμ X p θ hθ hθμ hp
+    H1 T6 h6 μ m1 hμ X p θ hθ hθμ hp
   refine ⟨U, SystemArrow.comp φ incl, W.comp φ incl (W.structural_iso X A φ hφ) hincl, b, hgal, ?_⟩
   intro J c hJ
   obtain ⟨hg, ht, hiso⟩ := hall c hJ

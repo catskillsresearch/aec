@@ -1,12 +1,25 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_78s_anchors
+public import AEC.Section7.infra_78s_engine
+public import AEC.Section7.infra_78s_stage
+public import AEC.Section7.infra_78s_shrink
+public import AEC.Section7.infra_78s_return
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: the matrix at a much larger level κ and the shrink to a level-λ pair A ≤ U, with an isomorphism X ≃ A carrying p to tp(b/A)
 - excerpt: aec.tex 2948-3001 "Extend X by a presentation arrow to a level-κ object X_0, and choose Y_0 ≥ X_0 containing a realization b of the free lift of p. ... Fix a stage i at which all the required lists are isolated. ... tp(b, c/X_i) = tp(b, c/A)^fr_{X_i}. ... The large type is isolated by the choice of i. ... Bounded diagram homogeneity gives an isomorphism A ≃ X carrying these anchors to themselves. Transport of approximation evaluations carries tp(b/A) to p."
-- note: piece of `general_proposition_7_8_scheme`.
+- note: piece of `general_proposition_7_8_scheme`. Pre-decomposed (Dec 8) into `infra_78s_anchors`
+  (I_p), `infra_78s_engine` (levels, seed and the matrix of `General.Matrix78`), `infra_78s_stage`
+  (the stationary/Fodor stage choice), `infra_78s_shrink` (A ≤ U) and `infra_78s_return`
+  (A ≃ X); assembled below.
+- interpretation (not a repair): the outer class `T'` from which κ is drawn is an eligible
+  subclass of `T5` (it was only assumed unbounded). Section 7 preamble (aec.tex 2802): "every
+  larger auxiliary sufficiently closed level below is chosen in its unbounded refined subclass";
+  κ must be sufficiently closed for Lemma 6.9 and Proposition 7.3 at level κ ("Lemma 6.9 supplies
+  copies of each top list in the current base", "apply Proposition 7.3"), and the only caller
+  (`general_proposition_7_8_scheme`) passes the eligible subclass of `infra_79s_mixed_76`.
 -/
 
 @[expose] public section
@@ -28,7 +41,7 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
-      ∀ T' : Set Cardinal.{u}, (∀ α, ∃ κ, α ≤ κ ∧ κ ∈ T') →
+      ∀ T' : Set Cardinal.{u}, EligibleSubclass T5 T' →
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
         (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) →
@@ -55,7 +68,34 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
               (asTuple j hj (fu.mapOcc ∘ seqJoint b c)) (Equiv.refl _) ∧
             IsRelativelyIsolated (uIdx := p.idx) (cIdx := J)
               (asTuple j hj (fu.mapOcc ∘ seqJoint b c)) (Equiv.refl _) := by
-  sorry
+  obtain ⟨Ta, ha, Ha⟩ := infra_78s_anchors W hW T5 hT5 Cl
+  obtain ⟨Te, he, He⟩ := infra_78s_engine W hW T5 hT5 Cl
+  obtain ⟨Ts, hs, Hs⟩ := infra_78s_stage W hW T5 hT5 Cl
+  obtain ⟨Tk, hk, Hk⟩ := infra_78s_shrink W hW T5 hT5 Cl
+  obtain ⟨Tr, hr, Hr⟩ := infra_78s_return W hW T5 hT5 Cl
+  refine ⟨Ta ∩ Te ∩ Tk ∩ Tr, ((ha.inter he).inter hk).inter hr, ?_⟩
+  rintro T' hT' μ ⟨⟨⟨ma, me⟩, mk⟩, mr⟩ hμ X p θ hθ hθμ hp
+  have hpθ : #p.idx ≤ θ := by
+    rcases hp with hfin | ⟨hle, -⟩
+    · exact (Cardinal.lt_aleph0_of_finite p.idx).le.trans hθ
+    · exact hle
+  -- "Fix a bounded approximation list I_p in X which determines p at a sufficient testing arity."
+  obtain ⟨seq, hτ, hlen⟩ := Ha μ ma hμ X p θ hθ hθμ hpθ
+  -- levels, seed and the matrix
+  obtain ⟨ρ, κ, hκ, ⟨kT', ks⟩, hμρ, hpow, hρκ, M, hM⟩ :=
+    He (T' ∩ Ts) (hT'.inter hs) μ me hμ X p θ hθ hθμ hp seq
+  -- "Fix a stage i at which all the required lists are isolated."
+  obtain ⟨i, hi, hiso⟩ := Hs μ κ ρ hμ hκ ks (W.eligible_infinite μ hμ) hμρ hpow hρκ X p
+    (hpθ.trans_lt hθμ) seq M (fun i h => (hM i h).2.2)
+  -- "We next shrink"
+  obtain ⟨A, U, incl, hincl, fa, hfa, fu, b, hsq, hanch, hb, hall⟩ :=
+    Hk μ mk κ ρ hμ hκ hμρ hpow hρκ X p θ hθ hθμ hpθ seq M i hi (hM i hi).1 (hM i hi).2.1 hiso
+  have hμκ : μ ≤ κ := hμρ.le.trans ((Order.le_succ ρ).trans hρκ.le)
+  -- "Bounded diagram homogeneity gives an isomorphism A ≃ X ... carries tp(b/A) to p."
+  obtain ⟨φ, hφ, hgal⟩ := Hr μ mr κ ρ hμ hκ hμκ X p θ hθ hθμ hpθ seq hτ hlen M i A U incl hincl
+    fa hfa fu b hsq hanch hb
+  exact ⟨κ, hκ, kT', hμκ, A, U, M.Xs i, M.Ys i, φ, hφ, incl, hincl, fa, hfa, fu, M.j i,
+    M.j_arrow i, b, hsq, hgal, hall⟩
 
 end
 end AEC

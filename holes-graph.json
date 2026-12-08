@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T17:28:06Z",
+ "updated": "2026-12-08T17:30:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
+ "sorryCount": 67,
  "doneCount": 1402,
  "counts": {
-  "open": 49,
-  "blocked": 54,
+  "open": 53,
+  "blocked": 55,
   "provisional": 125,
   "done": 1402,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 49,
-  "blocked": 47,
+  "open": 53,
+  "blocked": 48,
   "provisional": 92,
   "done": 1244,
   "idk": 0
@@ -44,24 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "general_proposition_7_5_scheme_embed",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_fh_scheme",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_75s_embed_same",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_75s_es_lists",
+   "id": "infra_78s_pair",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -27760,13 +27745,69 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_78s_anchors",
+   "label": "Prop 7.8 (scheme): the anchor list I_p at a sufficient testing arity",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_anchors.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2938 'Fix a bounded approximation list I_p in X which determines p at a sufficient testing arity.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): the anchor list I_p at a sufficient testing arity",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
+  },
+  {
+   "id": "infra_78s_engine",
+   "label": "Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_engine.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2938-2981 'Choose a much larger eligible level κ and a cardinal ρ such that λ < ρ = ρ^λ, ρ^+ < κ ... We construct continuous pairs X_i ≤ Y_i (i ≤ ρ^+) at level κ ... apply Proposition 7.3 ... At limits use the working scheme's unions; Definition 7.7 preserves the marginal invariant.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
+  },
+  {
    "id": "infra_78s_pair",
    "label": "Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U",
    "section": 7,
    "file": "AEC/Section7/infra_78s_pair.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2948-3001: the continuous pairs X_i ≤ Y_i at level κ with invariant (5), the stationary stage where all lists are isolated, the shrink to level-λ A ≤ U with tp(b,c/X_i) = tp(b,c/A)^fr, and A ≃ X carrying tp(b/A) to p.",
+   "detail": "TRANSITIVE-BLOCKED on infra_78s_anchors, infra_78s_engine, infra_78s_return, infra_78s_shrink, infra_78s_stage. aec.tex 2948-3001: the continuous pairs X_i ≤ Y_i at level κ with invariant (5), the stationary stage where all lists are isolated, the shrink to level-λ A ≤ U with tp(b,c/X_i) = tp(b,c/A)^fr, and A ≃ X carrying tp(b/A) to p.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -27775,9 +27816,21 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_78s_anchors",
+    "infra_78s_engine",
+    "infra_78s_return",
+    "infra_78s_shrink",
+    "infra_78s_stage"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_78s_anchors",
+    "infra_78s_engine",
+    "infra_78s_return",
+    "infra_78s_shrink",
+    "infra_78s_stage"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -27815,6 +27868,90 @@
     "Quot.sound"
    ],
    "column": 3
+  },
+  {
+   "id": "infra_78s_return",
+   "label": "Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_return.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2999-3001 'Bounded diagram homogeneity gives an isomorphism A ≃ X carrying these anchors to themselves. Transport of approximation evaluations carries tp(b/A) to p.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
+  },
+  {
+   "id": "infra_78s_shrink",
+   "label": "Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_shrink.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2985-2999 'We next shrink ... tp(b, c/X_i) = tp(b, c/A)^fr_{X_i} ... so Lemma 7.6 gives isolation over A.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
+  },
+  {
+   "id": "infra_78s_stage",
+   "label": "Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character)",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_stage.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2977-2985 'This process must reach an indicated stage at which every list in the second closure requirement is isolated jointly with b ... Fix a stage i at which all the required lists are isolated.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 5
   },
   {
    "id": "infra_79_assemble",
@@ -62203,6 +62340,31 @@
   {
    "from": "infra_75s_es_step",
    "to": "infra_75s_es_lists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_anchors",
+   "to": "infra_78s_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_engine",
+   "to": "infra_78s_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_stage",
+   "to": "infra_78s_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_shrink",
+   "to": "infra_78s_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_return",
+   "to": "infra_78s_pair",
    "kind": "hard"
   },
   {
