@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T14:03:11Z",
+ "updated": "2026-12-08T14:03:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 78,
+ "sorryCount": 77,
  "doneCount": 1314,
  "counts": {
   "open": 66,
@@ -9745,7 +9745,7 @@
    "paperGoal": false,
    "paper": "Claim 11.10 zero axes: vertex size is the level",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
