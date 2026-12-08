@@ -3708,3 +3708,19 @@ changes. Lemma 8.2 itself is unchanged.
   agree with generic entries of the subproduct `j'` (`infra_612s_finite_generic` twice, `infra_612s_comb`);
   Theorem 6.6 closes. With this `general_proposition_6_12_scheme` (Proposition 6.12 for any working scheme,
   all seven clauses of 2733, same strength as the single-model `proposition_6_12`) is sorry-free.
+
+### Lemma 7.2 mixed-level form for every working scheme pre-decomposed and assembled (Dec 8) — interpretation, NOT a repair
+
+`infra_72s_tied_of_isolated_mixed` (aec.tex 2830 "The second assertion also holds when A is at a smaller
+eligible level than B, provided (u, c) and the required uniform bounds are below the level of A"). The
+statement is unchanged. Proof route, from 2850: "In the mixed-level case, perform these comparisons at the
+uniform test bound below the source level. Mixed realization supplies the required sections, and the same
+argument applies to those diagrams." Interpretation: "the required sections" are read as a level-ν section
+`B₀` of `B` containing `f(A)` and the query, and a level-ν section `C` of the host of `qB` containing `B₀`
+and the tuple, both by `infra_79s_tuple_section` (downward Löwenheim–Skolem clause of the working package);
+this is the scheme form of the single-model route (`infra_72_level_hull`, `infra_78_same_level_realization`,
+`infra_72_tied_of_isolated_mixed`). "the same argument applies" is the proved same-level
+`infra_72_tied_of_isolated_scheme` at ν over `A → B₀`; its eligible subclass is used unchanged. Stubs: 
+`infra_72s_mixed_ext` (the extension hypothesis in the sections), `infra_72s_mixed_marg` (the marginal
+hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a query of `B` read in `B₀`),
+`infra_72s_mixed_answer` (answer carried back along `C → host(qB)`). No hypothesis added.

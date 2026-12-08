@@ -370,6 +370,10 @@ public import AEC.Section7.infra_72_marginal_sequence
 public import AEC.Section7.infra_75s_pf_product
 public import AEC.Section7.infra_75s_pf_project
 public import AEC.Section7.infra_75s_pf_tests
+public import AEC.Section7.infra_72s_mixed_answer
+public import AEC.Section7.infra_72s_mixed_move
+public import AEC.Section7.infra_72s_mixed_marg
+public import AEC.Section7.infra_72s_mixed_ext
 public import AEC.Section7.infra_72s_tied_of_isolated_mixed
 public import AEC.Section8.infra_82_mark_type_auto
 public import AEC.Section6.infra_613s_local

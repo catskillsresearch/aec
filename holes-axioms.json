@@ -2827,6 +2827,30 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_72s_mixed_answer": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_72s_mixed_ext": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_72s_mixed_marg": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_72s_mixed_move": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_72s_tied_of_isolated_mixed": [
    "propext",
    "sorryAx",
@@ -6628,7 +6652,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T19:17:14Z",
+ "generated": "2026-12-08T19:40:54Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7173,6 +7197,10 @@
   "infra_72_tied_of_isolated_mixed": "theorem",
   "infra_72_tied_of_isolated_scheme": "theorem",
   "infra_72_tied_of_isolated_scheme_pos": "theorem",
+  "infra_72s_mixed_answer": "theorem",
+  "infra_72s_mixed_ext": "theorem",
+  "infra_72s_mixed_marg": "theorem",
+  "infra_72s_mixed_move": "theorem",
   "infra_72s_tied_of_isolated_mixed": "theorem",
   "infra_73_block_restriction": "theorem",
   "infra_73_tied_of_isolated": "theorem",

@@ -1,0 +1,50 @@
+module
+
+public import AEC.Section7.infra_72_tied_of_isolated_scheme
+
+/-!
+- result: Lemma 7.2 (second assertion, mixed-level form), arbitrary working scheme
+- step: the answer computed in the level-ν sections is the answer in the host of qB
+- excerpt: aec.tex 2850 "In the mixed-level case, perform these comparisons at the uniform test bound below the source level. Mixed realization supplies the required sections, and the same argument applies to those diagrams."
+- note: piece of `infra_72s_tied_of_isolated_mixed`; scheme form of the last step (`ans`, `d`, `d2`) of the single-model `infra_72_tied_of_isolated_mixed`. Not a repair.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- **Lemma 7.2 mixed, the answer carried back.** With the sections `A → B₀ → B` and
+`C → host(qB)` of `infra_72s_mixed_ext`, the anchored joint of the tuple `val'` of `C` with a
+query `Z₁` of `B₀` has the diagram of the anchored joint of `qB` with the pushed query `Z`. -/
+theorem infra_72s_mixed_answer {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A B₀ C : W.Object ν hν} {B : W.Object μ hμ}
+    (j : SystemArrow K S (W.asSystem hν B₀) (W.asSystem hμ B))
+    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (eB : q.idx ≃ qB.idx)
+    (hidx : #q.idx < ν) (hBν : ν ≤ qB.ν)
+    (jC : SystemArrow K S (W.asSystem hν C) (W.asSystem qB.hν qB.host))
+    (hjC : W.permitted (X := C) (Y := qB.host) jC)
+    (inc' : SystemArrow K S (W.asSystem hν B₀) (W.asSystem hν C))
+    (hsq : inc'.comp jC = j.comp qB.incl)
+    (val' : qB.idx → Occurrence K S (W.asSystem hν C))
+    (hval : ∀ k, jC.mapOcc (val' k) = qB.val k)
+    {ι : Type u} (hι : #ι < ν)
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z₁ : ι → Occurrence K S (W.asSystem hν B₀))
+    (hZ : ∀ k, j.mapOcc (Z₁ k) = Z k)
+    (Z0 : ι → Occurrence K S (W.asSystem hν A))
+    (ans : W.DiagramEq (X := q.host) (Y := C) (typeJoint (p := q) Z0)
+      (General.infra_612_anchored eB inc' val' Z₁)) :
+    W.DiagramEq (X := q.host) (Y := qB.host) (typeJoint (p := q) Z0)
+      (General.infra_612_anchored eB qB.incl qB.val Z) := by
+  sorry
+
+end
+end AEC
