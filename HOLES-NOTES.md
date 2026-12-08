@@ -3304,3 +3304,30 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   of the limit step's levels above `max(ℵ₁, λ₀)` (it already assumed `ls K ≤ λ₀`).
 - File move only (no proof or statement change): the any-scheme Section 6 ports `general_theorem_6_10_scheme`, `infra_610s_{exist,unique,tied_at,move_mixed}`, `infra_67s_realize_larger`, `infra_69s_exists_seq` moved from AEC/Section7 to AEC/Section6 (Lars t319u: Section 6 results belong in Section 6). Imports updated in AEC.lean and in the importers `infra_75s_pf_tests`, `infra_79s_id_testing`, `infra_79s_lift_free`; board file paths updated. All future Section 6 ports go in AEC/Section6. Not an interpretation, not a repair.
 - `infra_69s_exists_seq` (Lemma 6.9 for any scheme) proved. **REPAIR OF ENGLISH PROOF**: aec.tex 2701 states Lemma 6.9 ("At sufficiently closed levels there are approximation sequences for p = tp(v/A) at size τ, of every prescribed bounded infinite length κ") with no proof in aec.tex. The proof supplied: at levels of the testing-closed tail carrying Corollary 6.16 ("Approximate retractions", `infra_72_testing_tail`) that are limits of that tail (Convention 5.3 refinement "use {µ ∈ T: sup(T ∩ µ) = µ > 0}"), so σ⁺ < ν for bounded σ, the rows are the images of v under a bounded subsequence of approximate retractions (`General.retractionSequence`: each occurrence of A is moved only finitely often, so a query of size ≤ τ is fixed by all but ≤ |Z| + ℵ₀ rows). Board edge general_corollary_6_16 → infra_69s_exists_seq. Board metadata: the moved Section 6 port nodes now carry section 6.
+
+### Claim 11.10: plan for `infra_11_10_tb_build` (Dec 8, parked under the section-by-section order) — plan only, no statement change
+- Paper: aec.tex 4494 "Build a tree of extensions of X at level µ. At a node V, the arrow from X
+  preserves the diagram of f. Bounded-tuple homogeneity therefore supplies an isomorphism X ≃ V
+  fixing f. Transport the two witness extensions along this isomorphism to form the children of V.
+  ... At limit nodes take unions along the branch. Extend chosen basis pieces at every step."; 4496
+  "At every leaf make a further rich extension by Proposition 11.6".
+- Planned stubs (one file each):
+  `infra_11_10_tb_iso` (homogeneity: `diagram_preserved` + `diagram_iso` give a structural iso
+  V → X fixing f, read as a vertex-bijective `PointedSystemMap`);
+  `infra_11_10_tb_image_witness` (a vertex-bijective G_L arrow carries a witnessing partition to one);
+  `infra_11_10_tb_swap` (for a pointed piece-preserving g : X → Y and a witnessing partition R of X,
+  g(R_s) ∪ C_s^Y is a witnessing partition of Y, disjoint unions — matroid exchange via
+  `IsPointed.mat`, `Indep.contract_indep_iff`);
+  `infra_11_10_tb_transport` (child of a node: Y re-pieced by g_Y(φ(H^V)) ∪ C^Y, realized by
+  `Gb.realize`; marked tuple fresh over V; diagram with f preserved);
+  `infra_11_10_tb_node` (assembled from tb_iso + tb_transport);
+  `infra_11_10_tb_limit` (unions at limit nodes from `infra_11_5_union_system`, pieces = union of
+  images, `pointIndep_map_iff` for `indep_image`);
+  `infra_11_10_tb_leaf_rich` (hrich + `Gb.realize`).
+- Assembly: each branch separately (the paper compares branches only at the leaves, 4502), as a
+  chain on `WithTop` of a well-order of the levels via `infra_78_coherent_chain_engine`; stage and
+  map bookkeeping drafted (uncommitted) in `AEC/Section11/Claim1110Tree.lean` in worktree
+  `~/.grokbot-scratch/wt1110x` (builds sorry-free).
+- Planned statement change (interpretation, not a repair): add `hls0 : ls K ≤ D.lam0` to
+  `infra_11_10_tb_build` and update its call in `infra_11_10_tree_leaves` (4316 "All model sizes
+  exceed the threshold of Corollary 10.10"; needed by `pointIndep_map_iff` and Lemma 11.5 unions).
