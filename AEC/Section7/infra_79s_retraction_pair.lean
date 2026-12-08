@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_79s_rp_family
+public import AEC.Section7.infra_79s_rp_closure
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme

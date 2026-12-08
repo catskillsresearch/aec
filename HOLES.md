@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:35:40Z\
-**`sorry` tokens in `AEC/`:** 70 · 69 open · 22 blocked · 0 idk · 1305 done + 136 provisional · 1532 nodes.
+**Updated:** 2026-12-08T13:36:36Z\
+**`sorry` tokens in `AEC/`:** 72 · 70 open · 23 blocked · 0 idk · 1305 done + 136 provisional · 1534 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_6_pB_lift` | open | blocked |
+| `infra_79s_retraction_pair` | open | blocked |
 
 ## Open now
 
@@ -73,7 +73,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B | `AEC/Section7/infra_79s_m76_fragment.lean` |  |
 | `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal | `AEC/Section7/infra_79s_m76_marginal.lean` |  |
 | `infra_79s_m76_restrict` | infra | Lemma 7.6 mixed: restriction identifies q_A' with q_A | `AEC/Section7/infra_79s_m76_restrict.lean` |  |
-| `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair | `AEC/Section7/infra_79s_retraction_pair.lean` |  |
+| `infra_79s_rp_closure` | infra | Thm 7.9 (scheme): closure construction for (6) | `AEC/Section7/infra_79s_rp_closure.lean` |  |
+| `infra_79s_rp_family` | infra | Thm 7.9 (scheme): ν approximate retractions (Cor 6.16) | `AEC/Section7/infra_79s_rp_family.lean` |  |
 | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type | `AEC/Section7/infra_79s_tied_congr.lean` |  |
 | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B | `AEC/Section7/infra_79s_tied_type.lean` |  |
 | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `AEC/Section8/infra_82_mark_push_tied.lean` |  |
@@ -798,7 +799,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `infra_79s_m76_approx`, `infra_79s_m76_fragment`, `infra_79s_m76_free_lift`, `infra_79s_m76_marginal`, `infra_79s_m76_restrict` |
 | done | `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X |  |
 | done | `infra_79s_restrict_type` | infra | Same type over B restricts to same type over X |  |
-| open | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair |  |
+| blocked | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair | `infra_79s_rp_closure`, `infra_79s_rp_family` |
+| open | `infra_79s_rp_closure` | infra | Thm 7.9 (scheme): closure construction for (6) |  |
+| open | `infra_79s_rp_family` | infra | Thm 7.9 (scheme): ν approximate retractions (Cor 6.16) |  |
 | open | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type |  |
 | open | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B |  |
 | blocked | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization | `infra_79s_galois_trans`, `infra_79s_tied_type` |

@@ -2672,3 +2672,6 @@ over an object at a smaller eligible level is computed in a section of that leve
    (`sameD_equiv`), p^{B'} restricted there becomes a nonalgebraic extension over B, hence p^B, so
    (point, Z₀) and (point', Z) have the same diagram. The general Thm 6.10 (`infra_79s_lift_free`) is
    not used.
+- `infra_79s_retraction_pair` (aec.tex 3013-3020) pre-decomposed: `infra_79s_rp_family` (ν of the
+  Cor 6.16 retractions, on an eligible subclass) and `infra_79s_rp_closure` (the closure
+  construction of (6)).
