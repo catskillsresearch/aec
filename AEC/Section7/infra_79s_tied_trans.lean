@@ -84,7 +84,7 @@ theorem infra_79s_tied_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.
     {k | ¬ W.DiagramEq (X := m.host) (Y := A)
       (typeJoint (p := m) Z1) (seqJoint (b.family k) Z1)}
     (c := #ι + ℵ₀) le_add_self (seq.few_exceptions Z0 hι) (b.few_exceptions Z1 le_rfl) hκb
-  simp only [Set.mem_setOf_eq, not_not] at hk1 hk2
+  simp only [Set.mem_ofPred_eq, not_not] at hk1 hk2
   have a1 := W.diagram_trans _ _ _ _ _ _ hk1 (hmove k)
   have c1 := W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ (hZ1 k))
     (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hk2) hq)
