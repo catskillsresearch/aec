@@ -4116,3 +4116,4 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   repair): the chain records increasing images instead of taking scheme unions at limits; the unions are taken
   once, in `infra_78s_sb_union` ("At proper limits take unions" is used only for the final union, which is
   all that the copies clause needs).
+- `infra_78s_sb_regular` proved (Dec 8): aec.tex 2996 "Let c have length at most θ in U. Regularity of \(θ^{+}\) puts (b, c) inside some $ U_{α}.$" θ⁺ is regular (`Cardinal.isRegular_succ`), so the supremum plus one of at most θ stages below θ⁺ is a stage below θ⁺ (`Ordinal.iSup_add_one_lt_of_lt_cof`). Not a repair.
