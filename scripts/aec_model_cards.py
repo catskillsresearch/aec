@@ -70,6 +70,63 @@ MODEL_CARDS: tuple[ModelCard, ...] = (
         },
     ),
     ModelCard(
+        label="Google Gemini 4 Argon",
+        cite_key="G4Argon26",
+        tool_note=(
+            "agent-model runs via Cursor's third-party pool for interactive Lean 4 work, "
+            "English proof alignment, and medium-complexity refactors (`gemini-4-argon`)."
+        ),
+        bib_entry_type="misc",
+        bib_fields={
+            "author": "{{Google}}",
+            "title": "Gemini 4 Argon",
+            "howpublished": (
+                "Model documentation, \\url{https://aistudio.google.com/learn}; "
+                "Cursor model catalog, \\url{https://cursor.com/docs/models}"
+            ),
+            "year": "2026",
+            "note": "accessed 2026",
+        },
+    ),
+    ModelCard(
+        label="Google Gemini 4 Carbon",
+        cite_key="G4Carbon26",
+        tool_note=(
+            "deeper multi-step proof and audit passes via Cursor when tasks need extended "
+            "reasoning across many modules (`gemini-4-carbon`)."
+        ),
+        bib_entry_type="misc",
+        bib_fields={
+            "author": "{{Google}}",
+            "title": "Gemini 4 Carbon",
+            "howpublished": (
+                "Developer guide, \\url{https://aistudio.google.com/learn/gemini-4-carbon-developer-guide}; "
+                "Cursor model catalog, \\url{https://cursor.com/docs/models}"
+            ),
+            "year": "2026",
+            "note": "accessed 2026",
+        },
+    ),
+    ModelCard(
+        label="Google Gemini 4 Neon",
+        cite_key="G4Neon26",
+        tool_note=(
+            "default high-throughput agent model in Cursor for everyday Lean edits, board "
+            "updates, and tool-heavy proof scaffolding (`gemini-4-neon`)."
+        ),
+        bib_entry_type="misc",
+        bib_fields={
+            "author": "{{Google}}",
+            "title": "Gemini 4 Neon",
+            "howpublished": (
+                "Model documentation, \\url{https://aistudio.google.com/docs/models/gemini-4-neon}; "
+                "Cursor model catalog, \\url{https://cursor.com/docs/models}"
+            ),
+            "year": "2026",
+            "note": "accessed 2026",
+        },
+    ),
+    ModelCard(
         label="Grok Bot",
         cite_key="GrokBot26",
         tool_note=(

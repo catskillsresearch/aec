@@ -30,3 +30,10 @@ rev = "v4.36.0-rc2"
 
 [[lean_lib]]
 name = "AEC"
+
+# Standalone hole extracts (todo/<name>.lean). Not a default target: build one with
+#   lake build todo.<name>
+[[lean_lib]]
+name = "todo"
+srcDir = "."
+globs = ["todo.*"]
