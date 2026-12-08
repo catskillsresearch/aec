@@ -2,6 +2,12 @@ module
 
 public import AEC.Section11.Claim1110
 public import AEC.Section10.Results
+public import AEC.Section10.infra_10_7_same_type
+public import AEC.Section10.infra_10_7_known_product
+public import AEC.Section11.infra_11_10_zk_root_card
+public import AEC.Section11.infra_11_10_zk_fresh_indep
+public import AEC.Section11.infra_11_10_zk_transport
+public import AEC.Section11.infra_11_10_zk_glue
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types), zero axes
@@ -47,7 +53,95 @@ theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnb
               K.Mem N ∧ (∀ t, K.Strong (h0 t)) ∧ (∀ t, K.Strong (h1 t)) ∧
               (∀ t, (h0 t).comp (f0.onVertex t) = (h1 t).comp (f1.onVertex t)) ∧
               ∀ i, h0 (labs i) (b0 i) = h1 (labs i) (b1 i) := by
-  sorry
+  classical
+  obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, hPS, -⟩ := proposition_10_6 K D hD hD0
+  obtain ⟨lam1, -, T1, hT1, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
+  obtain ⟨lam2, -, hkp⟩ := infra_10_7_known_product K D hD hD0 hls0 W hW hlev hne C hPS
+  obtain ⟨lam3, -, hrc⟩ := infra_11_10_zk_root_card K D hD hD0 hls0
+  refine ⟨{μ | μ ∈ T1 ∧ max lam1 (max lam2 lam3) < μ}, ?_, ?_, ?_⟩
+  · intro κ
+    obtain ⟨μ, hκμ, hμT, hsl⟩ := hT1.2 (max κ (Order.succ (max lam1 (max lam2 lam3))))
+    exact ⟨μ, le_trans (le_max_left _ _) hκμ,
+      ⟨hμT, lt_of_lt_of_le (Order.lt_succ _) (le_trans (le_max_right _ _) hκμ)⟩, hsl⟩
+  · rintro μ ⟨hμT, -⟩
+    exact hlev μ (hT1.1.mem hμT)
+  rintro μ ⟨hμT, hΛμ⟩ rfl X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
+  have hμW : μ ∈ W.eligible := hT1.1.mem hμT
+  have hl1 : lam1 < μ := lt_of_le_of_lt (le_max_left _ _) hΛμ
+  have hl2 : lam2 < μ := lt_of_le_of_lt (le_trans (le_max_left _ _) (le_max_right _ _)) hΛμ
+  have hl3 : lam3 < μ := lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_right _ _)) hΛμ
+  have hcX := hrc X PX μ hl3 hX
+  have hc0 := hrc Y0 P0 μ hl3 hY0
+  have hc1 := hrc Y1 P1 μ hl3 hY1
+  let B0 : PointedModel K D := ⟨X.vertex ∅, PX.copy ∅, PX.copy_strong ∅, PX.copy_delta ∅⟩
+  obtain ⟨Xo, eX, heX⟩ := hPS.2.2.1 μ hμW B0 (X.inK ∅) hcX
+  have hBL1 : C.IsLargeObject T1 lam1 (C.toPointed Xo) := ⟨μ, hμW, Xo, hμT, hl1.le, rfl⟩
+  have hBL2 : C.IsLargeObject T1 lam2 (C.toPointed Xo) := ⟨μ, hμW, Xo, hμT, hl2.le, rfl⟩
+  have hBm : K.Mem (C.toPointed Xo).M := (W.asSystem hμW Xo).inK PUnit.unit
+  have hBc : Model.card (C.toPointed Xo).M = μ := W.vertex_card hμW Xo PUnit.unit
+  obtain ⟨N₀, g₀, ys, hN₀, hg₀, hN₀c, hlen, hyr, hyp⟩ := hkp T1 (C.toPointed Xo) hBL2 hBm k
+  have hsub : ∀ t : Finset (Fin 0), t ⊆ ∅ := fun t z _ => z.elim0
+  have hXc : eX.symm.toEmbedding.comp (C.toPointed Xo).copy = PX.copy ∅ := by
+    ext a
+    show eX.symm (C.copy Xo a) = PX.copy ∅ a
+    rw [← heX a]
+    exact eX.symm_apply_apply _
+  have side : ∀ (Y : GeometricSystem K 0 L) (PY : Y.IsPointed D) (f : GeometricArrow K X Y),
+      f.IsPointed PX PY → Model.card (Y.vertex ∅) = μ →
+      ∀ b : ∀ i, (Y.vertex (labs i)).carrier, JointlyFreshIndexed f labs hlabs b →
+      ∃ (N' : Model K.τ) (h : Language.Embedding K.τ (Y.vertex ∅).carrier N'.carrier)
+        (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
+        K.Mem N' ∧ K.Strong h ∧ K.Strong h₀ ∧
+        (∀ x, h (f.onVertex ∅ x) = h₀ (g₀ (eX x))) ∧
+        ∀ i : Fin k, h (Y.le (hsub (labs i)) (b i)) =
+          h₀ (ys.get ⟨i, i.isLt.trans_eq hlen.symm⟩) := by
+    intro Y PY f hf hcY b hfr
+    obtain ⟨hpts, hind⟩ := infra_11_10_zk_fresh_indep K D hD X Y PX PY f hf k labs hlabs b hfr
+    let g : Language.Embedding K.τ (C.toPointed Xo).M.carrier (Y.vertex ∅).carrier :=
+      (f.onVertex ∅).comp eX.symm.toEmbedding
+    have hgs : K.Strong g := K.strong_trans _ _
+      (strong_of_equiv K eX.symm hBm) (f.onVertex_strong ∅)
+    have hgc : g.comp (C.toPointed Xo).copy = PY.copy ∅ := by
+      rw [← hf ∅, ← hXc]; rfl
+    let xs := List.ofFn (fun i => Y.le (hsub (labs i)) (b i))
+    obtain ⟨N', h, h₀, hN', hh, hh₀, hcomm, hmap⟩ := hst (C.toPointed Xo) (Y.vertex ∅) g hBL1 hBm
+      (Y.inK ∅) hgs (hcY.trans hBc.symm) xs (by rw [hgc]; exact hpts)
+      (fun F hF => by
+        rw [hgc]
+        have := hind (F.map eX.symm)
+          (infra_11_10_zk_transport K D _ _ hBm eX.symm _ _ hXc F hF)
+        have hm : ∀ l : List (C.toPointed Xo).M.carrier,
+            l.map g = (l.map eX.symm).map (f.onVertex ∅) := fun l => by
+          induction l with
+          | nil => rfl
+          | cons a l ih => exact congrArg _ ih
+        rw [hm]; exact this)
+      N₀ g₀ ys hN₀ hg₀ hN₀c (by simp [xs, hlen]) hyr hyp
+    refine ⟨N', h, h₀, hN', hh, hh₀, fun x => ?_, fun i => ?_⟩
+    · have := hcomm (eX x)
+      have e : f.onVertex ∅ x = g (eX x) := by
+        show _ = f.onVertex ∅ (eX.symm (eX x))
+        rw [eX.symm_apply_apply]
+      rw [e]; exact this
+    · have h2 := congrArg (fun l => l[(i : ℕ)]?) hmap
+      have hi : (i : ℕ) < ys.length := i.isLt.trans_eq hlen.symm
+      simp only [xs, List.getElem?_map, List.getElem?_ofFn, List.getElem?_eq_getElem hi] at h2
+      simpa [List.get_eq_getElem, eq_comm] using h2
+  obtain ⟨N0', h0, h00, hN0', hh0, hh00, hx0, hb0⟩ := side Y0 P0 f0 hf0 hc0 b0 hfr0
+  obtain ⟨N1', h1, h01, hN1', hh1, hh01, hx1, hb1⟩ := side Y1 P1 f1 hf1 hc1 b1 hfr1
+  obtain ⟨N, m0, m1, c, hN, hm0, hm1, hg0, hg1⟩ := infra_11_10_zk_glue K μ (hPS.1 μ hμW)
+    (hls0.trans (hlev μ hμW).le) N₀ (Y0.vertex ∅) (Y1.vertex ∅) N0' N1' h0 h00 h1 h01 hN₀
+    (Y0.inK ∅) (Y1.inK ∅) hN0' hN1' hh0 hh00 hh1 hh01 (hN₀c.trans hBc) hc0 hc1
+  refine ⟨N, fun t => m0.comp (Y0.le (hsub t)), fun t => m1.comp (Y1.le (hsub t)), hN,
+    fun t => K.strong_trans _ _ (Y0.le_strong _) hm0,
+    fun t => K.strong_trans _ _ (Y1.le_strong _) hm1, fun t => ?_, fun i => ?_⟩
+  · ext x
+    have e0 := congrArg (fun e => e x) (f0.comm (hsub t))
+    have e1 := congrArg (fun e => e x) (f1.comm (hsub t))
+    simp only [Language.Embedding.comp_apply] at e0 e1 ⊢
+    rw [← e0, ← e1, hg0 _ _ (hx0 _), hg1 _ _ (hx1 _)]
+  · simp only [Language.Embedding.comp_apply]
+    rw [hg0 _ _ (hb0 i), hg1 _ _ (hb1 i)]
 
 end
 end AEC

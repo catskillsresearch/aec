@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T13:56:42Z",
+ "updated": "2026-12-08T13:59:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 77,
+ "sorryCount": 80,
  "doneCount": 1311,
  "counts": {
-  "open": 74,
-  "blocked": 25,
+  "open": 77,
+  "blocked": 26,
   "provisional": 136,
   "done": 1311,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 73,
-  "blocked": 20,
+  "open": 76,
+  "blocked": 21,
   "provisional": 100,
   "done": 1158,
   "idk": 0
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_79s_identify",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_79s_anchor_transport",
+   "id": "infra_11_10_zero_ktype",
    "from": "open",
    "to": "blocked"
   }
@@ -59,14 +54,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 6,
-   "T4": 33,
+   "T4": 32,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 9,
+   "T4": 10,
    "T5": 2
   },
   "idk": {
@@ -8025,7 +8020,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 7,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8109,7 +8104,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8268,7 +8263,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -9738,16 +9733,16 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_11_10_zero_ktype",
    "label": "Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change)",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zero_ktype.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4486 'At zero axes this is the base-change calculation of Proposition 10.7.' A jointly fresh tuple on zero axes is independent over the whole pointed base X_∅; at the sufficiently closed levels of 10.7 it is a product of copies of p^{X_∅}, and products have one K-type: a K-amalgam of the roots over X_∅ identifies b⁰ and b¹.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_7_same_type, infra_11_10_zk_fresh_indep, infra_11_10_zk_glue, infra_11_10_zk_root_card, infra_11_10_zk_transport. aec.tex 4486 'At zero axes this is the base-change calculation of Proposition 10.7.' A jointly fresh tuple on zero axes is independent over the whole pointed base X_∅; at the sufficiently closed levels of 10.7 it is a product of copies of p^{X_∅}, and products have one K-type: a K-amalgam of the roots over X_∅ identifies b⁰ and b¹.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9756,9 +9751,22 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_7_same_type",
+    "infra_11_10_zk_fresh_indep",
+    "infra_11_10_zk_glue",
+    "infra_11_10_zk_root_card",
+    "infra_11_10_zk_transport"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_7_known_product",
+    "infra_10_7_same_type",
+    "infra_11_10_zk_fresh_indep",
+    "infra_11_10_zk_glue",
+    "infra_11_10_zk_root_card",
+    "infra_11_10_zk_transport"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -9766,7 +9774,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9818,6 +9826,118 @@
     "tier": "T3",
     "tierName": "medium"
    }
+  },
+  {
+   "id": "infra_11_10_zk_fresh_indep",
+   "label": "11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zk_fresh_indep.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'At zero axes this is the base-change calculation of Proposition 10.7'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_11_10_zk_glue",
+   "label": "11.10 (zero axes): glue the two amalgams over the known product at the closed level",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zk_glue.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'an amalgam or type identification over that base already fixes the point'; 457",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.10 (zero axes): glue the two amalgams over the known product at the closed level",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_11_10_zk_root_card",
+   "label": "11.10 (zero axes): a pointed uniform root has size μ",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zk_root_card.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'All objects at the level have full P-rank by Corollary 10.10'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.10 (zero axes): a pointed uniform root has size μ",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_11_10_zk_transport",
+   "label": "11.10 (zero axes): finite independence transports along a copy-preserving isomorphism",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zk_transport.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "11.10 (zero axes): finite independence transports along a copy-preserving isomorphism",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
   },
   {
    "id": "infra_11_11_assemble",
@@ -26031,7 +26151,7 @@
    "file": "AEC/Section7/infra_79s_anchor_transport.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_anchor_answers, infra_79s_anchor_iso. aec.tex 3026 'The retained anchors and bounded diagram homogeneity identify its marginal with the original p by an isomorphism A' ≃ X.' General form of infra_78_anchor_transport.",
+   "detail": "aec.tex 3026 'The retained anchors and bounded diagram homogeneity identify its marginal with the original p by an isomorphism A' ≃ X.' General form of infra_78_anchor_transport.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -26221,7 +26341,7 @@
    "file": "AEC/Section7/infra_79s_identify.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_anchor_transport, infra_79s_galois_trans, infra_79s_id_section, infra_79s_id_seq, infra_79s_id_testing. aec.tex 3026: the retained anchors and bounded diagram homogeneity identify the marginal with p by an isomorphism A' ≃ X.",
+   "detail": "aec.tex 3026: the retained anchors and bounded diagram homogeneity identify the marginal with p by an isomorphism A' ≃ X.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -58919,6 +59039,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_10_zk_root_card",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_zk_fresh_indep",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_zk_transport",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_zk_glue",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_same_type",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_known_product",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -59055,10 +59205,11 @@
   }
  ],
  "frontier": [
+  "infra_10_7_st_chain",
+  "infra_10_7_st_local",
   "infra_11_10_orbit_bound",
   "infra_11_10_separating",
   "infra_11_10_tree",
-  "infra_11_10_zero_ktype",
   "infra_11_11_free_lift",
   "infra_11_11_product_pos",
   "infra_11_12_bounded",
