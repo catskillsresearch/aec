@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T13:09:27Z",
+ "updated": "2026-12-08T13:09:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
+ "sorryCount": 69,
  "doneCount": 1294,
  "counts": {
   "open": 66,
@@ -42,23 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_79s_lift",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_79s_mixed_76",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_79s_m76_free_lift",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -25521,7 +25505,7 @@
    "file": "AEC/Section7/infra_79s_lift.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_lift_base, infra_79s_lift_continuity, infra_79s_lift_free, infra_79s_tied_congr. aec.tex 3008 'lift the type to a level-λ base by a presentation arrow': mixed tied free lift realized at λ, keeping Definition 7.7.",
+   "detail": "aec.tex 3008 'lift the type to a level-λ base by a presentation arrow': mixed tied free lift realized at λ, keeping Definition 7.7.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25747,19 +25731,19 @@
    "file": "AEC/Section7/infra_79s_m76_free_lift.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_lift_free. aec.tex 2920 'Lift q_{A'} freely to B.' From infra_79s_lift_free.",
+   "detail": "aec.tex 2920 'Lift q_{A'} freely to B.' From infra_79s_lift_free.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 7.6 mixed: lift q_A' freely to B",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [
     "infra_79s_lift_free"
    ],
-   "declKind": "theorem",
+   "declKind": null,
    "deps": [
     "infra_79s_lift_free"
    ],
@@ -25835,7 +25819,7 @@
    "file": "AEC/Section7/infra_79s_mixed_76.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_m76_approx, infra_79s_m76_fragment, infra_79s_m76_free_lift, infra_79s_m76_marginal, infra_79s_m76_restrict. aec.tex 3177: for A ≤ B at levels ν ≤ µ and |u,c| < ν, if the free lift q_B is isolated relative to u then so is q_A; ν sufficiently closed. General-scheme mixed-level form of infra_78_tied_descent_mixed.",
+   "detail": "aec.tex 3177: for A ≤ B at levels ν ≤ µ and |u,c| < ν, if the free lift q_B is isolated relative to u then so is q_A; ν sufficiently closed. General-scheme mixed-level form of infra_78_tied_descent_mixed.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,

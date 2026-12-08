@@ -5807,6 +5807,12 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_79s_m76_free_lift": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-08T12:47:21Z",

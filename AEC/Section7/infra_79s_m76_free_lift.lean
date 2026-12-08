@@ -6,7 +6,7 @@ public import AEC.Section7.infra_79s_lift_free
 - result: Lemma 7.6 (descent of isolation), mixed levels, arbitrary working scheme
 - step: a bounded type over A has a tied-free lift to B
 - excerpt: aec.tex 2920 "Lift q_{A'} freely to B."
-- note: piece of `infra_79s_mixed_76`; to be proved from `infra_79s_lift_free`.
+- note: piece of `infra_79s_mixed_76`; proved from `infra_79s_lift_free`.
 -/
 
 @[expose] public section
@@ -34,7 +34,11 @@ theorem infra_79s_m76_free_lift {K : AbstractElementaryClass.{u}} {S : SystemSha
         ∃ (qB : TupleOver K S W hl B) (e : qA.idx ≃ qB.idx),
           qB.ν = l ∧ SameGaloisType qA (qB.restrict f hf) e (Equiv.refl qB.idx) ∧
           General.IsTiedFreeMixed f qA qB e := by
-  sorry
+  obtain ⟨T, hT, H⟩ := infra_79s_lift_free W hW T5 hT5
+  refine ⟨T, hT, ?_⟩
+  intro ν l hνT hlT hν hl hνl A B f hf qA hqA hlen
+  obtain ⟨Y, g, hg, bq, hgal, htied⟩ := H ν l hνT hlT hν hl hνl f hf qA hlen
+  exact ⟨asTuple g hg bq, Equiv.refl _, rfl, hgal, htied⟩
 
 end
 end AEC
