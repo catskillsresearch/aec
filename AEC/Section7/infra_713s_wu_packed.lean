@@ -169,7 +169,34 @@ theorem infra_713s_wu_surj_limit (k : WithTop L₀.δ) (hs : ∀ i, ¬ i ⋖ k) 
 theorem infra_713s_wu_nonsurj_card (v : S.Vertex) :
     #{β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k, ¬ Function.Surjective ((D.step h.le).onVertex v)} ≤
       μ := by
-  sorry
+  classical
+  let F : {β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k,
+      ¬ Function.Surjective ((D.step h.le).onVertex v)} →
+      ((W.asSystem hμ (D.stage ⊤)).obj v).carrier := fun b =>
+    (D.step (le_top : b.2.choose ≤ ⊤)).onVertex v
+      (not_forall.1 b.2.choose_spec.choose_spec).choose
+  have key : ∀ b1 b2 : {β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k,
+      ¬ Function.Surjective ((D.step h.le).onVertex v)}, b1.1 < b2.1 → F b1 ≠ F b2 := by
+    intro b1 b2 hlt heq
+    have h1 := b1.2.choose_spec.choose
+    have h2 := b2.2.choose_spec.choose
+    have hk1 : b1.2.choose ≤ b2.1 := le_of_not_gt fun h => h1.2 hlt h
+    have hy2 := (not_forall.1 b2.2.choose_spec.choose_spec).choose_spec
+    apply hy2
+    refine ⟨(D.step hk1).onVertex v (not_forall.1 b1.2.choose_spec.choose_spec).choose, ?_⟩
+    have e1 := DFunLike.congr_fun (D.step_comp hk1 h2.le v)
+      (not_forall.1 b1.2.choose_spec.choose_spec).choose
+    have e2 := DFunLike.congr_fun (D.step_comp (hk1.trans h2.le) (le_top : b2.2.choose ≤ ⊤)
+      v) (not_forall.1 b1.2.choose_spec.choose_spec).choose
+    apply (D.step (le_top : b2.2.choose ≤ ⊤)).onVertex v |>.injective
+    refine (congrArg _ e1).trans (e2.trans ?_)
+    exact heq
+  refine (Cardinal.mk_le_of_injective (f := F) ?_).trans (W.vertex_card hμ (D.stage ⊤) v).le
+  intro b1 b2 h
+  rcases lt_trichotomy b1.1 b2.1 with hl | he | hg
+  · exact absurd h (key b1 b2 hl)
+  · exact Subtype.ext he
+  · exact absurd h.symm (key b2 b1 hg)
 
 end ChainFacts
 
