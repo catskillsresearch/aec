@@ -54,7 +54,14 @@ theorem infra_79s_retraction_pair {K : AbstractElementaryClass.{u}} {S : SystemS
           Finite {i : ιs // (r i).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2}) ∧
         (∀ v i (x : ((W.asSystem hν U').obj v).carrier),
           ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x)) := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_79s_rp_family W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_79s_rp_closure W hW T5 hT5
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro ν l ⟨n1, n2⟩ ⟨l1, l2⟩ hν hl hνl X B U ι hι f hf uIdx bU hu
+  obtain ⟨ιs, r, hr, hcard, hfin⟩ := H1 ν l n1 l1 hν hl hνl B U f hf
+  obtain ⟨A', U', toA, toU, incl', b', h1', h2', h3', hc, hb, hX, hR⟩ :=
+    H2 ν l n2 l2 hν hl hνl X B U ι hι f hf bU hu ιs r hr hcard
+  exact ⟨A', U', toA, toU, incl', b', ιs, r, h1', h2', h3', hr, hc, hb, hX, hcard, hfin, hR⟩
 
 end
 end AEC
