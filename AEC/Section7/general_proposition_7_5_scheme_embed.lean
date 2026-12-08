@@ -1,0 +1,61 @@
+module
+
+public import AEC.Section7.GeneralPackage
+
+/-!
+- result: Proposition 7.5 (1), arbitrary working scheme
+- source: aec.tex:3163 ("Proposition 7.5. Let Y be all-dominated over X + b at a sufficiently closed eligible level µ. 1. If an extension N of X contains a tuple b' of the same type over X, there is an arrow Y → N over X sending b to b'. The target may be at a larger eligible level.")
+- step: Its embedding into an actual ambient is Proposition 7.5.
+- note: cited by Theorem 7.9 (aec.tex 3217: "An all-dominated realization embeds over X, b into
+  any actual ambient containing a realization of that type, with the mixed-level conventions of
+  Proposition 7.5"). The proved `general_proposition_7_5` is the Path-A (single-model, ordinary,
+  same-level) packaging; this is the clause for an arbitrary working scheme. Proof (aec.tex 2900):
+  "Choose increasing bounded lists c_n, n < ω, exhausting Y ... Saturation in N extends this
+  bounded match ... Relative isolation makes its full type over X correct. Taking the union gives a
+  map on all of Y fixing X ... The strong-submodel exhaustions and the map criterion in the working
+  package show that this map is an arrow."
+- excerpt: If an extension N of X contains a tuple b' of the same type over X, there is an arrow Y → N over X sending b to b'. The target may be at a larger eligible level.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- **Proposition 7.5 (1), arbitrary scheme.** At a sufficiently closed level `μ`, if `Y` is
+all-dominated over `X + b` with `b` realizing a bounded `p`, then for every extension `N` of `X`
+at an eligible `ν ≥ μ` containing a realization `b'` of `p`, there is a permitted arrow
+`Y → N` over `X` sending `b` to `b'`. -/
+theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
+        (p : TupleOver K S W hμ X)
+        (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+        (hf : W.permitted (X := X) (Y := Y) f)
+        (b : p.idx → Occurrence K S (W.asSystem hμ Y)), #p.idx < μ →
+        AllDominated f hf p.idx b →
+        SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
+        ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
+          (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν N))
+          (hg : W.permitted (X := X) (Y := N) g)
+          (b' : p.idx → Occurrence K S (W.asSystem hν N)),
+          μ ≤ ν →
+          SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ : TupleOver K S W hμ X)
+            (Equiv.refl p.idx) (Equiv.refl p.idx) →
+          ∃ h : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hν N),
+            W.permitted (X := Y) (Y := N) h ∧
+            SystemArrow.comp f h = g ∧
+            ∀ i, h.mapOcc (b i) = b' i := by
+  sorry
+
+end
+end AEC

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:02:14Z\
-**`sorry` tokens in `AEC/`:** 57 · 56 open · 5 blocked · 0 idk · 1262 done + 151 provisional · 1474 nodes.
+**Updated:** 2026-12-08T12:06:10Z\
+**`sorry` tokens in `AEC/`:** 63 · 61 open · 8 blocked · 0 idk · 1262 done + 151 provisional · 1482 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,12 +18,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_7_st_testing_level` | open | done |
+| `infra_82_finite_realization` | open | blocked |
+| `general_theorem_7_9_scheme_exists` | open | blocked |
+| `general_theorem_7_9_scheme` | open | blocked |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
+| `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
 | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `AEC/Section10/infra_10_5_omit_union.lean` |  |
@@ -62,7 +65,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_4_zero` | infra | Cor 14.4 zero-axis system | `AEC/Section14/infra_14_4_zero.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
-| `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `AEC/Section8/infra_82_finite_realization.lean` |  |
+| `infra_79s_descent` | infra | 7.9 (any scheme) descent | `AEC/Section7/infra_79s_descent.lean` |  |
+| `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `AEC/Section7/infra_79s_identify.lean` |  |
+| `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `AEC/Section7/infra_79s_lift_isolate.lean` |  |
+| `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X | `AEC/Section7/infra_79s_rename.lean` |  |
+| `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair | `AEC/Section7/infra_79s_retraction_pair.lean` |  |
 | `infra_82_mark_push_tied` | infra | Lem 8.2 carried tuple is tied free | `AEC/Section8/infra_82_mark_push_tied.lean` |  |
 | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark | `AEC/Section8/infra_82_mixed_mark_pos.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
@@ -174,12 +181,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_proposition_6_3` | general Prop 6.3: placed tester g for a NaturalPresentation over well-ordered bases (Def 6.2 layouts) | `AEC/Section7/General615.lean` |  |
 | done | `general_proposition_7_3` | general Prop 7.3 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_proposition_7_5` | Prop 7.5 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| open | `general_proposition_7_5_scheme_embed` | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` |  |
 | done | `general_proposition_7_8` | Prop 7.8 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_tail_closed_under` | general: closure tail closed under a bound g (Convention 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_tail_pad_closed` | tail levels are closed under the profile-count recursion (2761, Conv 5.3) | `AEC/Section7/General615.lean` |  |
 | done | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section7/General615.lean` |  |
 | done | `general_theorem_7_13` | Thm 7.13 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_theorem_7_9` | Thm 7.9 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
+| blocked | `general_theorem_7_9_scheme` | Theorem 7.9 (any working scheme) | `AEC/Section7/GeneralTheorem79Scheme.lean` | `general_proposition_7_5_scheme_embed`, `general_theorem_7_9_scheme_exists` |
+| blocked | `general_theorem_7_9_scheme_exists` | 7.9 (any scheme) existence | `AEC/Section7/GeneralTheorem79Scheme.lean` | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate`, `infra_79s_rename`, `infra_79s_retraction_pair` |
 | provisional | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` | `infra_10_1_assemble` |
 | provisional | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` | `infra_10_4_assemble` |
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
@@ -516,6 +526,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
 | done | `fid_79_clauses` | fid | fid_79_clauses |  |
+| open | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding |  |
+| blocked | `general_theorem_7_9_scheme` | goal | Theorem 7.9 (any working scheme) | `general_proposition_7_5_scheme_embed`, `general_theorem_7_9_scheme_exists` |
+| blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate`, `infra_79s_rename`, `infra_79s_retraction_pair` |
 | done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
 | done | `infra_711_limit` | infra | Lemma 7.11 limit step |  |
 | done | `infra_711_successor` | infra | Lemma 7.11 successor step |  |
@@ -748,6 +761,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79_retraction_pair_bounded` | infra | Thm 7.9 retraction pair for a bounded mark |  |
 | done | `infra_79_tail` | infra | Thm 7.9 tail: closedTail of 7.8 meets the Section 6 closed levels unboundedly |  |
 | done | `infra_79_tiedFreeMixed_right_congr` | infra | Mixed tied freeness transported along a Galois type of the upper tuple |  |
+| open | `infra_79s_descent` | infra | 7.9 (any scheme) descent |  |
+| open | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X |  |
+| open | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate |  |
+| open | `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X |  |
+| open | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
 | done | `lemma_7_11` | goal | Lem 7.11 |  |
 | done | `lemma_7_12` | goal | Lem 7.12 |  |
@@ -890,7 +908,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_diag_eq_transfer` | infra | Equal entries transfer along DiagramEq at equal levels |  |
 | done | `infra_82_diagram_iso_cross` | infra | Cross-system diagram_iso at equal levels (bijective permitted iso matching lists) |  |
 | provisional | `infra_82_exists_general` | infra | 8.2 existence via Thm 7.9 (general W) | `infra_82_finite_realization` |
-| open | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization |  |
+| blocked | `infra_82_finite_realization` | infra | 8.2 finite all-dominated realization | `general_theorem_7_9_scheme` |
 | done | `infra_82_iso_any` | infra | Lemma 8.2(2) for P.scheme at every eligible level |  |
 | done | `infra_82_iso_extend_general` | infra | 8.2 base iso extends to pair iso (general W) |  |
 | done | `infra_82_iso_single` | infra | Lemma 8.2(2) pair iso for P.scheme |  |

@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-08T12:02:14Z",
+ "updated": "2026-12-08T12:06:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
+ "sorryCount": 63,
  "doneCount": 1262,
  "counts": {
-  "open": 56,
-  "blocked": 5,
+  "open": 61,
+  "blocked": 8,
   "provisional": 151,
   "done": 1262,
   "idk": 0
  },
  "goalCounts": {
-  "open": 0,
-  "blocked": 0,
+  "open": 1,
+  "blocked": 2,
   "provisional": 37,
   "done": 152,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
-  "blocked": 5,
+  "open": 60,
+  "blocked": 6,
   "provisional": 114,
   "done": 1110,
   "idk": 0
@@ -44,9 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_st_testing_level",
+   "id": "infra_82_finite_realization",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
+  },
+  {
+   "id": "general_theorem_7_9_scheme_exists",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "general_theorem_7_9_scheme",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -54,14 +64,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 7,
-   "T4": 42,
+   "T4": 41,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 1,
-   "T4": 2,
+   "T4": 3,
    "T5": 1
   },
   "idk": {
@@ -3792,6 +3802,34 @@
    "column": 2
   },
   {
+   "id": "general_proposition_7_5_scheme_embed",
+   "label": "Prop 7.5(1) (any scheme) embedding",
+   "section": 7,
+   "file": "AEC/Section7/general_proposition_7_5_scheme_embed.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3163: an all-dominated Y over X + b embeds over X into any extension N containing b' of the same type, also at a larger eligible level. Arbitrary working scheme; general_proposition_7_5 is the Path-A packaging.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Prop 7.5(1) (any scheme) embedding",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "general_proposition_7_8",
    "label": "Prop 7.8 (Path A only)",
    "section": 8,
@@ -4047,6 +4085,80 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "general_theorem_7_9_scheme",
+   "label": "Theorem 7.9 (any working scheme)",
+   "section": 7,
+   "file": "AEC/Section7/GeneralTheorem79Scheme.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_5_scheme_embed, general_theorem_7_9_scheme_exists. aec.tex 3217 for an arbitrary shape and working scheme (Section 7 preamble 2802: 'C is a working scheme in the sense of Definition 5.2'): existence for finite and Def 7.7 bounded marginals, and the Prop 7.5 embedding.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Theorem 7.9 (any working scheme)",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "general_proposition_7_5_scheme_embed",
+    "general_theorem_7_9_scheme_exists"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "general_proposition_7_5_scheme_embed",
+    "general_theorem_7_9_scheme_exists"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "general_theorem_7_9_scheme_exists",
+   "label": "7.9 (any scheme) existence",
+   "section": 7,
+   "file": "AEC/Section7/GeneralTheorem79Scheme.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_79s_descent, infra_79s_identify, infra_79s_lift_isolate, infra_79s_rename, infra_79s_retraction_pair. Existence clauses of Theorem 7.9 for an arbitrary working scheme, assembled from lift_isolate, retraction_pair, descent, identify and rename (aec.tex 3008–3026).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "7.9 (any scheme) existence",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_79s_descent",
+    "infra_79s_identify",
+    "infra_79s_lift_isolate",
+    "infra_79s_rename",
+    "infra_79s_retraction_pair"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_79s_descent",
+    "infra_79s_identify",
+    "infra_79s_lift_isolate",
+    "infra_79s_rename",
+    "infra_79s_retraction_pair"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
   },
   {
    "id": "infra_10_10_assemble",
@@ -24768,6 +24880,146 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_79s_descent",
+   "label": "7.9 (any scheme) descent",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_descent.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3022: Lemma 6.17 gives tp(b,d/A) = tp(b,d/A')^fr_A; downward transfer (mixed Lemma 7.6) gives isolation over A'. Thus U' is all-dominated over A' + b.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "7.9 (any scheme) descent",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_79s_identify",
+   "label": "7.9 (any scheme) identify A' ≃ X",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_identify.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3026: the retained anchors and bounded diagram homogeneity identify the marginal with p by an isomorphism A' ≃ X.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "7.9 (any scheme) identify A' ≃ X",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_79s_lift_isolate",
+   "label": "7.9 (any scheme) lift and isolate",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_lift_isolate.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3008: lift to a much larger λ by a presentation arrow and apply Proposition 7.8 at λ with θ = ν; every tuple of length ≤ ν jointly with b is isolated relative to b over A. Needs Prop 7.8 for an arbitrary working scheme.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "7.9 (any scheme) lift and isolate",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_79s_rename",
+   "label": "7.9 (any scheme) transport along A' ≃ X",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_rename.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3026: 'Transport gives the required object over X.' All-domination is preserved when the base is renamed along a structural isomorphism.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "7.9 (any scheme) transport along A' ≃ X",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_79s_retraction_pair",
+   "label": "7.9 (any scheme) retraction pair",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_retraction_pair.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3013: ν approximate retractions r_j : U → A from Corollary 6.16 and a level-ν pair A' ≤ U' with r_j[U'] ⊆ A' (6), by the countable closure construction.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "7.9 (any scheme) retraction pair",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_7_10_list_chain",
    "label": "Def 7.10 list-linked witnessing chain",
    "section": 7,
@@ -25166,9 +25418,9 @@
    "label": "8.2 finite all-dominated realization",
    "section": 8,
    "file": "AEC/Section8/infra_82_finite_realization.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Finite tuples are realized in same-level all-dominated extensions on an arbitrary working scheme.",
+   "detail": "TRANSITIVE-BLOCKED on general_theorem_7_9_scheme. Finite tuples are realized in same-level all-dominated extensions on an arbitrary working scheme.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -25177,9 +25429,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_theorem_7_9_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_theorem_7_9_scheme"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -25187,7 +25443,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -56109,6 +56365,46 @@
    "kind": "hard"
   },
   {
+   "from": "infra_79s_lift_isolate",
+   "to": "general_theorem_7_9_scheme_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_retraction_pair",
+   "to": "general_theorem_7_9_scheme_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_descent",
+   "to": "general_theorem_7_9_scheme_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_identify",
+   "to": "general_theorem_7_9_scheme_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_rename",
+   "to": "general_theorem_7_9_scheme_exists",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_9_scheme_exists",
+   "to": "general_theorem_7_9_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_5_scheme_embed",
+   "to": "general_theorem_7_9_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "general_theorem_7_9_scheme",
+   "to": "infra_82_finite_realization",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -56279,7 +56575,11 @@
   "infra_14_3_step",
   "infra_14_4_zero",
   "infra_14_5_point",
-  "infra_82_finite_realization",
+  "infra_79s_descent",
+  "infra_79s_identify",
+  "infra_79s_lift_isolate",
+  "infra_79s_rename",
+  "infra_79s_retraction_pair",
   "infra_82_mark_push_tied",
   "infra_82_mixed_mark_pos",
   "infra_82_mixed_preserve_compute_type",

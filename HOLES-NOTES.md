@@ -2258,3 +2258,24 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
   then strong in an extension of the section; check whether `free_later`/`from_long` only need the
   witness inside an extension of some strong submodel of `N` containing `B` and `xs`), or find the
   paper's route (Cor 6.7 "Types of tuples ... obtained in a larger object are actual ν-types").
+
+### Theorem 7.9 for an arbitrary working scheme (`general_theorem_7_9_scheme`, Dec 8)
+
+- Triage of the "too narrow" cited results. `general_theorem_7_9`, `general_proposition_7_5`
+  and `general_theorem_7_13` are Path A only (`oneVertexShape`, `W = Cl.P.scheme`), while the
+  paper states Section 7 for every working scheme (aec.tex 2802: "Throughout this section, C is a
+  working scheme in the sense of Definition 5.2"). `infra_82_finite_realization` (7.9) and
+  `infra_11_11_dominated` (7.13) need the general versions. `infra_10_1_moved_realization` does
+  not need a general Theorem 6.10: it takes the free lift as a hypothesis (`IsFreeLift`, already
+  defined for every scheme) and uses only its evaluation rule.
+- New node `general_theorem_7_9_scheme` (AEC/Section7/GeneralTheorem79Scheme.lean): aec.tex 3217
+  for every shape and working scheme. Interpretation, not a repair: "at sufficiently closed
+  eligible levels" is an eligible subclass `T` of the Convention 5.3 class `T5` (aec.tex 2132:
+  "The intersection with the bound-closure class is still closed under strictly increasing
+  countable suprema"), so the steps' level classes intersect (`EligibleSubclass.inter`).
+- Pre-decomposed along the proof (aec.tex 3008–3026): `infra_79s_lift_isolate` (lift to λ and
+  Prop 7.8 with θ = ν), `infra_79s_retraction_pair` (Cor 6.16 and closure (6)),
+  `infra_79s_descent` (Lemma 6.17 and downward transfer), `infra_79s_identify` (A' ≃ X),
+  `infra_79s_rename` (transport), and `general_proposition_7_5_scheme_embed` (Prop 7.5 (1), the
+  embedding clause). The assembly `general_theorem_7_9_scheme_exists` and the theorem are proved
+  from these.
