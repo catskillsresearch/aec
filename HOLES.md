@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T17:14:24Z\
-**`sorry` tokens in `AEC/`:** 65 · 51 open · 56 blocked · 0 idk · 1398 done + 125 provisional · 1630 nodes.
+**Updated:** 2026-12-08T17:16:38Z\
+**`sorry` tokens in `AEC/`:** 64 · 49 open · 57 blocked · 0 idk · 1399 done + 125 provisional · 1630 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_75s_embed_same` | open | blocked |
+| `infra_75s_es_step` | open | done |
 
 ## Open now
 
@@ -51,9 +54,7 @@ _None._
 | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products | `AEC/Section7/infra_713s_lift_proj.lean` |  |
 | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
 | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
-| `infra_75s_embed_same` | infra | Prop 7.5(1) (scheme): recursive copy construction into a level-μ target | `AEC/Section7/infra_75s_embed_same.lean` |  |
 | `infra_75s_es_lists` | infra | Prop 7.5 proof (scheme): exhausting lists and union-to-arrow | `AEC/Section7/infra_75s_es_lists.lean` |  |
-| `infra_75s_es_step` | infra | Prop 7.5 proof (scheme): recursion step | `AEC/Section7/infra_75s_es_step.lean` |  |
 | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `AEC/Section7/infra_75s_pf_product.lean` |  |
 | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
@@ -653,10 +654,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_75_product_free_level` | infra | Prop 7.5(3) tied, actual coupling, level joints |  |
 | done | `infra_75_tests_reduction` | infra | Prop 7.5(3) level: testing reduction |  |
 | done | `infra_75s_embed_down` | infra | Prop 7.5(1) (scheme): the type of b' over X is the type of its preimage in the section |  |
-| open | `infra_75s_embed_same` | infra | Prop 7.5(1) (scheme): recursive copy construction into a level-μ target |  |
+| blocked | `infra_75s_embed_same` | infra | Prop 7.5(1) (scheme): recursive copy construction into a level-μ target | `infra_75s_es_lists` |
 | done | `infra_75s_embed_section` | infra | Prop 7.5(1) (scheme): level-μ section of a larger target through which X → N factors |  |
 | open | `infra_75s_es_lists` | infra | Prop 7.5 proof (scheme): exhausting lists and union-to-arrow |  |
-| open | `infra_75s_es_step` | infra | Prop 7.5 proof (scheme): recursion step |  |
+| done | `infra_75s_es_step` | infra | Prop 7.5 proof (scheme): recursion step |  |
 | open | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y |  |
 | open | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection |  |
 | blocked | `infra_75s_pf_tests` | infra | Prop 7.5 (3) (scheme): testing theorem for tied freeness | `general_theorem_6_10_scheme` |

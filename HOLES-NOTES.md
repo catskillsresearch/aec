@@ -3364,3 +3364,18 @@ p_X"). It now also takes the prescription `P`, the realizations of `p_A` by `b` 
 `bN`, and the mark matching `σ` ("taking the mark to the mark"). Its only caller,
 `infra_82_orbit_same_level_mark_pos`, already had these from the marked pairs, so nothing above
 changes. Lemma 8.2 itself is unchanged.
+
+### `infra_75s_es_step` proved (Dec 8) — not an interpretation, not a repair
+- aec.tex 2900: "Suppose the image of c_n has already been chosen with the correct full type over X.
+  Let Z_{n+1} ⊆ X isolate tp(b, c_{n+1}/X). The old image and the source list have the same diagram
+  over Z_{n+1}. Saturation in N extends this bounded match to (b, c_{n+1}, Z_{n+1}). Relative
+  isolation makes its full type over X correct."
+- Proof: isolating fragment Z from Definition 7.4 (`AllDominated`); the old match restricted to the
+  matched entries (bounded even when the old index is not) gives equal diagrams over Z
+  (`infra_79s_diagramEq_of_sameGalois`); `infra_75s_sat_pull` (Definition 5.2(3) saturation pulled
+  back into N by the one-level diagram criterion, as in `infra_610s_move_mixed`) extends the match
+  to c'; equal entries stay equal (one-level diagram criterion), so the extension agrees with the
+  old image; Definition 7.1 isolation gives the full type. Helpers `infra_75s_occ_inj`,
+  `infra_75s_dEq_sub` (sublists), `infra_75s_sat_pull`, all proved.
+- Board: added the missing edges `infra_75s_es_step`, `infra_75s_es_lists` → `infra_75s_embed_same`
+  (its proof cites both).
