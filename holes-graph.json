@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T17:38:53Z",
+ "updated": "2026-12-08T17:41:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 70,
  "doneCount": 1402,
@@ -42,18 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_82_mark_push_tied",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_82_mixed_mark_pos",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -30224,7 +30213,7 @@
    "file": "AEC/Section8/infra_82_mark_push_tied.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_mark_tied_general. An arrow that carries a tuple, with the inclusions commuting, sends the tuple to a tied-free extension.",
+   "detail": "An arrow that carries a tuple, with the inclusions commuting, sends the tuple to a tied-free extension.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30573,7 +30562,7 @@
    "file": "AEC/Section8/infra_82_mixed_mark_pos.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_mark_tied_general. A nonempty mark is tied-free along a mixed-level marked arrow.",
+   "detail": "A nonempty mark is tied-free along a mixed-level marked arrow.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,

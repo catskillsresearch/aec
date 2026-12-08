@@ -31,7 +31,7 @@ theorem infra_78s_anchors {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
-        (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ → #p.idx ≤ θ →
+        (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ → #p.idx ≤ θ → p.ν = μ →
         ∃ seq : ApproximationSequence p, Cl.P.g θ + ls K ≤ seq.τ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
   sorry
 

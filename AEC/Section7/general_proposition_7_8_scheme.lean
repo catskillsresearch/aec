@@ -16,6 +16,10 @@ public import AEC.Section7.infra_79s_mixed_76
 - note: general-scheme version of `proposition_7_8` (single-model, `AEC/Section7/Results.lean`);
   "sufficiently closed" is an eligible subclass of the Convention 5.3 class `T5`, as for
   `general_theorem_7_9_scheme`.
+- interpretation (not a repair, Dec 8): `p` is a type over `X` at `X`'s level (`p.ν = μ`). Section 7
+  preamble (aec.tex 2802): "All objects and extensions in a displayed type are at one eligible level,
+  unless a change of level is stated." The one caller (`infra_79s_lift_isolate`) applies it to a
+  same-level tuple (`asTuple`).
 -/
 
 @[expose] public section
@@ -37,7 +41,7 @@ theorem general_proposition_7_8_scheme {K : AbstractElementaryClass.{u}} {S : Sy
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
         (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
-        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) →
+        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = μ →
         ∃ (U : W.Object μ hμ)
           (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ U))
           (hf : W.permitted (X := X) (Y := U) f)
@@ -49,9 +53,9 @@ theorem general_proposition_7_8_scheme {K : AbstractElementaryClass.{u}} {S : Sy
   obtain ⟨T6, h6, H6⟩ := infra_79s_mixed_76 W hW T5 hT5
   obtain ⟨T1, h1, H1⟩ := infra_78s_pair W hW T5 hT5 Cl
   refine ⟨T1 ∩ T6, h1.inter h6, ?_⟩
-  rintro μ ⟨m1, m6⟩ hμ X p θ hθ hθμ hp
+  rintro μ ⟨m1, m6⟩ hμ X p θ hθ hθμ hp hpν
   obtain ⟨κ, hκ, k6, hμκ, A, U, Xi, Yi, φ, hφ, incl, hincl, fa, hfa, fu, j, hj, b, -, hgal, hall⟩ :=
-    H1 T6 h6 μ m1 hμ X p θ hθ hθμ hp
+    H1 T6 h6 μ m1 hμ X p θ hθ hθμ hp hpν
   refine ⟨U, SystemArrow.comp φ incl, W.comp φ incl (W.structural_iso X A φ hφ) hincl, b, hgal, ?_⟩
   intro J c hJ
   obtain ⟨hg, ht, hiso⟩ := hall c hJ

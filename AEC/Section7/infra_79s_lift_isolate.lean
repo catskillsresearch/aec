@@ -69,7 +69,7 @@ theorem infra_79s_lift_isolate {K : AbstractElementaryClass.{u}} {S : SystemShap
     · exact Or.inl hfin
     · exact Or.inr ⟨hsmall.le, hc⟩
   obtain ⟨U, f, hf, bU, hgalU, hisoU⟩ := H2 l l2 hl B (asTuple g hg bq) ν
-    (W.eligible_infinite ν hν) hνl h78
+    (W.eligible_infinite ν hν) hνl h78 rfl
   obtain ⟨hgal', htied'⟩ := H3 ν l n3 l3 hν hl hνl X p hsmall hpl ι hι g hg f hf bq bU hgal htied hgalU
   exact ⟨B, U, ι, hι, f, hf, bU, hgal', htied', fun c hc => hisoU c hc⟩
 

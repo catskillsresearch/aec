@@ -44,7 +44,7 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       ∀ T' : Set Cardinal.{u}, EligibleSubclass T5 T' →
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
         (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
-        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) →
+        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = μ →
         ∃ (κ : Cardinal.{u}) (hκ : κ ∈ W.eligible), κ ∈ T' ∧ μ ≤ κ ∧
         ∃ (A U : W.Object μ hμ) (Xi Yi : W.Object κ hκ)
           (φ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ A))
@@ -74,13 +74,13 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨Tk, hk, Hk⟩ := infra_78s_shrink W hW T5 hT5 Cl
   obtain ⟨Tr, hr, Hr⟩ := infra_78s_return W hW T5 hT5 Cl
   refine ⟨Ta ∩ Te ∩ Tk ∩ Tr, ((ha.inter he).inter hk).inter hr, ?_⟩
-  rintro T' hT' μ ⟨⟨⟨ma, me⟩, mk⟩, mr⟩ hμ X p θ hθ hθμ hp
+  rintro T' hT' μ ⟨⟨⟨ma, me⟩, mk⟩, mr⟩ hμ X p θ hθ hθμ hp hpν
   have hpθ : #p.idx ≤ θ := by
     rcases hp with hfin | ⟨hle, -⟩
     · exact (Cardinal.lt_aleph0_of_finite p.idx).le.trans hθ
     · exact hle
   -- "Fix a bounded approximation list I_p in X which determines p at a sufficient testing arity."
-  obtain ⟨seq, hτ, hlen⟩ := Ha μ ma hμ X p θ hθ hθμ hpθ
+  obtain ⟨seq, hτ, hlen⟩ := Ha μ ma hμ X p θ hθ hθμ hpθ hpν
   -- levels, seed and the matrix
   obtain ⟨ρ, κ, hκ, ⟨kT', ks⟩, hμρ, hpow, hρκ, M, hM⟩ :=
     He (T' ∩ Ts) (hT'.inter hs) μ me hμ X p θ hθ hθμ hp seq

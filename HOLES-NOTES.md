@@ -3446,3 +3446,11 @@ changes. Lemma 8.2 itself is unchanged.
 - New node `infra_82_mark_tied_general` (levels ν ≤ μ): realizations of `p_A`, `p_B` by the marks,
   a commuting pair carrying the mark to the mark ⇒ the carried mark is tied free over `A`.
   `mark_push_tied` is the case ν = μ; `mixed_mark_pos` the case `M.μ < N.μ` with θ = 0.
+
+### Prop 7.8 (scheme) types at X's level (Dec 8) — interpretation, NOT a repair
+- `general_proposition_7_8_scheme`, `infra_78s_pair`, `infra_78s_anchors` now assume `p.ν = μ`.
+  Paper, Section 7 preamble (aec.tex 2802): "All objects and extensions in a displayed type are at
+  one eligible level, unless a change of level is stated." Prop 7.8 (2931): "let X be an object
+  there, and let p = tp(b/X) be a finite-tuple type". Needed by Lemma 6.9 for any scheme
+  (`infra_69s_exists_seq`, which takes `p.ν = ν`) for the anchors I_p. The only caller,
+  `infra_79s_lift_isolate`, applies 7.8 to a same-level `asTuple` (`rfl`).
