@@ -45,7 +45,39 @@ theorem infra_73s_br_place {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           (Sum.elim q.val (fun b => General.occMap (SystemArrow.comp ψ q.incl) (p b)))
           (Sum.elim (fun a => tail.N.occ hμ J' hJ' (z a))
             (fun b => (tail.N.atLevel hμ).pushOcc slot hI hJ' (p b))) := by
-  sorry
+  classical
+  obtain ⟨ν, hν, host, incl, hincl, idx, val⟩ := q
+  dsimp only at hqν hα ⊢
+  subst hqν
+  have hsame : hν = hμ := proof_irrel _ _
+  subst hsame
+  have hμC : ν ∈ tail.C.tail := (tail.mem hμT).1
+  have hμ0 : ℵ₀ < ν := (tail.mem hμT).2.1
+  have hlabμ : ∀ v, #(tail.fs.Lab v) < ν := fun v => (hb v).trans hχμ
+  have hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
+      (p : β → Occurrence K S (W.asSystem hν ((tail.N.atLevel hν).pres I hI))) (ι : β' → β),
+      W.DiagramEq (X := host) (Y := host)
+        (fun i => Sum.elim val (fun b => General.occMap (SystemArrow.comp ψ incl) (p b))
+          (Sum.map id ι i))
+        (Sum.elim val (fun b => General.occMap (SystemArrow.comp ψ incl) (p (ι b)))) := by
+    intro β β' hβ hβ' p ι
+    have he : (fun i => Sum.elim val (fun b => General.occMap (SystemArrow.comp ψ incl) (p b))
+        (Sum.map id ι i)) =
+        Sum.elim val (fun b => General.occMap (SystemArrow.comp ψ incl) (p (ι b))) := by
+      funext i; cases i <;> rfl
+    rw [he]
+    exact W.diagram_refl _ _
+  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := General.general_64_wellOrdered hW tail.C hμC hμ0
+    hlabμ tail.N hI σ χ hσ hσχ hχμ hpow hb (α := idx) hα
+    (fun {β} _ _ => host) (fun {β} _ _ => SystemArrow.comp ψ incl)
+    (fun {β} _ _ => W.comp ψ incl hψ hincl) (fun {β} _ _ => val) hcoh
+  choose rep hrep using tail.N.exists_termRep hν J' hJ'
+  refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot, fun a => rep (z a), ?_⟩
+  intro β hβ p
+  have h := hz hβ p
+  have he : (fun a => tail.N.occ hν J' hJ' (rep (z a))) = z := funext fun a => hrep (z a)
+  rw [he]
+  exact h
 
 end
 end AEC

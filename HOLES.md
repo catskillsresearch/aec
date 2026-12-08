@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:59:52Z\
-**`sorry` tokens in `AEC/`:** 49 · 39 open · 49 blocked · 0 idk · 1496 done + 134 provisional · 1718 nodes.
+**Updated:** 2026-12-08T22:02:18Z\
+**`sorry` tokens in `AEC/`:** 48 · 38 open · 49 blocked · 0 idk · 1497 done + 134 provisional · 1718 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_73s_br_seq` | open | done |
+| `infra_73s_br_place` | open | done |
 
 ## Open now
 
@@ -48,7 +48,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_73s_br_moved` | infra | Prop 7.3 (scheme): q answers a test and its block-moved copy alike | `AEC/Section7/infra_73s_br_moved.lean` |  |
-| `infra_73s_br_place` | infra | Prop 7.3 (scheme): a Lemma 6.4 placement of q over F(I) ≅ A | `AEC/Section7/infra_73s_br_place.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
 | `infra_78s_sh_build` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A | `AEC/Section7/infra_78s_sh_build.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
@@ -662,10 +661,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `infra_73s_block_restrict` |
 | done | `infra_73s_alt2_of_block` | infra | Prop 7.3 (scheme): the second alternative from a block arrow |  |
 | provisional | `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor | `infra_73s_br_core` |
-| provisional | `infra_73s_br_core` | infra | Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor | `infra_73s_br_moved`, `infra_73s_br_place` |
+| provisional | `infra_73s_br_core` | infra | Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor | `infra_73s_br_moved` |
 | done | `infra_73s_br_fix` | infra | Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy |  |
 | open | `infra_73s_br_moved` | infra | Prop 7.3 (scheme): q answers a test and its block-moved copy alike |  |
-| open | `infra_73s_br_place` | infra | Prop 7.3 (scheme): a Lemma 6.4 placement of q over F(I) ≅ A |  |
+| done | `infra_73s_br_place` | infra | Prop 7.3 (scheme): a Lemma 6.4 placement of q over F(I) ≅ A |  |
 | done | `infra_73s_br_seq` | infra | Prop 7.3 (scheme): a sublist of length (τ+ℵ₀)⁺ of an approximation list is one |  |
 | done | `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 |  |
 | done | `infra_73s_restrict_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q |  |

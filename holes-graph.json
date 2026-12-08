@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:59:52Z",
+ "updated": "2026-12-08T22:02:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 1496,
+ "sorryCount": 48,
+ "doneCount": 1497,
  "counts": {
-  "open": 39,
+  "open": 38,
   "blocked": 49,
   "provisional": 134,
-  "done": 1496,
+  "done": 1497,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 39,
+  "open": 38,
   "blocked": 41,
   "provisional": 93,
-  "done": 1346,
+  "done": 1347,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_73s_br_seq",
+   "id": "infra_73s_br_place",
    "from": "open",
    "to": "done"
   }
@@ -25044,8 +25044,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_73s_br_moved",
-    "infra_73s_br_place"
+    "infra_73s_br_moved"
    ],
    "declKind": "theorem",
    "deps": [
@@ -25126,7 +25125,7 @@
    "label": "Prop 7.3 (scheme): a Lemma 6.4 placement of q over F(I) ≅ A",
    "section": 7,
    "file": "AEC/Section7/infra_73s_br_place.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2870 'By Lemma 6.4, give both types placements over the displayed presentation of A'; general_64_wellOrdered.",
    "path": "main",
@@ -25135,7 +25134,7 @@
    "paper": "Prop 7.3 (scheme): a Lemma 6.4 placement of q over F(I) ≅ A",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -25145,7 +25144,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66009,7 +66007,6 @@
   "infra_12_6_above",
   "infra_713_prime_hull",
   "infra_73s_br_moved",
-  "infra_73s_br_place",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

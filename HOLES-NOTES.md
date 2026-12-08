@@ -4053,3 +4053,7 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
 - `infra_73s_br_seq` proved (Dec 8): a subset of (τ+ℵ₀)⁺ indices (`le_mk_iff_exists_set`) keeps
   `concat_bounded` and `few_exceptions` (the exceptional indices of a query inject into those of the full
   list). aec.tex 2868 "Its size has a bound depending only on σ". Not a repair.
+- `infra_73s_br_place` proved (Dec 8): `General.general_64_wellOrdered` with the constant host `q.host`,
+  arrow `ψ ; q.incl`, prescription `q.val` (coherence is reflexivity of the reindexed list), and term
+  representatives of the placed tuple (`exists_termRep`). aec.tex 2870 "By Lemma 6.4, give both types
+  placements over the displayed presentation of A". Not a repair.
