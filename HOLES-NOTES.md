@@ -2605,3 +2605,6 @@ Quote: "To make the successor choice, include in the bounded match the entire en
   point y outside cl(P(A) ∪ ys) — exactly the `IsProductOverModel` clause. Hypothesis is
   independence over P(A) ∪ ys, not only P(A): a point in that closure lies in every such M'. Reduced
   to the stub `infra_713_prime_hull` (placed all-dominated hull; its points are in cl(P(A) ∪ ys)).
+- `infra_14_2_su_union` DONE (Dec 8): the ω-chain of factor embeddings (strong by coherence),
+  `K.chain_union` and `K.chain_upper`; the union's image is the union of the images by
+  `ChainUnion.covers`.

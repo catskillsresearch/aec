@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T13:23:14Z",
+  "updated": "2026-12-08T13:23:21Z",
   "note": "Node ids that were marked done on the AEC board at the time the Ananova–Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
   "verified": [
     "AllDominated.append",
@@ -958,6 +958,7 @@
     "infra_10_7_st_copies_step",
     "infra_79s_restrict_type",
     "infra_79s_transport",
-    "general_theorem_7_13_prime_avoid"
+    "general_theorem_7_13_prime_avoid",
+    "infra_14_2_su_union"
   ]
 }

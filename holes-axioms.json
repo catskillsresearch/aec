@@ -434,6 +434,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_theorem_7_13_prime_avoid": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_theorem_7_13_scheme": [
    "propext",
    "sorryAx",
@@ -1262,7 +1268,6 @@
   ],
   "infra_14_2_su_union": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2093,6 +2098,12 @@
   ],
   "infra_713_pi_core": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713_prime_hull": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5912,15 +5923,9 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "general_theorem_7_13_prime_avoid": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:22:18Z",
+ "generated": "2026-12-08T13:23:46Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6007,6 +6012,7 @@
   "general_tail_pad_closed": "theorem",
   "general_theorem_6_6": "theorem",
   "general_theorem_7_13": "theorem",
+  "general_theorem_7_13_prime_avoid": "theorem",
   "general_theorem_7_13_scheme": "theorem",
   "general_theorem_7_9": "theorem",
   "general_theorem_7_9_scheme": "theorem",
@@ -6320,6 +6326,7 @@
   "infra_713_lift_pi": "theorem",
   "infra_713_lift_pi_mixed": "theorem",
   "infra_713_pi_core": "theorem",
+  "infra_713_prime_hull": "theorem",
   "infra_713_productTied_base_change": "theorem",
   "infra_713_productTied_base_change_mixed": "theorem",
   "infra_713_productTied_congr_joint": "theorem",

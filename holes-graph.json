@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:23:14Z",
+ "updated": "2026-12-08T13:23:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
- "doneCount": 1297,
+ "sorryCount": 70,
+ "doneCount": 1298,
  "counts": {
   "open": 69,
-  "blocked": 21,
+  "blocked": 20,
   "provisional": 139,
-  "done": 1297,
+  "done": 1298,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 67,
-  "blocked": 17,
+  "blocked": 16,
   "provisional": 102,
-  "done": 1145,
+  "done": 1146,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_14_2_su_ls_closure",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_14_2_su_union",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -4084,7 +4095,7 @@
    "blockers": [
     "infra_713_prime_hull"
    ],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [
     "infra_713_prime_hull"
    ],
@@ -13815,7 +13826,7 @@
    "label": "Lem 14.2 subcubes: countable LS closure",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_su_ls_closure.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "At each finite stage choose, by the Löwenheim–Skolem axiom, strong submodels of the ambient vertices containing all requests so far ... These operations make at most χ requests at each stage (aec.tex 5304–5310). Finitely many ambient models, a seed of ≤ χ requests and a finitary request rule.",
    "path": "main",
@@ -13826,9 +13837,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_14_2_su_union"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_14_2_su_union"
@@ -13840,7 +13849,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_2_su_small",
@@ -13868,7 +13877,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_2_su_system",
@@ -13898,14 +13907,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_14_2_su_union",
    "label": "Lem 14.2 subcubes: strong ω-union",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_su_union.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Take the unions of the chosen models through the countable process. Coherence makes all successive and vertex inclusions strong, and the AEC chain axioms give strong limit models U ≤_K X (aec.tex 5312).",
    "path": "main",
@@ -13913,7 +13922,7 @@
    "paperGoal": false,
    "paper": "Lem 14.2 subcubes: strong ω-union",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -13922,7 +13931,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13974,7 +13982,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_14_3_assemble",
@@ -58324,7 +58332,9 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_14_2_su_union",
+  "infra_14_2_su_ls_closure",
+  "infra_14_2_su_small",
+  "infra_14_2_su_system",
   "infra_14_3_step",
   "infra_14_5_point",
   "infra_713_prime_hull",
