@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T16:51:24Z",
+ "updated": "2026-12-08T16:56:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
+ "sorryCount": 65,
  "doneCount": 1395,
  "counts": {
-  "open": 47,
+  "open": 49,
   "blocked": 58,
   "provisional": 125,
   "done": 1395,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 47,
+  "open": 49,
   "blocked": 50,
   "provisional": 92,
   "done": 1238,
@@ -24689,6 +24689,62 @@
     "Quot.sound"
    ],
    "column": 5
+  },
+  {
+   "id": "infra_75s_es_lists",
+   "label": "Prop 7.5 proof (scheme): exhausting lists and union-to-arrow",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_es_lists.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2900 'Choose increasing bounded lists c_n, n < ω, exhausting Y; include b, the prescribed initial data, and exhaustions of every vertex by smaller strong submodels ... The strong-submodel exhaustions and the map criterion in the working package show that this map is an arrow.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5 proof (scheme): exhausting lists and union-to-arrow",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_75s_es_step",
+   "label": "Prop 7.5 proof (scheme): recursion step",
+   "section": 7,
+   "file": "AEC/Section7/infra_75s_es_step.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2900 'Let Z_{n+1} ⊆ X isolate tp(b, c_{n+1}/X). The old image and the source list have the same diagram over Z_{n+1}. Saturation in N extends this bounded match to (b, c_{n+1}, Z_{n+1}). Relative isolation makes its full type over X correct.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.5 proof (scheme): recursion step",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_75s_pf_product",
@@ -62161,6 +62217,8 @@
   "infra_12_6_above",
   "infra_69s_exists_seq",
   "infra_713_prime_hull",
+  "infra_75s_es_lists",
+  "infra_75s_es_step",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
