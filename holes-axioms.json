@@ -2210,7 +2210,6 @@
   ],
   "infra_74_alldom_reindex": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5785,7 +5784,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T12:35:15Z",
+ "generated": "2026-12-08T12:38:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:35:15Z\
-**`sorry` tokens in `AEC/`:** 64 · 63 open · 13 blocked · 0 idk · 1267 done + 154 provisional · 1497 nodes.
+**Updated:** 2026-12-08T12:38:12Z\
+**`sorry` tokens in `AEC/`:** 63 · 62 open · 11 blocked · 0 idk · 1269 done + 155 provisional · 1497 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_11_fresh_pi` | open | blocked |
+| `infra_74_alldom_reindex` | open | done |
 
 ## Open now
 
@@ -65,7 +65,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `AEC/Section7/infra_713s_continuity.lean` |  |
 | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `AEC/Section7/infra_713s_lift.lean` |  |
 | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `AEC/Section7/infra_713s_unique.lean` |  |
-| `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing | `AEC/Section7/infra_74_alldom_reindex.lean` |  |
 | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `AEC/Section7/infra_79s_identify.lean` |  |
 | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `AEC/Section7/infra_79s_lift_isolate.lean` |  |
 | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `AEC/Section7/infra_79s_mixed_76.lean` |  |
@@ -606,7 +605,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
-| open | `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing |  |
+| done | `infra_74_alldom_reindex` | infra | Def 7.4 all-domination reindexing |  |
 | done | `infra_75_back` | infra | Prop 7.5(2) back step |  |
 | done | `infra_75_back_base` | infra | 7.5 back step along the base arrow |  |
 | done | `infra_75_back_beyond` | infra | 7.5 back step off the current chains |  |
@@ -1704,10 +1703,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
 | done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
 | done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
-| blocked | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `general_theorem_7_13_scheme`, `infra_11_11_fresh_one`, `infra_11_11_fresh_pi`, `infra_74_alldom_reindex` |
+| blocked | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `general_theorem_7_13_scheme`, `infra_11_11_fresh_one` |
 | open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
 | open | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
-| blocked | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent | `infra_11_11_product` |
+| done | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
 | done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
 | done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
 | provisional | `infra_11_11_product` | infra | Claim 11.11 finite product | `infra_11_11_product_pos` |
@@ -1835,7 +1834,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_main_construction` | infra | lemma_14_2: main construction or reduction from English |  |
 | done | `infra_14_2_minus` | infra | Lem 14.2 pieces on the minus side |  |
 | provisional | `infra_14_2_partitions` | infra | Lem 14.2 matched basis partitions | `infra_14_2_plus` |
-| blocked | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `infra_pm_closure` |
+| provisional | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side | `infra_pm_augment`, `infra_pm_closure` |
 | provisional | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `infra_14_2_partitions`, `infra_14_2_subcubes` |
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
 | open | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |
