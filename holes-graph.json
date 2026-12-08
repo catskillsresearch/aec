@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:21:09Z",
+ "updated": "2026-12-08T15:21:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
- "doneCount": 1349,
+ "sorryCount": 70,
+ "doneCount": 1350,
  "counts": {
   "open": 60,
-  "blocked": 38,
+  "blocked": 37,
   "provisional": 135,
-  "done": 1349,
+  "done": 1350,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 60,
-  "blocked": 31,
+  "blocked": 30,
   "provisional": 98,
-  "done": 1197,
+  "done": 1198,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_maps",
+   "id": "infra_10_1_move",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_10_1_move_query",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -4969,7 +4974,7 @@
    "label": "10.1 move a bounded query from B into A (any working scheme)",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_move.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3988 'the free-extension construction moves c into A': saturation (Def 5.2(3)) then homogeneity at A's level; general form of infra_78_move_mixed.",
    "path": "main",
@@ -4985,7 +4990,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -4997,7 +5001,7 @@
    "label": "10.1 sequence-move of a query over the approximation sequence",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_move_query.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 3988 'over enough of the chosen approximations for p': one move over the concatenated sequence is a sequence-move (General.infra_78_isMoveMixed).",
    "path": "main",
@@ -5008,9 +5012,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_1_move"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_1_move"
