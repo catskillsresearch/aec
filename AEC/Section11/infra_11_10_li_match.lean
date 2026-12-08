@@ -28,7 +28,38 @@ theorem infra_11_10_li_match {α β : Type u} {μ : Cardinal.{u}} (hμ : ℵ₀ 
     (ha : ∀ i, a i ∈ A) (hb : ∀ i, b i ∈ B) (hai : Function.Injective a)
     (hbi : Function.Injective b) :
     ∃ e : A ≃ B, ∀ i, (e ⟨a i, ha i⟩ : β) = b i := by
-  sorry
+  classical
+  -- the matched points of `A` and of `B`, each in bijection with `ι`
+  let pA : A → Prop := fun x => ∃ i, a i = x.1
+  let pB : B → Prop := fun y => ∃ i, b i = y.1
+  let eA : ι ≃ {x : A // pA x} := Equiv.ofBijective (fun i => ⟨⟨a i, ha i⟩, i, rfl⟩)
+    ⟨fun i j h => hai (congrArg (fun x : {x : A // pA x} => x.1.1) h),
+      fun ⟨x, i, hi⟩ => ⟨i, Subtype.ext (Subtype.ext hi)⟩⟩
+  let eB : ι ≃ {y : B // pB y} := Equiv.ofBijective (fun i => ⟨⟨b i, hb i⟩, i, rfl⟩)
+    ⟨fun i j h => hbi (congrArg (fun y : {y : B // pB y} => y.1.1) h),
+      fun ⟨y, i, hi⟩ => ⟨i, Subtype.ext (Subtype.ext hi)⟩⟩
+  -- "Both full ... have size µ, and the prescribed match uses fewer than µ coordinates": the
+  -- unmatched remainders both have size µ.
+  have hAinf : Infinite A := Cardinal.infinite_iff.mpr (hA ▸ hμ)
+  have hBinf : Infinite B := Cardinal.infinite_iff.mpr (hB ▸ hμ)
+  have hcA : #{x : A // ¬ pA x} = μ := by
+    have h := Cardinal.mk_compl_of_infinite {x : A | pA x}
+      (by rw [hA]; exact (Cardinal.mk_congr eA.symm).trans_lt hι)
+    exact h.trans hA
+  have hcB : #{y : B // ¬ pB y} = μ := by
+    have h := Cardinal.mk_compl_of_infinite {y : B | pB y}
+      (by rw [hB]; exact (Cardinal.mk_congr eB.symm).trans_lt hι)
+    exact h.trans hB
+  obtain ⟨eC⟩ : Nonempty ({x : A // ¬ pA x} ≃ {y : B // ¬ pB y}) :=
+    Cardinal.eq.mp (hcA.trans hcB.symm)
+  refine ⟨(Equiv.sumCompl pA).symm.trans
+    ((Equiv.sumCongr (eA.symm.trans eB) eC).trans (Equiv.sumCompl pB)), fun i => ?_⟩
+  have hp : pA ⟨a i, ha i⟩ := ⟨i, rfl⟩
+  simp only [Equiv.trans_apply, Equiv.sumCompl_symm_apply_of_pos hp, Equiv.sumCongr_apply,
+    Sum.map_inl, Equiv.sumCompl_apply_inl]
+  have : eA.symm ⟨⟨a i, ha i⟩, hp⟩ = i := eA.symm_apply_eq.mpr rfl
+  rw [this]
+  rfl
 
 end
 end AEC

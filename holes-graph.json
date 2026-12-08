@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:35:00Z",
+ "updated": "2026-12-08T16:37:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 74,
- "doneCount": 1383,
+ "sorryCount": 73,
+ "doneCount": 1384,
  "counts": {
   "open": 55,
-  "blocked": 59,
+  "blocked": 58,
   "provisional": 125,
-  "done": 1383,
+  "done": 1384,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 55,
-  "blocked": 51,
+  "blocked": 50,
   "provisional": 92,
-  "done": 1226,
+  "done": 1227,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_610s_move_mixed",
+   "id": "infra_11_10_li_match",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_11_10_tb_leaf_iso",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
    "id": "infra_11_10_li_root",
-   "from": "open",
-   "to": "blocked"
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -9885,7 +9880,7 @@
    "label": "infra_11_10_li_match",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_li_match.lean",
-   "status": "open",
+   "status": "done",
    "detail": "Claim 11.10 leaf iso: extend a match of fewer than mu coordinates to a bijection of sets of size mu (aec.tex 4500 'Extend that match to a bijection of root complements ... extend the prescribed matches of marked coordinates to bijections of the full pieces, whose sizes are µ').",
    "path": "main",
    "kind": "infra",
@@ -9902,7 +9897,6 @@
    "column": 7,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]
@@ -9912,7 +9906,7 @@
    "label": "infra_11_10_li_root",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_li_root.lean",
-   "status": "blocked",
+   "status": "open",
    "detail": "Claim 11.10 leaf iso: root isomorphism W_0 = U_0 over X_0 carrying the root marked coordinates, from the second assertion for zero axes on the restrictions to no axes (aec.tex 4500; Lemma 11.5 restriction 4364).",
    "path": "main",
    "kind": "infra",
@@ -9922,9 +9916,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_10_li_match"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_10_li_match",
@@ -10266,7 +10258,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_li_match",
     "infra_11_10_li_root"
    ],
    "declKind": "theorem",
