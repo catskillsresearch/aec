@@ -26,6 +26,132 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- A vertexwise bijective system arrow has a two-sided inverse arrow (any shape; copy of
+`infra_82_inverse_arrow_general`, which lives in Section 8). -/
+theorem infra_713s_wu_inverse_arrow {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {X Y : SystemObject K S}
+    (e : SystemArrow K S X Y) (hbij : ∀ v, Function.Bijective (e.onVertex v)) :
+    ∃ g : SystemArrow K S Y X,
+      (∀ v x, e.onVertex v (g.onVertex v x) = x) ∧
+      (∀ v x, g.onVertex v (e.onVertex v x) = x) := by
+  classical
+  let E : ∀ v, (X.obj v).carrier ≃[K.τ] (Y.obj v).carrier := fun v =>
+    { toEquiv := Equiv.ofBijective _ (hbij v)
+      map_fun' := fun φ x => (e.onVertex v).map_fun φ x
+      map_rel' := fun r x => (e.onVertex v).map_rel r x }
+  have hEg : ∀ v, (e.onVertex v).comp (E v).symm.toEmbedding =
+      Language.Embedding.refl K.τ (Y.obj v).carrier := fun v => by
+    ext y
+    exact (E v).apply_symm_apply y
+  refine ⟨⟨fun v => (E v).symm.toEmbedding, fun v => K.coherence _ _ (e.onVertex v)
+      (K.strong_refl _ (Y.inK v)) (e.onVertex_strong v) (hEg v), ?_⟩,
+    fun v x => (E v).apply_symm_apply x, fun v x => (E v).symm_apply_apply x⟩
+  intro i j h
+  ext y
+  apply (e.onVertex j).injective
+  simp only [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding]
+  have hL : e.onVertex j ((E j).symm (Y.edge h y)) = Y.edge h y :=
+    (E j).apply_symm_apply _
+  have hR : e.onVertex j (X.edge h ((E i).symm y)) =
+      Y.edge h (e.onVertex i ((E i).symm y)) := by
+    simpa [Language.Embedding.comp_apply] using
+      DFunLike.congr_fun (e.comm h) ((E i).symm y)
+  have hy : e.onVertex i ((E i).symm y) = y := (E i).apply_symm_apply y
+  rw [hL, hR, hy]
+
+/-- A witnessing chain's reflexive step is the identity (any scheme). -/
+theorem infra_713s_wu_step_refl {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A : W.Object μ hμ} {L : TupleList W hμ A} [LinearOrder L.δ]
+    (D : General.TiedListWitnessingChain L) (i : WithTop L.δ) (h : i ≤ i) :
+    D.step h = SystemArrow.refl _ :=
+  SystemArrow.ext fun v => DFunLike.ext _ _ fun x => by
+    have e := DFunLike.congr_fun (D.step_comp h h v) x
+    exact ((D.step h).onVertex v).injective e
+
+/-- **Arrows out of a continuous stage (any scheme).** If a stage `M_k` of a witnessing chain is
+continuous (Definition 7.10), a coherent family of arrows `M_{φ i} → Z` along a cofinal
+monotone `φ` into `k` factors through `M_k`: the chain union of the earlier stages (Definition 5.2)
+maps onto `M_k`, and its inverse (coherence) composed with the universal arrow gives the factor.
+Port of `infra_712u_factor_continuous`. -/
+theorem infra_713s_wu_factor_continuous {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A : W.Object μ hμ} {L : TupleList W hμ A} [LinearOrder L.δ]
+    (D : General.TiedListWitnessingChain L) (k : WithTop L.δ) (hs : ∀ i, ¬ i ⋖ k)
+    (hne : ∃ i, i < k)
+    {ι : Type u} [LinearOrder ι] [Nonempty ι] (φ : ι → WithTop L.δ) (hφm : Monotone φ)
+    (hφ : ∀ i, φ i < k) (hcof : ∀ j, j < k → ∃ i, j ≤ φ i)
+    (Z : W.Object μ hμ)
+    (t : ∀ i : ι, SystemArrow K S (W.asSystem hμ (D.stage (φ i))) (W.asSystem hμ Z))
+    (ht : ∀ i, W.permitted (X := D.stage (φ i)) (Y := Z) (t i))
+    (htc : ∀ i j (h : i ≤ j), SystemArrow.comp (D.step (hφm h)) (t j) = t i) :
+    ∃ T : SystemArrow K S (W.asSystem hμ (D.stage k)) (W.asSystem hμ Z),
+      W.permitted (X := D.stage k) (Y := Z) T ∧
+      ∀ i, SystemArrow.comp (D.step (le_of_lt (hφ i))) T = t i := by
+  classical
+  have hU := hW.1
+  -- every element of `M_k` comes from some `M_{φ i}` (continuity and cofinality)
+  have hcover : ∀ v (x : ((W.asSystem hμ (D.stage k)).obj v).carrier),
+      ∃ i : ι, ∃ y, (D.step (le_of_lt (hφ i))).onVertex v y = x := by
+    intro v x
+    obtain ⟨j, hj, y, rfl⟩ := D.continuous k hs hne v x
+    obtain ⟨i, hi⟩ := hcof j hj
+    refine ⟨i, (D.step hi).onVertex v y, ?_⟩
+    exact DFunLike.congr_fun (D.step_comp hi (le_of_lt (hφ i)) v) y
+  have hrefl : ∀ i : ι, D.step (hφm (le_refl i)) = SystemArrow.refl _ :=
+    fun i => infra_713s_wu_step_refl D _ _
+  have hcomp : ∀ (i j l : ι) (hij : i ≤ j) (hjl : j ≤ l),
+      SystemArrow.comp (D.step (hφm hij)) (D.step (hφm hjl)) = D.step (hφm (hij.trans hjl)) :=
+    fun i j l hij hjl => SystemArrow.ext fun v => D.step_comp _ _ v
+  have hcard : ∀ v, ∃ Aset : Set (Σ i : ι, ((W.asSystem hμ (D.stage (φ i))).obj v).carrier),
+      #Aset ≤ μ ∧ ∀ i (x : ((W.asSystem hμ (D.stage (φ i))).obj v).carrier), ∃ p, p ∈ Aset ∧
+        ∃ (m : ι) (him : i ≤ m) (hpm : p.1 ≤ m),
+          (D.step (hφm him)).onVertex v x = (D.step (hφm hpm)).onVertex v p.2 := by
+    intro v
+    let c : ((W.asSystem hμ (D.stage k)).obj v).carrier →
+        Σ i : ι, ((W.asSystem hμ (D.stage (φ i))).obj v).carrier :=
+      fun x => ⟨(hcover v x).choose, (hcover v x).choose_spec.choose⟩
+    have hc : ∀ x, (D.step (le_of_lt (hφ (c x).1))).onVertex v (c x).2 = x :=
+      fun x => (hcover v x).choose_spec.choose_spec
+    refine ⟨Set.range c, ?_, fun i x => ?_⟩
+    · refine (Cardinal.mk_range_le).trans ?_
+      exact (W.vertex_card hμ (D.stage k) v).le
+    · let x' := (D.step (le_of_lt (hφ i))).onVertex v x
+      refine ⟨c x', ⟨x', rfl⟩, max i (c x').1, le_max_left _ _, le_max_right _ _, ?_⟩
+      apply ((D.step (le_of_lt (hφ (max i (c x').1)))).onVertex v).injective
+      have e1 := DFunLike.congr_fun (D.step_comp (hφm (le_max_left i (c x').1))
+        (le_of_lt (hφ (max i (c x').1))) v) x
+      have e2 := DFunLike.congr_fun (D.step_comp (hφm (le_max_right i (c x').1))
+        (le_of_lt (hφ (max i (c x').1))) v) (c x').2
+      exact (e1.trans (hc x').symm).trans e2.symm
+  obtain ⟨U₀, m, hm, hmc, hmcov, hfac⟩ := hU.union hμ ι (fun i => D.stage (φ i))
+    (fun i j h => D.step (hφm h)) (fun i j h => D.step_arrow _) hrefl hcomp hcard
+  -- the union maps onto `M_k`
+  obtain ⟨toK, htoK, htoKc⟩ := hfac hμ (D.stage k) (fun i => D.step (le_of_lt (hφ i)))
+    (fun i => D.step_arrow _) (fun i j h => SystemArrow.ext fun v => D.step_comp _ _ v) le_rfl
+  have hbij : ∀ v, Function.Bijective (toK.onVertex v) := by
+    intro v
+    refine ⟨(toK.onVertex v).injective, fun x => ?_⟩
+    obtain ⟨i, y, rfl⟩ := hcover v x
+    refine ⟨(m i).onVertex v y, ?_⟩
+    have := congrArg (fun F => SystemArrow.onVertex F v y) (htoKc i)
+    exact this
+  obtain ⟨inv, hinv1, hinv2⟩ := infra_713s_wu_inverse_arrow toK hbij
+  have hinvp : W.permitted (X := D.stage k) (Y := U₀) inv :=
+    W.coherent inv (SystemArrow.refl _) toK
+      (W.structural_iso _ _ _ (W.isStructIso_refl _)) htoK
+      (fun v => DFunLike.ext _ _ fun x => hinv1 v x)
+  obtain ⟨ψ, hψ, hψc⟩ := hfac hμ Z t ht htc le_rfl
+  refine ⟨SystemArrow.comp inv ψ, W.comp _ _ hinvp hψ, fun i => ?_⟩
+  refine SystemArrow.ext fun v => DFunLike.ext _ _ fun y => ?_
+  have e1 := congrArg (fun F => SystemArrow.onVertex F v y) (htoKc i)
+  have e2 := congrArg (fun F => SystemArrow.onVertex F v y) (hψc i)
+  show ψ.onVertex v (inv.onVertex v ((D.step _).onVertex v y)) = (t i).onVertex v y
+  have e1' : (D.step (le_of_lt (hφ i))).onVertex v y = toK.onVertex v ((m i).onVertex v y) :=
+    e1.symm
+  rw [e1', hinv2]
+  exact e2
+
 /-- **Lemma 7.12(2), limit of the common objects (arbitrary scheme).** -/
 theorem infra_713s_wu_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
@@ -57,7 +183,49 @@ theorem infra_713s_wu_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{
       (∀ i : Set.Iio k, SystemArrow.comp (C.step (le_of_lt i.2)) Gk = SystemArrow.comp (G i) (l i)) ∧
       (∀ i : Set.Iio k, SystemArrow.comp (C'.step (E.monotone (le_of_lt i.2))) Gk' =
         SystemArrow.comp (G' i) (l i)) := by
-  sorry
+  classical
+  have hU := hW.1
+  have : Nonempty (Set.Iio k) := let ⟨i, hi⟩ := hne; ⟨⟨i, hi⟩⟩
+  have hμ0 := W.eligible_infinite μ hμ
+  -- the coherent union of the common objects (Definition 5.2, aec.tex 2101)
+  have hcardN : ∀ v, ∃ Aset : Set (Σ i : Set.Iio k, ((W.asSystem hμ (N i)).obj v).carrier),
+      #Aset ≤ μ ∧ ∀ i (x : ((W.asSystem hμ (N i)).obj v).carrier), ∃ p, p ∈ Aset ∧
+        ∃ (m : Set.Iio k) (him : i ≤ m) (hpm : p.1 ≤ m),
+          (n i m him).onVertex v x = (n p.1 m hpm).onVertex v p.2 := by
+    intro v
+    refine ⟨Set.univ, ?_, fun i x => ⟨⟨i, x⟩, Set.mem_univ _, i, le_rfl, le_rfl, rfl⟩⟩
+    rw [Cardinal.mk_univ, Cardinal.mk_sigma]
+    calc Cardinal.sum (fun i : Set.Iio k => #((W.asSystem hμ (N i)).obj v).carrier)
+        ≤ Cardinal.sum (fun _ : Set.Iio k => μ) :=
+          Cardinal.sum_le_sum _ _ fun i => (W.vertex_card hμ (N i) v).le
+      _ = #(Set.Iio k) * μ := by rw [Cardinal.sum_const']
+      _ ≤ μ * μ := mul_le_mul_left hcard μ
+      _ = μ := Cardinal.mul_eq_self hμ0
+  obtain ⟨U, l, hl, hlc, -, -⟩ := hU.union hμ (Set.Iio k) N n hn hid hcomp hcardN
+  -- both continuous stages factor through the union (aec.tex 3058 "coherent unions")
+  obtain ⟨Gk, hGk, hGkc⟩ := infra_713s_wu_factor_continuous hW C k hs hne
+    (fun i : Set.Iio k => i.1) (fun _ _ h => h) (fun i => i.2) (fun j hj => ⟨⟨j, hj⟩, le_rfl⟩)
+    U (fun i => SystemArrow.comp (G i) (l i)) (fun i => W.comp _ _ (hG i) (hl i))
+    (fun i j h => by
+      rw [← hlc i j h]
+      refine SystemArrow.ext fun v => DFunLike.ext _ _ fun x => ?_
+      have := congrArg (fun F => SystemArrow.onVertex F v x) (hnG i j h)
+      exact congrArg ((l j).onVertex v) this.symm)
+  have hs' : ∀ i, ¬ i ⋖ E k := fun i hi => by
+    have h1 : E (E.symm i) ⋖ E k := by rw [E.apply_symm_apply]; exact hi
+    exact hs _ ((apply_covBy_apply_iff E).1 h1)
+  obtain ⟨i0, hi0⟩ := hne
+  obtain ⟨Gk', hGk', hGkc'⟩ := infra_713s_wu_factor_continuous hW C' (E k) hs'
+    ⟨E i0, E.lt_iff_lt.2 hi0⟩
+    (fun i : Set.Iio k => E i.1) (fun _ _ h => E.monotone h) (fun i => E.lt_iff_lt.2 i.2)
+    (fun j hj => ⟨⟨E.symm j, by simpa using (E.symm.lt_iff_lt.2 hj)⟩, by simp⟩)
+    U (fun i => SystemArrow.comp (G' i) (l i)) (fun i => W.comp _ _ (hG' i) (hl i))
+    (fun i j h => by
+      rw [← hlc i j h]
+      refine SystemArrow.ext fun v => DFunLike.ext _ _ fun x => ?_
+      have := congrArg (fun F => SystemArrow.onVertex F v x) (hnG' i j h)
+      exact congrArg ((l j).onVertex v) this.symm)
+  exact ⟨U, l, Gk, Gk', hl, hGk, hGk', hlc, hGkc, hGkc'⟩
 
 end
 end AEC
