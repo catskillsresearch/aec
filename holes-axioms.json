@@ -436,7 +436,6 @@
   ],
   "general_theorem_6_10_scheme": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1941,7 +1940,6 @@
   ],
   "infra_610s_exist": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1972,13 +1970,11 @@
   ],
   "infra_610s_ta_place": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_610s_tied_at": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2985,7 +2981,6 @@
   ],
   "infra_75s_pf_tests": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6552,7 +6547,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:07:59Z",
+ "generated": "2026-12-08T18:10:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
