@@ -3660,3 +3660,12 @@ changes. Lemma 8.2 itself is unchanged.
   q^B is the tied free lift of q along `p.incl` (`infra_610s_exist`, Theorem 6.10, 2710 "There is a specified
   actual type p_B over B, called its free lift, extending p"), joint `p.join y` (2733 "realize p in an
   extension B ≥ A and then realize q^B in a further extension").
+- `infra_612s_indep` proved (Dec 8) — port of `infra_612_tied_indep_core` / `_copies`, not a repair.
+  2733 "The joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices." For a bounded test
+  list Y in A: a long Lemma 6.9 sequence for q, a move Z₀ of (x₁, Y) along x₁; x₁, x₂ both realize p, so Z₀
+  is also a move of (x₂, Y); tied freeness gives both (y_k, x_k, Y) the type of q on Z₀; Theorem 6.6
+  (`infra_72_differing_test`) closes; realizations and free lifts at any levels, joints on level-µ copies.
+  New helper `infra_612s_move` (ProductTiedScheme.lean): moves along any permitted arrow, the level comparison
+  ν ≤ µ read off `vertex_card` (the single model's `infra_612_le_nu`); for a shape with no vertices every
+  list is empty and the move is trivial (`diagram_preserved` on the empty list). Interpretation of the
+  degenerate vertex-free case only; not a repair.

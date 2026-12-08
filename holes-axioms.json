@@ -2138,7 +2138,6 @@
   ],
   "infra_612s_indep": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6631,7 +6630,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:47:17Z",
+ "generated": "2026-12-08T18:50:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

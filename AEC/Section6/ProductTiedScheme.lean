@@ -1,6 +1,9 @@
 module
 
 public import AEC.Section7.GeneralVocabulary
+public import AEC.Section6.infra_610s_ta_move
+public import AEC.Section6.infra_613s_trans
+public import AEC.Section7.infra_79s_tied_congr
 
 /-!
 # Proposition 6.12, arbitrary working scheme: vocabulary
@@ -53,6 +56,95 @@ theorem IsFiniteProductTiedLevel.toPlain {K : AbstractElementaryClass.{u}} {S : 
     exact ⟨left, El, IsFiniteProductTiedLevel.toPlain n _ left El hL, e, hP, h1, h2⟩
 
 end General
+
+/-- Reindexing both sides of a Galois identification along one equivalence (any scheme). -/
+theorem infra_612s_sameGalois_trans_equiv {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u}
+    {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) (g : ι ≃ ι') :
+    SameGaloisType t1 t2 (e1.trans g) (e2.trans g) := by
+  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+  exact ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun i => hv (g.symm i)⟩
+
+/-- `a ⊕ (b ⊕ c) ≃ b ⊕ (a ⊕ c)`. -/
+def infra_612s_swap3 (a b c : Type u) : a ⊕ (b ⊕ c) ≃ b ⊕ (a ⊕ c) where
+  toFun
+    | Sum.inl x => Sum.inr (Sum.inl x)
+    | Sum.inr (Sum.inl y) => Sum.inl y
+    | Sum.inr (Sum.inr z) => Sum.inr (Sum.inr z)
+  invFun
+    | Sum.inl y => Sum.inr (Sum.inl y)
+    | Sum.inr (Sum.inl x) => Sum.inl x
+    | Sum.inr (Sum.inr z) => Sum.inr (Sum.inr z)
+  left_inv := by rintro (x | y | z) <;> rfl
+  right_inv := by rintro (y | x | z) <;> rfl
+
+/-- `(a ⊕ b) ⊕ c ≃ b ⊕ (a ⊕ c)`. -/
+def infra_612s_swap3' (a b c : Type u) : (a ⊕ b) ⊕ c ≃ b ⊕ (a ⊕ c) where
+  toFun
+    | Sum.inl (Sum.inl x) => Sum.inr (Sum.inl x)
+    | Sum.inl (Sum.inr y) => Sum.inl y
+    | Sum.inr z => Sum.inr (Sum.inr z)
+  invFun
+    | Sum.inl y => Sum.inl (Sum.inr y)
+    | Sum.inr (Sum.inl x) => Sum.inl (Sum.inl x)
+    | Sum.inr (Sum.inr z) => Sum.inr z
+  left_inv := by rintro ((x | y) | z) <;> rfl
+  right_inv := by rintro (y | x | z) <;> rfl
+
+/-- `SameGaloisType` ⇒ `DiagramEq` of aligned type-joints, hosts at any levels (parameters bounded
+below the level of `A`; any scheme, port of `infra_612_dEq_of_sameGalois`). -/
+theorem infra_612s_dEq_of_sameGalois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    {t1 t2 : TupleOver K S W hμ A} {ι : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
+    (h : SameGaloisType t1 t2 e1 e2) {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ A))
+    (hι : #ι < μ) (hβ : #β < μ) :
+    W.DiagramEq (X := t1.host) (Y := t2.host)
+      (alignJoint e1 (typeJoint (p := t1) Z)) (alignJoint e2 (typeJoint (p := t2) Z)) := by
+  have hα : #(ι ⊕ β) < μ := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hι hβ
+  exact infra_79s_diagramEq_of_sameGalois h Z
+    (infra_79s_lt_host t1 (alignJoint e1 (typeJoint (p := t1) Z)) hα)
+    (infra_79s_lt_host t2 (alignJoint e2 (typeJoint (p := t2) Z)) hα)
+
+/-- With no vertices every list is empty, and any two equally indexed lists along a permitted
+arrow have equal diagrams (`diagram_preserved` on the empty list). -/
+theorem infra_612s_dEq_of_noVertex {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hv : ¬ Nonempty S.Vertex)
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hf : W.permitted (X := A) (Y := B) f) {α : Type u}
+    (xs : α → Occurrence K S (W.asSystem hν A)) (ys : α → Occurrence K S (W.asSystem hμ B)) :
+    W.DiagramEq (X := A) (Y := B) xs ys := by
+  haveI : IsEmpty α := ⟨fun a => hv ⟨(xs a).1⟩⟩
+  have h0 : ∀ {c : Cardinal.{u}}, c ∈ W.eligible → #α < c := fun hc => by
+    rw [Cardinal.mk_eq_zero]
+    exact lt_of_lt_of_le Cardinal.aleph0_pos (W.eligible_infinite _ hc)
+  exact infra_613s_diagramEq_of_eq (W.diagram_preserved A B f hf xs (h0 hν) (h0 hμ))
+    (fun a => isEmptyElim a) (fun a => isEmptyElim a)
+
+/-- **Moves along any permitted arrow (any scheme).** `infra_610s_ta_move` with the level
+comparison `ν ≤ μ` read off the arrow (`vertex_card`); with no vertices the move is trivial. -/
+theorem infra_612s_move {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackage W)
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    {p : TupleOver K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
+    (Z : ι → Occurrence K S (W.asSystem hμ B)) (hι : #ι < ν) :
+    ∃ Z0 : ι → Occurrence K S (W.asSystem hν A), General.infra_78_isMoveMixed f seq Z Z0 := by
+  by_cases hv : Nonempty S.Vertex
+  · obtain ⟨v⟩ := hv
+    have h : Model.card ((W.asSystem hν A).obj v) ≤ Model.card ((W.asSystem hμ B).obj v) :=
+      Cardinal.mk_le_of_injective (f.onVertex v).injective
+    have h' := h.trans_eq (W.vertex_card hμ B v)
+    rw [W.vertex_card hν A v] at h'
+    exact infra_610s_ta_move hW f hf h' seq Z hι
+  · exact ⟨fun i => (hv ⟨(Z i).1⟩).elim, fun i => infra_612s_dEq_of_noVertex hv f hf _ _⟩
+
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:47:17Z",
+ "updated": "2026-12-08T18:50:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 1431,
+ "sorryCount": 65,
+ "doneCount": 1432,
  "counts": {
-  "open": 54,
+  "open": 53,
   "blocked": 53,
   "provisional": 123,
-  "done": 1431,
+  "done": 1432,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 53,
   "blocked": 47,
   "provisional": 89,
-  "done": 1272,
+  "done": 1273,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_612s_exist",
+   "id": "infra_612s_indep",
    "from": "open",
    "to": "done"
   }
@@ -3664,7 +3664,6 @@
    "blockers": [
     "infra_612s_assoc",
     "infra_612s_base_change",
-    "infra_612s_indep",
     "infra_612s_perm",
     "infra_612s_proj",
     "infra_612s_symm"
@@ -19773,7 +19772,7 @@
    "label": "Prop 6.12 (scheme): independence of choices (actual µ-types)",
    "section": 6,
    "file": "AEC/Section6/infra_612s_indep.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2733 'The joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices.' Port of infra_612_tied_indep_copies.",
    "path": "main",
@@ -19781,16 +19780,20 @@
    "paperGoal": false,
    "paper": "Prop 6.12 (scheme): independence of choices (actual µ-types)",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_610s_ta_move",
+    "infra_612s_exist",
+    "infra_69s_exists_seq",
+    "infra_79s_tied_congr"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -63369,6 +63372,26 @@
   {
    "from": "infra_610s_exist",
    "to": "infra_612s_exist",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_612s_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_ta_move",
+   "to": "infra_612s_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_congr",
+   "to": "infra_612s_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_exist",
+   "to": "infra_612s_indep",
    "kind": "hard"
   },
   {
