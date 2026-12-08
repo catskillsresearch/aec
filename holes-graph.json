@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:04:09Z",
+ "updated": "2026-12-08T13:07:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 62,
- "doneCount": 1291,
+ "sorryCount": 61,
+ "doneCount": 1294,
  "counts": {
-  "open": 61,
-  "blocked": 16,
+  "open": 60,
+  "blocked": 14,
   "provisional": 139,
-  "done": 1291,
+  "done": 1294,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 59,
-  "blocked": 13,
+  "open": 58,
+  "blocked": 11,
   "provisional": 102,
-  "done": 1139,
+  "done": 1142,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_4_zero_system",
+   "id": "infra_10_6_pB_exist",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_6_pB_seed",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_6_pB_seed_lift",
    "from": "open",
    "to": "done"
   }
@@ -54,14 +64,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 6,
-   "T4": 44,
+   "T4": 43,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
-   "T3": 3,
-   "T4": 5,
+   "T3": 2,
+   "T4": 4,
    "T5": 2
   },
   "idk": {
@@ -4891,7 +4901,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -5394,7 +5404,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6857,7 +6867,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_10_6_pB_exist",
     "infra_10_6_pB_lift"
    ],
    "declKind": "theorem",
@@ -6874,7 +6883,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6893,7 +6902,7 @@
    "label": "10.6: existence of p^B (mixed free extension + Lemma 10.1)",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_pB_exist.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity.' Assembled from infra_10_6_pB_seed: the extension with the carried copy is a pointed model, copy-isomorphic to an object (IsPointedScheme clause 3), and the map preserves the copy, so it is a scheme arrow (aec.tex 4066). Provisional on the seed.",
    "path": "main",
@@ -6904,16 +6913,13 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_6_pB_seed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_6_pB_seed"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6958,7 +6964,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7004,7 +7010,7 @@
    "label": "10.6: a realization of p₀ outside a pointed base at its level",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_pB_seed.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4070 'Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives nonalgebraicity': over a model at a sufficiently closed level µ > λ₀ with a strong copy of M₀, a realization of p₀ outside it in an extension at level µ. Via a λ₀-section A, Prop 10.2 existence over A, infra_10_6_pB_seed_lift, and bounded testing at λ₀ (Thm 4.11(2)). DONE (provisional on infra_10_6_pB_seed_lift): λ₀-section A ⊇ copy (exists_strong_hull_exact_card), Prop 10.2 existence over A (MinimalData.exists_ext), the lift, a λ₀-section H' of the extension holding A and b, bounded testing at the closed level λ₀ (infra_10_7_st_testing_level) identifies b with a over A, and realizes_strong carries p₀ across.",
    "path": "main",
@@ -7015,16 +7021,13 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_6_pB_seed_lift"
-   ],
+   "blockers": [],
    "declKind": null,
    "deps": [
     "infra_10_6_pB_seed_lift"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7048,15 +7051,15 @@
    "label": "10.6: mixed free extension of tp(a/A), outside the base (Thm 6.10 + Lemma 10.1)",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_pB_seed_lift.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4070 / 3986: the mixed tied free lift (infra_78_tied_free_lift_mixed) of a nonalgebraic singleton over a λ₀-model A ⊆ Bm to Bm at level µ is realized outside Bm (Lemma 10.1, mixed case: 'The mixed-level construction uses the same rule with the bounds taken below the input level') and has the joint diagrams of tp(a/A) with parameters from A below λ₀.",
+   "detail": "aec.tex 4070 / 3986: the mixed tied free lift (infra_78_tied_free_lift_mixed) of a nonalgebraic singleton over a λ₀-model A ⊆ Bm to Bm at level µ is realized outside Bm (Lemma 10.1, mixed case: 'The mixed-level construction uses the same rule with the bounds taken below the input level') and has the joint diagrams of tp(a/A) with parameters from A below λ₀. DONE: tp(a/A) coded in the single-model scheme at λ₀, lifted to Bm at µ by infra_78_tied_free_lift_mixed (Theorem 6.10, mixed). Nonalgebraic by the Lemma 10.1 argument: the test 'equality with c' (Z = [c]) is moved into A (infra_78_move_query_mixed); the tied clause and preserves_atomic would make a equal a point of A. Small-test agreement over A from the lift's restriction clause, moved to every ρ < λ₀ by same_relevel (helper infra_10_6_jointAgree_of_sameD).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.6: mixed free extension of tp(a/A), outside the base (Thm 6.10 + Lemma 10.1)",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -7064,7 +7067,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7196,7 +7198,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7495,7 +7497,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 5,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -7752,7 +7754,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 a known product of copies of p^B",
    "sectionTitle": "Section 10",
@@ -7902,7 +7904,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -7987,7 +7989,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8027,7 +8029,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: θ copies of x inside B by saturation",
    "sectionTitle": "Section 10",
@@ -8106,7 +8108,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -8644,7 +8646,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8815,7 +8817,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14489,7 +14491,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_14_4_zero_system",
@@ -26159,7 +26161,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26371,7 +26373,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -26660,7 +26662,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -26792,7 +26794,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -26961,7 +26963,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -27389,7 +27391,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -27831,7 +27833,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -31830,7 +31832,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -38669,7 +38671,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_83_values_realize_down",
@@ -39178,7 +39180,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -40949,7 +40951,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -41803,7 +41805,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_1_above",
@@ -41843,7 +41845,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_1_assemble",
@@ -42149,7 +42151,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -42711,7 +42713,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -42802,7 +42804,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_6_assemble",
@@ -43108,7 +43110,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_7_assemble",
@@ -43413,7 +43415,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_8_assemble",
@@ -57626,7 +57628,6 @@
  ],
  "frontier": [
   "general_proposition_7_8_scheme",
-  "infra_10_6_pB_seed_lift",
   "infra_11_10_orbit_bound",
   "infra_11_10_separating",
   "infra_11_10_tree",
@@ -57654,5 +57655,5 @@
   "infra_79s_mixed_76",
   "infra_79s_transport"
  ],
- "columnCount": 7
+ "columnCount": 6
 }

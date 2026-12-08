@@ -654,7 +654,6 @@
   ],
   "infra_10_6_pB_exist": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5791,13 +5790,11 @@
   ],
   "infra_10_6_pB_seed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_6_pB_seed_lift": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
