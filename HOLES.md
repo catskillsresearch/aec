@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:52:08Z\
-**`sorry` tokens in `AEC/`:** 66 · 54 open · 54 blocked · 0 idk · 1432 done + 123 provisional · 1663 nodes.
+**Updated:** 2026-12-08T18:54:27Z\
+**`sorry` tokens in `AEC/`:** 65 · 53 open · 54 blocked · 0 idk · 1433 done + 123 provisional · 1663 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_67s_amalgam_at_mu` | open | blocked |
+| `infra_67s_chart_suborder` | open | done |
 
 ## Open now
 
@@ -50,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_612s_perm` | infra | Prop 6.12 (scheme): permutation invariance of finite products | `AEC/Section6/infra_612s_perm.lean` |  |
 | `infra_612s_proj` | infra | Prop 6.12 (scheme): finite products commute with coordinate projections | `AEC/Section6/infra_612s_proj.lean` |  |
 | `infra_612s_symm` | infra | Prop 6.12 (scheme): symmetry (actual µ-types) | `AEC/Section6/infra_612s_symm.lean` |  |
-| `infra_67s_chart_suborder` | infra | Cor 6.7 (scheme): chart N ≅ G(µ), a presentation suborder G(S), |S| = ν, receiving A | `AEC/Section6/infra_67s_chart_suborder.lean` |  |
 | `infra_67s_strip_embed` | infra | Cor 6.7 (scheme): Prop 6.15 at the source level ν for a strip appended after J | `AEC/Section6/infra_67s_strip_embed.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
@@ -493,8 +492,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
 | done | `infra_61s_profile_embed` | infra | Lemma 6.1 (scheme): one profile = order embedding fixing P |  |
 | done | `infra_61s_same_profile_diag` | infra | Lemma 6.1 (scheme): one profile = one diagram |  |
-| blocked | `infra_67s_amalgam_at_mu` | infra | Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A | `infra_67s_chart_suborder`, `infra_67s_strip_embed` |
-| open | `infra_67s_chart_suborder` | infra | Cor 6.7 (scheme): chart N ≅ G(µ), a presentation suborder G(S), |S| = ν, receiving A |  |
+| blocked | `infra_67s_amalgam_at_mu` | infra | Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A | `infra_67s_strip_embed` |
+| done | `infra_67s_chart_suborder` | infra | Cor 6.7 (scheme): chart N ≅ G(µ), a presentation suborder G(S), |S| = ν, receiving A |  |
 | done | `infra_67s_realize_back` | infra | Cor 6.7 (scheme): saturation at µ returns the amalgam to N |  |
 | blocked | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `infra_67s_amalgam_at_mu` |
 | open | `infra_67s_strip_embed` | infra | Cor 6.7 (scheme): Prop 6.15 at the source level ν for a strip appended after J |  |

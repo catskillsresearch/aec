@@ -44,7 +44,47 @@ theorem infra_67s_chart_suborder {K : AbstractElementaryClass.{u}} {S : SystemSh
             ((W.template.onOrder s).onVertex v x)) ∧
         W.permitted (X := A) (Y := G.pres hν Sₒ hS) a ∧
         i.comp θ = a.comp sarr := by
-  sorry
+  classical
+  have hμinf := W.eligible_infinite μ hμ
+  have hνinf := W.eligible_infinite ν hν
+  have hJ : #(lvlOrder μ) = μ := mk_lvlOrder hμinf
+  let P := G.pres hμ (lvlOrder μ) hJ
+  have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans_le hμinf
+  -- "In a chart for the large object": all level-`µ` objects are isomorphic
+  obtain ⟨θ, hθ, -⟩ := (W.diagram_iso N P _ _ h0).1 (W.diagram_empty N P)
+  -- "choose finite supports for the requested occurrences"
+  choose t ht using fun o : Occurrence K S (W.asSystem hν A) =>
+    G.exists_termRep hμ (lvlOrder μ) hJ (θ.mapOcc (i.mapOcc o))
+  have hT : #(tupleSupport t) ≤ ν :=
+    (mk_tupleSupport_le (General.cardOcc A) t).trans (max_le hνinf le_rfl)
+  -- "Their union has size at most ν; enlarge it to a suborder of size ν"
+  obtain ⟨S₁, hS₁⟩ := le_mk_iff_exists_set.mp (hνμ.le.trans_eq hJ.symm)
+  let Sset : Set (lvlOrder μ) := tupleSupport t ∪ S₁
+  have hSc : #Sset = ν := by
+    refine le_antisymm ((mk_union_le _ _).trans ?_)
+      (hS₁.symm.trans_le (mk_le_mk_of_subset Set.subset_union_right))
+    have h := add_le_add hT hS₁.le
+    rwa [add_eq_self hνinf] at h
+  have hne : Nonempty ↥Sset :=
+    mk_ne_zero_iff.mp (by rw [hSc]; exact (aleph0_pos.trans_le hνinf).ne')
+  let s : ↥Sset ↪o lvlOrder μ := OrderEmbedding.subtype (· ∈ Sset)
+  -- "and use the presentation arrow"
+  obtain ⟨sarr, hsarr, hsv⟩ := G.arrow hν hμ ↥Sset (lvlOrder μ) s hSc hJ
+  have hr : ∀ o, ∃ b, (i.comp θ).mapOcc o = sarr.mapOcc b := by
+    intro o
+    have hsub : termSupport (t o) ⊆ Sset := fun x hx =>
+      Or.inl (termSupport_subset_tupleSupport t o hx)
+    refine ⟨G.occ hν ↥Sset hSc ((t o).restrict Sset hsub), ?_⟩
+    refine Eq.trans (ht o).symm ?_
+    refine Sigma.ext rfl (heq_of_eq ?_)
+    show G.e hμ (lvlOrder μ) hJ _ (fs.realize _ (General.sigTerm (t o))) =
+      sarr.onVertex _ (G.e hν ↥Sset hSc _ (fs.realize _ (General.sigTerm ((t o).restrict Sset hsub))))
+    rw [hsv, fs.realize_map]
+    rfl
+  -- "use coherence"
+  obtain ⟨a, ha, hac⟩ := General.factorImage (i.comp θ) sarr
+    (W.comp _ _ hi (W.structural_iso _ _ θ hθ)) hsarr hr
+  exact ⟨↥Sset, inferInstance, hne, inferInstance, hSc, s, θ, sarr, a, hθ, hsarr, hsv, ha, hac.symm⟩
 
 end
 end AEC

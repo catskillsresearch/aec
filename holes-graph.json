@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:52:08Z",
+ "updated": "2026-12-08T18:54:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 1432,
+ "sorryCount": 65,
+ "doneCount": 1433,
  "counts": {
-  "open": 54,
+  "open": 53,
   "blocked": 54,
   "provisional": 123,
-  "done": 1432,
+  "done": 1433,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 53,
   "blocked": 48,
   "provisional": 89,
-  "done": 1273,
+  "done": 1274,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_67s_amalgam_at_mu",
+   "id": "infra_67s_chart_suborder",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -20519,7 +20519,7 @@
    "file": "AEC/Section6/infra_67s_amalgam_at_mu.lean",
    "section": 6,
    "path": "off",
-   "detail": "TRANSITIVE-BLOCKED on infra_67s_chart_suborder, infra_67s_strip_embed. eventual.pdf p.43 'Use the countable exhaustion in the preceding proof, with all source lists and testing thresholds below ν. Perform the compact placement in a chart of N. ... For component strongness, first place the source object at level µ by a presentation arrow.'",
+   "detail": "eventual.pdf p.43 'Use the countable exhaustion in the preceding proof, with all source lists and testing thresholds below ν. Perform the compact placement in a chart of N. ... For component strongness, first place the source object at level µ by a presentation arrow.'",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A",
@@ -20532,7 +20532,6 @@
     "infra_67s_strip_embed"
    ],
    "blockers": [
-    "infra_67s_chart_suborder",
     "infra_67s_strip_embed"
    ],
    "axioms": [
@@ -20547,7 +20546,7 @@
   {
    "id": "infra_67s_chart_suborder",
    "label": "Cor 6.7 (scheme): chart N ≅ G(µ), a presentation suborder G(S), |S| = ν, receiving A",
-   "status": "open",
+   "status": "done",
    "file": "AEC/Section6/infra_67s_chart_suborder.lean",
    "section": 6,
    "path": "off",
@@ -20563,7 +20562,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -63609,7 +63607,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_67s_chart_suborder",
   "infra_67s_strip_embed",
   "infra_713_prime_hull",
   "infra_9_6_above",
