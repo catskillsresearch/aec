@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:38:19Z",
+ "updated": "2026-12-08T16:39:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 72,
- "doneCount": 1384,
+ "sorryCount": 71,
+ "doneCount": 1385,
  "counts": {
-  "open": 55,
+  "open": 54,
   "blocked": 58,
   "provisional": 125,
-  "done": 1384,
+  "done": 1385,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 54,
   "blocked": 50,
   "provisional": 92,
-  "done": 1227,
+  "done": 1228,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_li_match",
+   "id": "infra_11_5_union_pieces",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_11_10_li_root",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -13042,7 +13037,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_5_union_pieces",
     "infra_11_5_union_system",
     "infra_11_5_union_upper"
    ],
@@ -13066,7 +13060,7 @@
    "label": "Lemma 11.5: compatible witnessing partitions along a chain",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_union_pieces.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4376 'For a continuous chain, extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages ... For a chain which is not initially continuous, insert its earlier unions: the preceding construction applies recursively'.",
    "path": "main",
@@ -13085,7 +13079,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

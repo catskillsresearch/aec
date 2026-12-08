@@ -1408,7 +1408,6 @@
   ],
   "infra_11_5_union_pieces": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6444,7 +6443,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:38:19Z",
+ "generated": "2026-12-08T16:39:05Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
