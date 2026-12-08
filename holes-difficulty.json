@@ -7570,5 +7570,77 @@
   "score": 45,
   "tier": "T3",
   "tierName": "medium"
+ },
+ "infra_10_7_st_testing": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Bounded testing over B at a closed level with extensions of arbitrary size (Theorem 6.6 / Cor 6.7 single-model form).",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard theorem"
+ },
+ "infra_10_7_st_copies": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "\u03b8 copies of x in B by saturation with the joint diagram of x and Z, jointly independent over M\u2080.",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard theorem"
+ },
+ "infra_10_7_st_chain": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Theorem 7.13 witness chain inside a \u03bb\u2080-section of B.",
+  "score": 80,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_10_7_st_local": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Local character for tp(Z/A_\u03b8) plus Prop 6.12 base change.",
+  "score": 80,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_10_7_st_known": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Restrict a known product of p^B to a \u03bb\u2080-section containing M\u2080 and Z (LS + coherence).",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "moderate"
+ },
+ "infra_10_7_st_uniq": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Uniqueness of products over M\u2080 (Prop 6.12): joint diagram with Z determined by p\u2080 and tp(Z/M\u2080).",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard theorem"
  }
 }

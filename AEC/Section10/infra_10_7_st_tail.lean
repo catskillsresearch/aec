@@ -28,7 +28,13 @@ theorem infra_10_7_st_tail (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
       ∀ μ ∈ T, ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ ∧ D.lam0 < μ := by
-  sorry
+  obtain ⟨T5, hT5⟩ := hT5
+  refine ⟨{μ | μ ∈ General.closureTail (singleModelData_of_categorical K) T5 ∧ ℵ₀ < μ},
+    ⟨fun μ hμ => hT5.1 hμ.1.1, fun κ => ?_⟩,
+    fun μ hμ => ⟨closedLevel_of_closureTail hμ.1 hμ.2, hlev μ (hT5.1 hμ.1.1)⟩⟩
+  obtain ⟨μ, hκ, hcl, h0, -⟩ :=
+    general_closedTail_under (singleModelData_of_categorical K) T5 hT5.2.1 hT5.2.2 id κ
+  exact ⟨μ, hκ, hcl, h0⟩
 
 end
 end AEC

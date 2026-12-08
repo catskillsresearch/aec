@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T11:03:06Z",
+ "updated": "2026-12-08T11:04:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 59,
- "doneCount": 1251,
+ "sorryCount": 58,
+ "doneCount": 1252,
  "counts": {
-  "open": 58,
+  "open": 57,
   "blocked": 3,
   "provisional": 152,
-  "done": 1251,
+  "done": 1252,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 58,
+  "open": 57,
   "blocked": 3,
   "provisional": 115,
-  "done": 1099,
+  "done": 1100,
   "idk": 0
  },
  "legend": {
@@ -47,9 +47,9 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 8,
-   "T4": 38,
-   "T5": 5
+   "T3": 9,
+   "T4": 41,
+   "T5": 7
   },
   "blocked": {
    "T1": 0,
@@ -7393,7 +7393,6 @@
     "infra_10_7_st_copies",
     "infra_10_7_st_known",
     "infra_10_7_st_local",
-    "infra_10_7_st_tail",
     "infra_10_7_st_testing",
     "infra_10_7_st_uniq"
    ],
@@ -7470,7 +7469,19 @@
     "Quot.sound"
    ],
    "deps": [],
-   "blockers": []
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Theorem 7.13 witness chain inside a λ₀-section of B.",
+    "score": 80,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_10_7_st_copies",
@@ -7498,7 +7509,19 @@
     "Quot.sound"
    ],
    "deps": [],
-   "blockers": []
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "θ copies of x in B by saturation with the joint diagram of x and Z, jointly independent over M₀.",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard theorem"
+   }
   },
   {
    "id": "infra_10_7_st_known",
@@ -7526,7 +7549,19 @@
     "Quot.sound"
    ],
    "deps": [],
-   "blockers": []
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Restrict a known product of p^B to a λ₀-section containing M₀ and Z (LS + coherence).",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "moderate"
+   }
   },
   {
    "id": "infra_10_7_st_local",
@@ -7554,14 +7589,26 @@
     "Quot.sound"
    ],
    "deps": [],
-   "blockers": []
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Local character for tp(Z/A_θ) plus Prop 6.12 base change.",
+    "score": 80,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_10_7_st_tail",
    "label": "10.7 converse: the sufficiently closed levels T",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_tail.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4074: 'a sufficiently closed level much larger than λ₀' — closure tail of the single-model bounds inside 10.6's eligible subclass; each level a closed level above λ₀.",
    "path": "main",
@@ -7574,10 +7621,9 @@
    "paperGoal": false,
    "paper": "10.7 converse: the sufficiently closed levels T",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7610,7 +7656,19 @@
     "Quot.sound"
    ],
    "deps": [],
-   "blockers": []
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Bounded testing over B at a closed level with extensions of arbitrary size (Theorem 6.6 / Cor 6.7 single-model form).",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard theorem"
+   }
   },
   {
    "id": "infra_10_7_st_uniq",
@@ -7638,7 +7696,19 @@
     "Quot.sound"
    ],
    "deps": [],
-   "blockers": []
+   "blockers": [],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Uniqueness of products over M₀ (Prop 6.12): joint diagram with Z determined by p₀ and tp(Z/M₀).",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard theorem"
+   }
   },
   {
    "id": "infra_10_7_to_product",
@@ -55747,7 +55817,6 @@
   "infra_10_7_st_copies",
   "infra_10_7_st_known",
   "infra_10_7_st_local",
-  "infra_10_7_st_tail",
   "infra_10_7_st_testing",
   "infra_10_7_st_uniq",
   "infra_10_8_prescription",

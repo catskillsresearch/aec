@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T11:03:06Z\
-**`sorry` tokens in `AEC/`:** 59 · 58 open · 3 blocked · 0 idk · 1251 done + 152 provisional · 1464 nodes.
+**Updated:** 2026-12-08T11:04:58Z\
+**`sorry` tokens in `AEC/`:** 58 · 57 open · 3 blocked · 0 idk · 1252 done + 152 provisional · 1464 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -31,7 +31,6 @@ _None._
 | `infra_10_7_st_copies` | infra | 10.7 converse: θ copies of x inside B by saturation | `AEC/Section10/infra_10_7_st_copies.lean` |  |
 | `infra_10_7_st_known` | infra | 10.7 converse: a known product has product with Z over M₀ | `AEC/Section10/infra_10_7_st_known.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
-| `infra_10_7_st_tail` | infra | 10.7 converse: the sufficiently closed levels T | `AEC/Section10/infra_10_7_st_tail.lean` |  |
 | `infra_10_7_st_testing` | infra | 10.7 converse: bounded testing over B | `AEC/Section10/infra_10_7_st_testing.lean` |  |
 | `infra_10_7_st_uniq` | infra | 10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀) | `AEC/Section10/infra_10_7_st_uniq.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
@@ -1601,13 +1600,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
 | provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
-| blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain`, `infra_10_7_st_copies`, `infra_10_7_st_known`, `infra_10_7_st_local`, `infra_10_7_st_tail`, `infra_10_7_st_testing`, `infra_10_7_st_uniq` |
+| blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain`, `infra_10_7_st_copies`, `infra_10_7_st_known`, `infra_10_7_st_local`, `infra_10_7_st_testing`, `infra_10_7_st_uniq` |
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |
 | open | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section |  |
 | open | `infra_10_7_st_copies` | infra | 10.7 converse: θ copies of x inside B by saturation |  |
 | open | `infra_10_7_st_known` | infra | 10.7 converse: a known product has product with Z over M₀ |  |
 | open | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change |  |
-| open | `infra_10_7_st_tail` | infra | 10.7 converse: the sufficiently closed levels T |  |
+| done | `infra_10_7_st_tail` | infra | 10.7 converse: the sufficiently closed levels T |  |
 | open | `infra_10_7_st_testing` | infra | 10.7 converse: bounded testing over B |  |
 | open | `infra_10_7_st_uniq` | infra | 10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀) |  |
 | provisional | `infra_10_7_to_product` | infra | 10.7 independence yields a product | `infra_10_7_free` |
