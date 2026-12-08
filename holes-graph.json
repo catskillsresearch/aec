@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T18:59:25Z",
+ "updated": "2026-12-08T19:04:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1441,
+ "sorryCount": 62,
+ "doneCount": 1442,
  "counts": {
-  "open": 51,
+  "open": 50,
   "blocked": 48,
   "provisional": 123,
-  "done": 1441,
+  "done": 1442,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 51,
+  "open": 50,
   "blocked": 42,
   "provisional": 89,
-  "done": 1282,
+  "done": 1283,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_612s_symm",
+   "id": "infra_612s_base_change",
    "from": "open",
    "to": "done"
   }
@@ -3663,7 +3663,6 @@
    "holes": [],
    "blockers": [
     "infra_612s_assoc",
-    "infra_612s_base_change",
     "infra_612s_perm",
     "infra_612s_proj"
    ],
@@ -19713,7 +19712,7 @@
    "label": "Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels",
    "section": 6,
    "file": "AEC/Section6/infra_612s_base_change.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2733 'Furthermore (p ⊗ q)^B = p_B ⊗ q^B. These assertions hold across eligible levels when all originating arities and uniform testing costs are bounded at the smallest level.' Port of infra_612_tied_base_change_copies.",
    "path": "main",
@@ -19721,16 +19720,22 @@
    "paperGoal": false,
    "paper": "Prop 6.12 (scheme): base change (p ⊗ q)^B = p_B ⊗ q^B across levels",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_610s_exist",
+    "infra_610s_move_mixed",
+    "infra_610s_ta_move",
+    "infra_612s_indep",
+    "infra_69s_exists_seq",
+    "infra_79s_tied_congr"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -63466,6 +63471,36 @@
   {
    "from": "infra_612s_exist",
    "to": "infra_612s_symm",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_612s_base_change",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_ta_move",
+   "to": "infra_612s_base_change",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_move_mixed",
+   "to": "infra_612s_base_change",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_exist",
+   "to": "infra_612s_base_change",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_indep",
+   "to": "infra_612s_base_change",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_congr",
+   "to": "infra_612s_base_change",
    "kind": "hard"
   },
   {

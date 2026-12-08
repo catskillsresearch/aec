@@ -3678,3 +3678,13 @@ changes. Lemma 8.2 itself is unchanged.
   regular length τ⁺ < µ (`infra_612s_exists_seq_small`; tail levels are strong limits); realizing x then y
   agrees with the array entries off ≤ e columns and in each column off ≤ e rows, the reverse order off ≤ e rows
   and in each row off ≤ e columns; a common good entry and Theorem 6.6 close. Joints on level-µ copies.
+- `infra_612s_base_change` proved (Dec 8) — port of `infra_612_tied_base_change_level_joints` / `_copies`,
+  not a repair. 2733 "Furthermore (p ⊗ q)^B = p_B ⊗ q^B. These assertions hold across eligible levels when all
+  originating arities and uniform testing costs are bounded at the smallest level." Sequences a, b, K in A
+  (a, b pushed to B along the free lifts, `infra_612s_pushSeq`); a test list Y in B (size bounded by the
+  testing function at the smaller level µ) is moved into A over all three (`infra_610s_move_mixed`); both
+  sides are an entry of the array D(a_i, b_j, ·) (`infra_612s_product_entry`), Theorem 6.6 at µ' closes.
+  Copies at µ' of free lifts / products are free lifts / products (`infra_612s_tiedFreeMixed_copy`,
+  `infra_612s_isProductTied_copy`, the latter from Theorem 6.10 at µ' and `infra_612s_indep`).
+  The single model's `infra_73_scheme_comp` (restriction of diagrams along any map) is replaced by the
+  scheme's restriction along injective maps (`WorkingScheme.diagramEq_precomp`); both uses are injective.
