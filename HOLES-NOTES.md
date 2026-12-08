@@ -4050,3 +4050,6 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   for this node): uniformity in σ as one `h` and one eligible subclass for each bound `c`. Not a repair.
   Design note: the parent plan's six stubs (present/frag/place/clean/moved/testing) were merged into three;
   the presentation, fragment, clean block and testing steps are short enough to run inline.
+- `infra_73s_br_seq` proved (Dec 8): a subset of (τ+ℵ₀)⁺ indices (`le_mk_iff_exists_set`) keeps
+  `concat_bounded` and `few_exceptions` (the exceptional indices of a query inject into those of the full
+  list). aec.tex 2868 "Its size has a bound depending only on σ". Not a repair.

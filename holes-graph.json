@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:57:21Z",
+ "updated": "2026-12-08T21:59:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 50,
- "doneCount": 1495,
+ "sorryCount": 49,
+ "doneCount": 1496,
  "counts": {
-  "open": 40,
+  "open": 39,
   "blocked": 49,
   "provisional": 134,
-  "done": 1495,
+  "done": 1496,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 40,
+  "open": 39,
   "blocked": 41,
   "provisional": 93,
-  "done": 1345,
+  "done": 1346,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_73s_br_core",
+   "id": "infra_73s_br_seq",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -25045,8 +25045,7 @@
    "holes": [],
    "blockers": [
     "infra_73s_br_moved",
-    "infra_73s_br_place",
-    "infra_73s_br_seq"
+    "infra_73s_br_place"
    ],
    "declKind": "theorem",
    "deps": [
@@ -25157,7 +25156,7 @@
    "label": "Prop 7.3 (scheme): a sublist of length (τ+ℵ₀)⁺ of an approximation list is one",
    "section": 7,
    "file": "AEC/Section7/infra_73s_br_seq.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2866 'Increasing χ if necessary, all the supports in the chosen approximation lists have cardinality at most χ'; 2868 'Its size has a bound depending only on σ.'",
    "path": "main",
@@ -25166,7 +25165,7 @@
    "paper": "Prop 7.3 (scheme): a sublist of length (τ+ℵ₀)⁺ of an approximation list is one",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -25174,7 +25173,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66012,7 +66010,6 @@
   "infra_713_prime_hull",
   "infra_73s_br_moved",
   "infra_73s_br_place",
-  "infra_73s_br_seq",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

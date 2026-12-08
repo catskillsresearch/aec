@@ -34,7 +34,27 @@ theorem infra_73s_br_seq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ∃ seq' : ApproximationSequence p, seq'.τ = seq.τ ∧
       #seq'.κIndex = Order.succ (seq.τ + ℵ₀) ∧
       ∀ k, ∃ k', seq'.family k = seq.family k' := by
-  sorry
+  classical
+  obtain ⟨X, hX⟩ := Cardinal.le_mk_iff_exists_set.mp (Order.succ_le_of_lt hlong)
+  refine ⟨{
+    τ := seq.τ
+    κIndex := X
+    family := fun i => seq.family i.1
+    concat_bounded := by
+      refine lt_of_le_of_lt ?_ seq.concat_bounded
+      refine mk_le_of_injective (f := fun x : X × p.idx => (x.1.1, x.2)) ?_
+      rintro ⟨⟨a, ha⟩, b⟩ ⟨⟨a', ha'⟩, b'⟩ h
+      simp only [Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rfl
+    few_exceptions := by
+      intro ι Z hι
+      refine le_trans ?_ (seq.few_exceptions Z hι)
+      refine mk_le_of_injective (f := fun i => ⟨i.1.1, i.2⟩) ?_
+      rintro ⟨⟨a, ha⟩, h⟩ ⟨⟨a', ha'⟩, h'⟩ hh
+      simp only [Subtype.mk.injEq] at hh
+      subst hh
+      rfl }, rfl, hX, fun k => ⟨k.1, rfl⟩⟩
 
 end
 end AEC
