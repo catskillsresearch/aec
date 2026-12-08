@@ -53,7 +53,7 @@ theorem infra_79s_transport {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
   rintro ν l ⟨n1, n2⟩ ⟨l1, l2⟩ hν hl hνl X p hsmall B Y U ι hι g hg f hf bq bU hgal htied hBU
   refine ⟨H1 ν l n1 l1 hν hl hνl.le X p ((asTuple g hg bq).restrict ι hι)
-    ((asTuple f hf bU).restrict ι hι) (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) rfl rfl
+    ((asTuple f hf bU).restrict ι hι) (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) rfl
     hsmall hgal (infra_79s_restrict_type ι hι hBU), ?_⟩
   exact H2 ν l n2 l2 hν hl hνl.le ι hι (asTuple g hg bq) (asTuple f hf bU) (Equiv.refl _) rfl rfl
     hsmall hBU htied

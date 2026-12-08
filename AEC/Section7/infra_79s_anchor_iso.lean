@@ -1,0 +1,41 @@
+module
+
+public import AEC.Section7.GeneralPackage
+
+/-!
+- result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
+- step: bounded diagram homogeneity gives an isomorphism carrying anchors
+- excerpt: aec.tex 3026 "The retained anchors and bounded diagram homogeneity identify its marginal with the original p by an isomorphism A' ≃ X. Transport gives the required object over X."
+- note: piece of `infra_79s_identify`; general form of infra_78_anchor_iso (W.diagram_preserved, W.diagram_iso).
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- Bounded diagram homogeneity: two bounded lists of level-`ℓ` objects with the same images in
+a common object are matched by a structural isomorphism. -/
+theorem infra_79s_anchor_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {ℓ μ : Cardinal.{u}} {hℓ : ℓ ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    (X A : W.Object ℓ hℓ) (C : W.Object μ hμ)
+    (gX : SystemArrow K S (W.asSystem hℓ X) (W.asSystem hμ C))
+    (gA : SystemArrow K S (W.asSystem hℓ A) (W.asSystem hμ C))
+    (hgX : W.permitted (X := X) (Y := C) gX) (hgA : W.permitted (X := A) (Y := C) gA)
+    {α : Type u} (xs : α → Occurrence K S (W.asSystem hℓ X))
+    (ys : α → Occurrence K S (W.asSystem hℓ A)) (hαℓ : #α < ℓ) (hαμ : #α < μ)
+    (himg : ∀ i, (⟨(xs i).1, gX.onVertex (xs i).1 (xs i).2⟩ : Occurrence K S (W.asSystem hμ C)) =
+      ⟨(ys i).1, gA.onVertex (ys i).1 (ys i).2⟩) :
+    ∃ φ : SystemArrow K S (W.asSystem hℓ X) (W.asSystem hℓ A),
+      W.IsStructIso (X := X) (Y := A) φ ∧
+      ∀ i, ys i = ⟨(xs i).1, φ.onVertex (xs i).1 (xs i).2⟩ := by
+  sorry
+
+end
+end AEC

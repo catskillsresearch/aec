@@ -2711,3 +2711,11 @@ statement has a similar unbounded amalgam clause; not touched here.)
   strong section maps (`JointAgree.of_strong`) — exactly 4070 "Both types restrict to nonalgebraic
   extensions of p₀ over A and are equal there by Proposition 10.2. Their diagrams on Z are
   consequently equal." Audit witnesses take the two extra hypotheses.
+- `infra_79s_identify` (aec.tex 3026) pre-decomposed, checked against the one-vertex
+  `infra_79_identify` chain (`infra_78_tied_at_mixed`, `infra_78_seq_diagram_transfer`,
+  `infra_78_marginal_identify_level` = anchor_iso / anchor_answers / anchor_transport /
+  marginal_section / sameGalois_of_diagramEq): general ports `infra_79s_anchor_iso`,
+  `infra_79s_anchor_answers`, `infra_79s_anchor_transport`, `infra_79s_id_section`; paper stubs
+  `infra_79s_id_seq` (Lemma 6.9, 2701/2916) and `infra_79s_id_testing` (Theorem 6.6, 2643/2916).
+  `infra_79s_galois_trans` now asks only the middle host at the larger level (interpretation:
+  the identification chain ends at the level-ν section host).

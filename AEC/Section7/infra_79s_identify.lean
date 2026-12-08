@@ -1,6 +1,10 @@
 module
 
-public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_79s_anchor_transport
+public import AEC.Section7.infra_79s_id_section
+public import AEC.Section7.infra_79s_id_seq
+public import AEC.Section7.infra_79s_id_testing
+public import AEC.Section7.infra_79s_galois_trans
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
