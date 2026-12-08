@@ -352,3 +352,6 @@ public import AEC.Section7.infra_75s_pf_project
 public import AEC.Section7.infra_75s_pf_tests
 public import AEC.Section7.infra_72s_tied_of_isolated_mixed
 public import AEC.Section8.infra_82_mark_type_auto
+public import AEC.Section6.infra_613s_local
+public import AEC.Section6.infra_613s_trans
+public import AEC.Section7.infra_713s_cf_project

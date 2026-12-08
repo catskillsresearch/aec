@@ -3476,3 +3476,27 @@ changes. Lemma 8.2 itself is unchanged.
   `infra_82_mixed_preserve_above` refines `R` by `lift` before `match`, `compute` and `test`.
   Lemma 8.2's statement is unchanged.
 - `infra_610s_ta_move` proved: infra_610s_move_mixed on the concatenated sequence, restricted to each row (as in infra_610s_unique). Not an interpretation, not a repair. Board: the Lemma 6.4 edge into infra_610s_ta_place now comes from general_lemma_6_4 (the scheme form used), not the single-model lemma_6_4.
+### `infra_713s_cont_finite` pre-decomposed, restated and assembled (Dec 8) — interpretation, NOT a repair
+- aec.tex 3077: "For continuity, take the actual coupled chain in Definition 7.7. Each finite sublist of
+  the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union
+  by local character and transitivity."
+- **Interpretation (statement).** The old statement asked for the conclusion at every chain level
+  `µ' ∈ Cl.tail`. `Cl.tail` is the closure tail of the K-level data `Cl.P`; it carries no closure for the
+  scheme `W` itself, so Proposition 6.13 for `W` is not available there. Paper: Definition 7.7 (2928)
+  holds "at every sufficiently closed eligible level to which p is freely lifted", and for finite tuples
+  (2938) "This is a direct application of Proposition 6.13". So the chain level is read as sufficiently
+  closed for Proposition 6.13 as well: `infra_713s_cont_finite` now also assumes `µ' ∈ T` (its own output
+  class). Definition 7.7's tail is existential (`SatisfiesContinuityTied`: `∃ T ⊆ Cl.tail`), and
+  `infra_713s_continuity` now chooses it as `testingClosed Cl (fun _ => 0) ∩ T1` (closure-tail levels above
+  `ℵ₀`, countably sup-closed by `testingClosed_countablySupClosed`, intersected with the cont_finite
+  class; Convention 5.3, 2130 "The intersection with the bound-closure class is still closed under strictly
+  increasing countable suprema"). `infra_713s_cont_whole` is unchanged (its levels contain the new tail).
+- **Assembly** (port of `infra_713_finite_continuity_level`): for a finite injective selection `ix`, the
+  stage hypotheses project to the selection (`infra_713s_cf_project`); Proposition 6.13 local character
+  (`infra_613s_local`) gives a stage `X_i` from which the selection is free over the union (`|ix| < ℵ₀ ≤
+  cf δ`); transitivity (`infra_613s_trans`) gives freeness from `X_0`.
+- **Stubs:** `infra_613s_local` (2746 "If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free
+  from some A_i"; free = tied freeness as in the single-model `proposition_6_13`; bounded `|v| < µ`),
+  `infra_613s_trans` (2938 "transitivity gives freeness from X_0"; no level hypothesis), both in
+  AEC/Section6 (Proposition 6.13); `infra_713s_cf_project` (3075 "The finite projections of a free lift are
+  the free lifts of the finite projections"), in AEC/Section7 (stated in the proof of Theorem 7.13).
