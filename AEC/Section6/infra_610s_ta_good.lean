@@ -38,7 +38,7 @@ theorem infra_610s_ta_good {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   let E' := {i : seq.κIndex // ¬ W.DiagramEq (X := p.host) (Y := A)
     (typeJoint Z0') (seqJoint (seq.family i) Z0')}
   by_contra hno
-  push_neg at hno
+  push Not at hno
   let F : seq.κIndex → E ⊕ E' := fun i =>
     if h : W.DiagramEq (X := p.host) (Y := A) (typeJoint Z0) (seqJoint (seq.family i) Z0)
     then Sum.inr ⟨i, hno i h⟩ else Sum.inl ⟨i, h⟩

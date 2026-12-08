@@ -34,31 +34,23 @@ exactly the same type as in the repo.
 | file | original location | lines | defs (full) | lemmas (admit) | compiles | cited-result warnings |
 |---|---|---:|---:|---:|---|---|
 | `general_proposition_7_5_scheme_embed.lean` | `AEC/Section7/general_proposition_7_5_scheme_embed.lean`:31 | 2648 | 110 | 26 | yes | needs general-scheme Theorem 7.9; repo has only the one-vertex / single-model case (a) spurious parent-cite: the doc says 'cited by Theorem 7.9'; 7.9 depends on this hole. Generator now ignores 'cited by' notes |
-| `infra_10_1_moved_realization.lean` | `AEC/Section10/infra_10_1_moved_realization.lean`:23 | 1789 | 73 | 22 | yes | needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case (a) spurious: the free lift is a hypothesis (IsFreeLift); HOLES-NOTES: does not need a general Theorem 6.10 |
-| `infra_10_2_type.lean` | `AEC/Section10/infra_10_2_type.lean`:23 | 976 | 38 | 4 | yes | — |
 | `infra_10_6_pB_lift_tied.lean` | `AEC/Section10/infra_10_6_pB_lift_tied.lean`:24 | 2426 | 98 | 28 | yes | — |
 | `infra_10_6_scheme.lean` | `AEC/Section10/infra_10_6_scheme.lean`:23 | 1735 | 63 | 6 | yes | — |
 | `infra_10_7_st_chain.lean` | `AEC/Section10/infra_10_7_st_chain.lean`:23 | 3231 | 133 | 29 | yes | — |
 | `infra_10_7_st_local.lean` | `AEC/Section10/infra_10_7_st_local.lean`:23 | 2341 | 93 | 26 | yes | — |
 | `infra_10_8_prescription.lean` | `AEC/Section10/infra_10_8_prescription.lean`:23 | 527 | 14 | 0 | yes | — |
 | `infra_10_9_bad_pair.lean` | `AEC/Section10/infra_10_9_bad_pair.lean`:23 | 468 | 16 | 0 | yes | — |
-| `infra_11_10_orbit_bound.lean` | `AEC/Section11/infra_11_10_orbit_bound.lean`:23 | 1102 | 48 | 3 | yes | — |
-| `infra_11_10_separating.lean` | `AEC/Section11/infra_11_10_separating.lean`:23 | 737 | 37 | 0 | yes | — |
 | `infra_11_10_tree.lean` | `AEC/Section11/infra_11_10_tree.lean`:23 | 777 | 41 | 0 | yes | — |
 | `infra_11_10_zero_ktype.lean` | `AEC/Section11/infra_11_10_zero_ktype.lean`:29 | 2091 | 83 | 9 | yes | cites Proposition 10.7, which is still OPEN in the repo (b) real gap: board edge proposition_10_7 -> infra_11_10_zero_ktype added; cites Corollary 10.10, which is still OPEN in the repo (b) real gap: board edge corollary_10_10 -> infra_11_10_zero_ktype added |
 | `infra_11_11_free_lift.lean` | `AEC/Section11/infra_11_11_free_lift.lean`:23 | 1499 | 69 | 1 | yes | — |
 | `infra_11_11_product_pos.lean` | `AEC/Section11/infra_11_11_product_pos.lean`:23 | 2474 | 109 | 6 | yes | cites Claim 11.10, which is still OPEN in the repo (b) real gap: board edge claim_11_10 -> infra_11_11_product_pos added |
 | `infra_11_11_type_bridge.lean` | `AEC/Section11/infra_11_11_type_bridge.lean`:26 | 1545 | 67 | 1 | yes | cites Proposition 11.7, which is still OPEN in the repo (a) spurious: only the arrow convention of Prop 11.7 is referenced, and it is the GLSchemeData.permitted_iff hypothesis |
-| `infra_11_12_bounded.lean` | `AEC/Section11/infra_11_12_bounded.lean`:23 | 685 | 37 | 0 | yes | — |
 | `infra_11_12_chosen.lean` | `AEC/Section11/infra_11_12_chosen.lean`:23 | 687 | 37 | 0 | yes | — |
 | `infra_11_12_finite_bound.lean` | `AEC/Section11/infra_11_12_finite_bound.lean`:23 | 2173 | 99 | 23 | yes | — |
 | `infra_11_12_finite_hull.lean` | `AEC/Section11/infra_11_12_finite_hull.lean`:23 | 2950 | 130 | 26 | yes | — |
 | `infra_11_13_dominated.lean` | `AEC/Section11/infra_11_13_dominated.lean`:23 | 1967 | 89 | 2 | yes | cites Claim 11.11, which is still OPEN in the repo (b) real gap: board edge claim_11_11 -> infra_11_13_dominated added |
 | `infra_11_13_embed.lean` | `AEC/Section11/infra_11_13_embed.lean`:23 | 1971 | 90 | 2 | yes | cites Claim 11.11, which is still OPEN in the repo (b) real gap: board edge claim_11_11 -> infra_11_13_embed added |
-| `infra_11_6_pointed.lean` | `AEC/Section11/infra_11_6_pointed.lean`:23 | 585 | 28 | 0 | yes | — |
 | `infra_11_7_objects.lean` | `AEC/Section11/infra_11_7_objects.lean`:24 | 2124 | 92 | 25 | yes | cites Proposition 11.6, which is still OPEN in the repo (b) real gap: board edge proposition_11_6 -> infra_11_7_objects added |
-| `infra_11_9_amalgam.lean` | `AEC/Section11/infra_11_9_amalgam.lean`:23 | 634 | 31 | 0 | yes | — |
-| `infra_11_9_extend.lean` | `AEC/Section11/infra_11_9_extend.lean`:23 | 612 | 30 | 0 | yes | — |
 | `infra_12_2_step.lean` | `AEC/Section12/infra_12_2_step.lean`:23 | 643 | 31 | 0 | yes | — |
 | `infra_12_3_above.lean` | `AEC/Section12/infra_12_3_above.lean`:23 | 734 | 32 | 0 | yes | — |
 | `infra_12_5_raw.lean` | `AEC/Section12/infra_12_5_raw.lean`:23 | 554 | 19 | 0 | yes | — |
