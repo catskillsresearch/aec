@@ -29,7 +29,11 @@ theorem infra_79s_restrict_type {K : AbstractElementaryClass.{u}} {S : SystemSha
     {t1 t2 : TupleOver K S W hl B} {I : Type u} {e1 : t1.idx ≃ I} {e2 : t2.idx ≃ I}
     (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType (t1.restrict ι hι) (t2.restrict ι hι) e1 e2 := by
-  sorry
+  obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := h
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, fun v => ?_, hval⟩
+  ext x
+  simp only [TupleOver.restrict, SystemArrow.comp]
+  exact DFunLike.congr_fun (hcomm v) (ι.onVertex v x)
 
 end
 end AEC

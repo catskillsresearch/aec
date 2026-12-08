@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:17:30Z",
+ "updated": "2026-12-08T13:19:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
- "doneCount": 1296,
+ "sorryCount": 68,
+ "doneCount": 1297,
  "counts": {
-  "open": 67,
+  "open": 66,
   "blocked": 18,
   "provisional": 139,
-  "done": 1296,
+  "done": 1297,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 65,
+  "open": 64,
   "blocked": 15,
   "provisional": 102,
-  "done": 1144,
+  "done": 1145,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_79s_transport",
+   "id": "infra_79s_restrict_type",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -25981,7 +25981,7 @@
    "label": "Same type over B restricts to same type over X",
    "section": 7,
    "file": "AEC/Section7/infra_79s_restrict_type.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Restriction along X → B of an identification over B (Theorem 6.6 arrows commute with the base inclusions).",
    "path": "main",
@@ -25989,16 +25989,15 @@
    "paperGoal": false,
    "paper": "Same type over B restricts to same type over X",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": "theorem",
+   "declKind": null,
    "deps": [],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -26107,7 +26106,7 @@
    "file": "AEC/Section7/infra_79s_transport.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_galois_trans, infra_79s_restrict_type, infra_79s_tied_type. A realization of the lifted type's Galois type over B restricts to p and is tied-free over X (Thm 6.6 diagrams).",
+   "detail": "A realization of the lifted type's Galois type over B restricts to p and is tied-free over X (Thm 6.6 diagrams).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -26118,7 +26117,6 @@
    "holes": [],
    "blockers": [
     "infra_79s_galois_trans",
-    "infra_79s_restrict_type",
     "infra_79s_tied_type"
    ],
    "declKind": "theorem",
