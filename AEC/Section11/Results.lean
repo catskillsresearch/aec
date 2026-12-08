@@ -9,6 +9,13 @@ public import AEC.Section11.Claim1113
 public import AEC.Section11.infra_11_6_remaining
 public import AEC.Section11.infra_11_7_remaining
 public import AEC.Section11.infra_11_9_remaining
+public import AEC.Section11.infra_11_5_comp
+public import AEC.Section11.infra_11_5_coherence
+public import AEC.Section11.infra_11_5_union
+public import AEC.Section11.infra_11_5_restrict
+public import AEC.Section11.infra_11_5_split
+public import AEC.Section11.infra_11_5_glue
+public import AEC.Section11.infra_11_5_maps
 
 /-!
 # Parent module (assemble + paper goals)
@@ -86,9 +93,10 @@ theorem lemma_11_4 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset 
   obtain ⟨r, hrt, v, hv, rfl⟩ := hw
   refine ⟨r, hrt, f.onVertex r v, inP_image r ⟨v, hv, rfl⟩, ?_⟩
   exact (DFunLike.congr_fun (f.comm (le_of_lt hrt)) v).symm
-/-- **Lemma 11.5** (Structural properties and the last-axis description). Geometric arrows
-compose, and restriction to a subset of the axes preserves systems and arrows. -/
-theorem lemma_11_5 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset (Fin n))}
+/-- Composition of piece-preserving geometric arrows (used once pieces have been chosen,
+Theorem 11.9(2)). Formerly stated as `lemma_11_5`. -/
+theorem GeometricArrow.exists_comp (K : AbstractElementaryClass.{u}) {n : ℕ}
+    {L : Set (Finset (Fin n))}
     (X Y Z : GeometricSystem K n L) (f : GeometricArrow K X Y) (g : GeometricArrow K Y Z) :
     ∃ h : GeometricArrow K X Z,
       ∀ t, h.onVertex t = (g.onVertex t).comp (f.onVertex t) := by
@@ -130,6 +138,40 @@ theorem lemma_11_5 (K : AbstractElementaryClass.{u}) {n : ℕ} {L : Set (Finset 
           simpa [himg] using hS
         exact (f.indep_image t S).mpr ((g.indep_image t _).mpr hZ)
   }, fun _ => rfl⟩
+/-- **Lemma 11.5** (Structural properties and the last-axis description), aec.tex 4362–4364:
+"Arrows compose and satisfy coherence. Same-level chains of total size the level have unions in
+G_L, with the common-upperbound clause also for arrows into a larger eligible level. Restriction
+to any subset of axes preserves systems and arrows. If L' = L ∪ {s ∪ {k}: s ∈ Q}, splitting off
+the last axis identifies a system of shape L' with an arrow X → Y in G_L such that the
+complementary piece at s has size µ for s ∈ Q and is empty for s ∉ Q."
+
+**Interpretation, not a repair of the English proof (Dec 8).** The former statement was only
+composition of piece-preserving arrows (now `GeometricArrow.exists_comp`). The clauses are stated
+for `G_L` (pointed systems uniform at `µ`, arrows `PointedSystemMap`, aec.tex 4332, 4338) at all
+levels above a threshold (4316 "All model sizes exceed the threshold of Corollary 10.10"); the
+last-axis identification is `Lemma115Split` / `Lemma115Glue` with its action on maps
+`Lemma115Maps` (used by Theorem 11.9, 4480 "This produces the desired isomorphism of the
+two-layer systems by Lemma 11.5"). -/
+theorem lemma_11_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
+      Lemma115Comp D n L μ ∧ Lemma115Coherence D n L μ ∧ Lemma115Union D n L μ ∧
+      Lemma115Restrict D n L μ ∧
+      (∀ (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L), UpwardClosed L Q →
+        Lemma115Split D hL hQ μ ∧ Lemma115Glue D hL hQ μ ∧ Lemma115Maps (K := K) hL hQ) := by
+  obtain ⟨θ1, h1⟩ := infra_11_5_comp K D hD hls0 hL
+  obtain ⟨θ2, h2⟩ := infra_11_5_coherence K D hD hls0 hL
+  obtain ⟨θ3, h3⟩ := infra_11_5_union K D hD hls0 hL
+  obtain ⟨θ4, h4⟩ := infra_11_5_restrict K D hD hls0 hL
+  obtain ⟨θ5, h5⟩ := infra_11_5_split K D hD hls0 hL
+  obtain ⟨θ6, h6⟩ := infra_11_5_glue K D hD hls0 hL
+  refine ⟨θ1 ⊔ θ2 ⊔ θ3 ⊔ θ4 ⊔ θ5 ⊔ θ6, fun μ hμ => ?_⟩
+  simp only [sup_le_iff] at hμ
+  obtain ⟨⟨⟨⟨⟨hμ1, hμ2⟩, hμ3⟩, hμ4⟩, hμ5⟩, hμ6⟩ := hμ
+  exact ⟨h1 μ hμ1, h2 μ hμ2, h3 μ hμ3, h4 μ hμ4, fun Q hQ hup =>
+    ⟨h5 μ hμ5 Q hQ hup, h6 μ hμ6 Q hQ hup, infra_11_5_maps K hL hQ⟩⟩
+
 theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :

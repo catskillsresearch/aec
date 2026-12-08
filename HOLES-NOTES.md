@@ -2976,3 +2976,21 @@ Carries out the plan of the fidelity check above (618b9e7).
   `AssemblesStructIso`; order embeddings of a presentation commute with the specified maps by construction.
 - Stubs: `infra_61s_profile_card`, `infra_61s_profile_embed`, `infra_61s_same_profile_diag`; the assembly
   `general_lemma_6_1_scheme` has no own sorry.
+
+### Lemma 11.5 restated with all its clauses (Dec 8) — interpretation, NOT a repair of the English proof
+- Paper: aec.tex 4362–4364 "Arrows compose and satisfy coherence. Same-level chains of total size the level have
+  unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level. Restriction to any
+  subset of axes preserves systems and arrows. If L' = L ∪ {s ∪ {k}: s ∈ Q}, splitting off the last axis identifies a
+  system of shape L' with an arrow X → Y in G_L such that the complementary piece at s has size µ for s ∈ Q and is
+  empty for s ∉ Q." Proof 4366–4373.
+- Old Lean `lemma_11_5`: composition of piece-preserving `GeometricArrow`s only (kept, renamed
+  `GeometricArrow.exists_comp`). Theorem 11.9's step (4480 "This produces the desired isomorphism of the two-layer
+  systems by Lemma 11.5") needs the last-axis clause, which was missing.
+- New `lemma_11_5 … : ∃ θ, ∀ μ ≥ θ, …` (4316 "All model sizes exceed the threshold of Corollary 10.10"), objects of
+  `G_L` = pointed systems uniform at µ (4332), arrows = `PointedSystemMap` (4338). Clauses (`AEC/Section11/Lemma115.lean`):
+  `Lemma115Comp`, `Lemma115Coherence`, `Lemma115Union` (well-ordered chain of size ≤ µ; union uniform at µ, covered by
+  the stages; common upper bound at any ν ≥ µ), `Lemma115Restrict` (axes = image of an order embedding, "with the
+  inherited order", Lemma 11.2), `Lemma115Split` / `Lemma115Glue` (the two directions of the identification; layers
+  `lowerLayer` X_s = Z_s, `upperLayer` Y_s = Z_{s∪{k}}, pieces "combining H_s with H_{s∪{k}} when s ∈ Q", 4372), and
+  `Lemma115Maps` (the identification on maps with chosen pieces, as Theorem 11.9(2) chooses them, 4473).
+- Stubs: `infra_11_5_comp`, `_coherence`, `_union`, `_restrict`, `_split`, `_glue`, `_maps`.

@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-08T15:16:40Z",
+ "updated": "2026-12-08T15:17:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 1347,
+ "sorryCount": 71,
+ "doneCount": 1346,
  "counts": {
-  "open": 55,
+  "open": 62,
   "blocked": 36,
-  "provisional": 134,
-  "done": 1347,
+  "provisional": 135,
+  "done": 1346,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 7,
-  "provisional": 36,
-  "done": 153,
+  "provisional": 37,
+  "done": 152,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 62,
   "blocked": 29,
   "provisional": 98,
   "done": 1194,
@@ -44,29 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "general_lemma_6_1_scheme",
+   "id": "lemma_11_5",
    "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_10_orbit_bound",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_61s_profile_card",
-   "from": "done",
-   "to": "open"
-  },
-  {
-   "id": "infra_61s_profile_embed",
-   "from": "done",
-   "to": "open"
-  },
-  {
-   "id": "infra_61s_same_profile_diag",
-   "from": "done",
-   "to": "blocked"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -9795,7 +9775,7 @@
    "file": "AEC/Section11/infra_11_10_orbit_bound.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on general_lemma_6_1_scheme. Lemma 6.1 in the working scheme G_L (restated Dec 8): over at most χ reserved parameters, the images of f in U have at most χ D-diagrams, χ > labels + σ (aec.tex 4502).",
+   "detail": "Lemma 6.1 in the working scheme G_L (restated Dec 8): over at most χ reserved parameters, the images of f in U have at most χ D-diagrams, χ > labels + σ (aec.tex 4502).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11859,6 +11839,202 @@
    "column": 54
   },
   {
+   "id": "infra_11_5_coherence",
+   "label": "Lemma 11.5: coherence",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_coherence.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4366 \"For coherence, suppose X ⊆ Y, and both embed by arrows in Z ... Componentwise coherence is the AEC coherence axiom.\"",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: coherence",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
+   "id": "infra_11_5_comp",
+   "label": "Lemma 11.5: arrows compose",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_comp.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4362 \"Arrows compose\"; 4366 \"Composition follows from the relative independence criterion.\"",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: arrows compose",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
+   "id": "infra_11_5_glue",
+   "label": "Lemma 11.5: last axis, arrow to system",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_glue.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4372 \"Conversely, extend pieces of X to pieces of Y along such an arrow ... The span identities give a system of shape L'.\"",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: last axis, arrow to system",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
+   "id": "infra_11_5_maps",
+   "label": "Lemma 11.5: last axis on maps",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_maps.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4480 \"This produces the desired isomorphism of the two-layer systems by Lemma 11.5.\"",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: last axis on maps",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
+   "id": "infra_11_5_restrict",
+   "label": "Lemma 11.5: restriction to a subset of axes",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_restrict.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4364 \"Restriction to any subset of axes preserves systems and arrows\"; 4371.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: restriction to a subset of axes",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
+   "id": "infra_11_5_split",
+   "label": "Lemma 11.5: last axis, system to arrow",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_split.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4372 \"put X_s = Z_s and Y_s = Z_{s∪{k}}. A partition for Y is obtained by combining H_s with H_{s∪{k}} when s ∈ Q, and using H_s alone otherwise.\"",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: last axis, system to arrow",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
+   "id": "infra_11_5_union",
+   "label": "Lemma 11.5: chain unions and common upper bound",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_union.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4362 \"Same-level chains of total size the level have unions in G_L, with the common-upperbound clause also for arrows into a larger eligible level\"; 4368-4370.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: chain unions and common upper bound",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
    "id": "infra_11_6_assemble",
    "label": "proposition_11_6 assemble",
    "section": 11,
@@ -12543,7 +12719,8 @@
    ],
    "blockers": [
     "claim_11_13",
-    "infra_11_9_remaining"
+    "infra_11_9_remaining",
+    "lemma_11_5"
    ],
    "axioms": [
     "propext",
@@ -46329,7 +46506,7 @@
    "label": "Thm 11.5",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
    "path": "main",
    "kind": "goal",
@@ -46340,12 +46517,28 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
+    "infra_11_5_coherence",
+    "infra_11_5_comp",
+    "infra_11_5_glue",
+    "infra_11_5_maps",
+    "infra_11_5_restrict",
+    "infra_11_5_split",
+    "infra_11_5_union",
     "lemma_11_4"
    ],
-   "blockers": [],
-   "detail": "",
+   "blockers": [
+    "infra_11_5_coherence",
+    "infra_11_5_comp",
+    "infra_11_5_glue",
+    "infra_11_5_maps",
+    "infra_11_5_restrict",
+    "infra_11_5_split",
+    "infra_11_5_union"
+   ],
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -60004,6 +60197,41 @@
   {
    "from": "general_lemma_6_1_scheme",
    "to": "infra_11_10_orbit_bound",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_comp",
+   "to": "lemma_11_5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_coherence",
+   "to": "lemma_11_5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_union",
+   "to": "lemma_11_5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_restrict",
+   "to": "lemma_11_5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_split",
+   "to": "lemma_11_5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_glue",
+   "to": "lemma_11_5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_maps",
+   "to": "lemma_11_5",
    "kind": "hard"
   },
   {

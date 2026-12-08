@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:16:40Z\
-**`sorry` tokens in `AEC/`:** 64 · 55 open · 36 blocked · 0 idk · 1347 done + 134 provisional · 1572 nodes.
+**Updated:** 2026-12-08T15:17:19Z\
+**`sorry` tokens in `AEC/`:** 71 · 62 open · 36 blocked · 0 idk · 1346 done + 135 provisional · 1579 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,11 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `general_lemma_6_1_scheme` | done | blocked |
-| `infra_11_10_orbit_bound` | open | blocked |
-| `infra_61s_profile_card` | done | open |
-| `infra_61s_profile_embed` | done | open |
-| `infra_61s_same_profile_diag` | done | blocked |
+| `lemma_11_5` | done | provisional |
 
 ## Open now
 
@@ -44,6 +40,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `AEC/Section11/infra_11_12_finite_hull.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
+| `infra_11_5_coherence` | infra | Lemma 11.5: coherence | `AEC/Section11/infra_11_5_coherence.lean` |  |
+| `infra_11_5_comp` | infra | Lemma 11.5: arrows compose | `AEC/Section11/infra_11_5_comp.lean` |  |
+| `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
+| `infra_11_5_maps` | infra | Lemma 11.5: last axis on maps | `AEC/Section11/infra_11_5_maps.lean` |  |
+| `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes | `AEC/Section11/infra_11_5_restrict.lean` |  |
+| `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow | `AEC/Section11/infra_11_5_split.lean` |  |
+| `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound | `AEC/Section11/infra_11_5_union.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis | `AEC/Section11/infra_11_9_first_step.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
@@ -195,7 +198,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
 | done | `lemma_11_2` | Lem 11.2 | `AEC/Section11/Results.lean` |  |
 | done | `lemma_11_4` | Thm 11.4 | `AEC/Section11/Results.lean` |  |
-| done | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` |  |
+| provisional | `lemma_11_5` | Thm 11.5 | `AEC/Section11/Results.lean` | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_maps`, `infra_11_5_restrict`, `infra_11_5_split`, `infra_11_5_union` |
 | provisional | `lemma_12_3` | Lem 12.3 | `AEC/Section12/Results.lean` | `infra_12_3_assemble` |
 | provisional | `lemma_12_5` | Lem 12.5 | `AEC/Section12/Results.lean` | `infra_12_5_assemble` |
 | provisional | `lemma_12_6` | Lem 12.6 | `AEC/Section12/Results.lean` | `infra_12_6_assemble` |
@@ -1805,6 +1808,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
 | provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
+| open | `infra_11_5_coherence` | infra | Lemma 11.5: coherence |  |
+| open | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
+| open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
+| open | `infra_11_5_maps` | infra | Lemma 11.5: last axis on maps |  |
+| open | `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes |  |
+| open | `infra_11_5_split` | infra | Lemma 11.5: last axis, system to arrow |  |
+| open | `infra_11_5_union` | infra | Lemma 11.5: chain unions and common upper bound |  |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `infra_11_6_remaining`, `theorem_10_5` |
 | done | `infra_11_6_closure` | infra | proposition_11_6: closure / packaging into the stated conclusion |  |
 | done | `infra_11_6_coherence` | infra | proposition_11_6: coherence / arrows / diagrams |  |
@@ -1822,7 +1832,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_11_7_objects` | infra | 11.7 scheme objects | `proposition_11_6` |
 | provisional | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble | `infra_11_7_objects` |
 | done | `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions |  |
-| provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining` |
+| provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining`, `lemma_11_5` |
 | done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
 | done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
 | open | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
@@ -1835,7 +1845,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |
 | done | `lemma_11_4` | goal | Thm 11.4 |  |
-| done | `lemma_11_5` | goal | Thm 11.5 |  |
+| provisional | `lemma_11_5` | goal | Thm 11.5 | `infra_11_5_coherence`, `infra_11_5_comp`, `infra_11_5_glue`, `infra_11_5_maps`, `infra_11_5_restrict`, `infra_11_5_split`, `infra_11_5_union` |
 | provisional | `proposition_11_6` | goal | Prop 11.6 | `infra_11_6_assemble` |
 | provisional | `proposition_11_7` | goal | Prop 11.7 | `infra_11_7_assemble` |
 | provisional | `theorem_11_9` | goal | Thm 11.9 | `infra_11_9_assemble` |
