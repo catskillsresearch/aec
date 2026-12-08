@@ -2616,3 +2616,12 @@ and `infra_14_2_su_union` gives the strong union (aec.tex 5304–5312).
 - `infra_713s_continuity` (aec.tex 3077) pre-decomposed: `infra_713s_cont_finite` (finite sublists
   stay tied free at the union of a Def 7.7 chain) and `infra_713s_cont_whole` (finite data
   determine the whole tied-free lift); the Def 7.7 tail is the closure tail `Cl.tail`.
+
+#### `infra_14_2_su_system` DONE (Dec 8)
+Vertices `U_t`, inclusions factored through the ambient ones (strong by coherence), copies of `M₀`
+factored (Δ by `Delta_reflect`), independence pulled back (`infra_pm_indep_map`), pieces
+`i_s⁻¹ H_s`. `P(U_t) = cl(⋃ I_s)` (aec.tex 5318): ⊆ by the requested finite supports and the
+pull-back of closure along `i_t` (`su_inClosure_preimage`); ⊇ since points transport
+(`point_image` / `point_of_image`). Old subsystems inside the `U_t` factor; their arrows keep the
+relative independence ("Being subsets of the same global basis proves the relative independence
+requirement for their inclusions").

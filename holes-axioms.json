@@ -1261,7 +1261,6 @@
   ],
   "infra_14_2_su_system": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2173,6 +2172,18 @@
   ],
   "infra_713_unique_short": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_cont_finite": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_cont_whole": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5924,7 +5935,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:25:42Z",
+ "generated": "2026-12-08T13:28:01Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6340,6 +6351,8 @@
   "infra_713_tied_exists_level": "theorem",
   "infra_713_tied_move_mixed": "theorem",
   "infra_713_unique_short": "theorem",
+  "infra_713s_cont_finite": "theorem",
+  "infra_713s_cont_whole": "theorem",
   "infra_713s_continuity": "theorem",
   "infra_713s_lift": "theorem",
   "infra_713s_unique": "theorem",

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T13:27:10Z",
+ "updated": "2026-12-08T13:28:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
- "doneCount": 1299,
+ "sorryCount": 69,
+ "doneCount": 1300,
  "counts": {
-  "open": 69,
+  "open": 68,
   "blocked": 21,
   "provisional": 139,
-  "done": 1299,
+  "done": 1300,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 67,
+  "open": 66,
   "blocked": 17,
   "provisional": 102,
-  "done": 1147,
+  "done": 1148,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_14_2_su_system",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -13872,7 +13878,7 @@
    "label": "Lem 14.2 subcubes: closed submodels form a subsystem",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_su_system.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Put I_s = H_s ∩ P(U_s) ... Therefore P(U_t) = cl(⋃ I_s) ... The selected pieces are subsets of the single global independent basis and hence are independent together ... Being subsets of the same global basis proves the relative independence requirement for their inclusions (aec.tex 5314–5326).",
    "path": "main",
@@ -13880,7 +13886,7 @@
    "paperGoal": false,
    "paper": "Lem 14.2 subcubes: closed submodels form a subsystem",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -13891,7 +13897,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13941,8 +13946,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_14_2_su_small",
-    "infra_14_2_su_system"
+    "infra_14_2_su_small"
    ],
    "declKind": "theorem",
    "deps": [
@@ -58392,7 +58396,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_14_2_su_small",
-  "infra_14_2_su_system",
   "infra_14_3_step",
   "infra_14_5_point",
   "infra_713_prime_hull",
