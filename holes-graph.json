@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T20:40:08Z",
+ "updated": "2026-12-08T20:42:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 57,
  "doneCount": 1460,
  "counts": {
   "open": 45,
-  "blocked": 53,
+  "blocked": 54,
   "provisional": 130,
   "done": 1460,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 45,
-  "blocked": 45,
+  "blocked": 46,
   "provisional": 89,
   "done": 1310,
   "idk": 0
@@ -44,22 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_tied_base_mono",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_78s_tied_restrict",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_witness_unique",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_713s_wu_common",
+   "id": "infra_79s_lift_continuity",
    "from": "open",
    "to": "blocked"
   }
@@ -30388,9 +30373,9 @@
    "label": "Def 7.7 continuity passes to the free lift",
    "section": 7,
    "file": "AEC/Section7/infra_79s_lift_continuity.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 2928 'at every sufficiently closed eligible level to which p is freely lifted'.",
+   "detail": "TRANSITIVE-BLOCKED on infra_79s_tied_trans. aec.tex 2928 'at every sufficiently closed eligible level to which p is freely lifted'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -30399,10 +30384,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_79s_tied_trans"
+   ],
    "declKind": "theorem",
    "deps": [
-    "general_theorem_6_10_scheme"
+    "general_theorem_6_10_scheme",
+    "infra_79s_tied_trans"
    ],
    "idk": false,
    "axioms": [
@@ -30937,6 +30925,36 @@
     "Quot.sound"
    ],
    "column": 5
+  },
+  {
+   "id": "infra_79s_tied_trans",
+   "label": "Theorem 7.9 (scheme): transitivity of mixed tied freeness along X → A → B",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_tied_trans.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2938 'At a limit, local character for the finite tuple gives freeness from some earlier stage, and transitivity gives freeness from X_0.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 7.9 (scheme): transitivity of mixed tied freeness along X → A → B",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_610s_ta_move"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
   },
   {
    "id": "infra_79s_tied_type",
@@ -64756,6 +64774,16 @@
   {
    "from": "general_theorem_6_6",
    "to": "infra_713s_witness_unique",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_trans",
+   "to": "infra_79s_lift_continuity",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_ta_move",
+   "to": "infra_79s_tied_trans",
    "kind": "hard"
   },
   {

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:40:08Z\
-**`sorry` tokens in `AEC/`:** 57 · 45 open · 53 blocked · 0 idk · 1460 done + 130 provisional · 1688 nodes.
+**Updated:** 2026-12-08T20:42:38Z\
+**`sorry` tokens in `AEC/`:** 57 · 45 open · 54 blocked · 0 idk · 1460 done + 130 provisional · 1689 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_tied_base_mono` | blocked | open |
-| `infra_78s_tied_restrict` | open | done |
+| `infra_79s_lift_continuity` | open | blocked |
 
 ## Open now
 
@@ -57,7 +56,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix | `AEC/Section7/infra_78s_st_union.lean` |  |
 | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness | `AEC/Section7/infra_78s_tied_base_mono.lean` |  |
 | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing | `AEC/Section7/infra_78s_tied_reindex.lean` |  |
-| `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
+| `infra_79s_tied_trans` | infra | Theorem 7.9 (scheme): transitivity of mixed tied freeness along X → A → B | `AEC/Section7/infra_79s_tied_trans.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -546,6 +545,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -851,7 +863,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X |  |
 | blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity` |
 | done | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
-| open | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |
+| blocked | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `infra_79s_tied_trans` |
 | done | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) |  |
 | blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme`, `infra_79s_lift` |
 | done | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W |  |
@@ -868,6 +880,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_rp_family` | infra | Thm 7.9 (scheme): ν approximate retractions (Cor 6.16) |  |
 | done | `infra_79s_seq_shrink` | infra | Lemma 7.6 mixed (scheme): an approximation sequence cut to length (τ+ℵ₀)⁺ |  |
 | done | `infra_79s_tied_congr` | infra | Tied freeness depends only on the type |  |
+| open | `infra_79s_tied_trans` | infra | Theorem 7.9 (scheme): transitivity of mixed tied freeness along X → A → B |  |
 | done | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B |  |
 | done | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
@@ -885,19 +898,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

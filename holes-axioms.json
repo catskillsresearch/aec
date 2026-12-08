@@ -3866,6 +3866,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_79s_tied_trans": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_79s_tied_type": [
    "propext",
    "Classical.choice",
@@ -6753,7 +6759,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:40:08Z",
+ "generated": "2026-12-08T20:42:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7502,6 +7508,7 @@
   "infra_79s_rp_family": "theorem",
   "infra_79s_seq_shrink": "theorem",
   "infra_79s_tied_congr": "theorem",
+  "infra_79s_tied_trans": "theorem",
   "infra_79s_tied_type": "theorem",
   "infra_79s_transport": "theorem",
   "infra_82_amalgam_eligible": "theorem",

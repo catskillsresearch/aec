@@ -1,11 +1,14 @@
 module
 
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_79s_tied_trans
+public import AEC.Section7.infra_72_testing_tail
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
 - step: the free lift keeps the continuity condition (Definition 7.7)
 - excerpt: aec.tex 2928 "A bounded marginal type p satisfies the continuity condition used here if the following holds at every sufficiently closed eligible level to which p is freely lifted."
+- proof: port of the single-model `infra_78_def77_transfer_lift`: on the same tail, a chain mark whose stage-0 restriction is the tied free lift of the lifted type along `B → X₀` is the tied free lift of `p` along `X → B → X₀` (transitivity, `infra_79s_tied_trans`), so Definition 7.7 for `p` applies. Interpretation, not a repair.
 - note: piece of `infra_79s_lift`.
 -/
 
@@ -37,7 +40,16 @@ theorem infra_79s_lift_continuity {K : AbstractElementaryClass.{u}} {S : SystemS
         SameGaloisType p ((asTuple g hg bq).restrict ι hι) (Equiv.refl _) (Equiv.refl _) →
         General.IsTiedFreeMixed ι p (asTuple g hg bq) (Equiv.refl _) →
         General.SatisfiesContinuityTied Cl (asTuple g hg bq) := by
-  sorry
+  obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
+  refine ⟨tail.T, tail.subclass, ?_⟩
+  intro ν l hνT hlT hν hl hνl X B Y ι hι g hg p bq hidx hp hgal hT0
+  obtain ⟨T, hT, hTC, H⟩ := hp
+  refine ⟨T, hT, hTC, fun μ' hμ' hle C g' hg' b e hbν hmix hst => ?_⟩
+  have hm := infra_79s_tied_trans hW ι hι g' hg' p (asTuple g hg bq)
+    (b.restrict (C.toUnion 0 C.hlim.1) (C.toUnion_arrow 0 C.hlim.1)) (Equiv.refl _) e hνl.le hle
+    hT0 hmix
+  exact H μ' hμ' (hνl.le.trans hle) C (SystemArrow.comp ι g') (W.comp ι g' hι hg') b
+    ((Equiv.refl _).trans e) hbν hm hst
 
 end
 end AEC
