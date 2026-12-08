@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T19:47:12Z",
+ "updated": "2026-12-08T19:49:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 59,
- "doneCount": 1449,
+ "sorryCount": 58,
+ "doneCount": 1454,
  "counts": {
   "open": 48,
-  "blocked": 48,
-  "provisional": 122,
-  "done": 1449,
+  "blocked": 45,
+  "provisional": 120,
+  "done": 1454,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 48,
-  "blocked": 42,
-  "provisional": 89,
-  "done": 1289,
+  "blocked": 39,
+  "provisional": 87,
+  "done": 1294,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,34 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_72s_mixed_move",
+   "id": "infra_72s_mixed_answer",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_72s_tied_of_isolated_mixed",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_mixed_preserve_lift",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_mixed_preserve_lift_list",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_mixed_preserve_lift_rest",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_mixed_reflect_types",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -54,14 +79,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 16,
+   "T4": 17,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 6,
-   "T4": 16,
+   "T4": 14,
    "T5": 3
   },
   "idk": {
@@ -24056,7 +24081,7 @@
    "label": "Lem 7.2 mixed (scheme): answer in the sections carried back to the host of qB",
    "section": 7,
    "file": "AEC/Section7/infra_72s_mixed_answer.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2850 'the same argument applies to those diagrams'; 2848 'Consequently the actual answer to the query t is the answer that q gives to t′'",
    "path": "main",
@@ -24072,7 +24097,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24165,7 +24189,7 @@
    "label": "Lem 7.2(2) mixed-level form, any scheme",
    "section": 7,
    "file": "AEC/Section7/infra_72s_tied_of_isolated_mixed.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2830 'The second assertion also holds when A is at a smaller eligible level than B, provided (u, c) and the required uniform bounds are below the level of A.' (2823-2826 'Suppose A ≤ B, q = tp(u, c/A) is isolated relative to u, and an actual coupling over B satisfies tp(u/B) = tp(u/A)_{B^fr}. Then tp(u, c/B) = q_{B^fr}.')",
    "path": "main",
@@ -24176,9 +24200,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_72s_mixed_answer"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_72_tied_of_isolated_scheme",
@@ -24190,7 +24212,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -31358,8 +31379,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_82_mixed_preserve_compute",
-    "infra_82_mixed_preserve_lift"
+    "infra_82_mixed_preserve_compute"
    ],
    "declKind": "theorem",
    "deps": [
@@ -31523,9 +31543,9 @@
    "label": "Lem 8.2 joint types lift freely",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_lift.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). An empty mark joint with an empty list is the diagram of the parameters. A nonempty mark or list is a separate tip.",
+   "detail": "An empty mark joint with an empty list is the diagram of the parameters. A nonempty mark or list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -31534,9 +31554,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_82_mixed_preserve_lift_rest"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_82_mixed_preserve_lift_empty",
@@ -31545,7 +31563,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -31607,7 +31624,7 @@
    "label": "Lem 8.2 nonempty mixed list",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_lift_list.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "A joint with a nonempty extra list lifts freely along mixed-level marked arrows.",
    "path": "main",
@@ -31618,9 +31635,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_72s_tied_of_isolated_mixed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_72s_tied_of_isolated_mixed",
@@ -31628,7 +31643,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -31693,9 +31707,9 @@
    "label": "Lem 8.2 nonempty mixed lift",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_lift_rest.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A joint with a nonempty mark or a nonempty list lifts freely along mixed-level marked arrows.",
+   "detail": "A joint with a nonempty mark or a nonempty list lifts freely along mixed-level marked arrows.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -31704,9 +31718,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_82_mixed_preserve_lift_list"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_82_mixed_mark",
@@ -31715,7 +31727,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -32027,7 +32038,7 @@
    "label": "Lem 8.2 small pair isomorphism test",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_types.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 3333 'To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there, and the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.' REPAIR OF STUB DECOMPOSITION (Dec 8): takes the small isomorphism built in 3331 ('Small-level homogeneity extends this match to an isomorphism of the small bases'), i.e. e carrying the isolating fragment Z to its realized copy, and the large pair isomorphism beta by components; returns an eligible subclass of R; [CategoricalUnbounded K], hTA.",
    "path": "main",
@@ -32038,9 +32049,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_72s_tied_of_isolated_mixed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_6_6",

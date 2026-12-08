@@ -3731,3 +3731,5 @@ hypothesis tp(u/B) = tp(u/A)_{B^fr} in the sections), `infra_72s_mixed_move` (a 
   `C → host(qB)` identifies the section answer.
 - `infra_72s_mixed_move` proved (Dec 8), not a repair: diagram preservation along `B₀ → B`, as in the
   single-model step `hmv0`.
+- `infra_72s_mixed_answer` proved (Dec 8), not a repair: diagram preservation along `C → host(qB)`. With
+  this `infra_72s_tied_of_isolated_mixed` (Lemma 7.2 mixed-level form, any working scheme) is sorry-free.

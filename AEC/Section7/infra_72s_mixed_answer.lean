@@ -44,7 +44,25 @@ theorem infra_72s_mixed_answer {K : AbstractElementaryClass.{u}} {S : SystemShap
       (General.infra_612_anchored eB inc' val' Z₁)) :
     W.DiagramEq (X := q.host) (Y := qB.host) (typeJoint (p := q) Z0)
       (General.infra_612_anchored eB qB.incl qB.val Z) := by
-  sorry
+  have hcard : #(q.idx ⊕ ι) < ν := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt (W.eligible_infinite ν hν) hidx hι
+  have hp := W.diagram_preserved C qB.host jC hjC
+    (General.infra_612_anchored eB inc' val' Z₁) hcard (hcard.trans_le hBν)
+  have hpush : (fun t => (⟨(General.infra_612_anchored eB inc' val' Z₁ t).1,
+      jC.onVertex _ (General.infra_612_anchored eB inc' val' Z₁ t).2⟩ :
+        Occurrence K S (W.asSystem qB.hν qB.host))) =
+      General.infra_612_anchored eB qB.incl qB.val Z := by
+    funext t
+    rcases t with k | k
+    · exact hval (eB k)
+    · have hs := DFunLike.congr_fun (congrArg (fun g => g.onVertex (Z₁ k).1) hsq) (Z₁ k).2
+      show _ = (⟨(Z k).1, qB.incl.onVertex (Z k).1 (Z k).2⟩ :
+        Occurrence K S (W.asSystem qB.hν qB.host))
+      rw [← hZ k]
+      exact congrArg (fun y => (⟨(Z₁ k).1, y⟩ : Occurrence K S (W.asSystem qB.hν qB.host))) hs
+  rw [hpush] at hp
+  exact W.diagram_trans _ _ _ _ _ _ ans hp
 
 end
 end AEC

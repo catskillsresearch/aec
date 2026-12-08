@@ -2829,7 +2829,6 @@
   ],
   "infra_72s_mixed_answer": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2850,7 +2849,6 @@
   ],
   "infra_72s_tied_of_isolated_mixed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3958,7 +3956,6 @@
   ],
   "infra_82_mixed_preserve_lift": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3969,7 +3966,6 @@
   ],
   "infra_82_mixed_preserve_lift_list": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3980,7 +3976,6 @@
   ],
   "infra_82_mixed_preserve_lift_rest": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6649,7 +6644,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T19:47:12Z",
+ "generated": "2026-12-08T19:49:11Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
