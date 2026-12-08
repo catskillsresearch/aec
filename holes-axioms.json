@@ -998,7 +998,6 @@
   ],
   "infra_11_10_li_root": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1041,7 +1040,6 @@
   ],
   "infra_11_10_tb_leaf_iso": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6439,7 +6437,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:41:48Z",
+ "generated": "2026-12-08T16:42:20Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

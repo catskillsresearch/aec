@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:41:48Z",
+ "updated": "2026-12-08T16:42:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 68,
- "doneCount": 1389,
+ "sorryCount": 67,
+ "doneCount": 1391,
  "counts": {
-  "open": 52,
-  "blocked": 56,
+  "open": 51,
+  "blocked": 55,
   "provisional": 125,
-  "done": 1389,
+  "done": 1391,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
-  "blocked": 48,
+  "open": 51,
+  "blocked": 47,
   "provisional": 92,
-  "done": 1232,
+  "done": 1234,
   "idk": 0
  },
  "legend": {
@@ -44,18 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_12_bd_limit",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_5_union",
-   "from": "blocked",
+   "id": "infra_11_10_li_root",
+   "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_11_5_union_system",
-   "from": "open",
+   "id": "infra_11_10_tb_leaf_iso",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -9911,7 +9906,7 @@
    "label": "infra_11_10_li_root",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_li_root.lean",
-   "status": "open",
+   "status": "done",
    "detail": "Claim 11.10 leaf iso: root isomorphism W_0 = U_0 over X_0 carrying the root marked coordinates, from the second assertion for zero axes on the restrictions to no axes (aec.tex 4500; Lemma 11.5 restriction 4364).",
    "path": "main",
    "kind": "infra",
@@ -9931,7 +9926,6 @@
    "column": 8,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]
@@ -10251,7 +10245,7 @@
    "label": "Claim 11.10: leaf isomorphism W ≃ U",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tb_leaf_iso.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4500: root complements of size µ, zero-axis second assertion (hamal0) at the root, first assertion for the shape (hext) at nonroot labels: a permitted arrow V → U carrying the marked coordinates to the reserved ones.",
    "path": "main",
@@ -10262,9 +10256,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_10_li_root"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_10_li_match",
@@ -10273,7 +10265,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10372,8 +10363,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_tb_build",
-    "infra_11_10_tb_leaf_iso"
+    "infra_11_10_tb_build"
    ],
    "declKind": "theorem",
    "deps": [
