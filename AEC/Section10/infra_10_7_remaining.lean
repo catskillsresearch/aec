@@ -32,17 +32,17 @@ theorem infra_10_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
             IsProductOverBase D B N g xs) := by
   obtain ⟨lam, hlam, T, hT, hfwd⟩ := infra_10_7_to_product K D hD hD0 hls0 W hW hlev hne C hPS hT5
   have hrev := infra_10_7_from_product K D hD hlam hls0
-  refine ⟨lam, hlam, T, hT, fun B N g hBW hB hN hg xs hxs => ?_⟩
+  refine ⟨lam, hlam, T, hT, fun B N g hBW hB hN hg hNc xs hxs => ?_⟩
   constructor
   · intro hindep
-    exact hfwd B N g hBW hB hN hg xs hxs hindep
+    exact hfwd B N g hBW hB hN hg hNc xs hxs hindep
   · intro hprod
     exact hrev B N g hB hN hg hBW.card_le xs hxs hprod
 

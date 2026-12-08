@@ -330,7 +330,7 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
@@ -362,7 +362,14 @@ equal" (aec.tex 4090), which needs the level closed under the testing bounds. So
 an unbounded class `T ⊆ W.eligible` (`Tail W.eligible T`) of sufficiently closed levels, the
 closure tail of `general_tail_closed_under` built from Prop 10.6's eligible subclass (Convention
 5.3, aec.tex 2130), `C.IsLargeObject T lam B`; see HOLES-NOTES). The former form took an arbitrary pointed model of size `≥ lam`,
-outside the scheme whose saturation and bounded testing the converse uses. -/
+outside the scheme whose saturation and bounded testing the converse uses.
+
+The extension `N` is at `B`'s level (`Model.card N = Model.card B.M`; INTERPRETATION (Dec 8), not
+a repair): the type of the list over `B` is a type of the categorical working scheme of Prop 10.6,
+and aec.tex 2802 "All objects and extensions in a displayed type are at one eligible level, unless
+a change of level is stated"; 10.7 states no change of level, and its converse ends with bounded
+testing at one level (aec.tex 4090, Theorem 4.11(2)); the paper assumes no amalgamation above
+closed levels (aec.tex 457). -/
 theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
@@ -371,7 +378,7 @@ theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔

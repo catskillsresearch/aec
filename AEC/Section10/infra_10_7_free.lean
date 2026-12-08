@@ -28,7 +28,7 @@ theorem infra_10_7_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
         ∀ xs : List N.carrier, xs ≠ [] → (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
@@ -42,11 +42,11 @@ theorem infra_10_7_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
                 ∀ y, k y ≠ h (xs.get i) := by
   obtain ⟨lam, hlam, T, hT, hlater⟩ := infra_10_7_free_later K D hD hD0 hls0 W hW hlev hne C hPS hT5
   refine ⟨lam, hlam, T, hT, ?_⟩
-  intro B N g hBW hB hN hg xs hne hpts hindep i
+  intro B N g hBW hB hN hg hNc xs hne hpts hindep i
   by_cases hi : i.val = 0
   · exact infra_10_7_free_head K D hD hls0 B N g hB hN hg
       ((le_of_lt hlam).trans hBW.card_le) xs hne hpts hindep i hi
-  · exact hlater B N g hBW hB hN hg xs hne hpts hindep i hi
+  · exact hlater B N g hBW hB hN hg hNc xs hne hpts hindep i hi
 
 end
 end AEC

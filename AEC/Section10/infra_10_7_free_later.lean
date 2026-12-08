@@ -28,7 +28,7 @@ theorem infra_10_7_free_later (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
         ∀ xs : List N.carrier, xs ≠ [] → (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
@@ -42,12 +42,12 @@ theorem infra_10_7_free_later (K : AbstractElementaryClass.{u}) [CategoricalUnbo
                 ∀ y, k y ≠ h (xs.get i) := by
   obtain ⟨lam, hlam, T, hT, hlong⟩ := infra_10_7_free_later_long K D hD hD0 hls0 W hW hlev hne C hPS hT5
   refine ⟨lam, hlam, T, hT, ?_⟩
-  intro B N g hBW hB hN hg xs _hne hpts hindep i hi
+  intro B N g hBW hB hN hg hNc xs _hne hpts hindep i hi
   by_cases hshort : xs.length ≤ 1
   · exfalso
     exact hi (Nat.lt_one_iff.mp (lt_of_lt_of_le i.isLt hshort))
   · have hlen : 2 ≤ xs.length := Nat.succ_le_of_lt (Nat.lt_of_not_le hshort)
-    exact hlong B N g hBW hB hN hg xs hlen hpts hindep i hi
+    exact hlong B N g hBW hB hN hg hNc xs hlen hpts hindep i hi
 
 end
 end AEC

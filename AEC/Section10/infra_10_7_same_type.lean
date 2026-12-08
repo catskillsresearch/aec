@@ -2,7 +2,7 @@ module
 
 public import AEC.Section10.ResultsSupport
 public import AEC.Section10.infra_10_7_st_tail
-public import AEC.Section10.infra_10_7_st_testing
+public import AEC.Section10.infra_10_7_st_testing_level
 public import AEC.Section10.infra_10_7_st_copies
 public import AEC.Section10.infra_10_7_st_chain
 public import AEC.Section10.infra_10_7_st_local
@@ -47,13 +47,13 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
         ∀ (N₀ : Model K.τ) (g₀ : Language.Embedding K.τ B.M.carrier N₀.carrier)
           (ys : List N₀.carrier),
-          K.Mem N₀ → K.Strong g₀ → ys.length = xs.length →
+          K.Mem N₀ → K.Strong g₀ → Model.card N₀ = Model.card B.M → ys.length = xs.length →
           (∀ y ∈ ys, D.realizes N₀ (g₀.comp B.copy) y) →
           (∀ i : Fin ys.length,
             ∃ (M' : Model K.τ) (k : Language.Embedding K.τ M'.carrier N₀.carrier)
@@ -67,7 +67,7 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             xs.map h = ys.map h₀ := by
   obtain ⟨T, hT, hTc⟩ := infra_10_7_st_tail K D hD hD0 hls0 W hlev hT5
   refine ⟨Order.succ D.lam0, Order.lt_succ D.lam0, T, hT, ?_⟩
-  intro B N g hBW hB hN hg xs hpts hindep N₀ g₀ ys hN₀ hg₀ hlen hreal hwit
+  intro B N g hBW hB hN hg hNc xs hpts hindep N₀ g₀ ys hN₀ hg₀ hcN₀ hlen hreal hwit
   obtain ⟨μ, hμW, hμT, -, hμ⟩ := hBW.card_eq
   obtain ⟨hcl, hlt⟩ := hTc μ hμT
   have hcardB : D.lam0 < Model.card B.M := hμ ▸ hlt
@@ -107,8 +107,8 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       xs.length (hx j) hlen β Z hj hk
     have hc := hagree j
     exact JointAgree.trans hB hBl hc.symm hu
-  obtain ⟨N', h, h₀, hN', hh, hh₀, hcomm, hmap⟩ :=
-    infra_10_7_st_testing K D hD hD0 hls0 μ hcl B hμ hB N N₀ g g₀ hN hN₀ hg hg₀ xs.length
+  obtain ⟨N', h, h₀, hN', hh, hh₀, -, hcomm, hmap⟩ :=
+    infra_10_7_st_testing_level K D hD0 μ hcl B.M N N₀ hμ (hNc.trans hμ) (hcN₀.trans hμ) hB g g₀ hN hN₀ hg hg₀ xs.length
       xs.get (ys.get ∘ Fin.cast hlen.symm) htest
   refine ⟨N', h, h₀, hN', hh, hh₀, hcomm, ?_⟩
   apply List.ext_get (by simp [hlen])

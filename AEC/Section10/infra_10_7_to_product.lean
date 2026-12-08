@@ -38,20 +38,20 @@ theorem infra_10_7_to_product (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
             IsProductOverBase D B N g xs := by
   obtain ⟨lam, hlam, T, hT, hfree⟩ := infra_10_7_free K D hD hD0 hls0 W hW hlev hne C hPS hT5
   refine ⟨lam, hlam, T, hT, ?_⟩
-  intro B N g hBW hB hN hg xs hpts hindep
+  intro B N g hBW hB hN hg hNc xs hpts hindep
   refine ⟨fun x hx => realizes_of_point D hD N (g.comp B.copy) hN (hpts x hx), ?_⟩
   intro i
   by_cases hxs : xs = []
   · subst hxs
     exact Fin.elim0 i
-  · exact hfree B N g hBW hB hN hg xs hxs hpts hindep i
+  · exact hfree B N g hBW hB hN hg hNc xs hxs hpts hindep i
 
 end
 end AEC
