@@ -45,7 +45,15 @@ theorem infra_11_11_fresh_one (K : AbstractElementaryClass.{u}) (S : SystemShape
       (asTuple sf1 hf1 (fun _ : PUnit.{u+1} =>
         (Gd.F Y1).toOccurrence (⟨s, hs, a1⟩ : Coordinate (Gd.G Y1))))
       (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  have hinj : Function.Injective (fun _ : Fin 1 => PUnit.unit.{u+1}) :=
+    fun a b _ => Subsingleton.elim a b
+  have h := Gd.fresh μ hμ (Gd.G X) (Gd.G Y0) (Gd.G Y1) (Gd.P X) (Gd.P Y0) (Gd.P Y1)
+    (Gd.uniform μ hμ X) (Gd.uniform μ hμ Y0) (Gd.uniform μ hμ Y1) g0 g1 hp0 hp1 1
+    (fun _ => s) (fun _ => hs) (fun _ => a0) (fun _ => a1)
+    (hfr0.comp (fun _ : Fin 1 => PUnit.unit) hinj) (hfr1.comp (fun _ : Fin 1 => PUnit.unit) hinj)
+  exact infra_11_11_type_bridge K S W Gd μ hμ X Y0 Y1 sf0 hf0 sf1 hf1 g0 g1 hp0 hp1
+    hface0 hface1 1 (fun _ => s) (fun _ => hs) (fun _ => a0) (fun _ => a1) h
+    (fun _ : PUnit.{u+1} => 0)
 
 end
 end AEC
