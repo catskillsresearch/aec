@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:39:56Z\
-**`sorry` tokens in `AEC/`:** 70 · 69 open · 23 blocked · 0 idk · 1306 done + 136 provisional · 1534 nodes.
+**Updated:** 2026-12-08T13:40:23Z\
+**`sorry` tokens in `AEC/`:** 72 · 70 open · 24 blocked · 0 idk · 1306 done + 136 provisional · 1536 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_6_pB_lift_section` | open | done |
+| `infra_713s_unique` | open | blocked |
 
 ## Open now
 
@@ -60,7 +60,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `AEC/Section7/infra_713s_cont_finite.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
 | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `AEC/Section7/infra_713s_lift.lean` |  |
-| `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `AEC/Section7/infra_713s_unique.lean` |  |
+| `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `AEC/Section7/infra_713s_witness.lean` |  |
+| `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type | `AEC/Section7/infra_713s_witness_unique.lean` |  |
 | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `AEC/Section7/infra_78s_pair.lean` |  |
 | `infra_78s_rename_iso` | infra | Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation | `AEC/Section7/infra_78s_rename_iso.lean` |  |
 | `infra_79s_galois_trans` | infra | Types over X compose through a level-λ tuple | `AEC/Section7/infra_79s_galois_trans.lean` |  |
@@ -608,7 +609,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
 | blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_finite`, `infra_713s_cont_whole` |
 | open | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme |  |
-| open | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme |  |
+| blocked | `infra_713s_unique` | infra | Theorem 7.13 (1a), arbitrary scheme | `infra_713s_witness`, `infra_713s_witness_unique` |
+| open | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist |  |
+| open | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |
 | done | `infra_72_marginal_galois` | infra | Lem 7.2 marginal Galois type along the move |  |
 | done | `infra_72_mixed_differing_test` | infra | Lemma 7.2 mixed: testing over B at an eligible level (no recursion closure at B) |  |
 | done | `infra_72_mixed_level` | infra | Lemma 7.2 last sentence: clause 2 with A at a smaller eligible level than B |  |

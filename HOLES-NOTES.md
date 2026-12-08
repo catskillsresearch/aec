@@ -2675,3 +2675,6 @@ over an object at a smaller eligible level is computed in a section of that leve
 - `infra_79s_retraction_pair` (aec.tex 3013-3020) pre-decomposed: `infra_79s_rp_family` (ν of the
   Cor 6.16 retractions, on an eligible subclass) and `infra_79s_rp_closure` (the closure
   construction of (6)).
+- `infra_713s_unique` (aec.tex 3075) pre-decomposed: `infra_713s_witness` and
+  `infra_713s_witness_unique` (Lemma 7.12 for any scheme). The second list is ordered along the
+  given bijection, as in "any actual list with the specified finite products".
