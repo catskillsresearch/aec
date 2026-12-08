@@ -515,7 +515,6 @@
   ],
   "infra_10_2_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -546,13 +545,11 @@
   ],
   "infra_10_2_level": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_10_2_minimal": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -568,7 +565,6 @@
   ],
   "infra_10_2_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -589,7 +585,6 @@
   ],
   "infra_10_2_type": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5871,7 +5866,6 @@
   ],
   "proposition_10_2": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6132,7 +6126,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:06:46Z",
+ "generated": "2026-12-08T15:08:39Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

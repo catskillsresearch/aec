@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:06:46Z\
-**`sorry` tokens in `AEC/`:** 62 · 55 open · 34 blocked · 0 idk · 1343 done + 136 provisional · 1568 nodes.
+**Updated:** 2026-12-08T15:08:39Z\
+**`sorry` tokens in `AEC/`:** 61 · 54 open · 33 blocked · 0 idk · 1347 done + 134 provisional · 1568 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,14 +16,18 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_2_level` | open | done |
+| `infra_10_2_minimal` | provisional | done |
+| `infra_10_2_remaining` | provisional | done |
+| `infra_10_2_type` | blocked | done |
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
-| `infra_10_2_level` | infra | 10.2 splitting level | `AEC/Section10/infra_10_2_level.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
@@ -1589,7 +1593,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A |  |
 | provisional | `infra_10_1_remaining` | infra | infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble | `infra_10_1_moved_realization` |
 | done | `infra_10_1_setup` | infra | lemma_10_1: setup / hypotheses / standing conventions |  |
-| provisional | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `infra_10_2_remaining`, `lemma_10_1` |
+| provisional | `infra_10_2_assemble` | infra | proposition_10_2 assemble | `lemma_10_1` |
 | done | `infra_10_2_base` | infra | 10.2 closed level and model |  |
 | done | `infra_10_2_chain` | infra | 10.2 continuous chain of fans |  |
 | done | `infra_10_2_closure` | infra | proposition_10_2: closure / packaging into the stated conclusion |  |
@@ -1598,17 +1602,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_2_delta` | infra | 10.2 stabilized diagram of M₀ |  |
 | done | `infra_10_2_free_ext` | infra | 10.2 nonalgebraic free extension |  |
 | done | `infra_10_2_key_estimate` | infra | proposition_10_2: key estimate / bound / isolation step |  |
-| open | `infra_10_2_level` | infra | 10.2 splitting level |  |
+| done | `infra_10_2_level` | infra | 10.2 splitting level |  |
 | done | `infra_10_2_main_construction` | infra | proposition_10_2: main construction or reduction from English |  |
-| provisional | `infra_10_2_minimal` | infra | 10.2 a minimal type exists | `infra_10_2_level` |
+| done | `infra_10_2_minimal` | infra | 10.2 a minimal type exists |  |
 | done | `infra_10_2_nonalg` | infra | 10.2 a nonalgebraic type exists |  |
 | done | `infra_10_2_product` | infra | 10.2 products of copies of p₀ |  |
-| provisional | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_type` |
+| done | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble |  |
 | done | `infra_10_2_seed_at` | infra | 10.2 mixed free extension at a closed level λ₀ |  |
 | done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
 | done | `infra_10_2_testing_at` | infra | 10.2 bounded testing at a closed level λ₀ |  |
 | done | `infra_10_2_transport` | infra | 10.2 minimal type over M₀ |  |
-| blocked | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `infra_10_2_minimal` |
+| done | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type |  |
 | done | `infra_10_2_union` | infra | 10.2 unions along branches |  |
 | provisional | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `proposition_10_2` |
 | done | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |
