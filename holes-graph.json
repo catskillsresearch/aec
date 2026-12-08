@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:01:54Z",
+ "updated": "2026-12-08T14:02:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 80,
- "doneCount": 1313,
+ "sorryCount": 79,
+ "doneCount": 1314,
  "counts": {
-  "open": 67,
+  "open": 66,
   "blocked": 36,
   "provisional": 136,
-  "done": 1313,
+  "done": 1314,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 66,
+  "open": 65,
   "blocked": 31,
   "provisional": 100,
-  "done": 1160,
+  "done": 1161,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_10_zero_shrink",
+   "id": "infra_11_10_zk_glue",
    "from": "open",
    "to": "done"
   }
@@ -9786,7 +9786,6 @@
     "corollary_10_10",
     "infra_10_7_same_type",
     "infra_11_10_zk_fresh_indep",
-    "infra_11_10_zk_glue",
     "infra_11_10_zk_root_card",
     "proposition_10_7"
    ],
@@ -9921,7 +9920,7 @@
    "label": "11.10 (zero axes): glue the two amalgams over the known product at the closed level",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zk_glue.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4486 'an amalgam or type identification over that base already fixes the point'; 457",
    "path": "main",
@@ -9929,7 +9928,7 @@
    "paperGoal": false,
    "paper": "11.10 (zero axes): glue the two amalgams over the known product at the closed level",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -9938,7 +9937,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

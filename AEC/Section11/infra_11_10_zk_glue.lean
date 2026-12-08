@@ -38,7 +38,44 @@ theorem infra_11_10_zk_glue (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (c : Language.Embedding K.τ N₀.carrier N.carrier),
       K.Mem N ∧ K.Strong m0 ∧ K.Strong m1 ∧
       (∀ y z, h0 y = k0 z → m0 y = c z) ∧ (∀ y z, h1 y = k1 z → m1 y = c z) := by
-  sorry
+  intro hN₀ hY0 hY1 hN0' hN1' hh0 hk0 hh1 hk1 hc₀ hcY0 hcY1
+  have hμ0 : ℵ₀ ≤ μ := hμ.1.le
+  have hull : ∀ (Y N' : Model K.τ) (h : Language.Embedding K.τ Y.carrier N'.carrier)
+      (k : Language.Embedding K.τ N₀.carrier N'.carrier), K.Mem N' → K.Strong h → K.Strong k →
+      Model.card Y = μ →
+      ∃ (S : Model K.τ) (s : Language.Embedding K.τ S.carrier N'.carrier)
+        (h' : Language.Embedding K.τ Y.carrier S.carrier)
+        (k' : Language.Embedding K.τ N₀.carrier S.carrier),
+        K.Mem S ∧ K.Strong h' ∧ K.Strong k' ∧ Model.card S = μ ∧
+        (∀ y, s (h' y) = h y) ∧ (∀ z, s (k' z) = k z) ∧ Function.Injective s := by
+    intro Y N' h k hN' hh hk hcY
+    have hle : μ ≤ Model.card N' := by
+      rw [← hcY]; exact Cardinal.mk_le_of_injective h.injective
+    have hA : #(Set.range h ∪ Set.range k : Set N'.carrier) ≤ μ := by
+      refine (Cardinal.mk_union_le _ _).trans ?_
+      have h1 : #(Set.range h) ≤ μ := hcY ▸ Cardinal.mk_range_le
+      have h2 : #(Set.range k) ≤ μ := hc₀ ▸ Cardinal.mk_range_le
+      calc #(Set.range h) + #(Set.range k) ≤ μ + μ := add_le_add h1 h2
+        _ = μ := Cardinal.add_eq_self hμ0
+    obtain ⟨S, s, hS, hs, hcS, hsA⟩ := exists_strong_hull_exact_card K μ hls hμ0 N' hN' hle _ hA
+    have ih : ∀ y, ∃ x, s x = h y := fun y => hsA _ (Or.inl ⟨y, rfl⟩)
+    have ik : ∀ z, ∃ x, s x = k z := fun z => hsA _ (Or.inr ⟨z, rfl⟩)
+    exact ⟨S, s, factorEmbedding h s ih, factorEmbedding k s ik, hS,
+      strongFactorEmbedding h s hh hs ih, strongFactorEmbedding k s hk hs ik, hcS,
+      fun y => congrArg (fun e => e y) (factorEmbedding_comp h s ih),
+      fun z => congrArg (fun e => e z) (factorEmbedding_comp k s ik), s.injective⟩
+  obtain ⟨S0, s0, h0', k0', hS0, hh0', hk0', hcS0, hs0h, hs0k, hs0i⟩ :=
+    hull Y0 N0' h0 k0 hN0' hh0 hk0 hcY0
+  obtain ⟨S1, s1, h1', k1', hS1, hh1', hk1', hcS1, hs1h, hs1k, hs1i⟩ :=
+    hull Y1 N1' h1 k1 hN1' hh1 hk1 hcY1
+  obtain ⟨P, g0, g1, hP, hg0, hg1, -, hcomm⟩ := ClosedLevel.amalgamation hμ.closedLevel N₀ S0 S1
+    k0' k1' hN₀ hS0 hS1 hk0' hk1' hc₀ hcS0 hcS1
+  refine ⟨P, g0.comp h0', g1.comp h1', g0.comp k0', hP, K.strong_trans _ _ hh0' hg0,
+    K.strong_trans _ _ hh1' hg1, fun y z hyz => ?_, fun y z hyz => ?_⟩
+  · have : h0' y = k0' z := hs0i (by rw [hs0h, hs0k, hyz])
+    simp only [Language.Embedding.comp_apply, this]
+  · have : h1' y = k1' z := hs1i (by rw [hs1h, hs1k, hyz])
+    simp only [Language.Embedding.comp_apply, this, hcomm]
 
 end
 end AEC
