@@ -679,6 +679,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_6_pB_lift_section": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_6_pB_lift_tied": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_6_pB_restrict": [
    "propext",
    "Classical.choice",
@@ -3053,6 +3064,18 @@
    "Quot.sound"
   ],
   "infra_79s_retraction_pair": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_rp_closure": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_rp_family": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -5942,7 +5965,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:35:40Z",
+ "generated": "2026-12-08T13:39:56Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6075,6 +6098,8 @@
   "infra_10_6_pB": "theorem",
   "infra_10_6_pB_exist": "theorem",
   "infra_10_6_pB_lift": "theorem",
+  "infra_10_6_pB_lift_section": "theorem",
+  "infra_10_6_pB_lift_tied": "theorem",
   "infra_10_6_pB_restrict": "theorem",
   "infra_10_6_pB_seed": "theorem",
   "infra_10_6_pB_seed_lift": "theorem",
@@ -6531,6 +6556,8 @@
   "infra_79s_rename": "theorem",
   "infra_79s_restrict_type": "theorem",
   "infra_79s_retraction_pair": "theorem",
+  "infra_79s_rp_closure": "theorem",
+  "infra_79s_rp_family": "theorem",
   "infra_79s_tied_congr": "theorem",
   "infra_79s_tied_type": "theorem",
   "infra_79s_transport": "theorem",

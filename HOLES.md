@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:37:01Z\
-**`sorry` tokens in `AEC/`:** 71 · 70 open · 23 blocked · 0 idk · 1305 done + 136 provisional · 1534 nodes.
+**Updated:** 2026-12-08T13:39:56Z\
+**`sorry` tokens in `AEC/`:** 70 · 69 open · 23 blocked · 0 idk · 1306 done + 136 provisional · 1534 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_6_pB_lift_section` | open | done |
 
 ## Open now
 
@@ -25,7 +27,6 @@ _None._
 | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
-| `infra_10_6_pB_lift_section` | infra | 10.6: the restriction of p^{B'} to B (section at B's level) is p^B | `AEC/Section10/infra_10_6_pB_lift_section.lean` |  |
 | `infra_10_6_pB_lift_tied` | infra | 10.6: p^{B'} is the tied free lift of p^B along a pointed arrow | `AEC/Section10/infra_10_6_pB_lift_tied.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
@@ -1640,8 +1641,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_6_main_construction` | infra | proposition_10_6: main construction or reduction from English |  |
 | blocked | `infra_10_6_pB` | infra | 10.6 free lift p^B | `infra_10_6_pB_lift` |
 | done | `infra_10_6_pB_exist` | infra | 10.6: existence of p^B (mixed free extension + Lemma 10.1) |  |
-| blocked | `infra_10_6_pB_lift` | infra | 10.6: p^B lifts freely along pointed arrows | `infra_10_6_pB_lift_section`, `infra_10_6_pB_lift_tied` |
-| open | `infra_10_6_pB_lift_section` | infra | 10.6: the restriction of p^{B'} to B (section at B's level) is p^B |  |
+| blocked | `infra_10_6_pB_lift` | infra | 10.6: p^B lifts freely along pointed arrows | `infra_10_6_pB_lift_tied` |
+| done | `infra_10_6_pB_lift_section` | infra | 10.6: the restriction of p^{B'} to B (section at B's level) is p^B |  |
 | open | `infra_10_6_pB_lift_tied` | infra | 10.6: p^{B'} is the tied free lift of p^B along a pointed arrow |  |
 | done | `infra_10_6_pB_restrict` | infra | 10.6 uniqueness: restriction to a λ₀-section A ⊆ B, equal by Prop 10.2 |  |
 | done | `infra_10_6_pB_seed` | infra | 10.6: a realization of p₀ outside a pointed base at its level |  |
