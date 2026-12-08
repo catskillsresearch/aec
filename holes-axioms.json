@@ -3599,7 +3599,6 @@
   ],
   "infra_78s_tied_base_mono": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6755,7 +6754,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:46:43Z",
+ "generated": "2026-12-08T20:48:52Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

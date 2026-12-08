@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:46:43Z",
+ "updated": "2026-12-08T20:48:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 55,
- "doneCount": 1464,
+ "sorryCount": 54,
+ "doneCount": 1465,
  "counts": {
-  "open": 43,
+  "open": 42,
   "blocked": 52,
   "provisional": 130,
-  "done": 1464,
+  "done": 1465,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 43,
+  "open": 42,
   "blocked": 44,
   "provisional": 89,
-  "done": 1314,
+  "done": 1315,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_78s_tied_base_mono",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -29265,8 +29271,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_78s_st_union",
-    "infra_78s_tied_base_mono"
+    "infra_78s_st_union"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29354,7 +29359,7 @@
    "label": "Prop 7.8 (scheme): base monotonicity of tied freeness",
    "section": 7,
    "file": "AEC/Section7/infra_78s_tied_base_mono.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2983 'Local character makes its type free from some X_j. Its restrictions at every later successor are then free from their preceding base'; port of infra_78_tiedFree_base_mono with Lemma 6.9 at the level.",
    "path": "main",
@@ -29362,19 +29367,20 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): base monotonicity of tied freeness",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_610s_ta_move",
+    "infra_613s_trans",
+    "infra_69s_exists_seq",
     "infra_78s_tied_restrict"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -64768,6 +64774,16 @@
   {
    "from": "infra_610s_ta_move",
    "to": "infra_79s_tied_trans",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_trans",
+   "to": "infra_78s_tied_base_mono",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_78s_tied_base_mono",
    "kind": "hard"
   },
   {

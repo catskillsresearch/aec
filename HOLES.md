@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T20:46:43Z\
-**`sorry` tokens in `AEC/`:** 55 · 43 open · 52 blocked · 0 idk · 1464 done + 130 provisional · 1689 nodes.
+**Updated:** 2026-12-08T20:48:52Z\
+**`sorry` tokens in `AEC/`:** 54 · 42 open · 52 blocked · 0 idk · 1465 done + 130 provisional · 1689 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_78s_tied_base_mono` | open | done |
 
 ## Open now
 
@@ -51,7 +53,6 @@ _None._
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
 | `infra_78s_st_fodor` | infra | Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor) | `AEC/Section7/infra_78s_st_fodor.lean` |  |
 | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix | `AEC/Section7/infra_78s_st_union.lean` |  |
-| `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness | `AEC/Section7/infra_78s_tied_base_mono.lean` |  |
 | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing | `AEC/Section7/infra_78s_tied_reindex.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
@@ -541,19 +542,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -821,10 +809,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p |  |
 | open | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A |  |
 | open | `infra_78s_st_fodor` | infra | Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor) |  |
-| blocked | `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix | `infra_78s_st_union`, `infra_78s_tied_base_mono` |
+| blocked | `infra_78s_st_free` | infra | Prop 7.8 (scheme): eventual freeness of a fixed list along the matrix | `infra_78s_st_union` |
 | open | `infra_78s_st_union` | infra | Prop 7.8 (scheme): final union X_∞ ≤ Y_∞ of the ρ⁺ matrix |  |
 | provisional | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `infra_78s_st_fodor`, `infra_78s_st_free`, `infra_78s_tied_reindex` |
-| open | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness |  |
+| done | `infra_78s_tied_base_mono` | infra | Prop 7.8 (scheme): base monotonicity of tied freeness |  |
 | open | `infra_78s_tied_reindex` | infra | Prop 7.8 (scheme): tied freeness of a marked list is invariant under reindexing |  |
 | done | `infra_78s_tied_restrict` | infra | Prop 7.8 (scheme): restriction of tied freeness along X → A → B |  |
 | done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
@@ -894,6 +882,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
