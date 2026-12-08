@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:30:47Z\
-**`sorry` tokens in `AEC/`:** 62 · 52 open · 53 blocked · 0 idk · 1426 done + 122 provisional · 1653 nodes.
+**Updated:** 2026-12-08T18:32:55Z\
+**`sorry` tokens in `AEC/`:** 61 · 51 open · 51 blocked · 0 idk · 1429 done + 122 provisional · 1653 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mark_positional_general` | open | done |
-| `infra_82_mark_reflect_general` | blocked | done |
-| `infra_82_mixed_reflect_types` | blocked | open |
+| `infra_613s_bounded` | open | done |
+| `infra_613s_local` | blocked | done |
+| `infra_713s_cont_finite` | blocked | done |
 
 ## Open now
 
@@ -47,7 +47,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size | `AEC/Section6/infra_613s_bounded.lean` |  |
 | `infra_67s_amalgam_at_mu` | infra | Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A | `AEC/Section6/infra_67s_amalgam_at_mu.lean` |  |
 | `infra_67s_realize_back` | infra | Cor 6.7 (scheme): saturation at µ returns the amalgam to N | `AEC/Section6/infra_67s_realize_back.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
@@ -475,8 +474,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_tied_symm_level_joints` | infra | Prop 6.12 (3) symmetry, joints at A's level (tied) |  |
 | done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
 | done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
-| open | `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size |  |
-| blocked | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage | `infra_613s_bounded` |
+| done | `infra_613s_bounded` | infra | Prop 6.13 (scheme): local character at a bounded query size |  |
+| done | `infra_613s_local` | infra | Prop 6.13 (scheme): local character, free from some stage |  |
 | done | `infra_613s_trans` | infra | Prop 6.13 (scheme): transitivity of tied freeness |  |
 | done | `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage |  |
 | done | `infra_613s_upto` | infra | Prop 6.13 (scheme): testing reduction for tied freeness |  |
@@ -538,19 +537,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -631,9 +617,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713_unique_long` | infra | Thm 7.13 (1a) for |delta| > mu (bounded total) |  |
 | done | `infra_713_unique_short` | infra | Thm 7.13 (1a) for |delta| <= mu |  |
 | done | `infra_713s_cf_project` | infra | Thm 7.13 continuity: finite projections of a tied free lift |  |
-| blocked | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `infra_613s_local` |
+| done | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union |  |
 | open | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift |  |
-| blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_finite`, `infra_713s_cont_whole` |
+| blocked | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `infra_713s_cont_whole` |
 | blocked | `infra_713s_lift` | infra | Theorem 7.13 (1b), arbitrary scheme | `infra_713s_lift_det`, `infra_713s_lift_proj` |
 | open | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections |  |
 | open | `infra_713s_lift_proj` | infra | Thm 7.13 (scheme): finite projections of the lift are products |  |
@@ -870,6 +856,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

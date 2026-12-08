@@ -2120,13 +2120,11 @@
   ],
   "infra_613s_bounded": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_613s_local": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2666,7 +2664,6 @@
   ],
   "infra_713s_cont_finite": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6588,7 +6585,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:30:47Z",
+ "generated": "2026-12-08T18:32:55Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

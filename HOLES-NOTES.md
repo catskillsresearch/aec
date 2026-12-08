@@ -3600,3 +3600,15 @@ changes. Lemma 8.2 itself is unchanged.
   stage A_i, giving an approximation sequence of `p ↾ A_i`. Exceptions pull back by the scheme's
   preservation axiom (`W.diagram_preserved`).
 - `infra_67s_realize_larger` (Corollary 6.7 for any scheme, first assertion) pre-decomposed along eventual.pdf p. 43 and assembled: stub `infra_67s_amalgam_at_mu` (a level-µ amalgam of `B` and `N` over `A`: "Use the countable exhaustion in the preceding proof, with all source lists and testing thresholds below ν. Perform the compact placement in a chart of N ... first place the source object at level µ by a presentation arrow") and stub `infra_67s_realize_back` ("The placed tuple, all of A, and the previously assigned list together have cardinality at most ν, which is bounded at µ. Saturation at µ therefore realizes their whole joint diagram back in the actual N, fixing the existing parameters"; "an isomorphism of µ-objects implementing the matching enumeration"). Interpretation of the proof route (saturation applied once to all of `B` and `A` inside the amalgam), not a repair; the amalgam statement is equivalent to the corollary (take `Z = N`).
+
+### `infra_613s_bounded` proved (Dec 8) — port, not a repair; `infra_613s_local` complete
+- aec.tex 2746 (Proposition 6.13): "If p = tp(v/A) and either v is finite or |v| < cf(δ), then p is free
+  from some A_i."
+- Port of `infra_78_tied_local_bounded`: a Lemma 6.9 sequence (`infra_69s_exists_seq`) of size
+  τ ≥ max(τ₀, |p|, cf δ if cf δ < μ), restricted to τ⁺ rows (regular; τ⁺ < μ since tail levels are strong
+  limits), so its length is on one side of cf δ; `infra_613s_trap` traps it in a stage A_i, and any
+  approximation of p ↾ A_i with a move is compared with it through a common saturation move
+  (`infra_613s_common_move`, port of `infra_78_common_move_mixed`) and two outside-of-two choices.
+- Levels: testing-tail levels ∩ the Lemma 6.9 class (Convention 5.3 intersection, 2130).
+- With `infra_613s_upto` this completes `infra_613s_local` (assembled in 04a6081), and so
+  `infra_713s_cont_finite`.
