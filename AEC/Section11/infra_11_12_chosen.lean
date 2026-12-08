@@ -62,7 +62,7 @@ theorem infra_11_12_chosen (K : AbstractElementaryClass.{u}) (S : SystemShape.{u
           a.1.SupportedBy Gd R) ∧ a.1.Le b.1 ∧
           ∀ s hs y, y ∈ R s hs → ∃ x, b.1.h.onVertex s x = y := by
     intro a
-    obtain ⟨R, hRC, hRκ, hsupp⟩ := infra_11_12_ch_support K S W Gd hD Q hQ hfQ a.1 hκ a.2
+    obtain ⟨R, hRC, hRκ, hsupp⟩ := infra_11_12_ch_support K S W Gd hD hls0 Q hQ hfQ a.1 hκ a.2
     obtain ⟨b, hab, hb, hreq⟩ := infra_11_12_ch_include K S W Gd T hT hbd μ (hE2.1 hμ2) X Y sf f
       a.1 R hκ hκμ a.2 hRκ
     exact ⟨R, ⟨b, hb⟩, ⟨hRC, hRκ, hsupp⟩, hab, hreq⟩

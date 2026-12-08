@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:40:16Z",
+ "updated": "2026-12-08T16:41:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
- "doneCount": 1386,
+ "sorryCount": 69,
+ "doneCount": 1387,
  "counts": {
-  "open": 53,
+  "open": 52,
   "blocked": 58,
   "provisional": 125,
-  "done": 1386,
+  "done": 1387,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 53,
+  "open": 52,
   "blocked": 50,
   "provisional": 92,
-  "done": 1229,
+  "done": 1230,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_union_upper",
+   "id": "infra_11_12_ch_support",
    "from": "open",
    "to": "done"
   }
@@ -11436,7 +11436,7 @@
    "label": "Claim 11.12 chosen: finite target supports of one round",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_ch_support.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4540 'Each gained basis element in vertex t has a finite support in the fixed target basis, consisting of old coordinates and coordinates of C_{s^Y} with s ⊆ t'",
    "path": "main",
@@ -11444,7 +11444,7 @@
    "paperGoal": false,
    "paper": "Claim 11.12 chosen: finite target supports of one round",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -11453,7 +11453,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11509,7 +11508,6 @@
    "holes": [],
    "blockers": [
     "infra_11_12_bd_limit",
-    "infra_11_12_ch_support",
     "infra_11_12_ch_union"
    ],
    "declKind": "theorem",
