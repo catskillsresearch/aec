@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T17:30:34Z\
-**`sorry` tokens in `AEC/`:** 67 · 53 open · 55 blocked · 0 idk · 1402 done + 125 provisional · 1635 nodes.
+**Updated:** 2026-12-08T17:36:02Z\
+**`sorry` tokens in `AEC/`:** 71 · 56 open · 57 blocked · 0 idk · 1402 done + 125 provisional · 1640 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_pair` | open | blocked |
+| `infra_610s_tied_at` | open | blocked |
+| `infra_610s_ta_place` | open | blocked |
 
 ## Open now
 
@@ -45,7 +46,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B | `AEC/Section6/infra_610s_tied_at.lean` |  |
+| `infra_610s_ta_answer` | infra | Thm 6.10 (scheme): the majority answer is independent of the move | `AEC/Section6/infra_610s_ta_answer.lean` |  |
+| `infra_610s_ta_chart` | infra | Thm 6.10 (scheme): B has a well-ordered padded chart | `AEC/Section6/infra_610s_ta_chart.lean` |  |
+| `infra_610s_ta_good` | infra | Thm 6.10 (scheme): a long sequence has a good row on each query | `AEC/Section6/infra_610s_ta_good.lean` |  |
+| `infra_610s_ta_move` | infra | Thm 6.10 (scheme): move a query of B into A over the whole sequence | `AEC/Section6/infra_610s_ta_move.lean` |  |
 | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `AEC/Section6/infra_67s_realize_larger.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_finite` | infra | Thm 7.13 continuity: finite sublists tied free at the union | `AEC/Section7/infra_713s_cont_finite.lean` |  |
@@ -435,7 +439,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_610_transport_joint` | infra | E6 per-param transport joint into B |  |
 | blocked | `infra_610s_exist` | infra | Thm 6.10 (scheme): existence of the tied free lift | `infra_610s_tied_at` |
 | done | `infra_610s_move_mixed` | infra | Thm 6.10 (scheme): moving a bounded query into A |  |
-| open | `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B |  |
+| open | `infra_610s_ta_answer` | infra | Thm 6.10 (scheme): the majority answer is independent of the move |  |
+| open | `infra_610s_ta_chart` | infra | Thm 6.10 (scheme): B has a well-ordered padded chart |  |
+| open | `infra_610s_ta_good` | infra | Thm 6.10 (scheme): a long sequence has a good row on each query |  |
+| open | `infra_610s_ta_move` | infra | Thm 6.10 (scheme): move a query of B into A over the whole sequence |  |
+| blocked | `infra_610s_ta_place` | infra | Thm 6.10 (scheme): Lemma 6.4 realizes the majority prescriptions on a well-ordered chart of B | `infra_610s_ta_answer`, `infra_610s_ta_chart`, `infra_610s_ta_good`, `infra_610s_ta_move` |
+| blocked | `infra_610s_tied_at` | infra | Thm 6.10 (scheme): majority placement over B | `infra_610s_ta_place` |
 | done | `infra_610s_unique` | infra | Thm 6.10 (scheme): two tied free lifts have one type |  |
 | done | `infra_611_tied` | infra | Lemma 6.11 same level (tied average criterion) |  |
 | done | `infra_611_tied_mixed` | infra | Lemma 6.11 mixed levels nu < mu (tied) |  |
@@ -525,6 +534,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -841,19 +863,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

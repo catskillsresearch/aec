@@ -1950,6 +1950,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_610s_ta_answer": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_610s_ta_chart": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_610s_ta_good": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_610s_ta_move": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_610s_ta_place": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_610s_tied_at": [
    "propext",
    "sorryAx",
@@ -6504,7 +6534,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T17:30:34Z",
+ "generated": "2026-12-08T17:36:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6874,6 +6904,11 @@
   "infra_610_transport_joint": "theorem",
   "infra_610s_exist": "theorem",
   "infra_610s_move_mixed": "theorem",
+  "infra_610s_ta_answer": "theorem",
+  "infra_610s_ta_chart": "theorem",
+  "infra_610s_ta_good": "theorem",
+  "infra_610s_ta_move": "theorem",
+  "infra_610s_ta_place": "theorem",
   "infra_610s_tied_at": "theorem",
   "infra_610s_unique": "theorem",
   "infra_611_tied": "theorem",
