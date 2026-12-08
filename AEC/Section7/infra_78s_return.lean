@@ -32,14 +32,15 @@ theorem infra_78s_return {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (κ ρ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible), μ ≤ κ →
         ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
-        #p.idx ≤ θ →
-        ∀ (seq : ApproximationSequence p), Cl.P.g θ + ls K ≤ seq.τ → seq.τ + ℵ₀ < #seq.κIndex →
+        #p.idx ≤ θ → p.ν = μ →
+        ∀ (seq : ApproximationSequence p), General.Determines78 seq →
         ∀ (M : General.Matrix78 W hμ hκ X p seq ρ) i (A U : W.Object μ hμ)
           (incl : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ U))
           (hincl : W.permitted (X := A) (Y := U) incl)
           (fa : SystemArrow K S (W.asSystem hμ A) (W.asSystem hκ (M.Xs i)))
           (hfa : W.permitted (X := A) (Y := M.Xs i) fa)
           (fu : SystemArrow K S (W.asSystem hμ U) (W.asSystem hκ (M.Ys i)))
+          (hfu : W.permitted (X := U) (Y := M.Ys i) fu)
           (b : p.idx → Occurrence K S (W.asSystem hμ U)),
           SystemArrow.comp incl fu = SystemArrow.comp fa (M.j i) →
           (∀ a k, ∃ y, fa.mapOcc y = (M.ι i).mapOcc (seq.family a k)) →

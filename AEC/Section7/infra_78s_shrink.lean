@@ -46,6 +46,7 @@ theorem infra_78s_shrink {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
             (fa : SystemArrow K S (W.asSystem hμ A) (W.asSystem hκ (M.Xs i)))
             (hfa : W.permitted (X := A) (Y := M.Xs i) fa)
             (fu : SystemArrow K S (W.asSystem hμ U) (W.asSystem hκ (M.Ys i)))
+            (hfu : W.permitted (X := U) (Y := M.Ys i) fu)
             (b : p.idx → Occurrence K S (W.asSystem hμ U)),
             SystemArrow.comp incl fu = SystemArrow.comp fa (M.j i) ∧
             (∀ a k, ∃ y, fa.mapOcc y = (M.ι i).mapOcc (seq.family a k)) ∧

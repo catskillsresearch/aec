@@ -42,6 +42,18 @@ noncomputable def General.stageCof78 {ρ : Cardinal.{u}} (i : (Order.succ ρ).or
     Cardinal.{u} :=
   (Ordinal.ToType.toOrd i).1.cof
 
+/-- "a bounded approximation list I_p in X which determines p at a sufficient testing arity"
+(aec.tex 2938): the list is long, its test size is below the level, and diagrams over queries of
+size at most its test size determine the type over `X`. -/
+def General.Determines78 {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {X : W.Object μ hμ} {p : TupleOver K S W hμ X} (seq : ApproximationSequence p) : Prop :=
+  seq.τ < μ ∧ seq.τ + ℵ₀ < #seq.κIndex ∧
+  ∀ (q : TupleOver K S W hμ X) (e : p.idx ≃ q.idx), q.ν = μ →
+    (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ X)), #β ≤ seq.τ →
+      W.DiagramEq (X := p.host) (Y := q.host) (typeJoint (p := p) Z)
+        (alignJoint e.symm (typeJoint (p := q) Z))) →
+    SameGaloisType p q (Equiv.refl _) e.symm
+
 /-- **The Prop 7.8 matrix** (aec.tex 2948-2985) over `X` (level `μ`) and the marginal `p`, at
 level `κ`, with stages `i < ρ⁺`: continuous pairs `X_i ≤ Y_i`, arrows `X → X_i`, the fixed mark
 `b` (moved along the `Y`-chain), the bookkeeping sets `R_i ⊆ X_i`, `S_i ⊆ Y_i` (increasing,

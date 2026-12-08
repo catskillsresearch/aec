@@ -3500,3 +3500,16 @@ changes. Lemma 8.2 itself is unchanged.
   `infra_613s_trans` (2938 "transitivity gives freeness from X_0"; no level hypothesis), both in
   AEC/Section6 (Proposition 6.13); `infra_713s_cf_project` (3075 "The finite projections of a free lift are
   the free lifts of the finite projections"), in AEC/Section7 (stated in the proof of Theorem 7.13).
+
+### Prop 7.8 (scheme): "I_p determines p" made explicit; V ≤ Y_i is an arrow (Dec 8) — interpretation, NOT a repair
+- `General.Determines78 seq` (infra_78s_matrix.lean): test size below the level, long list, and
+  diagrams over queries of size ≤ the test size determine the type over X. Paper 2938: "Fix a
+  bounded approximation list I_p in X which determines p at a sufficient testing arity." The earlier
+  form (test size ≥ `Cl.P.g θ + ls K`) used the single-model testing bound, which is not the
+  scheme's testing bound; the scheme's is Theorem 6.6's `g(|v| + ℵ₀)` (`infra_72_differing_test`).
+  `infra_78s_anchors` re-proved for the new form (Lemma 6.9 for any scheme at that test size,
+  then Theorem 6.6, as in `infra_610s_unique`); axiom-clean.
+- `infra_78s_shrink` / `infra_78s_return`: the top inclusion `fu : U → Y_i` is a permitted arrow.
+  Paper 2963 (closure requirement 1): "contained in a pair A ≤ V of level-λ subobjects of
+  X_i ≤ Y_i" — subobjects are arrows (`Req1` already returns permitted `fv`).
+- `infra_78s_return` also takes `p.ν = μ` (2802, as for the other 7.8 nodes).

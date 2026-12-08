@@ -80,7 +80,7 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     · exact (Cardinal.lt_aleph0_of_finite p.idx).le.trans hθ
     · exact hle
   -- "Fix a bounded approximation list I_p in X which determines p at a sufficient testing arity."
-  obtain ⟨seq, hτ, hlen⟩ := Ha μ ma hμ X p θ hθ hθμ hpθ hpν
+  obtain ⟨seq, hdet⟩ := Ha μ ma hμ X p θ hθ hθμ hpθ hpν
   -- levels, seed and the matrix
   obtain ⟨ρ, κ, hκ, ⟨kT', ks⟩, hμρ, hpow, hρκ, M, hM⟩ :=
     He (T' ∩ Ts) (hT'.inter hs) μ me hμ X p θ hθ hθμ hp seq
@@ -88,12 +88,12 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨i, hi, hiso⟩ := Hs μ κ ρ hμ hκ ks (W.eligible_infinite μ hμ) hμρ hpow hρκ X p
     (hpθ.trans_lt hθμ) seq M (fun i h => (hM i h).2.2)
   -- "We next shrink"
-  obtain ⟨A, U, incl, hincl, fa, hfa, fu, b, hsq, hanch, hb, hall⟩ :=
+  obtain ⟨A, U, incl, hincl, fa, hfa, fu, hfu, b, hsq, hanch, hb, hall⟩ :=
     Hk μ mk κ ρ hμ hκ hμρ hpow hρκ X p θ hθ hθμ hpθ seq M i hi (hM i hi).1 (hM i hi).2.1 hiso
   have hμκ : μ ≤ κ := hμρ.le.trans ((Order.le_succ ρ).trans hρκ.le)
   -- "Bounded diagram homogeneity gives an isomorphism A ≃ X ... carries tp(b/A) to p."
-  obtain ⟨φ, hφ, hgal⟩ := Hr μ mr κ ρ hμ hκ hμκ X p θ hθ hθμ hpθ seq hτ hlen M i A U incl hincl
-    fa hfa fu b hsq hanch hb
+  obtain ⟨φ, hφ, hgal⟩ := Hr μ mr κ ρ hμ hκ hμκ X p θ hθ hθμ hpθ hpν seq hdet M i A U incl hincl
+    fa hfa fu hfu b hsq hanch hb
   exact ⟨κ, hκ, kT', hμκ, A, U, M.Xs i, M.Ys i, φ, hφ, incl, hincl, fa, hfa, fu, M.j i,
     M.j_arrow i, b, hsq, hgal, hall⟩
 
