@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:42:38Z",
+ "updated": "2026-12-08T20:45:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 57,
- "doneCount": 1460,
+ "sorryCount": 56,
+ "doneCount": 1461,
  "counts": {
-  "open": 45,
+  "open": 44,
   "blocked": 54,
   "provisional": 130,
-  "done": 1460,
+  "done": 1461,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 45,
+  "open": 44,
   "blocked": 46,
   "provisional": 89,
-  "done": 1310,
+  "done": 1311,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_79s_lift_continuity",
+   "id": "infra_713s_wu_succ",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -23890,8 +23890,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_wu_limit",
-    "infra_713s_wu_succ"
+    "infra_713s_wu_limit"
    ],
    "declKind": "theorem",
    "deps": [
@@ -23940,7 +23939,7 @@
    "label": "Lemma 7.12(2) (scheme): successor step of the common objects (free lift over N_i, two amalgamations identifying the marks with c)",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_succ.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3058 'At a successor, take the free lift over N_i of the next common marginal type over A, with realization c. Its restriction to either image of M_i^r is the prescribed type of b, by transitivity. Amalgamate the next stage M_{i+1}^0 with this realization over its old stage, identifying b_i^0 with c. Then amalgamate M_{i+1}^1 in the same way, identifying its mark with the same c.'",
    "path": "main",
@@ -23962,7 +23961,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30375,7 +30373,7 @@
    "file": "AEC/Section7/infra_79s_lift_continuity.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_tied_trans. aec.tex 2928 'at every sufficiently closed eligible level to which p is freely lifted'.",
+   "detail": "aec.tex 2928 'at every sufficiently closed eligible level to which p is freely lifted'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
