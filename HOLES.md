@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:11:36Z\
-**`sorry` tokens in `AEC/`:** 61 · 54 open · 33 blocked · 0 idk · 1347 done + 134 provisional · 1568 nodes.
+**Updated:** 2026-12-08T15:15:06Z\
+**`sorry` tokens in `AEC/`:** 64 · 54 open · 33 blocked · 0 idk · 1351 done + 134 provisional · 1572 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `general_lemma_6_1_scheme` | open | done |
+| `infra_61s_profile_card` | open | done |
+| `infra_61s_profile_embed` | open | done |
+| `infra_61s_same_profile_diag` | open | done |
 
 ## Open now
 
@@ -157,6 +162,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_75_product_free` | Prop 7.5 clause 3 product freeness (general ordinary scheme) | `AEC/Section7/GeneralPrimeness.lean` |  |
 | done | `general_corollary_6_16` | general Cor 6.16 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_6_17` | general Lemma 6.17 | `AEC/Section7/GeneralPackage.lean` |  |
+| done | `general_lemma_6_1_scheme` | Lemma 6.1 for a working scheme (with specified maps) | `AEC/Section6/general_lemma_6_1_scheme.lean` |  |
 | done | `general_lemma_6_4` | general Lemma 6.4: compact placement for the template G | `AEC/Section7/General615.lean` |  |
 | done | `general_lemma_6_5` | general Lemma 6.5: placed comparison of a bounded tuple in an enlargement | `AEC/Section7/General615.lean` |  |
 | done | `general_lemma_6_5_testing` | general Lemma 6.5 testing sentence: TestingBoundAt for a NaturalPresentation, one g for all levels | `AEC/Section7/General615.lean` |  |
@@ -392,6 +398,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `corollary_6_7` | goal | Cor 6.7 |  |
 | done | `fid_615_arbitrary_strip` | fid | Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J) |  |
 | done | `fid_67_general_package` | fid | Sections 6.15–7.13 package (Path A scope) |  |
+| done | `general_lemma_6_1_scheme` | goal | Lemma 6.1 for a working scheme (with specified maps) |  |
 | done | `infra_610_chart_of_B` | infra | E5a chart of B |  |
 | done | `infra_610_chart_prescriptions` | infra | Infra: E5 chart prescriptions on B |  |
 | done | `infra_610_chart_support` | infra | E5c chart support |  |
@@ -460,6 +467,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_612_tied_symmetry` | infra | Prop 6.12 (3) symmetry p⊗q = q⊗p (tied) |  |
 | done | `infra_613_freeFrom_trans` | infra | Infra: IsFreeFrom transitivity |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
+| done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
+| done | `infra_61s_profile_embed` | infra | Lemma 6.1 (scheme): one profile = order embedding fixing P |  |
+| done | `infra_61s_same_profile_diag` | infra | Lemma 6.1 (scheme): one profile = one diagram |  |
 | done | `infra_69_anchor_bound` | infra | Infra: anchor bound |  |
 | done | `infra_69_assemble` | infra | Infra: assemble approx seq |  |
 | done | `infra_69_chart_iso` | infra | Infra: chart iso |  |

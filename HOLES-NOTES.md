@@ -2957,3 +2957,22 @@ Carries out the plan of the fidelity check above (618b9e7).
   (the tree needs `2^χ < µ`, 4490).
 - Pointed geometric arrows are Definition 11.1 arrows: `GeometricArrow.toPointedSystemMap` (named pieces are a
   witnessing partition).
+
+### `general_lemma_6_1_scheme` pre-decomposed (Dec 8)
+- Lemma 6.1 (aec.tex 2578) for any working scheme, including shapes with specified maps such as `G_L`: at every
+  eligible level `μ > χ`, `σ`-tuples have at most `χ` diagrams over `≤ χ` parameters, when `χ > b + σ`,
+  `χ^σ = χ` and `b` bounds the labels of the presentation data `Pd : TermPresentationData W` ("the template
+  labels", 4490; 3642 "fix a sufficiently large bounded cardinal χ = χ^{|v|+ℵ₀}, larger than the label and
+  testing bounds").
+- Proof through the presentation (no Lemma 4.5): the object is structurally isomorphic to a well-ordered
+  presentation `F(I)` (5.2(2)); a tuple's terms have a profile over the support `P` of the parameter terms
+  (labels; for each position the least element of `P` above it and whether it is in `P`; the mutual order of
+  the positions) — 3642 "A profile records the labels of v, its ordered supports, and their comparisons with the
+  chosen representations of the projected parameters under consideration. There are at most χ profiles over at
+  most χ parameters." Equal profiles give an order embedding fixing `P` (`infra_61s_profile_embed`), hence equal
+  diagrams by naturality (2105, `infra_61s_same_profile_diag`); `diagram_iso` carries this back to the object.
+- Compared with `lemma_6_1` (`WorkingScheme.exists_parameter_orbit_reps`): that version uses vertexwise
+  automorphisms from Lemma 4.5 and so needs `hedge` (no specified maps), categoricity at the levels and
+  `AssemblesStructIso`; order embeddings of a presentation commute with the specified maps by construction.
+- Stubs: `infra_61s_profile_card`, `infra_61s_profile_embed`, `infra_61s_same_profile_diag`; the assembly
+  `general_lemma_6_1_scheme` has no own sorry.

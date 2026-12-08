@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section11.Claim1110Pos
+public import AEC.Section6.general_lemma_6_1_scheme
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
