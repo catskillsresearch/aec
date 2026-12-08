@@ -2921,3 +2921,39 @@ Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rule
   (`infra_11_10_zero`, `_remaining`, `_separating`, `_tree`, `_orbit_bound`), Claim 11.12 (all `infra_11_12_*`) take it as
   a hypothesis and only pass it on; no proof unfolded it, so no call site changed. Note for the 11.10 positive-axis
   work: `hcat` now yields a `PointedSystemMap` iso.
+
+### Claim 11.10's positive axes restated on Proposition 11.7's `G_L` (Dec 8) — interpretation, NOT a repair
+Carries out the plan of the fidelity check above (618b9e7).
+- Paper: aec.tex 4482 "Refine the levels using Proposition 11.7. All the one-dimensional calculus and
+  dominated-hull results are then available for G_L"; 4488 "Bounded testing gives a bounded tuple f from X such
+  that D(f, b^0) ≠ D(f, b^1)"; 4490 "Choose a cardinal χ < µ large enough for the orbit bound at arity |f|, for
+  the finite tuple lengths, and for the template labels, with χ^{|f|+ℵ₀} = χ"; 4502 "Thus the 2^ϵ images of f
+  lie in different orbits over the fixed set of at most χ reserved coordinates. The parameter-orbit bound of
+  Lemma 6.1, applied to the working scheme, is χ at these arities"; 4553 "It remains to prove the second
+  assertion for a fixed shape L whose first assertion has now been established".
+- `GLSchemeBase` (new, `AEC/Section11/GLSchemeBase.lean`): the Proposition 11.7 fields of `GLSchemeData`
+  (faces, uniformity, every pointed uniform system an object, arrows = Definition 11.1 arrows). `GLSchemeData`
+  now `extends GLSchemeBase` by `fresh`; its users are unchanged. The positive-axis proof uses the base, so it
+  does not presuppose Claim 11.10.
+- `claim_11_10` (and `infra_11_10_assemble`, `infra_11_10_remaining`) is now a conjunction: zero axes as before
+  (levels of Proposition 10.7, `GLCategoricalAt`), and for every working package `W` with a `GLSchemeBase` at
+  `n ≠ 0` an eligible subclass `T` of `W.eligible` on which `ClassifyExtend D n L μ` (Theorem 11.9's first
+  assertion for the shape, the induction hypothesis of 4553, used by the tree at 4500) gives
+  `FreshUniqueness`. No consumer of `claim_11_10` itself exists yet; 11.11/11.13 use `GLSchemeData.fresh`.
+- Orbits are `W.DiagramEq` of `f_W ⌢ c` in the common object `U` (`OrbitFamily`, `Claim1110Pos.lean`).
+  `SameOrbit` (piece-preserving pointed automorphisms), its arrow algebra (`GeometricArrow.refl/comp/symm`),
+  `DiagramsDiffer`, `BaseTuple/ParamTuple/MarkTuple` are removed; `infra_11_10_orbit_equiv` is deleted
+  (obsolete: symmetry/transitivity are `W.diagram_symm/diagram_trans`, used in `orbitFamily_overflow`).
+- `TreeScale` has a bounded infinite arity `σ = |f| + ℵ₀` (f from bounded testing need not be finite) and
+  `exists_treeScale_of_strongLimit` takes a lower bound `lo < μ` for `χ` (4490 "large enough").
+- `infra_11_10_orbit_bound`: Lemma 6.1 for `W` at an eligible level, `χ > |labels| + σ` (Lemma 6.1's
+  `χ > b + σ`, b = the template labels of the presentation `TermPresentationData`).
+- `infra_11_10_separating`: Theorem 6.6 in `W`: on an eligible subclass, a bounded `τ0 < μ` such that different
+  `G_L` types of finite tuples over `X` (objects and scheme arrows agreeing with the pointed geometric arrows)
+  are told apart by the `D`-diagrams `typeJoint` with some query of size `≤ τ0`. Will cite
+  `infra_79s_id_testing` (Section 7 agent's node).
+- `infra_11_10_tree`: same objects; outputs an `OrbitFamily` with `2^ε` branches separated by `W`-diagrams.
+- New stub `infra_11_10_strong_part`: the strong limits of an eligible subclass are an eligible subclass of it
+  (the tree needs `2^χ < µ`, 4490).
+- Pointed geometric arrows are Definition 11.1 arrows: `GeometricArrow.toPointedSystemMap` (named pieces are a
+  witnessing partition).

@@ -3,6 +3,7 @@ module
 public import AEC.Section11.ResultsSupport
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section11.Claim1110
+public import AEC.Section11.GLSchemeBase
 
 /-!
 # Claim 11.11 — the three clauses
@@ -66,36 +67,15 @@ theorem JointlyFreshIndexed.comp {K : AbstractElementaryClass.{u}} {n : ℕ}
   obtain ⟨⟨extra, h1, h2, h3⟩, hinj⟩ := h
   exact ⟨⟨extra, h1, h2, fun j => h3 (ix j)⟩, fun a b hab => hix (hinj hab)⟩
 
-/-- **The scheme `G_L` of Theorem 11.9's proof** (aec.tex 4482: "Refine the levels using
-Proposition 11.7. All the one-dimensional calculus and dominated-hull results are then available
-for G_L. The rest of the proof is given in four claims."). Its objects are read as pointed
-geometric systems uniform at their level by the scheme's own faces, its arrows are the arrows of
-Definition 11.1 (aec.tex 4338, `PointedSystemMap`; Proposition 11.7, aec.tex 4426: "with its
-actual system isomorphisms and its arrows from Definition 11.1"; the fields are those of
-`proposition_11_7`), every pointed system uniform at an eligible level is an object (4332),
-and at its levels
-Claim 11.10 holds (the claims are proved in order on the refined levels; 4504 "For each active s,
-let p_{s^X} denote the unique fresh singleton type given by the claim"). -/
+/-- **The scheme `G_L` of Theorem 11.9's proof** with Claim 11.10 at its levels (aec.tex 4482:
+"Refine the levels using Proposition 11.7. All the one-dimensional calculus and dominated-hull
+results are then available for G_L. The rest of the proof is given in four claims."). The
+Proposition 11.7 data are `GLSchemeBase`; at its levels Claim 11.10 holds (the claims are proved
+in order on the refined levels; 4504 "For each active s, let p_{s^X} denote the unique fresh
+singleton type given by the claim"). -/
 structure GLSchemeData {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (D : MinimalData K) (n : ℕ)
-    (L : Set (Finset (Fin n))) where
-  face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L
-  uniform : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), (face μ hμ X).G.UniformAt μ
-  /-- Every pointed system uniform at an eligible level is an object (its own face): aec.tex
-  4332 "The resulting scheme is denoted G_L". -/
-  realize : ∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L) (PG : G.IsPointed D),
-    G.UniformAt μ → ∃ (X : W.Object μ hμ) (h : (face μ hμ X).G = G), HEq (face μ hμ X).PG PG
-  /-- Permitted arrows are the arrows of Definition 11.1 (aec.tex 4338, partitions not named). -/
-  permitted_iff : ∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ)
-    (Y : W.Object ν hν) (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
-    W.permitted (X := X) (Y := Y) sf ↔
-      ∃ f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG,
-        SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F
-  /-- Every arrow of Definition 11.1 between objects is a scheme arrow. -/
-  arrow_exists : ∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ)
-    (Y : W.Object ν hν) (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
-    ∃ sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y),
-      SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F
+    (L : Set (Finset (Fin n))) extends GLSchemeBase W D n L where
   fresh : ∀ μ, μ ∈ W.eligible → FreshUniqueness K D (n := n) (L := L) μ
 
 namespace GLSchemeData

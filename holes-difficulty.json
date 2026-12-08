@@ -6263,18 +6263,6 @@
    "unfinishedBlockers": 0
   }
  },
- "infra_11_10_orbit_equiv": {
-  "score": 58,
-  "tier": "T3",
-  "tierName": "medium",
-  "reason": "Pointed automorphisms of one geometric system, fixing a parameter tuple, are closed under inverses and composition.",
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": false,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  }
- },
  "infra_11_11_free_lift": {
   "score": 62,
   "tier": "T4",

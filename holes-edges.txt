@@ -388,10 +388,10 @@ infra_11_10_coherence --> infra_11_10_assemble
 infra_11_10_key_estimate --> infra_11_10_assemble
 infra_11_10_main_construction --> infra_11_10_assemble
 infra_11_10_orbit_bound --> infra_11_10_remaining
-infra_11_10_orbit_equiv --> infra_11_10_remaining
 infra_11_10_remaining --> infra_11_10_assemble
 infra_11_10_separating --> infra_11_10_remaining
 infra_11_10_setup --> infra_11_10_assemble
+infra_11_10_strong_part --> infra_11_10_remaining
 infra_11_10_tree --> infra_11_10_remaining
 infra_11_10_zero --> infra_11_10_remaining
 infra_11_10_zero_card --> infra_11_10_zero
