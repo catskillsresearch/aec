@@ -45,6 +45,7 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (C : PointedCopies D W) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
+      CountablySupClosed T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
         C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
@@ -65,8 +66,8 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
             K.Mem N' ∧ K.Strong h ∧ K.Strong h₀ ∧ (∀ x, h (g x) = h₀ (g₀ x)) ∧
             xs.map h = ys.map h₀ := by
-  obtain ⟨T, hT, hTc⟩ := infra_10_7_st_tail K D hD hD0 hls0 W hlev hT5
-  refine ⟨Order.succ D.lam0, Order.lt_succ D.lam0, T, hT, ?_⟩
+  obtain ⟨T, hT, hTsup, hTc⟩ := infra_10_7_st_tail K D hD hD0 hls0 W hlev hT5
+  refine ⟨Order.succ D.lam0, Order.lt_succ D.lam0, T, hT, hTsup, ?_⟩
   intro B N g hBW hB hN hg hNc xs hpts hindep N₀ g₀ ys hN₀ hg₀ hcN₀ hlen hreal hwit
   obtain ⟨μ, hμW, hμT, -, hμ⟩ := hBW.card_eq
   obtain ⟨hcl, hlt⟩ := hTc μ hμT

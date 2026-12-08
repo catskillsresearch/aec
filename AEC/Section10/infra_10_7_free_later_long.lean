@@ -43,7 +43,7 @@ theorem infra_10_7_free_later_long (K : AbstractElementaryClass.{u}) [Categorica
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
   obtain ⟨l1, hl1, hkp⟩ := infra_10_7_known_product K D hD hD0 hls0 W hW hlev hne C hPS
-  obtain ⟨l2, hl2, T, hT, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
+  obtain ⟨l2, hl2, T, hT, -, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
   refine ⟨max l1 l2, lt_max_of_lt_left hl1, T, hT, ?_⟩
   intro B N g hBW hB hN hg hNc xs hlen hpts hindep i hi
   obtain ⟨N₀, g₀, ys, hN₀, hg₀, hcN₀, hlen', hreal, hwit⟩ :=

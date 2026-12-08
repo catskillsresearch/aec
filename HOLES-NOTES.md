@@ -2822,3 +2822,14 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
 ### Section 7 general-scheme leaf stubs filled (Dec 8)
 Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rules (aec.tex 2802: "All objects and extensions in a displayed type are at one eligible level, unless a change of level is stated").
 - `infra_78s_rename_iso` DONE (aec.tex 3001 "Renaming U along this isomorphism gives the asserted extension of the original X"): the fragment is pulled back along the inverse arrow of the structural isomorphism (permitted by coherence), exactly as in `infra_79s_rename`. No statement change.
+
+### Prop 10.7's level class is countably sup-closed (Dec 8) — interpretation, NOT a repair
+- Paper: aec.tex 4074 "Let B be a pointed model at a sufficiently closed level much larger than λ₀";
+  2130 (Convention 5.3) the eligible subclass is "closed under suprema of strictly increasing countable
+  sequences", and its threshold/closure refinements stay so.
+- `infra_10_7_st_tail` and `infra_10_7_same_type` now also export `CountablySupClosed T`. Proof: new lemma
+  `infra_10_7_closureTail_sup` (same file): every condition of `General.closureTail` (membership in the
+  countably sup-closed `T5`, strict closure under `D.t`, `g`, `2^·` and the padded recursion below the
+  level, the limit-point condition, lower bounds) passes to the supremum; the supremum of an ω-sequence
+  has countable cofinality (`cof_iSup_nat_of_strictMono`). Needed so that Claim 11.10's level class is an
+  eligible subclass (4466 "at all sufficiently closed uniform levels µ").

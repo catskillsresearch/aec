@@ -55,7 +55,7 @@ theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnb
               ∀ i, h0 (labs i) (b0 i) = h1 (labs i) (b1 i) := by
   classical
   obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, hPS, -⟩ := proposition_10_6 K D hD hD0
-  obtain ⟨lam1, -, T1, hT1, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
+  obtain ⟨lam1, -, T1, hT1, -, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
   obtain ⟨lam2, -, hkp⟩ := infra_10_7_known_product K D hD hD0 hls0 W hW hlev hne C hPS
   obtain ⟨lam3, -, hrc⟩ := infra_11_10_zero_card K D hD hls0
   refine ⟨{μ | μ ∈ T1 ∧ max lam1 (max lam2 lam3) < μ}, ?_, ?_, ?_⟩
