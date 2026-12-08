@@ -40,7 +40,7 @@ theorem infra_613s_local {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   rintro μ ⟨m1, m2⟩ hμ C p hpν hidx hcof
   obtain ⟨τ₀, hτ₀, hτ₀μ, Hred⟩ := Hu μ m2 hμ #p.idx hidx
   obtain ⟨i, hi, hup⟩ := Hb μ m1 hμ C p hpν hidx hcof τ₀ hτ₀ hτ₀μ
-  exact ⟨i, hi, Hred (C.toUnion i hi) (C.toUnion_arrow i hi) p hpν le_rfl hup⟩
+  exact ⟨i, hi, Hred (C.toUnion i hi) (C.toUnion_arrow i hi) p hpν rfl hup⟩
 
 end
 end AEC

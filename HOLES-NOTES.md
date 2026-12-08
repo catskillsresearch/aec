@@ -3578,3 +3578,15 @@ changes. Lemma 8.2 itself is unchanged.
   (single-model `infra_73_uniform_of_block`, block restriction) is what remains.
 - `infra_79s_m76_fragment` is proved from it, with ν strictly closed under h (2804 "A source level
   is required to be strictly closed under those bound functions"; `testingClosed`).
+
+### `infra_613s_upto` proved (Dec 8) — port, not a repair; stub statement refined (interpretation)
+- aec.tex 2710 (Theorem 6.10): "There is a specified actual type p_B over B, called its free lift, extending
+  p. At every desired query size whose approximation and testing costs are bounded at the originating level,
+  it is computed by transporting sufficiently long approximations in A."
+- Port of `infra_78_tiedFree_of_upTo`: the tied free lift of `q ↾ A` (`infra_610s_exist`) and `q` answer every
+  test up to the testing size as `q ↾ A` does (Lemma 6.9 sequence + saturation move), so Theorem 6.6
+  (`infra_72_differing_test`) gives one Galois type and the answers transfer.
+- Interpretation (stub statement, my own stub from 04a6081): the arity hypothesis is `#q.idx = κ` (was
+  `≤ κ`). The testing size is `max (g (max κ ℵ₀)) ℵ₀` for the Theorem 6.6 bound `g` of the testing tail,
+  which is not assumed monotone, so it is fixed by the exact arity ("the bounds below depend on fixed
+  scheme data and bounded arities", 2557). `infra_613s_local` applies it at `κ = #p.idx`.
