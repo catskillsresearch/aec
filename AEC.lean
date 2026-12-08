@@ -375,6 +375,10 @@ public import AEC.Section7.infra_75s_pf_product
 public import AEC.Section7.infra_75s_pf_project
 public import AEC.Section7.infra_75s_pf_tests
 public import AEC.Section7.infra_78s_anchors
+public import AEC.Section7.infra_78s_eb_engine
+public import AEC.Section7.infra_78s_eb_seed
+public import AEC.Section7.infra_78s_eb_succ
+public import AEC.Section7.infra_78s_eb_limit
 public import AEC.Section7.infra_78s_eb_matrix
 public import AEC.Section7.infra_78s_eb_req1
 public import AEC.Section7.infra_78s_er_local

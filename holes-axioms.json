@@ -3649,6 +3649,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_78s_eb_engine": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_eb_limit": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_78s_eb_matrix": [
    "propext",
    "sorryAx",
@@ -3662,6 +3674,18 @@
   ],
   "infra_78s_eb_req2": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_eb_seed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_eb_succ": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6936,7 +6960,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T23:31:47Z",
+ "generated": "2026-12-08T23:47:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7646,9 +7670,13 @@
   "infra_78_tuple_amalgam_large_cat": "theorem",
   "infra_78_tuple_amalgam_large_categorical": "theorem",
   "infra_78s_anchors": "theorem",
+  "infra_78s_eb_engine": "theorem",
+  "infra_78s_eb_limit": "theorem",
   "infra_78s_eb_matrix": "theorem",
   "infra_78s_eb_req1": "theorem",
   "infra_78s_eb_req2": "theorem",
+  "infra_78s_eb_seed": "theorem",
+  "infra_78s_eb_succ": "theorem",
   "infra_78s_en_build": "theorem",
   "infra_78s_en_levels": "theorem",
   "infra_78s_en_seed": "theorem",

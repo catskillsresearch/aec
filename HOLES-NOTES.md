@@ -4142,3 +4142,13 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   needed by Proposition 6.13).
 - `infra_78s_er_transfer` proved (Dec 8): aec.tex 2969 "Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem." If |κI| ≤ |Z| + ℵ₀ the bound is trivial; otherwise the copies form an approximation sequence over A at test size |Z| (their exception estimate read in Y_B along g, `W.diagram_preserved`), Z has a sequence-move Z₀ in A (`infra_613s_common_move`), tied freeness answers Z as the type answers Z₀, and every copy good at Z₀ is good at Z. Not a repair.
 - `infra_78s_er_local` proved (Dec 8): aec.tex 2969 "Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage." The bases below i form a `SameLevelChain` with union X_i (`contX`); Proposition 6.13 (`infra_613s_local`) gives j_o; `infra_78s_tied_base_mono` moves freeness up to every k < i. REPAIR OF STUB DECOMPOSITION: the conclusion is stated for k < i (stub: k ≤ i); `infra_78s_eb_req2` takes k the cover of j1 < i, which is < i since i is a limit (adjusted there in the same commit).
+- `infra_78s_eb_matrix` pre-decomposed and assembled (Dec 8), sorry-free: the stage data `General.Stage78`
+  (one column of `General.Matrix78`: X_i ≤ Y_i, X → X_i, b, R_i, S_i, invariant (5)), steps `General.StageArr78`,
+  chains `General.StageChain78` and unions `General.IsUnion78` (general-scheme port of the single-model
+  `Infra78Stage` / `infra_78_StageArr` / `infra_78_LimSpec`, MatrixEngine.lean). Stubs: `infra_78s_eb_seed`
+  (aec.tex 2944 "Extend X by a presentation arrow to a level-κ object X_0, and choose Y_0 ≥ X_0 containing a
+  realization b of the free lift of p"), `infra_78s_eb_succ` (2969-2973 "At successor stages, process all
+  at-most-λ lists ... apply Proposition 7.3 ... At other stages use compatible extensions and the bookkeeping
+  closures"; stage forms `BkS1_78`, `BkS2_78`, `DichS78` of `BkSucc1`, `BkSucc2`, `Dich`), `infra_78s_eb_limit`
+  (2973-2975 "At limits use the working scheme's unions; Definition 7.7 preserves the marginal invariant") and
+  `infra_78s_eb_engine` (the transfinite recursion). Interpretation, not a repair.
