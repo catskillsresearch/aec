@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:10:50Z\
-**`sorry` tokens in `AEC/`:** 64 · 53 open · 51 blocked · 0 idk · 1419 done + 122 provisional · 1645 nodes.
+**Updated:** 2026-12-08T18:14:02Z\
+**`sorry` tokens in `AEC/`:** 63 · 52 open · 51 blocked · 0 idk · 1420 done + 122 provisional · 1645 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,16 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `general_theorem_6_10_scheme` | blocked | done |
-| `infra_610s_exist` | blocked | done |
-| `infra_610s_ta_place` | open | done |
-| `infra_610s_tied_at` | blocked | done |
-| `infra_75s_pf_tests` | blocked | done |
-| `infra_79s_lift_continuity` | blocked | open |
-| `infra_79s_m76_approx` | blocked | open |
-| `infra_79s_m76_marginal` | blocked | open |
+_None._
 
 ## Open now
 
@@ -65,7 +56,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_75s_pf_product` | infra | Prop 7.5 (3) (scheme): x has product with (b, c) for bounded c in Y | `AEC/Section7/infra_75s_pf_product.lean` |  |
 | `infra_75s_pf_project` | infra | Prop 7.5 (3) (scheme): free evaluation by symmetry and projection | `AEC/Section7/infra_75s_pf_project.lean` |  |
 | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy | `AEC/Section7/infra_78s_engine.lean` |  |
-| `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p | `AEC/Section7/infra_78s_return.lean` |  |
 | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `AEC/Section7/infra_78s_shrink.lean` |  |
 | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) | `AEC/Section7/infra_78s_stage.lean` |  |
 | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift | `AEC/Section7/infra_79s_lift_continuity.lean` |  |
@@ -788,9 +778,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_tuple_amalgam_large_categorical` | infra | Thm 6.6 clause 2, large host of any categorical size |  |
 | done | `infra_78s_anchors` | infra | Prop 7.8 (scheme): the anchor list I_p at a sufficient testing arity |  |
 | open | `infra_78s_engine` | infra | Prop 7.8 (scheme): engine instantiation — levels ρ, κ, seed and the matrix X_i ≤ Y_i with requirements 1, 2 and the dichotomy |  |
-| blocked | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `infra_78s_engine`, `infra_78s_return`, `infra_78s_shrink`, `infra_78s_stage` |
+| blocked | `infra_78s_pair` | infra | Prop 7.8 (scheme): matrix at level κ and shrink to A ≤ U | `infra_78s_engine`, `infra_78s_shrink`, `infra_78s_stage` |
 | done | `infra_78s_rename_iso` | infra | Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation |  |
-| open | `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p |  |
+| done | `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p |  |
 | open | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A |  |
 | open | `infra_78s_stage` | infra | Prop 7.8 (scheme): stage choice (stationary set, Fodor, local character) |  |
 | done | `infra_79_assemble` | infra | Thm 7.9 assembly from its parts |  |
