@@ -5,6 +5,7 @@ public import AEC.Section11.infra_11_10_remaining
 public import AEC.Section11.infra_11_11_remaining
 public import AEC.Section11.infra_11_12_remaining
 public import AEC.Section11.infra_11_13_remaining
+public import AEC.Section11.Claim1113
 public import AEC.Section11.infra_11_6_remaining
 public import AEC.Section11.infra_11_7_remaining
 public import AEC.Section11.infra_11_9_remaining
@@ -335,7 +336,7 @@ theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
-    ∃ T, ∃ hT : Tail W.eligible T,
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT := by
@@ -364,7 +365,7 @@ face bijections, where the uniqueness of fresh singleton types has no source. -/
 theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
-    ∃ T, ∃ hT : Tail W.eligible T,
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT :=
@@ -446,73 +447,39 @@ theorem claim_11_12 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 CoordinatesInImage h d ∧ complementTotal extra ≤ max (#ι) aleph0 ∧
                 ∀ s hs, h.onVertex s '' extra s hs ⊆ C s hs) :=
   infra_11_12_assemble K D hD hL
-theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      ∀ μ (hμ : μ ∈ T), GLCategoricalAt D n L μ →
-      ∀ (Xg Ug : GeometricSystem K n L) (PX : Xg.IsPointed D) (PU : Ug.IsPointed D)
-        (f : GeometricArrow K Xg Ug), f.IsPointed PX PU →
-        ∀ {ι : Type u} (label : ι → Finset (Fin n)) (active : ∀ i, label i ∈ L)
-        (b : ∀ i, (Ug.vertex (label i)).carrier),
-        Xg.UniformAt μ → Ug.UniformAt μ → #ι < μ →
-        EnumeratesComplements f label active b →
-        (∀ (Xs Us : W.Object μ (Tail.mem hT hμ))
-          (sf : SystemArrow K S (W.asSystem _ Xs) (W.asSystem _ Us))
-          (hsf : W.permitted (X := Xs) (Y := Us) sf)
-          (FX : SchemeFace W (Tail.mem hT hμ) Xs Xg)
-          (FU : SchemeFace W (Tail.mem hT hμ) Us Ug),
-          SchemeFacesAgree f sf FX FU →
-          AllDominated sf hsf ι (fun i =>
-            FU.toOccurrence (⟨label i, active i, b i⟩ : Coordinate Ug))) ∧
-        ∀ (Yg : GeometricSystem K n L) (PY : Yg.IsPointed D) (g : GeometricArrow K Xg Yg)
-          (c : ∀ i, (Yg.vertex (label i)).carrier),
-          g.IsPointed PX PY → Yg.UniformAt μ →
-          JointlyFreshIndexed g label active c →
-          ∃ h : GeometricArrow K Ug Yg, h.IsPointed PU PY ∧
-            FactorsThrough g f h ∧ ∀ i, h.onVertex (label i) (b i) = c i := by
+theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
+      ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
   have := infra_11_13_setup
   have := infra_11_13_main_construction
   have := infra_11_13_key_estimate
   have := infra_11_13_coherence
   have := infra_11_13_closure
-  exact infra_11_13_remaining K D hD S W hpack hL
+  exact infra_11_13_remaining K S W hpack Gd hD hls0
 /-- **Claim 11.13** (Primeness over bounded complementary pieces). If `X → U` has a bounded list
 `b` enumerating all its complementary pieces, then `U` is all-dominated over `X + b`. It embeds
 over `X` into any extension realizing a prescribed matching of these coordinates.
 
-**Statement (restated, honest form, open):** the geometric systems and arrows are pointed for the
-minimal type `D` (standing hypotheses added) and `G_L` is categorical at the level (as in the
-proof of Theorem 11.9, after Proposition 11.7); the embedding `U → Y` is pointed. The former
-statement about arbitrary geometric systems was false (`AEC.Audit.claim_11_13_false`). -/
-theorem claim_11_13 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      ∀ μ (hμ : μ ∈ T), GLCategoricalAt D n L μ →
-      ∀ (Xg Ug : GeometricSystem K n L) (PX : Xg.IsPointed D) (PU : Ug.IsPointed D)
-        (f : GeometricArrow K Xg Ug), f.IsPointed PX PU →
-        ∀ {ι : Type u} (label : ι → Finset (Fin n)) (active : ∀ i, label i ∈ L)
-        (b : ∀ i, (Ug.vertex (label i)).carrier),
-        Xg.UniformAt μ → Ug.UniformAt μ → #ι < μ →
-        EnumeratesComplements f label active b →
-        (∀ (Xs Us : W.Object μ (Tail.mem hT hμ))
-          (sf : SystemArrow K S (W.asSystem _ Xs) (W.asSystem _ Us))
-          (hsf : W.permitted (X := Xs) (Y := Us) sf)
-          (FX : SchemeFace W (Tail.mem hT hμ) Xs Xg)
-          (FU : SchemeFace W (Tail.mem hT hμ) Us Ug),
-          SchemeFacesAgree f sf FX FU →
-          AllDominated sf hsf ι (fun i =>
-            FU.toOccurrence (⟨label i, active i, b i⟩ : Coordinate Ug))) ∧
-        ∀ (Yg : GeometricSystem K n L) (PY : Yg.IsPointed D) (g : GeometricArrow K Xg Yg)
-          (c : ∀ i, (Yg.vertex (label i)).carrier),
-          g.IsPointed PX PY → Yg.UniformAt μ →
-          JointlyFreshIndexed g label active c →
-          ∃ h : GeometricArrow K Ug Yg, h.IsPointed PU PY ∧
-            FactorsThrough g f h ∧ ∀ i, h.onVertex (label i) (b i) = c i :=
-  infra_11_13_assemble K D hD S W hpack hL
+**Statement (restated Dec 8 for the scheme `G_L` — interpretation, NOT a repair).** The claim sits
+in Theorem 11.9's proof after "Refine the levels using Proposition 11.7" (aec.tex 4482) and its
+proof uses Claim 11.11 and the primeness of all-dominated objects (4546, 4548), so it is stated, as
+Claim 11.11 is, for `GLSchemeData` (objects read through the scheme's own faces), on an eligible
+subclass of the levels. It had been stated for an arbitrary working scheme with arbitrary carrier
+bijections `SchemeFace`, and its embedding clause asked for a piece-preserving `GeometricArrow`
+`U → Y`; the paper's embedding is an arrow of `G_L` ("embeds over X", Definition 11.1 arrows,
+4338, partitions not named), here a permitted scheme arrow. The enumeration lists each
+complementary coordinate once (`EnumeratesComplements`). The former statement for arbitrary
+geometric systems was false (`AEC.Audit.claim_11_13_false`). -/
+theorem claim_11_13 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
+      ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT :=
+  infra_11_13_assemble K S W hpack Gd hD hls0
 
 end
 end AEC

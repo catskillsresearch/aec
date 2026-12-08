@@ -27,7 +27,7 @@ open FirstOrder Cardinal
 theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
-    ∃ T, ∃ hT : Tail W.eligible T,
+    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT := by
@@ -35,7 +35,8 @@ theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
   have hprod := infra_11_11_product K S W hpack Gd T hT hfree
   obtain ⟨T', hsub, hT', hdom⟩ :=
     infra_11_11_dominated K S W hpack Gd T hTe hT hprod
-  exact ⟨T', hT', hfree.mono hsub, hprod.mono hsub, hdom⟩
+  exact ⟨T', EligibleSubclass.trans hsub hTe, hT', hfree.mono hsub.1, hprod.mono hsub.1,
+    hdom⟩
 
 end
 end AEC

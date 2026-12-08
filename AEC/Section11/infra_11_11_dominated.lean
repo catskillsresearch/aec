@@ -35,11 +35,11 @@ theorem infra_11_11_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T)
     (hT : Tail W.eligible T)
     (hprod : FiniteFreshProduct K S W Gd T hT) :
-    ∃ T', T' ⊆ T ∧ ∃ hT' : Tail W.eligible T',
+    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
       BoundedFreshHull K S W Gd T' hT' := by
   obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
   obtain ⟨T13, h13, H13⟩ := general_theorem_7_13_scheme W hpack T hTe Cl
-  refine ⟨T13, fun μ h => h13.1 h, ⟨fun μ h => hTe.1 (h13.1 h), h13.2.1⟩, ?_⟩
+  refine ⟨T13, h13, ⟨fun μ h => hTe.1 (h13.1 h), h13.2.1⟩, ?_⟩
   intro μ hμ X Y0 Y1 ι sf0 hf0 sf1 hf1 g0 g1 labs hlabs b0 b1
     hcard hp0 hp1 hface0 hface1 hfr0 hfr1
   have hμT : μ ∈ T := h13.1 hμ

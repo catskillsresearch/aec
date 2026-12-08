@@ -2783,3 +2783,19 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
   vertex, no `LamClosed` hypothesis), so `infra_11_10_zero_ktype` now cites it and the node and file
   `infra_11_10_zk_root_card` are deleted. (The `infra_11_10_zero_ktype` decomposition note above
   that mentions `zk_root_card` now refers to `infra_11_10_zero_card`.)
+
+## Claim 11.13 restated for G_L (Dec 8) — interpretation, not a repair
+
+- `claim_11_13`, `infra_11_13_assemble`, `infra_11_13_remaining` now take `GLSchemeData W D n L` and return an
+  `EligibleSubclass W.eligible T` on which both clauses hold (`ComplementsAllDominated`, `ComplementsEmbed`,
+  `AEC/Section11/Claim1113.lean`). aec.tex 4482 "Refine the levels using Proposition 11.7 ... The rest of the proof
+  is given in four claims"; 4546 "The list b is product-independent by Claim 11.11"; 4548 "A prescribed matching of b
+  into another extension gives the same whole type over X, by Claim 11.11. Primeness of the all-dominated object
+  therefore gives the desired arrow fixing X and realizing that matching."
+- The embedding is a permitted scheme arrow (Definition 11.1 arrow, 4338), not a piece-preserving `GeometricArrow`.
+- `EnumeratesComplements` lists each complementary coordinate once (injective on label/value), as "enumerating"
+  (4544) and Claim 11.11's "jointly fresh" lists (4458) require. Interpretation.
+- `infra_11_11_remaining` / `claim_11_11` now also return `EligibleSubclass W.eligible T` (needed to refine further).
+- `infra_11_13_above` (θ-threshold form) deleted as obsolete. New stubs: `infra_11_13_enum_fresh`,
+  `infra_11_13_dom_hull_embed` (Claim 11.11 hull + Theorem 7.9 embedding), `infra_11_13_dom_onto` (4546 V = U),
+  `infra_11_13_dom_transport` (all-domination along the onto arrow).

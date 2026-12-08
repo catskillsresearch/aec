@@ -52,17 +52,24 @@ def JointlyFreshIndexed {K : AbstractElementaryClass.{u}} {n : ℕ}
     ∀ i, val i ∈ extra (label i) (active i)) ∧
   Function.Injective (fun i => (⟨label i, val i⟩ : Σ t : Finset (Fin n), (Y.vertex t).carrier))
 
-/-- The indexed coordinates are exactly the complementary pieces of `X → Y`. -/
+/-- The indexed coordinates are exactly the complementary pieces of `X → Y`, each listed once.
+
+**Interpretation, not a repair (Dec 8).** aec.tex 4544 "a bounded list b enumerating all its
+complementary pieces": coordinates are occurrences (4458 "Coordinates are regarded as occurrences
+in their designated vertex sorts") and the list enumerates them without repetition, as a sublist
+of the complementary pieces; the proof of Claim 11.13 uses that b is jointly fresh ("The list b is
+product-independent by Claim 11.11"), which needs distinct entries (Definition 11.8). -/
 def EnumeratesComplements {K : AbstractElementaryClass.{u}} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     (f : GeometricArrow K X Y) {ι : Type v} (label : ι → Finset (Fin n))
     (active : ∀ i, label i ∈ L) (val : ∀ i, (Y.vertex (label i)).carrier) : Prop :=
-  ∃ extra : ∀ s (_hs : s ∈ L), Set (Y.vertex s).carrier,
+  (∃ extra : ∀ s (_hs : s ∈ L), Set (Y.vertex s).carrier,
     (∀ s hs, Disjoint (f.onVertex s '' X.piece s hs) (extra s hs)) ∧
     (∀ s hs, f.onVertex s '' X.piece s hs ∪ extra s hs = Y.piece s hs) ∧
     (∀ i, val i ∈ extra (label i) (active i)) ∧
     ∀ s hs (x : (Y.vertex s).carrier), x ∈ extra s hs →
-      ∃ i, ∃ h : label i = s, x = castCarrier h (val i)
+      ∃ i, ∃ h : label i = s, x = castCarrier h (val i)) ∧
+  Function.Injective (fun i => (⟨label i, val i⟩ : Σ t : Finset (Fin n), (Y.vertex t).carrier))
 
 /-- `X → Y` factors as `X → U → Y`. -/
 def FactorsThrough {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}

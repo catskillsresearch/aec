@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:26:13Z\
-**`sorry` tokens in `AEC/`:** 74 · 63 open · 37 blocked · 0 idk · 1327 done + 137 provisional · 1564 nodes.
+**Updated:** 2026-12-08T14:27:50Z\
+**`sorry` tokens in `AEC/`:** 78 · 67 open · 37 blocked · 0 idk · 1327 done + 136 provisional · 1567 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,9 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_10_2_count` | open | done |
+_None._
 
 ## Open now
 
@@ -42,6 +40,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
 | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `AEC/Section11/infra_11_12_finite_bound.lean` |  |
 | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `AEC/Section11/infra_11_12_finite_hull.lean` |  |
+| `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
+| `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
+| `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow | `AEC/Section11/infra_11_13_dom_transport.lean` |  |
+| `infra_11_13_enum_fresh` | infra | Claim 11.13: an enumeration of the complementary pieces is jointly fresh | `AEC/Section11/infra_11_13_enum_fresh.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_11_9_amalgam` | infra | 11.9 amalgamate piece extensions | `AEC/Section11/infra_11_9_amalgam.lean` |  |
 | `infra_11_9_extend` | infra | 11.9 extend prescribed piece maps | `AEC/Section11/infra_11_9_extend.lean` |  |
@@ -1791,15 +1793,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
 | provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_bounded`, `infra_11_12_chosen`, `infra_11_12_finite` |
 | done | `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions |  |
-| provisional | `infra_11_13_above` | infra | Claim 11.13 above a threshold | `infra_11_13_dominated`, `infra_11_13_embed` |
 | provisional | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12`, `infra_11_13_remaining` |
 | done | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
 | done | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
-| blocked | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `claim_11_11` |
-| blocked | `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `claim_11_11` |
+| open | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U |  |
+| open | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U |  |
+| open | `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow |  |
+| blocked | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `claim_11_11`, `infra_11_13_dom_hull_embed`, `infra_11_13_dom_onto`, `infra_11_13_dom_transport`, `infra_11_13_enum_fresh` |
+| blocked | `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `claim_11_11`, `infra_11_13_dominated`, `infra_11_13_enum_fresh` |
+| open | `infra_11_13_enum_fresh` | infra | Claim 11.13: an enumeration of the complementary pieces is jointly fresh |  |
 | done | `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step |  |
 | done | `infra_11_13_main_construction` | infra | claim_11_13: main construction or reduction from English |  |
-| provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_above` |
+| provisional | `infra_11_13_remaining` | infra | infra_11_13_remaining: remaining hole upstream of infra_11_13_assemble | `infra_11_13_dominated`, `infra_11_13_embed` |
 | done | `infra_11_13_setup` | infra | claim_11_13: setup / hypotheses / standing conventions |  |
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `corollary_10_10`, `infra_11_6_remaining`, `theorem_10_5` |
 | done | `infra_11_6_closure` | infra | proposition_11_6: closure / packaging into the stated conclusion |  |

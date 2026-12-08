@@ -399,9 +399,9 @@ theorem claim_11_13_false :
     exact lt_of_lt_of_le zero_lt_one hμ1
   have henum : EnumeratesComplements (arrowFromEmpty (fun _ => True) trivial ∅ μ)
       (ι := PEmpty.{u + 1}) isEmptyElim isEmptyElim isEmptyElim :=
-    ⟨fun _ _ => ∅, fun _ _ => Set.disjoint_empty _,
+    ⟨⟨fun _ _ => ∅, fun _ _ => Set.disjoint_empty _,
       fun _ _ => by rw [Set.union_empty]; exact Set.image_empty _,
-      fun i => i.elim, fun _ _ _ hx => hx.elim⟩
+      fun i => i.elim, fun _ _ _ hx => hx.elim⟩, fun i => i.elim⟩
   obtain ⟨-, h2⟩ := hmain μ hμT (GSx False ∅ (fun _ => True) μ) (GSx True ∅ (fun _ => True) μ)
     (arrowFromEmpty (fun _ => True) trivial ∅ μ) isEmptyElim isEmptyElim isEmptyElim rfl rfl hι
     henum

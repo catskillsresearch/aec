@@ -6923,18 +6923,6 @@
    "unfinishedBlockers": 0
   }
  },
- "infra_11_13_above": {
-  "score": 68,
-  "tier": "T4",
-  "tierName": "hard",
-  "reason": "A bounded complementary list makes the extension all-dominated and prime over those coordinates.",
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  }
- },
  "infra_82_orbit_same_level_above": {
   "score": 55,
   "tier": "T3",

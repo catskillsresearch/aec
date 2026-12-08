@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T14:26:13Z",
+ "updated": "2026-12-08T14:27:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 74,
+ "sorryCount": 78,
  "doneCount": 1327,
  "counts": {
-  "open": 63,
+  "open": 67,
   "blocked": 37,
-  "provisional": 137,
+  "provisional": 136,
   "done": 1327,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
+  "open": 67,
   "blocked": 31,
-  "provisional": 101,
+  "provisional": 100,
   "done": 1174,
   "idk": 0
  },
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_10_2_count",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -10926,7 +10920,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_11_12_chosen",
@@ -10966,7 +10960,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_11_12_closure",
@@ -11121,7 +11115,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -11200,7 +11194,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -11353,52 +11347,6 @@
    "column": 52
   },
   {
-   "id": "infra_11_13_above",
-   "label": "Claim 11.13 above a threshold",
-   "section": 11,
-   "file": "AEC/Section11/infra_11_13_above.lean",
-   "status": "provisional",
-   "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Claim 11.13 above a threshold: the extension is all-dominated, and it embeds over the base.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Claim 11.13 above a threshold",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 0,
-   "holes": [],
-   "blockers": [
-    "infra_11_13_dominated",
-    "infra_11_13_embed"
-   ],
-   "declKind": "theorem",
-   "deps": [
-    "infra_11_13_dominated",
-    "infra_11_13_embed"
-   ],
-   "idk": false,
-   "axioms": [
-    "propext",
-    "sorryAx",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "difficulty": {
-    "score": 68,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "A bounded complementary list makes the extension all-dominated and prime over those coordinates.",
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    }
-   },
-   "column": 1
-  },
-  {
    "id": "infra_11_13_assemble",
    "label": "claim_11_13 assemble",
    "section": 11,
@@ -11518,13 +11466,97 @@
    "column": 54
   },
   {
+   "id": "infra_11_13_dom_hull_embed",
+   "label": "Claim 11.13: all-dominated hull over X + b embeds into U",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_13_dom_hull_embed.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4546 'Take an all-dominated object over X + b and embed it into U over these data': Theorem 7.9 (all-dominated realization of the type of b, Claim 11.11) and its primeness embedding.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.13: all-dominated hull over X + b embeds into U",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 14
+  },
+  {
+   "id": "infra_11_13_dom_onto",
+   "label": "Claim 11.13: the image of the hull is all of U",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_13_dom_onto.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4546 'Relative closedness and the span identity imply P(V_t) = P(U_t) for every t. The no-proper-pair conclusion then gives V_t = U_t for every vertex. Thus V = U'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.13: the image of the hull is all of U",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 14
+  },
+  {
+   "id": "infra_11_13_dom_transport",
+   "label": "Claim 11.13: all-domination carried along an onto arrow",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_13_dom_transport.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4546 'Thus V = U, proving the domination assertion': Definition 7.4 conditions transfer along an arrow over X onto every vertex matching the tuples.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.13: all-domination carried along an onto arrow",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 14
+  },
+  {
    "id": "infra_11_13_dominated",
    "label": "Claim 11.13 all-dominated",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_dominated.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Thus V = U, proving the domination assertion.",
+   "detail": "Thus V = U, proving the domination assertion. Restated (Dec 8, interpretation): for GLSchemeData, on an EligibleSubclass of Claim 11.11's levels; enumeration injective.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11534,11 +11566,19 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "claim_11_11"
+    "claim_11_11",
+    "infra_11_13_dom_hull_embed",
+    "infra_11_13_dom_onto",
+    "infra_11_13_dom_transport",
+    "infra_11_13_enum_fresh"
    ],
    "declKind": "theorem",
    "deps": [
-    "claim_11_11"
+    "claim_11_11",
+    "infra_11_13_dom_hull_embed",
+    "infra_11_13_dom_onto",
+    "infra_11_13_dom_transport",
+    "infra_11_13_enum_fresh"
    ],
    "idk": false,
    "axioms": [
@@ -11568,7 +11608,7 @@
    "file": "AEC/Section11/infra_11_13_embed.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
+   "detail": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching. Restated (Dec 8, interpretation): output is a permitted scheme arrow (Def 11.1, 4338) not a piece-preserving GeometricArrow; uses the first clause (U all-dominated) and Claim 11.11's bounded clause; aec.tex 4548.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11578,11 +11618,15 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "claim_11_11"
+    "claim_11_11",
+    "infra_11_13_dominated",
+    "infra_11_13_enum_fresh"
    ],
    "declKind": "theorem",
    "deps": [
-    "claim_11_11"
+    "claim_11_11",
+    "infra_11_13_dominated",
+    "infra_11_13_enum_fresh"
    ],
    "idk": false,
    "axioms": [
@@ -11603,7 +11647,35 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
+  },
+  {
+   "id": "infra_11_13_enum_fresh",
+   "label": "Claim 11.13: an enumeration of the complementary pieces is jointly fresh",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_13_enum_fresh.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4544 'a bounded list b enumerating all its complementary pieces'; 4458 jointly fresh lists: the enumeration (each coordinate once) is a jointly fresh indexed list.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.13: an enumeration of the complementary pieces is jointly fresh",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 14
   },
   {
    "id": "infra_11_13_key_estimate",
@@ -11690,7 +11762,8 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_13_above"
+    "infra_11_13_dominated",
+    "infra_11_13_embed"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -11706,7 +11779,8 @@
     }
    },
    "deps": [
-    "infra_11_13_above"
+    "infra_11_13_dominated",
+    "infra_11_13_embed"
    ],
    "column": 1,
    "axioms": [
@@ -12433,7 +12507,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 15,
+   "column": 16,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12593,7 +12667,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 15,
+   "column": 16,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -13079,7 +13153,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_12_3_above",
@@ -14887,7 +14961,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_14_4_assemble",
@@ -15238,7 +15312,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_14_4_zero_system",
@@ -15513,7 +15587,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_14_5_remaining",
@@ -58438,11 +58512,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_13_above",
-   "to": "infra_11_13_remaining",
-   "kind": "hard"
-  },
-  {
    "from": "infra_82_orbit_same_level_above",
    "to": "infra_82_orbit_same_level_general",
    "kind": "hard"
@@ -58570,16 +58639,6 @@
   {
    "from": "infra_11_12_finite_bound",
    "to": "infra_11_12_finite",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_13_dominated",
-   "to": "infra_11_13_above",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_13_embed",
-   "to": "infra_11_13_above",
    "kind": "hard"
   },
   {
@@ -59718,6 +59777,46 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_13_enum_fresh",
+   "to": "infra_11_13_dominated",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_dom_hull_embed",
+   "to": "infra_11_13_dominated",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_dom_onto",
+   "to": "infra_11_13_dominated",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_dom_transport",
+   "to": "infra_11_13_dominated",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_enum_fresh",
+   "to": "infra_11_13_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_dominated",
+   "to": "infra_11_13_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_embed",
+   "to": "infra_11_13_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_13_dominated",
+   "to": "infra_11_13_embed",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -59860,5 +59959,5 @@
   "infra_713_prime_hull",
   "infra_79s_lift_free"
  ],
- "columnCount": 17
+ "columnCount": 18
 }
