@@ -2496,3 +2496,26 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   `infra_14_2_subcubes`, and `hγ`, `hls0` are passed to `infra_14_2_subcubes`. `theorem_14_3`
   picks `γ` existentially, so it can meet this.
 - With this, `infra_14_2_subcubes` is the only sorry under `lemma_14_2`.
+
+### `infra_10_6_pB_exist` pre-decomposed; 10.6's levels are sufficiently closed (Dec 8) — interpretation, NOT a repair
+
+- Paper: aec.tex 4070 "Existence of p^B is mixed free extension of p₀, and Lemma 10.1 gives
+  nonalgebraicity"; 4066 "At all sufficiently closed levels µ above the bounds for |m̄₀| = λ₀";
+  Section 10 preamble (3984) "a level is eligible for the single-model working scheme and for the
+  refinements of the calculus that are explicitly invoked".
+- `PointedCopies.IsPointedScheme` clause 1 was `ClosedLevel` (Theorem 4.11 levels). Theorem 6.10's
+  mixed free extension (`infra_78_tied_free_lift_mixed`) needs recursion-closed levels, which a closure
+  point of {t, g} need not be. Clause 1 is now `LamClosedLevel K μ` — the same "sufficiently closed
+  single-model level" (closure tail of the single-model data) used for λ₀. `ClosedLevel` follows
+  (`LamClosedLevel.closedLevel`); `infra_10_6_pB_testing` adapted, `infra_10_6_scheme` (open) must now
+  supply it. Interpretation of "sufficiently closed", not a repair.
+- `infra_10_6_pB_exist` is proved (assembly) from the new stub `infra_10_6_pB_seed`: over a model at a
+  sufficiently closed level µ > λ₀ with a strong copy of M₀, a realization of p₀ outside it in an
+  extension at level µ. The extension with the carried copy is a pointed model (Δ by `Delta_strong`),
+  hence copy-isomorphic to an object (clause 3); the map preserves the copy, hence is a scheme arrow
+  (clause 2: "Arrows preserve the indicated copy pointwise").
+- `infra_10_6_pB_seed` (stub) is to be proved from `infra_10_6_pB_seed_lift` (stub: the mixed free
+  extension of tp(a/A) from a λ₀-section A to the base, realized outside the base — Lemma 10.1, mixed
+  case — with the same joint diagrams below λ₀ over A), Proposition 10.2 existence over A, and bounded
+  testing at the closed level λ₀ (Theorem 4.11(2)) to identify the lift's restriction to A with tp(a/A),
+  so the lift realizes p₀ (Definition 10.3).

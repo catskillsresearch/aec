@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_6_pB_seed
 
 /-!
 - result: Proposition 10.6 (Pointed working levels)
@@ -30,7 +30,33 @@ theorem infra_10_6_pB_exist (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
       ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
         q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) := by
-  sorry
+  classical
+  intro μ hμ B
+  obtain ⟨hcl, hperm, honto⟩ := hPS
+  have hBm : K.Mem ((W.asSystem hμ B).obj PUnit.unit) := (W.asSystem hμ B).inK PUnit.unit
+  -- a realization of `p₀` outside the vertex of `B`, at B's level
+  obtain ⟨H, g, b, hH, hg, hHc, hout, hreal⟩ := infra_10_6_pB_seed K D hD hD0 μ (hcl μ hμ)
+    (hlev μ hμ) _ (C.copy B) hBm (C.strong B) (W.vertex_card hμ B PUnit.unit)
+  -- the extension with the carried copy is a pointed model of size µ, hence an object
+  let P : PointedModel K D :=
+    { M := H
+      copy := g.comp (C.copy B)
+      copy_strong := K.strong_trans _ _ (C.strong B) hg
+      hasDiagram := D.Delta_strong _ H (C.copy B) g hBm hH hg (C.delta B) }
+  obtain ⟨X, ee, hee⟩ := honto _ hμ P hH hHc
+  have hee_s : K.Strong ee.toEmbedding := strong_of_equiv K ee hH
+  let f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hμ X) :=
+    ⟨fun _ => ee.toEmbedding.comp g, fun _ => K.strong_trans _ _ hg hee_s, fun hs => hs.elim⟩
+  -- it preserves the indicated copy, so it is an arrow of the pointed scheme (aec.tex 4066)
+  have hf : W.permitted (X := B) (Y := X) f := (hperm _ hμ B X f).mpr fun a => hee a
+  refine ⟨⟨μ, hμ, X, f, hf, PUnit.{u + 1}, fun _ => ⟨PUnit.unit, ee b⟩⟩, rfl, ⟨Equiv.refl _⟩,
+    ?_, ?_⟩
+  · intro i x hx
+    exact hout x (ee.injective hx)
+  · intro i
+    have h := (D.realizes_strong hD (g.comp (C.copy B)) ee.toEmbedding hH
+      ((W.asSystem hμ X).inK PUnit.unit) (K.strong_trans _ _ (C.strong B) hg) hee_s b).mpr hreal
+    exact h
 
 end
 end AEC

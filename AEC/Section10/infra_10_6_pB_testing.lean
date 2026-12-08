@@ -54,7 +54,7 @@ theorem infra_10_6_pB_testing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   -- bounded testing at the level of `B` (Theorem 4.11(2), aec.tex 4070 "The bounded testing
   -- theorem gives equality over B")
   obtain ⟨N', h, h₀, hN', hh, hh₀, hc, hcomm, hmap⟩ :=
-    infra_10_7_st_testing_level K D hD0 _ (hcl _ hμ) _ _ _ (W.vertex_card hμ B PUnit.unit)
+    infra_10_7_st_testing_level K D hD0 _ (hcl _ hμ).closedLevel _ _ _ (W.vertex_card hμ B PUnit.unit)
       (W.vertex_card hν₁ H₁ PUnit.unit) (W.vertex_card hν₂ H₂ PUnit.unit) hB
       (i₁.onVertex PUnit.unit) (i₂.onVertex PUnit.unit) hH1 hH2 (i₁.onVertex_strong PUnit.unit)
       (i₂.onVertex_strong PUnit.unit) 1 (fun _ => (v₁ i0).2) (fun _ => (v₂ (e i0)).2)

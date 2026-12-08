@@ -7906,5 +7906,29 @@
   "score": 20,
   "tier": "T2",
   "tierName": "easy"
+ },
+ "infra_10_6_pB_seed": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "\u03bb\u2080-section, Prop 10.2 existence, testing at \u03bb\u2080 (st_testing_level), realizes_strong.",
+  "score": 30,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_10_6_pB_seed_lift": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "infra_78_tied_free_lift_mixed in the single-model scheme plus a mixed Lemma 10.1 (preserves_atomic on the tied clause with Z = [c]).",
+  "score": 55,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }
