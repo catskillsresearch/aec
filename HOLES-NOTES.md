@@ -2634,3 +2634,9 @@ the finite union has size `≤ χ`. With this, `infra_14_2_subcubes`, `infra_14_
 `infra_14_2_assemble` and `lemma_14_2` are sorry-free: `#print axioms lemma_14_2` = propext,
 Classical.choice, Quot.sound. Open consumer note: `theorem_14_3` must discharge `hγbasis` by
 choosing γ above Corollary 10.10's λ (Cor 10.10's rank clause).
+
+#### Spurious edge `lemma_12_6 → infra_14_2_assemble` dropped (Dec 8)
+Lemma 14.2's statement and proof (aec.tex 5278–5330) cite only Lemma 11.4 ("By Lemma 11.4, these
+relative bases assemble"; "using the criterion of Lemma 11.4") and Corollary 10.10 through (16);
+the Lean proof uses neither Lemma 12.6 nor anything downstream of it
+(`#print axioms lemma_14_2`: propext, Classical.choice, Quot.sound).

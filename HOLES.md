@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:29:56Z\
-**`sorry` tokens in `AEC/`:** 68 · 67 open · 20 blocked · 0 idk · 1303 done + 138 provisional · 1528 nodes.
+**Updated:** 2026-12-08T13:30:41Z\
+**`sorry` tokens in `AEC/`:** 68 · 67 open · 20 blocked · 0 idk · 1305 done + 136 provisional · 1528 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_14_2_remaining` | provisional | done |
-| `infra_14_2_su_small` | open | done |
-| `infra_14_2_subcubes` | blocked | done |
+| `infra_14_2_assemble` | provisional | done |
+| `lemma_14_2` | provisional | done |
 
 ## Open now
 
@@ -211,7 +210,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_13_2` | Thm 13.2 | `AEC/Section13/Results.lean` |  |
 | done | `lemma_13_3` | Thm 13.3 | `AEC/Section13/Results.lean` |  |
 | done | `lemma_13_4` | Thm 13.4 | `AEC/Section13/Results.lean` |  |
-| provisional | `lemma_14_2` | Lem 14.2 | `AEC/Section14/Results.lean` | `infra_14_2_assemble` |
+| done | `lemma_14_2` | Lem 14.2 | `AEC/Section14/Results.lean` |  |
 | done | `lemma_2_1` | Thm 2.1 | `AEC/Section2/Results.lean` |  |
 | done | `lemma_2_2` | Thm 2.2 | `AEC/Section2/Results.lean` |  |
 | done | `lemma_2_5` | Thm 2.5 | `AEC/Section2/Results.lean` |  |
@@ -1861,7 +1860,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
 | provisional | `corollary_14_4` | goal | Cor 14.4 | `infra_14_4_assemble` |
-| provisional | `infra_14_2_assemble` | infra | lemma_14_2 assemble | `lemma_12_6` |
+| done | `infra_14_2_assemble` | infra | lemma_14_2 assemble |  |
 | done | `infra_14_2_closure` | infra | lemma_14_2: closure / packaging into the stated conclusion |  |
 | done | `infra_14_2_coherence` | infra | lemma_14_2: coherence / arrows / diagrams |  |
 | done | `infra_14_2_key_estimate` | infra | lemma_14_2: key estimate / bound / isolation step |  |
@@ -1876,7 +1875,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_su_system` | infra | Lem 14.2 subcubes: closed submodels form a subsystem |  |
 | done | `infra_14_2_su_union` | infra | Lem 14.2 subcubes: strong ω-union |  |
 | done | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |
-| provisional | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining`, `lemma_14_2` |
+| provisional | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining` |
 | provisional | `infra_14_3_base` | infra | Thm 14.3 uniform base |  |
 | done | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |
 | done | `infra_14_3_coherence` | infra | theorem_14_3: coherence / arrows / diagrams |  |
@@ -1903,7 +1902,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_14_5_point` | infra | Thm 14.5 point pattern |  |
 | provisional | `infra_14_5_remaining` | infra | infra_14_5_remaining: remaining hole upstream of infra_14_5_assemble | `infra_14_4_remaining`, `infra_14_5_point` |
 | done | `infra_14_5_setup` | infra | theorem_14_5: setup / hypotheses / standing conventions |  |
-| provisional | `lemma_14_2` | goal | Lem 14.2 | `infra_14_2_assemble` |
+| done | `lemma_14_2` | goal | Lem 14.2 |  |
 | provisional | `theorem_14_3` | goal | Thm 14.3 | `infra_14_3_assemble` |
 | provisional | `theorem_14_5` | goal | Thm 14.5 | `infra_14_5_assemble` |
 

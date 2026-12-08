@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T13:29:56Z",
+ "updated": "2026-12-08T13:30:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 68,
- "doneCount": 1303,
+ "doneCount": 1305,
  "counts": {
   "open": 67,
   "blocked": 20,
-  "provisional": 138,
-  "done": 1303,
+  "provisional": 136,
+  "done": 1305,
   "idk": 0
  },
  "goalCounts": {
   "open": 2,
   "blocked": 4,
-  "provisional": 37,
-  "done": 152,
+  "provisional": 36,
+  "done": 153,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 65,
   "blocked": 16,
-  "provisional": 101,
-  "done": 1151,
+  "provisional": 100,
+  "done": 1152,
   "idk": 0
  },
  "legend": {
@@ -44,18 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_14_2_remaining",
+   "id": "infra_14_2_assemble",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_14_2_su_small",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_14_2_subcubes",
-   "from": "blocked",
+   "id": "lemma_14_2",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -13437,9 +13432,9 @@
    "label": "lemma_14_2 assemble",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_14_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13456,12 +13451,9 @@
     "infra_14_2_main_construction",
     "infra_14_2_remaining",
     "infra_14_2_setup",
-    "lemma_12_6",
     "theorem_13_5"
    ],
-   "blockers": [
-    "lemma_12_6"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -14005,8 +13997,7 @@
     "lemma_14_2"
    ],
    "blockers": [
-    "infra_14_3_remaining",
-    "lemma_14_2"
+    "infra_14_3_remaining"
    ],
    "axioms": [
     "propext",
@@ -45260,9 +45251,9 @@
    "label": "Lem 14.2",
    "section": 14,
    "file": "AEC/Section14/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_14_2 := infra_14_2_assemble (no sorry on paper goal). RESTATED (grokbot_01), open with sorry. Now pointed for D (+standing hyps): X, Y, h, UX, UY, intoX/intoY, OldX/OldY, oldX/oldY, keepX/keepY all pointed; HX, HY are witnessing partitions (span P at every vertex). Excludes the degenerate re-piecing route. Blocked on Section 11 back-and-forth (claim_11_12), Section 12.",
+   "detail": "Glue: lemma_14_2 := infra_14_2_assemble (no sorry on paper goal). RESTATED (grokbot_01), open with sorry. Now pointed for D (+standing hyps): X, Y, h, UX, UY, intoX/intoY, OldX/OldY, oldX/oldY, keepX/keepY all pointed; HX, HY are witnessing partitions (span P at every vertex). Excludes the degenerate re-piecing route. Blocked on Section 11 back-and-forth (claim_11_12), Section 12.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -45275,9 +45266,7 @@
    "deps": [
     "infra_14_2_assemble"
    ],
-   "blockers": [
-    "infra_14_2_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -56628,11 +56617,6 @@
   },
   {
    "from": "infra_11_pointed_system",
-   "to": "infra_14_2_assemble",
-   "kind": "hard"
-  },
-  {
-   "from": "lemma_12_6",
    "to": "infra_14_2_assemble",
    "kind": "hard"
   },
