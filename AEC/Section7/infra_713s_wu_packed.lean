@@ -382,7 +382,54 @@ theorem infra_713s_wu_stable_R (k : WithTop L.δ) (cf : Set.Iio k → infra_713s
 /-- **Few nontrivial indices (any scheme).** -/
 theorem infra_713s_wu_nontriv_card (hsz : #(Σ i, L.indexAt i) < μ) :
     #{β : WithTop L.δ // ¬ infra_713s_wuTriv C C' e β} ≤ μ := by
-  sorry
+  classical
+  have hμ0 := W.eligible_infinite μ hμ
+  have := S.vertexFinite
+  let S1 : Set (WithTop L.δ) := {β | ∃ j : L.δ, β = ↑j ∧ Nonempty (L.indexAt j)}
+  let S2 : Set (WithTop L.δ) := ⋃ v, {β | ∃ k, ∃ h : β ⋖ k,
+    ¬ Function.Surjective ((C.step h.le).onVertex v)}
+  let S3 : Set (WithTop L.δ) := ⋃ v, {β | ∃ k, ∃ h : β ⋖ k,
+    ¬ Function.Surjective ((C'.step (e.withTopCongr.monotone h.le)).onVertex v)}
+  have hsub : {β : WithTop L.δ | ¬ infra_713s_wuTriv C C' e β} ⊆ S1 ∪ S2 ∪ S3 := by
+    intro β hβ
+    by_contra hc
+    apply hβ
+    refine ⟨fun j hj => ?_, fun k h v => ⟨fun x => ?_, fun x => ?_⟩⟩
+    · by_contra hne
+      exact hc (Or.inl (Or.inl ⟨j, hj, not_isEmpty_iff.1 hne⟩))
+    · by_contra hx
+      exact hc (Or.inl (Or.inr (Set.mem_iUnion.2 ⟨v, k, h, fun hs => hx (hs x)⟩)))
+    · by_contra hx
+      exact hc (Or.inr (Set.mem_iUnion.2 ⟨v, k, h, fun hs => hx (hs x)⟩))
+  have h1 : #S1 ≤ μ := by
+    refine (Cardinal.mk_le_of_injective (f := fun b : S1 =>
+      (⟨b.2.choose, Classical.choice b.2.choose_spec.2⟩ : Σ i, L.indexAt i)) ?_).trans hsz.le
+    intro b1 b2 h
+    have := congrArg Sigma.fst h
+    exact Subtype.ext (b1.2.choose_spec.1.trans ((congrArg _ this).trans b2.2.choose_spec.1.symm))
+  have hV : #S.Vertex ≤ μ := (Cardinal.lt_aleph0_of_finite S.Vertex).le.trans hμ0
+  have hUn : ∀ f : S.Vertex → Set (WithTop L.δ), (∀ v, #(f v) ≤ μ) → #(⋃ v, f v) ≤ μ := by
+    intro f hf
+    calc #(⋃ v, f v) ≤ Cardinal.sum (fun v => #(f v)) := Cardinal.mk_iUnion_le_sum_mk
+      _ ≤ Cardinal.sum (fun _ : S.Vertex => μ) := Cardinal.sum_le_sum _ _ hf
+      _ = #S.Vertex * μ := Cardinal.sum_const' _ _
+      _ ≤ μ * μ := mul_le_mul_left hV μ
+      _ = μ := Cardinal.mul_eq_self hμ0
+  have h2 : #S2 ≤ μ := hUn _ fun v => infra_713s_wu_nonsurj_card C v
+  have h3 : #S3 ≤ μ := hUn _ fun v => by
+    refine (Cardinal.mk_le_of_injective (f := fun b =>
+      (⟨e.withTopCongr b.1, e.withTopCongr b.2.choose,
+        (apply_covBy_apply_iff e.withTopCongr).2 b.2.choose_spec.choose,
+        b.2.choose_spec.choose_spec⟩ : {β' : WithTop L'.δ // ∃ k, ∃ h : β' ⋖ k,
+          ¬ Function.Surjective ((C'.step h.le).onVertex v)})) ?_).trans
+      (infra_713s_wu_nonsurj_card C' v)
+    intro b1 b2 h
+    exact Subtype.ext (e.withTopCongr.injective (congrArg Subtype.val h))
+  calc #{β : WithTop L.δ // ¬ infra_713s_wuTriv C C' e β}
+      ≤ #(S1 ∪ S2 ∪ S3 : Set (WithTop L.δ)) := Cardinal.mk_le_mk_of_subset hsub
+    _ ≤ #(S1 ∪ S2 : Set (WithTop L.δ)) + #S3 := Cardinal.mk_union_le _ _
+    _ ≤ (#S1 + #S2) + #S3 := by gcongr; exact Cardinal.mk_union_le _ _
+    _ ≤ μ := Cardinal.add_le_of_le hμ0 (Cardinal.add_le_of_le hμ0 h1 h2) h3
 
 end Chain
 

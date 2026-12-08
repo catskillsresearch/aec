@@ -2834,7 +2834,6 @@
   ],
   "infra_713s_wu_nontriv_card": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6897,7 +6896,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:42:45Z",
+ "generated": "2026-12-08T21:43:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

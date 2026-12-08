@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:42:45Z\
-**`sorry` tokens in `AEC/`:** 59 · 46 open · 57 blocked · 0 idk · 1478 done + 134 provisional · 1715 nodes.
+**Updated:** 2026-12-08T21:43:35Z\
+**`sorry` tokens in `AEC/`:** 58 · 45 open · 57 blocked · 0 idk · 1479 done + 134 provisional · 1715 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_wu_nonsurj_card` | open | done |
-| `infra_713s_wu_nontriv_card` | blocked | open |
+| `infra_713s_wu_nontriv_card` | open | done |
 
 ## Open now
 
@@ -50,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_wu_base_R` | infra | Lemma 7.12(2) (scheme): the base state of the common-object recursion at the least stage | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_713s_wu_limit_finish` | infra | Lemma 7.12(2) (scheme): a limit state receiving both stages, from coherent arrows at earlier stages | `AEC/Section7/infra_713s_wu_packed.lean` |  |
-| `infra_713s_wu_nontriv_card` | infra | Lemma 7.12(2) (scheme): at most µ indices are nontrivial (nonempty entry or a non-onto step on either chain) | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_713s_wu_stable_side` | infra | Lemma 7.12(2) (scheme): one chain side of a limit where the common object is eventually constant | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_713s_wu_succ_R` | infra | Lemma 7.12(2) (scheme): the successor step of the packed common-object recursion | `AEC/Section7/infra_713s_wu_packed.lean` |  |
 | `infra_713s_wu_trivial_R` | infra | Lemma 7.12(2) (scheme): at a trivial successor (empty entry, onto steps) the common object is retained | `AEC/Section7/infra_713s_wu_packed.lean` |  |
@@ -547,19 +545,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -652,12 +637,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_713s_wu_base_R` | infra | Lemma 7.12(2) (scheme): the base state of the common-object recursion at the least stage |  |
 | blocked | `infra_713s_wu_cof_R` | infra | Lemma 7.12(2) (scheme): the limit step by a coherent union over a cofinal set of at most µ stages | `infra_713s_wu_limit_finish` |
 | blocked | `infra_713s_wu_common` | infra | Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark | `infra_713s_wu_long`, `infra_713s_wu_short` |
-| blocked | `infra_713s_wu_good` | infra | Lemma 7.12(2) (scheme): the common-object recursion is valid at every stage | `infra_713s_wu_base_R`, `infra_713s_wu_cof_R`, `infra_713s_wu_nontriv_card`, `infra_713s_wu_stable_R`, `infra_713s_wu_succ_R`, `infra_713s_wu_trivial_R` |
+| blocked | `infra_713s_wu_good` | infra | Lemma 7.12(2) (scheme): the common-object recursion is valid at every stage | `infra_713s_wu_base_R`, `infra_713s_wu_cof_R`, `infra_713s_wu_stable_R`, `infra_713s_wu_succ_R`, `infra_713s_wu_trivial_R` |
 | done | `infra_713s_wu_limit` | infra | Lemma 7.12(2) (scheme): limit step of the common objects (coherent unions) |  |
 | open | `infra_713s_wu_limit_finish` | infra | Lemma 7.12(2) (scheme): a limit state receiving both stages, from coherent arrows at earlier stages |  |
 | blocked | `infra_713s_wu_long` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object) | `infra_713s_wu_recursion` |
 | done | `infra_713s_wu_nonsurj_card` | infra | Lemma 7.12(2) (scheme): a chain of total size < µ has at most µ non-onto steps at a vertex |  |
-| open | `infra_713s_wu_nontriv_card` | infra | Lemma 7.12(2) (scheme): at most µ indices are nontrivial (nonempty entry or a non-onto step on either chain) |  |
+| done | `infra_713s_wu_nontriv_card` | infra | Lemma 7.12(2) (scheme): at most µ indices are nontrivial (nonempty entry or a non-onto step on either chain) |  |
 | blocked | `infra_713s_wu_recursion` | infra | Lemma 7.12(2) (scheme): the common object for chains of any length (the recursion at the last stage) | `infra_713s_wu_good` |
 | blocked | `infra_713s_wu_short` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps) | `infra_713s_wu_recursion` |
 | blocked | `infra_713s_wu_stable_R` | infra | Lemma 7.12(2) (scheme): the limit step where the common object is eventually constant (retained) | `infra_713s_wu_limit_finish`, `infra_713s_wu_stable_side` |
@@ -926,6 +911,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
