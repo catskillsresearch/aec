@@ -1318,7 +1318,6 @@
   ],
   "infra_11_4_piece_relbasis": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6409,7 +6408,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:27:13Z",
+ "generated": "2026-12-08T16:27:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
