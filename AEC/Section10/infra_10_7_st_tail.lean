@@ -1,0 +1,34 @@
+module
+
+public import AEC.Section10.infra_10_7_st_defs
+
+/-!
+- result: Proposition 10.7 (Change of base for the geometry), converse
+- source: aec.tex:4074
+- step: Let B be a pointed model at a sufficiently closed level much larger than λ₀.
+- excerpt: Let B be a pointed model at a sufficiently closed level much larger than $λ_{0}$. (Read as the closure tail of the single-model bounds inside the eligible subclass of Proposition 10.6, Convention 5.3.)
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- The sufficiently closed levels of Proposition 10.7: an unbounded class of eligible levels of
+the pointed scheme, each a closed single-model level above `λ₀`. -/
+theorem infra_10_7_st_tail (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K oneVertexShape.{u}) (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
+    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
+    ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
+      ∀ μ ∈ T, ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ ∧ D.lam0 < μ := by
+  sorry
+
+end
+end AEC

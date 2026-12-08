@@ -1,6 +1,13 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_7_st_tail
+public import AEC.Section10.infra_10_7_st_testing
+public import AEC.Section10.infra_10_7_st_copies
+public import AEC.Section10.infra_10_7_st_chain
+public import AEC.Section10.infra_10_7_st_local
+public import AEC.Section10.infra_10_7_st_known
+public import AEC.Section10.infra_10_7_st_uniq
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry)
@@ -58,7 +65,53 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
             K.Mem N' ∧ K.Strong h ∧ K.Strong h₀ ∧ (∀ x, h (g x) = h₀ (g₀ x)) ∧
             xs.map h = ys.map h₀ := by
-  sorry
+  obtain ⟨T, hT, hTc⟩ := infra_10_7_st_tail K D hD hD0 hls0 W hlev hT5
+  refine ⟨Order.succ D.lam0, Order.lt_succ D.lam0, T, hT, ?_⟩
+  intro B N g hBW hB hN hg xs hpts hindep N₀ g₀ ys hN₀ hg₀ hlen hreal hwit
+  obtain ⟨μ, hμW, hμT, -, hμ⟩ := hBW.card_eq
+  obtain ⟨hcl, hlt⟩ := hTc μ hμT
+  have hcardB : D.lam0 < Model.card B.M := hμ ▸ hlt
+  have hBc : ∀ ρ, aleph0 ≤ ρ → ρ < μ →
+      (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
+    fun ρ h0 hρ => hμ ▸ (hcl.t_lt h0 hρ).le
+  -- the uniform comparison size fits below λ₀ (aec.tex 4078)
+  have hls : aleph0 ≤ ls K := (isLSBound_ls K).1
+  have hsz : (singleModelData_of_categorical K).g aleph0 + ls K < D.lam0 :=
+    Cardinal.add_lt_of_lt (hD0.1.le) (hD0.closedLevel.g_lt le_rfl hD0.1) hD0.closedLevel.ls_lt
+  have hθl : Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) < D.lam0 := by
+    obtain ⟨ℓ, -, h1, h2⟩ := hD0.2.2.2 _ hsz
+    exact (Order.succ_le_of_lt h1).trans_lt h2
+  have hθreg : (Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K)).IsRegular :=
+    Cardinal.isRegular_succ (hls.trans le_add_self)
+  have htest : ∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K →
+      ∀ Z : β → B.M.carrier, JointAgree (singleModelData_of_categorical K).D μ xs.get
+        (ys.get ∘ Fin.cast hlen.symm) (g ∘ Z) (g₀ ∘ Z) := by
+    intro β hβ Z
+    have hβθ : #β < Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) :=
+      hβ.trans_lt (Order.lt_succ _)
+    obtain ⟨x, hx, hagree, hindx⟩ := infra_10_7_st_copies K D hD hD0 hls0 W hW C T
+      (Order.succ D.lam0) hTc B N g hBW hB hN hg xs hpts hindep β Z _ hθreg hβθ hθl
+    obtain ⟨Ns, s, fs, xN, A, a, fa, Aθ, aθ, hNs, hs, hfs, hNsc, hsc, hsZ, hxN, hA, hac, hbot,
+      hmono, hlim, hAθ, haθ, hAθr, hin, hfree⟩ :=
+      infra_10_7_st_chain K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x hindx
+    obtain ⟨j, hj⟩ := infra_10_7_st_local K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x
+      Ns s fs xN A a fa Aθ aθ hNs hs hfs hNsc hsc hsZ hxN hA hac hbot hmono hlim hAθ haθ hAθr
+      hin hfree
+    have hk := infra_10_7_st_known K D hD hD0 hls0 B hB N₀ g₀ ys hN₀ hg₀ hreal hwit β Z
+      (hβ.trans hsz.le)
+    have hu := infra_10_7_st_uniq K D hD hD0 hls0 μ hcl B hμ hB B.M N₀
+      (Language.Embedding.refl K.τ B.M.carrier) g₀ hB hN₀ (K.strong_refl _ hB) hg₀ (x j) ys
+      xs.length (hx j) hlen β Z hj hk
+    have hc := hagree j
+    rw [hμ] at hc
+    exact JointAgree.trans hB hBc hc.symm hu
+  obtain ⟨N', h, h₀, hN', hh, hh₀, hcomm, hmap⟩ :=
+    infra_10_7_st_testing K D hD hD0 hls0 μ hcl B hμ hB N N₀ g g₀ hN hN₀ hg hg₀ xs.length
+      xs.get (ys.get ∘ Fin.cast hlen.symm) htest
+  refine ⟨N', h, h₀, hN', hh, hh₀, hcomm, ?_⟩
+  apply List.ext_get (by simp [hlen])
+  intro i h1 h2
+  simpa using hmap ⟨i, by simpa using h1⟩
 
 end
 end AEC

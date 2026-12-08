@@ -2091,3 +2091,23 @@ may be chosen with a fixed bound below λ₀."
   `general_closedTail_under`); `infra_10_2_type` takes it; `proposition_10_2` now gives
   `∃ D, aleph0 ≤ D.lam0 ∧ D.LamClosed`.
 - `infra_10_6_pB`, the 10.6 chain and the whole 10.7 chain take `hD0 : D.LamClosed`.
+
+### `infra_10_7_same_type` pre-decomposed along aec.tex 4078–4090 (Dec 8)
+
+`same_type` is now assembled (no own sorry) from seven stubs, vocabulary in
+`infra_10_7_st_defs.lean` (`JointAgree`: D^K(u,Z) = D^K(v,Z) at every test size ρ < μ;
+`IsProductOverModel`: successive free realizations over a λ₀-model with λ₀-sized witnesses;
+`HasProductWithOverM0`: "x has product with Z over M₀" = in a strong extension, x is such a
+product over a λ₀-model containing M₀ and Z):
+- `st_tail` (4074): T = closure tail of the single-model data inside 10.6's eligible subclass;
+  each μ ∈ T a `ClosedLevel` above λ₀.
+- `st_testing` (4090 "Bounded testing makes their full types equal"): tests of size g(ℵ₀)+LS(K).
+  Caveat for whoever fills it: the extensions N, N₀ have arbitrary size, and the paper assumes
+  no amalgamation beyond closed levels (aec.tex 457); the fill must go through Cor 6.7 /
+  `infra_78_tuple_amalgam_large_categorical`-style arguments. If it turns out to need AP for
+  large models, the statement (and `IsProductOverBase`) must be cut to level-μ hulls.
+- `st_copies` (4080, saturation), `st_chain` (4082, Theorem 7.13 chain in a λ₀-section),
+  `st_local` (4084, local character + Prop 6.12 base change), `st_known` (4088, the known
+  product restricted to M₀ ∪ Z), `st_uniq` (4084 "D^K(x_j, Z) is determined by p₀ and tp(Z/M₀)").
+- Glue: θ = (g(ℵ₀)+LS(K))⁺ is regular, > |Z|, and < λ₀ because λ₀ is a limit closure point
+  (`MinimalData.LamClosed`; aec.tex 4078 "Choose a regular infinite θ < λ₀ with |Z| < θ").

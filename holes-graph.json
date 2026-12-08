@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T10:52:21Z",
+ "updated": "2026-12-08T11:03:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
+ "sorryCount": 59,
  "doneCount": 1251,
  "counts": {
-  "open": 52,
-  "blocked": 2,
+  "open": 58,
+  "blocked": 3,
   "provisional": 152,
   "done": 1251,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 52,
-  "blocked": 2,
+  "open": 58,
+  "blocked": 3,
   "provisional": 115,
   "done": 1099,
   "idk": 0
@@ -49,14 +49,14 @@
    "T2": 0,
    "T3": 8,
    "T4": 38,
-   "T5": 6
+   "T5": 5
   },
   "blocked": {
    "T1": 0,
    "T2": 0,
    "T3": 1,
    "T4": 1,
-   "T5": 0
+   "T5": 1
   },
   "idk": {
    "T1": 0,
@@ -7359,7 +7359,7 @@
    "label": "10.7 converse: same type as a known product",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_same_type.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "A list independent over P(B) has over B the type of a known product of p^B of the same length (test Z, copies in B, Theorem 7.13 chain, local character, Prop 6.12 base change, bounded testing).",
    "path": "main",
@@ -7379,8 +7379,24 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_10_7_st_chain",
+    "infra_10_7_st_copies",
+    "infra_10_7_st_known",
+    "infra_10_7_st_local",
+    "infra_10_7_st_tail",
+    "infra_10_7_st_testing",
+    "infra_10_7_st_uniq"
+   ],
+   "blockers": [
+    "infra_10_7_st_chain",
+    "infra_10_7_st_copies",
+    "infra_10_7_st_known",
+    "infra_10_7_st_local",
+    "infra_10_7_st_tail",
+    "infra_10_7_st_testing",
+    "infra_10_7_st_uniq"
+   ],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7427,6 +7443,202 @@
     "tierName": "medium"
    },
    "column": 36
+  },
+  {
+   "id": "infra_10_7_st_chain",
+   "label": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_chain.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4082: 'Take a strong section N ≤_K B of size λ₀ containing M₀, Z, and all the copies ... Theorem 7.13 give a continuous witness chain (A_i : i ≤ θ) inside N, starting at M₀, in which x_i is free over A_i from M₀ and is included in A_{i+1}.'",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_st_copies",
+   "label": "10.7 converse: θ copies of x inside B by saturation",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_copies.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4080: 'Inside B choose lists x_i, i < θ, so that every D^K(x_i, Z) equals D^K(x, Z) and all the x_i together are independent over M₀ ... Saturation realizes its joint diagram inside B.'",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: θ copies of x inside B by saturation",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_st_known",
+   "label": "10.7 converse: a known product has product with Z over M₀",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_known.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4088: 'A known product of the p^B has this same joint diagram with Z: products of free lifts are free lifts of products, and one may restrict the resulting type to M₀ together with Z.'",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: a known product has product with Z over M₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_st_local",
+   "label": "10.7 converse: local character + Prop 6.12 base change",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_local.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4084: 'local character applies to tp(Z/A_θ) ... The base-change identity in Proposition 6.12 therefore says that x_j has product with Z over M₀.'",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: local character + Prop 6.12 base change",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_st_tail",
+   "label": "10.7 converse: the sufficiently closed levels T",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_tail.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4074: 'a sufficiently closed level much larger than λ₀' — closure tail of the single-model bounds inside 10.6's eligible subclass; each level a closed level above λ₀.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: the sufficiently closed levels T",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_st_testing",
+   "label": "10.7 converse: bounded testing over B",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_testing.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4090: 'Bounded testing makes their full types equal.' Joint diagrams with every test Z ⊆ B of size g(ℵ₀)+LS(K) agree ⇒ amalgam over B sending one list to the other.",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: bounded testing over B",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
+  },
+  {
+   "id": "infra_10_7_st_uniq",
+   "label": "10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀)",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_7_st_uniq.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4084: 'In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).' (uniqueness of products, Prop 6.12)",
+   "path": "main",
+   "kind": "infra",
+   "sorryCount": 1,
+   "holes": [],
+   "declKind": "theorem",
+   "idk": false,
+   "column": 1,
+   "paperGoal": false,
+   "paper": "10.7 converse: D^K(x_j, Z) determined by p₀ and tp(Z/M₀)",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "deps": [],
+   "blockers": []
   },
   {
    "id": "infra_10_7_to_product",
@@ -55355,6 +55567,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_7_st_tail",
+   "to": "infra_10_7_same_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_testing",
+   "to": "infra_10_7_same_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_copies",
+   "to": "infra_10_7_same_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_chain",
+   "to": "infra_10_7_same_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_local",
+   "to": "infra_10_7_same_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_known",
+   "to": "infra_10_7_same_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_7_st_uniq",
+   "to": "infra_10_7_same_type",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -55496,6 +55743,13 @@
   "infra_10_5_omit_union",
   "infra_10_6_pB",
   "infra_10_6_scheme",
+  "infra_10_7_st_chain",
+  "infra_10_7_st_copies",
+  "infra_10_7_st_known",
+  "infra_10_7_st_local",
+  "infra_10_7_st_tail",
+  "infra_10_7_st_testing",
+  "infra_10_7_st_uniq",
   "infra_10_8_prescription",
   "infra_10_9_bad_pair",
   "infra_11_10_orbit_bound",

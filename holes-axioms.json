@@ -721,6 +721,48 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_7_st_chain": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_copies": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_known": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_local": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_tail": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_testing": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_uniq": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_7_to_product": [
    "propext",
    "sorryAx",
@@ -5562,7 +5604,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T10:52:21Z",
+ "generated": "2026-12-08T11:03:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -5700,6 +5742,13 @@
   "infra_10_7_outside": "theorem",
   "infra_10_7_remaining": "theorem",
   "infra_10_7_same_type": "theorem",
+  "infra_10_7_st_chain": "theorem",
+  "infra_10_7_st_copies": "theorem",
+  "infra_10_7_st_known": "theorem",
+  "infra_10_7_st_local": "theorem",
+  "infra_10_7_st_tail": "theorem",
+  "infra_10_7_st_testing": "theorem",
+  "infra_10_7_st_uniq": "theorem",
   "infra_10_7_to_product": "theorem",
   "infra_10_8_assemble": "theorem",
   "infra_10_8_bounds": "theorem",
