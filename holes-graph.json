@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:33:23Z",
+ "updated": "2026-12-08T16:33:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
- "doneCount": 1381,
+ "sorryCount": 74,
+ "doneCount": 1382,
  "counts": {
-  "open": 57,
+  "open": 56,
   "blocked": 57,
   "provisional": 125,
-  "done": 1381,
+  "done": 1382,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 56,
   "blocked": 49,
   "provisional": 92,
-  "done": 1224,
+  "done": 1225,
   "idk": 0
  },
  "legend": {
@@ -44,28 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_4_extend_of_preserves",
+   "id": "infra_11_12_ch_include",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_5_union_pieces",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_5_union_upper",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_11_6_arrows",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "lemma_11_4",
-   "from": "provisional",
    "to": "done"
   }
  ],
@@ -11368,7 +11348,7 @@
    "label": "Claim 11.12 chosen: include the requested coordinates",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_ch_include.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4540 'Request all the latter supporting coordinates in their own vertices, and include them in the next subextension using the bounded construction just proved. At every step at most κ coordinates are requested and the total new rank remains at most κ.'",
    "path": "main",
@@ -11376,7 +11356,7 @@
    "paperGoal": false,
    "paper": "Claim 11.12 chosen: include the requested coordinates",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -11385,7 +11365,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11469,7 +11448,6 @@
    "holes": [],
    "blockers": [
     "infra_11_12_bd_limit",
-    "infra_11_12_ch_include",
     "infra_11_12_ch_support",
     "infra_11_12_ch_union"
    ],
