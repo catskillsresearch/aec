@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:24:28Z",
+ "updated": "2026-12-08T14:26:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 75,
- "doneCount": 1326,
+ "sorryCount": 74,
+ "doneCount": 1327,
  "counts": {
-  "open": 64,
+  "open": 63,
   "blocked": 37,
   "provisional": 137,
-  "done": 1326,
+  "done": 1327,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
+  "open": 63,
   "blocked": 31,
   "provisional": 101,
-  "done": 1173,
+  "done": 1174,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_nonalg",
+   "id": "infra_10_2_count",
    "from": "open",
    "to": "done"
   }
@@ -5221,7 +5221,7 @@
    "label": "10.2 type bound contradiction",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_count.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "More than λ₀ singleton types over A_ϵ, contrary to the type bound (aec.tex 4004).",
    "path": "main",
@@ -5229,7 +5229,7 @@
    "paperGoal": false,
    "paper": "10.2 type bound contradiction",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -5237,7 +5237,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5431,7 +5430,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_2_count",
     "infra_10_2_level",
     "infra_10_2_union"
    ],

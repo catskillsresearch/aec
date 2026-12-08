@@ -532,7 +532,6 @@
   ],
   "infra_10_2_count": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6125,7 +6124,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:24:28Z",
+ "generated": "2026-12-08T14:26:13Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
