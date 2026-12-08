@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T12:52:49Z",
+  "updated": "2026-12-08T12:55:12Z",
   "note": "Node ids that were marked done on the AEC board at the time the Ananova–Cont holes-board scripts were ported. A node becomes done on the new board only if it is listed here and every hard predecessor is done. Add an id after the Lean work is in and the tip is reviewed.",
   "verified": [
     "AllDominated.append",
@@ -921,6 +921,26 @@
     "infra_11_11_fresh_pi",
     "infra_74_alldom_reindex",
     "infra_10_10_rank",
-    "infra_10_4_section"
+    "infra_10_4_section",
+    "infra_10_4_assemble",
+    "infra_10_4_indep_to_omit",
+    "infra_10_4_pair_product",
+    "infra_10_4_remaining",
+    "infra_10_5_assemble",
+    "infra_10_5_forced_retained",
+    "infra_10_5_forces",
+    "infra_10_5_maps",
+    "infra_10_5_maximal_extend",
+    "infra_10_5_omit_union",
+    "infra_10_5_pregeom",
+    "infra_10_5_pregeom_idem",
+    "infra_10_5_rel_closed",
+    "infra_10_5_remaining",
+    "infra_14_2_partitions",
+    "infra_14_2_plus",
+    "infra_pm_augment",
+    "infra_pm_closure",
+    "lemma_10_4",
+    "theorem_10_5"
   ]
 }

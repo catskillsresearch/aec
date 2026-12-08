@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:52:49Z\
-**`sorry` tokens in `AEC/`:** 64 · 63 open · 13 blocked · 0 idk · 1271 done + 155 provisional · 1502 nodes.
+**Updated:** 2026-12-08T12:55:12Z\
+**`sorry` tokens in `AEC/`:** 63 · 62 open · 12 blocked · 0 idk · 1281 done + 147 provisional · 1502 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_4_section` | open | done |
+| `infra_10_4_indep_to_omit` | provisional | done |
+| `infra_10_4_pair_product` | open | done |
+| `infra_10_4_remaining` | provisional | done |
+| `infra_10_5_forced_retained` | provisional | done |
+| `infra_10_5_forces` | provisional | done |
+| `infra_10_5_maps` | provisional | done |
+| `infra_10_5_maximal_extend` | provisional | done |
+| `infra_10_5_omit_union` | blocked | done |
+| `infra_10_5_pregeom_idem` | provisional | done |
+| `infra_10_5_rel_closed` | provisional | done |
 
 ## Open now
 
@@ -28,7 +37,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `general_proposition_7_8_scheme` | goal | Prop 7.8 (arbitrary working scheme) | `AEC/Section7/general_proposition_7_8_scheme.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
-| `infra_10_4_pair_product` | infra | 10.4 S, x is a product in a section holding them | `AEC/Section10/infra_10_4_pair_product.lean` |  |
 | `infra_10_6_pB_exist` | infra | 10.6: existence of p^B (mixed free extension + Lemma 10.1) | `AEC/Section10/infra_10_6_pB_exist.lean` |  |
 | `infra_10_6_pB_lift` | infra | 10.6: p^B lifts freely along pointed arrows | `AEC/Section10/infra_10_6_pB_lift.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
@@ -1575,15 +1583,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_2_remaining` | infra | infra_10_2_remaining: remaining hole upstream of infra_10_2_assemble | `infra_10_2_type` |
 | done | `infra_10_2_setup` | infra | proposition_10_2: setup / hypotheses / standing conventions |  |
 | open | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type |  |
-| provisional | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `infra_10_4_remaining`, `proposition_10_2` |
+| provisional | `infra_10_4_assemble` | infra | lemma_10_4 assemble | `proposition_10_2` |
 | done | `infra_10_4_closure` | infra | lemma_10_4: closure / packaging into the stated conclusion |  |
 | done | `infra_10_4_coherence` | infra | lemma_10_4: coherence / arrows / diagrams |  |
-| provisional | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling | `infra_10_5_omit_union` |
+| done | `infra_10_4_indep_to_omit` | infra | 10.4 independence yields an omitting coupling |  |
 | done | `infra_10_4_key_estimate` | infra | lemma_10_4: key estimate / bound / isolation step |  |
 | done | `infra_10_4_main_construction` | infra | lemma_10_4: main construction or reduction from English |  |
 | done | `infra_10_4_omit_to_indep` | infra | 10.4 omission yields independence |  |
-| open | `infra_10_4_pair_product` | infra | 10.4 S, x is a product in a section holding them |  |
-| provisional | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble | `infra_10_4_indep_to_omit` |
+| done | `infra_10_4_pair_product` | infra | 10.4 S, x is a product in a section holding them |  |
+| done | `infra_10_4_remaining` | infra | infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble |  |
 | done | `infra_10_4_section` | infra | 10.4 one section of size λ₀ holds M₀ and a finite configuration |  |
 | done | `infra_10_4_setup` | infra | lemma_10_4: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_5_assemble` | infra | theorem_10_5 assemble | `infra_10_5_remaining`, `lemma_10_4` |
@@ -1591,21 +1599,21 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_5_closure` | infra | theorem_10_5: closure / packaging into the stated conclusion |  |
 | done | `infra_10_5_coherence` | infra | theorem_10_5: coherence / arrows / diagrams |  |
 | provisional | `infra_10_5_exch_finite` | infra | 10.5 finite exchange |  |
-| provisional | `infra_10_5_forced_retained` | infra | 10.5 avoiding model retains the forced points | `infra_10_5_omit_union` |
-| provisional | `infra_10_5_forces` | infra | 10.5 closure equals forcing | `infra_10_5_maximal_extend` |
+| done | `infra_10_5_forced_retained` | infra | 10.5 avoiding model retains the forced points |  |
+| done | `infra_10_5_forces` | infra | 10.5 closure equals forcing |  |
 | done | `infra_10_5_indep_subset` | infra | 10.5 subsets of independent sets are independent |  |
 | done | `infra_10_5_key_estimate` | infra | theorem_10_5: key estimate / bound / isolation step |  |
 | done | `infra_10_5_main_construction` | infra | theorem_10_5: main construction or reduction from English |  |
-| provisional | `infra_10_5_maps` | infra | 10.5 preservation and relative closure | `infra_10_5_rel_closed` |
-| provisional | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced | `infra_10_5_forced_retained` |
-| blocked | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points | `infra_10_4_pair_product` |
-| provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch`, `infra_10_5_pregeom_idem` |
+| done | `infra_10_5_maps` | infra | 10.5 preservation and relative closure |  |
+| done | `infra_10_5_maximal_extend` | infra | 10.5 nonempty maximal extension is not forced |  |
+| done | `infra_10_5_omit_union` | infra | 10.5 avoiding model of the independent list and the forced points |  |
+| provisional | `infra_10_5_pregeom` | infra | 10.5 pregeometry axioms | `infra_10_5_pregeom_exch` |
 | provisional | `infra_10_5_pregeom_exch` | infra | 10.5 exchange | `infra_10_5_exch_finite` |
 | done | `infra_10_5_pregeom_ext` | infra | 10.5 extensivity |  |
-| provisional | `infra_10_5_pregeom_idem` | infra | 10.5 idempotence | `infra_10_5_omit_union` |
+| done | `infra_10_5_pregeom_idem` | infra | 10.5 idempotence |  |
 | done | `infra_10_5_pres` | infra | 10.5 strong maps preserve and reflect closure |  |
-| provisional | `infra_10_5_rel_closed` | infra | 10.5 relative closedness of the point set | `infra_10_5_forces` |
-| provisional | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `infra_10_5_forces`, `infra_10_5_maps`, `infra_10_5_pregeom` |
+| done | `infra_10_5_rel_closed` | infra | 10.5 relative closedness of the point set |  |
+| provisional | `infra_10_5_remaining` | infra | infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble | `infra_10_5_pregeom` |
 | done | `infra_10_5_setup` | infra | theorem_10_5: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_6_assemble` | infra | proposition_10_6 assemble | `infra_10_6_remaining`, `theorem_10_5` |
 | done | `infra_10_6_closure` | infra | proposition_10_6: closure / packaging into the stated conclusion |  |
@@ -1669,7 +1677,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_9_remaining` | infra | infra_10_9_remaining: remaining hole upstream of infra_10_9_assemble | `infra_10_9_bad_pair` |
 | done | `infra_10_9_setup` | infra | theorem_10_9: setup / hypotheses / standing conventions |  |
 | done | `infra_10_product_axioms` | infra | ProductCopies axioms |  |
-| provisional | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) | `infra_10_5_exch_finite`, `infra_10_5_pregeom_idem` |
+| provisional | `infra_pm_augment` | infra | Thm 10.5 augmentation (Steinitz) | `infra_10_5_exch_finite` |
 | provisional | `infra_pm_closure` | infra | Thm 10.5 matroid closure = point closure | `infra_pm_augment` |
 | done | `infra_pm_closure_map` | infra | Thm 10.5(2) closure along strong maps |  |
 | done | `infra_pm_cube_assemble` | infra | Lem 11.4 bases over relative spans assemble |  |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T12:52:49Z",
+ "updated": "2026-12-08T12:55:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 64,
- "doneCount": 1271,
+ "sorryCount": 63,
+ "doneCount": 1281,
  "counts": {
-  "open": 63,
-  "blocked": 13,
-  "provisional": 155,
-  "done": 1271,
+  "open": 62,
+  "blocked": 12,
+  "provisional": 147,
+  "done": 1281,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 61,
-  "blocked": 10,
-  "provisional": 118,
-  "done": 1119,
+  "open": 60,
+  "blocked": 9,
+  "provisional": 110,
+  "done": 1129,
   "idk": 0
  },
  "legend": {
@@ -44,15 +44,60 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_4_section",
+   "id": "infra_10_4_indep_to_omit",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_4_pair_product",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_4_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_forced_retained",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_forces",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_maps",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_maximal_extend",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_omit_union",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_pregeom_idem",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_rel_closed",
+   "from": "provisional",
    "to": "done"
   }
  ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
-   "T2": 1,
+   "T2": 0,
    "T3": 7,
    "T4": 44,
    "T5": 7
@@ -61,7 +106,7 @@
    "T1": 0,
    "T2": 5,
    "T3": 1,
-   "T4": 5,
+   "T4": 4,
    "T5": 2
   },
   "idk": {
@@ -5421,7 +5466,7 @@
    "paperGoal": false,
    "paper": "lemma_10_4 assemble",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -5435,12 +5480,10 @@
     "proposition_10_2"
    ],
    "blockers": [
-    "infra_10_4_remaining",
     "proposition_10_2"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5532,27 +5575,24 @@
    "label": "10.4 independence yields an omitting coupling",
    "section": 10,
    "file": "AEC/Section10/infra_10_4_indep_to_omit.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). An independent extension omits its own set: the avoiding model of the empty extra set.",
+   "detail": "An independent extension omits its own set: the avoiding model of the empty extra set.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.4 independence yields an omitting coupling",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_omit_union"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_omit_union"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5683,15 +5723,15 @@
    "label": "10.4 S, x is a product in a section holding them",
    "section": 10,
    "file": "AEC/Section10/infra_10_4_pair_product.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "Definition 10.3 (4008/4012): if S ∪ {x} is independent with x ∉ S, the list S, x is a product of copies of p₀ in any section containing M₀, S and x ('Products are permutation invariant, so independence is a property of the underlying finite set').",
+   "detail": "Definition 10.3 (4008/4012): if S ∪ {x} is independent with x ∉ S, the list S, x is a product of copies of p₀ in any section containing M₀, S and x ('Products are permutation invariant, so independence is a property of the underlying finite set'). DONE: pull the independent list S ∪ {x} back along the section map; it is a permutation of S, x (both duplicate-free, same members), and products are permutation invariant.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.4 S, x is a product in a section holding them",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -5699,7 +5739,6 @@
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5723,20 +5762,18 @@
    "label": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_4_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_10_4_remaining: remaining hole upstream of infra_10_4_assemble",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_4_indep_to_omit"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -5757,7 +5794,6 @@
    "column": 29,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5849,7 +5885,7 @@
    "paperGoal": false,
    "paper": "theorem_10_5 assemble",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -5869,7 +5905,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6042,27 +6077,24 @@
    "label": "10.5 avoiding model retains the forced points",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_forced_retained.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). G does not force x once an avoiding model of xs ∪ G omits x, by monotonicity of forcing.",
+   "detail": "G does not force x once an avoiding model of xs ∪ G omits x, by monotonicity of forcing.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 avoiding model retains the forced points",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_omit_union"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_omit_union"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6086,27 +6118,24 @@
    "label": "10.5 closure equals forcing",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_forces.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closure implies forcing by Lemma 10.4. Forcing implies closure except when x extends a nonempty maximal independent subset; that case is infra_10_5_maximal_extend.",
+   "detail": "Closure implies forcing by Lemma 10.4. Forcing implies closure except when x extends a nonempty maximal independent subset; that case is infra_10_5_maximal_extend.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 closure equals forcing",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_maximal_extend"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_maximal_extend"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6237,20 +6266,18 @@
    "label": "10.5 preservation and relative closure",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_maps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two λ₀-hulls.",
+   "detail": "Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two λ₀-hulls.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 preservation and relative closure",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_rel_closed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_pres",
@@ -6258,7 +6285,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6282,16 +6308,15 @@
    "label": "10.5 nonempty maximal extension is not forced",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_maximal_extend.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Every point of F is forced by S. The avoiding model of S that retains F is a separate tip.",
+   "detail": "Every point of F is forced by S. The avoiding model of S that retains F is a separate tip.",
    "path": "main",
    "sorryCount": 0,
    "holes": [],
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6300,13 +6325,11 @@
    "paperGoal": false,
    "paper": "10.5 nonempty maximal extension is not forced",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "deps": [
     "infra_10_5_forced_retained"
    ],
-   "blockers": [
-    "infra_10_5_forced_retained"
-   ],
+   "blockers": [],
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -6326,7 +6349,7 @@
    "label": "10.5 avoiding model of the independent list and the forced points",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_omit_union.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Proved from stubs infra_10_4_section and infra_10_4_pair_product and ProductAxioms.tower (Proposition 6.12's construction of tp(S/M₀) ⊗ p₀, aec.tex 2733): the coupling contains S, hence the points G forced by S, and omits x (aec.tex 4024, 4040). Needs LS(K) ≤ λ₀ (Prop 10.2 'sufficiently closed').",
    "path": "main",
@@ -6334,12 +6357,10 @@
    "paperGoal": false,
    "paper": "10.5 avoiding model of the independent list and the forced points",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_4_pair_product"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_4_pair_product",
@@ -6347,7 +6368,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6379,12 +6399,11 @@
    "paperGoal": false,
    "paper": "10.5 pregeometry axioms",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_5_pregeom_exch",
-    "infra_10_5_pregeom_idem"
+    "infra_10_5_pregeom_exch"
    ],
    "declKind": "theorem",
    "deps": [
@@ -6394,7 +6413,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6501,27 +6519,24 @@
    "label": "10.5 idempotence",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_pregeom_idem.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A finite piece of the closure is forced by a maximal independent subset, so the avoiding model puts the outer point back in the original closure.",
+   "detail": "A finite piece of the closure is forced by a maximal independent subset, so the avoiding model puts the outer point back in the original closure.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.5 idempotence",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_5_omit_union"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_5_omit_union"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -6586,9 +6601,9 @@
    "label": "10.5 relative closedness of the point set",
    "section": 10,
    "file": "AEC/Section10/infra_10_5_rel_closed.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A point in the closure of the image of P(A) already lies in that image, by forcing inside a λ₀-hull.",
+   "detail": "A point in the closure of the image of P(A) already lies in that image, by forcing inside a λ₀-hull.",
    "path": "main",
    "kind": "infra",
    "sorryCount": 0,
@@ -6599,19 +6614,16 @@
    "paperGoal": false,
    "paper": "10.5 relative closedness of the point set",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "deps": [
     "infra_10_5_forces"
    ],
-   "blockers": [
-    "infra_10_5_forces"
-   ]
+   "blockers": []
   },
   {
    "id": "infra_10_5_remaining",
@@ -6626,12 +6638,10 @@
    "paperGoal": false,
    "paper": "infra_10_5_remaining: remaining hole upstream of infra_10_5_assemble",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_5_forces",
-    "infra_10_5_maps",
     "infra_10_5_pregeom"
    ],
    "declKind": "theorem",
@@ -6656,7 +6666,6 @@
    "column": 31,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13524,7 +13533,7 @@
    "paperGoal": false,
    "paper": "Lem 14.2 matched basis partitions",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [
@@ -13538,7 +13547,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13569,7 +13577,7 @@
    "paperGoal": false,
    "paper": "Lem 14.2 assemble the plus side",
    "sectionTitle": "Section 14",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [
@@ -13588,7 +13596,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43680,12 +43687,11 @@
    "paperGoal": false,
    "paper": "Thm 10.5 augmentation (Steinitz)",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_10_5_exch_finite",
-    "infra_10_5_pregeom_idem"
+    "infra_10_5_exch_finite"
    ],
    "declKind": "theorem",
    "deps": [
@@ -43696,7 +43702,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43715,7 +43720,7 @@
    "paperGoal": false,
    "paper": "Thm 10.5 matroid closure = point closure",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "blockers": [
@@ -43729,7 +43734,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -44105,7 +44109,7 @@
    "paperGoal": true,
    "paper": "Lem 10.4",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -44116,7 +44120,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46546,7 +46549,7 @@
    "paperGoal": true,
    "paper": "Thm 10.5",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -46557,7 +46560,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -57456,7 +57458,6 @@
   "general_proposition_7_8_scheme",
   "infra_10_1_moved_realization",
   "infra_10_2_type",
-  "infra_10_4_pair_product",
   "infra_10_6_pB_exist",
   "infra_10_6_pB_lift",
   "infra_10_6_scheme",
