@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section14.ResultsSupport
+public import AEC.Section11.Repiece
 
 /-!
 - result: Lemma 14.2 (Choosing subcubes with prescribed supports)
@@ -56,8 +57,9 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hreqX : #(Σ t, {x // x ∈ reqX t}) ≤ χ)
     (hreqY : #(Σ t, {x // x ∈ reqY t}) ≤ χ) :
     ∃ (UX UY : GeometricSystem K n L) (PUX : UX.IsPointed D) (PUY : UY.IsPointed D)
-      (intoX : GeometricArrow K UX X) (intoY : GeometricArrow K UY Y),
-      intoX.IsPointed PUX PX ∧ intoY.IsPointed PUY PY ∧
+      (intoX : GeometricArrow K UX (X.repiece HX)) (intoY : GeometricArrow K UY (Y.repiece HY)),
+      (∀ t, (intoX.onVertex t).comp (PUX.copy t) = PX.copy t) ∧
+      (∀ t, (intoY.onVertex t).comp (PUY.copy t) = PY.copy t) ∧
       (∀ t, Function.Injective (intoX.onVertex t)) ∧
       (∀ t, Function.Injective (intoY.onVertex t)) ∧
       (∀ t x, x ∈ reqX t → ∃ y, intoX.onVertex t y = x) ∧
@@ -75,8 +77,9 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         (h.onFace s ht).toEmbedding '' Set.range (intoX.onVertex s) =
           Set.range (intoY.onVertex s)) ∧
       ∀ (OldX OldY : GeometricSystem K n L) (POX : OldX.IsPointed D) (POY : OldY.IsPointed D)
-        (oldX : GeometricArrow K OldX X) (oldY : GeometricArrow K OldY Y),
-        oldX.IsPointed POX PX → oldY.IsPointed POY PY →
+        (oldX : GeometricArrow K OldX (X.repiece HX)) (oldY : GeometricArrow K OldY (Y.repiece HY)),
+        (∀ t, (oldX.onVertex t).comp (POX.copy t) = PX.copy t) →
+        (∀ t, (oldY.onVertex t).comp (POY.copy t) = PY.copy t) →
         (∀ t, Model.card (OldX.vertex t) ≤ χ) →
         (∀ t, Model.card (OldY.vertex t) ≤ χ) →
         (∀ s (hs : s ∈ L), oldX.onVertex s '' OldX.piece s hs ⊆ HX s hs) →

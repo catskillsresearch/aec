@@ -2532,3 +2532,17 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   `infra_14_4_zero`, `infra_14_4_remaining`, `infra_14_4_assemble` and `corollary_14_4`. The open
   hole `infra_14_5_point` now also records `ls K ≤ D.lam0` for its minimal data, which comes from
   Proposition 10.2. `K.Mem M.M` follows from `M.copy_strong`, so no membership hypothesis is needed.
+
+### Lemma 14.2: subcube arrows land in the systems re-pieced by the fixed partitions (Dec 8) — interpretation, NOT a repair
+
+- `GeometricArrow` requires `onVertex s '' U.piece ⊆ X.piece` (`extends_piece`). The old statement
+  asked for `intoX : GeometricArrow UX X` with pieces landing in, and for nongrowing `s` equal to,
+  the chosen partition `HX`. That forces `HX s ⊆ X.piece s`, which fails whenever the chosen basis
+  partition is not `X`'s own named pieces. That is the usual case: the plus-side partition is
+  transported from the minus side. The paper never names `X`'s pieces. Def 14.1 says "The bases
+  are not named", and Lemma 14.2 says "Their witnessing pieces are subsets I_s± ⊆ H_s±", relative
+  to the fixed partitions.
+- Fix: in `lemma_14_2`, `infra_14_2_assemble`, `infra_14_2_remaining` and `infra_14_2_subcubes`,
+  the arrows `intoX`, `intoY`, `oldX`, `oldY` now land in `X.repiece HX` and `Y.repiece HY`, which
+  have the same vertices and inclusions as `X` and `Y` with the fixed partitions as pieces. Arrow
+  pointedness is stated vertexwise: `(intoX.onVertex t).comp (PUX.copy t) = PX.copy t`.
