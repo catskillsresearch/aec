@@ -595,7 +595,66 @@ theorem infra_713s_wu_stable_R (k : WithTop L.δ) (cf : Set.Iio k → infra_713s
     ∃ R, infra_713s_wuLimSpec C C' e ei k cf mf R ∧ R.1.1 = (cf b).1 ∧
       (∀ i, b ≤ i → ∀ w : infra_713s_wuU W μ hμ, w.1 = (cf i).1 → R.2 i w = w) ∧
       (∀ i, i ≤ b → ∀ w, R.2 i w = mf i b w) := by
-  sorry
+  classical
+  obtain ⟨hs, hne, hok, hn, hnid, hntr, hnG, hnG'⟩ := H
+  obtain ⟨hNb, hnb, hsb, hsb'⟩ := HS
+  let E := e.withTopCongr
+  have hs' : ∀ i, ¬ i ⋖ E k := fun i hi => by
+    have h1 : E (E.symm i) ⋖ E k := by rw [E.apply_symm_apply]; exact hi
+    exact hs _ ((apply_covBy_apply_iff E).1 h1)
+  have hsk := infra_713s_wu_surj_limit C k hs b.1 b.2 (fun i h hi v => hsb ⟨i, hi⟩ h v)
+  have hsk' := infra_713s_wu_surj_limit C' (E k) hs' (E b.1) (E.strictMono b.2)
+    (fun i' h hi' v => by
+      obtain ⟨i, rfl⟩ := E.surjective i'
+      exact hsb' ⟨i, E.lt_iff_lt.1 hi'⟩ (E.le_iff_le.1 h) v)
+  obtain ⟨Gk, HG, H1⟩ := infra_713s_wu_stable_side C k (fun i : Set.Iio k => i.1)
+    (fun _ _ h => h) (fun i => i.2) b (cf b).1 (fun i => (cf i).2.1) mf (hok b).1 hnb hsb hsk
+    hnG
+  obtain ⟨Gk', HG', H2⟩ := infra_713s_wu_stable_side C' (E k) (fun i : Set.Iio k => E i.1)
+    (fun _ _ h => E.monotone h) (fun i => E.strictMono i.2) b (cf b).1 (fun i => (cf i).2.2) mf
+    (hok b).2.1 hnb hsb' hsk' hnG'
+  have hnapp : ∀ i j (h : i ≤ j) o, mf i j ⟨(cf i).1, o⟩ = ⟨(cf j).1, (hn i j h).arr.mapOcc o⟩ :=
+    fun i j h o => (hn i j h).arr_apply o
+  -- transitions from `i ≥ b` are the identity on their source
+  have hid : ∀ i j, b ≤ i → i ≤ j → ∀ w : infra_713s_wuU W μ hμ, w.1 = (cf i).1 → mf i j w = w := by
+    intro i j hbi hij w hw
+    obtain ⟨X, o⟩ := w
+    dsimp only at hw
+    rw [hNb i hbi] at hw
+    subst hw
+    have h1 := hntr b i j hbi hij o
+    rw [hnb i hbi ⟨(cf b).1, o⟩ rfl, hnb j (hbi.trans hij) ⟨(cf b).1, o⟩ rfl] at h1
+    exact h1.symm
+  let Rl : Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ :=
+    fun i => if i ≤ b then mf i b else id
+  refine ⟨(((cf b).1, Gk, Gk'), Rl), ⟨infra_713s_wu_limit_finish C C' e ei k hs hne cf hok _ Rl
+    HG HG' H1 H2, fun i => ?_, fun i j hij o => ?_, H1, H2⟩, rfl, fun i hbi w hw => ?_,
+    fun i hib w => by simp only [Rl, ite_eq_left hib]⟩
+  · by_cases hib : i ≤ b
+    · simp only [Rl, ite_eq_left hib]
+      exact hn i b hib
+    · simp only [Rl, ite_eq_right hib]
+      rw [hNb i (le_of_lt (lt_of_not_ge hib))]
+      exact infra_713s_wuIsArr.id _
+  · by_cases hjb : j ≤ b
+    · simp only [Rl, ite_eq_left hjb, ite_eq_left (hij.trans hjb)]
+      exact (hntr i j b hij hjb o).symm
+    · simp only [Rl, ite_eq_right hjb]
+      by_cases hib : i ≤ b
+      · simp only [ite_eq_left hib, id]
+        have hbj : b ≤ j := le_of_lt (lt_of_not_ge hjb)
+        rw [hntr i b j hib hbj o, hnapp i b hib o]
+        exact hnb j hbj _ rfl
+      · simp only [ite_eq_right hib, id]
+        exact hid i j (le_of_lt (lt_of_not_ge hib)) hij _ rfl
+  · by_cases hib : i ≤ b
+    · obtain rfl := le_antisymm hib hbi
+      simp only [Rl, ite_eq_left hib]
+      obtain ⟨X, o⟩ := w
+      dsimp only at hw
+      subst hw
+      exact hnid i o
+    · simp only [Rl, ite_eq_right hib, id]
 
 /-- **Few nontrivial indices (any scheme).** -/
 theorem infra_713s_wu_nontriv_card (hsz : #(Σ i, L.indexAt i) < μ) :
