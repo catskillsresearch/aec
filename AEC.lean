@@ -315,6 +315,8 @@ public import AEC.Section13.Adequacy
 public import AEC.Section13.CommonMajorant
 public import AEC.Section13.Results
 public import AEC.Section14.CardinalAssignment
+public import AEC.Section14.BasisPartition
+public import AEC.Section10.PointMatroid
 public import AEC.Section14.Results
 public import AEC.Audit.TinyAEC
 public import AEC.Audit.Counterexamples

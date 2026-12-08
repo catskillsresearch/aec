@@ -154,111 +154,21 @@ theorem infra_14_2_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
     (hcardX : ∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s)
     (hspanX : ∀ t, X.inP t = PointClosureOf (X.indep t)
-      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}) :
+      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y})
+    (hbasX : PX.IsBasisPartition HX) :
     ∃ HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier,
       (∀ s (hs : s ∈ L), #(HY s hs) = A.kappa s) ∧
       (∀ t, Y.inP t = PointClosureOf (Y.indep t)
         {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y}) ∧
+      PY.IsBasisPartition HY ∧
       ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
         (h.onFace s ht).toEmbedding '' HX s hs = HY s hs := by
-  classical
-  -- spanning set of the top: every piece of `Y`, read in the vertex `s`
-  let Tset : ∀ s : Finset (Fin n), Set (Y.vertex s).carrier := fun s =>
-    {y | ∃ r, ∃ hr : r ∈ L, ∃ z, z ∈ Y.piece r hr ∧ ∃ hrs : r ⊆ s, Y.le hrs z = y}
-  let HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier := fun s hs =>
-    if hsu : s = Finset.univ then Tset s else (h.onFace s hsu).toEmbedding '' HX s hs
-  have hHYne : ∀ s (hs : s ∈ L) (hsu : s ≠ Finset.univ),
-      HY s hs = (h.onFace s hsu).toEmbedding '' HX s hs := fun s hs hsu => by
-    simp [HY, hsu]
-  have hHYtop : HY Finset.univ htop = Tset Finset.univ := by simp [HY]
-  have hκY : ∀ s (hs : s ∈ L), #(Y.piece s hs) = A.kappa s := fun s hs => by
-    rw [Y.piece_card]; exact (hassign s hs).2
-  refine ⟨HY, ?_, ?_, ?_⟩
-  · -- cardinalities
-    intro s hs
-    by_cases hsu : s = Finset.univ
-    · subst hsu
-      rw [hHYtop]
-      apply le_antisymm
-      · -- `Tset univ` is covered by the finitely many pieces, each of size at most `κ_univ`
-        let F : (Σ r : ↥L, ↥(Y.piece r.1 r.2)) → (Y.vertex Finset.univ).carrier :=
-          fun p => Y.le (Finset.subset_univ p.1.1) p.2.1
-        have hsub : Tset Finset.univ ⊆ Set.range F := by
-          rintro y ⟨r, hr, z, hz, hrs, rfl⟩
-          exact ⟨⟨⟨r, hr⟩, ⟨z, hz⟩⟩, rfl⟩
-        have hinf : aleph0 ≤ A.kappa Finset.univ := hγ.trans (A.lower _ htop)
-        calc #(Tset Finset.univ) ≤ #(Set.range F) := Cardinal.mk_le_mk_of_subset hsub
-          _ ≤ #(Σ r : ↥L, ↥(Y.piece r.1 r.2)) := Cardinal.mk_range_le
-          _ = Cardinal.sum (fun r : ↥L => #(Y.piece r.1 r.2)) := Cardinal.mk_sigma _
-          _ ≤ Cardinal.sum (fun _ : ↥L => A.kappa Finset.univ) := by
-              apply Cardinal.sum_le_sum
-              intro r
-              rw [hκY]
-              exact A.mono _ _ r.2 htop (Finset.subset_univ _)
-          _ = Cardinal.lift.{u} #↥L * A.kappa Finset.univ := by
-              rw [Cardinal.sum_const]; simp
-          _ ≤ max (max (Cardinal.lift.{u} #↥L) (A.kappa Finset.univ)) aleph0 :=
-              Cardinal.mul_le_max _ _
-          _ = A.kappa Finset.univ := by
-              have hL : Cardinal.lift.{u} #↥L ≤ A.kappa Finset.univ :=
-                ((Cardinal.lift_lt_aleph0.2 (Set.toFinite L).lt_aleph0).le).trans hinf
-              rw [max_eq_right hL, max_eq_left hinf]
-      · -- the top piece itself sits in `Tset univ`
-        have hsub : Y.le (Finset.subset_univ Finset.univ) '' Y.piece Finset.univ htop ⊆
-            Tset Finset.univ := by
-          rintro _ ⟨z, hz, rfl⟩
-          exact ⟨Finset.univ, htop, z, hz, Finset.subset_univ _, rfl⟩
-        calc A.kappa Finset.univ = #(Y.piece Finset.univ htop) := (hκY _ _).symm
-          _ = #(Y.le (Finset.subset_univ Finset.univ) '' Y.piece Finset.univ htop) :=
-              (Cardinal.mk_image_eq (Y.le _).injective).symm
-          _ ≤ #(Tset Finset.univ) := Cardinal.mk_le_mk_of_subset hsub
-    · rw [hHYne s hs hsu, Cardinal.mk_image_eq (h.onFace s hsu).toEmbedding.injective]
-      exact hcardX s hs
-  · -- span identities
-    intro t
-    apply le_antisymm _ (plus142_closure_sub_inP PY t _)
-    by_cases ht : t = Finset.univ
-    · subst ht
-      rw [Y.span Finset.univ]
-      apply plus142_pointClosure_mono
-      rintro _ ⟨s, hs, hst, z, hz, rfl⟩
-      refine ⟨Finset.univ, htop, Finset.Subset.refl _, Y.le hst z, ?_, ?_⟩
-      · rw [hHYtop]; exact ⟨s, hs, z, hz, hst, rfl⟩
-      · rw [Y.le_refl]; rfl
-    · -- transport the minus-side span identity by `h_t`
-      intro x hx
-      set e := h.onFace t ht with he
-      have hcomm : ∀ a, e (PX.copy t a) = PY.copy t a := fun a => hpt t ht a
-      have hcomm' : ∀ a, e.symm (PY.copy t a) = PX.copy t a := fun a => by
-        rw [← hcomm a]; exact e.symm_apply_apply _
-      have hx' : e.symm x ∈ X.inP t := by
-        rw [PX.inP_eq]
-        rw [PY.inP_eq] at hx
-        exact plus142_inPointSet_iso D e.symm hcomm' hx
-      rw [hspanX t] at hx'
-      have hind : ∀ S, X.indep t S ↔ Y.indep t (e.toEquiv '' S) := fun S => by
-        rw [PX.indep_eq, PY.indep_eq]
-        exact plus142_pointIndep_iso D e hcomm S
-      have h1 := plus142_pointClosure_image e.toEquiv hind _ ⟨_, hx', rfl⟩
-      have hex : e.toEquiv (e.symm x) = x := e.apply_symm_apply x
-      rw [hex] at h1
-      refine plus142_pointClosure_mono ?_ h1
-      rintro _ ⟨_, ⟨s, hs, hst, z, hz, rfl⟩, rfl⟩
-      have hsu : s ≠ Finset.univ := by
-        rintro rfl; exact ht (Finset.univ_subset_iff.1 hst)
-      refine ⟨s, hs, hst, h.onFace s hsu z, ?_, ?_⟩
-      · rw [hHYne s hs hsu]; exact ⟨z, hz, rfl⟩
-      · have := congrArg (fun F => F z) (h.comm s t hsu ht hst)
-        simp only [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding] at this
-        rw [he]
-        exact this.symm
-  · intro s hs ht
-    rw [hHYne s hs ht]
+  sorry
 
 end
 end AEC

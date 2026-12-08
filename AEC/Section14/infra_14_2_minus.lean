@@ -29,9 +29,10 @@ theorem infra_14_2_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ) :
     ∃ HX : ∀ s, s ∈ L → Set (X.vertex s).carrier,
       (∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s) ∧
-      ∀ t, X.inP t = PointClosureOf (X.indep t)
-        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y} := by
-  refine ⟨X.piece, ?_, ?_⟩
+      (∀ t, X.inP t = PointClosureOf (X.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}) ∧
+      PX.IsBasisPartition HX := by
+  refine ⟨X.piece, ?_, ?_, PX.piece_disjoint, PX.piece_indep⟩
   · intro s hs
     rw [X.piece_card]
     exact (hassign s hs).1

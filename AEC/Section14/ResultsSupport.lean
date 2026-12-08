@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section14.CardinalAssignment
+public import AEC.Section14.BasisPartition
 public import AEC.Section12.PrescribedBoundaryIso
 public import AEC.Section10.PointedModel
 public import AEC.Section1.UnboundedCategoricity
