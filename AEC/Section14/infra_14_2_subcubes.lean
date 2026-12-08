@@ -157,23 +157,23 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have hFX : ∀ t (h : t ∈ L ∧ A.kappa t = κ),
       FX t ⊆ HX t h.1 ∧ #(FX t) = χ ∧ Disjoint (FX t) (reqX t) := by
     intro t h
-    simp only [FX, dif_pos h]
+    simp only [FX, dite_eq_left h]
     exact Classical.choose_spec (hfresh (HX t h.1) (reqX t) ((hcard t h.1).1.trans h.2) (hreqXt t))
   have hFY : ∀ t (h : t ∈ L ∧ A.kappa t = κ),
       FY t ⊆ HY t h.1 ∧ #(FY t) = χ ∧ Disjoint (FY t) (reqY t) := by
     intro t h
-    simp only [FY, dif_pos h]
+    simp only [FY, dite_eq_left h]
     exact Classical.choose_spec (hfresh (HY t h.1) (reqY t) ((hcard t h.1).2.trans h.2) (hreqYt t))
   have hFXc : ∀ t, #(FX t) ≤ χ := by
     intro t
     by_cases h : t ∈ L ∧ A.kappa t = κ
     · exact (hFX t h).2.1.le
-    · simp only [FX, dif_neg h]; simp
+    · simp only [FX, dite_eq_right h]; simp
   have hFYc : ∀ t, #(FY t) ≤ χ := by
     intro t
     by_cases h : t ∈ L ∧ A.kappa t = κ
     · exact (hFY t h).2.1.le
-    · simp only [FY, dif_neg h]; simp
+    · simp only [FY, dite_eq_right h]; simp
   -- the seed: requests, the point, retained smaller vertices, nongrowing pieces, fresh coordinates
   let seedX : ∀ t, Set (X.vertex t).carrier := fun t =>
     reqX t ∪ Set.range (PX.copy t) ∪ {_a | Model.card (X.vertex t) < κ} ∪ FX t ∪
@@ -251,13 +251,13 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have hSXfin : ∀ t a, (SX t a).Finite := by
     intro t a
     by_cases ha : a ∈ X.inP t
-    · simp only [SX, dif_pos ha]; exact (Classical.choose_spec (hsuppX t a ha)).2.1
-    · simp only [SX, dif_neg ha]; exact Set.finite_empty
+    · simp only [SX, dite_eq_left ha]; exact (Classical.choose_spec (hsuppX t a ha)).2.1
+    · simp only [SX, dite_eq_right ha]; exact Set.finite_empty
   have hSYfin : ∀ t b, (SY t b).Finite := by
     intro t b
     by_cases hb : b ∈ Y.inP t
-    · simp only [SY, dif_pos hb]; exact (Classical.choose_spec (hsuppY t b hb)).2.1
-    · simp only [SY, dif_neg hb]; exact Set.finite_empty
+    · simp only [SY, dite_eq_left hb]; exact (Classical.choose_spec (hsuppY t b hb)).2.1
+    · simp only [SY, dite_eq_right hb]; exact Set.finite_empty
   -- the request rule: inclusions, `h_t` and its inverse, supports
   let RX : ∀ t, (X.vertex t).carrier → Set E := fun t a =>
     Set.range (fun p : {t' : Finset (Fin n) // t ⊆ t'} => inX p.1 (X.le p.2 a)) ∪
@@ -321,7 +321,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     intro t y hy
     have hspec := Classical.choose_spec (hsuppX t (iX t y) hy)
     have hSX : SX t (iX t y) = Classical.choose (hsuppX t (iX t y) hy) := by
-      simp only [SX, dif_pos hy]
+      simp only [SX, dite_eq_left hy]
     refine ⟨SX t (iX t y), ?_, hSXfin t _, hSX ▸ hspec.2.2⟩
     intro w hw
     obtain ⟨s, hs, hst, z, hz, rfl⟩ := hspec.1 (hSX ▸ hw)
@@ -335,7 +335,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     intro t y hy
     have hspec := Classical.choose_spec (hsuppY t (iY t y) hy)
     have hSY : SY t (iY t y) = Classical.choose (hsuppY t (iY t y) hy) := by
-      simp only [SY, dif_pos hy]
+      simp only [SY, dite_eq_left hy]
     refine ⟨SY t (iY t y), ?_, hSYfin t _, hSY ▸ hspec.2.2⟩
     intro w hw
     obtain ⟨s, hs, hst, z, hz, rfl⟩ := hspec.1 (hSY ▸ hw)
