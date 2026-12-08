@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:44:48Z",
+ "updated": "2026-12-08T16:45:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 65,
- "doneCount": 1393,
+ "sorryCount": 64,
+ "doneCount": 1395,
  "counts": {
   "open": 48,
-  "blocked": 57,
+  "blocked": 55,
   "provisional": 125,
-  "done": 1393,
+  "done": 1395,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 48,
-  "blocked": 49,
+  "blocked": 47,
   "provisional": 92,
-  "done": 1236,
+  "done": 1238,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_610s_tied_at",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_610s_unique",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_5_coherence",
+   "id": "infra_11_12_bd_limit",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_11_12_bounded",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_ch_union",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -71,7 +71,7 @@
    "T1": 0,
    "T2": 5,
    "T3": 6,
-   "T4": 18,
+   "T4": 17,
    "T5": 3
   },
   "idk": {
@@ -11282,7 +11282,7 @@
    "label": "Claim 11.12 bounded: limit step (unions of stages)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_bd_limit.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4536 'and take unions at limit stages'; Lemma 11.5, 4362 'Same-level chains of total size the level have unions in G_L, with the common-upperbound clause'; 4368 'extend witnessing pieces successively using Lemma 11.4, and take their unions at limit stages'",
    "path": "main",
@@ -11290,18 +11290,18 @@
    "paperGoal": false,
    "paper": "Claim 11.12 bounded: limit step (unions of stages)",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
-    "infra_11_5_union"
+    "infra_11_5_union_system",
+    "infra_11_5_union_upper"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11366,7 +11366,7 @@
    "label": "Claim 11.12 bounded cost",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_bounded.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "A bounded tuple sits in a subextension whose complementary pieces have size at most max(|d|, aleph0).",
    "path": "main",
@@ -11377,9 +11377,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_12_bd_limit"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_bd_limit",
@@ -11389,7 +11387,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11466,7 +11463,7 @@
    "label": "Claim 11.12 chosen: the union and its pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_ch_union.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
    "path": "main",
@@ -11477,9 +11474,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_12_bd_limit"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_bd_limit"
@@ -11510,7 +11505,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_12_bd_limit",
     "infra_11_12_ch_union"
    ],
    "declKind": "theorem",
@@ -12026,7 +12020,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_12_bounded",
     "infra_11_12_chosen",
     "infra_11_12_finite"
    ],
@@ -61740,11 +61733,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_5_union",
-   "to": "infra_11_12_bd_limit",
-   "kind": "hard"
-  },
-  {
    "from": "infra_79s_id_testing",
    "to": "infra_79s_lift_free",
    "kind": "hard"
@@ -61922,6 +61910,16 @@
   {
    "from": "general_theorem_6_6",
    "to": "infra_610s_unique",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_union_system",
+   "to": "infra_11_12_bd_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_union_upper",
+   "to": "infra_11_12_bd_limit",
    "kind": "hard"
   },
   {

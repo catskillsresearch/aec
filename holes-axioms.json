@@ -1168,7 +1168,6 @@
   ],
   "infra_11_12_bd_limit": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1184,7 +1183,6 @@
   ],
   "infra_11_12_bounded": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6441,7 +6439,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:44:48Z",
+ "generated": "2026-12-08T16:45:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

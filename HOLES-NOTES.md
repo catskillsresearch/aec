@@ -3274,3 +3274,10 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   `infra_11_10_tree`.
 - New stub `infra_69s_exists_seq` (Lemma 6.9 for a working scheme, aec.tex 2701 "At sufficiently closed levels there are approximation sequences for p = tp(v/A) at size τ, of every prescribed bounded infinite length κ"): long sequences at any bounded size, type hosted at A's level (2802). Feeds `infra_610s_unique` and `infra_610s_tied_at`. Interpretation, not a repair.
 - `infra_610s_unique` DONE modulo `infra_69s_exists_seq` (aec.tex 2710 "There is a specified actual type p_B over B"): if two tied free lifts differed, Theorem 6.6's differing test at the level of B (2643, `infra_72_differing_test`) gives a separating query of size at most g(|v| + ℵ₀), bounded at ν; both lifts answer it as p on one move into A (`infra_610s_move_mixed`) of a long approximation sequence (Lemma 6.9, `infra_69s_exists_seq`). No repair.
+- `infra_11_12_bd_limit` proved from Lemma 11.5's union clause as decomposed by its owner
+  (`infra_11_5_union_system`, the componentwise union with the union of the given pieces, 4376;
+  `infra_11_5_union_upper`, the common upper bound, 4378). Edge from the composite `infra_11_5_union`
+  replaced by edges from these two nodes. Levels refined to µ ≥ λ₀ (4316 "All model sizes exceed
+  the threshold", required by both). The union is an object of `G_L` (4332), its arrows scheme
+  arrows (4338); the stage maps preserve independence (Theorem 10.5, point independence along strong
+  pointed maps). Not an interpretation, not a repair.

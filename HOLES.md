@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:44:48Z\
-**`sorry` tokens in `AEC/`:** 65 · 48 open · 57 blocked · 0 idk · 1393 done + 125 provisional · 1623 nodes.
+**Updated:** 2026-12-08T16:45:25Z\
+**`sorry` tokens in `AEC/`:** 64 · 48 open · 55 blocked · 0 idk · 1395 done + 125 provisional · 1623 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_12_bd_limit` | open | done |
+| `infra_11_12_bounded` | blocked | done |
+| `infra_11_12_ch_union` | blocked | open |
 
 ## Open now
 
@@ -29,7 +33,7 @@ _None._
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
-| `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) | `AEC/Section11/infra_11_12_bd_limit.lean` |  |
+| `infra_11_12_ch_union` | infra | Claim 11.12 chosen: the union and its pieces | `AEC/Section11/infra_11_12_ch_union.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
@@ -1791,14 +1795,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
 | done | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
-| open | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) |  |
+| done | `infra_11_12_bd_limit` | infra | Claim 11.12 bounded: limit step (unions of stages) |  |
 | done | `infra_11_12_bd_recursion` | infra | Claim 11.12 bounded: transfinite recursion and counting |  |
 | done | `infra_11_12_bd_succ` | infra | Claim 11.12 bounded: successor step |  |
-| blocked | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `infra_11_12_bd_limit` |
+| done | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost |  |
 | done | `infra_11_12_ch_include` | infra | Claim 11.12 chosen: include the requested coordinates |  |
 | done | `infra_11_12_ch_support` | infra | Claim 11.12 chosen: finite target supports of one round |  |
-| blocked | `infra_11_12_ch_union` | infra | Claim 11.12 chosen: the union and its pieces | `infra_11_12_bd_limit` |
-| blocked | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `infra_11_12_bd_limit`, `infra_11_12_ch_union` |
+| open | `infra_11_12_ch_union` | infra | Claim 11.12 chosen: the union and its pieces |  |
+| blocked | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `infra_11_12_ch_union` |
 | done | `infra_11_12_closure` | infra | claim_11_12: closure / packaging into the stated conclusion |  |
 | done | `infra_11_12_coherence` | infra | claim_11_12: coherence / arrows / diagrams |  |
 | done | `infra_11_12_fb_contra` | infra | 11.12 Claim 11.11 forbids tp(a_n/U) free from X (G_L) |  |
@@ -1812,7 +1816,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `infra_11_12_fh_image`, `infra_11_12_fh_scheme` |
 | done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
 | done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
-| provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_bounded`, `infra_11_12_chosen`, `infra_11_12_finite` |
+| provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_chosen`, `infra_11_12_finite` |
 | done | `infra_11_12_setup` | infra | claim_11_12: setup / hypotheses / standing conventions |  |
 | provisional | `infra_11_13_assemble` | infra | claim_11_13 assemble | `claim_11_12`, `infra_11_13_remaining` |
 | done | `infra_11_13_closure` | infra | claim_11_13: closure / packaging into the stated conclusion |  |
