@@ -26,7 +26,8 @@ theorem infra_11_13_enum_fresh {K : AbstractElementaryClass.{u}} {n : ℕ}
     (val : ∀ i, (Y.vertex (label i)).carrier)
     (h : EnumeratesComplements f label active val) :
     JointlyFreshIndexed f label active val := by
-  sorry
+  obtain ⟨⟨extra, h1, h2, h3, -⟩, hinj⟩ := h
+  exact ⟨⟨extra, h1, h2, h3⟩, hinj⟩
 
 end
 end AEC

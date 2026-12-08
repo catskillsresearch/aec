@@ -1183,7 +1183,6 @@
   ],
   "infra_11_13_enum_fresh": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6142,7 +6141,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:27:50Z",
+ "generated": "2026-12-08T14:29:03Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
