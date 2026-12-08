@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:03:37Z\
-**`sorry` tokens in `AEC/`:** 77 · 66 open · 36 blocked · 0 idk · 1314 done + 136 provisional · 1552 nodes.
+**Updated:** 2026-12-08T14:04:44Z\
+**`sorry` tokens in `AEC/`:** 77 · 65 open · 37 blocked · 0 idk · 1314 done + 136 provisional · 1552 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_10_zk_root_card` | open | blocked |
 
 ## Open now
 
@@ -35,7 +37,6 @@ _None._
 | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
 | `infra_11_10_zero_card` | infra | Claim 11.10 zero axes: vertex size is the level | `AEC/Section11/infra_11_10_zero_card.lean` |  |
 | `infra_11_10_zk_fresh_indep` | infra | 11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅ | `AEC/Section11/infra_11_10_zk_fresh_indep.lean` |  |
-| `infra_11_10_zk_root_card` | infra | 11.10 (zero axes): a pointed uniform root has size μ | `AEC/Section11/infra_11_10_zk_root_card.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types | `AEC/Section11/infra_11_11_type_bridge.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
@@ -1750,7 +1751,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_zero_shrink` | infra | Claim 11.10 zero axes: K-amalgam cut down to the level |  |
 | open | `infra_11_10_zk_fresh_indep` | infra | 11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅ |  |
 | done | `infra_11_10_zk_glue` | infra | 11.10 (zero axes): glue the two amalgams over the known product at the closed level |  |
-| open | `infra_11_10_zk_root_card` | infra | 11.10 (zero axes): a pointed uniform root has size μ |  |
+| blocked | `infra_11_10_zk_root_card` | infra | 11.10 (zero axes): a pointed uniform root has size μ | `corollary_10_10` |
 | done | `infra_11_10_zk_transport` | infra | 11.10 (zero axes): finite independence transports along a copy-preserving isomorphism |  |
 | provisional | `infra_11_11_assemble` | infra | claim_11_11 assemble | `claim_11_10`, `infra_11_11_remaining` |
 | done | `infra_11_11_closure` | infra | claim_11_11: closure / packaging into the stated conclusion |  |
