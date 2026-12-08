@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:56:52Z\
-**`sorry` tokens in `AEC/`:** 76 · 58 open · 52 blocked · 0 idk · 1371 done + 127 provisional · 1608 nodes.
+**Updated:** 2026-12-08T15:57:33Z\
+**`sorry` tokens in `AEC/`:** 77 · 58 open · 53 blocked · 0 idk · 1371 done + 127 provisional · 1609 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,16 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_4_criterion_fwd` | blocked | open |
-| `infra_11_4_lower_span` | open | done |
-| `infra_11_4_piece_relbasis` | blocked | open |
-| `infra_11_4_replace_one` | blocked | open |
-| `infra_75s_pf_tests` | open | blocked |
-| `infra_79s_lift_continuity` | open | blocked |
-| `infra_79s_lift_free` | open | blocked |
-| `infra_79s_m76_approx` | open | blocked |
-| `infra_79s_m76_marginal` | open | blocked |
-| `general_theorem_6_10_scheme` | open | blocked |
+| `infra_11_10_tbc_rich` | open | blocked |
 
 ## Open now
 
@@ -1772,7 +1763,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_key_estimate` | infra | claim_11_10: key estimate / bound / isolation step |  |
 | done | `infra_11_10_main_construction` | infra | claim_11_10: main construction or reduction from English |  |
 | done | `infra_11_10_orbit_bound` | infra | Claim 11.10 orbit bound |  |
-| provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_tree`, `infra_11_10_zero` |
+| provisional | `infra_11_10_remaining` | infra | infra_11_10_remaining: remaining hole upstream of infra_11_10_assemble | `infra_11_10_tbc_rich`, `infra_11_10_tree`, `infra_11_10_zero` |
 | done | `infra_11_10_sep_bridge` | infra | Claim 11.10: a level-μ amalgam is a G_L type |  |
 | done | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
@@ -1780,6 +1771,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves |  |
 | open | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
 | open | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U |  |
+| blocked | `infra_11_10_tbc_rich` | infra | Claim 11.10: rich extensions at categorical levels | `proposition_11_6` |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |
 | blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build`, `infra_11_10_tb_common`, `infra_11_10_tb_leaf_iso` |
 | blocked | `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `infra_11_10_zero_card`, `infra_11_10_zero_ktype` |

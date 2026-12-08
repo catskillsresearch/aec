@@ -3149,3 +3149,16 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
 - Stubs `infra_610s_exist` (existence) and `infra_610s_unique` ("a specified actual type": two tied free lifts have one type over B); the assembly is filled. Transitivity is not part of 2710's statement and is not added.
 - Board: general_theorem_6_10_scheme → infra_79s_lift_free, infra_79s_lift_continuity (2928 "to which p is freely lifted"), infra_79s_m76_marginal / infra_79s_m76_approx (2920 "Lift q_{A'} freely to B"), infra_75s_pf_tests (2904 "the free lift of tp(x/X)").
 - Fidelity finding (not yet changed): `infra_79s_lift_free` asks `SameGaloisType qA (lift ↾ A)` for `qA` hosted at an arbitrary level; with `qA.ν = ν` it follows from `infra_610s_exist` and the restated `infra_79s_id_testing` (Corollary 6.7), but an arbitrary-level host needs Corollary 6.7 at a level that need not be sufficiently closed. Its source is `general_theorem_7_9_scheme`, whose `p` may be hosted at any level; aec.tex 3008 "every finite-tuple type p = tp(b/X) has an all-dominated realization: there is Y ≥ X ... realizing p" with 2802 puts p at the level of X. The faithful fix is `p.ν = μ` in Theorem 7.9's existence clauses and in `infra_79s_lift`/`lift_isolate`/`identify`/`galois_trans` callers, with `infra_82_finite_realization` and its users following.
+
+### Claim 11.10 positive axes: G_L categoricity hypothesis; rich extensions threaded (Dec 8, interpretation, not a repair)
+- Positive part now assumes `GLCategoricalAt D n L μ`, the same form as its zero-axis part and Proposition 11.7's
+  `hcat`. Ambient assumption of Section 11: aec.tex 4318 "We first prove structural and presentation assertions
+  without assuming categoricity of systems. The classification argument then proceeds by the number of axes. Its
+  first assertion extends a root isomorphism and prescribed bijections of the other basis pieces; this gives
+  categoricity for the current shape. That categoricity supplies the working package used to prove the second
+  assertion"; 4471 "In particular G_L is categorical at these levels"; Claim 11.10's own use, 4498 "present any
+  system and make a rich extension, transporting it over X using categoricity".
+- New def `RichExtensionsAt D n L μ` (GLRichExtension.lean): every pointed system uniform at µ has a rich extension
+  at µ. New stub `infra_11_10_tbc_rich` (∃ µ0, at µ ≥ µ0 with G_L categorical, `RichExtensionsAt`), citing
+  Proposition 11.6(3) (4399) and the transport of 4498; `infra_11_10_remaining` tails its levels above that µ0
+  and passes `hrich` to the tree, the leaves, `tb_build` and `tb_common`.

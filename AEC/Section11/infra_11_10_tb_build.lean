@@ -3,6 +3,7 @@ module
 public import AEC.Section11.Claim1110Pos
 public import AEC.Section11.Theorem119
 public import AEC.Section11.GLComplementaryRank
+public import AEC.Section11.GLRichExtension
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
@@ -30,6 +31,7 @@ theorem infra_11_10_tb_build (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
     (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
+    (hrich : RichExtensionsAt D n L μ)
     (X Y0 Y1 : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y0))
     (hf0 : W.permitted (X := X) (Y := Y0) sf0)

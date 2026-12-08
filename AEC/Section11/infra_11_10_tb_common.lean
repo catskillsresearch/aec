@@ -32,6 +32,7 @@ theorem infra_11_10_tb_common (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
     (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
+    (hrich : RichExtensionsAt D n L μ)
     (X : W.Object μ hμ) {ι : Type u} (hι : #ι < μ) (lab : ι → Finset (Fin n))
     (hlab : ∀ i, lab i ∈ L) :
     ∃ (U : W.Object μ hμ) (gU : GeometricArrow K (Gb.G X) (Gb.G U)),

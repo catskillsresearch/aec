@@ -32,6 +32,7 @@ theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalUn
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
     (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
+    (hrich : RichExtensionsAt D n L μ)
     (X Y0 Y1 : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y0))
     (hf0 : W.permitted (X := X) (Y := Y0) sf0)
@@ -68,9 +69,11 @@ theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalUn
     exact add_lt_of_lt hμinf ((hk.trans sc.chi_inf).trans_lt sc.chi_lt)
       ((hβ.trans hσχ).trans_lt sc.chi_lt)
   obtain ⟨V, sfV, gV, mV, hV⟩ := infra_11_10_tb_build K W hpack D hD hL hn Gb hμ hSL hext hamal0
+    hrich
     X Y0 Y1 sf0 hf0 sf1 hf1 g0 g1 hp0 hp1 hface0 hface1 labs hlabs b0 b1 hfr0 hfr1 f sc hβ
   obtain ⟨U, gU, hpU, hrU, mU, hfU⟩ := infra_11_10_tb_common K W hpack D hD hL hn Gb hμ hSL hext
-    hamal0 X hι (fun p : treeLevels sc × ULift.{u} (Fin k) => labs p.2.down) (fun p => hlabs p.2.down)
+    hamal0 hrich X hι (fun p : treeLevels sc × ULift.{u} (Fin k) => labs p.2.down)
+    (fun p => hlabs p.2.down)
   have hφ := fun b => infra_11_10_tb_leaf_iso K W hpack D hD hL hn Gb hμ hSL hext hamal0 X (V b) U
     (gV b) gU (hV b).2.1 hpU (hV b).2.2.1 hrU hι (fun p : treeLevels sc × ULift.{u} (Fin k) => labs p.2.down) (fun p => hlabs p.2.down)
     (mV b) mU (hV b).2.2.2.1 hfU
