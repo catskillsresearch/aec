@@ -3587,7 +3587,6 @@
   ],
   "infra_78s_st_union": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6753,7 +6752,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:50:59Z",
+ "generated": "2026-12-08T20:53:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
