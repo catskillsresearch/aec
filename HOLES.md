@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:43:29Z\
-**`sorry` tokens in `AEC/`:** 72 · 71 open · 25 blocked · 0 idk · 1306 done + 136 provisional · 1538 nodes.
+**Updated:** 2026-12-08T13:44:13Z\
+**`sorry` tokens in `AEC/`:** 71 · 70 open · 22 blocked · 0 idk · 1310 done + 136 provisional · 1538 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_10_6_pB` | blocked | done |
+| `infra_10_6_pB_lift` | blocked | done |
+| `infra_10_6_pB_lift_tied` | open | done |
+| `infra_10_7_known_product` | blocked | done |
 
 ## Open now
 
@@ -25,7 +30,6 @@ _None._
 | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding | `AEC/Section7/general_proposition_7_5_scheme_embed.lean` |  |
 | `infra_10_1_moved_realization` | infra | 10.1 move a realization of the free lift into A | `AEC/Section10/infra_10_1_moved_realization.lean` |  |
 | `infra_10_2_type` | infra | 10.2 minimal nonalgebraic type | `AEC/Section10/infra_10_2_type.lean` |  |
-| `infra_10_6_pB_lift_tied` | infra | 10.6: p^{B'} is the tied free lift of p^B along a pointed arrow | `AEC/Section10/infra_10_6_pB_lift_tied.lean` |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
@@ -1643,16 +1647,16 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_6_coherence` | infra | proposition_10_6: coherence / arrows / diagrams |  |
 | done | `infra_10_6_key_estimate` | infra | proposition_10_6: key estimate / bound / isolation step |  |
 | done | `infra_10_6_main_construction` | infra | proposition_10_6: main construction or reduction from English |  |
-| blocked | `infra_10_6_pB` | infra | 10.6 free lift p^B | `infra_10_6_pB_lift` |
+| done | `infra_10_6_pB` | infra | 10.6 free lift p^B |  |
 | done | `infra_10_6_pB_exist` | infra | 10.6: existence of p^B (mixed free extension + Lemma 10.1) |  |
-| blocked | `infra_10_6_pB_lift` | infra | 10.6: p^B lifts freely along pointed arrows | `infra_10_6_pB_lift_tied` |
+| done | `infra_10_6_pB_lift` | infra | 10.6: p^B lifts freely along pointed arrows |  |
 | done | `infra_10_6_pB_lift_section` | infra | 10.6: the restriction of p^{B'} to B (section at B's level) is p^B |  |
-| open | `infra_10_6_pB_lift_tied` | infra | 10.6: p^{B'} is the tied free lift of p^B along a pointed arrow |  |
+| done | `infra_10_6_pB_lift_tied` | infra | 10.6: p^{B'} is the tied free lift of p^B along a pointed arrow |  |
 | done | `infra_10_6_pB_restrict` | infra | 10.6 uniqueness: restriction to a λ₀-section A ⊆ B, equal by Prop 10.2 |  |
 | done | `infra_10_6_pB_seed` | infra | 10.6: a realization of p₀ outside a pointed base at its level |  |
 | done | `infra_10_6_pB_seed_lift` | infra | 10.6: mixed free extension of tp(a/A), outside the base (Thm 6.10 + Lemma 10.1) |  |
 | done | `infra_10_6_pB_testing` | infra | 10.6 uniqueness: bounded testing gives equality over B |  |
-| provisional | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `infra_10_6_pB`, `infra_10_6_scheme` |
+| provisional | `infra_10_6_remaining` | infra | infra_10_6_remaining: remaining hole upstream of infra_10_6_assemble | `infra_10_6_scheme` |
 | open | `infra_10_6_scheme` | infra | 10.6 pointed working scheme |  |
 | done | `infra_10_6_setup` | infra | proposition_10_6: setup / hypotheses / standing conventions |  |
 | provisional | `infra_10_7_assemble` | infra | proposition_10_7 assemble | `infra_10_7_remaining`, `proposition_10_6` |
@@ -1661,14 +1665,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_10_7_free` | infra | 10.7 successive freeness of a nonempty product | `infra_10_7_free_later` |
 | done | `infra_10_7_free_head` | infra | 10.7 the first entry lies outside the base |  |
 | provisional | `infra_10_7_free_later` | infra | 10.7 later entries lie outside the earlier points | `infra_10_7_free_later_long` |
-| blocked | `infra_10_7_free_later_long` | infra | 10.7 later entries of a long list | `infra_10_7_known_product`, `infra_10_7_same_type` |
+| blocked | `infra_10_7_free_later_long` | infra | 10.7 later entries of a long list | `infra_10_7_same_type` |
 | done | `infra_10_7_from_long` | infra | 10.7 a longer product is independent over the base |  |
 | done | `infra_10_7_from_one` | infra | 10.7 a singleton product is independent over the base |  |
 | done | `infra_10_7_from_pos` | infra | 10.7 nonempty product yields independence |  |
 | done | `infra_10_7_from_product` | infra | 10.7 product yields independence |  |
 | done | `infra_10_7_image` | infra | 10.7 strong images of independent lists |  |
 | done | `infra_10_7_key_estimate` | infra | proposition_10_7: key estimate / bound / isolation step |  |
-| blocked | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B | `infra_10_6_pB` |
+| done | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
 | provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
