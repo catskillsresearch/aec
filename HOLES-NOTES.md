@@ -2643,3 +2643,32 @@ the Lean proof uses neither Lemma 12.6 nor anything downstream of it
 - `general_proposition_7_8_scheme` (aec.tex 2948-3001) pre-decomposed: `infra_78s_pair` (matrix at
   level κ, stationary isolation stage, shrink to A ≤ U, A ≃ X), then Lemma 7.6 mixed
   (`infra_79s_mixed_76`, 3001 "so Lemma 7.6 gives isolation over A") and `infra_78s_rename_iso`.
+
+### Prop 10.6 lifting clause restated; pointed scheme diagrams tied (Dec 8) — interpretation, NOT a repair
+
+Paper: aec.tex 4066 "This family lifts freely along pointed arrows, including the permitted mixed
+arrows"; 4068 "The pointed version of the working package follows by reserving its supporting
+positions and including the enumeration in every relevant diagram, as in Proposition 5.7"; 4070
+"Uniqueness and transitivity of free extension prove the assertion for pointed arrows"; 2802 "A type
+over an object at a smaller eligible level is computed in a section of that level".
+1. `IsPointedScheme` clause 2 (arrows are exactly the copy-preserving strong maps) now covers mixed
+   arrows too ("Arrows preserve the indicated copy pointwise"; single-model arrows are all strong
+   maps, Prop 5.6). New clause 4: for lists bounded at both levels, `W.DiagramEq xs ys` iff
+   `D.SameD (m̄₀ ⊕ xs) (m̄₀ ⊕ ys)` (`PointedCopies.pointedList`). Before, W's `DiagramEq` was
+   unconstrained, so tied freeness of p^B (stated in `W.DiagramEq`) carried no information.
+2. `infra_10_6_pB_lift` (and the lifting clause of `infra_10_6_pB`, `infra_10_6_remaining`,
+   `infra_10_6_assemble`, `proposition_10_6`): the lift is `General.IsTiedFreeMixed` (it was the untied
+   `IsFreeLift`, whose majority clause is vacuous, `AEC/Audit/FreeFromVacuous.lean`), and "it is its
+   free lift" is kept as: the restriction to B, computed in a section at B's level
+   (`TupleOver.SectionRestrictOf`), has the Galois type of p^B. Hosts of p^B, p^{B'} are at their
+   bases' levels, as in the uniqueness clause. A direct `SameGaloisType q (q'.restrict f)` across
+   levels would need amalgamation of a level-µ and a level-ν model over B, which the paper never has
+   (aec.tex 457).
+3. Proof plan (paper's: uniqueness, not a separate Thm 6.10 construction): the lift is p^{B'} itself
+   (`pB_exist`). `infra_10_6_pB_lift_section`: a level-µ section of p^{B'}'s host through f[B] and the
+   point is a nonalgebraic extension of p₀ over B, so it is p^B (`pB_testing`).
+   `infra_10_6_pB_lift_tied`: a moved query Z ⊆ B', Z₀ ⊆ B has SameD(m̄₀ Z₀) = SameD(m̄₀ Z) (clause 4);
+   a level-µ section B'' ⊆ B' through m̄₀, Z is carried onto B by Prop 4.3 homogeneity
+   (`sameD_equiv`), p^{B'} restricted there becomes a nonalgebraic extension over B, hence p^B, so
+   (point, Z₀) and (point', Z) have the same diagram. The general Thm 6.10 (`infra_79s_lift_free`) is
+   not used.

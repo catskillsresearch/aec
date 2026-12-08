@@ -65,9 +65,11 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
           (hf : W.permitted (X := B) (Y := B') f)
           (q : TupleOver K oneVertexShape.{u} W hμ B),
-          Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
+          Nonempty (q.idx ≃ PUnit.{u + 1}) → q.ν = μ → q.NonAlg → q.ExtendsP0 D C →
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
-            q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
+            q'.ν = ν ∧ q'.NonAlg ∧ q'.ExtendsP0 D C ∧ General.IsTiedFreeMixed f q q' e ∧
+            ∃ (r : TupleOver K oneVertexShape.{u} W hμ B) (er : r.idx ≃ q'.idx),
+              TupleOver.SectionRestrictOf f q' r er ∧ SameGaloisType q r (e.trans er.symm) (Equiv.refl r.idx)) := by
   obtain ⟨W, hW, hlev, hne, hT5, hpt, ⟨C, hPS⟩, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
   exact ⟨W, hW, hlev, hne, hT5, hpt, hcat, hiso, hamalg, C, hPS, infra_10_6_pB K D hD hD0 W hW hlev hne C hPS⟩
 

@@ -46,9 +46,11 @@ theorem infra_10_6_pB (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
       (hf : W.permitted (X := B) (Y := B') f)
       (q : TupleOver K oneVertexShape.{u} W hμ B),
-      Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
+      Nonempty (q.idx ≃ PUnit.{u + 1}) → q.ν = μ → q.NonAlg → q.ExtendsP0 D C →
       ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
-        q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
+        q'.ν = ν ∧ q'.NonAlg ∧ q'.ExtendsP0 D C ∧ General.IsTiedFreeMixed f q q' e ∧
+        ∃ (r : TupleOver K oneVertexShape.{u} W hμ B) (er : r.idx ≃ q'.idx),
+          TupleOver.SectionRestrictOf f q' r er ∧ SameGaloisType q r (e.trans er.symm) (Equiv.refl r.idx)) := by
   refine ⟨infra_10_6_pB_exist K D hD hD0 W hW hlev hne C hPS, ?_,
     infra_10_6_pB_lift K D hD hD0 W hW hlev hne C hPS⟩
   intro μ hμ B q₁ q₂ e hsing hν1 hν2 hn1 hn2 hx1 hx2

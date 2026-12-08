@@ -32,7 +32,7 @@ theorem infra_10_6_pB_exist (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         q.ν = μ ∧ Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) := by
   classical
   intro μ hμ B
-  obtain ⟨hcl, hperm, honto⟩ := hPS
+  obtain ⟨hcl, hperm, honto, -⟩ := hPS
   have hBm : K.Mem ((W.asSystem hμ B).obj PUnit.unit) := (W.asSystem hμ B).inK PUnit.unit
   -- a realization of `p₀` outside the vertex of `B`, at B's level
   obtain ⟨H, g, b, hH, hg, hHc, hout, hreal⟩ := infra_10_6_pB_seed K D hD hD0 μ (hcl μ hμ)
@@ -48,7 +48,7 @@ theorem infra_10_6_pB_exist (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   let f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hμ X) :=
     ⟨fun _ => ee.toEmbedding.comp g, fun _ => K.strong_trans _ _ hg hee_s, fun hs => hs.elim⟩
   -- it preserves the indicated copy, so it is an arrow of the pointed scheme (aec.tex 4066)
-  have hf : W.permitted (X := B) (Y := X) f := (hperm _ hμ B X f).mpr fun a => hee a
+  have hf : W.permitted (X := B) (Y := X) f := (hperm _ _ hμ hμ B X f).mpr fun a => hee a
   refine ⟨⟨μ, hμ, X, f, hf, PUnit.{u + 1}, fun _ => ⟨PUnit.unit, ee b⟩⟩, rfl, ⟨Equiv.refl _⟩,
     ?_, ?_⟩
   · intro i x hx

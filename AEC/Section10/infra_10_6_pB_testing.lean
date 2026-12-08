@@ -41,7 +41,7 @@ theorem infra_10_6_pB_testing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx) := by
   classical
   intro μ hμ B q₁ q₂ e hsing hν1 hν2 hn1 hn2 hx1 hx2 htest
-  obtain ⟨hcl, hperm, honto⟩ := hPS
+  obtain ⟨hcl, hperm, honto, -⟩ := hPS
   obtain ⟨eq1⟩ := hsing
   rcases q₁ with ⟨ν₁, hν₁, H₁, i₁, hi₁, idx₁, v₁⟩
   rcases q₂ with ⟨ν₂, hν₂, H₂, i₂, hi₂, idx₂, v₂⟩
@@ -79,11 +79,11 @@ theorem infra_10_6_pB_testing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     C.arrow B H₂ i₂ hi₂
   refine ⟨_, hμ, X, f1, f2, ?_, ?_, ?_, ?_⟩
   · -- arrows of the pointed scheme preserve the indicated copy (aec.tex 4066)
-    refine (hperm _ hμ H₁ X f1).mpr fun a => ?_
+    refine (hperm _ _ hμ hμ H₁ X f1).mpr fun a => ?_
     show ee (h (C.copy H₁ a)) = C.copy X a
     rw [← hc1 a]
     exact hee a
-  · refine (hperm _ hμ H₂ X f2).mpr fun a => ?_
+  · refine (hperm _ _ hμ hμ H₂ X f2).mpr fun a => ?_
     show ee (h₀ (C.copy H₂ a)) = C.copy X a
     rw [← hc2 a, ← hcomm (C.copy B a)]
     exact hee a

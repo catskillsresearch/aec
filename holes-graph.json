@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T13:32:34Z",
+ "updated": "2026-12-08T13:35:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 69,
+ "sorryCount": 70,
  "doneCount": 1305,
  "counts": {
-  "open": 68,
-  "blocked": 21,
+  "open": 69,
+  "blocked": 22,
   "provisional": 136,
   "done": 1305,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 67,
-  "blocked": 16,
+  "open": 68,
+  "blocked": 17,
   "provisional": 100,
   "done": 1152,
   "idk": 0
@@ -42,20 +42,26 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_6_pB_lift",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 6,
-   "T4": 39,
+   "T4": 38,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 6,
+   "T4": 7,
    "T5": 2
   },
   "idk": {
@@ -6967,20 +6973,27 @@
    "label": "10.6: p^B lifts freely along pointed arrows",
    "section": 10,
    "file": "AEC/Section10/infra_10_6_pB_lift.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4070 'Uniqueness and transitivity of free extension prove the assertion for pointed arrows.'",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB_lift_section, infra_10_6_pB_lift_tied. aec.tex 4070 'Uniqueness and transitivity of free extension prove the assertion for pointed arrows.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "10.6: p^B lifts freely along pointed arrows",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_6_pB_lift_section",
+    "infra_10_6_pB_lift_tied"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_6_pB_exist",
+    "infra_10_6_pB_lift_section",
+    "infra_10_6_pB_lift_tied"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -7001,6 +7014,68 @@
     "tier": "T4",
     "tierName": "hard theorem"
    }
+  },
+  {
+   "id": "infra_10_6_pB_lift_section",
+   "label": "10.6: the restriction of p^{B'} to B (section at B's level) is p^B",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_pB_lift_section.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4070 'Uniqueness and transitivity of free extension prove the assertion for pointed arrows'; 2802 'A type over an object at a smaller eligible level is computed in a section of that level'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6: the restriction of p^{B'} to B (section at B's level) is p^B",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_6_pB_restrict",
+    "infra_10_6_pB_testing"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 4
+  },
+  {
+   "id": "infra_10_6_pB_lift_tied",
+   "label": "10.6: p^{B'} is the tied free lift of p^B along a pointed arrow",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_6_pB_lift_tied.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4066 'This family lifts freely along pointed arrows, including the permitted mixed arrows'; 4070 'Uniqueness and transitivity of free extension prove the assertion for pointed arrows'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.6: p^{B'} is the tied free lift of p^B along a pointed arrow",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_6_pB_restrict",
+    "infra_10_6_pB_testing"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 4
   },
   {
    "id": "infra_10_6_pB_restrict",
@@ -58295,6 +58370,41 @@
   {
    "from": "infra_79s_mixed_76",
    "to": "general_proposition_7_8_scheme",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_exist",
+   "to": "infra_10_6_pB_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_lift_section",
+   "to": "infra_10_6_pB_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_lift_tied",
+   "to": "infra_10_6_pB_lift",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_testing",
+   "to": "infra_10_6_pB_lift_section",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_restrict",
+   "to": "infra_10_6_pB_lift_section",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_testing",
+   "to": "infra_10_6_pB_lift_tied",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_6_pB_restrict",
+   "to": "infra_10_6_pB_lift_tied",
    "kind": "hard"
   },
   {
