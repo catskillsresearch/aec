@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T13:48:46Z",
+ "updated": "2026-12-08T13:51:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 71,
  "doneCount": 1311,
  "counts": {
   "open": 70,
-  "blocked": 22,
+  "blocked": 23,
   "provisional": 136,
   "done": 1311,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 69,
-  "blocked": 17,
+  "blocked": 18,
   "provisional": 100,
   "done": 1158,
   "idk": 0
@@ -47,6 +47,11 @@
    "id": "infra_10_6_unique_amalg",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_82_mixed_reflect_types",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -54,14 +59,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 6,
-   "T4": 35,
+   "T4": 34,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 7,
+   "T4": 8,
    "T5": 2
   },
   "idk": {
@@ -27351,6 +27356,34 @@
    }
   },
   {
+   "id": "infra_82_mark_reflect_general",
+   "label": "Lem 8.2 reflection, mark marginal (general W)",
+   "section": 8,
+   "file": "AEC/Section8/ReflectGeneral.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 8.2 (aec.tex 3323): 'Moreover, comparisons of bounded pair tuples are preserved and reflected when two pairs at one common small level are mapped to two pairs at a common larger eligible level.' Mark-marginal input of the reflection step (aec.tex 3331-3333: 'For reflection, let a large pair isomorphism match the two images ... Small-level homogeneity extends this match to an isomorphism of the small bases'): given a large pair arrow beta matching marks along f1^-1 sigma f2, every base isomorphism e carries the mark's type over M1.X to the type of M2's mark read through sigma. General-W form of the done infra_82_mark_reflect_single; scaffold for infra_82_mixed_reflect_types (commit 7f75201). INTERPRETATION: no change to the English proof.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 reflection, mark marginal (general W)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": null,
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 7
+  },
+  {
    "id": "infra_82_mark_reflect_single",
    "label": "Lemma 8.2(5) reflection, mark marginal (P.scheme)",
    "section": 8,
@@ -28321,9 +28354,9 @@
    "label": "Lem 8.2 small pair isomorphism test",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_types.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.",
+   "detail": "TRANSITIVE-BLOCKED on infra_82_mark_reflect_general. Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -28332,9 +28365,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_mark_reflect_general"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_82_mark_reflect_general"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -58653,6 +58690,11 @@
   {
    "from": "infra_10_6_pB_restrict",
    "to": "infra_10_6_unique_amalg",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_reflect_general",
+   "to": "infra_82_mixed_reflect_types",
    "kind": "hard"
   },
   {

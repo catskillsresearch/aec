@@ -5988,6 +5988,12 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "infra_82_mark_reflect_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "generated": "2026-12-08T13:48:46Z",
