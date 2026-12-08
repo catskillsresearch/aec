@@ -3626,7 +3626,6 @@
   ],
   "infra_78s_sh_majority": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6812,7 +6811,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:20:16Z",
+ "generated": "2026-12-08T21:22:13Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

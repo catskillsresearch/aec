@@ -3993,3 +3993,4 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   eligible level"); used for the free lift in the seed. Not a repair.
 - REPAIR OF STUB DECOMPOSITION (bookkeeping): all `infra_78s_*` files are now root-imported in AEC.lean
   (earlier 78s commits relied on transitive imports through `infra_78s_pair`).
+- `infra_78s_sh_majority` proved (Dec 8): aec.tex 2995-2997 ("move a large-base query into A over the selected copies and over canonical approximations for the small type. Choose an index outside the exception sets for the query and its moved copy. The actual answer therefore equals the small free evaluation. The testing theorem identifies the whole type"): Lemma 6.10's mixed move (`infra_610s_move_mixed`, via the helper `infra_78s_common_move_two` for two raw families at once), an index outside the two exception sets (`infra_78_exists_outside_two`), and transitivity (`infra_613s_trans`). Not a repair.
