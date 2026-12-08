@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:32:09Z\
-**`sorry` tokens in `AEC/`:** 70 · 68 open · 21 blocked · 0 idk · 1305 done + 136 provisional · 1530 nodes.
+**Updated:** 2026-12-08T13:32:34Z\
+**`sorry` tokens in `AEC/`:** 69 · 68 open · 21 blocked · 0 idk · 1305 done + 136 provisional · 1530 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,9 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `general_proposition_7_8_scheme` | open | blocked |
+_None._
 
 ## Open now
 

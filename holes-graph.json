@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T13:32:09Z",
+ "updated": "2026-12-08T13:32:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
+ "sorryCount": 69,
  "doneCount": 1305,
  "counts": {
   "open": 68,
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "general_proposition_7_8_scheme",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -3882,13 +3876,13 @@
    "file": "AEC/Section7/general_proposition_7_8_scheme.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_78s_pair, infra_78s_rename_iso, infra_79s_mixed_76. aec.tex Prop 7.8 'Let λ be a sufficiently closed eligible level ... For every infinite θ < λ there is a same-level extension X ≤ U containing a realization of p such that tp(b, c/X) is isolated relative to b for every c ∈ U with |c| ≤ θ. More generally ... a bounded mark b satisfying Definition 7.7, with |b| ≤ θ.' For every working scheme (2802). Port of proposition_7_8 (single-model).",
+   "detail": "aec.tex Prop 7.8 'Let λ be a sufficiently closed eligible level ... For every infinite θ < λ there is a same-level extension X ≤ U containing a realization of p such that tp(b, c/X) is isolated relative to b for every c ∈ U with |c| ≤ θ. More generally ... a bounded mark b satisfying Definition 7.7, with |b| ≤ θ.' For every working scheme (2802). Port of proposition_7_8 (single-model).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "Prop 7.8 (arbitrary working scheme)",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [

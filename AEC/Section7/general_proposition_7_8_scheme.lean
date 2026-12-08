@@ -46,7 +46,26 @@ theorem general_proposition_7_8_scheme {K : AbstractElementaryClass.{u}} {S : Sy
           ∀ {J : Type u} (c : J → Occurrence K S (W.asSystem hμ U)), #J ≤ θ →
             IsRelativelyIsolated (uIdx := p.idx) (cIdx := J)
               (asTuple f hf (seqJoint b c)) (Equiv.refl (p.idx ⊕ J)) := by
-  sorry
+  obtain ⟨T6, h6, H6⟩ := infra_79s_mixed_76 W hW T5 hT5
+  obtain ⟨T1, h1, H1⟩ := infra_78s_pair W hW T5 hT5 Cl
+  refine ⟨T1 ∩ T6, h1.inter h6, ?_⟩
+  rintro μ ⟨m1, m6⟩ hμ X p θ hθ hθμ hp
+  obtain ⟨κ, hκ, k6, hμκ, A, U, Xi, Yi, φ, hφ, incl, hincl, fa, hfa, fu, j, hj, b, -, hgal, hall⟩ :=
+    H1 T6 h6.2.1 μ m1 hμ X p θ hθ hθμ hp
+  refine ⟨U, SystemArrow.comp φ incl, W.comp φ incl (W.structural_iso X A φ hφ) hincl, b, hgal, ?_⟩
+  intro J c hJ
+  obtain ⟨hg, ht, hiso⟩ := hall c hJ
+  have hpθ : #p.idx ≤ θ := by
+    rcases hp with hfin | ⟨hle, -⟩
+    · exact (Cardinal.lt_aleph0_of_finite p.idx).le.trans hθ
+    · exact hle
+  have hsz : #(p.idx ⊕ J) < μ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact ((add_le_add hpθ hJ).trans (Cardinal.add_eq_self hθ).le).trans_lt hθμ
+  have h76 := H6 μ κ m6 k6 hμ hκ hμκ fa hfa (asTuple incl hincl (seqJoint b c))
+    (asTuple j hj (fu.mapOcc ∘ seqJoint b c)) (Equiv.refl _) (Equiv.refl (p.idx ⊕ J)) rfl rfl
+    hsz hg ht hiso
+  exact infra_78s_rename_iso hW φ hφ incl hincl _ h76
 
 end
 end AEC
