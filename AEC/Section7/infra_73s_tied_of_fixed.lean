@@ -15,6 +15,9 @@ public import AEC.Section7.infra_79s_tied_type
   (`infra_613s_common_move`) and the majority of the fixed list. "free" is tied freeness
   (`General.IsTiedFreeMixed`, aec.tex 2802 "We write p_{B^fr} for the free lift p^B of Theorem 6.10";
   interpretation already recorded for Section 7). Not a repair.
+  REPAIR OF STUB DECOMPOSITION (Dec 8): the bound `c` is also exported as monotone (it is the monotone
+  testing bound of Proposition 6.3, aec.tex 2606 "there is a monotone cardinal function g(σ)"), so that
+  `infra_73s_alt2_of_block` can apply this step to the marginal p, whose arity is at most that of q.
 -/
 
 @[expose] public section
@@ -32,7 +35,7 @@ open FirstOrder Cardinal
 theorem infra_73s_tied_of_fixed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ c : Cardinal.{u} → Cardinal.{u}, ∃ T, EligibleSubclass T5 T ∧
+    ∃ c : Cardinal.{u} → Cardinal.{u}, Monotone c ∧ ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
         q.ν = μ → #q.idx < μ →
         ∀ (seq : ApproximationSequence q), c (#q.idx + ℵ₀) ≤ seq.τ → seq.τ < μ →
@@ -45,7 +48,8 @@ theorem infra_73s_tied_of_fixed {K : AbstractElementaryClass.{u}} {S : SystemSha
   classical
   obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
   obtain ⟨T6, h6, H6⟩ := infra_610s_exist W hW T5 hT5
-  refine ⟨tail.g, tail.T ∩ T6, tail.subclass.inter h6, ?_⟩
+  obtain ⟨μ0, -, hμ0⟩ := W.eligible_unbounded 0
+  refine ⟨tail.g, (tail.bound hμ0).1, tail.T ∩ T6, tail.subclass.inter h6, ?_⟩
   rintro μ ⟨mt, m6⟩ hμ A q hq hidx seq hc hτμ hlong g hg hfix
   -- the free lift of Theorem 6.10 along `g`
   obtain ⟨qT, eT, hTν, -, hTt⟩ := H6 μ μ m6 m6 hμ hμ le_rfl g hg q hq hidx

@@ -3995,3 +3995,14 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   (earlier 78s commits relied on transitive imports through `infra_78s_pair`).
 - `infra_78s_sh_majority` proved (Dec 8): aec.tex 2995-2997 ("move a large-base query into A over the selected copies and over canonical approximations for the small type. Choose an index outside the exception sets for the query and its moved copy. The actual answer therefore equals the small free evaluation. The testing theorem identifies the whole type"): Lemma 6.10's mixed move (`infra_610s_move_mixed`, via the helper `infra_78s_common_move_two` for two raw families at once), an index outside the two exception sets (`infra_78_exists_outside_two`), and transitivity (`infra_613s_trans`). Not a repair.
 - `infra_78s_en_levels` proved (Dec 8): aec.tex 2942 ("first choose a sufficiently large power 2^ξ with ξ ≥ λ for ρ, and then choose an eligible κ above ρ^+"): ρ = 2^λ (Cantor, (2^λ)^λ = 2^(λ·λ) = 2^λ) and κ ≥ ρ⁺⁺ in the unbounded class. Not a repair.
+- `infra_73s_alt2_of_block` proved (Dec 8): port of `infra_73_alt2_tied` with B := A, f := g, q_B := q^1.
+  Restriction: `infra_73s_restrict_fixed` and Galois transitivity (`infra_79s_galois_trans`) with the
+  hypothesis that the two restrictions agree (2878 "Its restriction is q because the two restrictions to A_*
+  agree"). Marginal: `infra_73s_tied_of_fixed` for p = q ↾ u on the u-copies of the list (new
+  `infra_73s_marginalSeq`, from Lemma 6.9 (S3) `subtuple_uniform`), moved to q^1 ↾ u by
+  `infra_79s_tiedFreeMixed_right_congr` (2878 "Its marginal is the free lift of p"). Joint: Theorem 6.10
+  uniqueness (`infra_610s_unique`) against `infra_73s_tied_of_fixed` for q (2878 "Its joint type is not free,
+  since the unique free lift before transport was q^0, distinct from q^1"). Not a repair.
+- REPAIR OF STUB DECOMPOSITION: `infra_73s_tied_of_fixed` now also exports that its bound `c` is monotone (it is
+  the monotone testing bound, aec.tex 2606 "there is a monotone cardinal function g(σ)"), needed to apply it to
+  the marginal p, whose arity is at most that of q. Only `infra_73s_alt2_of_block` uses it.

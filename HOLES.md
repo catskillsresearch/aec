@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T21:24:10Z\
-**`sorry` tokens in `AEC/`:** 52 · 42 open · 51 blocked · 0 idk · 1475 done + 132 provisional · 1700 nodes.
+**Updated:** 2026-12-08T21:26:57Z\
+**`sorry` tokens in `AEC/`:** 51 · 41 open · 51 blocked · 0 idk · 1476 done + 132 provisional · 1700 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_en_levels` | open | done |
+| `infra_73s_alt2_of_block` | open | done |
 
 ## Open now
 
@@ -49,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_wu_long` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| > µ (empty entries; onto steps keep the common object) | `AEC/Section7/infra_713s_wu_long.lean` |  |
 | `infra_713s_wu_short` | infra | Lemma 7.12(2) (scheme): the common objects for chains with |δ| ≤ µ (recursion: successor and limit steps) | `AEC/Section7/infra_713s_wu_short.lean` |  |
-| `infra_73s_alt2_of_block` | infra | Prop 7.3 (scheme): the second alternative from a block arrow | `AEC/Section7/infra_73s_alt2_of_block.lean` |  |
 | `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor | `AEC/Section7/infra_73s_block_restrict.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
 | `infra_78s_en_seed` | infra | Prop 7.8 (scheme): the seed X → X_0 ≤ Y_0 with a realization b of the tied free lift of p | `AEC/Section7/infra_78s_en_seed.lean` |  |
@@ -651,8 +650,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
 | done | `infra_73_tied_of_isolated` | infra | Infra 7.3 tied of isolated |  |
-| provisional | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `infra_73s_alt2_of_block`, `infra_73s_block_restrict` |
-| open | `infra_73s_alt2_of_block` | infra | Prop 7.3 (scheme): the second alternative from a block arrow |  |
+| provisional | `infra_73s_alt2_exists` | infra | Prop 7.3 (scheme): exhaustiveness — no fragment of size ≤ h(σ) gives alternative 2 (block restriction) | `infra_73s_block_restrict` |
+| done | `infra_73s_alt2_of_block` | infra | Prop 7.3 (scheme): the second alternative from a block arrow |  |
 | open | `infra_73s_block_restrict` | infra | Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor |  |
 | done | `infra_73s_exclusive` | infra | Prop 7.3 (scheme): exclusivity — an isolated type is not in alternative 2 |  |
 | done | `infra_73s_restrict_fixed` | infra | Prop 7.3 (scheme): an arrow A → A fixing a long approximation list keeps q |  |

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:24:10Z",
+ "updated": "2026-12-08T21:26:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
- "doneCount": 1475,
+ "sorryCount": 51,
+ "doneCount": 1476,
  "counts": {
-  "open": 42,
+  "open": 41,
   "blocked": 51,
   "provisional": 132,
-  "done": 1475,
+  "done": 1476,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 42,
+  "open": 41,
   "blocked": 43,
   "provisional": 91,
-  "done": 1325,
+  "done": 1326,
   "idk": 0
  },
  "legend": {
@@ -44,32 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_en_levels",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_78s_sh_majority",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_78s_engine",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_78s_shrink",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
    "id": "infra_73s_alt2_of_block",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_73s_tied_of_fixed",
    "from": "open",
    "to": "done"
   }
@@ -24667,7 +24642,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_73s_alt2_of_block",
     "infra_73s_block_restrict"
    ],
    "declKind": "theorem",
@@ -24689,7 +24663,7 @@
    "label": "Prop 7.3 (scheme): the second alternative from a block arrow",
    "section": 7,
    "file": "AEC/Section7/infra_73s_alt2_of_block.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2878 'Transport the inclusion A_* ≤ A along f ... Its marginal is the free lift of p. Its joint type is not free, since the unique free lift before transport was q^0, distinct from q^1. This is the second alternative.'; port of infra_73_alt2_tied.",
    "path": "main",
@@ -24698,7 +24672,7 @@
    "paper": "Prop 7.3 (scheme): the second alternative from a block arrow",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -24706,12 +24680,12 @@
     "infra_610s_unique",
     "infra_73s_restrict_fixed",
     "infra_73s_tied_of_fixed",
-    "infra_79s_galois_trans"
+    "infra_79s_galois_trans",
+    "infra_79s_tied_type"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -65259,6 +65233,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_79s_tied_type",
+   "to": "infra_73s_alt2_of_block",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -65399,7 +65378,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_713_prime_hull",
-  "infra_73s_alt2_of_block",
   "infra_73s_block_restrict",
   "infra_9_6_above",
   "infra_9_7_above",
