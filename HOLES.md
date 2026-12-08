@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T18:54:27Z\
-**`sorry` tokens in `AEC/`:** 65 · 53 open · 54 blocked · 0 idk · 1433 done + 123 provisional · 1663 nodes.
+**Updated:** 2026-12-08T18:56:51Z\
+**`sorry` tokens in `AEC/`:** 64 · 52 open · 48 blocked · 0 idk · 1440 done + 123 provisional · 1663 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_67s_chart_suborder` | open | done |
+| `infra_67s_amalgam_at_mu` | blocked | done |
+| `infra_67s_realize_larger` | blocked | done |
+| `infra_67s_strip_embed` | open | done |
+| `infra_79s_id_testing` | blocked | done |
+| `infra_79s_identify` | blocked | done |
+| `infra_79s_lift_free` | blocked | done |
+| `infra_79s_m76_free_lift` | blocked | done |
 
 ## Open now
 
@@ -50,7 +56,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_612s_perm` | infra | Prop 6.12 (scheme): permutation invariance of finite products | `AEC/Section6/infra_612s_perm.lean` |  |
 | `infra_612s_proj` | infra | Prop 6.12 (scheme): finite products commute with coordinate projections | `AEC/Section6/infra_612s_proj.lean` |  |
 | `infra_612s_symm` | infra | Prop 6.12 (scheme): symmetry (actual µ-types) | `AEC/Section6/infra_612s_symm.lean` |  |
-| `infra_67s_strip_embed` | infra | Cor 6.7 (scheme): Prop 6.15 at the source level ν for a strip appended after J | `AEC/Section6/infra_67s_strip_embed.lean` |  |
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_713s_cont_whole` | infra | Thm 7.13 continuity: finite data determine the whole lift | `AEC/Section7/infra_713s_cont_whole.lean` |  |
 | `infra_713s_lift_det` | infra | Thm 7.13 (scheme): the lift is determined by its finite projections | `AEC/Section7/infra_713s_lift_det.lean` |  |
@@ -186,7 +191,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `general_theorem_7_13_scheme` | Theorem 7.13, arbitrary working scheme | `AEC/Section7/GeneralTheorem713Scheme.lean` | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |
 | done | `general_theorem_7_9` | Thm 7.9 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_theorem_7_9_scheme` | Theorem 7.9 (any working scheme) | `AEC/Section7/GeneralTheorem79Scheme.lean` | `general_theorem_7_9_scheme_exists` |
-| blocked | `general_theorem_7_9_scheme_exists` | 7.9 (any scheme) existence | `AEC/Section7/GeneralTheorem79Scheme.lean` | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate` |
+| blocked | `general_theorem_7_9_scheme_exists` | 7.9 (any scheme) existence | `AEC/Section7/GeneralTheorem79Scheme.lean` | `infra_79s_descent`, `infra_79s_lift_isolate` |
 | done | `lemma_10_1` | Lem 10.1 | `AEC/Section10/Results.lean` |  |
 | done | `lemma_10_4` | Lem 10.4 | `AEC/Section10/Results.lean` |  |
 | provisional | `lemma_10_8` | Lem 10.8 | `AEC/Section10/Results.lean` | `infra_10_8_assemble` |
@@ -492,11 +497,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
 | done | `infra_61s_profile_embed` | infra | Lemma 6.1 (scheme): one profile = order embedding fixing P |  |
 | done | `infra_61s_same_profile_diag` | infra | Lemma 6.1 (scheme): one profile = one diagram |  |
-| blocked | `infra_67s_amalgam_at_mu` | infra | Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A | `infra_67s_strip_embed` |
+| done | `infra_67s_amalgam_at_mu` | infra | Cor 6.7 (scheme): a level-µ amalgam of A → B (level ν) and A → N over A |  |
 | done | `infra_67s_chart_suborder` | infra | Cor 6.7 (scheme): chart N ≅ G(µ), a presentation suborder G(S), |S| = ν, receiving A |  |
 | done | `infra_67s_realize_back` | infra | Cor 6.7 (scheme): saturation at µ returns the amalgam to N |  |
-| blocked | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level | `infra_67s_amalgam_at_mu` |
-| open | `infra_67s_strip_embed` | infra | Cor 6.7 (scheme): Prop 6.15 at the source level ν for a strip appended after J |  |
+| done | `infra_67s_realize_larger` | infra | Cor 6.7 (scheme): realization into a larger level |  |
+| done | `infra_67s_strip_embed` | infra | Cor 6.7 (scheme): Prop 6.15 at the source level ν for a strip appended after J |  |
 | done | `infra_69_anchor_bound` | infra | Infra: anchor bound |  |
 | done | `infra_69_assemble` | infra | Infra: assemble approx seq |  |
 | done | `infra_69_chart_iso` | infra | Infra: chart iso |  |
@@ -563,7 +568,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `general_theorem_7_13_prime_avoid` | goal | Thm 7.13 primeness, avoiding form (model level) | `infra_713_prime_hull` |
 | blocked | `general_theorem_7_13_scheme` | goal | Theorem 7.13, arbitrary working scheme | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |
 | blocked | `general_theorem_7_9_scheme` | goal | Theorem 7.9 (any working scheme) | `general_theorem_7_9_scheme_exists` |
-| blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_descent`, `infra_79s_identify`, `infra_79s_lift_isolate` |
+| blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_descent`, `infra_79s_lift_isolate` |
 | done | `infra_711_induction` | infra | Lemma 7.11 induction assembly |  |
 | done | `infra_711_limit` | infra | Lemma 7.11 limit step |  |
 | done | `infra_711_successor` | infra | Lemma 7.11 successor step |  |
@@ -831,19 +836,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_galois_trans` | infra | Types over X compose through a level-λ tuple |  |
 | done | `infra_79s_id_section` | infra | Thm 7.9 (scheme): the mark in the level-ν section has the restricted large type |  |
 | done | `infra_79s_id_seq` | infra | Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark |  |
-| blocked | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level | `infra_67s_realize_larger` |
-| blocked | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X | `infra_79s_id_testing` |
-| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity`, `infra_79s_lift_free` |
+| done | `infra_79s_id_testing` | infra | Thm 7.9 (scheme): Theorem 6.6 bounded testing for hosts above the base level |  |
+| done | `infra_79s_identify` | infra | 7.9 (any scheme) identify A' ≃ X |  |
+| blocked | `infra_79s_lift` | infra | Thm 7.9 (scheme) lift to level λ | `infra_79s_lift_continuity` |
 | done | `infra_79s_lift_base` | infra | Thm 7.9 (scheme): presentation arrow to level λ |  |
 | open | `infra_79s_lift_continuity` | infra | Def 7.7 continuity passes to the free lift |  |
-| blocked | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) | `infra_79s_id_testing` |
+| done | `infra_79s_lift_free` | infra | Tied-free lift across levels (any scheme) |  |
 | blocked | `infra_79s_lift_isolate` | infra | 7.9 (any scheme) lift and isolate | `general_proposition_7_8_scheme`, `infra_79s_lift` |
 | open | `infra_79s_m76_approx` | infra | Lemma 7.6 mixed: bounded Z ⊆ A controls the lifts over W |  |
 | blocked | `infra_79s_m76_fragment` | infra | Lemma 7.6 mixed: bounded isolating fragment of q_B | `infra_73s_uniform_fragment` |
-| blocked | `infra_79s_m76_free_lift` | infra | Lemma 7.6 mixed: lift q_A' freely to B | `infra_79s_lift_free` |
+| done | `infra_79s_m76_free_lift` | infra | Lemma 7.6 mixed: lift q_A' freely to B |  |
 | open | `infra_79s_m76_marginal` | infra | Lemma 7.6 mixed: lifts keep the u-marginal |  |
 | done | `infra_79s_m76_restrict` | infra | Lemma 7.6 mixed: restriction identifies q_A' with q_A |  |
-| blocked | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `infra_79s_m76_approx`, `infra_79s_m76_fragment`, `infra_79s_m76_free_lift`, `infra_79s_m76_marginal` |
+| blocked | `infra_79s_mixed_76` | infra | Lemma 7.6 mixed levels (any scheme) | `infra_79s_m76_approx`, `infra_79s_m76_fragment`, `infra_79s_m76_marginal` |
 | done | `infra_79s_rename` | infra | 7.9 (any scheme) transport along A' ≃ X |  |
 | done | `infra_79s_restrict_type` | infra | Same type over B restricts to same type over X |  |
 | done | `infra_79s_retraction_pair` | infra | 7.9 (any scheme) retraction pair |  |

@@ -61,7 +61,72 @@ theorem infra_67s_strip_embed {K : AbstractElementaryClass.{u}} {S : SystemShape
       ∀ v x, g.onVertex v (f.onVertex v (tail.N.e hν J hJ v x)) =
         tail.N.e hν (stripAppend J (RetFiber ν)) hJp v
           ((W.template.onOrder (stripInl J (RetFiber ν))).onVertex v x) := by
-  sorry
+  classical
+  have hνs := tail.mem hνT
+  have hνC : ν ∈ tail.C.tail := hνs.1
+  have hν0 : ℵ₀ < ν := hνs.2.1
+  have hclosed : ∀ σ, ℵ₀ ≤ σ → σ < ν → tail.g σ < ν := hνs.2.2
+  have hνinf := W.eligible_infinite ν hν
+  have := S.vertexFinite
+  have hlab (v : S.Vertex) : #(tail.fs.Lab v) < ν :=
+    (le_ciSup (f := fun v => #(tail.fs.Lab v)) (Set.finite_range _).bddAbove v).trans_lt
+      (tail.lab hνT)
+  -- the appended strip and its fibres
+  let F := RetFiber ν
+  let emb := stripInl J F
+  let inr := stripInr J F
+  let strip : Set (stripAppend J F) := Set.range inr
+  let V : ℕ → Set (stripAppend J F) := fun n => inr '' (retFiberIn n '' Set.univ)
+  have hinr : ∀ c : stripAppend J F, (∃ a : J, c = emb a) ∨ ∃ b : F, c = inr b := by
+    intro c
+    rcases h : ofLex c with a | b
+    · exact Or.inl ⟨a, by rw [← toLex_ofLex c, h]; rfl⟩
+    · exact Or.inr ⟨b, by rw [← toLex_ofLex c, h]; rfl⟩
+  have hlt : ∀ (a : J) (b : F), emb a < inr b := fun a b => Sum.Lex.inl_lt_inr a b
+  have hs : IsConvexRegion strip := by
+    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ c hac hcb
+    rcases hinr c with ⟨a, rfl⟩ | ⟨b, rfl⟩
+    · exact absurd hac (not_le.2 (hlt a x))
+    · exact ⟨b, rfl⟩
+  have hsc : #strip = ν := by
+    rw [mk_range_eq _ inr.injective]; exact freshOrder_card hνinf
+  have hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = ν ∧ V n ⊆ strip := by
+    intro n
+    refine ⟨?_, ?_, Set.image_subset_range _ _⟩
+    · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ c hac hcb
+      rcases hinr c with ⟨a, rfl⟩ | ⟨b, rfl⟩
+      · exact absurd hac (not_le.2 (hlt a x))
+      · exact ⟨b, retFiberIn_convex n (by simp [IsConvexRegion]) x hx y hy b
+          (inr.le_iff_le.mp hac) (inr.le_iff_le.mp hcb), rfl⟩
+    · rw [mk_image_eq inr.injective, mk_image_eq (retFiberIn n).injective, mk_univ,
+        mk_lvlOrder hνinf]
+  have hd : Pairwise (Function.onFun Disjoint V) := by
+    intro m n hmn
+    apply (Set.disjoint_image_iff inr.injective).mpr
+    apply Set.disjoint_left.mpr
+    rintro _ ⟨a, _, rfl⟩ ⟨b, _, hab⟩
+    exact hmn (congrArg (fun x : RetFiber ν => (ofLex x).1) hab).symm
+  have hc : Set.range emb ∪ strip = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro c
+    rcases hinr c with ⟨a, rfl⟩ | ⟨b, rfl⟩
+    · exact Or.inl ⟨a, rfl⟩
+    · exact Or.inr ⟨b, rfl⟩
+  have hds : Disjoint (Set.range emb) strip := by
+    apply Set.disjoint_left.mpr
+    rintro _ ⟨a, rfl⟩ ⟨b, hb⟩
+    exact absurd hb (ne_of_gt (hlt a b))
+  obtain ⟨Tw, hTw, hfr⟩ := infra_615_stripTower_of_strip J hJ (stripAppend J F) emb strip V hJp
+    hs hsc hV hd hc hds
+  have : ∀ n, Fact (IsPadded ↥(Tw.X n)) := fun n =>
+    ⟨tail.N.adm_mono J _ Fact.out (Tw.bse n) ((Tw.card n).trans Tw.card_base.symm)⟩
+  have hfresh : ∀ n, IsPadded ↥(Tw.X (n + 1) \ Tw.X n) := fun n => by
+    rw [hfr n]; exact ret_padded _
+  obtain ⟨g₀, hg₀, hcomm⟩ := General.general_615_tower_exhaust hW tail.C hνC hν0 hlab tail.N
+    (tail.bound hν) hclosed Tw hfresh hJp f hf
+  refine ⟨g₀, hg₀, fun v x => ?_⟩
+  have hcomm' := hcomm v x
+  rwa [hTw] at hcomm'
 
 end
 end AEC

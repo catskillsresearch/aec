@@ -2256,7 +2256,6 @@
   ],
   "infra_67s_amalgam_at_mu": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2272,13 +2271,11 @@
   ],
   "infra_67s_realize_larger": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_67s_strip_embed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3647,13 +3644,11 @@
   ],
   "infra_79s_id_testing": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_79s_identify": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3676,7 +3671,6 @@
   ],
   "infra_79s_lift_free": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3700,7 +3694,6 @@
   ],
   "infra_79s_m76_free_lift": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6641,7 +6634,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T18:54:27Z",
+ "generated": "2026-12-08T18:56:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
