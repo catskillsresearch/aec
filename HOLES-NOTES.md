@@ -4130,3 +4130,13 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   "for λ^+ steps" inside a successor is not needed by the cofinality argument, so it is not demanded.
 - `infra_78s_eb_req1` proved (Dec 8): aec.tex 2969 "At a limit i of cofinality greater than λ, every requested list was contained at an earlier stage. ... The same cofinality argument places every small-hull request in an earlier closure." By continuity of R_i, S_i the at-most-λ requested sets come from R_{j}, S_{j}; fewer than cf(i) stages are bounded below i (`infra_78s_eb_req1_bound`, `Ordinal.iSup_lt_of_lt_cof`); the successor pair (`BkSucc1`) at the cover of j is moved along the chain to i. A stage of cofinality > λ is a limit (cf 0 = 0, cf of a successor = 1; for λ = 0 the requested sets are empty). Not a repair.
 - Board (Dec 8): removed edges `infra_78s_eb_matrix → infra_78s_eb_req1/eb_req2`; those proofs use only the `BkSucc1`/`BkSucc2` definitions, not the `eb_matrix` theorem (edges follow citations).
+- `infra_78s_eb_req2` pre-decomposed and assembled (Dec 8), sorry-free: aec.tex 2969 "At a limit i of cofinality
+  greater than λ, every requested list was contained at an earlier stage. Local character applied to that list
+  ... says that its actual type over X_i is free from some earlier stage. Approximations placed in a later
+  intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i."
+  Stubs `infra_78s_er_local` (local character at stage i, base monotone up to i) and `infra_78s_er_transfer`
+  (copies over A still compute the type over B with the same exception estimate when the type over B is free
+  from A). Continuity and `infra_78s_eb_req1_bound` put the list in S_{j0}; the copies at the cover of j1
+  (`BkSucc2`) are moved to X_i. For λ = 0 the list is empty. REPAIR OF STUB DECOMPOSITION:
+  `[CategoricalUnbounded K]` added to `infra_78s_eb_req2` (a standing assumption of `infra_78s_en_build`,
+  needed by Proposition 6.13).

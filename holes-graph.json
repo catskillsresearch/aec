@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T22:59:13Z",
+ "updated": "2026-12-08T23:17:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
+ "sorryCount": 48,
  "doneCount": 1525,
  "counts": {
-  "open": 37,
+  "open": 38,
   "blocked": 42,
-  "provisional": 122,
+  "provisional": 123,
   "done": 1525,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 38,
   "blocked": 38,
-  "provisional": 89,
+  "provisional": 90,
   "done": 1364,
   "idk": 0
  },
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_eb_req1",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
    "id": "infra_78s_eb_req2",
-   "from": "blocked",
-   "to": "open"
+   "from": "open",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -29733,20 +29728,27 @@
    "label": "Prop 7.8 (scheme): closure requirement 2 at stages of cofinality > λ",
    "section": 7,
    "file": "AEC/Section7/infra_78s_eb_req2.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage. Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage. Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): closure requirement 2 at stages of cofinality > λ",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_78s_er_local",
+    "infra_78s_er_transfer"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_78s_eb_req1",
+    "infra_78s_er_local",
+    "infra_78s_er_transfer"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -29882,6 +29884,62 @@
     "Quot.sound"
    ],
    "column": 3
+  },
+  {
+   "id": "infra_78s_er_local",
+   "label": "Prop 7.8 (scheme): local character at a stage of cofinality > λ",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_er_local.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): local character at a stage of cofinality > λ",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_78s_er_transfer",
+   "label": "Prop 7.8 (scheme): free-extension transfer of copies to a larger base",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_er_transfer.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2969 'Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): free-extension transfer of copies to a larger base",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_78s_es_galois",
@@ -66093,6 +66151,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_78s_er_local",
+   "to": "infra_78s_eb_req2",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_er_transfer",
+   "to": "infra_78s_eb_req2",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_eb_req1",
+   "to": "infra_78s_eb_req2",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66234,7 +66307,8 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_eb_matrix",
-  "infra_78s_eb_req2",
+  "infra_78s_er_local",
+  "infra_78s_er_transfer",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

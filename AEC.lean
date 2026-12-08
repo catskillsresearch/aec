@@ -377,6 +377,8 @@ public import AEC.Section7.infra_75s_pf_tests
 public import AEC.Section7.infra_78s_anchors
 public import AEC.Section7.infra_78s_eb_matrix
 public import AEC.Section7.infra_78s_eb_req1
+public import AEC.Section7.infra_78s_er_local
+public import AEC.Section7.infra_78s_er_transfer
 public import AEC.Section7.infra_78s_eb_req2
 public import AEC.Section7.infra_78s_en_build
 public import AEC.Section7.infra_78s_engine
