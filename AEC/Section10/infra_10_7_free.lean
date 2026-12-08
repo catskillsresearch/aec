@@ -24,11 +24,11 @@ theorem infra_10_7_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+    (C : PointedCopies D W) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
         ∀ xs : List N.carrier, xs ≠ [] → (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
@@ -40,8 +40,8 @@ theorem infra_10_7_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
                 (∀ x, k (b x) = h (g x)) ∧
                 (∀ j : Fin xs.length, j < i → ∃ y, k y = h (xs.get j)) ∧
                 ∀ y, k y ≠ h (xs.get i) := by
-  obtain ⟨lam, hlam, hlater⟩ := infra_10_7_free_later K D hD hls0 W hW hlev hne C
-  refine ⟨lam, hlam, ?_⟩
+  obtain ⟨lam, hlam, T, hT, hlater⟩ := infra_10_7_free_later K D hD hls0 W hW hlev hne C hT5
+  refine ⟨lam, hlam, T, hT, ?_⟩
   intro B N g hBW hB hN hg xs hne hpts hindep i
   by_cases hi : i.val = 0
   · exact infra_10_7_free_head K D hD hls0 B N g hB hN hg

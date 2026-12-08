@@ -213,38 +213,52 @@ def PointedCopies.toPointed {K : AbstractElementaryClass.{u}} {D : MinimalData K
 level much larger than λ₀". `B` is an object of the pointed scheme of Proposition 10.6 at an
 eligible level `μ` (a sufficiently closed level, aec.tex 4066: "At all sufficiently closed levels
 µ above the bounds for |m̄₀| = λ₀"), with its indicated copy of `M₀` from `C`, and `lam ≤ μ` for
-the threshold `lam` ("much larger than λ₀"). -/
+the threshold `lam` ("much larger than λ₀"). The level `μ` also lies in the class `T` of
+sufficiently closed levels (INTERPRETATION, not a repair: Prop 6.15's "closed under the bounds
+below", aec.tex 2761, needed by "Bounded testing makes their full types equal", aec.tex 4090);
+Proposition 10.7 provides `T` as an unbounded subclass of `W.eligible`. -/
 def PointedCopies.IsLargeObject {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W) (lam : Cardinal.{u})
-    (B : PointedModel K D) : Prop :=
-  ∃ (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), lam ≤ μ ∧ C.toPointed X = B
+    {W : WorkingScheme K oneVertexShape.{u}} (C : PointedCopies D W) (T : Set Cardinal.{u})
+    (lam : Cardinal.{u}) (B : PointedModel K D) : Prop :=
+  ∃ (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), μ ∈ T ∧ lam ≤ μ ∧
+    C.toPointed X = B
 
 theorem PointedCopies.IsLargeObject.card_eq {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {lam : Cardinal.{u}}
-    {B : PointedModel K D} (h : C.IsLargeObject lam B) :
-    ∃ μ, μ ∈ W.eligible ∧ lam ≤ μ ∧ Model.card B.M = μ := by
-  obtain ⟨μ, hμ, X, hle, rfl⟩ := h
-  exact ⟨μ, hμ, hle, W.vertex_card hμ X PUnit.unit⟩
+    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}
+    {lam : Cardinal.{u}} {B : PointedModel K D} (h : C.IsLargeObject T lam B) :
+    ∃ μ, μ ∈ W.eligible ∧ μ ∈ T ∧ lam ≤ μ ∧ Model.card B.M = μ := by
+  obtain ⟨μ, hμ, X, hT, hle, rfl⟩ := h
+  exact ⟨μ, hμ, hT, hle, W.vertex_card hμ X PUnit.unit⟩
 
 /-- The base's level is eligible: `Model.card B.M ∈ W.eligible`. -/
 theorem PointedCopies.IsLargeObject.card_mem {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {lam : Cardinal.{u}}
-    {B : PointedModel K D} (h : C.IsLargeObject lam B) : Model.card B.M ∈ W.eligible := by
-  obtain ⟨μ, hμ, -, he⟩ := h.card_eq
+    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}
+    {lam : Cardinal.{u}} {B : PointedModel K D} (h : C.IsLargeObject T lam B) :
+    Model.card B.M ∈ W.eligible := by
+  obtain ⟨μ, hμ, -, -, he⟩ := h.card_eq
   exact he ▸ hμ
 
+/-- The base's level lies in the closed class `T`. -/
+theorem PointedCopies.IsLargeObject.card_mem_T {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}
+    {lam : Cardinal.{u}} {B : PointedModel K D} (h : C.IsLargeObject T lam B) :
+    Model.card B.M ∈ T := by
+  obtain ⟨μ, -, hT, -, he⟩ := h.card_eq
+  exact he ▸ hT
+
 theorem PointedCopies.IsLargeObject.card_le {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {lam : Cardinal.{u}}
-    {B : PointedModel K D} (h : C.IsLargeObject lam B) : lam ≤ Model.card B.M := by
-  obtain ⟨μ, -, hle, he⟩ := h.card_eq
+    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}
+    {lam : Cardinal.{u}} {B : PointedModel K D} (h : C.IsLargeObject T lam B) :
+    lam ≤ Model.card B.M := by
+  obtain ⟨μ, -, -, hle, he⟩ := h.card_eq
   exact he ▸ hle
 
 theorem PointedCopies.IsLargeObject.mono {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {lam lam' : Cardinal.{u}}
-    {B : PointedModel K D} (h : C.IsLargeObject lam' B) (hle : lam ≤ lam') :
-    C.IsLargeObject lam B := by
-  obtain ⟨μ, hμ, X, h', he⟩ := h
-  exact ⟨μ, hμ, X, hle.trans h', he⟩
+    {W : WorkingScheme K oneVertexShape.{u}} {C : PointedCopies D W} {T : Set Cardinal.{u}}
+    {lam lam' : Cardinal.{u}} {B : PointedModel K D} (h : C.IsLargeObject T lam' B)
+    (hle : lam ≤ lam') : C.IsLargeObject T lam B := by
+  obtain ⟨μ, hμ, X, hT, h', he⟩ := h
+  exact ⟨μ, hμ, X, hT, hle.trans h', he⟩
 
 /-- A tuple over an object is nonalgebraic: no entry lies in the image of the base. -/
 def TupleOver.NonAlg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

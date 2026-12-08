@@ -205,6 +205,8 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      -- Convention 5.3 (aec.tex 2130): the sufficiently closed levels contain an eligible subclass
+      (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), Model.card P.M = μ →
@@ -261,7 +263,10 @@ fixed diagram within the base does not change type computation over the whole ba
 **Statement (restated, honest form, open):** a one-vertex working package whose eligible levels
 lie above `λ₀`, with objects at every eligible level (no object-free vacuity), every object a
 pointed model, every pointed model at an eligible level isomorphic over the copy to an object,
-categorical (any two same-level objects are structurally isomorphic), and uniqueness of the
+whose sufficiently closed levels contain an eligible subclass in the sense of Convention 5.3
+(aec.tex 2130: "a fixed definable unbounded subclass T closed under suprema of strictly
+increasing countable sequences"), categorical (any two same-level objects are structurally
+isomorphic), and uniqueness of the
 nonalgebraic extension of `p₀` over each object (any two realizations outside it amalgamate over
 it, identified), a choice of the indicated copies of `M₀` preserved pointwise by arrows
 ("Arrows preserve the indicated copy pointwise"), and for tuples over pointed objects whose entry
@@ -274,6 +279,8 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      -- Convention 5.3 (aec.tex 2130): the sufficiently closed levels contain an eligible subclass
+      (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), Model.card P.M = μ →
@@ -320,9 +327,10 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
       ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+      ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔
@@ -332,8 +340,8 @@ theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_7_key_estimate
   have := infra_10_7_coherence
   have := infra_10_7_closure
-  obtain ⟨W, hW, hlev, hne, -, -, -, -, C, -⟩ := proposition_10_6 K D hD
-  exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hls0 W hW hlev hne C⟩
+  obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, -⟩ := proposition_10_6 K D hD
+  exact ⟨W, hW, hlev, hne, C, infra_10_7_remaining K D hD hls0 W hW hlev hne C hT5⟩
 /-- **Proposition 10.7** (Change of base for the geometry). Let `B` be a pointed model at a
 sufficiently closed level much larger than `λ₀`. A finite list of points in an extension of `B`
 is independent over the closed set `P(B)` iff its type over `B` is the product of the
@@ -350,20 +358,20 @@ claim). Now: `xs` lives in a strong extension `g : B → N`; "independent over `
 (INTERPRETATION (Dec 8, NOT a repair of the English proof): "a sufficiently closed level much
 larger than λ₀" (aec.tex 4074) means Prop 6.15's "closed under the bounds below with that cardinal
 included in their fixed input data"; the converse ends "Bounded testing makes their full types
-equal" (aec.tex 4090), which needs the level closed under the testing bounds. The current
-`IsLargeObject lam B` (any eligible level ≥ lam) is therefore still too strong; the faithful form
-requires B's level to lie in an unbounded closure tail T ⊆ W.eligible above λ₀ (see HOLES-NOTES).
-
-`PointedCopies.IsLargeObject`). The former form took an arbitrary pointed model of size `≥ lam`,
+equal" (aec.tex 4090), which needs the level closed under the testing bounds. So B's level lies in
+an unbounded class `T ⊆ W.eligible` (`Tail W.eligible T`) of sufficiently closed levels, the
+closure tail of `general_tail_closed_under` built from Prop 10.6's eligible subclass (Convention
+5.3, aec.tex 2130), `C.IsLargeObject T lam B`; see HOLES-NOTES). The former form took an arbitrary pointed model of size `≥ lam`,
 outside the scheme whose saturation and bounded testing the converse uses. -/
 theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧ (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
       ∃ C : PointedCopies D W, ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+      ∃ T : Set Cardinal.{u}, Tail W.eligible T ∧
       ∀ (B : PointedModel K D) (N : Model K.τ)
         (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject lam B → K.Mem B.M → K.Mem N → K.Strong g →
+        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g →
         ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
           ((∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
               FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) ↔

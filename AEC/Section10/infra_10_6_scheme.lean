@@ -25,6 +25,8 @@ theorem infra_10_6_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      -- Convention 5.3 (aec.tex 2130): the sufficiently closed levels contain an eligible subclass
+      (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
       Nonempty (PointedCopies D W) ∧

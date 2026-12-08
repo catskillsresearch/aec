@@ -117,7 +117,8 @@ theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalU
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (C : PointedCopies D W) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
-      ∀ (B : PointedModel K D), C.IsLargeObject lam B → K.Mem B.M → ∀ n : ℕ,
+      ∀ (T : Set Cardinal.{u}) (B : PointedModel K D), C.IsLargeObject T lam B → K.Mem B.M →
+        ∀ n : ℕ,
         ∃ (N₀ : Model K.τ) (g₀ : Language.Embedding K.τ B.M.carrier N₀.carrier)
           (ys : List N₀.carrier),
           K.Mem N₀ ∧ K.Strong g₀ ∧ ys.length = n ∧
@@ -130,8 +131,8 @@ theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalU
               ∀ y, k y ≠ ys.get i := by
   obtain ⟨hP, -, -⟩ := infra_10_6_pB K D hD W hW hlev hne C
   refine ⟨2 ^ D.lam0, Cardinal.cantor _, ?_⟩
-  intro B hBW hB n
-  obtain ⟨μ, hμ, X, -, rfl⟩ := hBW
+  intro T B hBW hB n
+  obtain ⟨μ, hμ, X, -, -, rfl⟩ := hBW
   exact successive K D hD W C hP n μ hμ X
 
 end

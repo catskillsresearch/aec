@@ -27,6 +27,8 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
+      -- Convention 5.3 (aec.tex 2130): the sufficiently closed levels contain an eligible subclass
+      (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         ∃ P : PointedModel K D, P.M = (W.asSystem hμ X).obj PUnit.unit) ∧
       (∀ μ (hμ : μ ∈ W.eligible) (P : PointedModel K D), Model.card P.M = μ →
@@ -66,8 +68,8 @@ theorem infra_10_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
             q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
-  obtain ⟨W, hW, hlev, hne, hpt, ⟨C⟩, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
-  exact ⟨W, hW, hlev, hne, hpt, hcat, hiso, hamalg, C, infra_10_6_pB K D hD W hW hlev hne C⟩
+  obtain ⟨W, hW, hlev, hne, hT5, hpt, ⟨C⟩, hcat, hiso, hamalg⟩ := infra_10_6_scheme K D hD
+  exact ⟨W, hW, hlev, hne, hT5, hpt, hcat, hiso, hamalg, C, infra_10_6_pB K D hD W hW hlev hne C⟩
 
 end
 end AEC

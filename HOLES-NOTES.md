@@ -2034,3 +2034,22 @@ noted):**
 5. Then pre-decompose `same_type` along aec.tex 4080–4090 (copies chosen in B by saturation;
    Theorem 7.13 chain in a λ₀-section; local character + Prop 6.12 base change; the known product's
    joint diagram; bounded testing closes it), using the carried `g`-closure of T.
+
+### Proposition 10.7 T-class restatement DONE (Dec 8) — NOT a repair of the English proof
+
+Implemented the reading above (approved by Lars). Changes:
+- `PointedCopies.IsLargeObject C T lam B` now requires B's level `μ ∈ T` as well as `lam ≤ μ`
+  (new lemma `card_mem_T`).
+- Prop 10.6 (`infra_10_6_scheme` → `infra_10_6_remaining` → `infra_10_6_assemble` →
+  `proposition_10_6`) also exposes `∃ T5, EligibleSubclass W.eligible T5`: its "sufficiently
+  closed levels µ" (aec.tex 4066) contain an eligible subclass in the sense of Convention 5.3
+  (aec.tex 2130: "The input eligible class S must contain a fixed definable unbounded subclass T
+  closed under suprema of strictly increasing countable sequences"). Lands in the open
+  `infra_10_6_scheme`; no regression.
+- The forward chain (`remaining`, `to_product`, `free`, `free_later`, `free_later_long`,
+  `same_type`) takes `hT5` and concludes `∃ lam, D.lam0 < lam ∧ ∃ T, Tail W.eligible T ∧ ∀ B, ...
+  C.IsLargeObject T lam B → ...`. The class `T` is chosen existentially at each node (exactly as
+  `lam` already was), so `same_type` builds it as the closure tail of
+  `general_tail_closed_under` from `general_levelClosure`, `general_presentationData_F` and
+  `general_lemma_6_5_testing`; it is not threaded as a parameter. `known_product` takes any `T`
+  (it ignores it). `proposition_10_7` provides `W, C, lam, T` with `Tail W.eligible T`.
