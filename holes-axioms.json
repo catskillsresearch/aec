@@ -3039,7 +3039,6 @@
   ],
   "infra_79s_anchor_transport": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],

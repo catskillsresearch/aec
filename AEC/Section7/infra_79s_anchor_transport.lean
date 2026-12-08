@@ -43,7 +43,29 @@ theorem infra_79s_anchor_transport {K : AbstractElementaryClass.{u}} {S : System
           (typeJoint (p := q.restrict ι hι) Z0)
           (typeJoint (p := q.restrict (SystemArrow.comp φ toA)
             (W.comp φ toA (W.structural_iso X A φ hφ) htoA)) Z0) := by
-  sorry
+  classical
+  choose y hy using hanch
+  let xs : seq.κIndex × q.idx → Occurrence K S (W.asSystem hν X) :=
+    fun ik => seq.family ik.1 ik.2
+  let ys : seq.κIndex × q.idx → Occurrence K S (W.asSystem hν A) :=
+    fun ik => ⟨(xs ik).1, y (xs ik).1 (xs ik).2⟩
+  have hα : #(seq.κIndex × q.idx) < ν := seq.concat_bounded
+  obtain ⟨φ, hφ, hys⟩ := infra_79s_anchor_iso X A B ι toA hι htoA xs ys hα (hα.trans_le hνμ)
+    (fun ik => by
+      show (⟨(xs ik).1, ι.onVertex (xs ik).1 (xs ik).2⟩ : Occurrence K S (W.asSystem hμ B)) =
+        ⟨(xs ik).1, toA.onVertex (xs ik).1 (y (xs ik).1 (xs ik).2)⟩
+      rw [hy])
+  refine ⟨φ, hφ, fun Z0 hβτ hβν => ?_⟩
+  refine infra_79s_anchor_answers ι (SystemArrow.comp φ toA) hι _ q hT seq ?_ hidx hνμ hlen
+    Z0 hβτ hβν
+  intro i k
+  have h1 := hys (i, k)
+  have h2 : y (xs (i, k)).1 (xs (i, k)).2 = φ.onVertex (xs (i, k)).1 (xs (i, k)).2 :=
+    eq_of_heq (Sigma.mk.inj h1).2
+  show (⟨(xs (i, k)).1, ι.onVertex (xs (i, k)).1 (xs (i, k)).2⟩ :
+      Occurrence K S (W.asSystem hμ B)) =
+    ⟨(xs (i, k)).1, toA.onVertex (xs (i, k)).1 (φ.onVertex (xs (i, k)).1 (xs (i, k)).2)⟩
+  rw [← h2, hy]
 
 end
 end AEC
