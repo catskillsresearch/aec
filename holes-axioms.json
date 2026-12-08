@@ -2786,7 +2786,25 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_713s_wu_base_R": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_cof_R": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_713s_wu_common": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_good": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -2797,7 +2815,31 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_713s_wu_limit_finish": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_713s_wu_long": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_nonsurj_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_nontriv_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_recursion": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -2809,8 +2851,32 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_713s_wu_stable_R": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_stable_side": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_713s_wu_succ": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_succ_R": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wu_trivial_R": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6820,7 +6886,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:35:21Z",
+ "generated": "2026-12-08T21:39:29Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7357,11 +7423,22 @@
   "infra_713s_unique": "theorem",
   "infra_713s_witness": "theorem",
   "infra_713s_witness_unique": "theorem",
+  "infra_713s_wu_base_R": "theorem",
+  "infra_713s_wu_cof_R": "theorem",
   "infra_713s_wu_common": "theorem",
+  "infra_713s_wu_good": "theorem",
   "infra_713s_wu_limit": "theorem",
+  "infra_713s_wu_limit_finish": "theorem",
   "infra_713s_wu_long": "theorem",
+  "infra_713s_wu_nonsurj_card": "theorem",
+  "infra_713s_wu_nontriv_card": "theorem",
+  "infra_713s_wu_recursion": "theorem",
   "infra_713s_wu_short": "theorem",
+  "infra_713s_wu_stable_R": "theorem",
+  "infra_713s_wu_stable_side": "theorem",
   "infra_713s_wu_succ": "theorem",
+  "infra_713s_wu_succ_R": "theorem",
+  "infra_713s_wu_trivial_R": "theorem",
   "infra_72_ext_align_mixed": "theorem",
   "infra_72_level_hull": "theorem",
   "infra_72_marginal_galois": "theorem",

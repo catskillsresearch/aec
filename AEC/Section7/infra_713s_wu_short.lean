@@ -1,13 +1,12 @@
 module
 
-public import AEC.Section7.infra_713s_wu_succ
-public import AEC.Section7.infra_713s_wu_limit
+public import AEC.Section7.infra_713s_wu_recursion
 
 /-!
 - result: Lemma 7.12(2) (uniqueness), arbitrary working scheme
 - step: the common objects `N_i`, chains of length at most the level
 - excerpt: aec.tex 3036 "In uses at level µ, the chain has total size µ, in particular |δ| ≤ µ"; 3056-3058 "Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. At a successor, ... At limits, coherent unions give the required arrows. The final common ambient identifies every mark."
-- note: piece of `infra_713s_wu_common`; general-scheme port of `infra_712u_common_short` (the recursion `infra_712u_good` along `j ≤ δ`): `infra_713s_wu_succ` at successors, `infra_713s_wu_limit` at limits (`#(Set.Iio k) ≤ µ` from `|δ| ≤ µ`). Interpretation, not a repair.
+- note: piece of `infra_713s_wu_common`; general-scheme port of `infra_712u_common_short` (the recursion `infra_712u_good` along `j ≤ δ`). REPAIR OF STUB DECOMPOSITION: the recursion `infra_713s_wu_recursion` (port of `infra_712u_good2`, which subsumes `infra_712u_good`) serves every chain length, with `infra_713s_wu_succ` at successors and the coherent union `infra_713s_wu_limit` at limits (a cofinal set of at most µ indices; here all of `Set.Iio k`, since `|δ| ≤ µ`), so this case is its restriction. Interpretation, not a repair of the English proof.
 -/
 
 @[expose] public section
@@ -41,7 +40,10 @@ theorem infra_713s_wu_short {K : AbstractElementaryClass.{u}} {S : SystemShape.{
           ∀ (i : L.δ) (a : L.indexAt i),
             g.mapOcc (C.mark i ⊤ (WithTop.coe_lt_top i) a) =
               g'.mapOcc (C'.mark (e i) ⊤ (WithTop.coe_lt_top (e i)) (ei i a)) := by
-  sorry
+  obtain ⟨T, hT, H⟩ := infra_713s_wu_recursion W hW T5 hT5
+  refine ⟨T, hT, ?_⟩
+  intro μ hμT hμ X L L' _ _ _ _ e ei hfin hsz hδ C C' hone
+  exact H μ hμT hμ X L L' e ei hfin hsz C C' hone
 
 end
 end AEC

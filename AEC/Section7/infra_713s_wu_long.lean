@@ -1,13 +1,12 @@
 module
 
-public import AEC.Section7.infra_713s_wu_succ
-public import AEC.Section7.infra_713s_wu_limit
+public import AEC.Section7.infra_713s_wu_recursion
 
 /-!
 - result: Lemma 7.12(2) (uniqueness), arbitrary working scheme
 - step: the common objects `N_i`, chains longer than the level
 - excerpt: aec.tex 3036 "In uses at level µ, the chain has total size µ, in particular |δ| ≤ µ"; 3051 "For a list of total length at most the level, the assertion means that one amalgam identifies the entire lists"; 3058 "At limits, coherent unions give the required arrows."
-- note: piece of `infra_713s_wu_common`; general-scheme port of `infra_712u_common_long` (`infra_712u_good2`). The Lean `TupleList` allows empty entries, so a list of total size `< µ` may have `|δ| > µ`; all but fewer than `µ` successor steps of each chain are then onto (`infra_712u_nontrivial_card`), and the recursion keeps the common object at those steps and at limits where both chains are eventually constant (`infra_712u_packed_limit_stable`), using `infra_713s_wu_limit` at the other limits. Interpretation, not a repair.
+- note: piece of `infra_713s_wu_common`; general-scheme port of `infra_712u_common_long` (`infra_712u_good2`). The Lean `TupleList` allows empty entries, so a list of total size `< µ` may have `|δ| > µ`; all but at most `µ` indices are trivial (empty entry, onto steps on both chains, `infra_713s_wu_nontriv_card`), and the recursion `infra_713s_wu_recursion` keeps the common object at those steps (`infra_713s_wu_trivial_R`) and at limits where the system is constant (`infra_713s_wu_stable_R`), using the coherent union `infra_713s_wu_limit` over the cofinal nontrivial indices at the other limits (`infra_713s_wu_cof_R`). REPAIR OF STUB DECOMPOSITION: this case is the restriction of `infra_713s_wu_recursion`, which serves every length. Interpretation, not a repair of the English proof.
 -/
 
 @[expose] public section
@@ -41,7 +40,10 @@ theorem infra_713s_wu_long {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           ∀ (i : L.δ) (a : L.indexAt i),
             g.mapOcc (C.mark i ⊤ (WithTop.coe_lt_top i) a) =
               g'.mapOcc (C'.mark (e i) ⊤ (WithTop.coe_lt_top (e i)) (ei i a)) := by
-  sorry
+  obtain ⟨T, hT, H⟩ := infra_713s_wu_recursion W hW T5 hT5
+  refine ⟨T, hT, ?_⟩
+  intro μ hμT hμ X L L' _ _ _ _ e ei hfin hsz hδ C C' hone
+  exact H μ hμT hμ X L L' e ei hfin hsz C C' hone
 
 end
 end AEC

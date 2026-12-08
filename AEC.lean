@@ -418,6 +418,8 @@ public import AEC.Section7.infra_713s_lift_det
 public import AEC.Section7.infra_713s_cf_project_mixed
 public import AEC.Section7.infra_713s_finite_base_change_mixed
 public import AEC.Section7.infra_713s_lift_proj_mixed
+public import AEC.Section7.infra_713s_wu_packed
+public import AEC.Section7.infra_713s_wu_recursion
 public import AEC.Section7.infra_713s_wu_short
 public import AEC.Section7.infra_713s_wu_long
 public import AEC.Section7.infra_713s_wu_common

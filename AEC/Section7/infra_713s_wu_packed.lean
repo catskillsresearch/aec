@@ -1,0 +1,363 @@
+module
+
+public import AEC.Section7.infra_713s_wu_succ
+public import AEC.Section7.infra_713s_wu_limit
+
+/-!
+- result: Lemma 7.12(2) (uniqueness), arbitrary working scheme
+- step: packed states of the common-object recursion and their successor, limit and base steps
+- excerpt: aec.tex 3056-3058 "Build common objects N_i and coherent arrows from M_i^0, M_i^1 into N_i, agreeing on A and identifying all marks already processed. At a successor, take the free lift over N_i of the next common marginal type over A ... Retain the old common object throughout. At limits, coherent unions give the required arrows."
+- note: piece of `infra_713s_wu_recursion`; general-scheme port of the packed recursion of
+  `Lemma712Common` (`infra_712u_State`, `_succ_R`, `_trivial_R`, `_base_R`, `_stable_R`,
+  `_cof_R`, `_nontriv_card`). Level-`μ` objects of an arbitrary scheme have their own
+  carriers, so a packed arrow is a function on the disjoint union of all level-`μ` occurrences
+  (`infra_713s_wuU`) that agrees on the occurrences of its source with a permitted arrow; all
+  laws are stated on the source occurrences only. Interpretation, not a repair.
+-/
+
+@[expose] public section
+
+namespace AEC
+noncomputable section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
+  {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+
+/-- The disjoint union of the occurrences of all level-`μ` objects. -/
+abbrev infra_713s_wuU (W : WorkingScheme K S) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) :
+    Type u :=
+  Σ X : W.Object μ hμ, Occurrence K S (W.asSystem hμ X)
+
+/-- `f` agrees on the occurrences of `X` with a permitted arrow `X → Y`. -/
+def infra_713s_wuIsArr (X Y : W.Object μ hμ)
+    (f : infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ) : Prop :=
+  ∃ a : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y), W.permitted (X := X) (Y := Y) a ∧
+    ∀ o, f ⟨X, o⟩ = ⟨Y, a.mapOcc o⟩
+
+open Classical in
+/-- The packed form of an arrow (identity off its source). -/
+def infra_713s_wuPack {X Y : W.Object μ hμ}
+    (a : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)) :
+    infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ := fun z =>
+  if h : z.1 = X then ⟨Y, a.mapOcc (h ▸ z.2)⟩ else z
+
+theorem infra_713s_wuPack_apply {X Y : W.Object μ hμ}
+    (a : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (o : Occurrence K S (W.asSystem hμ X)) :
+    infra_713s_wuPack a ⟨X, o⟩ = ⟨Y, a.mapOcc o⟩ := by
+  unfold infra_713s_wuPack
+  rw [dite_eq_left rfl]
+
+theorem infra_713s_wuIsArr.of_arrow {X Y : W.Object μ hμ}
+    (a : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (ha : W.permitted (X := X) (Y := Y) a) :
+    infra_713s_wuIsArr X Y (infra_713s_wuPack a) :=
+  ⟨a, ha, infra_713s_wuPack_apply a⟩
+
+/-- The arrow underlying a packed arrow. -/
+def infra_713s_wuIsArr.arr {X Y : W.Object μ hμ}
+    {f : infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ} (h : infra_713s_wuIsArr X Y f) :
+    SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y) :=
+  Classical.choose h
+
+theorem infra_713s_wuIsArr.arr_perm {X Y : W.Object μ hμ}
+    {f : infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ} (h : infra_713s_wuIsArr X Y f) :
+    W.permitted (X := X) (Y := Y) h.arr :=
+  (Classical.choose_spec h).1
+
+theorem infra_713s_wuIsArr.arr_apply {X Y : W.Object μ hμ}
+    {f : infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ} (h : infra_713s_wuIsArr X Y f)
+    (o : Occurrence K S (W.asSystem hμ X)) : f ⟨X, o⟩ = ⟨Y, h.arr.mapOcc o⟩ :=
+  (Classical.choose_spec h).2 o
+
+theorem infra_713s_wu_occ_inj {Y : W.Object μ hμ} {o o' : Occurrence K S (W.asSystem hμ Y)}
+    (h : (⟨Y, o⟩ : infra_713s_wuU W μ hμ) = ⟨Y, o'⟩) : o = o' :=
+  eq_of_heq (Sigma.mk.inj_iff.mp h).2
+
+theorem infra_713s_wu_arrow_eq {X Y : SystemObject K S} {a b : SystemArrow K S X Y}
+    (h : ∀ o : Occurrence K S X, a.mapOcc o = b.mapOcc o) : a = b :=
+  SystemArrow.ext fun v => DFunLike.ext _ _ fun x => eq_of_heq (Sigma.mk.inj_iff.mp (h ⟨v, x⟩)).2
+
+theorem infra_713s_wuIsArr.comp {X Y Z : W.Object μ hμ}
+    {f g : infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ}
+    (hf : infra_713s_wuIsArr X Y f) (hg : infra_713s_wuIsArr Y Z g) :
+    infra_713s_wuIsArr X Z (g ∘ f) :=
+  ⟨SystemArrow.comp hf.arr hg.arr, W.comp _ _ hf.arr_perm hg.arr_perm, fun o => by
+    show g (f ⟨X, o⟩) = _
+    rw [hf.arr_apply, hg.arr_apply]
+    rfl⟩
+
+theorem infra_713s_wuIsArr.id (X : W.Object μ hμ) : infra_713s_wuIsArr X X id :=
+  ⟨SystemArrow.refl _, W.structural_iso _ _ _ (W.isStructIso_refl _), fun o => rfl⟩
+
+section ChainFacts
+variable {A₀ : W.Object μ hμ} {L₀ : TupleList W hμ A₀} [LinearOrder L₀.δ]
+  (D : General.TiedListWitnessingChain L₀)
+
+theorem infra_713s_wu_step_mapOcc {i j k : WithTop L₀.δ} (hij : i ≤ j) (hjk : j ≤ k)
+    (o : Occurrence K S (W.asSystem hμ (D.stage i))) :
+    (D.step hjk).mapOcc ((D.step hij).mapOcc o) = (D.step (hij.trans hjk)).mapOcc o := by
+  obtain ⟨v, x⟩ := o
+  exact congrArg (fun y => (⟨v, y⟩ : Occurrence K S (W.asSystem hμ (D.stage k))))
+    (DFunLike.congr_fun (D.step_comp hij hjk v) x)
+
+theorem infra_713s_wu_into_mapOcc {i j : WithTop L₀.δ} (h : i ≤ j)
+    (o : Occurrence K S (W.asSystem hμ A₀)) :
+    (D.step h).mapOcc ((D.into i).mapOcc o) = (D.into j).mapOcc o := by
+  obtain ⟨v, x⟩ := o
+  exact congrArg (fun y => (⟨v, y⟩ : Occurrence K S (W.asSystem hμ (D.stage j))))
+    (DFunLike.congr_fun (D.into_step h v) x)
+
+theorem infra_713s_wu_step_self {i : WithTop L₀.δ} (h : i ≤ i)
+    (o : Occurrence K S (W.asSystem hμ (D.stage i))) : (D.step h).mapOcc o = o := by
+  rw [infra_713s_wu_step_refl D i h]
+  rfl
+
+/-- An onto step of a witnessing chain has a permitted inverse. -/
+theorem infra_713s_wu_step_inverse {i j : WithTop L₀.δ} (h : i ≤ j)
+    (hs : ∀ v, Function.Surjective ((D.step h).onVertex v)) :
+    ∃ ψ : SystemArrow K S (W.asSystem hμ (D.stage j)) (W.asSystem hμ (D.stage i)),
+      W.permitted (X := D.stage j) (Y := D.stage i) ψ ∧
+      (∀ o, ψ.mapOcc ((D.step h).mapOcc o) = o) ∧ ∀ o, (D.step h).mapOcc (ψ.mapOcc o) = o := by
+  obtain ⟨ψ, h1, h2⟩ := infra_713s_wu_inverse_arrow (D.step h)
+    fun v => ⟨((D.step h).onVertex v).injective, hs v⟩
+  refine ⟨ψ, W.coherent ψ (SystemArrow.refl _) (D.step h)
+    (W.structural_iso _ _ _ (W.isStructIso_refl _)) (D.step_arrow h)
+    (fun v => DFunLike.ext _ _ fun x => h1 v x), fun o => ?_, fun o => ?_⟩
+  · obtain ⟨v, x⟩ := o
+    exact congrArg (Sigma.mk v) (h2 v x)
+  · obtain ⟨v, x⟩ := o
+    exact congrArg (Sigma.mk v) (h1 v x)
+
+/-- At a first stage the inclusion of `A` has a permitted inverse (`M_0 = A`). -/
+theorem infra_713s_wu_into_inverse (k : WithTop L₀.δ) (hk : ∀ j, k ≤ j) :
+    ∃ r : SystemArrow K S (W.asSystem hμ (D.stage k)) (W.asSystem hμ A₀),
+      W.permitted (X := D.stage k) (Y := A₀) r ∧
+      (∀ o, r.mapOcc ((D.into k).mapOcc o) = o) ∧ ∀ o, (D.into k).mapOcc (r.mapOcc o) = o := by
+  obtain ⟨r, h1, h2⟩ := infra_713s_wu_inverse_arrow (D.into k) (D.first k hk)
+  refine ⟨r, W.coherent r (SystemArrow.refl _) (D.into k)
+    (W.structural_iso _ _ _ (W.isStructIso_refl _)) (D.into_arrow k)
+    (fun v => DFunLike.ext _ _ fun x => h1 v x), fun o => ?_, fun o => ?_⟩
+  · obtain ⟨v, x⟩ := o
+    exact congrArg (Sigma.mk v) (h2 v x)
+  · obtain ⟨v, x⟩ := o
+    exact congrArg (Sigma.mk v) (h1 v x)
+
+/-- **Onto steps pass to limits** (continuity; port of `infra_712u_surj_limit`). -/
+theorem infra_713s_wu_surj_limit (k : WithTop L₀.δ) (hs : ∀ i, ¬ i ⋖ k) (b : WithTop L₀.δ)
+    (hb : b < k)
+    (hsb : ∀ i (h : b ≤ i), i < k → ∀ v, Function.Surjective ((D.step h).onVertex v)) :
+    ∀ v, Function.Surjective ((D.step (le_of_lt hb)).onVertex v) := by
+  intro v x
+  obtain ⟨i, h, y, rfl⟩ := D.continuous k hs ⟨b, hb⟩ v x
+  have him : i ≤ max i b := le_max_left _ _
+  have hbm : b ≤ max i b := le_max_right _ _
+  have hmk : max i b < k := max_lt h hb
+  obtain ⟨z, hz⟩ := hsb (max i b) hbm hmk v ((D.step him).onVertex v y)
+  refine ⟨z, ?_⟩
+  have e1 := DFunLike.congr_fun (D.step_comp hbm (le_of_lt hmk) v) z
+  have e2 := DFunLike.congr_fun (D.step_comp him (le_of_lt hmk) v) y
+  exact e1.symm.trans ((congrArg _ hz).trans e2)
+
+/-- **Few non-onto steps (stub).** -/
+theorem infra_713s_wu_nonsurj_card (v : S.Vertex) :
+    #{β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k, ¬ Function.Surjective ((D.step h.le).onVertex v)} ≤
+      μ := by
+  sorry
+
+end ChainFacts
+
+/-- The successor property of `infra_713s_wu_succ` at one level. -/
+def infra_713s_wuSuccHyp (W : WorkingScheme K S) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) :
+    Prop :=
+  ∀ {A M M' N : W.Object μ hμ}
+        (a : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ M))
+        (a' : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ M'))
+        (g : SystemArrow K S (W.asSystem hμ M) (W.asSystem hμ N))
+        (g' : SystemArrow K S (W.asSystem hμ M') (W.asSystem hμ N))
+        (ha : W.permitted (X := A) (Y := M) a) (ha' : W.permitted (X := A) (Y := M') a')
+        (hg : W.permitted (X := M) (Y := N) g) (hg' : W.permitted (X := M') (Y := N) g'),
+        SystemArrow.comp a g = SystemArrow.comp a' g' →
+        ∀ (q : TupleOver K S W hμ M) (q' : TupleOver K S W hμ M'),
+          q.ν = μ → q'.ν = μ → #q.idx < μ →
+          General.IsTiedFree a (q.restrict a ha) q (Equiv.refl _) →
+          General.IsTiedFree a' (q'.restrict a' ha') q' (Equiv.refl _) →
+          ∀ e : q'.idx ≃ q.idx,
+          SameGaloisType (q'.restrict a' ha') (q.restrict a ha) e (Equiv.refl _) →
+          ∃ (N₁ : W.Object μ hμ)
+            (h : SystemArrow K S (W.asSystem hμ N) (W.asSystem hμ N₁))
+            (k : SystemArrow K S (W.asSystem q.hν q.host) (W.asSystem hμ N₁))
+            (k' : SystemArrow K S (W.asSystem q'.hν q'.host) (W.asSystem hμ N₁)),
+            W.permitted (X := N) (Y := N₁) h ∧ W.permitted (X := q.host) (Y := N₁) k ∧
+            W.permitted (X := q'.host) (Y := N₁) k' ∧
+            SystemArrow.comp q.incl k = SystemArrow.comp g h ∧
+            SystemArrow.comp q'.incl k' = SystemArrow.comp g' h ∧
+            ∀ x : q.idx, k.mapOcc (q.val x) = k'.mapOcc (q'.val (e.symm x))
+
+/-- A packed state: the common object with the packed arrows from both current stages. -/
+abbrev infra_713s_wuState (W : WorkingScheme K S) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) :=
+  W.Object μ hμ × (infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ) ×
+    (infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+
+section Chain
+variable {A : W.Object μ hμ} {L L' : TupleList W hμ A} [LinearOrder L.δ] [LinearOrder L'.δ]
+  (C : General.TiedListWitnessingChain L) (C' : General.TiedListWitnessingChain L')
+  (e : L.δ ≃o L'.δ) (ei : ∀ i, L.indexAt i ≃ L'.indexAt (e i))
+
+/-- A state is valid at stage `k`: both arrows, agreeing on `A`, identifying the marks below
+`k` (aec.tex 3056 "agreeing on A and identifying all marks already processed"). -/
+def infra_713s_wuOK (k : WithTop L.δ) (s : infra_713s_wuState W μ hμ) : Prop :=
+  infra_713s_wuIsArr (C.stage k) s.1 s.2.1 ∧
+  infra_713s_wuIsArr (C'.stage (e.withTopCongr k)) s.1 s.2.2 ∧
+  (∀ o : Occurrence K S (W.asSystem hμ A),
+    s.2.1 ⟨C.stage k, (C.into k).mapOcc o⟩ =
+      s.2.2 ⟨C'.stage (e.withTopCongr k), (C'.into (e.withTopCongr k)).mapOcc o⟩) ∧
+  ∀ (m : L.δ) (hm : (m : WithTop L.δ) < k) (a : L.indexAt m),
+    s.2.1 ⟨C.stage k, C.mark m k hm a⟩ =
+      s.2.2 ⟨C'.stage (e.withTopCongr k),
+        C'.mark (e m) (e.withTopCongr k) (e.withTopCongr.strictMono hm) (ei m a)⟩
+
+/-- Successor specification: a valid state at `k` with a transition from the old object
+compatible with the chain steps. -/
+def infra_713s_wuSuccSpec (β k : WithTop L.δ) (s : infra_713s_wuState W μ hμ)
+    (R : infra_713s_wuState W μ hμ × (infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)) : Prop :=
+  infra_713s_wuOK C C' e ei k R.1 ∧ infra_713s_wuIsArr s.1 R.1.1 R.2 ∧
+  ∀ h : β ≤ k,
+    (∀ o, R.1.2.1 ⟨C.stage k, (C.step h).mapOcc o⟩ = R.2 (s.2.1 ⟨C.stage β, o⟩)) ∧
+    (∀ o, R.1.2.2 ⟨C'.stage (e.withTopCongr k), (C'.step (e.withTopCongr.monotone h)).mapOcc o⟩ =
+      R.2 (s.2.2 ⟨C'.stage (e.withTopCongr β), o⟩))
+
+/-- A trivial index: empty entry, both chains' steps onto. -/
+def infra_713s_wuTriv (β : WithTop L.δ) : Prop :=
+  (∀ j : L.δ, β = ↑j → IsEmpty (L.indexAt j)) ∧
+  ∀ k (h : β ⋖ k) v, Function.Surjective ((C.step h.le).onVertex v) ∧
+    Function.Surjective ((C'.step (e.withTopCongr.monotone h.le)).onVertex v)
+
+/-- Limit hypotheses on the earlier states and transitions. -/
+def infra_713s_wuLimHyp (k : WithTop L.δ) (cf : Set.Iio k → infra_713s_wuState W μ hμ)
+    (mf : Set.Iio k → Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ) : Prop :=
+  (∀ i, ¬ i ⋖ k) ∧ (∃ i, i < k) ∧ (∀ i : Set.Iio k, infra_713s_wuOK C C' e ei i.1 (cf i)) ∧
+  (∀ i j, i ≤ j → infra_713s_wuIsArr (cf i).1 (cf j).1 (mf i j)) ∧
+  (∀ i o, mf i i ⟨(cf i).1, o⟩ = ⟨(cf i).1, o⟩) ∧
+  (∀ i j l, i ≤ j → j ≤ l → ∀ o, mf i l ⟨(cf i).1, o⟩ = mf j l (mf i j ⟨(cf i).1, o⟩)) ∧
+  (∀ i j (h : i ≤ j) o, mf i j ((cf i).2.1 ⟨C.stage i.1, o⟩) =
+    (cf j).2.1 ⟨C.stage j.1, (C.step (show i.1 ≤ j.1 from h)).mapOcc o⟩) ∧
+  (∀ i j (h : i ≤ j) o, mf i j ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩) =
+    (cf j).2.2 ⟨C'.stage (e.withTopCongr j.1),
+      (C'.step (e.withTopCongr.monotone (show i.1 ≤ j.1 from h))).mapOcc o⟩)
+
+/-- Limit specification. -/
+def infra_713s_wuLimSpec (k : WithTop L.δ) (cf : Set.Iio k → infra_713s_wuState W μ hμ)
+    (mf : Set.Iio k → Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+    (R : infra_713s_wuState W μ hμ × (Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)) :
+    Prop :=
+  infra_713s_wuOK C C' e ei k R.1 ∧ (∀ i, infra_713s_wuIsArr (cf i).1 R.1.1 (R.2 i)) ∧
+  (∀ i j, i ≤ j → ∀ o, R.2 j (mf i j ⟨(cf i).1, o⟩) = R.2 i ⟨(cf i).1, o⟩) ∧
+  (∀ i o, R.1.2.1 ⟨C.stage k, (C.step (le_of_lt i.2)).mapOcc o⟩ =
+    R.2 i ((cf i).2.1 ⟨C.stage i.1, o⟩)) ∧
+  (∀ i o, R.1.2.2 ⟨C'.stage (e.withTopCongr k),
+      (C'.step (e.withTopCongr.monotone (le_of_lt i.2))).mapOcc o⟩ =
+    R.2 i ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩))
+
+/-- The system is constant from `b` on (same object, identity transitions, onto steps). -/
+def infra_713s_wuStableAt (k : WithTop L.δ) (cf : Set.Iio k → infra_713s_wuState W μ hμ)
+    (mf : Set.Iio k → Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+    (b : Set.Iio k) : Prop :=
+  (∀ i, b ≤ i → (cf i).1 = (cf b).1) ∧
+  (∀ i, b ≤ i → ∀ w : infra_713s_wuU W μ hμ, w.1 = (cf b).1 → mf b i w = w) ∧
+  (∀ i (h : b ≤ i) v, Function.Surjective ((C.step (show b.1 ≤ i.1 from h)).onVertex v)) ∧
+  (∀ i (h : b ≤ i) v, Function.Surjective
+    ((C'.step (e.withTopCongr.monotone (show b.1 ≤ i.1 from h))).onVertex v))
+
+/-- **7.12(2) successor, packed (any scheme).** -/
+theorem infra_713s_wu_succ_R (Hs : infra_713s_wuSuccHyp W μ hμ) (hap : General.AmalgamationAt W hμ)
+    (hW : IsWorkingPackage W) (hsz : #(Σ i, L.indexAt i) < μ)
+    (hone : ∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _))
+    (β k : WithTop L.δ) (hβ : β ⋖ k) (s : infra_713s_wuState W μ hμ)
+    (hs : infra_713s_wuOK C C' e ei β s) :
+    ∃ R, infra_713s_wuSuccSpec C C' e ei β k s R := by
+  sorry
+
+/-- **Trivial successor step, packed (any scheme).** Empty entry and onto steps: keep the
+state ("Retain the old common object throughout", aec.tex 3058). -/
+theorem infra_713s_wu_trivial_R (β k : WithTop L.δ) (hβ : β ⋖ k) (s : infra_713s_wuState W μ hμ)
+    (hs : infra_713s_wuOK C C' e ei β s) (hT : infra_713s_wuTriv C C' e β) :
+    ∃ R, infra_713s_wuSuccSpec C C' e ei β k s R ∧ R.1.1 = s.1 ∧ R.2 = id := by
+  sorry
+
+/-- **The base state (any scheme).** `M_0 = A` on both chains: the inverse inclusions. -/
+theorem infra_713s_wu_base_R (k : WithTop L.δ) (hk : IsMin k) :
+    ∃ s, infra_713s_wuOK C C' e ei k s := by
+  sorry
+
+/-- **Validity at a limit (any scheme).** -/
+theorem infra_713s_wu_limit_finish (k : WithTop L.δ) (hs : ∀ i, ¬ i ⋖ k) (hne : ∃ i, i < k)
+    (cf : Set.Iio k → infra_713s_wuState W μ hμ)
+    (hok : ∀ i : Set.Iio k, infra_713s_wuOK C C' e ei i.1 (cf i))
+    (R : infra_713s_wuState W μ hμ)
+    (l : Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+    (HG : infra_713s_wuIsArr (C.stage k) R.1 R.2.1)
+    (HG' : infra_713s_wuIsArr (C'.stage (e.withTopCongr k)) R.1 R.2.2)
+    (H1 : ∀ i o, R.2.1 ⟨C.stage k, (C.step (le_of_lt i.2)).mapOcc o⟩ =
+      l i ((cf i).2.1 ⟨C.stage i.1, o⟩))
+    (H2 : ∀ i o, R.2.2 ⟨C'.stage (e.withTopCongr k),
+        (C'.step (e.withTopCongr.monotone (le_of_lt i.2))).mapOcc o⟩ =
+      l i ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩)) :
+    infra_713s_wuOK C C' e ei k R := by
+  sorry
+
+/-- **7.12(2) limit, cofinal union (any scheme).** At a limit with a cofinal set of at most `μ`
+earlier indices, the coherent union of the common objects (`infra_713s_wu_limit`, aec.tex 3058
+"At limits, coherent unions give the required arrows") is the next state. -/
+theorem infra_713s_wu_cof_R (hW : IsWorkingPackage W) (k : WithTop L.δ)
+    (cf : Set.Iio k → infra_713s_wuState W μ hμ)
+    (mf : Set.Iio k → Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+    (H : infra_713s_wuLimHyp C C' e ei k cf mf)
+    (HC : ∃ D : Set (Set.Iio k), #D ≤ μ ∧ ∀ i, ∃ d ∈ D, i ≤ d) :
+    ∃ R, infra_713s_wuLimSpec C C' e ei k cf mf R := by
+  sorry
+
+/-- One side of the stable limit: the function on `M_κ` is the one on `M_{φ b}` after the
+inverse of the onto step `φ b → κ`. -/
+theorem infra_713s_wu_stable_side {A₀ : W.Object μ hμ} {L₀ : TupleList W hμ A₀}
+    [LinearOrder L₀.δ] (D : General.TiedListWitnessingChain L₀) (κ : WithTop L₀.δ)
+    {ι : Type u} [LinearOrder ι] (φ : ι → WithTop L₀.δ) (hφm : Monotone φ) (hφ : ∀ i, φ i < κ)
+    (b : ι) (Nb : W.Object μ hμ) (G : ι → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+    (n : ι → ι → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+    (hGb : infra_713s_wuIsArr (D.stage (φ b)) Nb (G b))
+    (hnb : ∀ i, b ≤ i → ∀ w : infra_713s_wuU W μ hμ, w.1 = Nb → n b i w = w)
+    (hsb : ∀ i (h : b ≤ i) v, Function.Surjective ((D.step (hφm h)).onVertex v))
+    (hsk : ∀ v, Function.Surjective ((D.step (le_of_lt (hφ b))).onVertex v))
+    (hnG : ∀ i j (h : i ≤ j) o, n i j (G i ⟨D.stage (φ i), o⟩) =
+      G j ⟨D.stage (φ j), (D.step (hφm h)).mapOcc o⟩) :
+    ∃ Gk, infra_713s_wuIsArr (D.stage κ) Nb Gk ∧
+      ∀ i o, Gk ⟨D.stage κ, (D.step (le_of_lt (hφ i))).mapOcc o⟩ =
+        (if i ≤ b then n i b else id) (G i ⟨D.stage (φ i), o⟩) := by
+  sorry
+
+/-- **7.12(2) limit, stable case (any scheme).** The system is constant from `b` on: keep
+`N_b` ("Retain the old common object throughout", aec.tex 3058). -/
+theorem infra_713s_wu_stable_R (k : WithTop L.δ) (cf : Set.Iio k → infra_713s_wuState W μ hμ)
+    (mf : Set.Iio k → Set.Iio k → infra_713s_wuU W μ hμ → infra_713s_wuU W μ hμ)
+    (H : infra_713s_wuLimHyp C C' e ei k cf mf) (b : Set.Iio k)
+    (HS : infra_713s_wuStableAt C C' e k cf mf b) :
+    ∃ R, infra_713s_wuLimSpec C C' e ei k cf mf R ∧ R.1.1 = (cf b).1 ∧
+      (∀ i, b ≤ i → ∀ w : infra_713s_wuU W μ hμ, w.1 = (cf i).1 → R.2 i w = w) ∧
+      (∀ i, i ≤ b → ∀ w, R.2 i w = mf i b w) := by
+  sorry
+
+/-- **Few nontrivial indices (any scheme).** -/
+theorem infra_713s_wu_nontriv_card (hsz : #(Σ i, L.indexAt i) < μ) :
+    #{β : WithTop L.δ // ¬ infra_713s_wuTriv C C' e β} ≤ μ := by
+  sorry
+
+end Chain
+
+end
+end AEC
