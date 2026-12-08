@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T15:50:09Z",
+ "updated": "2026-12-08T15:52:20Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 70,
+ "sorryCount": 72,
  "doneCount": 1370,
  "counts": {
-  "open": 55,
-  "blocked": 46,
+  "open": 57,
+  "blocked": 47,
   "provisional": 127,
   "done": 1370,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
-  "blocked": 40,
+  "open": 57,
+  "blocked": 41,
   "provisional": 93,
   "done": 1214,
   "idk": 0
@@ -44,37 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_4_replace_root",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "lemma_11_4",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_11_4_replace_one",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_4_assemble",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_4_piece_relbasis",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_4_criterion_fwd",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_4_extend_of_preserves",
+   "id": "infra_11_10_tree_leaves",
    "from": "open",
    "to": "blocked"
   }
@@ -10084,6 +10054,90 @@
    "column": 8
   },
   {
+   "id": "infra_11_10_tb_build",
+   "label": "Claim 11.10: tree of extensions and rich leaves",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_build.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4494-4496: tree of extensions of X at level µ (homogeneity return isomorphism fixing f, transport of the two witness extensions, unions at limits, basis pieces extended), rich leaf extensions (Prop 11.6): per branch a root-rich leaf with jointly fresh marked tuples whose diagrams with f are D(b^{b η}, f).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: tree of extensions and rich leaves",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6
+  },
+  {
+   "id": "infra_11_10_tb_common",
+   "label": "Claim 11.10: common system U with reserved coordinates",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_common.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4498: a root-rich extension U of X ('present any system and make a rich extension, transporting it over X using categoricity') with a jointly fresh list of reserved coordinates c_η, at most χ of them.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: common system U with reserved coordinates",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6
+  },
+  {
+   "id": "infra_11_10_tb_leaf_iso",
+   "label": "Claim 11.10: leaf isomorphism W ≃ U",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_tb_leaf_iso.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4500: root complements of size µ, zero-axis second assertion (hamal0) at the root, first assertion for the shape (hext) at nonroot labels: a permitted arrow V → U carrying the marked coordinates to the reserved ones.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10: leaf isomorphism W ≃ U",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 6
+  },
+  {
    "id": "infra_11_10_tree",
    "label": "Claim 11.10 extension tree",
    "section": 11,
@@ -10132,9 +10186,9 @@
    "label": "Claim 11.10: tree, rich leaves, leaf isomorphisms onto U",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_tree_leaves.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4494-4502: tree of extensions of X at level µ (homogeneity return isomorphism fixing f, transport of the two witness extensions, unions at limits, basis pieces extended), rich leaves (Prop 11.6), common U with reserved c_η, leaf isomorphisms W ≃ U (zero-axis second assertion at the root, first assertion for the shape). Output: for each branch b and level η, D(c_η, f_b) = D(b^{b η}, f).",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_10_tb_build, infra_11_10_tb_common, infra_11_10_tb_leaf_iso. aec.tex 4494-4502: assembled from infra_11_10_tb_build, infra_11_10_tb_common, infra_11_10_tb_leaf_iso: for each branch b and level η, D(c_η, f_b) = D(b^{b η}, f) (leaf isomorphisms preserve diagrams).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10143,9 +10197,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_10_tb_build",
+    "infra_11_10_tb_common",
+    "infra_11_10_tb_leaf_iso"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_10_tb_build",
+    "infra_11_10_tb_common",
+    "infra_11_10_tb_leaf_iso"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -12156,7 +12218,7 @@
    "file": "AEC/Section11/infra_11_4_assemble.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_4_replace_one. aec.tex 4356 'For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X'; 4360 'Applying this replacement at the finitely many active labels gives the first assertion'.",
+   "detail": "aec.tex 4356 'For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X'; 4360 'Applying this replacement at the finitely many active labels gives the first assertion'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12188,7 +12250,7 @@
    "file": "AEC/Section11/infra_11_4_criterion_fwd.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_4_lower_span. aec.tex 4362 'If pieces extend along an embedding, any finite independence calculation in a vertex over its lower span is the same calculation using the corresponding pieces in the larger independent set.'",
+   "detail": "aec.tex 4362 'If pieces extend along an embedding, any finite independence calculation in a vertex over its lower span is the same calculation using the corresponding pieces in the larger independent set.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12220,7 +12282,7 @@
    "file": "AEC/Section11/infra_11_4_extend_of_preserves.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_4_assemble, infra_11_4_extend_relbasis, infra_11_4_piece_relbasis. aec.tex 4364 'Preservation implies that B_s is independent over D_s(Y). Extend it to a relative basis ... The first assertion, applied to Y, says that these choices assemble into a witnessing partition of Y.'",
+   "detail": "aec.tex 4364 'Preservation implies that B_s is independent over D_s(Y). Extend it to a relative basis ... The first assertion, applied to Y, says that these choices assemble into a witnessing partition of Y.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12312,7 +12374,7 @@
    "file": "AEC/Section11/infra_11_4_piece_relbasis.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_4_lower_span. aec.tex 4358 'D_s(X) = cl(⋃_{u⊊s} H_u)' with Equation (12) at s and independence of the whole partition.",
+   "detail": "aec.tex 4358 'D_s(X) = cl(⋃_{u⊊s} H_u)' with Equation (12) at s and independence of the whole partition.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12344,7 +12406,7 @@
    "file": "AEC/Section11/infra_11_4_replace_one.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_4_lower_span. aec.tex 4360 'Replacing H_s by any basis of the same flat over its lower span preserves both independence and the span of the union.'",
+   "detail": "aec.tex 4360 'Replacing H_s by any basis of the same flat over its lower span preserves both independence and the span of the union.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12376,7 +12438,7 @@
    "file": "AEC/Section11/infra_11_4_replace_root.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_4_replace_one. aec.tex 4354 \"For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X\"; used at 4480 \"replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any prescribed nonroot piece\".",
+   "detail": "aec.tex 4354 \"For each active s, choose any basis B_s of P(X_s) over D_s(X). Then the B_s form a witnessing partition for X\"; used at 4480 \"replace the target root basis by its image under the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any prescribed nonroot piece\".",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -60967,6 +61029,21 @@
   {
    "from": "infra_11_4_lower_span",
    "to": "infra_11_4_criterion_fwd",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_build",
+   "to": "infra_11_10_tree_leaves",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_common",
+   "to": "infra_11_10_tree_leaves",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_tb_leaf_iso",
+   "to": "infra_11_10_tree_leaves",
    "kind": "hard"
   },
   {

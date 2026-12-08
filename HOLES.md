@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:50:09Z\
-**`sorry` tokens in `AEC/`:** 70 · 55 open · 46 blocked · 0 idk · 1370 done + 127 provisional · 1598 nodes.
+**Updated:** 2026-12-08T15:52:20Z\
+**`sorry` tokens in `AEC/`:** 72 · 57 open · 47 blocked · 0 idk · 1370 done + 127 provisional · 1601 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,13 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_4_replace_root` | open | blocked |
-| `lemma_11_4` | done | provisional |
-| `infra_11_4_replace_one` | open | blocked |
-| `infra_11_4_assemble` | open | blocked |
-| `infra_11_4_piece_relbasis` | open | blocked |
-| `infra_11_4_criterion_fwd` | open | blocked |
-| `infra_11_4_extend_of_preserves` | open | blocked |
+| `infra_11_10_tree_leaves` | open | blocked |
 
 ## Open now
 
@@ -35,7 +29,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
 | `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
-| `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `AEC/Section11/infra_11_10_tree_leaves.lean` |  |
+| `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` |  |
+| `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates | `AEC/Section11/infra_11_10_tb_common.lean` |  |
+| `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U | `AEC/Section11/infra_11_10_tb_leaf_iso.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
@@ -528,19 +524,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -843,6 +826,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1762,8 +1758,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_10_separating` | infra | Claim 11.10 bounded testing |  |
 | done | `infra_11_10_setup` | infra | claim_11_10: setup / hypotheses / standing conventions |  |
 | done | `infra_11_10_strong_part` | infra | Claim 11.10: strong limits of an eligible subclass |  |
+| open | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves |  |
+| open | `infra_11_10_tb_common` | infra | Claim 11.10: common system U with reserved coordinates |  |
+| open | `infra_11_10_tb_leaf_iso` | infra | Claim 11.10: leaf isomorphism W ≃ U |  |
 | blocked | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `infra_11_10_tree_leaves` |
-| open | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U |  |
+| blocked | `infra_11_10_tree_leaves` | infra | Claim 11.10: tree, rich leaves, leaf isomorphisms onto U | `infra_11_10_tb_build`, `infra_11_10_tb_common`, `infra_11_10_tb_leaf_iso` |
 | blocked | `infra_11_10_zero` | infra | Claim 11.10 at zero axes | `infra_11_10_zero_card`, `infra_11_10_zero_ktype` |
 | blocked | `infra_11_10_zero_card` | infra | Claim 11.10 zero axes: vertex size is the level | `corollary_10_10` |
 | blocked | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `corollary_10_10`, `infra_10_7_same_type`, `infra_11_10_zero_card`, `proposition_10_7` |

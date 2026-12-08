@@ -47,14 +47,15 @@ theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) →
       ∀ Gb : GLSchemeBase W D n L, n ≠ 0 →
       ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧
-        ∀ μ ∈ T, ClassifyExtend D n L μ → FreshUniqueness K D (n := n) (L := L) μ := by
+        ∀ μ ∈ T, ClassifyExtend D n L μ → ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ →
+          FreshUniqueness K D (n := n) (L := L) μ := by
   refine ⟨infra_11_10_zero K D hD hD0 hls0 hL, fun S W hpack hT5 Gb hn => ?_⟩
   classical
   obtain ⟨Pd⟩ := hpack.presentations.exists_data
   obtain ⟨T1, hT1, hsep⟩ := infra_11_10_separating K W hpack D hD hL hT5 Gb
   have hT2 := hT1.tail (max (Order.succ ℵ₀) (Order.succ #(Σ v, Pd.fs.Lab v)))
   refine ⟨_, (infra_11_10_strong_part hT2).trans hT2, ?_⟩
-  rintro μ ⟨⟨hμT1, hμlo⟩, hSL⟩ hext
+  rintro μ ⟨⟨hμT1, hμlo⟩, hSL⟩ hext hamal0
   have hμ : μ ∈ W.eligible := hT1.1 hμT1
   have hμω : ℵ₀ < μ := Order.succ_le_iff.mp ((le_max_left _ _).trans hμlo)
   have hlabμ : #(Σ v, Pd.fs.Lab v) < μ := Order.succ_le_iff.mp ((le_max_right _ _).trans hμlo)
@@ -87,7 +88,7 @@ theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   have hlab : #(Σ v, Pd.fs.Lab v) + sc.σ < sc.χ := by rw [hscσ]; exact hscχ
   -- the tree (aec.tex 4494-4502) against the orbit bound of Lemma 6.1 (4502)
   obtain ⟨F, hcard, hsepF⟩ :=
-    infra_11_10_tree K W hpack D hD hL hn Gb hμ hSL hext Xw Y0w Y1w sf0 hpf0 sf1 hpf1 f0 f1
+    infra_11_10_tree K W hpack D hD hL hn Gb hμ hSL hext hamal0 Xw Y0w Y1w sf0 hpf0 sf1 hpf1 f0 f1
       hf0 hf1 hag0 hag1 labs hlabs b0 b1 hfr0 hfr1 g hdiff sc hβσ
   exact orbitFamily_overflow F hcard hsepF (infra_11_10_orbit_bound W Pd hμ hlab hβσ F)
 

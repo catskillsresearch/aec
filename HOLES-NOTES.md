@@ -3111,3 +3111,21 @@ Glue of `infra_11_12_fh_scheme` (4528 "take an all-dominated object over X + d a
   `infra_11_4_piece_relbasis`, `infra_11_4_extend_relbasis`, `infra_11_4_criterion_fwd`,
   `infra_11_4_extend_of_preserves`. `lemma_11_4` is assembled from them (the converse of the
   criterion and the third assertion both come from `extend_of_preserves`).
+
+### `infra_11_10_tree_leaves` pre-decomposed; rich extension and complementary rank defined (Dec 8)
+- New definitions (interpretation, not a repair): `GeometricArrow.complementaryPiece/complementaryRank/RootRich`
+  (AEC/Section11/GLComplementaryRank.lean) and `GeometricArrow.IsRichExtension` (AEC/Section11/GLRichExtension.lean).
+  aec.tex has no separate definition of "rich"; grep finds only 4496 "At every leaf make a further rich extension by
+  Proposition 11.6, so that the root has complementary rank µ over the original X_∅", 4498 "make a rich extension",
+  4504 "the rich extensions of Proposition 11.6", and Lemma 5.5's unrelated "rich padded orders". A rich extension is
+  Proposition 11.6(3) (4399 "an extension by an arrow gaining µ independent complementary coordinates at every active
+  label simultaneously"); complementary pieces are Proposition 11.6(4) (4400 "H_s^Y = H_s^X ∪˙ C_s^Y. The sets C_s^Y
+  are its complementary pieces"); "complementary rank µ" at the root is `#C_∅^Y = µ` (pieces are independent, so
+  the size is the rank). ∅ is active (Lemma 11.2, 4342 "An admissible family contains ∅").
+- `infra_11_10_tree_leaves` is assembled (no own sorry) from three stubs: `infra_11_10_tb_build` (4494-4496),
+  `infra_11_10_tb_common` (4498), `infra_11_10_tb_leaf_iso` (4500). The leaf isomorphisms are permitted arrows,
+  which preserve diagrams (Definition 5.2(3)).
+- Hypothesis `hamal0 : ClassifyAmalgam D 0 {∅} μ` added to the positive part of Claim 11.10 (and the tree nodes):
+  4500 "The already proved second assertion for zero axes gives an isomorphism W_∅ ≃ U_∅ over X_∅"; like `hext`
+  (4553 "a fixed shape L whose first assertion has now been established") it is an earlier stage of the induction
+  on axes of Theorem 11.9 (4549-4557). Interpretation, not a repair.

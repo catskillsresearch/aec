@@ -311,7 +311,8 @@ theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) →
       ∀ Gb : GLSchemeBase W D n L, n ≠ 0 →
       ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧
-        ∀ μ ∈ T, ClassifyExtend D n L μ → FreshUniqueness K D (n := n) (L := L) μ := by
+        ∀ μ ∈ T, ClassifyExtend D n L μ → ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ →
+          FreshUniqueness K D (n := n) (L := L) μ := by
   have := infra_11_10_setup
   have := infra_11_10_main_construction
   have := infra_11_10_key_estimate
@@ -338,7 +339,9 @@ results are then available for G_L"; 4488 "Bounded testing gives a bounded tuple
 in `G_L`); 4502 "The parameter-orbit bound of Lemma 6.1, applied to the working scheme, is χ at
 these arities" (orbits are `G_L`-diagrams over the reserved coordinates). The hypothesis is the
 first assertion of Theorem 11.9 for the shape (4553 "a fixed shape L whose first assertion has
-now been established"), which the tree uses (4500). Zero axes keep the levels of Proposition 10.7 The supply of levels of `G_L` is
+now been established"), which the tree uses (4500), and the second assertion of Theorem 11.9 at zero axes (4500 "The
+already proved second assertion for zero axes gives an isomorphism W_∅ ≃ U_∅ over X_∅"), an earlier
+stage of the induction on axes (4549-4557). Zero axes keep the levels of Proposition 10.7 The supply of levels of `G_L` is
 Convention 5.3 (aec.tex 2130 "The input eligible class S must contain a fixed definable unbounded
 subclass T closed under suprema of strictly increasing countable sequences"; 2802 "We retain the
 eligible-subclass hypothesis of Convention 5.3"): without it no eligible subclass exists. -/
@@ -351,7 +354,8 @@ theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       (∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) →
       ∀ Gb : GLSchemeBase W D n L, n ≠ 0 →
       ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧
-        ∀ μ ∈ T, ClassifyExtend D n L μ → FreshUniqueness K D (n := n) (L := L) μ :=
+        ∀ μ ∈ T, ClassifyExtend D n L μ → ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ →
+          FreshUniqueness K D (n := n) (L := L) μ :=
   infra_11_10_assemble K D hD hD0 hls0 hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}

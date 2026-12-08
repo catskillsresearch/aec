@@ -30,6 +30,7 @@ theorem infra_11_10_tree (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
+    (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
     (X Y0 Y1 : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y0))
     (hf0 : W.permitted (X := X) (Y := Y0) sf0)
@@ -55,7 +56,7 @@ theorem infra_11_10_tree (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         ¬ W.DiagramEq (X := F.U) (Y := F.U) (Sum.elim (F.image b1) F.param)
           (Sum.elim (F.image b2) F.param) := by
   classical
-  obtain ⟨U, c, fB, hleaf⟩ := infra_11_10_tree_leaves K W hpack D hD hL hn Gb hμ hSL hext X Y0 Y1
+  obtain ⟨U, c, fB, hleaf⟩ := infra_11_10_tree_leaves K W hpack D hD hL hn Gb hμ hSL hext hamal0 X Y0 Y1
     sf0 hf0 sf1 hf1 g0 g1 hp0 hp1 hface0 hface1 labs hlabs b0 b1 hfr0 hfr1 f sc hβ
   let F : OrbitFamily W hμ sc β :=
     { U := U

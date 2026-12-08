@@ -1,7 +1,8 @@
 module
 
-public import AEC.Section11.Claim1110Pos
-public import AEC.Section11.Theorem119
+public import AEC.Section11.infra_11_10_tb_build
+public import AEC.Section11.infra_11_10_tb_common
+public import AEC.Section11.infra_11_10_tb_leaf_iso
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
@@ -22,9 +23,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- The levels `η < ϵ` of the binary tree (aec.tex 4490 "the binary tree of height ϵ"). -/
-abbrev treeLevels {μ : Cardinal.{u}} (sc : TreeScale μ) : Type u := sc.ε.out
-
 /-- The tree of extensions and its leaves read in the common system `U` (aec.tex 4494-4502). For
 each branch `b` (a choice of child at every level) and level `η`, the reserved tuple `c η` with the
 image `fB b` of `f` has the diagram of `(b^{b η}, f)`. -/
@@ -33,6 +31,7 @@ theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalUn
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
+    (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
     (X Y0 Y1 : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y0))
     (hf0 : W.permitted (X := X) (Y := Y0) sf0)
@@ -56,7 +55,48 @@ theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalUn
           (typeJoint (p := asTuple sf0 hf0 (freshOcc Gb Y0 labs hlabs b0)) f)) ∧
         (b η = true → W.DiagramEq (X := U) (Y := Y1) (Sum.elim (c η) (fB b))
           (typeJoint (p := asTuple sf1 hf1 (freshOcc Gb Y1 labs hlabs b1)) f)) := by
-  sorry
+  classical
+  have hμinf : ℵ₀ ≤ μ := W.eligible_infinite μ hμ
+  have hk : #(ULift.{u} (Fin k)) ≤ ℵ₀ := by simp
+  have hσχ : sc.σ ≤ sc.χ := (cantor _).le.trans
+    ((power_le_power_right (((by simp) : (2 : Cardinal.{u}) ≤ ℵ₀).trans sc.chi_inf)).trans_eq sc.chi_pow)
+  have hι : #(treeLevels sc × ULift.{u} (Fin k)) < μ := by
+    rw [mk_prod, lift_id, lift_id, Cardinal.mk_out]
+    exact (mul_le_of_le sc.chi_inf sc.eps_le (hk.trans sc.chi_inf)).trans_lt sc.chi_lt
+  have hlen : #(ULift.{u} (Fin k) ⊕ β) < μ := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt hμinf ((hk.trans sc.chi_inf).trans_lt sc.chi_lt)
+      ((hβ.trans hσχ).trans_lt sc.chi_lt)
+  obtain ⟨V, sfV, gV, mV, hV⟩ := infra_11_10_tb_build K W hpack D hD hL hn Gb hμ hSL hext hamal0
+    X Y0 Y1 sf0 hf0 sf1 hf1 g0 g1 hp0 hp1 hface0 hface1 labs hlabs b0 b1 hfr0 hfr1 f sc hβ
+  obtain ⟨U, gU, hpU, hrU, mU, hfU⟩ := infra_11_10_tb_common K W hpack D hD hL hn Gb hμ hSL hext
+    hamal0 X hι (fun p : treeLevels sc × ULift.{u} (Fin k) => labs p.2.down) (fun p => hlabs p.2.down)
+  have hφ := fun b => infra_11_10_tb_leaf_iso K W hpack D hD hL hn Gb hμ hSL hext hamal0 X (V b) U
+    (gV b) gU (hV b).2.1 hpU (hV b).2.2.1 hrU hι (fun p : treeLevels sc × ULift.{u} (Fin k) => labs p.2.down) (fun p => hlabs p.2.down)
+    (mV b) mU (hV b).2.2.2.1 hfU
+  choose φ hφp hφm using hφ
+  refine ⟨U, fun η i => (Gb.F U).toOccurrence
+      (⟨labs i.down, hlabs i.down, mU (η, i)⟩ : Coordinate (Gb.G U)),
+    fun b j => (φ b).mapOcc ((sfV b).mapOcc (f j)), fun b η => ?_⟩
+  have hpres := W.diagram_preserved (V b) U (φ b) (hφp b)
+    (Sum.elim (fun i => (Gb.F (V b)).toOccurrence
+      (⟨labs i.down, hlabs i.down, mV b (η, i)⟩ : Coordinate (Gb.G (V b))))
+      (fun j => (sfV b).mapOcc (f j))) hlen hlen
+  have heq : (fun t => (⟨(Sum.elim (fun i => (Gb.F (V b)).toOccurrence
+      (⟨labs i.down, hlabs i.down, mV b (η, i)⟩ : Coordinate (Gb.G (V b))))
+      (fun j => (sfV b).mapOcc (f j)) t).1, (φ b).onVertex _ (Sum.elim (fun i => (Gb.F (V b)).toOccurrence
+      (⟨labs i.down, hlabs i.down, mV b (η, i)⟩ : Coordinate (Gb.G (V b))))
+      (fun j => (sfV b).mapOcc (f j)) t).2⟩ : Occurrence K S (W.asSystem hμ U))) =
+      Sum.elim (fun i => (Gb.F U).toOccurrence
+        (⟨labs i.down, hlabs i.down, mU (η, i)⟩ : Coordinate (Gb.G U)))
+        (fun j => (φ b).mapOcc ((sfV b).mapOcc (f j))) := by
+    funext t
+    rcases t with i | j
+    · exact hφm b (η, i)
+    · rfl
+  rw [heq] at hpres
+  exact ⟨fun h => W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hpres) (((hV b).2.2.2.2 η).1 h),
+    fun h => W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hpres) (((hV b).2.2.2.2 η).2 h)⟩
 
 end
 end AEC
