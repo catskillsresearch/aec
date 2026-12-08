@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T22:07:32Z\
-**`sorry` tokens in `AEC/`:** 49 · 39 open · 42 blocked · 0 idk · 1517 done + 123 provisional · 1721 nodes.
+**Updated:** 2026-12-08T22:10:09Z\
+**`sorry` tokens in `AEC/`:** 48 · 38 open · 42 blocked · 0 idk · 1518 done + 123 provisional · 1721 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_sh_build` | open | provisional |
+| `infra_78s_sb_select` | open | done |
 
 ## Open now
 
@@ -49,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
 | `infra_78s_sb_chain` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain | `AEC/Section7/infra_78s_sb_chain.lean` |  |
-| `infra_78s_sb_select` | infra | Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ | `AEC/Section7/infra_78s_sb_select.lean` |  |
 | `infra_78s_sb_union` | infra | Prop 7.8 (scheme): the union pair A ≤ U of an increasing chain of level-λ pairs inside X_i ≤ Y_i | `AEC/Section7/infra_78s_sb_union.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
@@ -832,9 +831,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78s_rename_iso` | infra | Prop 7.8 (scheme): renaming U along X ≃ A keeps isolation |  |
 | done | `infra_78s_return` | infra | Prop 7.8 (scheme): homogeneity return A ≃ X carrying tp(b/A) to p |  |
 | open | `infra_78s_sb_chain` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain |  |
-| open | `infra_78s_sb_select` | infra | Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ |  |
+| done | `infra_78s_sb_select` | infra | Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ |  |
 | open | `infra_78s_sb_union` | infra | Prop 7.8 (scheme): the union pair A ≤ U of an increasing chain of level-λ pairs inside X_i ≤ Y_i |  |
-| provisional | `infra_78s_sh_build` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A | `infra_78s_sb_chain`, `infra_78s_sb_select`, `infra_78s_sb_union` |
+| provisional | `infra_78s_sh_build` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A | `infra_78s_sb_chain`, `infra_78s_sb_union` |
 | done | `infra_78s_sh_majority` | infra | Prop 7.8 (scheme): majority characterization of free extension at mixed level (tp(b, c/X_i) = tp(b, c/A)^fr_{X_i}) |  |
 | provisional | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A | `infra_78s_sh_build` |
 | done | `infra_78s_st_fodor` | infra | Prop 7.8 (scheme): one fixed failing list on a stationary set (Fodor) |  |

@@ -4078,3 +4078,4 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   has fewer than λ coordinates. Statement unchanged (the output class is still an eligible subclass of T5).
 - Interpretation (not a repair) in the `sb_chain` stub: a list with repeated entries is an injective sub-list
   of the enumeration of U_α × Θ (|Θ| = λ), as with the single-model repetition lists (`infra_78_bkRep`).
+- `infra_78s_sb_select` proved (Dec 8): aec.tex 2995 "select a bounded subsequence longer than that arity's exception bound"; a subset of size (max(τ + ℵ₀, |L|))⁺ < λ (λ a limit cardinal). REPAIR OF STUB DECOMPOSITION: the stub assumed only ℵ₀ ≤ λ, under which it is false at λ = ℵ₀; it now assumes ℵ₀ < λ, supplied in `infra_78s_sh_build` by ℵ₀ ≤ θ < λ. Paper statement unchanged.

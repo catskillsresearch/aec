@@ -118,7 +118,7 @@ theorem infra_78s_sh_build {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     -- "The next base contains λ copies of its type over X_i, with the exception estimates above."
     obtain ⟨κI, fam, hκI, hfamA, hexc⟩ := hcop (fu'.mapOcc ∘ seqJoint bU c) hdJ hdin
     -- "select a bounded subsequence longer than that arity's exception bound"
-    obtain ⟨s, hs1, hs2⟩ := infra_78s_sb_select hlim hμ0 hτ (hdJ.trans_lt hθμ) hκI
+    obtain ⟨s, hs1, hs2⟩ := infra_78s_sb_select hlim (hθ.trans_lt hθμ) hτ (hdJ.trans_lt hθμ) hκI
     have hfamA' : ∀ k a, ∃ z, fa'.mapOcc z = fam k a := by
       intro k a
       obtain ⟨α, y, hy⟩ := hfamA k a

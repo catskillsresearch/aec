@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T22:07:32Z",
+ "updated": "2026-12-08T22:10:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 1517,
+ "sorryCount": 48,
+ "doneCount": 1518,
  "counts": {
-  "open": 39,
+  "open": 38,
   "blocked": 42,
   "provisional": 123,
-  "done": 1517,
+  "done": 1518,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 39,
+  "open": 38,
   "blocked": 37,
   "provisional": 90,
-  "done": 1356,
+  "done": 1357,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_sh_build",
+   "id": "infra_78s_sb_select",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -29971,7 +29971,7 @@
    "label": "Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ",
    "section": 7,
    "file": "AEC/Section7/infra_78s_sb_select.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2995 'For any fixed sufficient testing arity below λ, select a bounded subsequence longer than that arity''s exception bound.'",
    "path": "main",
@@ -29979,7 +29979,7 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -29988,7 +29988,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -30040,7 +30039,6 @@
    "holes": [],
    "blockers": [
     "infra_78s_sb_chain",
-    "infra_78s_sb_select",
     "infra_78s_sb_union"
    ],
    "declKind": "theorem",
@@ -66056,7 +66054,6 @@
   "infra_713_prime_hull",
   "infra_78s_en_build",
   "infra_78s_sb_chain",
-  "infra_78s_sb_select",
   "infra_78s_sb_union",
   "infra_9_6_above",
   "infra_9_7_above",
