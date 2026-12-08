@@ -3612,3 +3612,4 @@ changes. Lemma 8.2 itself is unchanged.
 - Levels: testing-tail levels ∩ the Lemma 6.9 class (Convention 5.3 intersection, 2130).
 - With `infra_613s_upto` this completes `infra_613s_local` (assembled in 04a6081), and so
   `infra_713s_cont_finite`.
+- `infra_67s_realize_back` proved: Saturation (Definition 5.2(3)) realizes the joint diagram of A and B in the amalgam Z over i(A) at level µ (all of A and B: at most ν < µ occurrences), pulled back into N by the homogeneity isomorphism N ≅ Z'; diagram_iso gives a structural isomorphism θ : Z ≅ N matching the enumerations, and g = k ≫ θ. Interpretation of the proof route (one saturation step for all of B), not a repair.
