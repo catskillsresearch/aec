@@ -1,12 +1,14 @@
 module
 
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.infra_72_testing_tail
 
 /-!
 - result: Lemma 6.9 (uniform majority approximations), arbitrary working scheme
 - step: long approximation sequences at any bounded query size
 - excerpt: aec.tex 2701 "Let |v| ≤ σ and let τ ≥ ℵ_0 be bounded. At sufficiently closed levels there are approximation sequences for p = tp(v/A) at size τ, of every prescribed bounded infinite length κ."
 - note: Section 6 is stated for a scheme C; the single-model form is `SingleModelData.exists_approximationSequence` / `infra_78_exists_seq_ge`. Used by `infra_610s_unique` and `infra_610s_tied_at`. The type is hosted at the level of A (aec.tex 2802 "All objects and extensions in a displayed type are at one eligible level"). Interpretation, not a repair.
+- proof: the paper's construction (aec.tex 2701 proof, via Corollary 6.16 "Approximate retractions") at the levels of the testing-closed tail (`infra_72_testing_tail`, which carries Corollary 6.16) that are limits of the tail (Convention 5.3 refinement "{µ ∈ T: sup(T ∩ µ) = µ > 0}"), so that `σ⁺ < ν` for every bounded `σ`. The rows are images of `v` under a bounded subsequence of the approximate retractions (`General.retractionSequence`). Not an interpretation, not a repair.
 -/
 
 @[expose] public section
@@ -31,7 +33,30 @@ theorem infra_69s_exists_seq {K : AbstractElementaryClass.{u}} {S : SystemShape.
         p.ν = ν → #p.idx < ν → ∀ lam, lam < ν →
         ∃ seq : ApproximationSequence p,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < ν := by
-  sorry
+  classical
+  obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
+  refine ⟨tail.T ∩ Lim tail.T, tail.subclass.lim, ?_⟩
+  rintro ν ⟨hνT, hνL⟩ hν A ⟨ν', hν', H, i, hi, α, xs⟩ hp hα lam hlam
+  dsimp at hp hα
+  subst hp
+  have hν0 : ℵ₀ < ν' := (tail.mem hνT).2.1
+  let σ : Cardinal.{u} := max lam ℵ₀
+  have hσ : ℵ₀ ≤ σ := le_max_right _ _
+  have hσν : σ < ν' := max_lt hlam hν0
+  -- `ν` is a limit of the tail: some tail member lies strictly between `σ` and `ν`.
+  have hsucc : Order.succ σ < ν' := by
+    by_contra hcon
+    have hle : ν' ≤ Order.succ σ := not_lt.mp hcon
+    have hub : sSup (tail.T ∩ Set.Iio ν') ≤ σ := by
+      apply csSup_le'
+      rintro t ⟨-, ht⟩
+      exact Order.lt_succ_iff.mp ((Set.mem_Iio.mp ht).trans_le hle)
+    exact absurd (hνL.1.symm.le.trans hub) (not_le.mpr hσν)
+  obtain ⟨R⟩ := tail.retract hνT A H i hi
+  obtain ⟨seq, hτ, hlen⟩ := General.retractionSequence hi xs R hσ hsucc hα
+  refine ⟨seq, ?_, hlen, ?_⟩
+  · rw [hτ]; exact le_max_left _ _
+  · rw [hτ]; exact hσν
 
 end
 end AEC

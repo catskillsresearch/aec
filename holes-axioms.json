@@ -1959,7 +1959,6 @@
   ],
   "infra_610s_unique": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2336,7 +2335,6 @@
   ],
   "infra_69s_exists_seq": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6480,7 +6478,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T17:04:27Z",
+ "generated": "2026-12-08T17:06:03Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
