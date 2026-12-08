@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:10:08Z",
+ "updated": "2026-12-08T14:11:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 80,
- "doneCount": 1318,
+ "sorryCount": 79,
+ "doneCount": 1320,
  "counts": {
-  "open": 67,
-  "blocked": 40,
+  "open": 66,
+  "blocked": 39,
   "provisional": 137,
-  "done": 1318,
+  "done": 1320,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 66,
-  "blocked": 35,
+  "open": 65,
+  "blocked": 34,
   "provisional": 101,
-  "done": 1165,
+  "done": 1167,
   "idk": 0
  },
  "legend": {
@@ -44,29 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_type",
-   "from": "open",
-   "to": "blocked"
+   "id": "infra_11_11_fresh_one",
+   "from": "blocked",
+   "to": "done"
   },
   {
-   "id": "infra_10_2_free_ext",
+   "id": "infra_11_11_type_bridge",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_2_level",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_10_2_minimal",
-   "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_10_2_transport",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -5303,7 +5288,7 @@
    "file": "AEC/Section10/infra_10_2_free_ext.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_2_seed_at, infra_10_2_testing_at. A nonalgebraic type always has a nonalgebraic free extension by Lemma 10.1 (aec.tex 3996).",
+   "detail": "A nonalgebraic type always has a nonalgebraic free extension by Lemma 10.1 (aec.tex 3996).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5371,7 +5356,7 @@
    "file": "AEC/Section10/infra_10_2_level.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_2_chain, infra_10_2_free_ext. At a successor step, split every current p_η over a model extending A_i; one next base of size λ₀ (aec.tex 4002).",
+   "detail": "At a successor step, split every current p_η over a model extending A_i; one next base of size λ₀ (aec.tex 4002).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5681,7 +5666,7 @@
    "file": "AEC/Section10/infra_10_2_transport.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_2_free_ext. Carry the minimal type to M₀ by categoricity in λ₀; its unique nonalgebraic extensions are free (aec.tex 4004).",
+   "detail": "Carry the minimal type to M₀ by categoricity in λ₀; its unique nonalgebraic extensions are free (aec.tex 4004).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5713,7 +5698,7 @@
    "file": "AEC/Section10/infra_10_2_type.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_2_minimal, infra_10_2_transport. A nonalgebraic type over M₀ with a unique nonalgebraic extension at size λ₀.",
+   "detail": "A nonalgebraic type over M₀ with a unique nonalgebraic extension at size λ₀.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10468,8 +10453,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "general_theorem_7_13_scheme",
-    "infra_11_11_fresh_one"
+    "general_theorem_7_13_scheme"
    ],
    "declKind": "theorem",
    "deps": [
@@ -10544,7 +10528,7 @@
    "label": "Claim 11.11 fresh singleton type unique",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fresh_one.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "Restated (Dec 8) for G_L (GLSchemeData): Claim 11.10 (GLSchemeData.fresh, k = 1) read in G_L by infra_11_11_type_bridge; at every level of the scheme.",
    "path": "main",
@@ -10555,9 +10539,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_11_type_bridge"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_11_type_bridge"
@@ -10565,7 +10547,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10869,7 +10850,7 @@
    "label": "Claim 11.11 pointed types are G_L Galois types",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_type_bridge.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point': SamePointedGeometricType over the scheme faces gives SameGaloisType in G_L. Unblocked (Dec 8): Claim 11.10's type is now a G_L type at the level (common system uniform at µ) and GLSchemeData's arrows are Def 11.1 arrows (PointedSystemMap) with every uniform pointed system an object, so the bridge is transport through the faces.",
    "path": "main",
@@ -10877,7 +10858,7 @@
    "paperGoal": false,
    "paper": "Claim 11.11 pointed types are G_L Galois types",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -10886,7 +10867,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

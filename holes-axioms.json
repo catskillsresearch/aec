@@ -1074,7 +1074,6 @@
   ],
   "infra_11_11_fresh_one": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1108,7 +1107,6 @@
   ],
   "infra_11_11_type_bridge": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6121,7 +6119,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:10:08Z",
+ "generated": "2026-12-08T14:11:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

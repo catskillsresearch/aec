@@ -23,6 +23,50 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Two transports along vertex-label equalities, through two composable vertex maps. -/
+theorem infra_11_11_bridge_cast {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {L : Set (Finset (Fin n))} {Gx Gy0 Gy1 Gz : GeometricSystem K n L}
+    (g0 : ∀ t, (Gx.vertex t).carrier → (Gy0.vertex t).carrier)
+    (g1 : ∀ t, (Gx.vertex t).carrier → (Gy1.vertex t).carrier)
+    (h0 : ∀ t, (Gy0.vertex t).carrier → (Gz.vertex t).carrier)
+    (h1 : ∀ t, (Gy1.vertex t).carrier → (Gz.vertex t).carrier)
+    (hc : ∀ t y, h0 t (g0 t y) = h1 t (g1 t y)) {a b0 b1 c : Finset (Fin n)}
+    (e0 : a = b0) (e0' : b0 = c) (e1 : a = b1) (e1' : b1 = c) (y : (Gx.vertex a).carrier) :
+    castCarrier e0' (h0 b0 (castCarrier e0 (g0 a y))) =
+      castCarrier e1' (h1 b1 (castCarrier e1 (g1 a y))) := by
+  subst e0 e0' e1
+  exact hc a y
+
+/-- A scheme arrow agreeing with a vertex map `φ` of the faces carries the scheme occurrence of a
+coordinate to the scheme occurrence of its image. -/
+theorem infra_11_11_occ_map {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {Y : W.Object μ hμ} {Z : W.Object ν hν} {n : ℕ} {L : Set (Finset (Fin n))}
+    {GY GZ : GeometricSystem K n L} (FY : SchemeFace W hμ Y GY) (FZ : SchemeFace W hν Z GZ)
+    (sf : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hν Z))
+    (φ : ∀ t, (GY.vertex t).carrier → (GZ.vertex t).carrier)
+    (hag : ∀ v, ∃ h : FY.vertex v = FZ.vertex v, ∀ x,
+      FZ.carrier v (sf.onVertex v x) = castCarrier h (φ (FY.vertex v) (FY.carrier v x)))
+    (c : Coordinate GY) :
+    (⟨(FY.toOccurrence c).1, sf.onVertex (FY.toOccurrence c).1 (FY.toOccurrence c).2⟩ :
+      Occurrence K S (W.asSystem hν Z)) = FZ.toOccurrence ⟨c.label, c.active, φ c.label c.val⟩ := by
+  obtain ⟨l, hl, val⟩ := c
+  obtain ⟨w, rfl⟩ : ∃ w, FY.vertex w = l := ⟨FY.vertex.symm l, FY.vertex.apply_symm_apply l⟩
+  obtain ⟨h, hx⟩ := hag w
+  have e1 : FY.vertex.symm (FY.vertex w) = w := FY.vertex.symm_apply_apply w
+  have e2 : FZ.vertex.symm (FY.vertex w) = w := by rw [h]; exact FZ.vertex.symm_apply_apply w
+  have key : ∀ (w1 w2 : S.Vertex) (p1 : FY.vertex w = FY.vertex w1)
+      (p2 : FY.vertex w = FZ.vertex w2), w1 = w → w2 = w →
+      HEq (sf.onVertex w1 ((FY.carrier w1).symm (castCarrier p1 val)))
+        ((FZ.carrier w2).symm (castCarrier p2 (φ (FY.vertex w) val))) := by
+    intro w1 w2 p1 p2 h1 h2
+    subst h1 h2
+    apply heq_of_eq
+    apply (FZ.carrier _).injective
+    rw [Equiv.apply_symm_apply, hx, Equiv.apply_symm_apply]
+    rfl
+  exact Sigma.ext (e1.trans e2.symm) (key _ _ _ _ e1 e2)
+
 /-- Claim 11.10's pointed type identification, read in the scheme `G_L`. -/
 theorem infra_11_11_type_bridge (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
@@ -47,7 +91,32 @@ theorem infra_11_11_type_bridge (K : AbstractElementaryClass.{u}) (S : SystemSha
       (asTuple sf1 hf1 (fun j : ι =>
         (Gd.F Y1).toOccurrence (⟨labs (ix j), hlabs (ix j), b1 (ix j)⟩ : Coordinate (Gd.G Y1))))
       (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  obtain ⟨Z, PZ, hZu, h0, h1, hcomm, hb⟩ := h
+  -- the common system is an object of `G_L` (aec.tex 4332), its maps are scheme arrows (4338)
+  obtain ⟨Zw, hG, hP⟩ := Gd.realize μ hμ Z PZ hZu
+  subst hG
+  obtain rfl := eq_of_heq hP
+  obtain ⟨sf0', hag0⟩ := Gd.arrow_exists μ μ hμ hμ Y0 Zw h0
+  obtain ⟨sf1', hag1⟩ := Gd.arrow_exists μ μ hμ hμ Y1 Zw h1
+  refine ⟨μ, hμ, Zw, sf0', sf1', (Gd.permitted_iff μ μ hμ hμ Y0 Zw sf0').2 ⟨h0, hag0⟩,
+    (Gd.permitted_iff μ μ hμ hμ Y1 Zw sf1').2 ⟨h1, hag1⟩, fun v => ?_, fun j => ?_⟩
+  · ext x
+    apply ((Gd.F Zw).carrier v).injective
+    obtain ⟨e0', hx0'⟩ := hag0 v
+    obtain ⟨e1', hx1'⟩ := hag1 v
+    obtain ⟨e0, hx0⟩ := hface0 v
+    obtain ⟨e1, hx1⟩ := hface1 v
+    show (Gd.F Zw).carrier v (sf0'.onVertex v (sf0.onVertex v x)) =
+      (Gd.F Zw).carrier v (sf1'.onVertex v (sf1.onVertex v x))
+    rw [hx0', hx1', hx0, hx1]
+    exact infra_11_11_bridge_cast (fun t => g0.onVertex t) (fun t => g1.onVertex t)
+      (fun t => h0.onVertex t) (fun t => h1.onVertex t)
+      (fun t y => DFunLike.congr_fun (hcomm t) y) e0 e0' e1 e1' _
+  · refine (infra_11_11_occ_map (Gd.F Y0) (Gd.F Zw) sf0' (fun t => h0.onVertex t) hag0 _).trans
+      (Eq.trans ?_ (infra_11_11_occ_map (Gd.F Y1) (Gd.F Zw) sf1' (fun t => h1.onVertex t)
+        hag1 _).symm)
+    exact congrArg (fun y => (Gd.F Zw).toOccurrence
+      (⟨labs (ix j), hlabs (ix j), y⟩ : Coordinate (Gd.G Zw))) (hb (ix j))
 
 end
 end AEC
