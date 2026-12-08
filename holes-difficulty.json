@@ -6167,30 +6167,6 @@
   "tier": "T3",
   "tierName": "medium"
  },
- "infra_11_9_extend": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Induction on axes: a pointed root isomorphism and piece bijections extend to a system isomorphism.",
-  "score": 78,
-  "tier": "T5",
-  "tierName": "major"
- },
- "infra_11_9_amalgam": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Two pointed piece-extensions of one system amalgamate over the matched new coordinates.",
-  "score": 80,
-  "tier": "T5",
-  "tierName": "major"
- },
  "infra_82_finite_realization": {
   "features": {
    "hardDeclaredDeps": 0,

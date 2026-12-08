@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:43:43Z\
-**`sorry` tokens in `AEC/`:** 68 · 60 open · 37 blocked · 0 idk · 1334 done + 136 provisional · 1567 nodes.
+**Updated:** 2026-12-08T14:46:47Z\
+**`sorry` tokens in `AEC/`:** 69 · 60 open · 38 blocked · 0 idk · 1334 done + 136 provisional · 1568 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_9_second` | open | blocked |
 
 ## Open now
 
@@ -41,8 +43,8 @@ _None._
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
-| `infra_11_9_amalgam` | infra | 11.9 amalgamate piece extensions | `AEC/Section11/infra_11_9_amalgam.lean` |  |
-| `infra_11_9_extend` | infra | 11.9 extend prescribed piece maps | `AEC/Section11/infra_11_9_extend.lean` |  |
+| `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis | `AEC/Section11/infra_11_9_first_step.lean` |  |
+| `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes | `AEC/Section11/infra_11_9_first_zero.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
@@ -1816,14 +1818,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_11_7_objects` | infra | 11.7 scheme objects | `proposition_11_6` |
 | provisional | `infra_11_7_remaining` | infra | infra_11_7_remaining: remaining hole upstream of infra_11_7_assemble | `infra_11_7_objects` |
 | done | `infra_11_7_setup` | infra | proposition_11_7: setup / hypotheses / standing conventions |  |
-| open | `infra_11_9_amalgam` | infra | 11.9 amalgamate piece extensions |  |
 | provisional | `infra_11_9_assemble` | infra | theorem_11_9 assemble | `claim_11_13`, `infra_11_9_remaining` |
 | done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
 | done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
-| open | `infra_11_9_extend` | infra | 11.9 extend prescribed piece maps |  |
+| open | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
+| open | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
 | done | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
 | done | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |
-| provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_amalgam`, `infra_11_9_extend` |
+| provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_first_step`, `infra_11_9_first_zero`, `infra_11_9_second` |
+| blocked | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `claim_11_10`, `claim_11_12`, `claim_11_13`, `proposition_11_7` |
 | done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |
 | done | `lemma_11_2` | goal | Lem 11.2 |  |

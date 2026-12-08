@@ -236,9 +236,9 @@ theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
           SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) :=
   infra_11_7_assemble K D hD hL S V E T hT hcat
 theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ ∀ μ ∈ T,
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       (∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
         X.UniformAt μ → Y.UniformAt μ →
         ∀ (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier),
@@ -266,22 +266,29 @@ theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_11_9_key_estimate
   have := infra_11_9_coherence
   have := infra_11_9_closure
-  exact infra_11_9_remaining K D hD hL
+  exact infra_11_9_remaining K D hD hD0 hls0 hL
 /-- **Theorem 11.9** (Classification with prescribed basis maps). For each finite admissible
 shape `L`, at all sufficiently closed uniform levels `μ`: (1) for `X, Y ∈ G_L`, an isomorphism
 `e_∅ : X_∅ ≃ Y_∅` and arbitrary bijections between the nonroot pieces extend to a system
 isomorphism `X ≃ Y`; (2) for arrows `X → Y`, `X → Z` and prescribed bijections of the
 complementary pieces, there is a system isomorphism `Y ≃_X Z` realizing them.
 
-**Statement (restated, honest form, open):** systems are pointed (`GeometricSystem.IsPointed`
-for the minimal type `D`, standing hypotheses added); the prescribed maps are now actually
-required to be extended (the former Lean only asked for *some* bijections, `∃ e, True`); both
-assertions are stated. The former statement about arbitrary geometric systems was false
-(`AEC.Audit.theorem_11_9_arbitrary_false`). -/
+**Statement:** systems are pointed (`GeometricSystem.IsPointed` for the minimal type `D`); the
+prescribed maps are required to be extended; both assertions are stated. The former statement
+about arbitrary geometric systems was false (`AEC.Audit.theorem_11_9_arbitrary_false`).
+
+**Levels and standing hypotheses (Dec 8, interpretation, NOT a repair).** "Sufficiently closed
+levels" are an unbounded, countably-sup-closed class (`EligibleSubclass Set.univ T`, Convention
+5.3), not merely an unbounded one: the proof is an induction on the number of axes (4549 "We prove
+the two assertions in order, by the number of axes") that refines the levels at every shape (4553
+"Refine the levels using Proposition 11.7"), and refinements of a merely unbounded class can be
+empty. The section's standing data (4316 "the distinguished model M_0 ... of Proposition 10.6 and
+Theorem 10.5. All model sizes exceed the threshold of Corollary 10.10") are the hypotheses
+`D.LamClosed` and `ls K ≤ D.lam0`, as in Claims 11.10 and 11.13. -/
 theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ ∀ μ ∈ T,
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       (∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
         X.UniformAt μ → Y.UniformAt μ →
         ∀ (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier),
@@ -304,7 +311,7 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 (∀ t, Function.Bijective (g.onVertex t)) ∧
                 (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
                 ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) :=
-  infra_11_9_assemble K D hD hL
+  infra_11_9_assemble K D hD hD0 hls0 hL
 theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :

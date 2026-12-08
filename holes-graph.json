@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T14:43:43Z",
+ "updated": "2026-12-08T14:46:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 68,
+ "sorryCount": 69,
  "doneCount": 1334,
  "counts": {
   "open": 60,
-  "blocked": 37,
+  "blocked": 38,
   "provisional": 136,
   "done": 1334,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 60,
-  "blocked": 31,
+  "blocked": 32,
   "provisional": 100,
   "done": 1181,
   "idk": 0
@@ -42,14 +42,20 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_9_second",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 4,
    "T4": 24,
-   "T5": 7
+   "T5": 5
   },
   "blocked": {
    "T1": 0,
@@ -12474,46 +12480,6 @@
    "column": 46
   },
   {
-   "id": "infra_11_9_amalgam",
-   "label": "11.9 amalgamate piece extensions",
-   "section": 11,
-   "file": "AEC/Section11/infra_11_9_amalgam.lean",
-   "status": "open",
-   "blocker": null,
-   "detail": "Two pointed piece-extensions of one system amalgamate over the matched new coordinates.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "11.9 amalgamate piece extensions",
-   "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
-   "holes": [],
-   "blockers": [],
-   "declKind": "theorem",
-   "deps": [],
-   "axioms": [
-    "propext",
-    "sorryAx",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "idk": false,
-   "column": 16,
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Two pointed piece-extensions of one system amalgamate over the matched new coordinates.",
-    "score": 80,
-    "tier": "T5",
-    "tierName": "major"
-   }
-  },
-  {
    "id": "infra_11_9_assemble",
    "label": "theorem_11_9 assemble",
    "section": 11,
@@ -12634,17 +12600,17 @@
    "column": 56
   },
   {
-   "id": "infra_11_9_extend",
-   "label": "11.9 extend prescribed piece maps",
+   "id": "infra_11_9_first_step",
+   "label": "Theorem 11.9 first assertion at the next axis",
    "section": 11,
-   "file": "AEC/Section11/infra_11_9_extend.lean",
+   "file": "AEC/Section11/infra_11_9_first_step.lean",
    "status": "open",
    "blocker": null,
-   "detail": "A pointed root isomorphism and piece bijections extend to a system isomorphism.",
+   "detail": "aec.tex 4551 'apply the first assertion for L to its lower layers and then the second assertion for L to its upper layers ... by Lemma 11.5 ... Lemma 11.4 permits that replacement'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "11.9 extend prescribed piece maps",
+   "paper": "Theorem 11.9 first assertion at the next axis",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
@@ -12652,26 +12618,42 @@
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
+   "idk": false,
    "axioms": [
     "propext",
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
+   "column": 17
+  },
+  {
+   "id": "infra_11_9_first_zero",
+   "label": "Theorem 11.9 first assertion, no axes",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_first_zero.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4549 'On no axes, the first assertion is exactly the assertion that a prescribed isomorphism of the root models is an isomorphism of the systems.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 first assertion, no axes",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
    "idk": false,
-   "column": 16,
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "Induction on axes: a pointed root isomorphism and piece bijections extend to a system isomorphism.",
-    "score": 78,
-    "tier": "T5",
-    "tierName": "major"
-   }
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 17
   },
   {
    "id": "infra_11_9_key_estimate",
@@ -12748,7 +12730,7 @@
    "file": "AEC/Section11/infra_11_9_remaining.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them. Restated (Dec 8, interpretation): EligibleSubclass levels, induction on Admissible; proved from first_zero, first_step, second.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12758,8 +12740,9 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_9_amalgam",
-    "infra_11_9_extend"
+    "infra_11_9_first_step",
+    "infra_11_9_first_zero",
+    "infra_11_9_second"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -12775,8 +12758,9 @@
     }
    },
    "deps": [
-    "infra_11_9_amalgam",
-    "infra_11_9_extend"
+    "infra_11_9_first_step",
+    "infra_11_9_first_zero",
+    "infra_11_9_second"
    ],
    "column": 55,
    "axioms": [
@@ -12786,6 +12770,44 @@
     "Quot.sound"
    ],
    "idk": false
+  },
+  {
+   "id": "infra_11_9_second",
+   "label": "Theorem 11.9 second assertion from the first",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_9_second.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on claim_11_10, claim_11_12, claim_11_13, proposition_11_7. aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Theorem 11.9 second assertion from the first",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "claim_11_10",
+    "claim_11_12",
+    "claim_11_13",
+    "proposition_11_7"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "claim_11_10",
+    "claim_11_12",
+    "claim_11_13",
+    "proposition_11_7"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 17
   },
   {
    "id": "infra_11_9_setup",
@@ -13145,7 +13167,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_12_3_above",
@@ -14953,7 +14975,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_14_4_assemble",
@@ -15304,7 +15326,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_14_4_zero_system",
@@ -15579,7 +15601,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "infra_14_5_remaining",
@@ -58249,16 +58271,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_11_9_extend",
-   "to": "infra_11_9_remaining",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_11_9_amalgam",
-   "to": "infra_11_9_remaining",
-   "kind": "hard"
-  },
-  {
    "from": "infra_75_iso_arbitrary",
    "to": "infra_82_prop75_baf_arbitrary",
    "kind": "hard",
@@ -59823,6 +59835,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_11_9_first_zero",
+   "to": "infra_11_9_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_first_step",
+   "to": "infra_11_9_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_9_second",
+   "to": "infra_11_9_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "claim_11_13",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "claim_11_12",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "proposition_11_7",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
+   "from": "claim_11_10",
+   "to": "infra_11_9_second",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -59965,5 +60012,5 @@
   "infra_713_prime_hull",
   "infra_79s_lift_free"
  ],
- "columnCount": 18
+ "columnCount": 19
 }

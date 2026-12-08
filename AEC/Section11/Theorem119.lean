@@ -1,0 +1,60 @@
+module
+
+public import AEC.Section11.ResultsSupport
+public import AEC.Section10.ResultsSupport
+
+/-!
+# Theorem 11.9: the two assertions at one level
+
+`ClassifyExtend D n L μ` is the first assertion of Theorem 11.9 at the level `μ`, and
+`ClassifyAmalgam D n L μ` the second (aec.tex 4466–4472).
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- First assertion of Theorem 11.9 at `μ` (aec.tex 4470 "If X, Y ∈ G_L, an isomorphism
+e_∅ : X_∅ ≃ Y_∅ and arbitrary bijections between the chosen nonroot pieces of X and Y extend to a
+system isomorphism X ≃ Y"). -/
+abbrev ClassifyExtend {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+    (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
+  ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+    X.UniformAt μ → Y.UniformAt μ →
+    ∀ (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier),
+      (∀ a, e0 (PX.copy ∅ a) = PY.copy ∅ a) →
+      ∀ (e : ∀ s (hs : s ∈ L), s ≠ ∅ → X.piece s hs ≃ Y.piece s hs),
+        ∃ f : GeometricArrow K X Y, f.IsPointed PX PY ∧
+          (∀ t, Function.Bijective (f.onVertex t)) ∧
+          (∀ x, f.onVertex ∅ x = e0 x) ∧
+          ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),
+            f.onVertex s x.1 = (e s hs hs0 x).1
+
+/-- Second assertion of Theorem 11.9 at `μ` (aec.tex 4472 "Suppose X → Y and X → Z are arrows in
+G_L. Choose pieces of X, extend them to pieces of Y and Z, and prescribe a bijection C_s^Y ≃ C_s^Z
+for every active label s. Then there is a system isomorphism Y ≃_X Z realizing every prescribed
+bijection"). -/
+abbrev ClassifyAmalgam {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+    (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
+  ∀ (X Y Z : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
+      (PZ : Z.IsPointed D), X.UniformAt μ → Y.UniformAt μ → Z.UniformAt μ →
+    ∀ (fY : GeometricArrow K X Y) (fZ : GeometricArrow K X Z),
+      fY.IsPointed PX PY → fZ.IsPointed PX PZ →
+      ∀ (CY : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
+        (CZ : ∀ s, s ∈ L → Set (Z.vertex s).carrier),
+        IsPieceExtension fY CY → IsPieceExtension fZ CZ →
+        ∀ (e : ∀ s (hs : s ∈ L), CY s hs ≃ CZ s hs),
+          ∃ g : GeometricArrow K Y Z, g.IsPointed PY PZ ∧
+            (∀ t, Function.Bijective (g.onVertex t)) ∧
+            (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
+            ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1
+
+end
+end AEC

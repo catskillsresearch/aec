@@ -2847,3 +2847,19 @@ Ports of the one-vertex proofs using only the Definition 5.2 working-scheme rule
   class (now countably sup-closed, previous entry) by the threshold refinement (`EligibleSubclass.tail`),
   with new helpers `infra_11_10_strongLimit_sup` and `infra_11_10_level_eligible` in
   `infra_11_10_zero_ktype.lean`. No other consumer of `claim_11_10`.
+
+## Theorem 11.9 restructured along the paper's induction (Dec 8) — interpretation, not a repair
+
+- `theorem_11_9` / `infra_11_9_assemble` / `infra_11_9_remaining`: levels are `EligibleSubclass Set.univ T`
+  (unbounded and countably-sup-closed, Convention 5.3) instead of merely unbounded; aec.tex 4466 "at all
+  sufficiently closed uniform levels µ", 4549 "We prove the two assertions in order, by the number of axes", 4553
+  "Refine the levels using Proposition 11.7". Intersections of merely unbounded classes can be empty, so the
+  induction needs closed classes. Standing hypotheses `D.LamClosed`, `ls K ≤ D.lam0` (4316, as in Claims
+  11.10/11.13) added.
+- `infra_11_9_remaining` is now proved by induction on `Admissible` from three stubs:
+  `infra_11_9_first_zero` (4549 root), `infra_11_9_first_step` (4551, lower shape's two assertions give the first
+  assertion for `extendFamily n L Q`), `infra_11_9_second` (4553–4557, first assertion ⇒ second, on a refined
+  class: Prop 11.7 on the categoricity levels ∩ Claim 11.10's, then Claims 11.12/11.13 and the back-and-forth).
+- Deleted: `infra_11_9_extend` (no induction, arbitrary `L`), `infra_11_9_amalgam` (was stated for an
+  arbitrary unbounded `T`, i.e. at every unbounded class — false as stated relative to the paper's "refine").
+- `ClassifyExtend` / `ClassifyAmalgam` (`AEC/Section11/Theorem119.lean`) name the two assertions at one level.

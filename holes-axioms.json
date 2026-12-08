@@ -1230,25 +1230,31 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_11_9_amalgam": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "infra_11_9_assemble": [
    "propext",
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
-  "infra_11_9_extend": [
+  "infra_11_9_first_step": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_first_zero": [
    "propext",
    "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_9_remaining": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_9_second": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6135,7 +6141,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:43:28Z",
+ "generated": "2026-12-08T14:46:47Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6368,10 +6374,11 @@
   "infra_11_7_assemble": "theorem",
   "infra_11_7_objects": "theorem",
   "infra_11_7_remaining": "theorem",
-  "infra_11_9_amalgam": "theorem",
   "infra_11_9_assemble": "theorem",
-  "infra_11_9_extend": "theorem",
+  "infra_11_9_first_step": "theorem",
+  "infra_11_9_first_zero": "theorem",
   "infra_11_9_remaining": "theorem",
+  "infra_11_9_second": "theorem",
   "infra_12_2_assemble": "theorem",
   "infra_12_2_remaining": "theorem",
   "infra_12_2_step": "theorem",
