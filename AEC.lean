@@ -338,3 +338,15 @@ public import AEC.Audit.FaceGlue
 public import AEC.Audit.PredSets
 public import AEC.Section11.Repiece
 public import AEC.Section11.PointedSystem
+public import AEC.Section11.infra_11_6_realize
+public import AEC.Section4.BinaryTreeOrder
+public import AEC.Section4.BlockTransposition
+public import AEC.Section7.general_proposition_7_5_scheme_product_free
+public import AEC.Section7.general_theorem_6_10_scheme
+public import AEC.Section7.infra_610s_exist
+public import AEC.Section7.infra_610s_unique
+public import AEC.Section7.infra_72_marginal_sequence
+public import AEC.Section7.infra_75s_pf_product
+public import AEC.Section7.infra_75s_pf_project
+public import AEC.Section7.infra_75s_pf_tests
+public import AEC.Section8.infra_82_mark_type_auto
