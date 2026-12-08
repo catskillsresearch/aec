@@ -25,24 +25,23 @@ open FirstOrder Cardinal
 
 /-- A jointly fresh list is product-independent (Definition 7.10, tied) over the base. -/
 theorem infra_11_11_fresh_pi (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) {n : ℕ} {L : Set (Finset (Fin n))}
+    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
-    (hprod : FiniteFreshProduct K S W (n := n) (L := L) T hT)
+    (hprod : FiniteFreshProduct K S W Gd T hT)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
     (hsf : W.permitted (X := X) (Y := Y) sf)
-    (GX GY : GeometricSystem K n L) (geo : GeometricArrow K GX GY)
-    (FX : SchemeFace W (Tail.mem hT hμ) X GX)
-    (FY : SchemeFace W (Tail.mem hT hμ) Y GY) {ι : Type u}
+    (geo : GeometricArrow K (Gd.G X) (Gd.G Y)) {ι : Type u}
     (labs : ι → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-    (b : ∀ i, (GY.vertex (labs i)).carrier)
-    (hX : GX.level = μ) (hY : GY.level = μ)
-    (hface : SchemeFacesAgree geo sf FX FY)
+    (b : ∀ i, ((Gd.G Y).vertex (labs i)).carrier)
+    (hpt : geo.IsPointed (Gd.P X) (Gd.P Y))
+    (hface : SchemeFacesAgree geo sf (Gd.F X) (Gd.F Y))
     (hfr : JointlyFreshIndexed geo labs hlabs b) :
-    General.ProductIndependentTied (freshList sf hsf FY labs hlabs b) := by
+    General.ProductIndependentTied (freshList sf hsf (Gd.F Y) labs hlabs b) := by
   intro m ix hix
-  obtain ⟨joint, E, hP, hS⟩ := hprod μ hμ X Y sf hsf GX GY geo FX FY m
-    (fun i => labs (ix i)) (fun i => hlabs (ix i)) (fun i => b (ix i)) hX hY hface
+  obtain ⟨joint, E, hP, hS⟩ := hprod μ hμ X Y sf hsf geo m
+    (fun i => labs (ix i)) (fun i => hlabs (ix i)) (fun i => b (ix i)) hpt hface
     (hfr.comp ix hix)
   exact ⟨joint, E, hP, hS⟩
 

@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T12:55:12Z",
+ "updated": "2026-12-08T12:55:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
+ "sorryCount": 64,
  "doneCount": 1281,
  "counts": {
   "open": 62,
-  "blocked": 12,
+  "blocked": 13,
   "provisional": 147,
   "done": 1281,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 60,
-  "blocked": 9,
+  "blocked": 10,
   "provisional": 110,
   "done": 1129,
   "idk": 0
@@ -44,54 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_4_indep_to_omit",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_pair_product",
+   "id": "infra_11_11_fresh_one",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_4_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_forced_retained",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_forces",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_maps",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_maximal_extend",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_omit_union",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_pregeom_idem",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_5_rel_closed",
-   "from": "provisional",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -9834,9 +9789,9 @@
    "label": "Claim 11.11 fresh singleton type unique",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_fresh_one.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4504 'let p_{s^X} denote the unique fresh singleton type given by the claim' (Claim 11.10, one coordinate), at sufficiently closed levels (4466).",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_11_type_bridge. Restated (Dec 8) for G_L (GLSchemeData): Claim 11.10 (GLSchemeData.fresh, k = 1) read in G_L by infra_11_11_type_bridge; at every level of the scheme.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9845,9 +9800,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_11_type_bridge"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_11_11_type_bridge"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -10145,6 +10104,34 @@
     "tierName": "medium"
    },
    "column": 50
+  },
+  {
+   "id": "infra_11_11_type_bridge",
+   "label": "Claim 11.11 pointed types are G_L Galois types",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_11_type_bridge.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point': SamePointedGeometricType over the scheme faces gives SameGaloisType in G_L.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.11 pointed types are G_L Galois types",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4
   },
   {
    "id": "infra_11_12_assemble",
@@ -57316,6 +57303,11 @@
   {
    "from": "infra_10_4_pair_product",
    "to": "infra_10_5_omit_union",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_11_type_bridge",
+   "to": "infra_11_11_fresh_one",
    "kind": "hard"
   },
   {

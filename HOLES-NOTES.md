@@ -2460,3 +2460,22 @@ what `infra_11_10_zero_ktype` step 1 and `infra_14_4_zero` need).
   The paper reaches the avoiding model through Theorem 7.9 and Proposition 7.5. Here it is the
   construction of `tp(S/M₀) ⊗ p₀` itself, and 7.9 is used only to make it all-dominated, which
   the proof doesn't need.
+
+### Claim 11.11 restated for the scheme G_L of Theorem 11.9's proof (Dec 8) — interpretation, NOT a repair
+- Paper: Theorem 11.9's proof, aec.tex 4482 "Refine the levels using Proposition 11.7. All the
+  one-dimensional calculus and dominated-hull results are then available for G_L. The rest of the
+  proof is given in four claims."; 4504 "For each active s, let p_{s^X} denote the unique fresh
+  singleton type given by the claim"; Prop 11.7 (4426) "with its actual system isomorphisms and its
+  arrows from Definition 11.1".
+- Claim 11.11 was stated for an arbitrary working scheme and arbitrary `SchemeFace` bijections, where
+  uniqueness of fresh singleton types has no source. New `GLSchemeData W D n L` (Claim1111.lean): the
+  scheme's own faces (`GLFace`, uniform at the level), permitted arrows ↔ pointed geometric arrows
+  with agreeing faces (the `proposition_11_7` fields), and Claim 11.10 (`FreshUniqueness`) at its
+  levels — the refined levels on which 11.9's claims are proved in order. `FreeLiftFresh`,
+  `FiniteFreshProduct`, `BoundedFreshHull` now read X, Y, hosts through these faces, and the
+  geometric arrows are pointed (Def 11.1 arrows).
+- `infra_11_11_fresh_one` now holds at every level of G_L (no tail), proved from Claim 11.10 for the
+  one-coordinate tuple and the new stub `infra_11_11_type_bridge` (4486: pointed type
+  identifications are G_L Galois types). `infra_11_11_dominated` uses only Theorem 7.13's levels.
+- Open (for the 11.9 assembly, not touched here): the levels of G_L must lie inside Claim 11.10's
+  level set; `claim_11_10`'s output set is unbounded but not stated as an eligible subclass.

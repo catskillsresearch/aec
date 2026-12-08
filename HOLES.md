@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:55:12Z\
-**`sorry` tokens in `AEC/`:** 63 · 62 open · 12 blocked · 0 idk · 1281 done + 147 provisional · 1502 nodes.
+**Updated:** 2026-12-08T12:55:41Z\
+**`sorry` tokens in `AEC/`:** 64 · 62 open · 13 blocked · 0 idk · 1281 done + 147 provisional · 1503 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,16 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_4_indep_to_omit` | provisional | done |
-| `infra_10_4_pair_product` | open | done |
-| `infra_10_4_remaining` | provisional | done |
-| `infra_10_5_forced_retained` | provisional | done |
-| `infra_10_5_forces` | provisional | done |
-| `infra_10_5_maps` | provisional | done |
-| `infra_10_5_maximal_extend` | provisional | done |
-| `infra_10_5_omit_union` | blocked | done |
-| `infra_10_5_pregeom_idem` | provisional | done |
-| `infra_10_5_rel_closed` | provisional | done |
+| `infra_11_11_fresh_one` | open | blocked |
 
 ## Open now
 
@@ -50,8 +41,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_10_tree` | infra | Claim 11.10 extension tree | `AEC/Section11/infra_11_10_tree.lean` |  |
 | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `AEC/Section11/infra_11_10_zero_ktype.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
-| `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique | `AEC/Section11/infra_11_11_fresh_one.lean` |  |
 | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `AEC/Section11/infra_11_11_product_pos.lean` |  |
+| `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types | `AEC/Section11/infra_11_11_type_bridge.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
 | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `AEC/Section11/infra_11_12_finite_bound.lean` |  |
@@ -1720,7 +1711,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_coherence` | infra | claim_11_11: coherence / arrows / diagrams |  |
 | blocked | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `general_theorem_7_13_scheme`, `infra_11_11_fresh_one` |
 | open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
-| open | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
+| blocked | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique | `infra_11_11_type_bridge` |
 | done | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
 | done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
 | done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
@@ -1729,6 +1720,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_11_product_zero` | infra | 11.11 the empty fresh tuple is the empty product |  |
 | provisional | `infra_11_11_remaining` | infra | infra_11_11_remaining: remaining hole upstream of infra_11_11_assemble | `infra_11_11_dominated`, `infra_11_11_free_lift`, `infra_11_11_product` |
 | done | `infra_11_11_setup` | infra | claim_11_11: setup / hypotheses / standing conventions |  |
+| open | `infra_11_11_type_bridge` | infra | Claim 11.11 pointed types are G_L Galois types |  |
 | provisional | `infra_11_12_assemble` | infra | claim_11_12 assemble | `claim_11_11`, `infra_11_12_remaining` |
 | open | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost |  |
 | open | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces |  |

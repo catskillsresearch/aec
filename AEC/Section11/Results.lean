@@ -315,17 +315,17 @@ theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
   infra_11_10_assemble K D hD hD0 hls0 hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
     ∃ T, ∃ hT : Tail W.eligible T,
-      FreeLiftFresh K S W (n := n) (L := L) T hT ∧
-      FiniteFreshProduct K S W (n := n) (L := L) T hT ∧
-      BoundedFreshHull K S W (n := n) (L := L) T hT := by
+      FreeLiftFresh K S W Gd T hT ∧
+      FiniteFreshProduct K S W Gd T hT ∧
+      BoundedFreshHull K S W Gd T hT := by
   have := infra_11_11_setup
   have := infra_11_11_main_construction
   have := infra_11_11_key_estimate
   have := infra_11_11_coherence
   have := infra_11_11_closure
-  exact infra_11_11_remaining K S W hpack
+  exact infra_11_11_remaining K S W hpack Gd
 /-- **Claim 11.11** (Free lifts preserve freshness). The free lift of the fresh singleton type
 at an active label, along an arrow `X → V`, is fresh over `V`. A finite jointly fresh tuple
 has the product of those singleton types. A bounded jointly fresh list has one type, fixed by
@@ -334,15 +334,22 @@ its labels, and an all-dominated hull.
 Free lifts and products are the tied notions (`General.IsTiedFree`, `General.IsFiniteProductTied`,
 Theorem 6.10 / Proposition 6.12 as restated in the repo; the untied forms are degenerate,
 `AEC/Audit/FreeFromVacuous.lean`). `CategoricalUnbounded K` is the paper's standing hypothesis
-(aec.tex 489), needed for Theorem 7.13 (3270) in the bounded clause. -/
+(aec.tex 489), needed for Theorem 7.13 (3270) in the bounded clause.
+
+The claim is stated for the scheme `G_L` of Theorem 11.9's proof (`GLSchemeData`: objects read as
+pointed geometric systems by the scheme's faces, arrows the pointed geometric arrows of Proposition
+11.7, Claim 11.10 at its levels), as in the paper (aec.tex 4482 "Refine the levels using
+Proposition 11.7 ... The rest of the proof is given in four claims"; 4504 "the unique fresh
+singleton type given by the claim"). It was stated for an arbitrary working scheme with arbitrary
+face bijections, where the uniqueness of fresh singleton types has no source. -/
 theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
     ∃ T, ∃ hT : Tail W.eligible T,
-      FreeLiftFresh K S W (n := n) (L := L) T hT ∧
-      FiniteFreshProduct K S W (n := n) (L := L) T hT ∧
-      BoundedFreshHull K S W (n := n) (L := L) T hT :=
-  infra_11_11_assemble K S W hpack
+      FreeLiftFresh K S W Gd T hT ∧
+      FiniteFreshProduct K S W Gd T hT ∧
+      BoundedFreshHull K S W Gd T hT :=
+  infra_11_11_assemble K S W hpack Gd
 theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) :
