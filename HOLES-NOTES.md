@@ -2722,3 +2722,30 @@ statement has a similar unbounded amalgam clause; not touched here.)
 
 ### `infra_11_10_zero_ktype` — decomposition (Dec 8)
 INTERPRETATION, not a repair of the English proof. aec.tex 4486: "At zero axes this is the base-change calculation of Proposition 10.7 ... an amalgam or type identification over that base already fixes the point. All objects at the level have full P-rank by Corollary 10.10." The levels T are the strong-limit levels of Prop 10.7's class above its thresholds and Cor 10.10's. The root `X_∅` (size μ by `infra_11_10_zk_root_card`) is copy-isomorphic to an object of the pointed scheme (IsPointedScheme clause 3), giving a large base `B`; each jointly fresh tuple is a list of points independent over `B` (`infra_11_10_zk_fresh_indep`, moved along the isomorphism by `infra_11_10_zk_transport`), so `infra_10_7_same_type` identifies it with the known product of `infra_10_7_known_product`; the two amalgams are glued over that product at the closed level μ (`infra_11_10_zk_glue`; amalgamation is only used at closed levels, aec.tex 457).
+
+### Claim 11.10's type read in G_L; Prop 11.7's arrows are Definition 11.1's (Dec 8) — interpretation, NOT a repair
+- Stumped point: `infra_11_11_type_bridge` had to turn Claim 11.10's `SamePointedGeometricType`
+  (a common *arbitrary* pointed system Z, maps `PointedSystemMap`) into a Galois type of the
+  working scheme, whose objects are uniform systems and whose arrows were the piece-preserving
+  `GeometricArrow`s. Neither obstacle is in the paper.
+- (a) aec.tex 4332 "At uniform level µ we require |H_s| = µ for every s ∈ L. The resulting scheme is
+  denoted G_L"; Claim 11.10 (4484) "all jointly fresh tuples with those labels have the same type
+  over X" is a type of `G_L`, proved "at level µ" (4494 "Build a tree of extensions of X at level
+  µ"). `SamePointedGeometricType D μ …` now asks the common system to be uniform at `μ`. At zero
+  axes the K-amalgam is cut to size `µ` by Löwenheim–Skolem and coherence (new stub
+  `infra_11_10_zero_shrink`), and the vertex sizes come from Corollary 10.10's rank clause (new stub
+  `infra_11_10_zero_card`; 4316 "All model sizes exceed the threshold of Corollary 10.10. … At an
+  eligible uniform level µ, all vertices have size µ"); the zero-axis levels are cut above that
+  threshold. At positive axes `infra_11_10_separating` now starts from "different types in `G_L`",
+  as in the paper (4488 "suppose two finite jointly fresh tuples b⁰, b¹ have different types over X").
+- (b) aec.tex 4338 "An arrow X → Y is a commuting family of pointed strong embeddings for which a
+  witnessing partition for X extends to a witnessing partition for Y"; 4332 "The basis partition
+  witnesses the definition; it is not named in the system structure"; Prop 11.7 (4426) "with its
+  actual system isomorphisms and its arrows from Definition 11.1". `proposition_11_7` (and
+  `infra_11_7_objects`/`_remaining`) and `GLSchemeData` now say: permitted arrows ↔
+  `PointedSystemMap`s through the faces (`SchemeFacesAgreeP`); every Definition 11.1 arrow between
+  objects is a scheme arrow; every pointed system uniform at an eligible level is literally the face
+  of an object (the objects of `G_L` are the systems). The old object clause (some object with an
+  unrelated carrier bijection) did not connect a system to the scheme's own face.
+- `GeometricArrow` stays as the arrow "once pieces have been chosen" (Theorem 11.9(2)), and is
+  still what Def 11.8 freshness and Claim 11.11's hypotheses are stated with.

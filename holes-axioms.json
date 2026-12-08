@@ -950,6 +950,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_11_10_zero_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_11_10_zero_ktype": [
    "propext",
    "sorryAx",
@@ -958,6 +964,36 @@
   ],
   "infra_11_10_zero_lift": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_zero_shrink": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_zk_fresh_indep": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_zk_glue": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_zk_root_card": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_10_zk_transport": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6032,7 +6068,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T13:59:12Z",
+ "generated": "2026-12-08T14:00:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -6215,8 +6251,14 @@
   "infra_11_10_separating": "theorem",
   "infra_11_10_tree": "theorem",
   "infra_11_10_zero": "theorem",
+  "infra_11_10_zero_card": "theorem",
   "infra_11_10_zero_ktype": "theorem",
   "infra_11_10_zero_lift": "theorem",
+  "infra_11_10_zero_shrink": "theorem",
+  "infra_11_10_zk_fresh_indep": "theorem",
+  "infra_11_10_zk_glue": "theorem",
+  "infra_11_10_zk_root_card": "theorem",
+  "infra_11_10_zk_transport": "theorem",
   "infra_11_11_assemble": "theorem",
   "infra_11_11_dominated": "theorem",
   "infra_11_11_free_lift": "theorem",

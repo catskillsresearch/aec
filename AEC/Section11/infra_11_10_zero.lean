@@ -2,6 +2,8 @@ module
 
 public import AEC.Section11.infra_11_10_zero_ktype
 public import AEC.Section11.infra_11_10_zero_lift
+public import AEC.Section11.infra_11_10_zero_shrink
+public import AEC.Section11.infra_11_10_zero_card
 
 /-!
 - result: Claim 11.10 (Uniqueness of finite fresh types)
@@ -31,7 +33,13 @@ theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       ∀ μ ∈ T, μ.IsStrongLimit → GLCategoricalAt D n L μ →
         n = 0 → FreshUniqueness K D (n := n) (L := L) μ := by
   obtain ⟨T, hT, hTlam, hk⟩ := infra_11_10_zero_ktype K D hD hD0 hls0 hL
-  refine ⟨T, hT, fun μ hμ hSL hcat hn => ?_⟩
+  -- aec.tex 4316 "All model sizes exceed the threshold of Corollary 10.10"
+  obtain ⟨lam, hlam0, hsize⟩ := infra_11_10_zero_card K D hD hls0
+  refine ⟨{μ | μ ∈ T ∧ lam < μ}, fun κ => ?_, fun μ hμ' hSL hcat hn => ?_⟩
+  · obtain ⟨μ, hκμ, hμT, hSL⟩ := hT (max κ (Order.succ lam))
+    exact ⟨μ, (le_max_left _ _).trans hκμ,
+      ⟨hμT, lt_of_lt_of_le (Order.lt_succ lam) ((le_max_right _ _).trans hκμ)⟩, hSL⟩
+  obtain ⟨hμ, hlamμ⟩ := hμ'
   intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
   obtain ⟨N, h0, h1, hN, hh0, hh1, hcomm, hb⟩ :=
     hk μ hμ hn X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
@@ -44,7 +52,12 @@ theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     have hpc := Y.piece_card ∅ hL.empty_mem
     rw [hY.2 ∅ hL.empty_mem] at hpc
     exact (hTlam μ hμ).le.trans (hpc ▸ Cardinal.mk_set_le _)
+  -- the K-amalgam is cut down to the level (aec.tex 4316, 4486)
+  obtain ⟨N', h0', h1', hN', hh0', hh1', hcomm', hb', hcN'⟩ :=
+    infra_11_10_zero_shrink K X Y0 Y1 f0 f1 labs b0 b1 (hls0.trans (hTlam μ hμ).le)
+      (fun t => (hsize μ hlamμ Y0 P0 hY0 hn t).le) (fun t => (hsize μ hlamμ Y1 P1 hY1 hn t).le)
+      N h0 h1 hN hh0 hh1 hcomm hb
   exact infra_11_10_zero_lift K D hD hls0 hL hn X Y0 Y1 PX P0 P1 f0 f1 hf0 hf1
-    (hcard Y0 hY0) (hcard Y1 hY1) labs b0 b1 N h0 h1 hN hh0 hh1 hcomm hb
+    (hcard Y0 hY0) (hcard Y1 hY1) hY0 labs b0 b1 N' h0' h1' hN' hh0' hh1' hcomm' hb' hcN'
 end
 end AEC

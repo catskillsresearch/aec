@@ -389,7 +389,7 @@ abbrev FreshUniqueness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
         (b1 : ∀ i, (Y1.vertex (labs i)).carrier),
         JointlyFreshIndexed f0 labs hlabs b0 →
         JointlyFreshIndexed f1 labs hlabs b1 →
-        SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1
+        SamePointedGeometricType D μ P0 P1 f0 f1 labs b0 b1
 
 /-- A separated family larger than the orbit cover is impossible. Symmetry and transitivity
 turn the cover into an injection from the branches into a set of size at most `χ`. -/

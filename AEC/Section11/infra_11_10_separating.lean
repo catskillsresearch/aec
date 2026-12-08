@@ -33,7 +33,7 @@ theorem infra_11_10_separating (K : AbstractElementaryClass.{u}) [CategoricalUnb
     (b1 : ∀ i, (Y1.vertex (labs i)).carrier)
     (hfr0 : JointlyFreshIndexed f0 labs hlabs b0)
     (hfr1 : JointlyFreshIndexed f1 labs hlabs b1)
-    (hdiff : ¬ SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1) :
+    (hdiff : ¬ SamePointedGeometricType D μ P0 P1 f0 f1 labs b0 b1) :
     ∃ t : BaseTuple X, DiagramsDiffer P0 P1 f0 f1 labs b0 b1 t := by
   sorry
 

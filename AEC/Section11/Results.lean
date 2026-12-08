@@ -168,14 +168,18 @@ theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       ∃ face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L,
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         (face μ hμ X).G.UniformAt μ ∧ (face μ hμ X).F.vertex = V) ∧
-      (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L), G.IsPointed D → G.UniformAt μ →
-        ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) ∧
+      (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L) (PG : G.IsPointed D),
+        G.UniformAt μ →
+        ∃ (X : W.Object μ hμ) (h : (face μ hμ X).G = G), HEq (face μ hμ X).PG PG) ∧
       (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
         (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
         W.permitted (X := X) (Y := Y) sf ↔
-          ∃ f : GeometricArrow K (face μ hμ X).G (face ν hν Y).G,
-            f.IsPointed (face μ hμ X).PG (face ν hν Y).PG ∧
-            SchemeFacesAgree f sf (face μ hμ X).F (face ν hν Y).F) := by
+          ∃ f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG,
+            SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) ∧
+      (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
+        (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
+        ∃ sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y),
+          SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) := by
   have := infra_11_7_setup
   have := infra_11_7_main_construction
   have := infra_11_7_key_estimate
@@ -195,7 +199,18 @@ the level (each object is one, via `SchemeFace`, and each one is an object), wit
 eligible level and permitted arrows = pointed geometric arrows. The arrow clause is read through
 the scheme's own face presentation `face X : GLFace` ("its actual system isomorphisms"); it was
 stated for arbitrary carrier bijections `SchemeFace`, which is stronger than the paper. The former statement had no
-categoricity hypothesis and was proved by the object-free `WorkingScheme.emptied` (degenerate). -/
+categoricity hypothesis and was proved by the object-free `WorkingScheme.emptied` (degenerate).
+
+**Arrows and objects restated (Dec 8) — interpretation, NOT a repair.** The arrows are the
+arrows of Definition 11.1 as the paper defines them, aec.tex 4338 "An arrow X → Y is a commuting
+family of pointed strong embeddings for which a witnessing partition for X extends to a witnessing
+partition for Y" (`PointedSystemMap`), with 4332 "The basis partition witnesses the definition; it
+is not named in the system structure". They had been the piece-preserving `GeometricArrow`s,
+which name the partition. Every Definition 11.1 arrow between objects is a scheme arrow
+(`SchemeFacesAgreeP`), and every pointed system uniform at an eligible level is literally the face
+of an object: 4332 "The resulting scheme is denoted G_L", so the objects of `G_L` are the systems
+themselves ("with its actual system isomorphisms"). The former object clause gave an object with
+some unrelated carrier bijection, which does not identify the system with the scheme's own face. -/
 theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
@@ -206,14 +221,18 @@ theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       ∃ face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L,
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         (face μ hμ X).G.UniformAt μ ∧ (face μ hμ X).F.vertex = V) ∧
-      (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L), G.IsPointed D → G.UniformAt μ →
-        ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) ∧
+      (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L) (PG : G.IsPointed D),
+        G.UniformAt μ →
+        ∃ (X : W.Object μ hμ) (h : (face μ hμ X).G = G), HEq (face μ hμ X).PG PG) ∧
       (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
         (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
         W.permitted (X := X) (Y := Y) sf ↔
-          ∃ f : GeometricArrow K (face μ hμ X).G (face ν hν Y).G,
-            f.IsPointed (face μ hμ X).PG (face ν hν Y).PG ∧
-            SchemeFacesAgree f sf (face μ hμ X).F (face ν hν Y).F) :=
+          ∃ f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG,
+            SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) ∧
+      (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
+        (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
+        ∃ sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y),
+          SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) :=
   infra_11_7_assemble K D hD hL S V E T hT hcat
 theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}

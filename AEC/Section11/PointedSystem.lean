@@ -105,18 +105,25 @@ structure PointedSystemMap {K : AbstractElementaryClass.{u}} {D : MinimalData K}
     X.IsWitnessingPartition R ∧ Y.IsWitnessingPartition Q ∧
       ∀ s (hs : s ∈ L), onVertex s '' R s hs ⊆ Q s hs
 
-/-- Same type of finite labeled tuples over `X` inside pointed systems: a pair of arrows of
-`G_L` (`PointedSystemMap`, partitions not named) into a common pointed system identifies them
-and commutes with the inclusions of `X`. aec.tex 4486: "Types in the pointed scheme over a whole
-pointed base are the underlying K-types: an amalgam or type identification over that base
-already fixes the point." -/
+/-- Same type of finite labeled tuples over `X` in the scheme `G_L` at level `μ`: a pair of
+arrows of `G_L` (`PointedSystemMap`, partitions not named, aec.tex 4338) into a common pointed
+system *uniform at `μ`* identifies them and commutes with the inclusions of `X`. aec.tex 4486:
+"Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or
+type identification over that base already fixes the point."
+
+**Interpretation, not a repair (Dec 8).** The common system is an object of `G_L` at the level:
+Claim 11.10's "have the same type over X" (4484) is a type of the scheme `G_L` (4332 "At uniform
+level µ we require |H_s| = µ for every s ∈ L. The resulting scheme is denoted G_L"; 4482 "Refine
+the levels using Proposition 11.7"; the proof works "at level µ", 4494 "Build a tree of extensions
+of X at level µ"). The former version allowed an arbitrary pointed system, which is not an
+object of the scheme, so the type could not be read in `G_L` (`infra_11_11_type_bridge`). -/
 def SamePointedGeometricType {K : AbstractElementaryClass.{u}} (D : MinimalData K)
-    {n : ℕ} {L : Set (Finset (Fin n))}
+    (μ : Cardinal.{u}) {n : ℕ} {L : Set (Finset (Fin n))}
     {k : ℕ} {X Y0 Y1 : GeometricSystem K n L} (P0 : Y0.IsPointed D) (P1 : Y1.IsPointed D)
     (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1) (labs : Fin k → Finset (Fin n))
     (b0 : ∀ i, (Y0.vertex (labs i)).carrier)
     (b1 : ∀ i, (Y1.vertex (labs i)).carrier) : Prop :=
-  ∃ (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
+  ∃ (Z : GeometricSystem K n L) (PZ : Z.IsPointed D), Z.UniformAt μ ∧ ∃
     (g0 : PointedSystemMap P0 PZ) (g1 : PointedSystemMap P1 PZ),
     (∀ t, (g0.onVertex t).comp (f0.onVertex t) = (g1.onVertex t).comp (f1.onVertex t)) ∧
     ∀ i, g0.onVertex (labs i) (b0 i) = g1.onVertex (labs i) (b1 i)

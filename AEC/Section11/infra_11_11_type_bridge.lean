@@ -39,7 +39,7 @@ theorem infra_11_11_type_bridge (K : AbstractElementaryClass.{u}) (S : SystemSha
     (k : ℕ) (labs : Fin k → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
     (b0 : ∀ i, ((Gd.G Y0).vertex (labs i)).carrier)
     (b1 : ∀ i, ((Gd.G Y1).vertex (labs i)).carrier)
-    (h : SamePointedGeometricType D (Gd.P Y0) (Gd.P Y1) g0 g1 labs b0 b1)
+    (h : SamePointedGeometricType D μ (Gd.P Y0) (Gd.P Y1) g0 g1 labs b0 b1)
     {ι : Type u} (ix : ι → Fin k) :
     SameGaloisType
       (asTuple sf0 hf0 (fun j : ι =>

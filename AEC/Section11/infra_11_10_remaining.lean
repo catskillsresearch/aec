@@ -46,7 +46,7 @@ theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   by_cases hn : n = 0
   · exact hZero μ hμT hSL hcat hn
   · intro X Y0 Y1 PX P0 P1 hX hY0 hY1 f0 f1 hf0 hf1 k labs hlabs b0 b1 hfr0 hfr1
-    by_cases hsame : SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1
+    by_cases hsame : SamePointedGeometricType D μ P0 P1 f0 f1 labs b0 b1
     · exact hsame
     · have hμω : ℵ₀ < μ := lt_of_lt_of_le (Order.lt_succ ℵ₀) hμ0
       obtain ⟨t, hdiff⟩ :=

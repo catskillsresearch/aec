@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T13:59:13Z",
+ "updated": "2026-12-08T14:00:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 80,
+ "sorryCount": 82,
  "doneCount": 1311,
  "counts": {
-  "open": 77,
+  "open": 79,
   "blocked": 26,
   "provisional": 136,
   "done": 1311,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 76,
+  "open": 78,
   "blocked": 21,
   "provisional": 100,
   "done": 1158,
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_10_zero_ktype",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -9707,12 +9701,16 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_10_zero_ktype"
+    "infra_11_10_zero_card",
+    "infra_11_10_zero_ktype",
+    "infra_11_10_zero_shrink"
    ],
    "declKind": "theorem",
    "deps": [
+    "infra_11_10_zero_card",
     "infra_11_10_zero_ktype",
-    "infra_11_10_zero_lift"
+    "infra_11_10_zero_lift",
+    "infra_11_10_zero_shrink"
    ],
    "idk": false,
    "axioms": [
@@ -9736,13 +9734,41 @@
    "column": 4
   },
   {
+   "id": "infra_11_10_zero_card",
+   "label": "Claim 11.10 zero axes: vertex size is the level",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zero_card.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4316 'All model sizes exceed the threshold of Corollary 10.10 ... At an eligible uniform level µ, all vertices have size µ'; 4146 '|P(M)| = rk(P(M)) = ‖M‖': the single piece is a point basis of size µ, so Cor 10.10's rank clause gives ‖X_∅‖ = µ.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 zero axes: vertex size is the level",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
    "id": "infra_11_10_zero_ktype",
    "label": "Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change)",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zero_ktype.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_7_same_type, infra_11_10_zk_fresh_indep, infra_11_10_zk_glue, infra_11_10_zk_root_card, infra_11_10_zk_transport. aec.tex 4486 'At zero axes this is the base-change calculation of Proposition 10.7.' A jointly fresh tuple on zero axes is independent over the whole pointed base X_∅; at the sufficiently closed levels of 10.7 it is a product of copies of p^{X_∅}, and products have one K-type: a K-amalgam of the roots over X_∅ identifies b⁰ and b¹.",
+   "detail": "aec.tex 4486 'At zero axes this is the base-change calculation of Proposition 10.7.' A jointly fresh tuple on zero axes is independent over the whole pointed base X_∅; at the sufficiently closed levels of 10.7 it is a product of copies of p^{X_∅}, and products have one K-type: a K-amalgam of the roots over X_∅ identifies b⁰ and b¹.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9795,7 +9821,7 @@
    "file": "AEC/Section11/infra_11_10_zero_lift.lean",
    "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.' The amalgam carries the copy of M₀; with a basis of its point set it is a pointed zero-axis system, and both maps are G_∅ arrows (aec.tex 4332; Lemma 11.4).",
+   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point.' The amalgam carries the copy of M₀; with a basis of its point set it is a pointed zero-axis system, and both maps are G_∅ arrows (aec.tex 4332; Lemma 11.4). Restated (Dec 8, interpretation): the common system is uniform at µ (SamePointedGeometricType now asks Z.UniformAt µ, the type of G_L at the level); takes the K-amalgam of size ≤ µ and Y0 uniform at µ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9826,6 +9852,34 @@
     "tier": "T3",
     "tierName": "medium"
    }
+  },
+  {
+   "id": "infra_11_10_zero_shrink",
+   "label": "Claim 11.10 zero axes: K-amalgam cut down to the level",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_10_zero_shrink.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4486 'an amalgam or type identification over that base already fixes the point'; 4316 'At an eligible uniform level µ, all vertices have size µ': Löwenheim–Skolem hull of the two images, both maps factor strongly (coherence), size ≤ µ.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Claim 11.10 zero axes: K-amalgam cut down to the level",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
   },
   {
    "id": "infra_11_10_zk_fresh_indep",
@@ -10473,7 +10527,7 @@
    "file": "AEC/Section11/infra_11_11_type_bridge.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point': SamePointedGeometricType over the scheme faces gives SameGaloisType in G_L.",
+   "detail": "aec.tex 4486 'Types in the pointed scheme over a whole pointed base are the underlying K-types: an amalgam or type identification over that base already fixes the point': SamePointedGeometricType over the scheme faces gives SameGaloisType in G_L. Unblocked (Dec 8): Claim 11.10's type is now a G_L type at the level (common system uniform at µ) and GLSchemeData's arrows are Def 11.1 arrows (PointedSystemMap) with every uniform pointed system an object, so the bridge is transport through the faces.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11941,7 +11995,7 @@
    "file": "AEC/Section11/infra_11_7_objects.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Categorical geometric systems are the objects of the working scheme.",
+   "detail": "Categorical geometric systems are the objects of the working scheme. Restated (Dec 8, interpretation): arrows are Definition 11.1's PointedSystemMap (4338 'a witnessing partition for X extends to a witnessing partition for Y'), every Def 11.1 arrow between objects is a scheme arrow, and every uniform pointed system is literally an object's face (4332 'The resulting scheme is denoted G_L').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -59066,6 +59120,16 @@
   {
    "from": "infra_10_7_known_product",
    "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_zero_shrink",
+   "to": "infra_11_10_zero",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_10_zero_card",
+   "to": "infra_11_10_zero",
    "kind": "hard"
   },
   {

@@ -57,6 +57,19 @@ def SchemeFacesAgree {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     Fy.carrier v (sf.onVertex v x) =
       castCarrier h (f.onVertex (Fx.vertex v) (Fx.carrier v x))
 
+/-- The scheme arrow and an arrow of `G_L` in the sense of Definition 11.1 (aec.tex 4338, a
+`PointedSystemMap`: the witnessing partitions are not named) are the same map of vertices. -/
+def SchemeFacesAgreeP {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {X : W.Object μ hμ} {Y : W.Object ν hν} {D : MinimalData K} {n : ℕ}
+    {L : Set (Finset (Fin n))} {Gx Gy : GeometricSystem K n L} {PX : Gx.IsPointed D}
+    {PY : Gy.IsPointed D} (f : PointedSystemMap PX PY)
+    (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
+    (Fx : SchemeFace W hμ X Gx) (Fy : SchemeFace W hν Y Gy) : Prop :=
+  ∀ v, ∃ h : Fx.vertex v = Fy.vertex v, ∀ x,
+    Fy.carrier v (sf.onVertex v x) =
+      castCarrier h (f.onVertex (Fx.vertex v) (Fx.carrier v x))
+
 /-! English proof-step infra for `proposition_11_6` -/
 /-- English proof step for `proposition_11_6`: setup / hypotheses / standing conventions. -/
 theorem infra_11_6_setup : True := trivial

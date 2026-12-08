@@ -31,14 +31,18 @@ theorem infra_11_7_objects (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       ∃ face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L,
       (∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
         (face μ hμ X).G.UniformAt μ ∧ (face μ hμ X).F.vertex = V) ∧
-      (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L), G.IsPointed D → G.UniformAt μ →
-        ∃ (X : W.Object μ hμ) (F : SchemeFace W hμ X G), F.vertex = V) ∧
+      (∀ μ (hμ : μ ∈ W.eligible) (G : GeometricSystem K n L) (PG : G.IsPointed D),
+        G.UniformAt μ →
+        ∃ (X : W.Object μ hμ) (h : (face μ hμ X).G = G), HEq (face μ hμ X).PG PG) ∧
       (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
         (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y)),
         W.permitted (X := X) (Y := Y) sf ↔
-          ∃ f : GeometricArrow K (face μ hμ X).G (face ν hν Y).G,
-            f.IsPointed (face μ hμ X).PG (face ν hν Y).PG ∧
-            SchemeFacesAgree f sf (face μ hμ X).F (face ν hν Y).F) := by
+          ∃ f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG,
+            SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) ∧
+      (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible) (X : W.Object μ hμ) (Y : W.Object ν hν)
+        (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
+        ∃ sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y),
+          SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) := by
   sorry
 
 end

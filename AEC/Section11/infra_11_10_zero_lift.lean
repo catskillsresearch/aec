@@ -34,14 +34,15 @@ theorem infra_11_10_zero_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (P1 : Y1.IsPointed D) (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1)
     (hf0 : f0.IsPointed PX P0) (hf1 : f1.IsPointed PX P1)
     (hc0 : ∀ t, D.lam0 ≤ Model.card (Y0.vertex t)) (hc1 : ∀ t, D.lam0 ≤ Model.card (Y1.vertex t))
+    {μ : Cardinal.{u}} (hY0 : Y0.UniformAt μ)
     {k : ℕ} (labs : Fin k → Finset (Fin n))
     (b0 : ∀ i, (Y0.vertex (labs i)).carrier) (b1 : ∀ i, (Y1.vertex (labs i)).carrier)
     (N : Model K.τ) (h0 : ∀ t, Language.Embedding K.τ (Y0.vertex t).carrier N.carrier)
     (h1 : ∀ t, Language.Embedding K.τ (Y1.vertex t).carrier N.carrier)
     (hN : K.Mem N) (hh0 : ∀ t, K.Strong (h0 t)) (hh1 : ∀ t, K.Strong (h1 t))
     (hcomm : ∀ t, (h0 t).comp (f0.onVertex t) = (h1 t).comp (f1.onVertex t))
-    (hb : ∀ i, h0 (labs i) (b0 i) = h1 (labs i) (b1 i)) :
-    SamePointedGeometricType D P0 P1 f0 f1 labs b0 b1 := by
+    (hb : ∀ i, h0 (labs i) (b0 i) = h1 (labs i) (b1 i)) (hcN : Model.card N ≤ μ) :
+    SamePointedGeometricType D μ P0 P1 f0 f1 labs b0 b1 := by
   classical
   subst hn
   have hsub : ∀ s t : Finset (Fin 0), s = t := fun s t => Subsingleton.elim s t
@@ -111,7 +112,7 @@ theorem infra_11_10_zero_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       exact ⟨∅, hL0, Finset.empty_subset t, y, hy, rfl⟩
   let Z : GeometricSystem K 0 L := {
     admissible := hL
-    level := Model.card N
+    level := μ
     vertex := fun _ => N
     inK := fun _ => hN
     le := fun _ => Language.Embedding.refl K.τ N.carrier
@@ -192,7 +193,20 @@ theorem infra_11_10_zero_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       fun s hs => by
         rintro _ ⟨z, hz, rfl⟩
         exact hAQ1 ⟨s, hs, z, hz, rfl⟩⟩ }
-  exact ⟨Z, PZ, g0, g1, hcomm, hb⟩
+  -- `Z` is uniform at `μ`: its piece contains the image of `Y0`'s piece (rank `μ`) and lies in
+  -- `N`, of size at most `μ` (aec.tex 4316 "At an eligible uniform level µ, all vertices have
+  -- size µ").
+  have hQ0card : #Q0 = μ := by
+    refine le_antisymm ((Cardinal.mk_set_le Q0).trans hcN) ?_
+    have hpc := Y0.piece_card ∅ hL0
+    rw [hY0.2 ∅ hL0] at hpc
+    rw [← hpc]
+    refine Cardinal.mk_le_of_injective (f := fun z : Y0.piece ∅ hL0 =>
+      (⟨h0 ∅ z.1, hAQ0 ⟨∅, hL0, z.1, z.2, rfl⟩⟩ : Q0)) ?_
+    intro a b hab
+    exact Subtype.ext ((h0 ∅).injective (congrArg Subtype.val hab))
+  have hZu : Z.UniformAt μ := ⟨rfl, fun _ _ => hQ0card⟩
+  exact ⟨Z, PZ, hZu, g0, g1, hcomm, hb⟩
 
 end
 end AEC
