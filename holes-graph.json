@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T23:47:48Z",
+ "updated": "2026-12-08T23:51:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 1528,
+ "sorryCount": 48,
+ "doneCount": 1529,
  "counts": {
-  "open": 39,
+  "open": 38,
   "blocked": 42,
   "provisional": 123,
-  "done": 1528,
+  "done": 1529,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 39,
+  "open": 38,
   "blocked": 38,
   "provisional": 90,
-  "done": 1367,
+  "done": 1368,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_eb_matrix",
+   "id": "infra_78s_eb_seed",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -29743,7 +29743,6 @@
    "blockers": [
     "infra_78s_eb_engine",
     "infra_78s_eb_limit",
-    "infra_78s_eb_seed",
     "infra_78s_eb_succ"
    ],
    "declKind": "theorem",
@@ -29825,7 +29824,7 @@
    "label": "Prop 7.8 (scheme): the seed stage X_0 ≤ Y_0 with R_0 = I_p, S_0 = R_0 ∪ b",
    "section": 7,
    "file": "AEC/Section7/infra_78s_eb_seed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2944 'Extend X by a presentation arrow to a level-κ object X_0, and choose Y_0 ≥ X_0 containing a realization b of the free lift of p.'",
    "path": "main",
@@ -29833,7 +29832,7 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): the seed stage X_0 ≤ Y_0 with R_0 = I_p, S_0 = R_0 ∪ b",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -29842,7 +29841,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66469,7 +66467,6 @@
   "infra_12_6_above",
   "infra_78s_eb_engine",
   "infra_78s_eb_limit",
-  "infra_78s_eb_seed",
   "infra_78s_eb_succ",
   "infra_9_6_above",
   "infra_9_7_above",

@@ -4152,3 +4152,17 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   closures"; stage forms `BkS1_78`, `BkS2_78`, `DichS78` of `BkSucc1`, `BkSucc2`, `Dich`), `infra_78s_eb_limit`
   (2973-2975 "At limits use the working scheme's unions; Definition 7.7 preserves the marginal invariant") and
   `infra_78s_eb_engine` (the transfinite recursion). Interpretation, not a repair.
+- `infra_78s_eb_seed` proved (Dec 8): aec.tex 2944-2956 "Extend X by a presentation arrow to a level-κ object X_0, and choose Y_0 ≥ X_0 containing a realization b of the free lift of p. ... with I_p ⊆ R_i and b ⊆ S_i." R_0 is the image of the approximation list (|κIndex × p.idx| < λ < ρ), S_0 = j_0[R_0] ∪ b. Not a repair.
+- Interpretation (design decision, Dec 8) on sharing code between the single-model engine (MatrixEngine /
+  MatrixRecursion / Bookkeeping / SuccessorStep / LimitStep) and the general one (`infra_78s_eb_*`): the
+  single-model scheme *is* an instance of the General API (`P.scheme : WorkingScheme K oneVertexShape`), but the
+  single-model engine is phrased on plain carrier maps (`Infra78Stage`, `infra_78_StageArr`,
+  `infra_78_LimSpec`, using that every level-κ object lives on `κ.ord.ToType`, `infra_78_carrier_fixed`),
+  not on `SystemArrow`s; its consumers (15 files, e.g. `Infra78Matrix`, the bookkeeping sets on carriers)
+  are stated in that form. Re-deriving them as thin corollaries of the general engine needs a SystemArrow ↔
+  plain-map bridge for every statement, which costs more than the port, and closes no hole (they are already
+  proved). So the single-model files are kept unchanged; the general engine is written once in the General API
+  (only the parts `infra_78s_eb_matrix` needs), and model-independent ordinal lemmas are reused from
+  Bookkeeping.lean (`infra_78_stg`, `infra_78_stg_lt`, `infra_78_stg_mono`, `infra_78_stg_surj`,
+  `infra_78_stg_ord_limit`) rather than re-proved. A later specialization of the general engine to
+  `P.scheme` could retire the single-model engine; not done.
