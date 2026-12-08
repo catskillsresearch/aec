@@ -478,7 +478,21 @@ theorem infra_713s_wu_limit_finish (k : WithTop L.δ) (hs : ∀ i, ¬ i ⋖ k) (
         (C'.step (e.withTopCongr.monotone (le_of_lt i.2))).mapOcc o⟩ =
       l i ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩)) :
     infra_713s_wuOK C C' e ei k R := by
-  sorry
+  obtain ⟨i0, hi0⟩ := hne
+  refine ⟨HG, HG', fun o => ?_, fun m hmk a => ?_⟩
+  · rw [← infra_713s_wu_into_mapOcc C (le_of_lt hi0),
+      ← infra_713s_wu_into_mapOcc C' (e.withTopCongr.monotone (le_of_lt hi0))]
+    exact (H1 ⟨i0, hi0⟩ _).trans ((congrArg (l ⟨i0, hi0⟩) ((hok ⟨i0, hi0⟩).2.2.1 o)).trans
+      (H2 ⟨i0, hi0⟩ _).symm)
+  · have : ∃ i, (m : WithTop L.δ) < i ∧ i < k := by
+      by_contra hc
+      push Not at hc
+      exact hs m ⟨hmk, fun i h1 h2 => absurd (hc i h1) (not_le.2 h2)⟩
+    obtain ⟨i, hmi, hik⟩ := this
+    rw [← C.mark_step m hmi (le_of_lt hik),
+      ← C'.mark_step (e m) (e.withTopCongr.strictMono hmi) (e.withTopCongr.monotone (le_of_lt hik))]
+    exact (H1 ⟨i, hik⟩ _).trans ((congrArg (l ⟨i, hik⟩) ((hok ⟨i, hik⟩).2.2.2 m hmi a)).trans
+      (H2 ⟨i, hik⟩ _).symm)
 
 /-- **7.12(2) limit, cofinal union (any scheme).** At a limit with a cofinal set of at most `μ`
 earlier indices, the coherent union of the common objects (`infra_713s_wu_limit`, aec.tex 3058

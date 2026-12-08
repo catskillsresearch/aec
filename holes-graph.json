@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:46:02Z",
+ "updated": "2026-12-08T21:46:52Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 55,
- "doneCount": 1482,
+ "sorryCount": 54,
+ "doneCount": 1483,
  "counts": {
   "open": 42,
-  "blocked": 57,
+  "blocked": 56,
   "provisional": 134,
-  "done": 1482,
+  "done": 1483,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 42,
-  "blocked": 49,
+  "blocked": 48,
   "provisional": 93,
-  "done": 1332,
+  "done": 1333,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wu_succ_R",
+   "id": "infra_713s_wu_cof_R",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_713s_wu_limit_finish",
    "from": "open",
    "to": "done"
   }
@@ -23905,7 +23910,7 @@
    "label": "Lemma 7.12(2) (scheme): the limit step by a coherent union over a cofinal set of at most µ stages",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_packed.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 3060 'At limits, coherent unions give the required arrows.'; aec.tex 2101 'For an increasing nonempty chain of objects at level µ, whose union has total cardinality µ, the union is an object at that level'",
    "path": "main",
@@ -23916,9 +23921,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wu_limit_finish"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wu_limit",
@@ -24037,7 +24040,7 @@
    "label": "Lemma 7.12(2) (scheme): a limit state receiving both stages, from coherent arrows at earlier stages",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wu_packed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3060 'At limits, coherent unions give the required arrows.'",
    "path": "main",
@@ -24054,7 +24057,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24230,7 +24232,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_wu_limit_finish",
     "infra_713s_wu_stable_side"
    ],
    "declKind": "theorem",
