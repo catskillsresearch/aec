@@ -44,7 +44,24 @@ theorem infra_79s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           General.IsTiedFreeMixed ι ((asTuple g hg bq).restrict ι hι) (asTuple g hg bq)
             (Equiv.refl _) ∧
           (Finite p.idx ∨ General.SatisfiesContinuityTied Cl (asTuple g hg bq)) := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_79s_lift_base W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_79s_lift_free W hW T5 hT5
+  obtain ⟨T3, h3, H3⟩ := infra_79s_tied_congr W hW T5 hT5
+  obtain ⟨T4, h4, H4⟩ := infra_79s_lift_continuity W hW T5 hT5 Cl
+  refine ⟨T1 ∩ T2 ∩ T3 ∩ T4, ((h1.inter h2).inter h3).inter h4, ?_⟩
+  rintro ν l ⟨⟨⟨n1, n2⟩, n3⟩, n4⟩ ⟨⟨⟨l1, l2⟩, l3⟩, l4⟩ hν hl hνl X p hp
+  have hsmall : #p.idx < ν := by
+    rcases hp with hfin | ⟨hlt, -⟩
+    · exact (Cardinal.lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite ν hν)
+    · exact hlt
+  obtain ⟨B, ι, hι⟩ := H1 ν l n1 l1 hν hl hνl X
+  obtain ⟨Y, g, hg, bq, hgal, htied⟩ := H2 ν l n2 l2 hν hl hνl.le ι hι p hsmall
+  refine ⟨B, Y, ι, hι, g, hg, bq, hgal, ?_, ?_⟩
+  · exact H3 ν l n3 l3 hν hl hνl.le ι hι p (asTuple g hg bq) (Equiv.refl _) rfl hsmall
+      hgal htied
+  · rcases hp with hfin | ⟨-, hc⟩
+    · exact Or.inl hfin
+    · exact Or.inr (H4 ν l n4 l4 hν hl hνl ι hι g hg p bq hsmall hc hgal htied)
 
 end
 end AEC
