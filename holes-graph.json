@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T14:46:47Z",
+ "updated": "2026-12-08T14:47:23Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 69,
  "doneCount": 1334,
  "counts": {
-  "open": 60,
-  "blocked": 38,
+  "open": 59,
+  "blocked": 39,
   "provisional": 136,
   "done": 1334,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
-  "blocked": 32,
+  "open": 59,
+  "blocked": 33,
   "provisional": 100,
   "done": 1181,
   "idk": 0
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_9_second",
+   "id": "infra_11_10_zero_card",
    "from": "open",
    "to": "blocked"
   }
@@ -4153,7 +4153,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13,
+   "column": 14,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9789,7 +9789,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_10_orbit_equiv",
@@ -9919,7 +9919,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_10_setup",
@@ -9993,7 +9993,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_10_zero",
@@ -10041,16 +10041,16 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_10_zero_card",
    "label": "Claim 11.10 zero axes: vertex size is the level",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zero_card.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4316 'All model sizes exceed the threshold of Corollary 10.10 ... At an eligible uniform level µ, all vertices have size µ'; 4146 '|P(M)| = rk(P(M)) = ‖M‖': the single piece is a point basis of size µ, so Cor 10.10's rank clause gives ‖X_∅‖ = µ.",
+   "detail": "TRANSITIVE-BLOCKED on corollary_10_10. aec.tex 4316 'All model sizes exceed the threshold of Corollary 10.10 ... At an eligible uniform level µ, all vertices have size µ'; 4146 '|P(M)| = rk(P(M)) = ‖M‖': the single piece is a point basis of size µ, so Cor 10.10's rank clause gives ‖X_∅‖ = µ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -10059,9 +10059,13 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "corollary_10_10"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "corollary_10_10"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -10069,7 +10073,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10111,7 +10115,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10441,7 +10445,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_11_11_free_lift",
@@ -10481,7 +10485,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -10666,7 +10670,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 14,
+   "column": 15,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -10921,7 +10925,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_11_12_chosen",
@@ -10961,7 +10965,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_11_12_closure",
@@ -11116,7 +11120,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -11195,7 +11199,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -11494,7 +11498,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_11_13_dom_onto",
@@ -11522,7 +11526,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 15
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -11599,7 +11603,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_11_13_embed",
@@ -11646,7 +11650,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -12039,7 +12043,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 12,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12387,7 +12391,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 13,
+   "column": 14,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12625,7 +12629,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_11_9_first_zero",
@@ -12653,7 +12657,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_11_9_key_estimate",
@@ -12778,7 +12782,7 @@
    "file": "AEC/Section11/infra_11_9_second.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on claim_11_10, claim_11_12, claim_11_13, proposition_11_7. aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
+   "detail": "aec.tex 4553 'Refine the levels using Proposition 11.7'; 4555–4557 back-and-forth with Claims 11.12 and 11.13 over countable exhaustions. Levels: categoricity ∩ Claim 11.10 (EligibleSubclass) fed to Prop 11.7, then Claim 11.13's class (contains 11.11's, 7.9/7.13's) and Claim 11.12's threshold.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12807,7 +12811,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_11_9_setup",
@@ -13167,7 +13171,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 18
   },
   {
    "id": "infra_12_3_above",
@@ -14975,7 +14979,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "infra_14_4_assemble",
@@ -15326,7 +15330,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 19
   },
   {
    "id": "infra_14_4_zero_system",
@@ -15601,7 +15605,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 19
+   "column": 20
   },
   {
    "id": "infra_14_5_remaining",
@@ -21108,7 +21112,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_713s_cont_whole",
@@ -21136,7 +21140,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_713s_continuity",
@@ -21170,7 +21174,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -21216,7 +21220,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -21256,7 +21260,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_713s_lift_proj",
@@ -21284,7 +21288,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_713s_unique",
@@ -21318,7 +21322,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -21358,7 +21362,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_713s_witness_unique",
@@ -21386,7 +21390,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 12
   },
   {
    "id": "infra_72_ext_align_mixed",
@@ -59870,6 +59874,11 @@
    "kind": "hard"
   },
   {
+   "from": "corollary_10_10",
+   "to": "infra_11_10_zero_card",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -60012,5 +60021,5 @@
   "infra_713_prime_hull",
   "infra_79s_lift_free"
  ],
- "columnCount": 19
+ "columnCount": 20
 }
