@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T14:06:56Z",
+ "updated": "2026-12-08T14:10:08Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 72,
+ "sorryCount": 80,
  "doneCount": 1318,
  "counts": {
-  "open": 62,
-  "blocked": 36,
-  "provisional": 136,
+  "open": 67,
+  "blocked": 40,
+  "provisional": 137,
   "done": 1318,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 61,
-  "blocked": 31,
-  "provisional": 100,
+  "open": 66,
+  "blocked": 35,
+  "provisional": 101,
   "done": 1165,
   "idk": 0
  },
@@ -42,20 +42,46 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_2_type",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_2_free_ext",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_2_level",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_10_2_minimal",
+   "from": "open",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_10_2_transport",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 4,
-   "T4": 26,
+   "T4": 25,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 4,
-   "T4": 16,
+   "T4": 17,
    "T5": 2
   },
   "idk": {
@@ -5108,6 +5134,34 @@
    }
   },
   {
+   "id": "infra_10_2_chain",
+   "label": "10.2 continuous chain of fans",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_chain.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Construct a continuous chain (A_i : i ≤ ϵ) of models of size λ₀ and types over A_i; unions at limits (aec.tex 3998-4004).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 continuous chain of fans",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 9
+  },
+  {
    "id": "infra_10_2_closure",
    "label": "proposition_10_2: closure / packaging into the stated conclusion",
    "section": 10,
@@ -5176,6 +5230,34 @@
    "column": 28
   },
   {
+   "id": "infra_10_2_count",
+   "label": "10.2 type bound contradiction",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_count.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "More than λ₀ singleton types over A_ϵ, contrary to the type bound (aec.tex 4004).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 type bound contradiction",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 10
+  },
+  {
    "id": "infra_10_2_delta",
    "label": "10.2 stabilized diagram of M₀",
    "section": 10,
@@ -5215,6 +5297,40 @@
    }
   },
   {
+   "id": "infra_10_2_free_ext",
+   "label": "10.2 nonalgebraic free extension",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_free_ext.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_10_2_seed_at, infra_10_2_testing_at. A nonalgebraic type always has a nonalgebraic free extension by Lemma 10.1 (aec.tex 3996).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 nonalgebraic free extension",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_10_2_seed_at",
+    "infra_10_2_testing_at"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_2_seed_at",
+    "infra_10_2_testing_at"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 9
+  },
+  {
    "id": "infra_10_2_key_estimate",
    "label": "proposition_10_2: key estimate / bound / isolation step",
    "section": 10,
@@ -5249,6 +5365,40 @@
    "column": 28
   },
   {
+   "id": "infra_10_2_level",
+   "label": "10.2 splitting level",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_level.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_10_2_chain, infra_10_2_free_ext. At a successor step, split every current p_η over a model extending A_i; one next base of size λ₀ (aec.tex 4002).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 splitting level",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_10_2_chain",
+    "infra_10_2_free_ext"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_2_chain",
+    "infra_10_2_free_ext"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 10
+  },
+  {
    "id": "infra_10_2_main_construction",
    "label": "proposition_10_2: main construction or reduction from English",
    "section": 10,
@@ -5281,6 +5431,72 @@
     "tierName": "medium"
    },
    "column": 28
+  },
+  {
+   "id": "infra_10_2_minimal",
+   "label": "10.2 a minimal type exists",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_minimal.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A minimal p₀ therefore exists (aec.tex 3996-4004); assembled from the tree stubs.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 a minimal type exists",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_10_2_count",
+    "infra_10_2_level",
+    "infra_10_2_nonalg",
+    "infra_10_2_union"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_2_count",
+    "infra_10_2_level",
+    "infra_10_2_nonalg",
+    "infra_10_2_union"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 26
+  },
+  {
+   "id": "infra_10_2_nonalg",
+   "label": "10.2 a nonalgebraic type exists",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_nonalg.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "There is a nonalgebraic singleton type at this level (aec.tex 3994).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 a nonalgebraic type exists",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 10
   },
   {
    "id": "infra_10_2_product",
@@ -5369,6 +5585,34 @@
    "idk": false
   },
   {
+   "id": "infra_10_2_seed_at",
+   "label": "10.2 mixed free extension at a closed level λ₀",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_seed_at.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "infra_10_6_pB_seed_lift for any sufficiently closed level λ₀ (aec.tex 4002, Theorem 6.10).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 mixed free extension at a closed level λ₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 8
+  },
+  {
    "id": "infra_10_2_setup",
    "label": "proposition_10_2: setup / hypotheses / standing conventions",
    "section": 10,
@@ -5403,13 +5647,73 @@
    "column": 28
   },
   {
+   "id": "infra_10_2_testing_at",
+   "label": "10.2 bounded testing at a closed level λ₀",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_testing_at.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "infra_10_7_st_testing_level for any sufficiently closed level λ₀ (aec.tex 3992, Theorem 4.11(2)).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 bounded testing at a closed level λ₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 8
+  },
+  {
+   "id": "infra_10_2_transport",
+   "label": "10.2 minimal type over M₀",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_transport.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_10_2_free_ext. Carry the minimal type to M₀ by categoricity in λ₀; its unique nonalgebraic extensions are free (aec.tex 4004).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 minimal type over M₀",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_10_2_free_ext"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_10_2_free_ext"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 10
+  },
+  {
    "id": "infra_10_2_type",
    "label": "10.2 minimal nonalgebraic type",
    "section": 10,
    "file": "AEC/Section10/infra_10_2_type.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A nonalgebraic type over M₀ with a unique nonalgebraic extension at size λ₀.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_2_minimal, infra_10_2_transport. A nonalgebraic type over M₀ with a unique nonalgebraic extension at size λ₀.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5418,9 +5722,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_2_minimal",
+    "infra_10_2_transport"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_2_minimal",
+    "infra_10_2_transport"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -5441,6 +5751,34 @@
     "tier": "T4",
     "tierName": "hard"
    }
+  },
+  {
+   "id": "infra_10_2_union",
+   "label": "10.2 unions along branches",
+   "section": 10,
+   "file": "AEC/Section10/infra_10_2_union.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "At a limit take the unions of the common bases and, separately on each branch, of its coherent witness models (aec.tex 4004).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "10.2 unions along branches",
+   "sectionTitle": "Section 10",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 10
   },
   {
    "id": "infra_10_4_assemble",
@@ -59249,6 +59587,61 @@
   {
    "from": "corollary_10_10",
    "to": "infra_11_10_zk_root_card",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_seed_at",
+   "to": "infra_10_2_free_ext",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_testing_at",
+   "to": "infra_10_2_free_ext",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_free_ext",
+   "to": "infra_10_2_level",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_chain",
+   "to": "infra_10_2_level",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_free_ext",
+   "to": "infra_10_2_transport",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_nonalg",
+   "to": "infra_10_2_minimal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_level",
+   "to": "infra_10_2_minimal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_union",
+   "to": "infra_10_2_minimal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_count",
+   "to": "infra_10_2_minimal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_minimal",
+   "to": "infra_10_2_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_2_transport",
+   "to": "infra_10_2_type",
    "kind": "hard"
   },
   {

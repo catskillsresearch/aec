@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section10.ResultsSupport
+public import AEC.Section10.infra_10_2_minimal
+public import AEC.Section10.infra_10_2_transport
 
 /-!
 - result: Proposition 10.2 (A minimal type)
@@ -44,7 +46,8 @@ theorem infra_10_2_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         ∃ (N : Model K.τ) (h1 : Language.Embedding K.τ N1.carrier N.carrier)
           (h2 : Language.Embedding K.τ N2.carrier N.carrier),
           K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) := by
-  sorry
+  obtain ⟨As, ps, hAs, hAsc, hmin⟩ := infra_10_2_minimal K hlam0 hM hcard
+  exact infra_10_2_transport K hlam0 hAs hAsc ps hmin hM hcard
 
 end
 end AEC
