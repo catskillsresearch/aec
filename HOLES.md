@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T15:08:39Z\
-**`sorry` tokens in `AEC/`:** 61 · 54 open · 33 blocked · 0 idk · 1347 done + 134 provisional · 1568 nodes.
+**Updated:** 2026-12-08T15:09:44Z\
+**`sorry` tokens in `AEC/`:** 60 · 53 open · 33 blocked · 0 idk · 1348 done + 134 provisional · 1568 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,10 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_2_level` | open | done |
-| `infra_10_2_minimal` | provisional | done |
-| `infra_10_2_remaining` | provisional | done |
-| `infra_10_2_type` | blocked | done |
+| `infra_11_9_first_zero` | open | done |
 
 ## Open now
 
@@ -45,7 +42,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis | `AEC/Section11/infra_11_9_first_step.lean` |  |
-| `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes | `AEC/Section11/infra_11_9_first_zero.lean` |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
@@ -519,6 +515,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -820,19 +829,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1819,10 +1815,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_9_closure` | infra | theorem_11_9: closure / packaging into the stated conclusion |  |
 | done | `infra_11_9_coherence` | infra | theorem_11_9: coherence / arrows / diagrams |  |
 | open | `infra_11_9_first_step` | infra | Theorem 11.9 first assertion at the next axis |  |
-| open | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
+| done | `infra_11_9_first_zero` | infra | Theorem 11.9 first assertion, no axes |  |
 | done | `infra_11_9_key_estimate` | infra | theorem_11_9: key estimate / bound / isolation step |  |
 | done | `infra_11_9_main_construction` | infra | theorem_11_9: main construction or reduction from English |  |
-| provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_first_step`, `infra_11_9_first_zero`, `infra_11_9_second` |
+| provisional | `infra_11_9_remaining` | infra | infra_11_9_remaining: remaining hole upstream of infra_11_9_assemble | `infra_11_9_first_step`, `infra_11_9_second` |
 | blocked | `infra_11_9_second` | infra | Theorem 11.9 second assertion from the first | `claim_11_10`, `claim_11_12`, `claim_11_13`, `proposition_11_7` |
 | done | `infra_11_9_setup` | infra | theorem_11_9: setup / hypotheses / standing conventions |  |
 | done | `infra_11_pointed_system` | infra | Pointed geometric systems |  |

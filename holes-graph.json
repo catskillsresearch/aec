@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:08:39Z",
+ "updated": "2026-12-08T15:09:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 61,
- "doneCount": 1347,
+ "sorryCount": 60,
+ "doneCount": 1348,
  "counts": {
-  "open": 54,
+  "open": 53,
   "blocked": 33,
   "provisional": 134,
-  "done": 1347,
+  "done": 1348,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 54,
+  "open": 53,
   "blocked": 27,
   "provisional": 98,
-  "done": 1194,
+  "done": 1195,
   "idk": 0
  },
  "legend": {
@@ -44,23 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_level",
+   "id": "infra_11_9_first_zero",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_minimal",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_2_type",
-   "from": "blocked",
    "to": "done"
   }
  ],
@@ -12636,24 +12621,25 @@
    "label": "Theorem 11.9 first assertion, no axes",
    "section": 11,
    "file": "AEC/Section11/infra_11_9_first_zero.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4549 'On no axes, the first assertion is exactly the assertion that a prescribed isomorphism of the root models is an isomorphism of the systems.' Restated (Dec 8, interpretation): output is a G_L isomorphism (PointedSystemMap), root basis not preserved (4551); takes hD, hls0.",
+   "detail": "aec.tex 4549 'On no axes, the first assertion is exactly the assertion that a prescribed isomorphism of the root models is an isomorphism of the systems.' Restated (Dec 8, interpretation): output is a G_L isomorphism (PointedSystemMap), root basis not preserved (4551); takes hD, hls0. PROVED (Dec 8): levels μ ≥ λ₀ (4316); the map is e_∅, the root piece's image is a witnessing partition of Y (pointIndep_map_iff, point_image, PointClosureOf.image).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Theorem 11.9 first assertion, no axes",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_pres"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12745,7 +12731,6 @@
    "holes": [],
    "blockers": [
     "infra_11_9_first_step",
-    "infra_11_9_first_zero",
     "infra_11_9_second"
    ],
    "declKind": "theorem",
@@ -59866,6 +59851,11 @@
   {
    "from": "infra_79s_galois_trans",
    "to": "infra_75s_embed_section",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_pres",
+   "to": "infra_11_9_first_zero",
    "kind": "hard"
   },
   {
