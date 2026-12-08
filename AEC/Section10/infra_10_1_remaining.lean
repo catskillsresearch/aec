@@ -39,7 +39,7 @@ theorem infra_10_1_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.
       qB.incl.onVertex (qB.val j).1 y ≠ (qB.val j).2 := by
   intro j y hy
   obtain ⟨i, x, hx⟩ :=
-    infra_10_1_moved_realization W hW f hf hνμ p qB e seq hlong hτ hfree j y hy
+    infra_10_1_moved_realization W hW f hf hνμ p qB e hsingle seq hlong hτ hfree j y hy
   exact (hp i x hx).elim
 
 end

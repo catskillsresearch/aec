@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T15:26:56Z",
+ "updated": "2026-12-08T15:29:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
- "doneCount": 1355,
+ "sorryCount": 65,
+ "doneCount": 1365,
  "counts": {
-  "open": 59,
+  "open": 58,
   "blocked": 34,
-  "provisional": 135,
-  "done": 1355,
+  "provisional": 126,
+  "done": 1365,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 6,
-  "provisional": 37,
-  "done": 153,
+  "provisional": 33,
+  "done": 157,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 59,
+  "open": 58,
   "blocked": 28,
-  "provisional": 98,
-  "done": 1202,
+  "provisional": 93,
+  "done": 1208,
   "idk": 0
  },
  "legend": {
@@ -44,18 +44,53 @@
  ],
  "statusChanges": [
   {
-   "id": "general_lemma_6_1_scheme",
-   "from": "blocked",
+   "id": "infra_10_1_assemble",
+   "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_11_10_orbit_bound",
-   "from": "blocked",
-   "to": "open"
+   "id": "infra_10_1_moved_realization",
+   "from": "open",
+   "to": "done"
   },
   {
-   "id": "infra_61s_same_profile_diag",
-   "from": "open",
+   "id": "infra_10_1_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_2_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_4_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_10_5_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "lemma_10_1",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "lemma_10_4",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "proposition_10_2",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "theorem_10_5",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -64,7 +99,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 4,
-   "T4": 24,
+   "T4": 23,
    "T5": 5
   },
   "blocked": {
@@ -4765,9 +4800,9 @@
    "label": "lemma_10_1 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_1; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -4784,12 +4819,9 @@
     "infra_10_1_remaining",
     "infra_10_1_setup"
    ],
-   "blockers": [
-    "infra_10_1_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5032,7 +5064,7 @@
    "label": "10.1 move a realization of the free lift into A",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_moved_realization.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Theorem 6.10 moves a realization of the free lift from B into A. Restated Dec 8 (interpretation): tied free lift General.IsTiedFreeMixed with a long approximation sequence (Thm 6.10, aec.tex 2710); levels ν ≤ μ.",
    "path": "main",
@@ -5052,7 +5084,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5076,9 +5107,9 @@
    "label": "infra_10_1_remaining: remaining hole upstream of infra_10_1_assemble",
    "section": 10,
    "file": "AEC/Section10/infra_10_1_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: English steps are separate tips; this theorem only assembles them.",
+   "detail": "Glue: English steps are separate tips; this theorem only assembles them.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5087,9 +5118,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_10_1_moved_realization"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -5109,7 +5138,6 @@
    "column": 25,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -5154,9 +5182,9 @@
    "label": "proposition_10_2 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into proposition_10_2; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5175,9 +5203,7 @@
     "lemma_10_1",
     "proposition_5_6"
    ],
-   "blockers": [
-    "lemma_10_1"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -5865,9 +5891,9 @@
    "label": "lemma_10_4 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_10_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -5886,9 +5912,7 @@
     "infra_10_product_axioms",
     "proposition_10_2"
    ],
-   "blockers": [
-    "proposition_10_2"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -6284,9 +6308,9 @@
    "label": "theorem_10_5 assemble",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_10_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -6306,9 +6330,7 @@
     "infra_10_product_axioms",
     "lemma_10_4"
    ],
-   "blockers": [
-    "lemma_10_4"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -7132,8 +7154,7 @@
     "theorem_10_5"
    ],
    "blockers": [
-    "infra_10_6_remaining",
-    "theorem_10_5"
+    "infra_10_6_remaining"
    ],
    "axioms": [
     "propext",
@@ -12151,8 +12172,7 @@
    ],
    "blockers": [
     "corollary_10_10",
-    "infra_11_6_remaining",
-    "theorem_10_5"
+    "infra_11_6_remaining"
    ],
    "axioms": [
     "propext",
@@ -15871,7 +15891,6 @@
    "blockers": [
     "corollary_10_10",
     "corollary_14_4",
-    "proposition_10_2",
     "proposition_10_6"
    ],
    "declKind": "theorem",
@@ -46438,9 +46457,9 @@
    "label": "Lem 10.1",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_10_1 := infra_10_1_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.9), open with sorry. Honest form: W working package; p singleton TupleOver over A whose realization is outside A; q over B with IsFreeLift p q f hf e (approximation sequence = testing bounds, same or mixed level); conclusion: q's realization is outside B. Old degenerate form (injectivity of g) retired. Blocked on Section 6 free-extension majority computation (Thm 6.10) + Section 7. Restated Dec 8 (interpretation, not a repair): free lift = tied free lift of Thm 6.10 (General.IsTiedFreeMixed) with a sufficiently long approximation sequence; mixed levels ν ≤ μ. Old untied IsFreeLift was vacuous. Edges theorem_9_8 / infra_10_product_axioms dropped: the paper's proof (3988) cites only Theorem 6.10.",
+   "detail": "Glue: lemma_10_1 := infra_10_1_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.9), open with sorry. Honest form: W working package; p singleton TupleOver over A whose realization is outside A; q over B with IsFreeLift p q f hf e (approximation sequence = testing bounds, same or mixed level); conclusion: q's realization is outside B. Old degenerate form (injectivity of g) retired. Blocked on Section 6 free-extension majority computation (Thm 6.10) + Section 7. Restated Dec 8 (interpretation, not a repair): free lift = tied free lift of Thm 6.10 (General.IsTiedFreeMixed) with a sufficiently long approximation sequence; mixed levels ν ≤ μ. Old untied IsFreeLift was vacuous. Edges theorem_9_8 / infra_10_product_axioms dropped: the paper's proof (3988) cites only Theorem 6.10.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -46453,12 +46472,9 @@
    "deps": [
     "infra_10_1_assemble"
    ],
-   "blockers": [
-    "infra_10_1_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46482,9 +46498,9 @@
    "label": "Lem 10.4",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_10_4 := infra_10_4_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. +[CategoricalUnbounded K], M0 <=_K M with |M| >= lam0, D.ProductAxioms, and x in P(M) (English hypothesis, was missing). Old form false (AEC.Audit.lemma_10_4_false, noPairs violates ProductAxioms.step: AEC.Audit.noPairs_not_productAxioms). Direction (indep -> not forces) needs Theorem 7.9 / Prop 7.5 (English proof); blocked on proposition_7_8 chain.",
+   "detail": "Glue: lemma_10_4 := infra_10_4_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. +[CategoricalUnbounded K], M0 <=_K M with |M| >= lam0, D.ProductAxioms, and x in P(M) (English hypothesis, was missing). Old form false (AEC.Audit.lemma_10_4_false, noPairs violates ProductAxioms.step: AEC.Audit.noPairs_not_productAxioms). Direction (indep -> not forces) needs Theorem 7.9 / Prop 7.5 (English proof); blocked on proposition_7_8 chain.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -46497,9 +46513,7 @@
    "deps": [
     "infra_10_4_assemble"
    ],
-   "blockers": [
-    "infra_10_4_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -48046,9 +48060,9 @@
    "label": "Prop 10.2",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: proposition_10_2 := infra_10_2_assemble (no sorry on paper goal). Statement change: now assumes [CategoricalUnbounded K]; the unconditional form is false (AEC.Audit.proposition_10_2_unconditional_false, tinyAEC). Open: constructing the minimal type needs the Section 6-9 categoricity machinery for a general K (large missing development).",
+   "detail": "Glue: proposition_10_2 := infra_10_2_assemble (no sorry on paper goal). Statement change: now assumes [CategoricalUnbounded K]; the unconditional form is false (AEC.Audit.proposition_10_2_unconditional_false, tinyAEC). Open: constructing the minimal type needs the Section 6-9 categoricity machinery for a general K (large missing development).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -48060,9 +48074,7 @@
    "deps": [
     "infra_10_2_assemble"
    ],
-   "blockers": [
-    "infra_10_2_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -48933,9 +48945,9 @@
    "label": "Thm 10.5",
    "section": 10,
    "file": "AEC/Section10/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_10_5 := infra_10_5_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. +standing hyps + ProductAxioms; closure on points (pointClosure; bare InClosure contains every non-point); pregeometry axioms (extensive, monotone, idempotent, exchange), clause (1) finite closure = forcing, clause (2) P(A) relatively closed, clause (3) |cl F| <= lam0 (finite) and <= |F|+lam0. Old finite clause was vacuous; old form false (AEC.Audit.theorem_10_5_false). Blocked on lemma_10_4.",
+   "detail": "Glue: theorem_10_5 := infra_10_5_assemble (no sorry on paper goal). RESTATED (grokbot_01 Phase 0.7), open with sorry. +standing hyps + ProductAxioms; closure on points (pointClosure; bare InClosure contains every non-point); pregeometry axioms (extensive, monotone, idempotent, exchange), clause (1) finite closure = forcing, clause (2) P(A) relatively closed, clause (3) |cl F| <= lam0 (finite) and <= |F|+lam0. Old finite clause was vacuous; old form false (AEC.Audit.theorem_10_5_false). Blocked on lemma_10_4.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -48948,9 +48960,7 @@
    "deps": [
     "infra_10_5_assemble"
    ],
-   "blockers": [
-    "infra_10_5_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
