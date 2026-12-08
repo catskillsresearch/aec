@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T16:46:35Z\
-**`sorry` tokens in `AEC/`:** 63 · 47 open · 56 blocked · 0 idk · 1395 done + 125 provisional · 1623 nodes.
+**Updated:** 2026-12-08T16:49:50Z\
+**`sorry` tokens in `AEC/`:** 64 · 47 open · 58 blocked · 0 idk · 1395 done + 125 provisional · 1625 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_13_dom_onto` | open | blocked |
+| `infra_11_5_glue` | open | blocked |
+| `infra_11_5_glue_pointed` | open | blocked |
 
 ## Open now
 
@@ -34,7 +35,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_ch_union` | infra | Claim 11.12 chosen: the union and its pieces | `AEC/Section11/infra_11_12_ch_union.lean` |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
-| `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `AEC/Section11/infra_11_5_glue.lean` |  |
+| `infra_11_5_glue_system` | infra | Lemma 11.5: last axis, glued system | `AEC/Section11/infra_11_5_glue_system.lean` |  |
 | `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
 | `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` |  |
@@ -1838,7 +1839,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_4_replace_root` | infra | Lemma 11.4: replacing the root basis by its image under a root isomorphism |  |
 | done | `infra_11_5_coherence` | infra | Lemma 11.5: coherence |  |
 | done | `infra_11_5_comp` | infra | Lemma 11.5: arrows compose |  |
-| open | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system |  |
+| blocked | `infra_11_5_glue` | infra | Lemma 11.5: last axis, arrow to system | `infra_11_5_glue_pointed`, `infra_11_5_glue_system` |
+| blocked | `infra_11_5_glue_pointed` | infra | Lemma 11.5: last axis, glued system pointed | `infra_11_5_glue_system` |
+| open | `infra_11_5_glue_system` | infra | Lemma 11.5: last axis, glued system |  |
 | done | `infra_11_5_maps` | infra | Lemma 11.5: last axis on maps |  |
 | done | `infra_11_5_restrict` | infra | Lemma 11.5: restriction to a subset of axes |  |
 | done | `infra_11_5_restrict_admissible` | infra | Lemma 11.2: restriction of an admissible family is admissible |  |

@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T16:46:35Z",
+ "updated": "2026-12-08T16:49:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
+ "sorryCount": 64,
  "doneCount": 1395,
  "counts": {
   "open": 47,
-  "blocked": 56,
+  "blocked": 58,
   "provisional": 125,
   "done": 1395,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 47,
-  "blocked": 48,
+  "blocked": 50,
   "provisional": 92,
   "done": 1238,
   "idk": 0
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_13_dom_onto",
+   "id": "infra_11_5_glue",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_5_glue_pointed",
    "from": "open",
    "to": "blocked"
   }
@@ -12230,7 +12235,7 @@
    "file": "AEC/Section11/infra_11_13_dom_onto.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on corollary_10_10. aec.tex 4546 'Relative closedness and the span identity imply P(V_t) = P(U_t) for every t. The no-proper-pair conclusion then gives V_t = U_t for every vertex. Thus V = U'.",
+   "detail": "aec.tex 4546 'Relative closedness and the span identity imply P(V_t) = P(U_t) for every t. The no-proper-pair conclusion then gives V_t = U_t for every vertex. Thus V = U'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12848,13 +12853,79 @@
    "label": "Lemma 11.5: last axis, arrow to system",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_glue.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 4372 \"Conversely, extend pieces of X to pieces of Y along such an arrow ... The span identities give a system of shape L'.\"",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_5_glue_pointed, infra_11_5_glue_system. aec.tex 4372 \"Conversely, extend pieces of X to pieces of Y along such an arrow ... The span identities give a system of shape L'.\"",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 11.5: last axis, arrow to system",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_5_glue_pointed",
+    "infra_11_5_glue_system"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_5_glue_pointed",
+    "infra_11_5_glue_system"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 16
+  },
+  {
+   "id": "infra_11_5_glue_pointed",
+   "label": "Lemma 11.5: last axis, glued system pointed",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_glue_pointed.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_11_5_glue_system. aec.tex 4372: the glued system carries the copies of M0 of its layers X and Y.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: last axis, glued system pointed",
+   "sectionTitle": "Section 11",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_11_5_glue_system"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_11_5_glue_system"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 15
+  },
+  {
+   "id": "infra_11_5_glue_system",
+   "label": "Lemma 11.5: last axis, glued system",
+   "section": 11,
+   "file": "AEC/Section11/infra_11_5_glue_system.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 4372: give the old pieces labels s and their complements labels s ∪ {k}, and use X and Y as the two layers. The span identities give a system of shape L'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 11.5: last axis, glued system",
    "sectionTitle": "Section 11",
    "verified": false,
    "sorryCount": 1,
@@ -12869,7 +12940,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 14
   },
   {
    "id": "infra_11_5_maps",
@@ -61925,6 +61996,21 @@
   {
    "from": "theorem_10_5",
    "to": "infra_11_13_dom_onto",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_glue_system",
+   "to": "infra_11_5_glue",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_glue_pointed",
+   "to": "infra_11_5_glue",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_5_glue_system",
+   "to": "infra_11_5_glue_pointed",
    "kind": "hard"
   },
   {
