@@ -2755,3 +2755,17 @@ INTERPRETATION, not a repair of the English proof. aec.tex 4486: "At zero axes t
 Statement unchanged. Paper: 3996 "Suppose that no nonalgebraic singleton type at this level is minimal in the stated sense. A nonalgebraic type always has a nonalgebraic free extension by Lemma 10.1. Consequently every such type has two distinct nonalgebraic extensions over some model of size λ₀ extending its base."; 4002 "At a successor step, split every current p_η over a model extending A_i. There are at most λ₀ such models. Successive amalgamation over A_i, followed by unions, puts all of them into one next base A_{i+1} of size λ₀."; 4004 "This gives more than λ₀ singleton types over A_ϵ, contrary to the type bound. A minimal p₀ therefore exists. Its unique nonalgebraic extensions are free by existence of free lifts."
 
 Lean route: λ₀ is a closure point, hence a strong limit of countable cofinality, so λ₀^ℵ₀ > λ₀ (the same count as 2^ϵ > λ₀). The binary tree of height ϵ is reorganized as a tree of height ω with λ₀-fold branching: each level (`infra_10_2_level`) splits each node λ₀ times along one continuous chain of length λ₀ (`infra_10_2_chain`, successive amalgamation and unions at limits as in 4002–4004); branches are joined by `infra_10_2_union`; distinct branches stay different (first splitting stage), contradicting the type bound (`infra_10_2_count`, Theorem 4.11(3)). Free extension (`infra_10_2_free_ext`) uses the mixed free extension at a larger closed level (`infra_10_2_seed_at`, = `infra_10_6_pB_seed_lift` for any closed λ₀) and bounded testing (`infra_10_2_testing_at`, = `infra_10_7_st_testing_level` for any closed λ₀); it does not use the Lean `lemma_10_1` (whose `IsFreeLift` is untied). Types over λ₀-models are realized in λ₀-models (`LamType`, `AEC/Section10/MinimalTypeDefs.lean`) as in 2802 "A type over an object at a smaller eligible level is computed in a section of that level". `infra_10_2_transport` carries the minimal type to the given M₀ by categoricity in λ₀ and reads "realizes p₀" as in Definition 10.3 (4010).
+
+### `infra_11_10_zk_fresh_indep` proved (Dec 8) — interpretation, NOT a repair of the English proof
+- Paper: aec.tex 4486 "At zero axes this is the base-change calculation of Proposition 10.7. Types in
+  the pointed scheme over a whole pointed base are the underlying K-types"; 4332 "The basis partition
+  witnesses the definition"; 4026 (Theorem 10.5) "the preceding finite independence is the
+  independence relation of a finitary pregeometry"; 4031 strong embeddings over M₀ "preserve and
+  reflect finite closure"; 4012 "Products are permutation invariant, so independence is a property
+  of the finite set".
+- Proof: on zero axes the only face is ∅; `Y`'s root piece is independent in the point matroid of
+  `Y_∅` (reflected from the top along `Y.le`); it is `f[H_∅(X)] ⊔ C_∅` with the fresh entries in
+  `C_∅`; `P(X_∅) = cl(H_∅(X))` (Def 11.1 span) maps into `cl(f[H_∅(X)])` (`infra_pm_closure_map`),
+  so `infra_pm_skew` keeps `f[F] ∪ {b_i}` independent; permutation invariance (`ProductAxioms.perm`)
+  gives the listed order. The statement gains Claim 11.10's standing `hls0 : ls K ≤ λ₀` (already a
+  hypothesis of `claim_11_10` and `infra_11_10_zero_ktype`; Theorem 10.5's pregeometry needs it).

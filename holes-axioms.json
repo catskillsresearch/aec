@@ -1033,7 +1033,6 @@
   ],
   "infra_11_10_zk_fresh_indep": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6118,7 +6117,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T14:13:09Z",
+ "generated": "2026-12-08T14:16:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

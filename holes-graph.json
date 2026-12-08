@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:13:09Z",
+ "updated": "2026-12-08T14:16:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 78,
- "doneCount": 1321,
+ "sorryCount": 77,
+ "doneCount": 1322,
  "counts": {
-  "open": 65,
+  "open": 64,
   "blocked": 39,
   "provisional": 137,
-  "done": 1321,
+  "done": 1322,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
+  "open": 63,
   "blocked": 34,
   "provisional": 101,
-  "done": 1168,
+  "done": 1169,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_2_seed_at",
+   "id": "infra_11_10_zk_fresh_indep",
    "from": "open",
    "to": "done"
   }
@@ -10097,7 +10097,6 @@
    "blockers": [
     "corollary_10_10",
     "infra_10_7_same_type",
-    "infra_11_10_zk_fresh_indep",
     "infra_11_10_zk_root_card",
     "proposition_10_7"
    ],
@@ -10204,7 +10203,7 @@
    "label": "11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_zk_fresh_indep.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4486 'At zero axes this is the base-change calculation of Proposition 10.7'",
    "path": "main",
@@ -10212,16 +10211,21 @@
    "paperGoal": false,
    "paper": "11.10 (zero axes): a jointly fresh tuple is points independent over the image of X_∅",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_5_indep_subset",
+    "infra_pm_closure",
+    "infra_pm_closure_map",
+    "infra_pm_indep_map",
+    "infra_pm_skew"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -59622,6 +59626,31 @@
   {
    "from": "infra_10_6_pB_seed_lift",
    "to": "infra_10_2_seed_at",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_skew",
+   "to": "infra_11_10_zk_fresh_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_closure",
+   "to": "infra_11_10_zk_fresh_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_closure_map",
+   "to": "infra_11_10_zk_fresh_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_indep_map",
+   "to": "infra_11_10_zk_fresh_indep",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_10_5_indep_subset",
+   "to": "infra_11_10_zk_fresh_indep",
    "kind": "hard"
   },
   {

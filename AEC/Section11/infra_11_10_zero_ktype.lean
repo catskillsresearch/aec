@@ -96,7 +96,7 @@ theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnb
         ∀ i : Fin k, h (Y.le (hsub (labs i)) (b i)) =
           h₀ (ys.get ⟨i, i.isLt.trans_eq hlen.symm⟩) := by
     intro Y PY f hf hcY b hfr
-    obtain ⟨hpts, hind⟩ := infra_11_10_zk_fresh_indep K D hD X Y PX PY f hf k labs hlabs b hfr
+    obtain ⟨hpts, hind⟩ := infra_11_10_zk_fresh_indep K D hD hls0 X Y PX PY f hf k labs hlabs b hfr
     let g : Language.Embedding K.τ (C.toPointed Xo).M.carrier (Y.vertex ∅).carrier :=
       (f.onVertex ∅).comp eX.symm.toEmbedding
     have hgs : K.Strong g := K.strong_trans _ _
