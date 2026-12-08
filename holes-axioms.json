@@ -1170,13 +1170,11 @@
   ],
   "infra_14_2_partitions": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_14_2_plus": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5650,7 +5648,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T11:59:12Z",
+ "generated": "2026-12-08T12:00:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

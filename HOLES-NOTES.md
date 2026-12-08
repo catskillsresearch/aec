@@ -2222,3 +2222,22 @@ All objects at the level have full P-rank by Corollary 10.10." The fill needs, i
   `infra_10_7_st_testing` are the same core (bounded testing over a pointed base); fill them
   together. `hls0` for `pB_restrict` comes from λ₀ being a closed level (`ls_lt`), so
   `infra_10_6_pB`'s statement is unchanged.
+
+### `infra_14_2_plus` DONE, `infra_14_2_partitions` done (Dec 8)
+
+- Picked from `todo/` as the easiest hole whose cited results are all proved (it cites only
+  Lemma 11.4, proved; the proof did not even need it).
+- Proper faces: `HY s = h_s[HX s]` (aec.tex 5300 "Thus h_s[H_s⁻] is a relative basis at s"). A
+  strong isomorphism over the copy of `M₀` carries `P`, finite independence (Def 10.3) and
+  closures, so the minus-side span identity transports (`plus142_*` support lemmas in the file).
+- Top: the Lean statement only asks for a spanning family of size `κ_top` (card + span identity),
+  not the paper's independent "relative basis at its top". The union of all pieces of `Y` read
+  in the top spans `P(Y_top)` and has size `κ_top`. NOTE: this is weaker than the paper's
+  "witnessing global basis partitions"; the Lean 14.2 statement (pre-existing) has no independence
+  or disjointness clause for `HX`/`HY`, and `infra_14_2_subcubes` takes them as arbitrary spanning
+  families, so nothing downstream relies on independence.
+- Statement fix (interpretation, not a repair of the English proof): `hγ : ℵ₀ ≤ γ` added to
+  `infra_14_2_plus`, `infra_14_2_partitions`, `infra_14_2_remaining`, `infra_14_2_assemble` and
+  `lemma_14_2`. Section 14 fixes γ "from Theorem 13.5 ... In particular γ > λ₀", and
+  `theorem_14_3` already has `aleph0 ≤ γ`. Without it the top cardinality fails for finite ranks.
+  `lemma_14_2` has no users.

@@ -28,7 +28,7 @@ theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ) :
     ∃ (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
       (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
@@ -42,7 +42,7 @@ theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   obtain ⟨HX, hcardX, hspanX⟩ :=
     infra_14_2_minus K D hD γ κ A X Y PX PY h hpt hassign htop hmax hreach
   obtain ⟨HY, hcardY, hspanY, hface⟩ :=
-    infra_14_2_plus K D hD γ κ A X Y PX PY h hpt hassign htop hmax hreach
+    infra_14_2_plus K D hD γ κ A X Y PX PY h hpt hassign htop hγ hmax hreach
       HX hcardX hspanX
   refine ⟨HX, HY, ?_, hspanX, hspanY, hface⟩
   intro s hs

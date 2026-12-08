@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T11:59:12Z",
+ "updated": "2026-12-08T12:00:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1259,
+ "sorryCount": 57,
+ "doneCount": 1261,
  "counts": {
-  "open": 57,
+  "open": 56,
   "blocked": 5,
-  "provisional": 152,
-  "done": 1259,
+  "provisional": 151,
+  "done": 1261,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 57,
+  "open": 56,
   "blocked": 5,
-  "provisional": 115,
-  "done": 1107,
+  "provisional": 114,
+  "done": 1109,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_6_pB",
-   "from": "open",
-   "to": "blocked"
+   "id": "infra_14_2_partitions",
+   "from": "provisional",
+   "to": "done"
   },
   {
-   "id": "infra_10_6_pB_restrict",
+   "id": "infra_14_2_plus",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +59,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 7,
-   "T4": 43,
+   "T4": 42,
    "T5": 7
   },
   "blocked": {
@@ -6568,7 +6568,7 @@
    "file": "AEC/Section10/infra_10_6_pB.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_6_pB_exist, infra_10_6_pB_lift, infra_10_6_pB_testing. Unique nonalgebraic extension of p₀ over a pointed model, free along pointed arrows.",
+   "detail": "Unique nonalgebraic extension of p₀ over a pointed model, free along pointed arrows.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13144,9 +13144,9 @@
    "label": "Lem 14.2 matched basis partitions",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_partitions.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Witnessing partitions matched on proper faces: choose the minus pieces, then assemble the plus side by Lemma 11.4.",
+   "detail": "Witnessing partitions matched on proper faces: choose the minus pieces, then assemble the plus side by Lemma 11.4.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13155,9 +13155,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_14_2_plus"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_14_2_minus",
@@ -13166,7 +13164,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13189,7 +13186,7 @@
    "label": "Lem 14.2 assemble the plus side",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_plus.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "By Lemma 11.4, these relative bases assemble in the plus system. Complete them by a relative basis at its top.",
    "path": "main",
@@ -13206,7 +13203,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13241,7 +13237,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_14_2_partitions",
     "infra_14_2_subcubes"
    ],
    "declKind": "theorem",
@@ -56251,7 +56246,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_14_2_plus",
   "infra_14_2_subcubes",
   "infra_14_3_step",
   "infra_14_4_zero",

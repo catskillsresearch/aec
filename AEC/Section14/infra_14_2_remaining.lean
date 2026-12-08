@@ -29,7 +29,7 @@ theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hχ : γ ≤ χ) (hχκ : χ < κ)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hχ : γ ≤ χ) (hχκ : χ < κ)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
     (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
@@ -85,7 +85,7 @@ theorem infra_14_2_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
                 (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
                 (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
   obtain ⟨HX, HY, hcard, hspanX, hspanY, hface⟩ :=
-    infra_14_2_partitions K D hD γ κ A X Y PX PY h hpt hassign htop hmax hreach
+    infra_14_2_partitions K D hD γ κ A X Y PX PY h hpt hassign htop hγ hmax hreach
   obtain ⟨UX, UY, PUX, PUY, intoX, intoY, hU⟩ :=
     infra_14_2_subcubes K D hD γ χ κ A X Y PX PY h hpt hassign htop hχ hχκ hmax hreach hsmall
       HX HY hcard hspanX hspanY hface reqX reqY hreqX hreqY
