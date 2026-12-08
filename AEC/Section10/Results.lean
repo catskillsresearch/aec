@@ -225,42 +225,26 @@ theorem infra_10_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
       -- free-lift clauses for `p^B` (`fid_106_freelift`)
-      ∃ (μ₀ : Cardinal.{u}) (hμ₀ : μ₀ ∈ W.eligible) (X₀ : W.Object μ₀ hμ₀)
-        (p₀ : TupleOver K oneVertexShape.{u} W hμ₀ X₀),
-        Nonempty (p₀.idx ≃ PUnit.{u + 1}) ∧
-        (∀ i (x : ((W.asSystem hμ₀ X₀).obj (p₀.val i).1).carrier),
-          p₀.incl.onVertex (p₀.val i).1 x ≠ (p₀.val i).2) ∧
-        -- `p^B` is the free lift of `p₀`
+      ∃ C : PointedCopies D W,
+        -- existence of `p^B` over each pointed object
+        (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
+          ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
+            Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
+        -- uniqueness of the nonalgebraic extension of `p₀` over the whole base
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
-          (f : SystemArrow K oneVertexShape (W.asSystem hμ₀ X₀) (W.asSystem hμ B))
-          (hf : W.permitted (X := X₀) (Y := B) f)
-          (q : TupleOver K oneVertexShape.{u} W hμ B) (e : p₀.idx ≃ q.idx),
-          (∀ j (y : ((W.asSystem hμ B).obj (q.val j).1).carrier),
-            q.incl.onVertex (q.val j).1 y ≠ (q.val j).2) →
-          IsFreeLift p₀ q f hf e) ∧
-        -- family lifts freely along pointed/mixed arrows: `p^{B'}` is the free lift of `p^B`
+          (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
+          Nonempty (q₁.idx ≃ PUnit.{u + 1}) →
+          q₁.NonAlg → q₂.NonAlg → q₁.ExtendsP0 D C → q₂.ExtendsP0 D C →
+          SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) ∧
+        -- the family lifts freely along pointed arrows, including permitted mixed arrows
         (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
           (B : W.Object μ hμ) (B' : W.Object ν hν)
           (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
           (hf : W.permitted (X := B) (Y := B') f)
-          (q : TupleOver K oneVertexShape.{u} W hμ B) (eB : p₀.idx ≃ q.idx)
-          (fB : SystemArrow K oneVertexShape (W.asSystem hμ₀ X₀) (W.asSystem hμ B))
-          (hfB : W.permitted (X := X₀) (Y := B) fB),
-          IsFreeLift p₀ q fB hfB eB →
+          (q : TupleOver K oneVertexShape.{u} W hμ B),
+          Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
-            (∀ j (y : ((W.asSystem hν B').obj (q'.val j).1).carrier),
-              q'.incl.onVertex (q'.val j).1 y ≠ (q'.val j).2) ∧
-            IsFreeLift q q' f hf e) ∧
-        -- naming further bounded data already in the base does not change type computation:
-        -- any two nonalgebraic singleton extensions over `B` have the same Galois type
-        -- (uniqueness is over the whole base, not a reduct)
-        (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
-          (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
-          (∀ j (y : ((W.asSystem hμ B).obj (q₁.val j).1).carrier),
-            q₁.incl.onVertex (q₁.val j).1 y ≠ (q₁.val j).2) →
-          (∀ j (y : ((W.asSystem hμ B).obj (q₂.val j).1).carrier),
-            q₂.incl.onVertex (q₂.val j).1 y ≠ (q₂.val j).2) →
-          SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) := by
+            q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) := by
   have := infra_10_6_setup
   have := infra_10_6_main_construction
   have := infra_10_6_key_estimate
@@ -279,10 +263,11 @@ lie above `λ₀`, with objects at every eligible level (no object-free vacuity)
 pointed model, every pointed model at an eligible level isomorphic over the copy to an object,
 categorical (any two same-level objects are structurally isomorphic), and uniqueness of the
 nonalgebraic extension of `p₀` over each object (any two realizations outside it amalgamate over
-it, identified). Free-lift clauses (`fid_106_freelift`): a base singleton `p₀` over some object
-`X₀`, every nonalgebraic singleton over an object is an `IsFreeLift` of `p₀` along a permitted
-arrow, free lifts transfer along permitted (mixed) arrows between objects, and naming a bounded
-parameter list of fixed diagram does not change `SameGaloisType` of the nonalgebraic extension.
+it, identified), a choice of the indicated copies of `M₀` preserved pointwise by arrows
+("Arrows preserve the indicated copy pointwise"), and for tuples over pointed objects whose entry
+realizes `p₀` over that copy (`fid_106_freelift`): existence and uniqueness of the nonalgebraic
+extension `p^B`, and its free lifting along permitted (mixed) arrows. The free-lift clauses were
+stated for an unrelated `p₀` and for every nonalgebraic singleton, more than the paper claims.
 The former statement was proved degenerately with `WorkingScheme.emptied`. -/
 theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
@@ -309,42 +294,26 @@ theorem proposition_10_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
             (h2 : Language.Embedding K.τ N2.carrier N.carrier),
             K.Mem N ∧ K.Strong h1 ∧ K.Strong h2 ∧ h1 a1 = h2 a2 ∧ ∀ x, h1 (g1 x) = h2 (g2 x)) ∧
       -- free-lift clauses for `p^B` (`fid_106_freelift`)
-      ∃ (μ₀ : Cardinal.{u}) (hμ₀ : μ₀ ∈ W.eligible) (X₀ : W.Object μ₀ hμ₀)
-        (p₀ : TupleOver K oneVertexShape.{u} W hμ₀ X₀),
-        Nonempty (p₀.idx ≃ PUnit.{u + 1}) ∧
-        (∀ i (x : ((W.asSystem hμ₀ X₀).obj (p₀.val i).1).carrier),
-          p₀.incl.onVertex (p₀.val i).1 x ≠ (p₀.val i).2) ∧
-        -- `p^B` is the free lift of `p₀`
+      ∃ C : PointedCopies D W,
+        -- existence of `p^B` over each pointed object
+        (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ),
+          ∃ q : TupleOver K oneVertexShape.{u} W hμ B,
+            Nonempty (q.idx ≃ PUnit.{u + 1}) ∧ q.NonAlg ∧ q.ExtendsP0 D C) ∧
+        -- uniqueness of the nonalgebraic extension of `p₀` over the whole base
         (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
-          (f : SystemArrow K oneVertexShape (W.asSystem hμ₀ X₀) (W.asSystem hμ B))
-          (hf : W.permitted (X := X₀) (Y := B) f)
-          (q : TupleOver K oneVertexShape.{u} W hμ B) (e : p₀.idx ≃ q.idx),
-          (∀ j (y : ((W.asSystem hμ B).obj (q.val j).1).carrier),
-            q.incl.onVertex (q.val j).1 y ≠ (q.val j).2) →
-          IsFreeLift p₀ q f hf e) ∧
-        -- family lifts freely along pointed/mixed arrows: `p^{B'}` is the free lift of `p^B`
+          (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
+          Nonempty (q₁.idx ≃ PUnit.{u + 1}) →
+          q₁.NonAlg → q₂.NonAlg → q₁.ExtendsP0 D C → q₂.ExtendsP0 D C →
+          SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) ∧
+        -- the family lifts freely along pointed arrows, including permitted mixed arrows
         (∀ μ ν (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
           (B : W.Object μ hμ) (B' : W.Object ν hν)
           (f : SystemArrow K oneVertexShape (W.asSystem hμ B) (W.asSystem hν B'))
           (hf : W.permitted (X := B) (Y := B') f)
-          (q : TupleOver K oneVertexShape.{u} W hμ B) (eB : p₀.idx ≃ q.idx)
-          (fB : SystemArrow K oneVertexShape (W.asSystem hμ₀ X₀) (W.asSystem hμ B))
-          (hfB : W.permitted (X := X₀) (Y := B) fB),
-          IsFreeLift p₀ q fB hfB eB →
+          (q : TupleOver K oneVertexShape.{u} W hμ B),
+          Nonempty (q.idx ≃ PUnit.{u + 1}) → q.NonAlg → q.ExtendsP0 D C →
           ∃ (q' : TupleOver K oneVertexShape.{u} W hν B') (e : q.idx ≃ q'.idx),
-            (∀ j (y : ((W.asSystem hν B').obj (q'.val j).1).carrier),
-              q'.incl.onVertex (q'.val j).1 y ≠ (q'.val j).2) ∧
-            IsFreeLift q q' f hf e) ∧
-        -- naming further bounded data already in the base does not change type computation:
-        -- any two nonalgebraic singleton extensions over `B` have the same Galois type
-        -- (uniqueness is over the whole base, not a reduct)
-        (∀ μ (hμ : μ ∈ W.eligible) (B : W.Object μ hμ)
-          (q₁ q₂ : TupleOver K oneVertexShape.{u} W hμ B) (e : q₁.idx ≃ q₂.idx),
-          (∀ j (y : ((W.asSystem hμ B).obj (q₁.val j).1).carrier),
-            q₁.incl.onVertex (q₁.val j).1 y ≠ (q₁.val j).2) →
-          (∀ j (y : ((W.asSystem hμ B).obj (q₂.val j).1).carrier),
-            q₂.incl.onVertex (q₂.val j).1 y ≠ (q₂.val j).2) →
-          SameGaloisType q₁ q₂ e (Equiv.refl q₂.idx)) :=
+            q'.NonAlg ∧ q'.ExtendsP0 D C ∧ IsFreeLift q q' f hf e) :=
   infra_10_6_assemble K D hD
 theorem infra_10_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
