@@ -37,15 +37,20 @@ def castCarrier {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fi
 
 /-- **Definition 11.8** for an index of any cardinality. A `List` is finite, while a bounded
 fresh list in the claims may have any size below the level. The entries lie in the
-complementary pieces of some extension of the pieces of `X`. -/
+complementary pieces of some extension of the pieces of `X`, and they are distinct occurrences:
+aec.tex 4458 "is jointly fresh over X if it is a *sublist* of the complementary pieces";
+"Coordinates are regarded as occurrences in their designated vertex sorts." Without
+distinctness a repeated entry `(a, a)` and a distinct pair `(c, d)` would both be fresh, and
+Claim 11.10 would be false (no injective amalgam identifies them). -/
 def JointlyFreshIndexed {K : AbstractElementaryClass.{u}} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     (f : GeometricArrow K X Y) {ι : Type v} (label : ι → Finset (Fin n))
     (active : ∀ i, label i ∈ L) (val : ∀ i, (Y.vertex (label i)).carrier) : Prop :=
-  ∃ extra : ∀ s (_hs : s ∈ L), Set (Y.vertex s).carrier,
+  (∃ extra : ∀ s (_hs : s ∈ L), Set (Y.vertex s).carrier,
     (∀ s hs, Disjoint (f.onVertex s '' X.piece s hs) (extra s hs)) ∧
     (∀ s hs, f.onVertex s '' X.piece s hs ∪ extra s hs = Y.piece s hs) ∧
-    ∀ i, val i ∈ extra (label i) (active i)
+    ∀ i, val i ∈ extra (label i) (active i)) ∧
+  Function.Injective (fun i => (⟨label i, val i⟩ : Σ t : Finset (Fin n), (Y.vertex t).carrier))
 
 /-- The indexed coordinates are exactly the complementary pieces of `X → Y`. -/
 def EnumeratesComplements {K : AbstractElementaryClass.{u}} {n : ℕ}

@@ -41,12 +41,16 @@ theorem infra_11_12_finite_chain (K : AbstractElementaryClass.{u}) [CategoricalU
     rw [Cardinal.mk_uLift, Cardinal.mk_nat, Cardinal.lift_aleph0]
     exact hκ
   obtain ⟨seq⟩ := (Cardinal.le_def (ULift.{u} ℕ) (↥(extra s hs))).mp hle
-  refine ⟨fun i => (seq (ULift.up i)).1, fun i => (seq (ULift.up i)).2, extra, ?_, ?_,
-    fun i => (seq (ULift.up i)).2⟩
+  refine ⟨fun i => (seq (ULift.up i)).1, fun i => (seq (ULift.up i)).2,
+    ⟨extra, ?_, ?_, fun i => (seq (ULift.up i)).2⟩, ?_⟩
   · intro t ht
     exact (hpiece t ht).1
   · intro t ht
     exact (hpiece t ht).2
+  · intro i j hij
+    have h2 : (seq (ULift.up i)).1 = (seq (ULift.up j)).1 := eq_of_heq (Sigma.mk.inj hij).2
+    have := seq.injective (Subtype.ext h2)
+    exact congrArg ULift.down this
 
 end
 end AEC

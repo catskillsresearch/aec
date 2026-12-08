@@ -2111,3 +2111,14 @@ product over a λ₀-model containing M₀ and Z):
   product restricted to M₀ ∪ Z), `st_uniq` (4084 "D^K(x_j, Z) is determined by p₀ and tp(Z/M₀)").
 - Glue: θ = (g(ℵ₀)+LS(K))⁺ is regular, > |Z|, and < λ₀ because λ₀ is a limit closure point
   (`MinimalData.LamClosed`; aec.tex 4078 "Choose a regular infinite θ < λ₀ with |Z| < θ").
+
+### Definition 11.8: jointly fresh lists are distinct occurrences (Dec 8) — interpretation, NOT a repair
+
+`JointlyFreshIndexed` now also requires `i ↦ ⟨label i, val i⟩` to be injective. aec.tex 4458:
+"A list of coordinates in an extension Y of X, with individual active labels, is jointly fresh
+over X if it is a sublist of the complementary pieces for some such extension of the pieces of
+X. ... Coordinates are regarded as occurrences in their designated vertex sorts." A sublist of
+the complementary pieces has no repeated occurrences. Without it Claim 11.10 (`FreshUniqueness`)
+was false: `b⁰ = (a, a)` and a distinct `b¹ = (c, d)` from a complement of size ≥ 2 would both be
+fresh, and no pair of injective arrows identifies them. Proved users fixed: `infra_11_12_finite_chain`
+(the sequence comes from an embedding ℕ ↪ C_s), two audit witnesses (singleton / empty index).

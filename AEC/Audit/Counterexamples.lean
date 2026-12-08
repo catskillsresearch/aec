@@ -317,11 +317,11 @@ theorem claim_11_10_arbitrary_false :
   have hfresh : ∀ (ind : Set {_x : PUnit.{u + 1} // True} → Prop) (hind : ind ∅),
       JointlyFreshIndexed (arrowFromEmpty ind hind Set.univ μ0) (fun _ : Fin 1 => ∅)
         (fun _ => rfl) (fun _ => pt) := fun ind hind =>
-    ⟨fun _ _ => Set.univ, fun _ _ => by
+    ⟨⟨fun _ _ => Set.univ, fun _ _ => by
         rw [Set.disjoint_iff]; rintro _ ⟨⟨x, hx, -⟩, -⟩; exact hx.elim,
       fun _ _ => by
         ext y; simp only [Set.mem_union, Set.mem_univ, or_true]; exact ⟨fun _ => trivial, fun _ => trivial⟩,
-      fun _ => trivial⟩
+      fun _ => trivial⟩, fun i j _ => Subsingleton.elim i j⟩
   obtain ⟨Z, g0, g1, -, hb⟩ := hμ0 μ0 le_rfl (GSx False ∅ (fun _ => True) μ0)
     (GSx True Set.univ (fun _ => True) μ0) (GSx True Set.univ (fun S => S = ∅) μ0) rfl rfl rfl
     (arrowFromEmpty _ trivial Set.univ μ0) (arrowFromEmpty (fun S => S = ∅) rfl Set.univ μ0) 1
@@ -407,8 +407,9 @@ theorem claim_11_13_false :
     henum
   have hfresh : JointlyFreshIndexed (idEmptyArrow μ) (ι := PEmpty.{u + 1}) isEmptyElim
       isEmptyElim isEmptyElim :=
-    ⟨fun _ _ => ∅, fun _ _ => Set.disjoint_empty _,
-      fun _ _ => by rw [Set.union_empty]; exact Set.image_empty _, fun i => i.elim⟩
+    ⟨⟨fun _ _ => ∅, fun _ _ => Set.disjoint_empty _,
+      fun _ _ => by rw [Set.union_empty]; exact Set.image_empty _, fun i => i.elim⟩,
+      fun i => i.elim⟩
   obtain ⟨h, -, -⟩ := h2 (GSx False ∅ (fun _ => True) μ) (idEmptyArrow μ) isEmptyElim rfl hfresh
   exact (h.onVertex ∅ ⟨PUnit.unit, trivial⟩).2.elim
 
