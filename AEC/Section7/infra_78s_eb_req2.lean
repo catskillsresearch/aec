@@ -97,7 +97,9 @@ theorem infra_78s_eb_req2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   obtain ⟨j1, hj01, hj1, hfree⟩ := Hloc μ κ ρ hκT hμ hκ hμρ hρκ M i hi j0 hj0 d' hJ
   obtain ⟨kc, hk1, hk2⟩ := wellFounded_lt.has_min (Set.Ioi j1) ⟨i, hj1⟩
   have hcov : j1 ⋖ kc := ⟨hk1, fun c hjc hck => hk2 c hjc hck⟩
-  have hki : kc ≤ i := not_lt.1 (hk2 i hj1)
+  have hki' : kc ≤ i := not_lt.1 (hk2 i hj1)
+  have hkci : kc < i := lt_of_le_of_ne hki' (fun h => hlim.isSuccPrelimit j1 (h ▸ hcov))
+  have hki : kc ≤ i := hkci.le
   obtain ⟨κI, fam, hκI, hcb, hR, hexc⟩ := hbk j1 kc hcov ((M.stY j0 j1 hj01).mapOcc ∘ d') hJ
     (fun a => M.S_mono j0 j1 hj01 ⟨d' a, M.S_mono _ _ _ ⟨yd a, hyd a, rfl⟩, rfl⟩)
   have hfun : (M.stY kc i hki).mapOcc ∘ ((M.stY j1 kc hcov.le).mapOcc ∘
@@ -106,7 +108,7 @@ theorem infra_78s_eb_req2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     show (M.stY kc i hki).mapOcc ((M.stY j1 kc hcov.le).mapOcc ((M.stY j0 j1 hj01).mapOcc (d' a)))
       = (M.stY j0 i hj0.le).mapOcc (d' a)
     rw [← hmvY, ← hmvY]
-  have hfr := hfree kc (hcov.le) hki
+  have hfr := hfree kc (hcov.le) hkci
   rw [← hfun] at hfr
   have hμκ : μ ≤ κ := (hμρ.trans ((Order.lt_succ_of_not_isMax (not_isMax ρ)).trans hρκ)).le
   refine ⟨κI, fun l a => (M.stX kc i hki).mapOcc (fam l a), hκI, hcb,

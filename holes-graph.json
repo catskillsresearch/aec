@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T23:20:40Z",
+ "updated": "2026-12-08T23:31:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1526,
+ "sorryCount": 46,
+ "doneCount": 1528,
  "counts": {
-  "open": 37,
+  "open": 36,
   "blocked": 42,
-  "provisional": 123,
-  "done": 1526,
+  "provisional": 122,
+  "done": 1528,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 36,
   "blocked": 38,
-  "provisional": 90,
-  "done": 1365,
+  "provisional": 89,
+  "done": 1367,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_er_transfer",
+   "id": "infra_78s_eb_req2",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_78s_er_local",
    "from": "open",
    "to": "done"
   }
@@ -29728,9 +29733,9 @@
    "label": "Prop 7.8 (scheme): closure requirement 2 at stages of cofinality > λ",
    "section": 7,
    "file": "AEC/Section7/infra_78s_eb_req2.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage. Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
+   "detail": "aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage. Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -29739,9 +29744,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_78s_er_local"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_78s_eb_req1",
@@ -29751,7 +29754,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -29774,8 +29776,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_78s_eb_matrix",
-    "infra_78s_eb_req2"
+    "infra_78s_eb_matrix"
    ],
    "declKind": "theorem",
    "deps": [
@@ -29889,7 +29890,7 @@
    "label": "Prop 7.8 (scheme): local character at a stage of cofinality > λ",
    "section": 7,
    "file": "AEC/Section7/infra_78s_er_local.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2969 'Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage.'",
    "path": "main",
@@ -29897,16 +29898,19 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): local character at a stage of cofinality > λ",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_613s_local",
+    "infra_69s_exists_seq",
+    "infra_78s_tied_base_mono"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66171,6 +66175,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_613s_local",
+   "to": "infra_78s_er_local",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_tied_base_mono",
+   "to": "infra_78s_er_local",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_78s_er_local",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66312,7 +66331,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_eb_matrix",
-  "infra_78s_er_local",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
