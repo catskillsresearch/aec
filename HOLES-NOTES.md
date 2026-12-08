@@ -3961,3 +3961,9 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   fixes the list and preserves diagrams, q's answer on g(Y) is the majority value of the list on Y, hence equals
   q's answer on Y (`infra_72_majority_unique`). aec.tex 2876 "Their majority evaluations show that q^0 and p over
   A are free from A_*". Not a repair.
+- `infra_73s_tied_of_fixed` proved (Dec 8): port of `infra_73_tied_of_fixed`, shorter than the single-model
+  proof. Take the free lift q^T of Theorem 6.10 along g (`infra_610s_exist`). If q^T and q differed, the testing
+  theorem gives a separating query Y of size ≤ c(σ) ≤ τ; because g fixes the list pointwise, Y is its own move
+  along g, so tied freeness of q^T answers Y as q does, a contradiction. Hence q^T = q and q is tied free along g
+  (`infra_79s_tiedFreeMixed_right_congr`). aec.tex 2876 "Their majority evaluations show that q^0 and p over A
+  are free from A_*". Not a repair.

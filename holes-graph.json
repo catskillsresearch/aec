@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T21:07:19Z",
+ "updated": "2026-12-08T21:17:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
- "doneCount": 1472,
+ "sorryCount": 51,
+ "doneCount": 1473,
  "counts": {
   "open": 41,
-  "blocked": 52,
+  "blocked": 51,
   "provisional": 130,
-  "done": 1472,
+  "done": 1473,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 41,
-  "blocked": 44,
+  "blocked": 43,
   "provisional": 89,
-  "done": 1322,
+  "done": 1323,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_73s_restrict_fixed",
+   "id": "infra_73s_alt2_of_block",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_73s_tied_of_fixed",
    "from": "open",
    "to": "done"
   }
@@ -3038,7 +3043,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "general_75_iso",
@@ -3082,7 +3087,7 @@
     "tier": "T4",
     "tierName": "hard"
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "general_75_place",
@@ -3126,7 +3131,7 @@
     "tier": "T3",
     "tierName": "medium"
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "general_75_product_free",
@@ -4038,7 +4043,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 5
   },
   {
    "id": "general_tail_closed_under",
@@ -4308,7 +4313,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 15,
+   "column": 14,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4400,7 +4405,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4449,7 +4454,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7804,7 +7809,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 12,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8133,7 +8138,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 12,
+   "column": 11,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8536,7 +8541,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 11,
+   "column": 10,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8620,7 +8625,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 10,
+   "column": 9,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8779,7 +8784,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 10,
+   "column": 9,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -9317,7 +9322,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 12,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9488,7 +9493,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 12,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10264,7 +10269,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_11_10_tb_common",
@@ -10353,7 +10358,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_11_10_tree",
@@ -10397,7 +10402,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10431,7 +10436,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 13
   },
   {
    "id": "infra_11_10_zero",
@@ -10479,7 +10484,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10511,7 +10516,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10553,7 +10558,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10883,7 +10888,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_11_11_free_lift",
@@ -10923,7 +10928,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -11108,7 +11113,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 16,
+   "column": 15,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11541,7 +11546,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 16
   },
   {
    "id": "infra_11_12_chosen",
@@ -11588,7 +11593,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "infra_11_12_closure",
@@ -11684,7 +11689,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_11_12_cu_reflect",
@@ -11712,7 +11717,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_11_12_cu_span",
@@ -11740,7 +11745,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -11797,7 +11802,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 16
   },
   {
    "id": "infra_11_12_fb_product",
@@ -11831,7 +11836,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 16
   },
   {
    "id": "infra_11_12_fh_image",
@@ -11859,7 +11864,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 16
   },
   {
    "id": "infra_11_12_fh_scheme",
@@ -11889,7 +11894,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 17
+   "column": 16
   },
   {
    "id": "infra_11_12_finite",
@@ -11983,7 +11988,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12068,7 +12073,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12366,7 +12371,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_11_13_dom_onto",
@@ -12399,7 +12404,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -12476,7 +12481,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 17
+   "column": 16
   },
   {
    "id": "infra_11_13_embed",
@@ -12523,7 +12528,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 18
+   "column": 17
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13019,7 +13024,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 19
+   "column": 18
   },
   {
    "id": "infra_11_5_glue_pointed",
@@ -13049,7 +13054,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 18
+   "column": 17
   },
   {
    "id": "infra_11_5_glue_system",
@@ -13359,7 +13364,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 13,
+   "column": 12,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13442,7 +13447,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 14,
+   "column": 13,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13473,7 +13478,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 14,
+   "column": 13,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13505,7 +13510,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 14,
+   "column": 13,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13560,7 +13565,7 @@
     "theorem_2_6"
    ],
    "idk": false,
-   "column": 14,
+   "column": 13,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13785,7 +13790,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 15,
+   "column": 14,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14208,7 +14213,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 19
+   "column": 18
   },
   {
    "id": "infra_11_9_setup",
@@ -14568,7 +14573,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 19
+   "column": 18
   },
   {
    "id": "infra_12_3_above",
@@ -16376,7 +16381,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 20
+   "column": 19
   },
   {
    "id": "infra_14_4_assemble",
@@ -16727,7 +16732,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 20
+   "column": 19
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17001,7 +17006,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 21
+   "column": 20
   },
   {
    "id": "infra_14_5_remaining",
@@ -23483,7 +23488,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_713s_continuity",
@@ -23516,7 +23521,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23649,7 +23654,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23695,7 +23700,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_713s_lift_proj",
@@ -23793,7 +23798,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23838,7 +23843,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_713s_witness_unique",
@@ -23871,7 +23876,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_713s_wu_common",
@@ -23905,7 +23910,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_713s_wu_limit",
@@ -23963,7 +23968,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_713s_wu_short",
@@ -23994,7 +23999,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_713s_wu_succ",
@@ -24664,7 +24669,7 @@
    "label": "Prop 7.3 (scheme): the second alternative from a block arrow",
    "section": 7,
    "file": "AEC/Section7/infra_73s_alt2_of_block.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 2878 'Transport the inclusion A_* ≤ A along f ... Its marginal is the free lift of p. Its joint type is not free, since the unique free lift before transport was q^0, distinct from q^1. This is the second alternative.'; port of infra_73_alt2_tied.",
    "path": "main",
@@ -24675,9 +24680,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_73s_tied_of_fixed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_610s_unique",
@@ -24692,7 +24695,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_73s_block_restrict",
@@ -24723,7 +24726,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_73s_exclusive",
@@ -24786,7 +24789,7 @@
    "label": "Prop 7.3 (scheme): an arrow A → A fixing a long approximation list makes q tied free along it",
    "section": 7,
    "file": "AEC/Section7/infra_73s_tied_of_fixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2876 'Their majority evaluations show that q^0 and p over A are free from A_*.'; port of infra_73_tied_of_fixed.",
    "path": "main",
@@ -24795,17 +24798,17 @@
    "paper": "Prop 7.3 (scheme): an arrow A → A fixing a long approximation list makes q tied free along it",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
-    "infra_610s_exist"
+    "infra_610s_exist",
+    "infra_79s_tied_type"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24842,7 +24845,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_74_alldom_reindex",
@@ -29293,7 +29296,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_78s_pair",
@@ -29330,7 +29333,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_78s_rename_iso",
@@ -29414,7 +29417,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_78s_st_fodor",
@@ -30313,7 +30316,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -30636,7 +30639,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -30713,7 +30716,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_79s_m76_free_lift",
@@ -30868,7 +30871,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -31611,7 +31614,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -32359,7 +32362,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -32956,7 +32959,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -33397,7 +33400,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -37390,7 +37393,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -44229,7 +44232,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_83_values_realize_down",
@@ -44738,7 +44741,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -46509,7 +46512,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -47363,7 +47366,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_9_1_above",
@@ -47403,7 +47406,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_9_1_assemble",
@@ -47713,7 +47716,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_9_2_assemble",
@@ -48279,7 +48282,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 11,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -65043,6 +65046,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_79s_tied_type",
+   "to": "infra_73s_tied_of_fixed",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -65183,10 +65191,11 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_713_prime_hull",
-  "infra_73s_tied_of_fixed",
+  "infra_73s_alt2_of_block",
+  "infra_73s_block_restrict",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 21
+ "columnCount": 20
 }

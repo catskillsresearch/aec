@@ -1,6 +1,9 @@
 module
 
 public import AEC.Section7.infra_72_tied_of_isolated_scheme
+public import AEC.Section7.infra_72_differing_test
+public import AEC.Section6.infra_610s_exist
+public import AEC.Section7.infra_79s_tied_type
 
 /-!
 - result: Proposition 7.3 (isolation dichotomy), arbitrary working scheme
@@ -39,7 +42,40 @@ theorem infra_73s_tied_of_fixed {K : AbstractElementaryClass.{u}} {S : SystemSha
           (∀ i j, (⟨(seq.family i j).1, g.onVertex _ (seq.family i j).2⟩ :
             Occurrence K S (W.asSystem hμ A)) = seq.family i j) →
           General.IsTiedFreeMixed g q q (Equiv.refl q.idx) := by
-  sorry
+  classical
+  obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
+  obtain ⟨T6, h6, H6⟩ := infra_610s_exist W hW T5 hT5
+  refine ⟨tail.g, tail.T ∩ T6, tail.subclass.inter h6, ?_⟩
+  rintro μ ⟨mt, m6⟩ hμ A q hq hidx seq hc hτμ hlong g hg hfix
+  -- the free lift of Theorem 6.10 along `g`
+  obtain ⟨qT, eT, hTν, -, hTt⟩ := H6 μ μ m6 m6 hμ hμ le_rfl g hg q hq hidx
+  -- it is `q` itself: a separating query of testing size is moved onto itself by the fixed list
+  have hS : SameGaloisType qT q eT.symm (Equiv.refl q.idx) := by
+    by_contra hneq
+    obtain ⟨β, Y, hβ, hnot⟩ := infra_72_differing_test hW tail mt qT q eT.symm
+      (Equiv.refl _) hTν hq hidx hneq
+    apply hnot
+    have hmax : max #q.idx ℵ₀ = #q.idx + ℵ₀ := (Cardinal.add_eq_max' le_rfl).symm
+    have hβτ : #β ≤ seq.τ := hβ.trans (hmax ▸ hc)
+    have hβμ : #β < μ := hβτ.trans_lt hτμ
+    have hmove : General.infra_78_isMoveMixed g seq Y Y := by
+      intro i
+      have e : (fun j => (⟨(seq.family i j).1, g.onVertex (seq.family i j).1
+          (seq.family i j).2⟩ : Occurrence K S (W.asSystem hμ A))) = seq.family i :=
+        funext (hfix i)
+      rw [e]
+      exact W.diagram_refl _ _
+    have d := hTt seq Y Y hlong hβτ hβμ hmove
+    have eL : alignJoint eT.symm (typeJoint (p := qT) Y) =
+        General.infra_612_anchored eT qT.incl qT.val Y :=
+      funext (by rintro (i | j) <;> rfl)
+    have eR : alignJoint (Equiv.refl q.idx) (typeJoint (p := q) Y) = typeJoint (p := q) Y :=
+      funext (by rintro (i | j) <;> rfl)
+    rw [eL, eR]
+    exact W.diagram_symm _ _ _ _ d
+  have H := infra_79s_tiedFreeMixed_right_congr g eT eT.symm hTt hS hidx
+    (le_of_eq hTν.symm) (le_of_eq hq.symm)
+  rwa [Equiv.self_trans_symm] at H
 
 end
 end AEC

@@ -2944,7 +2944,6 @@
   ],
   "infra_73s_tied_of_fixed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6783,7 +6782,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T21:07:19Z",
+ "generated": "2026-12-08T21:17:31Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
