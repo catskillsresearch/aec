@@ -3,6 +3,7 @@ module
 public import AEC.Section9.BoundaryMap
 public import AEC.Section5.Results
 public import AEC.Section6.Results
+public import AEC.Section8.MarkedPair
 
 @[expose] public section
 
@@ -45,7 +46,8 @@ def CubeScheme.faces {K : AbstractElementaryClass.{u}} {n : ℕ} (C : CubeScheme
   incl_trans hst htu := C.edge_trans hμ X hst htu
 
 /-- Working-package and level properties of `C_n`: a working package on the cube shape,
-with objects at every eligible level, at working levels only. These rule out the object-free
+with objects at every eligible level, at working levels only, whose arrows are the componentwise
+strong embeddings preserving its distinguished data (the Section 9 convention). These rule out the object-free
 (`WorkingScheme.emptied`) vacuity. They do not identify the marks: Theorem 9.3 separately
 specifies the construction by `CubeScheme.IteratedIncrement` in `IteratedIncrement.lean`. -/
 structure CubeScheme.IsMarked {K : AbstractElementaryClass.{u}} {n : ℕ}
@@ -53,6 +55,9 @@ structure CubeScheme.IsMarked {K : AbstractElementaryClass.{u}} {n : ℕ}
   package : IsWorkingPackage C.W
   nonempty : ∀ μ (hμ : μ ∈ C.W.eligible), Nonempty (C.W.Object μ hμ)
   working : ∀ μ ∈ C.W.eligible, IsWorkingLevel μ
+  /-- Section 9 preamble: "We work with schemes whose arrows are componentwise strong system
+  embeddings, preserving the specified distinguished data." For `C_n` the data are its marks. -/
+  arrows : ∃ D : DistinguishedData C.W, Section8Arrows C.W D
 
 /-- A boundary occurrence of a cube-scheme object: an element of a proper projection, read as
 an occurrence of the system. -/
