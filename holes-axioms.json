@@ -3213,7 +3213,6 @@
   ],
   "infra_79s_id_seq": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6211,7 +6210,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:24:02Z",
+ "generated": "2026-12-08T15:26:51Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

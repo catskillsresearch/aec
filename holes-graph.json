@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:24:02Z",
+ "updated": "2026-12-08T15:26:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 68,
- "doneCount": 1352,
+ "sorryCount": 67,
+ "doneCount": 1353,
  "counts": {
-  "open": 60,
+  "open": 59,
   "blocked": 36,
   "provisional": 135,
-  "done": 1352,
+  "done": 1353,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 60,
+  "open": 59,
   "blocked": 29,
   "provisional": 98,
-  "done": 1200,
+  "done": 1201,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_79s_id_testing",
+   "id": "infra_79s_id_seq",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -27189,7 +27189,7 @@
    "label": "Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark",
    "section": 7,
    "file": "AEC/Section7/infra_79s_id_seq.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2701 'At sufficiently closed levels there are approximation sequences for p = tp(v/A) at size τ, of every prescribed bounded infinite length κ'; 2916 'Choose a sufficiently long bounded approximation list (w_i)_{i<τ} for this type inside A, where τ < ν.'",
    "path": "main",
@@ -27197,7 +27197,7 @@
    "paperGoal": false,
    "paper": "Thm 7.9 (scheme): Lemma 6.9 approximation sequence for the restricted large mark",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -27206,7 +27206,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -27219,7 +27218,7 @@
    "file": "AEC/Section7/infra_79s_id_testing.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_79s_mixed_amalgam. aec.tex 2643 'an amalgam over A identifying v_0 and v_1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)'; 2916 'The type tp(w/A) is a small-level type, computed by taking a level-ν section containing A and w.'",
+   "detail": "aec.tex 2643 'an amalgam over A identifying v_0 and v_1 exists if and only if their diagrams agree on all parameter queries in A of size at most g(|v_i| + ℵ₀)'; 2916 'The type tp(w/A) is a small-level type, computed by taking a level-ν section containing A and w.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -27262,7 +27261,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_79s_id_seq",
     "infra_79s_id_testing"
    ],
    "declKind": "theorem",
