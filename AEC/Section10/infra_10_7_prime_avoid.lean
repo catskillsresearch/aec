@@ -2,7 +2,7 @@ module
 
 public import AEC.Section10.ResultsSupport
 public import AEC.Section10.ProductAxioms
-public import AEC.Section7.infra_713_prime_hull
+public import AEC.Section10.infra_10_7_prime_hull
 
 /-!
 - result: Theorem 7.13 (primeness of the all-dominated hull), model level, for the pointed
@@ -32,7 +32,7 @@ open FirstOrder Cardinal
 /-- **Theorem 7.13 primeness, avoiding form.** Inside a λ₀-model `N`, let `A ≤ N` be a λ₀-model
 containing the copy of `M₀`, `ys` finitely many points of `N`, and `y` a point of `N` outside the
 closure of `P(A)` and `ys`. Then some λ₀-model `M' ≤ N` contains `A` and `ys` but not `y`. -/
-theorem general_theorem_7_13_prime_avoid (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_7_prime_avoid (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (N : Model K.τ) (hN : K.Mem N) (hNc : Model.card N = D.lam0)
     (A : Model K.τ) (fa : Language.Embedding K.τ D.M0.carrier A.carrier)
@@ -47,7 +47,7 @@ theorem general_theorem_7_13_prime_avoid (K : AbstractElementaryClass.{u}) [Cate
       K.Mem M' ∧ K.Strong k ∧ K.Strong b ∧ Model.card M' = D.lam0 ∧
       (∀ x, k (b x) = a x) ∧ (∀ z ∈ ys, ∃ w, k w = z) ∧ ∀ w, k w ≠ y := by
   obtain ⟨M', k, b, hM', hk, hb, hc, hkb, hys', hcl⟩ :=
-    infra_713_prime_hull K D hD hD0 hls0 N hN hNc A fa a hA hfa ha hAc ys hys
+    infra_10_7_prime_hull K D hD hD0 hls0 N hN hNc A fa a hA hfa ha hAc ys hys
   refine ⟨M', k, b, hM', hk, hb, hc, hkb, hys', fun w hw => ?_⟩
   subst hw
   exact hfree (hcl w hy)

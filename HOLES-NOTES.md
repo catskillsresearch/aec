@@ -2600,11 +2600,11 @@ Quote: "To make the successor choice, include in the bounded match the entire en
   geometry"), in the form of Corollary 10.10's rank clause. `theorem_14_3` discharges it by
   choosing γ above Cor 10.10's λ. The retained-vertex bound (16) needs it: a vertex of size < κ is
   retained in full, and its size must be ≤ χ.
-- `general_theorem_7_13_prime_avoid` (Dec 8, for `infra_10_7_st_chain`; aec.tex 3279, 4082):
+- `infra_10_7_prime_avoid` (Dec 8, for `infra_10_7_st_chain`; aec.tex 3279, 4082):
   inside a λ₀-model N, a λ₀-model M' ≤ N containing A ≤ N and finitely many points ys, omitting a
   point y outside cl(P(A) ∪ ys) — exactly the `IsProductOverModel` clause. Hypothesis is
   independence over P(A) ∪ ys, not only P(A): a point in that closure lies in every such M'. Reduced
-  to the stub `infra_713_prime_hull` (placed all-dominated hull; its points are in cl(P(A) ∪ ys)).
+  to the stub `infra_10_7_prime_hull` (placed all-dominated hull; its points are in cl(P(A) ∪ ys)).
 - `infra_14_2_su_union` DONE (Dec 8): the ω-chain of factor embeddings (strong by coherence),
   `K.chain_union` and `K.chain_upper`; the union's image is the union of the images by
   `ChainUnion.covers`.
@@ -4078,4 +4078,31 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   has fewer than λ coordinates. Statement unchanged (the output class is still an eligible subclass of T5).
 - Interpretation (not a repair) in the `sb_chain` stub: a list with repeated entries is an injective sub-list
   of the enumeration of U_α × Θ (|Θ| = λ), as with the single-model repetition lists (`infra_78_bkRep`).
-- `infra_78s_sb_select` proved (Dec 8): aec.tex 2995 "select a bounded subsequence longer than that arity's exception bound"; a subset of size (max(τ + ℵ₀, |L|))⁺ < λ (λ a limit cardinal). REPAIR OF STUB DECOMPOSITION: the stub assumed only ℵ₀ ≤ λ, under which it is false at λ = ℵ₀; it now assumes ℵ₀ < λ, supplied in `infra_78s_sh_build` by ℵ₀ ≤ θ < λ. Paper statement unchanged.
+
+### Section 10: `infra_713_prime_hull` and `general_theorem_7_13_prime_avoid` renamed and moved to Section 10 (Dec 8, Lars: "You rename infra 713 prime hull to a section 10 number maybe?")
+
+- `infra_713_prime_hull` → **`infra_10_7_prime_hull`**, now `AEC/Section10/infra_10_7_prime_hull.lean`
+  (todo/ `infra_10_7_prime_hull.lean`).
+- `general_theorem_7_13_prime_avoid` → **`infra_10_7_prime_avoid`**, now `AEC/Section10/infra_10_7_prime_avoid.lean`.
+  It is stated over Section 10's `MinimalData` (λ₀-models, `InPointSet`, `pointIndep`) and only serves the
+  Prop 10.7 chain (`IsProductOverModel` clause of `infra_10_7_st_chain`); it has no Section 7 dependents.
+- Sources: aec.tex 3071 (Theorem 7.13(3)) "There is an all-dominated object over X + b, and it embeds
+  over these data into an actual ambient containing the given list." and 4082 (Prop 10.7) "One may keep
+  the chain inside N: at each step primeness embeds the required all-dominated increment into N over its
+  already placed base and the specified next list."
+- Rename only: statements and proofs unchanged. Board nodes keep their status (hull open, avoid blocked on
+  hull) and the edge hull --> avoid; both nodes' `section` is now 10. Root imports in `AEC.lean` updated.
+
+#### Planned REPAIR OF STUB DECOMPOSITION for `infra_10_7_prime_hull` / `infra_10_7_prime_avoid` (deferred until Section 10 starts)
+
+- The closure clause of `infra_10_7_prime_hull` ("every point of its image lies in the closure of P(A) and
+  ys") is not in aec.tex or eventual.pdf; it was introduced by the stub commit 8579763b.
+- Planned restatement, following 4082 (the copies "x_i is free over A_i from M_0") and Lemma 7.11 (3040:
+  "Proposition 7.5, applied to the all-dominated increment M_{i+1}, makes x/M_{i+1} free from M_i"):
+  assume that ys ++ [y] has the Galois product type over A (y free over A from M_0 after ys), and conclude
+  that y is outside the image of the embedded all-dominated hull (primeness embeds the hull into N over
+  A + ys by Prop 7.5(1); Prop 7.5(3) makes y free over the image; Lemma 10.1 puts it outside), instead of
+  the unsourced closure clause.
+- Blockers for that proof: a bridge from the abstract `MinimalData` predicates (`realizes`,
+  `productCopies`) to the Galois types of the single-model data at λ₀, and placing λ₀ in the tail of
+  `theorem_7_9` / `proposition_7_5`. Both are Section 10 work.

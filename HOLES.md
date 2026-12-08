@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T22:10:09Z\
+**Updated:** 2026-12-08T22:13:21Z\
 **`sorry` tokens in `AEC/`:** 48 · 38 open · 42 blocked · 0 idk · 1518 done + 123 provisional · 1721 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -25,6 +25,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
+| `infra_10_7_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section10/infra_10_7_prime_hull.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
@@ -46,7 +47,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section7/infra_713_prime_hull.lean` |  |
 | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `AEC/Section7/infra_78s_en_build.lean` |  |
 | `infra_78s_sb_chain` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain | `AEC/Section7/infra_78s_sb_chain.lean` |  |
 | `infra_78s_sb_union` | infra | Prop 7.8 (scheme): the union pair A ≤ U of an increasing chain of level-λ pairs inside X_i ≤ Y_i | `AEC/Section7/infra_78s_sb_union.lean` |  |
@@ -167,7 +167,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_theorem_6_10_scheme` | Thm 6.10 (scheme): stationary free extension, mixed levels | `AEC/Section6/general_theorem_6_10_scheme.lean` |  |
 | done | `general_theorem_6_6` | general Theorem 6.6: amalgamation and types for a scheme (over G(I)) | `AEC/Section6/General615.lean` |  |
 | done | `general_theorem_7_13` | Thm 7.13 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
-| blocked | `general_theorem_7_13_prime_avoid` | Thm 7.13 primeness, avoiding form (model level) | `AEC/Section7/general_theorem_7_13_prime_avoid.lean` | `infra_713_prime_hull` |
 | blocked | `general_theorem_7_13_scheme` | Theorem 7.13, arbitrary working scheme | `AEC/Section7/GeneralTheorem713Scheme.lean` | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |
 | done | `general_theorem_7_9` | Thm 7.9 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | blocked | `general_theorem_7_9_scheme` | Theorem 7.9 (any working scheme) | `AEC/Section7/GeneralTheorem79Scheme.lean` | `general_theorem_7_9_scheme_exists` |
@@ -545,7 +544,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding |  |
 | done | `general_proposition_7_5_scheme_product_free` | goal | Prop 7.5 (3) (scheme): product with the mark gives freeness over Y |  |
 | blocked | `general_proposition_7_8_scheme` | goal | Prop 7.8 (arbitrary working scheme) | `infra_78s_pair` |
-| blocked | `general_theorem_7_13_prime_avoid` | goal | Thm 7.13 primeness, avoiding form (model level) | `infra_713_prime_hull` |
 | blocked | `general_theorem_7_13_scheme` | goal | Theorem 7.13, arbitrary working scheme | `general_theorem_7_9_scheme`, `infra_713s_continuity`, `infra_713s_lift`, `infra_713s_unique` |
 | blocked | `general_theorem_7_9_scheme` | goal | Theorem 7.9 (any working scheme) | `general_theorem_7_9_scheme_exists` |
 | blocked | `general_theorem_7_9_scheme_exists` | goal | 7.9 (any scheme) existence | `infra_79s_lift_isolate` |
@@ -596,7 +594,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713_lift_pi` | infra | Thm 7.13 (1b-i): tied free lift of a PI list is PI |  |
 | done | `infra_713_lift_pi_mixed` | infra | Thm 7.13 (1b) across levels: mixed tied free lift of a PI list is PI |  |
 | done | `infra_713_pi_core` | infra | Finite products from tied free factor/selection lifts |  |
-| open | `infra_713_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys |  |
 | done | `infra_713_productTied_base_change` | infra | Binary tied product under tied free base change (level) |  |
 | done | `infra_713_productTied_base_change_mixed` | infra | Binary tied product under mixed tied free base change |  |
 | done | `infra_713_productTied_congr_joint` | infra | Tied product: replace joint by a same-Galois level joint |  |
@@ -1776,6 +1773,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
+| blocked | `infra_10_7_prime_avoid` | infra | Thm 7.13 primeness, avoiding form (model level) | `infra_10_7_prime_hull` |
+| open | `infra_10_7_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys |  |
 | provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
 | blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain`, `infra_10_7_st_local` |
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |

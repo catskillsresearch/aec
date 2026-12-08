@@ -149,7 +149,8 @@ public import AEC.Section7.RelativeIsolationTransfer
 public import AEC.Section7.IsolationBound
 public import AEC.Section7.TiedFreeLift
 public import AEC.Section7.AltTwoTied
-public import AEC.Section7.general_theorem_7_13_prime_avoid
+public import AEC.Section10.infra_10_7_prime_hull
+public import AEC.Section10.infra_10_7_prime_avoid
 public import AEC.Section7.BlockRestriction
 public import AEC.Section7.TiedDescent
 public import AEC.Section7.MixedLevel

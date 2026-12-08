@@ -476,9 +476,9 @@
    "flags": []
   },
   {
-   "file": "infra_713_prime_hull.lean",
-   "hole": "AEC.infra_713_prime_hull",
-   "orig": "AEC/Section7/infra_713_prime_hull.lean",
+   "file": "infra_10_7_prime_hull.lean",
+   "hole": "AEC.infra_10_7_prime_hull",
+   "orig": "AEC/Section10/infra_10_7_prime_hull.lean",
    "line": 31,
    "lines": 1862,
    "nfull": 71,

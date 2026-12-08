@@ -371,6 +371,7 @@ infra_10_7_known_product --> infra_10_7_free_later_long
 infra_10_7_known_product --> infra_11_10_zero_ktype
 infra_10_7_main_construction --> infra_10_7_assemble
 infra_10_7_outside --> infra_10_7_free_head
+infra_10_7_prime_hull --> infra_10_7_prime_avoid
 infra_10_7_remaining --> infra_10_7_assemble
 infra_10_7_same_type --> infra_10_7_free_later_long
 infra_10_7_same_type --> infra_11_10_zero_ktype
@@ -1000,7 +1001,6 @@ infra_713_lift_pi --> infra_713_lift
 infra_713_lift_pi --> infra_713_lift_det
 infra_713_lift_pi_mixed --> infra_713_continuity_up_of_pi_mixed
 infra_713_pi_core --> infra_713_lift_det
-infra_713_prime_hull --> general_theorem_7_13_prime_avoid
 infra_713_productTied_base_change --> infra_713_lift_pi
 infra_713_productTied_base_change_mixed --> infra_713_lift_pi_mixed
 infra_713_productTied_congr_joint --> infra_713_lift_pi

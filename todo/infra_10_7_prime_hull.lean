@@ -2,8 +2,8 @@
 Standalone extract of one open hole from the Lean formalization of aec.tex.
 
   GitHub repo : catskillsresearch/aec  (https://github.com/catskillsresearch/aec)
-  Target      : AEC.infra_713_prime_hull
-  Original    : AEC/Section7/infra_713_prime_hull.lean, line 31
+  Target      : AEC.infra_10_7_prime_hull
+  Original    : AEC/Section10/infra_10_7_prime_hull.lean, line 31
   Snapshot    : commit 13a232882d
 
 Imports only Mathlib. Everything below the import is copied verbatim from the repo,
@@ -1800,7 +1800,7 @@ end
 end AEC
 end
 
--- from AEC/Section7/infra_713_prime_hull.lean
+-- from AEC/Section10/infra_10_7_prime_hull.lean
 section
 namespace AEC
 section
@@ -1809,8 +1809,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 -- ======================================================================
--- TARGET HOLE: AEC.infra_713_prime_hull
--- original file: AEC/Section7/infra_713_prime_hull.lean, line 31
+-- TARGET HOLE: AEC.infra_10_7_prime_hull
+-- original file: AEC/Section10/infra_10_7_prime_hull.lean, line 31
 -- ======================================================================
 
 /-
@@ -1835,13 +1835,13 @@ included above, lemmas as statements proved `by admit`, definitions in full):
 - note: the all-dominated hull of `A` plus finitely many points, placed inside the λ₀-section `N`
   by primeness, omits every point of `N` independent over `P(A)` and those points: a point
   dominated by `A` + the list is in the closure of `P(A)` and the list. Piece of
-  `general_theorem_7_13_prime_avoid`.
+  `infra_10_7_prime_avoid`.
 -/
 
 /-- **Theorem 7.13 primeness, placed hull.** The all-dominated object over `A` plus the points
 `ys` embeds into the λ₀-model `N` over these data; every point of its image lies in the closure
 of `P(A)` and `ys` (an all-dominated point is dominated by `A + ys`). -/
-theorem infra_713_prime_hull (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_7_prime_hull (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (N : Model K.τ) (hN : K.Mem N) (hNc : Model.card N = D.lam0)
     (A : Model K.τ) (fa : Language.Embedding K.τ D.M0.carrier A.carrier)

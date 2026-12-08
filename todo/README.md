@@ -57,7 +57,7 @@ exactly the same type as in the repo.
 | `infra_12_6_above.lean` | `AEC/Section12/infra_12_6_above.lean`:23 | 504 | 16 | 0 | yes | — |
 | `infra_14_3_step.lean` | `AEC/Section14/infra_14_3_step.lean`:23 | 739 | 33 | 1 | yes | cites Theorem 12.2, which is still OPEN in the repo (b) real gap: board edge theorem_12_2 -> infra_14_3_step added |
 | `infra_14_5_point.lean` | `AEC/Section14/infra_14_5_point.lean`:28 | 2181 | 83 | 11 | yes | cites Proposition 10.6, which is still OPEN in the repo (b) real gap: board edge proposition_10_6 -> infra_14_5_point added; cites Proposition 10.2, which is still OPEN in the repo (b) real gap: board edge proposition_10_2 -> infra_14_5_point added; cites Corollary 14.4, which is still OPEN in the repo (b) real gap: board edge corollary_14_4 -> infra_14_5_point added; cites Corollary 10.10, which is still OPEN in the repo (b) real gap: board edge corollary_10_10 -> infra_14_5_point added |
-| `infra_713_prime_hull.lean` | `AEC/Section7/infra_713_prime_hull.lean`:31 | 1862 | 71 | 7 | yes | cites Proposition 10.7, which is still OPEN in the repo (a) spurious: the doc says 'used at ... (Proposition 10.7)'; this hole is used by 10.7 |
+| `infra_10_7_prime_hull.lean` | `AEC/Section10/infra_10_7_prime_hull.lean`:31 | 1862 | 71 | 7 | yes | cites Proposition 10.7, which is still OPEN in the repo (a) spurious: the doc says 'used at ... (Proposition 10.7)'; this hole is used by 10.7 |
 | `infra_713s_cont_finite.lean` | `AEC/Section7/infra_713s_cont_finite.lean`:24 | 2642 | 118 | 24 | yes | — |
 | `infra_713s_cont_whole.lean` | `AEC/Section7/infra_713s_cont_whole.lean`:24 | 2641 | 118 | 24 | yes | — |
 | `infra_713s_lift.lean` | `AEC/Section7/infra_713s_lift.lean`:26 | 2408 | 98 | 23 | yes | needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case (a) spurious for this file: it is assembled from infra_713s_lift_proj (the Prop 6.12 step) and infra_713s_lift_det |
@@ -112,7 +112,7 @@ exactly the same type as in the repo.
 * `infra_14_5_point`: cites Proposition 10.2, which is still OPEN in the repo — (b) real gap: board edge proposition_10_2 -> infra_14_5_point added
 * `infra_14_5_point`: cites Corollary 14.4, which is still OPEN in the repo — (b) real gap: board edge corollary_14_4 -> infra_14_5_point added
 * `infra_14_5_point`: cites Corollary 10.10, which is still OPEN in the repo — (b) real gap: board edge corollary_10_10 -> infra_14_5_point added
-* `infra_713_prime_hull`: cites Proposition 10.7, which is still OPEN in the repo — (a) spurious: the doc says 'used at ... (Proposition 10.7)'; this hole is used by 10.7
+* `infra_10_7_prime_hull`: cites Proposition 10.7, which is still OPEN in the repo — (a) spurious: the doc says 'used at ... (Proposition 10.7)'; this hole is used by 10.7
 * `infra_713s_lift`: needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case — (a) spurious for this file: it is assembled from infra_713s_lift_proj (the Prop 6.12 step) and infra_713s_lift_det
 * `infra_713s_witness`: needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case — (a) spurious: this hole is itself the general-scheme Lemma 7.12 (existence)
 * `infra_713s_witness_unique`: needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case — (a) spurious: this hole is itself the general-scheme Lemma 7.12 (uniqueness)
