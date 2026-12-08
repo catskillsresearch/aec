@@ -38,7 +38,27 @@ theorem infra_79s_anchor_answers {K : AbstractElementaryClass.{u}} {S : SystemSh
     (Z0 : β → Occurrence K S (W.asSystem hν X)) (hβτ : #β ≤ seq.τ) (hβν : #β < ν) :
     W.DiagramEq (X := q.host) (Y := q.host)
       (typeJoint (p := q.restrict ι hι) Z0) (typeJoint (p := q.restrict j hj) Z0) := by
-  sorry
+  classical
+  have hν0 : ℵ₀ ≤ ν := W.eligible_infinite ν hν
+  have hsz : #(q.idx ⊕ β) < ν := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt hν0 hidx hβν
+  let Z' : β → Occurrence K S (W.asSystem hμ B) :=
+    fun x => ⟨(Z0 x).1, j.onVertex (Z0 x).1 (Z0 x).2⟩
+  have hmove : General.infra_78_isMoveMixed ι seq Z' Z0 := by
+    intro i
+    have hp := W.diagram_preserved X B j hj (seqJoint (seq.family i) Z0) hsz (hsz.trans_le hνμ)
+    convert hp using 1
+    funext t
+    rcases t with k | x
+    · exact hagree i k
+    · rfl
+  have d := hT seq Z' Z0 hlen hβτ hβν hmove
+  have e : General.infra_612_anchored (Equiv.refl (q.restrict ι hι).idx) q.incl q.val Z' =
+      typeJoint (p := q.restrict j hj) Z0 := by
+    funext t
+    rcases t with k | x <;> rfl
+  exact e ▸ d
 
 end
 end AEC
