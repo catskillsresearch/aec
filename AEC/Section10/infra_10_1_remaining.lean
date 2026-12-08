@@ -25,20 +25,21 @@ open FirstOrder Cardinal
 singleton is nonalgebraic. -/
 theorem infra_10_1_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B) (e : p.idx ≃ q.idx)
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
+    (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (e : p.idx ≃ qB.idx)
     (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
-    (hp : ∀ i (x : ((W.asSystem hμ A).obj (p.val i).1).carrier),
+    (hp : ∀ i (x : ((W.asSystem hν A).obj (p.val i).1).carrier),
       p.incl.onVertex (p.val i).1 x ≠ (p.val i).2)
-    (hlift : IsFreeLift p q f hf e) :
-    ∀ j (y : ((W.asSystem hν B).obj (q.val j).1).carrier),
-      q.incl.onVertex (q.val j).1 y ≠ (q.val j).2 := by
+    (seq : ApproximationSequence p) (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hτ : 1 ≤ seq.τ)
+    (hfree : General.IsTiedFreeMixed f p qB e) :
+    ∀ j (y : ((W.asSystem hμ B).obj (qB.val j).1).carrier),
+      qB.incl.onVertex (qB.val j).1 y ≠ (qB.val j).2 := by
   intro j y hy
   obtain ⟨i, x, hx⟩ :=
-    infra_10_1_moved_realization W hW f hf p q e hsingle hlift j y hy
+    infra_10_1_moved_realization W hW f hf hνμ p qB e seq hlong hτ hfree j y hy
   exact (hp i x hx).elim
 
 end

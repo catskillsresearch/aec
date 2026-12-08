@@ -32,48 +32,55 @@ open FirstOrder Cardinal
 
 theorem infra_10_1_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B) (e : p.idx ≃ q.idx)
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
+    (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (e : p.idx ≃ qB.idx)
     (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
-    (hp : ∀ i (x : ((W.asSystem hμ A).obj (p.val i).1).carrier),
+    (hp : ∀ i (x : ((W.asSystem hν A).obj (p.val i).1).carrier),
       p.incl.onVertex (p.val i).1 x ≠ (p.val i).2)
-    (hlift : IsFreeLift p q f hf e) :
-    ∀ j (y : ((W.asSystem hν B).obj (q.val j).1).carrier),
-      q.incl.onVertex (q.val j).1 y ≠ (q.val j).2 := by
+    (seq : ApproximationSequence p) (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hτ : 1 ≤ seq.τ)
+    (hfree : General.IsTiedFreeMixed f p qB e) :
+    ∀ j (y : ((W.asSystem hμ B).obj (qB.val j).1).carrier),
+      qB.incl.onVertex (qB.val j).1 y ≠ (qB.val j).2 := by
   have := infra_10_1_setup
   have := infra_10_1_main_construction
   have := infra_10_1_key_estimate
   have := infra_10_1_coherence
   have := infra_10_1_closure
-  exact infra_10_1_remaining W hW f hf p q e hsingle hp hlift
+  exact infra_10_1_remaining W hW f hf hνμ p qB e hsingle hp seq hlong hτ hfree
 /-- **Lemma 10.1** (Preservation of nonalgebraicity). Let `p` be a nonalgebraic singleton type
 over an object `A` of a working scheme. Its free lift over an extension `B` is nonalgebraic. The
 same holds for a mixed arrow whenever the input arity and the testing bounds lie below the
 smaller level.
 
-**Statement (restated, honest form, open):** `p` is an actual singleton type over `A`
-(a `TupleOver` with one index) whose realization is not in the image of `A`; `q` over `B` is a
-free lift of `p` along the permitted arrow `f : A → B` (`IsFreeLift`, which carries the
-approximation sequence and hence the testing bounds, at the same or a mixed level); conclusion:
-the realization of `q` is not in the image of `B`. The former statement quantified over every
-strong `g` with `g a = b` and was proved from injectivity alone (degenerate). -/
+**Statement (restated Dec 8, interpretation, NOT a repair of the English proof):** `p` is a
+singleton type over `A` (level `ν`) whose realization is not in the image of `A`; `qB` over `B`
+(level `μ ≥ ν`; `ν = μ` is the one-level case) is its free lift in the sense of Theorem 6.10
+(aec.tex 2710 "At every desired query size whose approximation and testing costs are bounded at
+the originating level, it is computed by transporting sufficiently long approximations in A ... in
+a mixed-level use the costs must remain below the level of A"): `General.IsTiedFreeMixed`
+(queries below `ν`) together with a sufficiently long approximation sequence `seq` for `p` whose
+query size admits the one test "equality with c" (3988 "Include equality with c among its
+tests"). Conclusion: the realization of `qB` is not in the image of `B`. The former statement used
+the untied `IsFreeLift`, which is vacuous (`AEC/Audit/FreeFromVacuous.lean`) and made the lemma
+false. -/
 theorem lemma_10_1 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B) (e : p.idx ≃ q.idx)
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
+    (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (e : p.idx ≃ qB.idx)
     (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
-    (hp : ∀ i (x : ((W.asSystem hμ A).obj (p.val i).1).carrier),
+    (hp : ∀ i (x : ((W.asSystem hν A).obj (p.val i).1).carrier),
       p.incl.onVertex (p.val i).1 x ≠ (p.val i).2)
-    (hlift : IsFreeLift p q f hf e) :
-    ∀ j (y : ((W.asSystem hν B).obj (q.val j).1).carrier),
-      q.incl.onVertex (q.val j).1 y ≠ (q.val j).2 :=
-  infra_10_1_assemble W hW f hf p q e hsingle hp hlift
+    (seq : ApproximationSequence p) (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hτ : 1 ≤ seq.τ)
+    (hfree : General.IsTiedFreeMixed f p qB e) :
+    ∀ j (y : ((W.asSystem hμ B).obj (qB.val j).1).carrier),
+      qB.incl.onVertex (qB.val j).1 y ≠ (qB.val j).2 :=
+  infra_10_1_assemble W hW f hf hνμ p qB e hsingle hp seq hlong hτ hfree
 theorem infra_10_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
     ∃ D : MinimalData K, aleph0 ≤ D.lam0 ∧ D.LamClosed := by
   have := infra_10_2_setup

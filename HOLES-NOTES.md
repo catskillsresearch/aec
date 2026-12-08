@@ -2994,3 +2994,26 @@ Carries out the plan of the fidelity check above (618b9e7).
   `lowerLayer` X_s = Z_s, `upperLayer` Y_s = Z_{s∪{k}}, pieces "combining H_s with H_{s∪{k}} when s ∈ Q", 4372), and
   `Lemma115Maps` (the identification on maps with chosen pieces, as Theorem 11.9(2) chooses them, 4473).
 - Stubs: `infra_11_5_comp`, `_coherence`, `_union`, `_restrict`, `_split`, `_glue`, `_maps`.
+
+### Lemma 10.1 restated with the tied free lift; pre-decomposed (Dec 8) — interpretation, NOT a repair of the English proof
+- Paper: aec.tex 3986 "Let p be a nonalgebraic singleton type over an object A of a working scheme. Its free lift over
+  an extension B is nonalgebraic. The same assertion holds for a mixed arrow whenever the input arity and the testing
+  bounds lie below the smaller level"; proof 3988 "Suppose that the free lift were realized by c ∈ B. Include equality
+  with c among its tests. To evaluate that test, the free-extension construction moves c into A, over enough of the
+  chosen approximations for p. Its value is then the value of equality with an element of A. Every such equality has
+  value false for p, whereas equality with its alleged realization c has value true. This contradicts the evaluation
+  rule in Theorem 6.10"; Theorem 6.10 (2710) "it is computed by transporting sufficiently long approximations in A ...
+  in a mixed-level use the costs must remain below the level of A".
+- Old: hypothesis `IsFreeLift p q f hf e`, the untied notion, vacuous (`AEC/Audit/FreeFromVacuous.lean`): any `q` with
+  the right restriction type passes, including a realized one, so the old statement was false.
+- New (`lemma_10_1`, `infra_10_1_assemble`, `_remaining`, `_moved_realization`): `A` at level `ν`, `B` at `μ ≥ ν`
+  (`ν = μ` is the one-level case), the free lift is `General.IsTiedFreeMixed f p qB e` (queries below `ν`, the
+  "testing bounds below the smaller level") with a sufficiently long approximation sequence `seq` for `p`
+  (`seq.τ + ℵ₀ < #seq.κIndex`) of query size `≥ 1` (the one test "equality with c").
+- Board: the paper's proof cites only Theorem 6.10. Edges `theorem_9_8 → infra_10_1_assemble` and
+  `infra_10_product_axioms → infra_10_1_assemble` dropped (neither is cited at 3988; products are Section 10.4 onward);
+  `theorem_6_10 → infra_10_1_moved_realization` added.
+- Stubs: `infra_10_1_diag_eq_transfer` (equal diagrams of bounded lists agree on equalities of entries),
+  `infra_10_1_move` (general-scheme move of a bounded query from `B` into `A`: saturation then homogeneity),
+  `infra_10_1_move_query` (one move over the concatenated sequence is a sequence-move); `_moved_realization` is the
+  evaluation of the tied lift on the one-point query `c`.
