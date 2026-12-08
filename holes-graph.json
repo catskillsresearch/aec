@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T13:15:39Z",
+ "updated": "2026-12-08T13:17:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 66,
+ "sorryCount": 69,
  "doneCount": 1296,
  "counts": {
-  "open": 65,
-  "blocked": 17,
+  "open": 67,
+  "blocked": 18,
   "provisional": 139,
   "done": 1296,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
-  "blocked": 14,
+  "open": 65,
+  "blocked": 15,
   "provisional": 102,
   "done": 1144,
   "idk": 0
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_10_7_st_copies",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_10_7_st_copies_step",
+   "id": "infra_79s_transport",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -25509,6 +25504,34 @@
    }
   },
   {
+   "id": "infra_79s_galois_trans",
+   "label": "Types over X compose through a level-λ tuple",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_galois_trans.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3010: Prop 7.8 realizes the lifted type itself; transitivity of tp(-/X) through hosts at level λ.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Types over X compose through a level-λ tuple",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "infra_79s_identify",
    "label": "7.9 (any scheme) identify A' ≃ X",
    "section": 7,
@@ -25954,6 +25977,34 @@
    }
   },
   {
+   "id": "infra_79s_restrict_type",
+   "label": "Same type over B restricts to same type over X",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_restrict_type.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Restriction along X → B of an identification over B (Theorem 6.6 arrows commute with the base inclusions).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Same type over B restricts to same type over X",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "infra_79s_retraction_pair",
    "label": "7.9 (any scheme) retraction pair",
    "section": 7,
@@ -26022,13 +26073,41 @@
    "column": 2
   },
   {
+   "id": "infra_79s_tied_type",
+   "label": "Tied freeness depends only on the type over B",
+   "section": 7,
+   "file": "AEC/Section7/infra_79s_tied_type.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3010: a realization of the same type over B is tied free over X.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Tied freeness depends only on the type over B",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "infra_79s_transport",
    "label": "Thm 7.9 (scheme) transport to 7.8's realization",
    "section": 7,
    "file": "AEC/Section7/infra_79s_transport.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A realization of the lifted type's Galois type over B restricts to p and is tied-free over X (Thm 6.6 diagrams).",
+   "detail": "TRANSITIVE-BLOCKED on infra_79s_galois_trans, infra_79s_restrict_type, infra_79s_tied_type. A realization of the lifted type's Galois type over B restricts to p and is tied-free over X (Thm 6.6 diagrams).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -26037,9 +26116,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_79s_galois_trans",
+    "infra_79s_restrict_type",
+    "infra_79s_tied_type"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_79s_galois_trans",
+    "infra_79s_restrict_type",
+    "infra_79s_tied_type"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -57855,6 +57942,21 @@
   {
    "from": "infra_10_7_st_copies_step",
    "to": "infra_10_7_st_copies",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_restrict_type",
+   "to": "infra_79s_transport",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "infra_79s_transport",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_type",
+   "to": "infra_79s_transport",
    "kind": "hard"
   },
   {
