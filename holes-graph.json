@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:30:30Z",
+ "updated": "2026-12-08T15:31:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1367,
+ "sorryCount": 62,
+ "doneCount": 1368,
  "counts": {
-  "open": 56,
+  "open": 55,
   "blocked": 34,
   "provisional": 126,
-  "done": 1367,
+  "done": 1368,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
+  "open": 55,
   "blocked": 28,
   "provisional": 93,
-  "done": 1210,
+  "done": 1211,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_split",
+   "id": "infra_11_10_strong_part",
    "from": "open",
    "to": "done"
   }
@@ -9893,7 +9893,6 @@
    "holes": [],
    "blockers": [
     "infra_11_10_separating",
-    "infra_11_10_strong_part",
     "infra_11_10_tree",
     "infra_11_10_zero"
    ],
@@ -10005,7 +10004,7 @@
    "label": "Claim 11.10: strong limits of an eligible subclass",
    "section": 11,
    "file": "AEC/Section11/infra_11_10_strong_part.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The strong-limit levels of an eligible subclass form an eligible subclass of it (aec.tex 4466 'sufficiently closed uniform levels', 4490 '2^ϵ ≤ 2^χ < µ', Convention 5.3).",
    "path": "main",
@@ -10022,7 +10021,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],

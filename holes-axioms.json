@@ -998,7 +998,6 @@
   ],
   "infra_11_10_strong_part": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
