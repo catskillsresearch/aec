@@ -4118,3 +4118,13 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   all that the copies clause needs).
 - `infra_78s_sb_regular` proved (Dec 8): aec.tex 2996 "Let c have length at most θ in U. Regularity of \(θ^{+}\) puts (b, c) inside some $ U_{α}.$" θ⁺ is regular (`Cardinal.isRegular_succ`), so the supremum plus one of at most θ stages below θ⁺ is a stage below θ⁺ (`Ordinal.iSup_add_one_lt_of_lt_cof`). Not a repair.
 - `infra_78s_sb_step` proved (Dec 8): aec.tex 2988-2990 "At successor stage α + 1, take a tuple enumerating U_α. By the second closure requirement it has λ approximation copies in R_i. Include every coordinate of these copies in A_{α+1}, and include A_α, U_α in the next pair, using the first closure requirement. The requests have cardinality λ." Closure requirement 2 on the enumeration of `B0 × Θ` (`Θ = μ.out`, so `|B0 × Θ| ≤ λ`), cut to λ copies; closure requirement 1 on `A0 ∪` (their coordinates, `≤ λ·λ = λ` of them) and `B0`. A bounded list `d` from `B0` is the reindexing along the injection `a ↦ (d a, g a)`; its copies are the restricted copies and every bad index for them is bad for the full list (`WorkingScheme.diagramEq_precomp`, as in `ApproximationSequence.subtuple_uniform`). Interpretation recorded at the stub; not a repair.
+- `infra_78s_en_build` pre-decomposed and assembled (Dec 8), sorry-free: `infra_78s_eb_matrix` (the ρ⁺
+  recursion, aec.tex 2948-2975) produces the matrix with the successor bookkeeping clauses `BkSucc1`
+  (2969 "Mixed Löwenheim--Skolem supplies the requested level-λ pairs") and `BkSucc2` (2969 "Lemma 6.9
+  supplies copies of each top list in the current base, at the test sizes below λ and with the displayed
+  exception estimate") and the successor dichotomy; `infra_78s_eb_req1` and `infra_78s_eb_req2` derive the
+  two closure requirements at stages of cofinality > λ (2969 "At a limit i of cofinality greater than λ,
+  every requested list was contained at an earlier stage. Local character ... This proves both requirements
+  at the indicated limits"). Interpretation (not a repair): "process all at-most-λ lists in the current
+  parameter sets" is recorded as the requests from R_i, S_i being served in R_{i+1}, S_{i+1}; the closure
+  "for λ^+ steps" inside a successor is not needed by the cofinality argument, so it is not demanded.
