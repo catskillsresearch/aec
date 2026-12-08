@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T14:34:46Z\
-**`sorry` tokens in `AEC/`:** 71 · 63 open · 37 blocked · 0 idk · 1331 done + 136 provisional · 1567 nodes.
+**Updated:** 2026-12-08T14:37:11Z\
+**`sorry` tokens in `AEC/`:** 70 · 62 open · 37 blocked · 0 idk · 1332 done + 136 provisional · 1567 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_rename_iso` | open | done |
+| `infra_11_13_dom_transport` | open | done |
 
 ## Open now
 
@@ -42,7 +42,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `AEC/Section11/infra_11_12_finite_hull.lean` |  |
 | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U | `AEC/Section11/infra_11_13_dom_hull_embed.lean` |  |
 | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U | `AEC/Section11/infra_11_13_dom_onto.lean` |  |
-| `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow | `AEC/Section11/infra_11_13_dom_transport.lean` |  |
 | `infra_11_6_pointed` | infra | 11.6 pointed uniform system | `AEC/Section11/infra_11_6_pointed.lean` |  |
 | `infra_11_9_amalgam` | infra | 11.9 amalgamate piece extensions | `AEC/Section11/infra_11_9_amalgam.lean` |  |
 | `infra_11_9_extend` | infra | 11.9 extend prescribed piece maps | `AEC/Section11/infra_11_9_extend.lean` |  |
@@ -525,19 +524,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -839,6 +825,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1796,8 +1795,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_13_coherence` | infra | claim_11_13: coherence / arrows / diagrams |  |
 | open | `infra_11_13_dom_hull_embed` | infra | Claim 11.13: all-dominated hull over X + b embeds into U |  |
 | open | `infra_11_13_dom_onto` | infra | Claim 11.13: the image of the hull is all of U |  |
-| open | `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow |  |
-| blocked | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `claim_11_11`, `infra_11_13_dom_hull_embed`, `infra_11_13_dom_onto`, `infra_11_13_dom_transport` |
+| done | `infra_11_13_dom_transport` | infra | Claim 11.13: all-domination carried along an onto arrow |  |
+| blocked | `infra_11_13_dominated` | infra | Claim 11.13 all-dominated | `claim_11_11`, `infra_11_13_dom_hull_embed`, `infra_11_13_dom_onto` |
 | blocked | `infra_11_13_embed` | infra | Claim 11.13 prime embedding | `claim_11_11`, `infra_11_13_dominated` |
 | done | `infra_11_13_enum_fresh` | infra | Claim 11.13: an enumeration of the complementary pieces is jointly fresh |  |
 | done | `infra_11_13_key_estimate` | infra | claim_11_13: key estimate / bound / isolation step |  |

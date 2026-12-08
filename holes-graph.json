@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T14:34:46Z",
+ "updated": "2026-12-08T14:37:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 71,
- "doneCount": 1331,
+ "sorryCount": 70,
+ "doneCount": 1332,
  "counts": {
-  "open": 63,
+  "open": 62,
   "blocked": 37,
   "provisional": 136,
-  "done": 1331,
+  "done": 1332,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 63,
+  "open": 62,
   "blocked": 31,
   "provisional": 100,
-  "done": 1178,
+  "done": 1179,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_rename_iso",
+   "id": "infra_11_13_dom_transport",
    "from": "open",
    "to": "done"
   }
@@ -11529,7 +11529,7 @@
    "label": "Claim 11.13: all-domination carried along an onto arrow",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_dom_transport.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4546 'Thus V = U, proving the domination assertion': Definition 7.4 conditions transfer along an arrow over X onto every vertex matching the tuples.",
    "path": "main",
@@ -11537,7 +11537,7 @@
    "paperGoal": false,
    "paper": "Claim 11.13: all-domination carried along an onto arrow",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -11546,7 +11546,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11571,8 +11570,7 @@
    "blockers": [
     "claim_11_11",
     "infra_11_13_dom_hull_embed",
-    "infra_11_13_dom_onto",
-    "infra_11_13_dom_transport"
+    "infra_11_13_dom_onto"
    ],
    "declKind": "theorem",
    "deps": [
