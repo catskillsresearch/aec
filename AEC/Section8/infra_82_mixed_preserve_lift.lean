@@ -24,14 +24,18 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): returns an eligible subclass `T` of `R`
+instead of a threshold, so that Lemma 7.2's closure refinement (mixed form, via
+`infra_82_mixed_preserve_lift_list`) can be absorbed; see HOLES-NOTES. -/
 theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
           (f₂ : MarkedArrow K S W P M₂ N₂),
-        M₁.μ ∈ R → θ ≤ M₁.μ → M₁.μ = M₂.μ → N₁.μ ∈ R → θ ≤ N₁.μ → N₁.μ = N₂.μ →
+        M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ →
         M₁.μ < N₁.μ →
         ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
           (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
@@ -47,10 +51,12 @@ theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
               (asTuple N₂.incl N₂.incl_arrow
                 (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
               (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) := by
-  obtain ⟨θ, hrest⟩ :=
+  obtain ⟨T, hE, hrest⟩ :=
     infra_82_mixed_preserve_lift_rest W P hpack harr hiso hTA R hR
-  refine ⟨θ, ?_⟩
-  intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt ι t₁ t₂ hι σ α hασ hαt
+  refine ⟨T, hE, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hMT hMeq hNT hNeq hlt ι t₁ t₂ hι σ α hασ hαt
+  have hMR : M₁.μ ∈ R := hE.1 hMT
+  have hNR : N₁.μ ∈ R := hE.1 hNT
   by_cases hιE : IsEmpty ι
   · by_cases hB : IsEmpty M₁.bIdx
     · have hle : M₁.μ ≤ N₁.μ := le_of_lt hlt
@@ -61,9 +67,9 @@ theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
           M₁ N₁ f₁ hMR hNR hle t₁ hB hιE,
         infra_82_mixed_preserve_lift_empty W P hpack harr hiso R hR
           M₂ N₂ f₂ (hMeq ▸ hMR) (hNeq ▸ hNR) hM2 t₂ hB2 (hιE)⟩
-    · exact hrest M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt t₁ t₂ hι
+    · exact hrest M₁ M₂ N₁ N₂ f₁ f₂ hMT hMeq hNT hNeq hlt t₁ t₂ hι
         (Or.inr (not_isEmpty_iff.mp hB)) σ α hασ hαt
-  · exact hrest M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt t₁ t₂ hι
+  · exact hrest M₁ M₂ N₁ N₂ f₁ f₂ hMT hMeq hNT hNeq hlt t₁ t₂ hι
       (Or.inl (not_isEmpty_iff.mp hιE)) σ α hασ hαt
 
 end

@@ -2747,6 +2747,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_72s_tied_of_isolated_mixed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_73_block_restriction": [
    "propext",
    "Classical.choice",
@@ -6533,7 +6539,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T17:46:49Z",
+ "generated": "2026-12-08T17:50:01Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7060,6 +7066,7 @@
   "infra_72_tied_of_isolated_mixed": "theorem",
   "infra_72_tied_of_isolated_scheme": "theorem",
   "infra_72_tied_of_isolated_scheme_pos": "theorem",
+  "infra_72s_tied_of_isolated_mixed": "theorem",
   "infra_73_block_restriction": "theorem",
   "infra_73_tied_of_isolated": "theorem",
   "infra_74_alldom_reindex": "theorem",

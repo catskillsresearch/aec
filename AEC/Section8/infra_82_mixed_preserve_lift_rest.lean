@@ -21,14 +21,18 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): returns an eligible subclass `T` of `R`
+instead of a threshold, so that Lemma 7.2's closure refinement (mixed form, via
+`infra_82_mixed_preserve_lift_list`) can be absorbed; see HOLES-NOTES. -/
 theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
           (f₂ : MarkedArrow K S W P M₂ N₂),
-        M₁.μ ∈ R → θ ≤ M₁.μ → M₁.μ = M₂.μ → N₁.μ ∈ R → θ ≤ N₁.μ → N₁.μ = N₂.μ →
+        M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ →
         M₁.μ < N₁.μ →
         ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
           (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
@@ -46,28 +50,30 @@ theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
                 (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
               (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) := by
   obtain ⟨θMark, hMark⟩ := infra_82_mixed_mark W P hpack harr hiso hTA R hR
-  obtain ⟨θList, hList⟩ :=
-    infra_82_mixed_preserve_lift_list W P hpack harr hiso R hR
-  refine ⟨max θMark θList, ?_⟩
-  intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt ι t₁ t₂ hι hpos σ α hασ hαt
+  obtain ⟨TL, hEL, hList⟩ :=
+    infra_82_mixed_preserve_lift_list W P hpack harr hiso hTA R hR
+  refine ⟨eligibleTail TL θMark, EligibleSubclass.tail hEL θMark, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hMT hMeq hNT hNeq hlt ι t₁ t₂ hι hpos σ α hασ hαt
+  have hMR : M₁.μ ∈ R := hEL.1 hMT.1
+  have hNR : N₁.μ ∈ R := hEL.1 hNT.1
+  have hθ : θMark ≤ M₁.μ := hMT.2
   by_cases hιE : IsEmpty ι
   · have hB : Nonempty M₁.bIdx := by
       cases hpos with
       | inl hιN => exact hιN.elim fun a => hιE.elim a
       | inr hB => exact hB
-    have hFree1 := hMark M₁ N₁ f₁ hMR (le_trans (le_max_left _ _) hθ) hNR hlt
+    have hFree1 := hMark M₁ N₁ f₁ hMR hθ hNR hlt
     have hM2 : M₂.μ ∈ R := hMeq ▸ hMR
     have hN2 : N₂.μ ∈ R := hNeq ▸ hNR
     have hlt2 : M₂.μ < N₂.μ := hMeq ▸ hNeq ▸ hlt
-    have hθ2 : θMark ≤ M₂.μ := hMeq ▸ le_trans (le_max_left _ _) hθ
+    have hθ2 : θMark ≤ M₂.μ := hMeq ▸ hθ
     have hFree2 := hMark M₂ N₂ f₂ hM2 hθ2 hN2 hlt2
     exact ⟨
       infra_82_mixed_preserve_lift_mark W P hpack harr hiso R hR M₁ N₁ f₁ hMR hFree1
         t₁ hι hιE,
       infra_82_mixed_preserve_lift_mark W P hpack harr hiso R hR M₂ N₂ f₂ hM2 hFree2
         t₂ (hMeq ▸ hι) ⟨fun a => hιE.elim a⟩⟩
-  · exact hList M₁ M₂ N₁ N₂ f₁ f₂ hMR (le_trans (le_max_right _ _) hθ) hMeq hNR
-      (le_trans (le_max_right _ _) hθN) hNeq hlt t₁ t₂ hι (not_isEmpty_iff.mp hιE)
+  · exact hList M₁ M₂ N₁ N₂ f₁ f₂ hMT.1 hMeq hNT.1 hNeq hlt t₁ t₂ hι (not_isEmpty_iff.mp hιE)
       σ α hασ hαt
 
 end

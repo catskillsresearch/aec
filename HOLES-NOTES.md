@@ -3454,3 +3454,24 @@ changes. Lemma 8.2 itself is unchanged.
   there, and let p = tp(b/X) be a finite-tuple type". Needed by Lemma 6.9 for any scheme
   (`infra_69s_exists_seq`, which takes `p.ν = ν`) for the anchors I_p. The only caller,
   `infra_79s_lift_isolate`, applies 7.8 to a same-level `asTuple` (`rfl`).
+
+### `infra_82_mixed_preserve_lift_list` assembled; Section 7 stub `infra_72s_tied_of_isolated_mixed` (Dec 8) — REPAIR OF STUB DECOMPOSITION, not of the English proof
+- Paper (aec.tex 3329): "Their joint types with the marks lift freely by the mixed-level form of
+  Lemma 7.2." Lemma 7.2 (2823-2830): "Suppose A ≤ B, q = tp(u, c/A) is isolated relative to u, and an
+  actual coupling over B satisfies tp(u/B) = tp(u/A)_{B^fr}. Then tp(u, c/B) = q_{B^fr}. ... The
+  second assertion also holds when A is at a smaller eligible level than B, provided (u, c) and the
+  required uniform bounds are below the level of A."
+- Any-scheme mixed Lemma 7.2 did not exist (only the same-level `infra_72_tied_of_isolated_scheme`
+  and the single-model `infra_72_tied_of_isolated_mixed`). New Section 7 stub
+  `infra_72s_tied_of_isolated_mixed`, same shape as the scheme version with `ν ≤ μ`, both levels in
+  the refinement, `#q.idx < ν`. **Waits on the Section 7 port.**
+- `lift_list` assembly: u = the mark `b`, c = `t`; isolation relative to `b` is `M.dominated`
+  (Definition 7.4, "all-domination quantifies over every tuple of length strictly below the level");
+  the extension clause is `infra_82_joint_ext`; the marginal is `infra_82_mark_tied_general`; the
+  result is reindexed from `N.b ∘ markMap` to `N.b` by `infra_79s_tiedFreeMixed_right_congr`.
+- Stub-shape repair: `infra_82_mixed_preserve_{lift_list,lift_rest,lift}` had the threshold shape
+  (`∃ θ`, levels in the given `R` above `θ`), which cannot absorb Lemma 7.2's closure refinement
+  (2816 "The following hold at sufficiently closed eligible levels"). They now return
+  `∃ T, EligibleSubclass R T` (as the same-level `infra_82_orbit_same_level_joint_pos`), and
+  `infra_82_mixed_preserve_above` refines `R` by `lift` before `match`, `compute` and `test`.
+  Lemma 8.2's statement is unchanged.

@@ -28,7 +28,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
@@ -43,28 +44,28 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
           (PairOrbitEq M₁ M₂ σ t₁ t₂ →
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i))) := by
-  obtain ⟨θL, hL⟩ := infra_82_mixed_preserve_lift W P hpack harr hiso hTA R hR
-  obtain ⟨θM, hM⟩ := infra_82_mixed_preserve_match W P hpack harr hiso R hR
-  obtain ⟨θC, hC⟩ := infra_82_mixed_preserve_compute W P hpack harr hiso R hR
+  obtain ⟨TL, hEL, hL⟩ := infra_82_mixed_preserve_lift W P hpack harr hiso hTA R hR
+  have hRL : EligibleSubclass W.eligible TL := EligibleSubclass.trans hEL hR
+  obtain ⟨θM, hM⟩ := infra_82_mixed_preserve_match W P hpack harr hiso TL hRL
+  obtain ⟨θC, hC⟩ := infra_82_mixed_preserve_compute W P hpack harr hiso TL hRL
   obtain ⟨T, hE, hTest⟩ :=
-    infra_82_mixed_preserve_test W P hpack harr hiso hord hElig R hR
-  let θ : Cardinal.{u} := max θL (max θM θC)
-  have hTail : EligibleSubclass R (eligibleTail T θ) := EligibleSubclass.tail hE θ
+    infra_82_mixed_preserve_test W P hpack harr hiso hord hElig TL hRL
+  let θ : Cardinal.{u} := max θM θC
+  have hTail : EligibleSubclass R (eligibleTail T θ) :=
+    EligibleSubclass.tail (EligibleSubclass.trans hE hEL) θ
   refine ⟨eligibleTail T θ, hTail, ?_⟩
   intro M₁ M₂ N₁ N₂ f₁ f₂ hMμ hMeq hNμ hNeq hlt ι t₁ t₂ hι σ horb
-  have hMR : M₁.μ ∈ R := hTail.1 hMμ
-  have hNR : N₁.μ ∈ R := hTail.1 hNμ
+  have hMR : M₁.μ ∈ TL := hE.1 hMμ.1
+  have hNR : N₁.μ ∈ TL := hE.1 hNμ.1
   have hθM : θ ≤ M₁.μ := hMμ.2
   have hθN : θ ≤ N₁.μ := hNμ.2
-  have hθL : θL ≤ M₁.μ := (le_max_left _ _).trans hθM
-  have hθMm : θM ≤ M₁.μ := (le_max_left _ _).trans ((le_max_right _ _).trans hθM)
-  have hθC : θC ≤ M₁.μ := (le_max_right _ _).trans ((le_max_right _ _).trans hθM)
-  have hθLN : θL ≤ N₁.μ := (le_max_left _ _).trans hθN
+  have hθMm : θM ≤ M₁.μ := (le_max_left _ _).trans hθM
+  have hθC : θC ≤ M₁.μ := (le_max_right _ _).trans hθM
   obtain ⟨α, hασ, -, -, hαt⟩ := horb
   obtain ⟨γ, Z, hZ⟩ :=
     IsIsolatingFragment.of_relativelyIsolated (M₁.dominated ι t₁ hι)
   obtain ⟨hFree1, hFree2⟩ :=
-    hL M₁ M₂ N₁ N₂ f₁ f₂ hMR hθL hMeq hNR hθLN hNeq hlt t₁ t₂ hι σ α hασ hαt
+    hL M₁ M₂ N₁ N₂ f₁ f₂ hMR hMeq hNR hNeq hlt t₁ t₂ hι σ α hασ hαt
   obtain ⟨e, he, hbij, hmatch⟩ :=
     hM M₁ M₂ N₁ N₂ f₁ f₂ hMR hθMm hMeq hNR (hθMm.trans (le_of_lt hlt)) hNeq hlt
       t₁ t₂ hι σ α hασ hαt Z hZ
