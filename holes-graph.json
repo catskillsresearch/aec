@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T14:00:06Z",
+ "updated": "2026-12-08T14:00:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 82,
  "doneCount": 1311,
  "counts": {
-  "open": 79,
-  "blocked": 26,
+  "open": 69,
+  "blocked": 36,
   "provisional": 136,
   "done": 1311,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 78,
-  "blocked": 21,
+  "open": 68,
+  "blocked": 31,
   "provisional": 100,
   "done": 1158,
   "idk": 0
@@ -42,20 +42,71 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_11_product_pos",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_13_dominated",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_13_embed",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_7_objects",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_14_3_step",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_14_5_point",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_galois_trans",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_79s_tied_type",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_9_2_above",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_9_3_succ",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 6,
-   "T4": 32,
+   "T3": 4,
+   "T4": 26,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
-   "T3": 2,
-   "T4": 10,
+   "T3": 4,
+   "T4": 16,
    "T5": 2
   },
   "idk": {
@@ -3811,7 +3862,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4141,7 +4192,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4232,7 +4283,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4283,7 +4334,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -4925,7 +4976,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -5428,7 +5479,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7282,7 +7333,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7611,7 +7662,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 8,
+   "column": 11,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8014,7 +8065,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 10,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8098,7 +8149,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 9,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8257,7 +8308,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 9,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -8795,7 +8846,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8966,7 +9017,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9478,7 +9529,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 13
   },
   {
    "id": "infra_11_10_orbit_equiv",
@@ -9608,7 +9659,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 13
   },
   {
    "id": "infra_11_10_setup",
@@ -9682,7 +9733,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 13
   },
   {
    "id": "infra_11_10_zero",
@@ -9731,7 +9782,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 13
   },
   {
    "id": "infra_11_10_zero_card",
@@ -9759,7 +9810,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 12
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -9778,20 +9829,24 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
+    "corollary_10_10",
     "infra_10_7_same_type",
     "infra_11_10_zk_fresh_indep",
     "infra_11_10_zk_glue",
     "infra_11_10_zk_root_card",
-    "infra_11_10_zk_transport"
+    "infra_11_10_zk_transport",
+    "proposition_10_7"
    ],
    "declKind": "theorem",
    "deps": [
+    "corollary_10_10",
     "infra_10_7_known_product",
     "infra_10_7_same_type",
     "infra_11_10_zk_fresh_indep",
     "infra_11_10_zk_glue",
     "infra_11_10_zk_root_card",
-    "infra_11_10_zk_transport"
+    "infra_11_10_zk_transport",
+    "proposition_10_7"
    ],
    "idk": false,
    "axioms": [
@@ -9800,7 +9855,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9879,7 +9934,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 12
   },
   {
    "id": "infra_11_10_zk_fresh_indep",
@@ -9907,7 +9962,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 11
   },
   {
    "id": "infra_11_10_zk_glue",
@@ -9935,7 +9990,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 11
   },
   {
    "id": "infra_11_10_zk_root_card",
@@ -9963,7 +10018,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 11
   },
   {
    "id": "infra_11_10_zk_transport",
@@ -9991,7 +10046,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 11
   },
   {
    "id": "infra_11_11_assemble",
@@ -10157,7 +10212,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 14
   },
   {
    "id": "infra_11_11_free_lift",
@@ -10197,7 +10252,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 14
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -10229,7 +10284,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 13
   },
   {
    "id": "infra_11_11_fresh_pi",
@@ -10376,16 +10431,16 @@
    "label": "11.11 a nonempty fresh tuple is a product",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_product_pos.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
+   "detail": "TRANSITIVE-BLOCKED on claim_11_10. A nonempty jointly fresh tuple is the product of its fresh singletons. Restated (Dec 8): conclusion is the tied product General.IsFiniteProductTied of the singleton types of freshList (aec.tex 4506).",
    "path": "main",
    "kind": "infra",
    "sorryCount": 1,
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 14,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -10396,8 +10451,12 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "claim_11_10"
+   ],
+   "blockers": [
+    "claim_11_10"
+   ],
    "difficulty": {
     "score": 58,
     "tier": "T3",
@@ -10546,7 +10605,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 12
   },
   {
    "id": "infra_11_12_assemble",
@@ -10637,7 +10696,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 15
   },
   {
    "id": "infra_11_12_chosen",
@@ -10677,7 +10736,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 15
   },
   {
    "id": "infra_11_12_closure",
@@ -10832,7 +10891,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 15
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -10911,7 +10970,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 15
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -11233,9 +11292,9 @@
    "label": "Claim 11.13 all-dominated",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_dominated.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Thus V = U, proving the domination assertion.",
+   "detail": "TRANSITIVE-BLOCKED on claim_11_11. Thus V = U, proving the domination assertion.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11244,9 +11303,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "claim_11_11"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "claim_11_11"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -11266,16 +11329,16 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 15
   },
   {
    "id": "infra_11_13_embed",
    "label": "Claim 11.13 prime embedding",
    "section": 11,
    "file": "AEC/Section11/infra_11_13_embed.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
+   "detail": "TRANSITIVE-BLOCKED on claim_11_11. Primeness of the all-dominated object therefore gives the desired arrow fixing X and realizing that matching.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -11284,9 +11347,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "claim_11_11"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "claim_11_11"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -11306,7 +11373,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 15
   },
   {
    "id": "infra_11_13_key_estimate",
@@ -11670,7 +11737,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11993,9 +12060,9 @@
    "label": "11.7 scheme objects",
    "section": 11,
    "file": "AEC/Section11/infra_11_7_objects.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Categorical geometric systems are the objects of the working scheme. Restated (Dec 8, interpretation): arrows are Definition 11.1's PointedSystemMap (4338 'a witnessing partition for X extends to a witnessing partition for Y'), every Def 11.1 arrow between objects is a scheme arrow, and every uniform pointed system is literally an object's face (4332 'The resulting scheme is denoted G_L').",
+   "detail": "TRANSITIVE-BLOCKED on proposition_11_6. Categorical geometric systems are the objects of the working scheme. Restated (Dec 8, interpretation): arrows are Definition 11.1's PointedSystemMap (4338 'a witnessing partition for X extends to a witnessing partition for Y'), every Def 11.1 arrow between objects is a scheme arrow, and every uniform pointed system is literally an object's face (4332 'The resulting scheme is denoted G_L').",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12004,9 +12071,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "proposition_11_6"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "proposition_11_6"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -12014,7 +12085,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12132,7 +12203,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 15,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12292,7 +12363,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 15,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12778,7 +12849,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 15
   },
   {
    "id": "infra_12_3_above",
@@ -14549,9 +14620,9 @@
    "label": "Thm 14.3 cardinal step",
    "section": 14,
    "file": "AEC/Section14/infra_14_3_step.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
+   "detail": "TRANSITIVE-BLOCKED on theorem_12_2. Above the uniform level, a chain of subcubes and one extra axis lift the boundary isomorphism at the next maximum.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -14560,9 +14631,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "theorem_12_2"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "theorem_12_2"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -14582,7 +14657,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 16
   },
   {
    "id": "infra_14_4_assemble",
@@ -14933,7 +15008,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 16
   },
   {
    "id": "infra_14_4_zero_system",
@@ -15165,9 +15240,9 @@
    "label": "Thm 14.5 point pattern",
    "section": 14,
    "file": "AEC/Section14/infra_14_5_point.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
+   "detail": "TRANSITIVE-BLOCKED on corollary_10_10, corollary_14_4, proposition_10_2, proposition_10_6. Above a threshold every model carries the fixed point pattern, transported from a strong submodel of one categorical size.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -15176,9 +15251,19 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "corollary_10_10",
+    "corollary_14_4",
+    "proposition_10_2",
+    "proposition_10_6"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "corollary_10_10",
+    "corollary_14_4",
+    "proposition_10_2",
+    "proposition_10_6"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -15198,7 +15283,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 17
   },
   {
    "id": "infra_14_5_remaining",
@@ -20705,7 +20790,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 11
   },
   {
    "id": "infra_713s_cont_whole",
@@ -20733,7 +20818,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 11
   },
   {
    "id": "infra_713s_continuity",
@@ -20767,7 +20852,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20813,7 +20898,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20853,7 +20938,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 11
   },
   {
    "id": "infra_713s_lift_proj",
@@ -20881,7 +20966,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 11
   },
   {
    "id": "infra_713s_unique",
@@ -20915,7 +21000,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -20955,7 +21040,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 11
   },
   {
    "id": "infra_713s_witness_unique",
@@ -20983,7 +21068,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 11
   },
   {
    "id": "infra_72_ext_align_mixed",
@@ -26168,7 +26253,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_anchor_iso",
@@ -26196,7 +26281,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_anchor_transport",
@@ -26230,7 +26315,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_descent",
@@ -26262,7 +26347,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26281,9 +26366,9 @@
    "label": "Types over X compose through a level-λ tuple",
    "section": 7,
    "file": "AEC/Section7/infra_79s_galois_trans.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3010: Prop 7.8 realizes the lifted type itself; transitivity of tp(-/X) through hosts at level λ.",
+   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_8_scheme. aec.tex 3010: Prop 7.8 realizes the lifted type itself; transitivity of tp(-/X) through hosts at level λ.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -26292,9 +26377,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_7_8_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_proposition_7_8_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -26302,7 +26391,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_id_section",
@@ -26330,7 +26419,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_id_seq",
@@ -26358,7 +26447,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_id_testing",
@@ -26386,7 +26475,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_identify",
@@ -26426,7 +26515,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26476,7 +26565,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_lift_base",
@@ -26504,7 +26593,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_lift_continuity",
@@ -26532,7 +26621,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_lift_free",
@@ -26596,7 +26685,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26904,7 +26993,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -26944,7 +27033,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_rp_family",
@@ -26972,7 +27061,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_79s_tied_congr",
@@ -27000,16 +27089,16 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_tied_type",
    "label": "Tied freeness depends only on the type over B",
    "section": 7,
    "file": "AEC/Section7/infra_79s_tied_type.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3010: a realization of the same type over B is tied free over X.",
+   "detail": "TRANSITIVE-BLOCKED on general_proposition_7_8_scheme. aec.tex 3010: a realization of the same type over B is tied free over X.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -27018,9 +27107,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "general_proposition_7_8_scheme"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_proposition_7_8_scheme"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -27028,7 +27121,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_79s_transport",
@@ -27063,7 +27156,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_7_10_list_chain",
@@ -27489,7 +27582,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -27701,7 +27794,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -27741,7 +27834,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 9
   },
   {
    "id": "infra_82_mark_reflect_single",
@@ -28018,7 +28111,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -28150,7 +28243,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -28319,7 +28412,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 62,
     "tier": "T4",
@@ -28751,7 +28844,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -29193,7 +29286,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 10,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -33192,7 +33285,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -40031,7 +40124,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_83_values_realize_down",
@@ -40540,7 +40633,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -42311,7 +42404,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -43165,7 +43258,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_9_1_above",
@@ -43205,7 +43298,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 10
   },
   {
    "id": "infra_9_1_assemble",
@@ -43478,9 +43571,9 @@
    "label": "Cor 9.2 above a threshold",
    "section": 9,
    "file": "AEC/Section9/infra_9_2_above.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "An arrow out of a projection lifts to an arrow of the original scheme.",
+   "detail": "TRANSITIVE-BLOCKED on proposition_9_1. An arrow out of a projection lifts to an arrow of the original scheme.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43489,9 +43582,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "proposition_9_1"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "proposition_9_1"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -43511,7 +43608,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 11
   },
   {
    "id": "infra_9_2_assemble",
@@ -44052,9 +44149,9 @@
    "label": "9.3 successor marked increment",
    "section": 9,
    "file": "AEC/Section9/infra_9_3_succ.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
+   "detail": "TRANSITIVE-BLOCKED on theorem_8_6. The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -44063,9 +44160,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "theorem_8_6"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "theorem_8_6"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -44073,7 +44174,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 8,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -44164,7 +44265,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 11
   },
   {
    "id": "infra_9_6_assemble",
@@ -44470,7 +44571,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 11
   },
   {
    "id": "infra_9_7_assemble",
@@ -44775,7 +44876,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 11
   },
   {
    "id": "infra_9_8_assemble",
@@ -59133,6 +59234,81 @@
    "kind": "hard"
   },
   {
+   "from": "proposition_11_6",
+   "to": "infra_11_7_objects",
+   "kind": "hard"
+  },
+  {
+   "from": "claim_11_10",
+   "to": "infra_11_11_product_pos",
+   "kind": "hard"
+  },
+  {
+   "from": "claim_11_11",
+   "to": "infra_11_13_dominated",
+   "kind": "hard"
+  },
+  {
+   "from": "claim_11_11",
+   "to": "infra_11_13_embed",
+   "kind": "hard"
+  },
+  {
+   "from": "proposition_10_7",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "corollary_10_10",
+   "to": "infra_11_10_zero_ktype",
+   "kind": "hard"
+  },
+  {
+   "from": "theorem_12_2",
+   "to": "infra_14_3_step",
+   "kind": "hard"
+  },
+  {
+   "from": "proposition_10_6",
+   "to": "infra_14_5_point",
+   "kind": "hard"
+  },
+  {
+   "from": "proposition_10_2",
+   "to": "infra_14_5_point",
+   "kind": "hard"
+  },
+  {
+   "from": "corollary_14_4",
+   "to": "infra_14_5_point",
+   "kind": "hard"
+  },
+  {
+   "from": "corollary_10_10",
+   "to": "infra_14_5_point",
+   "kind": "hard"
+  },
+  {
+   "from": "proposition_9_1",
+   "to": "infra_9_2_above",
+   "kind": "hard"
+  },
+  {
+   "from": "theorem_8_6",
+   "to": "infra_9_3_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_8_scheme",
+   "to": "infra_79s_galois_trans",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_8_scheme",
+   "to": "infra_79s_tied_type",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -59269,31 +59445,11 @@
   }
  ],
  "frontier": [
-  "infra_10_7_st_chain",
-  "infra_10_7_st_local",
-  "infra_11_10_orbit_bound",
-  "infra_11_10_separating",
-  "infra_11_10_tree",
-  "infra_11_11_free_lift",
-  "infra_11_11_product_pos",
-  "infra_11_12_bounded",
-  "infra_11_12_chosen",
-  "infra_11_12_finite_bound",
-  "infra_11_12_finite_hull",
-  "infra_11_13_dominated",
-  "infra_11_13_embed",
-  "infra_11_6_pointed",
-  "infra_11_7_objects",
-  "infra_11_9_amalgam",
-  "infra_11_9_extend",
-  "infra_12_2_step",
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_14_3_step",
-  "infra_14_5_point",
   "infra_713_prime_hull",
   "infra_79s_lift_free"
  ],
- "columnCount": 9
+ "columnCount": 17
 }
