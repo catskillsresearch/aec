@@ -54,7 +54,11 @@ theorem infra_713s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
               SameGaloisType (q.reindex ix) (q'.reindex (fun s => eq' (ix s)))
                 (Equiv.refl _) (Equiv.refl _)) →
             SameGaloisType q q' eq' (Equiv.refl _) := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_713s_lift_proj W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_713s_lift_det W hW T5 hT5
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  rintro μ ⟨m1, m2⟩ hμ X L _ _ _ hPI hsz B f hf q eq htied hq
+  exact ⟨H1 μ m1 hμ X L hPI hsz B f hf q eq htied hq, H2 μ m2 hμ X L hPI hsz B f hf q eq htied hq⟩
 
 end
 end AEC
