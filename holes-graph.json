@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T22:04:36Z",
+ "updated": "2026-12-08T22:07:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
+ "sorryCount": 49,
  "doneCount": 1517,
  "counts": {
-  "open": 37,
+  "open": 39,
   "blocked": 42,
-  "provisional": 122,
+  "provisional": 123,
   "done": 1517,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 39,
   "blocked": 37,
-  "provisional": 89,
+  "provisional": 90,
   "done": 1356,
   "idk": 0
  },
@@ -44,104 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "fid_67_general_package",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_75_embed",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "general_75_iso",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "general_75_place",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "general_lemma_7_11",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_lemma_7_12",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_lemma_7_6",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_proposition_7_3",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_proposition_7_5",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_proposition_7_8",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_theorem_7_13",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "general_theorem_7_9",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_73s_alt2_exists",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_73s_block_restrict",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_73s_br_core",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_73s_br_moved",
+   "id": "infra_78s_sh_build",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_73s_uniform_fragment",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_79s_descent",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_79s_m76_fragment",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_79s_mixed_76",
-   "from": "blocked",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -30034,17 +29939,17 @@
    "column": 4
   },
   {
-   "id": "infra_78s_sh_build",
-   "label": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A",
+   "id": "infra_78s_sb_chain",
+   "label": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain",
    "section": 7,
-   "file": "AEC/Section7/infra_78s_sh_build.lean",
+   "file": "AEC/Section7/infra_78s_sb_chain.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 2987-2995 'Build a θ^+-chain of level-λ pairs A_α ≤ U_α inside X_i ≤ Y_i ... Requirement 2 puts each requested list in a later U_α. Requirement 1 supplies μ copies of every small subtuple in a later A_α, with bounded exceptions. Their union A ≤ U is still level λ, because θ^+ < λ.'",
+   "detail": "aec.tex 2987-2995 'Construct increasing pairs A_α ≤ U_α (α < θ^+) of level-λ subobjects inside R_i, S_i. ... At successor stage α + 1, take a tuple enumerating U_α. By the second closure requirement it has λ approximation copies in R_i. Include every coordinate of these copies in A_{α+1}, and include A_α, U_α in the next pair, using the first closure requirement. ... Regularity of θ^+ puts (b, c) inside some U_α.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A",
+   "paper": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs A_α ≤ U_α inside R_i, S_i, with λ copies in the chain of every bounded list from the chain",
    "sectionTitle": "Section 7",
    "verified": false,
    "sorryCount": 1,
@@ -30052,6 +29957,98 @@
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_78s_sb_select",
+   "label": "Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_sb_select.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2995 'For any fixed sufficient testing arity below λ, select a bounded subsequence longer than that arity''s exception bound.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_78s_sb_union",
+   "label": "Prop 7.8 (scheme): the union pair A ≤ U of an increasing chain of level-λ pairs inside X_i ≤ Y_i",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_sb_union.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2991-2993 'At proper limits take unions; the upper bound clause into X_i, Y_i keeps them strong there. ... Both unions are level-λ objects, and the common upper bound clause gives A ≤ U.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): the union pair A ≤ U of an increasing chain of level-λ pairs inside X_i ≤ Y_i",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_78s_sh_build",
+   "label": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_sh_build.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2987-2995 'Build a θ^+-chain of level-λ pairs A_α ≤ U_α inside X_i ≤ Y_i ... Requirement 2 puts each requested list in a later U_α. Requirement 1 supplies μ copies of every small subtuple in a later A_α, with bounded exceptions. Their union A ≤ U is still level λ, because θ^+ < λ.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_78s_sb_chain",
+    "infra_78s_sb_select",
+    "infra_78s_sb_union"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_78s_sb_chain",
+    "infra_78s_sb_select",
+    "infra_78s_sb_union"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -65902,6 +65899,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_78s_sb_chain",
+   "to": "infra_78s_sh_build",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_sb_union",
+   "to": "infra_78s_sh_build",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_sb_select",
+   "to": "infra_78s_sh_build",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66043,7 +66055,9 @@
   "infra_12_6_above",
   "infra_713_prime_hull",
   "infra_78s_en_build",
-  "infra_78s_sh_build",
+  "infra_78s_sb_chain",
+  "infra_78s_sb_select",
+  "infra_78s_sb_union",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

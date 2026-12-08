@@ -4062,3 +4062,19 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   meets block b) and among itself (`mv` strictly monotone), so `natDiag_pattern` gives equal diagrams in
   F(J'), and the placement transfers both answers to q. aec.tex 2872 "the move preserves the natural
   diagram with either candidate". Not a repair.
+
+### Proposition 7.8 for every working scheme: `infra_78s_sh_build` pre-decomposed and assembled (Dec 8)
+
+- `infra_78s_sh_build` (aec.tex 2987-2995) is now assembled, sorry-free, from three stubs:
+  `infra_78s_sb_chain` (2987-2991 "Construct increasing pairs A_α ≤ U_α (α < θ^+) of level-λ subobjects inside
+  R_i, S_i ... take a tuple enumerating U_α. By the second closure requirement it has λ approximation copies in
+  R_i ... using the first closure requirement", together with 2994 "Regularity of θ^+ puts (b, c) inside some
+  U_α. The next base contains λ copies of its type over X_i, with the exception estimates above"),
+  `infra_78s_sb_union` (2991-2993 "At proper limits take unions; the upper bound clause into X_i, Y_i keeps
+  them strong there ... the common upper bound clause gives A ≤ U"; Definition 5.2(1)) and `infra_78s_sb_select`
+  (2995 "select a bounded subsequence longer than that arity's exception bound").
+- Interpretation (not a repair): the levels λ of `sh_build` are taken in `T5 ∩ Lim T5` (Convention 5.3,
+  `EligibleSubclass.lim`: λ = sup(T ∩ λ)), so λ is a limit cardinal and a subsequence of size (τ + θ + ℵ₀)⁺
+  has fewer than λ coordinates. Statement unchanged (the output class is still an eligible subclass of T5).
+- Interpretation (not a repair) in the `sb_chain` stub: a list with repeated entries is an injective sub-list
+  of the enumeration of U_α × Θ (|Θ| = λ), as with the single-model repetition lists (`infra_78_bkRep`).
