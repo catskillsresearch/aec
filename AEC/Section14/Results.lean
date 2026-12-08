@@ -33,6 +33,11 @@ theorem infra_14_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
     (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
+      ∀ Q : Set M.M.carrier,
+        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+        #Q = Model.card M.M)
     (hχ : γ ≤ χ) (hχκ : χ < κ)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
@@ -96,7 +101,7 @@ theorem infra_14_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_14_2_key_estimate
   have := infra_14_2_coherence
   have := infra_14_2_closure
-  exact infra_14_2_remaining K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
+  exact infra_14_2_remaining K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγbasis hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
 /-- **Lemma 14.2** (Choosing subcubes with prescribed supports). Suppose two systems `X⁻` and
 `X⁺` have the same cardinal assignment, and prescribed isomorphisms `hₜ` on their proper
 faces. Suppose their top is active and put `κ = max κₛ` and `Q = {s ∈ L : κₛ = κ}`. One can
@@ -117,7 +122,11 @@ could be re-pieced copies of `X`, `Y` (a degenerate route via `GeometricSystem.r
 from Theorem 13.5 ... In particular γ > λ₀"), as in `theorem_14_3`. `hγ0 : λ₀ < γ` is the
 same standing choice ("In particular γ > λ₀"); the subcube construction needs it: "Their sizes
 are at most χ: the LS bound, point, retained smaller vertices, and requested data all fit within
-that cardinal" (the point `M₀` has size `λ₀`). -/
+that cardinal" (the point `M₀` has size `λ₀`). `hγbasis` (interpretation, not a repair) is the
+same standing choice of `γ` (aec.tex 5266: "Choose it strictly above the no-growth threshold λ of
+Corollary 10.10 ... In every pointed model of cardinality at least γ, model cardinality equals the
+cardinality of a basis of its point geometry"), in the form of Corollary 10.10's rank clause; the
+subcube construction uses it through (16) to bound the retained smaller vertices by `χ`. -/
 theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
@@ -127,6 +136,11 @@ theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
     (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
+      ∀ Q : Set M.M.carrier,
+        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+        #Q = Model.card M.M)
     (hχ : γ ≤ χ) (hχκ : χ < κ)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
@@ -185,7 +199,7 @@ theorem lemma_14_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
                 (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
                 (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) :=
-  infra_14_2_assemble K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
+  infra_14_2_assemble K D hD γ χ κ A X Y PX PY h hpt hassign htop hγ hls0 hγ0 hγbasis hχ hχκ hmax hreach hsmall reqX reqY hreqX hreqY
 theorem infra_14_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) :
     ∃ γ : Cardinal.{u}, aleph0 ≤ γ ∧

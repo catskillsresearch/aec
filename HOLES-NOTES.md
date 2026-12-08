@@ -2565,3 +2565,38 @@ Quote: "To make the successor choice, include in the bounded match the entire en
 - `infra_79s_transport` (aec.tex 3010) pre-decomposed: `infra_79s_restrict_type` (restriction of a
   type identification over B), `infra_79s_galois_trans` (transitivity over X through level-λ
   hosts), `infra_79s_tied_type` (tied freeness over X is a property of the type over B).
+
+### `infra_14_2_subcubes` pre-decomposed; `hγbasis` threaded (Dec 8) — interpretation, NOT a repair
+
+- Assembled (aec.tex 5302–5326, "We construct the desired subsystems by a countable closure
+  process, on both sides and at all the finitely many vertices") from four new stubs:
+  - `infra_14_2_su_union` (5312 "Take the unions of the chosen models through the countable
+    process ... the AEC chain axioms give strong limit models U_{t,-} ≤_K X_{t,-}"): an increasing
+    ω-sequence of strong submodels of one model has a strong union whose image is the union.
+  - `infra_14_2_su_ls_closure` (5304–5310 "At each finite stage choose, by the Löwenheim–Skolem
+    axiom, strong submodels of the ambient vertices containing all requests so far ... These
+    operations make at most χ requests at each stage"): finitely many ambient models, a seed of
+    ≤ χ requests and a rule `R` making finitely many requests per element give strong submodels of
+    size ≤ χ containing the seed and closed under `R`.
+  - `infra_14_2_su_small` (5306 "the LS bound, point, retained smaller vertices, and requested
+    data all fit within that cardinal"; (16) at 5274 "Corollary 10.10 shows that the same formula
+    gives ‖X_t‖"): a vertex of size < κ has size ≤ χ.
+  - `infra_14_2_su_system` (5314–5326 "Put I_{s,-} = H_{s,-} ∩ P(U_{s,-}) ... Therefore P(U_{t,-}) =
+    cl(⋃ I_{s,-}) ... Being subsets of the same global basis proves the relative independence
+    requirement"): closed submodels on one side form a pointed subsystem with pieces `H_s ∩ U_s`,
+    an arrow into `X.repiece HX`, and every old subsystem inside them factors through it.
+- The request rule: the inclusions `s ⊆ t`, `h_t` and `h_t⁻¹` on proper faces, and for each point
+  a finite support from the basis pieces below its vertex (each coordinate requested at its own
+  label). The seed: the requests, the copies of `M₀`, every vertex of size < κ in full, every
+  nongrowing piece in full ("Nongrowing pieces and vertices were retained in full"), and at each
+  `s ∈ Q` χ fresh coordinates of `H_s±` chosen outside all requests. Since old subsystems lie inside
+  the requests, these are fresh for every old subsystem ("There are enough coordinates since
+  |H_s±| = κ and the old piece has size at most χ < κ"). Both sides choose their fresh coordinates
+  separately; the h-closure keeps the faces matched.
+- Interpretation (not a repair): `hγbasis` added to `infra_14_2_subcubes`, `infra_14_2_remaining`,
+  `infra_14_2_assemble` and `lemma_14_2`. It is Section 14's standing choice of γ (aec.tex 5266:
+  "Choose it strictly above the no-growth threshold λ of Corollary 10.10 ... In every pointed model
+  of cardinality at least γ, model cardinality equals the cardinality of a basis of its point
+  geometry"), in the form of Corollary 10.10's rank clause. `theorem_14_3` discharges it by
+  choosing γ above Cor 10.10's λ. The retained-vertex bound (16) needs it: a vertex of size < κ is
+  retained in full, and its size must be ≤ χ.

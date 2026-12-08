@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T13:20:19Z\
-**`sorry` tokens in `AEC/`:** 67 · 66 open · 18 blocked · 0 idk · 1297 done + 139 provisional · 1520 nodes.
+**Updated:** 2026-12-08T13:22:18Z\
+**`sorry` tokens in `AEC/`:** 70 · 68 open · 20 blocked · 0 idk · 1297 done + 139 provisional · 1524 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_14_2_subcubes` | open | blocked |
+| `infra_14_2_su_ls_closure` | open | blocked |
 
 ## Open now
 
@@ -53,7 +56,9 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_14_2_subcubes` | infra | Lem 14.2 subcubes | `AEC/Section14/infra_14_2_subcubes.lean` |  |
+| `infra_14_2_su_small` | infra | Lem 14.2 subcubes: retained vertices fit in χ | `AEC/Section14/infra_14_2_su_small.lean` |  |
+| `infra_14_2_su_system` | infra | Lem 14.2 subcubes: closed submodels form a subsystem | `AEC/Section14/infra_14_2_su_system.lean` |  |
+| `infra_14_2_su_union` | infra | Lem 14.2 subcubes: strong ω-union | `AEC/Section14/infra_14_2_su_union.lean` |  |
 | `infra_14_3_step` | infra | Thm 14.3 cardinal step | `AEC/Section14/infra_14_3_step.lean` |  |
 | `infra_14_5_point` | infra | Thm 14.5 point pattern | `AEC/Section14/infra_14_5_point.lean` |  |
 | `infra_713s_continuity` | infra | Theorem 7.13 (2), arbitrary scheme | `AEC/Section7/infra_713s_continuity.lean` |  |
@@ -1861,7 +1866,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_14_2_plus` | infra | Lem 14.2 assemble the plus side |  |
 | provisional | `infra_14_2_remaining` | infra | infra_14_2_remaining: remaining hole upstream of infra_14_2_assemble | `infra_14_2_subcubes` |
 | done | `infra_14_2_setup` | infra | lemma_14_2: setup / hypotheses / standing conventions |  |
-| open | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes |  |
+| blocked | `infra_14_2_su_ls_closure` | infra | Lem 14.2 subcubes: countable LS closure | `infra_14_2_su_union` |
+| open | `infra_14_2_su_small` | infra | Lem 14.2 subcubes: retained vertices fit in χ |  |
+| open | `infra_14_2_su_system` | infra | Lem 14.2 subcubes: closed submodels form a subsystem |  |
+| open | `infra_14_2_su_union` | infra | Lem 14.2 subcubes: strong ω-union |  |
+| blocked | `infra_14_2_subcubes` | infra | Lem 14.2 subcubes | `infra_14_2_su_ls_closure`, `infra_14_2_su_small`, `infra_14_2_su_system` |
 | provisional | `infra_14_3_assemble` | infra | theorem_14_3 assemble | `infra_14_3_remaining`, `lemma_14_2` |
 | provisional | `infra_14_3_base` | infra | Thm 14.3 uniform base |  |
 | done | `infra_14_3_closure` | infra | theorem_14_3: closure / packaging into the stated conclusion |  |

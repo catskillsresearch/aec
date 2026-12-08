@@ -555,7 +555,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_4_pair_product": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_4_remaining": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_4_section": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -668,6 +678,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_10_6_pB_seed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_6_pB_seed_lift": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_10_6_pB_testing": [
    "propext",
    "Classical.choice",
@@ -769,6 +789,11 @@
    "Quot.sound"
   ],
   "infra_10_7_st_copies": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_10_7_st_copies_step": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -965,6 +990,12 @@
    "Quot.sound"
   ],
   "infra_11_11_remaining": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_11_11_type_bridge": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -1211,6 +1242,30 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_14_2_su_ls_closure": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_su_small": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_su_system": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_2_su_union": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_2_subcubes": [
    "propext",
    "sorryAx",
@@ -1247,6 +1302,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_14_4_basis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_14_4_remaining": [
    "propext",
    "sorryAx",
@@ -1256,6 +1316,11 @@
   "infra_14_4_zero": [
    "propext",
    "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_14_4_zero_system": [
+   "propext",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2870,6 +2935,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_79s_galois_trans": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_79s_identify": [
    "propext",
    "sorryAx",
@@ -2882,7 +2953,55 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_79s_lift_base": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_lift_continuity": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_lift_free": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_79s_lift_isolate": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_m76_approx": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_m76_fragment": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_m76_free_lift": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_m76_marginal": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_m76_restrict": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -2899,7 +3018,24 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_79s_restrict_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_79s_retraction_pair": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_tied_congr": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_79s_tied_type": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -5776,55 +5912,9 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
-  ],
-  "infra_10_4_section": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_10_4_pair_product": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_10_6_pB_seed": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_10_6_pB_seed_lift": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_14_4_basis": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_14_4_zero_system": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_79s_m76_free_lift": [
-   "propext",
-   "sorryAx",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_10_7_st_copies_step": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "infra_79s_restrict_type": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
   ]
  },
- "generated": "2026-12-08T12:47:21Z",
+ "generated": "2026-12-08T13:22:18Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -5933,7 +6023,9 @@
   "infra_10_4_assemble": "theorem",
   "infra_10_4_indep_to_omit": "theorem",
   "infra_10_4_omit_to_indep": "theorem",
+  "infra_10_4_pair_product": "theorem",
   "infra_10_4_remaining": "theorem",
+  "infra_10_4_section": "theorem",
   "infra_10_5_assemble": "theorem",
   "infra_10_5_card": "theorem",
   "infra_10_5_exch_finite": "theorem",
@@ -5955,6 +6047,8 @@
   "infra_10_6_pB_exist": "theorem",
   "infra_10_6_pB_lift": "theorem",
   "infra_10_6_pB_restrict": "theorem",
+  "infra_10_6_pB_seed": "theorem",
+  "infra_10_6_pB_seed_lift": "theorem",
   "infra_10_6_pB_testing": "theorem",
   "infra_10_6_remaining": "theorem",
   "infra_10_6_scheme": "theorem",
@@ -5974,6 +6068,7 @@
   "infra_10_7_same_type": "theorem",
   "infra_10_7_st_chain": "theorem",
   "infra_10_7_st_copies": "theorem",
+  "infra_10_7_st_copies_step": "theorem",
   "infra_10_7_st_known": "theorem",
   "infra_10_7_st_local": "theorem",
   "infra_10_7_st_tail": "theorem",
@@ -6009,6 +6104,7 @@
   "infra_11_11_product_pos": "theorem",
   "infra_11_11_product_zero": "theorem",
   "infra_11_11_remaining": "theorem",
+  "infra_11_11_type_bridge": "theorem",
   "infra_11_12_assemble": "theorem",
   "infra_11_12_bounded": "theorem",
   "infra_11_12_chosen": "theorem",
@@ -6050,14 +6146,20 @@
   "infra_14_2_partitions": "theorem",
   "infra_14_2_plus": "theorem",
   "infra_14_2_remaining": "theorem",
+  "infra_14_2_su_ls_closure": "theorem",
+  "infra_14_2_su_small": "theorem",
+  "infra_14_2_su_system": "theorem",
+  "infra_14_2_su_union": "theorem",
   "infra_14_2_subcubes": "theorem",
   "infra_14_3_assemble": "theorem",
   "infra_14_3_base": "theorem",
   "infra_14_3_remaining": "theorem",
   "infra_14_3_step": "theorem",
   "infra_14_4_assemble": "theorem",
+  "infra_14_4_basis": "theorem",
   "infra_14_4_remaining": "theorem",
   "infra_14_4_zero": "theorem",
+  "infra_14_4_zero_system": "theorem",
   "infra_14_5_assemble": "theorem",
   "infra_14_5_point": "theorem",
   "infra_14_5_remaining": "theorem",
@@ -6379,12 +6481,24 @@
   "infra_79_tail": "theorem",
   "infra_79_tiedFreeMixed_right_congr": "theorem",
   "infra_79s_descent": "theorem",
+  "infra_79s_galois_trans": "theorem",
   "infra_79s_identify": "theorem",
   "infra_79s_lift": "theorem",
+  "infra_79s_lift_base": "theorem",
+  "infra_79s_lift_continuity": "theorem",
+  "infra_79s_lift_free": "theorem",
   "infra_79s_lift_isolate": "theorem",
+  "infra_79s_m76_approx": "theorem",
+  "infra_79s_m76_fragment": "theorem",
+  "infra_79s_m76_free_lift": "theorem",
+  "infra_79s_m76_marginal": "theorem",
+  "infra_79s_m76_restrict": "theorem",
   "infra_79s_mixed_76": "theorem",
   "infra_79s_rename": "theorem",
+  "infra_79s_restrict_type": "theorem",
   "infra_79s_retraction_pair": "theorem",
+  "infra_79s_tied_congr": "theorem",
+  "infra_79s_tied_type": "theorem",
   "infra_79s_transport": "theorem",
   "infra_82_amalgam_eligible": "theorem",
   "infra_82_assemble": "theorem",

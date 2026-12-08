@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-08T13:20:19Z",
+ "updated": "2026-12-08T13:22:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 67,
+ "sorryCount": 70,
  "doneCount": 1297,
  "counts": {
-  "open": 66,
-  "blocked": 18,
+  "open": 68,
+  "blocked": 20,
   "provisional": 139,
   "done": 1297,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 64,
-  "blocked": 15,
+  "open": 66,
+  "blocked": 17,
   "provisional": 102,
   "done": 1145,
   "idk": 0
@@ -42,20 +42,31 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_14_2_subcubes",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_14_2_su_ls_closure",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 6,
-   "T4": 41,
+   "T4": 40,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 5,
    "T3": 2,
-   "T4": 5,
+   "T4": 6,
    "T5": 2
   },
   "idk": {
@@ -5684,7 +5695,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
@@ -5765,7 +5776,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
@@ -7006,7 +7017,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [
     "infra_10_6_pB_seed_lift"
    ],
@@ -7047,7 +7058,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
@@ -8051,7 +8062,7 @@
    "kind": "infra",
    "sorryCount": 1,
    "holes": [],
-   "declKind": null,
+   "declKind": "theorem",
    "idk": false,
    "column": 4,
    "paperGoal": false,
@@ -13779,13 +13790,131 @@
    "column": 66
   },
   {
+   "id": "infra_14_2_su_ls_closure",
+   "label": "Lem 14.2 subcubes: countable LS closure",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_su_ls_closure.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_14_2_su_union. At each finite stage choose, by the Löwenheim–Skolem axiom, strong submodels of the ambient vertices containing all requests so far ... These operations make at most χ requests at each stage (aec.tex 5304–5310). Finitely many ambient models, a seed of ≤ χ requests and a finitary request rule.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 subcubes: countable LS closure",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_14_2_su_union"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_14_2_su_union"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_14_2_su_small",
+   "label": "Lem 14.2 subcubes: retained vertices fit in χ",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_su_small.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Their sizes are at most χ: the LS bound, point, retained smaller vertices, and requested data all fit within that cardinal (aec.tex 5306), by (16): Corollary 10.10 shows that the same formula gives ‖X_t‖ (5274). Uses hγbasis, Section 14's choice of γ above Cor 10.10's threshold (5266).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 subcubes: retained vertices fit in χ",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_14_2_su_system",
+   "label": "Lem 14.2 subcubes: closed submodels form a subsystem",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_su_system.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Put I_s = H_s ∩ P(U_s) ... Therefore P(U_t) = cl(⋃ I_s) ... The selected pieces are subsets of the single global independent basis and hence are independent together ... Being subsets of the same global basis proves the relative independence requirement for their inclusions (aec.tex 5314–5326).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 subcubes: closed submodels form a subsystem",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_pm_indep_map"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_14_2_su_union",
+   "label": "Lem 14.2 subcubes: strong ω-union",
+   "section": 14,
+   "file": "AEC/Section14/infra_14_2_su_union.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Take the unions of the chosen models through the countable process. Coherence makes all successive and vertex inclusions strong, and the AEC chain axioms give strong limit models U ≤_K X (aec.tex 5312).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 14.2 subcubes: strong ω-union",
+   "sectionTitle": "Section 14",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_14_2_subcubes",
    "label": "Lem 14.2 subcubes",
    "section": 14,
    "file": "AEC/Section14/infra_14_2_subcubes.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions. Takes the witnessing basis partitions (IsBasisPartition, aec.tex 5278 'Fix such partitions'; proof: 'subsets of the single global independent basis and hence are independent together') and LS(K) ≤ λ₀ < γ ≤ χ ('the LS bound, point, ... all fit within that cardinal'; 'In particular γ > λ₀'). Arrows now land in X.repiece HX / Y.repiece HY (Def 14.1 'The bases are not named'; 'Their witnessing pieces are subsets I_s± ⊆ H_s±'); the old target X forced HX ⊆ X.piece.",
+   "detail": "TRANSITIVE-BLOCKED on infra_14_2_su_ls_closure, infra_14_2_su_small, infra_14_2_su_system. A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions. Takes the witnessing basis partitions (IsBasisPartition, aec.tex 5278 'Fix such partitions'; proof: 'subsets of the single global independent basis and hence are independent together') and LS(K) ≤ λ₀ < γ ≤ χ ('the LS bound, point, ... all fit within that cardinal'; 'In particular γ > λ₀'). Arrows now land in X.repiece HX / Y.repiece HY (Def 14.1 'The bases are not named'; 'Their witnessing pieces are subsets I_s± ⊆ H_s±'); the old target X forced HX ⊆ X.piece. Pre-decomposed (Dec 8): assembled from infra_14_2_su_small, infra_14_2_su_ls_closure (with infra_14_2_su_union) and infra_14_2_su_system. hγbasis added (aec.tex 5266 'In every pointed model of cardinality at least γ, model cardinality equals the cardinality of a basis of its point geometry'; interpretation, not a repair).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13794,9 +13923,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_14_2_su_ls_closure",
+    "infra_14_2_su_small",
+    "infra_14_2_su_system"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_14_2_su_ls_closure",
+    "infra_14_2_su_small",
+    "infra_14_2_su_system"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -13816,7 +13953,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_14_3_assemble",
@@ -14232,7 +14369,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [],
    "idk": false,
    "axioms": [
@@ -14533,7 +14670,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [],
    "idk": false,
    "axioms": [
@@ -25810,7 +25947,7 @@
    "blockers": [
     "infra_79s_lift_free"
    ],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [
     "infra_79s_lift_free"
    ],
@@ -25987,7 +26124,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
-   "declKind": null,
+   "declKind": "theorem",
    "deps": [],
    "idk": false,
    "axioms": [
@@ -57952,6 +58089,31 @@
    "kind": "hard"
   },
   {
+   "from": "infra_14_2_su_union",
+   "to": "infra_14_2_su_ls_closure",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_2_su_ls_closure",
+   "to": "infra_14_2_subcubes",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_2_su_small",
+   "to": "infra_14_2_subcubes",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_14_2_su_system",
+   "to": "infra_14_2_subcubes",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_pm_indep_map",
+   "to": "infra_14_2_su_system",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -58108,7 +58270,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_14_2_subcubes",
+  "infra_14_2_su_union",
   "infra_14_3_step",
   "infra_14_5_point",
   "infra_79s_lift_free"
