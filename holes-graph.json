@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T16:25:53Z",
+ "updated": "2026-12-08T16:26:46Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 76,
- "doneCount": 1376,
+ "sorryCount": 75,
+ "doneCount": 1377,
  "counts": {
-  "open": 55,
+  "open": 54,
   "blocked": 58,
   "provisional": 126,
-  "done": 1376,
+  "done": 1377,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 55,
+  "open": 54,
   "blocked": 50,
   "provisional": 92,
-  "done": 1220,
+  "done": 1221,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_6_strips",
+   "id": "infra_11_4_extend_relbasis",
    "from": "open",
    "to": "done"
   }
@@ -12485,7 +12485,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_4_extend_relbasis",
     "infra_11_4_piece_relbasis"
    ],
    "declKind": "theorem",
@@ -12508,7 +12507,7 @@
    "label": "Lemma 11.4: extend a relatively independent set to a relative basis",
    "section": 11,
    "file": "AEC/Section11/infra_11_4_extend_relbasis.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4364 'Extend it to a relative basis B_s ∪ C_s of P(Y_s) over D_s(Y).'",
    "path": "main",
@@ -12525,7 +12524,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
