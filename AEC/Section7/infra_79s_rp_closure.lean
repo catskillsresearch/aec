@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.GeneralRetractionPair
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
@@ -46,7 +47,32 @@ theorem infra_79s_rp_closure {K : AbstractElementaryClass.{u}} {S : SystemShape.
         (∀ v x, ∃ y, toA.onVertex v y = ι.onVertex v x) ∧
         (∀ v i (x : ((W.asSystem hν U').obj v).carrier),
           ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x)) := by
-  sorry
+  classical
+  refine ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, ?_⟩
+  intro ν l _ _ hν hl hνl X B U ι hι f hf uIdx bU hU ιs r hr hιs
+  obtain ⟨A, V, g, hg, hsq, hsA, htV, hrA⟩ :=
+    General.exists_retraction_closed_pair (hν := hν) hW.2.1 hW.1 hνl f hf hιs.le r
+      (Set.range ι.mapOcc) (mk_range_le.trans (General.cardOcc X))
+      (Set.range bU) (mk_range_le.trans hU.le)
+  have hsig {Y : W.Object ν hν} (j : SystemArrow K S (W.asSystem hν Y) (W.asSystem hl B))
+      {v : S.Vertex} {z : ((W.asSystem hl B).obj v).carrier}
+      (h : (⟨v, z⟩ : Occurrence K S (W.asSystem hl B)) ∈ Set.range j.mapOcc) :
+      ∃ y, j.onVertex v y = z := by
+    obtain ⟨⟨w, y⟩, he⟩ := h
+    obtain ⟨rfl, he⟩ := Sigma.mk.inj_iff.mp he
+    exact ⟨y, eq_of_heq he⟩
+  have hb : ∀ k, ∃ o : Occurrence K S (W.asSystem hν V.obj), V.into.mapOcc o = bU k :=
+    fun k => htV ⟨k, rfl⟩
+  choose b' hb' using hb
+  refine ⟨A.obj, V.obj, A.into, V.into, g, b', A.permitted, V.permitted, hg, ?_, ?_, ?_, ?_⟩
+  · intro v
+    exact (congrArg (fun a => a.onVertex v) hsq).symm
+  · intro k
+    exact (hb' k).symm
+  · intro v x
+    exact hsig A.into (hsA ⟨⟨v, x⟩, rfl⟩)
+  · intro v i x
+    exact hsig A.into (hrA i ⟨⟨v, V.into.onVertex v x⟩, ⟨⟨v, x⟩, rfl⟩, rfl⟩)
 
 end
 end AEC

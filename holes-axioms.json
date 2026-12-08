@@ -3232,13 +3232,11 @@
   ],
   "infra_79s_retraction_pair": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_79s_rp_closure": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6134,7 +6132,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T15:02:03Z",
+ "generated": "2026-12-08T15:04:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

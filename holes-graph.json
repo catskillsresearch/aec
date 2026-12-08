@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T15:02:03Z",
+ "updated": "2026-12-08T15:04:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 63,
- "doneCount": 1341,
+ "sorryCount": 62,
+ "doneCount": 1343,
  "counts": {
-  "open": 56,
-  "blocked": 35,
+  "open": 55,
+  "blocked": 34,
   "provisional": 136,
-  "done": 1341,
+  "done": 1343,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 56,
-  "blocked": 29,
+  "open": 55,
+  "blocked": 28,
   "provisional": 100,
-  "done": 1188,
+  "done": 1190,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_75s_embed_section",
+   "id": "infra_79s_retraction_pair",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_79s_rp_closure",
    "from": "open",
    "to": "done"
   }
@@ -61,7 +66,7 @@
    "T1": 0,
    "T2": 5,
    "T3": 4,
-   "T4": 18,
+   "T4": 17,
    "T5": 2
   },
   "idk": {
@@ -4276,8 +4281,7 @@
    "blockers": [
     "infra_79s_descent",
     "infra_79s_identify",
-    "infra_79s_lift_isolate",
-    "infra_79s_retraction_pair"
+    "infra_79s_lift_isolate"
    ],
    "declKind": "theorem",
    "deps": [
@@ -27354,7 +27358,7 @@
    "label": "7.9 (any scheme) retraction pair",
    "section": 7,
    "file": "AEC/Section7/infra_79s_retraction_pair.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3013: ν approximate retractions r_j : U → A from Corollary 6.16 and a level-ν pair A' ≤ U' with r_j[U'] ⊆ A' (6), by the countable closure construction.",
    "path": "main",
@@ -27365,9 +27369,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_79s_rp_closure"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_79s_rp_closure",
@@ -27376,7 +27378,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -27399,7 +27400,7 @@
    "label": "Thm 7.9 (scheme): closure construction for (6)",
    "section": 7,
    "file": "AEC/Section7/infra_79s_rp_closure.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3015-3020: countable closure under the ν maps, mixed LS, same-level chain closure and the common upper bound clause give A' ≤ U' with r_j[U'] ⊆ A'.",
    "path": "main",
@@ -27407,7 +27408,7 @@
    "paperGoal": false,
    "paper": "Thm 7.9 (scheme): closure construction for (6)",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -27416,7 +27417,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
