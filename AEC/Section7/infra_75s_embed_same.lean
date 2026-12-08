@@ -22,24 +22,27 @@ open FirstOrder Cardinal
 
 /-- **Proposition 7.5 (1) at one level.** At closed levels of the tail, an object `Y`
 all-dominated over `X + b` embeds over `X` into every level-`μ` extension `N` of `X` containing a
-realization `b'` of the type of `b`, sending `b` to `b'`. -/
+realization `b'` of the type of `b`, sending `b` to `b'`.
+
+Interpretation (aec.tex 2888, clause 1): "If an extension N of X contains a tuple b' of the same
+type over X" -- the hypothesis is stated directly as `tp(b/X) = tp(b'/X)`, with no intermediate
+type `p`; the reduction from a type `p` at level `μ` is done (by transitivity at the closed level
+`μ`) in `general_proposition_7_5_scheme_embed`. -/
 theorem infra_75s_embed_same {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
-        (p : TupleOver K S W hμ X)
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ) {bIdx : Type u}
         (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
         (hf : W.permitted (X := X) (Y := Y) f)
-        (b : p.idx → Occurrence K S (W.asSystem hμ Y)), #p.idx < μ →
-        AllDominated f hf p.idx b →
-        SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
+        (b : bIdx → Occurrence K S (W.asSystem hμ Y)), #bIdx < μ →
+        AllDominated f hf bIdx b →
         ∀ (N : W.Object μ hμ)
           (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N))
           (hg : W.permitted (X := X) (Y := N) g)
-          (b' : p.idx → Occurrence K S (W.asSystem hμ N)),
-          SameGaloisType p (⟨μ, hμ, N, g, hg, p.idx, b'⟩ : TupleOver K S W hμ X)
-            (Equiv.refl p.idx) (Equiv.refl p.idx) →
+          (b' : bIdx → Occurrence K S (W.asSystem hμ N)),
+          SameGaloisType (asTuple f hf b) (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : TupleOver K S W hμ X)
+            (Equiv.refl bIdx) (Equiv.refl bIdx) →
           ∃ h : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ N),
             W.permitted (X := Y) (Y := N) h ∧
             SystemArrow.comp f h = g ∧

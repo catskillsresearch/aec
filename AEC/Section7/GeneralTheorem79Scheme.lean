@@ -123,7 +123,7 @@ theorem general_theorem_7_9_scheme {K : AbstractElementaryClass.{u}} {S : System
             SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx)) ∧
         -- "An all-dominated realization embeds over X, b into any actual ambient containing a
         -- realization of that type, with the mixed-level conventions of Proposition 7.5."
-        (#p.idx < μ →
+        (p.ν = μ → #p.idx < μ →
           ∀ (Y : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
             (hf : W.permitted (X := X) (Y := Y) f)
@@ -145,11 +145,11 @@ theorem general_theorem_7_9_scheme {K : AbstractElementaryClass.{u}} {S : System
   obtain ⟨T1, h1, hEx⟩ := general_theorem_7_9_scheme_exists W hW T5 hT5 Cl
   obtain ⟨T2, h2, hEmb⟩ := general_proposition_7_5_scheme_embed W hW T5 hT5
   have hE : EligibleSubclass T5 (T1 ∩ T2) := h1.inter h2
-  refine ⟨_, hE, fun μ hμ X p => ⟨fun hpν hfin => ?_, fun hpν hlt hp => ?_, fun hlt => ?_⟩⟩
+  refine ⟨_, hE, fun μ hμ X p => ⟨fun hpν hfin => ?_, fun hpν hlt hp => ?_, fun hpν hlt => ?_⟩⟩
   · exact hEx μ hμ.1 X p hpν (Or.inl hfin)
   · exact hEx μ hμ.1 X p hpν (Or.inr ⟨hlt, hp⟩)
   · intro Y f hf b hAll hgal ν hν N g hg b' hμν hN
-    exact hEmb μ hμ.2 _ X Y p f hf b hlt hAll hgal ν hν N g hg b' hμν hN
+    exact hEmb μ hμ.2 _ X Y p f hf b hpν hlt hAll hgal ν hν N g hg b' hμν hN
 
 end
 end AEC

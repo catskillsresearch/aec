@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:49:50Z",
+ "updated": "2026-12-08T16:51:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 64,
  "doneCount": 1395,
@@ -3847,7 +3847,8 @@
    "deps": [
     "infra_75s_embed_down",
     "infra_75s_embed_same",
-    "infra_75s_embed_section"
+    "infra_75s_embed_section",
+    "infra_79s_galois_trans"
    ],
    "idk": false,
    "axioms": [
@@ -12855,7 +12856,7 @@
    "file": "AEC/Section11/infra_11_5_glue.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_5_glue_pointed, infra_11_5_glue_system. aec.tex 4372 \"Conversely, extend pieces of X to pieces of Y along such an arrow ... The span identities give a system of shape L'.\"",
+   "detail": "aec.tex 4372 \"Conversely, extend pieces of X to pieces of Y along such an arrow ... The span identities give a system of shape L'.\"",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -12889,7 +12890,7 @@
    "file": "AEC/Section11/infra_11_5_glue_pointed.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_11_5_glue_system. aec.tex 4372: the glued system carries the copies of M0 of its layers X and Y.",
+   "detail": "aec.tex 4372: the glued system carries the copies of M0 of its layers X and Y.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -62011,6 +62012,11 @@
   {
    "from": "infra_11_5_glue_system",
    "to": "infra_11_5_glue_pointed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "general_proposition_7_5_scheme_embed",
    "kind": "hard"
   },
   {

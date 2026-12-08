@@ -54,7 +54,7 @@ theorem infra_11_13_dom_hull_embed (K : AbstractElementaryClass.{u}) (S : System
   have hjf0 := infra_11_13_enum_fresh f label active b henum
   obtain ⟨-, Z, incl, hincl, c, hAll, hgal⟩ :=
     hhull μ (hE.1 hμ) X U U sf hsf sf hsf f f label active b b hcard hfp hfp hfa hfa hjf0 hjf0
-  obtain ⟨emb, hemb, hcomp, hmap⟩ := (h79 μ hμ X (asTuple incl hincl c)).2.2 hcard Z incl hincl c
+  obtain ⟨emb, hemb, hcomp, hmap⟩ := (h79 μ hμ X (asTuple incl hincl c)).2.2 rfl hcard Z incl hincl c
     hAll (SameGaloisType.refl _) μ _ U sf hsf _ le_rfl hgal.symm
   exact ⟨Z, incl, hincl, c, emb, hAll, hemb, hcomp, hmap⟩
 

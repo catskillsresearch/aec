@@ -42,7 +42,7 @@ theorem infra_11_13_embed (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}
   have hgal := (hhull μ (hE.1 hμ) X U Y sf hsf sg hsg f g label active b c hcard hfp hgp hfa hga
     hjf0 hjf).1
   have hAll := hdom μ (hE.1 hμ) X U sf hsf f hfp hfa label active b hcard henum
-  obtain ⟨sh, hsh, hcomp, hmap⟩ := (h79 μ hμ X (asTuple sf hsf _)).2.2 hcard U sf hsf _ hAll
+  obtain ⟨sh, hsh, hcomp, hmap⟩ := (h79 μ hμ X (asTuple sf hsf _)).2.2 rfl hcard U sf hsf _ hAll
     (SameGaloisType.refl _) μ _ Y sg hsg _ le_rfl hgal
   exact ⟨sh, hsh, hcomp, hmap⟩
 

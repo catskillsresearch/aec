@@ -3,6 +3,7 @@ module
 public import AEC.Section7.infra_75s_embed_section
 public import AEC.Section7.infra_75s_embed_down
 public import AEC.Section7.infra_75s_embed_same
+public import AEC.Section7.infra_79s_galois_trans
 
 /-!
 - result: Proposition 7.5 (1), arbitrary working scheme
@@ -33,7 +34,11 @@ open FirstOrder Cardinal
 /-- **Proposition 7.5 (1), arbitrary scheme.** At a sufficiently closed level `μ`, if `Y` is
 all-dominated over `X + b` with `b` realizing a bounded `p`, then for every extension `N` of `X`
 at an eligible `ν ≥ μ` containing a realization `b'` of `p`, there is a permitted arrow
-`Y → N` over `X` sending `b` to `b'`. -/
+`Y → N` over `X` sending `b` to `b'`.
+
+Interpretation: `p.ν = μ` -- aec.tex 3008 "every finite-tuple type p = tp(b/X)" with 2802 "All
+objects and extensions in a displayed type are at one eligible level, unless a change of level is
+stated"; 2888 states clause 1 directly as "a tuple b' of the same type over X". -/
 theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
@@ -43,7 +48,7 @@ theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
         (p : TupleOver K S W hμ X)
         (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
         (hf : W.permitted (X := X) (Y := Y) f)
-        (b : p.idx → Occurrence K S (W.asSystem hμ Y)), #p.idx < μ →
+        (b : p.idx → Occurrence K S (W.asSystem hμ Y)), p.ν = μ → #p.idx < μ →
         AllDominated f hf p.idx b →
         SameGaloisType p (asTuple f hf b) (Equiv.refl p.idx) (Equiv.refl p.idx) →
         ∀ ν (hν : ν ∈ W.eligible) (N : W.Object ν hν)
@@ -59,11 +64,16 @@ theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
             ∀ i, h.mapOcc (b i) = b' i := by
   obtain ⟨T1, h1, Hsec⟩ := infra_75s_embed_section W hW T5 hT5
   obtain ⟨T2, h2, Hsame⟩ := infra_75s_embed_same W hW T5 hT5
-  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
-  rintro μ ⟨m1, m2⟩ hμ X Y p f hf b hb hAll hGal ν hν N g hg b' hμν hGal'
+  obtain ⟨T3, h3, Htr⟩ := infra_79s_galois_trans W hW T5 hT5
+  refine ⟨T1 ∩ T2 ∩ T3, (h1.inter h2).inter h3, ?_⟩
+  rintro μ ⟨⟨m1, m2⟩, m3⟩ hμ X Y p f hf b hpν hb hAll hGal ν hν N g hg b' hμν hGal'
   obtain ⟨N0, k, g0, b0, hk, hg0, hgk, hb0⟩ := Hsec μ m1 hμ hν hμν X N g hg b' hb
   have hd := infra_75s_embed_down p g hg k g0 hk hg0 hgk b' b0 hb0 hGal'
-  obtain ⟨h0, hh0, hc0, hm0⟩ := Hsame μ m2 hμ X Y p f hf b hb hAll hGal N0 g0 hg0 b0 hd
+  -- "a tuple b' of the same type over X": tp(b/X) = p = tp(b0/X), transitivity at level μ.
+  have hbb := Htr μ μ m3 m3 hμ hμ le_rfl X (asTuple f hf b) p
+    (⟨μ, hμ, N0, g0, hg0, p.idx, b0⟩ : TupleOver K S W hμ X)
+    (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) hpν le_rfl le_rfl hb hGal.symm hd
+  obtain ⟨h0, hh0, hc0, hm0⟩ := Hsame μ m2 hμ X Y f hf b hb hAll N0 g0 hg0 b0 hbb
   refine ⟨SystemArrow.comp h0 k, W.comp h0 k hh0 hk, ?_, fun i => ?_⟩
   · rw [← hgk, ← hc0]
     rfl
