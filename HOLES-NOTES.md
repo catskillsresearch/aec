@@ -4006,3 +4006,9 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
 - REPAIR OF STUB DECOMPOSITION: `infra_73s_tied_of_fixed` now also exports that its bound `c` is monotone (it is
   the monotone testing bound, aec.tex 2606 "there is a monotone cardinal function g(σ)"), needed to apply it to
   the marginal p, whose arity is at most that of q. Only `infra_73s_alt2_of_block` uses it.
+- `infra_73s_block_restrict` pre-decomposed and assembled (Dec 8) from `infra_73s_br_core` (2866-2874: the block
+  copy i : A_* → A with a preimage of the approximation list, and equal restrictions of q^0, q^1 to A_*) and
+  `infra_73s_br_fix` (2876 "an isomorphism f: A_* ≃ A may be chosen to fix those bounded lists, by bounded
+  diagram homogeneity"); g = φ ≫ i, and the equal restrictions move along φ (`infra_79s_restrict_type`). Not a
+  repair. `infra_73s_br_core` is the remaining combinatorial core (Lemma 6.4 placements over A ≅ F(Bk ×ₗ M),
+  the clean block, the moved-query answer through `TermPresentationData.natural`, the testing theorem over A_*).

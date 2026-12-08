@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-08T21:26:57Z",
+ "updated": "2026-12-08T21:33:02Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 51,
+ "sorryCount": 52,
  "doneCount": 1476,
  "counts": {
-  "open": 41,
+  "open": 42,
   "blocked": 51,
-  "provisional": 132,
+  "provisional": 133,
   "done": 1476,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 41,
+  "open": 42,
   "blocked": 43,
-  "provisional": 91,
+  "provisional": 92,
   "done": 1326,
   "idk": 0
  },
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_73s_alt2_of_block",
+   "id": "infra_73s_block_restrict",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -24696,13 +24696,47 @@
    "label": "Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor",
    "section": 7,
    "file": "AEC/Section7/infra_73s_block_restrict.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "aec.tex 2866-2876 'Present A = F (I) on a well-order ... more than σ disjoint consecutive blocks ... Let Z_0 be the set of all term values on J_0 ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... an isomorphism f: A_* ≃ A may be chosen to fix those bounded lists'; port of infra_73_block_restriction to the General presentation API.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2866-2876 'Present A = F (I) on a well-order ... more than σ disjoint consecutive blocks ... Let Z_0 be the set of all term values on J_0 ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... an isomorphism f: A_* ≃ A may be chosen to fix those bounded lists'; port of infra_73_block_restriction to the General presentation API.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.3 (scheme): block restriction — fragment Z_0 and a block arrow A → A for every competitor",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_73s_br_core",
+    "infra_73s_br_fix"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_73s_br_core",
+    "infra_73s_br_fix"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_73s_br_core",
+   "label": "Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor",
+   "section": 7,
+   "file": "AEC/Section7/infra_73s_br_core.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2866-2874 'Present A = F (I) on a well-order ... Let Z_0 be the set of all term values on J_0 ... By Lemma 6.4, give both types placements ... choose a candidate block J whose interior contains neither a hit nor a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A ... The restrictions of q^0 and q^1 to A_* are equal ... The testing theorem proves equality over A_*.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.3 (scheme): the block copy A_* → A containing the list, with equal restrictions of every competitor",
    "sectionTitle": "Section 7",
    "verified": false,
    "sorryCount": 1,
@@ -24713,6 +24747,34 @@
     "general_64_wellOrdered",
     "infra_69s_exists_seq"
    ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_73s_br_fix",
+   "label": "Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy",
+   "section": 7,
+   "file": "AEC/Section7/infra_73s_br_fix.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2876 'Also, an isomorphism f: A_* ≃ A may be chosen to fix those bounded lists, by bounded diagram homogeneity.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.3 (scheme): bounded diagram homogeneity fixes the list in the block copy",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
    "idk": false,
    "axioms": [
     "propext",
@@ -65153,16 +65215,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_69s_exists_seq",
-   "to": "infra_73s_block_restrict",
-   "kind": "hard"
-  },
-  {
-   "from": "general_64_wellOrdered",
-   "to": "infra_73s_block_restrict",
-   "kind": "hard"
-  },
-  {
    "from": "infra_713s_wu_succ",
    "to": "infra_713s_wu_short",
    "kind": "hard"
@@ -65235,6 +65287,26 @@
   {
    "from": "infra_79s_tied_type",
    "to": "infra_73s_alt2_of_block",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_73s_br_core",
+   "to": "infra_73s_block_restrict",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_73s_br_fix",
+   "to": "infra_73s_block_restrict",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_73s_br_core",
+   "kind": "hard"
+  },
+  {
+   "from": "general_64_wellOrdered",
+   "to": "infra_73s_br_core",
    "kind": "hard"
   },
   {
@@ -65378,7 +65450,8 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_713_prime_hull",
-  "infra_73s_block_restrict",
+  "infra_73s_br_core",
+  "infra_73s_br_fix",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

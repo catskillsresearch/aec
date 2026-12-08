@@ -1,6 +1,8 @@
 module
 
-public import AEC.Section7.infra_72_tied_of_isolated_scheme
+public import AEC.Section7.infra_73s_br_core
+public import AEC.Section7.infra_73s_br_fix
+public import AEC.Section7.infra_79s_restrict_type
 
 /-!
 - result: Proposition 7.3 (isolation dichotomy), arbitrary working scheme
@@ -18,7 +20,9 @@ public import AEC.Section7.infra_72_tied_of_isolated_scheme
   a cut of either placement. Set A_* = F (J_0 ∪ J) ≤ A. ... The restrictions of q^0 and q^1 to A_* are
   equal. ... The testing theorem proves equality over A_*. ... an isomorphism f: A_* ≃ A may be chosen to
   fix those bounded lists, by bounded diagram homogeneity."
-- note: piece of `infra_73s_alt2_exists`; port of `infra_73_block_restriction` (BlockRestriction.lean)
+- note: piece of `infra_73s_alt2_exists`; assembled (Dec 8) from `infra_73s_br_core` (the block copy
+  i : A_* → A, 2866-2874) and `infra_73s_br_fix` (2876 "an isomorphism f: A_* ≃ A may be chosen to fix
+  those bounded lists"), with g = φ ≫ i; port of `infra_73_block_restriction` (BlockRestriction.lean)
   to the General presentation API (`TermPresentationData` / `General.NaturalPresentation`: `pres`,
   `natural`, `arrow`; Lemma 6.4 `General.general_64_wellOrdered`; homogeneity `W.diagram_iso`; testing
   `infra_72_differing_test`). The order combinatorics (`Infra73MeetsBlock`, `infra_73_clean_block`,
@@ -62,7 +66,20 @@ theorem infra_73s_block_restrict {K : AbstractElementaryClass.{u}} {S : SystemSh
               (∀ i j, (⟨(seq.family i j).1, g.onVertex _ (seq.family i j).2⟩ :
               Occurrence K S (W.asSystem hμ A)) = seq.family i j) ∧
               SameGaloisType (q.restrict g hg) (q'.restrict g hg) e e' := by
-  sorry
+  obtain ⟨h, T, hT, H⟩ := infra_73s_br_core W hW T5 hT5 c
+  refine ⟨h, T, hT, ?_⟩
+  intro μ hμT hμ A q uIdx cIdx e hq hidx
+  obtain ⟨seq, hc, hτμ, hlong, ι, Z, hι, hιμ, hZ⟩ := H μ hμT hμ q e hq hidx
+  refine ⟨seq, hc, hτμ, hlong, ι, Z, hι, hιμ, ?_⟩
+  intro q' e' hq'ν hm hde
+  obtain ⟨Astar, i, hi, xs, hxs, hS⟩ := hZ q' e' hq'ν hm hde
+  obtain ⟨φ, hφ, hfixφ⟩ := infra_73s_br_fix i hi xs seq.concat_bounded
+  refine ⟨SystemArrow.comp φ i, W.comp φ i hφ hi, ?_, infra_79s_restrict_type φ hφ hS⟩
+  intro k j
+  have hk := congrArg (fun o : Occurrence K S (W.asSystem hμ Astar) =>
+    (⟨o.1, i.onVertex o.1 o.2⟩ : Occurrence K S (W.asSystem hμ A))) (hfixφ (k, j))
+  rw [← hxs k j]
+  exact hk
 
 end
 end AEC
