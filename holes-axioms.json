@@ -1275,7 +1275,6 @@
   ],
   "infra_11_4_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6377,7 +6376,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T16:10:23Z",
+ "generated": "2026-12-08T16:11:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
