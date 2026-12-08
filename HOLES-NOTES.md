@@ -3703,3 +3703,8 @@ changes. Lemma 8.2 itself is unchanged.
   `infra_612s_product_entry`), an index tuple good for both orders (`infra_612s_comb`), Theorem 6.6 closes.
   The common bound σ is the maximum of the finitely many arities and ℵ₀ (all `< µ`, 2733 "bounded at the
   smallest level"). Level-µ copies of finite products are finite products (`infra_612s_finiteLevel_copy`).
+- `infra_612s_proj` proved (Dec 8) — port of `infra_612_tied_finite_proj_level`, not a repair. 2733 "Finite
+  products ... commute with coordinate projections." Generic entries of `j` restricted to the chosen factors
+  agree with generic entries of the subproduct `j'` (`infra_612s_finite_generic` twice, `infra_612s_comb`);
+  Theorem 6.6 closes. With this `general_proposition_6_12_scheme` (Proposition 6.12 for any working scheme,
+  all seven clauses of 2733, same strength as the single-model `proposition_6_12`) is sorry-free.

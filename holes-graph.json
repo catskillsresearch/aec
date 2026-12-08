@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-08T19:16:06Z",
+ "updated": "2026-12-08T19:17:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 60,
- "doneCount": 1444,
+ "sorryCount": 59,
+ "doneCount": 1446,
  "counts": {
   "open": 48,
-  "blocked": 48,
-  "provisional": 123,
-  "done": 1444,
+  "blocked": 47,
+  "provisional": 122,
+  "done": 1446,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 6,
-  "provisional": 34,
-  "done": 159,
+  "provisional": 33,
+  "done": 160,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 48,
-  "blocked": 42,
+  "blocked": 41,
   "provisional": 89,
-  "done": 1285,
+  "done": 1286,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_612s_perm",
+   "id": "general_proposition_6_12_scheme",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_612s_proj",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_713s_lift_proj",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -3650,20 +3660,18 @@
    "label": "Prop 6.12 (products of bounded types), arbitrary working scheme",
    "section": 6,
    "file": "AEC/Section6/general_proposition_6_12_scheme.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2733 'Proposition 6.12 (Products of bounded types). ... The joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices. Binary products are symmetric ... Finite products associate, are permutation invariant, and commute with coordinate projections. Furthermore (p ⊗ q)^B = p_B ⊗ q^B. These assertions hold across eligible levels ...'",
+   "detail": "aec.tex 2733 'Proposition 6.12 (Products of bounded types). ... The joint type of (x, y) over A, denoted p ⊗ q, is independent of all choices. Binary products are symmetric ... Finite products associate, are permutation invariant, and commute with coordinate projections. Furthermore (p ⊗ q)^B = p_B ⊗ q^B. These assertions hold across eligible levels ...'",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "Prop 6.12 (products of bounded types), arbitrary working scheme",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_612s_proj"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_612s_assoc",
@@ -3677,7 +3685,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -19843,7 +19850,7 @@
    "label": "Prop 6.12 (scheme): finite products commute with coordinate projections",
    "section": 6,
    "file": "AEC/Section6/infra_612s_proj.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2733 '... and commute with coordinate projections.' Port of infra_612_tied_finite_proj_level.",
    "path": "main",
@@ -19851,16 +19858,20 @@
    "paperGoal": false,
    "paper": "Prop 6.12 (scheme): finite products commute with coordinate projections",
    "sectionTitle": "Section 6",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_610s_exist",
+    "infra_612s_indep",
+    "infra_612s_perm",
+    "infra_69s_exists_seq"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23540,7 +23551,7 @@
    "label": "Thm 7.13 (scheme): finite projections of the lift are products",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift_proj.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 3075 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. They are therefore the required products of the lifted marginal types.'",
    "path": "main",
@@ -23551,9 +23562,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "general_proposition_6_12_scheme"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_proposition_6_12_scheme"
@@ -63559,6 +63568,26 @@
   {
    "from": "infra_612s_base_change",
    "to": "infra_612s_perm",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_69s_exists_seq",
+   "to": "infra_612s_proj",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_610s_exist",
+   "to": "infra_612s_proj",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_indep",
+   "to": "infra_612s_proj",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_perm",
+   "to": "infra_612s_proj",
    "kind": "hard"
   },
   {
