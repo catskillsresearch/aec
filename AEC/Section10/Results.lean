@@ -2,6 +2,7 @@ module
 
 public import AEC.Section10.ResultsSupport
 public import AEC.Section10.infra_10_10_remaining
+public import AEC.Section10.infra_10_10_rank
 public import AEC.Section10.infra_10_1_remaining
 public import AEC.Section10.infra_10_2_remaining
 public import AEC.Section10.infra_10_4_remaining
@@ -520,14 +521,20 @@ theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         Function.Bijective f) ∧
-      ∀ M : PointedModel K D, lam < Model.card M.M →
-        #{x | InPointSet D M.M M.copy x} = Model.card M.M := by
+      (∀ M : PointedModel K D, lam < Model.card M.M →
+        #{x | InPointSet D M.M M.copy x} = Model.card M.M) ∧
+      -- rank clause: "|P(M)| = rk(P(M)) = ‖M‖" (aec.tex 4146)
+      ∀ M : PointedModel K D, K.Mem M.M → lam < Model.card M.M → ∀ Q : Set M.M.carrier,
+        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+        #Q = Model.card M.M := by
   have := infra_10_10_setup
   have := infra_10_10_main_construction
   have := infra_10_10_key_estimate
   have := infra_10_10_coherence
   have := infra_10_10_closure
-  exact infra_10_10_remaining K D hD hls0 D.diagramRestricts
+  obtain ⟨lam, hlam, h1, h2⟩ := infra_10_10_remaining K D hD hls0 D.diagramRestricts
+  exact ⟨lam, hlam, h1, h2, infra_10_10_rank K D hD hls0 hlam h2⟩
 /-- **Corollary 10.10** (No-growth and rank on the entire tail). Above a threshold, a strong
 inclusion of pointed models with the same point set is an isomorphism, and a pointed model
 larger than the threshold has point-set cardinality equal to its own cardinality.
@@ -547,8 +554,13 @@ theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         Function.Bijective f) ∧
-      ∀ M : PointedModel K D, lam < Model.card M.M →
-        #{x | InPointSet D M.M M.copy x} = Model.card M.M :=
+      (∀ M : PointedModel K D, lam < Model.card M.M →
+        #{x | InPointSet D M.M M.copy x} = Model.card M.M) ∧
+      -- rank clause: "|P(M)| = rk(P(M)) = ‖M‖" (aec.tex 4146)
+      ∀ M : PointedModel K D, K.Mem M.M → lam < Model.card M.M → ∀ Q : Set M.M.carrier,
+        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+        #Q = Model.card M.M :=
   infra_10_10_assemble K D hD hls0
 
 end
