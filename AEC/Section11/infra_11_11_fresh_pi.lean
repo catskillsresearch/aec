@@ -40,7 +40,11 @@ theorem infra_11_11_fresh_pi (K : AbstractElementaryClass.{u}) (S : SystemShape.
     (hface : SchemeFacesAgree geo sf FX FY)
     (hfr : JointlyFreshIndexed geo labs hlabs b) :
     General.ProductIndependentTied (freshList sf hsf FY labs hlabs b) := by
-  sorry
+  intro m ix hix
+  obtain ⟨joint, E, hP, hS⟩ := hprod μ hμ X Y sf hsf GX GY geo FX FY m
+    (fun i => labs (ix i)) (fun i => hlabs (ix i)) (fun i => b (ix i)) hX hY hface
+    (hfr.comp ix hix)
+  exact ⟨joint, E, hP, hS⟩
 
 end
 end AEC

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-08T12:34:36Z\
-**`sorry` tokens in `AEC/`:** 65 · 64 open · 12 blocked · 0 idk · 1267 done + 154 provisional · 1497 nodes.
+**Updated:** 2026-12-08T12:35:15Z\
+**`sorry` tokens in `AEC/`:** 64 · 63 open · 13 blocked · 0 idk · 1267 done + 154 provisional · 1497 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_11_fresh_pi` | open | blocked |
 
 ## Open now
 
@@ -41,7 +43,6 @@ _None._
 | `infra_11_10_zero_ktype` | infra | Claim 11.10 at zero axes: fresh tuples have one K-type over X_∅ (Prop 10.7 base change) | `AEC/Section11/infra_11_10_zero_ktype.lean` |  |
 | `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
 | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique | `AEC/Section11/infra_11_11_fresh_one.lean` |  |
-| `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent | `AEC/Section11/infra_11_11_fresh_pi.lean` |  |
 | `infra_11_11_product_pos` | infra | 11.11 a nonempty fresh tuple is a product | `AEC/Section11/infra_11_11_product_pos.lean` |  |
 | `infra_11_12_bounded` | infra | Claim 11.12 bounded cost | `AEC/Section11/infra_11_12_bounded.lean` |  |
 | `infra_11_12_chosen` | infra | Claim 11.12 chosen pieces | `AEC/Section11/infra_11_12_chosen.lean` |  |
@@ -1706,7 +1707,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_11_11_dominated` | infra | Claim 11.11 dominated hull | `general_theorem_7_13_scheme`, `infra_11_11_fresh_one`, `infra_11_11_fresh_pi`, `infra_74_alldom_reindex` |
 | open | `infra_11_11_free_lift` | infra | Claim 11.11 free lift |  |
 | open | `infra_11_11_fresh_one` | infra | Claim 11.11 fresh singleton type unique |  |
-| open | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent |  |
+| blocked | `infra_11_11_fresh_pi` | infra | Claim 11.11 fresh list product-independent | `infra_11_11_product` |
 | done | `infra_11_11_key_estimate` | infra | claim_11_11: key estimate / bound / isolation step |  |
 | done | `infra_11_11_main_construction` | infra | claim_11_11: main construction or reduction from English |  |
 | provisional | `infra_11_11_product` | infra | Claim 11.11 finite product | `infra_11_11_product_pos` |

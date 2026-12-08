@@ -956,7 +956,6 @@
   ],
   "infra_11_11_fresh_pi": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5786,7 +5785,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T12:34:36Z",
+ "generated": "2026-12-08T12:35:15Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
