@@ -101,6 +101,61 @@ theorem infra_82_mark_ext_general {K : AbstractElementaryClass.{u}} {S : SystemS
     rw [h]
     rfl
 
+/-- Reindex a Galois equality to the common index `q.idx` (`infra_73_sgt_uncommon`, general `W`). -/
+theorem infra_82_sgt_uncommon_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    {q q' : TupleOver K S W hμ A} {ι : Type u} {e : q.idx ≃ ι} {e' : q'.idx ≃ ι}
+    (h : SameGaloisType q q' e e') :
+    SameGaloisType q q' (e.trans e'.symm) (Equiv.refl q'.idx) := by
+  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
+  intro k
+  have hv := hval (e' k)
+  rw [Equiv.symm_apply_apply] at hv
+  exact hv
+
+/-- If a pair isomorphism `β` matches the marks along `f₁⁻¹ ∘ σ ∘ f₂`, then `M₂`'s mark read
+through `σ` is, over `M₂.X`, the restriction along `f₂` of the image of `M₁`'s mark along `β ∘ f₁`. -/
+theorem infra_82_markVia_ext_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {M₁ M₂ N₁ N₂ : MarkedPair K S W P}
+    (f₁ : MarkedArrow K S W P M₁ N₁) (f₂ : MarkedArrow K S W P M₂ N₂)
+    (β : MarkedArrow K S W P N₁ N₂) (σ : M₁.bIdx ≃ M₂.bIdx)
+    (hβσ : β.markMap = f₁.markMap.symm.trans (σ.trans f₂.markMap)) :
+    SameGaloisType (infra_82_markVia_general σ)
+      ((infra_82_markImage_general (infra_82_markedComp_general f₁ β)).restrict f₂.onX f₂.onX_arrow)
+      (Equiv.refl _) (Equiv.refl _) := by
+  refine ⟨N₂.μ, N₂.hμ, N₂.Y, f₂.onY, SystemArrow.refl _, f₂.onY_arrow,
+    W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => ?_, fun i => ?_⟩
+  · have h := congrArg (fun g => SystemArrow.onVertex g v) f₂.comm
+    change (f₂.onY.onVertex v).comp (M₂.incl.onVertex v) =
+      (Language.Embedding.refl K.τ _).comp ((N₂.incl.onVertex v).comp (f₂.onX.onVertex v))
+    rw [Language.Embedding.refl_comp]
+    exact h
+  · have h := f₂.preserves_mark (σ i)
+    have hm : β.markMap (f₁.markMap i) = f₂.markMap (σ i) := by
+      have h :=
+        (congrArg (fun e => e (f₁.markMap i)) hβσ.symm).symm
+      suffices σ (f₁.markMap.symm (f₁.markMap i)) = σ i from congrArg f₂.markMap this ▸ h
+      exact congrArg σ (Equiv.symm_apply_apply (f₁.markMap) i)
+    change (⟨(M₂.b (σ i)).1, f₂.onY.onVertex (M₂.b (σ i)).1 (M₂.b (σ i)).2⟩ :
+        Occurrence K S (W.asSystem N₂.hμ N₂.Y)) =
+      ⟨(N₂.b (β.markMap (f₁.markMap i))).1,
+        (Language.Embedding.refl K.τ _) (N₂.b (β.markMap (f₁.markMap i))).2⟩
+    rw [h, hm]
+    rfl
+
+/-- Galois transitivity at one base level when every host sits at the amalgamation level `μ`. -/
+theorem infra_82_sgt_trans_amalg_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    (hpack : IsWorkingPackage W) (hap : General.AmalgamationAt W hμ) {A : W.Object μ hμ}
+    {t1 t2 t3 : TupleOver K S W hμ A} {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
+    (hν1 : t1.ν = μ) (hν2 : t2.ν = μ) (hν3 : t3.ν = μ)
+    (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
+    (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32) :
+    SameGaloisType t1 t3 e12 e32 :=
+  General.isolation_trans hpack hap hν1 hν2 hν3 h12 h32
+
 /-- Marks reflect from a larger level (general `W`; mark marginal of mixed reflection). -/
 theorem infra_82_mark_reflect_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} (_hpack : IsWorkingPackage W)
