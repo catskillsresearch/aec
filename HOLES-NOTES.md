@@ -3800,3 +3800,9 @@ an isolating fragment bounded by h(σ)") is assembled from the two.
   Thm 6.10 hold on eligible subclasses, so `µ' ∈ T` is added (as already in `infra_713s_cont_finite`); Definition 7.7
   only asks for a tail ("every larger auxiliary sufficiently closed level below is chosen in its unbounded refined
   subclass", 2802), and `infra_713s_continuity` now takes its tail inside T1 ∩ T2.
+- `infra_713s_cf_project_mixed` proved (Dec 8) — label: interpretation. 3075 "The finite projections of a free lift
+  are the free lifts of the finite projections ... including its mixed-level interpretation." Same proof as the
+  one-level `infra_713s_cf_project`: Theorem 6.10 lift of the selection (`infra_610s_exist`, ν ≤ µ); a differing
+  bounded test at the receiving level µ (`infra_72_differing_test`) has size `g(max #ι ℵ₀) < ν` (ν testing-closed),
+  so a long approximation sequence of the whole type at ν and a cross-level move (`infra_610s_ta_move`, ν ≤ µ)
+  give the contradiction.

@@ -2712,7 +2712,6 @@
   ],
   "infra_713s_cf_project_mixed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6683,7 +6682,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T20:07:47Z",
+ "generated": "2026-12-08T20:09:16Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

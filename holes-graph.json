@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T20:07:47Z",
+ "updated": "2026-12-08T20:09:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 58,
- "doneCount": 1446,
+ "sorryCount": 57,
+ "doneCount": 1447,
  "counts": {
-  "open": 47,
+  "open": 46,
   "blocked": 52,
   "provisional": 129,
-  "done": 1446,
+  "done": 1447,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 47,
+  "open": 46,
   "blocked": 43,
   "provisional": 88,
-  "done": 1297,
+  "done": 1298,
   "idk": 0
  },
  "legend": {
@@ -42,18 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_713s_cont_whole",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_713s_lift_proj_mixed",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -23404,7 +23393,7 @@
    "label": "Thm 7.13 (scheme): finite projections of tied free lifts, mixed levels",
    "section": 7,
    "file": "AEC/Section7/infra_713s_cf_project_mixed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12. ... Applying witnessed uniqueness at the receiving base proves the first assertion, including its mixed-level interpretation.' Mixed-level form of infra_713s_cf_project.",
    "path": "main",
@@ -23412,7 +23401,7 @@
    "paperGoal": false,
    "paper": "Thm 7.13 (scheme): finite projections of tied free lifts, mixed levels",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -23424,7 +23413,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23468,7 +23456,7 @@
    "file": "AEC/Section7/infra_713s_cont_whole.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_lift_det, infra_713s_lift_proj_mixed. aec.tex 3077 'These finite data are precisely the finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type at the union.'",
+   "detail": "aec.tex 3077 'These finite data are precisely the finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type at the union.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23750,7 +23738,7 @@
    "file": "AEC/Section7/infra_713s_lift_proj_mixed.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_cf_project_mixed, infra_713s_finite_base_change_mixed. aec.tex 3075 'They are therefore the required products of the lifted marginal types. Applying witnessed uniqueness at the receiving base proves the first assertion, including its mixed-level interpretation.' Mixed-level form of infra_713s_lift_proj.",
+   "detail": "aec.tex 3075 'They are therefore the required products of the lifted marginal types. Applying witnessed uniqueness at the receiving base proves the first assertion, including its mixed-level interpretation.' Mixed-level form of infra_713s_lift_proj.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23760,7 +23748,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_cf_project_mixed",
     "infra_713s_finite_base_change_mixed"
    ],
    "declKind": "theorem",
