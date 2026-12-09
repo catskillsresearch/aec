@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T14:57:06Z\
-**`sorry` tokens in `AEC/`:** 42 · 33 open · 29 blocked · 0 idk · 1600 done + 106 provisional · 1768 nodes.
+**Updated:** 2026-12-09T14:59:41Z\
+**`sorry` tokens in `AEC/`:** 41 · 32 open · 29 blocked · 0 idk · 1601 done + 106 provisional · 1768 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_bm_img_general` | open | provisional |
+| `infra_83_insupp_incl_general` | open | done |
 
 ## Open now
 
@@ -49,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_bm_img_sample_general` | infra | Lemma 8.3 (scheme): the sample retraction is the retFn term | `AEC/Section8/infra_83_bm_img_sample_general.lean` |  |
-| `infra_83_insupp_incl_general` | infra | Lemma 8.3 (scheme): support on X_H passes along the inclusion | `AEC/Section8/infra_83_insupp_incl_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1213,7 +1212,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_bm_elem_term_exists_general` | infra | Lemma 8.3 (scheme): a supported entry is a term over the bundle of s |  |
 | done | `infra_83_bm_elem_term_general` | infra | Lemma 8.3 (scheme): a supported entry is a term and an occurrence of Y |  |
 | done | `infra_83_bm_elem_term_transfer_general` | infra | Lemma 8.3 (scheme): formulas over the bundle of s transfer to the sample |  |
-| provisional | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `infra_83_bm_img_sample_general`, `infra_83_insupp_incl_general` |
+| provisional | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `infra_83_bm_img_sample_general` |
 | open | `infra_83_bm_img_sample_general` | infra | Lemma 8.3 (scheme): the sample retraction is the retFn term |  |
 | done | `infra_83_bm_mark_general` | infra | Lemma 8.3 (scheme): the matched mark is the sample mark |  |
 | done | `infra_83_bm_ret_general` | infra | Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample |  |
@@ -1316,7 +1315,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_hull_presentation` | infra | Lemma 8.3 proof: enumerated hull pieces and the EM order presentation of expanded samples |  |
 | done | `infra_83_hull_range` | infra | Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F |  |
 | done | `infra_83_hullstrong_substructures` | infra | Lemma 8.3 proof: vertex LS witnesses — strong closed substructures give HullStrong |  |
-| open | `infra_83_insupp_incl_general` | infra | Lemma 8.3 (scheme): support on X_H passes along the inclusion |  |
+| done | `infra_83_insupp_incl_general` | infra | Lemma 8.3 (scheme): support on X_H passes along the inclusion |  |
 | done | `infra_83_isolation_descend_pair` | infra | Lemma 8.3 proof (P.scheme): 'the actual sample pair is all-dominated' — Lemma 7.6 applied to (7) along an arrow of pairs: bounded tuples with tied-free lift have tp(b,c/X) isolated relative to b; and all-domination descends when (7) holds for every bounded tuple |  |
 | done | `infra_83_isolation_matched_general` | infra | 8.3 isolation from a matched tuple (general) |  |
 | done | `infra_83_isolation_of_matched_tuple` | infra | Bounded-arity step for one matched tuple: X_H -> X by toA, u in Y_H identified with u* in the sample (Galois type over X_H), only retraction images of u* in toA[X_H], tp(u*/X) isolated rel b* => tp(u/X_H) isolated rel b (tuple (7) + left congr + mixed Lemma 7.6); no arrow of Y_H |  |

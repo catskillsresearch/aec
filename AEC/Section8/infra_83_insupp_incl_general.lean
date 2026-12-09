@@ -34,7 +34,16 @@ theorem infra_83_insupp_incl_general {K : AbstractElementaryClass.{u}} {S : Syst
     (hx : InSupp83 D.F I s (Sum.inl v) ((D.eX I hI v).symm x)) :
     InSupp83 D.F I s (Sum.inr v)
       ((D.eY I hI v).symm ((D.incl I hI).onVertex v x)) := by
-  sorry
+  obtain ⟨hne, z, hz⟩ := hx
+  let hspec : S.doubled.specified (Sum.inl v) (Sum.inr v) := by rfl
+  refine ⟨hne, ((D.F.present {a // a ∈ s}).edge hspec) z, ?_⟩
+  have hnat := DFunLike.congr_fun ((D.F.onOrder (OrderEmbedding.subtype (· ∈ s))).comm hspec) z
+  simp only [Language.Embedding.comp_apply] at hnat
+  rw [hz] at hnat
+  have hpres := (D.hpres I hI).1 v ((D.eX I hI v).symm x)
+  rw [Language.Equiv.apply_symm_apply] at hpres
+  rw [← hnat] at hpres
+  exact (D.eY I hI v).eq_symm_apply.2 hpres.symm
 
 end
 end AEC

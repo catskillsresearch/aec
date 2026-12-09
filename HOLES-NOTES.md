@@ -4868,6 +4868,9 @@ No existing lemma turns `InSupp83` on `Sum.inl` into `InSupp83` on `Sum.inr` alo
 - `infra_83_bm_img_sample_general` (sorry): the `Y_H` occurrence of `r_i(y)` is `retFn` at index `i` applied to a term for `y`, and in the sample that term is `r_(jdx i)(y_*)`.
 - `infra_83_bm_img_general` is proved from the two, `retSupp`, `infra_83_bm_elem_general`, `hcomm`, and injectivity of `toL.onVertex` and `M.incl.onVertex` (`Language.Embedding`). Statement unchanged. No third stub. Edges into `infra_83_bm_img_general`.
 
+### infra_83_insupp_incl_general proved (Dec 9)
+English (aec.tex 3376, 3383): the inclusion `X_H → Y_H` is the specified edge of the presentation (`hpres`), and `onOrder` commutes with that edge. A supported element of `F(J)` therefore stays supported, on the same finite suborder, after the inclusion into `F(Z)`. The round-trip is `Language.Equiv.apply_symm_apply`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### Handoff (Dec 9, after 642ab767)
 - `c0069dba`: pre-split `infra_83_bm_elem_rep_image_general` into `infra_83_bm_elem_rep_label_general` and `infra_83_bm_elem_rep_coord_general`. The coordinate equality is stated after `u.label = t'.label`, with `Fin.cast` along `hlab.symm`, so `SupportTerm.ext_of_label_eq` applies. Statement of the image lemma unchanged. Edges into it.
 - `b0ba3679`: label proved. The tag of `occH y` transfers along `t` by `infra_83_bm_elem_term_transfer_general`; `hys` and the uniqueness clause of `ExpWit83.repL` give `u.label = t'.label`. Axioms the standard three.
