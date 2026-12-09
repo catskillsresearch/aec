@@ -4419,13 +4419,11 @@
   ],
   "infra_82_mixed_reflect_above": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_82_mixed_reflect_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4446,7 +4444,6 @@
   ],
   "infra_82_mixed_reflect_types": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7082,7 +7079,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T03:24:10Z",
+ "generated": "2026-12-09T03:26:02Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

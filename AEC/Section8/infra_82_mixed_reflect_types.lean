@@ -87,7 +87,33 @@ theorem infra_82_mixed_reflect_types {K : AbstractElementaryClass.{u}}
             (∀ v, Function.Bijective (e.onVertex v)) →
             (∀ j, e.mapOcc (Z j) = Wcopy j) →
             PairOrbitEq M₁ M₂ σ t₁ t₂ := by
-  sorry
+  obtain ⟨T1, hT1, hSm⟩ := infra_82_reflect_small_type W P _hpack _hiso hTA R hR
+  have hT1W : EligibleSubclass W.eligible T1 := EligibleSubclass.trans hT1 hR
+  obtain ⟨T, hT, hTest⟩ :=
+    infra_82_mixed_preserve_test W P _hpack _harr _hiso hord hElig T1 hT1W
+  refine ⟨T, EligibleSubclass.trans hT hT1, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hM hMeq hN hNeq hlt ι t₁ t₂ hι σ β hβσ _hX _hY hβt γ Z hZ γ₂ Z₂ hZ₂
+    Wcopy hCopy e he hbij hmatch
+  -- the small-level type match
+  have hsgt := hSm M₁ M₂ N₁ N₂ f₁ f₂ (hT.1 hM) hMeq (hT.1 hN) hNeq hlt t₁ t₂ hι σ β hβσ hβt
+    Z hZ Z₂ hZ₂ Wcopy hCopy e he hbij hmatch
+  -- `e` takes the indicated base entries to their counterparts
+  have hbase : ∀ i (x : Occurrence K S (W.asSystem M₁.hμ M₁.X)),
+      t₁ i = M₁.incl.mapOcc x → t₂ i = M₂.incl.mapOcc (e.mapOcc x) := by
+    intro i x hx
+    obtain ⟨ρ, hρ, top, g1, g2, -, -, hc, hv⟩ := hsgt
+    have hident := hv (Sum.inl i)
+    change g1.mapOcc (t₁ i) = g2.mapOcc (t₂ i) at hident
+    rw [hx] at hident
+    have hpush := DFunLike.congr_fun (hc x.1) x.2
+    change (g1.onVertex x.1) ((M₁.incl.onVertex x.1) x.2) =
+      (g2.onVertex x.1) ((M₂.incl.onVertex x.1) ((e.onVertex x.1) x.2)) at hpush
+    have hcomm : g1.mapOcc (M₁.incl.mapOcc x) = g2.mapOcc (M₂.incl.mapOcc (e.mapOcc x)) :=
+      congrArg (fun z : ((W.asSystem hρ top).obj x.1).carrier =>
+        (⟨x.1, z⟩ : Occurrence K S (W.asSystem hρ top))) hpush
+    exact mapOcc_injective g2 (hident.symm.trans hcomm)
+  -- apply the small pair isomorphism test
+  exact hTest M₁ M₂ hM hMeq e he hbij σ t₁ t₂ hι hbase hsgt
 
 end
 end AEC
