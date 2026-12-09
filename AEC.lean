@@ -492,5 +492,7 @@ public import AEC.Section8.infra_83_remove_arity_general
 public import AEC.Section8.infra_83_bounded_arity_isolation_general
 public import AEC.Section8.infra_83_vertex_ls_general
 public import AEC.Section8.infra_83_homogeneous_hulls_general
+public import AEC.Section8.infra_83_samples_high_general
+public import AEC.Section8.infra_83_sample_expansion_general
 public import AEC.Section8.infra_83_samples_language_general
 public import AEC.Section8.Lemma83GeneralStages
