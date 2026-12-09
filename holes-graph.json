@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T00:25:36Z",
+ "updated": "2026-12-09T00:28:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1531,
+ "sorryCount": 47,
+ "doneCount": 1532,
  "counts": {
-  "open": 38,
+  "open": 37,
   "blocked": 42,
   "provisional": 124,
-  "done": 1531,
+  "done": 1532,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 37,
   "blocked": 38,
   "provisional": 91,
-  "done": 1370,
+  "done": 1371,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_el_cocone",
+   "id": "infra_78s_el_galois",
    "from": "open",
    "to": "done"
   }
@@ -29714,7 +29714,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_78s_el_galois",
     "infra_78s_el_inv5"
    ],
    "declKind": "theorem",
@@ -29915,7 +29914,7 @@
    "label": "Prop 7.8 (scheme): the mark keeps realizing p in the union pair",
    "section": 7,
    "file": "AEC/Section7/infra_78s_el_galois.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2948 'with a single fixed b in all the upper objects'; 2944 'a realization b of the free lift of p'",
    "path": "main",
@@ -29923,16 +29922,17 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): the mark keeps realizing p in the union pair",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_78s_es_galois"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66442,6 +66442,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_78s_es_galois",
+   "to": "infra_78s_el_galois",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66583,7 +66588,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_eb_succ",
-  "infra_78s_el_galois",
   "infra_78s_el_inv5",
   "infra_9_6_above",
   "infra_9_7_above",

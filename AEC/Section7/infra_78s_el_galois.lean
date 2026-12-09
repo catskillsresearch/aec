@@ -2,12 +2,14 @@ module
 
 public import AEC.Section7.infra_78s_eb_engine
 public import AEC.Section7.infra_78s_es_galois
+public import AEC.Section6.ProductTiedScheme
+public import AEC.Section6.infra_613s_trans
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: the mark keeps realizing p at a limit stage — the Galois type of b over X is unchanged when the pair X_a ≤ Y_a is moved into the union pair
 - excerpt: aec.tex 2948 "with a single fixed b in all the upper objects"; 2944 "a realization b of the free lift of p"
-- note: piece of `infra_78s_eb_limit`; the diagrams over small queries in X are preserved by the leg Y_a → Y_∞ (`infra_78s_es_galois`). Stub (Dec 8).
+- note: piece of `infra_78s_eb_limit`; the diagrams over small queries in X are preserved by the leg Y_a → Y_∞ (`infra_78s_es_galois`). Proved (Dec 8): the stage's mark type gives the diagrams of p over small queries (`infra_612s_dEq_of_sameGalois`), the leg preserves them (`diagram_preserved`), and `infra_78s_es_galois` concludes. Not a repair.
 -/
 
 @[expose] public section
@@ -45,7 +47,29 @@ theorem infra_78s_el_galois (W : WorkingScheme K S) (hW : IsWorkingPackage W) [C
           SameGaloisType p ((asTuple j0 hj0 b0).restrict ι0 hι0) (Equiv.refl _) (Equiv.refl _) →
           SameGaloisType p ((asTuple ju hju (lY.mapOcc ∘ b0)).restrict (SystemArrow.comp ι0 lX)
             (W.comp _ _ hι0 hlX)) (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  obtain ⟨T, hT, H⟩ := infra_78s_es_galois W hW T5 hT5
+  refine ⟨T, hT, ?_⟩
+  intro μ κ hμT hκT hμκ hμ hκ X p hν hpμ X0 Y0 Xu Yu ι0 hι0 j0 hj0 b0 lX hlX lY hlY ju hju hsq hg
+  have hsqv : ∀ v x, lY.onVertex v (j0.onVertex v x) = ju.onVertex v (lX.onVertex v x) :=
+    fun v x => DFunLike.congr_fun (congrArg (fun e => e.onVertex v) hsq) x
+  refine H μ κ hμT hκT hμκ hμ p ((asTuple ju hju (lY.mapOcc ∘ b0)).restrict
+    (SystemArrow.comp ι0 lX) (W.comp _ _ hι0 hlX)) (Equiv.refl _) hν rfl hpμ (fun {β} Z hβ => ?_)
+  have hκ0 := W.eligible_infinite κ hκ
+  have hs : #(p.idx ⊕ β) < κ := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt hκ0 (hpμ.trans hμκ) (hβ.trans hμκ)
+  have D1 := infra_612s_dEq_of_sameGalois hg Z hpμ hβ
+  have D2 := W.diagram_preserved Y0 Yu lY hlY
+    (alignJoint (Equiv.refl _) (typeJoint (p := (asTuple j0 hj0 b0).restrict ι0 hι0) Z)) hs hs
+  have D3 := W.diagram_trans _ _ _ _ _ _ D1 D2
+  refine infra_613s_diagramEq_of_eq D3 (fun t => ?_) (fun t => ?_)
+  · rcases t with t | t <;> rfl
+  · rcases t with t | t
+    · rfl
+    · show (⟨(Z t).1, lY.onVertex (Z t).1 (j0.onVertex (Z t).1 (ι0.onVertex (Z t).1 (Z t).2))⟩ :
+          Occurrence K S (W.asSystem hκ Yu)) =
+        ⟨(Z t).1, ju.onVertex (Z t).1 (lX.onVertex (Z t).1 (ι0.onVertex (Z t).1 (Z t).2))⟩
+      rw [hsqv]
 
 end
 end AEC

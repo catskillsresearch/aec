@@ -4185,3 +4185,7 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   these unions have size κ, since ρ^+ < κ." `general_54_directed_union` on the chains X_a, Y_a (a < k; |k|·κ = κ),
   the union arrow X_∞ → Y_∞ by its universal property. The identity law of the chain is derived (the self-steps
   are idempotent injective arrows), not assumed. Not a repair.
+- `infra_78s_el_galois` proved (Dec 8): aec.tex 2948 "with a single fixed b in all the upper objects". The
+  stage's mark type gives the diagrams of p over queries of size < λ (`infra_612s_dEq_of_sameGalois`), the leg
+  Y_a → Y_∞ preserves them, and the cross-level realization `infra_78s_es_galois` gives the Galois type of p in
+  the union pair. Not a repair.
