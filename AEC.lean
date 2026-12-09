@@ -390,6 +390,10 @@ public import AEC.Section7.infra_713s_wf_succ
 public import AEC.Section7.infra_713s_wf_claim
 public import AEC.Section7.infra_713s_wf_products
 public import AEC.Section7.infra_713s_wf_step
+public import AEC.Section7.infra_713s_wf_sc_pair
+public import AEC.Section7.infra_713s_wf_sc_bc
+public import AEC.Section7.infra_713s_wp_list
+public import AEC.Section7.infra_713s_wp_transfer
 public import AEC.Section7.infra_713s_wt_prechain
 public import AEC.Section7.infra_713s_wt_limit
 public import AEC.Section7.infra_713s_wt_succ

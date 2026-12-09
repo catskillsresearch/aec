@@ -2790,6 +2790,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_713s_wf_sc_bc": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wf_sc_pair": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_713s_wf_sc_prod": [
    "propext",
    "sorryAx",
@@ -2816,6 +2828,18 @@
   ],
   "infra_713s_witness_unique": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wp_list": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_713s_wp_transfer": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7050,7 +7074,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T01:51:13Z",
+ "generated": "2026-12-09T01:54:03Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7589,11 +7613,15 @@
   "infra_713s_wf_first": "theorem",
   "infra_713s_wf_limit": "theorem",
   "infra_713s_wf_products": "theorem",
+  "infra_713s_wf_sc_bc": "theorem",
+  "infra_713s_wf_sc_pair": "theorem",
   "infra_713s_wf_sc_prod": "theorem",
   "infra_713s_wf_step": "theorem",
   "infra_713s_wf_succ": "theorem",
   "infra_713s_witness": "theorem",
   "infra_713s_witness_unique": "theorem",
+  "infra_713s_wp_list": "theorem",
+  "infra_713s_wp_transfer": "theorem",
   "infra_713s_wt_free": "theorem",
   "infra_713s_wt_limit": "theorem",
   "infra_713s_wt_prechain": "theorem",

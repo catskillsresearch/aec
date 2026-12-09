@@ -4314,3 +4314,12 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   `infra_711_tiedFree_of_bijective` ported verbatim to any scheme (its proof never used the one-vertex shape). Code
   sharing: the single-model lemma could become a one-line corollary (`S = oneVertexShape`); left in place to avoid an
   import reshuffle of proved files. Not a repair.
+
+- `infra_713s_wf_sc_prod` pre-decomposed and assembled (Dec 8 evening), as `infra_711_succ_product_of_parts`:
+  `infra_713s_wf_sc_pair` (finite product rules for `(x, bᵢ)`, counterpart of `infra_711_succ_pair`) and
+  `infra_713s_wf_sc_bc` (free base change, counterpart of `infra_711_succ_base_change`); `infra_713s_pairUp` as
+  `infra_711_pairUp`. `infra_713s_wf_products` split into `infra_713s_wp_list` (counterpart of `infra_712_products_L`)
+  and `infra_713s_wp_transfer` (counterpart of `infra_712_productTied_transfer`); its own glue (counterpart of
+  `infra_712_products_of_L`, ≈40 lines, no truncation needed) is still a sorry. Code sharing: `General.consJoint` is
+  stated for any scheme; the single-model `TupleList.consJoint` is its `oneVertexShape` instance (not rewired, to keep
+  proved files untouched). Not a repair.
