@@ -454,7 +454,6 @@ public import AEC.Section8.infra_82_mixed_compute_diag
 public import AEC.Section7.infra_73s_exclusive
 public import AEC.Section7.infra_73s_alt2_exists
 public import AEC.Section7.general_proposition_7_3
-public import AEC.Section8.infra_82_mark_type_auto
 public import AEC.Section6.infra_613s_local
 public import AEC.Section6.infra_613s_trans
 public import AEC.Section7.infra_713s_cf_project
