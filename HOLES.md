@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T01:15:37Z\
+**Updated:** 2026-12-09T01:19:13Z\
 **`sorry` tokens in `AEC/`:** 45 · 35 open · 35 blocked · 0 idk · 1552 done + 119 provisional · 1741 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,23 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `general_proposition_7_8_scheme` | blocked | done |
-| `general_theorem_7_9_scheme` | blocked | done |
-| `general_theorem_7_9_scheme_exists` | blocked | done |
-| `infra_11_13_dom_hull_embed` | open | done |
-| `infra_713s_witness` | blocked | open |
-| `infra_78s_eb_matrix` | provisional | done |
-| `infra_78s_eb_succ` | provisional | done |
-| `infra_78s_en_build` | provisional | done |
-| `infra_78s_engine` | provisional | done |
-| `infra_78s_pair` | blocked | done |
-| `infra_78s_sc_close` | provisional | done |
-| `infra_78s_scc_copy` | open | done |
-| `infra_79s_lift_isolate` | blocked | done |
-| `infra_82_exists_general` | provisional | done |
-| `infra_82_finite_realization` | blocked | done |
+_None._
 
 ## Open now
 

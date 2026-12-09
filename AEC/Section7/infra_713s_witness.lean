@@ -24,7 +24,8 @@ open FirstOrder Cardinal
 witnessing chain. -/
 theorem infra_713s_witness {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],

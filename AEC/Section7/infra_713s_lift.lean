@@ -29,7 +29,8 @@ type along a permitted `f : X → B` is product-independent and is the unique wh
 with the lifted finite data. -/
 theorem infra_713s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
@@ -55,7 +56,7 @@ theorem infra_713s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
                 (Equiv.refl _) (Equiv.refl _)) →
             SameGaloisType q q' eq' (Equiv.refl _) := by
   obtain ⟨T1, h1, H1⟩ := infra_713s_lift_proj W hW T5 hT5
-  obtain ⟨T2, h2, H2⟩ := infra_713s_lift_det W hW T5 hT5
+  obtain ⟨T2, h2, H2⟩ := infra_713s_lift_det W hW T5 hT5 Cl
   refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
   rintro μ ⟨m1, m2⟩ hμ X L _ _ _ hPI hsz B f hf q eq htied hq
   exact ⟨H1 μ m1 hμ X L hPI hsz B f hf q eq htied hq, H2 μ m2 hμ X L hPI hsz B f hf q eq htied hq⟩

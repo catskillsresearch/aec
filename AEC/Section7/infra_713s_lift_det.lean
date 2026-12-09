@@ -32,7 +32,8 @@ open FirstOrder Cardinal
 /-- A tied-free lift of the whole type is determined by its finite projections (witnessed uniqueness at the receiving base). -/
 theorem infra_713s_lift_det {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
@@ -52,7 +53,7 @@ theorem infra_713s_lift_det {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   obtain ⟨T1, h1, Hcf⟩ := infra_713s_cf_project W hW T5 hT5
   obtain ⟨T2, h2, Hpi⟩ := infra_713s_pi_core W hW T5 hT5
   obtain ⟨T3, h3, Hlp⟩ := infra_713s_lift_proj W hW T5 hT5
-  obtain ⟨T4, h4, Huq⟩ := infra_713s_unique W hW T5 hT5
+  obtain ⟨T4, h4, Huq⟩ := infra_713s_unique W hW T5 hT5 Cl
   refine ⟨((T1 ∩ T2) ∩ T3) ∩ T4, ((h1.inter h2).inter h3).inter h4, ?_⟩
   rintro μ ⟨⟨⟨m1, m2⟩, m3⟩, m4⟩ hμ X L _ _ _ hPI hS B f hf q eq hq hqν q' eq' hq'ν hfin
   have hpi := Hlp μ m3 hμ X L hPI hS B f hf q eq hq hqν

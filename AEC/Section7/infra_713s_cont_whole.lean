@@ -67,7 +67,7 @@ theorem infra_713s_cont_whole {K : AbstractElementaryClass.{u}} {S : SystemShape
   obtain ⟨T2, h2, Hcf⟩ := infra_713s_cf_project W hW T5 hT5
   obtain ⟨T3, h3, Hex⟩ := infra_610s_exist W hW T5 hT5
   obtain ⟨T4, h4, Huq⟩ := infra_610s_unique W hW T5 hT5
-  obtain ⟨T6, h6, Hld⟩ := infra_713s_lift_det W hW T5 hT5
+  obtain ⟨T6, h6, Hld⟩ := infra_713s_lift_det W hW T5 hT5 Cl
   refine ⟨(((T1 ∩ T2) ∩ T3) ∩ T4) ∩ T6, (((h1.inter h2).inter h3).inter h4).inter h6, ?_⟩
   rintro μ ⟨⟨⟨⟨m1, -⟩, -⟩, -⟩, -⟩ hμ X L _ _ _ hPI hsz μ' hμ' - ⟨⟨⟨⟨n1, n2⟩, n3⟩, n4⟩, n6⟩ hle
     C' g hg b e hb ht hfin

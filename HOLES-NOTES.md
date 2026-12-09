@@ -4256,3 +4256,10 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   (`infra_79s_factorImage`); occurrence counts by `General.cardOcc`. Not a repair.
 - `infra_78s_scc_copy` proved (Dec 8): Lemma 6.9 (`infra_69s_exists_seq`) at κ with test size λ gives τ = λ and more
   than λ indices; λ of them are kept, and the exception estimate passes to the subfamily. Not a repair.
+- **REPAIR OF STUB DECOMPOSITION (Dec 8): the 7.13 witness/uniqueness stubs take the level closure `Cl`.**
+  aec.tex 3062 (Lemma 7.12 proof) "Theorem 7.9 supplies an all-dominated realization over M_i + b_i. Primeness
+  embeds it into a compatible actual ambient over this tuple". The general Theorem 7.9
+  (`general_theorem_7_9_scheme`) is stated relative to a level closure `Cl` (its Definition 7.7 clause), so
+  `infra_713s_witness`, `infra_713s_unique`, `infra_713s_lift_det` and `infra_713s_lift` now take
+  `(Cl : General.LevelClosure W T5)`, as `infra_713s_continuity`, `infra_713s_cont_whole` and
+  `general_theorem_7_13_scheme` already do. No statement is otherwise changed.

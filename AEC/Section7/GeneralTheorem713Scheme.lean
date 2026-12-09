@@ -93,8 +93,8 @@ theorem general_theorem_7_13_scheme {K : AbstractElementaryClass.{u}} {S : Syste
             (g : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ N)),
             (∀ v, (g.onVertex v).comp (f.onVertex v) = (h.onVertex v).comp (L.incl.onVertex v)) ∧
             ∀ a, g.mapOcc (b a) = h.mapOcc (L.whole.val a)) := by
-  obtain ⟨T1, h1, hU⟩ := infra_713s_unique W hW T5 hT5
-  obtain ⟨T2, h2, hL⟩ := infra_713s_lift W hW T5 hT5
+  obtain ⟨T1, h1, hU⟩ := infra_713s_unique W hW T5 hT5 Cl
+  obtain ⟨T2, h2, hL⟩ := infra_713s_lift W hW T5 hT5 Cl
   obtain ⟨T3, h3, hC⟩ := infra_713s_continuity W hW T5 hT5 Cl
   obtain ⟨T4, h4, h79⟩ := general_theorem_7_9_scheme W hW T5 hT5 Cl
   refine ⟨T1 ∩ T2 ∩ T3 ∩ T4, ((h1.inter h2).inter h3).inter h4, ?_⟩

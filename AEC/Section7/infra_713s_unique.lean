@@ -28,7 +28,8 @@ open FirstOrder Cardinal
 product-independent list of finite tuples is determined by the product data on finite sublists. -/
 theorem infra_713s_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
@@ -38,7 +39,7 @@ theorem infra_713s_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           General.ProductIndependentTied L' →
           (∀ i, SameGaloisType (L.one i) (L'.one (e i)) (ei i) (Equiv.refl _)) →
           SameGaloisType L.whole L'.whole (Equiv.sigmaCongr e ei) (Equiv.refl _) := by
-  obtain ⟨T1, h1, H1⟩ := infra_713s_witness W hW T5 hT5
+  obtain ⟨T1, h1, H1⟩ := infra_713s_witness W hW T5 hT5 Cl
   obtain ⟨T2, h2, H2⟩ := infra_713s_witness_unique W hW T5 hT5
   refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
   rintro μ ⟨m1, m2⟩ hμ X L _ _ _ hPI hsz L' _ e ei hPI' hone
