@@ -542,6 +542,8 @@ public import AEC.Section8.infra_83_bm_elem_term_exists_general
 public import AEC.Section8.infra_83_bm_elem_term_transfer_general
 public import AEC.Section8.infra_83_bm_elem_term_general
 public import AEC.Section8.infra_83_bm_elem_rep_host_general
+public import AEC.Section8.infra_83_bm_elem_rep_label_general
+public import AEC.Section8.infra_83_bm_elem_rep_coord_general
 public import AEC.Section8.infra_83_bm_elem_rep_image_general
 public import AEC.Section8.infra_83_bm_elem_rep_general
 public import AEC.Section8.infra_83_bm_elem_arrow_general

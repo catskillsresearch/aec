@@ -4849,6 +4849,12 @@ aec.tex 3374: "the positions representing u in J_H + W_H." aec.tex 3378: "The sp
 ### infra_83_bm_elem_rep_host_general proved (Dec 9)
 English (aec.tex 3374): "the positions representing u in J_H + W_H." This is the field `Template83G.repLH`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
+### infra_83_bm_elem_rep_image_general pre-split (Dec 9)
+aec.tex 3374: "the positions representing u in J_H + W_H." aec.tex 3378: "The specified positions match those representing an actual tuple u_* ∈ Y." aec.tex 3382: "The host-order embedding identifies u with u_*."
+- `infra_83_bm_elem_rep_label_general` (sorry): the representation tag of the entry transfers along `t` to `E.occ ⟨y.1, ys⟩`, so `u.label = t'.label` by the uniqueness clause of `ExpWit83.repL`.
+- `infra_83_bm_elem_rep_coord_general` (sorry): stated after `u.label = t'.label`, with `Fin.cast` along `hlab.symm`, so `SupportTerm.ext_of_label_eq` applies. Each coordinate, as `coord 2 k` applied to `t`, is a chart position; `BMChartMatch83` and `cL_inj` send it to `lexSumEmb83 φJ φW`.
+- `infra_83_bm_elem_rep_image_general` is proved from the two: the pushed term equals `t'`, and `t'.realize` is `eL⁻¹ (toL ys)`. Statement unchanged. Edges into `infra_83_bm_elem_rep_image_general`.
+
 ### Handoff (Dec 9, after a1abdb6a)
 - `bcbdfd4c`: pre-split `infra_83_bm_elem_term_general` into `infra_83_bm_elem_term_exists_general` and one transfer lemma `infra_83_bm_elem_term_transfer_general` (the vertex sort and equality of terms are the same fact: any formula over the bundle of `s` transfers). Statement unchanged. Edges into `infra_83_bm_elem_term_general`.
 - `bc70eb64`: transfer proved from `BMSample83.transfer` (`2|s| ≤ N` gives `|s| ≤ N`). Axioms the standard three.

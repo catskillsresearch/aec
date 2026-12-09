@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.BAMatch83
+public import AEC.Section8.infra_83_bm_elem_rep_label_general
+public import AEC.Section8.infra_83_bm_elem_rep_coord_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -24,7 +26,8 @@ J_H + W_H"; "The specified positions match those representing an actual tuple u_
 host-order embedding identifies u with u_*." The support term from `repLH` is sent by
 `lexSumEmb83 φJ φW` to the `J + W` representation of the matching occurrence (`ExpWit83.repL`),
 using `BMChartMatch83` and the identification `occH y = tH s t`, `E.occ ⟨y.1, ys⟩ = B.tv s t`.
-Piece of `infra_83_bm_elem_rep_general`. -/
+Piece of `infra_83_bm_elem_rep_general`. Proved from `infra_83_bm_elem_rep_label_general` and
+`infra_83_bm_elem_rep_coord_general`: the two make the pushed term equal to `ExpWit83.repL`. -/
 theorem infra_83_bm_elem_rep_image_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
@@ -49,7 +52,16 @@ theorem infra_83_bm_elem_rep_image_general {K : AbstractElementaryClass.{u}} {S 
     SL.fs.realize y.1 ⟨u.label, (Charts83G.lexSumEmb83 φJ φW) ∘ u.pos,
         (Charts83G.lexSumEmb83 φJ φW).strictMono.comp u.increasing⟩ =
       (E.Sm.eL y.1).symm (E.Sm.toL.onVertex y.1 ys) := by
-  sorry
+  obtain ⟨t', -, huniq', hco', hreal'⟩ := E.repL y.1 ys
+  have hlab := infra_83_bm_elem_rep_label_general D I hI N κ B E y s hs0 hs ys t ht hys u htag t'
+    huniq'
+  have hpos := infra_83_bm_elem_rep_coord_general D I hI N κ B E φJ φW hm y s hs0 hs ys t ht hys u
+    hco t' hlab hco'
+  have htEq : t' = ⟨u.label, (Charts83G.lexSumEmb83 φJ φW) ∘ u.pos,
+      (Charts83G.lexSumEmb83 φJ φW).strictMono.comp u.increasing⟩ :=
+    SupportTerm.ext_of_label_eq hlab.symm hpos
+  rw [← htEq]
+  exact hreal'
 
 end
 end AEC
