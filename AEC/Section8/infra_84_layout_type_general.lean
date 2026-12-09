@@ -26,8 +26,8 @@ is the prescribed free extension. Lemma 7.2 determines its joint type. The argum
 both to (8) and to the specified image inside T'." The any-scheme Lemma 7.2 is
 `general_lemma_7_2`. -/
 theorem infra_84_layout_type_general (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) :
-    type_of% (general_lemma_7_2 (K := K) (S := S)) := by
-  sorry
+    type_of% (general_lemma_7_2 (K := K) (S := S)) :=
+  general_lemma_7_2 (K := K) (S := S)
 
 end
 end AEC
