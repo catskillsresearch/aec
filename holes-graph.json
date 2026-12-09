@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T17:16:02Z",
+ "updated": "2026-12-09T18:17:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 39,
- "doneCount": 1628,
+ "sorryCount": 42,
+ "doneCount": 1627,
  "counts": {
-  "open": 30,
+  "open": 32,
   "blocked": 28,
-  "provisional": 100,
-  "done": 1628,
+  "provisional": 101,
+  "done": 1627,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 32,
   "blocked": 28,
-  "provisional": 69,
-  "done": 1460,
+  "provisional": 70,
+  "done": 1459,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_thin_scheme_general",
+   "id": "infra_84_core",
+   "from": "blocked",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_84_layout_type_general",
+   "from": "done",
+   "to": "open"
+  },
+  {
+   "id": "infra_84_small_witness_general",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -61,7 +71,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 9,
+   "T4": 8,
    "T5": 2
   },
   "idk": {
@@ -47071,9 +47081,9 @@
    "label": "Lem 8.4 testing bound",
    "section": 8,
    "file": "AEC/Section8/infra_84_core.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47123,7 +47133,7 @@
    "file": "AEC/Section8/infra_84_determine_general.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A small witness determines the comparisons of v and v'.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Agreement on tests of size at most k(σ) determines every joint test of size < ν.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47133,12 +47143,17 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
+    "infra_84_layout_bound_general",
+    "infra_84_layout_type_general",
+    "infra_84_local_real_general",
     "infra_84_small_witness_general"
    ],
    "declKind": "theorem",
    "deps": [
     "infra_84_bound_step_general",
+    "infra_84_layout_bound_general",
     "infra_84_layout_type_general",
+    "infra_84_local_real_general",
     "infra_84_local_sat_general",
     "infra_84_placed_general",
     "infra_84_small_witness_general",
@@ -47524,6 +47539,34 @@
    "column": 6
   },
   {
+   "id": "infra_84_layout_bound_general",
+   "label": "8.4 layout bound",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_layout_bound_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The Proposition 6.3 bound depends only on the candidate arity and the template, and is below ν.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout bound",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_layout_chart",
    "label": "8.4 two-segment chart (L5)",
    "section": 8,
@@ -47868,16 +47911,16 @@
    "label": "8.4 layout joint type",
    "section": 8,
    "file": "AEC/Section8/infra_84_layout_type_general.lean",
-   "status": "done",
+   "status": "open",
    "blocker": null,
-   "detail": "Lemma 7.2 for layout (8).",
+   "detail": "Joint type of (u, b) with a tuple of A_H' inside T equals its type in layout (8), and the same in T' through U ≃ U'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 layout joint type",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 0,
+   "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47885,6 +47928,35 @@
    "idk": false,
    "axioms": [
     "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_84_local_real_general",
+   "label": "8.4 local realization",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_local_real_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A bounded candidate and a bounded test over the layout are realized at the level of U_H'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 local realization",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -48194,7 +48266,7 @@
    "file": "AEC/Section8/infra_84_placed_general.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Lemma 6.4 lifts the comparisons.",
+   "detail": "Lemma 6.4, well-ordered clause: the local realization lifts to a placed comparison over layout (8).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -48488,9 +48560,9 @@
    "label": "8.4 small witness",
    "section": 8,
    "file": "AEC/Section8/infra_84_small_witness_general.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Disagreement yields a witness within the bound.",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_layout_bound_general, infra_84_layout_type_general, infra_84_local_real_general. Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -48499,9 +48571,19 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_layout_bound_general",
+    "infra_84_layout_type_general",
+    "infra_84_local_real_general"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_84_layout_bound_general",
+    "infra_84_layout_type_general",
+    "infra_84_local_real_general",
+    "infra_84_placed_general",
+    "infra_84_thin_scheme_general"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -48509,7 +48591,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_strip_extension",
@@ -48807,7 +48889,7 @@
    "file": "AEC/Section8/infra_84_thin_scheme_general.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Assemble the any-scheme thin witness.",
+   "detail": "A joint test of size at most k is a joint test of size < ν.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -68787,6 +68869,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_local_real_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_bound_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_type_general",
+   "to": "infra_84_small_witness_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_local_real_general",
+   "to": "infra_84_small_witness_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_placed_general",
+   "to": "infra_84_small_witness_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_layout_bound_general",
+   "to": "infra_84_small_witness_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_thin_scheme_general",
+   "to": "infra_84_small_witness_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68929,7 +69046,9 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_small_witness_general",
+  "infra_84_layout_bound_general",
+  "infra_84_layout_type_general",
+  "infra_84_local_real_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -6174,6 +6174,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_layout_bound_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_layout_chart": [
    "propext",
    "Classical.choice",
@@ -6231,6 +6237,13 @@
   ],
   "infra_84_layout_type_general": [
    "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_local_real_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7235,7 +7248,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T17:16:02Z",
+ "generated": "2026-12-09T18:17:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8454,6 +8467,7 @@
   "infra_84_layout_amalgam_T": "theorem",
   "infra_84_layout_arrow": "theorem",
   "infra_84_layout_arrow_T": "theorem",
+  "infra_84_layout_bound_general": "theorem",
   "infra_84_layout_chart": "theorem",
   "infra_84_layout_diagrams_general": "theorem",
   "infra_84_layout_diagrams_of_type": "theorem",
@@ -8466,6 +8480,7 @@
   "infra_84_layout_tests_determined": "theorem",
   "infra_84_layout_type_determined": "theorem",
   "infra_84_layout_type_general": "theorem",
+  "infra_84_local_real_general": "theorem",
   "infra_84_local_realization_sameD": "theorem",
   "infra_84_local_realization_single": "theorem",
   "infra_84_local_sat_general": "theorem",

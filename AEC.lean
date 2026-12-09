@@ -529,6 +529,7 @@ public import AEC.Section8.infra_83_ba_mark_transport_general
 public import AEC.Section8.infra_83_ba_mark_sample_general
 public import AEC.Section8.infra_83_ba_mark_join_general
 public import AEC.Section8.Lemma84Route
+public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.infra_84_present_general
 public import AEC.Section8.infra_84_subobject_general
 public import AEC.Section8.infra_84_strip_general
@@ -538,8 +539,10 @@ public import AEC.Section8.infra_84_bound_general
 public import AEC.Section8.infra_84_determine_general
 public import AEC.Section8.infra_84_layout_type_general
 public import AEC.Section8.infra_84_local_sat_general
+public import AEC.Section8.infra_84_local_real_general
 public import AEC.Section8.infra_84_placed_general
 public import AEC.Section8.infra_84_bound_step_general
+public import AEC.Section8.infra_84_layout_bound_general
 public import AEC.Section8.infra_84_small_witness_general
 public import AEC.Section8.infra_84_thin_scheme_general
 public import AEC.Section8.infra_83_ba_mark_general

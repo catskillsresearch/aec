@@ -1,12 +1,14 @@
 module
 
-public import AEC.Section8.Lemma84Route
+public import AEC.Section8.Lemma84Layout
+public import AEC.Section8.infra_84_small_witness_general
+public import AEC.Section8.infra_84_layout_bound_general
 public import AEC.Section8.infra_84_thin_scheme_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
-- source: aec.tex:3416
-- step: Disagreement of the two candidates yields a witness within the bound.
+- source: aec.tex:3405
+- step: Agreement on tests of size at most k(σ) determines every joint test of size < ν.
 -/
 
 @[expose] public section
@@ -20,10 +22,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- English (Lemma 8.4 proof, aec.tex 3411–3416): the joint diagrams of the layout are the type
-given by Lemma 7.2; mixed diagram saturation and Lemma 6.4 place a comparison; "If the two
-candidates disagree on the questioned test, their placed comparisons disagree and yield a
-witness within that bound." Tests in `U'` are read by the specified map. -/
+/-- English (Lemma 8.4, aec.tex 3399–3405): for each `σ < ν` there is a bound `k(σ) < ν`,
+uniform in the objects, such that comparisons of `v, v'` on joint tests from `U` and `C`
+of size at most `k(σ)` determine their comparisons on all such tests of size `< ν`.
+
+Assembly of aec.tex 3415–3416. `k` is the Proposition 6.3 function of
+`infra_84_layout_bound_general`, which does not depend on `H`, `H'`, or `V`. For one
+questioned test, the contrapositive of `infra_84_small_witness_general` supplies a
+disagreeing test of size at most `k(σ)`; `infra_84_thin_scheme_general` records that this
+witness still has size `< ν`. -/
 theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
@@ -31,14 +38,34 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     (_hord : IsOrdinaryScheme W) (_hElig : EligibleSubclass W.eligible W.eligible)
     (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) (hbound : Infra84Bound W) :
-    Lemma84Conclusion W P :=
-  infra_84_thin_scheme_general
-    (infra_84_small_witness_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
-      hpres hsub hstrip hembed h67
-      (infra_84_layout_type_general K S)
-      (infra_84_local_sat_general W _hpack)
-      infra_84_placed_general.{u, u}
-      (infra_84_bound_step_general W _hpack))
+    Lemma84Conclusion W P := by
+  obtain ⟨TT, hT, -, hlt⟩ :=
+    infra_84_layout_bound_general W _hpack W.eligible _hElig
+  let k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} := fun _ σ => TT.g (max σ ℵ₀)
+  refine ⟨TT.T, hT, k, ?_⟩
+  intro ν hν σ hσ
+  refine ⟨hlt ν hν σ hσ, ?_⟩
+  intro μ hμ hνμ M M' hM hM' iso isoX isoY C Tt Tt' aC aC' cT cT' uT uT'
+    haC haC' hcT hcT' huT huT' hfix hsq hsq' hb hb' htypes α v v' hα hAgree
+    ιU ιC ZU ZC hbig
+  by_contra hdis
+  let F : Infra84Frame W P := {
+    ν := ν, μ := μ, hν := Tail.mem hT hν, hμ := Tail.mem hT hμ, hνμ := hνμ
+    M := M, M' := M', hM := hM, hM' := hM'
+    iso := iso, isoX := isoX, isoY := isoY
+    C := C, Tt := Tt, Tt' := Tt'
+    aC := aC, aC' := aC', cT := cT, cT' := cT', uT := uT, uT' := uT'
+    haC := haC, haC' := haC', hcT := hcT, hcT' := hcT', huT := huT, huT' := huT'
+    hfix := hfix, hsq := hsq, hsq' := hsq'
+    hb := hb, hb' := hb', htypes := htypes
+    questU := ιU, questC := ιC, ZU := ZU, ZC := ZC, hquest := hbig
+  }
+  obtain ⟨ιU', ιC', ZU', ZC', _AH, _jAH, -, hle, -, hdis'⟩ :=
+    infra_84_small_witness_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
+      hpres hsub hstrip hembed h67 hbound TT F hν σ hσ v v' hα hdis
+  have hclose : #ιU' + #ιC' ≤ k ν σ ∧ #ιU' + #ιC' < ν :=
+    ⟨hle, infra_84_thin_scheme_general hle (hlt ν hν σ hσ)⟩
+  exact hdis' (hAgree ZU' ZC' hclose.1)
 
 end
 end AEC
