@@ -34,6 +34,9 @@ piece of `infra_83_bounded_arity_isolation_general`.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the identification `realEq` is produced
 here (3372 "The mixed stationary prescription first shows that the mark in Y_H realizes
 p_{X_H}"), no longer a field of the evaluated template.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hamR` is amalgamation on the sample
+levels (aec.tex 2643 "At sufficiently closed levels, C has amalgamation"; aec.tex 3339 "on a
+further class of sufficiently closed eligible levels"). `realEq` is read off the located `σ`.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hSL` is the fixed-data hypothesis of
 `infra_83_bm_toA_general` (aec.tex 2103 "Fixed distinguished data are included in this request").
 interpretation (not a repair of the English proof): 3379 "The host-order embedding identifies u
@@ -47,6 +50,7 @@ theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
+    (hamR : ∀ μ (hμR : μ ∈ R) (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
     (hLS : D.VertexLS) (hSL : DDFixedAt DD SL.pres SL.ft)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T) :
@@ -70,10 +74,8 @@ theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
   have htr :=
     infra_83_ba_mark_transport_general D hLS I hI E toA htoA G hG hcomm σ hloc
   have hsam := infra_83_ba_mark_sample_general D I hI E toA htoA σ
-  obtain ⟨eMk, -⟩ := D.hmarkC I hI
-  exact ⟨eMk.trans (P.arity (D.hT.1 hI) (D.X I hI)).symm,
-    infra_83_ba_mark_join_general D hLS I hI E toA htoA σ htr hsam
-      ((hTA (D.X I hI) E.Sm.M.X toA htoA).1) eMk⟩
+  exact infra_83_ba_mark_join_general hpack hamR D hLS I hI E toA htoA σ htr hsam
+    ((hTA (D.X I hI) E.Sm.M.X toA htoA).1)
 
 end
 end AEC

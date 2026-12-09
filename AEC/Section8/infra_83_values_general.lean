@@ -1,5 +1,6 @@
 module
 
+public import AEC.Section7.infra_79s_galois_trans
 public import AEC.Section8.infra_83_samples_language_general
 public import AEC.Section8.infra_83_homogeneous_hulls_general
 public import AEC.Section8.infra_83_evaluate_on_H_general
@@ -27,6 +28,9 @@ open FirstOrder Cardinal
 /-- Lemma 8.3, first sentence (aec.tex 3339): "There is a fixed set-sized finitary term template F^b
 such that, on a further class of sufficiently closed eligible levels, its values on well-orders are
 objects of C^b."
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the sample levels are cut down to the
+amalgamation subclass of `infra_79s_amalgam_subclass` (aec.tex 2643 "At sufficiently closed levels,
+C has amalgamation"; aec.tex 3339 "on a further class of sufficiently closed eligible levels").
 REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): the stub took an arbitrary template
 `F` and only asked for some marked pair of size `#I` at each level, which says nothing about `F`
 (it follows from Lemma 8.2's existence clause), while `infra_83_from_values` received an arbitrary
@@ -62,22 +66,27 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
         Lemma83Values W P F T val eX eY := by
   -- the stages of the English proof, in order; the levels are cut down to those closed enough
   -- for the isolation step (REPAIR OF STUB DECOMPOSITION, Dec 8 night: 3363 "Let H be a
-  -- well-order of a sufficiently closed input size λ")
-  obtain ⟨T5, hT5, H5⟩ := infra_83_isolation_matched_general W hpack R hR
-  have hR5 : EligibleSubclass W.eligible (R ∩ T5) :=
-    EligibleSubclass.inter hR ⟨fun _ h => hR.1 (hT5.1 h), hT5.2⟩
+  -- well-order of a sufficiently closed input size λ") and to an amalgamation subclass
+  -- (REPAIR OF STUB DECOMPOSITION, Dec 9: aec.tex 2643, 3339)
+  obtain ⟨Tam, hTam, hamal⟩ := infra_79s_amalgam_subclass W hpack R hR
+  have hRam : EligibleSubclass W.eligible Tam := EligibleSubclass.trans hTam hR
+  obtain ⟨T5, hT5, H5⟩ := infra_83_isolation_matched_general W hpack Tam hRam
+  have hR5 : EligibleSubclass W.eligible T5 := EligibleSubclass.trans hT5 hRam
   -- REPAIR OF STUB DECOMPOSITION (Dec 9): and to the levels of the arity-removal step
   -- (`RemoveArityLevels83`: countable cofinality, Lemma 8.2's existence, Galois transitivity)
   obtain ⟨T6, hE6, hRA⟩ := RemoveArityLevels83.exists W P hpack harr hiso _ hR5
   have hR6 : EligibleSubclass W.eligible T6 := EligibleSubclass.trans hE6 hR5
+  have ham6 : ∀ μ (hμT : μ ∈ T6) (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ :=
+    fun μ hμT hμ => hamal μ (hT5.1 (hE6.1 hμT)) hμ
   obtain ⟨SL, hSL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR6 hfix
   obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR6 SL
   obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR6 SL Hc hSL
   have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR6 D
-  have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR6 D
-    hLS hSL (H5.mono fun _ h => (hE6.1 h).2)
+  have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR6
+    ham6 D hLS hSL (H5.mono hE6.1)
   have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hord hElig _ hR6 D hLS hBA hRA
-  exact ⟨D.F, D.T, D.hT, fun _ h => (hE6.1 (D.hTR h)).1, _, _, _, D.values hLS hBA hAD⟩
+  exact ⟨D.F, D.T, D.hT, fun _ h => hTam.1 (hT5.1 (hE6.1 (D.hTR h))), _, _, _,
+    D.values hLS hBA hAD⟩
 
 end
 end AEC

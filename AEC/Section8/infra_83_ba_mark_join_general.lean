@@ -2,6 +2,9 @@ module
 
 public import AEC.Section8.infra_83_ba_mark_transport_general
 public import AEC.Section8.infra_83_ba_mark_sample_general
+public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section6.ProductTiedScheme
+public import AEC.Section8.ReflectGeneral
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -21,12 +24,16 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- The mark in `Y_H`, the sample mark over `toA`, and `p_{X_H}` as the free extension of `p_X`
-are one type. `SameGaloisType.trans_via` is one-vertex and same-level; `infra_79s_trans_at` needs
-amalgamation at the sample level, which this statement does not give. This is the composite.
+are one type. REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): amalgamation at the sample
+level is `hamR`, from aec.tex 2643 "At sufficiently closed levels, C has amalgamation" and aec.tex
+3339 "on a further class of sufficiently closed eligible levels". The identifying equivalence is
+built from the located `σ`, not from `hmarkC`.
 interpretation (aec.tex 3379, 3303). -/
 theorem infra_83_ba_mark_join_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    (hpack : IsWorkingPackage W)
+    (hamR : ∀ μ (hμR : μ ∈ R) (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ)
     (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
     {M : Type u} [SL.L.Structure M] (E : ExpWit83 SL.toSampleLangData83G DD M)
@@ -44,11 +51,10 @@ theorem infra_83_ba_mark_join_general {K : AbstractElementaryClass.{u}} {S : Sys
     (htie : SameGaloisType (P.assign (D.hT.1 hI) (D.X I hI))
       ((P.assign E.Sm.M.hμ E.Sm.M.X).restrict toA htoA)
       ((P.arity (D.hT.1 hI) (D.X I hI)).trans (P.arity E.Sm.M.hμ E.Sm.M.X).symm)
-      (Equiv.refl _))
-    (e : D.bIdx I hI ≃ Fin P.n) :
-    SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
-      (P.assign (D.hT.1 hI) (D.X I hI))
-      (e.trans (P.arity (D.hT.1 hI) (D.X I hI)).symm) (Equiv.refl _) := by
+      (Equiv.refl _)) :
+    ∃ realEq : D.bIdx I hI ≃ (P.assign (D.hT.1 hI) (D.X I hI)).idx,
+      SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
+        (P.assign (D.hT.1 hI) (D.X I hI)) realEq (Equiv.refl _) := by
   sorry
 
 end

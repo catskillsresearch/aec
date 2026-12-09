@@ -30,7 +30,10 @@ REPAIR OF STUB DECOMPOSITION (Dec 8 night, stage-5 split; not of the paper): pro
 piece `infra_83_ba_mark_general`, the matching piece `infra_83_ba_match_general` and the isolation
 property `hmatch` of the levels of `R` (`MatchedIsolation83`, supplied in `infra_83_values_general`
 by `infra_83_isolation_matched_general`; 3363 "Let H be a well-order of a sufficiently closed input
-size λ", 3385 "its fragment bound is below λ by closure"). -/
+size λ", 3385 "its fragment bound is below λ by closure").
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hamR` is amalgamation at the levels of `R`
+(aec.tex 2643 "At sufficiently closed levels, C has amalgamation"; aec.tex 3339 "on a further class
+of sufficiently closed eligible levels"). -/
 theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -39,11 +42,12 @@ theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
+    (hamR : ∀ μ (hμR : μ ∈ R) (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
     (hLS : D.VertexLS) (hSL : DDFixedAt DD SL.pres SL.ft)
     (hmatch : MatchedIsolation83 W R) : D.BoundedArity hLS := by
   intro I _ _ _ hI
-  refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hord hElig R hR D hLS hSL I hI,
+  refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hord hElig R hR hamR D hLS hSL I hI,
     fun q cIdx c hc hq => ?_⟩
   obtain ⟨l, hl, hlR, hIl, A, U, toA, htoA, incl, hincl, ι, r, hr, hι, halm, dU, hd, himg, hExt,
     hIso⟩ := infra_83_ba_match_general W P hpack harr hiso hTA hord hElig R hR D hLS hSL I hI q cIdx c
