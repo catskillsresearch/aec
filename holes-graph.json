@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T05:38:21Z",
+ "updated": "2026-12-09T05:51:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
+ "sorryCount": 53,
  "doneCount": 1606,
  "counts": {
-  "open": 33,
-  "blocked": 28,
+  "open": 43,
+  "blocked": 29,
   "provisional": 107,
   "done": 1606,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
-  "blocked": 28,
+  "open": 43,
+  "blocked": 29,
   "provisional": 75,
   "done": 1440,
   "idk": 0
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_83_eval_template_general",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -37078,6 +37084,34 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_XY_transport_general",
+   "label": "Lemma 8.3 (scheme): inclusions F(J_I) → F(Z_I) → F(J_I + W_I)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_XY_transport_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3364-3368 'X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): inclusions F(J_I) → F(Z_I) → F(J_I + W_I)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_X_hull_eq_FJ",
    "label": "Lemma 8.3 proof: in the pair2 template, the X-sort piece over J_H is (isomorphic to) F(J_H) over the J-skeleton, via restricted labels generating X from the J-skeleton (Lab83.labR_of_mem, closure_skeleton_eq)",
    "section": 8,
@@ -37711,7 +37745,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37738,7 +37772,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_bounded_arity_isolation_general",
@@ -38124,6 +38158,34 @@
    "blockers": []
   },
   {
+   "id": "infra_83_chart_order_general",
+   "label": "Lemma 8.3 (scheme): chart orders are linear orders on the chart sorts",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_chart_order_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3346 'Expand a sample by sorts for the orders and charts'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): chart orders are linear orders on the chart sorts",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_chart_relations",
    "label": "Lemma 8.3 proof: chart relations (X-/Y-chart predicates, chart orders) in the full language pairLangR4; template with chart relations (colors record the charts and their orders)",
    "section": 8,
@@ -38168,6 +38230,34 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_charts_size_general",
+   "label": "Lemma 8.3 (scheme): chart orders on H have size ",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_charts_size_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "H| and are padded|aec.tex 3362-3366 'The increasing distinguished sequences pad the chart orders'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): chart orders on H have size ",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_clause3_single",
    "label": "Lemma 8.3 (P.scheme), faithful clause (3) for any family of values of the right levels",
    "section": 8,
@@ -38191,6 +38281,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_colMap_functor",
+   "label": "Lemma 8.3: order maps of the chart colimits are functorial",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_colMap_functor.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3339 'a fixed set-sized finitary term template F^b' (Definition 5.2 functoriality)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3: order maps of the chart colimits are functorial",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
   },
   {
    "id": "infra_83_colim_card_eq",
@@ -39111,6 +39229,34 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_eval_chartlink_general",
+   "label": "Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_chartlink_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3374-3383",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_eval_colours_general",
    "label": "8.3 colours evaluated on H (general)",
    "section": 8,
@@ -39138,17 +39284,209 @@
    "idk": false
   },
   {
+   "id": "infra_83_eval_dd_general",
+   "label": "Lemma 8.3 (scheme): distinguished data carried by the evaluated maps",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_dd_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3301, Definition 5.2(2)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): distinguished data carried by the evaluated maps",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_mark_general",
+   "label": "Lemma 8.3 (scheme): the mark of Y_H, carried by F^b(f), named by closed terms",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_mark_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3346, 3309",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the mark of Y_H, carried by F^b(f), named by closed terms",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_occ_general",
+   "label": "Lemma 8.3 (scheme): occurrences of Y_H in the expansion, vertex reducts",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_occ_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3346, 3364",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): occurrences of Y_H in the expansion, vertex reducts",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_ret_general",
+   "label": "Lemma 8.3 (scheme): retractions of the evaluation and their supports",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_ret_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3348, 3376",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): retractions of the evaluation and their supports",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_supp_general",
+   "label": "Lemma 8.3 (scheme): horizontal supports and representation equalities",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_supp_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3364-3374, 3387",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): horizontal supports and representation equalities",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_eval_template_general",
    "label": "8.3 template read off the evaluation on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_template_general.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3362-3370: J_H, Z_H, W_H, X_H = F(J_H), Y_H = F(Z_H), L_H = F(J_H+W_H), presentation by F^b, reducts, witness covers, distinguished data, retractions, supports.",
+   "detail": "TRANSITIVE-BLOCKED on infra_83_XY_transport_general, infra_83_chart_order_general, infra_83_charts_size_general, infra_83_colMap_functor, infra_83_eval_chartlink_general, infra_83_eval_dd_general, infra_83_eval_mark_general, infra_83_eval_occ_general, infra_83_eval_ret_general, infra_83_eval_supp_general, infra_83_eval_wit_general. aec.tex 3362-3370: J_H, Z_H, W_H, X_H = F(J_H), Y_H = F(Z_H), L_H = F(J_H+W_H), presentation by F^b, reducts, witness covers, distinguished data, retractions, supports.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 template read off the evaluation on H (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_XY_transport_general",
+    "infra_83_chart_order_general",
+    "infra_83_charts_size_general",
+    "infra_83_colMap_functor",
+    "infra_83_eval_chartlink_general",
+    "infra_83_eval_dd_general",
+    "infra_83_eval_mark_general",
+    "infra_83_eval_occ_general",
+    "infra_83_eval_ret_general",
+    "infra_83_eval_supp_general",
+    "infra_83_eval_wit_general"
+   ],
+   "blockers": [
+    "infra_83_XY_transport_general",
+    "infra_83_chart_order_general",
+    "infra_83_charts_size_general",
+    "infra_83_colMap_functor",
+    "infra_83_eval_chartlink_general",
+    "infra_83_eval_dd_general",
+    "infra_83_eval_mark_general",
+    "infra_83_eval_occ_general",
+    "infra_83_eval_ret_general",
+    "infra_83_eval_supp_general",
+    "infra_83_eval_wit_general"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 2,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_wit_general",
+   "label": "Lemma 8.3 (scheme): vertex LS witness covers of the evaluated maps",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_wit_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3352-3354, 3368",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): vertex LS witness covers of the evaluated maps",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -46375,7 +46713,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46911,7 +47249,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48682,7 +49020,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49533,7 +49871,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -49573,7 +49911,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -49883,7 +50221,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -50449,7 +50787,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -67990,6 +68328,61 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_chart_order_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_colMap_functor",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_charts_size_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XY_transport_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_occ_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_mark_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_ret_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_wit_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_dd_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_supp_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_chartlink_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68132,9 +68525,17 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_ba_mark_general",
-  "infra_83_ba_match_general",
-  "infra_83_eval_template_general",
+  "infra_83_XY_transport_general",
+  "infra_83_chart_order_general",
+  "infra_83_charts_size_general",
+  "infra_83_colMap_functor",
+  "infra_83_eval_chartlink_general",
+  "infra_83_eval_dd_general",
+  "infra_83_eval_mark_general",
+  "infra_83_eval_occ_general",
+  "infra_83_eval_ret_general",
+  "infra_83_eval_supp_general",
+  "infra_83_eval_wit_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

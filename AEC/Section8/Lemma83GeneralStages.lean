@@ -533,6 +533,32 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (∀ z ∈ Q, Sum.elim (suppJ I hI) (suppW I hI) (ofLex z) ⊆ s) ∧
       InSupp83 W.template ((JH I hI).α ⊕ₗ (WH I hI).α) Q v
         ((genL I hI v).symm ((toLH I hI).onVertex v y))
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the chart positions of `J_H` and
+  `W_H` sit in the expanded structure `EH` as chart elements (`cJH`, `cWH`, in the chart order), and
+  each is the value of a term in the distinguished sequence on its horizontal support (`chartLink`):
+  3374 "Coordinate functions and representations preserve finite support. Thus the positions
+  representing u in J_H + W_H use a fixed finite number of indices per position"; 3377-3383 "The
+  specified positions match those representing an actual tuple u_* ∈ Y ... Extend the partial
+  matches to embeddings of the entire orders J_H, W_H into the respective sample orders ... The
+  initial partial maps are order embeddings by the recorded comparisons." -/
+  cJH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    (JH I hI).α → EH I hI
+  cWH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    (WH I hI).α → EH I hI
+  chartLink : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    (∀ z, ∃ t : SL.L.Term (Fin (suppJ I hI z).card × Fin SL.r),
+      cJH I hI z = @Language.Term.realize SL.L _ (lstr I hI) _
+        (Hull83.bundleOf (seq I hI) (suppJ I hI z) rfl) t) ∧
+    (∀ z, ∃ t : SL.L.Term (Fin (suppW I hI z).card × Fin SL.r),
+      cWH I hI z = @Language.Term.realize SL.L _ (lstr I hI) _
+        (Hull83.bundleOf (seq I hI) (suppW I hI z) rfl) t) ∧
+    (∀ a, @Language.Structure.RelMap SL.L _ (lstr I hI) 1 (SL.isChart 0) ![cJH I hI a]) ∧
+    (∀ a, @Language.Structure.RelMap SL.L _ (lstr I hI) 1 (SL.isChart 2) ![cWH I hI a] ∧
+      ¬ @Language.Structure.RelMap SL.L _ (lstr I hI) 1 (SL.isChart 0) ![cWH I hI a]) ∧
+    (∀ a b, @Language.Structure.RelMap SL.L _ (lstr I hI) 2 (SL.chartLt 0) ![cJH I hI a, cJH I hI b] ↔
+      a < b) ∧
+    (∀ a b, @Language.Structure.RelMap SL.L _ (lstr I hI) 2 (SL.chartLt 2) ![cWH I hI a, cWH I hI b] ↔
+      a < b)
 
 namespace Template83G
 

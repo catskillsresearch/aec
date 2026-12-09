@@ -2,6 +2,13 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section8.infra_83_eval_occ_general
+public import AEC.Section8.infra_83_eval_mark_general
+public import AEC.Section8.infra_83_eval_ret_general
+public import AEC.Section8.infra_83_eval_wit_general
+public import AEC.Section8.infra_83_eval_dd_general
+public import AEC.Section8.infra_83_eval_supp_general
+public import AEC.Section8.infra_83_eval_chartlink_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -31,7 +38,13 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): second piece of
 `infra_83_evaluate_on_H_general` (the template fields other than `EvalCol83G`). It is not split
 further yet: the later field groups (`hpres`/`hmark`, reducts and witness covers, distinguished
 data, retractions and supports) hold only for the canonical construction of `F^b`, `eX`, `eY`
-from the charts of `EH`, so they become lemmas once that construction is written as definitions. -/
+from the charts of `EH`, so they become lemmas once that construction is written as definitions.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): now proved from that construction
+(`Lemma83GeneralCharts`, `Lemma83GeneralChartsObj`: `J_I, Z_I, W_I` the chart colimits of the
+witness hulls, `F^b`, `X_I = N.pres J_I`, `Y_I = N.pres Z_I`, `L_I = N.pres (J_I + W_I)`) and the
+leaves `infra_83_chart_order_general`, `infra_83_colMap_functor`, `infra_83_charts_size_general`,
+`infra_83_XY_transport_general` and the field groups `infra_83_eval_{occ,mark,ret,wit,dd,supp,
+chartlink}_general`. -/
 theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -43,7 +56,62 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (A : EvalCol83G SL Hc) :
     ∃ (T' : Set Cardinal.{u}) (hT' : Tail W.eligible T') (h : T' ⊆ A.T)
       (D : Template83G W P R DD SL Hc), D.toEvalCol83G = A.restrict T' hT' h := by
-  sorry
+  classical
+  obtain ⟨TT⟩ := infra_72_testing_tail W hpack R hR
+  open Charts83G in
+  obtain ⟨occH, hinj, hrF, hrR⟩ := infra_83_eval_occ_general (DD := DD) Hc A TT.N
+  open Charts83G in
+  obtain ⟨bIdx, b, realEq, hmk, hmR, hmS⟩ := infra_83_eval_mark_general (DD := DD) Hc A TT.N occH
+  open Charts83G in
+  obtain ⟨ret, hrE, hrS⟩ := infra_83_eval_ret_general (DD := DD) Hc A TT.N occH
+  open Charts83G in
+  obtain ⟨w1, w2, w3⟩ := infra_83_eval_wit_general (DD := DD) Hc A TT.N
+  open Charts83G in
+  obtain ⟨d1, d2, d3, d4⟩ := infra_83_eval_dd_general (DD := DD) Hc A TT.N
+  open Charts83G in
+  obtain ⟨sJ, sW, sZ, hfin, rX, rY, rL⟩ := infra_83_eval_supp_general (DD := DD) Hc A TT.N
+  open Charts83G in
+  obtain ⟨cJ, cW, hlink⟩ := infra_83_eval_chartlink_general (DD := DD) Hc A TT.N sJ sW
+  refine ⟨A.T, A.hT, subset_rfl,
+    { toEvalCol83G := A.restrict A.T A.hT subset_rfl
+      F := Charts83G.FbT Hc
+      X := Charts83G.Xo Hc A TT.N
+      Y := Charts83G.Yo Hc A TT.N
+      incl := Charts83G.inclo Hc A TT.N
+      bIdx := bIdx, b := b, realEq := realEq
+      eX := Charts83G.eXo Hc A TT.N
+      eY := Charts83G.eYo Hc A TT.N
+      hpres := fun I _ _ _ hI => ⟨fun v x => by
+          show Charts83G.eYo Hc A TT.N I hI v ((Charts83G.XY Hc).ι I v
+            ((Charts83G.eXo Hc A TT.N I hI v).symm (Charts83G.eXo Hc A TT.N I hI v x))) = _
+          exact congrArg (fun z => Charts83G.eYo Hc A TT.N I hI v ((Charts83G.XY Hc).ι I v z))
+            ((Charts83G.eXo Hc A TT.N I hI v).symm_apply_apply x),
+        fun i j h x => Charts83G.eXo_edge Hc A TT.N I hI h x,
+        fun i j h x => Charts83G.eYo_edge Hc A TT.N I hI h x⟩
+      hmark := hmk
+      JH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 0 I⟩
+      ZH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 1 I⟩
+      WH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 2 I⟩
+      genX := Charts83G.eXo Hc A TT.N
+      genY := Charts83G.eYo Hc A TT.N
+      LH := Charts83G.Lo Hc A TT.N
+      toLH := Charts83G.toLo Hc A TT.N
+      genL := Charts83G.eLo Hc A TT.N
+      genXL := fun I _ _ _ hI v x => by
+        show Charts83G.eLo Hc A TT.N I hI v ((Charts83G.XY Hc).lam I v
+          ((Charts83G.eYo Hc A TT.N I hI v).symm (Charts83G.eYo Hc A TT.N I hI v
+            ((Charts83G.XY Hc).ι I v ((Charts83G.eXo Hc A TT.N I hI v).symm
+              (Charts83G.eXo Hc A TT.N I hI v x)))))) = _
+        rw [Language.Equiv.symm_apply_apply, Language.Equiv.symm_apply_apply,
+          (Charts83G.XY Hc).lam_ι]
+      occH := occH, occH_inj := hinj, hredF := hrF, hredR := hrR
+      witIncl := w1, witL := w2, witOrd := w3
+      ddIncl := d1, ddL := d2, ddOrdX := d3, ddOrdY := d4
+      ret := ret, hretEval := hrE, hmarkRel := hmR, markSupp := hmS
+      finitary := hfin, retSupp := hrS
+      suppJ := sJ, suppW := sW, suppZ := sZ
+      repX := rX, repY := rY, repL := rL
+      cJH := cJ, cWH := cW, chartLink := hlink }, rfl⟩
 
 end
 end AEC

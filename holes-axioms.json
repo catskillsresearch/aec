@@ -4736,6 +4736,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_XY_transport_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_X_to_L_chart": [
    "propext",
    "Classical.choice",
@@ -4850,13 +4856,31 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_chart_order_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_chart_sub_of_points": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_charts_size_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_clause3_single": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_colMap_functor": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5005,12 +5029,54 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_eval_chartlink_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_eval_colours_general": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_eval_dd_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_eval_mark_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_eval_occ_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_eval_ret_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_eval_supp_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_eval_template_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_eval_wit_general": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -7154,7 +7220,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T05:38:21Z",
+ "generated": "2026-12-09T05:51:31Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8084,6 +8150,7 @@
   "infra_83_XH_sort_sample": "theorem",
   "infra_83_XH_sort_sample_iso": "theorem",
   "infra_83_XY_incl_transport": "theorem",
+  "infra_83_XY_transport_general": "theorem",
   "infra_83_X_to_L_chart": "theorem",
   "infra_83_X_to_L_colimit": "theorem",
   "infra_83_X_to_L_eps": "theorem",
@@ -8106,8 +8173,11 @@
   "infra_83_card_codes": "theorem",
   "infra_83_card_codes_cofinite": "theorem",
   "infra_83_chartYM_emb": "theorem",
+  "infra_83_chart_order_general": "theorem",
   "infra_83_chart_sub_of_points": "theorem",
+  "infra_83_charts_size_general": "theorem",
   "infra_83_clause3_single": "theorem",
+  "infra_83_colMap_functor": "theorem",
   "infra_83_colim_card_eq": "theorem",
   "infra_83_conclusion_of_marked_values": "theorem",
   "infra_83_conclusion_of_marked_values_idx": "theorem",
@@ -8137,8 +8207,15 @@
   "infra_83_eligible_list_data": "theorem",
   "infra_83_embed_of_lists": "theorem",
   "infra_83_embed_of_tower": "theorem",
+  "infra_83_eval_chartlink_general": "theorem",
   "infra_83_eval_colours_general": "theorem",
+  "infra_83_eval_dd_general": "theorem",
+  "infra_83_eval_mark_general": "theorem",
+  "infra_83_eval_occ_general": "theorem",
+  "infra_83_eval_ret_general": "theorem",
+  "infra_83_eval_supp_general": "theorem",
   "infra_83_eval_template_general": "theorem",
+  "infra_83_eval_wit_general": "theorem",
   "infra_83_evaluate_on_H_general": "theorem",
   "infra_83_exists_gap": "theorem",
   "infra_83_expansion_transport": "theorem",
