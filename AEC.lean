@@ -540,6 +540,7 @@ public import AEC.Section8.infra_84_determine_general
 public import AEC.Section8.infra_84_built_V
 public import AEC.Section8.infra_84_built_strip
 public import AEC.Section8.infra_84_lift_mu
+public import AEC.Section8.infra_84_strip_iso
 public import AEC.Section8.infra_84_built_embed
 public import AEC.Section8.infra_84_built_marg
 public import AEC.Section8.infra_84_built

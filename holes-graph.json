@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T19:17:40Z",
+ "updated": "2026-12-09T19:29:24Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 1636,
+ "sorryCount": 44,
+ "doneCount": 1635,
  "counts": {
   "open": 32,
-  "blocked": 28,
+  "blocked": 30,
   "provisional": 103,
-  "done": 1636,
+  "done": 1635,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 32,
-  "blocked": 28,
+  "blocked": 30,
   "provisional": 72,
-  "done": 1468,
+  "done": 1467,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_joint_diag",
-   "from": "blocked",
-   "to": "provisional"
+   "id": "infra_84_built",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_built_embed",
+   "from": "done",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -47046,9 +47051,9 @@
    "label": "8.4 layout objects",
    "section": 8,
    "file": "AEC/Section8/infra_84_built.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_built_embed. Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47057,7 +47062,9 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_built_embed"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_84_built_V",
@@ -47072,7 +47079,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_built_V",
@@ -47106,7 +47113,7 @@
    "label": "8.4 strip embeddings",
    "section": 8,
    "file": "AEC/Section8/infra_84_built_embed.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "G(J) extends into G(J) with the universal strip, and that extension maps into C over V.",
    "path": "main",
@@ -47115,18 +47122,23 @@
    "paper": "8.4 strip embeddings",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 0,
+   "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_strip_iso"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_84_strip_iso"
+   ],
    "idk": false,
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_built_marg",
@@ -47458,7 +47470,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47490,7 +47502,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_joint_diag",
@@ -48204,6 +48216,7 @@
    "holes": [],
    "blockers": [
     "infra_84_built",
+    "infra_84_built_embed",
     "infra_84_joint_T",
     "infra_84_joint_Tprime",
     "infra_84_joint_diag"
@@ -48910,7 +48923,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_strip_extension",
@@ -49098,6 +49111,34 @@
     "tierName": "medium"
    },
    "column": 7
+  },
+  {
+   "id": "infra_84_strip_iso",
+   "label": "8.4 strip presentation iso",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_strip_iso.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The base copy of the pair template is isomorphic to D.val J via D.eX.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 strip presentation iso",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_84_strip_realize_single",
@@ -49565,7 +49606,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50413,7 +50454,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_9_1_above",
@@ -50453,7 +50494,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_9_1_assemble",
@@ -50763,7 +50804,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -51329,7 +51370,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69333,6 +69374,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_strip_iso",
+   "to": "infra_84_built_embed",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69475,9 +69521,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_built",
-  "infra_84_joint_T",
-  "infra_84_joint_Tprime",
+  "infra_84_strip_iso",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

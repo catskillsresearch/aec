@@ -24,8 +24,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- Assemble aec.tex 3407: `V ≤ C`, the strip value `(A_{H'}, U_{H'}, b_{H'})`, `V → A_{H'}`
-over `A`, `A_{H'} → C` over `V`, and layout (8). The result is one `Infra84Built`, together
+/-- Assemble aec.tex 3407: `V ≤ C`, the Lemma 8.3 value `(A_{H'}, U_{H'}, b_{H'}) = D.val H'`,
+the presentation isomorphism `(A, U, b) ≅ D.val H`, the strip arrow `D.val H → D.val H'`,
+`V → A_{H'}` over `A`, and `A_{H'} → C` over `V`. The result is one `Infra84Built`, together
 with the `T` and `T'` marginals. It does not compare joint types of tuples from `U`.
 REPAIR OF STUB DECOMPOSITION (not of the paper): the layout is claimed on a tail contained in
 the Lemma 8.3 tail (aec.tex 3399 "sufficiently closed levels where Lemma 8.3 holds") and in an

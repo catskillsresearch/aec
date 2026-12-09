@@ -6120,6 +6120,7 @@
   ],
   "infra_84_built_embed": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6437,6 +6438,12 @@
   ],
   "infra_84_strip_into_C_general": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_strip_iso": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7304,7 +7311,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T19:17:40Z",
+ "generated": "2026-12-09T19:29:24Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8575,6 +8582,7 @@
   "infra_84_strip_general": "theorem",
   "infra_84_strip_into_C": "theorem",
   "infra_84_strip_into_C_general": "theorem",
+  "infra_84_strip_iso": "theorem",
   "infra_84_strip_realize_single": "theorem",
   "infra_84_subobject_general": "theorem",
   "infra_84_term_generation_single": "theorem",

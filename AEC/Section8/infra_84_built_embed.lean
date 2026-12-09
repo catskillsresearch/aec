@@ -5,6 +5,7 @@ public import AEC.Section8.infra_84_embed_general
 public import AEC.Section8.infra_84_cor67_general
 public import AEC.Section5.EligibleSubclass
 public import AEC.Section6.infra_67s_strip_embed
+public import AEC.Section8.infra_84_strip_iso
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -28,7 +29,7 @@ into A_{H'}. Corollary 6.7 then embeds A_{H'} into C over this copy of V."
 REPAIR OF STUB DECOMPOSITION (not of the paper): `A` is `G(J)` and `A_{H'}` is `G(J)` with the
 universal strip. `f ≫ emb` is the presentation arrow of `J ↪o J ⊕ strip`, and `emb ≫ jAH` is
 the given arrow `V → C`. -/
-theorem infra_84_built_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+theorem infra_84_built_embed_pres {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ (TT : Infra72TestingTail W W.eligible) (T : Set Cardinal.{u}) (_hT : Tail W.eligible T),
@@ -76,6 +77,43 @@ theorem infra_84_built_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.
   obtain ⟨jAH, hjAH, htri⟩ := h67 ν μ hνT hμT hν hμ hνμ V
     (TT.N.pres hν (stripAppend J (RetFiber ν)) hJp) C emb jVC hemb hjVC
   exact ⟨emb, aAH, jAH, hemb, haAH, hjAH, hcomp, htri⟩
+
+/-- English (aec.tex 3407): the universal-strip embedding lands in `A_{H'}`, and Corollary 6.7
+sends `A_{H'}` into `C` over `V`.
+REPAIR OF STUB DECOMPOSITION (not of the paper): `A_{H'}` is `(D.val (J ⊕ strip)).X`. The arrows
+are `infra_84_built_embed_pres` post-composed with `infra_84_strip_iso`. -/
+theorem infra_84_built_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (hElig : EligibleSubclass W.eligible W.eligible) (hord : IsOrdinaryScheme W)
+    {P : StationaryPrescription K S W} (D : Lemma83Data W P) :
+    ∃ (TT : Infra72TestingTail W W.eligible) (T : Set Cardinal.{u}) (_hT : Tail W.eligible T),
+      T ⊆ TT.T ∧
+      ∀ {ν μ : Cardinal.{u}} (hνT : ν ∈ T) (hμT : μ ∈ T), ν < μ →
+        ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible)
+          (J : Type u) [LinearOrder J] [Nonempty J] [WellFoundedLT J] (hJ : #J = ν)
+          (hJp : #(stripAppend J (RetFiber ν)) = ν)
+          (hJs : #(stripAppend J (RetFiber ν)) ∈ D.T)
+          (hlev : (D.val (stripAppend J (RetFiber ν)) hJs).μ = ν)
+          (V : W.Object ν hν)
+          (f : SystemArrow K S (W.asSystem hν (TT.N.pres hν J hJ)) (W.asSystem hν V))
+          (hf : W.permitted (X := TT.N.pres hν J hJ) (Y := V) f)
+          (C : W.Object μ hμ)
+          (jVC : SystemArrow K S (W.asSystem hν V) (W.asSystem hμ C))
+          (hjVC : W.permitted (X := V) (Y := C) jVC),
+          let AH := (D.val (stripAppend J (RetFiber ν)) hJs).X
+          ∃ (emb : SystemArrow K S (W.asSystem hν V)
+                (W.asSystem (D.val (stripAppend J (RetFiber ν)) hJs).hμ AH))
+            (aAH : SystemArrow K S (W.asSystem hν (TT.N.pres hν J hJ))
+                (W.asSystem (D.val (stripAppend J (RetFiber ν)) hJs).hμ AH))
+            (jAH : SystemArrow K S
+                (W.asSystem (D.val (stripAppend J (RetFiber ν)) hJs).hμ AH)
+                (W.asSystem hμ C)),
+            W.permitted (X := V) (Y := AH) emb ∧
+            W.permitted (X := TT.N.pres hν J hJ) (Y := AH) aAH ∧
+            W.permitted (X := AH) (Y := C) jAH ∧
+            SystemArrow.comp f emb = aAH ∧
+            SystemArrow.comp emb jAH = jVC := by
+  sorry
 
 end
 end AEC

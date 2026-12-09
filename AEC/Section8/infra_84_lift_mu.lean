@@ -27,7 +27,8 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). `general_lemma_7_2` places both
 level. For the tail level `μ`, extend the well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ`,
 which has size `μ`. The order-embedding clause of Lemma 8.3 supplies `gX : A_{H'} → A_{H''}`
 and `gY : U_{H'} → U_{H''}`, a marked arrow, so the inclusions commute and the mark goes to
-the mark. -/
+the mark. The arrow already starts at `D.val H'`. `Infra84Built.hUH` identifies `B.UH` with
+`(D.val H').Y`, so no further reindexing of the source is required. -/
 theorem infra_84_lift_mu {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (D : Lemma83Data W P) (F : Infra84Frame W P)
