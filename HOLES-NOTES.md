@@ -5083,8 +5083,8 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently 
 ### infra_84_built_strip proved (Dec 9)
 Lemma 8.3 presents `(A, U, b)` as the value on a well-order `I` of size `ν`. `stripAppend_card` keeps `I` followed by the universal strip at size `ν`, and that order is well-founded, so the order-embedding clause of Lemma 8.3 supplies the marked arrow `F^b(H) → F^b(H')`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
-### infra_84_built_embed left sorry (Dec 9)
-The statement is: there is a tail `T` such that for every frame with both levels in `T`, every hull `V` and every object `AH` with a permitted arrow `aAH : A → AH`, there exist `emb : V → AH` and `jAH : AH → C` with `A → V → AH = aAH` and `V → AH → C = V → C`. `Infra84Embed` embeds an extension of a presentation `G(J)` into `G(J)` with a strip, and `Infra84Cor67` embeds a level-`ν` extension into a larger object over its base. Neither supplies `V → AH` for an arbitrary `AH`. The case `AH = A` and `aAH` the identity would require `A → V` to split, which a proper hull does not. Sorry restored; the statement was already sorry.
+### infra_84_built_embed proved (Dec 9)
+REPAIR OF STUB DECOMPOSITION (not of the paper). The previous statement asked for `V → AH` into an arbitrary `AH`. `Infra84Embed` embeds an extension of the presentation `G(J)` into `G(J)` with the universal strip. On the common tail of that testing tail and Corollary 6.7: `f ≫ emb` is the presentation arrow of `J ↪o J ⊕ strip`, because both arrows agree on the bijective presentation equivalence `e`, and `emb ≫ jAH` is the given `V → C` by Corollary 6.7 with base `V`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 ### infra_84_joint_T and infra_84_joint_Tprime left sorry (Dec 9)
 Each concludes `SameGaloisType` of `B.jointT u z` (hosted in `T` at level `μ`) with `B.jointUH u z` (hosted in `U_{H'}` at level `ν`), and the same for `T'`. `general_lemma_7_2` identifies tuples whose hosts are at one common level (`q.ν = μ` and `qB.ν = μ`). These two hosts are not at one level, and `Infra84Built` has no arrow `U_{H'} → T` along which to move the layout tuple up to `μ`. Sorry left in place.
