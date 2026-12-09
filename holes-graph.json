@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T17:09:19Z",
+ "updated": "2026-12-09T17:11:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1624,
+ "sorryCount": 42,
+ "doneCount": 1625,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 100,
-  "done": 1624,
+  "done": 1625,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 69,
-  "done": 1456,
+  "done": 1457,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_local_sat_general",
+   "id": "infra_84_bound_step_general",
    "from": "open",
    "to": "done"
   }
@@ -46992,7 +46992,7 @@
    "label": "8.4 two-segment bound",
    "section": 8,
    "file": "AEC/Section8/infra_84_bound_step_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Proposition 6.3 bound for the layout.",
    "path": "main",
@@ -47001,7 +47001,7 @@
    "paper": "8.4 two-segment bound",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47009,7 +47009,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47134,7 +47133,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_84_bound_step_general",
     "infra_84_layout_type_general",
     "infra_84_placed_general",
     "infra_84_small_witness_general",
@@ -68937,7 +68935,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_bound_step_general",
   "infra_84_layout_type_general",
   "infra_84_placed_general",
   "infra_84_small_witness_general",

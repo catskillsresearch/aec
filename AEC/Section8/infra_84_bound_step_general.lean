@@ -23,8 +23,8 @@ open FirstOrder Cardinal
 candidate arity and the fixed template, not on H, H' or V." This is `infra_84_bound_general`. -/
 theorem infra_84_bound_step_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K] :
-    Infra84Bound W := by
-  sorry
+    Infra84Bound W :=
+  infra_84_bound_general W hW
 
 end
 end AEC
