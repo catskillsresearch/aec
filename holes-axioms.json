@@ -3797,6 +3797,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_78s_sc_close": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_78s_sc_dich": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_78s_sh_build": [
    "propext",
    "Classical.choice",
@@ -6985,7 +6997,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T00:35:48Z",
+ "generated": "2026-12-09T00:39:17Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7723,6 +7735,8 @@
   "infra_78s_sb_select": "theorem",
   "infra_78s_sb_step": "theorem",
   "infra_78s_sb_union": "theorem",
+  "infra_78s_sc_close": "theorem",
+  "infra_78s_sc_dich": "theorem",
   "infra_78s_sh_build": "theorem",
   "infra_78s_sh_majority": "theorem",
   "infra_78s_shrink": "theorem",

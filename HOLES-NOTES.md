@@ -4205,3 +4205,10 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   `_ord_limit`, reused unchanged); Proposition 6.13 (`infra_613s_local`) makes the mark free over X_∞ from some
   stage; that stage's invariant (5) is read in Y_∞ (`infra_79s_tiedFreeMixed_right_congr`) and composed
   (`infra_79s_tied_trans`). Not a repair.
+- `infra_78s_eb_succ` pre-decomposed and assembled (Dec 8), sorry-free: `infra_78s_sc_dich` (aec.tex 2969-2973,
+  the successor extension: Proposition 7.3 and type-identifying amalgamation when some list is nonisolated
+  relative to b, compatible extensions otherwise; gives the dichotomy) and `infra_78s_sc_close` (2969 "process
+  all at-most-λ lists ... at most ρ^λ = ρ of them ... Their total number of coordinates is at most ρ": enlarge
+  the bookkeeping sets to serve the level-λ pair and Lemma 6.9 copy requests; the pair and the arrows are
+  unchanged, so the dichotomy is kept). The clause definitions `BkS1_78`, `BkS2_78`, `DichS78` moved unchanged
+  from `infra_78s_eb_succ` to `infra_78s_eb_engine` so the pieces can state them. Interpretation, not a repair.

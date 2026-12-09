@@ -487,5 +487,41 @@ theorem infra_78s_eb_engine (hρ : ℵ₀ ≤ ρ) (s0 : General.Stage78 W hμ h�
     mark_type := fun i => (c i).mark_type
     inv5 := fun i => (c i).inv5 }, fun i k hk => F2 i k hk, General.infra_78s_eb_covBy hρ⟩
 
+/-! ### Successor clauses (stage form; used by `infra_78s_eb_succ` and its pieces) -/
+
+/-- Successor bookkeeping, pairs, for one step `s → t` (stage form of `Matrix78.BkSucc1`). -/
+def General.BkS1_78 (s t : General.Stage78 W hμ hκ X p seq ρ) (f : General.StageArr78 s t) : Prop :=
+  ∀ (A0 : Set (Occurrence K S (W.asSystem hκ s.Xo))) (B0 : Set (Occurrence K S (W.asSystem hκ s.Yo))),
+    A0 ⊆ s.R → B0 ⊆ s.Sb → #A0 ≤ μ → #B0 ≤ μ →
+    ∃ (A V : W.Object μ hμ)
+      (fa : SystemArrow K S (W.asSystem hμ A) (W.asSystem hκ t.Xo))
+      (fv : SystemArrow K S (W.asSystem hμ V) (W.asSystem hκ t.Yo))
+      (incl : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ V)),
+      W.permitted (X := A) (Y := t.Xo) fa ∧ W.permitted (X := V) (Y := t.Yo) fv ∧
+      W.permitted (X := A) (Y := V) incl ∧
+      SystemArrow.comp incl fv = SystemArrow.comp fa t.j ∧
+      f.fX.mapOcc '' A0 ⊆ Set.range fa.mapOcc ∧ f.fY.mapOcc '' B0 ⊆ Set.range fv.mapOcc ∧
+      Set.range fa.mapOcc ⊆ t.R ∧ Set.range fv.mapOcc ⊆ t.Sb
+
+/-- Successor bookkeeping, copies, for one step `s → t` (stage form of `Matrix78.BkSucc2`). -/
+def General.BkS2_78 (s t : General.Stage78 W hμ hκ X p seq ρ) (f : General.StageArr78 s t) : Prop :=
+  ∀ {J : Type u} (d : J → Occurrence K S (W.asSystem hκ s.Yo)), #J ≤ μ → (∀ a, d a ∈ s.Sb) →
+    ∃ (κI : Type u) (fam : κI → J → Occurrence K S (W.asSystem hκ t.Xo)),
+      μ ≤ #κI ∧ #(κI × J) < κ ∧ (∀ l a, fam l a ∈ t.R) ∧
+      ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hκ t.Xo)), #ι < μ →
+        #{l : κI // ¬ W.DiagramEq (X := t.Yo) (Y := t.Xo)
+          (typeJoint (p := asTuple t.j t.j_arrow (f.fY.mapOcc ∘ d)) Z)
+          (seqJoint (fam l) Z)} ≤ #ι + ℵ₀
+
+/-- The successor dichotomy for one step `s → t` (stage form of `Matrix78.Dich`). -/
+def General.DichS78 (s t : General.Stage78 W hμ hκ X p seq ρ) (f : General.StageArr78 s t) : Prop :=
+  (∃ (J : Type u) (d : J → Occurrence K S (W.asSystem hκ s.Yo)), #J ≤ μ ∧ (∀ a, d a ∈ s.Sb) ∧
+      ¬ IsRelativelyIsolated (asTuple s.j s.j_arrow (seqJoint s.b d)) (Equiv.refl _)) →
+    ∃ (J : Type u) (d : J → Occurrence K S (W.asSystem hκ s.Yo)), #J ≤ μ ∧ (∀ a, d a ∈ s.Sb) ∧
+      ¬ IsRelativelyIsolated (asTuple s.j s.j_arrow (seqJoint s.b d)) (Equiv.refl _) ∧
+      ¬ General.IsTiedFree f.fX
+        ((asTuple t.j t.j_arrow (f.fY.mapOcc ∘ seqJoint s.b d)).restrict f.fX f.hfX)
+        (asTuple t.j t.j_arrow (f.fY.mapOcc ∘ seqJoint s.b d)) (Equiv.refl _)
+
 end
 end AEC
