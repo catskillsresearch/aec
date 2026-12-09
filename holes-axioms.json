@@ -5047,7 +5047,6 @@
   ],
   "infra_83_eval_chartlink_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7243,7 +7242,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T07:36:48Z",
+ "generated": "2026-12-09T07:39:45Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

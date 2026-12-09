@@ -39,7 +39,29 @@ theorem infra_83_eval_chartlink_general {K : AbstractElementaryClass.{u}} {S : S
           ![cH Hc A 0 I hI a, cH Hc A 0 I hI b] ↔ a < b) ∧
         (∀ a b, @Language.Structure.RelMap SL.L _ (A.lstr I hI) 2 (SL.chartLt 2)
           ![cH Hc A 2 I hI a, cH Hc A 2 I hI b] ↔ a < b) := by
-  sorry
+  intro I _ _ _ hI
+  let _i : SL.L.Structure (A.EH I hI) := A.lstr I hI
+  have r1 : ∀ (t : Fin 3) (u : OCol83.Idx I) (p : G Hc t u.1.card.pred) (r : SL.L.Relations 1),
+      Language.Structure.RelMap r ![cH Hc A t I hI (chι Hc t I u p)] ↔
+        Language.Structure.RelMap r ![Hull83.hullVal (wit Hc u.1.card.pred).v p.1] :=
+    fun t u p r => by
+      rw [cH_spec]
+      exact (emb_rel1 (Es Hc A I hI u) r p.1).trans
+        (emb_rel1 (Hull83.hullEmb (wit Hc u.1.card.pred).v) r p.1).symm
+  have r2 : ∀ (t : Fin 3) (a b : Ch Hc t I),
+      Language.Structure.RelMap (SL.chartLt t) ![cH Hc A t I hI a, cH Hc A t I hI b] ↔ a < b := by
+    intro t a b
+    obtain ⟨u, p, rfl⟩ := chι_surj Hc t I a
+    obtain ⟨u', q, rfl⟩ := chι_surj Hc t I b
+    rw [← chι_lift Hc t I (w := OCol83.up u u') Finset.subset_union_left p,
+      ← chι_lift Hc t I (w := OCol83.up u u') Finset.subset_union_right q,
+      cH_spec, cH_spec, (chι Hc t I _).lt_iff_lt, lt_iff]
+    exact (emb_rel2 (Es Hc A I hI _) _ _ _).trans (emb_rel2 (Hull83.hullEmb _) _ _ _).symm
+  refine ⟨fun a => ?_, fun a => ?_, r2 0, r2 2⟩
+  · obtain ⟨u, p, rfl⟩ := chι_surj Hc 0 I a
+    exact (r1 0 u p _).2 p.2.1
+  · obtain ⟨u, p, rfl⟩ := chι_surj Hc 2 I a
+    exact ⟨(r1 2 u p _).2 p.2.1, fun h => p.2.2 rfl ((r1 2 u p _).1 h)⟩
 
 end Charts83G
 end AEC
