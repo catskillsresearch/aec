@@ -5070,3 +5070,12 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). The previous `infra_84_layout_t
 
 ### infra_84_built_V proved (Dec 9)
 `infra_84_subobject_general` is applied at level `M.μ`, which equals `ν`. The questioned `C`-tuple is at most the size of the joint test, hence at most `ν`. The image of `A → C` and the tuple both land in `V`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+`infra_84_joint_diag` was not filled. `SameGaloisType` yields `DiagramEq` through `infra_79s_diagramEq_of_sameGalois`, whose lists are indexed by `idx ⊕ β`, and `diagram_preserved` applies only when that index is shorter than both host levels. The value lists are indexed by `(ι ⊕ bIdx) ⊕ β`. The step needs those two bounds (they follow from `#ι < ν`, `#β < ν`, and finiteness of the mark) and a reindex along `Equiv.sumEmpty`.
+
+### Handoff (Dec 9, after e60924ef)
+- `a614f526`: split of `infra_84_layout_type_general`. The comparisons are stated on a tail where Lemma 8.3 holds (aec.tex 3399, 3407). Only the assembly states all four conjuncts.
+- `4917f87b`: `infra_84_iso_over_A` proved from `MarkedPair.dominated`. Axioms the standard three.
+- `e60924ef`: `infra_84_built_V` proved from `infra_84_subobject_general`. Axioms the standard three.
+- Sorry count 46. Done 1631.
+- Next leaf: `infra_84_built_marg` (column 1, Section 8). aec.tex 3412: "whereas the marginal of b over A_{H'} is the prescribed free extension." Inside `U_{H'}` this is `Infra84Built.hfree`; inside `T` and `T'` it is `b/C` and `b'/C` restricted along `A_{H'} → C`.
