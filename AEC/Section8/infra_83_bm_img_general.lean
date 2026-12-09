@@ -33,7 +33,7 @@ theorem infra_83_bm_img_general {K : AbstractElementaryClass.{u}} {S : SystemSha
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
     (N : ℕ) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
-    (E : ExpWit83 SL.toSampleLangData83G B.M)
+    (E : ExpWit83 SL.toSampleLangData83G DD B.M)
     (φJ : (D.JH I hI).α ↪o E.Sm.J.α) (φW : (D.WH I hI).α ↪o E.Sm.Wo.α)
     (hm : BMChartMatch83 D B E φJ φW)
     (G : SystemArrow K S (W.asSystem (D.hT.1 hI) (D.LH I hI)) (W.asSystem E.Sm.M.hμ E.Sm.L))

@@ -24,7 +24,8 @@ open FirstOrder Cardinal
 for the orders and charts"; the `wSlot` test is chart 2 outside chart 0). -/
 theorem infra_83_bm_w_range {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
-    {SL : SampleLangData83G W P R} {M : Type u} [SL.L.Structure M] (E : ExpWit83 SL M) (x : M) :
+    {SL : SampleLangData83G W P R} {DD : DistinguishedData W} {M : Type u} [SL.L.Structure M]
+    (E : ExpWit83 SL DD M) (x : M) :
     (Language.Structure.RelMap (SL.isChart 2) ![x] ∧
         ¬ Language.Structure.RelMap (SL.isChart 0) ![x]) ↔
       x ∈ Set.range (fun w : E.Sm.Wo.α => E.cL (toLex (Sum.inr w))) := by
@@ -65,7 +66,7 @@ theorem infra_83_bm_charts_general {K : AbstractElementaryClass.{u}} {S : System
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
     (N : ℕ) (hN : 1 ≤ N) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
-    (E : ExpWit83 SL.toSampleLangData83G B.M)
+    (E : ExpWit83 SL.toSampleLangData83G DD B.M)
     (hJ : #(D.JH I hI).α < κ) (hW : #(D.WH I hI).α < κ) :
     ∃ (φJ : (D.JH I hI).α ↪o E.Sm.J.α) (φW : (D.WH I hI).α ↪o E.Sm.Wo.α),
       BMChartMatch83 D B E φJ φW := by

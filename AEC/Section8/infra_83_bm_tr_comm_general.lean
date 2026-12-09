@@ -40,7 +40,7 @@ theorem infra_83_bm_tr_comm_general {K : AbstractElementaryClass.{u}} {S : Syste
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
-    {M : Type u} [SL.L.Structure M] (E : ExpWit83 SL.toSampleLangData83G M)
+    {M : Type u} [SL.L.Structure M] (E : ExpWit83 SL.toSampleLangData83G DD M)
     (φJ : (D.JH I hI).α ↪o E.Sm.J.α) (φW : (D.WH I hI).α ↪o E.Sm.Wo.α)
     (toA : SystemArrow K S (W.asSystem (D.hT.1 hI) (D.X I hI))
       (W.asSystem E.Sm.M.hμ E.Sm.M.X))

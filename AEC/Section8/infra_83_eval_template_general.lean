@@ -12,6 +12,7 @@ public import AEC.Section8.infra_83_eval_supp_general
 public import AEC.Section8.infra_83_eval_chartlink_general
 public import AEC.Section8.infra_83_eval_small_general
 public import AEC.Section8.infra_83_eval_rep_general
+public import AEC.Section8.infra_83_eval_ddgen_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -105,6 +106,8 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       toLH := Charts83G.toLo Hc A SL.pres
       genL := Charts83G.eLo Hc A SL.pres
       genL_edge := fun I _ _ _ hI i j h x => Charts83G.eLo_edge Hc A SL.pres I hI h x
+      ddGenX := fun I _ _ _ hI => (infra_83_eval_ddgen_general Hc A hSL).1 I hI
+      ddGenL := fun I _ _ _ hI => (infra_83_eval_ddgen_general Hc A hSL).2 I hI
       genXL := fun I _ _ _ hI v x => by
         show Charts83G.eLo Hc A SL.pres I hI v ((Charts83G.XY Hc).lam I v
           ((Charts83G.eYo Hc A SL.pres I hI v).symm (Charts83G.eYo Hc A SL.pres I hI v

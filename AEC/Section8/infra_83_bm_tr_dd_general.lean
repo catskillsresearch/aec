@@ -25,7 +25,12 @@ sends it to itself (`preserves_of_fixed`). The host-order arrow therefore preser
 distinguished data.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hSL : DDFixedAt` is the hypothesis of
 `infra_83_evaluate_on_H_general`, threaded into `infra_83_bm_toA_general`. Without it the data of
-an arbitrary scheme need not be the fixed terms of the presentation. -/
+an arbitrary scheme need not be the fixed terms of the presentation.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hfixX` and `hfixY` say the data of the
+two objects are those fixed terms through `eX` and `eY` (aec.tex 2103 "Fixed distinguished data
+are included in this request"; aec.tex 3341 "choose a pair X = F(J)"; aec.tex 3343 "L = F(J + W)";
+aec.tex 3364 "X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)"). `preserves_of_fixed` needs the
+objects to be the presentation itself; these clauses are the reading on `X_H`, `L_H`, `X`, and `L`. -/
 theorem infra_83_bm_tr_dd_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R}
@@ -39,7 +44,8 @@ theorem infra_83_bm_tr_dd_general {K : AbstractElementaryClass.{u}} {S : SystemS
       ((W.asSystem hν Y).obj v).carrier)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
     (hf : ∀ v x, f.onVertex v (eX v x) =
-      eY v ((W.template.onOrder φ).onVertex v x)) :
+      eY v ((W.template.onOrder φ).onVertex v x))
+    (hfixX : DDHostClause DD SL.ft X eX) (hfixY : DDHostClause DD SL.ft Y eY) :
     DD.Preserves f := by
   sorry
 

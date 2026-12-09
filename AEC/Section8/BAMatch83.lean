@@ -3,6 +3,7 @@ module
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.Lemma83GeneralXY
 public import AEC.Section8.Lemma82PointedGeneralSupport
+public import AEC.Section8.infra_83_bm_sample_dd_general
 
 /-!
 # Lemma 8.3, any scheme: matching a bounded list with an actual sample tuple (shared data)
@@ -44,7 +45,8 @@ charts `J`, `W`, the chart maps `cJ`, `cL` with their orders, the `J + W` repres
 the Corollary 6.16 family with its evaluation (3348), the mark constants and the vertex sorts. -/
 structure ExpWit83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
-    (SL : SampleLangData83G W P R) (M : Type u) [SL.L.Structure M] : Type (u + 1) where
+    (SL : SampleLangData83G W P R) (DD : DistinguishedData W) (M : Type u) [SL.L.Structure M] :
+    Type (u + 1) where
   μ : Cardinal.{u}
   hμR : μ ∈ R
   Sm : Sample83G W P μ
@@ -76,20 +78,30 @@ structure ExpWit83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   markC : ∀ j : Fin P.n, Language.Structure.funMap (SL.markC j) ![] =
     occ (Sm.M.b ((Sm.M.realEq.trans (P.arity Sm.M.hμ Sm.M.X)).symm j))
   vtx : ∀ v x, Language.Structure.RelMap (SL.vtx v) ![x] ↔ ∃ y, x = occ ⟨v, y⟩
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the distinguished data of the sample's
+  `X = F(J)` and `L = F(J + W)`, read through `eJ` and `eL` (aec.tex 2103; aec.tex 3341 "choose a
+  pair X = F(J)"; aec.tex 3343 "L = F(J + W)"). Not a `DD` parameter of `Sample83G`. For `X` the
+  clause is the fixed terms transported along the permitted isomorphism whose composite is `eJ`
+  (see `infra_83_bm_sample_dd_general`). -/
+  ddX : DDHostClause DD SL.ft Sm.M.X Sm.eJ
+  ddL : DDHostClause DD SL.ft Sm.L Sm.eL
 
 /-- An expanded sample has unpacked witnesses (destructuring `SampleLangData83G.Expands`). -/
 theorem ExpWit83.ofExpands {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
-    {SL : SampleLangData83G W P R} {M : Type u} [SL.L.Structure M] (h : SL.Expands M) :
-    Nonempty (ExpWit83 SL M) := by
+    {SL : SampleLang83G W P R} {DD : DistinguishedData W}
+    (hSL : DDFixedAt DD SL.pres SL.ft)
+    {M : Type u} [SL.L.Structure M] (h : SL.toSampleLangData83G.Expands M) :
+    Nonempty (ExpWit83 SL.toSampleLangData83G DD M) := by
   obtain ⟨μ, hμ, Sm, occ, hocc, -, -, hJ, -, hW, -,
     ⟨cJ, cZ, cL, iJ, -, iL, hinl, c0, -, c2, l0, -, l2, -, -, -, -, -, r2⟩, -,
     ⟨AR, ix, hix, hret, hisR⟩, hmC, hvtx⟩ := h
+  obtain ⟨ddX, ddL⟩ := infra_83_bm_sample_dd_general hSL Sm
   exact ⟨⟨μ, hμ, Sm, occ, hocc, hJ, hW, cJ, cL, iJ, iL, hinl, c0, c2, l0, l2,
     fun v y => by
       obtain ⟨t, h1, h2, h3, -, h5⟩ := r2 v y
       exact ⟨t, h1, h2, h3, h5⟩,
-    AR, ix, hix, hret, hisR, hmC, hvtx⟩⟩
+    AR, ix, hix, hret, hisR, hmC, hvtx, ddX, ddL⟩⟩
 
 /-- A term over the bundle of `s ⊆ H`, read in the evaluation `EH`. -/
 noncomputable def EvalCol83G.tH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -144,7 +156,8 @@ def BMChartMatch83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc)
     {I : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I] {hI : #I ∈ D.T} {N : ℕ}
-    {κ : Cardinal.{u}} (B : BMSample83 D.toEvalCol83G I hI N κ) (E : ExpWit83 SL.toSampleLangData83G B.M)
+    {κ : Cardinal.{u}} (B : BMSample83 D.toEvalCol83G I hI N κ)
+    (E : ExpWit83 SL.toSampleLangData83G DD B.M)
     (φJ : (D.JH I hI).α ↪o E.Sm.J.α) (φW : (D.WH I hI).α ↪o E.Sm.Wo.α) : Prop :=
   (∀ (s : Finset I), 2 * s.card ≤ N → ∀ (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) z,
     D.cJH I hI z = D.tH I hI s t → E.cJ (φJ z) = B.tv s t) ∧

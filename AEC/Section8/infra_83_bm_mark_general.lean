@@ -30,7 +30,7 @@ theorem infra_83_bm_mark_general {K : AbstractElementaryClass.{u}} {S : SystemSh
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
     (N : ℕ) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
-    (E : ExpWit83 SL.toSampleLangData83G B.M) (hN : 2 ≤ N) :
+    (E : ExpWit83 SL.toSampleLangData83G DD B.M) (hN : 2 ≤ N) :
     ∃ σ : D.bIdx I hI ≃ E.Sm.M.bIdx, ∀ k (s : Finset I), s.Nonempty → 2 * s.card ≤ N →
       ∀ ys : ((W.asSystem E.Sm.M.hμ E.Sm.M.Y).obj (D.b I hI k).1).carrier,
         (∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),

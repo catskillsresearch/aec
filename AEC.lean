@@ -488,6 +488,7 @@ public import AEC.Section8.infra_83_value_iso
 public import AEC.Section8.infra_83_evaluate_on_H_general
 public import AEC.Section8.infra_83_eval_colours_general
 public import AEC.Section8.infra_83_eval_small_general
+public import AEC.Section8.infra_83_eval_ddgen_general
 public import AEC.Section8.infra_83_eval_template_general
 public import AEC.Section8.Lemma83GeneralCharts
 public import AEC.Section8.Lemma83GeneralChartsObj
@@ -524,6 +525,7 @@ public import AEC.Section8.infra_83_bounded_arity_isolation_general
 public import AEC.Section8.infra_83_isolation_matched_general
 public import AEC.Section8.infra_83_ba_mark_general
 public import AEC.Section8.infra_83_ba_match_general
+public import AEC.Section8.infra_83_bm_sample_dd_general
 public import AEC.Section8.BAMatch83
 public import AEC.Section8.infra_83_eval_rep_general
 public import AEC.Section8.infra_83_bm_sample_general
