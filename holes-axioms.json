@@ -4583,7 +4583,6 @@
   ],
   "infra_82_reflect_small_type": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7083,7 +7082,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T03:22:17Z",
+ "generated": "2026-12-09T03:24:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
