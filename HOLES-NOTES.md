@@ -4235,3 +4235,10 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   hypothesis (each stage's mark tied free from X_0) comes from invariant (5) by cancellation: the Theorem 6.10 free lift
   r of the stage-0 mark (`infra_610s_exist`) is free from X by transitivity (`infra_79s_tied_trans`), so it has the
   stage mark's type (`infra_610s_unique`), and right congruence moves the freeness. Not a repair.
+- `infra_78s_sc_dich` proved (Dec 8): general-scheme port of the single-model `infra_78_matrix_successor_step`
+  (aec.tex 2969-2973). With a failing list d (relative isolation fails), Proposition 7.3
+  (`general_proposition_7_3`, second alternative) gives `f : X_i → B` and `qB` with a nonfree extension of
+  tp(b, d/X_i) and a free b-marginal; type-identifying amalgamation (`infra_75s_type_amalgam`) gives
+  `Y_{i+1}`; the mark type is kept (`infra_78s_el_galois`), (5) by transitivity (`infra_79s_tied_trans`) and
+  right congruence, and the nonfreeness transfers to the new pair by left/right congruence. With no failing
+  list the stage is kept (identity step; the dichotomy holds vacuously). Not a repair.

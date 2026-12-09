@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T00:54:59Z",
+ "updated": "2026-12-09T01:02:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1536,
+ "sorryCount": 46,
+ "doneCount": 1537,
  "counts": {
-  "open": 37,
+  "open": 36,
   "blocked": 42,
   "provisional": 124,
-  "done": 1536,
+  "done": 1537,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 36,
   "blocked": 38,
   "provisional": 91,
-  "done": 1375,
+  "done": 1376,
   "idk": 0
  },
  "legend": {
@@ -44,17 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_eb_limit",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_78s_el_inv5",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_78s_el_inv5_tied",
+   "id": "infra_78s_sc_dich",
    "from": "open",
    "to": "done"
   }
@@ -29875,8 +29865,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_78s_sc_close",
-    "infra_78s_sc_dich"
+    "infra_78s_sc_close"
    ],
    "declKind": "theorem",
    "deps": [
@@ -30552,7 +30541,7 @@
    "label": "Prop 7.8 (scheme): the successor extension with the dichotomy",
    "section": 7,
    "file": "AEC/Section7/infra_78s_sc_dich.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2969-2973 'if some list d of length at most λ from S_i makes tp(b, d/X_i) nonisolated relative to b, apply Proposition 7.3 ... By type-identifying amalgamation, extend Y_i into a common Y_{i+1} ... Transitivity preserves (5). At other stages use compatible extensions'",
    "path": "main",
@@ -30560,16 +30549,21 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): the successor extension with the dichotomy",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_proposition_7_3",
+    "infra_75s_type_amalgam",
+    "infra_78s_el_galois",
+    "infra_79s_tied_trans",
+    "infra_79s_tied_type"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66629,6 +66623,31 @@
    "kind": "hard"
   },
   {
+   "from": "general_proposition_7_3",
+   "to": "infra_78s_sc_dich",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_type_amalgam",
+   "to": "infra_78s_sc_dich",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_el_galois",
+   "to": "infra_78s_sc_dich",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_type",
+   "to": "infra_78s_sc_dich",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_trans",
+   "to": "infra_78s_sc_dich",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66770,7 +66789,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_sc_close",
-  "infra_78s_sc_dich",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
