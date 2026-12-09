@@ -5320,3 +5320,16 @@ The majority list `xs` is a list in `q.host`. `IsMajorityValue` for `q'` asks fo
 
 ### infra_84_joint_C_marg proved (Dec 9)
 `Infra84Frame.hb` is `SameGaloisType` of the image mark with `P.assign` of `C`. `StationaryPrescription.along` is an untied `IsFreeLift` of the assignment, so it does not give `General.IsTiedFreeMixed`. The mixed transports `infra_79s_tiedFreeMixed_left_congr` and `infra_79s_tiedFreeMixed_right_congr` already exist, and `infra_82_mark_tied_general` assembles them with `P.TiedAlongGeneral`. That hypothesis is aec.tex 3303 ("for every arrow X → X', including an arrow between eligible levels, p_{X'} is the free extension of p_X") and is already a hypothesis of `lemma_8_4`. The commuting square is `hsq`, the source realization is `MarkedPair.realizes`, and the image realization is `hb`. The `T'` form matches `iso.onY` of `b` with `M'.b` by `iso.preserves_mark` and `iso.markMap`. No new mixed-transport stub. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### infra_84_joint_U_marg left sorry (Dec 9)
+The planned assembly is `MarkedPair.realizes`, `StationaryPrescription.along`, `Infra84Built.hfree`, and the two free-lift congruences. Those congruences stay sorry, for the reason above. A direct reading of the Galois conjunct is `infra_galois_transport_permitted` along `layU`: `hglue` says `incl ≫ layU = aAH ≫ layA`, so the mark in `Y` and the marginal in `U_{H'}` read over `A` have the same type. The approximation-sequence conjunct is not part of that transport. `IsFreeLift` asks for an `ApproximationSequence` of the mark whose majority lists live in `U_{H'}`. Lemma 6.9 (`infra_69s_exists_seq`) produces one on an eligible subclass, from `IsWorkingPackage`, with `τ < ν`. `infra_84_joint_U_marg` assumes neither the package nor that subclass. Sorry left in place.
+
+`infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are provisional. Each still has axiom `sorryAx`, together with `propext`, `Classical.choice`, and `Quot.sound`. The strip steps (s1)–(s4) in `scratch/NEXT-PROMPT-84.md` were not started.
+
+### Handoff (Dec 9, after d1d6f810)
+- `d11a98cd`: `infra_freeLift_congr_src` stays sorry. The Galois conjunct needs amalgamation, and the approximation sequence has no host-level bound for diagram transport.
+- `a914ec24`: `infra_freeLift_congr_tgt` stays sorry. The target host of the majority list need not be the new host.
+- `d1d6f810`: `infra_84_joint_C_marg` and `infra_84_joint_C_marg_prime` proved from `infra_82_mark_tied_general` and `P.TiedAlongGeneral`. Axioms the standard three.
+- `infra_84_joint_U_marg` stays sorry. `infra_84_joint_C` is open.
+- Sorry count 51. Done 1645.
+- Next leaf: `infra_84_joint_C` (column 1, Section 8). aec.tex 3405 and 3412: inside `T`, the joint with the mark is the mixed free lift over `C`. `F.ready.mixed` is mixed Lemma 7.2. The extension type is the host arrow `uT` (`hsq`). `infra_85_core` was not started.
