@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T16:45:27Z",
+ "updated": "2026-12-09T16:47:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 1621,
+ "sorryCount": 40,
+ "doneCount": 1622,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 28,
   "provisional": 99,
-  "done": 1621,
+  "done": 1622,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 31,
   "blocked": 28,
   "provisional": 68,
-  "done": 1453,
+  "done": 1454,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_embed_general",
+   "id": "infra_84_bound_general",
    "from": "open",
    "to": "done"
   }
@@ -46965,7 +46965,7 @@
    "label": "8.4 testing bound",
    "section": 8,
    "file": "AEC/Section8/infra_84_bound_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Close ν under the Proposition 6.3 bound.",
    "path": "main",
@@ -46974,7 +46974,7 @@
    "paper": "8.4 testing bound",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -46982,7 +46982,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47057,7 +47056,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_84_bound_general",
     "infra_84_determine_general",
     "infra_84_subobject_general"
    ],
@@ -68731,7 +68729,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_bound_general",
   "infra_84_determine_general",
   "infra_84_subobject_general",
   "infra_9_6_above",

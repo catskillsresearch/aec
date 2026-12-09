@@ -25,7 +25,13 @@ testing and placement costs for this fixed layout." -/
 theorem infra_84_bound_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalUnbounded K] :
     Infra84Bound W := by
-  sorry
+  intro T5 hT5
+  obtain ⟨TT⟩ := infra_72_testing_tail W _hW T5 hT5
+  refine ⟨TT.g, TT.T, ⟨?_, TT.subclass.2.1⟩, TT.subclass.1, ?_⟩
+  · intro μ hμ
+    exact hT5.1 (TT.subclass.1 hμ)
+  · intro μ hμ σ hσ hσμ
+    exact (TT.mem hμ).2.2 σ hσ hσμ
 
 end
 end AEC

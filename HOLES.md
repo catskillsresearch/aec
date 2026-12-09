@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T16:45:27Z\
-**`sorry` tokens in `AEC/`:** 41 · 32 open · 28 blocked · 0 idk · 1621 done + 99 provisional · 1780 nodes.
+**Updated:** 2026-12-09T16:47:14Z\
+**`sorry` tokens in `AEC/`:** 40 · 31 open · 28 blocked · 0 idk · 1622 done + 99 provisional · 1780 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_embed_general` | open | done |
+| `infra_84_bound_general` | open | done |
 
 ## Open now
 
@@ -47,7 +47,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_84_bound_general` | infra | 8.4 testing bound | `AEC/Section8/infra_84_bound_general.lean` |  |
 | `infra_84_determine_general` | infra | 8.4 determination | `AEC/Section8/infra_84_determine_general.lean` |  |
 | `infra_84_subobject_general` | infra | 8.4 level-ν subobject | `AEC/Section8/infra_84_subobject_general.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
@@ -1552,10 +1551,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_agree_of_amalgam` | infra | Lemma 8.4 (P.scheme): a common amalgam over E(I) gives placed agreement on every small position set |  |
 | provisional | `infra_84_assemble` | infra | lemma_8_4 assemble English steps | `infra_84_remaining` |
 | done | `infra_84_base_testing_single` | infra | Lemma 8.4 for P.scheme: one-base testing bound (tests from C) |  |
-| open | `infra_84_bound_general` | infra | 8.4 testing bound |  |
+| done | `infra_84_bound_general` | infra | 8.4 testing bound |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
-| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_bound_general`, `infra_84_determine_general`, `infra_84_subobject_general` |
+| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general`, `infra_84_subobject_general` |
 | open | `infra_84_determine_general` | infra | 8.4 determination |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
