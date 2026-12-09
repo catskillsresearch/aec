@@ -5136,6 +5136,13 @@ aec.tex 3407: "The base presentation of the pair template is a natural term pres
 - Sorry count 48. Done 1638.
 - Next leaf: `infra_84_joint_U` (column 1, Section 8). aec.tex 3412: "each bounded tuple of U, together with b, is isolated over A, whereas the marginal of b over A_{H'} is the prescribed free extension. Lemma 7.2 determines its joint type." The level `ν` has to lie on the tail `general_lemma_7_2` returns. `infra_85_core` was not started. aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
 
+### Handoff (Dec 9, after 67b79fce)
+- `e15bc344`: stubs. `Lemma84Conclusion` chooses the tail before `σ`, and `(b, u)` is only `#ι < ν`, so the tail is `infra_72s_diagonal` (every infinite `σ` below the level) chained by `infra_84_tail` from `W.eligible` into `D.T`, then the strip testing tail and Corollary 6.7. `A_{H'}` is `(D.val H').X`. `aAH` is `presIso.onX ≫ step.onX`. `hAH` is deleted. New inputs `infra_84_joint_U_ext`, `infra_84_joint_U_marg`, `infra_84_joint_C_marg`. The frame carries `ν, μ ∈ T` and `Infra84Ready`.
+- `67b79fce`: `infra_84_joint_U_ext` proved from `hglue`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+- `infra_72s_diagonal` and `infra_84_tail` stay sorry. `infra_72s_tied_of_isolated_mixed` already returns one tail for every size below the level. The same-level clause needs `retAmalgamationTail`, whose Lean result is a `Tail`. The stub asks for an `EligibleSubclass`, and `CountablySupClosed` of that retraction tail is not a lemma (`general_tail_closed_under` only returns a `Tail`; its docstring says the intersection is closed under countable suprema).
+- Sorry count 53. Done 1639.
+- Next leaf: `infra_72s_diagonal` (column 1, Section 7). aec.tex 3401: "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds." aec.tex 3420: "Close ν under the testing and placement costs for this fixed layout." Package the retraction tail as an eligible subclass, then `isolation_free` at every `σ` with `succ σ < ν`. `infra_84_joint_U_marg` and `infra_84_joint_C_marg` are the other open column-1 nodes. `infra_85_core` was not started. aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
+
 ### infra_84_joint_U_ext proved (Dec 9)
 `hglue` is `M.incl ≫ layU = aAH ≫ layA`, with `aAH = presIso.onX ≫ step.onX`. Reading both tuples in `U_{H'}` by `layU` and the identity identifies them. Axioms checked with the standard three.
 
