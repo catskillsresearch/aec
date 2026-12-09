@@ -4957,3 +4957,20 @@ A permitted arrow `f` of the host is one leg of the amalgam and the identity on 
 - Sample fill stopped as above. Sorry restored.
 - Sorry count 43. Done 1605. Board check 0 problems.
 - Next leaf: `infra_83_ba_mark_locate_general` (column 1; aec.tex 3379 "The host-order embedding identifies u with u_*", 3378 "Extend the partial matches to embeddings of the entire orders J_H, W_H"). `infra_83_bm_mark_general` already matches a `markC` entry to the sample mark once `infra_83_bm_elem_general` supplies the term condition on a singleton (`markSupp`, `2 ≤ N`).
+
+### infra_83_ba_mark_join_general stopped (Dec 9)
+Sorry left in place. Two separate gaps.
+
+The three identifications are `htr` (the mark in `Y_H` with the reindexed sample mark, both index maps `Equiv.refl`), `hsam` (that sample mark with `(P.assign M.X).restrict toA`, index `σ.trans M.realEq` against `Equiv.refl`), and `htie.symm` (that restricted assignment with `P.assign X_H`, index `Equiv.refl` against `(P.arity X_H).trans (P.arity M).symm`). The hosts of the mark in `Y_H` and of `P.assign X_H` are at level `#I`. The hosts of the sample mark and of `P.assign M.X` are at `E.Sm.M.μ`. `WorkingScheme.vertex_card` and injectivity of `toA` give `#I ≤ E.Sm.M.μ`, so `infra_79s_trans_at` would compose each step at the sample level given `General.AmalgamationAt W E.Sm.M.hμ`. The join statement has no amalgamation hypothesis. Membership `E.μ ∈ R` for an arbitrary eligible subclass does not supply one: `infra_79s_amalgam_subclass` returns a subclass of `R`. `SameGaloisType.trans_via`, `infra_78_trans_via_mixed`, `infra_612_galois_trans_mid_any`, and `infra_712_trans_level` are stated for a one-vertex scheme. `General.isolation_trans` and `GaloisTransAt83` ask for all three hosts at one level.
+
+The index is a second gap. `infra_82_sgt_uncommon_general` would send a composite to `(σ.trans M.realEq).trans (((P.arity X_H).trans (P.arity M).symm).symm)`. That composite equals `e.trans (P.arity X_H).symm` when `σ = e.trans (M.realEq.trans (P.arity M)).symm`, which is the `σ` built inside `infra_83_bm_mark_general` from `hmarkC`. `infra_83_ba_mark_locate_general` returns `∃ σ` and the occurrence equality, and the join's `e` is a separate argument. `SameGaloisType.symm` and the `Equiv` round-trip lemmas do not identify an arbitrary `e : bIdx ≃ Fin P.n` with that composite.
+
+`infra_83_ba_mark_general` and `infra_83_bounded_arity_isolation_general` still carry `sorryAx` from this sorry. `infra_83_ba_match_general` and `infra_83_isolation_matched_general` are `propext`, `Classical.choice`, `Quot.sound`.
+
+### Handoff (Dec 9, after 60f8521c)
+- `bb0f3b64`: `infra_83_ba_mark_locate_general` proved. A singleton support, `2 ≤ N`, `infra_83_bm_mark_general`. Axioms the standard three.
+- `2721e197`: `infra_83_ba_mark_transport_general` proved. One amalgam, `toLH` then `G` against `toL`. Axioms the standard three.
+- `60f8521c`: `infra_83_ba_mark_sample_general` proved. Whole-occurrence `congrArg` for the reindex. Axioms the standard three.
+- `infra_83_ba_mark_join_general` stopped as above. Sorry left in place.
+- Sorry count 40. Done 1608.
+- Next leaf: `infra_83_ba_mark_join_general` (column 1). aec.tex 3379: "The host-order embedding identifies u with u_* and embeds X_H into X. The mixed stationary prescription first shows that the mark in Y_H realizes p_{X_H}." The missing step is Galois transitivity at the sample level (`General.AmalgamationAt W E.Sm.M.hμ`) together with exporting `σ = e.trans (M.realEq.trans (P.arity M)).symm` from `infra_83_bm_mark_general`.
