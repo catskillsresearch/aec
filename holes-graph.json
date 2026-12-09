@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T03:18:27Z",
+ "updated": "2026-12-09T03:20:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 46,
- "doneCount": 1582,
+ "sorryCount": 45,
+ "doneCount": 1583,
  "counts": {
   "open": 34,
   "blocked": 29,
-  "provisional": 117,
-  "done": 1582,
+  "provisional": 116,
+  "done": 1583,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 34,
   "blocked": 29,
-  "provisional": 84,
-  "done": 1417,
+  "provisional": 83,
+  "done": 1418,
   "idk": 0
  },
  "legend": {
@@ -45,18 +45,8 @@
  "statusChanges": [
   {
    "id": "infra_82_mixed_reflect_realize",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_82_mixed_reflect_types",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_82_reflect_small_type",
-   "from": "open",
-   "to": "blocked"
+   "from": "provisional",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -34532,7 +34522,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_82_mixed_reflect_realize",
     "infra_82_mixed_reflect_types"
    ],
    "declKind": "theorem",
@@ -34653,9 +34642,9 @@
    "label": "Lem 8.2 realize the list in the small base",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_realize.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
+   "detail": "Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34670,7 +34659,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -34734,7 +34722,7 @@
    "file": "AEC/Section8/infra_82_mixed_reflect_types.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_reflect_small_type. aec.tex 3333 'To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there, and the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.' REPAIR OF STUB DECOMPOSITION (Dec 8): takes the small isomorphism built in 3331 ('Small-level homogeneity extends this match to an isomorphism of the small bases'), i.e. e carrying the isolating fragment Z to its realized copy, and the large pair isomorphism beta by components; returns an eligible subclass of R; [CategoricalUnbounded K], hTA.",
+   "detail": "aec.tex 3333 'To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there, and the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.' REPAIR OF STUB DECOMPOSITION (Dec 8): takes the small isomorphism built in 3331 ('Small-level homogeneity extends this match to an isomorphism of the small bases'), i.e. e carrying the isolating fragment Z to its realized copy, and the large pair isomorphism beta by components; returns an eligible subclass of R; [CategoricalUnbounded K], hTA.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35986,7 +35974,7 @@
    "file": "AEC/Section8/infra_82_reflect_small_type.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_82_reflect_large_swap. aec.tex 3333 'the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types.'",
+   "detail": "aec.tex 3333 'the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,

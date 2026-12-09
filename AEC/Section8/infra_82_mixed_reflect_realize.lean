@@ -54,7 +54,49 @@ theorem infra_82_mixed_reflect_realize {K : AbstractElementaryClass.{u}}
               W.DiagramEq (X := M₂.X) (Y := N₂.X) (Sum.elim Z₂ Wcopy)
                 (Sum.elim (fun j => f₂.onX.mapOcc (Z₂ j))
                   (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j)))) := by
-  sorry
+  classical
+  refine ⟨0, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ _hMR _hθ hMeq _hNR _hθN hNeq hlt ι _t₁ _t₂ _hι β γ Z hγ _hD γ₂ Z₂ hγ₂
+  have hinf : ℵ₀ ≤ M₂.μ := W.eligible_infinite _ M₂.hμ
+  have hγM : #γ < M₂.μ := hMeq ▸ hγ
+  have hγ₂M : #γ₂ < M₂.μ := hMeq ▸ hγ₂
+  have hlt2 : M₂.μ < N₂.μ := hMeq ▸ hNeq ▸ hlt
+  have hsum : #(γ₂ ⊕ γ) < M₂.μ := by
+    simp only [Cardinal.mk_sum, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt hinf hγ₂M hγM
+  -- the diagram of the second list is unchanged under its mixed embedding
+  have hpres := W.diagram_preserved M₂.X N₂.X f₂.onX f₂.onX_arrow Z₂ hγ₂M (hγ₂M.trans hlt2)
+  -- saturation realizes the joint diagram in an extension
+  obtain ⟨Y, g, zs, hg, hzs1, hzs2⟩ := hpack.2.2.1.saturated M₂.X N₂.X Z₂
+    (fun j => f₂.onX.mapOcc (Z₂ j))
+    (Sum.elim (fun j => f₂.onX.mapOcc (Z₂ j)) (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j))))
+    hγ₂M hγM (fun _ => rfl) hpres
+  -- same-level homogeneity pulls the realization back into `M₂.X`
+  have hd1 := W.diagram_preserved M₂.X Y g hg Z₂ hγ₂M hγ₂M
+  obtain ⟨θ, hθ, hθx⟩ := (W.diagram_iso M₂.X Y Z₂ _ hγ₂M).1 hd1
+  have hbij := W.isStructIso_bijective M₂.X Y θ hθ
+  choose x hx using fun j : γ₂ ⊕ γ => (hbij (zs j).1).2 (zs j).2
+  let zs' : γ₂ ⊕ γ → Occurrence K S (W.asSystem M₂.hμ M₂.X) := fun j => ⟨(zs j).1, x j⟩
+  have hleft : ∀ i, zs' (Sum.inl i) = Z₂ i := by
+    intro i
+    have key : ∀ (a : Occurrence K S (W.asSystem M₂.hμ Y))
+        (y : ((W.asSystem M₂.hμ M₂.X).obj a.1).carrier) (b : Occurrence K S (W.asSystem M₂.hμ M₂.X)),
+        a = ⟨b.1, θ.onVertex b.1 b.2⟩ → θ.onVertex a.1 y = a.2 →
+          (⟨a.1, y⟩ : Occurrence K S (W.asSystem M₂.hμ M₂.X)) = b := by
+      rintro ⟨v, a2⟩ y ⟨v', b2⟩ h hy
+      simp only [Sigma.mk.injEq] at h
+      obtain ⟨rfl, h⟩ := h
+      have h' := eq_of_heq h
+      subst h'
+      exact congrArg (Sigma.mk v) ((hbij v).1 hy)
+    exact key (zs (Sum.inl i)) (x (Sum.inl i)) (Z₂ i) ((hzs1 i).trans (hθx i)) (hx _)
+  have h6 : W.DiagramEq (X := M₂.X) (Y := Y) zs' zs :=
+    (W.diagram_iso M₂.X Y zs' zs hsum).2 ⟨θ, hθ, fun j => Sigma.ext rfl (heq_of_eq (hx j).symm)⟩
+  have hfin := W.diagram_trans _ _ _ _ _ _ h6 hzs2
+  refine ⟨fun j => zs' (Sum.inr j), infra_72s_dEq_congr hfin ?_ (fun _ => rfl)⟩
+  rintro (j | j)
+  · exact hleft j
+  · rfl
 
 end
 end AEC

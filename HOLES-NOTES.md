@@ -4382,3 +4382,5 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   `IsOrdinaryScheme`, Definition 5.2) and "An unbounded output class is asserted under the eligible-subclass hypothesis
   of Convention 5.3" (`hElig`). Stale `todo/infra_82_mixed_preserve_compute_type.lean` removed (that hole was closed
   in 7dd17489/a656083c).
+
+- **infra_82_mixed_reflect_realize (Dec 8 night, proved), not a repair.** 3331 'the diagram of the second list is unchanged under its mixed embedding, and mixed saturation in the underlying scheme realizes the joint diagram': `f₂` preserves the diagram of `Z₂`, `IsSaturated` realizes `(f₂ Z₂, β f₁ Z₁)` over `Z₂` in an extension, and same-level homogeneity pulls it back into `M₂.X` (the argument of `general_615_saturated_in_object`).

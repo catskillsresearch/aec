@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T03:18:27Z\
-**`sorry` tokens in `AEC/`:** 46 · 34 open · 29 blocked · 0 idk · 1582 done + 117 provisional · 1762 nodes.
+**Updated:** 2026-12-09T03:20:22Z\
+**`sorry` tokens in `AEC/`:** 45 · 34 open · 29 blocked · 0 idk · 1583 done + 116 provisional · 1762 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mixed_reflect_realize` | done | provisional |
-| `infra_82_mixed_reflect_types` | open | blocked |
-| `infra_82_reflect_small_type` | open | blocked |
+| `infra_82_mixed_reflect_realize` | provisional | done |
 
 ## Open now
 
@@ -1104,10 +1102,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mixed_preserve_lift_rest` | infra | Lem 8.2 nonempty mixed lift |  |
 | done | `infra_82_mixed_preserve_match` | infra | Lem 8.2 match approximation lists |  |
 | done | `infra_82_mixed_preserve_test` | infra | Lem 8.2 pair test at the large level |  |
-| provisional | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `infra_82_mixed_reflect_realize`, `infra_82_mixed_reflect_types` |
+| provisional | `infra_82_mixed_reflect_above` | infra | Lem 8.2 mixed reflection above a threshold | `infra_82_mixed_reflect_types` |
 | provisional | `infra_82_mixed_reflect_general` | infra | 8.2 mixed-level reflection (general W) | `infra_82_mixed_reflect_above` |
 | done | `infra_82_mixed_reflect_homo` | infra | Lem 8.2 small-base homogeneity |  |
-| provisional | `infra_82_mixed_reflect_realize` | infra | Lem 8.2 realize the list in the small base |  |
+| done | `infra_82_mixed_reflect_realize` | infra | Lem 8.2 realize the list in the small base |  |
 | done | `infra_82_mixed_reflect_transport` | infra | Lem 8.2 transport the approximation list |  |
 | blocked | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `infra_82_reflect_small_type` |
 | done | `infra_82_mixed_reflection` | infra | Lemma 8.2(5) mixed-level preservation/reflection |  |
