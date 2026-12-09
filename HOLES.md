@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T16:42:06Z\
-**`sorry` tokens in `AEC/`:** 43 · 34 open · 28 blocked · 0 idk · 1619 done + 99 provisional · 1780 nodes.
+**Updated:** 2026-12-09T16:43:47Z\
+**`sorry` tokens in `AEC/`:** 42 · 33 open · 28 blocked · 0 idk · 1620 done + 99 provisional · 1780 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_cor67_general` | open | done |
+| `infra_84_strip_general` | open | done |
 
 ## Open now
 
@@ -50,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_84_bound_general` | infra | 8.4 testing bound | `AEC/Section8/infra_84_bound_general.lean` |  |
 | `infra_84_determine_general` | infra | 8.4 determination | `AEC/Section8/infra_84_determine_general.lean` |  |
 | `infra_84_embed_general` | infra | 8.4 embed into the strip | `AEC/Section8/infra_84_embed_general.lean` |  |
-| `infra_84_strip_general` | infra | 8.4 strip extension | `AEC/Section8/infra_84_strip_general.lean` |  |
 | `infra_84_subobject_general` | infra | 8.4 level-ν subobject | `AEC/Section8/infra_84_subobject_general.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1557,7 +1556,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_84_bound_general` | infra | 8.4 testing bound |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
-| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_bound_general`, `infra_84_determine_general`, `infra_84_embed_general`, `infra_84_strip_general`, `infra_84_subobject_general` |
+| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_bound_general`, `infra_84_determine_general`, `infra_84_embed_general`, `infra_84_subobject_general` |
 | open | `infra_84_determine_general` | infra | 8.4 determination |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | open | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
@@ -1601,7 +1600,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_single` | infra | 8.4 for P.scheme: host witnesses and designated tests with one bounded leg |  |
 | done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
 | done | `infra_84_strip_extension_general` | infra | 8.4 universal strip (general) |  |
-| open | `infra_84_strip_general` | infra | 8.4 strip extension |  |
+| done | `infra_84_strip_general` | infra | 8.4 strip extension |  |
 | done | `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) |  |
 | done | `infra_84_strip_into_C_general` | infra | 8.4 strip into C (general) |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
