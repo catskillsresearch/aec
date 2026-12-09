@@ -5098,6 +5098,9 @@ Each concludes `SameGaloisType` of `B.jointT u z` (hosted in `T` at level `μ`) 
 ### infra_84_built left sorry (Dec 9)
 The statement is: on a tail contained in the Lemma 8.3 tail and in an amalgamation subclass, every frame with both levels in the tail has an `Infra84Built` and the `T`/`T'` marginals. `infra_84_built_V` supplies `V ≤ C` over `A = F.M.X`. `infra_84_built_strip` supplies `A_{H'}` and `U_{H'}` as the Lemma 8.3 value of `H` followed by the universal strip, and the marked arrow from `F.M`. `infra_84_built_embed` supplies `V → G(J ⊕ strip)` and `G(J ⊕ strip) → C`, where `G` is the presentation object `TT.N.pres`, and the triangle `f ≫ emb` starts at `G(J)`. Nothing identifies `G(J)` with `F.M.X`, or `G(J ⊕ strip)` with `(D.val (stripAppend …)).X`. The layout triangle `iAV ≫ emb = aAH` therefore cannot be formed: `iAV` starts at `F.M.X` and the embedding triangle starts at `G(J)`. Sorry left in place. The statement was not restated.
 
+### infra_84_lift_mu proved (Dec 9)
+`H''` is `H' ⊕ₗ lvlOrder μ`. Since `ν ≤ μ` and `μ` is infinite, the sum has size `μ`, so it lies on the Lemma 8.3 tail. `Lemma83Data.arrows` along `stripInl` is the marked arrow: permitted on both components, the inclusions commute, and the mark is sent to the mark. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### infra_84_lift_mu and infra_84_align_common (stubs, Dec 9)
 REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ` and takes the Lemma 8.3 marked arrow (aec.tex 3369, mixed sizes). `infra_84_align_common` is one equivalence `e : (ι ⊕ bIdx) ⊕ β ≃ ((ι ⊕ bIdx) ⊕ β) ⊕ PEmpty`, shared by the `T`, `T'`, and layout lists.
 

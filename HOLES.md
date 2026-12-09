@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T19:10:57Z\
-**`sorry` tokens in `AEC/`:** 45 · 32 open · 31 blocked · 0 idk · 1634 done + 102 provisional · 1799 nodes.
+**Updated:** 2026-12-09T19:11:36Z\
+**`sorry` tokens in `AEC/`:** 44 · 33 open · 29 blocked · 0 idk · 1635 done + 102 provisional · 1799 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_joint_T` | open | blocked |
-| `infra_84_joint_Tprime` | open | blocked |
+| `infra_84_joint_T` | blocked | open |
+| `infra_84_joint_Tprime` | blocked | open |
+| `infra_84_lift_mu` | open | done |
 
 ## Open now
 
@@ -50,7 +51,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_align_common` | infra | 8.4 align joint lists | `AEC/Section8/infra_84_align_common.lean` |  |
 | `infra_84_built` | infra | 8.4 layout objects | `AEC/Section8/infra_84_built.lean` |  |
-| `infra_84_lift_mu` | infra | 8.4 lift to μ | `AEC/Section8/infra_84_lift_mu.lean` |  |
+| `infra_84_joint_T` | infra | 8.4 joint type in T | `AEC/Section8/infra_84_joint_T.lean` |  |
+| `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `AEC/Section8/infra_84_joint_Tprime.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -1569,8 +1571,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
 | done | `infra_84_iso_over_A` | infra | 8.4 isolation over A |  |
-| blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_lift_mu` |
-| blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_lift_mu` |
+| open | `infra_84_joint_T` | infra | 8.4 joint type in T |  |
+| open | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' |  |
 | blocked | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_align_common`, `infra_84_joint_T`, `infra_84_joint_Tprime` |
 | done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
@@ -1592,7 +1594,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_layout_tests_determined` | infra | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests (equal diagrams with every bounded parameter list of B, incl. mixed terms) |  |
 | done | `infra_84_layout_type_determined` | infra | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C (mixed level) |  |
 | provisional | `infra_84_layout_type_general` | infra | 8.4 layout joint type | `infra_84_built`, `infra_84_joint_T`, `infra_84_joint_Tprime`, `infra_84_joint_diag` |
-| open | `infra_84_lift_mu` | infra | 8.4 lift to μ |  |
+| done | `infra_84_lift_mu` | infra | 8.4 lift to μ |  |
 | done | `infra_84_local_real_general` | infra | 8.4 local realization |  |
 | done | `infra_84_local_realization_sameD` | infra | Layout (8): a bounded test in T as a D-diagram in a level-nu model over A |  |
 | done | `infra_84_local_realization_single` | infra | Layout (8): bounded tests realized locally in a level-nu object over A inside T (same diagram) |  |

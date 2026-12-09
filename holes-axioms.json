@@ -6297,7 +6297,6 @@
   ],
   "infra_84_lift_mu": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7307,7 +7306,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T19:10:57Z",
+ "generated": "2026-12-09T19:11:36Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
