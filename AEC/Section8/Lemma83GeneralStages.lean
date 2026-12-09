@@ -8,6 +8,7 @@ public import AEC.Section7.RelativeIsolation
 public import AEC.Section8.OrderSat83
 public import AEC.Section8.LSSystem83
 public import AEC.Section6.ApproximateRetraction
+public import AEC.Section8.LSExpansion83
 
 /-!
 # Lemma 8.3, any scheme: the stage data (general `Template83Data`)
@@ -129,6 +130,33 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   /-- REPAIR OF STUB DECOMPOSITION (step 1): the mark as a sort (3346 "Expand a sample by sorts
   for the orders and charts, chart evaluation maps, the inclusions, and the mark") -/
   markRel : L.Relations 1
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 8 night, step 1b; not of the paper): the data stage 3
+  needs to rebuild `Y_H`, all per vertex (3346-3352). `fs`: the finite-support labels of `F`.
+  Chart sorts `isChart s`/`chartLt s` for `s = 0` (`J`, the chart of `X`), `1` (`Z`, of `Y`) and
+  `2` (`J + W`, of `L`): 3346 "Expand a sample by sorts for the orders and charts". Chart evaluation
+  `evalFn s v l` (label `l` at vertex `v` on chart positions, for the charts of `X` and `Y`):
+  3346 "chart evaluation maps". Representation tags `repTag s v l` and coordinate functions
+  `coord s k` (the role `Lab83.labLang` plays for one vertex): 3347 "For each element of a chart
+  choose a representing label and its finite list of positions. Representation tags record the
+  label arity; coordinate functions have default values outside their arity." `isX`: 3346 "the
+  inclusions". `witW v`: the LS witness symbols of vertex `v` (a copy of `LS83.lsW K` per vertex,
+  as `LS83.pairLangM3` for one vertex): 3352 "Finally include finitary LS witness functions for
+  the underlying K-vertices ... Perform this in all the finitely many vertex occurrences".
+  interpretation: the order-saturation demand is the size of a dedicated sort `satSort`
+  (`sat_def`), 3343 "Choose the presentations sufficiently rich for any prescribed set-sized
+  order-saturation bound", 3360 "Treat the requested homogeneous size and the requested order
+  saturation as one cardinal demand". -/
+  fs : W.template.FiniteSupport
+  isChart : Fin 3 → L.Relations 1
+  chartLt : Fin 3 → L.Relations 2
+  evalFn : Fin 2 → ∀ v (l : fs.Lab v), L.Functions (fs.arity v l)
+  repTag : Fin 3 → ∀ v, fs.Lab v → L.Relations 1
+  coord : Fin 3 → ℕ → L.Functions 1
+  isX : L.Relations 1
+  witW : S.Vertex → (LS83.lsW K →ᴸ L)
+  satSort : L.Relations 1
+  sat_def : ∀ (M : Type u) [L.Structure M],
+    sat M = #{x : M // Language.Structure.RelMap satSort ![x]}
   large : ∀ κ : Cardinal.{u}, ∃ (α : Type u) (_ : LinearOrder α) (M : Type u)
     (_ : L.Structure M), Adm M ∧ κ ≤ #α ∧ κ ≤ sat M ∧
     ∃ base : α → Fin r → M, ∀ i, Function.Injective fun a => base a i
@@ -144,6 +172,51 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       OrderSat83.OrderSaturated (sat M) Sm.J.α ∧ OrderSat83.OrderSaturated (sat M) Sm.Z.α ∧
       OrderSat83.OrderSaturated (sat M) Sm.Wo.α ∧
       (∀ y, Language.Structure.RelMap markRel ![y] ↔ ∃ k, y = occ (Sm.M.b k)) ∧
+      (∃ (cJ : Sm.J.α → M) (cZ : Sm.Z.α → M) (cL : (Sm.J.α ⊕ₗ Sm.Wo.α) → M),
+        Function.Injective cJ ∧ Function.Injective cZ ∧ Function.Injective cL ∧
+        (∀ j, cL (toLex (Sum.inl j)) = cJ j) ∧
+        (∀ x, Language.Structure.RelMap (isChart 0) ![x] ↔ x ∈ Set.range cJ) ∧
+        (∀ x, Language.Structure.RelMap (isChart 1) ![x] ↔ x ∈ Set.range cZ) ∧
+        (∀ x, Language.Structure.RelMap (isChart 2) ![x] ↔ x ∈ Set.range cL) ∧
+        (∀ a b, Language.Structure.RelMap (chartLt 0) ![cJ a, cJ b] ↔ a < b) ∧
+        (∀ a b, Language.Structure.RelMap (chartLt 1) ![cZ a, cZ b] ↔ a < b) ∧
+        (∀ a b, Language.Structure.RelMap (chartLt 2) ![cL a, cL b] ↔ a < b) ∧
+        (∀ v (l : fs.Lab v) (pos : Fin (fs.arity v l) → Sm.J.α) (h : StrictMono pos),
+          Language.Structure.funMap (evalFn 0 v l) (cJ ∘ pos) =
+            occ ⟨v, Sm.M.incl.onVertex v (Sm.eJ v (fs.realize v ⟨l, pos, h⟩))⟩) ∧
+        (∀ v (l : fs.Lab v) (pos : Fin (fs.arity v l) → Sm.Z.α) (h : StrictMono pos),
+          Language.Structure.funMap (evalFn 1 v l) (cZ ∘ pos) =
+            occ ⟨v, Sm.eZ v (fs.realize v ⟨l, pos, h⟩)⟩) ∧
+        (∀ y, Language.Structure.RelMap isX ![y] ↔
+          ∃ v x, y = occ ⟨v, Sm.M.incl.onVertex v x⟩) ∧
+        (∀ v x, ∃ t : SupportTerm (fs.Lab v) (fs.arity v) Sm.J.α,
+          Language.Structure.RelMap (repTag 0 v t.label) ![occ ⟨v, Sm.M.incl.onVertex v x⟩] ∧
+          (∀ k : Fin (fs.arity v t.label), Language.Structure.funMap (coord 0 k)
+            ![occ ⟨v, Sm.M.incl.onVertex v x⟩] = cJ (t.pos k)) ∧
+          (∀ k, fs.arity v t.label ≤ k → Language.Structure.funMap (coord 0 k)
+            ![occ ⟨v, Sm.M.incl.onVertex v x⟩] = occ ⟨v, Sm.M.incl.onVertex v x⟩) ∧
+          fs.realize v t = (Sm.eJ v).symm x) ∧
+        (∀ v y, ∃ t : SupportTerm (fs.Lab v) (fs.arity v) Sm.Z.α,
+          Language.Structure.RelMap (repTag 1 v t.label) ![occ ⟨v, y⟩] ∧
+          (∀ k : Fin (fs.arity v t.label),
+            Language.Structure.funMap (coord 1 k) ![occ ⟨v, y⟩] = cZ (t.pos k)) ∧
+          (∀ k, fs.arity v t.label ≤ k →
+            Language.Structure.funMap (coord 1 k) ![occ ⟨v, y⟩] = occ ⟨v, y⟩) ∧
+          fs.realize v t = (Sm.eZ v).symm y) ∧
+        (∀ v y, ∃ t : SupportTerm (fs.Lab v) (fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α),
+          Language.Structure.RelMap (repTag 2 v t.label) ![occ ⟨v, y⟩] ∧
+          (∀ k : Fin (fs.arity v t.label),
+            Language.Structure.funMap (coord 2 k) ![occ ⟨v, y⟩] = cL (t.pos k)) ∧
+          (∀ k, fs.arity v t.label ≤ k →
+            Language.Structure.funMap (coord 2 k) ![occ ⟨v, y⟩] = occ ⟨v, y⟩) ∧
+          fs.realize v t = (Sm.eL v).symm (Sm.toL.onVertex v y))) ∧
+      (∃ ws : ∀ v, (LS83.lsW K).Structure ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier,
+        (∀ v, @LS83.LSClosed K _ (@Language.sumStructure K.τ (LS83.lsW K) _
+          ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).str (ws v))) ∧
+        ∀ v {n} (fn : (LS83.lsW K).Functions n)
+          (xs : Fin n → ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier),
+          occ ⟨v, @Language.Structure.funMap _ _ (ws v) _ fn xs⟩ =
+            Language.Structure.funMap ((witW v).onFunction fn) (fun i => occ ⟨v, xs i⟩)) ∧
       ∃ (AR : ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) (ix : AR.index → M),
         Function.Injective ix ∧ ∀ i v y,
           Language.Structure.funMap (retFn v) ![ix i, occ ⟨v, y⟩] =
