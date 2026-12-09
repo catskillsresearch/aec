@@ -5123,7 +5123,6 @@
   "infra_83_good_of_ret_eval": [],
   "infra_83_homogeneous_hulls_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7109,7 +7108,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T03:54:14Z",
+ "generated": "2026-12-09T03:55:58Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

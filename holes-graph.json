@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T03:54:14Z",
+ "updated": "2026-12-09T03:55:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 45,
- "doneCount": 1597,
+ "sorryCount": 44,
+ "doneCount": 1598,
  "counts": {
   "open": 31,
   "blocked": 28,
-  "provisional": 109,
-  "done": 1597,
+  "provisional": 108,
+  "done": 1598,
   "idk": 0
  },
  "goalCounts": {
@@ -20,8 +20,8 @@
  "subgoalCounts": {
   "open": 31,
   "blocked": 28,
-  "provisional": 77,
-  "done": 1431,
+  "provisional": 76,
+  "done": 1432,
   "idk": 0
  },
  "legend": {
@@ -44,29 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bounded_arity_isolation_general",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
    "id": "infra_83_homogeneous_hulls_general",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_83_remove_arity_general",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_83_samples_language_general",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_83_values_general",
-   "from": "open",
-   "to": "blocked"
+   "from": "provisional",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -39784,9 +39764,9 @@
    "label": "8.3 homogeneous finite hulls (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_homogeneous_hulls_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -39802,7 +39782,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46104,7 +46083,7 @@
    "file": "AEC/Section8/infra_83_values_general.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_bounded_arity_isolation_general, infra_83_evaluate_on_H_general, infra_83_homogeneous_hulls_general, infra_83_remove_arity_general, infra_83_samples_language_general, infra_83_vertex_ls_general. The doubled template evaluates on a well-order to a marked pair of that cardinality.",
+   "detail": "The doubled template evaluates on a well-order to a marked pair of that cardinality.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -46116,7 +46095,6 @@
    "blockers": [
     "infra_83_bounded_arity_isolation_general",
     "infra_83_evaluate_on_H_general",
-    "infra_83_homogeneous_hulls_general",
     "infra_83_remove_arity_general",
     "infra_83_samples_language_general",
     "infra_83_vertex_ls_general"

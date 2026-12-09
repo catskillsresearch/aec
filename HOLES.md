@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T03:54:14Z\
-**`sorry` tokens in `AEC/`:** 45 · 31 open · 28 blocked · 0 idk · 1597 done + 109 provisional · 1765 nodes.
+**Updated:** 2026-12-09T03:55:58Z\
+**`sorry` tokens in `AEC/`:** 44 · 31 open · 28 blocked · 0 idk · 1598 done + 108 provisional · 1765 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,11 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_bounded_arity_isolation_general` | done | provisional |
-| `infra_83_homogeneous_hulls_general` | done | provisional |
-| `infra_83_remove_arity_general` | done | provisional |
-| `infra_83_samples_language_general` | done | provisional |
-| `infra_83_values_general` | open | blocked |
+| `infra_83_homogeneous_hulls_general` | provisional | done |
 
 ## Open now
 
@@ -1285,7 +1281,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_good_codes_of_match` | infra | at least #X_I evaluation indices send matched Y_I into matched X_I (closure + sort intersection + eval law + code cover) |  |
 | done | `infra_83_good_of_closure` | infra | good evaluation indices from closure of Y_I under ret and the sort intersection Y_I ∩ X = X_I |  |
 | done | `infra_83_good_of_ret_eval` | infra | Good retraction indices from the retraction evaluation g(code_i, F y) = F(incl(r_i y)) |  |
-| provisional | `infra_83_homogeneous_hulls_general` | infra | 8.3 homogeneous finite hulls (general) |  |
+| done | `infra_83_homogeneous_hulls_general` | infra | 8.3 homogeneous finite hulls (general) |  |
 | done | `infra_83_hull_card_le` | infra | The term hull of v : iota -> M has at most max aleph0 #(iota ⊕ Σ L.Functions) elements (a quotient of L.Term iota): source of the piece-size bound F.obj k <= lam for template_list_data |  |
 | done | `infra_83_hull_card_le_finite` | infra | For a finite tuple the term hull has at most max aleph0 #(Σ L.Functions) elements |  |
 | done | `infra_83_hull_closed_strong` | infra | Lemma 8.3 proof: submodels containing the LS hull N_s of each of their finite subsets are strong |  |
@@ -1529,7 +1525,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_value_iso` | infra | Lem 8.3 same-level values isomorphic |  |
 | done | `infra_83_value_object` | infra | Lemma 8.3 proof: template values F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) are scheme objects (SMObject) at the level |I| |  |
 | done | `infra_83_value_pair` | infra | Lemma 8.3 proof: template inclusion F_X(I) → F_Y(I) as a strong inclusion of scheme objects X ⊆ Y at level |I| |  |
-| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general`, `infra_83_evaluate_on_H_general`, `infra_83_homogeneous_hulls_general`, `infra_83_remove_arity_general`, `infra_83_samples_language_general`, `infra_83_vertex_ls_general` |
+| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general`, `infra_83_evaluate_on_H_general`, `infra_83_remove_arity_general`, `infra_83_samples_language_general`, `infra_83_vertex_ls_general` |
 | done | `infra_83_values_realize_down` | infra | Lemma 8.3 proof (P.scheme): for the pair template, realizing p propagates from the value at J to the value at every I embedding into J (across levels) |  |
 | done | `infra_83_values_realize_of_cofinal` | infra | Lemma 8.3 proof (P.scheme): template values realize p on all eligible well-orders once they do on all well-orders of a cofinal class of eligible levels |  |
 | done | `infra_83_vertex_ls_expansion` | infra | Lemma 8.3 proof: LS witness expansion — expand sample structures by <= ls K functions so every closed substructure is strong (Shelah presentation-style, finite-subset directed LS system) |  |

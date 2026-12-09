@@ -32,7 +32,10 @@ theorem infra_83_homogeneous_hulls_general {K : AbstractElementaryClass.{u}}
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (SL : SampleLang83G W P R) : Nonempty (Hulls83G SL) := by
-  sorry
+  -- the model-independent colour extraction (`Hull83.tpB_coherent_colors`), applied to the
+  -- arbitrarily large admissible samples of the language
+  obtain ⟨c, hc, hcoh⟩ := Hull83.tpB_coherent_colors SL.large
+  exact ⟨⟨c, hc, hcoh⟩⟩
 
 end
 end AEC
