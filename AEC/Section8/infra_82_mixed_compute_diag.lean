@@ -41,7 +41,49 @@ theorem infra_82_mixed_compute_diag {K : AbstractElementaryClass.{u}} {S : Syste
       (seqJoint (seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k)))
           (fun i => f₂.onY.mapOcc (t₂ i)))
         (fun j => N₂.incl.mapOcc (f₂.onX.mapOcc (α.onX.mapOcc (Z j))))) := by
-  sorry
+  have hcomm : ∀ {A B : MarkedPair K S W P} (g : MarkedArrow K S W P A B)
+      (x : Occurrence K S (W.asSystem A.hμ A.X)),
+      g.onY.mapOcc (A.incl.mapOcc x) = B.incl.mapOcc (g.onX.mapOcc x) := fun g x =>
+    congrArg (Sigma.mk x.1) (congrArg (fun h => SystemArrow.onVertex h x.1 x.2) g.comm)
+  let L : (M₁.bIdx ⊕ ι) ⊕ γ → Occurrence K S (W.asSystem M₁.hμ M₁.Y) :=
+    seqJoint (seqJoint M₁.b t₁) (fun j => M₁.incl.mapOcc (Z j))
+  let L' : (M₁.bIdx ⊕ ι) ⊕ γ → Occurrence K S (W.asSystem M₂.hμ M₂.Y) :=
+    seqJoint (seqJoint (fun k => M₂.b (α.markMap k)) t₂)
+      (fun j => M₂.incl.mapOcc (α.onX.mapOcc (Z j)))
+  have d1 := W.diagram_preserved M₁.Y N₁.Y f₁.onY f₁.onY_arrow L hb₁ hbN₁
+  have d2 := W.diagram_preserved M₁.Y M₂.Y α.onY α.onY_arrow L hb₁ hb₂
+  have d3 := W.diagram_preserved M₂.Y N₂.Y f₂.onY f₂.onY_arrow L' hb₂ hbN₂
+  have e1 : (fun x => (⟨(L x).1, f₁.onY.onVertex (L x).1 (L x).2⟩ :
+      Occurrence K S (W.asSystem N₁.hμ N₁.Y))) =
+      seqJoint (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i)))
+        (fun j => N₁.incl.mapOcc (f₁.onX.mapOcc (Z j))) := by
+    funext x
+    rcases x with (k | i) | j
+    · exact f₁.preserves_mark k
+    · rfl
+    · exact hcomm f₁ (Z j)
+  have e2 : (fun x => (⟨(L x).1, α.onY.onVertex (L x).1 (L x).2⟩ :
+      Occurrence K S (W.asSystem M₂.hμ M₂.Y))) = L' := by
+    funext x
+    rcases x with (k | i) | j
+    · exact α.preserves_mark k
+    · exact hα i
+    · exact hcomm α (Z j)
+  have e3 : (fun x => (⟨(L' x).1, f₂.onY.onVertex (L' x).1 (L' x).2⟩ :
+      Occurrence K S (W.asSystem N₂.hμ N₂.Y))) =
+      seqJoint (seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k)))
+          (fun i => f₂.onY.mapOcc (t₂ i)))
+        (fun j => N₂.incl.mapOcc (f₂.onX.mapOcc (α.onX.mapOcc (Z j)))) := by
+    funext x
+    rcases x with (k | i) | j
+    · exact f₂.preserves_mark _
+    · rfl
+    · exact hcomm f₂ _
+  rw [e1] at d1
+  rw [e2] at d2
+  rw [e3] at d3
+  exact W.diagram_trans _ _ _ _ _ _
+    (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ d1) d2) d3
 
 end
 end AEC
