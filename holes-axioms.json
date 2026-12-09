@@ -4345,7 +4345,6 @@
   ],
   "infra_82_mixed_compute_marg": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7073,7 +7072,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T02:39:42Z",
+ "generated": "2026-12-09T02:45:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
