@@ -6232,7 +6232,6 @@
   ],
   "infra_84_joint_U_marg": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7394,7 +7393,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T23:05:47Z",
+ "generated": "2026-12-09T23:24:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

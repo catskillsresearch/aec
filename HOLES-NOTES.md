@@ -5377,3 +5377,9 @@ The witness `(g, refl)` shows `q.restrict f` and the pushed tuple, read back ove
 - `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`. The strip steps (s1)–(s4) were not started.
 - Sorry count 49. Done 1647.
 - Next leaf: `infra_84_joint_U_marg` (column 1, Section 8). aec.tex 3412: "the marginal of b over A_{H'} is the prescribed free extension." `infra_85_core` was not started.
+
+### infra_84_joint_U_marg proved (Dec 9)
+
+interpretation (aec.tex 3409–3412). "The joint bounded diagrams of U and A_{H'} inside T are the diagrams of the natural layout U_H ∪ A_{H'} inside U_{H'}. (8) Indeed, each bounded tuple of U, together with b, is isolated over A, whereas the marginal of b over A_{H'} is the prescribed free extension."
+
+The free-lift witness for `b` over `A` is the mark, read along the identity. `infra_freeLift_push_tgt` sends that witness along `layU`. The push does not change the base: the resulting tuple still sits over `A`, with inclusion `M.incl ≫ layU`. `hglue` is `congrArg` on that whole inclusion, and `Language.Embedding.comp_refl` drops the identity, so the inclusion is `aAH ≫ layA`. That is the inclusion of the `A_{H'}`-tuple read back along `aAH`, which is the Galois conjunct of the stated free lift. The length-zero sequence has an empty row index. `IsFreeLift`'s majority clause does not read the query list, so the same sequence is a majority witness for queries from `A_{H'}`. `infra_freeLift_congr_src` is not used: the source is already the mark, and the base change is this restriction identity. The edge from `infra_freeLift_congr_src` is removed. Axioms the standard three.
