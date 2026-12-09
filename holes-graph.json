@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-09T03:26:02Z",
+ "updated": "2026-12-09T03:28:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 1588,
+ "sorryCount": 41,
+ "doneCount": 1598,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 27,
-  "provisional": 114,
-  "done": 1588,
+  "provisional": 105,
+  "done": 1598,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 33,
-  "done": 165,
+  "provisional": 32,
+  "done": 166,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 32,
   "blocked": 27,
-  "provisional": 81,
-  "done": 1423,
+  "provisional": 73,
+  "done": 1432,
   "idk": 0
  },
  "legend": {
@@ -44,18 +44,53 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_82_mixed_reflect_above",
+   "id": "infra_82_assemble",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_82_mixed_reflect_general",
+   "id": "infra_82_orbit_same_level_above",
    "from": "provisional",
    "to": "done"
   },
   {
-   "id": "infra_82_mixed_reflect_types",
+   "id": "infra_82_orbit_same_level_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_orbit_same_level_image",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_orbit_same_level_image_pos",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_orbit_same_level_image_test",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_orbit_same_level_image_vertex",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_82_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_from_lemma_8_2",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "lemma_8_2",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -64,7 +99,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 15,
+   "T4": 14,
    "T5": 4
   },
   "blocked": {
@@ -33039,9 +33074,9 @@
    "label": "8.2 assemble English clauses (1)–(5)",
    "section": 8,
    "file": "AEC/Section8/Lemma82Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble the five conjuncts of lemma_8_2 on a common suitable tail. Arbitrary unbounded leaf tails need not intersect; the closure-bound refinement uses a Convention 5.3 eligible subclass and a uniform bound.",
+   "detail": "Assemble the five conjuncts of lemma_8_2 on a common suitable tail. Arbitrary unbounded leaf tails need not intersect; the closure-bound refinement uses a Convention 5.3 eligible subclass and a uniform bound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -33060,13 +33095,9 @@
     "infra_82_pointed_general",
     "infra_82_remaining"
    ],
-   "blockers": [
-    "infra_82_orbit_same_level_general",
-    "infra_82_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -34960,9 +34991,9 @@
    "label": "Lem 8.2 same-level orbits above a threshold",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_above.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Same-level arrows preserve bounded pair orbits, from the four sentences of that paragraph.",
+   "detail": "Same-level arrows preserve bounded pair orbits, from the four sentences of that paragraph.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34971,9 +35002,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_82_orbit_same_level_image"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_82_orbit_same_level_image",
@@ -34984,7 +35013,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -35007,9 +35035,9 @@
    "label": "8.2 same-level orbit preservation (general W)",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Path A needs TiedAlong + Lem 7.2 isolation; general StationaryPrescription.along is only untied IsFreeLift. general_lemma_7_2 needs CategoricalUnbounded + EligibleSubclass packaging on this tip's hyps.",
+   "detail": "Path A needs TiedAlong + Lem 7.2 isolation; general StationaryPrescription.along is only untied IsFreeLift. general_lemma_7_2 needs CategoricalUnbounded + EligibleSubclass packaging on this tip's hyps.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35022,12 +35050,9 @@
     "infra_82_orbit_preservation_single",
     "infra_82_orbit_same_level_above"
    ],
-   "blockers": [
-    "infra_82_orbit_same_level_above"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -35052,9 +35077,9 @@
    "label": "Lem 8.2 pair isomorphism of the image",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_image.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). An empty list is fixed by the identity of the target pair. A nonempty list is a separate tip.",
+   "detail": "An empty list is fixed by the identity of the target pair. A nonempty list is a separate tip.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35063,9 +35088,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_82_orbit_same_level_image_pos"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_82_orbit_same_level_image_empty",
@@ -35074,7 +35097,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -35136,9 +35158,9 @@
    "label": "Lem 8.2 nonempty image orbit",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_image_pos.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+   "detail": "A nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35147,16 +35169,13 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_82_orbit_same_level_image_vertex"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_82_orbit_same_level_image_vertex"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -35180,7 +35199,7 @@
    "label": "Lem 8.2 image pair orbit from the type-joint diagram",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_image_test.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Given the type-joint diagram of the two image lists, those lists lie in one pair orbit.",
    "path": "main",
@@ -35200,7 +35219,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -35224,9 +35242,9 @@
    "label": "Lem 8.2 nonempty image orbit on a vertex",
    "section": 8,
    "file": "AEC/Section8/infra_82_orbit_same_level_image_vertex.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
+   "detail": "On a scheme with a vertex, a nonempty bounded list is carried to the same orbit by a same-level marked arrow when its joint with the mark is tied-free.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -35235,16 +35253,13 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_82_orbit_same_level_image_test"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_82_orbit_same_level_image_test"
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -36022,9 +36037,9 @@
    "label": "infra_82_remaining: remaining hole upstream of infra_82_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_82_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.2 on one tail: marked pairs exist, base isomorphisms extend, the pointed test holds, same-level arrows preserve orbits, and mixed-level comparison is preserved and reflected.",
+   "detail": "Lemma 8.2 on one tail: marked pairs exist, base isomorphisms extend, the pointed test holds, same-level arrows preserve orbits, and mixed-level comparison is preserved and reflected.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -36033,9 +36048,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_82_orbit_same_level_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -36060,7 +36073,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -37683,8 +37695,7 @@
    ],
    "blockers": [
     "infra_83_evaluate_on_H_general",
-    "infra_83_remaining",
-    "lemma_8_2"
+    "infra_83_remaining"
    ],
    "axioms": [
     "propext",
@@ -48754,7 +48765,6 @@
     "lemma_8_5"
    ],
    "blockers": [
-    "infra_86_from_lemma_8_2",
     "infra_86_from_lemma_8_3",
     "infra_86_from_lemma_8_5",
     "infra_86_remaining",
@@ -49025,9 +49035,9 @@
    "label": "8.6 from Lemma 8.2",
    "section": 8,
    "file": "AEC/Section8/Theorem86Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). English: Lem 8.2 gives iso test, orbit preservation, mixed reflection.",
+   "detail": "English: Lem 8.2 gives iso test, orbit preservation, mixed reflection.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49039,9 +49049,7 @@
    "deps": [
     "lemma_8_2"
    ],
-   "blockers": [
-    "lemma_8_2"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -52992,9 +53000,9 @@
    "label": "Lem 8.2",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_8_2 := infra_82_assemble (no sorry on the paper goal). Holes live on English-step infra_82_* tips in Lemma82Steps.lean. Cycle 95 restatement to the English (Lars ruling): hypotheses = Section 8 conventions (IsWorkingPackage W, Section8Arrows W: arrows = componentwise strong embeddings); clauses (1) marked pairs over every object, (2) base iso extends to pair iso, (3) pointed iff (base entries + tp(t,b/X) transported, markedJointOver), (4) same-level arrows preserve bounded pair orbits (PairOrbitEq, one-way as in English), (5) mixed-level preservation and reflection (iff). Blocked: proof needs the Section 6-7 calculus/isolation for a general working scheme (Lean has it only for SingleModelData; the unrestricted general-scheme Sections 6–7 calculus) and Def 8.1 'prescription commutes with isomorphisms' (not in StationaryPrescription; infra_81_prescription_iso). For W := P.scheme clause (3) needs Prop 7.5 back-and-forth on pairs; clause (5) hits both_off (infra_82_mixed_reflection). Former weaker statement proved for P.scheme as infra_82_lemma_8_2_single. | Cycle 95: clause (1) for P.scheme = infra_82_marked_pair_exists; clause (2) for P.scheme = infra_82_iso_single (done). Next for P.scheme: clause (3) pointed iff (Prop 7.5(2) with the extra tuple t, both directions) and clause (4). | Cycle 95 (2): P.scheme clause (3) = infra_82_pointed_single (done). Remaining for P.scheme: clause (4) same-level orbit preservation; clause (5) = infra_82_mixed_reflection (both_off). | Cycle 96: PairOrbitEq now carries the mark matching sigma (an isomorphism of pairs takes the mark to the mark; previously markMap unconstrained, too large an orbit under repeated/symmetric entries). Clause (4) uses sigma = refl; clause (5) quantifies sigma on the M side and uses f1.markMap.symm . sigma . f2.markMap on the N side. P.scheme clause (4) tracked as infra_82_orbit_preservation_single. | Cycle 96: StationaryPrescription.CommutesWithIso made positional (coordinates matched through arity), per Def 8.1: p_X is the type of a finite tuple with specified component sorts. | Cycle 97: P.scheme clause (4) proved (infra_82_orbit_preservation_single, with Def 8.1 as CommutesWithIso + TiedAlong). Remaining for P.scheme: clause (5) (infra_82_comparison_single).",
+   "detail": "Glue: lemma_8_2 := infra_82_assemble (no sorry on the paper goal). Holes live on English-step infra_82_* tips in Lemma82Steps.lean. Cycle 95 restatement to the English (Lars ruling): hypotheses = Section 8 conventions (IsWorkingPackage W, Section8Arrows W: arrows = componentwise strong embeddings); clauses (1) marked pairs over every object, (2) base iso extends to pair iso, (3) pointed iff (base entries + tp(t,b/X) transported, markedJointOver), (4) same-level arrows preserve bounded pair orbits (PairOrbitEq, one-way as in English), (5) mixed-level preservation and reflection (iff). Blocked: proof needs the Section 6-7 calculus/isolation for a general working scheme (Lean has it only for SingleModelData; the unrestricted general-scheme Sections 6–7 calculus) and Def 8.1 'prescription commutes with isomorphisms' (not in StationaryPrescription; infra_81_prescription_iso). For W := P.scheme clause (3) needs Prop 7.5 back-and-forth on pairs; clause (5) hits both_off (infra_82_mixed_reflection). Former weaker statement proved for P.scheme as infra_82_lemma_8_2_single. | Cycle 95: clause (1) for P.scheme = infra_82_marked_pair_exists; clause (2) for P.scheme = infra_82_iso_single (done). Next for P.scheme: clause (3) pointed iff (Prop 7.5(2) with the extra tuple t, both directions) and clause (4). | Cycle 95 (2): P.scheme clause (3) = infra_82_pointed_single (done). Remaining for P.scheme: clause (4) same-level orbit preservation; clause (5) = infra_82_mixed_reflection (both_off). | Cycle 96: PairOrbitEq now carries the mark matching sigma (an isomorphism of pairs takes the mark to the mark; previously markMap unconstrained, too large an orbit under repeated/symmetric entries). Clause (4) uses sigma = refl; clause (5) quantifies sigma on the M side and uses f1.markMap.symm . sigma . f2.markMap on the N side. P.scheme clause (4) tracked as infra_82_orbit_preservation_single. | Cycle 96: StationaryPrescription.CommutesWithIso made positional (coordinates matched through arity), per Def 8.1: p_X is the type of a finite tuple with specified component sorts. | Cycle 97: P.scheme clause (4) proved (infra_82_orbit_preservation_single, with Def 8.1 as CommutesWithIso + TiedAlong). Remaining for P.scheme: clause (5) (infra_82_comparison_single).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -53006,12 +53014,9 @@
    "deps": [
     "infra_82_assemble"
    ],
-   "blockers": [
-    "infra_82_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -67752,7 +67757,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_82_orbit_same_level_image_test",
   "infra_83_from_values",
   "infra_83_values_general",
   "infra_84_core",

@@ -4198,7 +4198,6 @@
   ],
   "infra_82_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4474,19 +4473,16 @@
   ],
   "infra_82_orbit_same_level_above": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_82_orbit_same_level_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_82_orbit_same_level_image": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4497,19 +4493,16 @@
   ],
   "infra_82_orbit_same_level_image_pos": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_82_orbit_same_level_image_test": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_82_orbit_same_level_image_vertex": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4585,7 +4578,6 @@
   ],
   "infra_82_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6784,7 +6776,6 @@
   ],
   "lemma_8_2": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7079,7 +7070,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T03:26:02Z",
+ "generated": "2026-12-09T03:28:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

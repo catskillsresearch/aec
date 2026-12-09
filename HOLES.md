@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T03:26:02Z\
-**`sorry` tokens in `AEC/`:** 42 · 33 open · 27 blocked · 0 idk · 1588 done + 114 provisional · 1762 nodes.
+**Updated:** 2026-12-09T03:28:00Z\
+**`sorry` tokens in `AEC/`:** 41 · 32 open · 27 blocked · 0 idk · 1598 done + 105 provisional · 1762 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mixed_reflect_above` | provisional | done |
-| `infra_82_mixed_reflect_general` | provisional | done |
-| `infra_82_mixed_reflect_types` | open | done |
+| `infra_82_assemble` | provisional | done |
+| `infra_82_orbit_same_level_above` | provisional | done |
+| `infra_82_orbit_same_level_general` | provisional | done |
+| `infra_82_orbit_same_level_image` | provisional | done |
+| `infra_82_orbit_same_level_image_pos` | provisional | done |
+| `infra_82_orbit_same_level_image_test` | open | done |
+| `infra_82_orbit_same_level_image_vertex` | provisional | done |
+| `infra_82_remaining` | provisional | done |
+| `infra_86_from_lemma_8_2` | provisional | done |
+| `lemma_8_2` | provisional | done |
 
 ## Open now
 
@@ -49,7 +56,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
@@ -213,7 +219,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_7_2` | Lem 7.2 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_2_mixed` | Lem 7.2 last sentence (mixed levels), Results statement | `AEC/Section7/Results.lean` |  |
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
-| provisional | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` | `infra_82_assemble` |
+| done | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` |  |
 | provisional | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` | `infra_83_assemble` |
 | provisional | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_84_assemble` |
 | provisional | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_85_assemble` |
@@ -1058,7 +1064,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_closedTowerT_sup_mem` | infra | closure tower inside eligible subclass T |  |
 | done | `infra_81_prescription_iso` | infra | Def 8.1: prescription commutes with isomorphisms |  |
 | done | `infra_82_amalgam_eligible` | infra | 8.2 amalgamation tail is eligible |  |
-| provisional | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) | `infra_82_orbit_same_level_general`, `infra_82_remaining` |
+| done | `infra_82_assemble` | infra | 8.2 assemble English clauses (1)–(5) |  |
 | done | `infra_82_base_homogeneity_cross_single` | infra | Lemma 8.2(5) for P.scheme: bounded diagram homogeneity between two bases |  |
 | done | `infra_82_base_homogeneity_single` | infra | Lemma 8.2(4) for P.scheme: bounded diagram homogeneity in the base |  |
 | done | `infra_82_closure_bounds` | infra | 8.2 closure puts bounds below small level |  |
@@ -1116,13 +1122,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_orbit_diagram_single` | infra | Lemma 8.2(4) for P.scheme: diagram transport (b', f t1, f Z) ~ (b', f t2, f alpha Z) |  |
 | done | `infra_82_orbit_preservation_of_tied_single` | infra | Lemma 8.2(4) for P.scheme given tied freeness of the mark and diagonal closure |  |
 | done | `infra_82_orbit_preservation_single` | infra | Lemma 8.2(4) for P.scheme: same-level arrows preserve bounded pair orbits |  |
-| provisional | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold | `infra_82_orbit_same_level_image` |
-| provisional | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) | `infra_82_orbit_same_level_above` |
-| provisional | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image | `infra_82_orbit_same_level_image_pos` |
+| done | `infra_82_orbit_same_level_above` | infra | Lem 8.2 same-level orbits above a threshold |  |
+| done | `infra_82_orbit_same_level_general` | infra | 8.2 same-level orbit preservation (general W) |  |
+| done | `infra_82_orbit_same_level_image` | infra | Lem 8.2 pair isomorphism of the image |  |
 | done | `infra_82_orbit_same_level_image_empty` | infra | Lem 8.2 empty image orbit |  |
-| provisional | `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit | `infra_82_orbit_same_level_image_vertex` |
-| open | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram |  |
-| provisional | `infra_82_orbit_same_level_image_vertex` | infra | Lem 8.2 nonempty image orbit on a vertex | `infra_82_orbit_same_level_image_test` |
+| done | `infra_82_orbit_same_level_image_pos` | infra | Lem 8.2 nonempty image orbit |  |
+| done | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram |  |
+| done | `infra_82_orbit_same_level_image_vertex` | infra | Lem 8.2 nonempty image orbit on a vertex |  |
 | done | `infra_82_orbit_same_level_joint` | infra | Lem 8.2 joint type lifts freely |  |
 | done | `infra_82_orbit_same_level_joint_empty` | infra | Lem 8.2 empty joint |  |
 | done | `infra_82_orbit_same_level_joint_pos` | infra | Lem 8.2 nonempty joint |  |
@@ -1146,7 +1152,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
 | done | `infra_82_reflect_small_type` | infra | Lem 8.2 reflection: small-level type match |  |
 | done | `infra_82_reflect_type_transport` | infra | Lemma 8.2(5) reflection: the small isomorphism transports the joint type |  |
-| provisional | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `infra_82_orbit_same_level_general` |
+| done | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble |  |
 | done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |
 | done | `infra_82_tiedFreeMixed_base_equiv` | infra | Mixed tied freeness under a reindexed change of base tuple |  |
 | done | `infra_83_FZ_piece_for_list` | infra | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w |  |
@@ -1198,7 +1204,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_model_chain` | infra | Abstract-chain form of arrow_of_chain for scheme pieces given as arrows: strong pieces A n with strong steps and strong e n : A n -> M covering M; one-step extensions of strong arrows into N give a strong f : M -> N extending g0 (reduced via ranges of e n) |  |
 | done | `infra_83_arrow_of_model_chain_seq` | infra | Sequence form of arrow_of_model_chain: compatible strong G n : A n -> N (G(n+1) o s n = G n) on an exhausting chain of strong pieces glue to a strong f : M -> N with f o e n = G n for all n |  |
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
-| provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_evaluate_on_H_general`, `infra_83_remaining`, `lemma_8_2` |
+| provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_evaluate_on_H_general`, `infra_83_remaining` |
 | done | `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) |  |
 | done | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* |  |
 | done | `infra_83_bundleOf_orderMap` | infra | Bundles along an order embedding are the bundles of the image support |  |
@@ -1610,19 +1616,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `infra_85_core` |
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
 | done | `infra_86_arrows` | infra | 8.6 arrows of C^b preserve its data |  |
-| provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_2`, `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
+| provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_3`, `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
 | done | `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence |  |
 | done | `infra_86_correspond_arrow` | infra | 8.6 permitted arrow is a marked arrow |  |
 | done | `infra_86_correspond_obj` | infra | 8.6 doubled object is a marked pair |  |
 | done | `infra_86_correspond_pair` | infra | 8.6 marked pair is a doubled object |  |
 | done | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
-| provisional | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 | `lemma_8_2` |
+| done | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 |  |
 | provisional | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 | `lemma_8_3` |
 | provisional | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 | `lemma_8_5` |
 | provisional | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `infra_86_scheme` |
 | open | `infra_86_scheme` | infra | Thm 8.6 doubled scheme |  |
-| provisional | `lemma_8_2` | goal | Lem 8.2 | `infra_82_assemble` |
+| done | `lemma_8_2` | goal | Lem 8.2 |  |
 | provisional | `lemma_8_3` | goal | Lem 8.3 | `infra_83_assemble` |
 | provisional | `lemma_8_4` | goal | Lem 8.4 | `infra_84_assemble` |
 | provisional | `lemma_8_5` | goal | Lem 8.5 | `infra_85_assemble` |
