@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T00:51:01Z\
-**`sorry` tokens in `AEC/`:** 48 · 38 open · 42 blocked · 0 idk · 1533 done + 126 provisional · 1739 nodes.
+**Updated:** 2026-12-09T00:54:59Z\
+**`sorry` tokens in `AEC/`:** 47 · 37 open · 42 blocked · 0 idk · 1536 done + 124 provisional · 1739 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_78s_eb_limit` | provisional | done |
+| `infra_78s_el_inv5` | provisional | done |
+| `infra_78s_el_inv5_tied` | open | done |
 
 ## Open now
 
@@ -45,7 +49,6 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_78s_el_inv5_tied` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, bounded mark with Definition 7.7 | `AEC/Section7/infra_78s_el_inv5_tied.lean` |  |
 | `infra_78s_sc_close` | infra | Prop 7.8 (scheme): the successor bookkeeping closure | `AEC/Section7/infra_78s_sc_close.lean` |  |
 | `infra_78s_sc_dich` | infra | Prop 7.8 (scheme): the successor extension with the dichotomy | `AEC/Section7/infra_78s_sc_dich.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
@@ -817,17 +820,17 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_tuple_amalgam_large_categorical` | infra | Thm 6.6 clause 2, large host of any categorical size |  |
 | done | `infra_78s_anchors` | infra | Prop 7.8 (scheme): the anchor list I_p at a sufficient testing arity |  |
 | done | `infra_78s_eb_engine` | infra | Prop 7.8 (scheme): the engine of the ρ⁺ recursion — seed, successor operator and unions give the continuous matrix of stages |  |
-| provisional | `infra_78s_eb_limit` | infra | Prop 7.8 (scheme): the limit step — unions of stages, Definition 7.7 preserves invariant (5) | `infra_78s_el_inv5` |
-| provisional | `infra_78s_eb_matrix` | infra | Prop 7.8 (scheme): the ρ⁺ recursion — continuous pairs with bookkeeping sets and invariant (5), successor stages serving the requests of the preceding stage, and the successor dichotomy | `infra_78s_eb_limit`, `infra_78s_eb_succ` |
+| done | `infra_78s_eb_limit` | infra | Prop 7.8 (scheme): the limit step — unions of stages, Definition 7.7 preserves invariant (5) |  |
+| provisional | `infra_78s_eb_matrix` | infra | Prop 7.8 (scheme): the ρ⁺ recursion — continuous pairs with bookkeeping sets and invariant (5), successor stages serving the requests of the preceding stage, and the successor dichotomy | `infra_78s_eb_succ` |
 | done | `infra_78s_eb_req1` | infra | Prop 7.8 (scheme): closure requirement 1 at stages of cofinality > λ |  |
 | done | `infra_78s_eb_req2` | infra | Prop 7.8 (scheme): closure requirement 2 at stages of cofinality > λ |  |
 | done | `infra_78s_eb_seed` | infra | Prop 7.8 (scheme): the seed stage X_0 ≤ Y_0 with R_0 = I_p, S_0 = R_0 ∪ b |  |
 | provisional | `infra_78s_eb_succ` | infra | Prop 7.8 (scheme): the successor step — bookkeeping closures and the dichotomy (Prop 7.3, type-identifying amalgamation) | `infra_78s_sc_close`, `infra_78s_sc_dich` |
 | done | `infra_78s_el_cocone` | infra | Prop 7.8 (scheme): the union pair at a limit stage of the matrix |  |
 | done | `infra_78s_el_galois` | infra | Prop 7.8 (scheme): the mark keeps realizing p in the union pair |  |
-| provisional | `infra_78s_el_inv5` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage | `infra_78s_el_inv5_tied` |
+| done | `infra_78s_el_inv5` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage |  |
 | done | `infra_78s_el_inv5_fin` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark |  |
-| open | `infra_78s_el_inv5_tied` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, bounded mark with Definition 7.7 |  |
+| done | `infra_78s_el_inv5_tied` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, bounded mark with Definition 7.7 |  |
 | provisional | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `infra_78s_eb_matrix` |
 | done | `infra_78s_en_levels` | infra | Prop 7.8 (scheme): the levels λ < ρ = ρ^λ, ρ⁺ < κ |  |
 | done | `infra_78s_en_seed` | infra | Prop 7.8 (scheme): the seed X → X_0 ≤ Y_0 with a realization b of the tied free lift of p |  |

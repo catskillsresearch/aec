@@ -4230,3 +4230,8 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   class, Convention 5.3), and the stage stubs `en_build`, `eb_matrix`, `eb_limit`, `eb_succ`, `el_inv5`,
   `el_inv5_tied`, `sc_dich`, `sc_close` take `General.ContinuityTiedAt p hκ` (Definition 7.7 at the chosen κ)
   in place of `SatisfiesContinuityTied Cl p`. `infra_78s_pair` and Proposition 7.8 are unchanged.
+- `infra_78s_el_inv5_tied` proved (Dec 8): aec.tex 2973 "Definition 7.7 preserves the marginal invariant", applied at the
+  chosen κ (now in p's Definition 7.7 class, see the repair above) to the X-chain below the limit. Its stage-wise
+  hypothesis (each stage's mark tied free from X_0) comes from invariant (5) by cancellation: the Theorem 6.10 free lift
+  r of the stage-0 mark (`infra_610s_exist`) is free from X by transitivity (`infra_79s_tied_trans`), so it has the
+  stage mark's type (`infra_610s_unique`), and right congruence moves the freeness. Not a repair.

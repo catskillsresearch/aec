@@ -3656,7 +3656,6 @@
   ],
   "infra_78s_eb_limit": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3699,7 +3698,6 @@
   ],
   "infra_78s_el_inv5": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3710,7 +3708,6 @@
   ],
   "infra_78s_el_inv5_tied": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6997,7 +6994,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T00:51:00Z",
+ "generated": "2026-12-09T00:54:59Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
