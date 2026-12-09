@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T14:33:07Z",
+ "updated": "2026-12-09T14:34:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1594,
+ "sorryCount": 42,
+ "doneCount": 1595,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 29,
   "provisional": 107,
-  "done": 1594,
+  "done": 1595,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 29,
   "provisional": 75,
-  "done": 1427,
+  "done": 1428,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_elem_rep_general",
+   "id": "infra_83_bm_elem_rep_host_general",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -37904,7 +37904,6 @@
     "infra_83_bm_elem_rep_image_general"
    ],
    "blockers": [
-    "infra_83_bm_elem_rep_host_general",
     "infra_83_bm_elem_rep_image_general"
    ],
    "declKind": "theorem",
@@ -37921,7 +37920,7 @@
    "label": "Lemma 8.3 (scheme): the J_H + W_H representation of an entry",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_elem_rep_host_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3374 'the positions representing u in J_H + W_H'",
    "path": "main",
@@ -37930,7 +37929,7 @@
    "paper": "Lemma 8.3 (scheme): the J_H + W_H representation of an entry",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
@@ -37938,7 +37937,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]
@@ -68238,7 +68236,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_elem_rep_host_general",
   "infra_83_bm_elem_rep_image_general",
   "infra_83_bm_img_general",
   "infra_9_6_above",

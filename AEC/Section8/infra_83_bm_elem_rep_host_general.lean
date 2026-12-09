@@ -36,7 +36,7 @@ theorem infra_83_bm_elem_rep_host_general {K : AbstractElementaryClass.{u}} {S :
               ![D.occH I hI ⟨y.1, y.2⟩] =
             Sum.elim (D.cJH I hI) (D.cWH I hI) (ofLex (u.pos k))) ∧
         SL.fs.realize y.1 u = (D.genL I hI y.1).symm ((D.toLH I hI).onVertex y.1 y.2) := by
-  sorry
+  exact D.repLH I hI y.1 y.2
 
 end
 end AEC

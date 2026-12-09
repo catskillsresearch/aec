@@ -4846,6 +4846,9 @@ aec.tex 3374: "the positions representing u in J_H + W_H." aec.tex 3378: "The sp
 - `infra_83_bm_elem_rep_image_general` (sorry): that term, sent by `lexSumEmb83 φJ φW`, realizes to `eL⁻¹ (toL ys)`. The hypotheses are the `repLH` data, `BMChartMatch83`, and `ht`/`hys`.
 - `infra_83_bm_elem_rep_general` is proved from the two. Its statement is unchanged. Edges: each stub → `infra_83_bm_elem_rep_general`. The image conjunct is the long half, so the fill is the split rather than one proof.
 
+### infra_83_bm_elem_rep_host_general proved (Dec 9)
+English (aec.tex 3374): "the positions representing u in J_H + W_H." This is the field `Template83G.repLH`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### infra_83_bm_elem_term_exists_general proved (Dec 9)
 English (aec.tex 3378): "The specified positions match those representing an actual tuple u_* ∈ Y." `Template83G.occTerm` supplies the term over the bundle of `s`, and `EvalCol83G.tH` is that term read in the evaluation. Axioms `propext`, `Classical.choice`, `Quot.sound`. `infra_83_bm_elem_term_general` is then sorry-free.
 
