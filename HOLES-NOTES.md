@@ -5115,6 +5115,14 @@ One equivalence `e`, built as `Equiv.sumEmpty` at the index `(ι ⊕ bIdx) ⊕ �
 ### infra_84_lift_mu and infra_84_align_common (stubs, Dec 9)
 REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ` and takes the Lemma 8.3 marked arrow (aec.tex 3369, mixed sizes). `infra_84_align_common` is one equivalence `e : (ι ⊕ bIdx) ⊕ β ≃ ((ι ⊕ bIdx) ⊕ β) ⊕ PEmpty`, shared by the `T`, `T'`, and layout lists.
 
+### Handoff (Dec 9, after dff124b1)
+- `6f524013`: `Infra84Built` records the presentation isomorphism, the strip arrow, and `HEq` identifications of `AH` and `UH` with `(D.val H').X` and `(D.val H').Y`. Stubs `infra_84_strip_iso`; `infra_84_built_embed` restated onto `(D.val (J ⊕ strip)).X`, with the presentation-level proof kept as `infra_84_built_embed_pres`. `infra_84_lift_mu` is unchanged.
+- `dff124b1`: `infra_84_strip_iso` proved. Axioms the standard three.
+- `infra_84_built_embed`, `infra_84_built`, `infra_84_joint_T`, and `infra_84_joint_Tprime` stay sorry. The testing-tail presentation and `D.template.present` are not identified, and Lemma 7.2's base sits at level `μ` while `A_{H'}` sits at level `ν`.
+- `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are not sorry-free.
+- Sorry count 43. Done 1636.
+- Next leaf: `infra_84_built_embed` (column 1, Section 8). aec.tex 3407: "The presentation-invariant universal-strip result embeds V over A into A_{H'}. Corollary 6.7 then embeds A_{H'} into C over this copy of V." `infra_85_core` was not started. Its statement is aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
+
 ### Handoff (Dec 9, after 1b5bcd14)
 - `74b422ff`: `infra_84_built_embed` proved for the strip presentation `G(J)`, not an arbitrary `A_{H'}`. Axioms the standard three.
 - `23f2ad13`: stubs `infra_84_lift_mu` and `infra_84_align_common`. `general_lemma_7_2` is single-level (`q.ν = μ` and `qB.ν = μ`).
@@ -5124,6 +5132,15 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a we
 - `infra_84_layout_type_general` is not closed. `infra_84_determine_general` and `lemma_8_4` are not sorry-free; both still depend on `sorryAx`.
 - Sorry count 42. Done 1636. Provisional 103.
 - Next leaf: `infra_84_joint_T` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_84_built` is the other open column-1 node in Section 8. `infra_85_core` was not started.
+
+### infra_84_built_embed, infra_84_built, and the joint types left sorry (Dec 9)
+`infra_84_built_embed` now asks for `V → (D.val (J ⊕ strip)).X` and `(D.val (J ⊕ strip)).X → C` over the presentation arrow `G(J) → V`. `infra_84_built_embed_pres` produces those arrows into `TT.N.pres (J ⊕ strip)`. `infra_84_strip_iso` turns `D.eX` into a permitted arrow only from a scheme object whose carriers are the base copy of `D.template.present`. `TT.N.e` identifies `W.template.present J` with `G(J)`. Lemma 8.3's base copy is `W.template` on a chart of the well-order (`FbPresent`, `Ch 0 I`), and `Lemma83Data` does not identify that term model with `W.template.present J`. The post-composition therefore has no carrier equivalence to apply. Sorry left in place.
+
+`infra_84_built` needs that arrow for `emb : V → AH` with `AH` the base of `D.val H'`. The presentation isomorphism and the strip arrow `D.val H → D.val H'` are recorded on `Infra84Built`, but they do not by themselves embed the hull `V`. Sorry left in place.
+
+`infra_84_joint_T` states `SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _)`. `general_lemma_7_2` quantifies over a base object at the same level `μ` as both hosts (`A : W.Object μ`, `q.ν = μ`, `qB.ν = μ`). `B.jointT` is hosted in `T` at level `μ` but its base is `A_{H'}` at level `ν`. `infra_84_lift_mu` moves `U_{H'}` to a host at level `μ`; it does not move the base up to `μ`. `hUH` identifies `B.UH` with `(D.val H').Y`, so the pullback arrow exists as data, and still lands in a tuple over the level-`ν` base. Sorry left in place. `infra_84_joint_Tprime` is the same statement read through `U ≃ U'`.
+
+`infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` each depend on `sorryAx`.
 
 ### infra_84_strip_iso proved (Dec 9)
 `D.eX` and a scheme object with the same base-copy carriers, both commuting with the specified edges, give a bijective system arrow by `conjugate83` along the identity of the base copy. After rewriting `(D.val J).μ = ν`, the arrow is same-level, so `IsOrdinaryScheme` makes it a structural isomorphism and therefore permitted. Axioms `propext`, `Classical.choice`, `Quot.sound`. The same statement applies to `J` followed by the universal strip.
