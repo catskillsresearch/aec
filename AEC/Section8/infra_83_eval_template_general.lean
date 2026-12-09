@@ -11,6 +11,7 @@ public import AEC.Section8.infra_83_eval_dd_general
 public import AEC.Section8.infra_83_eval_supp_general
 public import AEC.Section8.infra_83_eval_chartlink_general
 public import AEC.Section8.infra_83_eval_small_general
+public import AEC.Section8.infra_83_eval_rep_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -46,7 +47,8 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): now proved from that con
 witness hulls, `F^b`, `X_I = N.pres J_I`, `Y_I = N.pres Z_I`, `L_I = N.pres (J_I + W_I)`) and the
 leaves `infra_83_chart_order_general`, `infra_83_colMap_functor`, `infra_83_charts_size_general`,
 `infra_83_XY_transport_general` and the field groups `infra_83_eval_{occ,mark,ret,wit,dd,supp,
-chartlink}_general`. -/
+chartlink}_general`; the field group `occTerm`/`vtxH`/`repLH` from `infra_83_eval_rep_general`
+(REPAIR OF STUB DECOMPOSITION, Dec 9). -/
 theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -74,6 +76,8 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
   obtain ⟨hfin, rX, rL⟩ := infra_83_eval_supp_general (DD := DD) Hc A SL.pres
   open Charts83G in
   have hlink := infra_83_eval_chartlink_general (DD := DD) Hc A
+  open Charts83G in
+  obtain ⟨hoT, hvH, hrL⟩ := infra_83_eval_rep_general Hc A
   refine ⟨A.T, A.hT, subset_rfl,
     { toEvalCol83G := A.restrict A.T A.hT subset_rfl
       F := Charts83G.FbT Hc
@@ -112,7 +116,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       ret := ret, hretEval := hrE, hmarkC := hmR, markSupp := hmS
       finitary := hfin, smallF := Charts83G.infra_83_eval_small_general Hc A, retSupp := hrS
       cJH := Charts83G.cH Hc A 0, cWH := Charts83G.cH Hc A 2, chartLink := hlink
-      repX := rX, repL := rL }, rfl⟩
+      repX := rX, repL := rL, occTerm := hoT, vtxH := hvH, repLH := hrL }, rfl⟩
 
 end
 end AEC

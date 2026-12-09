@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T09:04:05Z",
+ "updated": "2026-12-09T09:23:44Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 1633,
+ "sorryCount": 48,
+ "doneCount": 1631,
  "counts": {
-  "open": 32,
-  "blocked": 28,
-  "provisional": 105,
-  "done": 1633,
+  "open": 39,
+  "blocked": 30,
+  "provisional": 106,
+  "done": 1631,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
-  "blocked": 28,
-  "provisional": 73,
-  "done": 1466,
+  "open": 39,
+  "blocked": 30,
+  "provisional": 74,
+  "done": 1464,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ra_exhaust_general",
+   "id": "infra_83_ba_match_general",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   },
   {
-   "id": "infra_83_remove_arity_general",
-   "from": "provisional",
-   "to": "done"
+   "id": "infra_83_eval_template_general",
+   "from": "done",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_83_evaluate_on_H_general",
+   "from": "done",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -37898,20 +37903,225 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_ba_match_general",
    "label": "8.3 matching a bounded list with a sample tuple (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_ba_match_general.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3372-3383: homogeneous sample, order-saturated extension of the partial matches, toA : X_H -> X, u ~ u_*, retraction images in X_H, sample isolation.",
+   "detail": "TRANSITIVE-BLOCKED on infra_83_bm_charts_general, infra_83_bm_elem_general, infra_83_bm_img_general, infra_83_bm_mark_general, infra_83_bm_ret_general, infra_83_bm_sample_general, infra_83_bm_toA_general. aec.tex 3372-3383: homogeneous sample, order-saturated extension of the partial matches, toA : X_H -> X, u ~ u_*, retraction images in X_H, sample isolation.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.3 matching a bounded list with a sample tuple (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_bm_charts_general",
+    "infra_83_bm_elem_general",
+    "infra_83_bm_img_general",
+    "infra_83_bm_mark_general",
+    "infra_83_bm_ret_general",
+    "infra_83_bm_sample_general",
+    "infra_83_bm_toA_general"
+   ],
+   "blockers": [
+    "infra_83_bm_charts_general",
+    "infra_83_bm_elem_general",
+    "infra_83_bm_img_general",
+    "infra_83_bm_mark_general",
+    "infra_83_bm_ret_general",
+    "infra_83_bm_sample_general",
+    "infra_83_bm_toA_general"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 2
+  },
+  {
+   "id": "infra_83_bm_charts_general",
+   "label": "Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_charts_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3379-3381 'Extend the partial matches to embeddings of the entire orders J_H, W_H into the respective sample orders'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_elem_general",
+   "label": "Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_*",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_elem_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3374, 3378 'The specified positions match those representing an actual tuple u_* ∈ Y'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_*",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_img_general",
+   "label": "Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_img_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3383 'The images of u_* under the λ selected actual retractions belong to the embedded X_H'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_mark_general",
+   "label": "Lemma 8.3 (scheme): the matched mark is the sample mark",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_mark_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3346, 3354, 3378 (designated mark entries)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the matched mark is the sample mark",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_ret_general",
+   "label": "Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_ret_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3376-3378 'The positions representing r_i(u) in J_H, for the λ distinguished retraction indices'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_sample_general",
+   "label": "Lemma 8.3 (scheme): an actual sample homogeneous through arity N with an order copy of H and saturation ≥ κ",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_sample_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3377-3379 'Take an actual sample homogeneous at these arities, with a horizontal index set containing an order copy of H ... Choose the sample with order saturation above λ'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): an actual sample homogeneous through arity N with an order copy of H and saturation ≥ κ",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_toA_general",
+   "label": "Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_toA_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; 3368",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -39582,6 +39792,34 @@
    "idk": false
   },
   {
+   "id": "infra_83_eval_rep_general",
+   "label": "Lemma 8.3 (scheme): occurrences of Y_H in the evaluation are terms, carry their vertex sort and their J + W representation",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_rep_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3364-3366 'The evaluation and representation functions give both directions of generation'; 3347; 3352",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): occurrences of Y_H in the evaluation are terms, carry their vertex sort and their J + W representation",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_eval_ret_general",
    "label": "Lemma 8.3 (scheme): retractions of the evaluation and their supports",
    "section": 8,
@@ -39679,7 +39917,7 @@
    "label": "8.3 template read off the evaluation on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_template_general.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "aec.tex 3362-3370: J_H, Z_H, W_H, X_H = F(J_H), Y_H = F(Z_H), L_H = F(J_H+W_H), presentation by F^b, reducts, witness covers, distinguished data, retractions, supports.",
    "path": "main",
@@ -39699,14 +39937,18 @@
     "infra_83_eval_dd_general",
     "infra_83_eval_mark_general",
     "infra_83_eval_occ_general",
+    "infra_83_eval_rep_general",
     "infra_83_eval_ret_general",
     "infra_83_eval_small_general",
     "infra_83_eval_supp_general",
     "infra_83_eval_wit_general"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_eval_rep_general"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39746,9 +39988,9 @@
    "label": "8.3 evaluate template on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_evaluate_on_H_general.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -39764,9 +40006,12 @@
     "infra_83_template_presents_pair",
     "infra_83_value_pair"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_eval_template_general"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47057,7 +47302,8 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_83_bounded_arity_isolation_general"
+    "infra_83_bounded_arity_isolation_general",
+    "infra_83_evaluate_on_H_general"
    ],
    "declKind": "theorem",
    "deps": [
@@ -47089,7 +47335,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47625,7 +47871,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -49396,7 +49642,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50247,7 +50493,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -50287,7 +50533,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -50597,7 +50843,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -51163,7 +51409,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68959,6 +69205,46 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_bm_sample_general",
+   "to": "infra_83_ba_match_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_ret_general",
+   "to": "infra_83_ba_match_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_charts_general",
+   "to": "infra_83_ba_match_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_toA_general",
+   "to": "infra_83_ba_match_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_elem_general",
+   "to": "infra_83_ba_match_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_img_general",
+   "to": "infra_83_ba_match_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_mark_general",
+   "to": "infra_83_ba_match_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_rep_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69101,8 +69387,14 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_ba_mark_general",
-  "infra_83_ba_match_general",
+  "infra_83_bm_charts_general",
+  "infra_83_bm_elem_general",
+  "infra_83_bm_img_general",
+  "infra_83_bm_mark_general",
+  "infra_83_bm_ret_general",
+  "infra_83_bm_sample_general",
+  "infra_83_bm_toA_general",
+  "infra_83_eval_rep_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T09:04:05Z\
-**`sorry` tokens in `AEC/`:** 41 · 32 open · 28 blocked · 0 idk · 1633 done + 105 provisional · 1798 nodes.
+**Updated:** 2026-12-09T09:23:44Z\
+**`sorry` tokens in `AEC/`:** 48 · 39 open · 30 blocked · 0 idk · 1631 done + 106 provisional · 1806 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_ra_exhaust_general` | open | done |
-| `infra_83_remove_arity_general` | provisional | done |
+| `infra_83_ba_match_general` | open | blocked |
+| `infra_83_eval_template_general` | done | blocked |
+| `infra_83_evaluate_on_H_general` | done | provisional |
 
 ## Open now
 
@@ -49,7 +50,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
-| `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
+| `infra_83_bm_charts_general` | infra | Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W | `AEC/Section8/infra_83_bm_charts_general.lean` |  |
+| `infra_83_bm_elem_general` | infra | Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_* | `AEC/Section8/infra_83_bm_elem_general.lean` |  |
+| `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `AEC/Section8/infra_83_bm_img_general.lean` |  |
+| `infra_83_bm_mark_general` | infra | Lemma 8.3 (scheme): the matched mark is the sample mark | `AEC/Section8/infra_83_bm_mark_general.lean` |  |
+| `infra_83_bm_ret_general` | infra | Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample | `AEC/Section8/infra_83_bm_ret_general.lean` |  |
+| `infra_83_bm_sample_general` | infra | Lemma 8.3 (scheme): an actual sample homogeneous through arity N with an order copy of H and saturation ≥ κ | `AEC/Section8/infra_83_bm_sample_general.lean` |  |
+| `infra_83_bm_toA_general` | infra | Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L | `AEC/Section8/infra_83_bm_toA_general.lean` |  |
+| `infra_83_eval_rep_general` | infra | Lemma 8.3 (scheme): occurrences of Y_H in the evaluation are terms, carry their vertex sort and their J + W representation | `AEC/Section8/infra_83_eval_rep_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1206,7 +1214,14 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
 | provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_remaining` |
 | open | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) |  |
-| open | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) |  |
+| blocked | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `infra_83_bm_charts_general`, `infra_83_bm_elem_general`, `infra_83_bm_img_general`, `infra_83_bm_mark_general`, `infra_83_bm_ret_general`, `infra_83_bm_sample_general`, `infra_83_bm_toA_general` |
+| open | `infra_83_bm_charts_general` | infra | Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W |  |
+| open | `infra_83_bm_elem_general` | infra | Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_* |  |
+| open | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H |  |
+| open | `infra_83_bm_mark_general` | infra | Lemma 8.3 (scheme): the matched mark is the sample mark |  |
+| open | `infra_83_bm_ret_general` | infra | Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample |  |
+| open | `infra_83_bm_sample_general` | infra | Lemma 8.3 (scheme): an actual sample homogeneous through arity N with an order copy of H and saturation ≥ κ |  |
+| open | `infra_83_bm_toA_general` | infra | Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L |  |
 | provisional | `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) | `infra_83_ba_mark_general`, `infra_83_ba_match_general` |
 | done | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* |  |
 | done | `infra_83_bundleOf_orderMap` | infra | Bundles along an order embedding are the bundles of the image support |  |
@@ -1275,12 +1290,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_eval_dd_maps_general` | infra | Lemma 8.3 (scheme): the order maps of the evaluation carry the distinguished data |  |
 | done | `infra_83_eval_mark_general` | infra | Lemma 8.3 (scheme): the mark of Y_H, carried by F^b(f), named by closed terms |  |
 | done | `infra_83_eval_occ_general` | infra | Lemma 8.3 (scheme): occurrences of Y_H in the expansion, vertex reducts |  |
+| open | `infra_83_eval_rep_general` | infra | Lemma 8.3 (scheme): occurrences of Y_H in the evaluation are terms, carry their vertex sort and their J + W representation |  |
 | done | `infra_83_eval_ret_general` | infra | Lemma 8.3 (scheme): retractions of the evaluation and their supports |  |
 | done | `infra_83_eval_small_general` | infra | Lemma 8.3 (scheme): values of F^b on finite suborders are bounded below the level |  |
 | done | `infra_83_eval_supp_general` | infra | Lemma 8.3 (scheme): horizontal supports and representation equalities |  |
-| done | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) |  |
+| blocked | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `infra_83_eval_rep_general` |
 | done | `infra_83_eval_wit_general` | infra | Lemma 8.3 (scheme): vertex LS witness covers of the evaluated maps |  |
-| done | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) |  |
+| provisional | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `infra_83_eval_template_general` |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
 | done | `infra_83_expansion_transport` | infra | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) |  |
 | done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |
@@ -1561,7 +1577,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_value_iso` | infra | Lem 8.3 same-level values isomorphic |  |
 | done | `infra_83_value_object` | infra | Lemma 8.3 proof: template values F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) are scheme objects (SMObject) at the level |I| |  |
 | done | `infra_83_value_pair` | infra | Lemma 8.3 proof: template inclusion F_X(I) → F_Y(I) as a strong inclusion of scheme objects X ⊆ Y at level |I| |  |
-| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general` |
+| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general`, `infra_83_evaluate_on_H_general` |
 | done | `infra_83_values_realize_down` | infra | Lemma 8.3 proof (P.scheme): for the pair template, realizing p propagates from the value at J to the value at every I embedding into J (across levels) |  |
 | done | `infra_83_values_realize_of_cofinal` | infra | Lemma 8.3 proof (P.scheme): template values realize p on all eligible well-orders once they do on all well-orders of a cofinal class of eligible levels |  |
 | done | `infra_83_vertex_ls_expansion` | infra | Lemma 8.3 proof: LS witness expansion — expand sample structures by <= ls K functions so every closed substructure is strong (Shelah presentation-style, finite-subset directed LS system) |  |

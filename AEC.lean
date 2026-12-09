@@ -529,6 +529,15 @@ public import AEC.Section8.infra_83_bounded_arity_isolation_general
 public import AEC.Section8.infra_83_isolation_matched_general
 public import AEC.Section8.infra_83_ba_mark_general
 public import AEC.Section8.infra_83_ba_match_general
+public import AEC.Section8.BAMatch83
+public import AEC.Section8.infra_83_eval_rep_general
+public import AEC.Section8.infra_83_bm_sample_general
+public import AEC.Section8.infra_83_bm_ret_general
+public import AEC.Section8.infra_83_bm_charts_general
+public import AEC.Section8.infra_83_bm_toA_general
+public import AEC.Section8.infra_83_bm_elem_general
+public import AEC.Section8.infra_83_bm_img_general
+public import AEC.Section8.infra_83_bm_mark_general
 public import AEC.Section8.infra_83_vertex_ls_general
 public import AEC.Section8.infra_83_homogeneous_hulls_general
 public import AEC.Section8.infra_83_samples_high_general

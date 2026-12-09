@@ -4844,6 +4844,48 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_bm_charts_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_bm_elem_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_bm_img_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_bm_mark_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_bm_ret_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_bm_sample_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_bm_toA_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_bounded_arity_isolation_general": [
    "propext",
    "sorryAx",
@@ -5085,6 +5127,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_eval_rep_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_eval_ret_general": [
    "propext",
    "Classical.choice",
@@ -5102,6 +5150,7 @@
   ],
   "infra_83_eval_template_general": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5112,6 +5161,7 @@
   ],
   "infra_83_evaluate_on_H_general": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7271,7 +7321,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T09:04:05Z",
+ "generated": "2026-12-09T09:23:43Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8222,6 +8272,13 @@
   "infra_83_assemble": "theorem",
   "infra_83_ba_mark_general": "theorem",
   "infra_83_ba_match_general": "theorem",
+  "infra_83_bm_charts_general": "theorem",
+  "infra_83_bm_elem_general": "theorem",
+  "infra_83_bm_img_general": "theorem",
+  "infra_83_bm_mark_general": "theorem",
+  "infra_83_bm_ret_general": "theorem",
+  "infra_83_bm_sample_general": "theorem",
+  "infra_83_bm_toA_general": "theorem",
   "infra_83_bounded_arity_isolation_general": "theorem",
   "infra_83_bounded_list_match": "theorem",
   "infra_83_bundleOf_orderMap": "theorem",
@@ -8270,6 +8327,7 @@
   "infra_83_eval_dd_maps_general": "theorem",
   "infra_83_eval_mark_general": "theorem",
   "infra_83_eval_occ_general": "theorem",
+  "infra_83_eval_rep_general": "theorem",
   "infra_83_eval_ret_general": "theorem",
   "infra_83_eval_small_general": "theorem",
   "infra_83_eval_supp_general": "theorem",
