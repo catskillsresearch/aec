@@ -5062,6 +5062,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_eval_dd_incl_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_eval_dd_maps_general": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_eval_mark_general": [
    "propext",
    "Classical.choice",
@@ -7232,7 +7243,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T07:25:45Z",
+ "generated": "2026-12-09T07:30:26Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8226,6 +8237,8 @@
   "infra_83_eval_chartlink_general": "theorem",
   "infra_83_eval_colours_general": "theorem",
   "infra_83_eval_dd_general": "theorem",
+  "infra_83_eval_dd_incl_general": "theorem",
+  "infra_83_eval_dd_maps_general": "theorem",
   "infra_83_eval_mark_general": "theorem",
   "infra_83_eval_occ_general": "theorem",
   "infra_83_eval_ret_general": "theorem",

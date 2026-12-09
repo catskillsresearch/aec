@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T07:25:46Z",
+ "updated": "2026-12-09T07:30:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 45,
- "doneCount": 1618,
+ "doneCount": 1619,
  "counts": {
   "open": 35,
-  "blocked": 29,
+  "blocked": 30,
   "provisional": 107,
-  "done": 1618,
+  "done": 1619,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 35,
-  "blocked": 29,
+  "blocked": 30,
   "provisional": 75,
-  "done": 1452,
+  "done": 1453,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_eval_wit_general",
+   "id": "infra_83_eval_dd_general",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_83_eval_dd_maps_general",
    "from": "open",
    "to": "done"
   }
@@ -37864,7 +37869,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37891,7 +37896,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_bounded_arity_isolation_general",
@@ -39369,7 +39374,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1,
+   "column": 2,
    "idk": false
   },
   {
@@ -39404,13 +39409,46 @@
    "label": "Lemma 8.3 (scheme): distinguished data carried by the evaluated maps",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_dd_general.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_83_eval_dd_incl_general. aec.tex 3301, Definition 5.2(2)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): distinguished data carried by the evaluated maps",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_eval_dd_incl_general",
+    "infra_83_eval_dd_maps_general"
+   ],
+   "blockers": [
+    "infra_83_eval_dd_incl_general"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 2,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_dd_incl_general",
+   "label": "Lemma 8.3 (scheme): the inclusion and Y_H -> L_H carry the distinguished data",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_dd_incl_general.lean",
    "status": "open",
    "blocker": null,
    "detail": "aec.tex 3301, Definition 5.2(2)",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 8.3 (scheme): distinguished data carried by the evaluated maps",
+   "paper": "Lemma 8.3 (scheme): the inclusion and Y_H -> L_H carry the distinguished data",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -39420,6 +39458,33 @@
    "axioms": [
     "propext",
     "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_dd_maps_general",
+   "label": "Lemma 8.3 (scheme): the order maps of the evaluation carry the distinguished data",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_dd_maps_general.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "aec.tex 3301, Definition 5.2(2)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the order maps of the evaluation carry the distinguished data",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39541,7 +39606,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1,
+   "column": 2,
    "idk": false
   },
   {
@@ -39585,7 +39650,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 3,
    "idk": false
   },
   {
@@ -46825,7 +46890,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47361,7 +47426,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -49132,7 +49197,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49983,7 +50048,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_above",
@@ -50023,7 +50088,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_assemble",
@@ -50333,7 +50398,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -50899,7 +50964,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68560,6 +68625,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_eval_dd_maps_general",
+   "to": "infra_83_eval_dd_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_dd_incl_general",
+   "to": "infra_83_eval_dd_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68702,9 +68777,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_eval_chartlink_general",
-  "infra_83_eval_dd_general",
-  "infra_83_eval_supp_general",
+  "infra_83_eval_dd_incl_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

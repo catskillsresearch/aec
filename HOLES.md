@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T07:25:46Z\
-**`sorry` tokens in `AEC/`:** 45 · 35 open · 29 blocked · 0 idk · 1618 done + 107 provisional · 1789 nodes.
+**Updated:** 2026-12-09T07:30:26Z\
+**`sorry` tokens in `AEC/`:** 45 · 35 open · 30 blocked · 0 idk · 1619 done + 107 provisional · 1791 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_eval_wit_general` | open | done |
+| `infra_83_eval_dd_general` | open | blocked |
+| `infra_83_eval_dd_maps_general` | open | done |
 
 ## Open now
 
@@ -50,7 +51,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
 | `infra_83_eval_chartlink_general` | infra | Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports | `AEC/Section8/infra_83_eval_chartlink_general.lean` |  |
-| `infra_83_eval_dd_general` | infra | Lemma 8.3 (scheme): distinguished data carried by the evaluated maps | `AEC/Section8/infra_83_eval_dd_general.lean` |  |
+| `infra_83_eval_dd_incl_general` | infra | Lemma 8.3 (scheme): the inclusion and Y_H -> L_H carry the distinguished data | `AEC/Section8/infra_83_eval_dd_incl_general.lean` |  |
 | `infra_83_eval_supp_general` | infra | Lemma 8.3 (scheme): horizontal supports and representation equalities | `AEC/Section8/infra_83_eval_supp_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
@@ -1270,7 +1271,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_embed_of_tower` | infra | Prop 7.5(1) along one chosen tower: if Y is exhausted by a countable tower of small strong submodels M n (b in M 0) and each (b, M n) is isolated relative to b over X, Y maps over X into every N realizing tp(b/X) sending b to b'; infra_75_embed with AllDominated replaced by isolation on the given stages (the paper's arity removal with bounded-width stages) |  |
 | open | `infra_83_eval_chartlink_general` | infra | Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports |  |
 | done | `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) |  |
-| open | `infra_83_eval_dd_general` | infra | Lemma 8.3 (scheme): distinguished data carried by the evaluated maps |  |
+| blocked | `infra_83_eval_dd_general` | infra | Lemma 8.3 (scheme): distinguished data carried by the evaluated maps | `infra_83_eval_dd_incl_general` |
+| open | `infra_83_eval_dd_incl_general` | infra | Lemma 8.3 (scheme): the inclusion and Y_H -> L_H carry the distinguished data |  |
+| done | `infra_83_eval_dd_maps_general` | infra | Lemma 8.3 (scheme): the order maps of the evaluation carry the distinguished data |  |
 | done | `infra_83_eval_mark_general` | infra | Lemma 8.3 (scheme): the mark of Y_H, carried by F^b(f), named by closed terms |  |
 | done | `infra_83_eval_occ_general` | infra | Lemma 8.3 (scheme): occurrences of Y_H in the expansion, vertex reducts |  |
 | done | `infra_83_eval_ret_general` | infra | Lemma 8.3 (scheme): retractions of the evaluation and their supports |  |

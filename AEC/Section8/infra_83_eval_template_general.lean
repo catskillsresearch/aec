@@ -67,7 +67,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
   open Charts83G in
   obtain ⟨w1, w2, w3⟩ := infra_83_eval_wit_general (DD := DD) Hc A TT.N
   open Charts83G in
-  obtain ⟨d1, d2, d3, d4⟩ := infra_83_eval_dd_general (DD := DD) Hc A TT.N
+  obtain ⟨d1, d2, d3, d4⟩ := infra_83_eval_dd_general (DD := DD) Hc A TT.N harr
   open Charts83G in
   obtain ⟨sJ, sW, sZ, hfin, rX, rY, rL⟩ := infra_83_eval_supp_general (DD := DD) Hc A TT.N
   open Charts83G in

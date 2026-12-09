@@ -508,6 +508,8 @@ public import AEC.Section8.infra_83_eval_mark_general
 public import AEC.Section8.infra_83_eval_ret_general
 public import AEC.Section8.infra_83_eval_wit_general
 public import AEC.Section8.infra_83_eval_dd_general
+public import AEC.Section8.infra_83_eval_dd_incl_general
+public import AEC.Section8.infra_83_eval_dd_maps_general
 public import AEC.Section8.infra_83_eval_supp_general
 public import AEC.Section8.infra_83_eval_chartlink_general
 public import AEC.Section8.infra_83_sample_transfer_general
