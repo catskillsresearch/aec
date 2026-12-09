@@ -4938,3 +4938,13 @@ The gap note above is retracted. 3379 "The host-order embedding identifies u wit
 
 ### infra_galois_transport_permitted proved (Dec 9)
 A permitted arrow `f` of the host is one leg of the amalgam and the identity on the target is the other, so the tuple and its image have the same Galois type over the base. The identity on elements is `Language.Embedding.refl_apply`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### infra_83_ba_mark_sample_general fill attempted (Dec 9)
+`MarkedPair.realizes` is the right amalgam. Reindexing the mark by `σ` and then `restrict` along `toA` is `infra_82_sameGalois_restrict_general`. The index step `σ ((σ.trans realEq).symm i) = realEq.symm i` is `Equiv.symm_trans_apply` then `Equiv.apply_symm_apply`, and it is not definitional, so `rw` does not see that subterm inside the occurrence equality even though it prints as the pattern. Sorry restored.
+
+### Handoff (Dec 9, after c4261108)
+- `282bbd90`: pre-split `infra_83_ba_mark_general`. INTERPRETATION: 3379 "identifies u with u_*" is `G : L_H → L` (3378). Stubs: `infra_galois_transport_permitted`, `infra_83_ba_mark_locate_general`, `infra_83_ba_mark_transport_general`, `infra_83_ba_mark_sample_general`, `infra_83_ba_mark_join_general`. `realEq` is the one-liner `hmarkC.e.trans (P.arity X_H).symm`. REPAIR OF STUB DECOMPOSITION: `hSL` added (aec.tex 2103), already present at the caller.
+- `c4261108`: `infra_galois_transport_permitted` proved. Axioms the standard three.
+- Sample fill stopped as above. Sorry restored.
+- Sorry count 43. Done 1605. Board check 0 problems.
+- Next leaf: `infra_83_ba_mark_locate_general` (column 1; aec.tex 3379 "The host-order embedding identifies u with u_*", 3378 "Extend the partial matches to embeddings of the entire orders J_H, W_H"). `infra_83_bm_mark_general` already matches a `markC` entry to the sample mark once `infra_83_bm_elem_general` supplies the term condition on a singleton (`markSupp`, `2 ≤ N`).
