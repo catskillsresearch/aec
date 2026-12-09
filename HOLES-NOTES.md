@@ -4254,3 +4254,5 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
 - `infra_78s_scc_pair` proved (Dec 8): Definition 5.2(2) mixed downward closure gives A ≤ X covering A_0, then V ≤ Y
   covering B_0 and the image of A; the arrow A → V comes from factorization through the image
   (`infra_79s_factorImage`); occurrence counts by `General.cardOcc`. Not a repair.
+- `infra_78s_scc_copy` proved (Dec 8): Lemma 6.9 (`infra_69s_exists_seq`) at κ with test size λ gives τ = λ and more
+  than λ indices; λ of them are kept, and the exception estimate passes to the subfamily. Not a repair.

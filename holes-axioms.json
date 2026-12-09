@@ -424,7 +424,6 @@
   ],
   "general_proposition_7_8_scheme": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -466,13 +465,11 @@
   ],
   "general_theorem_7_9_scheme": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "general_theorem_7_9_scheme_exists": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1300,7 +1297,6 @@
   ],
   "infra_11_13_dom_hull_embed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1323,7 +1319,6 @@
   ],
   "infra_11_13_embed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3661,7 +3656,6 @@
   ],
   "infra_78s_eb_matrix": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3682,7 +3676,6 @@
   ],
   "infra_78s_eb_succ": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3713,7 +3706,6 @@
   ],
   "infra_78s_en_build": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3729,7 +3721,6 @@
   ],
   "infra_78s_engine": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3755,7 +3746,6 @@
   ],
   "infra_78s_pair": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3796,7 +3786,6 @@
   ],
   "infra_78s_sc_close": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -3807,7 +3796,6 @@
   ],
   "infra_78s_scc_copy": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4038,7 +4026,6 @@
   ],
   "infra_79s_lift_isolate": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4175,13 +4162,11 @@
   ],
   "infra_82_exists_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_82_finite_realization": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7004,7 +6989,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T01:13:27Z",
+ "generated": "2026-12-09T01:15:37Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -7,7 +7,7 @@ public import AEC.Section7.AllDominated
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: Lemma 6.9 copies of one top list in the base, with μ indices and the exception estimate
 - excerpt: aec.tex 2969 "Lemma 6.9 supplies copies of each top list in the current base, at the test sizes below λ and with the displayed exception estimate."
-- note: piece of `infra_78s_sc_close`. Stub (Dec 8). Planned proof: Lemma 6.9 (`infra_69s_exists_seq`) at κ with test size λ, restricted to λ of its indices (a subfamily keeps the exception estimate).
+- note: piece of `infra_78s_sc_close`. Proof: Lemma 6.9 (`infra_69s_exists_seq`) at κ with test size λ, restricted to λ of its indices (a subfamily keeps the exception estimate).
 -/
 
 @[expose] public section
@@ -34,7 +34,18 @@ theorem infra_78s_scc_copy (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Ca
           ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hκ X)), #ι < μ →
             #{l : κI // ¬ W.DiagramEq (X := Y) (Y := X)
               (typeJoint (p := asTuple j hj d) Z) (seqJoint (fam l) Z)} ≤ #ι + ℵ₀ := by
-  sorry
+  obtain ⟨T, hT, H⟩ := infra_69s_exists_seq W hW T5 hT5
+  refine ⟨T, hT, ?_⟩
+  intro μ κ hκT hμκ hμ0 hκ X Y j hj J d hJ
+  obtain ⟨seq, hle, hbig, -, hτ⟩ := H κ hκT hκ (asTuple j hj d) rfl (hJ.trans_lt hμκ) μ hμκ
+  have hτμ : seq.τ = μ := by rw [hτ, max_eq_left hμ0]
+  have hμI : μ ≤ #seq.κIndex := by
+    rw [← hτμ]; exact (le_self_add).trans hbig.le
+  obtain ⟨s, hs⟩ := Cardinal.le_mk_iff_exists_set.1 hμI
+  refine ⟨s, fun l => seq.family l.1, hs, fun {ι} Z hι => ?_⟩
+  refine le_trans ?_ (seq.few_exceptions Z (hτμ ▸ hι.le))
+  exact Cardinal.mk_le_of_injective (f := fun l => ⟨l.1.1, l.2⟩)
+    (fun a b h => Subtype.ext (Subtype.ext (by simpa using congrArg Subtype.val h)))
 
 end
 end AEC
