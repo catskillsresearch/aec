@@ -4275,3 +4275,10 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   the ambient, then its same-level primeness clause with the identity type (`general_theorem_7_9_scheme`). Not a repair.
 - `infra_713s_wt_limit` proved (Dec 8): port of `infra_712_limit`; `general_54_directed_union` (identity law from
   injectivity of the idempotent self-steps; size μ·μ = μ), the arrow into the ambient by its universal property. Not a repair.
+
+- `infra_713s_wt_limit` restated (Dec 8 evening) — REPAIR OF STUB DECOMPOSITION: the hypothesis `#ι ≤ μ` is
+  dropped. The union's size bound now comes from the maps `g i` into the common ambient `N` (each vertex of the
+  union is covered by one chosen preimage per point of `N`, so the covering set has size ≤ `#N = μ`); aec.tex 3062
+  "maintain a common ambient containing the original list and the already constructed witnessing chain". Reason:
+  the pre-chain stub only assumes `#(Σ i, L.indexAt i) < μ` (Theorem 7.13 "bounded ... list"), and empty entries
+  `L.indexAt i` make `|δ| ≤ μ` (line 3049) not derivable from it; the strengthened step avoids adding a hypothesis.

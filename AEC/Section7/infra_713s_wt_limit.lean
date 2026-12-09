@@ -6,7 +6,7 @@ public import AEC.Section7.infra_713s_wt_defs
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme
 - step: the limit step: the coherent union of a chain of stages, mapped into the ambient
 - excerpt: aec.tex 3062 "At limits take the coherent unions."
-- note: piece of `infra_713s_witness` (Lemma 7.12(1), arbitrary scheme); general-scheme counterpart of `infra_712_limit`. Proved (Dec 8): `general_54_directed_union` (identity law from injectivity), the map into the ambient by its universal property, as in `infra_78s_el_cocone`.
+- note: piece of `infra_713s_witness` (Lemma 7.12(1), arbitrary scheme); general-scheme counterpart of `infra_712_limit`. Proved (Dec 8): `general_54_directed_union` (union bounded through the ambient, no index bound — REPAIR OF STUB DECOMPOSITION) (identity law from injectivity), the map into the ambient by its universal property, as in `infra_78s_el_cocone`.
 -/
 
 @[expose] public section
@@ -25,7 +25,6 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 /-- **7.12(1) limit step (scheme).** -/
 theorem infra_713s_wt_limit {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (N : W.Object μ hμ) (ι : Type u) [LinearOrder ι] [Nonempty ι] :
-    #ι ≤ μ →
     ∀ (M : ι → W.Object μ hμ)
       (m : ∀ {i j : ι}, i ≤ j → SystemArrow K S (W.asSystem hμ (M i)) (W.asSystem hμ (M j))),
       (∀ {i j : ι} (h : i ≤ j), W.permitted (X := M i) (Y := M j) (m h)) →
@@ -42,7 +41,7 @@ theorem infra_713s_wt_limit {W : WorkingScheme K S} (hW : IsWorkingPackage W) {�
             ((u j).onVertex v).comp ((m hij).onVertex v) = (u i).onVertex v) ∧
           (∀ v (x : ((W.asSystem hμ U).obj v).carrier), ∃ i y, (u i).onVertex v y = x) ∧
           ∀ i (v : S.Vertex), (h.onVertex v).comp ((u i).onVertex v) = (g i).onVertex v := by
-  intro hι M m hm hcomp g hg hgc
+  intro M m hm hcomp g hg hgc
   have hμ0 : ℵ₀ ≤ μ := W.eligible_infinite μ hμ
   -- the self-steps are idempotent injective arrows, hence identities
   have hid : ∀ i, (fun i j (h : i ≤ j) => m h) i i le_rfl = SystemArrow.refl _ := fun i => by
@@ -51,16 +50,31 @@ theorem infra_713s_wt_limit {W : WorkingScheme K S} (hW : IsWorkingPackage W) {�
   have htr : ∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
       SystemArrow.comp (m hij) (m hjk) = m (hij.trans hjk) :=
     fun i j k hij hjk => SystemArrow.ext fun v => hcomp hij hjk v
-  -- the union has size μ
+  -- the union has size μ: it embeds into the common ambient `N` (aec.tex 3062 "maintain a
+  -- common ambient"), so no bound on the index set is needed.
+  -- REPAIR OF STUB DECOMPOSITION (Dec 8): the former hypothesis `#ι ≤ μ` is dropped; the
+  -- pre-chain only knows `#(Σ i, L.indexAt i) < μ`, and empty entries can make `L.δ` long.
   have hcov : ∀ v, ∃ A : Set (Σ i, ((W.asSystem hμ (M i)).obj v).carrier), #A ≤ μ ∧
       ∀ i (x : ((W.asSystem hμ (M i)).obj v).carrier), ∃ p, p ∈ A ∧
         ∃ (k : ι) (hik : i ≤ k) (hpk : p.1 ≤ k), (m hik).onVertex v x = (m hpk).onVertex v p.2 := by
     intro v
-    refine ⟨Set.univ, ?_, fun i x => ⟨⟨i, x⟩, Set.mem_univ _, i, le_rfl, le_rfl, rfl⟩⟩
-    rw [Cardinal.mk_univ, Cardinal.mk_sigma]
-    have hc : ∀ i, #((W.asSystem hμ (M i)).obj v).carrier = μ := fun i => W.vertex_card hμ (M i) v
-    simp only [hc, Cardinal.sum_const, Cardinal.lift_id]
-    exact Cardinal.mul_le_of_le hμ0 hι le_rfl
+    let G : (Σ i, ((W.asSystem hμ (M i)).obj v).carrier) → ((W.asSystem hμ N).obj v).carrier :=
+      fun p => (g p.1).onVertex v p.2
+    let r : Set.range G → (Σ i, ((W.asSystem hμ (M i)).obj v).carrier) :=
+      fun y => Classical.choose y.2
+    have hr : ∀ y, G (r y) = y.1 := fun y => Classical.choose_spec y.2
+    refine ⟨Set.range r, ?_, fun i x => ?_⟩
+    · calc #(Set.range r) ≤ #(Set.range G) := Cardinal.mk_range_le
+        _ ≤ #((W.asSystem hμ N).obj v).carrier := Cardinal.mk_subtype_le _
+        _ = μ := W.vertex_card hμ N v
+    · let y : Set.range G := ⟨G ⟨i, x⟩, ⟨i, x⟩, rfl⟩
+      refine ⟨r y, ⟨y, rfl⟩, max i (r y).1, le_max_left _ _, le_max_right _ _, ?_⟩
+      apply ((g (max i (r y).1)).onVertex v).injective
+      have h1 := DFunLike.congr_fun (hgc (le_max_left i (r y).1) v) x
+      have h2 := DFunLike.congr_fun (hgc (le_max_right i (r y).1) v) (r y).2
+      rw [Language.Embedding.comp_apply] at h1 h2
+      rw [h1, h2]
+      exact (hr y).symm
   obtain ⟨U, u, hu, huc, hcovU, univ⟩ := General.general_54_directed_union W hW hμ ι M
     (fun i j h => m h) (fun i j h => hm h) hid htr hcov
   obtain ⟨h, hh, hhc⟩ := univ hμ N g hg (fun i j hij => SystemArrow.ext fun v => hgc hij v) le_rfl
