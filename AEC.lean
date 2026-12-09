@@ -381,6 +381,11 @@ public import AEC.Section7.infra_78s_sc_dich
 public import AEC.Section7.infra_78s_scc_pair
 public import AEC.Section7.infra_78s_scc_copy
 public import AEC.Section7.infra_78s_sc_close
+public import AEC.Section7.infra_713s_wt_free
+public import AEC.Section7.infra_713s_wt_prechain
+public import AEC.Section7.infra_713s_wt_limit
+public import AEC.Section7.infra_713s_wt_succ
+public import AEC.Section7.infra_713s_wt_defs
 public import AEC.Section7.infra_78s_eb_succ
 public import AEC.Section7.infra_78s_el_cocone
 public import AEC.Section7.infra_78s_el_galois

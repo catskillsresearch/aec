@@ -4263,3 +4263,11 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   `infra_713s_witness`, `infra_713s_unique`, `infra_713s_lift_det` and `infra_713s_lift` now take
   `(Cl : General.LevelClosure W T5)`, as `infra_713s_continuity`, `infra_713s_cont_whole` and
   `general_theorem_7_13_scheme` already do. No statement is otherwise changed.
+- `infra_713s_witness` pre-decomposed and assembled (Dec 8), sorry-free, following the single-model split
+  (`infra_712_existence_at_of_parts`): `infra_713s_wt_prechain` (aec.tex 3062, the chain in a common ambient with
+  the list; itself to come from `infra_713s_wt_succ`, Theorem 7.9 existence plus its primeness clause, and
+  `infra_713s_wt_limit`, coherent unions) and `infra_713s_wt_free` (3062 "finite domination makes the actual
+  b_i free over M_i from A"; Lemma 7.11 for the scheme with the products from product independence; to be split
+  further). New definitions `General.TiedListPreChain` (the witnessing chain without its `free` field),
+  `AllDominatedIncrement`, `FreeAt`, `toChain` in `infra_713s_wt_defs`, copied from the single-model
+  `TiedListPreChain`. Interpretation, not a repair.
