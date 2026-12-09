@@ -1,12 +1,13 @@
 module
 
-public import AEC.Section7.infra_78s_eb_engine
+public import AEC.Section7.infra_78s_el_inv5_fin
+public import AEC.Section7.infra_78s_el_inv5_tied
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: invariant (5) at a limit stage — the mark stays the tied free lift over X in the union pair
 - excerpt: aec.tex 2973 "At limits use the working scheme's unions; Definition 7.7 preserves the marginal invariant."
-- note: piece of `infra_78s_eb_limit`; general-scheme counterpart of the single-model `infra_78_limit_invariant5` / `infra_78_matrix_limit_step_def77` (LimitStep.lean, Prop78General.lean). Stub (Dec 8).
+- note: piece of `infra_78s_eb_limit`; general-scheme counterpart of the single-model `infra_78_limit_invariant5` / `infra_78_matrix_limit_step_def77` (LimitStep.lean, Prop78General.lean). Pre-decomposed (Dec 8) by the two cases of the hypothesis on the mark: `infra_78s_el_inv5_fin` (finite mark) and `infra_78s_el_inv5_tied` (bounded mark with Definition 7.7); assembled sorry-free. Interpretation, not a repair.
 -/
 
 @[expose] public section
@@ -45,7 +46,13 @@ theorem infra_78s_el_inv5 (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Cat
           (∀ x : Occurrence K S (W.asSystem hκ Xu), ∃ a y, (lX a).mapOcc y = x) →
           ∀ a0, General.IsTiedFreeMixed (SystemArrow.comp (C.st a0).ι (lX a0)) p
             (asTuple ju hju ((lY a0).mapOcc ∘ (C.st a0).b)) (Equiv.refl _) := by
-  sorry
+  obtain ⟨T1, h1, H1⟩ := infra_78s_el_inv5_fin W hW T5 hT5 Cl
+  obtain ⟨T2, h2, H2⟩ := infra_78s_el_inv5_tied W hW T5 hT5 Cl
+  refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
+  intro μ κ ρ hμT hκT hμ hκ hμρ hρκ X p θ hθ hθμ hp
+  rcases hp with hp | hp
+  · exact H1 μ κ ρ hμT.1 hκT.1 hμ hκ hμρ hρκ X p θ hθ hθμ hp
+  · exact H2 μ κ ρ hμT.2 hκT.2 hμ hκ hμρ hρκ X p θ hθ hθμ hp
 
 end
 end AEC

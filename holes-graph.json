@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-09T00:28:47Z",
+ "updated": "2026-12-09T00:32:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
+ "sorryCount": 48,
  "doneCount": 1532,
  "counts": {
-  "open": 37,
+  "open": 38,
   "blocked": 42,
-  "provisional": 124,
+  "provisional": 125,
   "done": 1532,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 38,
   "blocked": 38,
-  "provisional": 91,
+  "provisional": 92,
   "done": 1371,
   "idk": 0
  },
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_el_galois",
+   "id": "infra_78s_el_inv5",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -29943,13 +29943,75 @@
    "label": "Prop 7.8 (scheme): invariant (5) at a limit stage",
    "section": 7,
    "file": "AEC/Section7/infra_78s_el_inv5.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "aec.tex 2973 'At limits use the working scheme's unions; Definition 7.7 preserves the marginal invariant.'",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 2973 'At limits use the working scheme's unions; Definition 7.7 preserves the marginal invariant.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): invariant (5) at a limit stage",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [
+    "infra_78s_el_inv5_fin",
+    "infra_78s_el_inv5_tied"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_78s_el_inv5_fin",
+    "infra_78s_el_inv5_tied"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_78s_el_inv5_fin",
+   "label": "Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_el_inv5_fin.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2973 'Definition 7.7 preserves the marginal invariant'; finite mark: local character and transitivity (cf. 3077)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_78s_el_inv5_tied",
+   "label": "Prop 7.8 (scheme): invariant (5) at a limit stage, bounded mark with Definition 7.7",
+   "section": 7,
+   "file": "AEC/Section7/infra_78s_el_inv5_tied.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2973 'Definition 7.7 preserves the marginal invariant'; 2928 'at every sufficiently closed eligible level to which p is freely lifted'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 7.8 (scheme): invariant (5) at a limit stage, bounded mark with Definition 7.7",
    "sectionTitle": "Section 7",
    "verified": false,
    "sorryCount": 1,
@@ -66447,6 +66509,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_78s_el_inv5_fin",
+   "to": "infra_78s_el_inv5",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_el_inv5_tied",
+   "to": "infra_78s_el_inv5",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66588,7 +66660,8 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_eb_succ",
-  "infra_78s_el_inv5",
+  "infra_78s_el_inv5_fin",
+  "infra_78s_el_inv5_tied",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

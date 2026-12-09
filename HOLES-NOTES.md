@@ -4189,3 +4189,12 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   stage's mark type gives the diagrams of p over queries of size < λ (`infra_612s_dEq_of_sameGalois`), the leg
   Y_a → Y_∞ preserves them, and the cross-level realization `infra_78s_es_galois` gives the Galois type of p in
   the union pair. Not a repair.
+- `infra_78s_el_inv5` pre-decomposed and assembled (Dec 8), sorry-free, by the two cases of the standing
+  hypothesis on the mark (aec.tex 2940 "let p = tp(b/X) be a finite-tuple type"; 2942 "More generally the
+  assertion holds for a bounded mark b satisfying Definition 7.7"): `infra_78s_el_inv5_fin` (finite mark: local
+  character in the union and transitivity) and `infra_78s_el_inv5_tied` (bounded mark, Definition 7.7).
+  Interpretation, not a repair. Open fidelity point recorded for `infra_78s_el_inv5_tied`: Definition 7.7
+  (`SatisfiesContinuityTied`) holds only on a tail `T_p ⊆ Cl.tail` chosen with p (2928 "at every sufficiently
+  closed eligible level to which p is freely lifted"), while the stub's level κ ranges over a subclass T fixed
+  before p; the matrix level must be chosen in `T_p` (2942 "Choose a much larger eligible level κ"), which the
+  current statements of the 7.8 engine stack (eb_limit / eb_matrix / en_build / engine, κ ∈ T) do not express.
