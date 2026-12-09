@@ -5136,6 +5136,9 @@ aec.tex 3407: "The base presentation of the pair template is a natural term pres
 - Sorry count 48. Done 1638.
 - Next leaf: `infra_84_joint_U` (column 1, Section 8). aec.tex 3412: "each bounded tuple of U, together with b, is isolated over A, whereas the marginal of b over A_{H'} is the prescribed free extension. Lemma 7.2 determines its joint type." The level `ν` has to lie on the tail `general_lemma_7_2` returns. `infra_85_core` was not started. aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
 
+### infra_84_joint_U_ext proved (Dec 9)
+`hglue` is `M.incl ≫ layU = aAH ≫ layA`, with `aAH = presIso.onX ≫ step.onX`. Reading both tuples in `U_{H'}` by `layU` and the identity identifies them. Axioms checked with the standard three.
+
 ### Lemma 8.4 tail against σ (Dec 9)
 interpretation of aec.tex 3401 "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds" and aec.tex 3420 "Close ν under the testing and placement costs for this fixed layout."
 

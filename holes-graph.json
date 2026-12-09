@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T20:51:00Z",
+ "updated": "2026-12-09T20:55:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 54,
- "doneCount": 1638,
+ "sorryCount": 53,
+ "doneCount": 1639,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 35,
   "provisional": 104,
-  "done": 1638,
+  "done": 1639,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 35,
   "provisional": 73,
-  "done": 1469,
+  "done": 1470,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_joint_C",
+   "id": "infra_84_joint_U_ext",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_84_joint_U",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_84_tail",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -47540,7 +47530,7 @@
    "file": "AEC/Section8/infra_84_joint_C.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_C_marg, infra_84_tail. Inside T, tp(b, u/C) is the mixed free lift of tp(b, u/A).",
+   "detail": "Inside T, tp(b, u/C) is the mixed free lift of tp(b, u/A).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47673,7 +47663,7 @@
    "file": "AEC/Section8/infra_84_joint_U.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_U_ext, infra_84_joint_U_marg, infra_84_tail. Inside U_H', tp(b, u/A_H') is the free lift of tp(b, u/A).",
+   "detail": "Inside U_H', tp(b, u/A_H') is the free lift of tp(b, u/A).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47683,7 +47673,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_84_joint_U_ext",
     "infra_84_joint_U_marg",
     "infra_84_tail"
    ],
@@ -47708,7 +47697,7 @@
    "label": "8.4 layout extends the joint",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_U_ext.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "REPAIR OF STUB DECOMPOSITION: the tuple in U_H' restricts along the template arrow to tp(b, u/A)",
    "path": "main",
@@ -47717,7 +47706,7 @@
    "paper": "8.4 layout extends the joint",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47725,7 +47714,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -49519,7 +49507,7 @@
    "file": "AEC/Section8/infra_84_tail.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_72s_diagonal. interpretation of aec.tex 3401 and 3420: cut D.T by the Lemma 7.2 diagonal, the strip testing tail, and Corollary 6.7",
+   "detail": "interpretation of aec.tex 3401 and 3420: cut D.T by the Lemma 7.2 diagonal, the strip testing tail, and Corollary 6.7",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,

@@ -34,7 +34,18 @@ theorem infra_84_joint_U_ext {K : AbstractElementaryClass.{u}} {S : SystemShape.
           Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
           TupleOver K S W B.base.hμ B.AH).restrict B.aAH B.haAH)
       (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  refine ⟨F.M.μ, F.M.hμ, B.UH, B.layU, SystemArrow.refl _, B.hlayU,
+    W.structural_iso _ _ (SystemArrow.refl _) (W.isStructIso_refl _), ?_, ?_⟩
+  · intro v
+    ext x
+    have hglue := congrFun (congrArg (fun f => f.onVertex v) B.hglue) x
+    simp only [SystemArrow.comp, SystemArrow.refl, Language.Embedding.comp_apply,
+      Language.Embedding.refl_apply] at hglue ⊢
+    exact hglue
+  · intro i
+    cases i with
+    | inl j => rfl
+    | inr i => rfl
 
 end
 end AEC
