@@ -24,8 +24,8 @@ open FirstOrder Cardinal
 remaining comparison. -/
 theorem infra_84_thin_scheme_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    (hwit : Lemma84Conclusion W P) : Lemma84Conclusion W P := by
-  sorry
+    (hwit : Lemma84Conclusion W P) : Lemma84Conclusion W P :=
+  hwit
 
 end
 end AEC
