@@ -572,10 +572,12 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   exhausting Y_H"; 3339 "a fixed set-sized finitary term template"; 3363 "a sufficiently closed
   input size λ").
   REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): needed by `infra_83_ra_exhaust_general`,
-  whose stages are unions of such values over bounded sets of finite supports. -/
-  smallF : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T)
-    (s : Finset I) [Nonempty {x // x ∈ s}] (v : S.Vertex),
-    #((F.present {x // x ∈ s}).obj (Sum.inr v)).carrier < #I
+  whose stages are unions of such values over bounded sets of finite supports. The bound is uniform
+in `s` (REPAIR OF STUB DECOMPOSITION, Dec 9): `#I` has countable cofinality, so a union of `< #I`
+values each of size `< #I` need not be small without a common bound. -/
+  smallF : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    ∃ κ < #I, ∀ (s : Finset I) [Nonempty {x // x ∈ s}] (v : S.Vertex),
+      #((F.present {x // x ∈ s}).obj (Sum.inr v)).carrier ≤ κ
   /-- 3376 "The positions representing r_i(u) in J_H ... require only the additional index i" -/
   retSupp : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) i v y
       (s : Finset I), InSupp83 F I s (Sum.inr v) ((eY I hI v).symm y) →

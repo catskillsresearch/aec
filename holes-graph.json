@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T08:53:29Z",
+ "updated": "2026-12-09T09:04:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 1631,
+ "sorryCount": 41,
+ "doneCount": 1633,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 28,
-  "provisional": 106,
-  "done": 1631,
+  "provisional": 105,
+  "done": 1633,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 32,
   "blocked": 28,
-  "provisional": 74,
-  "done": 1464,
+  "provisional": 73,
+  "done": 1466,
   "idk": 0
  },
  "legend": {
@@ -44,17 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_eval_small_general",
+   "id": "infra_83_ra_exhaust_general",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_83_eval_template_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_evaluate_on_H_general",
+   "id": "infra_83_remove_arity_general",
    "from": "provisional",
    "to": "done"
   }
@@ -39633,7 +39628,9 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_charts_size_general"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -42162,7 +42159,7 @@
    "id": "infra_83_nested_lists",
    "label": "Nested bounded-width lists from an exhaustion D n (size < mu) of the index set: with pieces Piece J over finite J of size <= lam < mu covering Y, the lists of elements in a piece over <= n indices of D n are small, nested, and absorb every piece (entries of list n have width <= n)",
    "section": 8,
-   "file": "AEC/Section8/Lemma83PieceMatch.lean",
+   "file": "AEC/Section8/NestedLists83.lean",
    "status": "done",
    "blocker": null,
    "detail": "Cycle 257: proved.",
@@ -43971,7 +43968,7 @@
    "label": "Lemma 8.3 (scheme): nested bounded lists exhausting Y_H with uniform finite horizontal arity per step and the vertex witness models",
    "section": 8,
    "file": "AEC/Section8/infra_83_ra_exhaust_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3388-3390 'Choose nested bounded lists exhausting Y_H in countably many steps'",
    "path": "main",
@@ -43982,11 +43979,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_nested_lists",
+    "infra_83_vertex_ls_general"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -44406,9 +44405,9 @@
    "label": "8.3 remove arity / all-domination (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_remove_arity_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -44425,12 +44424,9 @@
     "infra_83_ra_target_general",
     "infra_83_ra_union_general"
    ],
-   "blockers": [
-    "infra_83_ra_exhaust_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47061,8 +47057,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_83_bounded_arity_isolation_general",
-    "infra_83_remove_arity_general"
+    "infra_83_bounded_arity_isolation_general"
    ],
    "declKind": "theorem",
    "deps": [
@@ -68949,6 +68944,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_nested_lists",
+   "to": "infra_83_ra_exhaust_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_vertex_ls_general",
+   "to": "infra_83_ra_exhaust_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_charts_size_general",
+   "to": "infra_83_eval_small_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69093,7 +69103,6 @@
   "infra_12_6_above",
   "infra_83_ba_mark_general",
   "infra_83_ba_match_general",
-  "infra_83_ra_exhaust_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

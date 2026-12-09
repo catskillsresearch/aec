@@ -287,6 +287,7 @@ public import AEC.Section8.Lemma83TupleDominated
 public import AEC.Section8.Lemma83FullMatches
 public import AEC.Section8.Lemma83TopOrder
 public import AEC.Section8.Lemma83PieceMatch
+public import AEC.Section8.NestedLists83
 public import AEC.Section8.Lemma83Stages12
 public import AEC.Section8.Lemma83Stage3X
 public import AEC.Section8.Lemma83Stage3L

@@ -22,20 +22,24 @@ open FirstOrder Cardinal
 
 /-- **Bounded values on finite suborders** (proof of Lemma 8.3: 3339 "a fixed set-sized finitary
 term template F^b"; 3388 "Choose nested bounded lists exhausting Y_H"; 3363 "a sufficiently closed
-input size λ"): for `#I` in the evaluation class, the value of `F^b` on a nonempty finite suborder
-of `I` has each `Y`-vertex of size below `#I` (its chart orders are colimits of hulls of size at most
+input size λ"): for `#I` in the evaluation class, the values of `F^b` on nonempty finite suborders
+of `I` have their `Y`-vertices of size at most a common `κ < #I` (its chart orders are colimits of hulls of size at most
 `|L| + ℵ₀`, `OCol83.card_col_le`, and the template of `C` has labels of size below `#I`, `hTL`).
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): leaf of `infra_83_eval_template_general`
 (the field `Template83G.smallF`). -/
 theorem infra_83_eval_small_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} (Hc : Hulls83G SL) (A : EvalCol83G SL Hc) :
-    ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
-      (s : Finset I) [Nonempty {x // x ∈ s}] (v : S.Vertex),
-      #(((FbT Hc).present {x // x ∈ s}).obj (Sum.inr v)).carrier < #I := by
+    ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T),
+      ∃ κ < #I, ∀ (s : Finset I) [Nonempty {x // x ∈ s}] (v : S.Vertex),
+      #(((FbT Hc).present {x // x ∈ s}).obj (Sum.inr v)).carrier ≤ κ := by
   classical
-  intro I _ _ _ hI s _ v
+  intro I _ _ _ hI
   obtain ⟨hω, hL, hLab⟩ := A.hTL _ hI
+  have : Fintype S.Vertex := @Fintype.ofFinite _ S.vertexFinite
+  let κL : Cardinal.{u} := Finset.univ.sup fun v => #(SL.fs.Lab v)
+  have hκL : κL < #I := (Finset.sup_lt_iff (lt_of_le_of_lt bot_le hω)).2 fun v _ => hLab v
+  refine ⟨max κL (max ℵ₀ SL.L.card), max_lt hκL (max_lt hω hL), fun s _ v => ?_⟩
   let C := Ch Hc 1 {x // x ∈ s}
   let κ : Cardinal.{u} := max ℵ₀ SL.L.card
   have hκ0 : ℵ₀ ≤ κ := le_max_left _ _
@@ -57,14 +61,13 @@ theorem infra_83_eval_small_general {K : AbstractElementaryClass.{u}} {S : Syste
   have hY : #((W.template.present C).obj v).carrier ≤
       #(SupportTerm (SL.fs.Lab v) (SL.fs.arity v) C) :=
     Cardinal.mk_le_of_surjective (SL.fs.realize_surjective (I := C) v)
-  show #((W.template.present C).obj v).carrier < #I
-  refine lt_of_le_of_lt (b := max (#(SL.fs.Lab v)) κ)
-    (hY.trans ((Cardinal.mk_le_of_injective hinj).trans ?_)) ?_
+  show #((W.template.present C).obj v).carrier ≤ max κL κ
+  refine hY.trans ((Cardinal.mk_le_of_injective hinj).trans ?_)
+  have hv : #(SL.fs.Lab v) ≤ κL := Finset.le_sup (f := fun v => #(SL.fs.Lab v)) (Finset.mem_univ v)
   · rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-    refine (Cardinal.mul_le_max _ _).trans (max_le (max_le (le_max_left _ _) ?_) ?_)
+    refine (Cardinal.mul_le_max _ _).trans (max_le (max_le (hv.trans (le_max_left _ _)) ?_) ?_)
     · exact (Cardinal.mk_list_le_max C).trans (max_le hκ0 hC) |>.trans (le_max_right _ _)
     · exact hκ0.trans (le_max_right _ _)
-  · exact max_lt (hLab v) (max_lt hω hL)
 
 end Charts83G
 end AEC
