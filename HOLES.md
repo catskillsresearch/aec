@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T13:02:36Z\
-**`sorry` tokens in `AEC/`:** 45 · 36 open · 31 blocked · 0 idk · 1584 done + 106 provisional · 1757 nodes.
+**Updated:** 2026-12-09T13:05:49Z\
+**`sorry` tokens in `AEC/`:** 44 · 35 open · 30 blocked · 0 idk · 1586 done + 106 provisional · 1757 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_bm_toA_general` | blocked | done |
+| `infra_83_bm_tr_dd_general` | open | done |
 
 ## Open now
 
@@ -49,7 +52,6 @@ _None._
 | `infra_83_bm_elem_general` | infra | Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_* | `AEC/Section8/infra_83_bm_elem_general.lean` |  |
 | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `AEC/Section8/infra_83_bm_img_general.lean` |  |
 | `infra_83_bm_sample_dd_general` | infra | Lemma 8.3 (scheme): the sample X and L carry the fixed distinguished data | `AEC/Section8/infra_83_bm_sample_dd_general.lean` |  |
-| `infra_83_bm_tr_dd_general` | infra | Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data | `AEC/Section8/infra_83_bm_tr_dd_general.lean` |  |
 | `infra_83_eval_ddgen_general` | infra | Lemma 8.3 (scheme): template charts carry the fixed distinguished data | `AEC/Section8/infra_83_eval_ddgen_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
@@ -1200,7 +1202,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
 | provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_remaining` |
 | open | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) |  |
-| blocked | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `infra_83_bm_elem_general`, `infra_83_bm_img_general`, `infra_83_bm_sample_dd_general`, `infra_83_bm_toA_general` |
+| blocked | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `infra_83_bm_elem_general`, `infra_83_bm_img_general`, `infra_83_bm_sample_dd_general` |
 | done | `infra_83_bm_chart_dom_general` | infra | Lemma 8.3 (scheme): the partial chart match is a function on term-named positions |  |
 | done | `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding |  |
 | done | `infra_83_bm_charts_general` | infra | Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W |  |
@@ -1210,10 +1212,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_bm_ret_general` | infra | Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample |  |
 | open | `infra_83_bm_sample_dd_general` | infra | Lemma 8.3 (scheme): the sample X and L carry the fixed distinguished data |  |
 | done | `infra_83_bm_sample_general` | infra | Lemma 8.3 (scheme): an actual sample homogeneous through arity N with an order copy of H and saturation ≥ κ |  |
-| blocked | `infra_83_bm_toA_general` | infra | Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L | `infra_83_bm_tr_dd_general` |
+| done | `infra_83_bm_toA_general` | infra | Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L |  |
 | done | `infra_83_bm_tr_arrow_general` | infra | Lemma 8.3 (scheme): the host-order arrow induced by a chart embedding |  |
 | done | `infra_83_bm_tr_comm_general` | infra | Lemma 8.3 (scheme): the host-order arrows commute with the inclusions |  |
-| open | `infra_83_bm_tr_dd_general` | infra | Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data |  |
+| done | `infra_83_bm_tr_dd_general` | infra | Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data |  |
 | done | `infra_83_bm_tr_strong_general` | infra | Lemma 8.3 (scheme): the host-order arrow is componentwise strong |  |
 | provisional | `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) | `infra_83_ba_mark_general`, `infra_83_ba_match_general` |
 | done | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* |  |

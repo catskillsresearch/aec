@@ -48,7 +48,21 @@ theorem infra_83_bm_tr_dd_general {K : AbstractElementaryClass.{u}} {S : SystemS
     (hfixX : DDHostClause DD SL.ft hSL.choose X eX)
     (hfixY : DDHostClause DD SL.ft hSL.choose Y eY) :
     DD.Preserves f := by
-  sorry
+  obtain ⟨σX, hX⟩ := hfixX
+  obtain ⟨σY, hY⟩ := hfixY
+  refine ⟨σX.trans σY.symm, fun i => ⟨?_, ?_⟩⟩
+  · rw [Equiv.trans_apply, (hY (σY.symm (σX i))).1, Equiv.apply_symm_apply, (hX i).1]
+  · have hmap := SL.fs.realize_map φ (SL.ft.vtx (σX i)) (SL.ft.term (σX i))
+    have hsub : (⟨(SL.ft.term (σX i)).label,
+        φ ∘ (SL.ft.term (σX i)).pos,
+        φ.strictMono.comp (SL.ft.term (σX i)).increasing⟩ :
+        SupportTerm (SL.fs.Lab (SL.ft.vtx (σX i))) (SL.fs.arity (SL.ft.vtx (σX i))) β) =
+        SL.ft.term (σX i) :=
+      SL.ft.eq_term (σX i) _ rfl
+    rw [hsub] at hmap
+    have hYd := (hY (σY.symm (σX i))).2
+    rw [Equiv.apply_symm_apply] at hYd
+    rw [(hX i).2, SystemArrow.mapOcc_mk, hf, hmap, ← hYd, Equiv.trans_apply]
 
 end
 end AEC

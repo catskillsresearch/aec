@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T13:02:36Z",
+ "updated": "2026-12-09T13:05:49Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 45,
- "doneCount": 1584,
+ "sorryCount": 44,
+ "doneCount": 1586,
  "counts": {
-  "open": 36,
-  "blocked": 31,
+  "open": 35,
+  "blocked": 30,
   "provisional": 106,
-  "done": 1584,
+  "done": 1586,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 36,
-  "blocked": 31,
+  "open": 35,
+  "blocked": 30,
   "provisional": 74,
-  "done": 1417,
+  "done": 1419,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_83_bm_toA_general",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_bm_tr_dd_general",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -37697,7 +37708,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37728,8 +37739,7 @@
    "blockers": [
     "infra_83_bm_elem_general",
     "infra_83_bm_img_general",
-    "infra_83_bm_sample_dd_general",
-    "infra_83_bm_toA_general"
+    "infra_83_bm_sample_dd_general"
    ],
    "axioms": [
     "propext",
@@ -37738,7 +37748,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_bm_chart_dom_general",
@@ -37846,7 +37856,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_bm_img_general",
@@ -37873,7 +37883,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_bm_mark_general",
@@ -37952,7 +37962,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_bm_sample_general",
@@ -37985,7 +37995,7 @@
    "label": "Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_toA_general.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; 3368",
    "path": "main",
@@ -38002,12 +38012,9 @@
     "infra_83_bm_tr_dd_general",
     "infra_83_bm_tr_strong_general"
    ],
-   "blockers": [
-    "infra_83_bm_tr_dd_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -38071,7 +38078,7 @@
    "label": "Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_tr_dd_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2103 'Fixed distinguished data are included in this request'",
    "path": "main",
@@ -38086,7 +38093,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39371,7 +39377,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_eval_mark_general",
@@ -39593,7 +39599,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3,
+   "column": 2,
    "idk": false
   },
   {
@@ -46104,7 +46110,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46640,7 +46646,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48411,7 +48417,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49262,7 +49268,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -49302,7 +49308,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -49612,7 +49618,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -50178,7 +50184,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68011,7 +68017,10 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_tr_dd_general",
+  "infra_83_bm_elem_general",
+  "infra_83_bm_img_general",
+  "infra_83_bm_sample_dd_general",
+  "infra_83_eval_ddgen_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
