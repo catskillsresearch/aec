@@ -4,11 +4,12 @@ public import AEC.Section10.ResultsSupport
 public import AEC.Section10.ProductAxioms
 
 /-!
-- result: Theorem 7.13 (primeness of the all-dominated hull), model level, for the pointed
+- result: Proposition 10.7 helper (the placed hull), model level, for the pointed
   single-model data of Section 10
-- source: aec.tex 3279 "There is an all-dominated object over X + b, and it embeds over these data
-  into an actual ambient containing the given list."
-- step: the placed hull; used at aec.tex 4082 (Proposition 10.7): "One may keep the chain inside N: at each step
+- excerpt: aec.tex 4082 (Proposition 10.7): "One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N..."
+- uses: Theorem 7.13(3) primeness, aec.tex 3071 "There is an all-dominated object over X + b, and it
+  embeds over these data into an actual ambient containing the given list."
+- step: aec.tex 4082 (Proposition 10.7): "One may keep the chain inside N: at each step
   primeness embeds the required all-dominated increment into N over its already placed base and
   the specified next list."
 - note: the all-dominated hull of `A` plus finitely many points, placed inside the λ₀-section `N`
@@ -28,7 +29,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- **Theorem 7.13 primeness, placed hull.** The all-dominated object over `A` plus the points
+/-- **Proposition 10.7 helper: placed hull (uses Theorem 7.13(3) primeness).** The all-dominated object over `A` plus the points
 `ys` embeds into the λ₀-model `N` over these data; every point of its image lies in the closure
 of `P(A)` and `ys` (an all-dominated point is dominated by `A + ys`). -/
 theorem infra_10_7_prime_hull (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]

@@ -5,11 +5,12 @@ public import AEC.Section10.ProductAxioms
 public import AEC.Section10.infra_10_7_prime_hull
 
 /-!
-- result: Theorem 7.13 (primeness of the all-dominated hull), model level, for the pointed
+- result: Proposition 10.7 helper (avoiding form), model level, for the pointed
   single-model data of Section 10
-- source: aec.tex 3279 "There is an all-dominated object over X + b, and it embeds over these data
-  into an actual ambient containing the given list."
-- step: used at aec.tex 4082 (Proposition 10.7): "One may keep the chain inside N: at each step
+- excerpt: aec.tex 4082 (Proposition 10.7): "One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N..."
+- uses: Theorem 7.13(3) primeness, aec.tex 3071 "There is an all-dominated object over X + b, and it
+  embeds over these data into an actual ambient containing the given list."
+- step: aec.tex 4082 (Proposition 10.7): "One may keep the chain inside N: at each step
   primeness embeds the required all-dominated increment into N over its already placed base and
   the specified next list."
 - note: the all-dominated hull of `A` plus finitely many points, placed inside the λ₀-section `N`
@@ -29,7 +30,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- **Theorem 7.13 primeness, avoiding form.** Inside a λ₀-model `N`, let `A ≤ N` be a λ₀-model
+/-- **Proposition 10.7 helper: avoiding form (uses Theorem 7.13(3) primeness).** Inside a λ₀-model `N`, let `A ≤ N` be a λ₀-model
 containing the copy of `M₀`, `ys` finitely many points of `N`, and `y` a point of `N` outside the
 closure of `P(A)` and `ys`. Then some λ₀-model `M' ≤ N` contains `A` and `ys` but not `y`. -/
 theorem infra_10_7_prime_avoid (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]

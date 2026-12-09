@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T02:17:31Z\
+**Updated:** 2026-12-09T02:22:11Z\
 **`sorry` tokens in `AEC/`:** 44 · 35 open · 27 blocked · 0 idk · 1575 done + 119 provisional · 1756 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,30 +16,14 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `general_theorem_7_13_scheme` | blocked | done |
-| `infra_11_11_dominated` | blocked | done |
-| `infra_11_12_fb_product` | blocked | open |
-| `infra_713s_cont_whole` | blocked | done |
-| `infra_713s_continuity` | blocked | done |
-| `infra_713s_lift` | blocked | done |
-| `infra_713s_lift_det` | blocked | done |
-| `infra_713s_unique` | blocked | done |
-| `infra_713s_wf_claim` | blocked | done |
-| `infra_713s_wf_sc_bc` | open | done |
-| `infra_713s_wf_sc_prod` | provisional | done |
-| `infra_713s_wf_step` | blocked | done |
-| `infra_713s_wf_succ` | blocked | done |
-| `infra_713s_witness` | provisional | done |
-| `infra_713s_wt_free` | provisional | done |
+_None._
 
 ## Open now
 
 | Node | Kind | Label | File | Blocked by |
 |---|---|---|---|---|
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
-| `infra_10_7_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys | `AEC/Section10/infra_10_7_prime_hull.lean` |  |
+| `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness) | `AEC/Section10/infra_10_7_prime_hull.lean` |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
 | `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
@@ -1819,8 +1803,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
-| blocked | `infra_10_7_prime_avoid` | infra | Thm 7.13 primeness, avoiding form (model level) | `infra_10_7_prime_hull` |
-| open | `infra_10_7_prime_hull` | infra | Thm 7.13 primeness: placed all-dominated hull over A + ys |  |
+| blocked | `infra_10_7_prime_avoid` | infra | Prop 10.7 helper: primeness, avoiding form (model level; uses Thm 7.13(3)) | `infra_10_7_prime_hull` |
+| open | `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness) |  |
 | provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
 | blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain`, `infra_10_7_st_local` |
 | done | `infra_10_7_setup` | infra | proposition_10_7: setup / hypotheses / standing conventions |  |

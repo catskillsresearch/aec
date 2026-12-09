@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:17:31Z",
+ "updated": "2026-12-09T02:22:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 44,
  "doneCount": 1575,
@@ -42,83 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "general_theorem_7_13_scheme",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_11_dominated",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_fb_product",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_713s_cont_whole",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_continuity",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_lift",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_lift_det",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_unique",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wf_claim",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wf_sc_bc",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wf_sc_prod",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wf_step",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wf_succ",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_witness",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_713s_wt_free",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -8465,16 +8389,16 @@
   },
   {
    "id": "infra_10_7_prime_avoid",
-   "label": "Thm 7.13 primeness, avoiding form (model level)",
+   "label": "Prop 10.7 helper: primeness, avoiding form (model level; uses Thm 7.13(3))",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_prime_avoid.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3279 'There is an all-dominated object over X + b, and it embeds over these data into an actual ambient containing the given list.' Used at 4082 'primeness embeds the required all-dominated increment into N over its already placed base and the specified next list': a λ₀-model M' ≤ N containing A and ys but not a point y independent over P(A) ∪ ys. For infra_10_7_st_chain (IsProductOverModel clause).",
+   "detail": "aec.tex 4082 (Proposition 10.7) \"One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N...\"; uses Theorem 7.13(3) primeness, aec.tex 3071: a λ₀-model M' ≤ N containing A and ys but not a point y independent over P(A) ∪ ys. For infra_10_7_st_chain (IsProductOverModel clause).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Thm 7.13 primeness, avoiding form (model level)",
+   "paper": "Prop 10.7 helper: primeness, avoiding form (model level; uses Thm 7.13(3))",
    "sectionTitle": "Section 10",
    "verified": true,
    "sorryCount": 1,
@@ -8497,16 +8421,16 @@
   },
   {
    "id": "infra_10_7_prime_hull",
-   "label": "Thm 7.13 primeness: placed all-dominated hull over A + ys",
+   "label": "Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness)",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_prime_hull.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 3279 / 4082: the all-dominated object over A + ys embeds into N over these data; its points lie in cl(P(A) ∪ ys).",
+   "detail": "aec.tex 4082 (Proposition 10.7) \"One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N...\"; uses Theorem 7.13(3) primeness, aec.tex 3071: the all-dominated object over A + ys embeds into N over these data; its points lie in cl(P(A) ∪ ys).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Thm 7.13 primeness: placed all-dominated hull over A + ys",
+   "paper": "Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness)",
    "sectionTitle": "Section 10",
    "verified": false,
    "sorryCount": 1,

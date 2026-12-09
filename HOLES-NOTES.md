@@ -2600,7 +2600,8 @@ Quote: "To make the successor choice, include in the bounded match the entire en
   geometry"), in the form of Corollary 10.10's rank clause. `theorem_14_3` discharges it by
   choosing γ above Cor 10.10's λ. The retained-vertex bound (16) needs it: a vertex of size < κ is
   retained in full, and its size must be ≤ χ.
-- `infra_10_7_prime_avoid` (Dec 8, for `infra_10_7_st_chain`; aec.tex 3279, 4082):
+- `infra_10_7_prime_avoid` (Dec 8, Proposition 10.7 helper, for `infra_10_7_st_chain`; aec.tex 4082
+  "One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N..."; uses Theorem 7.13(3) primeness, aec.tex 3071):
   inside a λ₀-model N, a λ₀-model M' ≤ N containing A ≤ N and finitely many points ys, omitting a
   point y outside cl(P(A) ∪ ys) — exactly the `IsProductOverModel` clause. Hypothesis is
   independence over P(A) ∪ ys, not only P(A): a point in that closure lies in every such M'. Reduced
