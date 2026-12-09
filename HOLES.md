@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T15:48:26Z\
-**`sorry` tokens in `AEC/`:** 42 · 33 open · 28 blocked · 0 idk · 1606 done + 106 provisional · 1773 nodes.
+**Updated:** 2026-12-09T15:51:08Z\
+**`sorry` tokens in `AEC/`:** 41 · 32 open · 28 blocked · 0 idk · 1607 done + 106 provisional · 1773 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_ba_mark_locate_general` | open | done |
+| `infra_83_ba_mark_transport_general` | open | done |
 
 ## Open now
 
@@ -49,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_join_general` | infra | Lemma 8.3 (scheme): the mark identifications compose | `AEC/Section8/infra_83_ba_mark_join_general.lean` |  |
 | `infra_83_ba_mark_sample_general` | infra | Lemma 8.3 (scheme): the sample mark realizes p_X over toA | `AEC/Section8/infra_83_ba_mark_sample_general.lean` |  |
-| `infra_83_ba_mark_transport_general` | infra | Lemma 8.3 (scheme): the mark type is unchanged along L_H | `AEC/Section8/infra_83_ba_mark_transport_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1199,11 +1198,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_cover` | infra | Compatible strong embeddings on a strong directed cover of M (images covering M) glue to one strong f : M -> N extending them (via Lemma 2.1 limit in K, M identified with the limit); the union step of the nested-list arity removal |  |
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
 | provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_remaining` |
-| provisional | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `infra_83_ba_mark_join_general`, `infra_83_ba_mark_sample_general`, `infra_83_ba_mark_transport_general` |
+| provisional | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `infra_83_ba_mark_join_general`, `infra_83_ba_mark_sample_general` |
 | open | `infra_83_ba_mark_join_general` | infra | Lemma 8.3 (scheme): the mark identifications compose |  |
 | done | `infra_83_ba_mark_locate_general` | infra | Lemma 8.3 (scheme): G sends the mark of Y_H to the sample mark |  |
 | open | `infra_83_ba_mark_sample_general` | infra | Lemma 8.3 (scheme): the sample mark realizes p_X over toA |  |
-| open | `infra_83_ba_mark_transport_general` | infra | Lemma 8.3 (scheme): the mark type is unchanged along L_H |  |
+| done | `infra_83_ba_mark_transport_general` | infra | Lemma 8.3 (scheme): the mark type is unchanged along L_H |  |
 | done | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) |  |
 | done | `infra_83_bm_chart_dom_general` | infra | Lemma 8.3 (scheme): the partial chart match is a function on term-named positions |  |
 | done | `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding |  |

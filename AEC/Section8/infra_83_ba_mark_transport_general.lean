@@ -47,7 +47,19 @@ theorem infra_83_ba_mark_transport_general {K : AbstractElementaryClass.{u}} {S 
     SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
       (((asTuple E.Sm.M.incl E.Sm.M.incl_arrow (fun k => E.Sm.M.b (σ k))).restrict toA htoA))
       (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  -- One amalgam: `toLH` then `G` against `toL`. That is the composite of
+  -- `infra_galois_transport_permitted` along those three arrows; the two
+  -- intermediate tops are the identity, so the witnesses paste without a
+  -- separate transitivity lemma. `hcomm` matches the base and `hloc` the mark.
+  refine ⟨E.Sm.M.μ, E.Sm.M.hμ, E.Sm.L,
+      SystemArrow.comp (D.toLH I hI) G, E.Sm.toL,
+      W.comp (D.toLH I hI) G (hLS.1 I hI).2 hG, E.Sm.toL_arrow, fun v => ?_, fun i => ?_⟩
+  · ext x
+    simp only [SystemArrow.comp, Language.Embedding.comp_apply]
+    exact hcomm v x
+  · simp only [asTuple, TupleOver.restrict, Equiv.refl_symm, SystemArrow.comp,
+      Language.Embedding.comp_apply]
+    exact hloc i
 
 end
 end AEC

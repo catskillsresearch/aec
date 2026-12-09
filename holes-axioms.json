@@ -4822,7 +4822,6 @@
   ],
   "infra_83_ba_mark_transport_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7177,7 +7176,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T15:48:26Z",
+ "generated": "2026-12-09T15:51:08Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
