@@ -5040,3 +5040,6 @@ One questioned test is one pair of lists, `ZU` from `U` and `ZC` from `C`, of to
 
 ### infra_84_layout_bound_general proved (Dec 9)
 The testing tail's `g` (`infra_72_testing_tail`, Proposition 6.3) does not depend on `H`, `H'`, or `V`. On that tail `ℵ₀ < ν`, so for `σ < ν` the argument `max(σ, ℵ₀)` is infinite and still below `ν`, and the tail is closed under `g` there. Thus `k(σ) = g(max(σ, ℵ₀)) < ν`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### infra_84_local_real_general proved (Dec 9)
+A bounded list already placed in `U_{H'}` and a bounded test extending it, witnessed in `C`, are realized at the level of `U_{H'}` by `IsSaturated.saturated` (Definition 5.2(3)). The same clause covers a candidate read in `T` or in `T'`. Axioms `propext`, `Classical.choice`, `Quot.sound`.

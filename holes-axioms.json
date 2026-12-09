@@ -6242,7 +6242,6 @@
   ],
   "infra_84_local_real_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7247,7 +7246,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T18:19:24Z",
+ "generated": "2026-12-09T18:21:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

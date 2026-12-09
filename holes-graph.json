@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T18:19:24Z",
+ "updated": "2026-12-09T18:21:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 1628,
+ "sorryCount": 40,
+ "doneCount": 1629,
  "counts": {
-  "open": 31,
+  "open": 30,
   "blocked": 28,
   "provisional": 101,
-  "done": 1628,
+  "done": 1629,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 31,
+  "open": 30,
   "blocked": 28,
   "provisional": 70,
-  "done": 1460,
+  "done": 1461,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_layout_bound_general",
+   "id": "infra_84_local_real_general",
    "from": "open",
    "to": "done"
   }
@@ -47134,7 +47134,6 @@
    "holes": [],
    "blockers": [
     "infra_84_layout_type_general",
-    "infra_84_local_real_general",
     "infra_84_small_witness_general"
    ],
    "declKind": "theorem",
@@ -47927,7 +47926,7 @@
    "label": "8.4 local realization",
    "section": 8,
    "file": "AEC/Section8/infra_84_local_real_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "A bounded candidate and a bounded test over the layout are realized at the level of U_H'.",
    "path": "main",
@@ -47936,7 +47935,7 @@
    "paper": "8.4 local realization",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47944,7 +47943,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -48560,8 +48558,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_84_layout_type_general",
-    "infra_84_local_real_general"
+    "infra_84_layout_type_general"
    ],
    "declKind": "theorem",
    "deps": [
@@ -69034,7 +69031,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_84_layout_type_general",
-  "infra_84_local_real_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

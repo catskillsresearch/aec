@@ -44,8 +44,8 @@ theorem infra_84_local_real_general {K : AbstractElementaryClass.{u}} {S : Syste
       (zs : α ⊕ β → Occurrence K S (W.asSystem hν Z)),
       W.permitted (X := UH) (Y := Z) f ∧
       (∀ i, zs (Sum.inl i) = f.mapOcc (xs i)) ∧
-      W.DiagramEq (X := Z) (Y := C) zs ext := by
-  sorry
+      W.DiagramEq (X := Z) (Y := C) zs ext :=
+  hsat.saturated UH C xs base ext hα hβ hext hdiag
 
 end
 end AEC

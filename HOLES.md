@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T18:19:24Z\
-**`sorry` tokens in `AEC/`:** 41 · 31 open · 28 blocked · 0 idk · 1628 done + 101 provisional · 1788 nodes.
+**Updated:** 2026-12-09T18:21:09Z\
+**`sorry` tokens in `AEC/`:** 40 · 30 open · 28 blocked · 0 idk · 1629 done + 101 provisional · 1788 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_layout_bound_general` | open | done |
+| `infra_84_local_real_general` | open | done |
 
 ## Open now
 
@@ -48,7 +48,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_layout_type_general` | infra | 8.4 layout joint type | `AEC/Section8/infra_84_layout_type_general.lean` |  |
-| `infra_84_local_real_general` | infra | 8.4 local realization | `AEC/Section8/infra_84_local_real_general.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -1556,7 +1555,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
 | provisional | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general` |
-| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_layout_type_general`, `infra_84_local_real_general`, `infra_84_small_witness_general` |
+| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_layout_type_general`, `infra_84_small_witness_general` |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
@@ -1580,7 +1579,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_layout_tests_determined` | infra | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests (equal diagrams with every bounded parameter list of B, incl. mixed terms) |  |
 | done | `infra_84_layout_type_determined` | infra | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C (mixed level) |  |
 | open | `infra_84_layout_type_general` | infra | 8.4 layout joint type |  |
-| open | `infra_84_local_real_general` | infra | 8.4 local realization |  |
+| done | `infra_84_local_real_general` | infra | 8.4 local realization |  |
 | done | `infra_84_local_realization_sameD` | infra | Layout (8): a bounded test in T as a D-diagram in a level-nu model over A |  |
 | done | `infra_84_local_realization_single` | infra | Layout (8): bounded tests realized locally in a level-nu object over A inside T (same diagram) |  |
 | done | `infra_84_local_sat_general` | infra | 8.4 local realization |  |
@@ -1602,7 +1601,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
 | done | `infra_84_single` | infra | 8.4 for P.scheme: host witnesses and designated tests with one bounded leg |  |
-| blocked | `infra_84_small_witness_general` | infra | 8.4 small witness | `infra_84_layout_type_general`, `infra_84_local_real_general` |
+| blocked | `infra_84_small_witness_general` | infra | 8.4 small witness | `infra_84_layout_type_general` |
 | done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
 | done | `infra_84_strip_extension_general` | infra | 8.4 universal strip (general) |  |
 | done | `infra_84_strip_general` | infra | 8.4 strip extension |  |
