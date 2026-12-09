@@ -61,11 +61,14 @@ variable (P : StationaryPrescription K S W) (R : Set Cardinal.{u})
 /-- The fixed language data. -/
 abbrev data (fs : W.template.FiniteSupport) : SampleLangData83G W P R where
   L := lang fs
-  r := 2
+  r := 4
   sat := fun M _ => #{x : M // Language.Structure.RelMap (L := lang fs) (Rel.sat : Rel fs 1) ![x]}
   red v := { onFunction := fun _ f => Fn.tau v f, onRelation := fun _ r => Rel.tau v r }
   retFn v := Fn.ret v
   retSlot := 1
+  jSlot := 2
+  zSlot := 0
+  wSlot := 3
   markRel := Rel.mark
   fs := fs
   isChart s := Rel.isChart s
@@ -86,6 +89,20 @@ structure Ctx (W : WorkingScheme K S) (P : StationaryPrescription K S W) where
   Sm : Sample83G W P μ
   AR : ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl
   κ : Cardinal.{u}
+
+/-- A padded order of size `μ` contains an increasing copy of the initial ordinal of `μ`
+(Definition: "Padding means that the order has a well-ordered subset of its own cardinality",
+aec.tex 3343). -/
+theorem padEmb {X : Type u} [LinearOrder X] (hX : IsPadded X) {μ : Cardinal.{u}} (hμ : #X = μ) :
+    Nonempty (μ.ord.ToType ↪o X) := by
+  subst hμ
+  obtain ⟨s, hs, hwf⟩ := hX.padded
+  have : WellFoundedLT s := ⟨hwf.apply⟩
+  have h1 : Cardinal.ord #X ≤ Ordinal.type (α := s) (· < ·) := by
+    rw [← hs]; exact Cardinal.ord_le_type _
+  rw [← Ordinal.type_toType (Cardinal.ord #X)] at h1
+  obtain ⟨f⟩ := Ordinal.type_le_iff'.1 h1
+  exact ⟨(OrderEmbedding.ofStrictMono (fun a => (f a : X)) fun a b h => f.map_rel_iff.2 h)⟩
 
 namespace Ctx
 
@@ -391,14 +408,47 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
     (fun M _ => (SampleExp83.data P R fs).Expands M) (fun κ => ?_) (fun _ _ h => h)⟩
   obtain ⟨μ, hμR, -, hκμ, Sm, sJ, sZ, sW, ⟨AR⟩⟩ := hS (max κ ℵ₀) 0 (le_max_right _ _)
   let C : SampleExp83.Ctx W P := ⟨μ, Sm, AR, max κ ℵ₀⟩
-  obtain ⟨e⟩ := Cardinal.eq.1 (Sm.cardZ.trans (Sm.level.symm.trans AR.index_card.symm))
-  refine ⟨Sm.Z.α, inferInstance, C.Car, C.str fs, C.expands_str R fs hμR sJ sZ sW, ?_, ?_,
-    fun a => ![C.cZ a, C.ix (e a)], fun i => ?_⟩
-  · rw [Sm.cardZ]; exact (le_max_left _ _).trans hκμ.le
+  -- REPAIR OF STUB DECOMPOSITION (Dec 9): the distinguished sequence is indexed by the initial
+  -- ordinal of `μ`, increasing in each chart (slots `zSlot = 0`, `jSlot = 2`, `wSlot = 3`) through
+  -- the padding of `Z`, `J`, `W` (3343 "Padding means that the order has a well-ordered subset of its
+  -- own cardinality"), with distinct retraction indices in slot `retSlot = 1` (3361)
+  obtain ⟨fz⟩ := SampleExp83.padEmb Sm.padZ Sm.cardZ
+  obtain ⟨fj⟩ := SampleExp83.padEmb Sm.padJ Sm.cardJ
+  obtain ⟨fw⟩ := SampleExp83.padEmb Sm.padW Sm.cardW
+  have hα : #(μ.ord.ToType) = μ := by rw [Cardinal.mk_toType, Cardinal.card_ord]
+  obtain ⟨e⟩ := Cardinal.eq.1 (hα.trans (Sm.level.symm.trans AR.index_card.symm))
+  let _ := C.str fs
+  refine ⟨μ.ord.ToType, inferInstance, inferInstance, C.Car, C.str fs,
+    C.expands_str R fs hμR sJ sZ sW, ?_, ?_,
+    fun a => ![C.cZ (fz a), C.ix (e a), C.cJ (fj a), C.cL (toLex (Sum.inr (fw a)))],
+    fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
+  · rw [hα]; exact (le_max_left _ _).trans hκμ.le
   · rw [C.sat_eq R fs]; exact le_max_left _ _
   · fin_cases i
-    · exact C.cZ_inj
+    · exact C.cZ_inj.comp fz.injective
     · exact C.ix_inj.comp e.injective
+    · exact C.cJ_inj.comp fj.injective
+    · exact (C.cL_inj.comp (toLex.injective.comp Sum.inr_injective)).comp fw.injective
+  · have hJW : ∀ w j, C.cL (toLex (Sum.inr w)) ≠ C.cJ j := fun w j h =>
+      Sum.inr_ne_inl (toLex.injective (C.cL_inj h))
+    refine ((SampleExp83.data P R fs).realize_slotθ (M := C.Car) i _).2 ?_
+    fin_cases i
+    · exact ⟨by simp, fun _ => show C.inChart 1 _ from by simp [SampleExp83.Ctx.inChart], by simp⟩
+    · exact ⟨by simp, by simp, by simp⟩
+    · exact ⟨fun _ => show C.inChart 0 _ from by simp [SampleExp83.Ctx.inChart], by simp, by simp⟩
+    · refine ⟨by simp, by simp, fun _ => ⟨show C.inChart 2 _ from by simp [SampleExp83.Ctx.inChart],
+        show ¬ C.inChart 0 _ from by
+          simp only [SampleExp83.Ctx.inChart, if_true]; exact fun ⟨j, hj⟩ => hJW _ j hj.symm⟩⟩
+  · refine ((SampleExp83.data P R fs).realize_slotρ (M := C.Car) i _ _).2 ?_
+    fin_cases i
+    · exact ⟨by simp, fun _ => show C.ltC 1 _ _ from by
+        simp only [SampleExp83.Ctx.ltC]; exact ⟨_, _, rfl, rfl, fz.strictMono hab⟩, by simp⟩
+    · exact ⟨by simp, by simp, by simp⟩
+    · exact ⟨fun _ => show C.ltC 0 _ _ from by
+        simp only [SampleExp83.Ctx.ltC]; exact ⟨_, _, rfl, rfl, fj.strictMono hab⟩, by simp, by simp⟩
+    · exact ⟨by simp, by simp, fun _ => show C.ltC 2 _ _ from by
+        simp only [SampleExp83.Ctx.ltC]
+        exact ⟨_, _, rfl, rfl, Sum.Lex.inr_lt_inr_iff.2 (fw.strictMono hab)⟩⟩
 
 end
 end AEC

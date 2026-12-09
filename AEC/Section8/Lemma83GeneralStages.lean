@@ -126,6 +126,14 @@ structure SampleLangData83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   the distinguished sequence holds retraction indices -/
   retFn : S.Vertex → L.Functions 2
   retSlot : Fin r
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the chart slots of the distinguished
+  sequence (3361 "a long ordinal-indexed sequence bundling an increasing sequence in each order sort
+  and a sequence of distinct retraction indices"; 3366 "The increasing distinguished sequences pad
+  the chart orders"): slot `jSlot` runs increasingly through the chart `J`, `zSlot` through `Z`,
+  and `wSlot` through the `W` part of `J + W` -/
+  jSlot : Fin r
+  zSlot : Fin r
+  wSlot : Fin r
   /-- REPAIR OF STUB DECOMPOSITION (step 1): the mark as a sort (3346 "Expand a sample by sorts
   for the orders and charts, chart evaluation maps, the inclusions, and the mark") -/
   markRel : L.Relations 1
@@ -156,6 +164,49 @@ structure SampleLangData83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   satSort : L.Relations 1
   sat_def : ∀ (M : Type u) [L.Structure M],
     sat M = #{x : M // Language.Structure.RelMap satSort ![x]}
+
+/-- The slot formulas of the distinguished sequence (REPAIR OF STUB DECOMPOSITION, Dec 9; 3361
+"bundling an increasing sequence in each order sort"): a `jSlot` entry is a chart-`J` position, a
+`zSlot` entry a chart-`Z` position, a `wSlot` entry a chart-`(J + W)` position outside `J`. -/
+def SampleLangData83G.slotθ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (D : SampleLangData83G W P R) (i : Fin D.r) : D.L.Formula (Fin 1) :=
+  (if i = D.jSlot then (D.isChart 0).formula₁ (Language.Term.var 0) else ⊤) ⊓
+  (if i = D.zSlot then (D.isChart 1).formula₁ (Language.Term.var 0) else ⊤) ⊓
+  (if i = D.wSlot then (D.isChart 2).formula₁ (Language.Term.var 0) ⊓
+    ∼((D.isChart 0).formula₁ (Language.Term.var 0)) else ⊤)
+
+/-- The increasing-pair formulas of the distinguished sequence (REPAIR OF STUB DECOMPOSITION,
+Dec 9; 3361 "an increasing sequence in each order sort"). -/
+def SampleLangData83G.slotρ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (D : SampleLangData83G W P R) (i : Fin D.r) : D.L.Formula (Fin 2) :=
+  (if i = D.jSlot then (D.chartLt 0).formula₂ (Language.Term.var 0) (Language.Term.var 1) else ⊤) ⊓
+  (if i = D.zSlot then (D.chartLt 1).formula₂ (Language.Term.var 0) (Language.Term.var 1) else ⊤) ⊓
+  (if i = D.wSlot then (D.chartLt 2).formula₂ (Language.Term.var 0) (Language.Term.var 1) else ⊤)
+
+theorem SampleLangData83G.realize_slotθ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (D : SampleLangData83G W P R) {M : Type u} [D.L.Structure M] (i : Fin D.r) (x : M) :
+    (D.slotθ i).Realize (fun _ => x) ↔
+      (i = D.jSlot → Language.Structure.RelMap (D.isChart 0) ![x]) ∧
+      (i = D.zSlot → Language.Structure.RelMap (D.isChart 1) ![x]) ∧
+      (i = D.wSlot → Language.Structure.RelMap (D.isChart 2) ![x] ∧
+        ¬ Language.Structure.RelMap (D.isChart 0) ![x]) := by
+  unfold SampleLangData83G.slotθ
+  simp only [Language.Formula.realize_inf, and_assoc]
+  refine and_congr ?_ (and_congr ?_ ?_) <;> split_ifs with h <;> simp [h]
+
+theorem SampleLangData83G.realize_slotρ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (D : SampleLangData83G W P R) {M : Type u} [D.L.Structure M] (i : Fin D.r) (x y : M) :
+    (D.slotρ i).Realize ![x, y] ↔
+      (i = D.jSlot → Language.Structure.RelMap (D.chartLt 0) ![x, y]) ∧
+      (i = D.zSlot → Language.Structure.RelMap (D.chartLt 1) ![x, y]) ∧
+      (i = D.wSlot → Language.Structure.RelMap (D.chartLt 2) ![x, y]) := by
+  unfold SampleLangData83G.slotρ
+  simp only [Language.Formula.realize_inf, and_assoc]
+  refine and_congr ?_ (and_congr ?_ ?_) <;> split_ifs with h <;> simp [h]
 
 /-- **An expanded sample** (3346-3358): the `D.L`-structure `M` is an expansion of a sample at a
 level of `R` by the symbols of `D` (the body of `SampleLang83G.expands`).
@@ -232,9 +283,14 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u})
     extends SampleLangData83G W P R where
   Adm : ∀ (M : Type u) [L.Structure M], Prop
-  large : ∀ κ : Cardinal.{u}, ∃ (α : Type u) (_ : LinearOrder α) (M : Type u)
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the sequence is ordinal-indexed and
+  its chart slots are increasing chart positions (3361 "a long ordinal-indexed sequence bundling an
+  increasing sequence in each order sort and a sequence of distinct retraction indices") -/
+  large : ∀ κ : Cardinal.{u}, ∃ (α : Type u) (_ : LinearOrder α) (_ : WellFoundedLT α) (M : Type u)
     (_ : L.Structure M), Adm M ∧ κ ≤ #α ∧ κ ≤ sat M ∧
-    ∃ base : α → Fin r → M, ∀ i, Function.Injective fun a => base a i
+    ∃ base : α → Fin r → M, (∀ i, Function.Injective fun a => base a i) ∧
+      (∀ a i, (toSampleLangData83G.slotθ i).Realize fun _ => base a i) ∧
+      ∀ a b, a < b → ∀ i, (toSampleLangData83G.slotρ i).Realize ![base a i, base b i]
   expands : ∀ (M : Type u) [L.Structure M], Adm M → toSampleLangData83G.Expands M
 
 /-- **Homogeneous finite hulls** (3360): "The finite-arity extraction used in Theorem 2.6 chooses
@@ -252,6 +308,17 @@ structure Hulls83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     Hull83.TpSampleD SL.Adm SL.sat SL.r Sm ∧ κ ≤ #Sm.α ∧ Hull83.Homog Sm n c
   hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
     c m' hm' = Hull83.tpResB SL.r f (c m hm)
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the homogeneous samples may be taken
+  ordinal-indexed (3361 "a long ordinal-indexed sequence"; 3374 "a horizontal index set containing
+  an order copy of H"), the colours are realized by witness bundles (`Hull83.witB`), and they record
+  the chart slots (3366 "The increasing distinguished sequences pad the chart orders") -/
+  hcW : ∀ (n : ℕ) (κ : Cardinal.{u}), ∃ Sm : Hull83.ColorSample (Hull83.TpColorB SL.L SL.r),
+    Hull83.TpSampleD SL.Adm SL.sat SL.r Sm ∧ κ ≤ #Sm.α ∧ WellFoundedLT Sm.α ∧ Hull83.Homog Sm n c
+  hJ : ∀ (n : ℕ) (κ : Cardinal.{u}), Hull83.Joint (Hull83.TpSampleB SL.Adm SL.r) n c κ
+  hθ : ∀ (m : ℕ) (hm : 0 < m) (a : Fin m) (i : Fin SL.r),
+    (SL.slotθ i).relabel (fun _ => (a, i)) ∈ c m hm
+  hρ : ∀ (m : ℕ) (hm : 0 < m) (a b : Fin m), a < b → ∀ i : Fin SL.r,
+    (SL.slotρ i).relabel ![(a, i), (b, i)] ∈ c m hm
 
 /-- **The homogeneous colours evaluated on `H`** (stage 3, first piece; aec.tex 3362-3364): "Let H
 be a well-order of a sufficiently closed input size λ, and evaluate the extracted term data on H."

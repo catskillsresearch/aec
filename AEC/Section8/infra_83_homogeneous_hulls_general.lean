@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma83GeneralStages
+public import AEC.Section8.HullColorsFormula83
 public import AEC.Section8.TiedAlongGeneral
 
 /-!
@@ -34,8 +35,11 @@ theorem infra_83_homogeneous_hulls_general {K : AbstractElementaryClass.{u}}
     (SL : SampleLang83G W P R) : Nonempty (Hulls83G SL) := by
   -- the model-independent colour extraction (`Hull83.tpB_coherent_colors_demand`), applied to
   -- the arbitrarily large admissible samples under the joint size/saturation demand
-  obtain ⟨c, hc, hcoh⟩ := Hull83.tpB_coherent_colors_demand SL.sat SL.large
-  exact ⟨⟨c, hc, hcoh⟩⟩
+  -- REPAIR OF STUB DECOMPOSITION (Dec 9): with the chart-slot formulas, by the formula form
+  -- `Hull83.tpB_coherent_colors_formula2_demand` (ordinal-indexed samples)
+  obtain ⟨c, hcW, hJ, hcoh, hθ, hρ⟩ :=
+    Hull83.tpB_coherent_colors_formula2_demand SL.sat SL.slotθ SL.slotρ SL.large
+  exact ⟨⟨c, fun n κ => (hcW n κ).imp fun _ h => ⟨h.1, h.2.1, h.2.2.2⟩, hcoh, hcW, hJ, hθ, hρ⟩⟩
 
 end
 end AEC
