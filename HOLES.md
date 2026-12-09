@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T06:23:25Z\
-**`sorry` tokens in `AEC/`:** 52 · 42 open · 30 blocked · 0 idk · 1610 done + 107 provisional · 1789 nodes.
+**Updated:** 2026-12-09T06:28:04Z\
+**`sorry` tokens in `AEC/`:** 51 · 41 open · 30 blocked · 0 idk · 1611 done + 107 provisional · 1789 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_XY_embed_general` | open | done |
+| `infra_83_XY_strong_general` | open | done |
 
 ## Open now
 
@@ -49,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_XY_lam_general` | infra | Lemma 8.3 (scheme): X_H → Y_H → L_H is F(inl) | `AEC/Section8/infra_83_XY_lam_general.lean` |  |
 | `infra_83_XY_natural_general` | infra | Lemma 8.3 (scheme): the transports are system arrows, natural in I | `AEC/Section8/infra_83_XY_natural_general.lean` |  |
-| `infra_83_XY_strong_general` | infra | Lemma 8.3 (scheme): the transports are strong | `AEC/Section8/infra_83_XY_strong_general.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
 | `infra_83_eval_chartlink_general` | infra | Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports | `AEC/Section8/infra_83_eval_chartlink_general.lean` |  |
@@ -1190,8 +1189,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_XY_incl_transport` | infra | Lemma 8.3 proof: X ⊆ Y in J/Z coordinates: strong natural ι_I : F(J_I) → F(Z_I) with ι_I ∘ m^X_I = m^Y_I ∘ η_I |  |
 | open | `infra_83_XY_lam_general` | infra | Lemma 8.3 (scheme): X_H → Y_H → L_H is F(inl) |  |
 | open | `infra_83_XY_natural_general` | infra | Lemma 8.3 (scheme): the transports are system arrows, natural in I |  |
-| open | `infra_83_XY_strong_general` | infra | Lemma 8.3 (scheme): the transports are strong |  |
-| blocked | `infra_83_XY_transport_general` | infra | Lemma 8.3 (scheme): inclusions F(J_I) → F(Z_I) → F(J_I + W_I) | `infra_83_XY_lam_general`, `infra_83_XY_natural_general`, `infra_83_XY_strong_general` |
+| done | `infra_83_XY_strong_general` | infra | Lemma 8.3 (scheme): the transports are strong |  |
+| blocked | `infra_83_XY_transport_general` | infra | Lemma 8.3 (scheme): inclusions F(J_I) → F(Z_I) → F(J_I + W_I) | `infra_83_XY_lam_general`, `infra_83_XY_natural_general` |
 | done | `infra_83_X_hull_eq_FJ` | infra | Lemma 8.3 proof: in the pair2 template, the X-sort piece over J_H is (isomorphic to) F(J_H) over the J-skeleton, via restricted labels generating X from the J-skeleton (Lab83.labR_of_mem, closure_skeleton_eq) |  |
 | done | `infra_83_X_label_clause` | infra | Lemma 8.3 proof: X-sample-like structures interpret the X-labels as Lab83.labFun through g on X (exported restricted-label identity from the pair samples; concrete samples satisfy it) |  |
 | done | `infra_83_X_pieces_iso` | infra | Lemma 8.3 proof: X_k ≅ F(J_k): every X-piece (X-language hull of the J-coordinates of the witness bundle) has a bijective τ-embedding onto F of its chart, compatible with the sample identification (sample-like class now includes τ-compatibility of g) |  |

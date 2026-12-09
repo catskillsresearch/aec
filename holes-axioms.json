@@ -4755,7 +4755,6 @@
   ],
   "infra_83_XY_strong_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7240,7 +7239,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T06:23:25Z",
+ "generated": "2026-12-09T06:28:04Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

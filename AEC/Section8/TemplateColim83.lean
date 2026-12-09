@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.OrderColimit83
+public import AEC.Section8.LSSystem83
 
 /-!
 # A template on a chart colimit: embeddings from compatible finite-level embeddings
@@ -168,6 +169,50 @@ theorem template_glue :
     have e2 := (θ U.1.card.pred).map_rel r y
     have e3 := ((io U).onVertex v).map_rel r y
     exact e1.trans (e2.trans e3.symm)
+
+include fs in
+/-- **The glued embedding is strong** when the finite-level embeddings are (3368-3370 "the full
+component map is a directed union of these strong maps"; `LS83.strong_of_directed_cover`). -/
+theorem template_glue_strong
+    (ι : ((F.present (ColH h hcomp I)).obj v).carrier ↪[K.τ] ((F.present T).obj v).carrier)
+    (hι : ∀ (s : Idx I) y, ι ((F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex
+        v y) = (F.onOrder (κ s)).onVertex v (θ _ y))
+    (hθs : ∀ k, K.Strong (θ k)) : K.Strong ι := by
+  let Sys : DirectedSystem K.τ :=
+    { ι := Idx I
+      nonempty := ⟨⟨{Classical.arbitrary I}, Finset.singleton_nonempty _⟩⟩
+      rel := fun s t => s.1 ⊆ t.1
+      refl := fun s => Finset.Subset.refl _
+      trans := fun h1 h2 => h1.trans h2
+      directed := fun s t => ⟨up s t, Finset.subset_union_left, Finset.subset_union_right⟩
+      obj := fun s => (F.present (H s.1.card.pred)).obj v
+      map := fun {s t} hst => (F.onOrder (phiH h I hst)).onVertex v
+      map_refl := fun s => by
+        ext x
+        have e : phiH h I (Finset.Subset.refl s.1) = (OrderIso.refl _).toOrderEmbedding :=
+          RelEmbedding.ext fun y => phiH_id h hid I s y
+        show (F.onOrder (phiH h I (Finset.Subset.refl s.1))).onVertex v x = x
+        rw [e]
+        exact F.onOrder_id v x
+      map_trans := fun {s t u} h1 h2 => by
+        ext x
+        have e : phiH h I (h1.trans h2) = (phiH h I h1).trans (phiH h I h2) :=
+          RelEmbedding.ext fun y => phiH_comp h hcomp I h1 h2 y
+        show (F.onOrder (phiH h I (h1.trans h2))).onVertex v x = _
+        rw [e]
+        exact F.onOrder_comp _ _ v x }
+  refine LS83.strong_of_directed_cover Sys (fun s => (F.present _).inK v)
+    (fun hst => (F.onOrder _).onVertex_strong v) ((F.present T).inK v) ι
+    (fun s => (F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v)
+    (fun s => ?_) (fun {s t} hst => ?_) (fun a => template_cover F fs h hid hcomp I v a)
+  · have e : ι.comp ((F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v) =
+        ((F.onOrder (κ s)).onVertex v).comp (θ _) := by
+      ext y
+      exact hι s y
+    rw [e]
+    exact K.strong_trans _ _ (hθs _) ((F.onOrder _).onVertex_strong v)
+  · ext y
+    exact template_lift F h hid hcomp I v hst y
 
 end Glue
 

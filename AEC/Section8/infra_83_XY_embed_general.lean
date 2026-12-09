@@ -65,10 +65,10 @@ charts. -/
 theorem level_emb (k : ℕ) (v : S.Vertex) :
     (∃ θ : ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
         ((W.template.present (G Hc 1 k)).obj v).carrier,
-      (∀ ρ, RJZk Hc k v ρ (θ ρ)) ∧ ∀ ρ ρ', RJZk Hc k v ρ ρ' → θ ρ = ρ') ∧
+      K.Strong θ ∧ (∀ ρ, RJZk Hc k v ρ (θ ρ)) ∧ ∀ ρ ρ', RJZk Hc k v ρ ρ' → θ ρ = ρ') ∧
     (∃ θ : ((W.template.present (G Hc 1 k)).obj v).carrier ↪[K.τ]
         ((W.template.present (GLk Hc k)).obj v).carrier,
-      (∀ ρ, RZLk Hc k v ρ (θ ρ)) ∧ ∀ ρ σ, RZLk Hc k v ρ σ → θ ρ = σ) := by
+      K.Strong θ ∧ (∀ ρ, RZLk Hc k v ρ (θ ρ)) ∧ ∀ ρ σ, RZLk Hc k v ρ σ → θ ρ = σ) := by
   classical
   obtain ⟨μ, -, Sm, occ, hocc, -, -, -, -, -, -, ⟨cJ, cZ, cL, iJ, iZ, iL, hLJ, c0, c1, c2, l0, l1, l2,
     ev0, ev1, -, -, rZ, rL⟩, -⟩ := SL.expands _ (wit Hc k).mem
@@ -172,7 +172,11 @@ theorem level_emb (k : ℕ) (v : S.Vertex) :
     obtain ⟨θ, hθ⟩ := OCol83.emb_factor φ ψ fun ρ => by
       obtain ⟨ρ', h⟩ := hex ρ
       exact ⟨ρ', hchar ρ ρ' h⟩
-    refine ⟨θ, fun ρ => ?_, fun ρ ρ' h => ψ.injective ((hθ ρ).trans (hchar ρ ρ' h).symm)⟩
+    have hφs : K.Strong φ := K.strong_trans _ _ (K.transport_strong _ _
+      ((F.onOrder e0).onVertex_strong v)) (Sm.M.incl.onVertex_strong v)
+    have hψs : K.Strong ψ := K.transport_strong _ _ ((F.onOrder e1).onVertex_strong v)
+    refine ⟨θ, K.coherence θ φ ψ hφs hψs (Language.Embedding.ext hθ), fun ρ => ?_,
+      fun ρ ρ' h => ψ.injective ((hθ ρ).trans (hchar ρ ρ' h).symm)⟩
     obtain ⟨ρ', h⟩ := hex ρ
     rwa [show θ ρ = ρ' from ψ.injective ((hθ ρ).trans (hchar ρ ρ' h).symm)]
   · -- `λ_k`
@@ -226,7 +230,11 @@ theorem level_emb (k : ℕ) (v : S.Vertex) :
     obtain ⟨θ, hθ⟩ := OCol83.emb_factor φL ψL fun ρ => by
       obtain ⟨σ, h⟩ := hex ρ
       exact ⟨σ, hchar ρ σ h⟩
-    refine ⟨θ, fun ρ => ?_, fun ρ σ h => ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm)⟩
+    have hψs : K.Strong ψ := K.transport_strong _ _ ((F.onOrder e1).onVertex_strong v)
+    have hφs : K.Strong φL := K.strong_trans _ _ hψs (Sm.toL.onVertex_strong v)
+    have hψLs : K.Strong ψL := K.transport_strong _ _ ((F.onOrder e02).onVertex_strong v)
+    refine ⟨θ, K.coherence θ φL ψL hφs hψLs (Language.Embedding.ext hθ), fun ρ => ?_,
+      fun ρ σ h => ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm)⟩
     obtain ⟨σ, h⟩ := hex ρ
     rwa [show θ ρ = σ from ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm)]
 
@@ -304,15 +312,16 @@ theorem RZLk_map {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (v : S.Vertex) �
 
 end Level
 
-/-- English (Lemma 8.3 proof, 3364-3366): "The evaluation and representation functions give both
-directions of generation: X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H). Representation equalities
-concern fixed finite tuples of terms and therefore hold in actual homogeneous samples." Every point
-has a related image (`RelJZ`, `RelZL`: the representations exist in the witness samples), and the
-related images form `τ`-embeddings (the atomic diagram of finitely many points is computed in one
-witness sample, where `X → Y → L` are embeddings).
-REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_XY_transport_general`. -/
-theorem infra_83_XY_embed_general (Hc : Hulls83G SL) :
-    ∃ (ι : XYιT Hc) (lam : XYlamT Hc), IsXYι Hc ι ∧ IsXYlam Hc lam := by
+/-- **The glued transports** (3364-3370): the finite-level factorizations glue over the chart
+colimits (`OCol83.template_glue`) to embeddings determined by `RelJZ`/`RelZL`, every point has a
+related image, and the glued maps are strong (`OCol83.template_glue_strong`: "the full component
+map is a directed union of these strong maps"). -/
+theorem xy_glued (Hc : Hulls83G SL) :
+    ∃ (ι : XYιT Hc) (lam : XYlamT Hc), IsXYι Hc ι ∧ IsXYlam Hc lam ∧
+      (∀ (I : Type u) [LinearOrder I] [Nonempty I] v, K.Strong (ι I v)) ∧
+      (∀ (I : Type u) [LinearOrder I] [Nonempty I] v, K.Strong (lam I v)) ∧
+      (∀ (I : Type u) [LinearOrder I] [Nonempty I] v x, ∃ y, RelJZ Hc I v x y) ∧
+      (∀ (I : Type u) [LinearOrder I] [Nonempty I] v y, ∃ w, RelZL Hc I v y w) := by
   classical
   let F := W.template
   have hlev := fun k v => level_emb Hc k v
@@ -320,10 +329,10 @@ theorem infra_83_XY_embed_general (Hc : Hulls83G SL) :
   choose θ1 hθ1 using fun k v => (hlev k v).2
   have c0 : ∀ v {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
       θ0 l v ((F.onOrder (hG Hc 0 e)).onVertex v x) = (F.onOrder (hG Hc 1 e)).onVertex v (θ0 k v x) :=
-    fun v k l e x => (hθ0 l v).2 _ _ (RJZk_map Hc e v _ _ ((hθ0 k v).1 x))
+    fun v k l e x => (hθ0 l v).2.2 _ _ (RJZk_map Hc e v _ _ ((hθ0 k v).2.1 x))
   have c1 : ∀ v {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
       θ1 l v ((F.onOrder (hG Hc 1 e)).onVertex v x) = (F.onOrder (hGL Hc e)).onVertex v (θ1 k v x) :=
-    fun v k l e x => (hθ1 l v).2 _ _ (RZLk_map Hc e v _ _ ((hθ1 k v).1 x))
+    fun v k l e x => (hθ1 l v).2.2 _ _ (RZLk_map Hc e v _ _ ((hθ1 k v).2.1 x))
   have g0 := fun (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) =>
     OCol83.template_glue F SL.fs (hG Hc 0) (hG_id Hc 0) (hG_comp Hc 0) I v (hG Hc 1) (Ch Hc 1 I)
       (chι Hc 1 I) (fun {s t} hst => OCol83.iota_compat (OCol83.phiH (hG Hc 1) I) (OCol83.phiH_comp (hG Hc 1) (hG_comp Hc 1) I) (OCol83.phiH_id (hG Hc 1) (hG_id Hc 1) I) hst) (θ0 · v) (c0 v)
@@ -337,7 +346,24 @@ theorem infra_83_XY_embed_general (Hc : Hulls83G SL) :
         · exact congrArg (fun y => toLex (Sum.inl y)) (OCol83.iota_comp (OCol83.phiH (hG Hc 0) I) (OCol83.phiH_comp (hG Hc 0) (hG_comp Hc 0) I) (OCol83.phiH_id (hG Hc 0) (hG_id Hc 0) I) hst x)
         · exact congrArg (fun y => toLex (Sum.inr y)) (OCol83.iota_comp (OCol83.phiH (hG Hc 2) I) (OCol83.phiH_comp (hG Hc 2) (hG_comp Hc 2) I) (OCol83.phiH_id (hG Hc 2) (hG_id Hc 2) I) hst x))
       (θ1 · v) (c1 v)
-  refine ⟨fun I _ _ v => (g0 I v).choose, fun I _ _ v => (g1 I v).choose, ?_, ?_⟩
+  refine ⟨fun I _ _ v => (g0 I v).choose, fun I _ _ v => (g1 I v).choose, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  rotate_left 2
+  · intro I _ _ v
+    exact OCol83.template_glue_strong F SL.fs (hG Hc 0) (hG_id Hc 0) (hG_comp Hc 0) I v
+      (Ch Hc 1 I) (chι Hc 1 I) (θ0 · v) _ (g0 I v).choose_spec (fun k => (hθ0 k v).1)
+  · intro I _ _ v
+    exact OCol83.template_glue_strong F SL.fs (hG Hc 1) (hG_id Hc 1) (hG_comp Hc 1) I v
+      (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) (fun s => lexSumEmb83 (chι Hc 0 I s) (chι Hc 2 I s)) (θ1 · v) _
+      (g1 I v).choose_spec (fun k => (hθ1 k v).1)
+  · intro I _ _ v x
+    obtain ⟨u, ρ, rfl⟩ := OCol83.template_cover F SL.fs (hG Hc 0) (hG_id Hc 0) (hG_comp Hc 0) I v x
+    obtain ⟨l, g, hg, l', g', hg', rfl, -, he⟩ := (hθ0 _ v).2.1 ρ
+    exact ⟨_, u, l, g, hg, l', g', hg', (SL.fs.realize_map (chι Hc 0 I u) v ⟨l, g, hg⟩).symm, rfl, he⟩
+  · intro I _ _ v y
+    obtain ⟨u, ρ, rfl⟩ := OCol83.template_cover F SL.fs (hG Hc 1) (hG_id Hc 1) (hG_comp Hc 1) I v y
+    obtain ⟨l', g', hg', l'', q, hq, rfl, -, htag, hco⟩ := (hθ1 _ v).2.1 ρ
+    exact ⟨_, u, l', g', hg', l'', q, hq, (SL.fs.realize_map (chι Hc 1 I u) v ⟨l', g', hg'⟩).symm,
+      rfl, htag, hco⟩
   · intro I _ _ v x y ⟨u, l, g, hg, l', g', hg', hx, hy, he⟩
     subst hx hy
     have e1 := (SL.fs.realize_map (chι Hc 0 I u) v ⟨l, g, hg⟩).symm
@@ -345,7 +371,7 @@ theorem infra_83_XY_embed_general (Hc : Hulls83G SL) :
     refine (congrArg _ e1).trans (((g0 I v).choose_spec u _).trans ?_)
     refine Eq.trans ?_ e2
     congr 1
-    exact (hθ0 _ v).2 _ _ ⟨l, g, hg, l', g', hg', rfl, rfl, he⟩
+    exact (hθ0 _ v).2.2 _ _ ⟨l, g, hg, l', g', hg', rfl, rfl, he⟩
   · intro I _ _ v y w ⟨u, l', g', hg', l'', q, hq, hy, hw, htag, hco⟩
     subst hy hw
     have e1 := (SL.fs.realize_map (chι Hc 1 I u) v ⟨l', g', hg'⟩).symm
@@ -353,7 +379,19 @@ theorem infra_83_XY_embed_general (Hc : Hulls83G SL) :
     refine (congrArg _ e1).trans (((g1 I v).choose_spec u _).trans ?_)
     refine Eq.trans ?_ e2
     congr 1
-    exact (hθ1 _ v).2 _ _ ⟨l', g', hg', l'', q, hq, rfl, rfl, htag, hco⟩
+    exact (hθ1 _ v).2.2 _ _ ⟨l', g', hg', l'', q, hq, rfl, rfl, htag, hco⟩
+
+/-- English (Lemma 8.3 proof, 3364-3366): "The evaluation and representation functions give both
+directions of generation: X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H). Representation equalities
+concern fixed finite tuples of terms and therefore hold in actual homogeneous samples." Every point
+has a related image (`RelJZ`, `RelZL`: the representations exist in the witness samples), and the
+related images form `τ`-embeddings (the atomic diagram of finitely many points is computed in one
+witness sample, where `X → Y → L` are embeddings).
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_XY_transport_general`. -/
+theorem infra_83_XY_embed_general (Hc : Hulls83G SL) :
+    ∃ (ι : XYιT Hc) (lam : XYlamT Hc), IsXYι Hc ι ∧ IsXYlam Hc lam := by
+  obtain ⟨ι, lam, hι, hlam, -⟩ := xy_glued Hc
+  exact ⟨ι, lam, hι, hlam⟩
 
 end Charts83G
 end AEC
