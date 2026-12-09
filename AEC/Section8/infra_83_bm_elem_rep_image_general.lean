@@ -1,0 +1,55 @@
+module
+
+public import AEC.Section8.BAMatch83
+
+/-!
+- result: Lemma 8.3 (The marked-pair template)
+- source: AEC/Section8/text.md:42
+- step: the chart embedding sends that representation to the sample occurrence.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- English (Lemma 8.3 proof, aec.tex 3374, 3378, 3382): "the positions representing u in
+J_H + W_H"; "The specified positions match those representing an actual tuple u_* ∈ Y"; "The
+host-order embedding identifies u with u_*." The support term from `repLH` is sent by
+`lexSumEmb83 φJ φW` to the `J + W` representation of the matching occurrence (`ExpWit83.repL`),
+using `BMChartMatch83` and the identification `occH y = tH s t`, `E.occ ⟨y.1, ys⟩ = B.tv s t`.
+Piece of `infra_83_bm_elem_rep_general`. -/
+theorem infra_83_bm_elem_rep_image_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ D.T) (N : ℕ) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
+    (E : ExpWit83 SL.toSampleLangData83G DD B.M)
+    (φJ : (D.JH I hI).α ↪o E.Sm.J.α) (φW : (D.WH I hI).α ↪o E.Sm.Wo.α)
+    (hm : BMChartMatch83 D B E φJ φW)
+    (y : Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI))) (s : Finset I) (hs0 : s.Nonempty)
+    (hs : 2 * s.card ≤ N) (hy : InSupp83 D.F I s (Sum.inr y.1) ((D.eY I hI y.1).symm y.2))
+    (ys : ((W.asSystem E.Sm.M.hμ E.Sm.M.Y).obj y.1).carrier)
+    (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) (ht : D.occH I hI y = D.tH I hI s t)
+    (hys : ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
+      D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t)
+    (u : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
+    (htag : @Language.Structure.RelMap SL.L _ (D.lstr I hI) 1 (SL.repTag 2 y.1 u.label)
+        ![D.occH I hI ⟨y.1, y.2⟩])
+    (hco : ∀ k : Fin (SL.fs.arity y.1 u.label),
+      @Language.Structure.funMap SL.L _ (D.lstr I hI) 1 (SL.coord 2 k) ![D.occH I hI ⟨y.1, y.2⟩] =
+        Sum.elim (D.cJH I hI) (D.cWH I hI) (ofLex (u.pos k)))
+    (hH : SL.fs.realize y.1 u = (D.genL I hI y.1).symm ((D.toLH I hI).onVertex y.1 y.2)) :
+    SL.fs.realize y.1 ⟨u.label, (Charts83G.lexSumEmb83 φJ φW) ∘ u.pos,
+        (Charts83G.lexSumEmb83 φJ φW).strictMono.comp u.increasing⟩ =
+      (E.Sm.eL y.1).symm (E.Sm.toL.onVertex y.1 ys) := by
+  sorry
+
+end
+end AEC

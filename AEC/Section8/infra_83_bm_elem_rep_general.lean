@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.BAMatch83
+public import AEC.Section8.infra_83_bm_elem_rep_host_general
+public import AEC.Section8.infra_83_bm_elem_rep_image_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -22,7 +24,8 @@ open FirstOrder Cardinal
 /-- English (Lemma 8.3 proof, aec.tex 3374): "the positions representing u in J_H + W_H." The
 `J_H + W_H` representation of the entry (`repLH`) is sent by `lexSumEmb83 φJ φW` to the
 representation of the matching occurrence of `Y` (`ExpWit83.repL`, `BMChartMatch83`).
-Piece of `infra_83_bm_elem_general`. -/
+Piece of `infra_83_bm_elem_general`. Proved from `infra_83_bm_elem_rep_host_general` (`repLH`)
+and `infra_83_bm_elem_rep_image_general` (that term sent by `lexSumEmb83 φJ φW`). -/
 theorem infra_83_bm_elem_rep_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
@@ -43,7 +46,9 @@ theorem infra_83_bm_elem_rep_general {K : AbstractElementaryClass.{u}} {S : Syst
       SL.fs.realize y.1 ⟨u.label, (Charts83G.lexSumEmb83 φJ φW) ∘ u.pos,
           (Charts83G.lexSumEmb83 φJ φW).strictMono.comp u.increasing⟩ =
         (E.Sm.eL y.1).symm (E.Sm.toL.onVertex y.1 ys) := by
-  sorry
+  obtain ⟨u, htag, hco, hH⟩ := infra_83_bm_elem_rep_host_general D I hI y
+  exact ⟨u, hH, infra_83_bm_elem_rep_image_general D I hI N κ B E φJ φW hm y s hs0 hs hy ys t ht
+    hys u htag hco hH⟩
 
 end
 end AEC

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-09T14:30:07Z",
+ "updated": "2026-12-09T14:33:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
+ "sorryCount": 43,
  "doneCount": 1594,
  "counts": {
-  "open": 33,
+  "open": 34,
   "blocked": 29,
-  "provisional": 106,
+  "provisional": 107,
   "done": 1594,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 34,
   "blocked": 29,
-  "provisional": 74,
+  "provisional": 75,
   "done": 1427,
   "idk": 0
  },
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_elem_term_exists_general",
+   "id": "infra_83_bm_elem_rep_general",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_bm_elem_term_general",
-   "from": "provisional",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -37893,13 +37888,73 @@
    "label": "Lemma 8.3 (scheme): the chart embedding sends the J_H + W_H representation",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_elem_rep_general.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3374 'the positions representing u in J_H + W_H'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the chart embedding sends the J_H + W_H representation",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "infra_83_bm_elem_rep_host_general",
+    "infra_83_bm_elem_rep_image_general"
+   ],
+   "blockers": [
+    "infra_83_bm_elem_rep_host_general",
+    "infra_83_bm_elem_rep_image_general"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_83_bm_elem_rep_host_general",
+   "label": "Lemma 8.3 (scheme): the J_H + W_H representation of an entry",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_elem_rep_host_general.lean",
    "status": "open",
    "blocker": null,
    "detail": "aec.tex 3374 'the positions representing u in J_H + W_H'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 8.3 (scheme): the chart embedding sends the J_H + W_H representation",
+   "paper": "Lemma 8.3 (scheme): the J_H + W_H representation of an entry",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "column": 1,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_83_bm_elem_rep_image_general",
+   "label": "Lemma 8.3 (scheme): the chart embedding sends that representation to the sample",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_elem_rep_image_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3374, 3378, 3382",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the chart embedding sends that representation to the sample",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -68031,6 +68086,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_bm_elem_rep_host_general",
+   "to": "infra_83_bm_elem_rep_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_elem_rep_image_general",
+   "to": "infra_83_bm_elem_rep_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68173,7 +68238,8 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_elem_rep_general",
+  "infra_83_bm_elem_rep_host_general",
+  "infra_83_bm_elem_rep_image_general",
   "infra_83_bm_img_general",
   "infra_9_6_above",
   "infra_9_7_above",
