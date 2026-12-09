@@ -4936,6 +4936,9 @@ The gap note above is retracted. 3379 "The host-order embedding identifies u wit
 - REPAIR OF STUB DECOMPOSITION: `hSL : DDFixedAt` is added to `infra_83_ba_mark_general`, the hypothesis `infra_83_bm_toA_general` already takes (aec.tex 2103 "Fixed distinguished data are included in this request"). The caller `infra_83_bounded_arity_isolation_general` already has it.
 - Edges: the four Section 8 stubs → `infra_83_ba_mark_general`; `infra_galois_transport_permitted` → `infra_83_ba_mark_transport_general`.
 
+### infra_83_ba_mark_sample_general proved (Dec 9)
+`MarkedPair.realizes` is reindexed by `σ` and restricted along `toA` (`infra_82_sameGalois_restrict_general`). The index `σ ((σ.trans realEq).symm (realEq k)) = k` is `Equiv.symm_trans_apply`, `Equiv.apply_symm_apply`, and `Equiv.symm_apply_apply`, applied by `congrArg` to the whole occurrence, not by `rw` under the vertex projection. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### infra_83_ba_mark_transport_general proved (Dec 9)
 The amalgam is `toLH` then `G` into `L`, against `toL`. `hcomm` makes the two base inclusions agree and `hloc` makes the mark entries agree. That is the composite of `infra_galois_transport_permitted` along those three arrows: the intermediate arrows are identities on a common top, so the witnesses paste without `infra_79s_trans_at`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 

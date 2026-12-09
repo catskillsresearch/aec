@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.TiedAlongGeneral
 public import AEC.Section8.BAMatch83
+public import AEC.Section8.Lemma82PointedGeneralSupport
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -38,7 +39,24 @@ theorem infra_83_ba_mark_sample_general {K : AbstractElementaryClass.{u}} {S : S
       ((asTuple E.Sm.M.incl E.Sm.M.incl_arrow (fun k => E.Sm.M.b (σ k))).restrict toA htoA)
       ((P.assign E.Sm.M.hμ E.Sm.M.X).restrict toA htoA)
       (σ.trans E.Sm.M.realEq) (Equiv.refl _) := by
-  sorry
+  rcases E.Sm.M.realizes with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+  have hRe : SameGaloisType
+      (asTuple E.Sm.M.incl E.Sm.M.incl_arrow (fun k => E.Sm.M.b (σ k)))
+      (P.assign E.Sm.M.hμ E.Sm.M.X) (σ.trans E.Sm.M.realEq) (Equiv.refl _) := by
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun i => ?_⟩
+    obtain ⟨k, rfl⟩ := E.Sm.M.realEq.surjective i
+    have hk : σ ((σ.trans E.Sm.M.realEq).symm (E.Sm.M.realEq k)) = k := by
+      simp only [Equiv.symm_trans_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
+    have hk0 : E.Sm.M.realEq.symm (E.Sm.M.realEq k) = k := by
+      simp only [Equiv.symm_apply_apply]
+    let occOf (j : E.Sm.M.bIdx) : Occurrence K S (W.asSystem hρ top) :=
+      ⟨(E.Sm.M.b j).1, f1.onVertex (E.Sm.M.b j).1 (E.Sm.M.b j).2⟩
+    have hb := congrArg occOf hk
+    have hb0 := congrArg occOf hk0
+    have hvk := hv (E.Sm.M.realEq k)
+    simp only [asTuple, Equiv.refl_symm] at hvk ⊢
+    exact hb.trans (hb0.symm.trans hvk)
+  exact infra_82_sameGalois_restrict_general toA htoA hRe
 
 end
 end AEC
