@@ -57,12 +57,14 @@ hull." The partial maps send a chart position that is a term over the bundle of 
 3376 "Comparing two such positions requires at most twice a fixed finite arity") to that term in
 the sample; they are well defined and order preserving by the transfer, and extend by
 `OrderSat83.extend_orderEmbedding_linear`.
+interpretation: `1 ≤ N`, because a closed term is read on a singleton and `BMSample83.transfer` needs a
+nonempty support (aec.tex 3376; the assembly uses `N = 2(q + 2)`).
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_ba_match_general`. -/
 theorem infra_83_bm_charts_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
-    (N : ℕ) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
+    (N : ℕ) (hN : 1 ≤ N) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
     (E : ExpWit83 SL.toSampleLangData83G B.M)
     (hJ : #(D.JH I hI).α < κ) (hW : #(D.WH I hI).α < κ) :
     ∃ (φJ : (D.JH I hI).α ↪o E.Sm.J.α) (φW : (D.WH I hI).α ↪o E.Sm.Wo.α),
@@ -92,18 +94,18 @@ theorem infra_83_bm_charts_general {K : AbstractElementaryClass.{u}} {S : System
     intro a b
     rw [E.lt2, Sum.Lex.inr_lt_inr_iff]
   obtain ⟨DomJ, fJ, hmemJ, hagJ⟩ :=
-    infra_83_bm_chart_dom_general D I hI N κ B (D.cJH I hI) E.cJ E.cJ_inj
+    infra_83_bm_chart_dom_general D I hI N hN κ B (D.cJH I hI) E.cJ E.cJ_inj
       (SL.isChart 0) none hEHJ hSJ
   obtain ⟨eJ, heJ⟩ :=
-    infra_83_bm_chart_mono_general D I hI N κ B (D.cJH I hI) E.cJ DomJ fJ hmemJ hagJ
+    infra_83_bm_chart_mono_general D I hI N hN κ B (D.cJH I hI) E.cJ DomJ fJ hmemJ hagJ
       (SL.chartLt 0) (D.chartLink I hI).2.2.1 E.lt0
   obtain ⟨φJ, hφJ⟩ :=
     OrderSat83.extend_orderEmbedding_linear (OrderSat83.OrderSaturated.mono B.hsat E.satJ) hJ DomJ eJ
   obtain ⟨DomW, fW, hmemW, hagW⟩ :=
-    infra_83_bm_chart_dom_general D I hI N κ B (D.cWH I hI) cW hWinj
+    infra_83_bm_chart_dom_general D I hI N hN κ B (D.cWH I hI) cW hWinj
       (SL.isChart 2) (some (SL.isChart 0)) hEHW hSW
   obtain ⟨eW, heW⟩ :=
-    infra_83_bm_chart_mono_general D I hI N κ B (D.cWH I hI) cW DomW fW hmemW hagW
+    infra_83_bm_chart_mono_general D I hI N hN κ B (D.cWH I hI) cW DomW fW hmemW hagW
       (SL.chartLt 2) (D.chartLink I hI).2.2.2 hordW
   obtain ⟨φW, hφW⟩ :=
     OrderSat83.extend_orderEmbedding_linear (OrderSat83.OrderSaturated.mono B.hsat E.satW) hW DomW eW

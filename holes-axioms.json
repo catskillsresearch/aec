@@ -4846,7 +4846,6 @@
   ],
   "infra_83_bm_chart_dom_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7327,7 +7326,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T11:33:54Z",
+ "generated": "2026-12-09T11:43:05Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -24,14 +24,15 @@ twice a fixed finite arity. ... The initial partial maps are order embeddings by
 comparisons." The partial chart function is strictly monotone: the chart order of two term-named
 positions is the formula `chartLt` on their terms, `BMSample83.transfer` moves it to the sample,
 and `ExpWit83.lt0` / `lt2` read that as the sample order. Hence the domain order-embeds into the
-sample chart.
+sample chart. `1 ≤ N` is the same reading as in `infra_83_bm_chart_dom_general`: a closed term is
+read on a singleton.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): one statement for both chart orders. -/
 theorem infra_83_bm_chart_mono_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
-    (N : ℕ) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
+    (N : ℕ) (hN : 1 ≤ N) (κ : Cardinal.{u}) (B : BMSample83 D.toEvalCol83G I hI N κ)
     {src : Type u} [LinearOrder src] (cH : src → D.EH I hI)
     {tgt : Type u} [LinearOrder tgt] (cS : tgt → B.M)
     (Dom : Set src) (f : Dom → tgt)

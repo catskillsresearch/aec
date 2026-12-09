@@ -91,7 +91,7 @@ theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
     ((le_max_right _ _).trans (le_max_left _ _)).trans_lt (Order.lt_succ m)
   obtain ⟨B⟩ := infra_83_bm_sample_general D.toEvalCol83G I hI N (Order.succ m)
   obtain ⟨E⟩ := ExpWit83.ofExpands (SL.expands B.M B.adm)
-  obtain ⟨φJ, φW, hm⟩ := infra_83_bm_charts_general D I hI N _ B E hJ hW
+  obtain ⟨φJ, φW, hm⟩ := infra_83_bm_charts_general D I hI N (by omega) _ B E hJ hW
   obtain ⟨toA, htoA, G, hG, -, hGdef, hcomm⟩ :=
     infra_83_bm_toA_general W hpack harr hord D hLS I hI E φJ φW
   obtain ⟨jdx, hjinj, hjdx⟩ := infra_83_bm_ret_general D.toEvalCol83G I hI N _ B E (by omega)
