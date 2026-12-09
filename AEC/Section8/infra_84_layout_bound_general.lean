@@ -34,7 +34,13 @@ theorem infra_84_layout_bound_general {K : AbstractElementaryClass.{u}} {S : Sys
     ∃ TT : Infra72TestingTail W T5, ∃ _hT : Tail W.eligible TT.T,
       TT.T ⊆ T5 ∧
       ∀ ν, ν ∈ TT.T → ∀ σ, σ < ν → TT.g (max σ ℵ₀) < ν := by
-  sorry
+  obtain ⟨TT⟩ := infra_72_testing_tail W hW T5 hT5
+  refine ⟨TT, ⟨?_, TT.subclass.2.1⟩, TT.subclass.1, ?_⟩
+  · intro μ hμ
+    exact hT5.1 (TT.subclass.1 hμ)
+  · intro ν hν σ hσ
+    have hν0 : ℵ₀ < ν := (TT.mem hν).2.1
+    exact (TT.mem hν).2.2 (max σ ℵ₀) (le_max_right _ _) (max_lt hσ hν0)
 
 end
 end AEC
