@@ -4733,3 +4733,6 @@ English 3382: "The host-order embedding identifies u with u_* and embeds X_H int
 
 ### infra_83_bm_tr_strong_general proved (Dec 9)
 English 3368-3370: "Since arrows of C are componentwise, these are underlying arrows." A system arrow is componentwise strong (`SystemArrow.onVertex_strong`). interpretation: the vertex LS witnesses are the strongness of `X_H → Y_H → L_H` and of maps induced by order embeddings of `H`. The host-order arrow is induced by an order embedding of the chart, and its strongness is the system-arrow field, so `hLS` is not consulted. It stays in the statement because the assembly passes it.
+
+### infra_83_bm_tr_comm_general proved (Dec 9)
+English 3382: "The host-order embedding identifies u with u_* and embeds X_H into X." On generators, `genXL` and `Sample83G.overX` are the two inclusions. `genX` is bijective, so the square on generators is the square on every element. Naturality is `onOrder_comp` together with `lexSumEmb83_left`: the left inclusion of `J_H` followed by `lexSumEmb83 φJ φW` is `φJ` followed by the left inclusion of `J`. Helper only; not a board node.

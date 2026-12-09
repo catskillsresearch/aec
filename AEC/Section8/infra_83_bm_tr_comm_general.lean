@@ -17,7 +17,18 @@ universe u
 
 set_option linter.unusedVariables false
 
-open FirstOrder Cardinal
+open FirstOrder Cardinal Sum
+
+/-- The chart embedding on `J_H` and the inclusion of `J` into `J + W` agree, on the left
+summand, with the inclusion of `J_H` into `J_H + W_H` followed by `lexSumEmb83`. -/
+theorem lexSumEmb83_left {A A' B B' : Type u}
+    [LinearOrder A] [LinearOrder A'] [LinearOrder B] [LinearOrder B']
+    (f : A ↪o A') (g : B ↪o B') :
+    (sumLexEmbedLeftIncl A B).trans (Charts83G.lexSumEmb83 f g) =
+      f.trans (sumLexEmbedLeftIncl A' B') := by
+  refine RelEmbedding.ext fun a => ?_
+  simp [sumLexEmbedLeftIncl, Charts83G.lexSumEmb83, OrderEmbedding.coe_ofStrictMono,
+    RelEmbedding.trans_apply, ofLex_toLex]
 
 /-- English (Lemma 8.3 proof, aec.tex 3382): "The host-order embedding identifies u with u_* and
 embeds X_H into X." The two host-order arrows commute with `X_H → Y_H → L_H` and `X → Y → L`:
@@ -41,7 +52,13 @@ theorem infra_83_bm_tr_comm_general {K : AbstractElementaryClass.{u}} {S : Syste
       E.Sm.eL v ((W.template.onOrder (Charts83G.lexSumEmb83 φJ φW)).onVertex v x)) :
     ∀ v x, G.onVertex v ((D.toLH I hI).onVertex v ((D.incl I hI).onVertex v x)) =
       E.Sm.toL.onVertex v (E.Sm.M.incl.onVertex v (toA.onVertex v x)) := by
-  sorry
+  intro v x
+  obtain ⟨z, rfl⟩ := (D.genX I hI v).surjective x
+  rw [D.genXL I hI v z, hG, hA, E.Sm.overX]
+  rw [← W.template.onOrder_comp (sumLexEmbedLeftIncl (D.JH I hI).α (D.WH I hI).α)
+      (Charts83G.lexSumEmb83 φJ φW),
+    ← W.template.onOrder_comp φJ (sumLexEmbedLeftIncl E.Sm.J.α E.Sm.Wo.α),
+    lexSumEmb83_left φJ φW]
 
 end
 end AEC

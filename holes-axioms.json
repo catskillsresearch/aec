@@ -4899,7 +4899,6 @@
   ],
   "infra_83_bm_tr_comm_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7346,7 +7345,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T12:10:42Z",
+ "generated": "2026-12-09T12:13:18Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
