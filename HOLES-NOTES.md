@@ -5300,6 +5300,6 @@ The class is the retraction subclass of the mixed tail of Corollary 6.7's subcla
 - `46d2087a`: stubs. Ready subclass before Lemma 8.3; free-lift transport. The prompt is `scratch/NEXT-PROMPT-84.md`.
 - `6e8aff1c`: `infra_72s_ret_subclass` proved. Axioms the standard three.
 - `e492e26c`: `infra_84_ready_subclass` proved. Axioms the standard three.
-- The following commit proves `infra_84_tail`: `D` is `infra_83_values_general` on the ready class. Axioms the standard three.
-- Sorry count 53. Done 1644, before that tail commit is counted.
+- `98a038da`: `infra_84_tail` proved. `D` is `infra_83_values_general` on the ready class. Axioms the standard three.
+- Sorry count 53. Done 1644.
 - Next leaf: `infra_freeLift_congr_src` (column 1, Section 6). Move `ApproximationSequence` and `IsMajorityValue` across `SameGaloisType p p' e' (Equiv.refl _)`, and reindex the free-lift equivalence by `e'.symm.trans e`. Then `infra_freeLift_congr_tgt`. `joint_U_marg` is `MarkedPair.realizes`, `StationaryPrescription.along`, `Infra84Built.hfree`, and these two. No mixed transport was added. The strip steps (s1)–(s4) are in `scratch/NEXT-PROMPT-84.md`. `infra_85_core` was not started.
