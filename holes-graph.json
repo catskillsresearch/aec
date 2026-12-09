@@ -47080,7 +47080,7 @@
    "paper": "Lem 8.4 testing bound",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [
     "infra_84_determine_general"
