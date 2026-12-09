@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T12:13:18Z\
-**`sorry` tokens in `AEC/`:** 43 · 34 open · 30 blocked · 0 idk · 1643 done + 105 provisional · 1812 nodes.
+**Updated:** 2026-12-09T12:21:47Z\
+**`sorry` tokens in `AEC/`:** 43 · 34 open · 30 blocked · 0 idk · 1642 done + 105 provisional · 1811 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,9 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_83_bm_tr_comm_general` | open | done |
+_None._
 
 ## Open now
 
@@ -1246,7 +1244,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_colim_card_eq` | infra | Lemma 8.3 proof: colimit orders J_I, Z_I have size |I| at tail levels (|I| ≥ max(ℵ₀, LS K)) |  |
 | done | `infra_83_color_coherence` | infra | Lemma 8.3 proof: extracted colors are coherent under sub-tuple restriction maps (EM-limit compatibility), generic |  |
 | done | `infra_83_color_tower` | infra | Lemma 8.3 proof: generic coherent color extraction (Theorem 2.6 tower) for any thinning-closed family of colored samples |  |
-| done | `infra_83_color_tower_section2` | infra | Lemma 8.3 reuse check: Section 2 coherent colors (JointSample for FamilyCode/tupleCode) are an instance of the generic tower |  |
 | done | `infra_83_colors_formula` | infra | Lemma 8.3 proof: coherent colors recording prescribed coordinate formulas; witness bundles satisfy them |  |
 | done | `infra_83_conclusion_of_marked_values` | infra | Lemma 8.3 proof (P.scheme): faithful Lemma83Conclusion from a pair template (data of infra_83_pair_template_clauses) whose values are marked pairs on a tail (realizes via arity + all-dominated); clause (3) by infra_83_clause3_single |  |
 | done | `infra_83_conclusion_of_marked_values_idx` | infra | Lemma 8.3 assembly with per-value mark indexing (bIdx_I ≃ Fin n) |  |

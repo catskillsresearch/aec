@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T12:13:18Z",
+ "updated": "2026-12-09T12:21:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 43,
- "doneCount": 1643,
+ "doneCount": 1642,
  "counts": {
   "open": 34,
   "blocked": 30,
   "provisional": 105,
-  "done": 1643,
+  "done": 1642,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 34,
   "blocked": 30,
   "provisional": 73,
-  "done": 1476,
+  "done": 1475,
   "idk": 0
  },
  "legend": {
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_83_bm_tr_comm_general",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -38883,25 +38877,6 @@
    "blockers": []
   },
   {
-   "id": "infra_83_color_tower_section2",
-   "label": "Lemma 8.3 reuse check: Section 2 coherent colors (JointSample for FamilyCode/tupleCode) are an instance of the generic tower",
-   "section": 8,
-   "file": "AEC/Section8/HullExtract83Section2.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 102: Hull83.section2_coherent_colors via KSample (thinning-closed by tupleCode_subtype, large by ArbitrarilyLarge). Confirms the generic interface fits finite-hull colors; the pair instance is infra_83_pair_sample_family. Axioms clean.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 reuse check: Section 2 coherent colors (JointSample for FamilyCode/tupleCode) are an instance of the generic tower",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
    "id": "infra_83_colors_formula",
    "label": "Lemma 8.3 proof: coherent colors recording prescribed coordinate formulas; witness bundles satisfy them",
    "section": 8,
@@ -43727,7 +43702,6 @@
     "infra_83_bundled_type_colors",
     "infra_83_chain_ls_expansion",
     "infra_83_chart_relations",
-    "infra_83_color_tower_section2",
     "infra_83_joint_demand",
     "infra_83_label_symbols",
     "infra_83_label_transport",
@@ -60108,11 +60082,6 @@
   {
    "from": "infra_83_saturated_orders_exist",
    "to": "infra_83_samples",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_color_tower_section2",
-   "to": "infra_83_pair_sample_family",
    "kind": "hard"
   },
   {

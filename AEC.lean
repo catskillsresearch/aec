@@ -238,7 +238,6 @@ public import AEC.Section8.Lemma83Samples
 public import AEC.Section8.Lemma83StripSat
 public import AEC.Section8.HullExtract83
 public import AEC.Section8.OrderSat83
-public import AEC.Section8.HullExtract83Section2
 public import AEC.Section8.EMExtend83
 public import AEC.Section8.EMPresent83
 public import AEC.Section8.HullTypes83

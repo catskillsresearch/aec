@@ -4753,3 +4753,4 @@ Baseline warm `lake build` after touching `AEC/Section8/DDFixed.lean`: **4.7 s**
 
 - `AEC/Section8/infra_82_mark_type_auto.lean`: removed `infra_82_mark_type_auto` (general `SystemShape`; superseded by `infra_82_mark_type_auto_single` in `PairOrbitSingle.lean`). Unreachable from all board nodes and paper results (`scratch/reach.lean`).
 - `AEC/Section7/infra_72_marginal_sequence.lean`: removed short marginal approximation-sequence API (superseded by `infra_72_marginal_sequence_long` used in `infra_72_tied_step_at_level`). Unreachable from all board nodes and paper results (`scratch/reach.lean`).
+- `AEC/Section8/HullExtract83Section2.lean`: removed Section-2 color-tower reuse check (`infra_83_color_tower_section2`); board node and edges dropped. Unreachable from all board nodes and paper results (`scratch/reach.lean`).
