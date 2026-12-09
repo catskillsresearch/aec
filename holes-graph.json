@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T12:21:47Z",
+ "updated": "2026-12-09T12:25:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 43,
- "doneCount": 1642,
+ "doneCount": 1641,
  "counts": {
   "open": 34,
   "blocked": 30,
   "provisional": 105,
-  "done": 1642,
+  "done": 1641,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 34,
   "blocked": 30,
   "provisional": 73,
-  "done": 1475,
+  "done": 1474,
   "idk": 0
  },
  "legend": {
@@ -43719,7 +43719,6 @@
     "infra_83_pair_samples_X",
     "infra_83_ret_interpretation",
     "infra_83_ret_symbol",
-    "infra_83_saturation_demand",
     "infra_83_type_colors",
     "infra_83_vertex_ls_expansion"
    ],
@@ -45922,25 +45921,6 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_saturation_demand",
-   "label": "Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand (TpSampleD), saturation read from the X-chart relations (chartSat)",
-   "section": 8,
-   "file": "AEC/Section8/Lemma83PairDemand.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 105: chartX, chartLtX, chartSat, infra_83_pairR4_colors_demand.",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand (TpSampleD), saturation read from the X-chart relations (chartSat)",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
   },
   {
    "id": "infra_83_sgt_of_piece_cospan",
@@ -60391,11 +60371,6 @@
   },
   {
    "from": "infra_83_chart_relations",
-   "to": "infra_83_pair_sample_family",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_saturation_demand",
    "to": "infra_83_pair_sample_family",
    "kind": "hard"
   },

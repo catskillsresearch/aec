@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T12:21:47Z\
-**`sorry` tokens in `AEC/`:** 43 · 34 open · 30 blocked · 0 idk · 1642 done + 105 provisional · 1811 nodes.
+**Updated:** 2026-12-09T12:25:12Z\
+**`sorry` tokens in `AEC/`:** 43 · 34 open · 30 blocked · 0 idk · 1641 done + 105 provisional · 1810 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -533,6 +533,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -940,19 +953,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1519,7 +1519,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_samples_strip` | infra | Lemma 8.3 proof (P.scheme): for any J of the level size (dense padded allowed), sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J+) over the base, J+ with fresh strip of disjoint convex level-size fibers (Prop 6.15) |  |
 | done | `infra_83_saturated_orders_exist` | infra | Lemma 8.3 proof: for every κ, κ-order-saturated padded dense orders at every eligible level above κ |  |
 | done | `infra_83_saturated_strip` | infra | Lemma 8.3 proof: padded dense kappa-saturated strip W of the level size, with countably many disjoint convex level-size substrips and a copy of N x lvlOrder mu inside them (W = Lex(WithTop(N x lvl mu) x J0)) |  |
-| done | `infra_83_saturation_demand` | infra | Lemma 8.3 proof: coherent colors under the joint size / order-saturation demand (TpSampleD), saturation read from the X-chart relations (chartSat) |  |
 | done | `infra_83_sgt_of_piece_cospan` | infra | Lemma 8.3, cospan refactor 2: Galois-type match of a piece from a cospan Y_u -> top <- U (replaces the arrow h : Y_u -> N.Y of sgt_of_piece_arrow) |  |
 | done | `infra_83_single_parts` | infra | Lemma 8.3 for P.scheme: template, values, same-size arrows, pairs are values |  |
 | done | `infra_83_small_saturated_order` | infra | Lemma 8.3 proof: for every κ, some κ-order-saturated linear order J0 : Type u exists (lex power, size 2^κ⁺) |  |

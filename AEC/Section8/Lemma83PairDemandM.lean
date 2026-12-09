@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section8.Lemma83PairTemplateM
-public import AEC.Section8.Lemma83PairDemand
 
 @[expose] public section
 
