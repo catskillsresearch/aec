@@ -4251,3 +4251,6 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   (subset U of λ, values U → S_i) (≤ 2^λ·ρ^λ = ρ), any list d : J → S_i being a reindexing of its
   representative (`diagram_reindex`). The new stage keeps the pair and enlarges R, S only, so the dichotomy
   is kept. Interpretation (representatives for the list types J), not a repair.
+- `infra_78s_scc_pair` proved (Dec 8): Definition 5.2(2) mixed downward closure gives A ≤ X covering A_0, then V ≤ Y
+  covering B_0 and the image of A; the arrow A → V comes from factorization through the image
+  (`infra_79s_factorImage`); occurrence counts by `General.cardOcc`. Not a repair.

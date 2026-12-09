@@ -7,7 +7,7 @@ public import AEC.Section7.GeneralIsolation
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: mixed Löwenheim–Skolem pairs — a level-λ pair inside a level-κ pair covering a given small part
 - excerpt: aec.tex 2969 "Mixed Löwenheim--Skolem supplies the requested level-λ pairs."
-- note: piece of `infra_78s_sc_close`; general-scheme counterpart of `infra_78_mixed_ls_pair` (MixedLevel.lean). Stub (Dec 8). Planned proof: Definition 5.2(2) mixed downward closure twice and factorization through the image (`infra_79s_factorImage`).
+- note: piece of `infra_78s_sc_close`; general-scheme counterpart of `infra_78_mixed_ls_pair` (MixedLevel.lean). Proof: Definition 5.2(2) mixed downward closure twice and factorization through the image (`infra_79s_factorImage`).
 -/
 
 @[expose] public section
@@ -36,7 +36,25 @@ theorem infra_78s_scc_pair {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ
       SystemArrow.comp incl fv = SystemArrow.comp fa j ∧
       A0 ⊆ Set.range fa.mapOcc ∧ B0 ⊆ Set.range fv.mapOcc ∧
       #(Set.range fa.mapOcc) ≤ μ ∧ #(Set.range fv.mapOcc) ≤ μ := by
-  sorry
+  classical
+  have hdown : HasMixedDownward W := hW.core.2.1
+  obtain ⟨A, fa, hfa, hcovA⟩ := hdown.downward hκ hμ X A0 Subtype.val hμκ hA
+  let B1 : Set (Occurrence K S (W.asSystem hκ Y)) :=
+    B0 ∪ Set.range (fun x : Occurrence K S (W.asSystem hμ A) => j.mapOcc (fa.mapOcc x))
+  have hB1 : #B1 ≤ μ :=
+    (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le (W.eligible_infinite μ hμ) hB
+      (Cardinal.mk_range_le.trans (General.cardOcc A)))
+  obtain ⟨V, fv, hfv, hcovV⟩ := hdown.downward hκ hμ Y B1 Subtype.val hμκ hB1
+  obtain ⟨g, hg, hgc⟩ := infra_79s_factorImage (SystemArrow.comp fa j) fv (W.comp _ _ hfa hj) hfv
+    (fun x => by
+      obtain ⟨y, hy⟩ := hcovV ⟨_, Or.inr ⟨x, rfl⟩⟩
+      exact ⟨y, hy⟩)
+  refine ⟨A, V, fa, fv, g, hfa, hfv, hg, hgc, fun x hx => ?_, fun x hx => ?_,
+    Cardinal.mk_range_le.trans (General.cardOcc A), Cardinal.mk_range_le.trans (General.cardOcc V)⟩
+  · obtain ⟨y, hy⟩ := hcovA ⟨x, hx⟩
+    exact ⟨y, hy.symm⟩
+  · obtain ⟨y, hy⟩ := hcovV ⟨x, Or.inl hx⟩
+    exact ⟨y, hy.symm⟩
 
 end
 end AEC

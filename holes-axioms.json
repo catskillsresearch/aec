@@ -3813,7 +3813,6 @@
   ],
   "infra_78s_scc_pair": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7005,7 +7004,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T01:11:04Z",
+ "generated": "2026-12-09T01:13:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
