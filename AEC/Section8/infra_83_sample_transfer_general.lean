@@ -45,7 +45,20 @@ theorem infra_83_sample_transfer_general {K : AbstractElementaryClass.{u}} {S : 
           Hull83.tpCode (Hull83.bundleOf base t ht) ∧
         ∃ e : Hull83.Hull (L := SL.L) (Hull83.bundleOf (A.seq I hI) s rfl) ↪[SL.L] M,
           ∀ p, e (Quotient.mk _ (Language.Term.var p)) = Hull83.bundleOf base t ht p := by
-  sorry
+  have hm : 0 < s.card := hs.card_pos
+  obtain ⟨Sm, ⟨M, inst, ⟨hAdm, hsat⟩, base, hinj, hcol⟩, hκ, hhom⟩ := Hc.hc s.card κ
+  refine ⟨Sm, M, inst, base, hAdm, hκ, hsat, hinj, fun t ht => ?_⟩
+  let _i : SL.L.Structure (A.EH I hI) := A.lstr I hI
+  have htp : Hull83.tpCode (L := SL.L) (Hull83.bundleOf (A.seq I hI) s rfl) =
+      Hull83.tpCode (Hull83.bundleOf base t ht) := by
+    rw [A.evaluates I hI s.card hm s rfl, ← hhom s.card hm le_rfl t ht, hcol]
+  have htp' : Hull83.tpCode (L := SL.L) (Hull83.bundleOf (A.seq I hI) s rfl) =
+      Hull83.tpCode (Hull83.bundleOf base t ht ∘ id) := htp
+  refine ⟨htp, (Hull83.hullEmb (Hull83.bundleOf base t ht)).comp (Hull83.hullMapEmb id htp'),
+    fun p => ?_⟩
+  show Hull83.hullVal _ (Hull83.hullMap id htp' (Quotient.mk _ (Language.Term.var p))) = _
+  rw [Hull83.hullVal_hullMap, Hull83.realize_out_mk id htp']
+  rfl
 
 end
 end AEC

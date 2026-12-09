@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T05:10:50Z\
-**`sorry` tokens in `AEC/`:** 45 · 35 open · 28 blocked · 0 idk · 1603 done + 107 provisional · 1773 nodes.
+**Updated:** 2026-12-09T05:11:35Z\
+**`sorry` tokens in `AEC/`:** 44 · 34 open · 28 blocked · 0 idk · 1604 done + 107 provisional · 1773 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_sample_transfer_general` | open | done |
 
 ## Open now
 
@@ -49,7 +51,6 @@ _None._
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
 | `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) | `AEC/Section8/infra_83_eval_colours_general.lean` |  |
 | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `AEC/Section8/infra_83_eval_template_general.lean` |  |
-| `infra_83_sample_transfer_general` | infra | 8.3 transfer of finitely many positions of H to a sample (general) | `AEC/Section8/infra_83_sample_transfer_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1470,7 +1471,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_sample_pair_square` | infra | Pair square into a sample-like structure along order maps: e0 : J0 -> J, e : Z0 -> Jp, i0 : J0 -> Z0 with e0;emb = i0;e give tau-embeddings phiX : F(J0) -> N (into X), phiY : F(Z0) -> N with phiY o F(i0) = phiX |  |
 | done | `infra_83_sample_toA` | infra | Carrier map of toA: for e0 : J0 -> J, eX o F(e0) : F(J0) -> X of a ret-sample is a strong tau-embedding with F(incl(phi x)) = F(emb)(F(e0) x) |  |
 | done | `infra_83_sample_tp_orderMap` | infra | Homogeneous samples restricted along I ↪o S.α have the template bundle colors |  |
-| open | `infra_83_sample_transfer_general` | infra | 8.3 transfer of finitely many positions of H to a sample (general) |  |
+| done | `infra_83_sample_transfer_general` | infra | 8.3 transfer of finitely many positions of H to a sample (general) |  |
 | done | `infra_83_samples` | infra | Lemma 8.3 proof (P.scheme): samples X = F(J) <= Y ~ F(Z), Y all-dominated over X+b, Y over X into L = F(J+W) (Prop 6.15 presentation-invariant), padded dense orders |  |
 | done | `infra_83_samples_core` | infra | Lemma 8.3 proof (P.scheme): sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J +lex W) over the base |  |
 | done | `infra_83_samples_high_general` | infra | 8.3 high samples (general) |  |

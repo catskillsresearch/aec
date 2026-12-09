@@ -5754,7 +5754,6 @@
   ],
   "infra_83_sample_transfer_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7151,7 +7150,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T05:10:50Z",
+ "generated": "2026-12-09T05:11:35Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
