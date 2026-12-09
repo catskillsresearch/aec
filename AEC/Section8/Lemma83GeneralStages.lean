@@ -5,6 +5,8 @@ public import AEC.Section8.HullTypes83
 public import AEC.Section5.PaddedOrder
 public import AEC.Section7.AllDominated
 public import AEC.Section7.RelativeIsolation
+public import AEC.Section8.OrderSat83
+public import AEC.Section8.LSSystem83
 
 /-!
 # Lemma 8.3, any scheme: the stage data (general `Template83Data`)
@@ -29,6 +31,19 @@ universe u
 set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
+
+/-- **A directed cover by strong witness models** (3352-3354): "For each finite list in a vertex
+choose a small strong submodel containing it and the models already chosen for its proper sublists
+... these enumerated small submodels form a directed cover of each vertex intersection ... Thus the
+intersection is strong by the directed-union axioms." The images of a directed system of models of
+`K` with strong maps cover `A`, each strong in `N` through `f` (input of
+`LS83.strong_of_directed_cover`). -/
+def StrongCover83 {K : AbstractElementaryClass.{u}} {A N : Model K.τ}
+    (f : A.carrier ↪[K.τ] N.carrier) : Prop :=
+  ∃ (Sys : DirectedSystem K.τ) (g : ∀ i, (Sys.obj i).carrier ↪[K.τ] A.carrier),
+    (∀ i, K.Mem (Sys.obj i)) ∧ (∀ {i j} (hij : Sys.rel i j), K.Strong (Sys.map hij)) ∧
+    (∀ i, K.Strong (f.comp (g i))) ∧ (∀ {i j} (hij : Sys.rel i j), (g j).comp (Sys.map hij) = g i) ∧
+    ∀ a, ∃ i y, g i y = a
 
 /-- A nonempty linear order (the chart orders `J, Z, W` and `J_H, Z_H, W_H`). -/
 structure NOrd83 : Type (u + 1) where
@@ -79,29 +94,51 @@ charts, chart evaluation maps, the inclusions, and the mark. ... This is one fix
 finitary expansion." `Adm` marks the expanded samples; `large` is the availability of arbitrarily
 large ones with `r` injective distinguished sequences ("a long ordinal-indexed sequence bundling an
 increasing sequence in each order sort and a sequence of distinct retraction indices");
-`expands` reads a sample, at a level of `R`, off every admissible structure. -/
+`expands` reads a sample, at a level of `R`, off every admissible structure.
+REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): added the per-vertex reduct `red`
+(the vertex `K`-structures are reducts of the expansion: 3346 "Expand a sample", 3352 "Finally
+include finitary LS witness functions for the underlying K-vertices") and the order-saturation
+demand `sat` (3343 "Choose the presentations sufficiently rich for any prescribed set-sized
+order-saturation bound"; 3360 "Treat the requested homogeneous size and the requested order
+saturation as one cardinal demand"). -/
 structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u}) :
     Type (u + 1) where
   L : Language.{u, u}
   r : ℕ
   Adm : ∀ (M : Type u) [L.Structure M], Prop
+  /-- the order saturation of the ambient chart orders of an expanded sample -/
+  sat : ∀ (M : Type u) [L.Structure M], Cardinal.{u}
+  /-- the per-vertex reduct: vertex `v`'s `K`-structure is read through `red v` -/
+  red : S.Vertex → (K.τ →ᴸ L)
   large : ∀ κ : Cardinal.{u}, ∃ (α : Type u) (_ : LinearOrder α) (M : Type u)
-    (_ : L.Structure M), Adm M ∧ κ ≤ #α ∧
+    (_ : L.Structure M), Adm M ∧ κ ≤ #α ∧ κ ≤ sat M ∧
     ∃ base : α → Fin r → M, ∀ i, Function.Injective fun a => base a i
   expands : ∀ (M : Type u) [L.Structure M], Adm M →
     ∃ μ ∈ R, ∃ Sm : Sample83G W P μ,
-      ∃ occ : Occurrence K S (W.asSystem Sm.M.hμ Sm.M.Y) → M, Function.Injective occ
+      ∃ occ : Occurrence K S (W.asSystem Sm.M.hμ Sm.M.Y) → M, Function.Injective occ ∧
+      (∀ v {n} (fn : K.τ.Functions n) (xs : Fin n → ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier),
+        occ ⟨v, Language.Structure.funMap fn xs⟩ =
+          Language.Structure.funMap ((red v).onFunction fn) (fun i => occ ⟨v, xs i⟩)) ∧
+      (∀ v {n} (rl : K.τ.Relations n) (xs : Fin n → ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier),
+        Language.Structure.RelMap rl xs ↔
+          Language.Structure.RelMap ((red v).onRelation rl) (fun i => occ ⟨v, xs i⟩)) ∧
+      OrderSat83.OrderSaturated (sat M) Sm.J.α ∧ OrderSat83.OrderSaturated (sat M) Sm.Z.α ∧
+      OrderSat83.OrderSaturated (sat M) Sm.Wo.α
 
 /-- **Homogeneous finite hulls** (3360): "The finite-arity extraction used in Theorem 2.6 chooses
 compatible colors at all finite arities while retaining arbitrarily large homogeneous samples."
-Coherent colours with arbitrarily large homogeneous admissible samples at every arity (the
+3360 "Retain at the same time arbitrarily high prescribed order-saturation bounds" (REPAIR OF
+STUB DECOMPOSITION, Dec 8 night: homogeneous samples meet the joint size/saturation demand,
+`Hull83.TpSampleD`). Coherent colours with arbitrarily large homogeneous admissible samples at
+every arity (the
 single-model fields `c`, `hc`, `hcoh` of `Template83Data`). -/
 structure Hulls83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     (SL : SampleLang83G W P R) : Type u where
   c : (m : ℕ) → 0 < m → Hull83.TpColorB SL.L SL.r m
-  hc : ∀ (n : ℕ) (κ : Cardinal.{u}), Hull83.Joint (Hull83.TpSampleB SL.Adm SL.r) n c κ
+  hc : ∀ (n : ℕ) (κ : Cardinal.{u}), ∃ Sm : Hull83.ColorSample (Hull83.TpColorB SL.L SL.r),
+    Hull83.TpSampleD SL.Adm SL.sat SL.r Sm ∧ κ ≤ #Sm.α ∧ Hull83.Homog Sm n c
   hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
     c m' hm' = Hull83.tpResB SL.r f (c m hm)
 
@@ -112,10 +149,17 @@ Z_H, and the underlying objects as X_H, Y_H, L_H. The evaluation and representat
 both directions of generation: X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)."
 `lstr`/`seq`/`evaluates`: `Y_H` carries the expanded structure in which the distinguished
 `H`-sequence has the homogeneous colours. `eX`, `eY` present the values by the new template
-`F^b`; `hpres`, `hmark` are clauses (1)-(2) of `Lemma83Values`. -/
+`F^b`; `hpres`, `hmark` are clauses (1)-(2) of `Lemma83Values`.
+REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): added the per-vertex reduct
+(`hredF`, `hredR`), the vertex LS witness covers (`witIncl`, `witL`, `witOrd`; 3352-3354, 3368
+"The vertex LS witnesses prove X_H → Y_H → L_H componentwise strong over X_H → L_H. They also prove
+this for maps induced by order embeddings of H") and the distinguished-data clauses (`ddIncl`,
+`ddL`, `ddOrdX`, `ddOrdY`; 3301 "arrows are precisely the componentwise strong embeddings
+preserving its specified maps and distinguished data", Definition 5.2(2)), so that stage 4 follows
+from the bundle as `Template83Data.hY`/`hL` do for one vertex. -/
 structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u})
-    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1) where
+    (DD : DistinguishedData W) (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1) where
   F : TermTemplate K S.doubled
   T : Set Cardinal.{u}
   hT : Tail W.eligible T
@@ -181,19 +225,59 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   genXL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v x,
     (toLH I hI).onVertex v ((incl I hI).onVertex v (genX I hI v x)) =
       genL I hI v ((W.template.onOrder (sumLexEmbedLeftIncl (JH I hI).α (WH I hI).α)).onVertex v x)
+  /-- the vertex `K`-structures of `Y_H` are the reducts of the expansion along `SL.red v` -/
+  hredF : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v {n}
+      (fn : K.τ.Functions n) (xs : Fin n → ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier),
+    (⟨v, Language.Structure.funMap fn xs⟩ : Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))) =
+      @Language.Structure.funMap SL.L _ (lstr I hI) _ ((SL.red v).onFunction fn)
+        (fun i => ⟨v, xs i⟩)
+  hredR : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v {n}
+      (rl : K.τ.Relations n) (xs : Fin n → ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier),
+    Language.Structure.RelMap rl xs ↔
+      @Language.Structure.RelMap SL.L _ (lstr I hI) _ ((SL.red v).onRelation rl)
+        (fun i => ⟨v, xs i⟩)
+  /-- vertex LS witnesses: `X_H → Y_H → L_H` and the maps induced by order embeddings of `H` are
+  directed unions of strong witness maps -/
+  witIncl : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
+    StrongCover83 ((incl I hI).onVertex v)
+  witL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
+    StrongCover83 ((toLH I hI).onVertex v)
+  witOrd : ∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+      [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+      (hI : #I ∈ T) (hJ : #J ∈ T) v,
+    StrongCover83 (((eY J hJ v).toEmbedding.comp ((F.onOrder f).onVertex (Sum.inr v))).comp
+      (eY I hI v).symm.toEmbedding)
+  /-- the distinguished data are carried (Definition 5.2(2) "Fixed distinguished data are
+  included in this request"): by the inclusion, by `Y_H → L_H`, and by the transported `F^b(f)` -/
+  ddIncl : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    DD.Preserves (incl I hI)
+  ddL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    DD.Preserves (toLH I hI)
+  ddOrdX : ∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+      [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+      (hI : #I ∈ T) (hJ : #J ∈ T),
+    ∃ σ : DD.idx (X I hI) ≃ DD.idx (X J hJ), ∀ i, DD.lab _ (σ i) = DD.lab _ i ∧
+      (⟨(DD.dat _ i).1, eX J hJ _ ((F.onOrder f).onVertex (Sum.inl _)
+        ((eX I hI _).symm (DD.dat _ i).2))⟩ : Occurrence K S _) = DD.dat _ (σ i)
+  ddOrdY : ∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+      [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+      (hI : #I ∈ T) (hJ : #J ∈ T),
+    ∃ σ : DD.idx (Y I hI) ≃ DD.idx (Y J hJ), ∀ i, DD.lab _ (σ i) = DD.lab _ i ∧
+      (⟨(DD.dat _ i).1, eY J hJ _ ((F.onOrder f).onVertex (Sum.inr _)
+        ((eY I hI _).symm (DD.dat _ i).2))⟩ : Occurrence K S _) = DD.dat _ (σ i)
 
 namespace Template83G
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
-    {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
 
 /-- **Vertex LS witnesses** (3368-3370): "The vertex LS witnesses prove X_H → Y_H → L_H
 componentwise strong over X_H → L_H. They also prove this for maps induced by order embeddings of H,
 including mixed sizes. ... Since arrows of C are componentwise, these are underlying arrows."
 The inclusions, the maps to `L_H`, and the transported `F^b(f)` on both components are arrows of
 `C` (`W.permitted`). -/
-def VertexLS (D : Template83G W P R SL Hc) : Prop :=
+def VertexLS (D : Template83G W P R DD SL Hc) : Prop :=
   (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T),
     W.permitted (X := D.X I hI) (Y := D.Y I hI) (D.incl I hI) ∧
     W.permitted (X := D.Y I hI) (Y := D.LH I hI) (D.toLH I hI)) ∧
@@ -210,7 +294,7 @@ def VertexLS (D : Template83G W P R SL Hc) : Prop :=
 /-- An occurrence of `Y_H` has a term representation using at most `q` horizontal indices
 (3372 "each individual entry has a term representation using at most q horizontal indices"): it is
 the image of the value of `F^b` on a finite suborder of `I` with at most `q` points. -/
-def HorizSupport (D : Template83G W P R SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I]
+def HorizSupport (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I]
     [Nonempty I] (hI : #I ∈ D.T) (q : ℕ) (y : Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI))) :
     Prop :=
   ∃ (s : Finset I) (_ : Nonempty {x // x ∈ s}), s.card ≤ q ∧
@@ -220,7 +304,7 @@ def HorizSupport (D : Template83G W P R SL Hc) (I : Type u) [LinearOrder I] [Wel
 stationary prescription first shows that the mark in Y_H realizes p_{X_H}"), and every bounded
 list `(b, c)` whose entries have a common finite horizontal arity bound has a type over `X_H`
 isolated relative to `b` (3385 "It follows that tp(b, c/X_H) is isolated relative to b"). -/
-def BoundedArity (D : Template83G W P R SL Hc) (hLS : D.VertexLS) : Prop :=
+def BoundedArity (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) : Prop :=
   ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T),
     SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
       (P.assign (D.hT.1 hI) (D.X I hI)) (D.realEq I hI) (Equiv.refl _) ∧
@@ -230,12 +314,12 @@ def BoundedArity (D : Template83G W P R SL Hc) (hLS : D.VertexLS) : Prop :=
         (asTuple (D.incl I hI) (hLS.1 I hI).1 (seqJoint (D.b I hI) c)) (Equiv.refl _)
 
 /-- **Removing the arity restriction** (3387-3393): "Thus Y_H is all-dominated." -/
-def AllDom (D : Template83G W P R SL Hc) (hLS : D.VertexLS) : Prop :=
+def AllDom (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) : Prop :=
   ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T),
     AllDominated (D.incl I hI) (hLS.1 I hI).1 (D.bIdx I hI) (D.b I hI)
 
 /-- The values of the general template: marked pairs once the stages hold. -/
-def val (D : Template83G W P R SL Hc) (hLS : D.VertexLS) (hBA : D.BoundedArity hLS)
+def val (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) (hBA : D.BoundedArity hLS)
     (hAD : D.AllDom hLS) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (hI : #I ∈ D.T) : MarkedPair K S W P :=
   ⟨#I, D.hT.1 hI, D.X I hI, D.Y I hI, D.incl I hI, (hLS.1 I hI).1, D.bIdx I hI, D.b I hI,
@@ -243,7 +327,7 @@ def val (D : Template83G W P R SL Hc) (hLS : D.VertexLS) (hBA : D.BoundedArity h
 
 /-- **Assembly** (first sentence of Lemma 8.3 from the stages): the values are marked pairs,
 presented by `F^b`, with the order arrows and the mark carried (`Lemma83Values`). -/
-theorem values (D : Template83G W P R SL Hc) (hLS : D.VertexLS) (hBA : D.BoundedArity hLS)
+theorem values (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) (hBA : D.BoundedArity hLS)
     (hAD : D.AllDom hLS) :
     Lemma83Values W P D.F D.T (fun I _ _ _ hI => D.val hLS hBA hAD I hI)
       (fun I _ _ _ hI => D.eX I hI) (fun I _ _ _ hI => D.eY I hI) :=

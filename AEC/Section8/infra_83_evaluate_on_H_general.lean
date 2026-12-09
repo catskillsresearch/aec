@@ -33,7 +33,7 @@ theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
-    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Nonempty (Template83G W P R SL Hc) := by
+    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Nonempty (Template83G W P R DD SL Hc) := by
   sorry
 
 end

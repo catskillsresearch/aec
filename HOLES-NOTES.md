@@ -4426,3 +4426,9 @@ DESIGN NOTE for the filler: `Template83G` does not yet tie the expanded language
 
 ### infra_83_homogeneous_hulls_general proved (Dec 8 night)
 Proved by the model-independent colour extraction Hull83.tpB_coherent_colors applied to SampleLang83G.large (aec.tex 3360 "The finite-arity extraction used in Theorem 2.6 chooses compatible colors at all finite arities while retaining arbitrarily large homogeneous samples"). Shared code, no new engine.
+
+### Lemma 8.3 stage-4 repair (Dec 8 night)
+REPAIR OF STUB DECOMPOSITION (not of the paper), so that the stages follow from the bundle (stage 4 was not provable for an arbitrary `Template83G`):
+- `SampleLang83G.red : S.Vertex → (K.τ →ᴸ L)` (per-vertex reduct; `expands` now says the sample's vertex K-structures are reducts of the expansion), quoting 3346 "Expand a sample by sorts ..." and 3352 "Finally include finitary LS witness functions for the underlying K-vertices".
+- `SampleLang83G.sat` with `large` meeting `κ ≤ sat M` and `expands` giving `OrderSaturated (sat M)` on J, Z, W (3343 "Choose the presentations sufficiently rich for any prescribed set-sized order-saturation bound"); `Hulls83G.hc` now in the joint demand form `Hull83.TpSampleD` (3360 "Treat the requested homogeneous size and the requested order saturation as one cardinal demand"); `homogeneous_hulls` re-proved by `Hull83.tpB_coherent_colors_demand`.
+- `Template83G` takes the distinguished data `DD` and gains `hredF`/`hredR` (reduct), `witIncl`/`witL`/`witOrd` (`StrongCover83`, the directed cover by strong witness models, 3352-3354 "these enumerated small submodels form a directed cover of each vertex intersection ... strong by the directed-union axioms"; 3368 "They also prove this for maps induced by order embeddings of H"), and `ddIncl`/`ddL`/`ddOrdX`/`ddOrdY` (3301 "preserving its specified maps and distinguished data"; Definition 5.2(2) "Fixed distinguished data are included in this request").
