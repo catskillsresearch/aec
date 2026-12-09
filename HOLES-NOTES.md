@@ -5077,6 +5077,9 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). The previous `infra_84_layout_t
 
 REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently closed levels, C has amalgamation." aec.tex 3399: the levels of Lemma 8.4 are "sufficiently closed levels where Lemma 8.3 holds." The tail in `infra_84_built` was only required to sit inside the Lemma 8.3 tail. Comparing the marginal of `b` over `A_{H'}` with the prescribed type uses `infra_79s_trans_at`, which needs `General.AmalgamationAt` at the level of `T`. The tail is therefore also an amalgamation subclass, the same cut `infra_83_values_general` takes from `infra_79s_amalgam_subclass`. `infra_84_built_marg` takes that amalgamation at `F.μ`.
 
+### infra_84_built_marg proved (Dec 9)
+`b/C` is `P.assign C`. Restricting along `A_{H'} → C` and using `P.TiedAlongGeneral` puts both the prescribed type of `A_{H'}` and the restricted mark over `A_{H'}`. `infra_79s_trans_at` composes them at level `μ`, where amalgamation is assumed. The `T'` reading is the same with `b'` through `U ≃ U'`. The reindex of the mark's coordinates uses `Equiv.symm_trans_apply` and `Equiv.symm_apply_apply`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### Handoff (Dec 9, after e60924ef)
 - `a614f526`: split of `infra_84_layout_type_general`. The comparisons are stated on a tail where Lemma 8.3 holds (aec.tex 3399, 3407). Only the assembly states all four conjuncts.
 - `4917f87b`: `infra_84_iso_over_A` proved from `MarkedPair.dominated`. Axioms the standard three.

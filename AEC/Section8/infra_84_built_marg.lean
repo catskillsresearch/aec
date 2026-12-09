@@ -2,7 +2,8 @@ module
 
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.TiedAlongGeneral
-public import AEC.Section7.GeneralIsolation
+public import AEC.Section7.infra_79s_m76_restrict
+public import AEC.Section6.BoundedProducts
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -28,9 +29,50 @@ the prescribed extension, restricted along `A_{H'} → C` (`P.TiedAlongGeneral`,
 marginal of the mark, not the joint type of a tuple `u` with a tuple of `A_{H'}`. -/
 theorem infra_84_built_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    (_hpack : IsWorkingPackage W) (_hTA : P.TiedAlongGeneral) {F : Infra84Frame W P}
-    (B : Infra84Built F) (_hap : General.AmalgamationAt W F.hμ) : Infra84Marg B := by
-  sorry
+    (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral) {F : Infra84Frame W P}
+    (B : Infra84Built F) (hap : General.AmalgamationAt W F.hμ) : Infra84Marg B := by
+  have hμle : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
+  have hpν : (P.assign F.M.hμ B.AH).ν ≤ F.μ := by
+    rw [P.assign_level]
+    exact hμle
+  have one
+      {Tt : W.Object F.μ F.hμ}
+      (cT : SystemArrow K S (W.asSystem F.hμ F.C) (W.asSystem F.hμ Tt))
+      (hcT : W.permitted (X := F.C) (Y := Tt) cT)
+      (val : F.M.bIdx → Occurrence K S (W.asSystem F.hμ Tt))
+      (e : F.M.bIdx ≃ (P.assign F.hμ F.C).idx)
+      (hb : SameGaloisType
+        (⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : TupleOver K S W F.hμ F.C)
+        (P.assign F.hμ F.C) e (Equiv.refl _)) :
+      ∃ e1 : F.M.bIdx ≃ (P.assign F.M.hμ B.AH).idx,
+        SameGaloisType
+          ((⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : TupleOver K S W F.hμ F.C).restrict
+            B.jAH B.hjAH)
+          (P.assign F.M.hμ B.AH) e1 (Equiv.refl _) := by
+    let bC : TupleOver K S W F.hμ F.C := ⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩
+    let r1 := (P.assign F.hμ F.C).restrict B.jAH B.hjAH
+    have hr1 : r1.ν = F.μ := by
+      show (P.assign F.hμ F.C).ν = F.μ
+      exact P.assign_level F.hμ F.C
+    have hres := infra_79s_sameGalois_restrict B.jAH B.hjAH hb
+    obtain ⟨hTied, -⟩ := hTA B.AH F.C B.jAH B.hjAH
+    have htrans := infra_79s_trans_at hpack hap hr1 hpν (le_refl F.μ) hTied
+      (SameGaloisType.symm hres)
+    let eTA := (P.arity F.M.hμ B.AH).trans (P.arity F.hμ F.C).symm
+    refine ⟨e.trans eTA.symm, ?_⟩
+    exact infra_79s_sameGalois_reindex (SameGaloisType.symm htrans) eTA.symm
+      (e.trans eTA.symm) (Equiv.refl _)
+      (fun j => Equiv.symm_trans_apply e eTA.symm j)
+      (fun j => (Equiv.symm_apply_apply eTA j).symm)
+  obtain ⟨e, hb⟩ := F.hb
+  obtain ⟨e', hb'⟩ := F.hb'
+  have hT := one F.cT F.hcT (fun j => F.uT.mapOcc (F.M.b j)) e hb
+  have hT' := one F.cT' F.hcT' (fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j))) e' hb'
+  refine ⟨?_, ?_⟩
+  · obtain ⟨e1, h⟩ := hT
+    exact ⟨e1, h⟩
+  · obtain ⟨e1, h⟩ := hT'
+    exact ⟨e1, h⟩
 
 end
 end AEC
