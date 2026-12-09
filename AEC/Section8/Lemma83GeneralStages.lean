@@ -482,6 +482,14 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   genX : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
     ((W.template.present (JH I hI).α).obj v).carrier ≃[K.τ]
       ((W.asSystem (hT.1 hI) (X I hI)).obj v).carrier
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `X_H = F(J_H)` (aec.tex 3364
+  "X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)") is an isomorphism of systems, so it commutes
+  with the specified maps, as `Sample83G.eJ_edge` does for the sample. -/
+  genX_edge : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T)
+    (i j : S.Vertex) (h : S.specified i j)
+    (x : ((W.template.present (JH I hI).α).obj i).carrier),
+    (W.asSystem (hT.1 hI) (X I hI)).edge h (genX I hI i x) =
+      genX I hI j ((W.template.present (JH I hI).α).edge h x)
   genY : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
     ((W.template.present (ZH I hI).α).obj v).carrier ≃[K.τ]
       ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier
@@ -492,6 +500,14 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   genL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
     ((W.template.present ((JH I hI).α ⊕ₗ (WH I hI).α)).obj v).carrier ≃[K.τ]
       ((W.asSystem (hT.1 hI) (LH I hI)).obj v).carrier
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `L_H = F(J_H + W_H)` (aec.tex 3364
+  "L_H = F(J_H + W_H)") is an isomorphism of systems, so it commutes with the specified maps, as
+  `Sample83G.eL_edge` does for the sample. -/
+  genL_edge : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T)
+    (i j : S.Vertex) (h : S.specified i j)
+    (x : ((W.template.present ((JH I hI).α ⊕ₗ (WH I hI).α)).obj i).carrier),
+    (W.asSystem (hT.1 hI) (LH I hI)).edge h (genL I hI i x) =
+      genL I hI j ((W.template.present ((JH I hI).α ⊕ₗ (WH I hI).α)).edge h x)
   genXL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v x,
     (toLH I hI).onVertex v ((incl I hI).onVertex v (genX I hI v x)) =
       genL I hI v ((W.template.onOrder (sumLexEmbedLeftIncl (JH I hI).α (WH I hI).α)).onVertex v x)

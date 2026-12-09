@@ -54,11 +54,12 @@ theorem infra_83_bm_toA_general {K : AbstractElementaryClass.{u}} {S : SystemSha
       ∀ v x, G.onVertex v ((D.toLH I hI).onVertex v ((D.incl I hI).onVertex v x)) =
         E.Sm.toL.onVertex v (E.Sm.M.incl.onVertex v (toA.onVertex v x)) := by
   obtain ⟨toA, hA⟩ := infra_83_bm_tr_arrow_general W (D.X I hI) E.Sm.M.X φJ
-    (D.genX I hI) E.Sm.eJ
+    (D.genX I hI) E.Sm.eJ (D.genX_edge I hI) (fun i j h x => E.Sm.eJ_edge h x)
   have hsA := infra_83_bm_tr_strong_general D hLS toA
   have hdA := infra_83_bm_tr_dd_general W hSL φJ (D.genX I hI) E.Sm.eJ toA hA
   obtain ⟨G, hGeq⟩ := infra_83_bm_tr_arrow_general W (D.LH I hI) E.Sm.L
     (Charts83G.lexSumEmb83 φJ φW) (D.genL I hI) E.Sm.eL
+    (D.genL_edge I hI) (fun i j h x => E.Sm.eL_edge h x)
   have hsG := infra_83_bm_tr_strong_general D hLS G
   have hdG := infra_83_bm_tr_dd_general W hSL (Charts83G.lexSumEmb83 φJ φW)
     (D.genL I hI) E.Sm.eL G hGeq

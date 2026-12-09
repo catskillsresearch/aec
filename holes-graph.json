@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T11:59:41Z",
+ "updated": "2026-12-09T12:08:28Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 46,
- "doneCount": 1640,
+ "sorryCount": 45,
+ "doneCount": 1641,
  "counts": {
-  "open": 37,
+  "open": 36,
   "blocked": 30,
   "provisional": 105,
-  "done": 1640,
+  "done": 1641,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 36,
   "blocked": 30,
   "provisional": 73,
-  "done": 1473,
+  "done": 1474,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_toA_general",
+   "id": "infra_83_bm_tr_arrow_general",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -38154,7 +38154,7 @@
    "file": "AEC/Section8/infra_83_bm_toA_general.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_bm_tr_arrow_general, infra_83_bm_tr_comm_general, infra_83_bm_tr_dd_general, infra_83_bm_tr_strong_general. aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; 3368",
+   "detail": "aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; 3368",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -38170,7 +38170,6 @@
     "infra_83_bm_tr_strong_general"
    ],
    "blockers": [
-    "infra_83_bm_tr_arrow_general",
     "infra_83_bm_tr_comm_general",
     "infra_83_bm_tr_dd_general",
     "infra_83_bm_tr_strong_general"
@@ -38189,7 +38188,7 @@
    "label": "Lemma 8.3 (scheme): the host-order arrow induced by a chart embedding",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_tr_arrow_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; aec.tex 2103 'Substitution of positions along an order embedding induces an arrow'",
    "path": "main",
@@ -38204,7 +38203,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -69564,7 +69562,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_tr_arrow_general",
   "infra_83_bm_tr_comm_general",
   "infra_83_bm_tr_dd_general",
   "infra_83_bm_tr_strong_general",

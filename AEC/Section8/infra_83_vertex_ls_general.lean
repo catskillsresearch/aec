@@ -28,6 +28,58 @@ theorem strong_equiv83 {K : AbstractElementaryClass.{u}} {A B : Model K.τ} (hA 
     ext x; rfl
   rwa [he] at h
 
+/-- One side of a doubled system, with the specified maps of that side. -/
+def restrictSide83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (side : S.Vertex → S.doubled.Vertex)
+    (hs : ∀ {i j}, S.specified i j → S.doubled.specified (side i) (side j))
+    (A : SystemObject K S.doubled) : SystemObject K S where
+  obj v := A.obj (side v)
+  inK v := A.inK (side v)
+  edge h := A.edge (hs h)
+  edge_strong h := A.edge_strong (hs h)
+
+/-- A doubled-shape arrow, read on one side. -/
+def restrictSideArrow83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (side : S.Vertex → S.doubled.Vertex)
+    (hs : ∀ {i j}, S.specified i j → S.doubled.specified (side i) (side j))
+    {A B : SystemObject K S.doubled} (g : SystemArrow K S.doubled A B) :
+    SystemArrow K S (restrictSide83 side hs A) (restrictSide83 side hs B) where
+  onVertex v := g.onVertex (side v)
+  onVertex_strong v := g.onVertex_strong (side v)
+  comm h := g.comm (hs h)
+
+/-- Read a system arrow through vertexwise `τ`-isomorphisms that carry the specified maps. -/
+def conjugate83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {X Y A B : SystemObject K S} (g : SystemArrow K S A B)
+    (eA : ∀ v, (A.obj v).carrier ≃[K.τ] (X.obj v).carrier)
+    (eB : ∀ v, (B.obj v).carrier ≃[K.τ] (Y.obj v).carrier)
+    (hA : ∀ i j (h : S.specified i j) x, X.edge h (eA i x) = eA j (A.edge h x))
+    (hB : ∀ i j (h : S.specified i j) x, Y.edge h (eB i x) = eB j (B.edge h x)) :
+    SystemArrow K S X Y where
+  onVertex v := ((eB v).toEmbedding.comp (g.onVertex v)).comp (eA v).symm.toEmbedding
+  onVertex_strong v :=
+    K.strong_trans _ _ (strong_equiv83 (X.inK v) (eA v).symm)
+      (K.transport_strong _ (eB v) (g.onVertex_strong v))
+  comm {i j} h := by
+    ext y
+    obtain ⟨x, rfl⟩ := (eA i).surjective y
+    have hg := DFunLike.congr_fun (g.comm h) x
+    simp only [Language.Embedding.comp_apply] at hg ⊢
+    rw [hA i j h x]
+    simp only [Language.Equiv.coe_toEmbedding, Language.Equiv.symm_apply_apply]
+    rw [hg, hB i j h]
+
+theorem conjugate83_apply {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {X Y A B : SystemObject K S} (g : SystemArrow K S A B)
+    (eA : ∀ v, (A.obj v).carrier ≃[K.τ] (X.obj v).carrier)
+    (eB : ∀ v, (B.obj v).carrier ≃[K.τ] (Y.obj v).carrier) hA hB v x :
+    (conjugate83 g eA eB hA hB).onVertex v (eA v x) = eB v (g.onVertex v x) := by
+  unfold conjugate83
+  rw [Language.Embedding.comp_apply, Language.Embedding.comp_apply]
+  rw [Language.Equiv.coe_toEmbedding (eA v).symm]
+  rw [Language.Equiv.symm_apply_apply (eA v)]
+  rw [Language.Equiv.coe_toEmbedding (eB v)]
+
 /-- **Transport of a doubled-shape arrow along vertexwise presentations** (shared by both
 components of the transported `F^b(f)`): read one side `side` of `g : A → B` through the
 isomorphisms `eA`, `eB` that carry the specified maps. -/
@@ -40,19 +92,8 @@ def transport83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (eB : ∀ v, (B.obj (side v)).carrier ≃[K.τ] (Y.obj v).carrier)
     (hA : ∀ i j (h : S.specified i j) x, X.edge h (eA i x) = eA j (A.edge (hs h) x))
     (hB : ∀ i j (h : S.specified i j) x, Y.edge h (eB i x) = eB j (B.edge (hs h) x)) :
-    SystemArrow K S X Y where
-  onVertex v := ((eB v).toEmbedding.comp (g.onVertex (side v))).comp (eA v).symm.toEmbedding
-  onVertex_strong v :=
-    K.strong_trans _ _ (strong_equiv83 (X.inK v) (eA v).symm)
-      (K.transport_strong _ (eB v) (g.onVertex_strong (side v)))
-  comm {i j} h := by
-    ext y
-    obtain ⟨x, rfl⟩ := (eA i).surjective y
-    have hg := DFunLike.congr_fun (g.comm (hs h)) x
-    simp only [Language.Embedding.comp_apply] at hg ⊢
-    rw [hA i j h x]
-    simp only [Language.Equiv.coe_toEmbedding, Language.Equiv.symm_apply_apply]
-    rw [hg, hB]
+    SystemArrow K S X Y :=
+  conjugate83 (restrictSideArrow83 side hs g) eA eB hA hB
 
 theorem transport83_apply {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {X Y : SystemObject K S} {A B : SystemObject K S.doubled}
@@ -61,8 +102,8 @@ theorem transport83_apply {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     (g : SystemArrow K S.doubled A B)
     (eA : ∀ v, (A.obj (side v)).carrier ≃[K.τ] (X.obj v).carrier)
     (eB : ∀ v, (B.obj (side v)).carrier ≃[K.τ] (Y.obj v).carrier) hA hB v x :
-    (transport83 side hs g eA eB hA hB).onVertex v (eA v x) = eB v (g.onVertex (side v) x) := by
-  simp [transport83]
+    (transport83 side hs g eA eB hA hB).onVertex v (eA v x) = eB v (g.onVertex (side v) x) :=
+  conjugate83_apply (restrictSideArrow83 side hs g) eA eB hA hB v x
 
 /-- English (Lemma 8.3 proof, 3368-3370): "The vertex LS witnesses prove X_H → Y_H → L_H
 componentwise strong over X_H → L_H. They also prove this for maps induced by order embeddings of H,

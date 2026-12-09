@@ -99,10 +99,12 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       ZH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 1 I⟩
       WH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 2 I⟩
       genX := Charts83G.eXo Hc A SL.pres
+      genX_edge := fun I _ _ _ hI i j h x => Charts83G.eXo_edge Hc A SL.pres I hI h x
       genY := Charts83G.eYo Hc A SL.pres
       LH := Charts83G.Lo Hc A SL.pres
       toLH := Charts83G.toLo Hc A SL.pres
       genL := Charts83G.eLo Hc A SL.pres
+      genL_edge := fun I _ _ _ hI i j h x => Charts83G.eLo_edge Hc A SL.pres I hI h x
       genXL := fun I _ _ _ hI v x => by
         show Charts83G.eLo Hc A SL.pres I hI v ((Charts83G.XY Hc).lam I v
           ((Charts83G.eYo Hc A SL.pres I hI v).symm (Charts83G.eYo Hc A SL.pres I hI v
