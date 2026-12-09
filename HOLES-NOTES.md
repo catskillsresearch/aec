@@ -5115,6 +5115,13 @@ One equivalence `e`, built as `Equiv.sumEmpty` at the index `(ι ⊕ bIdx) ⊕ �
 ### infra_84_lift_mu and infra_84_align_common (stubs, Dec 9)
 REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ` and takes the Lemma 8.3 marked arrow (aec.tex 3369, mixed sizes). `infra_84_align_common` is one equivalence `e : (ι ⊕ bIdx) ⊕ β ≃ ((ι ⊕ bIdx) ⊕ β) ⊕ PEmpty`, shared by the `T`, `T'`, and layout lists.
 
+### Handoff (Dec 9, after 192e2c25)
+- `192e2c25`: `general_lemma_7_2_mixed` proved by packaging `infra_72s_tied_of_isolated_mixed` and `infra_72s_mixed_isolated`. Axioms the standard three. Stubs `infra_84_joint_U`, `infra_84_joint_C`, `infra_84_joint_restrict`, `infra_84_joint_params`.
+- `infra_84_built_embed` and `infra_84_built` stay sorry. The testing-tail presentation is not the base copy of `D.template`.
+- `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are not sorry-free.
+- Sorry count 49. Done 1637.
+- Next leaf: `infra_84_joint_U` (column 1, Section 8). aec.tex 3412: "each bounded tuple of U, together with b, is isolated over A, whereas the marginal of b over A_{H'} is the prescribed free extension. Lemma 7.2 determines its joint type." Apply `general_lemma_7_2` at level `ν` along `B.aAH`. `infra_85_core` was not started.
+
 ### Lemma 7.2 mixed, any scheme (Dec 9)
 aec.tex 3112–3118: "Suppose A ≤ B, q = tp(u, c/A) is isolated relative to u, and an actual coupling over B satisfies tp(u/B) = tp(u/A)^fr_B. Then tp(u, c/B) = q^fr_B. Moreover this type is isolated relative to u, using the same isolating fragment as q. The second assertion also holds when A is at a smaller eligible level than B, provided (u, c) and the required uniform bounds are below the level of A." aec.tex 3329: "Their joint types with the marks lift freely by the mixed-level form of Lemma 7.2."
 
