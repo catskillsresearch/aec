@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T12:25:12Z",
+ "updated": "2026-12-09T12:28:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 43,
- "doneCount": 1641,
+ "doneCount": 1639,
  "counts": {
   "open": 34,
   "blocked": 30,
   "provisional": 105,
-  "done": 1641,
+  "done": 1639,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 34,
   "blocked": 30,
   "provisional": 73,
-  "done": 1474,
+  "done": 1472,
   "idk": 0
  },
  "legend": {
@@ -37298,8 +37298,7 @@
     "infra_83_pairR_template",
     "infra_83_pieces_coord_natural",
     "infra_83_pieces_rel_natural",
-    "infra_83_rep_language",
-    "infra_83_sample_X_hull_eq_FJ"
+    "infra_83_rep_language"
    ],
    "blockers": []
   },
@@ -37573,8 +37572,7 @@
     "infra_83_pairMS2_limit_local",
     "infra_83_pairMS2_template",
     "infra_83_pieces_coord_natural",
-    "infra_83_pieces_rel_natural",
-    "infra_83_sample_Y_hull_eq_FZ"
+    "infra_83_pieces_rel_natural"
    ],
    "blockers": []
   },
@@ -45454,44 +45452,6 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
-  },
-  {
-   "id": "infra_83_sample_X_hull_eq_FJ",
-   "label": "Lemma 8.3 proof: in a sample, the X-language hull of J-skeleton points is exactly F(J_H) for its chart J_H",
-   "section": 8,
-   "file": "AEC/Section8/LabRepHull83.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 105: Lab83.hull_eq_chart (hypotheses supplied by infra_83_pairR_samples).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: in a sample, the X-language hull of J-skeleton points is exactly F(J_H) for its chart J_H",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
-  },
-  {
-   "id": "infra_83_sample_Y_hull_eq_FZ",
-   "label": "Lemma 8.3 proof: in a sample, the Y-language hull of Y-points (one a transported skeleton point) is exactly e(F(Z_H)) for its chart Z_H",
-   "section": 8,
-   "file": "AEC/Section8/LabRepHull83.lean",
-   "status": "done",
-   "blocker": null,
-   "detail": "Cycle 105: Lab83.hull_eq_chartT (hypotheses supplied by infra_83_pairR_samples).",
-   "path": "main",
-   "kind": "infra",
-   "paperGoal": false,
-   "paper": "Lemma 8.3 proof: in a sample, the Y-language hull of Y-points (one a transported skeleton point) is exactly e(F(Z_H)) for its chart Z_H",
-   "sectionTitle": "Section 8",
-   "verified": true,
-   "sorryCount": 0,
-   "holes": [],
-   "deps": [],
-   "blockers": []
   },
   {
    "id": "infra_83_sample_expansion_general",
@@ -60345,17 +60305,7 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_sample_X_hull_eq_FJ",
-   "to": "infra_83_X_hull_eq_FJ",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_chart_generation_Y",
-   "to": "infra_83_Y_hull_eq_FZ",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_sample_Y_hull_eq_FZ",
    "to": "infra_83_Y_hull_eq_FZ",
    "kind": "hard"
   },

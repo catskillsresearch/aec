@@ -2,7 +2,6 @@ module
 
 public import AEC.Section8.Lemma83PairDemandM
 public import AEC.Section8.HullColorsFormula83
-public import AEC.Section8.LabRepHull83
 
 @[expose] public section
 
