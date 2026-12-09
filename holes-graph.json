@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T16:38:37Z",
+ "updated": "2026-12-09T16:40:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 45,
- "doneCount": 1617,
+ "sorryCount": 44,
+ "doneCount": 1618,
  "counts": {
-  "open": 36,
+  "open": 35,
   "blocked": 28,
   "provisional": 99,
-  "done": 1617,
+  "done": 1618,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 36,
+  "open": 35,
   "blocked": 28,
   "provisional": 68,
-  "done": 1449,
+  "done": 1450,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_core",
+   "id": "infra_84_present_general",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -47048,7 +47048,7 @@
    "file": "AEC/Section8/infra_84_core.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_bound_general, infra_84_cor67_general, infra_84_determine_general, infra_84_embed_general, infra_84_present_general, infra_84_strip_general, infra_84_subobject_general. Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
+   "detail": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47062,7 +47062,6 @@
     "infra_84_cor67_general",
     "infra_84_determine_general",
     "infra_84_embed_general",
-    "infra_84_present_general",
     "infra_84_strip_general",
     "infra_84_subobject_general"
    ],
@@ -48152,7 +48151,7 @@
    "label": "8.4 present the pair",
    "section": 8,
    "file": "AEC/Section8/infra_84_present_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Present (A, U, b) as F^b(H).",
    "path": "main",
@@ -48161,7 +48160,7 @@
    "paper": "8.4 present the pair",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -48169,7 +48168,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -68742,7 +68740,6 @@
   "infra_84_cor67_general",
   "infra_84_determine_general",
   "infra_84_embed_general",
-  "infra_84_present_general",
   "infra_84_strip_general",
   "infra_84_subobject_general",
   "infra_9_6_above",

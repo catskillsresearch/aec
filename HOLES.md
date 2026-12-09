@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T16:38:37Z\
-**`sorry` tokens in `AEC/`:** 45 · 36 open · 28 blocked · 0 idk · 1617 done + 99 provisional · 1780 nodes.
+**Updated:** 2026-12-09T16:40:22Z\
+**`sorry` tokens in `AEC/`:** 44 · 35 open · 28 blocked · 0 idk · 1618 done + 99 provisional · 1780 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_core` | open | blocked |
+| `infra_84_present_general` | open | done |
 
 ## Open now
 
@@ -51,7 +51,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 | `AEC/Section8/infra_84_cor67_general.lean` |  |
 | `infra_84_determine_general` | infra | 8.4 determination | `AEC/Section8/infra_84_determine_general.lean` |  |
 | `infra_84_embed_general` | infra | 8.4 embed into the strip | `AEC/Section8/infra_84_embed_general.lean` |  |
-| `infra_84_present_general` | infra | 8.4 present the pair | `AEC/Section8/infra_84_present_general.lean` |  |
 | `infra_84_strip_general` | infra | 8.4 strip extension | `AEC/Section8/infra_84_strip_general.lean` |  |
 | `infra_84_subobject_general` | infra | 8.4 level-ν subobject | `AEC/Section8/infra_84_subobject_general.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
@@ -1559,7 +1558,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_84_bound_general` | infra | 8.4 testing bound |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | open | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
-| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_bound_general`, `infra_84_cor67_general`, `infra_84_determine_general`, `infra_84_embed_general`, `infra_84_present_general`, `infra_84_strip_general`, `infra_84_subobject_general` |
+| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_bound_general`, `infra_84_cor67_general`, `infra_84_determine_general`, `infra_84_embed_general`, `infra_84_strip_general`, `infra_84_subobject_general` |
 | open | `infra_84_determine_general` | infra | 8.4 determination |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | open | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
@@ -1593,7 +1592,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_pair_generator_tests_agree` | infra | Lemma 8.4 (P.scheme): generator tests on bounded segment parts (X1,X2 <= g sigma) give full placed agreement over the pair |  |
 | done | `infra_84_placed_comparison_general` | infra | 8.4 placed comparison / Prop 6.3 (general) |  |
 | done | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) |  |
-| open | `infra_84_present_general` | infra | 8.4 present the pair |  |
+| done | `infra_84_present_general` | infra | 8.4 present the pair |  |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
 | provisional | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `infra_84_core` |
 | done | `infra_84_sameD_of_eq` | infra | Pointwise rewriting in D-diagram equality |  |

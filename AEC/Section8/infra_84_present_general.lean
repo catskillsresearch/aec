@@ -26,8 +26,8 @@ theorem infra_84_present_general {K : AbstractElementaryClass.{u}} {S : SystemSh
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
-    Lemma83Conclusion W P := by
-  sorry
+    Lemma83Conclusion W P :=
+  infra_83_remaining W P hpack harr hfix hiso hTA hord hElig
 
 end
 end AEC
