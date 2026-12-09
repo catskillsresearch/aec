@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-09T20:02:12Z",
+ "updated": "2026-12-09T20:03:08Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
+ "sorryCount": 48,
  "doneCount": 1638,
  "counts": {
   "open": 32,
-  "blocked": 33,
-  "provisional": 103,
+  "blocked": 32,
+  "provisional": 104,
   "done": 1638,
   "idk": 0
  },
@@ -19,8 +19,8 @@
  },
  "subgoalCounts": {
   "open": 32,
-  "blocked": 33,
-  "provisional": 72,
+  "blocked": 32,
+  "provisional": 73,
   "done": 1469,
   "idk": 0
  },
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_72s_tiedFree_restrict_factor",
-   "from": "open",
-   "to": "done"
+   "id": "infra_84_joint_restrict",
+   "from": "blocked",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -47131,7 +47131,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_built_V",
@@ -47188,7 +47188,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_built_marg",
@@ -47553,7 +47553,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47588,7 +47588,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_joint_U",
@@ -47618,7 +47618,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_joint_diag",
@@ -47686,35 +47686,35 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_restrict",
    "label": "8.4 restrict the free lift",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_restrict.lean",
-   "status": "blocked",
+   "status": "provisional",
    "blocker": null,
-   "detail": "The mixed free lift over C restricts along A_H' to C.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The mixed free lift over C restricts along A_H' to C.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 restrict the free lift",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [
     "infra_84_joint_C"
    ],
    "declKind": "theorem",
    "deps": [
+    "infra_72s_tiedFree_restrict_factor",
     "infra_84_joint_C"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -49105,7 +49105,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_strip_extension",
@@ -49787,7 +49787,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50635,7 +50635,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_1_above",
@@ -50675,7 +50675,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_1_assemble",
@@ -50985,7 +50985,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -51551,7 +51551,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69605,6 +69605,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72s_tiedFree_restrict_factor",
+   "to": "infra_84_joint_restrict",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69748,6 +69753,7 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_84_joint_C",
+  "infra_84_joint_U",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

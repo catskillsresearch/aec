@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.infra_84_joint_C
+public import AEC.Section7.infra_72s_tiedFree_restrict_factor
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -35,13 +36,26 @@ theorem infra_84_joint_restrict {K : AbstractElementaryClass.{u}} {S : SystemSha
         TupleOver K S W F.hμ F.C)
       (Equiv.refl (F.M.bIdx ⊕ ι)))
     (hfact : SystemArrow.comp B.aAH B.jAH = F.aC) :
-    General.IsTiedFree B.aAH
+    General.IsTiedFreeMixed B.aAH
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
       ((⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
         TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH)
       (Equiv.refl (F.M.bIdx ⊕ ι)) := by
-  sorry
+  have hlev : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
+  have hι : #ι < F.M.μ := F.hM.symm ▸ hu
+  have hidx : #(F.M.bIdx ⊕ ι) < F.M.μ := by
+    haveI : Finite F.M.bIdx :=
+      Finite.of_equiv _ (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
+    have hb : #F.M.bIdx < ℵ₀ := Cardinal.lt_aleph0_of_finite _
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt (W.eligible_infinite _ F.M.hμ) (hb.trans_le (W.eligible_infinite _ F.M.hμ)) hι
+  exact infra_72s_tiedFree_restrict_factor (le_refl F.M.μ) hlev F.aC F.haC B.aAH B.haAH
+    B.jAH B.hjAH hfact (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
+    (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
+      Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
+      TupleOver K S W F.hμ F.C)
+    (Equiv.refl _) hidx hC
 
 end
 end AEC

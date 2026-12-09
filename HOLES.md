@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T20:02:12Z\
-**`sorry` tokens in `AEC/`:** 49 · 32 open · 33 blocked · 0 idk · 1638 done + 103 provisional · 1806 nodes.
+**Updated:** 2026-12-09T20:03:08Z\
+**`sorry` tokens in `AEC/`:** 48 · 32 open · 32 blocked · 0 idk · 1638 done + 104 provisional · 1806 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_72s_tiedFree_restrict_factor` | open | done |
+| `infra_84_joint_restrict` | blocked | provisional |
 
 ## Open now
 
@@ -1577,7 +1577,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
 | blocked | `infra_84_joint_params` | infra | 8.4 joint with parameters | `infra_84_joint_U`, `infra_84_joint_restrict` |
-| blocked | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift | `infra_84_joint_C` |
+| provisional | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift | `infra_84_joint_C` |
 | done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
 | done | `infra_84_layout_agree_single` | infra | Lemma 8.4 (P.scheme): over a layout object charted onto E(I1 +lex I2), the Lemma 7.2 extensions have lifting placements with the same full comparison |  |
