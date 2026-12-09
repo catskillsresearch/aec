@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T14:14:58Z",
+ "updated": "2026-12-09T14:17:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1590,
+ "sorryCount": 43,
+ "doneCount": 1591,
  "counts": {
-  "open": 35,
+  "open": 34,
   "blocked": 29,
   "provisional": 106,
-  "done": 1590,
+  "done": 1591,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 35,
+  "open": 34,
   "blocked": 29,
   "provisional": 74,
-  "done": 1423,
+  "done": 1424,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_elem_general",
+   "id": "infra_83_bm_elem_arrow_general",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -37829,7 +37829,7 @@
    "label": "Lemma 8.3 (scheme): G carries the entry of L_H to the sample occurrence",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_elem_arrow_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3382 'The host-order embedding identifies u with u_*'",
    "path": "main",
@@ -37838,7 +37838,7 @@
    "paper": "Lemma 8.3 (scheme): G carries the entry of L_H to the sample occurrence",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
@@ -37846,7 +37846,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]
@@ -37873,7 +37872,6 @@
     "infra_83_bm_elem_term_general"
    ],
    "blockers": [
-    "infra_83_bm_elem_arrow_general",
     "infra_83_bm_elem_rep_general",
     "infra_83_bm_elem_term_general"
    ],
@@ -68107,7 +68105,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_elem_arrow_general",
   "infra_83_bm_elem_rep_general",
   "infra_83_bm_elem_term_general",
   "infra_83_bm_img_general",

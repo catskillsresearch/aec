@@ -4827,3 +4827,6 @@ aec.tex 3378: "The specified positions match those representing an actual tuple 
 - `infra_83_bm_elem_rep_general` (sorry): the `J_H + W_H` representation of the entry (`repLH`) is sent by `lexSumEmb83 φJ φW` to the representation of that occurrence (`ExpWit83.repL`, `BMChartMatch83`).
 - `infra_83_bm_elem_arrow_general` (sorry): `G` carries `toLH y` to `toL` of that occurrence (`hGdef`, `realize_map`).
 - `infra_83_bm_elem_general` is proved from the three. Its statement is unchanged. Edges: each stub → `infra_83_bm_elem_general`.
+
+### infra_83_bm_elem_arrow_general proved (Dec 9)
+English (aec.tex 3382): "The host-order embedding identifies u with u_*." `hGdef` reads `G` as substitution along `lexSumEmb83 φJ φW`. `realize_map` commutes that substitution with realization, and the two equations from `infra_83_bm_elem_rep_general` identify `toLH y` with `genL (realize u)` and `toL ys` with `eL (realize (image u))`. The round-trips are `Equiv.apply_symm_apply`. Axioms `propext`, `Classical.choice`, `Quot.sound`.

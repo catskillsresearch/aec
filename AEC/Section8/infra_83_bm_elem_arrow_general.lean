@@ -42,7 +42,8 @@ theorem infra_83_bm_elem_arrow_general {K : AbstractElementaryClass.{u}} {S : Sy
         (Charts83G.lexSumEmb83 φJ φW).strictMono.comp u.increasing⟩ =
       (E.Sm.eL y.1).symm (E.Sm.toL.onVertex y.1 ys)) :
     G.onVertex y.1 ((D.toLH I hI).onVertex y.1 y.2) = E.Sm.toL.onVertex y.1 ys := by
-  sorry
+  rw [← (D.genL I hI y.1).apply_symm_apply ((D.toLH I hI).onVertex y.1 y.2), ← hH, hGdef,
+    SL.fs.realize_map, hS, (E.Sm.eL y.1).apply_symm_apply]
 
 end
 end AEC
