@@ -4868,7 +4868,6 @@
   ],
   "infra_83_charts_size_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7218,7 +7217,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T05:58:29Z",
+ "generated": "2026-12-09T06:02:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -4517,3 +4517,6 @@ From `SL.expands`: the chart sorts are the ranges of the injective chart maps cJ
 
 ### infra_83_colMap_functor proved (Dec 9)
 On generators `ι_s x` (`OCol83.iota_surj`, `colMap_iota`): the image index sets agree (`Finset.map` of the identity; `imageIndex_trans`) and order embeddings between finite ordinals of equal size are equal (`StrictMono.eq_id`), so `iota_cast83` identifies both sides; composition by `hcomp`. Model-independent, about the shared `OCol83`.
+
+### infra_83_charts_size_general proved (Dec 9)
+English 3366: "The increasing distinguished sequences pad the chart orders." Upper bound: `OCol83.card_col_le` with hulls of size at most `|L| + ℵ₀` (term count, `Language.Term.card_le`), times `|Finset I| = |I|`. Lower bound and padding: `OCol83.exists_coord_embedding` on the slot entries (`slotEl`, increasing by `Hc.hρ` via `witB_realize2`), then `General.isPadded_of_embedding` from the well-order `I`; the sum `J_I + W_I` via `inl`. No new decisions.
