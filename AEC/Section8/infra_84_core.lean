@@ -1,6 +1,12 @@
 module
 
-public import AEC.Section8.ResultsSupport
+public import AEC.Section8.infra_84_present_general
+public import AEC.Section8.infra_84_subobject_general
+public import AEC.Section8.infra_84_strip_general
+public import AEC.Section8.infra_84_embed_general
+public import AEC.Section8.infra_84_cor67_general
+public import AEC.Section8.infra_84_bound_general
+public import AEC.Section8.infra_84_determine_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -20,11 +26,22 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the standing hypotheses of Lemma 8.3
+(`hfix`, `hTA`, `hord`, `hElig`, `[CategoricalUnbounded K]`; aec.tex 3301, 3303), because the proof
+presents the pair by Lemma 8.3 (aec.tex 3407 "Present (A, U, b) as F^b(H)"). -/
 theorem infra_84_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P := by
-  sorry
+  exact infra_84_determine_general W P hpack harr hfix hiso hTA hord hElig
+    (infra_84_present_general W P hpack harr hfix hiso hTA hord hElig)
+    (infra_84_subobject_general W hpack)
+    (infra_84_strip_general : Infra84Strip.{u})
+    (infra_84_embed_general W hpack)
+    (infra_84_cor67_general W hpack)
+    (infra_84_bound_general W hpack)
 
 end
 end AEC

@@ -20,10 +20,12 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_84_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P :=
-  infra_84_core W P hpack harr hiso
+  infra_84_core W P hpack harr hfix hiso hTA hord hElig
 
 end
 end AEC

@@ -528,6 +528,14 @@ public import AEC.Section8.infra_83_ba_mark_locate_general
 public import AEC.Section8.infra_83_ba_mark_transport_general
 public import AEC.Section8.infra_83_ba_mark_sample_general
 public import AEC.Section8.infra_83_ba_mark_join_general
+public import AEC.Section8.Lemma84Route
+public import AEC.Section8.infra_84_present_general
+public import AEC.Section8.infra_84_subobject_general
+public import AEC.Section8.infra_84_strip_general
+public import AEC.Section8.infra_84_embed_general
+public import AEC.Section8.infra_84_cor67_general
+public import AEC.Section8.infra_84_bound_general
+public import AEC.Section8.infra_84_determine_general
 public import AEC.Section8.infra_83_ba_mark_general
 public import AEC.Section8.infra_83_ba_match_general
 public import AEC.Section8.infra_83_sample_dd_host_general

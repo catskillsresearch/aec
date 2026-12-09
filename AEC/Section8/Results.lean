@@ -118,8 +118,10 @@ theorem lemma_8_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- English (Lemma 8.4): assemble testing-beside-isolated-pair from English-step tips. -/
 theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P := by
   have := infra_84_present_Fb_general W P hpack harr hiso
   have := infra_84_strip_extension_general W P hpack harr hiso
@@ -127,7 +129,7 @@ theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_84_layout_diagrams_general W P hpack harr hiso
   have := infra_84_placed_comparison_general W P hpack harr hiso
   have := infra_84_thin_witness_general W P hpack harr hiso
-  exact infra_84_remaining W P hpack harr hiso
+  exact infra_84_remaining W P hpack harr hfix hiso hTA hord hElig
 /-- **Lemma 8.4** (Testing beside an isolated small upper object; restated cycle 95 to the
 English). English: "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds. Suppose
 A ≤ U, A ≤ C, C ≤ T, T′ are underlying arrows, A, U are at level ν, and C, T, T′ are at level µ.
@@ -142,12 +144,16 @@ Encoding: the small pair is `M` (`A = M.X`, `U = M.Y`, level `ν = M.μ`); its i
 a vertexwise bijective marked arrow `iso : M → M'` that fixes `A` over `C` (`iso.onX ≫ aC' = aC`);
 `b/C` is the prescribed type (`P.assign C`) read in `T` and in `T′`; tests are pairs `(ZU, ZC)`
 read in `T` by `uT`, `cT` and in `T′` by `iso.onY ≫ uT'`, `cT'`. `k` is chosen before the
-objects (uniformity). Hypotheses: the Section 8 conventions. Glue over `infra_84_assemble`. -/
+objects (uniformity). Hypotheses: the Section 8 conventions. Glue over `infra_84_assemble`.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): Lemma 8.3's standing hypotheses
+(aec.tex 3301, 3303), because the proof presents the pair by Lemma 8.3 (aec.tex 3407). -/
 theorem lemma_8_4 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
-    (_hiso : P.CommutesWithIso) : Lemma84Conclusion W P :=
-  infra_84_assemble W P _hpack _harr _hiso
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    Lemma84Conclusion W P :=
+  infra_84_assemble W P hpack harr hfix hiso hTA hord hElig
 /-- English (Lemma 8.5): assemble chain closure from English-step tips. -/
 theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)

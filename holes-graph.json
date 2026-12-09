@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T16:23:27Z",
+ "updated": "2026-12-09T16:38:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 39,
+ "sorryCount": 45,
  "doneCount": 1617,
  "counts": {
-  "open": 30,
-  "blocked": 27,
+  "open": 36,
+  "blocked": 28,
   "provisional": 99,
   "done": 1617,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 30,
-  "blocked": 27,
+  "open": 36,
+  "blocked": 28,
   "provisional": 68,
   "done": 1449,
   "idk": 0
@@ -44,49 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_ba_mark_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_ba_mark_join_general",
+   "id": "infra_84_core",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_bounded_arity_isolation_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_values_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_present_Fb_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_86_from_lemma_8_3",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "lemma_8_3",
-   "from": "provisional",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -94,14 +54,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 12,
+   "T4": 11,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 8,
+   "T4": 9,
    "T5": 2
   },
   "idk": {
@@ -47001,6 +46961,34 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_bound_general",
+   "label": "8.4 testing bound",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_bound_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Close ν under the Proposition 6.3 bound.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 testing bound",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_closedLevel_single",
    "label": "Eligible levels of P are ClosedLevel K P.E P.D P.g",
    "section": 8,
@@ -47026,13 +47014,41 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_cor67_general",
+   "label": "8.4 Corollary 6.7",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_cor67_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Embed A_H' into C over V.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 Corollary 6.7",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_core",
    "label": "Lem 8.4 testing bound",
    "section": 8,
    "file": "AEC/Section8/infra_84_core.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_bound_general, infra_84_cor67_general, infra_84_determine_general, infra_84_embed_general, infra_84_present_general, infra_84_strip_general, infra_84_subobject_general. Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47041,9 +47057,25 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_bound_general",
+    "infra_84_cor67_general",
+    "infra_84_determine_general",
+    "infra_84_embed_general",
+    "infra_84_present_general",
+    "infra_84_strip_general",
+    "infra_84_subobject_general"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_84_bound_general",
+    "infra_84_cor67_general",
+    "infra_84_determine_general",
+    "infra_84_embed_general",
+    "infra_84_present_general",
+    "infra_84_strip_general",
+    "infra_84_subobject_general"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -47063,6 +47095,34 @@
      "unfinishedBlockers": 0
     }
    },
+   "column": 2
+  },
+  {
+   "id": "infra_84_determine_general",
+   "label": "8.4 determination",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_determine_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "A small witness determines the comparisons of v and v'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 determination",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
    "column": 1
   },
   {
@@ -47089,6 +47149,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_embed_general",
+   "label": "8.4 embed into the strip",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_embed_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Embed V over A into A_H'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 embed into the strip",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_84_generator_transfer_iff",
@@ -48060,6 +48148,34 @@
    "column": 7
   },
   {
+   "id": "infra_84_present_general",
+   "label": "8.4 present the pair",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_present_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Present (A, U, b) as F^b(H).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 present the pair",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_range_map_subset",
    "label": "Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X",
    "section": 8,
@@ -48341,6 +48457,33 @@
    "column": 7
   },
   {
+   "id": "infra_84_strip_general",
+   "label": "8.4 strip extension",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_strip_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Append a universal strip, retaining size ν.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 strip extension",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_strip_into_C",
    "label": "8.4 Cor 6.7 arrow form (L2)",
    "section": 8,
@@ -48444,6 +48587,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_subobject_general",
+   "label": "8.4 level-ν subobject",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_subobject_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Include the questioned tuple over A in V ≤ C.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 level-ν subobject",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_84_term_generation_single",
@@ -48832,7 +49003,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49680,7 +49851,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -49720,7 +49891,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -50030,7 +50201,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -50596,7 +50767,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68390,6 +68561,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_present_general",
+   "to": "infra_84_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_subobject_general",
+   "to": "infra_84_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_strip_general",
+   "to": "infra_84_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_embed_general",
+   "to": "infra_84_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_cor67_general",
+   "to": "infra_84_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_bound_general",
+   "to": "infra_84_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_determine_general",
+   "to": "infra_84_core",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68532,10 +68738,13 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_core",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above",
+  "infra_84_bound_general",
+  "infra_84_cor67_general",
+  "infra_84_determine_general",
+  "infra_84_embed_general",
+  "infra_84_present_general",
+  "infra_84_strip_general",
+  "infra_84_subobject_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

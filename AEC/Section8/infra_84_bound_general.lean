@@ -1,0 +1,31 @@
+module
+
+public import AEC.Section8.Lemma84Route
+
+/-!
+- result: Lemma 8.4 (Testing beside an isolated small upper object)
+- source: aec.tex:3415
+- step: Proposition 6.3's bound, with ν closed under the testing and placement costs.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- English (Lemma 8.4 proof, aec.tex 3415): "Proposition 6.3 gives a bound depending on the
+candidate arity and the fixed template, not on H, H' or V." aec.tex 3417: "Close ν under the
+testing and placement costs for this fixed layout." -/
+theorem infra_84_bound_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalUnbounded K] :
+    Infra84Bound W := by
+  sorry
+
+end
+end AEC
