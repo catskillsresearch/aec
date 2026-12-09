@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T07:39:45Z",
+ "updated": "2026-12-09T07:43:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1620,
+ "sorryCount": 43,
+ "doneCount": 1621,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 30,
   "provisional": 107,
-  "done": 1620,
+  "done": 1621,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 30,
   "provisional": 75,
-  "done": 1454,
+  "done": 1455,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_eval_chartlink_general",
+   "id": "infra_83_eval_supp_general",
    "from": "open",
    "to": "done"
   }
@@ -39583,7 +39583,7 @@
    "label": "Lemma 8.3 (scheme): horizontal supports and representation equalities",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_supp_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3364-3374, 3387",
    "path": "main",
@@ -39594,11 +39594,16 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_XY_embed_general",
+    "infra_83_XY_natural_general",
+    "infra_83_XY_transport_general",
+    "infra_83_eval_occ_general",
+    "infra_83_eval_ret_general"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39636,8 +39641,7 @@
     "infra_83_eval_wit_general"
    ],
    "blockers": [
-    "infra_83_eval_dd_general",
-    "infra_83_eval_supp_general"
+    "infra_83_eval_dd_general"
    ],
    "axioms": [
     "propext",
@@ -68638,6 +68642,31 @@
   {
    "from": "infra_83_chart_order_general",
    "to": "infra_83_eval_chartlink_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XY_embed_general",
+   "to": "infra_83_eval_supp_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XY_natural_general",
+   "to": "infra_83_eval_supp_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XY_transport_general",
+   "to": "infra_83_eval_supp_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_ret_general",
+   "to": "infra_83_eval_supp_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_occ_general",
+   "to": "infra_83_eval_supp_general",
    "kind": "hard"
   },
   {

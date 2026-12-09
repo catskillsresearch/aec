@@ -4598,3 +4598,8 @@ English 3374 "Coordinate functions and representations preserve finite support. 
 
 ### infra_83_eval_chartlink_general proved (Dec 9)
 English 3346 "sorts for the orders and charts"; 3364 "the chart positions are chart elements of E_H". The chart element `cH t z` is the value in `EH` of a hull chart element over a finite support (`cH_spec`); the chart sort and the chart order transfer along the L-embeddings `Es` (into `EH`) and `hullEmb` (into the witness sample), and two points of the colimit are compared at the union of their supports. No new hypotheses.
+
+### infra_83_eval_supp_general proved (Dec 9)
+English 3374 "Coordinate functions and representations preserve finite support. Thus the positions representing u in J_H + W_H use a fixed finite number of indices per position"; 3365 "Representation equalities concern fixed finite tuples of terms and therefore hold in actual homogeneous samples".
+- Finitary: every element of `Y_I` comes from a finite level (`template_cover`), hence is supported in that level (`supp_of_cover`).
+- `repX`/`repL`: an element supported in s comes from a level U ⊆ s (`supp_cover`); for `L` its image under λ is the level transport (`level_emb`, `relZL_of`, `XY_spec`). Its positions (plus one padding position, so the support set is nonempty) are chart elements over U, and `cH_term` writes each as a hull term relabelled into the distinguished sequence on s. Shared helper `insupp_of_pos` (positions in Q ⇒ supported in Q). No new hypotheses.

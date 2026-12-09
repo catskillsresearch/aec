@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T07:39:45Z\
-**`sorry` tokens in `AEC/`:** 44 · 34 open · 30 blocked · 0 idk · 1620 done + 107 provisional · 1791 nodes.
+**Updated:** 2026-12-09T07:43:22Z\
+**`sorry` tokens in `AEC/`:** 43 · 33 open · 30 blocked · 0 idk · 1621 done + 107 provisional · 1791 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_eval_chartlink_general` | open | done |
+| `infra_83_eval_supp_general` | open | done |
 
 ## Open now
 
@@ -50,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
 | `infra_83_eval_dd_incl_general` | infra | Lemma 8.3 (scheme): the inclusion and Y_H -> L_H carry the distinguished data | `AEC/Section8/infra_83_eval_dd_incl_general.lean` |  |
-| `infra_83_eval_supp_general` | infra | Lemma 8.3 (scheme): horizontal supports and representation equalities | `AEC/Section8/infra_83_eval_supp_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1275,8 +1274,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_eval_mark_general` | infra | Lemma 8.3 (scheme): the mark of Y_H, carried by F^b(f), named by closed terms |  |
 | done | `infra_83_eval_occ_general` | infra | Lemma 8.3 (scheme): occurrences of Y_H in the expansion, vertex reducts |  |
 | done | `infra_83_eval_ret_general` | infra | Lemma 8.3 (scheme): retractions of the evaluation and their supports |  |
-| open | `infra_83_eval_supp_general` | infra | Lemma 8.3 (scheme): horizontal supports and representation equalities |  |
-| blocked | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `infra_83_eval_dd_general`, `infra_83_eval_supp_general` |
+| done | `infra_83_eval_supp_general` | infra | Lemma 8.3 (scheme): horizontal supports and representation equalities |  |
+| blocked | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `infra_83_eval_dd_general` |
 | done | `infra_83_eval_wit_general` | infra | Lemma 8.3 (scheme): vertex LS witness covers of the evaluated maps |  |
 | provisional | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `infra_83_eval_template_general` |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
