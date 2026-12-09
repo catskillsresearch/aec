@@ -4811,7 +4811,6 @@
   ],
   "infra_83_ba_mark_locate_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7178,7 +7177,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T15:38:12Z",
+ "generated": "2026-12-09T15:48:26Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

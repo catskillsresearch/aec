@@ -2,6 +2,8 @@ module
 
 public import AEC.Section8.BAMatch83
 public import AEC.Section8.infra_83_bm_toA_general
+public import AEC.Section8.infra_83_bm_elem_general
+public import AEC.Section8.infra_83_bm_mark_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -42,7 +44,19 @@ theorem infra_83_ba_mark_locate_general {K : AbstractElementaryClass.{u}} {S : S
           ((D.toLH I hI).onVertex (D.b I hI k).1 (D.b I hI k).2)⟩ :
           Occurrence K S (W.asSystem E.Sm.M.hμ E.Sm.L)) =
         ⟨(E.Sm.M.b (σ k)).1, E.Sm.toL.onVertex (E.Sm.M.b (σ k)).1 (E.Sm.M.b (σ k)).2⟩ := by
-  sorry
+  classical
+  obtain ⟨i0⟩ := ‹Nonempty I›
+  obtain ⟨σ, hσ⟩ := infra_83_bm_mark_general D I hI N κ B E hN
+  refine ⟨σ, fun k => ?_⟩
+  have hs0 : ({i0} : Finset I).Nonempty := Finset.singleton_nonempty i0
+  have hcard : 2 * ({i0} : Finset I).card ≤ N := by
+    simp [Finset.card_singleton, hN]
+  have hs := D.markSupp I hI k {i0} hs0
+  obtain ⟨ys, hGys, htv⟩ := infra_83_bm_elem_general D I hI N κ B E φJ φW hm G hGdef
+    (D.b I hI k) {i0} hs0 hcard hs
+  have hb := hσ k {i0} hs0 hcard ys htv
+  rw [hb]
+  simpa [hGys]
 
 end
 end AEC

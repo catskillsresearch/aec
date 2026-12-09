@@ -4936,6 +4936,9 @@ The gap note above is retracted. 3379 "The host-order embedding identifies u wit
 - REPAIR OF STUB DECOMPOSITION: `hSL : DDFixedAt` is added to `infra_83_ba_mark_general`, the hypothesis `infra_83_bm_toA_general` already takes (aec.tex 2103 "Fixed distinguished data are included in this request"). The caller `infra_83_bounded_arity_isolation_general` already has it.
 - Edges: the four Section 8 stubs → `infra_83_ba_mark_general`; `infra_galois_transport_permitted` → `infra_83_ba_mark_transport_general`.
 
+### infra_83_ba_mark_locate_general proved (Dec 9)
+English (aec.tex 3379, 3378). On a singleton, `2|s| = 2 ≤ N`. `markSupp` is the support, `infra_83_bm_elem_general` matches the entry through `G`, and `infra_83_bm_mark_general` says that match is the sample mark. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### infra_galois_transport_permitted proved (Dec 9)
 A permitted arrow `f` of the host is one leg of the amalgam and the identity on the target is the other, so the tuple and its image have the same Galois type over the base. The identity on elements is `Language.Embedding.refl_apply`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 

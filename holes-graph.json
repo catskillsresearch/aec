@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T15:38:12Z",
+ "updated": "2026-12-09T15:48:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1605,
+ "sorryCount": 42,
+ "doneCount": 1606,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 106,
-  "done": 1605,
+  "done": 1606,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 74,
-  "done": 1438,
+  "done": 1439,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ba_mark_transport_general",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_galois_transport_permitted",
+   "id": "infra_83_ba_mark_locate_general",
    "from": "open",
    "to": "done"
   }
@@ -37707,7 +37702,6 @@
    ],
    "blockers": [
     "infra_83_ba_mark_join_general",
-    "infra_83_ba_mark_locate_general",
     "infra_83_ba_mark_sample_general",
     "infra_83_ba_mark_transport_general"
    ],
@@ -37752,7 +37746,7 @@
    "label": "Lemma 8.3 (scheme): G sends the mark of Y_H to the sample mark",
    "section": 8,
    "file": "AEC/Section8/infra_83_ba_mark_locate_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3379, 3378",
    "path": "main",
@@ -37761,13 +37755,12 @@
    "paper": "Lemma 8.3 (scheme): G sends the mark of Y_H to the sample mark",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -68530,7 +68523,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_83_ba_mark_join_general",
-  "infra_83_ba_mark_locate_general",
   "infra_83_ba_mark_sample_general",
   "infra_83_ba_mark_transport_general",
   "infra_9_6_above",
