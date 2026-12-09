@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma83GeneralChartsObj
+public import AEC.Section8.infra_83_charts_size_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -32,7 +33,38 @@ theorem infra_83_eval_small_general {K : AbstractElementaryClass.{u}} {S : Syste
     ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
       (s : Finset I) [Nonempty {x // x ∈ s}] (v : S.Vertex),
       #(((FbT Hc).present {x // x ∈ s}).obj (Sum.inr v)).carrier < #I := by
-  sorry
+  classical
+  intro I _ _ _ hI s _ v
+  obtain ⟨hω, hL, hLab⟩ := A.hTL _ hI
+  let C := Ch Hc 1 {x // x ∈ s}
+  let κ : Cardinal.{u} := max ℵ₀ SL.L.card
+  have hκ0 : ℵ₀ ≤ κ := le_max_left _ _
+  -- the chart order `Z_s` on a finite suborder: finitely many finite supports, hulls of size `≤ κ`
+  have hC : #C ≤ κ := by
+    refine (OCol83.card_col_le (OCol83.phiH (hG Hc 1) {x // x ∈ s})
+      (OCol83.phiH_comp (hG Hc 1) (hG_comp Hc 1) {x // x ∈ s}) κ
+      (fun t => charts83_G_card_le Hc 1 _ κ hκ0 (le_max_right _ _))).trans ?_
+    exact (mul_le_mul' Cardinal.mk_le_aleph0 le_rfl).trans (Cardinal.aleph0_mul_eq hκ0).le
+  -- a value is a label applied to a finite increasing list of positions in `Z_s`
+  have hinj : Function.Injective
+      (fun t : SupportTerm (SL.fs.Lab v) (SL.fs.arity v) C => (t.label, List.ofFn t.pos)) := by
+    rintro ⟨l, p, hp⟩ ⟨l', p', hp'⟩ h
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨rfl, h2⟩ := h
+    have := List.ofFn_injective h2
+    subst this
+    rfl
+  have hY : #((W.template.present C).obj v).carrier ≤
+      #(SupportTerm (SL.fs.Lab v) (SL.fs.arity v) C) :=
+    Cardinal.mk_le_of_surjective (SL.fs.realize_surjective (I := C) v)
+  show #((W.template.present C).obj v).carrier < #I
+  refine lt_of_le_of_lt (b := max (#(SL.fs.Lab v)) κ)
+    (hY.trans ((Cardinal.mk_le_of_injective hinj).trans ?_)) ?_
+  · rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
+    refine (Cardinal.mul_le_max _ _).trans (max_le (max_le (le_max_left _ _) ?_) ?_)
+    · exact (Cardinal.mk_list_le_max C).trans (max_le hκ0 hC) |>.trans (le_max_right _ _)
+    · exact hκ0.trans (le_max_right _ _)
+  · exact max_lt (hLab v) (max_lt hω hL)
 
 end Charts83G
 end AEC

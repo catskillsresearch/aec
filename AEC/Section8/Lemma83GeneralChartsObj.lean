@@ -59,7 +59,7 @@ noncomputable def FbT : TermTemplate K S.doubled := Fb Hc (XY Hc) (hfun Hc)
 theorem size (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) :
     (∀ t, #(Ch Hc t I) = #I ∧ IsPadded (Ch Hc t I)) ∧
     #(Ch Hc 0 I ⊕ₗ Ch Hc 2 I) = #I ∧ IsPadded (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) :=
-  infra_83_charts_size_general Hc I (A.hTL _ hI).1 (A.hTL _ hI).2.1.le
+  infra_83_charts_size_general Hc I (A.hTL _ hI).1.le (A.hTL _ hI).2.1.le
 
 /-- `X_I = F(J_I)`. -/
 noncomputable def Xo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) :
