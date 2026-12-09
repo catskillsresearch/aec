@@ -3689,7 +3689,6 @@
   ],
   "infra_78s_el_cocone": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6976,7 +6975,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T00:22:33Z",
+ "generated": "2026-12-09T00:25:36Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

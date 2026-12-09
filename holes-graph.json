@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T00:22:33Z",
+ "updated": "2026-12-09T00:25:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 1530,
+ "sorryCount": 48,
+ "doneCount": 1531,
  "counts": {
-  "open": 39,
+  "open": 38,
   "blocked": 42,
   "provisional": 124,
-  "done": 1530,
+  "done": 1531,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 39,
+  "open": 38,
   "blocked": 38,
   "provisional": 91,
-  "done": 1369,
+  "done": 1370,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_eb_limit",
+   "id": "infra_78s_el_cocone",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -29714,7 +29714,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_78s_el_cocone",
     "infra_78s_el_galois",
     "infra_78s_el_inv5"
    ],
@@ -29887,7 +29886,7 @@
    "label": "Prop 7.8 (scheme): the union pair at a limit stage of the matrix",
    "section": 7,
    "file": "AEC/Section7/infra_78s_el_cocone.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2973-2975 'At limits use the working scheme's unions ... All these unions have size κ, since ρ^+ < κ.'",
    "path": "main",
@@ -29895,16 +29894,17 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): the union pair at a limit stage of the matrix",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_54_directed_union"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66437,6 +66437,11 @@
    "kind": "hard"
   },
   {
+   "from": "general_54_directed_union",
+   "to": "infra_78s_el_cocone",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66578,7 +66583,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_eb_succ",
-  "infra_78s_el_cocone",
   "infra_78s_el_galois",
   "infra_78s_el_inv5",
   "infra_9_6_above",

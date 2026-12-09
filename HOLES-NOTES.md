@@ -4181,3 +4181,7 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   objects") and `infra_78s_el_inv5` (2973 "Definition 7.7 preserves the marginal invariant"). The union stage
   takes R_∞ = ⋃_a R_a, S_∞ = ⋃_a S_a (size ≤ |k|·ρ = ρ), the arrow X → X_∞ and the mark b through one fixed
   earlier stage (independent of the stage by compatibility). Interpretation, not a repair.
+- `infra_78s_el_cocone` proved (Dec 8): aec.tex 2973-2975 "At limits use the working scheme's unions ... All
+  these unions have size κ, since ρ^+ < κ." `general_54_directed_union` on the chains X_a, Y_a (a < k; |k|·κ = κ),
+  the union arrow X_∞ → Y_∞ by its universal property. The identity law of the chain is derived (the self-steps
+  are idempotent injective arrows), not assumed. Not a repair.
