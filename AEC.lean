@@ -533,6 +533,8 @@ public import AEC.Section8.BAMatch83
 public import AEC.Section8.infra_83_eval_rep_general
 public import AEC.Section8.infra_83_bm_sample_general
 public import AEC.Section8.infra_83_bm_ret_general
+public import AEC.Section8.infra_83_bm_chart_dom_general
+public import AEC.Section8.infra_83_bm_chart_mono_general
 public import AEC.Section8.infra_83_bm_charts_general
 public import AEC.Section8.infra_83_bm_toA_general
 public import AEC.Section8.infra_83_bm_elem_general

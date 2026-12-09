@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T10:56:32Z",
+ "updated": "2026-12-09T11:33:54Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
+ "sorryCount": 45,
  "doneCount": 1637,
  "counts": {
-  "open": 35,
-  "blocked": 29,
+  "open": 36,
+  "blocked": 30,
   "provisional": 105,
   "done": 1637,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 35,
-  "blocked": 29,
+  "open": 36,
+  "blocked": 30,
   "provisional": 73,
   "done": 1470,
   "idk": 0
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_sample_general",
+   "id": "infra_83_bm_charts_general",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -37893,7 +37893,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37933,20 +37933,20 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 3
   },
   {
-   "id": "infra_83_bm_charts_general",
-   "label": "Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W",
+   "id": "infra_83_bm_chart_dom_general",
+   "label": "Lemma 8.3 (scheme): the partial chart match is a function on term-named positions",
    "section": 8,
-   "file": "AEC/Section8/infra_83_bm_charts_general.lean",
+   "file": "AEC/Section8/infra_83_bm_chart_dom_general.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 3379-3381 'Extend the partial matches to embeddings of the entire orders J_H, W_H into the respective sample orders'",
+   "detail": "aec.tex 3376-3381 'Comparing two such positions requires at most twice a fixed finite arity. ... The initial partial maps are order embeddings by the recorded comparisons.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W",
+   "paper": "Lemma 8.3 (scheme): the partial chart match is a function on term-named positions",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -37961,6 +37961,66 @@
    ],
    "declKind": "theorem",
    "column": 1
+  },
+  {
+   "id": "infra_83_bm_chart_mono_general",
+   "label": "Lemma 8.3 (scheme): the partial chart match is an order embedding",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_chart_mono_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3376-3381 'Comparing two such positions requires at most twice a fixed finite arity. ... The initial partial maps are order embeddings by the recorded comparisons.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the partial chart match is an order embedding",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_charts_general",
+   "label": "Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_charts_general.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_83_bm_chart_dom_general, infra_83_bm_chart_mono_general. aec.tex 3379-3381 'Extend the partial matches to embeddings of the entire orders J_H, W_H into the respective sample orders'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_bm_chart_dom_general",
+    "infra_83_bm_chart_mono_general"
+   ],
+   "blockers": [
+    "infra_83_bm_chart_dom_general",
+    "infra_83_bm_chart_mono_general"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 2
   },
   {
    "id": "infra_83_bm_elem_general",
@@ -37987,7 +38047,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_bm_img_general",
@@ -38014,7 +38074,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_bm_mark_general",
@@ -38119,7 +38179,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_bounded_arity_isolation_general",
@@ -47311,7 +47371,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47847,7 +47907,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -49618,7 +49678,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50469,7 +50529,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_above",
@@ -50509,7 +50569,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_assemble",
@@ -50819,7 +50879,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -51385,7 +51445,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69221,6 +69281,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_bm_chart_dom_general",
+   "to": "infra_83_bm_charts_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_chart_mono_general",
+   "to": "infra_83_bm_charts_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69363,10 +69433,8 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_charts_general",
-  "infra_83_bm_elem_general",
-  "infra_83_bm_img_general",
-  "infra_83_bm_toA_general",
+  "infra_83_bm_chart_dom_general",
+  "infra_83_bm_chart_mono_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
