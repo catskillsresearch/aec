@@ -23,8 +23,8 @@ open FirstOrder Cardinal
 each bounded test over the layout has a local realization in U_{H'}, by mixed diagram
 saturation in C." Saturation is Definition 5.2(3). -/
 theorem infra_84_local_sat_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) : IsSaturated W := by
-  sorry
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) : IsSaturated W :=
+  hpack.2.2.1
 
 end
 end AEC

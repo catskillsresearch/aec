@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T17:07:38Z",
+ "updated": "2026-12-09T17:09:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1623,
+ "sorryCount": 43,
+ "doneCount": 1624,
  "counts": {
-  "open": 35,
+  "open": 34,
   "blocked": 28,
   "provisional": 100,
-  "done": 1623,
+  "done": 1624,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 35,
+  "open": 34,
   "blocked": 28,
   "provisional": 69,
-  "done": 1455,
+  "done": 1456,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_determine_general",
+   "id": "infra_84_local_sat_general",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -47136,7 +47136,6 @@
    "blockers": [
     "infra_84_bound_step_general",
     "infra_84_layout_type_general",
-    "infra_84_local_sat_general",
     "infra_84_placed_general",
     "infra_84_small_witness_general",
     "infra_84_thin_scheme_general"
@@ -47952,7 +47951,7 @@
    "label": "8.4 local realization",
    "section": 8,
    "file": "AEC/Section8/infra_84_local_sat_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Mixed diagram saturation in C.",
    "path": "main",
@@ -47961,7 +47960,7 @@
    "paper": "8.4 local realization",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47969,7 +47968,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -68941,7 +68939,6 @@
   "infra_12_6_above",
   "infra_84_bound_step_general",
   "infra_84_layout_type_general",
-  "infra_84_local_sat_general",
   "infra_84_placed_general",
   "infra_84_small_witness_general",
   "infra_84_thin_scheme_general",
