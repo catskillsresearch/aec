@@ -4,6 +4,7 @@ public import AEC.Section9.BoundaryMap
 public import AEC.Section5.Results
 public import AEC.Section6.Results
 public import AEC.Section8.MarkedPair
+public import AEC.Section8.DDFixed
 
 @[expose] public section
 
@@ -65,6 +66,11 @@ structure CubeScheme.IsMarked {K : AbstractElementaryClass.{u}} {n : ℕ}
   (`IteratedIncrement.lean`), whose preservation is exactly the arrow law `Increment.arrows`. A
   `0`-cube has `DistinguishedData.none`. -/
   arrows : Section8Arrows C.W C.markData
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the standing assumption of Section 8
+  on the presentations, Definition 5.2(2) (aec.tex 2103) "Fixed distinguished data are included in
+  this request"; aec.tex 4072 "All distinguished data here already belong to the parameter model
+  ... adding them as constants" (`DDFixedPres`). -/
+  ddFixed : DDFixedPres C.W C.markData
 
 /-- A boundary occurrence of a cube-scheme object: an element of a proper projection, read as
 an occurrence of the system. -/

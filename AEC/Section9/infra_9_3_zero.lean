@@ -571,7 +571,8 @@ theorem infra_9_3_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
   · exact ⟨ZeroCube.isWorking B, fun μ hμ => nonempty_object hμ,
       fun μ hμ => hμ.1.working,
       fun X Y f =>
-        ⟨fun _ => ⟨f.onVertex_strong, DistinguishedData.preserves_none f⟩, fun _ => trivial⟩⟩
+        ⟨fun _ => ⟨f.onVertex_strong, DistinguishedData.preserves_none f⟩, fun _ => trivial⟩,
+      ddFixedPres_none _ (ZeroCube.isWorking B)⟩
   · exact CubeScheme.IteratedIncrement.zero (ZeroCube.zeroRoot B)
       (ZeroCube.zero_lifts r) (ZeroCube.zero_commutes r hr)
   · intro _ μ hμ X s t h _

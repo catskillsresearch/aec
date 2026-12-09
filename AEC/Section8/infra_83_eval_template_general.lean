@@ -1,5 +1,6 @@
 module
 
+public import AEC.Section8.DDFixed
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.TiedAlongGeneral
 public import AEC.Section8.infra_83_eval_occ_general
@@ -48,7 +49,7 @@ chartlink}_general`. -/
 theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso)
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
@@ -57,7 +58,9 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     ∃ (T' : Set Cardinal.{u}) (hT' : Tail W.eligible T') (h : T' ⊆ A.T)
       (D : Template83G W P R DD SL Hc), D.toEvalCol83G = A.restrict T' hT' h := by
   classical
-  obtain ⟨TT⟩ := infra_72_testing_tail W hpack R hR
+  obtain ⟨fsF, NF, hNF⟩ := hfix
+  obtain ⟨TT, hTT⟩ := infra_72_testing_tail_of W hpack R hR fsF NF
+    (fun _ N' => Nonempty (DDFixed DD N')) hNF
   open Charts83G in
   obtain ⟨hinj, hrF, hrR⟩ := infra_83_eval_occ_general Hc A TT.N
   open Charts83G in

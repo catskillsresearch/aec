@@ -45,7 +45,7 @@ Port plan: the single-model proof `infra_83_lemma_8_3_full_single_closed` (`Lemm
 theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso)
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
@@ -68,7 +68,7 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
     EligibleSubclass.inter hR ⟨fun _ h => hR.1 (hT5.1 h), hT5.2⟩
   obtain ⟨SL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR5
   obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR5 SL
-  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR5 SL Hc
+  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hfix hiso hTA hord hElig _ hR5 SL Hc
   have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR5 D
   have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR5 D
     hLS (H5.mono Set.inter_subset_right)

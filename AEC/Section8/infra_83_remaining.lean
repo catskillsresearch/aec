@@ -29,13 +29,13 @@ read the arrows and isomorphisms off (`infra_83_from_values`). The standing hypo
 (`[CategoricalUnbounded K]`, `hTA`, `hord`, `hElig`) are threaded. -/
 theorem infra_83_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma83Conclusion W P := by
   obtain ⟨T', hT', hIso⟩ := infra_83_value_iso W P hpack harr hiso hord hElig W.eligible hElig
   obtain ⟨F, T, hT, hTT', val, eX, eY, hV⟩ :=
-    infra_83_values_general W P hpack harr hiso hTA hord hElig T' (hT'.trans hElig)
+    infra_83_values_general W P hpack harr hfix hiso hTA hord hElig T' (hT'.trans hElig)
   exact infra_83_from_values W P hpack harr hiso F T val eX eY hV hT
     (fun M N hM hMN => hIso M N (hTT' hM) hMN)
 
