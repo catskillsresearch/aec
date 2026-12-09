@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T19:06:55Z",
+ "updated": "2026-12-09T19:10:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
+ "sorryCount": 45,
  "doneCount": 1634,
  "counts": {
   "open": 32,
-  "blocked": 29,
+  "blocked": 31,
   "provisional": 102,
   "done": 1634,
   "idk": 0
@@ -19,7 +19,7 @@
  },
  "subgoalCounts": {
   "open": 32,
-  "blocked": 29,
+  "blocked": 31,
   "provisional": 71,
   "done": 1466,
   "idk": 0
@@ -44,14 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_built",
-   "from": "blocked",
-   "to": "open"
+   "id": "infra_84_joint_T",
+   "from": "open",
+   "to": "blocked"
   },
   {
-   "id": "infra_84_built_embed",
+   "id": "infra_84_joint_Tprime",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -46890,6 +46890,34 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_align_common",
+   "label": "8.4 align joint lists",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_align_common.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "One equivalence aligns the joint lists with the layout list.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 align joint lists",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "infra_84_assemble",
    "label": "lemma_8_4 assemble English steps",
    "section": 8,
@@ -47050,7 +47078,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_84_built_V",
@@ -47411,9 +47439,9 @@
    "label": "8.4 joint type in T",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_T.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Lemma 7.2: the joint type in T equals the type in layout (8).",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_lift_mu. Lemma 7.2: the joint type in T equals the type in layout (8).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47422,11 +47450,14 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_lift_mu"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_84_built_marg",
-    "infra_84_iso_over_A"
+    "infra_84_iso_over_A",
+    "infra_84_lift_mu"
    ],
    "idk": false,
    "axioms": [
@@ -47435,16 +47466,16 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_joint_Tprime",
    "label": "8.4 joint type in T'",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_Tprime.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "The same joint type in T' through U ≃ U'.",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_lift_mu. The same joint type in T' through U ≃ U'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47453,11 +47484,14 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_lift_mu"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_84_built_marg",
-    "infra_84_iso_over_A"
+    "infra_84_iso_over_A",
+    "infra_84_lift_mu"
    ],
    "idk": false,
    "axioms": [
@@ -47466,7 +47500,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_joint_diag",
@@ -47485,11 +47519,13 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
+    "infra_84_align_common",
     "infra_84_joint_T",
     "infra_84_joint_Tprime"
    ],
    "declKind": "theorem",
    "deps": [
+    "infra_84_align_common",
     "infra_84_joint_T",
     "infra_84_joint_Tprime"
    ],
@@ -47500,7 +47536,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_84_joint_tests_single",
@@ -48206,6 +48242,34 @@
    "column": 1
   },
   {
+   "id": "infra_84_lift_mu",
+   "label": "8.4 lift to μ",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_lift_mu.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Extend H' to a well-order of size μ and take the Lemma 8.3 arrow.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 lift to μ",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_local_real_general",
    "label": "8.4 local realization",
    "section": 8,
@@ -48859,7 +48923,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_84_strip_extension",
@@ -49514,7 +49578,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50362,7 +50426,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_above",
@@ -50402,7 +50466,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_assemble",
@@ -50712,7 +50776,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -51278,7 +51342,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69267,6 +69331,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_lift_mu",
+   "to": "infra_84_joint_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_lift_mu",
+   "to": "infra_84_joint_Tprime",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_align_common",
+   "to": "infra_84_joint_diag",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69409,8 +69488,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_joint_T",
-  "infra_84_joint_Tprime",
+  "infra_84_lift_mu",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

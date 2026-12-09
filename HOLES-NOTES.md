@@ -5092,7 +5092,14 @@ Each concludes `SameGaloisType` of `B.jointT u z` (hosted in `T` at level `μ`) 
 ### infra_84_joint_diag left sorry (Dec 9)
 `infra_79s_diagramEq_of_sameGalois` with an empty parameter list, then `WorkingScheme.diagram_reindex` along `Equiv.sumEmpty`, produces `DiagramEq` of the reindexed concatenated lists. Identifying those lists with `.val` sticks: the sum-empty equivalence is taken at one tuple's index while `alignJoint` on the other tuple is built at the other index, and `rw` will not rewrite `(Equiv.refl).symm` across that mismatch. Sorry restored to the committed statement, which does not yet include the bounds `#ι < ν` and `#β < ν`.
 
-`infra_84_built` still calls the embedding stub, so it stays sorry. `infra_84_layout_type_general` therefore still depends on sorry lemmas. `infra_84_determine_general` and `lemma_8_4` are not sorry-free.
+### general_lemma_7_2 is single-level (Dec 9)
+`general_lemma_7_2` (AEC/Section7/GeneralPackage.lean) requires `q.ν = μ` and `qB.ν = μ` for the same tail level `μ`, and both the base and the extension are objects at that level. It is not a mixed-level comparison. The lift `H' ↪o H''` with `#H'' = μ` is required; it is not skipped. Its conclusion is `IsFreeLift`, whose first conjunct is `SameGaloisType` of a tuple with the restriction of another along a base arrow, together with an isolating fragment. It does not by itself identify two tuples hosted in different objects.
+
+### infra_84_built left sorry (Dec 9)
+The statement is: on a tail contained in the Lemma 8.3 tail and in an amalgamation subclass, every frame with both levels in the tail has an `Infra84Built` and the `T`/`T'` marginals. `infra_84_built_V` supplies `V ≤ C` over `A = F.M.X`. `infra_84_built_strip` supplies `A_{H'}` and `U_{H'}` as the Lemma 8.3 value of `H` followed by the universal strip, and the marked arrow from `F.M`. `infra_84_built_embed` supplies `V → G(J ⊕ strip)` and `G(J ⊕ strip) → C`, where `G` is the presentation object `TT.N.pres`, and the triangle `f ≫ emb` starts at `G(J)`. Nothing identifies `G(J)` with `F.M.X`, or `G(J ⊕ strip)` with `(D.val (stripAppend …)).X`. The layout triangle `iAV ≫ emb = aAH` therefore cannot be formed: `iAV` starts at `F.M.X` and the embedding triangle starts at `G(J)`. Sorry left in place. The statement was not restated.
+
+### infra_84_lift_mu and infra_84_align_common (stubs, Dec 9)
+REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ` and takes the Lemma 8.3 marked arrow (aec.tex 3369, mixed sizes). `infra_84_align_common` is one equivalence `e : (ι ⊕ bIdx) ⊕ β ≃ ((ι ⊕ bIdx) ⊕ β) ⊕ PEmpty`, shared by the `T`, `T'`, and layout lists.
 
 ### Handoff (Dec 9, after 83978b7e)
 - `b9237a9e`: the layout tail is an amalgamation subclass (aec.tex 2643, 3399). `infra_84_built_marg` takes `General.AmalgamationAt` at `μ`.
