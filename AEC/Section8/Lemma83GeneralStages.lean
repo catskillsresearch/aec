@@ -97,6 +97,15 @@ structure Sample83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ((W.asSystem M.hμ L).obj v).carrier
   overX : ∀ v x, toL.onVertex v (M.incl.onVertex v (eJ v x)) =
     eL v ((W.template.onOrder (sumLexEmbedLeftIncl J.α Wo.α)).onVertex v x)
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the identifications are isomorphisms
+  of systems (3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)"; 3343 "L = F(J + W)"), so they commute
+  with the specified maps. -/
+  eJ_edge : ∀ {i j : S.Vertex} (h : S.specified i j) x,
+    (W.asSystem M.hμ M.X).edge h (eJ i x) = eJ j ((W.template.present J.α).edge h x)
+  eZ_edge : ∀ {i j : S.Vertex} (h : S.specified i j) x,
+    (W.asSystem M.hμ M.Y).edge h (eZ i x) = eZ j ((W.template.present Z.α).edge h x)
+  eL_edge : ∀ {i j : S.Vertex} (h : S.specified i j) x,
+    (W.asSystem M.hμ L).edge h (eL i x) = eL j ((W.template.present (J.α ⊕ₗ Wo.α)).edge h x)
 
 /-- **The samples and their language: the fixed language** (data part of `SampleLang83G`) (3346-3358): "Expand a sample by sorts for the orders and
 charts, chart evaluation maps, the inclusions, and the mark. ... This is one fixed set-sized

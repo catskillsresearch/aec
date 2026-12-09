@@ -170,7 +170,7 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
   obtain ⟨M, hMμ, e, he, hebij⟩ := hex μ hμT' (TT.N.pres hel J hJc)
   subst hMμ
   -- "Y ≃ F(Z)": all objects at a level are isomorphic (shared `infra_615s_level_iso`)
-  obtain ⟨-, -, eZ, -⟩ := infra_615s_level_iso TT.N M.hμ Z hZc M.Y
+  obtain ⟨φZ, -, eZ, heZ⟩ := infra_615s_level_iso TT.N M.hμ Z hZc M.Y
   -- "Proposition 6.15, in its presentation-invariant form, puts Y over X into L = F(J + W)"
   have hinf : Infinite (lvlOrder M.μ) := Cardinal.infinite_iff.mpr (by rw [mk_lvlOrder hμ0]; exact hμ0)
   let ψ := Infinite.natEmbedding (lvlOrder M.μ)
@@ -193,7 +193,16 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
       eZ := eZ,
       L := TT.N.pres M.hμ (stripAppend J Wo) hJWc, toL := g, toL_arrow := hg,
       eL := fun v => TT.N.e M.hμ (stripAppend J Wo) hJWc v,
-      overX := fun v x => hgc v x }, hJs, hZs, hWs, ⟨AR⟩⟩
+      overX := fun v x => hgc v x
+      eJ_edge := fun {i j} h x => by
+        show (W.asSystem _ M.X).edge h (e.onVertex i (TT.N.e M.hμ J hJc i x)) =
+          e.onVertex j (TT.N.e M.hμ J hJc j ((W.template.present J).edge h x))
+        rw [← TT.N.e_edge]
+        exact (congrFun (congrArg DFunLike.coe (e.comm h)) _).symm
+      eZ_edge := fun {i j} h x => by
+        rw [heZ, heZ, ← TT.N.e_edge]
+        exact (congrFun (congrArg DFunLike.coe (φZ.comm h)) _).symm
+      eL_edge := fun {i j} h x => TT.N.e_edge M.hμ (stripAppend J Wo) hJWc h x }, hJs, hZs, hWs, ⟨AR⟩⟩
 
 end
 end AEC

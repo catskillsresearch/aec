@@ -62,13 +62,21 @@ def RZLk (k : ℕ) (v : S.Vertex) (ρ' : ((W.template.present (G Hc 1 k)).obj v)
 finite tuples of terms and therefore hold in actual homogeneous samples"): in the expanded witness
 sample of level `k`, `ι_k` and `λ_k` are the factorizations of `X → Y` and `Y → L` through the
 charts. -/
-theorem level_emb (k : ℕ) (v : S.Vertex) :
-    (∃ θ : ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
+theorem level_emb (k : ℕ) :
+    (∃ θ : ∀ v, ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
         ((W.template.present (G Hc 1 k)).obj v).carrier,
-      K.Strong θ ∧ (∀ ρ, RJZk Hc k v ρ (θ ρ)) ∧ ∀ ρ ρ', RJZk Hc k v ρ ρ' → θ ρ = ρ') ∧
-    (∃ θ : ((W.template.present (G Hc 1 k)).obj v).carrier ↪[K.τ]
+      (∀ v, K.Strong (θ v)) ∧ (∀ v ρ, RJZk Hc k v ρ (θ v ρ)) ∧
+      (∀ v ρ ρ', RJZk Hc k v ρ ρ' → θ v ρ = ρ') ∧
+      ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+        θ j ((W.template.present (G Hc 0 k)).edge h ρ) =
+          (W.template.present (G Hc 1 k)).edge h (θ i ρ)) ∧
+    (∃ θ : ∀ v, ((W.template.present (G Hc 1 k)).obj v).carrier ↪[K.τ]
         ((W.template.present (GLk Hc k)).obj v).carrier,
-      K.Strong θ ∧ (∀ ρ, RZLk Hc k v ρ (θ ρ)) ∧ ∀ ρ σ, RZLk Hc k v ρ σ → θ ρ = σ) := by
+      (∀ v, K.Strong (θ v)) ∧ (∀ v ρ, RZLk Hc k v ρ (θ v ρ)) ∧
+      (∀ v ρ σ, RZLk Hc k v ρ σ → θ v ρ = σ) ∧
+      ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+        θ j ((W.template.present (G Hc 1 k)).edge h ρ) =
+          (W.template.present (GLk Hc k)).edge h (θ i ρ)) := by
   classical
   obtain ⟨μ, -, Sm, occ, hocc, -, -, -, -, -, -, ⟨cJ, cZ, cL, iJ, iZ, iL, hLJ, c0, c1, c2, l0, l1, l2,
     ev0, ev1, -, -, rZ, rL⟩, -⟩ := SL.expands _ (wit Hc k).mem
@@ -99,144 +107,195 @@ theorem level_emb (k : ℕ) (v : S.Vertex) :
     · exact (hLJ _).trans (hj x)
     · exact hw x
   let F := W.template
-  let φ : ((F.present (G Hc 0 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier :=
-    (Sm.M.incl.onVertex v).comp ((Sm.eJ v).toEmbedding.comp ((F.onOrder e0).onVertex v))
-  let ψ : ((F.present (G Hc 1 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier :=
-    (Sm.eZ v).toEmbedding.comp ((F.onOrder e1).onVertex v)
-  let ψL : ((F.present (GLk Hc k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.L).obj v).carrier :=
-    (Sm.eL v).toEmbedding.comp ((F.onOrder e02).onVertex v)
-  let φL : ((F.present (G Hc 1 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.L).obj v).carrier :=
-    (Sm.toL.onVertex v).comp ψ
-  have F0 : ∀ l (g : Fin (SL.fs.arity v l) → G Hc 0 k) (hg : StrictMono g),
-      Language.Structure.funMap (SL.evalFn 0 v l) (fun a => hv Hc (g a)) =
-        occ ⟨v, φ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
-    intro l g hg
-    have e : (fun a => hv Hc (g a)) = cJ ∘ (e0 ∘ g) := funext fun a => (hj (g a)).symm
-    rw [e, ev0 v l _ (e0.strictMono.comp hg)]
-    show _ = occ ⟨v, Sm.M.incl.onVertex v (Sm.eJ v ((F.onOrder e0).onVertex v _))⟩
-    rw [SL.fs.realize_map]
-  have F1 : ∀ l (g : Fin (SL.fs.arity v l) → G Hc 1 k) (hg : StrictMono g),
-      Language.Structure.funMap (SL.evalFn 1 v l) (fun a => hv Hc (g a)) =
-        occ ⟨v, ψ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
-    intro l g hg
-    have e : (fun a => hv Hc (g a)) = cZ ∘ (e1 ∘ g) := funext fun a => (hz (g a)).symm
-    rw [e, ev1 v l _ (e1.strictMono.comp hg)]
-    show _ = occ ⟨v, Sm.eZ v ((F.onOrder e1).onVertex v _)⟩
-    rw [SL.fs.realize_map]
-  have occv : ∀ {a b}, occ ⟨v, a⟩ = occ ⟨v, b⟩ → a = b := fun h => by
-    have := hocc h
-    simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this
-    exact this
-  -- the hull values of the chart evaluations
-  have hullF : ∀ {n} (f : SL.L.Functions n) (xs : Fin n → HullK Hc k),
-      Hull83.hullVal (wit Hc k).v (Language.Structure.funMap f xs) =
-        Language.Structure.funMap f (fun i => Hull83.hullVal (wit Hc k).v (xs i)) := fun f xs =>
-    (Hull83.hullEmb (wit Hc k).v).map_fun f xs
-  refine ⟨?_, ?_⟩
-  · -- `ι_k`
-    have hchar : ∀ ρ ρ', RJZk Hc k v ρ ρ' → ψ ρ' = φ ρ := by
-      rintro _ _ ⟨l, g, hg, l', g', hg', rfl, rfl, he⟩
-      rw [F0 l g hg, F1 l' g' hg'] at he
-      exact occv he
-    have hex : ∀ ρ, ∃ ρ', RJZk Hc k v ρ ρ' := by
-      intro ρ
-      obtain ⟨⟨l, g, hg⟩, rfl⟩ := SL.fs.realize_surjective v ρ
-      obtain ⟨t, -, hco, -, hreal⟩ := rZ v (φ (SL.fs.realize v ⟨l, g, hg⟩))
-      let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 0 v l) (fun a => (g a).1)
-      have hTh : Hull83.hullVal (wit Hc k).v Th = occ ⟨v, φ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
-        rw [hullF, ← F0]
-      have hd : ∀ a : Fin (SL.fs.arity v t.label), Hull83.hullVal (wit Hc k).v
-          (Language.Structure.funMap (SL.coord 1 a) ![Th]) = cZ (t.pos a) := by
-        intro a
-        rw [hullF, ← hco a, ← hTh]
-        congr 1
-        funext i
-        fin_cases i
-        rfl
-      let c : Fin (SL.fs.arity v t.label) → G Hc 1 k := fun a =>
-        ⟨Language.Structure.funMap (SL.coord 1 a) ![Th],
-          ⟨(c1 _).2 ⟨t.pos a, (hd a).symm⟩, fun h => absurd h (by decide)⟩⟩
-      have hec : ∀ a, e1 (c a) = t.pos a := fun a => iZ ((hz (c a)).trans (hd a))
-      have hc : StrictMono c := fun a b hab => e1.lt_iff_lt.1 (by
-        rw [hec, hec]; exact t.increasing hab)
-      refine ⟨SL.fs.realize v ⟨t.label, c, hc⟩, l, g, hg, t.label, c, hc, rfl, rfl, ?_⟩
-      rw [F0 l g hg, F1 t.label c hc]
-      congr 2
-      show Sm.eZ v ((F.onOrder e1).onVertex v _) = _
-      rw [SL.fs.realize_map]
-      have : (⟨t.label, e1 ∘ c, e1.strictMono.comp hc⟩ :
-          SupportTerm (SL.fs.Lab v) (SL.fs.arity v) Sm.Z.α) = t :=
-        SupportTerm.ext rfl (heq_of_eq (funext hec))
-      rw [this, hreal]
-      exact (Sm.eZ v).apply_symm_apply _
-    obtain ⟨θ, hθ⟩ := OCol83.emb_factor φ ψ fun ρ => by
-      obtain ⟨ρ', h⟩ := hex ρ
-      exact ⟨ρ', hchar ρ ρ' h⟩
-    have hφs : K.Strong φ := K.strong_trans _ _ (K.transport_strong _ _
-      ((F.onOrder e0).onVertex_strong v)) (Sm.M.incl.onVertex_strong v)
-    have hψs : K.Strong ψ := K.transport_strong _ _ ((F.onOrder e1).onVertex_strong v)
-    refine ⟨θ, K.coherence θ φ ψ hφs hψs (Language.Embedding.ext hθ), fun ρ => ?_,
-      fun ρ ρ' h => ψ.injective ((hθ ρ).trans (hchar ρ ρ' h).symm)⟩
-    obtain ⟨ρ', h⟩ := hex ρ
-    rwa [show θ ρ = ρ' from ψ.injective ((hθ ρ).trans (hchar ρ ρ' h).symm)]
-  · -- `λ_k`
-    have hchar : ∀ ρ σ, RZLk Hc k v ρ σ → ψL σ = φL ρ := by
-      rintro _ _ ⟨l', g', hg', l'', q, hq, rfl, rfl, htag, hco⟩
-      rw [F1 l' g' hg'] at htag hco
-      obtain ⟨t, -, huniq, hco', -, hreal⟩ := rL v (ψ (SL.fs.realize v ⟨l', g', hg'⟩))
-      obtain rfl := huniq l'' htag
-      have hq' : ∀ a, e02 (q a) = t.pos a := fun a => iL ((he02 _).trans ((hco a).symm.trans (hco' a)))
-      show Sm.eL v ((F.onOrder e02).onVertex v _) = Sm.toL.onVertex v (ψ _)
-      rw [SL.fs.realize_map]
-      have : (⟨t.label, e02 ∘ q, e02.strictMono.comp hq⟩ :
-          SupportTerm (SL.fs.Lab v) (SL.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α)) = t :=
-        SupportTerm.ext rfl (heq_of_eq (funext hq'))
-      rw [this, hreal]
-      exact (Sm.eL v).apply_symm_apply _
-    have hex : ∀ ρ, ∃ σ, RZLk Hc k v ρ σ := by
-      intro ρ
-      obtain ⟨⟨l', g', hg'⟩, rfl⟩ := SL.fs.realize_surjective v ρ
-      obtain ⟨t, htag, -, hco, -, -⟩ := rL v (ψ (SL.fs.realize v ⟨l', g', hg'⟩))
-      let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).1)
-      have hTh : Hull83.hullVal (wit Hc k).v Th = occ ⟨v, ψ (SL.fs.realize v ⟨l', g', hg'⟩)⟩ := by
-        rw [hullF, ← F1]
-      let d : Fin (SL.fs.arity v t.label) → HullK Hc k := fun a =>
-        Language.Structure.funMap (SL.coord 2 a) ![Th]
-      have hd : ∀ a, Hull83.hullVal (wit Hc k).v (d a) = cL (t.pos a) := by
-        intro a
-        show Hull83.hullVal (wit Hc k).v (Language.Structure.funMap (SL.coord 2 a) ![Th]) = _
-        rw [hullF, ← hco a, ← hTh]
-        congr 1
-        funext i
-        fin_cases i
-        rfl
-      have hd2 : ∀ a, Language.Structure.RelMap (SL.isChart 2) ![Hull83.hullVal (wit Hc k).v (d a)] :=
-        fun a => (c2 _).2 ⟨t.pos a, (hd a).symm⟩
-      let q : Fin (SL.fs.arity v t.label) → GLk Hc k := fun a =>
-        if h : Language.Structure.RelMap (SL.isChart 0) ![Hull83.hullVal (wit Hc k).v (d a)] then
-          toLex (Sum.inl ⟨d a, ⟨h, fun h' => absurd h' (by decide)⟩⟩)
-        else toLex (Sum.inr ⟨d a, ⟨hd2 a, fun _ => h⟩⟩)
-      have hqv : ∀ a, hvL Hc (q a) = Hull83.hullVal (wit Hc k).v (d a) := by
-        intro a
-        simp only [q]
-        split_ifs <;> rfl
-      have hq' : ∀ a, e02 (q a) = t.pos a := fun a => iL (((he02 _).trans (hqv a)).trans (hd a))
-      have hq : StrictMono q := fun a b hab => e02.lt_iff_lt.1 (by
-        rw [hq', hq']; exact t.increasing hab)
-      refine ⟨SL.fs.realize v ⟨t.label, q, hq⟩, l', g', hg', t.label, q, hq, rfl, rfl, ?_, ?_⟩
-      · rw [F1 l' g' hg']; exact htag
-      · intro a
-        rw [F1 l' g' hg', hco a, ← hd a, ← hqv a]
-    obtain ⟨θ, hθ⟩ := OCol83.emb_factor φL ψL fun ρ => by
-      obtain ⟨σ, h⟩ := hex ρ
-      exact ⟨σ, hchar ρ σ h⟩
-    have hψs : K.Strong ψ := K.transport_strong _ _ ((F.onOrder e1).onVertex_strong v)
-    have hφs : K.Strong φL := K.strong_trans _ _ hψs (Sm.toL.onVertex_strong v)
-    have hψLs : K.Strong ψL := K.transport_strong _ _ ((F.onOrder e02).onVertex_strong v)
-    refine ⟨θ, K.coherence θ φL ψL hφs hψLs (Language.Embedding.ext hθ), fun ρ => ?_,
-      fun ρ σ h => ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm)⟩
-    obtain ⟨σ, h⟩ := hex ρ
-    rwa [show θ ρ = σ from ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm)]
+  let φv := fun v => ((Sm.M.incl.onVertex v).comp ((Sm.eJ v).toEmbedding.comp
+    ((F.onOrder e0).onVertex v)) :
+      ((F.present (G Hc 0 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier)
+  let ψv := fun v => ((Sm.eZ v).toEmbedding.comp ((F.onOrder e1).onVertex v) :
+      ((F.present (G Hc 1 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier)
+  let ψLv := fun v => ((Sm.eL v).toEmbedding.comp ((F.onOrder e02).onVertex v) :
+      ((F.present (GLk Hc k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.L).obj v).carrier)
+  let φLv := fun v => ((Sm.toL.onVertex v).comp (ψv v) :
+      ((F.present (G Hc 1 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.L).obj v).carrier)
+  have comm1 : ∀ {A B : SystemObject K S} (f : SystemArrow K S A B) {i j : S.Vertex}
+      (h : S.specified i j) x, f.onVertex j (A.edge h x) = B.edge h (f.onVertex i x) :=
+    by intro A B f i j h x; exact congrFun (congrArg DFunLike.coe (f.comm h)) x
+  have eφ : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+      φv j ((F.present (G Hc 0 k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.M.Y).edge h (φv i ρ) := by
+    intro i j h ρ
+    show Sm.M.incl.onVertex j (Sm.eJ j ((F.onOrder e0).onVertex j _)) = _
+    rw [comm1, ← Sm.eJ_edge, comm1]
+    rfl
+  have eψ : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+      ψv j ((F.present (G Hc 1 k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.M.Y).edge h (ψv i ρ) := by
+    intro i j h ρ
+    show Sm.eZ j ((F.onOrder e1).onVertex j _) = _
+    rw [comm1, ← Sm.eZ_edge]
+    rfl
+  have eψL : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+      ψLv j ((F.present (GLk Hc k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.L).edge h (ψLv i ρ) := by
+    intro i j h ρ
+    show Sm.eL j ((F.onOrder e02).onVertex j _) = _
+    rw [comm1, ← Sm.eL_edge]
+    rfl
+  have eφL : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+      φLv j ((F.present (G Hc 1 k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.L).edge h (φLv i ρ) := by
+    intro i j h ρ
+    show Sm.toL.onVertex j (ψv j _) = _
+    rw [eψ, comm1]
+    rfl
+  have perv : ∀ v, (∃ θ : ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
+        ((W.template.present (G Hc 1 k)).obj v).carrier,
+      K.Strong θ ∧ (∀ ρ, RJZk Hc k v ρ (θ ρ)) ∧ (∀ ρ ρ', RJZk Hc k v ρ ρ' → θ ρ = ρ') ∧
+        ∀ ρ, ψv v (θ ρ) = φv v ρ) ∧
+    (∃ θ : ((W.template.present (G Hc 1 k)).obj v).carrier ↪[K.τ]
+        ((W.template.present (GLk Hc k)).obj v).carrier,
+      K.Strong θ ∧ (∀ ρ, RZLk Hc k v ρ (θ ρ)) ∧ (∀ ρ σ, RZLk Hc k v ρ σ → θ ρ = σ) ∧
+        ∀ ρ, ψLv v (θ ρ) = φLv v ρ) := by
+   intro v
+   let φ := φv v
+   let ψ := ψv v
+   let ψL := ψLv v
+   let φL := φLv v
+   have F0 : ∀ l (g : Fin (SL.fs.arity v l) → G Hc 0 k) (hg : StrictMono g),
+       Language.Structure.funMap (SL.evalFn 0 v l) (fun a => hv Hc (g a)) =
+         occ ⟨v, φ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
+     intro l g hg
+     have e : (fun a => hv Hc (g a)) = cJ ∘ (e0 ∘ g) := funext fun a => (hj (g a)).symm
+     rw [e, ev0 v l _ (e0.strictMono.comp hg)]
+     show _ = occ ⟨v, Sm.M.incl.onVertex v (Sm.eJ v ((F.onOrder e0).onVertex v _))⟩
+     rw [SL.fs.realize_map]
+   have F1 : ∀ l (g : Fin (SL.fs.arity v l) → G Hc 1 k) (hg : StrictMono g),
+       Language.Structure.funMap (SL.evalFn 1 v l) (fun a => hv Hc (g a)) =
+         occ ⟨v, ψ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
+     intro l g hg
+     have e : (fun a => hv Hc (g a)) = cZ ∘ (e1 ∘ g) := funext fun a => (hz (g a)).symm
+     rw [e, ev1 v l _ (e1.strictMono.comp hg)]
+     show _ = occ ⟨v, Sm.eZ v ((F.onOrder e1).onVertex v _)⟩
+     rw [SL.fs.realize_map]
+   have occv : ∀ {a b}, occ ⟨v, a⟩ = occ ⟨v, b⟩ → a = b := fun h => by
+     have := hocc h
+     simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this
+     exact this
+   -- the hull values of the chart evaluations
+   have hullF : ∀ {n} (f : SL.L.Functions n) (xs : Fin n → HullK Hc k),
+       Hull83.hullVal (wit Hc k).v (Language.Structure.funMap f xs) =
+         Language.Structure.funMap f (fun i => Hull83.hullVal (wit Hc k).v (xs i)) := fun f xs =>
+     (Hull83.hullEmb (wit Hc k).v).map_fun f xs
+   refine ⟨?_, ?_⟩
+   · -- `ι_k`
+     have hchar : ∀ ρ ρ', RJZk Hc k v ρ ρ' → ψ ρ' = φ ρ := by
+       rintro _ _ ⟨l, g, hg, l', g', hg', rfl, rfl, he⟩
+       rw [F0 l g hg, F1 l' g' hg'] at he
+       exact occv he
+     have hex : ∀ ρ, ∃ ρ', RJZk Hc k v ρ ρ' := by
+       intro ρ
+       obtain ⟨⟨l, g, hg⟩, rfl⟩ := SL.fs.realize_surjective v ρ
+       obtain ⟨t, -, hco, -, hreal⟩ := rZ v (φ (SL.fs.realize v ⟨l, g, hg⟩))
+       let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 0 v l) (fun a => (g a).1)
+       have hTh : Hull83.hullVal (wit Hc k).v Th = occ ⟨v, φ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
+         rw [hullF, ← F0]
+       have hd : ∀ a : Fin (SL.fs.arity v t.label), Hull83.hullVal (wit Hc k).v
+           (Language.Structure.funMap (SL.coord 1 a) ![Th]) = cZ (t.pos a) := by
+         intro a
+         rw [hullF, ← hco a, ← hTh]
+         congr 1
+         funext i
+         fin_cases i
+         rfl
+       let c : Fin (SL.fs.arity v t.label) → G Hc 1 k := fun a =>
+         ⟨Language.Structure.funMap (SL.coord 1 a) ![Th],
+           ⟨(c1 _).2 ⟨t.pos a, (hd a).symm⟩, fun h => absurd h (by decide)⟩⟩
+       have hec : ∀ a, e1 (c a) = t.pos a := fun a => iZ ((hz (c a)).trans (hd a))
+       have hc : StrictMono c := fun a b hab => e1.lt_iff_lt.1 (by
+         rw [hec, hec]; exact t.increasing hab)
+       refine ⟨SL.fs.realize v ⟨t.label, c, hc⟩, l, g, hg, t.label, c, hc, rfl, rfl, ?_⟩
+       rw [F0 l g hg, F1 t.label c hc]
+       congr 2
+       show Sm.eZ v ((F.onOrder e1).onVertex v _) = _
+       rw [SL.fs.realize_map]
+       have : (⟨t.label, e1 ∘ c, e1.strictMono.comp hc⟩ :
+           SupportTerm (SL.fs.Lab v) (SL.fs.arity v) Sm.Z.α) = t :=
+         SupportTerm.ext rfl (heq_of_eq (funext hec))
+       rw [this, hreal]
+       exact (Sm.eZ v).apply_symm_apply _
+     obtain ⟨θ, hθ⟩ := OCol83.emb_factor φ ψ fun ρ => by
+       obtain ⟨ρ', h⟩ := hex ρ
+       exact ⟨ρ', hchar ρ ρ' h⟩
+     have hφs : K.Strong φ := K.strong_trans _ _ (K.transport_strong _ _
+       ((F.onOrder e0).onVertex_strong v)) (Sm.M.incl.onVertex_strong v)
+     have hψs : K.Strong ψ := K.transport_strong _ _ ((F.onOrder e1).onVertex_strong v)
+     refine ⟨θ, K.coherence θ φ ψ hφs hψs (Language.Embedding.ext hθ), fun ρ => ?_,
+       fun ρ ρ' h => ψ.injective ((hθ ρ).trans (hchar ρ ρ' h).symm), hθ⟩
+     obtain ⟨ρ', h⟩ := hex ρ
+     rwa [show θ ρ = ρ' from ψ.injective ((hθ ρ).trans (hchar ρ ρ' h).symm)]
+   · -- `λ_k`
+     have hchar : ∀ ρ σ, RZLk Hc k v ρ σ → ψL σ = φL ρ := by
+       rintro _ _ ⟨l', g', hg', l'', q, hq, rfl, rfl, htag, hco⟩
+       rw [F1 l' g' hg'] at htag hco
+       obtain ⟨t, -, huniq, hco', -, hreal⟩ := rL v (ψ (SL.fs.realize v ⟨l', g', hg'⟩))
+       obtain rfl := huniq l'' htag
+       have hq' : ∀ a, e02 (q a) = t.pos a := fun a => iL ((he02 _).trans ((hco a).symm.trans (hco' a)))
+       show Sm.eL v ((F.onOrder e02).onVertex v _) = Sm.toL.onVertex v (ψ _)
+       rw [SL.fs.realize_map]
+       have : (⟨t.label, e02 ∘ q, e02.strictMono.comp hq⟩ :
+           SupportTerm (SL.fs.Lab v) (SL.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α)) = t :=
+         SupportTerm.ext rfl (heq_of_eq (funext hq'))
+       rw [this, hreal]
+       exact (Sm.eL v).apply_symm_apply _
+     have hex : ∀ ρ, ∃ σ, RZLk Hc k v ρ σ := by
+       intro ρ
+       obtain ⟨⟨l', g', hg'⟩, rfl⟩ := SL.fs.realize_surjective v ρ
+       obtain ⟨t, htag, -, hco, -, -⟩ := rL v (ψ (SL.fs.realize v ⟨l', g', hg'⟩))
+       let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).1)
+       have hTh : Hull83.hullVal (wit Hc k).v Th = occ ⟨v, ψ (SL.fs.realize v ⟨l', g', hg'⟩)⟩ := by
+         rw [hullF, ← F1]
+       let d : Fin (SL.fs.arity v t.label) → HullK Hc k := fun a =>
+         Language.Structure.funMap (SL.coord 2 a) ![Th]
+       have hd : ∀ a, Hull83.hullVal (wit Hc k).v (d a) = cL (t.pos a) := by
+         intro a
+         show Hull83.hullVal (wit Hc k).v (Language.Structure.funMap (SL.coord 2 a) ![Th]) = _
+         rw [hullF, ← hco a, ← hTh]
+         congr 1
+         funext i
+         fin_cases i
+         rfl
+       have hd2 : ∀ a, Language.Structure.RelMap (SL.isChart 2) ![Hull83.hullVal (wit Hc k).v (d a)] :=
+         fun a => (c2 _).2 ⟨t.pos a, (hd a).symm⟩
+       let q : Fin (SL.fs.arity v t.label) → GLk Hc k := fun a =>
+         if h : Language.Structure.RelMap (SL.isChart 0) ![Hull83.hullVal (wit Hc k).v (d a)] then
+           toLex (Sum.inl ⟨d a, ⟨h, fun h' => absurd h' (by decide)⟩⟩)
+         else toLex (Sum.inr ⟨d a, ⟨hd2 a, fun _ => h⟩⟩)
+       have hqv : ∀ a, hvL Hc (q a) = Hull83.hullVal (wit Hc k).v (d a) := by
+         intro a
+         simp only [q]
+         split_ifs <;> rfl
+       have hq' : ∀ a, e02 (q a) = t.pos a := fun a => iL (((he02 _).trans (hqv a)).trans (hd a))
+       have hq : StrictMono q := fun a b hab => e02.lt_iff_lt.1 (by
+         rw [hq', hq']; exact t.increasing hab)
+       refine ⟨SL.fs.realize v ⟨t.label, q, hq⟩, l', g', hg', t.label, q, hq, rfl, rfl, ?_, ?_⟩
+       · rw [F1 l' g' hg']; exact htag
+       · intro a
+         rw [F1 l' g' hg', hco a, ← hd a, ← hqv a]
+     obtain ⟨θ, hθ⟩ := OCol83.emb_factor φL ψL fun ρ => by
+       obtain ⟨σ, h⟩ := hex ρ
+       exact ⟨σ, hchar ρ σ h⟩
+     have hψs : K.Strong ψ := K.transport_strong _ _ ((F.onOrder e1).onVertex_strong v)
+     have hφs : K.Strong φL := K.strong_trans _ _ hψs (Sm.toL.onVertex_strong v)
+     have hψLs : K.Strong ψL := K.transport_strong _ _ ((F.onOrder e02).onVertex_strong v)
+     refine ⟨θ, K.coherence θ φL ψL hφs hψLs (Language.Embedding.ext hθ), fun ρ => ?_,
+       fun ρ σ h => ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm), hθ⟩
+     obtain ⟨σ, h⟩ := hex ρ
+     rwa [show θ ρ = σ from ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm)]
+  choose θ0 hθ0 using fun v => (perv v).1
+  choose θ1 hθ1 using fun v => (perv v).2
+  refine ⟨⟨θ0, fun v => (hθ0 v).1, fun v => (hθ0 v).2.1, fun v => (hθ0 v).2.2.1, ?_⟩,
+    ⟨θ1, fun v => (hθ1 v).1, fun v => (hθ1 v).2.1, fun v => (hθ1 v).2.2.1, ?_⟩⟩
+  · intro i j h ρ
+    apply (ψv j).injective
+    rw [(hθ0 j).2.2.2, eφ, eψ, (hθ0 i).2.2.2]
+  · intro i j h ρ
+    apply (ψLv j).injective
+    rw [(hθ1 j).2.2.2, eφL, eψL, (hθ1 i).2.2.2]
 
 theorem hv_hG {t : Fin 3} {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (x : G Hc t k) :
     hv Hc (hG Hc t e x) = hm Hc e x.1 := rfl
@@ -324,9 +383,16 @@ theorem xy_glued (Hc : Hulls83G SL) :
       (∀ (I : Type u) [LinearOrder I] [Nonempty I] v y, ∃ w, RelZL Hc I v y w) := by
   classical
   let F := W.template
-  have hlev := fun k v => level_emb Hc k v
-  choose θ0 hθ0 using fun k v => (hlev k v).1
-  choose θ1 hθ1 using fun k v => (hlev k v).2
+  choose θ0' hθ0' using fun k => (level_emb Hc k).1
+  choose θ1' hθ1' using fun k => (level_emb Hc k).2
+  let θ0 := fun k v => θ0' k v
+  let θ1 := fun k v => θ1' k v
+  have hθ0 : ∀ k v, K.Strong (θ0 k v) ∧ (∀ ρ, RJZk Hc k v ρ (θ0 k v ρ)) ∧
+      ∀ ρ ρ', RJZk Hc k v ρ ρ' → θ0 k v ρ = ρ' :=
+    fun k v => ⟨(hθ0' k).1 v, (hθ0' k).2.1 v, (hθ0' k).2.2.1 v⟩
+  have hθ1 : ∀ k v, K.Strong (θ1 k v) ∧ (∀ ρ, RZLk Hc k v ρ (θ1 k v ρ)) ∧
+      ∀ ρ σ, RZLk Hc k v ρ σ → θ1 k v ρ = σ :=
+    fun k v => ⟨(hθ1' k).1 v, (hθ1' k).2.1 v, (hθ1' k).2.2.1 v⟩
   have c0 : ∀ v {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
       θ0 l v ((F.onOrder (hG Hc 0 e)).onVertex v x) = (F.onOrder (hG Hc 1 e)).onVertex v (θ0 k v x) :=
     fun v k l e x => (hθ0 l v).2.2 _ _ (RJZk_map Hc e v _ _ ((hθ0 k v).2.1 x))

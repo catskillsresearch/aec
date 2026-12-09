@@ -4536,3 +4536,9 @@ English 3364-3366: "The evaluation and representation functions give both direct
 ### infra_83_XY_strong_general proved (Dec 9)
 English 3368-3370: "The vertex LS witnesses prove X_H → Y_H → L_H componentwise strong ... Each witness model is an isomorphic copy of its sample model, and the full component map is a directed union of these strong maps."
 Finite levels: `θ_k` is strong by coherence (`K.coherence`), since `ψ ∘ θ_k = φ` with `φ = incl ∘ eJ ∘ F(e0)` and `ψ = eZ ∘ F(e1)` strong (system arrows, `transport_strong`); likewise `λ_k` over `toL`. Gluing: new model-independent `OCol83.template_glue_strong` (`LS83.strong_of_directed_cover` over the directed system of finite supports). `xy_glued` (in the embed file) packages the glued maps; any maps satisfying `IsXYι`/`IsXYlam` equal them (every point has a related image). No new decisions.
+
+### infra_83_XY_natural_general proved (Dec 9)
+English 3368-3369: "They also prove this for maps induced by order embeddings of H, including mixed sizes ... Since arrows of C are componentwise, these are underlying arrows."
+- Edges: the finite-level factorizations commute with the specified maps (`level_emb` now returns them for all vertices at once, with edge compatibility from the system arrows `incl`, `toL`, `F(e_t)` and the identifications); hence `RJZk_edge`/`RZLk_edge`, and the glued maps commute with edges.
+- Order maps: `F(chMap f) ∘ F(ι_u) = F(ι_{f(u)}) ∘ F(hG (indexCast f u))` (`colMap_iota`), with `RJZk_map`.
+- REPAIR OF STUB DECOMPOSITION in `Sample83G`: new fields `eJ_edge`, `eZ_edge`, `eL_edge`: the identifications X ≃ F(J), Y ≃ F(Z), L ≃ F(J + W) are isomorphisms of systems (3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)"; 3343 "L = F(J + W)"). `infra_83_samples_high_general` proves them from `NaturalPresentation.e_edge` and the system arrows of Lemma 8.2 / `infra_615s_level_iso`.
