@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T02:05:37Z",
+ "updated": "2026-12-09T02:09:10Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1558,
+ "sorryCount": 46,
+ "doneCount": 1560,
  "counts": {
-  "open": 37,
-  "blocked": 39,
+  "open": 36,
+  "blocked": 38,
   "provisional": 122,
-  "done": 1558,
+  "done": 1560,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
-  "blocked": 38,
+  "open": 36,
+  "blocked": 37,
   "provisional": 89,
-  "done": 1394,
+  "done": 1396,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wp_transfer",
+   "id": "infra_713s_wf_products",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wp_list",
    "from": "open",
    "to": "done"
   }
@@ -23854,7 +23859,7 @@
    "label": "Lemma 7.12(1) (scheme): products of a mark with earlier marks",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_products.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3062 'its products with finite selections of previous marks are still the original ones, since arrows preserve types.'",
    "path": "main",
@@ -23865,9 +23870,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wp_list"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wp_list",
@@ -23876,7 +23879,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23989,8 +23991,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_wf_claim",
-    "infra_713s_wf_products"
+    "infra_713s_wf_claim"
    ],
    "declKind": "theorem",
    "deps": [
@@ -24110,7 +24111,7 @@
    "label": "Lemma 7.12(1) (scheme): products in the list",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wp_list.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3053 'product-independent over A if each finite sublist has the product of its marginal types over A'",
    "path": "main",
@@ -24123,11 +24124,17 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_612s_exist",
+    "infra_612s_perm",
+    "infra_612s_symm",
+    "infra_713s_finite_to_level",
+    "infra_713s_wp_transfer",
+    "infra_79s_galois_trans"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -67270,6 +67277,36 @@
   {
    "from": "infra_79s_galois_trans",
    "to": "infra_713s_wp_transfer",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_exist",
+   "to": "infra_713s_wp_list",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_symm",
+   "to": "infra_713s_wp_list",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_perm",
+   "to": "infra_713s_wp_list",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "infra_713s_wp_list",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_finite_to_level",
+   "to": "infra_713s_wp_list",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_713s_wp_transfer",
+   "to": "infra_713s_wp_list",
    "kind": "hard"
   },
   {

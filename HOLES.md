@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T02:05:37Z\
-**`sorry` tokens in `AEC/`:** 47 · 37 open · 39 blocked · 0 idk · 1558 done + 122 provisional · 1756 nodes.
+**Updated:** 2026-12-09T02:09:10Z\
+**`sorry` tokens in `AEC/`:** 46 · 36 open · 38 blocked · 0 idk · 1560 done + 122 provisional · 1756 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_wp_transfer` | open | done |
+| `infra_713s_wf_products` | blocked | done |
+| `infra_713s_wp_list` | open | done |
 
 ## Open now
 
@@ -48,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713s_wf_sc_bc` | infra | Lemma 7.11 (scheme): successor, free base change of x ⊗ b_i | `AEC/Section7/infra_713s_wf_sc_bc.lean` |  |
 | `infra_713s_wf_sc_pair` | infra | Lemma 7.11 (scheme): successor, finite product rules for (x, b_i) | `AEC/Section7/infra_713s_wf_sc_pair.lean` |  |
-| `infra_713s_wp_list` | infra | Lemma 7.12(1) (scheme): products in the list | `AEC/Section7/infra_713s_wp_list.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -624,15 +624,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_713s_wf_claim` | infra | Lemma 7.11 (scheme, pre-chain): induction on the stage | `infra_713s_wf_succ` |
 | done | `infra_713s_wf_first` | infra | Lemma 7.11 (scheme): first stage |  |
 | done | `infra_713s_wf_limit` | infra | Lemma 7.11 (scheme): limit stage |  |
-| blocked | `infra_713s_wf_products` | infra | Lemma 7.12(1) (scheme): products of a mark with earlier marks | `infra_713s_wp_list` |
+| done | `infra_713s_wf_products` | infra | Lemma 7.12(1) (scheme): products of a mark with earlier marks |  |
 | open | `infra_713s_wf_sc_bc` | infra | Lemma 7.11 (scheme): successor, free base change of x ⊗ b_i |  |
 | open | `infra_713s_wf_sc_pair` | infra | Lemma 7.11 (scheme): successor, finite product rules for (x, b_i) |  |
 | provisional | `infra_713s_wf_sc_prod` | infra | Lemma 7.11 (scheme): successor, product over M_i | `infra_713s_wf_sc_bc`, `infra_713s_wf_sc_pair` |
-| blocked | `infra_713s_wf_step` | infra | Lemma 7.12(1) (scheme): one freeness step | `infra_713s_wf_claim`, `infra_713s_wf_products` |
+| blocked | `infra_713s_wf_step` | infra | Lemma 7.12(1) (scheme): one freeness step | `infra_713s_wf_claim` |
 | blocked | `infra_713s_wf_succ` | infra | Lemma 7.11 (scheme): successor stage | `infra_713s_wf_sc_prod` |
 | provisional | `infra_713s_witness` | infra | Lemma 7.12 (scheme): witnessing chains exist | `infra_713s_wt_free` |
 | done | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |
-| open | `infra_713s_wp_list` | infra | Lemma 7.12(1) (scheme): products in the list |  |
+| done | `infra_713s_wp_list` | infra | Lemma 7.12(1) (scheme): products in the list |  |
 | done | `infra_713s_wp_transfer` | infra | Lemma 7.12(1) (scheme): transfer of tied products along Galois identifications |  |
 | provisional | `infra_713s_wt_free` | infra | Lemma 7.12(1) (scheme): freeness of the marks | `infra_713s_wf_step` |
 | done | `infra_713s_wt_limit` | infra | Lemma 7.12(1) (scheme): limit step |  |
