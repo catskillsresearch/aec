@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T15:35:25Z",
+ "updated": "2026-12-09T15:38:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1604,
+ "sorryCount": 43,
+ "doneCount": 1605,
  "counts": {
   "open": 34,
-  "blocked": 29,
+  "blocked": 28,
   "provisional": 106,
-  "done": 1604,
+  "done": 1605,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 34,
-  "blocked": 29,
+  "blocked": 28,
   "provisional": 74,
-  "done": 1437,
+  "done": 1438,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ba_mark_general",
-   "from": "open",
-   "to": "provisional"
+   "id": "infra_83_ba_mark_transport_general",
+   "from": "blocked",
+   "to": "open"
   },
   {
-   "id": "infra_83_ba_mark_transport_general",
+   "id": "infra_galois_transport_permitted",
    "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -37745,7 +37745,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_ba_mark_locate_general",
@@ -37772,7 +37772,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_ba_mark_sample_general",
@@ -37799,16 +37799,16 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_ba_mark_transport_general",
    "label": "Lemma 8.3 (scheme): the mark type is unchanged along L_H",
    "section": 8,
    "file": "AEC/Section8/infra_83_ba_mark_transport_general.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_galois_transport_permitted. aec.tex 3379, 3378",
+   "detail": "aec.tex 3379, 3378",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -37820,9 +37820,7 @@
    "deps": [
     "infra_galois_transport_permitted"
    ],
-   "blockers": [
-    "infra_galois_transport_permitted"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -37830,7 +37828,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_ba_match_general",
@@ -46518,7 +46516,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47054,7 +47052,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48825,7 +48823,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49676,7 +49674,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -49716,7 +49714,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -50026,7 +50024,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -50592,7 +50590,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -51642,7 +51640,7 @@
    "label": "Galois type is unchanged along a permitted arrow of the host",
    "section": 7,
    "file": "AEC/Section7/infra_galois_transport_permitted.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3379 interpretation",
    "path": "main",
@@ -51651,13 +51649,12 @@
    "paper": "Galois type is unchanged along a permitted arrow of the host",
    "sectionTitle": "Section 7",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -68532,10 +68529,13 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
+  "infra_83_ba_mark_join_general",
+  "infra_83_ba_mark_locate_general",
+  "infra_83_ba_mark_sample_general",
+  "infra_83_ba_mark_transport_general",
   "infra_9_6_above",
   "infra_9_7_above",
-  "infra_9_8_above",
-  "infra_galois_transport_permitted"
+  "infra_9_8_above"
  ],
  "columnCount": 12
 }

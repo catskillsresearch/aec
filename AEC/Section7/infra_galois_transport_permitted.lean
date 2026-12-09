@@ -37,7 +37,14 @@ theorem infra_galois_transport_permitted {K : AbstractElementaryClass.{u}} {S : 
       (⟨ρ, hρ, Z, SystemArrow.comp incl f, W.comp incl f hincl hf, idx,
           fun i => ⟨(b i).1, f.onVertex (b i).1 (b i).2⟩⟩ : TupleOver K S W hμ X)
       (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  refine ⟨ρ, hρ, Z, f, SystemArrow.refl _, hf,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => ?_, fun i => ?_⟩
+  · change (f.onVertex v).comp (incl.onVertex v) =
+      (Language.Embedding.refl K.τ _).comp ((SystemArrow.comp incl f).onVertex v)
+    rw [Language.Embedding.refl_comp]
+    rfl
+  · simp only [Equiv.refl_symm, SystemArrow.refl]
+    exact Sigma.ext rfl (heq_of_eq (Language.Embedding.refl_apply _).symm)
 
 end
 end AEC

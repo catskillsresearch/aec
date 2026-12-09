@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T15:35:25Z\
-**`sorry` tokens in `AEC/`:** 44 · 34 open · 29 blocked · 0 idk · 1604 done + 106 provisional · 1773 nodes.
+**Updated:** 2026-12-09T15:38:12Z\
+**`sorry` tokens in `AEC/`:** 43 · 34 open · 28 blocked · 0 idk · 1605 done + 106 provisional · 1773 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_ba_mark_general` | open | provisional |
-| `infra_83_ba_mark_transport_general` | open | blocked |
+| `infra_83_ba_mark_transport_general` | blocked | open |
+| `infra_galois_transport_permitted` | open | done |
 
 ## Open now
 
@@ -51,6 +51,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_ba_mark_join_general` | infra | Lemma 8.3 (scheme): the mark identifications compose | `AEC/Section8/infra_83_ba_mark_join_general.lean` |  |
 | `infra_83_ba_mark_locate_general` | infra | Lemma 8.3 (scheme): G sends the mark of Y_H to the sample mark | `AEC/Section8/infra_83_ba_mark_locate_general.lean` |  |
 | `infra_83_ba_mark_sample_general` | infra | Lemma 8.3 (scheme): the sample mark realizes p_X over toA | `AEC/Section8/infra_83_ba_mark_sample_general.lean` |  |
+| `infra_83_ba_mark_transport_general` | infra | Lemma 8.3 (scheme): the mark type is unchanged along L_H | `AEC/Section8/infra_83_ba_mark_transport_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -58,7 +59,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
 | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
-| `infra_galois_transport_permitted` | infra | Galois type is unchanged along a permitted arrow of the host | `AEC/Section7/infra_galois_transport_permitted.lean` |  |
 
 ## Blocked (IDK)
 
@@ -929,7 +929,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B |  |
 | done | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
-| open | `infra_galois_transport_permitted` | infra | Galois type is unchanged along a permitted arrow of the host |  |
+| done | `infra_galois_transport_permitted` | infra | Galois type is unchanged along a permitted arrow of the host |  |
 | done | `lemma_7_11` | goal | Lem 7.11 |  |
 | done | `lemma_7_12` | goal | Lem 7.12 |  |
 | done | `lemma_7_12_bounded` | goal | Lemma 7.12(2) for bounded individual tuples |  |
@@ -1205,7 +1205,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_83_ba_mark_join_general` | infra | Lemma 8.3 (scheme): the mark identifications compose |  |
 | open | `infra_83_ba_mark_locate_general` | infra | Lemma 8.3 (scheme): G sends the mark of Y_H to the sample mark |  |
 | open | `infra_83_ba_mark_sample_general` | infra | Lemma 8.3 (scheme): the sample mark realizes p_X over toA |  |
-| blocked | `infra_83_ba_mark_transport_general` | infra | Lemma 8.3 (scheme): the mark type is unchanged along L_H | `infra_galois_transport_permitted` |
+| open | `infra_83_ba_mark_transport_general` | infra | Lemma 8.3 (scheme): the mark type is unchanged along L_H |  |
 | done | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) |  |
 | done | `infra_83_bm_chart_dom_general` | infra | Lemma 8.3 (scheme): the partial chart match is a function on term-named positions |  |
 | done | `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding |  |
