@@ -496,6 +496,11 @@ public import AEC.Section8.infra_83_chart_order_general
 public import AEC.Section8.infra_83_colMap_functor
 public import AEC.Section8.infra_83_charts_size_general
 public import AEC.Section8.infra_83_XY_transport_general
+public import AEC.Section8.Lemma83GeneralXY
+public import AEC.Section8.infra_83_XY_embed_general
+public import AEC.Section8.infra_83_XY_strong_general
+public import AEC.Section8.infra_83_XY_natural_general
+public import AEC.Section8.infra_83_XY_lam_general
 public import AEC.Section8.infra_83_eval_occ_general
 public import AEC.Section8.infra_83_eval_mark_general
 public import AEC.Section8.infra_83_eval_ret_general

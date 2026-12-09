@@ -347,8 +347,15 @@ theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.
       rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_neg (not_lt.2 hk)
   · intro v y
     have hd := C.repData_two fs ⟨v, y⟩
-    refine ⟨C.repL fs v y, ⟨_, by simp, _, hd⟩, fun k => ?_, fun k hk => ?_,
+    refine ⟨C.repL fs v y, ⟨_, by simp, _, hd⟩, fun l hl => ?_, fun k => ?_, fun k hk => ?_,
       (fs.realize_surjective v _).choose_spec⟩
+    · -- REPAIR OF STUB DECOMPOSITION (Dec 9): the tag is the chosen label (3347)
+      obtain ⟨y', hy', c, hc⟩ := hl
+      have e := C.occ_inj (show C.occ ⟨v, y⟩ = C.occ ⟨v, y'⟩ by simpa using hy')
+      simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at e
+      subst e
+      rw [hd] at hc
+      exact (congrArg Sigma.fst (Option.some.inj hc)).symm
     · change C.coordF fs 2 k (C.occ _) = _
       rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_pos k.isLt
     · change C.coordF fs 2 k (C.occ _) = _

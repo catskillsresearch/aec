@@ -4731,8 +4731,32 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_XY_embed_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_XY_incl_transport": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XY_lam_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XY_natural_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_XY_strong_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7217,7 +7241,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T06:02:06Z",
+ "generated": "2026-12-09T06:12:18Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8146,7 +8170,11 @@
   "infra_83_XH_sort_pieces": "theorem",
   "infra_83_XH_sort_sample": "theorem",
   "infra_83_XH_sort_sample_iso": "theorem",
+  "infra_83_XY_embed_general": "theorem",
   "infra_83_XY_incl_transport": "theorem",
+  "infra_83_XY_lam_general": "theorem",
+  "infra_83_XY_natural_general": "theorem",
+  "infra_83_XY_strong_general": "theorem",
   "infra_83_XY_transport_general": "theorem",
   "infra_83_X_to_L_chart": "theorem",
   "infra_83_X_to_L_colimit": "theorem",

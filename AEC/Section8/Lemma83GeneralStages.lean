@@ -259,6 +259,9 @@ def SampleLangData83G.Expands {K : AbstractElementaryClass.{u}} {S : SystemShape
           D.fs.realize v t = (Sm.eZ v).symm y) ∧
         (∀ v y, ∃ t : SupportTerm (D.fs.Lab v) (D.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α),
           Language.Structure.RelMap (D.repTag 2 v t.label) ![occ ⟨v, y⟩] ∧
+          -- REPAIR OF STUB DECOMPOSITION (Dec 9): the tag is the chosen label (3347 "For each
+          -- element of a chart choose a representing label")
+          (∀ l, Language.Structure.RelMap (D.repTag 2 v l) ![occ ⟨v, y⟩] → l = t.label) ∧
           (∀ k : Fin (D.fs.arity v t.label),
             Language.Structure.funMap (D.coord 2 k) ![occ ⟨v, y⟩] = cL (t.pos k)) ∧
           (∀ k, D.fs.arity v t.label ≤ k →

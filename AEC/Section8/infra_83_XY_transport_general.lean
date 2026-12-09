@@ -1,6 +1,9 @@
 module
 
-public import AEC.Section8.Lemma83GeneralCharts
+public import AEC.Section8.infra_83_XY_embed_general
+public import AEC.Section8.infra_83_XY_strong_general
+public import AEC.Section8.infra_83_XY_natural_general
+public import AEC.Section8.infra_83_XY_lam_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -28,11 +31,16 @@ directions of generation: X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H). Repr
 concern fixed finite tuples of terms and therefore hold in actual homogeneous samples. ... The
 vertex LS witnesses prove X_H → Y_H → L_H componentwise strong over X_H → L_H." The any-scheme
 form of `infra_83_XY_incl_transport`.
-REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): leaf of `infra_83_eval_template_general`.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): leaf of `infra_83_eval_template_general`,
+proved from the pieces (a) `infra_83_XY_embed_general`, (b) `infra_83_XY_strong_general`,
+(c) `infra_83_XY_natural_general`, (d) `infra_83_XY_lam_general`.
 interpretation: the transports are stated on every nonempty order (a template is defined on all
 of them, Definition 5.2); they are term-defined, so the witness covers apply on any order. -/
 theorem infra_83_XY_transport_general (Hc : Hulls83G SL) : Nonempty (XYTrans83G Hc) := by
-  sorry
+  obtain ⟨ι, lam, hι, hlam⟩ := infra_83_XY_embed_general Hc
+  obtain ⟨hsι, hsl⟩ := infra_83_XY_strong_general Hc ι lam hι hlam
+  obtain ⟨heι, hel, hn⟩ := infra_83_XY_natural_general Hc ι lam hι hlam
+  exact ⟨⟨ι, lam, hsι, hsl, heι, hel, hn, infra_83_XY_lam_general Hc ι lam hι hlam⟩⟩
 
 end Charts83G
 end AEC
