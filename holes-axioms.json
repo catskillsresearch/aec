@@ -3651,7 +3651,6 @@
   ],
   "infra_78s_eb_engine": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6959,7 +6958,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-08T23:51:34Z",
+ "generated": "2026-12-09T00:13:22Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

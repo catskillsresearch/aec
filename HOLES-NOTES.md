@@ -4166,3 +4166,12 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   Bookkeeping.lean (`infra_78_stg`, `infra_78_stg_lt`, `infra_78_stg_mono`, `infra_78_stg_surj`,
   `infra_78_stg_ord_limit`) rather than re-proved. A later specialization of the general engine to
   `P.scheme` could retire the single-model engine; not done.
+- `infra_78s_eb_engine` proved (Dec 8): aec.tex 2948-2956 "We construct continuous pairs X_i ≤ Y_i (i ≤ ρ^+)
+  at level κ, with a single fixed b in all the upper objects. ... we also keep increasing continuous sets R_i ⊆ X_i,
+  S_i ⊆ Y_i". The ρ⁺ recursion is the generic coherent-chain engine `infra_78_coherent_chain_engine`
+  (ChainEngine.lean, reused unchanged): successor stages are a chosen instance of the successor operator, limit
+  stages a chosen union (2973 "At limits use the working scheme's unions"); identity and composition laws come
+  from the engine, continuity from the union clauses. Interpretation (not a repair): the engine wants
+  non-dependent step data, so steps are packed as `General.Mor78` (formal identity / step with endpoints / junk
+  for mismatched composites) and read back by `General.Mor78.eval`; `General.StageArr78.refl/comp` added. No
+  statement changed.
