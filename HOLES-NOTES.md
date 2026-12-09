@@ -5073,6 +5073,10 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). The previous `infra_84_layout_t
 
 `infra_84_joint_diag` was not filled. `SameGaloisType` yields `DiagramEq` through `infra_79s_diagramEq_of_sameGalois`, whose lists are indexed by `idx ⊕ β`, and `diagram_preserved` applies only when that index is shorter than both host levels. The value lists are indexed by `(ι ⊕ bIdx) ⊕ β`. The step needs those two bounds (they follow from `#ι < ν`, `#β < ν`, and finiteness of the mark) and a reindex along `Equiv.sumEmpty`.
 
+### Amalgamation on the Lemma 8.4 tail (Dec 9)
+
+REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently closed levels, C has amalgamation." aec.tex 3399: the levels of Lemma 8.4 are "sufficiently closed levels where Lemma 8.3 holds." The tail in `infra_84_built` was only required to sit inside the Lemma 8.3 tail. Comparing the marginal of `b` over `A_{H'}` with the prescribed type uses `infra_79s_trans_at`, which needs `General.AmalgamationAt` at the level of `T`. The tail is therefore also an amalgamation subclass, the same cut `infra_83_values_general` takes from `infra_79s_amalgam_subclass`. `infra_84_built_marg` takes that amalgamation at `F.μ`.
+
 ### Handoff (Dec 9, after e60924ef)
 - `a614f526`: split of `infra_84_layout_type_general`. The comparisons are stated on a tail where Lemma 8.3 holds (aec.tex 3399, 3407). Only the assembly states all four conjuncts.
 - `4917f87b`: `infra_84_iso_over_A` proved from `MarkedPair.dominated`. Axioms the standard three.

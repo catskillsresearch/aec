@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section7.GeneralIsolation
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -27,8 +28,8 @@ the prescribed extension, restricted along `A_{H'} → C` (`P.TiedAlongGeneral`,
 marginal of the mark, not the joint type of a tuple `u` with a tuple of `A_{H'}`. -/
 theorem infra_84_built_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    (_hTA : P.TiedAlongGeneral) {F : Infra84Frame W P} (B : Infra84Built F) :
-    Infra84Marg B := by
+    (_hpack : IsWorkingPackage W) (_hTA : P.TiedAlongGeneral) {F : Infra84Frame W P}
+    (B : Infra84Built F) (_hap : General.AmalgamationAt W F.hμ) : Infra84Marg B := by
   sorry
 
 end

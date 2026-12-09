@@ -45,7 +45,7 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
             SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
             W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧
             W.DiagramEq (X := F.Tt') (Y := B.UH) (B.jointT' u z).val (B.jointUH u z).val := by
-  obtain ⟨_D, T, hT, -, hF⟩ :=
+  obtain ⟨_D, T, hT, -, -, hF⟩ :=
     infra_84_built W P hpack hpres hsub hstrip hembed h67 hTA
   refine ⟨T, hT, ?_⟩
   intro F hν hμ
