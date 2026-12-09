@@ -4282,3 +4282,14 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   "maintain a common ambient containing the original list and the already constructed witnessing chain". Reason:
   the pre-chain stub only assumes `#(Σ i, L.indexAt i) < μ` (Theorem 7.13 "bounded ... list"), and empty entries
   `L.indexAt i` make `|δ| ≤ μ` (line 3049) not derivable from it; the strengthened step avoids adding a hypothesis.
+
+- `infra_713s_wt_prechain` proved (Dec 8 evening): port of `Lemma712Recursion.lean` (aec.tex 3062 "maintain a common
+  ambient containing the original list and the already constructed witnessing chain ... At limits take the coherent
+  unions"). Code sharing: the transfinite recursion reuses the model-independent `infra_78_coherent_chain_engine`
+  unchanged (stages `General.WtRec.Over L.host`, maps `Unit`, arrow relation `Le` = "factors over the host").
+  Design decision (not a bridge): the single-model `Infra712Rec.StrongSub` represents stages as *subsets* of the
+  host and cannot be reused for a multi-vertex scheme; `Over` replaces the subset by a permitted arrow into the host,
+  and the factorizations are unique because vertex maps are embeddings, which gives the identity/composition laws.
+  The single-model file is left as is (rewriting it as a corollary would need a StrongSub↔Over bridge for every
+  statement and removes no sorry). interpretation: the pre-chain's `top` is the host `L.host` with `listToTop = id`
+  (the "common ambient"), as in the single-model proof. No size hypothesis is used (see the `wt_limit` repair).

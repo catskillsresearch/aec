@@ -2792,7 +2792,6 @@
   ],
   "infra_713s_wt_prechain": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7011,7 +7010,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T01:29:41Z",
+ "generated": "2026-12-09T01:36:53Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
