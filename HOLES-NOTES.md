@@ -5389,3 +5389,10 @@ The free-lift witness for `b` over `A` is the mark, read along the identity. `in
 interpretation (aec.tex 3405 "b/C and b'/C are the prescribed free extensions", and 3412 "each bounded tuple of U, together with b, is isolated over A"). `F.ready.mixed` is Lemma 7.2 with `A` at `M.μ` and `C` at `μ`. The extension is `infra_galois_transport_permitted` along `uT`, and `hsq` rewrites the inclusion by `congrArg`. The mark is finite because it realizes a finite prescription, so `#(b ⊕ u) < M.μ`. The marginal hypothesis is the mark, matched to the first summand by `cases` on the tuple equality. Axioms the standard three.
 
 `infra_84_joint_Cprime` stays sorry. Its isolation hypothesis is `IsRelativelyIsolated` of the joint in `U`, and the conclusion is the mixed free lift of the image joint in `U'`. Lemma 7.2 needs the fragment of that image joint. The isomorphism `U ≃ U'` is not applied to the fragment in the statement.
+
+### Handoff (Dec 9, after dd380322)
+- `de25479f`: `infra_84_joint_U_marg` proved. The mark pushes along `layU`, and `hglue` is the reading back along `aAH`. Axioms the standard three.
+- `dd380322`: `infra_84_joint_C` proved by `F.ready.mixed`. `infra_84_joint_restrict` moved from provisional to done because that dependency closed. `infra_84_joint_Cprime` stays sorry: its fragment is the joint in `U`, not the image joint in `U'`.
+- `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`. The strip steps (s1)–(s4) were not started.
+- Sorry count 47. Done 1650.
+- Next leaf: `infra_84_joint_U` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `F.ready.same` asks for a `σ` with `ℵ₀ ≤ σ < M.μ` and `# (b ⊕ u) ≤ σ`. The statement does not give `ℵ₀ < M.μ`, so there is no such `σ` when the level is `ℵ₀`. `A_{H'}` is an object at `B.base.hμ`, and `hlev'` only equates the cardinal with `M.μ`. `infra_85_core` was not started.
