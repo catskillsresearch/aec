@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T18:33:56Z",
+ "updated": "2026-12-09T18:36:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1630,
+ "sorryCount": 46,
+ "doneCount": 1631,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 32,
   "provisional": 102,
-  "done": 1630,
+  "done": 1631,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 32,
   "blocked": 32,
   "provisional": 71,
-  "done": 1462,
+  "done": 1463,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_iso_over_A",
+   "id": "infra_84_built_V",
    "from": "open",
    "to": "done"
   }
@@ -47031,7 +47031,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_84_built_V",
     "infra_84_built_embed",
     "infra_84_built_marg",
     "infra_84_built_strip"
@@ -47057,7 +47056,7 @@
    "label": "8.4 subobject V",
    "section": 8,
    "file": "AEC/Section8/infra_84_built_V.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "V ≤ C at level ν contains A and the questioned tuple from C.",
    "path": "main",
@@ -47066,7 +47065,7 @@
    "paper": "8.4 subobject V",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47074,7 +47073,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -48188,7 +48186,6 @@
    "holes": [],
    "blockers": [
     "infra_84_built",
-    "infra_84_built_V",
     "infra_84_built_embed",
     "infra_84_built_marg",
     "infra_84_built_strip",

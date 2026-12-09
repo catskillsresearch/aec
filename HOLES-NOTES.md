@@ -5067,3 +5067,6 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). The previous `infra_84_layout_t
 
 ### infra_84_iso_over_A proved (Dec 9)
 `MarkedPair.dominated` is `AllDominated`: for `#ι < M.μ`, `tp(b, u / A)` is isolated relative to `b`. `M.μ = ν`, so the bound `#ι < ν` rewrites along that equality. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### infra_84_built_V proved (Dec 9)
+`infra_84_subobject_general` is applied at level `M.μ`, which equals `ν`. The questioned `C`-tuple is at most the size of the joint test, hence at most `ν`. The image of `A → C` and the tuple both land in `V`. Axioms `propext`, `Classical.choice`, `Quot.sound`.

@@ -25,8 +25,21 @@ level-ν subobject V ≤ C." `iAV` then `jVC` is `A → C`, and every entry of t
 comparison. -/
 theorem infra_84_built_V {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    (_hsub : Infra84Subobject W) (F : Infra84Frame W P) : Nonempty (Infra84Hull F) := by
-  sorry
+    (hsub : Infra84Subobject W) (F : Infra84Frame W P) : Nonempty (Infra84Hull F) := by
+  have hle : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
+  have hlt : #F.questC < F.ν := by
+    refine lt_of_le_of_lt ?_ F.hquest
+    exact le_add_self
+  have hcard : #F.questC ≤ F.M.μ := (F.hM.symm ▸ hlt).le
+  obtain ⟨V, i, j, hi, hj, hcomp, hcov⟩ :=
+    hsub hle F.C F.M.X F.aC F.haC F.ZC hcard
+  refine ⟨{
+    V := V, iAV := i, hiAV := hi, jVC := j, hjVC := hj, hcomp := hcomp
+    hcover := ?_
+  }⟩
+  intro a
+  obtain ⟨y, hy⟩ := hcov a
+  exact ⟨y, hy⟩
 
 end
 end AEC
