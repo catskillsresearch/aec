@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T21:22:05Z\
-**`sorry` tokens in `AEC/`:** 54 · 34 open · 35 blocked · 0 idk · 1639 done + 104 provisional · 1812 nodes.
+**Updated:** 2026-12-09T21:25:47Z\
+**`sorry` tokens in `AEC/`:** 53 · 33 open · 35 blocked · 0 idk · 1640 done + 104 provisional · 1812 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_72s_diagonal` | open | done |
 
 ## Open now
 
@@ -45,7 +47,6 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_72s_diagonal` | infra | 7.2 at every bound below the level | `AEC/Section7/infra_72s_diagonal.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C | `AEC/Section8/infra_84_joint_C_marg.lean` |  |
 | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `AEC/Section8/infra_84_joint_U_marg.lean` |  |
@@ -661,7 +662,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
 | done | `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme |  |
 | done | `infra_72_tied_of_isolated_scheme_pos` | infra | Lem 7.2 tied extension with extra points |  |
-| open | `infra_72s_diagonal` | infra | 7.2 at every bound below the level |  |
+| done | `infra_72s_diagonal` | infra | 7.2 at every bound below the level |  |
 | done | `infra_72s_mi_over_A` | infra | Lem 7.2(2) Moreover, mixed, any scheme: competitor read over A |  |
 | done | `infra_72s_mixed_answer` | infra | Lem 7.2 mixed (scheme): answer in the sections carried back to the host of qB |  |
 | done | `infra_72s_mixed_ext` | infra | Lem 7.2 mixed (scheme): extension hypothesis read in the level-ν sections |  |
@@ -1635,7 +1636,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_strip_iso` | infra | 8.4 strip presentation iso |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
-| blocked | `infra_84_tail` | infra | 8.4 chained tail | `infra_72s_diagonal`, `infra_general_tail_closed_under_subclass` |
+| blocked | `infra_84_tail` | infra | 8.4 chained tail | `infra_general_tail_closed_under_subclass` |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_scheme_general` | infra | 8.4 thin witness |  |

@@ -81,7 +81,27 @@ theorem infra_72s_diagonal {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       (∀ μ, μ ∈ T → ∀ σ, ℵ₀ ≤ σ → σ < μ → Lemma72SameLevel W σ μ) ∧
       (∀ ν μ, ν ∈ T → μ ∈ T → ν ≤ μ →
         ∀ σ, ℵ₀ ≤ σ → Lemma72Mixed W σ ν μ) := by
-  sorry
+  classical
+  obtain ⟨Tm, hTm, hmixed⟩ := infra_72s_tied_of_isolated_mixed W hW T5 hT5
+  have hEm : EligibleSubclass W.eligible Tm := EligibleSubclass.trans hTm hT5
+  have hEℵ : EligibleSubclass W.eligible (eligibleTail Tm (Order.succ (Order.succ ℵ₀))) :=
+    hEm.tail (Order.succ (Order.succ ℵ₀))
+  obtain ⟨T, hT, hsub, hlevel⟩ :=
+    retAmalgamationTail W hW (eligibleTail Tm (Order.succ (Order.succ ℵ₀))) hEℵ
+  refine ⟨T, hT, fun μ hμ => hTm.1 (hsub hμ).1, ?_, ?_⟩
+  · intro μ hμ σ _hσ _hσμ hμe A q uIdx cIdx e hq _hcard hlen hiso B f hf qB eB hqB he hm
+    have hsame : hμe = Tail.mem hT hμ := proof_irrel _ _
+    subst hsame
+    obtain ⟨β, Z, hZ⟩ := IsIsolatingFragment.of_relativelyIsolated hiso
+    obtain ⟨hap, hret⟩ := hlevel μ hμ
+    have hσ0 : Order.succ ℵ₀ < μ :=
+      (Order.lt_succ (Order.succ ℵ₀)).trans_le (hsub hμ).2
+    exact ⟨General.isolation_free hW f hf eB hq hqB he (hret A) (le_refl ℵ₀) hσ0 hlen,
+      β, Z, hZ, General.isolation_restrict hW hap f hf e eB hq hqB hlen Z hZ he hm⟩
+  · intro ν μ hνT hμT _hνμ σ _hσ hν _hμ A B f hf q qB eB _uIdx _cIdx e _wι Z
+      hνμ _hcard hidx hq hqb hfrag he hmarg
+    exact hmixed A B f hf q qB eB e hνμ (hsub hνT).1 (hsub hμT).1 hidx hq hqb
+      (IsRelativelyIsolated.of_fragment hfrag) he hmarg
 
 end
 end AEC
