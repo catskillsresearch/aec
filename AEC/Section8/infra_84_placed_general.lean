@@ -22,8 +22,8 @@ open FirstOrder Cardinal
 /-- English (Lemma 8.4 proof, aec.tex 3414): "Apply Lemma 6.4 to lift its comparisons to a
 placed comparison over (8)." The any-scheme Lemma 6.4 is `general_lemma_6_4`. -/
 theorem infra_84_placed_general :
-    type_of% AEC.General.general_lemma_6_4 := by
-  sorry
+    type_of% AEC.General.general_lemma_6_4 :=
+  AEC.General.general_lemma_6_4
 
 end
 end AEC

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T17:11:04Z",
+ "updated": "2026-12-09T17:12:45Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 1625,
+ "sorryCount": 41,
+ "doneCount": 1626,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 28,
   "provisional": 100,
-  "done": 1625,
+  "done": 1626,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 32,
   "blocked": 28,
   "provisional": 69,
-  "done": 1457,
+  "done": 1458,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_bound_step_general",
+   "id": "infra_84_placed_general",
    "from": "open",
    "to": "done"
   }
@@ -47134,7 +47134,6 @@
    "holes": [],
    "blockers": [
     "infra_84_layout_type_general",
-    "infra_84_placed_general",
     "infra_84_small_witness_general",
     "infra_84_thin_scheme_general"
    ],
@@ -48196,7 +48195,7 @@
    "label": "8.4 placed comparison",
    "section": 8,
    "file": "AEC/Section8/infra_84_placed_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 6.4 lifts the comparisons.",
    "path": "main",
@@ -48205,7 +48204,7 @@
    "paper": "8.4 placed comparison",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -48213,7 +48212,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -68936,7 +68934,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_84_layout_type_general",
-  "infra_84_placed_general",
   "infra_84_small_witness_general",
   "infra_84_thin_scheme_general",
   "infra_9_6_above",
