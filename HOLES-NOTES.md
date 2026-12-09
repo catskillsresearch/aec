@@ -5115,6 +5115,9 @@ One equivalence `e`, built as `Equiv.sumEmpty` at the index `(ι ⊕ bIdx) ⊕ �
 ### infra_84_lift_mu and infra_84_align_common (stubs, Dec 9)
 REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ` and takes the Lemma 8.3 marked arrow (aec.tex 3369, mixed sizes). `infra_84_align_common` is one equivalence `e : (ι ⊕ bIdx) ⊕ β ≃ ((ι ⊕ bIdx) ⊕ β) ⊕ PEmpty`, shared by the `T`, `T'`, and layout lists.
 
+### infra_72s_tiedFree_restrict_factor proved (Dec 9)
+A mixed sequence-move along `A → A'` pushes along `A' → B` to a mixed sequence-move along `A → B`, because `f₀ ≫ j = f`. The tied-free diagram over `B` is the anchored joint of the restricted tuple. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### infra_72s_tiedFree_restrict_factor (stub, Dec 9)
 General port of the single-model `infra_72_tiedFree_restrict_factor`. Levels `ν ≤ ν' ≤ μ`. Not a paper statement.
 

@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section7.GeneralVocabulary
+public import AEC.Section6.infra_613s_trans
 
 /-!
 - result: Lemma 7.2 (mixed-level form)
@@ -39,7 +40,43 @@ theorem infra_72s_tiedFree_restrict_factor {K : AbstractElementaryClass.{u}}
     (eB : q.idx ≃ qB.idx) (hidx : #q.idx < ν)
     (hT : General.IsTiedFreeMixed f q qB eB) :
     General.IsTiedFreeMixed f₀ q (qB.restrict j hj) eB := by
-  sorry
+  intro seq ι Z Z0 hlong hιτ hιν hmv
+  have hcard : #(q.idx ⊕ ι) < ν := by
+    rw [mk_sum, lift_id, lift_id]
+    exact add_lt_of_lt (W.eligible_infinite ν hν) hidx hιν
+  have hmv' : General.infra_78_isMoveMixed f seq (General.pushParams j Z) Z0 := by
+    intro i
+    let src := seqJoint
+      (fun k => (⟨(seq.family i k).1, f₀.onVertex (seq.family i k).1 (seq.family i k).2⟩ :
+        Occurrence K S (W.asSystem hν' A'))) Z
+    have hp := W.diagram_preserved A' B j hj src
+      (hcard.trans_le hνν') (hcard.trans_le (hνν'.trans hν'μ))
+    have himg : (fun t => (⟨(src t).1, j.onVertex (src t).1 (src t).2⟩ :
+        Occurrence K S (W.asSystem hμ B))) =
+        seqJoint (fun k => (⟨(seq.family i k).1,
+          f.onVertex (seq.family i k).1 (seq.family i k).2⟩ :
+          Occurrence K S (W.asSystem hμ B))) (General.pushParams j Z) := by
+      funext t
+      cases t with
+      | inl k =>
+        change (⟨(seq.family i k).1, j.onVertex _ (f₀.onVertex _ (seq.family i k).2)⟩ :
+          Occurrence K S (W.asSystem hμ B)) =
+          ⟨(seq.family i k).1, f.onVertex _ (seq.family i k).2⟩
+        exact Sigma.ext rfl (heq_of_eq (congrFun (congrArg (fun g => g.onVertex (seq.family i k).1)
+          hcomp) (seq.family i k).2))
+      | inr t => rfl
+    rw [himg] at hp
+    exact W.diagram_trans A A' B _ _ _ (hmv i) hp
+  have T := hT seq (General.pushParams j Z) Z0 hlong hιτ hιν hmv'
+  refine infra_613s_diagramEq_of_eq T (fun _ => rfl) ?_
+  intro t
+  cases t with
+  | inl i => rfl
+  | inr t =>
+    change (⟨(Z t).1, (SystemArrow.comp j qB.incl).onVertex (Z t).1 (Z t).2⟩ :
+      Occurrence K S (W.asSystem qB.hν qB.host)) =
+      ⟨(Z t).1, qB.incl.onVertex (Z t).1 (j.onVertex (Z t).1 (Z t).2)⟩
+    rfl
 
 end
 end AEC

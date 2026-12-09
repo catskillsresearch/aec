@@ -3038,7 +3038,6 @@
   ],
   "infra_72s_tiedFree_restrict_factor": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7345,7 +7344,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T20:00:12Z",
+ "generated": "2026-12-09T20:02:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

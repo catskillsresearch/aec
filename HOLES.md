@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T20:00:12Z\
-**`sorry` tokens in `AEC/`:** 50 · 33 open · 33 blocked · 0 idk · 1637 done + 103 provisional · 1806 nodes.
+**Updated:** 2026-12-09T20:02:12Z\
+**`sorry` tokens in `AEC/`:** 49 · 32 open · 33 blocked · 0 idk · 1638 done + 103 provisional · 1806 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_72s_tiedFree_restrict_factor` | open | done |
 
 ## Open now
 
@@ -45,7 +47,6 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_72s_tiedFree_restrict_factor` | infra | 7.2 restrict mixed lift | `AEC/Section7/infra_72s_tiedFree_restrict_factor.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_84_joint_C` | infra | 8.4 mixed free lift in T | `AEC/Section8/infra_84_joint_C.lean` |  |
 | `infra_84_joint_U` | infra | 8.4 free lift in the layout | `AEC/Section8/infra_84_joint_U.lean` |  |
@@ -665,7 +666,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme |  |
 | done | `infra_72s_mixed_marg` | infra | Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections |  |
 | done | `infra_72s_mixed_move` | infra | Lem 7.2 mixed (scheme): a query from B read in a level-ν section B₀ |  |
-| open | `infra_72s_tiedFree_restrict_factor` | infra | 7.2 restrict mixed lift |  |
+| done | `infra_72s_tiedFree_restrict_factor` | infra | 7.2 restrict mixed lift |  |
 | done | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
 | done | `infra_73_block_restriction` | infra | Infra 7.3 block restriction |  |
