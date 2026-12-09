@@ -732,7 +732,7 @@ theorem General.SatisfiesContinuityTied.toSingle {P : SingleModelData K} {T5 : S
     {p : TupleOver K oneVertexShape P.scheme hμ A} (hp : General.SatisfiesContinuityTied C p)
     (hc : C.tail ⊆ infra_78_closedTail P) :
     AEC.SatisfiesContinuityTied p := by
-  obtain ⟨T, hT, hsub, h⟩ := hp
+  obtain ⟨T, hT, -, hsub, h⟩ := hp
   refine ⟨T, hT, hsub.trans hc, ?_⟩
   intro ν hν hμν D
   let D' : General.SameLevelChain P.scheme (hT.mem hν) :=
@@ -1097,12 +1097,19 @@ theorem general_theorem_7_13 {W : WorkingScheme K oneVertexShape} (hW : IsWorkin
     exact ⟨joint, E, (General.isFiniteProductTied_iff_single n _ _ _).mpr hj, he⟩
   · -- Use the supplied tail for Definition 7.7 as well: an arbitrary witness tail
     -- for single-model continuity need not meet T5 unboundedly.
-    refine ⟨_, hTail, Set.Subset.rfl, ?_⟩
+    -- Definition 7.7's class: the closure-tail levels above `ℵ₀` (a refined eligible subclass,
+    -- Convention 5.3; as in `infra_713s_continuity`)
+    have hCl : EligibleSubclass T5
+        (testingClosed (⟨P, hunb⟩ : General.LevelClosure P.scheme T5) (fun _ => 0)) := by
+      refine ⟨fun μ hμ => hμ.1.1, fun κ => ?_, testingClosed_countablySupClosed _ hT5.2.2 _⟩
+      obtain ⟨μ, hκ, hcl, h0, hgμ⟩ := general_closedTail_under P T5 hT5.2.1 hT5.2.2 (fun _ => 0) κ
+      exact ⟨μ, hκ, hcl, h0, hgμ⟩
+    refine ⟨_, ⟨fun _ h => hT5.1 (hCl.1 h), hCl.2.1⟩, hCl, fun _ h => h.1, ?_⟩
     intro ν hν hμν D g hg b e hb hfree hst
-    let C : SameLevelChain P (hTail.mem hν) := { D with }
+    let C : SameLevelChain P (hTail.mem hν.1) := { D with }
     rcases eq_or_lt_of_le hμν with rfl | hlt
     · exact infra_713_continuity_same_level P _ (hc hμ) X L hp hS C g hg b e hb hfree hst
-    · exact infra_713_continuity_up P _ (hc hμ) X L hp hS ν (hc hν) hlt C g hg b e hb hfree hst
+    · exact infra_713_continuity_up P _ (hc hμ) X L hp hS ν (hc hν.1) hlt C g hg b e hb hfree hst
   · obtain ⟨Y, f, b, hAll, htp, hcouple⟩ := infra_713_realize P _ (hc hμ) X L hp hS
     exact ⟨Y, f, trivial, b, hAll, htp, hcouple⟩
 

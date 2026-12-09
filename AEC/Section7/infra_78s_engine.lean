@@ -61,15 +61,23 @@ theorem infra_78s_engine {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     · exact (Cardinal.lt_aleph0_of_finite p.idx).trans_le (hθ.trans hθμ.le)
     · exact hle.trans_lt hθμ
   -- "Choose a much larger eligible level κ and a cardinal ρ such that λ < ρ = ρ^λ, ρ^+ < κ."
-  have hT'' : EligibleSubclass T5 (T' ∩ (Ts ∩ Tb)) := hT'.inter (hs.inter hb)
-  obtain ⟨ρ, κ, ⟨kT', ks, kb⟩, hμρ, hpow, hρκ⟩ :=
-    infra_78s_en_levels (T' ∩ (Ts ∩ Tb)) hT''.2.1 μ (hθ.trans hθμ.le)
+  -- aec.tex 2946 "Choose a much larger eligible level κ": κ is chosen after `p`, so for a bounded
+  -- mark also inside the refined class on which `p` satisfies Definition 7.7 (2928 "at every
+  -- sufficiently closed eligible level"; REPAIR OF STUB DECOMPOSITION)
+  obtain ⟨Tq, hTq, Hq⟩ : ∃ Tq, EligibleSubclass T5 Tq ∧ ∀ κ (hκ : κ ∈ W.eligible), κ ∈ Tq →
+      μ ≤ κ → (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) := by
+    rcases hp with hfin | ⟨hle, T, hT, hTE, -, H⟩
+    · exact ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, fun _ _ _ _ => Or.inl hfin⟩
+    · exact ⟨T, hTE, fun κ hκ hκT hμκ => Or.inr ⟨hle, H κ hκT hμκ⟩⟩
+  have hT'' : EligibleSubclass T5 (T' ∩ (Ts ∩ Tb) ∩ Tq) := (hT'.inter (hs.inter hb)).inter hTq
+  obtain ⟨ρ, κ, ⟨⟨kT', ks, kb⟩, kq⟩, hμρ, hpow, hρκ⟩ :=
+    infra_78s_en_levels (T' ∩ (Ts ∩ Tb) ∩ Tq) hT''.2.1 μ (hθ.trans hθμ.le)
   have hκ : κ ∈ W.eligible := hT5.1 (hT'.1 kT')
   have hμκ : μ < κ := hμρ.trans ((Order.lt_succ_of_not_isMax (not_isMax ρ)).trans hρκ)
   -- "Extend X by a presentation arrow to a level-κ object X_0, and choose Y_0 ≥ X_0 containing a
   -- realization b of the free lift of p."
   obtain ⟨X0, Y0, ι0, hι0, j0, hj0, b0, hgal, htied⟩ := Hs μ κ ms ks hμκ hμ hκ X p hidx hpν
-  obtain ⟨M, hM⟩ := Hb μ κ ρ mb kb hμ hκ hμρ hpow hρκ X p θ hθ hθμ hp hpν seq X0 Y0 ι0 hι0 j0 hj0
+  obtain ⟨M, hM⟩ := Hb μ κ ρ mb kb hμ hκ hμρ hpow hρκ X p θ hθ hθμ (Hq κ hκ kq hμκ.le) hpν seq X0 Y0 ι0 hι0 j0 hj0
     b0 hgal htied
   exact ⟨ρ, κ, hκ, kT', hμρ, hpow, hρκ, M, hM⟩
 

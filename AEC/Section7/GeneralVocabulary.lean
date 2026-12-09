@@ -256,17 +256,17 @@ structure SameLevelChain {S : SystemShape.{u}} (W : WorkingScheme K S) {μ : Car
       ∃ y : Occurrence K S (W.asSystem hμ (obj i hi)),
         (toUnion i hi).mapOcc y = x
 
-/-- **Definition 7.7 (continuity, tied), general scheme.** As `SatisfiesContinuityTied`, with the
-closure tail of the level closure `C`. -/
-def SatisfiesContinuityTied {S : SystemShape.{u}} {W : WorkingScheme K S} {T5 : Set Cardinal.{u}} (C : LevelClosure W T5)
+/-- **Definition 7.7 at one level.** The continuity clause of Definition 7.7 at the eligible
+level `μ'` (aec.tex 2928): along a same-level chain at `μ'` starting over `A`, stage-wise tied
+freeness of a lift `b` of `p` gives tied freeness of `b` over the union. -/
+@[reducible] def ContinuityTiedAt {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    (p : TupleOver K S W hμ A) : Prop :=
-  ∃ T, ∃ hT : Tail W.eligible T, T ⊆ C.tail ∧ ∀ μ' (hμ' : μ' ∈ T), μ ≤ μ' →
-  ∀ (C' : SameLevelChain W (Tail.mem hT hμ'))
+    (p : TupleOver K S W hμ A) {μ' : Cardinal.{u}} (hμ' : μ' ∈ W.eligible) : Prop :=
+  ∀ (C' : SameLevelChain W hμ')
     (g : SystemArrow K S (W.asSystem hμ A)
-      (W.asSystem (Tail.mem hT hμ') (C'.obj 0 C'.hlim.1)))
+      (W.asSystem hμ' (C'.obj 0 C'.hlim.1)))
     (_hg : W.permitted (X := A) (Y := C'.obj 0 C'.hlim.1) g)
-    (b : TupleOver K S W (Tail.mem hT hμ') C'.unionObj) (e : p.idx ≃ b.idx),
+    (b : TupleOver K S W hμ' C'.unionObj) (e : p.idx ≃ b.idx),
     b.ν = μ' →
     IsTiedFreeMixed g p (b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)) e →
     (∀ (i : Ordinal.{u}) (hi : i < C'.δ),
@@ -275,6 +275,15 @@ def SatisfiesContinuityTied {S : SystemShape.{u}} {W : WorkingScheme K S} {T5 : 
         (b.restrict (C'.toUnion i hi) (C'.toUnion_arrow i hi)) (Equiv.refl _)) →
     IsTiedFree (C'.toUnion 0 C'.hlim.1)
       (b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)) b (Equiv.refl _)
+
+/-- **Definition 7.7 (continuity, tied), general scheme.** The clause `ContinuityTiedAt` holds
+"at every sufficiently closed eligible level" (aec.tex 2928): on a refined eligible subclass `T`
+of `T5` (Convention 5.3, 2130), inside the closure tail of `C`. -/
+def SatisfiesContinuityTied {S : SystemShape.{u}} {W : WorkingScheme K S} {T5 : Set Cardinal.{u}} (C : LevelClosure W T5)
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    (p : TupleOver K S W hμ A) : Prop :=
+  ∃ T, ∃ hT : Tail W.eligible T, EligibleSubclass T5 T ∧ T ⊆ C.tail ∧
+    ∀ μ' (hμ' : μ' ∈ T), μ ≤ μ' → ContinuityTiedAt p (Tail.mem hT hμ')
 
 section chain
 

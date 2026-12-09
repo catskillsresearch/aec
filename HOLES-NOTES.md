@@ -4212,3 +4212,21 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   the bookkeeping sets to serve the level-λ pair and Lemma 6.9 copy requests; the pair and the arrows are
   unchanged, so the dichotomy is kept). The clause definitions `BkS1_78`, `BkS2_78`, `DichS78` moved unchanged
   from `infra_78s_eb_succ` to `infra_78s_eb_engine` so the pieces can state them. Interpretation, not a repair.
+- **REPAIR OF STUB DECOMPOSITION (Dec 8): κ is chosen after p inside p's Definition 7.7 class**
+  (resolves the open point on `infra_78s_el_inv5_tied` above). aec.tex 2946 "Fix a bounded approximation
+  list I_p in X ... Choose a much larger eligible level κ": κ is chosen after p. 2928 "A bounded marginal
+  type p satisfies the continuity condition used here if the following holds at every sufficiently closed
+  eligible level to which p is freely lifted." The general Definition 7.7 (`General.SatisfiesContinuityTied`)
+  now reads "every sufficiently closed level" as the levels of a refined eligible subclass of `T5`
+  (Convention 5.3, 2130 "an unbounded class of refined levels"; the convention used for every other
+  "sufficiently closed" in Sections 6-7): its witness class is `∃ T, Tail ∧ EligibleSubclass T5 T ∧ T ⊆
+  Cl.tail`. This is the general-scheme form of the single-model ruling (a) (`infra_78_def77_tail_meet`:
+  `T ⊆ infra_78_closedTail P`, same quote). It is not a strengthening beyond the paper: both producers
+  already chose a refined class (`infra_713s_continuity`: `testingClosed Cl 0 ∩ T1 ∩ T2`;
+  `general_theorem_7_13_scheme_package`: now `testingClosed ⟨P, _⟩ 0` in place of `closureTail`, the same
+  class `infra_713s_continuity` uses), and `infra_79s_lift_continuity` passes the class through. The
+  clause at one level is the new `@[reducible] General.ContinuityTiedAt p hμ'` (unchanged text).
+  Threading: `infra_78s_engine` now picks κ in `T' ∩ Ts ∩ Tb ∩ T_p` (two refined classes meet in a refined
+  class, Convention 5.3), and the stage stubs `en_build`, `eb_matrix`, `eb_limit`, `eb_succ`, `el_inv5`,
+  `el_inv5_tied`, `sc_dich`, `sc_close` take `General.ContinuityTiedAt p hκ` (Definition 7.7 at the chosen κ)
+  in place of `SatisfiesContinuityTied Cl p`. `infra_78s_pair` and Proposition 7.8 are unchanged.

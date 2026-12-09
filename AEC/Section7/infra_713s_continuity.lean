@@ -50,7 +50,7 @@ theorem infra_713s_continuity {K : AbstractElementaryClass.{u}} {S : SystemShape
   have hI := hCl.inter (h1.inter h2)
   refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
   rintro μ ⟨m1, m2⟩ hμ X L _ _ _ hPI hsz
-  refine ⟨testingClosed Cl (fun _ => 0) ∩ (T1 ∩ T2), ⟨fun _ h => hT5.1 (hI.1 h), hI.2.1⟩,
+  refine ⟨testingClosed Cl (fun _ => 0) ∩ (T1 ∩ T2), ⟨fun _ h => hT5.1 (hI.1 h), hI.2.1⟩, hI,
     fun _ h => h.1.1, ?_⟩
   intro μ' hμ' hle C' g hg b e hb ht hst
   exact H2 μ m2 hμ X L hPI hsz μ' _ hμ'.1.1 hμ'.2.2 hle C' g hg b e hb ht

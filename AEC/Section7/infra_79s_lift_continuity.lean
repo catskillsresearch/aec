@@ -43,8 +43,8 @@ theorem infra_79s_lift_continuity {K : AbstractElementaryClass.{u}} {S : SystemS
   obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
   refine ⟨tail.T, tail.subclass, ?_⟩
   intro ν l hνT hlT hν hl hνl X B Y ι hι g hg p bq hidx hp hgal hT0
-  obtain ⟨T, hT, hTC, H⟩ := hp
-  refine ⟨T, hT, hTC, fun μ' hμ' hle C g' hg' b e hbν hmix hst => ?_⟩
+  obtain ⟨T, hT, hTE, hTC, H⟩ := hp
+  refine ⟨T, hT, hTE, hTC, fun μ' hμ' hle C g' hg' b e hbν hmix hst => ?_⟩
   have hm := infra_79s_tied_trans hW ι hι g' hg' p (asTuple g hg bq)
     (b.restrict (C.toUnion 0 C.hlim.1) (C.toUnion_arrow 0 C.hlim.1)) (Equiv.refl _) e hνl.le hle
     hT0 hmix

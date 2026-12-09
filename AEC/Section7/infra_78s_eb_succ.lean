@@ -34,7 +34,7 @@ theorem infra_78s_eb_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Cat
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
         ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
-        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = μ →
+        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (s : General.Stage78 W hμ hκ X p seq ρ),
           ∃ t, ∃ f : General.StageArr78 s t,
             General.BkS1_78 s t f ∧ General.BkS2_78 s t f ∧ General.DichS78 s t f := by

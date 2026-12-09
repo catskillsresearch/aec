@@ -75,7 +75,7 @@ theorem infra_78s_eb_matrix {K : AbstractElementaryClass.{u}} {S : SystemShape.{
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
         ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
-        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = μ →
+        (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (X0 Y0 : W.Object κ hκ)
           (ι0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hκ X0))
           (hι0 : W.permitted (X := X) (Y := X0) ι0)
