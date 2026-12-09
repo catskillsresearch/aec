@@ -4679,3 +4679,9 @@ The slot formula slotθ at the retraction slot is in the colour of every 1-bundl
 
 ### infra_83_bm_mark_general proved (Dec 9)
 σ := hmarkC's e followed by the inverse of the sample's realEq.trans (P.arity ..). A mark entry of Y_H is the constant markC (e k) (Template83G.hmarkC), a closed term; its matched element is that constant in the sample, which is occ of the sample mark entry (ExpWit83.markC, 3346 "Expand a sample by sorts for ... the mark", 3354 "Designated entries"); occ is injective. No new hypotheses.
+
+### infra_83_eval_rep_general proved (Dec 9)
+English 3364 "The evaluation and representation functions give both directions of generation"; 3366 "Representation equalities concern fixed finite tuples of terms and therefore hold in actual homogeneous samples"; 3347 "For each element of a chart choose a representing label and its finite list of positions"; 3352 "Perform this in all the finitely many vertex occurrences".
+- occTerm: an occurrence supported in s comes from a level U ⊆ s (supp_cover); occo there is Es U of the level occurrence (occo_spec), a term over the bundle of s (new shared Es_term in infra_83_eval_supp_general; cH_term now uses it).
+- vtxH: the level occurrence ocL v ρ is, in the expanded witness sample, an occurrence of Y at v (ExpWit vtx clause; new helper ocL_vtx), and Es / the hull embedding preserve relations.
+- repLH: the level transport θ1 (level_emb, RZLk) gives the label l'' and positions q with the repTag/coord equalities in the witness sample; λ is determined by RelZL (XY_spec, relZL_of), and the positions read in EH are cH of the colimit positions (cH_spec). No new hypotheses.

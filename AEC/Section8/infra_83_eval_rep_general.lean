@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.infra_83_eval_occ_general
 public import AEC.Section8.Lemma83GeneralChartEls
+public import AEC.Section8.infra_83_eval_supp_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -19,6 +20,32 @@ universe u
 set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
+
+/-- The occurrence map of a finite level lands in the vertex sort (3352 "Perform this in all the
+finitely many vertex occurrences"; 3354 "Designated entries keep the necessary sorts nonempty"): in
+the expanded witness sample its value is an occurrence of `Y` at `v`. -/
+theorem ocL_vtx {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {SL : SampleLang83G W P R} (Hc : Hulls83G SL) (k : ℕ) (v : S.Vertex)
+    (ρ : ((W.template.present (G Hc 1 k)).obj v).carrier) :
+    Language.Structure.RelMap (SL.vtx v) ![ocL Hc k v ρ] := by
+  classical
+  obtain ⟨μ, -, Sm, occ, hocc, -, -, -, -, -, -, ⟨cJ, cZ, cL, iJ, iZ, iL, hLJ, c0, c1, c2, l0, l1,
+    l2, ev0, ev1, hXd, rX, rZ, rL⟩, -, -, -, hvtx⟩ := SL.expands _ (wit Hc k).mem
+  obtain ⟨⟨l1', g1, hg1⟩, rfl⟩ := SL.fs.realize_surjective v ρ
+  have hz : ∀ g : G Hc 1 k, ∃ z, cZ z = hv Hc g := fun g => (c1 _).1 g.2.1
+  choose z hz using hz
+  have hzm : StrictMono (z ∘ g1) := fun a b hab => (l1 _ _).1 (by
+    show SL.LtK 1 (cZ (z (g1 a))) (cZ (z (g1 b)))
+    rw [hz, hz]; exact hg1 hab)
+  have hy : Hull83.hullVal (wit Hc k).v (ocL Hc k v (SL.fs.realize v ⟨l1', g1, hg1⟩)) =
+      occ ⟨v, Sm.eZ v (SL.fs.realize v ⟨l1', z ∘ g1, hzm⟩)⟩ := by
+    rw [(ocL_spec Hc k).1, ← fun_hv Hc, ← ev1 v l1' _ hzm]
+    congr 1
+    funext a
+    exact (hz (g1 a)).symm
+  rw [← emb_rel1 (Hull83.hullEmb (wit Hc k).v), Hull83.hullEmb_apply, hy]
+  exact (hvtx v _).2 ⟨_, rfl⟩
 
 /-- English (Lemma 8.3 proof, aec.tex 3364-3366, 3347, 3352): "The evaluation and representation
 functions give both directions of generation: X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H).
@@ -52,7 +79,51 @@ theorem infra_83_eval_rep_general {K : AbstractElementaryClass.{u}} {S : SystemS
               Sum.elim (cH Hc A 0 I hI) (cH Hc A 2 I hI) (ofLex (t.pos k))) ∧
           SL.fs.realize v t = (eLo Hc A SL.pres I hI v).symm
             ((toLo Hc A SL.pres I hI).onVertex v y)) := by
-  sorry
+  classical
+  refine ⟨fun I _ _ _ hI y s hs => ?_, fun I _ _ _ hI v y => ?_, fun I _ _ _ hI v y => ?_⟩
+  · obtain ⟨hne, y', hy'⟩ := hs
+    obtain ⟨U, ρ, hUs, hρ⟩ := supp_cover Hc 1 I s y.1 y'
+    have hy : (eYo Hc A SL.pres I hI y.1).symm y.2 =
+        (W.template.onOrder (chι Hc 1 I U)).onVertex y.1 ρ := hy'.symm.trans hρ
+    rw [show y = ⟨y.1, y.2⟩ from rfl, occo_spec Hc A SL.pres I hI y.1 U ρ y.2 hy]
+    exact Es_term Hc A I hI s U hUs _
+  · obtain ⟨U, ρ, hρ⟩ := OCol83.template_cover W.template SL.fs (hG Hc 1) (hG_id Hc 1)
+      (hG_comp Hc 1) I v ((eYo Hc A SL.pres I hI v).symm y)
+    let _i : SL.L.Structure (A.EH I hI) := A.lstr I hI
+    rw [occo_spec Hc A SL.pres I hI v U ρ y hρ.symm, emb_rel1]
+    exact ocL_vtx Hc _ v ρ
+  · let _i : SL.L.Structure (A.EH I hI) := A.lstr I hI
+    obtain ⟨U, ρ, hρ⟩ := OCol83.template_cover W.template SL.fs (hG Hc 1) (hG_id Hc 1)
+      (hG_comp Hc 1) I v ((eYo Hc A SL.pres I hI v).symm y)
+    have hocc := occo_spec Hc A SL.pres I hI v U ρ y hρ.symm
+    obtain ⟨θ1, h1⟩ := (level_emb Hc U.1.card.pred).2
+    obtain ⟨l', g', hg', l'', q, hq, hρ', hσ, htag, hco⟩ := h1.2.1 v ρ
+    have hlam := (XY_spec Hc).2 I v _ _ (relZL_of Hc I v U ρ (θ1 v ρ) (h1.2.1 v ρ))
+    have hL : (eLo Hc A SL.pres I hI v).symm ((toLo Hc A SL.pres I hI).onVertex v y) =
+        (XY Hc).lam I v ((eYo Hc A SL.pres I hI v).symm y) := by
+      show (eLo Hc A SL.pres I hI v).symm (eLo Hc A SL.pres I hI v _) = _
+      exact Language.Equiv.symm_apply_apply _ _
+    have hval : Hull83.hullVal (wit Hc U.1.card.pred).v (ocL Hc _ v ρ) =
+        Language.Structure.funMap (SL.evalFn 1 v l') (fun a => hv Hc (g' a)) := by
+      rw [← hρ', (ocL_spec Hc _).1, fun_hv]
+    let φ := lexSumEmb83 (chι Hc 0 I U) (chι Hc 2 I U)
+    have key : ∀ x : GLk Hc U.1.card.pred, Es Hc A I hI U (qv Hc x) =
+        Sum.elim (cH Hc A 0 I hI) (cH Hc A 2 I hI) (ofLex (φ x)) := by
+      intro x
+      induction x using Lex.rec with | _ x => ?_
+      rcases x with x | x
+      · exact (cH_spec Hc A 0 I hI U x).symm
+      · exact (cH_spec Hc A 2 I hI U x).symm
+    refine ⟨⟨l'', φ ∘ q, φ.strictMono.comp hq⟩, ?_, fun a => ?_, ?_⟩
+    · rw [hocc, emb_rel1, ← emb_rel1 (Hull83.hullEmb (wit Hc _).v), Hull83.hullEmb_apply, hval]
+      exact htag
+    · have hq' : Language.Structure.funMap (SL.coord 2 a) ![ocL Hc _ v ρ] = qv Hc (q a) := by
+        apply Hull83.hullVal_injective (wit Hc _).v
+        rw [← Hull83.hullEmb_apply, ← fun1, Hull83.hullEmb_apply, hval, hco a, hvL_eq]
+      rw [hocc, fun1, hq']
+      exact key (q a)
+    · show SL.fs.realize v ⟨l'', φ ∘ q, _⟩ = _
+      rw [hL, ← hρ, hlam, ← hσ, SL.fs.realize_map]
 
 end Charts83G
 end AEC
