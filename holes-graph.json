@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09T04:09:05Z",
+ "updated": "2026-12-09T04:12:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
+ "sorryCount": 44,
  "doneCount": 1599,
  "counts": {
-  "open": 30,
+  "open": 32,
   "blocked": 28,
   "provisional": 108,
   "done": 1599,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 32,
   "blocked": 28,
   "provisional": 76,
   "done": 1433,
@@ -44247,6 +44247,33 @@
    "blockers": []
   },
   {
+   "id": "infra_83_sample_expansion_general",
+   "label": "8.3 sample expansion (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_sample_expansion_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The fixed set-sized finitary expansion of the samples (aec.tex 3346-3358): per-vertex pairLangM3.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 sample expansion (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
    "id": "infra_83_sample_mark_clause",
    "label": "Lemma 8.3, 3g.1: the sample is expanded by the mark (RetSampleLike/RetSampleLikeQ/SampleData83 carry g(mark constant i) = F(markY M i))",
    "section": 8,
@@ -44396,6 +44423,33 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_samples_high_general",
+   "label": "8.3 high samples (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_samples_high_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Samples X=F(J) ≤ Y ≃ F(Z), L=F(J+W) at arbitrarily high levels of R with order-saturated padded dense orders and a Corollary 6.16 family (aec.tex 3341-3348).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 high samples (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
    "id": "infra_83_samples_language_general",
    "label": "8.3 samples & language (general)",
    "section": 8,
@@ -44414,9 +44468,14 @@
    "deps": [
     "infra_83_lemma_8_3_full_single",
     "infra_83_pair_language",
-    "infra_83_samples"
+    "infra_83_sample_expansion_general",
+    "infra_83_samples",
+    "infra_83_samples_high_general"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_sample_expansion_general",
+    "infra_83_samples_high_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -46120,7 +46179,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46656,7 +46715,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48427,7 +48486,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49278,7 +49337,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -49318,7 +49377,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -49628,7 +49687,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -50194,7 +50253,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -67675,6 +67734,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_samples_high_general",
+   "to": "infra_83_samples_language_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_sample_expansion_general",
+   "to": "infra_83_samples_language_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -67817,10 +67886,8 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_core",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above",
+  "infra_83_sample_expansion_general",
+  "infra_83_samples_high_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

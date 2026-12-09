@@ -2,6 +2,8 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section8.infra_83_samples_high_general
+public import AEC.Section8.infra_83_sample_expansion_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -33,8 +35,10 @@ theorem infra_83_samples_language_general {K : AbstractElementaryClass.{u}}
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    Nonempty (SampleLang83G W P R) := by
-  sorry
+    Nonempty (SampleLang83G W P R) :=
+  -- REPAIR OF STUB DECOMPOSITION (Dec 8 night): split into the samples and the expansion
+  infra_83_sample_expansion_general W P hpack harr hiso hTA hord hElig R hR
+    (infra_83_samples_high_general W P hpack harr hiso hTA hord hElig R hR)
 
 end
 end AEC

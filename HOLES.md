@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T04:09:05Z\
-**`sorry` tokens in `AEC/`:** 43 · 30 open · 28 blocked · 0 idk · 1599 done + 108 provisional · 1765 nodes.
+**Updated:** 2026-12-09T04:12:55Z\
+**`sorry` tokens in `AEC/`:** 44 · 32 open · 28 blocked · 0 idk · 1599 done + 108 provisional · 1767 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -45,6 +45,8 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
+| `infra_83_sample_expansion_general` | infra | 8.3 sample expansion (general) | `AEC/Section8/infra_83_sample_expansion_general.lean` |  |
+| `infra_83_samples_high_general` | infra | 8.3 high samples (general) | `AEC/Section8/infra_83_samples_high_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1455,13 +1457,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_sample_X_embedding` | infra | In a sample-like structure (g : N = F(Jp), X = g^-1 F(emb)[F(J)]), every order embedding e : J0 -> J gives a tau-embedding F(J0) -> N with image in X (g o phi = F(emb) o F(e)); g is a tau-isomorphism (infra_83_sample_tauEquiv) |  |
 | done | `infra_83_sample_X_hull_eq_FJ` | infra | Lemma 8.3 proof: in a sample, the X-language hull of J-skeleton points is exactly F(J_H) for its chart J_H |  |
 | done | `infra_83_sample_Y_hull_eq_FZ` | infra | Lemma 8.3 proof: in a sample, the Y-language hull of Y-points (one a transported skeleton point) is exactly e(F(Z_H)) for its chart Z_H |  |
+| open | `infra_83_sample_expansion_general` | infra | 8.3 sample expansion (general) |  |
 | done | `infra_83_sample_mark_clause` | infra | Lemma 8.3, 3g.1: the sample is expanded by the mark (RetSampleLike/RetSampleLikeQ/SampleData83 carry g(mark constant i) = F(markY M i)) |  |
 | done | `infra_83_sample_pair_square` | infra | Pair square into a sample-like structure along order maps: e0 : J0 -> J, e : Z0 -> Jp, i0 : J0 -> Z0 with e0;emb = i0;e give tau-embeddings phiX : F(J0) -> N (into X), phiY : F(Z0) -> N with phiY o F(i0) = phiX |  |
 | done | `infra_83_sample_toA` | infra | Carrier map of toA: for e0 : J0 -> J, eX o F(e0) : F(J0) -> X of a ret-sample is a strong tau-embedding with F(incl(phi x)) = F(emb)(F(e0) x) |  |
 | done | `infra_83_sample_tp_orderMap` | infra | Homogeneous samples restricted along I ↪o S.α have the template bundle colors |  |
 | done | `infra_83_samples` | infra | Lemma 8.3 proof (P.scheme): samples X = F(J) <= Y ~ F(Z), Y all-dominated over X+b, Y over X into L = F(J+W) (Prop 6.15 presentation-invariant), padded dense orders |  |
 | done | `infra_83_samples_core` | infra | Lemma 8.3 proof (P.scheme): sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J +lex W) over the base |  |
-| provisional | `infra_83_samples_language_general` | infra | 8.3 samples & language (general) |  |
+| open | `infra_83_samples_high_general` | infra | 8.3 high samples (general) |  |
+| provisional | `infra_83_samples_language_general` | infra | 8.3 samples & language (general) | `infra_83_sample_expansion_general`, `infra_83_samples_high_general` |
 | done | `infra_83_samples_order_exists` | infra | Lemma 8.3 proof (P.scheme): some W gives P.E(J +lex W) a categorical size >= t(mu) |  |
 | done | `infra_83_samples_retractions` | infra | Lemma 8.3 proof (P.scheme): every marked pair at a 6.15-closed level carries a Cor 6.16 retraction family Y -> X |  |
 | done | `infra_83_samples_saturated_strip` | infra | Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(A + W + A^c) with (A, A^c) a genuine gap of J (infra_83_exists_gap) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated |  |

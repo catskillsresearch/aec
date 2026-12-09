@@ -5703,6 +5703,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_sample_expansion_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_sample_pair_square": [
    "propext",
    "Classical.choice",
@@ -5720,6 +5726,12 @@
   ],
   "infra_83_samples_core": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_samples_high_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7107,7 +7119,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T04:09:05Z",
+ "generated": "2026-12-09T04:12:55Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8233,10 +8245,12 @@
   "infra_83_retr_majority": "theorem",
   "infra_83_retraction_subfamily": "theorem",
   "infra_83_sample_X_embedding": "theorem",
+  "infra_83_sample_expansion_general": "theorem",
   "infra_83_sample_pair_square": "theorem",
   "infra_83_sample_toA": "theorem",
   "infra_83_sample_tp_orderMap": "theorem",
   "infra_83_samples_core": "theorem",
+  "infra_83_samples_high_general": "theorem",
   "infra_83_samples_language_general": "theorem",
   "infra_83_samples_order_exists": "theorem",
   "infra_83_samples_retractions": "theorem",
