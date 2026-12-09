@@ -517,6 +517,12 @@ public import AEC.Section8.Lemma83GeneralChartEls
 public import AEC.Section8.infra_83_sample_transfer_general
 public import AEC.Section8.infra_83_values_general
 public import AEC.Section8.infra_83_remove_arity_general
+public import AEC.Section8.RemoveArity83
+public import AEC.Section8.infra_83_ra_target_general
+public import AEC.Section8.infra_83_ra_exhaust_general
+public import AEC.Section8.infra_83_ra_step_general
+public import AEC.Section8.infra_83_ra_union_general
+public import AEC.Section8.infra_83_ra_pullback_general
 public import AEC.Section8.infra_83_bounded_arity_isolation_general
 public import AEC.Section8.infra_83_isolation_matched_general
 public import AEC.Section8.infra_83_ba_mark_general

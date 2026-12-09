@@ -1,0 +1,53 @@
+module
+
+public import AEC.Section8.RemoveArity83
+
+
+/-!
+- result: Lemma 8.3 (The marked-pair template)
+- source: AEC/Section8/text.md:42
+- step: Removing the arity restriction: the recursion along the lists.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- **The step** (proof of Lemma 8.3, aec.tex 3391): "At each step the whole new list, the
+preceding list, and b satisfy the isolation conclusion already proved. The constructive primeness
+argument of Proposition 7.5 realizes the new list over the previous assignment and X_H. Its
+isolating fragment together with the preceding list is bounded; underlying saturation supplies the
+realization. Isolation gives equality of the full types over X_H." Along nested bounded lists `c n`
+each isolated relative to `b`, a realization `b'` of `tp(b/X)` in `N` extends to nested
+matches `d n` with `tp(b, c n/X) = tp(b', d n/X)` (the recursion of `infra_75s_embed_same`; its
+step `infra_75s_es_step` uses all-domination only for the new list).
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): third piece of
+`infra_83_remove_arity_general`. -/
+theorem infra_83_ra_step_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X Y N : W.Object μ hμ)
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)) (hf : W.permitted (X := X) (Y := Y) f)
+    (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N)) (hg : W.permitted (X := X) (Y := N) g)
+    {bIdx : Type u} (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+    (b' : bIdx → Occurrence K S (W.asSystem hμ N)) (hb : #bIdx < μ)
+    {α : ℕ → Type u} (c : ∀ n, α n → Occurrence K S (W.asSystem hμ Y)) (e : ∀ n, α n → α (n + 1))
+    (hcard : ∀ n, #(α n) < μ) (hce : ∀ n i, c (n + 1) (e n i) = c n i)
+    (hisoN : ∀ n, IsRelativelyIsolated (uIdx := bIdx) (cIdx := α n)
+      (asTuple f hf (seqJoint b (c n))) (Equiv.refl _))
+    (hGal : SameGaloisType (asTuple f hf b)
+      (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : TupleOver K S W hμ X) (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+    ∃ d : ∀ n, α n → Occurrence K S (W.asSystem hμ N), (∀ n i, d (n + 1) (e n i) = d n i) ∧
+      ∀ n, SameGaloisType (asTuple f hf (seqJoint b (c n)))
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : TupleOver K S W hμ X)
+        (Equiv.refl _) (Equiv.refl _) := by
+  sorry
+
+end
+end AEC

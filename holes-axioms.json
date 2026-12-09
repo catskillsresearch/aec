@@ -5658,6 +5658,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_ra_exhaust_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ra_pullback_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ra_step_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ra_target_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ra_union_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_range_closed": [
    "Classical.choice",
    "Quot.sound"
@@ -7237,7 +7267,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T08:11:16Z",
+ "generated": "2026-12-09T08:24:37Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8354,6 +8384,11 @@
   "infra_83_piece_of_support": "theorem",
   "infra_83_piece_with_tuple": "theorem",
   "infra_83_pieces_transport": "theorem",
+  "infra_83_ra_exhaust_general": "theorem",
+  "infra_83_ra_pullback_general": "theorem",
+  "infra_83_ra_step_general": "theorem",
+  "infra_83_ra_target_general": "theorem",
+  "infra_83_ra_union_general": "theorem",
   "infra_83_range_closed": "theorem",
   "infra_83_range_closed_binary": "theorem",
   "infra_83_range_pieces": "theorem",

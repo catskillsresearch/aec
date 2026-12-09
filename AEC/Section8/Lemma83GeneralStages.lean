@@ -387,15 +387,19 @@ of `Y_H`: the expansion has further sorts (3346 "Expand a sample by sorts for th
 chart evaluation maps, the inclusions, and the mark"; 3348 "a sort of retraction indices"), exactly as
 an expanded sample is a structure `M` with an injective `occ` from the occurrences of `Y`
 (`SampleLangData83G.Expands`). `Template83G.occH` now plays the role of `occ`.
-interpretation: "a sufficiently closed input size λ" (3363) includes `ℵ₀ ≤ λ` and `|L| ≤ λ` (`hTL`),
-so that the evaluation on `H` can sit at the level `#H`. -/
+interpretation: "a sufficiently closed input size λ" (3363) includes `ℵ₀ ≤ λ` and `|L| < λ` (`hTL`),
+so that the evaluation on `H` can sit at the level `#H`.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `|L| < λ` (was `|L| ≤ λ`): the arity-removal
+step needs bounded stages of bounded horizontal arity (3388-3389 "Choose nested bounded lists
+exhausting Y_H in countably many steps ... increase a cardinal bound cofinally to λ"), and the
+values of `F^b` on finite suborders have size at most `|L| + ℵ₀`. -/
 structure EvalCol83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1) where
   T : Set Cardinal.{u}
   hT : Tail W.eligible T
   hTR : T ⊆ R
-  hTL : ∀ μ ∈ T, ℵ₀ ≤ μ ∧ SL.L.card ≤ μ
+  hTL : ∀ μ ∈ T, ℵ₀ ≤ μ ∧ SL.L.card < μ
   EH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), Type u
   lstr : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), SL.L.Structure (EH I hI)
   seq : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), I → Fin SL.r → EH I hI

@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09T08:11:16Z",
+ "updated": "2026-12-09T08:24:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
+ "sorryCount": 46,
  "doneCount": 1625,
  "counts": {
-  "open": 32,
+  "open": 37,
   "blocked": 28,
   "provisional": 106,
   "done": 1625,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 37,
   "blocked": 28,
   "provisional": 74,
   "done": 1459,
@@ -42,28 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_83_eval_dd_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_eval_dd_incl_general",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_eval_template_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_evaluate_on_H_general",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -43915,6 +43894,141 @@
    "column": 4
   },
   {
+   "id": "infra_83_ra_exhaust_general",
+   "label": "Lemma 8.3 (scheme): nested bounded lists exhausting Y_H with uniform finite horizontal arity per step and the vertex witness models",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_ra_exhaust_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3388-3390 'Choose nested bounded lists exhausting Y_H in countably many steps'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): nested bounded lists exhausting Y_H with uniform finite horizontal arity per step and the vertex witness models",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_ra_pullback_general",
+   "label": "Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_ra_pullback_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3392-3393 'Consequently every bounded tuple of Y_H ... has this property. Thus Y_H is all-dominated'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_ra_step_general",
+   "label": "Lemma 8.3 (scheme): Prop 7.5's constructive primeness along the lists",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_ra_step_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3391 'The constructive primeness argument of Proposition 7.5 realizes the new list over the previous assignment and X_H'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): Prop 7.5's constructive primeness along the lists",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_ra_target_general",
+   "label": "Lemma 8.3 (scheme): the target V all-dominated over X_H + b', b' of the prescribed type",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_ra_target_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3387 'Let V be all-dominated over X_H + b', with b' of the prescribed type'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the target V all-dominated over X_H + b', b' of the prescribed type",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_ra_union_general",
+   "label": "Lemma 8.3 (scheme): the union map Y_H → V is an arrow over X_H taking b to b'",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_ra_union_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3387, 3392 'The included vertex witness models give strongness of the union map'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the union map Y_H → V is an arrow over X_H taking b to b'",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
    "id": "infra_83_range_closed",
    "label": "images of L-embeddings (template matches) are closed under the function symbols",
    "section": 8,
@@ -44230,9 +44344,20 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_83_dominated_of_bounded_lists_at"
+    "infra_83_dominated_of_bounded_lists_at",
+    "infra_83_ra_exhaust_general",
+    "infra_83_ra_pullback_general",
+    "infra_83_ra_step_general",
+    "infra_83_ra_target_general",
+    "infra_83_ra_union_general"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_ra_exhaust_general",
+    "infra_83_ra_pullback_general",
+    "infra_83_ra_step_general",
+    "infra_83_ra_target_general",
+    "infra_83_ra_union_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -68693,6 +68818,31 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_ra_target_general",
+   "to": "infra_83_remove_arity_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_ra_exhaust_general",
+   "to": "infra_83_remove_arity_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_ra_step_general",
+   "to": "infra_83_remove_arity_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_ra_union_general",
+   "to": "infra_83_remove_arity_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_ra_pullback_general",
+   "to": "infra_83_remove_arity_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68837,6 +68987,11 @@
   "infra_12_6_above",
   "infra_83_ba_mark_general",
   "infra_83_ba_match_general",
+  "infra_83_ra_exhaust_general",
+  "infra_83_ra_pullback_general",
+  "infra_83_ra_step_general",
+  "infra_83_ra_target_general",
+  "infra_83_ra_union_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

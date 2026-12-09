@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T08:11:16Z\
-**`sorry` tokens in `AEC/`:** 42 · 32 open · 28 blocked · 0 idk · 1625 done + 106 provisional · 1791 nodes.
+**Updated:** 2026-12-09T08:24:37Z\
+**`sorry` tokens in `AEC/`:** 46 · 37 open · 28 blocked · 0 idk · 1625 done + 106 provisional · 1796 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,12 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_83_eval_dd_general` | blocked | done |
-| `infra_83_eval_dd_incl_general` | open | done |
-| `infra_83_eval_template_general` | blocked | done |
-| `infra_83_evaluate_on_H_general` | provisional | done |
+_None._
 
 ## Open now
 
@@ -52,6 +47,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
+| `infra_83_ra_exhaust_general` | infra | Lemma 8.3 (scheme): nested bounded lists exhausting Y_H with uniform finite horizontal arity per step and the vertex witness models | `AEC/Section8/infra_83_ra_exhaust_general.lean` |  |
+| `infra_83_ra_pullback_general` | infra | Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated | `AEC/Section8/infra_83_ra_pullback_general.lean` |  |
+| `infra_83_ra_step_general` | infra | Lemma 8.3 (scheme): Prop 7.5's constructive primeness along the lists | `AEC/Section8/infra_83_ra_step_general.lean` |  |
+| `infra_83_ra_target_general` | infra | Lemma 8.3 (scheme): the target V all-dominated over X_H + b', b' of the prescribed type | `AEC/Section8/infra_83_ra_target_general.lean` |  |
+| `infra_83_ra_union_general` | infra | Lemma 8.3 (scheme): the union map Y_H → V is an arrow over X_H taking b to b' | `AEC/Section8/infra_83_ra_union_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1447,6 +1447,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_pieces_transport` | infra | Monotone strong covering pieces of size <= lam on M transport to any N ≃ M (images under the iso); moves FY.limit I pieces to Y_I along eY |  |
 | done | `infra_83_pilex_params` | infra | Lemma 8.3 proof: parameters for the lex power: ι = κ⁺.ord.ToType (small sets bounded) and V = Lex(ιᵒᵈ × ι) (endpoint-free, separates small S ≤ U) |  |
 | done | `infra_83_preclosure_general` | infra | 8.3 remaining pre-closure properties (general) |  |
+| open | `infra_83_ra_exhaust_general` | infra | Lemma 8.3 (scheme): nested bounded lists exhausting Y_H with uniform finite horizontal arity per step and the vertex witness models |  |
+| open | `infra_83_ra_pullback_general` | infra | Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated |  |
+| open | `infra_83_ra_step_general` | infra | Lemma 8.3 (scheme): Prop 7.5's constructive primeness along the lists |  |
+| open | `infra_83_ra_target_general` | infra | Lemma 8.3 (scheme): the target V all-dominated over X_H + b', b' of the prescribed type |  |
+| open | `infra_83_ra_union_general` | infra | Lemma 8.3 (scheme): the union map Y_H → V is an arrow over X_H taking b to b' |  |
 | done | `infra_83_range_closed` | infra | images of L-embeddings (template matches) are closed under the function symbols |  |
 | done | `infra_83_range_closed_binary` | infra | matched Y-images are closed under g(code, -) for codes in the image (hclosed of good_of_closure) |  |
 | done | `infra_83_range_pieces` | infra | Strong embeddings e J : A J -> M from members of size <= lam, indexed by finite sets, with increasing ranges covering M give monotone strong covering pieces Piece J := range (e J) of size <= lam (the piece data of dominated_of_bounded_lists_at) |  |
@@ -1458,7 +1463,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_reindex` | infra | Lemma 8.3, 3g.13c.4: reindexing E(C) into E(A) along an order embedding whose range contains C |  |
 | done | `infra_83_relIso_piece_iff` | infra | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) |  |
 | provisional | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `infra_83_values_general` |
-| provisional | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) |  |
+| provisional | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) | `infra_83_ra_exhaust_general`, `infra_83_ra_pullback_general`, `infra_83_ra_step_general`, `infra_83_ra_target_general`, `infra_83_ra_union_general` |
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
 | done | `infra_83_retSample_Y_link` | infra | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) |  |

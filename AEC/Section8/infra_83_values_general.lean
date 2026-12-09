@@ -66,14 +66,18 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
   obtain ⟨T5, hT5, H5⟩ := infra_83_isolation_matched_general W hpack R hR
   have hR5 : EligibleSubclass W.eligible (R ∩ T5) :=
     EligibleSubclass.inter hR ⟨fun _ h => hR.1 (hT5.1 h), hT5.2⟩
-  obtain ⟨SL, hSL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR5 hfix
-  obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR5 SL
-  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR5 SL Hc hSL
-  have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR5 D
-  have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR5 D
-    hLS (H5.mono Set.inter_subset_right)
-  have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hord hElig _ hR5 D hLS hBA
-  exact ⟨D.F, D.T, D.hT, fun _ h => (D.hTR h).1, _, _, _, D.values hLS hBA hAD⟩
+  -- REPAIR OF STUB DECOMPOSITION (Dec 9): and to the levels of the arity-removal step
+  -- (`RemoveArityLevels83`: countable cofinality, Lemma 8.2's existence, Galois transitivity)
+  obtain ⟨T6, hE6, hRA⟩ := RemoveArityLevels83.exists W P hpack harr hiso _ hR5
+  have hR6 : EligibleSubclass W.eligible T6 := EligibleSubclass.trans hE6 hR5
+  obtain ⟨SL, hSL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR6 hfix
+  obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR6 SL
+  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR6 SL Hc hSL
+  have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR6 D
+  have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR6 D
+    hLS (H5.mono fun _ h => (hE6.1 h).2)
+  have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hord hElig _ hR6 D hLS hBA hRA
+  exact ⟨D.F, D.T, D.hT, fun _ h => (hE6.1 (D.hTR h)).1, _, _, _, D.values hLS hBA hAD⟩
 
 end
 end AEC
