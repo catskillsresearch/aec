@@ -4309,3 +4309,8 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   the paper's claim at stage `k` only uses the stages `≤ k`, so nothing is lost. `wf_products` needs no freeness: the
   products are over `A` (3062 "its products with finite selections of previous marks are still the original ones,
   since arrows preserve types").
+
+- `infra_713s_wf_first` proved (Dec 8 evening): `infra_713s_tiedFree_of_bijective` is the single-model
+  `infra_711_tiedFree_of_bijective` ported verbatim to any scheme (its proof never used the one-vertex shape). Code
+  sharing: the single-model lemma could become a one-line corollary (`S = oneVertexShape`); left in place to avoid an
+  import reshuffle of proved files. Not a repair.

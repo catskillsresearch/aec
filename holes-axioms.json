@@ -2776,7 +2776,6 @@
   ],
   "infra_713s_wf_first": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7052,7 +7051,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T01:43:14Z",
+ "generated": "2026-12-09T01:45:13Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

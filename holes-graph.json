@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T01:43:14Z",
+ "updated": "2026-12-09T01:45:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 51,
- "doneCount": 1555,
+ "sorryCount": 50,
+ "doneCount": 1556,
  "counts": {
-  "open": 38,
+  "open": 37,
   "blocked": 38,
   "provisional": 121,
-  "done": 1555,
+  "done": 1556,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 37,
   "blocked": 37,
   "provisional": 88,
-  "done": 1391,
+  "done": 1392,
   "idk": 0
  },
  "legend": {
@@ -44,24 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wt_free",
+   "id": "infra_713s_wf_first",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_713s_wf_step",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_713s_wf_claim",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_713s_wf_succ",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -23778,7 +23763,7 @@
    "file": "AEC/Section7/infra_713s_wf_claim.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_wf_first, infra_713s_wf_limit, infra_713s_wf_succ. aec.tex 3058 'If a finite tuple x in an actual coupling has product over A with every finite selection of the accumulated b_i, then tp(x/M_delta) is free from A.' 3060 'Induct on the stage.'",
+   "detail": "aec.tex 3058 'If a finite tuple x in an actual coupling has product over A with every finite selection of the accumulated b_i, then tp(x/M_delta) is free from A.' 3060 'Induct on the stage.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23788,7 +23773,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_wf_first",
     "infra_713s_wf_limit",
     "infra_713s_wf_succ"
    ],
@@ -23812,7 +23796,7 @@
    "label": "Lemma 7.11 (scheme): first stage",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_first.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3053 'A witnessing chain is a continuous chain (M_i) of objects, with M_0 = A'; 3060 'Induct on the stage.'",
    "path": "main",
@@ -23829,7 +23813,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23926,7 +23909,7 @@
    "file": "AEC/Section7/infra_713s_wf_step.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_wf_claim, infra_713s_wf_products. aec.tex 3062 'At stage i, finite domination makes the actual b_i free over M_i from A: its products with finite selections of previous marks are still the original ones, since arrows preserve types.'",
+   "detail": "aec.tex 3062 'At stage i, finite domination makes the actual b_i free over M_i from A: its products with finite selections of previous marks are still the original ones, since arrows preserve types.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23960,7 +23943,7 @@
    "file": "AEC/Section7/infra_713s_wf_succ.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_713s_wf_sc_prod. aec.tex 3060 'Proposition 7.5, applied to the all-dominated increment M_{i+1}, makes x/M_{i+1} free from M_i. Transitivity makes it free from A.'",
+   "detail": "aec.tex 3060 'Proposition 7.5, applied to the all-dominated increment M_{i+1}, makes x/M_{i+1} free from M_i. Transitivity makes it free from A.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
