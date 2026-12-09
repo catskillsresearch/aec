@@ -5351,3 +5351,12 @@ The statement is unchanged and still `sorry`:
 The majority list pushes along `g`: `diagram_preserved` sends `xs` to a D-equal list in `H'`, and `diagram_trans` keeps the comparison with the rows in the base. That half is not the obstruction.
 
 The Galois conjunct is `SameGaloisType p (qPush.restrict f) e (Equiv.refl _)`. A witness is a pair of arrows from the two hosts into a common object. The given witness has an arrow `f2 : q.host → top`. Post-composing `f2` with `g` still starts at `q.host`, so it is not an arrow out of `H'`. `infra_galois_transport_permitted` identifies `q` with `qPush` by the witness `(g, refl)` and top `H'`. Chaining that identification with `p ~ q` is transitivity (`infra_79s_trans_at`), which needs `General.AmalgamationAt`. The stub does not assume amalgamation. Sorry left in place.
+
+`infra_84_joint_U_marg` stays sorry. Its assembly is `realizes`, `along`, `hfree`, `infra_freeLift_congr_src`, and `infra_freeLift_push_tgt` along `layU`. The push is the missing piece. `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`. The strip steps (s1)–(s4) were not started.
+
+### Handoff (Dec 9, after 439e9bd3)
+- `f4186190`: free-lift transport restated. Source congruence names amalgamation and `τ < μ`. Target step is `infra_freeLift_push_tgt`. `infra_84_joint_U_marg` takes `hpack`, readiness, amalgamation, and the level bounds.
+- `e245c23c`: `infra_freeLift_push_tgt` stays sorry. Post-composing the Galois arrow does not produce an arrow out of the new host.
+- `439e9bd3`: `infra_freeLift_congr_src` proved. Axioms the standard three.
+- Sorry count 50. Done 1646.
+- Next leaf: `infra_84_joint_C` (column 1, Section 8). aec.tex 3405 and 3412: inside `T`, the joint with the mark is the mixed free lift over `C`. `infra_84_joint_U_marg` stays blocked on `infra_freeLift_push_tgt`. `infra_85_core` was not started.
