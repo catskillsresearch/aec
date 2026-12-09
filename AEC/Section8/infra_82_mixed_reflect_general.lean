@@ -19,11 +19,16 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Mixed-level orbit reflection (Lemma 8.2, aec.tex 3323 "comparisons of bounded pair tuples are
+preserved and reflected"). REPAIR OF STUB DECOMPOSITION (Dec 8): takes the Section 8 standing
+assumptions `hord`, `hElig` (aec.tex 3301), needed by the small pair isomorphism test. -/
 theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
@@ -35,7 +40,7 @@ theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
           (PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i)) →
             PairOrbitEq M₁ M₂ σ t₁ t₂) := by
-  obtain ⟨T, hT, h⟩ := infra_82_mixed_reflect_above W P _hpack _harr _hiso hTA R hR
+  obtain ⟨T, hT, h⟩ := infra_82_mixed_reflect_above W P _hpack _harr _hiso hTA hord hElig R hR
   exact ⟨T, hT, h⟩
 
 end

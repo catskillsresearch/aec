@@ -19,16 +19,30 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Same-level orbit preservation, nonempty tuples (Lemma 8.2, aec.tex 3327).
+REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): returns an eligible subclass of `R` instead
+of a threshold, takes `[CategoricalUnbounded K]` and the Section 8 standing assumptions `hord`,
+`hElig` (aec.tex 3301 "Throughout this Section, C is a working scheme whose arrows are precisely the
+componentwise strong embeddings preserving its specified maps and distinguished data. In particular,
+there is no additional condition on intersections or on bases"; "An unbounded output class is asserted
+under the eligible-subclass hypothesis of Convention 5.3"), and the mark marginal `hFree` that the
+caller `infra_82_orbit_same_level_above` already derives (3327 "The prescribed type of the mark in the
+second base is the free extension of its type in the first base"), all needed by the final pair
+isomorphism test `infra_82_orbit_same_level_image_test`. -/
 theorem infra_82_orbit_same_level_image_pos {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-        M.μ ∈ R → θ ≤ M.μ → M.μ = N.μ →
+        M.μ ∈ T → M.μ = N.μ →
         ∀ {ι : Type u} (t₁ t₂ : ι → Occurrence K S (W.asSystem M.hμ M.Y)), #ι < M.μ →
           Nonempty ι →
           PairOrbitEq M M (Equiv.refl _) t₁ t₂ →
+          AEC.General.IsTiedFreeMixed f.onX (asTuple M.incl M.incl_arrow M.b)
+            (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k))) (Equiv.refl M.bIdx) →
           AEC.General.IsTiedFreeMixed f.onX
             (asTuple M.incl M.incl_arrow (seqJoint M.b t₁))
             (asTuple N.incl N.incl_arrow
@@ -44,11 +58,13 @@ theorem infra_82_orbit_same_level_image_pos {K : AbstractElementaryClass.{u}}
             (∀ j, e.mapOcc (Z j) = f.onX.mapOcc (Z j)) →
             PairOrbitEq N N (Equiv.refl _) (fun i => f.onY.mapOcc (t₁ i))
               (fun i => f.onY.mapOcc (t₂ i)) := by
+  obtain ⟨T, hT, hV⟩ :=
+    infra_82_orbit_same_level_image_vertex W P hpack harr hiso hord hElig R hR
+  refine ⟨T, hT, ?_⟩
+  intro M N f hMT hlev ι t₁ t₂ hι hne horb hFree htied γ Z e hfrag he hbij hmatch
   by_cases hv : Nonempty S.Vertex
-  · exact infra_82_orbit_same_level_image_vertex W P hpack harr hiso R hR hv
-  · refine ⟨0, ?_⟩
-    intro M N f _hMR _hθ _hlev ι t₁ _t₂ _hι hne _horb _htied γ _Z _e _hfrag _he _hbij _hmatch
-    obtain ⟨i0⟩ := hne
+  · exact hV hv M N f hMT hlev t₁ t₂ hι hne horb hFree htied Z e hfrag he hbij hmatch
+  · obtain ⟨i0⟩ := hne
     exact (hv ⟨(t₁ i0).1⟩).elim
 
 end

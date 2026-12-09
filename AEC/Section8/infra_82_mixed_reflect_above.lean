@@ -25,12 +25,19 @@ open FirstOrder Cardinal
 /-- Assembly of the reflection paragraph of Lemma 8.2 (aec.tex 3331, 3333).
 REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): returns an eligible subclass of `R` (the
 types step `infra_82_mixed_reflect_types` now does), with `[CategoricalUnbounded K]` and `hTA`; the
-types step receives the matched lists and the small isomorphism built here. -/
+types step receives the matched lists and the small isomorphism built here.
+REPAIR OF STUB DECOMPOSITION (Dec 8, second; not of the paper): the copy is realized over the second
+small approximation list `Z₂` (3331 "realize a copy of this list over the second small approximation
+list"), taken from all-domination of the second pair, and `hord`, `hElig` (standing assumptions of
+Section 8, aec.tex 3301; see `infra_82_mixed_reflect_types`) are threaded to the small pair
+isomorphism test. -/
 theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
@@ -45,7 +52,7 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
   obtain ⟨θTr, hTr⟩ := infra_82_mixed_reflect_transport W P _hpack _harr _hiso R hR
   obtain ⟨θRe, hRe⟩ := infra_82_mixed_reflect_realize W P _hpack _harr _hiso R hR
   obtain ⟨θHo, hHo⟩ := infra_82_mixed_reflect_homo W P _hpack _harr _hiso R hR
-  obtain ⟨Tty, hTty, hTy⟩ := infra_82_mixed_reflect_types W P _hpack _harr _hiso hTA R hR
+  obtain ⟨Tty, hTty, hTy⟩ := infra_82_mixed_reflect_types W P _hpack _harr _hiso hTA hord hElig R hR
   refine ⟨eligibleTail Tty (max θTr (max θRe θHo)), EligibleSubclass.tail hTty _, ?_⟩
   intro M₁ M₂ N₁ N₂ f₁ f₂ hM hMeq hN hNeq hlt ι t₁ t₂ hι σ horb
   have hMR : M₁.μ ∈ R := hTty.1 hM.1
@@ -62,8 +69,13 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
     IsIsolatingFragment.of_relativelyIsolated (M₁.dominated ι t₁ hι)
   have hMove := hTr M₁ M₂ N₁ N₂ f₁ f₂ hMR hθTr hMeq hNR hθTrN hNeq hlt t₁ hι β Z hZ
   have hγ : #γ < M₁.μ := hZ.1
-  obtain ⟨Wcopy, hCopy⟩ :=
-    hRe M₁ M₂ N₁ N₂ f₁ f₂ hMR hθRe hMeq hNR hθReN hNeq hlt t₁ t₂ hι β Z hγ hMove
+  -- the second small approximation list (all-domination of the second pair, Definition 8.1)
+  obtain ⟨γ₂, Z₂, hZ₂⟩ :=
+    IsIsolatingFragment.of_relativelyIsolated (M₂.dominated ι t₂ (hMeq ▸ hι))
+  have hγ₂ : #γ₂ < M₁.μ := by rw [hMeq]; exact hZ₂.1
+  obtain ⟨Wcopy, hJoint⟩ :=
+    hRe M₁ M₂ N₁ N₂ f₁ f₂ hMR hθRe hMeq hNR hθReN hNeq hlt t₁ t₂ hι β Z hγ hMove Z₂ hγ₂
+  have hCopy := (W.diagram_restrict _ _ _ _ _ _ hJoint).2
   have hγN : #γ < N₁.μ := hγ.trans hlt
   have hPres := W.diagram_preserved M₁.X N₁.X f₁.onX f₁.onX_arrow Z hγ hγN
   have hBack := W.diagram_symm M₂.X N₂.X Wcopy
@@ -75,7 +87,7 @@ theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
     (fun j => β.onX.mapOcc (f₁.onX.mapOcc (Z j))) Wcopy hMid hBack
   obtain ⟨e, he, hbij, hmatch⟩ := hHo M₁ M₂ hMR hθHo hMeq Z Wcopy hγ hDiag
   exact hTy M₁ M₂ N₁ N₂ f₁ f₂ hM.1 hMeq hN.1 hNeq hlt t₁ t₂ hι σ β hβσ hX hY hβt Z hZ
-    Wcopy hCopy e he hbij hmatch
+    Z₂ hZ₂ Wcopy hJoint e he hbij hmatch
 
 end
 end AEC

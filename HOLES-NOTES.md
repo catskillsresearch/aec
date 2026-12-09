@@ -4355,3 +4355,30 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   D(u', c', Z) = D(u, c, Z) ⇒ q' = q") are the new stub `infra_72s_mi_over_A`; plan in its docstring: cross-level
   transitivity `infra_79s_galois_trans`, a level-ν copy `infra_713s_level_copy`, and the testing theorem across levels
   `infra_79s_id_testing` instead of the single-model realization route.
+
+- **Lemma 8.2 reflection and same-level image test re-decomposed (Dec 8 night). REPAIR OF STUB DECOMPOSITION, not of
+  the English proof.** English (3331): "Inside the second small base, realize a copy of this list over the second small
+  approximation list and the required base entries"; (3333) "Match that test upstairs over both approximation lists. Each
+  list computes the free extension of its small type there, and the large pair isomorphism identifies the answers.
+  Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole
+  types. Apply the small pair isomorphism test." The old stubs realized the copy `Wcopy` of `β f₁ Z₁` alone, so nothing
+  tied it to `(b₂, t₂)` and `infra_82_mixed_reflect_types` was unprovable. Changes: (1) `infra_82_mixed_reflect_realize`
+  now realizes `Wcopy` jointly with the second approximation list `Z₂` (diagram of `(Z₂, Wcopy)` in `M₂.X` = diagram of
+  `(f₂ Z₂, β f₁ Z₁)` in `N₂.X`); `infra_82_mixed_reflect_above` takes `Z₂` from all-domination of the second pair.
+  (2) New stub `infra_82_reflect_large_swap` ("each list computes": `f₂ Z₂` isolates the image joint `f₂(b₂, t₂)` over
+  `N₂.X`, Lemma 7.2 "Moreover" mixed, so two lists with one diagram over `f₂ Z₂` have one diagram with the image joint).
+  (3) New stub `infra_82_reflect_small_type` (the small-level type match `tp(t₁, b₁/M₁.X)` ↦ `tp(t₂, b₂/M₂.X)` along `e`).
+  (4) `infra_82_mixed_reflect_types` is now: small type match, base entries, small pair isomorphism test.
+  (5) `infra_82_orbit_same_level_image_test` returns an eligible subclass and takes the mark marginal `hFree` (3327 "The
+  prescribed type of the mark in the second base is the free extension of its type in the first base"), which
+  `infra_82_orbit_same_level_above` already derives; `image_vertex`, `image_pos`, `image` change from a threshold to an
+  eligible subclass accordingly (Lemma 7.2's closure refinement, 2816 "at sufficiently closed eligible levels").
+  (6) `hord : IsOrdinaryScheme W` and `hElig : EligibleSubclass W.eligible W.eligible`, needed by the pair test
+  `infra_82_mixed_preserve_test` / `infra_82_pointed_eligible`, are threaded through `reflect_types`, `reflect_above`,
+  `reflect_general`, `image_test` … `orbit_same_level_general`. They are standing assumptions of Section 8, already
+  hypotheses of `lemma_8_2`, `Lemma82Steps` and `infra_82_remaining`: aec.tex 3301 "Throughout this Section, C is a working
+  scheme whose arrows are precisely the componentwise strong embeddings preserving its specified maps and distinguished
+  data. In particular, there is no additional condition on intersections or on bases" (no extra isomorphism condition:
+  `IsOrdinaryScheme`, Definition 5.2) and "An unbounded output class is asserted under the eligible-subclass hypothesis
+  of Convention 5.3" (`hElig`). Stale `todo/infra_82_mixed_preserve_compute_type.lean` removed (that hole was closed
+  in 7dd17489/a656083c).

@@ -78,9 +78,9 @@ theorem infra_82_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_82_exists_general W P hpack harr hiso hElig
   have := infra_82_pointed_general W P hpack harr hiso hord hElig
   have := infra_82_iso_extend_general W P hpack harr hiso hord hElig
-  have := infra_82_orbit_same_level_general W P hpack harr hiso hTA _ hElig
+  have := infra_82_orbit_same_level_general W P hpack harr hiso hTA hord hElig _ hElig
   have := infra_82_mixed_preserve_general W P hpack harr hiso hTA hord hElig _ hElig
-  have := infra_82_mixed_reflect_general W P hpack harr hiso hTA _ hElig
+  have := infra_82_mixed_reflect_general W P hpack harr hiso hTA hord hElig _ hElig
   have hclosure := infra_82_closure_bounds W P hpack harr hiso
   exact infra_82_remaining W P hpack harr hiso hTA hord hElig
 

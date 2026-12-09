@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T02:56:04Z",
+ "updated": "2026-12-09T03:18:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1583,
+ "sorryCount": 46,
+ "doneCount": 1582,
  "counts": {
   "open": 34,
-  "blocked": 27,
-  "provisional": 116,
-  "done": 1583,
+  "blocked": 29,
+  "provisional": 117,
+  "done": 1582,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 34,
-  "blocked": 27,
-  "provisional": 83,
-  "done": 1418,
+  "blocked": 29,
+  "provisional": 84,
+  "done": 1417,
   "idk": 0
  },
  "legend": {
@@ -44,34 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_72s_mi_over_A",
+   "id": "infra_82_mixed_reflect_realize",
+   "from": "done",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_82_mixed_reflect_types",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   },
   {
-   "id": "infra_72s_mixed_isolated",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_82_mixed_preserve_above",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_82_mixed_preserve_compute",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_82_mixed_preserve_compute_type",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_82_mixed_preserve_general",
-   "from": "provisional",
-   "to": "done"
+   "id": "infra_82_reflect_small_type",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -79,14 +64,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 16,
+   "T4": 15,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 8,
+   "T4": 9,
    "T5": 2
   },
   "idk": {
@@ -34547,6 +34532,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
+    "infra_82_mixed_reflect_realize",
     "infra_82_mixed_reflect_types"
    ],
    "declKind": "theorem",
@@ -34667,9 +34653,9 @@
    "label": "Lem 8.2 realize the list in the small base",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_realize.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Inside the second small base, realize a copy of this list over the second small approximation list and the required base entries.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34684,6 +34670,7 @@
    "idk": false,
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -34745,9 +34732,9 @@
    "label": "Lem 8.2 small pair isomorphism test",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_reflect_types.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3333 'To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there, and the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.' REPAIR OF STUB DECOMPOSITION (Dec 8): takes the small isomorphism built in 3331 ('Small-level homogeneity extends this match to an isomorphism of the small bases'), i.e. e carrying the isolating fragment Z to its realized copy, and the large pair isomorphism beta by components; returns an eligible subclass of R; [CategoricalUnbounded K], hTA.",
+   "detail": "TRANSITIVE-BLOCKED on infra_82_reflect_small_type. aec.tex 3333 'To check that the small isomorphism transports the types, test a parameter tuple of the size required by the uniform testing bound. Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there, and the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types. Apply the small pair isomorphism test.' REPAIR OF STUB DECOMPOSITION (Dec 8): takes the small isomorphism built in 3331 ('Small-level homogeneity extends this match to an isomorphism of the small bases'), i.e. e carrying the isolating fragment Z to its realized copy, and the large pair isomorphism beta by components; returns an eligible subclass of R; [CategoricalUnbounded K], hTA.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34756,13 +34743,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_82_reflect_small_type"
+   ],
    "declKind": "theorem",
    "deps": [
     "general_theorem_6_6",
-    "infra_72s_tied_of_isolated_mixed",
-    "infra_82_mark_reflect_general",
-    "infra_82_pointed_general"
+    "infra_82_mixed_preserve_test",
+    "infra_82_pointed_general",
+    "infra_82_reflect_small_type"
    ],
    "idk": false,
    "axioms": [
@@ -34783,7 +34772,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -35216,7 +35205,11 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_72s_mixed_isolated",
+    "infra_82_mark_type_iso_general",
+    "infra_82_mixed_preserve_test"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -35224,7 +35217,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 3,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -35907,6 +35900,39 @@
    ]
   },
   {
+   "id": "infra_82_reflect_large_swap",
+   "label": "Lem 8.2 reflection: the second list computes the image joint",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_reflect_large_swap.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3333 'Match that test upstairs over both approximation lists. Each list computes the free extension of its small type there'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 reflection: the second list computes the image joint",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_72s_mixed_isolated",
+    "infra_79s_tied_congr",
+    "infra_82_mark_tied_general",
+    "infra_82_mark_type_iso_general"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_82_reflect_realize_single",
    "label": "8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram",
    "section": 8,
@@ -35952,6 +35978,39 @@
     "infra_82_saturate_inside"
    ],
    "blockers": []
+  },
+  {
+   "id": "infra_82_reflect_small_type",
+   "label": "Lem 8.2 reflection: small-level type match",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_reflect_small_type.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_82_reflect_large_swap. aec.tex 3333 'the large pair isomorphism identifies the answers. Transport back to the small bases. The answers agree on all tests up to the bound, and Theorem 6.6 identifies the whole types.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 reflection: small-level type match",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_82_reflect_large_swap"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_82_mark_reflect_general",
+    "infra_82_reflect_large_swap"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
   },
   {
    "id": "infra_82_reflect_type_transport",
@@ -39215,7 +39274,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -46054,7 +46113,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46563,7 +46622,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48334,7 +48393,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49188,7 +49247,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -49228,7 +49287,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -49538,7 +49597,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -50104,7 +50163,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -64983,11 +65042,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_82_mark_reflect_general",
-   "to": "infra_82_mixed_reflect_types",
-   "kind": "hard"
-  },
-  {
    "from": "infra_79s_anchor_transport",
    "to": "infra_79s_identify",
    "kind": "hard"
@@ -66194,11 +66248,6 @@
   },
   {
    "from": "general_theorem_6_6",
-   "to": "infra_82_mixed_reflect_types",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_72s_tied_of_isolated_mixed",
    "to": "infra_82_mixed_reflect_types",
    "kind": "hard"
   },
@@ -67523,6 +67572,61 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72s_mixed_isolated",
+   "to": "infra_82_reflect_large_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_tied_general",
+   "to": "infra_82_reflect_large_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_type_iso_general",
+   "to": "infra_82_reflect_large_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_congr",
+   "to": "infra_82_reflect_large_swap",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_reflect_large_swap",
+   "to": "infra_82_reflect_small_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_reflect_general",
+   "to": "infra_82_reflect_small_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_reflect_small_type",
+   "to": "infra_82_mixed_reflect_types",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_preserve_test",
+   "to": "infra_82_mixed_reflect_types",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72s_mixed_isolated",
+   "to": "infra_82_orbit_same_level_image_test",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_type_iso_general",
+   "to": "infra_82_orbit_same_level_image_test",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_preserve_test",
+   "to": "infra_82_orbit_same_level_image_test",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -67665,14 +67769,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_82_mixed_reflect_types",
-  "infra_82_orbit_same_level_image_test",
-  "infra_83_from_values",
-  "infra_83_values_general",
-  "infra_84_core",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above",
+  "infra_82_reflect_large_swap",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -22,10 +22,14 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Same-level arrows preserve bounded pair orbits (Lemma 8.2, aec.tex 3327).
+REPAIR OF STUB DECOMPOSITION (Dec 8): takes `hord`, `hElig` (aec.tex 3301, standing assumptions of
+Section 8) for the image step's pair isomorphism test, and passes the mark marginal `hFree` to it. -/
 theorem infra_82_orbit_same_level_above {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
@@ -37,21 +41,23 @@ theorem infra_82_orbit_same_level_above {K : AbstractElementaryClass.{u}}
   obtain ⟨θMark, hMark⟩ := infra_82_orbit_same_level_mark W P _hpack _harr _hiso hTA R hR
   obtain ⟨TJoint, hEJ, hJoint⟩ := infra_82_orbit_same_level_joint W P _hpack _harr _hiso R hR
   obtain ⟨θLists, hLists⟩ := infra_82_orbit_same_level_lists W P _hpack _harr _hiso R hR
-  obtain ⟨θImage, hImage⟩ := infra_82_orbit_same_level_image W P _hpack _harr _hiso R hR
-  let θ := max θMark (max θLists θImage)
-  refine ⟨eligibleTail TJoint θ, hEJ.tail θ, ?_⟩
+  have hRJ : EligibleSubclass W.eligible TJoint := EligibleSubclass.trans hEJ hR
+  obtain ⟨TImg, hEI, hImage⟩ :=
+    infra_82_orbit_same_level_image W P _hpack _harr _hiso hord hElig TJoint hRJ
+  let θ := max θMark θLists
+  refine ⟨eligibleTail TImg θ, (EligibleSubclass.trans hEI hEJ).tail θ, ?_⟩
   intro M N f hMT hlev ι t₁ t₂ hι horb
-  have hMR : M.μ ∈ R := hEJ.1 hMT.1
+  have hMJ : M.μ ∈ TJoint := hEI.1 hMT.1
+  have hMR : M.μ ∈ R := hEJ.1 hMJ
   have hθ : θ ≤ M.μ := hMT.2
   have hθMark : θMark ≤ M.μ := (le_max_left _ _).trans hθ
-  have hθLists : θLists ≤ M.μ := ((le_max_left _ _).trans (le_max_right _ _)).trans hθ
-  have hθImage : θImage ≤ M.μ := ((le_max_right _ _).trans (le_max_right _ _)).trans hθ
+  have hθLists : θLists ≤ M.μ := (le_max_right _ _).trans hθ
   have hFree := hMark M N f hMR hθMark hlev
-  have hJointFree := hJoint M N f hMT.1 hlev hFree t₁ t₂ hι horb
+  have hJointFree := hJoint M N f hMJ hlev hFree t₁ t₂ hι horb
   obtain ⟨γ, Z, hZ⟩ :=
     IsIsolatingFragment.of_relativelyIsolated (M.dominated ι t₁ hι)
   obtain ⟨e, he, hbij, hmatch⟩ := hLists M N f hMR hθLists hlev t₁ hι Z hZ
-  exact hImage M N f hMR hθImage hlev t₁ t₂ hι horb hJointFree Z e hZ he hbij hmatch
+  exact hImage M N f hMT.1 hlev t₁ t₂ hι horb hFree hJointFree Z e hZ he hbij hmatch
 
 end
 end AEC

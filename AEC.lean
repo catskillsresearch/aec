@@ -481,3 +481,5 @@ public import AEC.Section7.infra_73s_br_fix
 public import AEC.Section7.infra_73s_br_seq
 public import AEC.Section7.infra_73s_br_place
 public import AEC.Section7.infra_73s_br_moved
+public import AEC.Section8.infra_82_reflect_large_swap
+public import AEC.Section8.infra_82_reflect_small_type
