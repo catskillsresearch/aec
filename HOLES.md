@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T03:20:22Z\
-**`sorry` tokens in `AEC/`:** 45 · 34 open · 29 blocked · 0 idk · 1583 done + 116 provisional · 1762 nodes.
+**Updated:** 2026-12-09T03:22:17Z\
+**`sorry` tokens in `AEC/`:** 44 · 34 open · 28 blocked · 0 idk · 1584 done + 116 provisional · 1762 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mixed_reflect_realize` | provisional | done |
+| `infra_82_reflect_large_swap` | open | done |
+| `infra_82_reflect_small_type` | blocked | open |
 
 ## Open now
 
@@ -48,7 +49,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
-| `infra_82_reflect_large_swap` | infra | Lem 8.2 reflection: the second list computes the image joint | `AEC/Section8/infra_82_reflect_large_swap.lean` |  |
+| `infra_82_reflect_small_type` | infra | Lem 8.2 reflection: small-level type match | `AEC/Section8/infra_82_reflect_small_type.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
@@ -1140,10 +1141,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_prop75_iso_arbitrary` | infra | 8.2 Prop 7.5 iso for arbitrary schemes (empty + BAF hyp) |  |
 | done | `infra_82_prop75_iso_general` | infra | 8.2 Prop 7.5 iso clause (Path A / SingleModelData) |  |
 | done | `infra_82_prop75_iso_pathA` | infra | 8.2 Prop 7.5 iso clause for Path A (infra_75_iso wrapper) |  |
-| open | `infra_82_reflect_large_swap` | infra | Lem 8.2 reflection: the second list computes the image joint |  |
+| done | `infra_82_reflect_large_swap` | infra | Lem 8.2 reflection: the second list computes the image joint |  |
 | done | `infra_82_reflect_realize_single` | infra | 8.2(5) reflection core: lists of the large base are realized in the small pair with the same joint diagram |  |
 | done | `infra_82_reflect_small_realization` | infra | Lemma 8.2(5) reflection: realize the transported approximation list inside the small base |  |
-| blocked | `infra_82_reflect_small_type` | infra | Lem 8.2 reflection: small-level type match | `infra_82_reflect_large_swap` |
+| open | `infra_82_reflect_small_type` | infra | Lem 8.2 reflection: small-level type match |  |
 | done | `infra_82_reflect_type_transport` | infra | Lemma 8.2(5) reflection: the small isomorphism transports the joint type |  |
 | provisional | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble | `infra_82_mixed_reflect_general`, `infra_82_orbit_same_level_general` |
 | done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |

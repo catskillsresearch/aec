@@ -4384,3 +4384,5 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   in 7dd17489/a656083c).
 
 - **infra_82_mixed_reflect_realize (Dec 8 night, proved), not a repair.** 3331 'the diagram of the second list is unchanged under its mixed embedding, and mixed saturation in the underlying scheme realizes the joint diagram': `f₂` preserves the diagram of `Z₂`, `IsSaturated` realizes `(f₂ Z₂, β f₁ Z₁)` over `Z₂` in an extension, and same-level homogeneity pulls it back into `M₂.X` (the argument of `general_615_saturated_in_object`).
+
+- **infra_82_reflect_large_swap (Dec 8 night, proved), not a repair.** `f Z₂` isolates the image joint `(b∘f, f t)` over `N.X` (`infra_72s_mixed_isolated` with `infra_82_joint_ext` and the mark marginal `infra_82_mark_tied_general`); homogeneity of `N.X` gives an automorphism fixing `f Z₂` and moving `L` to `L'`; it preserves the mark type (`infra_82_mark_type_iso_general`, Definition 8.1 3303 'commutes with isomorphisms') and the diagram over `f Z₂`, so isolation identifies the joint types and `infra_79s_diagramEq_of_sameGalois` gives the diagrams.

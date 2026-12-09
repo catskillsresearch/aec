@@ -4573,7 +4573,6 @@
   ],
   "infra_82_reflect_large_swap": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7084,7 +7083,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T03:20:22Z",
+ "generated": "2026-12-09T03:22:17Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
