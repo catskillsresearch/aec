@@ -4676,3 +4676,6 @@ aec.tex 3374-3383: "Take an actual sample homogeneous at these arities, with a h
 
 ### infra_83_bm_ret_general proved (Dec 9)
 The slot formula slotθ at the retraction slot is in the colour of every 1-bundle (Hulls83G.hθ), so it holds at seq i retSlot in EH (EvalCol83G.evaluates) and, by the transfer of BMSample83 over {i}, at base (φ i) retSlot in the sample; there isRet holds, so it is ix of a retraction index (ExpWit83.isRet; 3348 "Include a sort of retraction indices"). Injective since ix, the slot sequence and φ are. No new hypotheses.
+
+### infra_83_bm_mark_general proved (Dec 9)
+σ := hmarkC's e followed by the inverse of the sample's realEq.trans (P.arity ..). A mark entry of Y_H is the constant markC (e k) (Template83G.hmarkC), a closed term; its matched element is that constant in the sample, which is occ of the sample mark entry (ExpWit83.markC, 3346 "Expand a sample by sorts for ... the mark", 3354 "Designated entries"); occ is injective. No new hypotheses.

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T09:26:06Z",
+ "updated": "2026-12-09T09:28:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1632,
+ "sorryCount": 46,
+ "doneCount": 1633,
  "counts": {
-  "open": 38,
+  "open": 37,
   "blocked": 30,
   "provisional": 106,
-  "done": 1632,
+  "done": 1633,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 37,
   "blocked": 30,
   "provisional": 74,
-  "done": 1465,
+  "done": 1466,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_ret_general",
+   "id": "infra_83_bm_mark_general",
    "from": "open",
    "to": "done"
   }
@@ -37924,7 +37924,6 @@
     "infra_83_bm_charts_general",
     "infra_83_bm_elem_general",
     "infra_83_bm_img_general",
-    "infra_83_bm_mark_general",
     "infra_83_bm_sample_general",
     "infra_83_bm_toA_general"
    ],
@@ -38023,7 +38022,7 @@
    "label": "Lemma 8.3 (scheme): the matched mark is the sample mark",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_mark_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3346, 3354, 3378 (designated mark entries)",
    "path": "main",
@@ -38038,7 +38037,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -69378,7 +69376,6 @@
   "infra_83_bm_charts_general",
   "infra_83_bm_elem_general",
   "infra_83_bm_img_general",
-  "infra_83_bm_mark_general",
   "infra_83_bm_sample_general",
   "infra_83_bm_toA_general",
   "infra_83_eval_rep_general",

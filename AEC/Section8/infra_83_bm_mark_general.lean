@@ -36,7 +36,24 @@ theorem infra_83_bm_mark_general {K : AbstractElementaryClass.{u}} {S : SystemSh
         (∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
           D.occH I hI (D.b I hI k) = D.tH I hI s t → E.occ ⟨(D.b I hI k).1, ys⟩ = B.tv s t) →
         E.Sm.M.b (σ k) = ⟨(D.b I hI k).1, ys⟩ := by
-  sorry
+  classical
+  obtain ⟨e, he⟩ := D.hmarkC I hI
+  refine ⟨e.trans (E.Sm.M.realEq.trans (P.arity E.Sm.M.hμ E.Sm.M.X)).symm, ?_⟩
+  intro k s hs hsN ys hys
+  let t : SL.L.Term ({a // a ∈ s} × Fin SL.r) := Language.Term.func (SL.markC (e k)) Fin.elim0
+  have h1 : D.occH I hI (D.b I hI k) = D.tH I hI s t := by
+    rw [he k]
+    show _ = @Language.Structure.funMap SL.L _ (D.lstr I hI) 0 (SL.markC (e k)) _
+    congr 1
+    funext i
+    exact i.elim0
+  have h2 := hys t h1
+  apply E.occ_inj
+  rw [h2]
+  show E.occ _ = @Language.Structure.funMap SL.L _ B.str 0 (SL.markC (e k)) _
+  rw [show (fun i : Fin 0 => (Fin.elim0 i : SL.L.Term ({a // a ∈ s} × Fin SL.r)).realize
+      (fun p => B.base (B.φ p.1.1) p.2)) = ![] from funext fun i => i.elim0, E.markC (e k)]
+  rfl
 
 end
 end AEC
