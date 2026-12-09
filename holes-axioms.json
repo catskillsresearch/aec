@@ -4793,19 +4793,16 @@
   ],
   "infra_83_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_ba_mark_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_ba_mark_join_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4946,7 +4943,6 @@
   ],
   "infra_83_bounded_arity_isolation_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5687,7 +5683,6 @@
   ],
   "infra_83_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6018,7 +6013,6 @@
   ],
   "infra_83_values_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6886,7 +6880,6 @@
   ],
   "lemma_8_3": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7175,7 +7168,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T15:54:00Z",
+ "generated": "2026-12-09T16:23:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

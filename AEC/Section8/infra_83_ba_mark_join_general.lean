@@ -55,7 +55,63 @@ theorem infra_83_ba_mark_join_general {K : AbstractElementaryClass.{u}} {S : Sys
     ∃ realEq : D.bIdx I hI ≃ (P.assign (D.hT.1 hI) (D.X I hI)).idx,
       SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
         (P.assign (D.hT.1 hI) (D.X I hI)) realEq (Equiv.refl _) := by
-  sorry
+  classical
+  let tH := asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI)
+  let tS := (asTuple E.Sm.M.incl E.Sm.M.incl_arrow (fun k => E.Sm.M.b (σ k))).restrict toA htoA
+  let tA := (P.assign E.Sm.M.hμ E.Sm.M.X).restrict toA htoA
+  let tX := P.assign (D.hT.1 hI) (D.X I hI)
+  let g : D.bIdx I hI ≃ (P.assign E.Sm.M.hμ E.Sm.M.X).idx := σ.trans E.Sm.M.realEq
+  let eTie := (P.arity (D.hT.1 hI) (D.X I hI)).trans (P.arity E.Sm.M.hμ E.Sm.M.X).symm
+  let realEq : D.bIdx I hI ≃ (P.assign (D.hT.1 hI) (D.X I hI)).idx :=
+    σ.trans ((E.Sm.M.realEq.trans (P.arity E.Sm.M.hμ E.Sm.M.X)).trans
+      (P.arity (D.hT.1 hI) (D.X I hI)).symm)
+  by_cases hv : Nonempty S.Vertex
+  · obtain ⟨v⟩ := hv
+    have hle : #I ≤ E.Sm.M.μ := by
+      have h1 := W.vertex_card (D.hT.1 hI) (D.X I hI) v
+      have h2 := W.vertex_card E.Sm.M.hμ E.Sm.M.X v
+      exact h1.symm.le.trans
+        ((Cardinal.mk_le_of_injective (toA.onVertex v).injective).trans h2.le)
+    have hμR : E.Sm.M.μ ∈ R := by simpa [E.Sm.level] using E.hμR
+    have hap : General.AmalgamationAt W E.Sm.M.hμ := hamR E.Sm.M.μ hμR E.Sm.M.hμ
+    have htr' := infra_612s_sameGalois_trans_equiv htr g
+    have hmid := infra_79s_trans_at (p := tH) (r1 := tS) (r2 := tA) (e0 := g) (e1 := g)
+      (e2 := Equiv.refl _) hpack hap rfl hle
+      (le_of_eq (P.assign_level E.Sm.M.hμ E.Sm.M.X)) htr' hsam
+    have hjoin := infra_79s_trans_at (p := tH) (r1 := tA) (r2 := tX) (e0 := g)
+      (e1 := Equiv.refl _) (e2 := eTie) hpack hap
+      (P.assign_level E.Sm.M.hμ E.Sm.M.X) hle
+      ((P.assign_level (D.hT.1 hI) (D.X I hI)).trans_le hle) hmid (SameGaloisType.symm htie)
+    have hfold := infra_82_sgt_uncommon_general hjoin
+    have hidx : g.trans eTie.symm = realEq := by
+      simp only [g, eTie, realEq, Equiv.symm_trans, Equiv.symm_symm, Equiv.trans_assoc]
+    exact ⟨realEq, hidx ▸ hfold⟩
+  · have hS : SameGaloisType tH tX realEq (Equiv.refl _) := by
+      suffices ∀ (q : TupleOver K S W (D.hT.1 hI) (D.X I hI)) (hνe : q.ν = #I)
+          (hidx : q.idx = tX.idx),
+          SameGaloisType tH q (realEq.trans (Equiv.cast hidx.symm)) (Equiv.refl q.idx) by
+        simpa using this tX (P.assign_level (D.hT.1 hI) (D.X I hI)) rfl
+      intro q hνe hidx
+      obtain ⟨ν, hν, host, incl, hincl, idx, val⟩ := q
+      have hνe' : ν = #I := by simpa using hνe
+      subst hνe'
+      have hsame : hν = D.hT.1 hI := proof_irrel _ _
+      subst hsame
+      have h0 : #(PEmpty.{u + 1}) < #I := by
+        rw [Cardinal.mk_eq_zero]
+        exact Cardinal.aleph0_pos.trans_le (W.eligible_infinite _ (D.hT.1 hI))
+      obtain ⟨ψ, hψ, -⟩ :=
+        (W.diagram_iso host (D.Y I hI) (fun i : PEmpty.{u + 1} => i.elim)
+          (fun i : PEmpty.{u + 1} => i.elim) h0).1
+          (W.diagram_empty host (D.Y I hI))
+      refine ⟨#I, D.hT.1 hI, D.Y I hI, SystemArrow.refl _, ψ,
+        W.structural_iso _ _ _ (W.isStructIso_refl _),
+        W.structural_iso _ _ ψ hψ, ?_, ?_⟩
+      · intro v
+        exact (hv ⟨v⟩).elim
+      · intro k
+        exact (hv ⟨(val k).1⟩).elim
+    exact ⟨realEq, hS⟩
 
 end
 end AEC

@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-09T15:54:00Z",
+ "updated": "2026-12-09T16:23:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 1608,
+ "sorryCount": 39,
+ "doneCount": 1617,
  "counts": {
-  "open": 31,
-  "blocked": 28,
-  "provisional": 106,
-  "done": 1608,
+  "open": 30,
+  "blocked": 27,
+  "provisional": 99,
+  "done": 1617,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
-  "provisional": 32,
-  "done": 167,
+  "provisional": 31,
+  "done": 168,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 31,
-  "blocked": 28,
-  "provisional": 74,
-  "done": 1441,
+  "open": 30,
+  "blocked": 27,
+  "provisional": 68,
+  "done": 1449,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,48 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ba_mark_sample_general",
+   "id": "infra_83_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_ba_mark_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_ba_mark_join_general",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_bounded_arity_isolation_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_values_general",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_present_Fb_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_from_lemma_8_3",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "lemma_8_3",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -61,7 +101,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 9,
+   "T4": 8,
    "T5": 2
   },
   "idk": {
@@ -37637,9 +37677,9 @@
    "label": "lemma_8_3 assemble English steps",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_8_3; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_8_3; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -37654,12 +37694,9 @@
     "infra_83_remaining",
     "lemma_8_2"
    ],
-   "blockers": [
-    "infra_83_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -37683,9 +37720,9 @@
    "label": "8.3 mark realizes p_{X_H} (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_ba_mark_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3379: the mixed stationary prescription shows the mark in Y_H realizes p_{X_H}.",
+   "detail": "aec.tex 3379: the mixed stationary prescription shows the mark in Y_H realizes p_{X_H}.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -37700,12 +37737,9 @@
     "infra_83_ba_mark_sample_general",
     "infra_83_ba_mark_transport_general"
    ],
-   "blockers": [
-    "infra_83_ba_mark_join_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -37717,7 +37751,7 @@
    "label": "Lemma 8.3 (scheme): the mark identifications compose",
    "section": 8,
    "file": "AEC/Section8/infra_83_ba_mark_join_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3379, 3303",
    "path": "main",
@@ -37726,13 +37760,12 @@
    "paper": "Lemma 8.3 (scheme): the mark identifications compose",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -38480,9 +38513,9 @@
    "label": "8.3 bounded-arity isolation (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_bounded_arity_isolation_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -38495,12 +38528,9 @@
     "infra_83_ba_mark_general",
     "infra_83_ba_match_general"
    ],
-   "blockers": [
-    "infra_83_ba_mark_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -44062,9 +44092,9 @@
    "label": "infra_83_remaining: remaining hole upstream of infra_83_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_83_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.3 assemble residual (Lemma83Conclusion); upstream evaluate_on_H is IDK.",
+   "detail": "Lemma 8.3 assemble residual (Lemma83Conclusion); upstream evaluate_on_H is IDK.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -44073,9 +44103,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_83_values_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -44097,7 +44125,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46461,7 +46488,7 @@
    "label": "Lem 8.3 values on a well-order",
    "section": 8,
    "file": "AEC/Section8/infra_83_values_general.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "The doubled template evaluates on a well-order to a marked pair of that cardinality.",
    "path": "main",
@@ -46472,9 +46499,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_83_bounded_arity_isolation_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "RemoveArityLevels83.exists",
@@ -46489,7 +46514,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46928,9 +46952,7 @@
     "lemma_8_3"
    ],
    "blockers": [
-    "infra_84_present_Fb_general",
-    "infra_84_remaining",
-    "lemma_8_3"
+    "infra_84_remaining"
    ],
    "axioms": [
     "propext",
@@ -47041,7 +47063,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48001,9 +48023,9 @@
    "label": "8.4 present as F^b(H) (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma84Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -48016,9 +48038,7 @@
     "infra_83_lemma_8_3_full_single",
     "lemma_8_3"
    ],
-   "blockers": [
-    "lemma_8_3"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -48812,7 +48832,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49190,7 +49210,6 @@
     "lemma_8_5"
    ],
    "blockers": [
-    "infra_86_from_lemma_8_3",
     "infra_86_from_lemma_8_5",
     "infra_86_remaining",
     "lemma_8_5"
@@ -49500,9 +49519,9 @@
    "label": "8.6 from Lemma 8.3",
    "section": 8,
    "file": "AEC/Section8/Theorem86Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). English: Lem 8.3 gives template values, mixed LS, diagrams, arrow criterion.",
+   "detail": "English: Lem 8.3 gives template values, mixed LS, diagrams, arrow criterion.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49514,9 +49533,7 @@
    "deps": [
     "lemma_8_3"
    ],
-   "blockers": [
-    "lemma_8_3"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -49663,7 +49680,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_9_1_above",
@@ -49703,7 +49720,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_9_1_assemble",
@@ -50013,7 +50030,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_2_assemble",
@@ -50579,7 +50596,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -53491,9 +53508,9 @@
    "label": "Lem 8.3",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_8_3 := infra_83_assemble (no sorry on paper goal). Holes on English-step tips. Cycle 95 restatement to the English: template F^b on SystemShape.doubled, values on well-orders of tail size presented by marked pairs val I, order embeddings give MarkedArrows (also between levels), every marked pair at a tail level is isomorphic (vertexwise bijective MarkedArrow) to the value of its size. Hypotheses: IsWorkingPackage W, Section8Arrows W. Open; needs the unrestricted general-scheme Sections 6–7 calculus. Former weaker statement proved for P.scheme (infra_83_lemma_8_3_single). | Cycle 95 (2): for P.scheme, clauses (1), (3) and same-size (2) proved (infra_83_single_parts); cross-level (2) open (infra_83_order_arrows_mixed). General statement additionally needs the unrestricted general-scheme Sections 6–7 calculus. | Cycle 95 (3): full restated statement proved for P.scheme (infra_83_lemma_8_3_full_single). General W remains blocked on the unrestricted general-scheme Sections 6–7 calculus. | Cycle 101 audit: statement weaker than the English (F^b values only vertexwise isomorphic to the pairs, no edge/mark compatibility); tracked by infra_83_template_presents_pair. | Cycle 101: restated to Lemma83Conclusion per ruling (faithful to the English); still sorry (general W blocked on the unrestricted general-scheme Sections 6–7 calculus; single form infra_83_lemma_8_3_full_single open).",
+   "detail": "Glue: lemma_8_3 := infra_83_assemble (no sorry on paper goal). Holes on English-step tips. Cycle 95 restatement to the English: template F^b on SystemShape.doubled, values on well-orders of tail size presented by marked pairs val I, order embeddings give MarkedArrows (also between levels), every marked pair at a tail level is isomorphic (vertexwise bijective MarkedArrow) to the value of its size. Hypotheses: IsWorkingPackage W, Section8Arrows W. Open; needs the unrestricted general-scheme Sections 6–7 calculus. Former weaker statement proved for P.scheme (infra_83_lemma_8_3_single). | Cycle 95 (2): for P.scheme, clauses (1), (3) and same-size (2) proved (infra_83_single_parts); cross-level (2) open (infra_83_order_arrows_mixed). General statement additionally needs the unrestricted general-scheme Sections 6–7 calculus. | Cycle 95 (3): full restated statement proved for P.scheme (infra_83_lemma_8_3_full_single). General W remains blocked on the unrestricted general-scheme Sections 6–7 calculus. | Cycle 101 audit: statement weaker than the English (F^b values only vertexwise isomorphic to the pairs, no edge/mark compatibility); tracked by infra_83_template_presents_pair. | Cycle 101: restated to Lemma83Conclusion per ruling (faithful to the English); still sorry (general W blocked on the unrestricted general-scheme Sections 6–7 calculus; single form infra_83_lemma_8_3_full_single open).",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -53505,12 +53522,9 @@
    "deps": [
     "infra_83_assemble"
    ],
-   "blockers": [
-    "infra_83_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -68518,7 +68532,10 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_ba_mark_join_general",
+  "infra_84_core",
+  "infra_85_core",
+  "infra_86_scheme",
+  "infra_9_1_above",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
