@@ -24,28 +24,6 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
-/-- Transport of tied freeness along equal tuples and equal arrows (any scheme). -/
-theorem infra_713s_tiedFree_transport {W : WorkingScheme K S} {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible} {X Y : W.Object μ hμ}
-    {f f' : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
-    {q q' : TupleOver K S W hμ Y} (hq : q = q') (hff : f = f')
-    (hf : W.permitted (X := X) (Y := Y) f) (hf' : W.permitted (X := X) (Y := Y) f') :
-    General.IsTiedFree f (q.restrict f hf) q (Equiv.refl _) →
-      General.IsTiedFree f' (q'.restrict f' hf') q' (Equiv.refl _) := by
-  subst hq; subst hff; exact id
-
-/-- Restricting twice is restricting along the composite (any scheme). -/
-theorem infra_713s_restrict_restrict {W : WorkingScheme K S} {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible} {X Y Z : W.Object μ hμ} (q : TupleOver K S W hμ Z)
-    (f : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Z))
-    (hf : W.permitted (X := Y) (Y := Z) f)
-    (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hg : W.permitted (X := X) (Y := Y) g)
-    (k : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z))
-    (hk : W.permitted (X := X) (Y := Z) k) (h : SystemArrow.comp g f = k) :
-    (q.restrict f hf).restrict g hg = q.restrict k hk := by
-  subst h; rfl
-
 /-- **Lemma 7.11, successor stage (scheme).** -/
 theorem infra_713s_wf_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :

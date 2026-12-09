@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T01:48:53Z",
+ "updated": "2026-12-09T01:51:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1556,
+ "sorryCount": 46,
+ "doneCount": 1557,
  "counts": {
-  "open": 37,
+  "open": 36,
   "blocked": 38,
   "provisional": 121,
-  "done": 1556,
+  "done": 1557,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 37,
+  "open": 36,
   "blocked": 37,
   "provisional": 88,
-  "done": 1392,
+  "done": 1393,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,13 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_713s_wf_limit",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -23767,7 +23773,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_wf_limit",
     "infra_713s_wf_succ"
    ],
    "declKind": "theorem",
@@ -23803,7 +23808,9 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_78s_tied_restrict"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -23817,7 +23824,7 @@
    "label": "Lemma 7.11 (scheme): limit stage",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_limit.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3062 'At a limit j, local character for the finite tuple x gives a proper stage i < j from which x/M_j is free. The induction hypothesis and transitivity give freeness from A.'",
    "path": "main",
@@ -23830,11 +23837,13 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_613s_local",
+    "infra_613s_trans"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23951,6 +23960,8 @@
    ],
    "declKind": "theorem",
    "deps": [
+    "general_proposition_7_5_scheme_product_free",
+    "infra_613s_trans",
     "infra_713s_wf_sc_prod"
    ],
    "idk": false,
@@ -24108,7 +24119,8 @@
    "declKind": "theorem",
    "deps": [
     "infra_713s_wt_limit",
-    "infra_713s_wt_succ"
+    "infra_713s_wt_succ",
+    "infra_78_coherent_chain_engine"
    ],
    "idk": false,
    "axioms": [
@@ -67079,6 +67091,36 @@
   {
    "from": "infra_713s_wf_sc_prod",
    "to": "infra_713s_wf_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_local",
+   "to": "infra_713s_wf_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_trans",
+   "to": "infra_713s_wf_limit",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_613s_trans",
+   "to": "infra_713s_wf_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "general_proposition_7_5_scheme_product_free",
+   "to": "infra_713s_wf_succ",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78s_tied_restrict",
+   "to": "infra_713s_wf_first",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_78_coherent_chain_engine",
+   "to": "infra_713s_wt_prechain",
    "kind": "hard"
   },
   {
