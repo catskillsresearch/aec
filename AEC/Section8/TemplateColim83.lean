@@ -195,6 +195,57 @@ theorem template_glue :
     have e3 := ((io U).onVertex v).map_rel r y
     exact e1.trans (e2.trans e3.symm)
 
+/-- The finite levels `F(H_k)` over the finite supports of `I` at vertex `v`, as a directed system
+(shared by `template_glue_strong` and `template_level_cover`). -/
+noncomputable abbrev levelSys : DirectedSystem K.τ :=
+  { ι := Idx I
+    nonempty := ⟨⟨{Classical.arbitrary I}, Finset.singleton_nonempty _⟩⟩
+    rel := fun s t => s.1 ⊆ t.1
+    refl := fun s => Finset.Subset.refl _
+    trans := fun h1 h2 => h1.trans h2
+    directed := fun s t => ⟨up s t, Finset.subset_union_left, Finset.subset_union_right⟩
+    obj := fun s => (F.present (H s.1.card.pred)).obj v
+    map := fun {s t} hst => (F.onOrder (phiH h I hst)).onVertex v
+    map_refl := fun s => by
+      ext x
+      have e : phiH h I (Finset.Subset.refl s.1) = (OrderIso.refl _).toOrderEmbedding :=
+        RelEmbedding.ext fun y => phiH_id h hid I s y
+      show (F.onOrder (phiH h I (Finset.Subset.refl s.1))).onVertex v x = x
+      rw [e]
+      exact F.onOrder_id v x
+    map_trans := fun {s t u} h1 h2 => by
+      ext x
+      have e : phiH h I (h1.trans h2) = (phiH h I h1).trans (phiH h I h2) :=
+        RelEmbedding.ext fun y => phiH_comp h hcomp I h1 h2 y
+      show (F.onOrder (phiH h I (h1.trans h2))).onVertex v x = _
+      rw [e]
+      exact F.onOrder_comp _ _ v x }
+
+include fs in
+/-- **The finite levels cover `F(J_I)`** (3368-3370 "the full component map is a directed union of
+these strong maps"): for a copy `e` of `F(J_I)` and a map `f` that is strong on every finite level,
+the finite levels are a directed system of strong maps covering the copy. -/
+theorem template_level_cover {A B : Model K.τ}
+    (e : ((F.present (ColH h hcomp I)).obj v).carrier ≃[K.τ] A.carrier)
+    (f : A.carrier ↪[K.τ] B.carrier)
+    (hf : ∀ s : Idx I, K.Strong (f.comp (e.toEmbedding.comp
+      ((F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v)))) :
+    ∃ (Sys : DirectedSystem K.τ) (g : ∀ i, (Sys.obj i).carrier ↪[K.τ] A.carrier),
+      (∀ i, K.Mem (Sys.obj i)) ∧ (∀ {i j} (hij : Sys.rel i j), K.Strong (Sys.map hij)) ∧
+      (∀ i, K.Strong (f.comp (g i))) ∧ (∀ {i j} (hij : Sys.rel i j), (g j).comp (Sys.map hij) = g i) ∧
+      ∀ a, ∃ i y, g i y = a := by
+  refine ⟨levelSys F h hid hcomp I v, fun s => e.toEmbedding.comp
+    ((F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v),
+    fun s => (F.present _).inK v, fun hst => (F.onOrder _).onVertex_strong v, hf,
+    fun {s t} hst => ?_, fun a => ?_⟩
+  · ext y
+    show e _ = e _
+    exact congrArg e (template_lift F h hid hcomp I v hst y)
+  · obtain ⟨s, y, hy⟩ := template_cover F fs h hid hcomp I v (e.symm a)
+    exact ⟨s, y, by
+      show e _ = a
+      rw [hy, Language.Equiv.apply_symm_apply]⟩
+
 include fs in
 /-- **The glued embedding is strong** when the finite-level embeddings are (3368-3370 "the full
 component map is a directed union of these strong maps"; `LS83.strong_of_directed_cover`). -/
@@ -203,29 +254,7 @@ theorem template_glue_strong
     (hι : ∀ (s : Idx I) y, ι ((F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex
         v y) = (F.onOrder (κ s)).onVertex v (θ _ y))
     (hθs : ∀ k, K.Strong (θ k)) : K.Strong ι := by
-  let Sys : DirectedSystem K.τ :=
-    { ι := Idx I
-      nonempty := ⟨⟨{Classical.arbitrary I}, Finset.singleton_nonempty _⟩⟩
-      rel := fun s t => s.1 ⊆ t.1
-      refl := fun s => Finset.Subset.refl _
-      trans := fun h1 h2 => h1.trans h2
-      directed := fun s t => ⟨up s t, Finset.subset_union_left, Finset.subset_union_right⟩
-      obj := fun s => (F.present (H s.1.card.pred)).obj v
-      map := fun {s t} hst => (F.onOrder (phiH h I hst)).onVertex v
-      map_refl := fun s => by
-        ext x
-        have e : phiH h I (Finset.Subset.refl s.1) = (OrderIso.refl _).toOrderEmbedding :=
-          RelEmbedding.ext fun y => phiH_id h hid I s y
-        show (F.onOrder (phiH h I (Finset.Subset.refl s.1))).onVertex v x = x
-        rw [e]
-        exact F.onOrder_id v x
-      map_trans := fun {s t u} h1 h2 => by
-        ext x
-        have e : phiH h I (h1.trans h2) = (phiH h I h1).trans (phiH h I h2) :=
-          RelEmbedding.ext fun y => phiH_comp h hcomp I h1 h2 y
-        show (F.onOrder (phiH h I (h1.trans h2))).onVertex v x = _
-        rw [e]
-        exact F.onOrder_comp _ _ v x }
+  let Sys : DirectedSystem K.τ := levelSys F h hid hcomp I v
   refine LS83.strong_of_directed_cover Sys (fun s => (F.present _).inK v)
     (fun hst => (F.onOrder _).onVertex_strong v) ((F.present T).inK v) ι
     (fun s => (F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v)

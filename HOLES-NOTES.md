@@ -4579,3 +4579,7 @@ English 3348 "Include a sort of retraction indices and an evaluation function fo
 - `ret_at`: for i ∈ U, the J-representation gives ρ0 over U and `IsXYι` (`XY_spec`) identifies `ι(F(ι_U) ρ0)` with the Z-representation, so `occo(incl x) = retFn(seq i retSlot, occo y)`; `Es_rv` reads the slot variable on the distinguished sequence.
 - `ret I hI i v y` is the unique such x (injectivity of `occo` and of the inclusion), so the support clause follows from `ret_at` over `insert i u`, u ⊆ s (`supp_cover`, `supp_of_cover`: finite supports inside s ⇔ values on the suborder s; shared helpers for the support leaves).
 - Shared code: `chMap_chι` (in `infra_83_eval_mark_general`) generalised from chart kind 1 to any kind; no copy. No hypotheses added.
+
+### infra_83_eval_wit_general proved (Dec 9)
+English 3368 "The vertex LS witnesses prove X_H → Y_H → L_H componentwise strong over X_H → L_H. They also prove this for maps induced by order embeddings of H, including mixed sizes. Each witness model is an isomorphic copy of its sample model, and the full component map is a directed union of these strong maps".
+- The directed union: the finite levels F(G_k) over the finite supports of I (`OCol83.levelSys`, now shared with `OCol83.template_glue_strong`) cover each evaluated value (`OCol83.template_level_cover`, model-independent); on each level the inclusion, `Y_H → L_H` and `F^b(f)` are composites of strong maps (the transports are strong, `infra_83_XY_strong_general`; `F` of an order map is strong). No hypotheses added.
