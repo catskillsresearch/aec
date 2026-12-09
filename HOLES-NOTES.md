@@ -4650,3 +4650,7 @@ English 3387: "Let V be all-dominated over X_H + b', with b' of the prescribed t
 - New field `Template83G.smallF`: for a nonempty finite `s ⊆ I`, each `Y`-vertex of `F^b(s)` has size `< #I`.
 - New leaf `infra_83_eval_small_general` (sorry) proves it for the constructed `FbT`; `infra_83_eval_template_general` supplies the field from it.
 - interpretation: `EvalCol83G.hTL` now also says `|Lab v| < λ` for the labels of the template of C (`SL.fs`): 3339 "a fixed set-sized finitary term template", 3363 "a sufficiently closed input size λ". `infra_83_eval_colours_general` re-proved (levels above `succ (|L| ⊔ ⨆ v |Lab v|)`).
+
+### Board: remove_arity edges follow citations (Dec 9)
+- Edges `infra_79s_galois_trans → infra_83_ra_pullback_general` and `infra_82_finite_realization → infra_83_ra_target_general` dropped: those leaves use only the `RemoveArityLevels83` hypothesis. New node `RemoveArityLevels83.exists` (RemoveArity83.lean, proved), which cites both; edge `RemoveArityLevels83.exists → infra_83_values_general` (its only caller).
+- `infra_75s_es_lists → infra_83_ra_union_general` kept: ra_union cites `infra_75s_occ_snd`, stated in that node's file. Added `infra_75s_es_step → infra_83_ra_union_general`: ra_union cites `infra_75s_dEq_sub`, `infra_75s_occ_inj` (es_step file).

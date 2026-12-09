@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T08:45:12Z\
-**`sorry` tokens in `AEC/`:** 43 · 34 open · 29 blocked · 0 idk · 1627 done + 107 provisional · 1797 nodes.
+**Updated:** 2026-12-09T08:47:42Z\
+**`sorry` tokens in `AEC/`:** 43 · 34 open · 29 blocked · 0 idk · 1628 done + 107 provisional · 1798 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_eval_template_general` | done | blocked |
-| `infra_83_evaluate_on_H_general` | done | provisional |
+| `RemoveArityLevels83.exists` | open | done |
 
 ## Open now
 
@@ -93,6 +92,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `PlacementRel.normalForm` | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.of_along_eq` | PlacementRel: lists equal after an embedding are related | `AEC/Section7/GeneralCompactPlacement.lean` |  |
 | done | `PlacementRel.padded_compact_placement` | Lemma 6.4 padded clause for an abstract natural diagram relation (2630) | `AEC/Section7/GeneralCompactPlacement.lean` |  |
+| done | `RemoveArityLevels83.exists` | Lemma 8.3 (scheme): the arity-removal levels exist inside any eligible subclass | `AEC/Section8/RemoveArity83.lean` |  |
 | done | `SingleModelData.hasTermPresentations` | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
 | done | `SingleModelData.term_natural` | Def 5.2(3) term-list naturality across levels, single-model scheme | `AEC/Section5/SingleModelPresentation.lean` |  |
 | done | `TermTemplate.FiniteSupport.withFixedSupport` | Prop 5.7 proof: split labels over J make H ↦ F(J ⊕ₗ H) a finite-support term template (Def 5.2(2) term data for the named template; splitPattern, splitPos_pair) | `AEC/Section5/FixedSupportTerms.lean` |  |
@@ -985,6 +985,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `PlacementRel.normalForm` | goal | PlacementRel: Lemma 4.6 on the slots (normal form of a no-event placement) |  |
 | done | `PlacementRel.of_along_eq` | goal | PlacementRel: lists equal after an embedding are related |  |
 | done | `PlacementRel.padded_compact_placement` | goal | Lemma 6.4 padded clause for an abstract natural diagram relation (2630) |  |
+| done | `RemoveArityLevels83.exists` | goal | Lemma 8.3 (scheme): the arity-removal levels exist inside any eligible subclass |  |
 | done | `SingleModelData.hasTermPresentations` | goal | Def 5.2(2) presentation clause (HasTermPresentations: finite-support term data, F(I) objects, substitution arrows incl. mixed levels, every object iso to a presentation) for the single-model scheme |  |
 | done | `SingleModelData.term_natural` | goal | Def 5.2(3) term-list naturality across levels, single-model scheme |  |
 | done | `bound84_lt` | goal | 8.4 bound84 < nu |  |

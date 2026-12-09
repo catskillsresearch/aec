@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-09T08:45:12Z",
+ "updated": "2026-12-09T08:47:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 43,
- "doneCount": 1627,
+ "doneCount": 1628,
  "counts": {
   "open": 34,
   "blocked": 29,
   "provisional": 107,
-  "done": 1627,
+  "done": 1628,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "provisional": 32,
-  "done": 166,
+  "done": 167,
   "idk": 0
  },
  "subgoalCounts": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_eval_template_general",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_evaluate_on_H_general",
-   "from": "done",
-   "to": "provisional"
+   "id": "RemoveArityLevels83.exists",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -959,6 +954,35 @@
      "sorryAxInAxioms": false
     }
    },
+   "column": 1
+  },
+  {
+   "id": "RemoveArityLevels83.exists",
+   "label": "Lemma 8.3 (scheme): the arity-removal levels exist inside any eligible subclass",
+   "section": 8,
+   "file": "AEC/Section8/RemoveArity83.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Dec 9: proved (finite realization, Galois transitivity, countable cofinality).",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "Lemma 8.3 (scheme): the arity-removal levels exist inside any eligible subclass",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_79s_galois_trans",
+    "infra_82_finite_realization"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
    "column": 1
   },
   {
@@ -43982,9 +44006,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [
-    "infra_79s_galois_trans"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -44038,9 +44060,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [
-    "infra_82_finite_realization"
-   ],
+   "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
@@ -44067,7 +44087,8 @@
    "sorryCount": 1,
    "holes": [],
    "deps": [
-    "infra_75s_es_lists"
+    "infra_75s_es_lists",
+    "infra_75s_es_step"
    ],
    "blockers": [],
    "axioms": [
@@ -47043,6 +47064,7 @@
    ],
    "declKind": "theorem",
    "deps": [
+    "RemoveArityLevels83.exists",
     "infra_83_bounded_arity_isolation_general",
     "infra_83_evaluate_on_H_general",
     "infra_83_homogeneous_hulls_general",
@@ -68895,23 +68917,33 @@
    "kind": "hard"
   },
   {
-   "from": "infra_79s_galois_trans",
-   "to": "infra_83_ra_pullback_general",
-   "kind": "hard"
-  },
-  {
    "from": "infra_75s_es_lists",
    "to": "infra_83_ra_union_general",
    "kind": "hard"
   },
   {
-   "from": "infra_82_finite_realization",
-   "to": "infra_83_ra_target_general",
+   "from": "infra_83_eval_small_general",
+   "to": "infra_83_eval_template_general",
    "kind": "hard"
   },
   {
-   "from": "infra_83_eval_small_general",
-   "to": "infra_83_eval_template_general",
+   "from": "infra_82_finite_realization",
+   "to": "RemoveArityLevels83.exists",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "RemoveArityLevels83.exists",
+   "kind": "hard"
+  },
+  {
+   "from": "RemoveArityLevels83.exists",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_es_step",
+   "to": "infra_83_ra_union_general",
    "kind": "hard"
   },
   {

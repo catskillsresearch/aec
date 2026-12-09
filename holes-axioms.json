@@ -115,6 +115,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "RemoveArityLevels83.exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "SingleModelData.hasTermPresentations": [
    "propext",
    "Classical.choice",
@@ -7271,7 +7276,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T08:45:12Z",
+ "generated": "2026-12-09T08:47:42Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7296,6 +7301,7 @@
   "PlacementRel.normalForm": "theorem",
   "PlacementRel.of_along_eq": "theorem",
   "PlacementRel.padded_compact_placement": "theorem",
+  "RemoveArityLevels83.exists": "theorem",
   "SingleModelData.hasTermPresentations": "theorem",
   "SingleModelData.term_natural": "theorem",
   "TermTemplate.FiniteSupport.withFixedSupport": "def",
