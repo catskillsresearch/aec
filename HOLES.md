@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T19:11:36Z\
-**`sorry` tokens in `AEC/`:** 44 · 33 open · 29 blocked · 0 idk · 1635 done + 102 provisional · 1799 nodes.
+**Updated:** 2026-12-09T19:17:40Z\
+**`sorry` tokens in `AEC/`:** 42 · 32 open · 28 blocked · 0 idk · 1636 done + 103 provisional · 1799 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_joint_T` | blocked | open |
-| `infra_84_joint_Tprime` | blocked | open |
-| `infra_84_lift_mu` | open | done |
+| `infra_84_joint_diag` | blocked | provisional |
 
 ## Open now
 
@@ -49,7 +47,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_84_align_common` | infra | 8.4 align joint lists | `AEC/Section8/infra_84_align_common.lean` |  |
 | `infra_84_built` | infra | 8.4 layout objects | `AEC/Section8/infra_84_built.lean` |  |
 | `infra_84_joint_T` | infra | 8.4 joint type in T | `AEC/Section8/infra_84_joint_T.lean` |  |
 | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `AEC/Section8/infra_84_joint_Tprime.lean` |  |
@@ -1553,7 +1550,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_U_tests_single'` | infra | Lemma 8.4 (P.scheme): U-only tests, chart discharged (PUnit +lex nu.ord.ToType) |  |
 | done | `infra_84_agreeOn_of_generator_tests` | infra | Lemma 8.4 (P.scheme): bounded generator tests (parameters from E(X+i0)) give placed agreement on X |  |
 | done | `infra_84_agree_of_amalgam` | infra | Lemma 8.4 (P.scheme): a common amalgam over E(I) gives placed agreement on every small position set |  |
-| open | `infra_84_align_common` | infra | 8.4 align joint lists |  |
+| done | `infra_84_align_common` | infra | 8.4 align joint lists |  |
 | provisional | `infra_84_assemble` | infra | lemma_8_4 assemble English steps | `infra_84_remaining` |
 | done | `infra_84_base_testing_single` | infra | Lemma 8.4 for P.scheme: one-base testing bound (tests from C) |  |
 | done | `infra_84_bound_general` | infra | 8.4 testing bound |  |
@@ -1573,7 +1570,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_iso_over_A` | infra | 8.4 isolation over A |  |
 | open | `infra_84_joint_T` | infra | 8.4 joint type in T |  |
 | open | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' |  |
-| blocked | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_align_common`, `infra_84_joint_T`, `infra_84_joint_Tprime` |
+| provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
 | done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
 | done | `infra_84_layout_agree_single` | infra | Lemma 8.4 (P.scheme): over a layout object charted onto E(I1 +lex I2), the Lemma 7.2 extensions have lifting placements with the same full comparison |  |

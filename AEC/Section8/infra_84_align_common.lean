@@ -42,7 +42,23 @@ theorem infra_84_align_common {K : AbstractElementaryClass.{u}} {S : SystemShape
         (typeJoint (p := B.jointUH u z) Z)) ∘ e = (B.jointUH u z).val ∧
     (alignJoint (Equiv.refl ((ι ⊕ F.M.bIdx) ⊕ β))
         (typeJoint (p := B.jointT' u z) Z)) ∘ e = (B.jointT' u z).val := by
-  sorry
+  intro e Z
+  refine ⟨?_, ?_, ?_⟩
+  · funext k
+    rcases k with ((i | j) | z)
+    all_goals
+      unfold e
+      simp [infra84AlignE, alignJoint, typeJoint, Equiv.sumEmpty_symm_apply, Equiv.refl_symm]
+  · funext k
+    rcases k with ((i | j) | z)
+    all_goals
+      unfold e
+      simp [infra84AlignE, alignJoint, typeJoint, Equiv.sumEmpty_symm_apply, Equiv.refl_symm]
+  · funext k
+    rcases k with ((i | j) | z)
+    all_goals
+      unfold e
+      simp [infra84AlignE, alignJoint, typeJoint, Equiv.sumEmpty_symm_apply, Equiv.refl_symm]
 
 end
 end AEC

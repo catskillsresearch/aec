@@ -5098,6 +5098,12 @@ Each concludes `SameGaloisType` of `B.jointT u z` (hosted in `T` at level `μ`) 
 ### infra_84_built left sorry (Dec 9)
 The statement is: on a tail contained in the Lemma 8.3 tail and in an amalgamation subclass, every frame with both levels in the tail has an `Infra84Built` and the `T`/`T'` marginals. `infra_84_built_V` supplies `V ≤ C` over `A = F.M.X`. `infra_84_built_strip` supplies `A_{H'}` and `U_{H'}` as the Lemma 8.3 value of `H` followed by the universal strip, and the marked arrow from `F.M`. `infra_84_built_embed` supplies `V → G(J ⊕ strip)` and `G(J ⊕ strip) → C`, where `G` is the presentation object `TT.N.pres`, and the triangle `f ≫ emb` starts at `G(J)`. Nothing identifies `G(J)` with `F.M.X`, or `G(J ⊕ strip)` with `(D.val (stripAppend …)).X`. The layout triangle `iAV ≫ emb = aAH` therefore cannot be formed: `iAV` starts at `F.M.X` and the embedding triangle starts at `G(J)`. Sorry left in place. The statement was not restated.
 
+### infra_84_joint_diag proved (Dec 9)
+`infra_79s_diagramEq_of_sameGalois` identifies the diagrams of the `alignJoint` lists on one index, the joint index plus an empty parameter list. `infra_84_align_common` says each of those lists, composed with one shared `e`, is the concatenated `.val` list. `infra_79s_dEq_transport` carries the diagram along that `e`. The index is shorter than both host levels: `#ι < ν`, `#β < ν`, the mark is finite, and `ν` is infinite, with `ν < μ` for the host in `T`. Axioms `propext`, `Classical.choice`, `Quot.sound`. The node stays provisional while `infra_84_joint_T` and `infra_84_joint_Tprime` are unfinished.
+
+### infra_84_align_common proved (Dec 9)
+One equivalence `e`, built as `Equiv.sumEmpty` at the index `(ι ⊕ bIdx) ⊕ β`, sends each concatenated list to the empty-parameter joint used by `alignJoint`. Both the `T` list and the `T'` list use that same `e`, as does the layout list. `funext` and a case split on the three summands reduce the equality. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### infra_84_lift_mu proved (Dec 9)
 `H''` is `H' ⊕ₗ lvlOrder μ`. Since `ν ≤ μ` and `μ` is infinite, the sum has size `μ`, so it lies on the Lemma 8.3 tail. `Lemma83Data.arrows` along `stripInl` is the marked arrow: permitted on both components, the inclusions commute, and the mark is sent to the mark. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
