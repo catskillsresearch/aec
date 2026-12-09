@@ -26,7 +26,8 @@ open FirstOrder Cardinal
 of `tp(b, u/A)` over `A_{H'}`. The extension and the free marginal are
 `infra_84_joint_U_ext` and `infra_84_joint_U_marg`. Membership `F.ν ∈ F.T` is the chained
 tail (`F.ready.same`). One `IsFreeLift`, not the joint with a tuple `z` and not the reading
-in `T`. -/
+in `T`. `ℵ₀ < M.μ` is `(TT.mem (F.ready.hembed)).2.1`. `A_{H'}` is an object at `B.base.hμ`;
+`hlev'` equates the cardinals, and `▸` does not retarget `W.Object`. -/
 theorem infra_84_joint_U {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)
