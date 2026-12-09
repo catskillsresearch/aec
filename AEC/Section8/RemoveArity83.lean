@@ -2,7 +2,7 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.MarkedPair
-public import AEC.Section8.infra_82_exists_general
+public import AEC.Section8.infra_82_finite_realization
 public import AEC.Section7.infra_79s_galois_trans
 
 /-!
@@ -35,16 +35,18 @@ def GaloisTransAt83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **The levels of the arity-removal step** (3363 "Let H be a well-order of a sufficiently
 closed input size λ"): countable cofinality (3388 "Choose nested bounded lists exhausting Y_H in
-countably many steps"), Lemma 8.2's existence of a marked pair over any base (3387 "Let V be
+countably many steps"), all-dominated realizations of finite types over any base (the finite clause
+of Theorem 7.9 behind Lemma 8.2's existence, `infra_82_finite_realization`; 3387 "Let V be
 all-dominated over X_H + b', with b' of the prescribed type"), and transitivity of Galois types at
 the level (used to compare types through the arrow `Y_H → V`). -/
 def RemoveArityLevels83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) (T : Set Cardinal.{u}) : Prop :=
   (∀ μ ∈ T, Ordinal.cof μ.ord = ℵ₀) ∧
-  (∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → ∀ X : W.Object μ hμ,
-    ∃ M : MarkedPair K S W P, M.μ = μ ∧
-      ∃ e : SystemArrow K S (W.asSystem hμ X) (W.asSystem M.hμ M.X),
-        W.permitted (X := X) (Y := M.X) e ∧ ∀ v, Function.Bijective (e.onVertex v)) ∧
+  (∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X),
+    p.ν = μ → Finite p.idx →
+    ∃ (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+      (hf : W.permitted (X := X) (Y := Y) f) (b : p.idx → Occurrence K S (W.asSystem hμ Y)),
+      AllDominated f hf p.idx b ∧ SameGaloisType p (asTuple f hf b) (Equiv.refl _) (Equiv.refl _)) ∧
   (∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → GaloisTransAt83 W μ hμ)
 
 theorem RemoveArityLevels83.mono {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -53,19 +55,19 @@ theorem RemoveArityLevels83.mono {K : AbstractElementaryClass.{u}} {S : SystemSh
   ⟨fun μ hμ => h.1 μ (hRT hμ), fun μ hμ hμR => h.2.1 μ hμ (hRT hμR),
     fun μ hμ hμR => h.2.2 μ hμ (hRT hμR)⟩
 
-/-- The arity-removal levels inside any eligible subclass: Lemma 8.2's existence class
-(`infra_82_exists_eligible`), Galois transitivity (`infra_79s_galois_trans`) and countable
+/-- The arity-removal levels inside any eligible subclass: the finite-realization class
+(`infra_82_finite_realization`), Galois transitivity (`infra_79s_galois_trans`) and countable
 cofinality (`EligibleSubclass.countableCofinality`). -/
 theorem RemoveArityLevels83.exists {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso) (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, EligibleSubclass R T ∧ RemoveArityLevels83 W P T := by
-  obtain ⟨T1, hE1, h1⟩ := infra_82_exists_eligible W P hpack harr hiso R hR
+  obtain ⟨T1, hE1, h1⟩ := infra_82_finite_realization W P hpack harr hiso R hR
   have hT1W : EligibleSubclass W.eligible T1 := EligibleSubclass.trans hE1 hR
   obtain ⟨T2, hE2, h2⟩ := infra_79s_galois_trans W hpack T1 hT1W
   refine ⟨{μ ∈ T2 | Ordinal.cof μ.ord = ℵ₀}, (EligibleSubclass.trans hE2 hE1).countableCofinality,
-    fun μ hμ => hμ.2, fun μ hμ hμT X => h1 μ (hE2.1 hμT.1) X, ?_⟩
+    fun μ hμ => hμ.2, fun μ hμ hμT X p hp hfin => h1 μ (hE2.1 hμT.1) X p hp hfin, ?_⟩
   intro μ hμ hμT X p r1 r2 I e0 e1 e2 hr1 hp hr2 hI ha hb
   exact h2 μ μ hμT.1 hμT.1 hμ hμ le_rfl X p r1 r2 e0 e1 e2 hr1 hp hr2 hI ha hb
 

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T08:36:51Z",
+ "updated": "2026-12-09T08:39:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1628,
+ "sorryCount": 42,
+ "doneCount": 1629,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 106,
-  "done": 1628,
+  "done": 1629,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 74,
-  "done": 1462,
+  "done": 1463,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ra_union_general",
+   "id": "infra_83_ra_target_general",
    "from": "open",
    "to": "done"
   }
@@ -43987,7 +43987,7 @@
    "label": "Lemma 8.3 (scheme): the target V all-dominated over X_H + b', b' of the prescribed type",
    "section": 8,
    "file": "AEC/Section8/infra_83_ra_target_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3387 'Let V be all-dominated over X_H + b', with b' of the prescribed type'",
    "path": "main",
@@ -43998,11 +43998,12 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_82_finite_realization"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -44361,8 +44362,7 @@
     "infra_83_ra_union_general"
    ],
    "blockers": [
-    "infra_83_ra_exhaust_general",
-    "infra_83_ra_target_general"
+    "infra_83_ra_exhaust_general"
    ],
    "axioms": [
     "propext",
@@ -68864,6 +68864,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_finite_realization",
+   "to": "infra_83_ra_target_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69009,7 +69014,6 @@
   "infra_83_ba_mark_general",
   "infra_83_ba_match_general",
   "infra_83_ra_exhaust_general",
-  "infra_83_ra_target_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -21,10 +21,12 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- **The target** (proof of Lemma 8.3, aec.tex 3387): "Let V be all-dominated over X_H + b', with
-b' of the prescribed type." By Lemma 8.2's existence (`infra_82_exists_general`, the second clause
-of `RemoveArityLevels83`) there is a marked pair over a copy of `X_H`; the mark realizes
-`p_{X_H}` (`hBA`, first clause: "The mixed stationary prescription first shows that the mark in
-Y_H realizes p_{X_H}"), so the transported mark `b'` has the type of `b` over `X_H`.
+b' of the prescribed type." The type of the finite mark `b` over `X_H` has an all-dominated
+realization `b'` in some `V` over `X_H` (the finite clause of Theorem 7.9,
+`infra_82_finite_realization`, through the second clause of `RemoveArityLevels83`).
+interpretation: "b' of the prescribed type" is read as `tp(b'/X_H) = tp(b/X_H)`; by the mark
+clause of `hBA` (3372 "the mark in Y_H realizes p_{X_H}") this is the prescribed type `p_{X_H}`,
+and only the equality with `tp(b/X_H)` is used afterwards (3391 the recursion starts from it).
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): first piece of
 `infra_83_remove_arity_general`. -/
 theorem infra_83_ra_target_general {K : AbstractElementaryClass.{u}}
@@ -47,7 +49,12 @@ theorem infra_83_ra_target_general {K : AbstractElementaryClass.{u}}
       SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
         (⟨#I, D.hT.1 hI, V, g, hg, D.bIdx I hI, b'⟩ : TupleOver K S W (D.hT.1 hI) (D.X I hI))
         (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  have hfin : Finite (D.bIdx I hI) := by
+    obtain ⟨em, -⟩ := D.hmarkC I hI
+    exact Finite.of_equiv _ em.symm
+  obtain ⟨V, g, hg, b', hAll, hGal⟩ := hRA.2.1 #I (D.hT.1 hI) (D.hTR hI) (D.X I hI)
+    (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI)) rfl hfin
+  exact ⟨V, g, hg, b', hAll, hGal⟩
 
 end
 end AEC

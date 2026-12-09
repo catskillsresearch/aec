@@ -5676,7 +5676,6 @@
   ],
   "infra_83_ra_target_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7264,7 +7263,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T08:36:51Z",
+ "generated": "2026-12-09T08:39:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
